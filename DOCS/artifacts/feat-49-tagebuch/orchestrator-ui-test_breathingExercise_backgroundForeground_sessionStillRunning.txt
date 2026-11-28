@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: BackgroundMeditationUITests/test_breathingExercise_backgroundForeground_sessionStillRunning
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-11-28 19:53:08 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-11-28 19:53:10 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-11-28 19:53:10 +0000] Status=4, isTerminal=NO, Elapsed=00:05.
+	Waiting on System App
+
+[2026-11-28 19:53:11 +0000] Status=4, isTerminal=NO, Elapsed=00:06.
+	Waiting on System App
+
+[2026-11-28 19:53:12 +0000] Status=4, isTerminal=NO, Elapsed=00:07.
+	Waiting on System App
+
+[2026-11-28 19:53:13 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:08.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' started (Iteration 1 of 3).
+2026-11-28 20:56:26.099 xcodebuild[24018:16636833] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:202: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning] : failed - Kein Atem-Preset gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' failed (94.128 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' started (Iteration 2 of 3).
+2026-11-28 20:57:58.055 xcodebuild[24018:16636833] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:202: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning] : failed - Kein Atem-Preset gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' failed (47.190 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' started (Iteration 3 of 3).
+2026-11-28 20:58:45.274 xcodebuild[24018:16636833] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:202: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning] : failed - Kein Atem-Preset gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' failed (33.367 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-11-28 20:59:17.438.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-11-28 20:59:17.442.
+Test Suite 'Selected tests' failed at 2026-11-28 20:59:17.442.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-11-28 20:56:26.099 xcodebuild[24018:16636833] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:202: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning] : failed - Kein Atem-Preset gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' failed (94.128 seconds).
+2026-11-28 20:57:58.055 xcodebuild[24018:16636833] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:202: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning] : failed - Kein Atem-Preset gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' failed (47.190 seconds).
+2026-11-28 20:58:45.274 xcodebuild[24018:16636833] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:202: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning] : failed - Kein Atem-Preset gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' failed (33.367 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-11-28 20:59:17.438.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-11-28 20:59:17.442.
+Test Suite 'Selected tests' failed at 2026-11-28 20:59:17.442.
+

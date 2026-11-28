@@ -1,0 +1,43 @@
+Hinweis: SessionDiaryTests.swift für diesen Lauf beiseitegelegt, weil das Schema das Unit-Ziel mitbaut (dessen RED steht in test-red-unit.txt).
+=== testBlattZeigtRueckmeldungOhneVorauswahl ===
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:119: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl] : XCTAssertTrue failed - Frage 'Passte das Programm?' fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' failed (137.931 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:119: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl] : XCTAssertTrue failed - Frage 'Passte das Programm?' fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' failed (109.486 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:119: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl] : XCTAssertTrue failed - Frage 'Passte das Programm?' fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' failed (112.212 seconds).
+	 Executed 3 tests, with 3 failures (0 unexpected) in 359.629 (359.647) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 359.629 (359.651) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 359.629 (359.658) seconds
+Failing tests:
+** TEST FAILED **
+=== testSpeichernSchreibtRueckmeldungInsTagebuch ===
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:134: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch] : XCTAssertTrue failed - feedbackRating.too_hard fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' failed (122.148 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:134: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch] : XCTAssertTrue failed - feedbackRating.too_hard fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' failed (109.106 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:134: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch] : XCTAssertTrue failed - feedbackRating.too_hard fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' failed (114.538 seconds).
+	 Executed 3 tests, with 3 failures (0 unexpected) in 345.792 (345.800) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 345.792 (345.810) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 345.792 (345.811) seconds
+Failing tests:
+** TEST FAILED **
+=== testUeberspringenLaesstRueckmeldungLeer ===
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:95: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer] : XCTAssertTrue failed - diaryReadout fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' failed (278.067 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:95: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer] : XCTAssertTrue failed - diaryReadout fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' failed (140.607 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/SessionFeedbackUITests.swift:95: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer] : XCTAssertTrue failed - diaryReadout fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' failed (144.474 seconds).
+	 Executed 3 tests, with 3 failures (0 unexpected) in 563.148 (563.181) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 563.148 (563.190) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 563.148 (563.203) seconds
+Failing tests:
+** TEST FAILED **
+=== testNatuerlichesEndeIstBeendet ===
+exit=1
+** TEST FAILED **

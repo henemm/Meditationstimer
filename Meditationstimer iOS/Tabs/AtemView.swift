@@ -739,7 +739,10 @@ enum AtemView {
 
             // 2. HealthKit Logging, wenn Session > 3s
             let endDate = Date()
-            if sessionStart.distance(to: endDate) > 3 {
+            if sessionStart.distance(to: endDate) > 3 {  // #49: Tagebuch, unabhaengig vom Health-Ergebnis
+                SessionDiary().record(kind: .breath, programId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id),
+                                      startedAt: sessionStart, durationSeconds: Int(sessionStart.distance(to: endDate).rounded()),
+                                      completed: !manual)
                 do {
                     if logMeditationAsYogaWorkout {
                         try await HealthKitManager.shared.logWorkout(start: sessionStart, end: endDate, activity: .yoga)

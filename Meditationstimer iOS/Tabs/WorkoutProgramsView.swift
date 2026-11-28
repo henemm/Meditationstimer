@@ -460,6 +460,9 @@ enum WorkoutProgramsView {
         @State private var showSaveFailedAlert = false  // #122
         @State private var effortScore: Double = 7
         @State private var lastWorkout: HKWorkout?
+        @State private var diaryEntryId: UUID?  // #49: Tagebuch-Eintrag fuer die Rueckmeldung
+        @State private var feedbackRating: SessionDiaryEntry.Rating?
+        @State private var feedbackNote = ""
 
         var body: some View {
             ZStack {
@@ -625,6 +628,8 @@ enum WorkoutProgramsView {
                 }
                 .padding(.horizontal, 36)
 
+                SessionFeedbackSection(rating: $feedbackRating, note: $feedbackNote)
+
                 Button(action: saveEffortScore) {
                     Text(NSLocalizedString("Save", comment: "Save button"))
                         .font(.body.weight(.medium))
@@ -644,7 +649,7 @@ enum WorkoutProgramsView {
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 16)
             }
-            .presentationDetents([.medium])
+            .presentationDetents([.large])
             .presentationDragIndicator(.visible)
         }
 
@@ -672,6 +677,7 @@ enum WorkoutProgramsView {
 
         private func saveEffortScore() {
             showEffortSheet = false
+            SessionDiary.saveFeedback(id: diaryEntryId, rating: feedbackRating, note: feedbackNote)
             if #available(iOS 18.0, *), let workout = lastWorkout {
                 Task {
                     do {
@@ -732,6 +738,11 @@ enum WorkoutProgramsView {
 
             // Ende der Uhr VOR Live-Activity-Ende und Schlussgong (#35 S2)
             clock?.end(at: Date(), reason: manual ? .manual : .natural)
+            if let clock, clock.meetsMinimum {  // #49: Tagebuch, unabhaengig vom Health-Ergebnis
+                diaryEntryId = SessionDiary().record(
+                    kind: .workout, programId: SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id),
+                    startedAt: clock.start, durationSeconds: Int(clock.activeDuration.rounded()), completed: !manual)
+            }
 
             await liveActivity.end(immediate: true)
             await playClosingSound(manual: manual)
