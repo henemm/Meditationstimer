@@ -407,6 +407,14 @@ struct MeditationTab: View {
     }
 
     private func endSession(manual: Bool) async {
+        // #49: Tagebuch, tatsaechlich gelaufene Phase 1, unabhaengig vom Health-Ergebnis
+        if let phase1End = engine.phase1EndDate {
+            let ran = sessionStart.distance(to: min(Date(), phase1End))
+            if ran > 5 {
+                SessionDiary().record(kind: .meditation, programId: nil, startedAt: sessionStart,
+                                      durationSeconds: Int(ran.rounded()), completed: !manual)
+            }
+        }
         // Log to HealthKit
         if let phase1End = engine.phase1EndDate, sessionStart.distance(to: phase1End) > 5 {
             do {

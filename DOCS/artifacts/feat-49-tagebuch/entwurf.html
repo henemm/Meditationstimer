@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>#49 Rückmeldung nach dem Training – Entwurf</title>
+<style>
+  :root { --orange-l:#FF9500; --orange-d:#FF9F0A; }
+  body { font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; background:#f4f3f0; color:#1d1d1f; margin:0; padding:32px 40px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .lead { max-width:880px; font-size:16px; line-height:1.5; color:#444; }
+  .row { display:flex; gap:36px; flex-wrap:wrap; margin-top:28px; align-items:flex-start; }
+  .col { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .col h2 { font-size:17px; margin:0; }
+  .col .sub { font-size:13px; color:#666; max-width:300px; text-align:center; line-height:1.4; min-height:36px; }
+  .tag { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:20px; }
+  .tag.rec { background:#d9f2df; color:#1f6b33; } .tag.alt { background:#ece6f7; color:#5b3c99; } .tag.now { background:#e6e6e6; color:#555; }
+  .pair { display:flex; gap:14px; }
+  img.shot { width:300px; border-radius:36px; box-shadow:0 8px 28px rgba(0,0,0,.18); }
+  .phone { width:280px; height:610px; border-radius:40px; position:relative; overflow:hidden; box-shadow:0 8px 28px rgba(0,0,0,.18); }
+  .light { background:#c4c4c8; } .dark { background:#000; }
+  .ring { position:absolute; left:50%; top:150px; width:200px; height:200px; margin-left:-100px; border-radius:50%; border:14px solid rgba(120,120,128,.35); box-sizing:border-box; }
+  .ring2 { position:absolute; left:50%; top:178px; width:144px; height:144px; margin-left:-72px; border-radius:50%; box-sizing:border-box;
+    background: conic-gradient(#8e5fb0 0 25%, rgba(120,120,128,.35) 25% 100%); -webkit-mask: radial-gradient(circle, transparent 62px, #000 63px); }
+  .ring { background: conic-gradient(#7b3f98 0 9%, transparent 9% 100%); -webkit-mask: radial-gradient(circle, transparent 85px, #000 86px); border:none; }
+  .ringbase { position:absolute; left:50%; top:150px; width:200px; height:200px; margin-left:-100px; border-radius:50%; border:14px solid rgba(120,120,128,.35); box-sizing:border-box; }
+  .xbtn { position:absolute; right:18px; top:46px; width:38px; height:38px; border-radius:50%; background:#636366; color:#fff; font-size:18px; display:flex; align-items:center; justify-content:center; }
+  .title { position:absolute; top:105px; width:100%; text-align:center; font-weight:600; font-size:15px; }
+  .light .title { color:#1d1d1f; } .dark .title { color:#f5f5f7; }
+  .sheet { position:absolute; left:6px; right:6px; bottom:6px; border-radius:34px; padding:14px 22px 16px; display:flex; flex-direction:column; align-items:center; gap:9px; }
+  .light .sheet { background:#e8e8ed; color:#1d1d1f; } .dark .sheet { background:#1c1c1e; color:#f5f5f7; }
+  .grab { width:36px; height:5px; border-radius:3px; background:rgba(120,120,128,.5); margin-bottom:4px; }
+  .q { font-size:14px; font-weight:600; color:#8a8a8e; }
+  .num { font-size:34px; font-weight:300; line-height:1; }
+  .lbl { font-size:12px; font-weight:600; margin-top:-4px; }
+  .light .o { color:var(--orange-l); } .dark .o { color:var(--orange-d); }
+  .slider { width:100%; height:4px; border-radius:2px; background:rgba(120,120,128,.3); position:relative; margin:6px 0 0; }
+  .slider .fill { position:absolute; left:0; top:0; bottom:0; width:66%; border-radius:2px; }
+  .light .slider .fill { background:var(--orange-l);} .dark .slider .fill { background:var(--orange-d);}
+  .slider .knob { position:absolute; left:62%; top:-9px; width:30px; height:22px; border-radius:11px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.3); }
+  .ends { width:100%; display:flex; justify-content:space-between; font-size:10px; color:#8a8a8e; }
+  .divider { width:100%; height:1px; background:rgba(120,120,128,.25); margin:2px 0; }
+  .seg { display:flex; gap:6px; width:100%; }
+  .seg span { flex:1; text-align:center; font-size:12px; font-weight:600; padding:8px 0; border-radius:18px; }
+  .light .seg span { background:#fff; color:#1d1d1f; } .dark .seg span { background:#2c2c2e; color:#f5f5f7; }
+  .light .seg span.sel { background:var(--orange-l); color:#fff; } .dark .seg span.sel { background:var(--orange-d); color:#fff; }
+  .note { width:100%; box-sizing:border-box; font-size:12px; padding:9px 12px; border-radius:10px; color:#8a8a8e; }
+  .light .note { background:#fff; } .dark .note { background:#2c2c2e; }
+  .save { width:100%; text-align:center; color:#fff; font-weight:600; font-size:14px; padding:11px 0; border-radius:12px; }
+  .light .save { background:var(--orange-l);} .dark .save { background:var(--orange-d);}
+  .skip { font-size:13px; color:#8a8a8e; }
+  .new { outline:2px dashed #34c759; outline-offset:4px; border-radius:12px; }
+  .texts { margin-top:40px; max-width:880px; background:#fff; border-radius:14px; padding:20px 26px; line-height:1.55; font-size:15px; }
+  .texts h3 { margin:0 0 8px; font-size:16px; }
+  .texts td { padding:3px 14px 3px 0; vertical-align:top; } .texts td:first-child { color:#666; white-space:nowrap; }
+</style>
+</head>
+<body>
+<h1>Rückmeldung nach dem Training (#49)</h1>
+<p class="lead">Heute fragt die App nach einem Workout „Wie anstrengend war das?“ (1 bis 10, landet in Apple Health).
+Neu soll sie zusätzlich fragen, ob das Programm gepasst hat: <b>zu leicht / passt / zu schwer</b>, dazu optional ein Satz.
+Das kommt ins neue Tagebuch der Einheiten und später in den Rückblick für Claude. Neues ist grün gestrichelt umrandet.</p>
+
+<div class="row">
+  <!-- HEUTE -->
+  <div class="col">
+    <span class="tag now">Heute</span>
+    <h2>Nur Anstrengung</h2>
+    <div class="sub">Screenshot aus dem Simulator (englische Sprache). Deutsch: „Wie anstrengend war das?“, „Speichern“, „Überspringen“.</div>
+    <img class="shot" src="heute.png" alt="Heute: Anstrengungs-Blatt">
+  </div>
+
+  <!-- ENTWURF -->
+  <div class="col">
+    <span class="tag rec">Entwurf · Empfehlung</span>
+    <h2>Anstrengung bleibt, Frage „Passte das Programm?“ kommt dazu</h2>
+    <div class="sub">Ein Blatt, eine Abfrage. Apple Health bekommt weiter den Anstrengungswert.</div>
+    <div class="pair">
+      <div class="phone light"><div class="title">Tabata Classic</div><div class="xbtn">✕</div><div class="ringbase"></div><div class="ring"></div><div class="ring2"></div>
+        <div class="sheet"><div class="grab"></div>
+          <div class="q">Wie anstrengend war das?</div><div class="num o">7</div><div class="lbl o">Schwer</div>
+          <div class="slider"><div class="fill"></div><div class="knob"></div></div><div class="ends"><span>Leicht</span><span>Sehr schwer</span></div>
+          <div class="divider"></div>
+          <div class="new" style="width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
+            <div class="q">Passte das Programm?</div>
+            <div class="seg"><span>Zu leicht</span><span class="sel">Passt</span><span>Zu schwer</span></div>
+            <div class="note">Ein Satz dazu (optional)</div>
+          </div>
+          <div class="save">Speichern</div><div class="skip">Überspringen</div>
+        </div></div>
+      <div class="phone dark"><div class="title">Tabata Classic</div><div class="xbtn">✕</div><div class="ringbase"></div><div class="ring"></div><div class="ring2"></div>
+        <div class="sheet"><div class="grab"></div>
+          <div class="q">Wie anstrengend war das?</div><div class="num o">7</div><div class="lbl o">Schwer</div>
+          <div class="slider"><div class="fill"></div><div class="knob"></div></div><div class="ends"><span>Leicht</span><span>Sehr schwer</span></div>
+          <div class="divider"></div>
+          <div class="new" style="width:100%;display:flex;flex-direction:column;gap:8px;align-items:center">
+            <div class="q">Passte das Programm?</div>
+            <div class="seg"><span>Zu leicht</span><span class="sel">Passt</span><span>Zu schwer</span></div>
+            <div class="note">Ein Satz dazu (optional)</div>
+          </div>
+          <div class="save">Speichern</div><div class="skip">Überspringen</div>
+        </div></div>
+    </div>
+  </div>
+
+  <!-- ALTERNATIVE -->
+  <div class="col">
+    <span class="tag alt">Alternative</span>
+    <h2>Nur noch „Passte das Programm?“</h2>
+    <div class="sub">Kürzer, aber der Schieberegler fällt weg: Apple Health bekommt keinen Anstrengungswert mehr.</div>
+    <div class="pair">
+      <div class="phone light"><div class="title">Tabata Classic</div><div class="xbtn">✕</div><div class="ringbase"></div><div class="ring"></div><div class="ring2"></div>
+        <div class="sheet" style="padding-top:18px"><div class="grab"></div>
+          <div class="new" style="width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;padding:6px 0">
+            <div class="q" style="font-size:15px">Passte das Programm?</div>
+            <div class="seg"><span>Zu leicht</span><span class="sel">Passt</span><span>Zu schwer</span></div>
+            <div class="note">Ein Satz dazu (optional)</div>
+          </div>
+          <div class="save" style="margin-top:8px">Speichern</div><div class="skip">Überspringen</div>
+        </div></div>
+      <div class="phone dark"><div class="title">Tabata Classic</div><div class="xbtn">✕</div><div class="ringbase"></div><div class="ring"></div><div class="ring2"></div>
+        <div class="sheet" style="padding-top:18px"><div class="grab"></div>
+          <div class="new" style="width:100%;display:flex;flex-direction:column;gap:12px;align-items:center;padding:6px 0">
+            <div class="q" style="font-size:15px">Passte das Programm?</div>
+            <div class="seg"><span>Zu leicht</span><span class="sel">Passt</span><span>Zu schwer</span></div>
+            <div class="note">Ein Satz dazu (optional)</div>
+          </div>
+          <div class="save" style="margin-top:8px">Speichern</div><div class="skip">Überspringen</div>
+        </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="texts">
+  <h3>Neue Texte (wörtlich)</h3>
+  <table>
+    <tr><td>Frage</td><td>„Passte das Programm?“ · EN „Did the workout fit?“</td></tr>
+    <tr><td>Auswahl</td><td>„Zu leicht“ · „Passt“ · „Zu schwer“ · EN „Too easy“ · „Just right“ · „Too hard“</td></tr>
+    <tr><td>Eingabefeld</td><td>„Ein Satz dazu (optional)“ · EN „One sentence (optional)“, eine Zeile, höchstens 200 Zeichen</td></tr>
+    <tr><td>Wann</td><td>Nach jedem Workout, bei dem heute schon „Wie anstrengend war das?“ erscheint: geführtes Programm und freies Workout, auch nach vorzeitigem Beenden. Keine Auswahl ist vorbelegt (im Bild ist „Passt“ angetippt). „Überspringen“ speichert nichts davon.</td></tr>
+    <tr><td>Unsichtbar</td><td>Tagebuch der Einheiten im Hintergrund: Workouts, Atemübungen und Meditation mit Datum, Art, Programm, Dauer, beendet oder abgebrochen; 90 Tage. Kein eigener Bildschirm in dieser Runde.</td></tr>
+  </table>
+</div>
+</body>
+</html>

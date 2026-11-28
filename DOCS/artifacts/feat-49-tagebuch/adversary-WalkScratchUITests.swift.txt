@@ -1,0 +1,161 @@
+import XCTest
+
+/// Wegwerf-Durchlauf fuer #49 (Adversary, Runde 3). Nicht Teil des Repos.
+final class WalkScratchUITests: XCTestCase {
+    var app: XCUIApplication!
+
+    override func setUpWithError() throws {
+        continueAfterFailure = true
+        app = XCUIApplication()
+        app.resetAuthorizationStatus(for: .health)
+        try grantHealth()
+        app.terminate()
+        launch(countdown: 0)
+    }
+
+    private func launch(countdown: Int) {
+        app = XCUIApplication()
+        app.launchArguments = ["enable-testing", "uitest-diary-readout",
+                               "-AppleLanguages", "(de)", "-AppleLocale", "de_DE",
+                               "-countdownBeforeStart", "<integer>\(countdown)</integer>"]
+        app.launch()
+        app.dismissStartHealthSheetIfAny()
+    }
+
+    private func grantHealth() throws {
+        launch(countdown: 300)
+        tab(1)
+        let start = el("workout.programRow.Tabata Classic.start")
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        let alert = app.healthAccessAlert
+        if alert.waitForExistence(timeout: 10) {
+            alert.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch.tap()
+            XCTAssertTrue(app.allowHealthSheetCompletely())
+        }
+        let cancel = app.buttons.matching(NSPredicate(format: "label == 'Cancel' OR label == 'Abbrechen'")).firstMatch
+        if cancel.waitForExistence(timeout: 10) { cancel.tap() }
+    }
+
+    private func el(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+    private func tab(_ i: Int) {
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        app.tabBars.buttons.element(boundBy: i).tap()
+    }
+    private func wait(_ s: TimeInterval) { _ = XCTWaiter().wait(for: [XCTestExpectation()], timeout: s) }
+
+    private func readout() -> String {
+        tab(1)
+        let l = el("diaryReadout")
+        XCTAssertTrue(l.waitForExistence(timeout: 10), "diaryReadout fehlt")
+        wait(1)
+        return l.label
+    }
+    private func log(_ step: String) {
+        let r = readout()
+        print("WALK \(step): \(r)")
+        let a = XCTAttachment(string: "\(step): \(r)"); a.lifetime = .keepAlways; add(a)
+    }
+    private func count(_ r: String) -> Int {
+        Int(r.split(separator: ";").first.map { String($0).replacingOccurrences(of: "count=", with: "") } ?? "0") ?? 0
+    }
+    private var endPredicate: NSPredicate { NSPredicate(format: "label IN {'End','Ende','Beenden'}") }
+
+    // Schritt 3: freies Workout kurz laufen lassen, beenden, Blatt, Ueberspringen
+    func testStep3_FreiesWorkoutUeberspringen() {
+        let before = count(readout())
+        tab(1)
+        let play = app.buttons["play.circle.fill"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        play.tap()
+        let pause = app.buttons["Pause"].firstMatch
+        XCTAssertTrue(pause.waitForExistence(timeout: 15), "freies Workout laeuft nicht")
+        wait(6)
+        app.buttons["xmark"].firstMatch.tap()
+        let title = app.staticTexts["Wie anstrengend war das?"]
+        XCTAssertTrue(title.waitForExistence(timeout: 15), "Blatt fehlt")
+        XCTAssertTrue(app.staticTexts["Passte das Programm?"].exists, "Rueckmeldeblock fehlt im freien Workout")
+        app.buttons["Überspringen"].tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: 15))
+        let r = readout()
+        print("WALK step3 before=\(before) after: \(r)")
+        XCTAssertEqual(count(r), before + 1)
+        XCTAssertTrue(r.contains("kind=workout") && r.contains("programId=-") && r.contains("completed=0") && r.contains("rating=-") && r.contains("note=-"), r)
+    }
+
+    // Schritt 4: Atemuebung > 3 s
+    func testStep4a_Atemuebung() {
+        let before = count(readout())
+        tab(0)
+        let start = app.buttons["Start"].firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10), "Atem-Start fehlt")
+        start.tap()
+        let x = app.buttons["xmark"].firstMatch
+        XCTAssertTrue(x.waitForExistence(timeout: 15), "Atemkarte laeuft nicht")
+        wait(6)
+        x.tap()
+        wait(3)
+        let r = readout()
+        print("WALK step4a before=\(before) after: \(r)")
+        XCTAssertEqual(count(r), before + 1)
+        XCTAssertTrue(r.contains("kind=breath") && r.contains("programId=own.") && r.contains("completed=0") && r.contains("rating=-"), r)
+    }
+
+    // Schritt 4: Meditation > 5 s Phase 1 (keine programId)
+    func testStep4b_Meditation() {
+        let before = count(readout())
+        tab(0)
+        let play = app.buttons["play.circle.fill"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        play.tap()
+        let end = app.buttons.matching(endPredicate).firstMatch
+        XCTAssertTrue(end.waitForExistence(timeout: 15), "Meditation laeuft nicht")
+        wait(8)
+        end.tap()
+        wait(3)
+        let r = readout()
+        print("WALK step4b before=\(before) after: \(r)")
+        XCTAssertEqual(count(r), before + 1)
+        XCTAssertTrue(r.contains("kind=meditation") && r.contains("programId=-") && r.contains("completed=0"), r)
+    }
+
+    // Schritt 5: unter 3 s (Atem) bzw. 5 s (Meditation): kein Eintrag
+    func testStep5_KurzeSitzungenOhneEintrag() {
+        let before = count(readout())
+        tab(0)
+        let start = app.buttons["Start"].firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        let x = app.buttons["xmark"].firstMatch
+        XCTAssertTrue(x.waitForExistence(timeout: 15))
+        x.tap()
+        wait(3)
+        tab(0)
+        let play = app.buttons["play.circle.fill"].firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        play.tap()
+        let end = app.buttons.matching(endPredicate).firstMatch
+        XCTAssertTrue(end.waitForExistence(timeout: 15))
+        end.tap()
+        wait(3)
+        let r = readout()
+        print("WALK step5 before=\(before) after: \(r)")
+        XCTAssertEqual(count(r), before, "kurze Sitzung duerfte keinen Eintrag erzeugen: \(r)")
+    }
+
+    // Dunkel-Screenshot: Blatt stehen lassen (Shell macht simctl-Aufnahmen)
+    func testDarkSheet() {
+        tab(1)
+        let start = el("workout.programRow.Tabata Classic.start")
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        app.handleProgramStartHealthPrompts()
+        XCTAssertTrue(app.staticTexts["Runde 1 / 1"].waitForExistence(timeout: 20) || app.buttons["xmark"].firstMatch.waitForExistence(timeout: 15))
+        wait(5)
+        app.buttons["xmark"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Wie anstrengend war das?"].waitForExistence(timeout: 15))
+        wait(6)
+        el("feedbackRating.too_hard").tap()
+        wait(6)
+    }
+}

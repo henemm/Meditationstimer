@@ -1,0 +1,28 @@
+WALK step5 before=4 after: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' failed (536.534 seconds).
+WALK step5 before=6 after: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' passed (163.106 seconds).
+	 Executed 2 tests, with 1 failure (0 unexpected) in 699.639 (699.686) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 699.639 (699.699) seconds
+	 Executed 2 tests, with 1 failure (0 unexpected) in 699.639 (699.719) seconds
+WALK step4b before=1 after: count=2;kind=meditation;programId=-;completed=0;rating=-;note=-
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep4b_Meditation]' passed (260.878 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 260.878 (261.065) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 260.878 (261.097) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 260.878 (261.112) seconds
+WALK step4a before=0 after: count=1;kind=breath;programId=own.e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65;completed=0;rating=-;note=-
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep4a_Atemuebung]' passed (271.258 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 271.258 (271.270) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 271.258 (271.278) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 271.258 (271.283) seconds
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep3_FreiesWorkoutUeberspringen]' failed (33.486 seconds).
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep3_FreiesWorkoutUeberspringen]' failed (465.299 seconds).
+WALK step3 before=3 after: count=4;kind=workout;programId=-;completed=0;rating=-;note=-
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep3_FreiesWorkoutUeberspringen]' passed (175.069 seconds).
+	 Executed 3 tests, with 4 failures (0 unexpected) in 673.855 (673.879) seconds
+	 Executed 3 tests, with 4 failures (0 unexpected) in 673.855 (673.891) seconds
+	 Executed 3 tests, with 4 failures (0 unexpected) in 673.855 (673.897) seconds
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testDarkSheet]' passed (313.520 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 313.520 (313.541) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 313.520 (313.544) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 313.520 (313.547) seconds

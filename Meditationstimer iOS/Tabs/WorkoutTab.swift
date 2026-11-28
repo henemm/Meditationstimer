@@ -66,6 +66,9 @@ struct WorkoutTab: View {
             NavigationStack {
                 ScrollView {
                     VStack(spacing: 16) {
+                        #if DEBUG
+                        if ProcessInfo.processInfo.arguments.contains("uitest-diary-readout") { SessionDiaryReadout() }
+                        #endif
                         // MARK: - Free Workout Section Header (outside card)
                         HStack(spacing: 8) {
                             Text(NSLocalizedString("Free Workout", comment: "Section title"))
@@ -441,6 +444,9 @@ private struct WorkoutRunnerView: View {
     @State private var showEffortSheet = false
     @State private var effortScore: Double = 7
     @State private var lastWorkout: HKWorkout?
+    @State private var diaryEntryId: UUID?  // #49: Tagebuch-Eintrag fuer die Rueckmeldung
+    @State private var feedbackRating: SessionDiaryEntry.Rating?
+    @State private var feedbackNote = ""
 
     @State private var phase: IntervalPhase = .work
     @State private var phaseStart: Date? = nil
@@ -629,6 +635,8 @@ private struct WorkoutRunnerView: View {
             }
             .padding(.horizontal, 36)
 
+            SessionFeedbackSection(rating: $feedbackRating, note: $feedbackNote)
+
             Button(action: saveEffortScore) {
                 Text(NSLocalizedString("Save", comment: "Save button"))
                     .font(.body.weight(.medium))
@@ -648,7 +656,7 @@ private struct WorkoutRunnerView: View {
             .foregroundStyle(.secondary)
             .padding(.bottom, 16)
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.large])
         .presentationDragIndicator(.visible)
     }
 
@@ -676,6 +684,7 @@ private struct WorkoutRunnerView: View {
 
     private func saveEffortScore() {
         showEffortSheet = false
+        SessionDiary.saveFeedback(id: diaryEntryId, rating: feedbackRating, note: feedbackNote)
         if #available(iOS 18.0, *), let workout = lastWorkout {
             Task {
                 do {
@@ -774,10 +783,20 @@ private struct WorkoutRunnerView: View {
         }
     }
 
+    /// #49: Tagebuch-Eintrag (Wandzeit minus aufgelaufene Pausen, nur ueber 3 s), unabhaengig von Health.
+    private func recordDiary(completed: Bool, end: Date) {
+        guard let start = workoutStart else { return }
+        let seconds = max(0, end.timeIntervalSince(start) - pausedSessionAccum)
+        guard seconds > 3 else { return }
+        diaryEntryId = SessionDiary().record(kind: .workout, programId: nil, startedAt: start,
+                                             durationSeconds: Int(seconds.rounded()), completed: completed)
+    }
+
     @MainActor
     private func endSession(completed: Bool) async {
         setIdleTimer(false)
         let endDate = Date()
+        recordDiary(completed: completed, end: endDate)
         await liveActivity.end(immediate: true)
 
         // Ausklang spielen wenn Session vollständig beendet (wie WorkoutProgramsView)

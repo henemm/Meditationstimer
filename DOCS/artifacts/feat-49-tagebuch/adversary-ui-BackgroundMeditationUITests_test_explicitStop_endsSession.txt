@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: BackgroundMeditationUITests/test_explicitStop_endsSession
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-11-28 10:50:23 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-11-28 10:50:25 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-11-28 10:50:25 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-11-28 10:50:25 +0000] Status=4, isTerminal=NO, Elapsed=00:05.
+	Waiting on System App
+
+[2026-11-28 10:50:26 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:06.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' started (Iteration 1 of 3).
+2026-11-28 11:51:41.697 xcodebuild[82499:15416804] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:469: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 2 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (119.366 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' started (Iteration 2 of 3).
+2026-11-28 11:53:36.144 xcodebuild[82499:15416804] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:469: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (50.359 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' started (Iteration 3 of 3).
+2026-11-28 11:54:26.571 xcodebuild[82499:15416804] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:469: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (50.617 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-11-28 11:55:16.021.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-11-28 11:55:16.031.
+Test Suite 'Selected tests' failed at 2026-11-28 11:55:16.032.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-11-28 11:51:41.697 xcodebuild[82499:15416804] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:469: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 2 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (119.366 seconds).
+2026-11-28 11:53:36.144 xcodebuild[82499:15416804] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:469: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (50.359 seconds).
+2026-11-28 11:54:26.571 xcodebuild[82499:15416804] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:469: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (50.617 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-11-28 11:55:16.021.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-11-28 11:55:16.031.
+Test Suite 'Selected tests' failed at 2026-11-28 11:55:16.032.
+

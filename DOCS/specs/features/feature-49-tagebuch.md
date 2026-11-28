@@ -107,6 +107,7 @@ Felder: `id: UUID`, `startedAt: Date`, `kind` (`meditation`, `workout`, `breath`
 - **Keine Vorauswahl.** Antippen wählt, erneutes Antippen derselben Option hebt die Wahl auf.
 - Bedienung und Schriftbild folgen dem bestehenden Blatt (Farben, `.headline`/`.subheadline`, gerundete Knöpfe); die gewählte Option nimmt die Anstrengungsfarbe des Blatts nicht an, sondern `.orange` wie im Entwurf. Dunkel und Hell wie bisher.
 - Bedienkennungen für UI-Tests: `feedbackRating.too_easy`, `feedbackRating.right`, `feedbackRating.too_hard`, `feedbackNote`.
+- Blatthöhe: Beide Anstrengungs-Blätter öffnen in voller Höhe (`.presentationDetents([.large])` statt `[.medium]`), weil Regler, Rückmeldeblock und Knöpfe in halber Höhe nicht Platz finden und „Speichern“ abgeschnitten wäre. Der freigegebene Entwurf legt keine Höhe fest; die volle Höhe ist die Voraussetzung, dass sein Inhalt vollständig sichtbar ist (Befund F001 im Adversary-Dialog, 2026-11-28).
 - Der Block ist verfügbar, wo das Blatt heute erscheint: nur mit geschriebenem Health-Workout (iOS 18+). Ohne Health-Workout erscheint er nicht (PO-Entscheidung, Variante C).
 
 ### Speichern und Überspringen
@@ -199,3 +200,4 @@ Erwartet: kein Absturz, Rückmeldeblock nur bei Workout, Anstrengungswert wird w
 ## Changelog
 
 - 2026-11-28: Angelegt als Spec für #49 (Variante C: Tagebuch für vier Sitzungsarten, Rückmeldung im bestehenden Anstrengungs-Blatt der beiden Workout-Wege; Export folgt in #59).
+- 2026-11-28: Blatthöhe ergänzt (volle Höhe, damit der freigegebene Inhalt samt Speichern-Knopf sichtbar ist; F001).
