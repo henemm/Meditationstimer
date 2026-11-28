@@ -48,13 +48,11 @@ final class WorkoutSoundPlayerTests: XCTestCase {
         let initialCount = player.activePlayerCount
         player.play(.auftakt)
 
-        // Warte kurz damit der Player erstellt wird
-        let expectation = XCTestExpectation(description: "Player created")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            XCTAssertGreaterThan(player.activePlayerCount, initialCount, "Nach play() sollte ein aktiver Player existieren")
-            expectation.fulfill()
-        }
-        wait(for: [expectation], timeout: 2.0)
+        // play() hängt den Player synchron an. Direkt prüfen, nicht nach einer
+        // Wartezeit: Der Ton endet nach ~2 s und entfernt den Player wieder,
+        // auf langsamen CI-Rechnern käme die Prüfung sonst zu spät.
+        XCTAssertGreaterThan(player.activePlayerCount, initialCount, "Nach play() sollte ein aktiver Player existieren")
+        player.reset()
     }
 
     // MARK: - Bug 32: Play sollte IMMER funktionieren (ohne Duration-Check)
@@ -74,15 +72,11 @@ final class WorkoutSoundPlayerTests: XCTestCase {
         let duration = player.duration(of: .auftakt)
         let delay = max(0.5, duration)
 
-        // Player sollte erstellt worden sein
-        let expectation = XCTestExpectation(description: "Player created unconditionally")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            XCTAssertGreaterThan(player.activePlayerCount, initialCount,
-                "play() muss IMMER einen Player erstellen, OHNE vorherigen duration-Check")
-            XCTAssertGreaterThan(delay, 0, "delay sollte mindestens 0.5 sein")
-            expectation.fulfill()
-        }
-        wait(for: [expectation], timeout: 2.0)
+        // Player sollte synchron erstellt worden sein (siehe testPlayCreatesActivePlayer)
+        XCTAssertGreaterThan(player.activePlayerCount, initialCount,
+            "play() muss IMMER einen Player erstellen, OHNE vorherigen duration-Check")
+        XCTAssertGreaterThan(delay, 0, "delay sollte mindestens 0.5 sein")
+        player.reset()
     }
 
     // MARK: - Bug 32: Vergleich SoundPlayer vs WorkoutSoundPlayer
