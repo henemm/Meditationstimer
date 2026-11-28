@@ -1,0 +1,27 @@
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' started (Iteration 1 of 3).
+WALK5 short before=6
+WALK5 short breath elapsed_start_to_xmarkReady+hold=1.1978650093078613 elapsed_to_tapDone=2.549033999443054 healthAlertSeen=false
+WALK5 short after-breath: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short meditation elapsed_to_endReady+hold=1.1632850170135498 elapsed_to_tapDone=2.6347239017486572 healthAlertSeen=false
+WALK5 short after-meditation: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short counts before=6 afterBreath=6 afterMed=6
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' passed (211.025 seconds).
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' started (Iteration 2 of 3).
+WALK5 short before=6
+WALK5 short breath elapsed_start_to_xmarkReady+hold=1.448625922203064 elapsed_to_tapDone=2.951588988304138 healthAlertSeen=false
+WALK5 short after-breath: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short meditation elapsed_to_endReady+hold=1.1148719787597656 elapsed_to_tapDone=2.727341055870056 healthAlertSeen=false
+WALK5 short after-meditation: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short counts before=6 afterBreath=6 afterMed=6
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' passed (149.098 seconds).
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' started (Iteration 3 of 3).
+WALK5 short before=6
+WALK5 short breath elapsed_start_to_xmarkReady+hold=1.2730820178985596 elapsed_to_tapDone=2.556367039680481 healthAlertSeen=false
+WALK5 short after-breath: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short meditation elapsed_to_endReady+hold=1.1422230005264282 elapsed_to_tapDone=2.6910070180892944 healthAlertSeen=false
+WALK5 short after-meditation: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short counts before=6 afterBreath=6 afterMed=6
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' passed (151.339 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 511.462 (511.473) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 511.462 (511.480) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 511.462 (511.482) seconds

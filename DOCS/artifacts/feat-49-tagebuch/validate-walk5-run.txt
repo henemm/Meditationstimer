@@ -1,0 +1,39 @@
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' started (Iteration 1 of 2).
+WALK5 short before=0
+WALK5 short breath elapsed_start_to_xmarkReady+hold=1.1369420289993286 elapsed_to_tapDone=1.7376610040664673 healthAlertSeen=false
+WALK5 short after-breath: count=1;kind=breath;programId=own.e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65;completed=0;rating=-;note=-
+WALK5 short meditation elapsed_to_endReady+hold=1.1352959871292114 elapsed_to_tapDone=2.8200639486312866 healthAlertSeen=false
+WALK5 short after-meditation: count=1;kind=breath;programId=own.e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65;completed=0;rating=-;note=-
+WALK5 short counts before=0 afterBreath=1 afterMed=1
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-zazzy-chasing-waffle/9e4dca4f-ea5d-4576-a621-1e6dfd35bb8e/scratchpad/walk5/LeanHealthTimerUITests/WalkScratchUITests.swift:163: error: -[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag] : XCTAssertEqual failed: ("1") is not equal to ("0") - Atem <3s erzeugte Eintrag
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-zazzy-chasing-waffle/9e4dca4f-ea5d-4576-a621-1e6dfd35bb8e/scratchpad/walk5/LeanHealthTimerUITests/WalkScratchUITests.swift:164: error: -[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag] : XCTAssertEqual failed: ("1") is not equal to ("0") - kurze Sitzung duerfte keinen Eintrag erzeugen
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' failed (158.348 seconds).
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' started (Iteration 2 of 2).
+WALK5 short before=1
+WALK5 short breath elapsed_start_to_xmarkReady+hold=1.1383119821548462 elapsed_to_tapDone=2.5953439474105835 healthAlertSeen=false
+WALK5 short after-breath: count=1;kind=breath;programId=own.e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65;completed=0;rating=-;note=-
+WALK5 short meditation elapsed_to_endReady+hold=4.869141936302185 elapsed_to_tapDone=8.044015884399414 healthAlertSeen=false
+WALK5 short after-meditation: count=2;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 short counts before=1 afterBreath=1 afterMed=2
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-zazzy-chasing-waffle/9e4dca4f-ea5d-4576-a621-1e6dfd35bb8e/scratchpad/walk5/LeanHealthTimerUITests/WalkScratchUITests.swift:164: error: -[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag] : XCTAssertEqual failed: ("2") is not equal to ("1") - kurze Sitzung duerfte keinen Eintrag erzeugen
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5_KurzeSitzungenOhneEintrag]' failed (197.575 seconds).
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5b_KnappUeberSchwelle]' started (Iteration 1 of 2).
+WALK5 long before=2
+WALK5 long breath elapsed_start_to_xmarkReady+hold=6.135936975479126 elapsed_to_tapDone=7.50073504447937 healthAlertSeen=false
+WALK5 long after-breath: count=3;kind=breath;programId=own.e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65;completed=0;rating=-;note=-
+WALK5 long meditation elapsed_to_endReady+hold=9.123350977897644 elapsed_to_tapDone=10.585807085037231 healthAlertSeen=false
+WALK5 long after-meditation: count=4;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 long counts before=2 afterBreath=3 afterMed=4
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5b_KnappUeberSchwelle]' passed (180.735 seconds).
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5b_KnappUeberSchwelle]' started (Iteration 2 of 2).
+WALK5 long before=4
+WALK5 long breath elapsed_start_to_xmarkReady+hold=6.124994993209839 elapsed_to_tapDone=7.410745024681091 healthAlertSeen=false
+WALK5 long after-breath: count=5;kind=breath;programId=own.e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65;completed=0;rating=-;note=-
+WALK5 long meditation elapsed_to_endReady+hold=9.140763998031616 elapsed_to_tapDone=10.701056003570557 healthAlertSeen=false
+WALK5 long after-meditation: count=6;kind=meditation;programId=-;completed=0;rating=-;note=-
+WALK5 long counts before=4 afterBreath=5 afterMed=6
+Test Case '-[LeanHealthTimerUITests.WalkScratchUITests testStep5b_KnappUeberSchwelle]' passed (161.950 seconds).
+	 Executed 4 tests, with 3 failures (0 unexpected) in 698.608 (698.626) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 698.608 (698.628) seconds
+	 Executed 4 tests, with 3 failures (0 unexpected) in 698.608 (698.632) seconds
+2026-11-28 21:49:21.679 xcodebuild[55661:16926870] [MT] IDETesting: Result bundle saving failed with error: Error Domain=IDEFoundationErrorDomain Code=12 "The result bundle could not be saved due to multiple errors: failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory"), The operation couldn’t be completed. (XCResultKit_CASDB.FileBackedCASDatabase.Error error 0.)" UserInfo={NSUnderlyingError=0x7cbe2598c0 {Error Domain=IDEFoundation.ResultBundleError Code=2 "failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory")"}, NSLocalizedDescription=The result bundle could not be saved due to multiple errors: failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory"), The operation couldn’t be completed. (XCResultKit_CASDB.FileBackedCASDatabase.Error error 0.)}.
