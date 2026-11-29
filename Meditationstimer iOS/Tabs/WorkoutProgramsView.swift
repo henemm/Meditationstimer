@@ -296,11 +296,14 @@ extension WorkoutPhase {
     }
 
     /// #48 A2b: catalog choice sets id + German catalog name; own exercise sets own.<slug> + name verbatim.
-    mutating func apply(_ selection: ExerciseSelection) {
+    mutating func apply(_ selection: ExerciseSelection, defaults: UserDefaults = .standard) {
         switch selection {
         case .catalog(let id):
             exerciseId = id
             name = ExerciseDatabase.info(forId: id)?.name ?? name
+        case .claude(let id):
+            exerciseId = id
+            name = ClaudeStore.storedExercise(id: id, defaults: defaults)?.name ?? name
         case .own(let ownName):
             exerciseId = ExerciseDatabase.ownExerciseId(forName: ownName)
             name = ownName
@@ -318,6 +321,27 @@ extension WorkoutPhase {
         ExerciseDatabase.catalog
             .map { (id: $0.id, name: ExerciseDatabase.displayName(exerciseId: $0.id, storedName: $0.name, bundle: bundle)) }
             .sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+    }
+
+    /// #141: Katalog und gelieferte Uebungen in einer Liste, sortiert nach reinem Namen;
+    /// Gleichstand: Katalog vor Claude, Claude untereinander nach Kennung.
+    static func pickerOptions(catalog: [(id: String, name: String)], delivered: [(id: String, name: String)],
+                              bundle: Bundle = .main) -> [ExercisePickerOption] {
+        let format = NSLocalizedString("%@ · von Claude", bundle: bundle, comment: "Picker option for an exercise delivered by Claude")
+        let entries = catalog.map { (name: $0.name, option: ExercisePickerOption(id: $0.id, label: $0.name, isClaude: false)) }
+            + delivered.map { (name: $0.name, option: ExercisePickerOption(id: $0.id, label: String(format: format, $0.name), isClaude: true)) }
+        return entries.sorted { a, b in
+            let order = a.name.localizedCompare(b.name)
+            if order != .orderedSame { return order == .orderedAscending }
+            if a.option.isClaude != b.option.isClaude { return !a.option.isClaude }
+            return a.option.isClaude && a.option.id < b.option.id
+        }.map(\.option)
+    }
+
+    /// #141: Kennung ist eine Option der Auswahl (sonst "Eigene Uebung...").
+    static func isPickerSelection(exerciseId: String?, options: [ExercisePickerOption]) -> Bool {
+        guard let exerciseId else { return false }
+        return options.contains { $0.id == exerciseId }
     }
 
     /// New step: alphabetically first catalog exercise.
@@ -374,7 +398,9 @@ extension WorkoutSet {
     }
 }
 
-enum ExerciseSelection { case catalog(id: String), own(name: String) }
+enum ExerciseSelection { case catalog(id: String), claude(id: String), own(name: String) }
+
+struct ExercisePickerOption: Equatable { let id: String; let label: String; let isClaude: Bool }
 
 enum WorkoutAnnouncementForm: Equatable {
     case exercise(number: Int, total: Int), lastExercise, round(number: Int, total: Int), lastRound
@@ -1712,7 +1738,7 @@ enum WorkoutProgramsView {
         @State private var customExerciseName: String = ""
         @State private var useCustomExercise: Bool = false
         @State private var hintText: String
-        private let catalogOptions = WorkoutPhase.pickerCatalog()
+        private let options: [ExercisePickerOption]
         private static let ownTag = "own"
         let isNew: Bool
         let isLastPhase: Bool
@@ -1729,9 +1755,11 @@ enum WorkoutProgramsView {
             self.onSave = onSave
             self.onDelete = onDelete
             self._hintText = State(initialValue: phase.hint ?? "")
+            let options = WorkoutPhase.pickerOptions(catalog: WorkoutPhase.pickerCatalog(), delivered: ClaudeStore.deliveredExercises())
+            self.options = options
 
-            // Custom exercise = not a catalog exercise (decided by id, not by name)
-            let isCustom = !(id.hasPrefix("builtin.") && ExerciseDatabase.info(forId: id) != nil)
+            // Custom exercise = no option in the picker (decided by id, not by name)
+            let isCustom = !WorkoutPhase.isPickerSelection(exerciseId: id, options: options)
             self._useCustomExercise = State(initialValue: isCustom)
             self._customExerciseName = State(initialValue: isCustom ? phase.name : "")
         }
@@ -1741,7 +1769,7 @@ enum WorkoutProgramsView {
             return "\(total)s"
         }
 
-        /// Selection value: catalog id, or `ownTag` for a free-text exercise.
+        /// Selection value: catalog or `claude.*` id, or `ownTag` for a free-text exercise.
         private var exercisePicker: some View {
             Picker(NSLocalizedString("Name", comment: "Picker label"), selection: Binding(
                 get: { useCustomExercise ? Self.ownTag : (draft.exerciseId ?? "") },
@@ -1750,12 +1778,12 @@ enum WorkoutProgramsView {
                         useCustomExercise = true
                     } else {
                         useCustomExercise = false
-                        draft.apply(.catalog(id: newValue))
+                        draft.apply(newValue.hasPrefix("claude.") ? .claude(id: newValue) : .catalog(id: newValue))
                     }
                 }
             )) {
-                ForEach(catalogOptions, id: \.id) { option in
-                    Text(option.name).tag(option.id)
+                ForEach(options, id: \.id) { option in
+                    Text(option.label).tag(option.id)
                         .accessibilityIdentifier("workout.exercisePicker.option.\(option.id)")
                 }
                 ForEach([Self.ownTag], id: \.self) { tag in
