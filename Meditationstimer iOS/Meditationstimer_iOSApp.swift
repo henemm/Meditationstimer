@@ -38,6 +38,7 @@ struct Meditationstimer_iOSApp: App {
         Self.sharedModelContainer = modelContainer
         claudeAccount = ClaudeWiring.makeAccount(info: Bundle.main.infoDictionary, arguments: CommandLine.arguments)
         claudeSync = Self.makeClaudeSync(account: claudeAccount)
+        _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
         #if DEBUG
         Self.applyUITestDeliveryAtStart()
         #endif

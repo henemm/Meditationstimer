@@ -31,6 +31,13 @@ struct ClaudeBreath: Equatable {
     let rounds: Int
 }
 
+/// Lesemodell einer Erinnerung (#61); `weekdays` sind geprueft (`monday`...`sunday`), Abbildung auf App-Typen in ClaudeApply.
+struct ClaudeReminder: Equatable {
+    struct Target: Equatable { let type: String; let targetId: String? }
+    let itemId: String; let revision: Int; let title: String; let message: String
+    let lookbackHours: Int; let hour: Int; let minute: Int; let weekdays: [String]; let target: Target
+}
+
 struct ClaudeWithdrawal: Equatable { let itemId: String?; let packageId: String? }
 
 enum ClaudeItem: Equatable {
@@ -38,6 +45,7 @@ enum ClaudeItem: Equatable {
     case program(ClaudeProgram)
     case breath(ClaudeBreath)
     case withdrawal(ClaudeWithdrawal)
+    case reminder(ClaudeReminder)
     case unsupported(kind: String)
 }
 
@@ -128,11 +136,42 @@ struct ClaudeDelivery: Equatable {
                 rounds: try Field.int(r, "rounds")))
         case "withdrawal":
             return .withdrawal(ClaudeWithdrawal(itemId: r["itemId"] as? String, packageId: r["packageId"] as? String))
-        case "reminder", "challenge", "tracker":
+        case "reminder":
+            return .reminder(try readReminder(r))
+        case "challenge", "tracker":
             return .unsupported(kind: kind)
         default:
             throw cannotRead("Unbekannte Art \"\(kind)\" in der Lieferung.")
         }
+    }
+
+    private static let weekdayNames: Set<String> = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+    private static func readReminder(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeReminder {
+        let hours = try Field.int(r, "lookbackHours")
+        let time = try Field.string(r, "time").split(separator: ":", omittingEmptySubsequences: false).map { Int($0) }
+        guard hours >= 1, hours <= 24, time.count == 2, let h = time[0], let m = time[1],
+              (0...23).contains(h), (0...59).contains(m) else { throw cannotRead("Die Erinnerung hat keine lesbare Zeit oder Stundenzahl.") }
+        var days: [String] = []
+        for entry in try Field.array(r, "weekdays") {
+            guard let d = entry as? String, weekdayNames.contains(d) else { throw cannotRead("Ein Wochentag der Erinnerung ist nicht lesbar.") }
+            if !days.contains(d) { days.append(d) }
+        }
+        guard !days.isEmpty else { throw cannotRead("Die Erinnerung hat keine Wochentage.") }
+        guard let rawTarget = r["target"] else { throw cannotRead("Pflichtfeld \"target\" fehlt.") }
+        let t = try Field.object(rawTarget, "target")
+        let type = try Field.string(t, "type")
+        let id: String?
+        switch type {
+        case "meditation", "noalc": id = nil
+        case "workout": id = t["programId"] == nil ? nil : try Field.string(t, "programId")
+        case "breath": id = try Field.string(t, "breathId")
+        default: throw cannotRead("Unbekanntes Ziel \"\(type)\" der Erinnerung.")
+        }
+        return ClaudeReminder(itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
+                              title: try Field.string(r, "title"), message: try Field.string(r, "message"),
+                              lookbackHours: hours, hour: h, minute: m, weekdays: days,
+                              target: ClaudeReminder.Target(type: type, targetId: id))
     }
 
     /// Feldzugriffe; jeder Fehler ist APP_CANNOT_READ mit deutschem Grund.

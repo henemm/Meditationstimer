@@ -46,6 +46,7 @@ struct ClaudeApplyState: Codable, Equatable {
     var presets: [AtemView.Preset]
     var exercises: [ClaudeStoredExercise]
     var log: [ClaudeApplyLogEntry]   // neueste zuletzt, hoechstens 50
+    var reminders: [SmartReminder] = []   // #61: smarte Erinnerungen (Ablage `smartReminders`)
 }
 
 /// Wendet eine Lieferung auf eine Kopie des Zustands an: ganz oder gar nicht (Bausteine), jedes Ergebnis wird gemerkt.
@@ -64,14 +65,18 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
         case .exercise(let e): one = applyExercise(e, from: delivery, to: &work)
         case .breath(let b): one = applyBreath(b, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt)
         case .withdrawal(let w): one = applyWithdrawal(w, to: &work, lastSnapshotAt: lastSnapshotAt)
+        case .reminder(let r): one = applyReminder(r, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt, now: now)
         default:
             one = .rejected(code: "KIND_NOT_SUPPORTED", reason: "Diese Art von Baustein kann die App noch nicht annehmen.")
         }
         if case .rejected = one { result = one; break }
         if one == .applied { result = .applied }
     }
+    if case .rejected = result {} else if let limit = reminderLimitResult(delivery, work) { result = limit }
     var final = state
-    if case .rejected = result {} else { final.sets = work.sets; final.presets = work.presets; final.exercises = work.exercises }
+    if case .rejected = result {} else {
+        final.sets = work.sets; final.presets = work.presets; final.exercises = work.exercises; final.reminders = work.reminders
+    }
     final.log.append(ClaudeApplyLogEntry(deliveryId: delivery.deliveryId, result: result, at: now))
     if final.log.count > 50 { final.log.removeFirst(final.log.count - 50) }
     return (final, result)
@@ -176,12 +181,82 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
     let sets = state.sets.filter { hit($0.claude) }
     let presets = state.presets.filter { hit($0.claude) }
     let exercises = state.exercises.filter { hit($0.claude) }
-    if sets.isEmpty && presets.isEmpty && exercises.isEmpty { return .noEffect }
+    let reminders = state.reminders.filter { hit($0.claude) }
+    if sets.isEmpty && presets.isEmpty && exercises.isEmpty && reminders.isEmpty { return .noEffect }
     let blocked = sets.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
         || presets.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
+        || reminders.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
     if blocked { return changedOnIphone }
     state.sets.removeAll { hit($0.claude) }
     state.presets.removeAll { hit($0.claude) }
     state.exercises.removeAll { hit($0.claude) }
+    state.reminders.removeAll { hit($0.claude) }
     return .applied
+}
+
+// MARK: - Erinnerungen (#61)
+
+private let reminderWeekdays = Dictionary(uniqueKeysWithValues: Weekday.allCases.map { ($0.rawValue, $0) })
+
+/// R5: Kennung des Ziels muss auf Programm bzw. Atemuebung (Zustand oder Lieferung) zeigen; `nil` = unbekannt.
+private func resolveReminderTarget(_ t: ClaudeReminder.Target, delivery d: ClaudeDelivery,
+                                   state: ClaudeApplyState) -> ReminderTarget? {
+    switch t.type {
+    case "meditation": return .meditation
+    case "noalc": return .noalc
+    case "workout":
+        guard let id = t.targetId else { return .workout(programId: nil) }
+        let known = state.sets.contains { SessionDiary.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == id }
+            || d.items.contains { if case .program(let p) = $0 { return p.itemId == id } else { return false } }
+        return known ? .workout(programId: id) : nil
+    default:
+        guard let id = t.targetId else { return nil }
+        let known = state.presets.contains { SessionDiary.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == id }
+            || d.items.contains { if case .breath(let b) = $0 { return b.itemId == id } else { return false } }
+        return known ? .breath(breathId: id) : nil
+    }
+}
+
+/// R2: Uhrzeit des Tages `now`; faellt sie in eine Zeitumstellung, am Folgetag.
+private func reminderTriggerTime(hour: Int, minute: Int, now: Date) -> Date {
+    let cal = Calendar.current
+    if let t = cal.date(bySettingHour: hour, minute: minute, second: 0, of: now) { return t }
+    let next = cal.date(byAdding: .day, value: 1, to: now) ?? now
+    return cal.date(bySettingHour: hour, minute: minute, second: 0, of: next) ?? now
+}
+
+func applyReminder(_ r: ClaudeReminder, from d: ClaudeDelivery, to state: inout ClaudeApplyState,
+                   lastSnapshotAt: Date?, now: Date) -> ClaudeApplyResult {
+    guard let target = resolveReminderTarget(r.target, delivery: d, state: state) else {
+        return .rejected(code: "TARGET_UNKNOWN", reason: "Das Ziel der Erinnerung „\(r.title)“ gibt es in der App nicht.")
+    }
+    let index = state.reminders.firstIndex { $0.claude?.itemId == r.itemId }
+    if let i = index {
+        let old = state.reminders[i]
+        if r.revision <= (old.claude?.revision ?? 0) { return .noEffect }
+        if isBlockedByIphone(modifiedAt: old.modifiedAt, lastSnapshotAt: lastSnapshotAt) { return changedOnIphone }
+    }
+    let type: ActivityType
+    switch target {
+    case .workout: type = .workout
+    case .noalc: type = .noalc
+    case .meditation, .breath: type = .mindfulness
+    }
+    var reminder = SmartReminder(id: index.map { state.reminders[$0].id } ?? UUID(), title: r.title, message: r.message,
+                                 hoursInactive: r.lookbackHours,
+                                 triggerTime: reminderTriggerTime(hour: r.hour, minute: r.minute, now: now),
+                                 isEnabled: index.map { state.reminders[$0].isEnabled } ?? true,
+                                 selectedDays: Set(r.weekdays.compactMap { reminderWeekdays[$0] }), activityType: type)
+    reminder.target = target
+    reminder.claude = origin(r.itemId, r.revision, d)
+    if let i = index { state.reminders[i] = reminder } else { state.reminders.append(reminder) }
+    return .applied
+}
+
+/// R6: Nur bei Lieferungen mit `reminder`; mehr als sechs aktive Claude-Erinnerungen lehnen alles ab.
+private func reminderLimitResult(_ d: ClaudeDelivery, _ work: ClaudeApplyState) -> ClaudeApplyResult? {
+    guard d.items.contains(where: { if case .reminder = $0 { return true } else { return false } }) else { return nil }
+    let n = work.reminders.filter { $0.claude != nil && $0.isEnabled }.count
+    guard n > 6 else { return nil }
+    return .rejected(code: "REMINDER_LIMIT", reason: "Höchstens sechs Erinnerungen von Claude gleichzeitig; diese Lieferung ergäbe \(n).")
 }

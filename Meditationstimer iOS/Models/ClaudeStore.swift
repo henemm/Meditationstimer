@@ -41,6 +41,7 @@ enum ClaudeStore {
     static let setsKey = "workoutProgramSets"
     static let presetsKey = "atemPresets"
     static let stateKey = "claudeState"
+    static let smartRemindersKey = "smartReminders"
     static let stateBackupPrefix = "claudeStateBackup."
 
     /// #51 2b-2: Unveraendert -> nil (nichts schreiben), ausser `isNew` (ueber die Neu-Karte angelegt, AC-14). Sonst `modifiedAt = now`, per id ersetzen, sonst anhaengen.
@@ -111,20 +112,31 @@ enum ClaudeStore {
                           : NSLocalizedString("von Claude · angepasst", comment: "Badge on delivered items edited by the user")
     }
 
+    /// #61: Fehlend oder leer -> `[]`, nicht lesbar -> nil.
+    private static func loadReminders(from defaults: UserDefaults) -> [SmartReminder]? {
+        guard let data = defaults.data(forKey: smartRemindersKey), !data.isEmpty else { return [] }
+        return try? JSONDecoder().decode([SmartReminder].self, from: data)
+    }
+
     /// Liest, wendet an, schreibt (Listen zuerst, `claudeState` zuletzt) und meldet nach dem Schreiben.
     static func apply(_ delivery: ClaudeDelivery, in defaults: UserDefaults = .standard, lastSnapshotAt: Date?,
                       now: Date = Date(), center: NotificationCenter? = .default) -> ClaudeApplyResult {
         let sets = loadSets(from: defaults, now: now), presets = loadPresets(from: defaults, now: now)
         if sets.state == .unreadable || presets.state == .unreadable { return unreadableResult }
+        guard let reminders = loadReminders(from: defaults) else { return unreadableResult }
         let old = loadState(from: defaults, now: now)
         let isNew = !old.log.contains { $0.deliveryId == delivery.deliveryId }
-        let input = ClaudeApplyState(sets: sets.list, presets: presets.list, exercises: old.exercises, log: old.log)
+        let input = ClaudeApplyState(sets: sets.list, presets: presets.list, exercises: old.exercises, log: old.log,
+                                   reminders: reminders)
         let (new, result) = applyToState(delivery, input, lastSnapshotAt, now)
 
         let wroteLists = isNew && result == .applied
         if wroteLists {
             if let data = try? JSONEncoder().encode(new.sets) { defaults.set(data, forKey: setsKey) }
             if let data = try? JSONEncoder().encode(new.presets) { defaults.set(data, forKey: presetsKey) }
+            if new.reminders != reminders, let data = try? JSONEncoder().encode(new.reminders) {
+                defaults.set(data, forKey: smartRemindersKey)
+            }
         }
         let newStored = ClaudeStoredState(exercises: new.exercises, log: new.log)
         if newStored != old, let data = try? JSONEncoder().encode(newStored) { defaults.set(data, forKey: stateKey) }

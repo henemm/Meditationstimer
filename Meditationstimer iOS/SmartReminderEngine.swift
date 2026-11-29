@@ -19,7 +19,6 @@ public final class SmartReminderEngine {
 
     private let logger = Logger(subsystem: "com.henemm.Meditationstimer", category: "SmartReminderEngine")
 
-    @AppStorage("smartReminders") private var remindersData: Data = Data()
     @AppStorage("smartRemindersPaused") var isPaused: Bool = false
     @AppStorage("cancelledNotifications") private var cancelledData: Data = Data()
 
@@ -30,6 +29,13 @@ public final class SmartReminderEngine {
         logger.info("🚀 SmartReminderEngine initializing...")
         loadReminders()
         loadCancelled()
+        // #61: Lieferungen von Claude (ClaudeStore) neu laden; synchron im Thread des Senders (queue: nil)
+        NotificationCenter.default.addObserver(forName: .claudeStoreDidChange, object: nil, queue: nil) { [weak self] _ in
+            self?.loadReminders()
+            #if os(iOS)
+            self?.scheduleNotifications()
+            #endif
+        }
         logger.info("📊 State after load: \(self.reminders.count) reminders, \(self.cancelled.count) cancelled, isPaused: \(self.isPaused)")
         #if os(iOS)
         // Initial scheduling beim App-Start
@@ -42,8 +48,12 @@ public final class SmartReminderEngine {
 
     /// Lädt Reminders aus AppStorage.
     func loadReminders() {
+        guard let data = UserDefaults.standard.data(forKey: "smartReminders"), !data.isEmpty else {
+            reminders = []
+            return
+        }
         do {
-            let decoded = try JSONDecoder().decode([SmartReminder].self, from: remindersData)
+            let decoded = try JSONDecoder().decode([SmartReminder].self, from: data)
             reminders = decoded
             logger.info("Loaded \(self.reminders.count) smart reminders")
         } catch {
@@ -56,7 +66,7 @@ public final class SmartReminderEngine {
     func saveReminders() {
         do {
             let encoded = try JSONEncoder().encode(reminders)
-            remindersData = encoded
+            UserDefaults.standard.set(encoded, forKey: "smartReminders")
             logger.info("Saved \(self.reminders.count) smart reminders")
         } catch {
             logger.error("Failed to save reminders: \(error.localizedDescription)")
@@ -116,14 +126,42 @@ public final class SmartReminderEngine {
     }
 
     /// Aktualisiert einen Reminder.
-    public func updateReminder(_ updated: SmartReminder) {
+    public func updateReminder(_ updated: SmartReminder, now: Date = Date()) {
         if let index = reminders.firstIndex(where: { $0.id == updated.id }) {
-            reminders[index] = updated
+            reminders[index] = Self.merging(updated, onto: reminders[index], now: now)
             saveReminders()
             #if os(iOS)
             scheduleNotifications()
             #endif
         }
+    }
+
+    /// R12: Bearbeiten erhaelt Herkunft und Ziel; `modifiedAt` nur bei inhaltlicher Aenderung einer Claude-Erinnerung.
+    private static func merging(_ updated: SmartReminder, onto old: SmartReminder, now: Date) -> SmartReminder {
+        var r = updated
+        r.claude = updated.claude ?? old.claude
+        r.target = updated.target ?? old.target
+        r.modifiedAt = old.modifiedAt
+        let cal = Calendar.current
+        let changed = r.title != old.title || r.message != old.message || r.hoursInactive != old.hoursInactive
+            || r.selectedDays != old.selectedDays || r.activityType != old.activityType || r.target != old.target
+            || cal.component(.hour, from: r.triggerTime) != cal.component(.hour, from: old.triggerTime)
+            || cal.component(.minute, from: r.triggerTime) != cal.component(.minute, from: old.triggerTime)
+        if old.claude != nil && changed { r.modifiedAt = now }
+        return r
+    }
+
+    /// R13: Claude-Erinnerungen nur bei eingeschaltetem Hauptschalter; abgeschaltete nie.
+    static func remindersToSchedule(_ reminders: [SmartReminder], smartRemindersEnabled: Bool) -> [SmartReminder] {
+        reminders.filter { $0.isEnabled && ($0.claude == nil || smartRemindersEnabled) }
+    }
+
+    /// R9: Daten der Mitteilung; `target` fehlt, wenn die Erinnerung keins hat.
+    static func notificationUserInfo(for reminder: SmartReminder) -> [String: Any] {
+        var info: [String: Any] = [:]
+        if let trackerID = reminder.trackerID { info["trackerID"] = trackerID.uuidString }
+        if let target = reminder.target { info["target"] = target.userInfo }
+        return info
     }
 
     // MARK: - Reverse Smart Reminders Logic
@@ -342,7 +380,8 @@ public final class SmartReminderEngine {
             }
 
             // 3. Schedule notifications for each enabled reminder (respecting cancelled list)
-            let enabledReminders = self.reminders.filter { $0.isEnabled }
+            let enabledReminders = Self.remindersToSchedule(
+                self.reminders, smartRemindersEnabled: UserDefaults.standard.bool(forKey: "smartRemindersEnabled"))
             self.logger.info("🔄 Scheduling \(enabledReminders.count) enabled reminder(s)...")
 
             for reminder in enabledReminders {
@@ -403,13 +442,16 @@ public final class SmartReminderEngine {
             }
 
             // Generic Tracker: Include trackerID for dual-logging in action handler
-            if let trackerID = reminder.trackerID {
-                content.userInfo["trackerID"] = trackerID.uuidString
-            }
+            content.userInfo = Self.notificationUserInfo(for: reminder)
 
             // Unique identifier per weekday
             let identifier = "activity-reminder-\(reminder.id.uuidString)-\(weekday.rawValue)"
             let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+
+            if let t = request.content.userInfo["target"] as? [String: String] {
+                let shown = t["id"].map { "\(t["type"] ?? "")/\($0)" } ?? (t["type"] ?? "")
+                logger.notice("Scheduled reminder '\(reminder.title, privacy: .public)' target=\(shown, privacy: .public)")
+            }
 
             // Schedule notification
             UNUserNotificationCenter.current().add(request) { error in

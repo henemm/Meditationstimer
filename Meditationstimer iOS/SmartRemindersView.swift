@@ -44,6 +44,9 @@ struct SmartRemindersView: View {
                         if newValue {
                             requestNotificationPermissions()
                         }
+                        #if os(iOS)
+                        SmartReminderEngine.shared.scheduleNotifications()
+                        #endif
                     }
             }
 
