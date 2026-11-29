@@ -62,7 +62,8 @@ import OSLog
         let input = TranscriptBuilder.readCurrent(defaults: defaults)
         guard !input.unreadable else { return .done }
         let transcript = TranscriptBuilder.build(sets: input.sets, presets: input.presets,
-                                                 claudeExercises: input.claudeExercises, log: input.log, now: now)
+                                                 claudeExercises: input.claudeExercises, log: input.log,
+                                                 diary: input.diary, streaks: input.streaks, now: now)
         try await client.sendTranscript(token: token, data: transcript)
         defaults.set(now, forKey: Self.lastSnapshotKey)
         return .done

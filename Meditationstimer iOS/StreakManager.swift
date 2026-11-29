@@ -10,6 +10,7 @@ import HealthKit
 
 struct StreakData: Codable {
     var currentStreakDays: Int
+    var longestStreakDays: Int // #59: laufender Bestwert, sinkt nie, ohne Anzeige
     var rewardsEarned: Int // total earned
     var rewardsConsumed: Int // total consumed for healing
     var lastActivityDate: Date?
@@ -21,6 +22,7 @@ struct StreakData: Codable {
 
     init() {
         self.currentStreakDays = 0
+        self.longestStreakDays = 0
         self.rewardsEarned = 0
         self.rewardsConsumed = 0
         self.lastActivityDate = nil
@@ -30,6 +32,7 @@ struct StreakData: Codable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         currentStreakDays = try container.decode(Int.self, forKey: .currentStreakDays)
+        longestStreakDays = try container.decodeIfPresent(Int.self, forKey: .longestStreakDays) ?? 0
         rewardsEarned = try container.decode(Int.self, forKey: .rewardsEarned)
         rewardsConsumed = try container.decodeIfPresent(Int.self, forKey: .rewardsConsumed) ?? 0
         lastActivityDate = try container.decodeIfPresent(Date.self, forKey: .lastActivityDate)
@@ -48,6 +51,9 @@ struct JokerStreakResult {
 }
 
 class StreakManager: ObservableObject {
+    static let meditationStreakKey = "meditationStreak"
+    static let workoutStreakKey = "workoutStreak"
+
     private let healthKitManager = HealthKitManager.shared
 
     // Separate streaks for meditation and workout
@@ -193,7 +199,7 @@ class StreakManager: ObservableObject {
         }
     }
     
-    private func updateStreak(_ streak: inout StreakData, dailyMinutes: [Date: Double]) {
+    func updateStreak(_ streak: inout StreakData, dailyMinutes: [Date: Double]) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
 
@@ -208,6 +214,7 @@ class StreakManager: ObservableObject {
 
         // Update streak data
         streak.currentStreakDays = result.streak
+        streak.longestStreakDays = max(streak.longestStreakDays, result.streak)
         streak.rewardsEarned = result.rewardsEarned
         streak.rewardsConsumed = result.rewardsConsumed
 
@@ -221,11 +228,11 @@ class StreakManager: ObservableObject {
     private func loadStreaks() {
         // Load from UserDefaults or similar
         let defaults = UserDefaults.standard
-        if let medData = defaults.data(forKey: "meditationStreak"),
+        if let medData = defaults.data(forKey: Self.meditationStreakKey),
            let medStreak = try? JSONDecoder().decode(StreakData.self, from: medData) {
             meditationStreak = medStreak
         }
-        if let workData = defaults.data(forKey: "workoutStreak"),
+        if let workData = defaults.data(forKey: Self.workoutStreakKey),
            let workStreak = try? JSONDecoder().decode(StreakData.self, from: workData) {
             workoutStreak = workStreak
         }
@@ -234,10 +241,10 @@ class StreakManager: ObservableObject {
     private func saveStreaks() {
         let defaults = UserDefaults.standard
         if let medData = try? JSONEncoder().encode(meditationStreak) {
-            defaults.set(medData, forKey: "meditationStreak")
+            defaults.set(medData, forKey: Self.meditationStreakKey)
         }
         if let workData = try? JSONEncoder().encode(workoutStreak) {
-            defaults.set(workData, forKey: "workoutStreak")
+            defaults.set(workData, forKey: Self.workoutStreakKey)
         }
     }
 }

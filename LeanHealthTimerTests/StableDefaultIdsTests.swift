@@ -54,7 +54,9 @@ final class StableDefaultIdsTests: XCTestCase {
     private func encode<T: Encodable>(_ v: T) -> Data { try! JSONEncoder().encode(v) }
 
     private func transcript(sets: [WorkoutSet], presets: [AtemView.Preset]) -> String {
-        let data = TranscriptBuilder.build(sets: sets, presets: presets, claudeExercises: [], log: [], now: now)
+        let data = TranscriptBuilder.build(sets: sets, presets: presets, claudeExercises: [], log: [], diary: [],
+                                           streaks: TranscriptStreaks(meditation: .init(current: 0, longest: 0), workout: .init(current: 0, longest: 0)),
+                                           now: now)
         return String(decoding: data, as: UTF8.self)
     }
 
