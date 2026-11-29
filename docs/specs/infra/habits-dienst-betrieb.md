@@ -2,8 +2,8 @@
 entity_id: habits-dienst-betrieb
 type: feature
 created: 2026-11-28
-updated: 2026-11-28
-status: draft
+updated: 2026-11-29
+status: active
 workflow: feature-56-dienst-betrieb
 ---
 
