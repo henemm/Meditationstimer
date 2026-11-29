@@ -76,6 +76,16 @@ Die Datenbank-Wand erlaubt `reminders` als obersten Schlüssel nur in Fassung 2.
   jede Kennung höchstens einmal (eine wartende neue Fassung einer Erinnerung, die schon in der Abschrift steht, zählt nicht zusätzlich).
   `package` landet wie bei allen Bausteinen im Umschlag.
 
+## 5a. App-Seite (B4b, #61 Runde 61-1, Stand 2026-11-29)
+
+Spec: `DOCS/specs/features/feature-61-erinnerung-annehmen.md`. In dieser Runde nichts Sichtbares.
+
+- **Annahme:** `ClaudeApply` nimmt Lieferungen der Art `reminder` an und speichert sie im bestehenden Schlüssel `smartReminders`
+  (`SmartReminder` mit Ziel `target`, Herkunft `claude`, `revision`). Das iPhone gewinnt (`CHANGED_ON_IPHONE`); unbekanntes Ziel
+  `TARGET_UNKNOWN`; höchstens sechs aktive Claude-Erinnerungen (`REMINDER_LIMIT`). Rücknahme per `itemId`/`packageId` entfernt sie mit.
+- **Planung:** `SmartReminderEngine` lädt nach `.claudeStoreDidChange` neu und plant die Mitteilung mit `userInfo["target"]`.
+  Claude-Erinnerungen melden sich nur bei eingeschaltetem Schalter „Smart Reminders aktivieren“.
+
 ## 5. Fertig, wenn
 
 Prüfer (Contracts) und Dienst beurteilen den erweiterten Beispielsatz gleich; Abschrift-Beispiele mit und ohne `reminders`; Dienst-Tests

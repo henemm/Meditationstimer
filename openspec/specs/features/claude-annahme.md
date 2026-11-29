@@ -13,7 +13,7 @@ Lieferung** mit dem Referenz-Prüfer (B0); die App liest sie nur sauber ein und 
 ## Verhalten
 
 1. **Einlesen:** Die App dekodiert eine Lieferung mit `Codable` in ihre Typen (Übung, Programm, Atemübung, Rücknahme). Was sich nicht
-   dekodieren lässt oder eine Art hat, die die App noch nicht kann (`reminder`, `challenge`, `tracker` bis B4b–B6b), wird **ganz**
+   dekodieren lässt oder eine Art hat, die die App noch nicht kann (`challenge`, `tracker` bis B5b–B6b; `reminder` seit #61 Runde 61-1 angenommen, siehe `claude-erinnerung.md` Abschnitt 5a), wird **ganz**
    abgelehnt: Ergebnis `rejected` mit Code `APP_CANNOT_READ` bzw. `KIND_NOT_SUPPORTED` und einem kurzen deutschen Grund.
 2. **Übernehmen in die bestehenden Listen:** Programme in die Workout-Liste, Atemübungen in die Atem-Liste, Übungen in den Übungskatalog.
    Geliefertes trägt zusätzliche, optionale Felder: `itemId` (`claude.*`, Schema-Name), `revision`, `why`, `packageId`, `packageName`,
@@ -44,7 +44,7 @@ Lieferung** mit dem Referenz-Prüfer (B0); die App liest sie nur sauber ein und 
 
 - Jede gültige Beispieldatei der Arten Übung/Programm/Atemübung/Rücknahme aus `Contracts/deliveries/valid/` (gelesen über
   `#filePath`, Mindestanzahl erzwungen) wird angenommen und erscheint richtig in den Listen.
-- Arten `reminder`/`challenge`/`tracker` → `KIND_NOT_SUPPORTED`; kaputtes JSON → `APP_CANNOT_READ`; nichts geändert.
+- Arten `challenge`/`tracker` → `KIND_NOT_SUPPORTED` (`reminder` ab #61 Runde 61-1 angenommen); kaputtes JSON → `APP_CANNOT_READ`; nichts geändert.
 - Zweimal dieselbe Lieferung: gleiches Ergebnis, keine Doppelung. Ganz oder gar nicht bei einer fehlerhaften zweiten Position.
 - Höhere Fassung ersetzt; nach Bearbeitung durch Henning nach der letzten Abschrift → `CHANGED_ON_IPHONE`; davor → ersetzt.
 - Rücknahme einzeln und als Paket; alte gespeicherte Listen lesen sich weiter.

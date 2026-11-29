@@ -17,7 +17,7 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
     private typealias Json = [String: Any]
     private struct Sample { let name: String; let delivery: Json }
 
-    private static let unsupportedKinds: Set<String> = ["reminder", "challenge", "tracker"]
+    private static let unsupportedKinds: Set<String> = ["challenge", "tracker"]
 
     private func testDir(_ file: StaticString = #filePath) -> URL {
         URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
@@ -64,20 +64,20 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(try loadSamples().count, 51)
     }
 
-    /// Verhalten: Jede Lieferung ohne reminder/challenge/tracker wird gelesen (mindestens 32).
+    /// Verhalten: Jede Lieferung ohne challenge/tracker wird gelesen (mindestens 40).
     func testAlleLesbarenBeispieleWerdenGelesen() throws {
         let readable = try loadSamples().filter { !isUnsupported($0.delivery) }
-        XCTAssertGreaterThanOrEqual(readable.count, 32)
+        XCTAssertGreaterThanOrEqual(readable.count, 40)
         for s in readable {
             do { _ = try ClaudeDelivery.read(try bytes(s.delivery)) }
             catch { XCTFail("\(s.name) nicht lesbar: \(error)") }
         }
     }
 
-    /// Verhalten: Eine Position reminder/challenge/tracker lehnt die ganze Lieferung ab (mindestens 19).
+    /// Verhalten: Eine Position challenge/tracker lehnt die ganze Lieferung ab (mindestens 11).
     func testNichtUnterstuetzteArtenLehnenGanzeLieferungAb() throws {
         let bad = try loadSamples().filter { isUnsupported($0.delivery) }
-        XCTAssertGreaterThanOrEqual(bad.count, 19)
+        XCTAssertGreaterThanOrEqual(bad.count, 11)
         for s in bad {
             let data = try bytes(s.delivery)
             do {
@@ -101,11 +101,12 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
                 case .program: seen.insert("program")
                 case .breath: seen.insert("breath")
                 case .withdrawal: seen.insert("withdrawal")
+                case .reminder: seen.insert("reminder")
                 case .unsupported: XCTFail("\(s.name): unsupported in lesbarer Lieferung")
                 }
             }
         }
-        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal"])
+        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder"])
     }
 
     // MARK: - AC-5
@@ -137,9 +138,34 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
             XCTAssertEqual(raw["kind"] as? String, "withdrawal", ctx)
             XCTAssertEqual(w.itemId, raw["itemId"] as? String, ctx)
             XCTAssertEqual(w.packageId, raw["packageId"] as? String, ctx)
+        case .reminder(let r):
+            compareReminder(r, raw, ctx)
         case .unsupported:
             XCTFail("\(ctx): unsupported")
         }
+    }
+
+    private func compareReminder(_ r: ClaudeReminder, _ raw: Json, _ ctx: String) {
+        XCTAssertEqual(raw["kind"] as? String, "reminder", ctx)
+        XCTAssertEqual(r.itemId, raw["itemId"] as? String, ctx)
+        XCTAssertEqual(r.revision, int(raw["revision"]), ctx)
+        XCTAssertEqual(r.title, raw["title"] as? String, ctx)
+        XCTAssertEqual(r.message, raw["message"] as? String, ctx)
+        XCTAssertEqual(r.lookbackHours, int(raw["lookbackHours"]), ctx)
+        let parts = (raw["time"] as? String ?? "").split(separator: ":").compactMap { Int($0) }
+        XCTAssertEqual(parts.count, 2, "\(ctx): time")
+        XCTAssertEqual(r.hour, parts.first, "\(ctx): hour")
+        XCTAssertEqual(r.minute, parts.last, "\(ctx): minute")
+        XCTAssertEqual(Set(r.weekdays.map { "\($0)" }), Set(raw["weekdays"] as? [String] ?? []), "\(ctx): weekdays")
+        let target = raw["target"] as? Json ?? [:]
+        XCTAssertEqual(r.target.type, target["type"] as? String, "\(ctx): target.type")
+        // Die Kennung (programId bzw. breathId) steckt im Lesetyp; ihr Feldname ist Sache der Umsetzung.
+        let rawId = (target["programId"] ?? target["breathId"]) as? String
+        let ids = Mirror(reflecting: r.target).children.compactMap { child -> String? in
+            if let s = child.value as? String, child.label != "type" { return s }
+            return nil
+        }
+        XCTAssertEqual(ids.first, rawId, "\(ctx): target-Kennung")
     }
 
     private func compareSteps(_ steps: [ClaudeProgramStep], _ raw: [Json], _ ctx: String) {
@@ -166,6 +192,55 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
             XCTAssertEqual(d.items.count, raw.count, s.name)
             for (item, r) in zip(d.items, raw) { compare(item, r, s.name) }
         }
+    }
+
+    // MARK: - #61 AC-1 reminder
+
+    /// Verhalten: Alle acht Erinnerungs-Beispiele werden gelesen (keine KIND_NOT_SUPPORTED), Felder stimmen mit dem Rohwert.
+    func testReminderBeispieleWerdenGelesen() throws {
+        let samples = try loadSamples().filter { $0.name.hasPrefix("reminder-") }
+        XCTAssertGreaterThanOrEqual(samples.count, 8)
+        for s in samples {
+            let d: ClaudeDelivery
+            do { d = try ClaudeDelivery.read(try bytes(s.delivery)) }
+            catch { return XCTFail("\(s.name) nicht lesbar: \(error)") }
+            var reminders = 0
+            for (item, raw) in zip(d.items, items(s.delivery)) {
+                if case .reminder = item { reminders += 1 }
+                compare(item, raw, s.name)
+            }
+            XCTAssertGreaterThanOrEqual(reminders, 1, "\(s.name): keine Position .reminder")
+        }
+        let meditation = try ClaudeDelivery.read(try bytes(try sample("reminder-meditation.json").delivery))
+        guard case .reminder(let m)? = meditation.items.first else { return XCTFail("reminder-meditation: kein reminder") }
+        XCTAssertEqual(m.hour, 0)
+        XCTAssertEqual(m.minute, 0)
+        let noalc = try ClaudeDelivery.read(try bytes(try sample("reminder-noalc.json").delivery))
+        guard case .reminder(let n)? = noalc.items.first else { return XCTFail("reminder-noalc: kein reminder") }
+        XCTAssertEqual(n.hour, 23)
+        XCTAssertEqual(n.minute, 59)
+    }
+
+    /// Verhalten: Eine Erinnerung mit nicht abbildbarer Zeit oder unbekannter Zielart ist "App kann es nicht lesen".
+    func testReminderUngueltigeZeitOderArtIstAppCannotRead() throws {
+        let base = try sample("reminder-workout-program.json").delivery
+        let raw = items(base)
+        func variant(_ change: (inout Json) -> Void) throws -> Data {
+            var item = raw[0]
+            change(&item)
+            var copy = base
+            copy["items"] = [item]
+            return try bytes(copy)
+        }
+        assertCannotRead(try variant { $0["time"] = "25:00" }, "time 25:00")
+        assertCannotRead(try variant { $0["time"] = "12:60" }, "time 12:60")
+        assertCannotRead(try variant { $0["target"] = ["type": "unbekannt"] }, "target.type unbekannt")
+        assertCannotRead(try variant { $0["target"] = ["type": "breath"] }, "breath ohne breathId")
+        assertCannotRead(try variant { $0.removeValue(forKey: "target") }, "target fehlt")
+        assertCannotRead(try variant { $0["weekdays"] = [] }, "weekdays leer")
+        assertCannotRead(try variant { $0["weekdays"] = ["funday"] }, "weekday unbekannt")
+        assertCannotRead(try variant { $0["lookbackHours"] = 25 }, "lookbackHours 25")
+        assertCannotRead(try variant { $0["lookbackHours"] = 0 }, "lookbackHours 0")
     }
 
     // MARK: - AC-6, AC-7

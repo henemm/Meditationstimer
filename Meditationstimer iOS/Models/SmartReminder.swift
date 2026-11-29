@@ -35,6 +35,24 @@ public enum Weekday: String, CaseIterable, Codable {
     }
 }
 
+/// Ziel einer Erinnerung (#61): Kennung des Bausteins (Claude-itemId oder `own.<uuid-klein>`), nicht die interne UUID.
+enum ReminderTarget: Codable, Equatable {
+    case meditation
+    case workout(programId: String?)
+    case breath(breathId: String)
+    case noalc
+
+    /// Darstellung fuer `userInfo["target"]` der Mitteilung (R9).
+    var userInfo: [String: String] {
+        switch self {
+        case .meditation: return ["type": "meditation"]
+        case .workout(let id): return id.map { ["type": "workout", "id": $0] } ?? ["type": "workout"]
+        case .breath(let id): return ["type": "breath", "id": id]
+        case .noalc: return ["type": "noalc"]
+        }
+    }
+}
+
 public struct SmartReminder: Identifiable, Codable, Equatable {
     public let id: UUID
     public var title: String
@@ -53,6 +71,12 @@ public struct SmartReminder: Identifiable, Codable, Equatable {
 
     /// Tracker name for display (only set when trackerID is set)
     public var trackerName: String?
+
+    // MARK: - Claude-Lieferung (#61), alle optional: alte Daten lesen sich unveraendert
+
+    var target: ReminderTarget? = nil
+    var claude: ClaudeOrigin? = nil
+    var modifiedAt: Date? = nil
 
     /// Returns true if this reminder is for a generic tracker
     public var isTrackerReminder: Bool {
