@@ -26,9 +26,24 @@ final class ClaudeStoreTests: XCTestCase {
     private let unreadableText = "Die gespeicherten Programme oder Atemübungen sind nicht lesbar; bitte später neu lesen."
     private var suiteNames: [String] = []
 
+    private let smartRemindersKey = "smartReminders"
+    private let standardKeys = ["smartReminders", "workoutProgramSets", "atemPresets", "claudeState"]
+
+    /// Raeumt `UserDefaults.standard` und den Speicher der gemeinsamen Engine auf (nur fuer die Kette AC-14).
+    private func resetStandardAndEngine() {
+        for key in standardKeys { UserDefaults.standard.removeObject(forKey: key) }
+        SmartReminderEngine.shared.loadReminders()
+    }
+
+    override func setUp() {
+        super.setUp()
+        resetStandardAndEngine()
+    }
+
     override func tearDown() {
         for name in suiteNames { UserDefaults().removePersistentDomain(forName: name) }
         suiteNames = []
+        resetStandardAndEngine()
         super.tearDown()
     }
 
@@ -472,5 +487,139 @@ final class ClaudeStoreTests: XCTestCase {
         let imports = text.components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { $0.hasPrefix("import ") }
         XCTAssertEqual(imports, ["import Foundation"])
+    }
+
+    // MARK: - #61 Runde 61-1: Erinnerungen speichern (AC-9, AC-14)
+
+    private func sampleJson(_ name: String, file: StaticString = #filePath) throws -> Json {
+        let dir = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries/valid").standardized
+        let data = try Data(contentsOf: dir.appendingPathComponent(name))
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? Json)
+        return try XCTUnwrap(root["delivery"] as? Json)
+    }
+
+    private func sampleDelivery(_ name: String) throws -> ClaudeDelivery {
+        try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: try sampleJson(name)))
+    }
+
+    private func reminderItem(_ id: String, rev: Int = 1) -> Json {
+        ["kind": "reminder", "itemId": id, "revision": rev, "title": "T", "message": "M", "time": "18:00",
+         "weekdays": ["monday"], "lookbackHours": 12, "target": ["type": "meditation"] as Json]
+    }
+
+    private func storedReminders(_ defaults: UserDefaults) throws -> [SmartReminder] {
+        let data = try XCTUnwrap(defaults.data(forKey: smartRemindersKey), "smartReminders nicht geschrieben")
+        return try JSONDecoder().decode([SmartReminder].self, from: data)
+    }
+
+    /// Verhalten (AC-9a): Eine Lieferung mit Programm und Erinnerung schreibt beide, meldet genau einmal.
+    func testApplySchreibtErinnerungenUnterSmartReminders() throws {
+        let defaults = makeDefaults()
+        let center = NotificationCenter()
+        let counter = counting(center)
+        let result = ClaudeStore.apply(try sampleDelivery("reminder-program-in-delivery.json"), in: defaults,
+                                       lastSnapshotAt: nil, now: now, center: center)
+        XCTAssertEqual(result, .applied)
+        let reminders = try storedReminders(defaults)
+        XCTAssertEqual(reminders.map { $0.claude?.itemId }, ["claude.ruecken-montag-k3x9p2"])
+        XCTAssertEqual(reminders.first?.target, .workout(programId: "claude.ruecken-c-q8w2er"))
+        XCTAssertTrue(try sets(defaults).contains { $0.claude?.itemId == "claude.ruecken-c-q8w2er" })
+        XCTAssertEqual(counter.count, 1)
+    }
+
+    /// Verhalten (AC-9b): Dieselbe Lieferung noch einmal: gemerktes Ergebnis, keine zweite Erinnerung, keine zweite Meldung.
+    func testApplyZweimalDieselbeLieferungSchreibtEinmal() throws {
+        let defaults = makeDefaults()
+        let center = NotificationCenter()
+        let counter = counting(center)
+        let d = try sampleDelivery("reminder-program-in-delivery.json")
+        XCTAssertEqual(ClaudeStore.apply(d, in: defaults, lastSnapshotAt: nil, now: now, center: center), .applied)
+        let before = defaults.data(forKey: smartRemindersKey)
+        XCTAssertNotNil(before)
+        XCTAssertEqual(ClaudeStore.apply(d, in: defaults, lastSnapshotAt: nil, now: now.addingTimeInterval(60), center: center), .applied)
+        XCTAssertEqual(defaults.data(forKey: smartRemindersKey), before)
+        XCTAssertEqual(try storedReminders(defaults).count, 1)
+        XCTAssertEqual(counter.count, 1)
+    }
+
+    /// Verhalten (AC-9c): Abgelehnte Lieferungen (REMINDER_LIMIT, TARGET_UNKNOWN) lassen smartReminders byte-gleich, keine Meldung.
+    func testAbgelehnteLieferungSchreibtKeineErinnerung() throws {
+        let defaults = makeDefaults()
+        let center = NotificationCenter()
+        for i in 0..<6 {
+            let d = try delivery("seed-\(i)", items: [reminderItem("claude.r\(i)-aaaaaa")])
+            XCTAssertEqual(ClaudeStore.apply(d, in: defaults, lastSnapshotAt: nil, now: now, center: center), .applied)
+        }
+        let before = defaults.data(forKey: smartRemindersKey)
+        XCTAssertEqual(try storedReminders(defaults).count, 6)
+        let counter = counting(center)
+
+        let limit = ClaudeStore.apply(try delivery("limit", items: [reminderItem("claude.siebte")]), in: defaults,
+                                      lastSnapshotAt: nil, now: now, center: center)
+        guard case .rejected(let code1, _) = limit else { return XCTFail("erwartet REMINDER_LIMIT, war \(limit)") }
+        XCTAssertEqual(code1, "REMINDER_LIMIT")
+
+        let unknown = ClaudeStore.apply(try sampleDelivery("reminder-workout-program.json"), in: defaults,
+                                        lastSnapshotAt: nil, now: now, center: center)
+        guard case .rejected(let code2, _) = unknown else { return XCTFail("erwartet TARGET_UNKNOWN, war \(unknown)") }
+        XCTAssertEqual(code2, "TARGET_UNKNOWN")
+
+        XCTAssertEqual(defaults.data(forKey: smartRemindersKey), before)
+        XCTAssertEqual(counter.count, 0)
+    }
+
+    /// Verhalten (AC-9d): Unlesbare Daten unter smartReminders: LIST_UNREADABLE, Daten unveraendert.
+    func testUnlesbareErinnerungenGebenListUnreadable() throws {
+        let defaults = makeDefaults()
+        let raw = Data("kaputt-erinnerungen".utf8)
+        defaults.set(raw, forKey: smartRemindersKey)
+        let center = NotificationCenter()
+        let counter = counting(center)
+        let result = ClaudeStore.apply(try standard("d-unreadable"), in: defaults, lastSnapshotAt: nil, now: now, center: center)
+        XCTAssertEqual(result, .rejected(code: "LIST_UNREADABLE", reason: unreadableText))
+        XCTAssertEqual(defaults.data(forKey: smartRemindersKey), raw)
+        XCTAssertEqual(counter.count, 0)
+    }
+
+    /// Verhalten (AC-9e): Eine Lieferung ohne Erinnerung schreibt smartReminders nicht, Reihenfolge bleibt wie bisher.
+    func testLieferungOhneErinnerungSchreibtSmartRemindersNicht() throws {
+        let name = newSuiteName()
+        let defaults = RecordingDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        let result = ClaudeStore.apply(try standard("d-no-rem"), in: defaults, lastSnapshotAt: nil, now: now,
+                                       center: NotificationCenter())
+        XCTAssertEqual(result, .applied)
+        XCTAssertEqual(defaults.written, [setsKey, presetsKey, stateKey])
+        XCTAssertNil(defaults.data(forKey: smartRemindersKey))
+    }
+
+    // MARK: - AC-14 Kette
+
+    /// Verhalten (AC-14): Lieferung -> Speicher -> Engine (ueber die Meldung) -> Mitteilungsdaten mit Ziel; Ruecknahme entfernt sie.
+    func testErinnerungKetteVonLieferungBisMitteilungUndRuecknahme() throws {
+        let engine = SmartReminderEngine.shared
+        let itemId = "claude.ruecken-montag-k3x9p2"
+        XCTAssertFalse(engine.getReminders().contains { $0.claude?.itemId == itemId }, "Ausgangslage: Erinnerung noch nicht da")
+
+        let result = ClaudeStore.apply(try sampleDelivery("reminder-program-in-delivery.json"), in: .standard,
+                                       lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(result, .applied)
+        XCTAssertTrue(try storedReminders(.standard).contains { $0.claude?.itemId == itemId })
+
+        let delivered = try XCTUnwrap(engine.getReminders().first { $0.claude?.itemId == itemId },
+                                      "Engine hat die gelieferte Erinnerung nicht uebernommen")
+        let info = SmartReminderEngine.notificationUserInfo(for: delivered)
+        let target = try XCTUnwrap(info["target"] as? [String: String])
+        XCTAssertEqual(target, ["type": "workout", "id": "claude.ruecken-c-q8w2er"])
+
+        // Ruecknahme per itemId, Lieferung aus withdraw-item.json abgeleitet.
+        var wd = try sampleJson("withdraw-item.json")
+        wd["deliveryId"] = "e2e-withdraw-\(UUID().uuidString)"
+        wd["items"] = [["kind": "withdrawal", "itemId": itemId] as Json]
+        let withdrawal = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: wd))
+        XCTAssertEqual(ClaudeStore.apply(withdrawal, in: .standard, lastSnapshotAt: nil, now: now.addingTimeInterval(60)), .applied)
+        XCTAssertFalse(try storedReminders(.standard).contains { $0.claude?.itemId == itemId })
+        XCTAssertFalse(engine.getReminders().contains { $0.claude?.itemId == itemId })
     }
 }

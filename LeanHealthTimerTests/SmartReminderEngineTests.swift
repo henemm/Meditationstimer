@@ -12,8 +12,11 @@ final class SmartReminderEngineTests: XCTestCase {
         defaults.removeObject(forKey: "smartReminders")
         defaults.removeObject(forKey: "cancelledNotifications")
         defaults.removeObject(forKey: "smartRemindersPaused")
+        for key in ["workoutProgramSets", "atemPresets", "claudeState"] { defaults.removeObject(forKey: key) }
 
         engine = SmartReminderEngine.shared
+        // Die gemeinsame Engine haelt die Erinnerungen im Speicher; nach dem Loeschen der Schluessel neu laden (#61).
+        engine.loadReminders()
     }
 
     override func tearDown() {
@@ -21,6 +24,9 @@ final class SmartReminderEngineTests: XCTestCase {
         for reminder in engine.getReminders() {
             engine.removeReminder(withId: reminder.id)
         }
+        let defaults = UserDefaults.standard
+        for key in ["smartReminders", "workoutProgramSets", "atemPresets", "claudeState"] { defaults.removeObject(forKey: key) }
+        engine.loadReminders()
         engine = nil
         super.tearDown()
     }
@@ -376,6 +382,198 @@ final class SmartReminderEngineTests: XCTestCase {
     }
 
     // MARK: - Helper Methods
+
+    // MARK: - #61 Runde 61-1: Erinnerungen von Claude
+
+    private let fixedNow = Date(timeIntervalSince1970: 1_800_000_000)
+
+    private func claudeDelivery(_ id: String, items: [[String: Any]]) throws -> ClaudeDelivery {
+        let json: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": id, "source": "claude",
+                                   "createdAt": "2026-11-13T10:15:00Z", "why": "Weil es passt.", "items": items]
+        return try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: json))
+    }
+
+    private func reminderItem(_ id: String, rev: Int = 1, title: String = "Gelieferte Erinnerung") -> [String: Any] {
+        ["kind": "reminder", "itemId": id, "revision": rev, "title": title, "message": "Nachricht", "time": "18:00",
+         "weekdays": ["monday", "thursday"], "lookbackHours": 12, "target": ["type": "meditation"] as [String: Any]]
+    }
+
+    private func storedReminderList() throws -> [SmartReminder] {
+        let data = try XCTUnwrap(UserDefaults.standard.data(forKey: "smartReminders"), "smartReminders nicht geschrieben")
+        return try JSONDecoder().decode([SmartReminder].self, from: data)
+    }
+
+    /// Liefert eine Erinnerung ueber den echten Weg (ClaudeStore -> Meldung -> Engine) und gibt sie aus der Engine zurueck.
+    private func deliverReminder(_ itemId: String, deliveryId: String) throws -> SmartReminder {
+        let d = try claudeDelivery(deliveryId, items: [reminderItem(itemId)])
+        XCTAssertEqual(ClaudeStore.apply(d, in: .standard, lastSnapshotAt: nil, now: fixedNow), .applied)
+        return try XCTUnwrap(engine.getReminders().first { $0.claude?.itemId == itemId }, "Engine kennt \(itemId) nicht")
+    }
+
+    private func origin(_ itemId: String) -> ClaudeOrigin {
+        ClaudeOrigin(itemId: itemId, revision: 1, why: "Test", packageId: nil, packageName: nil, deliveredAt: fixedNow)
+    }
+
+    /// Verhalten (AC-10): Die Engine laedt Gelieferes neu; ein folgendes Hinzufuegen ueberschreibt es nicht.
+    func testEngineLaedtGelieferteErinnerungenNeuUndSchreibtSieMit() throws {
+        let delivered = try deliverReminder("claude.engine-1", deliveryId: "eng-1")
+        XCTAssertEqual(engine.getReminders().count, 1)
+
+        let own = createTestReminder(title: "Eigene", activityType: .workout, triggerHour: 8, hoursInactive: 6)
+        engine.addReminder(own)
+        let stored = try storedReminderList()
+        XCTAssertTrue(stored.contains { $0.id == delivered.id }, "gelieferte Erinnerung ging verloren")
+        XCTAssertTrue(stored.contains { $0.id == own.id }, "eigene Erinnerung fehlt")
+
+        engine.removeReminder(withId: delivered.id)
+        XCTAssertFalse(engine.getReminders().contains { $0.id == delivered.id })
+        XCTAssertFalse(try storedReminderList().contains { $0.id == delivered.id })
+        XCTAssertTrue(try storedReminderList().contains { $0.id == own.id })
+    }
+
+    private func reminderWithTarget(_ target: ReminderTarget?) -> SmartReminder {
+        var r = createTestReminder(title: "Z", activityType: .workout, triggerHour: 18, hoursInactive: 12)
+        r.target = target
+        return r
+    }
+
+    /// Verhalten (AC-11): Die Mitteilungsdaten tragen das Ziel; ohne Ziel fehlt der Schluessel.
+    func testNotificationUserInfoTraegtZiel() {
+        let breathId = "own.\(UUID().uuidString.lowercased())"
+        let cases: [(ReminderTarget?, [String: String]?)] = [
+            (.workout(programId: "claude.ruecken-a-7hq2mz"), ["type": "workout", "id": "claude.ruecken-a-7hq2mz"]),
+            (.workout(programId: nil), ["type": "workout"]),
+            (.breath(breathId: breathId), ["type": "breath", "id": breathId]),
+            (.meditation, ["type": "meditation"]),
+            (.noalc, ["type": "noalc"]),
+            (nil, nil)]
+        for (target, expected) in cases {
+            let info = SmartReminderEngine.notificationUserInfo(for: reminderWithTarget(target))
+            XCTAssertEqual(info["target"] as? [String: String], expected, "\(String(describing: target))")
+            if expected == nil { XCTAssertNil(info["target"]) }
+        }
+    }
+
+    /// Verhalten (AC-11): Die Tracker-Kennung bleibt in den Mitteilungsdaten.
+    func testNotificationUserInfoBehaeltTrackerID() {
+        var r = reminderWithTarget(.meditation)
+        let trackerID = UUID()
+        r.trackerID = trackerID
+        r.trackerName = "Tracker"
+        let info = SmartReminderEngine.notificationUserInfo(for: r)
+        XCTAssertEqual(info["trackerID"] as? String, trackerID.uuidString)
+    }
+
+    /// Verhalten (AC-12): Alte gespeicherte Erinnerungen ohne die neuen Felder lesen sich; mit allen Feldern rund.
+    func testAlteErinnerungenOhneNeueFelderLesenSich() throws {
+        let id = UUID()
+        let legacy = """
+        [{"id":"\(id.uuidString)","title":"Alt","message":"Alte Nachricht","hoursInactive":12,"triggerTime":700000000,\
+        "isEnabled":true,"selectedDays":["monday","friday"],"activityType":"workout"}]
+        """
+        let list = try JSONDecoder().decode([SmartReminder].self, from: Data(legacy.utf8))
+        let r = try XCTUnwrap(list.first)
+        XCTAssertEqual(r.id, id)
+        XCTAssertEqual(r.title, "Alt")
+        XCTAssertEqual(r.message, "Alte Nachricht")
+        XCTAssertEqual(r.hoursInactive, 12)
+        XCTAssertEqual(r.triggerTime, Date(timeIntervalSinceReferenceDate: 700_000_000))
+        XCTAssertTrue(r.isEnabled)
+        XCTAssertEqual(r.selectedDays, [.monday, .friday])
+        XCTAssertEqual(r.activityType, .workout)
+        XCTAssertNil(r.target)
+        XCTAssertNil(r.claude)
+        XCTAssertNil(r.modifiedAt)
+
+        var full = r
+        full.target = .breath(breathId: "claude.abendatem-p0x8rt")
+        full.claude = origin("claude.x")
+        full.modifiedAt = Date(timeIntervalSinceReferenceDate: 700_000_500)
+        let again = try JSONDecoder().decode(SmartReminder.self, from: JSONEncoder().encode(full))
+        XCTAssertEqual(again, full)
+        XCTAssertEqual(again.target, .breath(breathId: "claude.abendatem-p0x8rt"))
+        XCTAssertEqual(again.claude?.itemId, "claude.x")
+        XCTAssertEqual(again.modifiedAt, full.modifiedAt)
+    }
+
+    /// Verhalten (AC-13): Nur Ein- und Ausschalten sowie geaenderte Sekunden setzen modifiedAt nicht.
+    func testNurSchalterAendertModifiedAtNicht() throws {
+        let delivered = try deliverReminder("claude.sw-1", deliveryId: "sw-1")
+        XCTAssertNil(delivered.modifiedAt)
+
+        var toggled = delivered
+        toggled.isEnabled = false
+        engine.updateReminder(toggled, now: fixedNow)
+        var stored = try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id })
+        XCTAssertFalse(stored.isEnabled)
+        XCTAssertNil(stored.modifiedAt, "Schalter allein setzt modifiedAt nicht")
+
+        var seconds = stored
+        seconds.triggerTime = stored.triggerTime.addingTimeInterval(30)
+        XCTAssertEqual(Calendar.current.component(.minute, from: seconds.triggerTime),
+                       Calendar.current.component(.minute, from: stored.triggerTime))
+        engine.updateReminder(seconds, now: fixedNow)
+        stored = try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id })
+        XCTAssertNil(stored.modifiedAt, "geaenderte Sekunden setzen modifiedAt nicht")
+    }
+
+    /// Verhalten (AC-13): Bearbeiten wie im Editor (ohne Herkunft und Ziel) erhaelt beides und setzt modifiedAt;
+    /// die naechste Lieferung wird dann nicht als zweite Erinnerung angelegt.
+    func testBearbeitenErhaeltHerkunftUndSetztModifiedAt() throws {
+        let delivered = try deliverReminder("claude.ed-1", deliveryId: "ed-1")
+        XCTAssertNotNil(delivered.target)
+
+        var edited = SmartReminder(id: delivered.id, title: "Von Henning geaendert", message: delivered.message,
+                                   hoursInactive: delivered.hoursInactive, triggerTime: delivered.triggerTime,
+                                   isEnabled: delivered.isEnabled, selectedDays: delivered.selectedDays,
+                                   activityType: delivered.activityType)
+        XCTAssertNil(edited.claude)
+        XCTAssertNil(edited.target)
+        engine.updateReminder(edited, now: fixedNow)
+
+        let stored = try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id })
+        XCTAssertEqual(stored.title, "Von Henning geaendert")
+        XCTAssertEqual(stored.modifiedAt, fixedNow)
+        XCTAssertEqual(stored.claude, delivered.claude)
+        XCTAssertEqual(stored.target, delivered.target)
+
+        let next = try claudeDelivery("ed-2", items: [reminderItem("claude.ed-1", rev: 2, title: "Neu von Claude")])
+        let result = ClaudeStore.apply(next, in: .standard, lastSnapshotAt: fixedNow.addingTimeInterval(-100),
+                                       now: fixedNow.addingTimeInterval(10))
+        guard case .rejected(let code, _) = result else { return XCTFail("erwartet CHANGED_ON_IPHONE, war \(result)") }
+        XCTAssertEqual(code, "CHANGED_ON_IPHONE")
+        XCTAssertEqual(try storedReminderList().filter { $0.claude?.itemId == "claude.ed-1" }.count, 1)
+
+        // Eigene Erinnerungen bekommen kein modifiedAt.
+        var own = createTestReminder(title: "Eigen", activityType: .mindfulness, triggerHour: 9, hoursInactive: 6)
+        engine.addReminder(own)
+        own.title = "Eigen geaendert"
+        edited = own
+        engine.updateReminder(edited, now: fixedNow)
+        let storedOwn = try XCTUnwrap(engine.getReminders().first { $0.id == own.id })
+        XCTAssertEqual(storedOwn.title, "Eigen geaendert")
+        XCTAssertNil(storedOwn.modifiedAt)
+        XCTAssertNil(storedOwn.claude)
+    }
+
+    /// Verhalten (AC-17): Ist der Hauptschalter aus, werden Erinnerungen von Claude nicht eingeplant, eigene schon.
+    func testHauptschalterAusPlantKeineClaudeErinnerung() {
+        var claude = createTestReminder(title: "Claude", activityType: .workout, triggerHour: 18, hoursInactive: 12)
+        claude.claude = origin("claude.sched")
+        let own = createTestReminder(title: "Eigen", activityType: .workout, triggerHour: 18, hoursInactive: 12)
+        var disabled = createTestReminder(title: "Claude aus", activityType: .workout, triggerHour: 18, hoursInactive: 12)
+        disabled.claude = origin("claude.off")
+        disabled.isEnabled = false
+
+        let off = SmartReminderEngine.remindersToSchedule([claude, own], smartRemindersEnabled: false)
+        XCTAssertEqual(off.map(\.id), [own.id])
+        let on = SmartReminderEngine.remindersToSchedule([claude, own], smartRemindersEnabled: true)
+        XCTAssertEqual(Set(on.map(\.id)), [claude.id, own.id])
+        for flag in [true, false] {
+            XCTAssertFalse(SmartReminderEngine.remindersToSchedule([disabled], smartRemindersEnabled: flag)
+                .contains { $0.id == disabled.id }, "ausgeschaltete Erinnerung nie (Schalter \(flag))")
+        }
+    }
 
     /// Creates a test reminder with specified parameters
     private func createTestReminder(

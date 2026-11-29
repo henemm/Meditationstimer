@@ -1,3 +1,9 @@
+---
+spec_file: docs/specs/features/feature-61-erinnerung-annehmen.md
+spec_sha256: 591b6ce48180970519849723eb8433f79dcbf9cc3114e39e53eb9aa2786b614c
+spec_frozen_sha256: 0458376e761c2a13d3b9113eb9fd848bd8187338306f8a49ca16d9a7d67f0a8b
+---
+
 # PO-Briefing: feat-61-erinnerung-baustein
 
 - **Spec:** DOCS/specs/features/feature-61-erinnerung-annehmen.md

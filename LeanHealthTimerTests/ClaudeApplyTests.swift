@@ -735,6 +735,21 @@ final class ClaudeApplyTests: XCTestCase {
                         WorkoutPhase(name: name, workDuration: 30, restDuration: 10, exerciseId: id)], repetitions: 1))
                 }
             }
+            // #61: Ziele der Erinnerungen (Programme und Atemuebungen aus dem Kontext) vorbelegen; nur claude.*.
+            let origin = { (id: String) in ClaudeOrigin(itemId: id, revision: 1, why: "Test", packageId: nil,
+                                                       packageName: nil, deliveredAt: self.t(50)) }
+            for id in (s.context?["knownPrograms"] as? [String]) ?? [] where id.hasPrefix("claude.") {
+                var set = WorkoutSet(name: "Vorbelegt \(id)", emoji: "💪", phases: [
+                    WorkoutPhase(name: "Phase", workDuration: 30, restDuration: 10)], repetitions: 1)
+                set.claude = origin(id)
+                state.sets.append(set)
+            }
+            for id in (s.context?["knownBreaths"] as? [String]) ?? [] where id.hasPrefix("claude.") {
+                var preset = AtemView.Preset(name: "Vorbelegt \(id)", emoji: "🧘", inhale: 4, holdIn: 0, exhale: 6,
+                                             holdOut: 0, repetitions: 5)
+                preset.claude = origin(id)
+                state.presets.append(preset)
+            }
             let (_, result) = apply(d, to: state, lastSnapshotAt: nil, now: now)
             if case .rejected(let code, let reason) = result {
                 XCTFail("\(s.name) abgelehnt: \(code) \(reason)")
