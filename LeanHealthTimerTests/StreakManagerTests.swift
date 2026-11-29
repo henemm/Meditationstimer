@@ -48,6 +48,57 @@ final class StreakManagerTests: XCTestCase {
         XCTAssertNotNil(decoded.lastActivityDate)
     }
 
+    // MARK: - Längste Serie (#59, R21)
+
+    private func days(_ count: Int) -> [Date: Double] {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        return Dictionary(uniqueKeysWithValues: (0..<count).map { (cal.date(byAdding: .day, value: -$0, to: today)!, 10.0) })
+    }
+
+    /// Verhalten: Gespeicherte Serien aus älteren Versionen (ohne längste Serie) bleiben lesbar; die längste Serie ist dann 0.
+    func testStreakDataAltesFormatOhneLaengsteSerieWirdNull() throws {
+        // GIVEN JSON einer älteren StreakData ohne longestStreakDays
+        let old = Data(#"{"currentStreakDays":5,"rewardsEarned":2,"rewardsConsumed":1,"lastActivityDate":800000000}"#.utf8)
+        // WHEN dekodiert
+        let decoded = try JSONDecoder().decode(StreakData.self, from: old)
+        // THEN das neue Feld ist 0, alles andere unverändert
+        XCTAssertEqual(decoded.longestStreakDays, 0)
+        XCTAssertEqual(decoded.currentStreakDays, 5)
+        XCTAssertEqual(decoded.rewardsEarned, 2)
+        XCTAssertEqual(decoded.rewardsConsumed, 1)
+        XCTAssertNotNil(decoded.lastActivityDate)
+        // GIVEN ein Wert mit longestStreakDays 9, kodiert und dekodiert  THEN bleibt 9
+        var data = StreakData()
+        data.longestStreakDays = 9
+        let again = try JSONDecoder().decode(StreakData.self, from: JSONEncoder().encode(data))
+        XCTAssertEqual(again.longestStreakDays, 9)
+        XCTAssertEqual(StreakData().longestStreakDays, 0)
+    }
+
+    /// Verhalten: Die längste Serie wächst mit der aktuellen mit und sinkt nie.
+    func testLaengsteSerieZaehltMitUndSinktNie() {
+        var streak = StreakData()
+        // GIVEN Minuten für eine Serie von 3  THEN längste 3
+        manager.updateStreak(&streak, dailyMinutes: days(3))
+        XCTAssertEqual(streak.currentStreakDays, 3)
+        XCTAssertEqual(streak.longestStreakDays, 3)
+        // GIVEN danach nur noch Serie 1  THEN aktuelle 1, längste bleibt 3
+        manager.updateStreak(&streak, dailyMinutes: days(1))
+        XCTAssertEqual(streak.currentStreakDays, 1)
+        XCTAssertEqual(streak.longestStreakDays, 3)
+        // GIVEN Serie 5  THEN längste 5
+        manager.updateStreak(&streak, dailyMinutes: days(5))
+        XCTAssertEqual(streak.currentStreakDays, 5)
+        XCTAssertEqual(streak.longestStreakDays, 5)
+    }
+
+    /// Verhalten: Die Speicherschlüssel der Serien stehen als Konstanten bereit und haben die bisherigen Werte.
+    func testSerienSchluesselBleibenUnveraendert() {
+        XCTAssertEqual(StreakManager.meditationStreakKey, "meditationStreak")
+        XCTAssertEqual(StreakManager.workoutStreakKey, "workoutStreak")
+    }
+
     // MARK: - Manager Initialization Tests
 
     func testManagerInitialization() {

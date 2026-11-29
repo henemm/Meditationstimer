@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { CONTRACTS_DIR } from './helpers.ts';
 
-// #57 Schnitt 3: Goldendateien der App (Contracts/transcript/app-generated/) gegen das Schema der Abschrift Fassung 1.
+// #57 Schnitt 3 / #59: Goldendateien der App (Contracts/transcript/app-generated/) gegen das Schema der Abschrift Fassung 2.
 // Ajv-Optionen wie im Dienst (server/src/transcripts.ts), damit die Dateien so geprüft werden wie eine echte Abschrift.
 
-const SCHEMA_PATH = join(CONTRACTS_DIR, 'transcript', 'transcript-v1.schema.json');
+const SCHEMA_PATH = join(CONTRACTS_DIR, 'transcript', 'transcript-v2.schema.json');
 const GOLDEN_DIR = join(CONTRACTS_DIR, 'transcript', 'app-generated');
 const REQUIRED = ['empty.json', 'full.json', 'limits.json'];
 
@@ -44,6 +44,21 @@ test('Goldendateien sind schemagültig: Pflichtdateien vorhanden und gültig', (
   }
 });
 
+function session(t: Obj, kind: string): Obj {
+  assert.ok(t.history, 'history fehlt in full.json (Fassung 2 erwartet)');
+  const found = t.history.sessions.find((x: Obj) => x.kind === kind);
+  assert.ok(found, `keine Einheit der Art ${kind} in full.json`);
+  return found;
+}
+
+test('Goldendateien sind Fassung 2 mit history', () => {
+  for (const f of REQUIRED) {
+    const t = read(f);
+    assert.equal(t.version, 2, `${f}: version muss 2 sein`);
+    assert.ok(Array.isArray(t.history?.sessions), `${f}: history.sessions fehlt`);
+  }
+});
+
 test('Prüfer lehnt veränderte Goldendatei ab', () => {
   assert.ok(files.includes('full.json'), 'full.json fehlt, Mutationen nicht prüfbar');
   const fresh = (): Obj => structuredClone(read('full.json'));
@@ -62,6 +77,16 @@ test('Prüfer lehnt veränderte Goldendatei ab', () => {
       delete p.state;
     }],
     ['generatedAt mit +01:00', (t) => { t.generatedAt = '2026-11-24T09:30:00+01:00'; }],
+    ['zusätzliches Feld heartRate an einer Einheit', (t) => { session(t, 'meditation').heartRate = 60; }],
+    ['meditation mit programId', (t) => { session(t, 'meditation').programId = 'builtin.tabata'; }],
+    ['breath mit feedback', (t) => { session(t, 'breath').feedback = { rating: 'right' }; }],
+    ['workout ohne programId', (t) => { delete session(t, 'workout').programId; }],
+    ['note mit Zeilenumbruch', (t) => {
+      const w = t.history.sessions.find((x: Obj) => x.kind === 'workout' && x.feedback?.note !== undefined);
+      assert.ok(w, 'kein Workout mit Notiz in full.json');
+      w.feedback.note = 'Zeile eins\nZeile zwei';
+    }],
+    ['version 1 mit history', (t) => { t.version = 1; }],
   ];
   for (const [name, mutate] of mutations) {
     const t = fresh();
@@ -92,6 +117,10 @@ test('Kennungen eindeutig, Daten echt', () => {
       for (const x of t[list] as Obj[]) {
         if (x.deliveredAt !== undefined) assert.ok(realDate(x.deliveredAt), `${f}: ${x.id} deliveredAt ${x.deliveredAt}`);
       }
+    }
+    // AC-14 (#59): auch jede Einheit im Verlauf trägt ein echtes Kalenderdatum.
+    for (const s of (t.history?.sessions ?? []) as Obj[]) {
+      assert.ok(realDate(s.startedAt), `${f}: Einheit startedAt ist kein echtes Datum: ${s.startedAt}`);
     }
   }
 });

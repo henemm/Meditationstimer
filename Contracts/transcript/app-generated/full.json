@@ -492,6 +492,85 @@
     }
   ],
   "generatedAt" : "2026-11-24T08:30:00Z",
+  "history" : {
+    "sessions" : [
+      {
+        "completed" : true,
+        "durationSeconds" : 840,
+        "feedback" : {
+          "note" : "Locker.",
+          "rating" : "too_easy"
+        },
+        "kind" : "workout",
+        "programId" : "claude.kern-runde",
+        "startedAt" : "2026-11-16T17:30:00Z"
+      },
+      {
+        "completed" : false,
+        "durationSeconds" : 300,
+        "kind" : "meditation",
+        "startedAt" : "2026-11-17T06:00:00Z"
+      },
+      {
+        "completed" : true,
+        "durationSeconds" : 180,
+        "kind" : "breath",
+        "programId" : "own.b1b2c3d4-0000-4000-8000-00000000000b",
+        "startedAt" : "2026-11-18T07:00:00Z"
+      },
+      {
+        "completed" : true,
+        "durationSeconds" : 240,
+        "kind" : "breath",
+        "programId" : "claude.abendatem-k2m9",
+        "startedAt" : "2026-11-19T21:00:00Z"
+      },
+      {
+        "completed" : false,
+        "durationSeconds" : 300,
+        "kind" : "workout",
+        "programId" : "claude.ruecken-b-7hq2mz",
+        "startedAt" : "2026-11-20T17:00:00Z"
+      },
+      {
+        "completed" : true,
+        "durationSeconds" : 900,
+        "feedback" : {
+          "rating" : "right"
+        },
+        "kind" : "workout",
+        "programId" : "claude.kern-runde",
+        "startedAt" : "2026-11-21T17:00:00Z"
+      },
+      {
+        "completed" : true,
+        "durationSeconds" : 1200,
+        "feedback" : {
+          "note" : "Zu viele Wiederholungen.",
+          "rating" : "too_hard"
+        },
+        "kind" : "workout",
+        "programId" : "own.a1b2c3d4-0000-4000-8000-00000000000a",
+        "startedAt" : "2026-11-22T17:00:00Z"
+      },
+      {
+        "completed" : true,
+        "durationSeconds" : 600,
+        "kind" : "meditation",
+        "startedAt" : "2026-11-23T06:00:00Z"
+      }
+    ],
+    "streaks" : {
+      "meditation" : {
+        "current" : 4,
+        "longest" : 21
+      },
+      "workout" : {
+        "current" : 0,
+        "longest" : 9
+      }
+    }
+  },
   "programs" : [
     {
       "description" : "Kurzes Rumpftraining.\nZweite Zeile.",
@@ -560,5 +639,5 @@
       "why" : "Angepasst an dein Training."
     }
   ],
-  "version" : 1
+  "version" : 2
 }

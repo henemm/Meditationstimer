@@ -410,8 +410,23 @@
     }
   ],
   "generatedAt" : "2026-11-24T08:30:00Z",
+  "history" : {
+    "sessions" : [
+
+    ],
+    "streaks" : {
+      "meditation" : {
+        "current" : 0,
+        "longest" : 0
+      },
+      "workout" : {
+        "current" : 0,
+        "longest" : 0
+      }
+    }
+  },
   "programs" : [
 
   ],
-  "version" : 1
+  "version" : 2
 }

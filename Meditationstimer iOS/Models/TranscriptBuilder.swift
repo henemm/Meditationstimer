@@ -4,6 +4,7 @@
 //
 //  #57 Schnitt 3: Abschrift Fassung 1 fuer Claude (rein, ohne Versand, ohne Seiteneffekt).
 //  Spec: DOCS/specs/features/feature-57-s3-abschrift.md (Regeln R1 bis R14)
+//  #59: Fassung 2 mit Verlauf und Serien, DOCS/specs/features/feature-59-abschrift-v2.md (R15 bis R23)
 //
 
 import Foundation
@@ -14,7 +15,20 @@ struct TranscriptInput {
     var presets: [AtemView.Preset] = []
     var claudeExercises: [ClaudeStoredExercise] = []
     var log: [ClaudeApplyLogEntry] = []
+    var diary: [SessionDiaryEntry] = []
+    var streaks = TranscriptStreaks(meditation: .init(current: 0, longest: 0), workout: .init(current: 0, longest: 0))
     var unreadable = false
+}
+
+/// R20: Serien Meditation und Workout, wie `StreakData` sie zuletzt gespeichert hat.
+struct TranscriptStreaks: Equatable {
+    var meditation: TranscriptStreak
+    var workout: TranscriptStreak
+}
+
+struct TranscriptStreak: Equatable {
+    var current: Int
+    var longest: Int
 }
 
 enum TranscriptBuilder {
@@ -34,8 +48,18 @@ enum TranscriptBuilder {
             MeditationTab.migratingPresets($0)
         }
         let state = ClaudeStore.readState(from: defaults)
+        let streaks = TranscriptStreaks(meditation: readStreak(StreakManager.meditationStreakKey, defaults),
+                                        workout: readStreak(StreakManager.workoutStreakKey, defaults))
         return TranscriptInput(sets: sets.list, presets: presets.list, claudeExercises: state.state.exercises,
-                               log: state.state.log, unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+                               log: state.state.log, diary: SessionDiary(defaults: defaults).entries(), streaks: streaks,
+                               unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+    }
+
+    /// R22: fehlend oder unlesbar ergibt 0/0 und blockiert nicht.
+    private static func readStreak(_ key: String, _ defaults: UserDefaults) -> TranscriptStreak {
+        guard let data = defaults.data(forKey: key),
+              let s = try? JSONDecoder().decode(StreakData.self, from: data) else { return TranscriptStreak(current: 0, longest: 0) }
+        return TranscriptStreak(current: s.currentStreakDays, longest: max(s.longestStreakDays, s.currentStreakDays))
     }
 
     private static func readList<T: Decodable>(_ key: String, _ defaults: UserDefaults, missing: [T],
@@ -48,20 +72,25 @@ enum TranscriptBuilder {
     // MARK: - Bauen (R1)
 
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
-                      log: [ClaudeApplyLogEntry], now: Date) -> Data {
+                      log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
+                      now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
         let claude = claudeExercises
             .sorted { ($0.claude.deliveredAt, $0.claude.itemId) < ($1.claude.deliveredAt, $1.claude.itemId) }
             .compactMap(claudeExercise)
+        let programs = Array(unique(sets.compactMap(program)).prefix(200))
+        let breaths = Array(unique(presets.compactMap(breath)).prefix(200))
         let root: Item = [
-            "version": 1,
+            "version": 2,
             "generatedAt": iso(now),
             "exercises": Array(unique(catalog + claude).prefix(500)),
-            "programs": Array(unique(sets.compactMap(program)).prefix(200)),
-            "breaths": Array(unique(presets.compactMap(breath)).prefix(200)),
+            "programs": programs,
+            "breaths": breaths,
             "deliveries": deliveries(log),
+            "history": ["sessions": sessions(diary, programs: ids(programs), breaths: ids(breaths), now: now),
+                        "streaks": ["meditation": streak(streaks.meditation), "workout": streak(streaks.workout)]],
         ]
         let options: JSONSerialization.WritingOptions = [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes]
         let json = (try? JSONSerialization.data(withJSONObject: root, options: options)) ?? Data()
@@ -126,6 +155,47 @@ enum TranscriptBuilder {
             return ["deliveryId": entry.deliveryId, "outcome": outcome]
         }
     }
+
+    // MARK: - Verlauf und Serien (R16 bis R20)
+
+    private static let kindRank: [SessionDiaryEntry.Kind: Int] = [.meditation: 0, .workout: 1, .breath: 2]
+
+    /// R16 Zeitfenster auf ganzen Sekunden, R18 Referenz auf ausgegebene Bausteine, R19 aufsteigend, die neuesten 1000.
+    private static func sessions(_ diary: [SessionDiaryEntry], programs: Set<String>, breaths: Set<String>,
+                                 now: Date) -> [Item] {
+        let upper = now.timeIntervalSince1970.rounded(.down), lower = upper - 90 * 86_400
+        let kept = diary.filter { e in
+            let s = e.startedAt.timeIntervalSince1970.rounded(.down)
+            guard s >= lower, s <= upper else { return false }
+            switch e.kind {
+            case .meditation: return true
+            case .workout: return e.programId.map(programs.contains) ?? false
+            case .breath: return e.programId.map(breaths.contains) ?? false
+            }
+        }
+        let sorted = kept.sorted { ($0.startedAt, kindRank[$0.kind] ?? 0) < ($1.startedAt, kindRank[$1.kind] ?? 0) }
+        return sorted.suffix(1000).map(session)
+    }
+
+    /// R17: nur erlaubte Felder je Art; Rueckmeldung nur bei Workout mit Bewertung.
+    private static func session(_ e: SessionDiaryEntry) -> Item {
+        var item: Item = ["startedAt": iso(e.startedAt), "kind": e.kind.rawValue,
+                          "durationSeconds": clamp(e.durationSeconds, 0, 86_400), "completed": e.completed]
+        if e.kind != .meditation { item["programId"] = e.programId }
+        if e.kind == .workout, let rating = e.rating {
+            item["feedback"] = compact(["rating": rating.rawValue, "note": clean(e.note, 200)])
+        }
+        return item
+    }
+
+    /// R20: geklemmt auf 0 bis 10000, `current` hoechstens `longest`.
+    private static func streak(_ s: TranscriptStreak) -> Item {
+        let current = clamp(s.current, 0, 10_000)
+        let longest = clamp(max(s.longest, s.current), 0, 10_000)
+        return ["current": current, "longest": max(longest, current)]
+    }
+
+    private static func ids(_ items: [Item]) -> Set<String> { Set(items.compactMap { $0["id"] as? String }) }
 
     // MARK: - Hilfen (R2, R8, R9, R11)
 

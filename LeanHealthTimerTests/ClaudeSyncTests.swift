@@ -249,7 +249,7 @@ final class ClaudeSyncTests: XCTestCase {
         let input = TranscriptBuilder.readCurrent(defaults: rig.defaults)
         let expected = TranscriptBuilder.build(sets: input.sets, presets: input.presets,
                                                claudeExercises: input.claudeExercises, log: input.log,
-                                               now: rig.clock.base)
+                                               diary: input.diary, streaks: input.streaks, now: rig.clock.base)
         let raw2 = await wire.bodies("transcript").first
         let sent = try XCTUnwrap(raw2)
         XCTAssertEqual(sent, expected, "gesendet wird genau, was TranscriptBuilder fuer diesen Bestand und dieses now baut")
