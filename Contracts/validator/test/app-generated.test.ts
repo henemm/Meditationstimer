@@ -118,5 +118,9 @@ test('Kennungen eindeutig, Daten echt', () => {
         if (x.deliveredAt !== undefined) assert.ok(realDate(x.deliveredAt), `${f}: ${x.id} deliveredAt ${x.deliveredAt}`);
       }
     }
+    // AC-14 (#59): auch jede Einheit im Verlauf trägt ein echtes Kalenderdatum.
+    for (const s of (t.history?.sessions ?? []) as Obj[]) {
+      assert.ok(realDate(s.startedAt), `${f}: Einheit startedAt ist kein echtes Datum: ${s.startedAt}`);
+    }
   }
 });

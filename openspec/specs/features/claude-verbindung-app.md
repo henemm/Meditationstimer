@@ -22,7 +22,9 @@ Claudes Lieferungen ab. Die Bausteine von Loose Ends werden übernommen und nur 
       und das Ergebnis melden (`POST /app/deliveries/result`); höchstens 15 je Durchlauf.
    2. Danach die Abschrift senden (`POST /app/transcript`), **Fassung 1** (`Contracts/transcript/transcript-v1.schema.json`):
       Übungen, Programme, Atemübungen mit Herkunft, letzte 50 Lieferergebnisse. Nichts anderes (Datenschutzgrenze, Konzept 7).
-      Fassung 2 (Verlauf) kommt mit #59.
+      Fassung 2 (Verlauf) kommt mit #59. **Stand 2026-11-29:** Die App sendet seit #59 Fassung 2
+      (`transcript-v2.schema.json`): zusätzlich Verlauf der letzten 90 Tage (Meditation, Workout, Atemübung, höchstens 1000
+      Einheiten, Rückmeldung nur bei Workouts) und Serien (aktuell, längste); Details `DOCS/specs/features/feature-59-abschrift-v2.md`.
    Jeder Fehler beendet den Durchlauf still; 401 meldet ab.
 4. **Einstellungsseite „Claude-Verbindung“** (Link in den Einstellungen, nur bei eingeschaltetem Schalter): Anmelden/Abmelden,
    Zeitpunkt des letzten Abgleichs, „Verbindung trennen“ mit Rückfrage (`POST /auth/delete`; Geliefertes bleibt auf dem iPhone).
@@ -53,6 +55,7 @@ Claudes Lieferungen ab. Die Bausteine von Loose Ends werden übernommen und nur 
    **Erledigt 24.11.2026** (2a: `feature-57-s2-serviceclient.md`; 2b: `docs/specs/features/feature-57-s2b-accountstate.md`,
    157 Zeilen statt Zielwert 125–140, noch nicht verdrahtet).
 3. Abschrift Fassung 1 + Goldendateien + CI-Schritt. **Erledigt 24.11.2026** (`DOCS/specs/features/feature-57-s3-abschrift.md`, noch nicht verdrahtet).
+   Seit 2026-11-29 ersetzt durch Fassung 2 (#59, `DOCS/specs/features/feature-59-abschrift-v2.md`); die App baut kein Fassung 1 mehr.
 4. Abgleich und Auslöser (Start und Vordergrund), in den App-Start eingehängt; dazu `withSession` und die
    Lieferungs-Routen des `ServiceClient`. **Erledigt 24.11.2026** (`DOCS/specs/features/feature-57-s4-abgleich.md`,
    ohne Sitzung stumm, unter Tests aus). Abweichungen: Das Entitlement Sign in with Apple wandert nach Schnitt 5
