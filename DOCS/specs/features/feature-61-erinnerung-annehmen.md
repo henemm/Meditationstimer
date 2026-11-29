@@ -44,7 +44,7 @@ Sichtbar für Henning nach dieser Runde: Eine von Claude gelieferte Erinnerung e
   - Abschrift-Feld `reminders` (Claude sieht seine Erinnerungen): eigenes Thema, nicht Teil von #61 (`TranscriptBuilder.swift` baut es nicht).
   - Arten `challenge` und `tracker`: bleiben `KIND_NOT_SUPPORTED`.
   - Neue Texte in der Oberfläche der App (Gründe für abgelehnte Lieferungen gehen nur an den Dienst), neue Rechte, neue Audio-Dateien, Änderung am Dienst, am Schema oder an den Vertragsbeispielen.
-- **Nur Speicher und Mitteilungsdaten:** Keine neue Oberfläche. Die Liste in `SmartRemindersView.swift` bleibt unverändert; die Erinnerung erscheint dort, weil sie unter dem bestehenden Schlüssel liegt.
+- **Nur Speicher und Mitteilungsdaten:** Keine neue Oberfläche. Die Liste in `SmartRemindersView.swift` und ihre Oberfläche bleiben unverändert (nur eine nicht sichtbare Zeile für R13 kommt hinzu); die Erinnerung erscheint dort, weil sie unter dem bestehenden Schlüssel liegt.
 
 ## Architektur-Entscheidung (ADR)
 
