@@ -487,10 +487,13 @@ final class ClaudeSpeichernUITests: XCTestCase {
         XCTAssertTrue(row.label.contains(exercise), "Schritt zeigt nicht die gelieferte Uebung: \(row.label)")
         row.tap()
 
-        // Schritt-Editor: Name der gelieferten Uebung vorbelegt; Aenderung am Schritt ueber das Hinweisfeld (Dauer-Rad hat keine Kennung).
-        let ownName = element("workout.phaseEditor.ownNameField")
-        XCTAssertTrue(ownName.waitForExistence(timeout: 10), "Eigener Name im Schritt-Editor fehlt")
-        XCTAssertEqual(ownName.value as? String, exercise, "Name der gelieferten Uebung nicht vorbelegt")
+        // Schritt-Editor (#141): gelieferte Uebung ist in der Auswahl gewaehlt (Picker-Wert enthaelt den Namen), kein Namensfeld;
+        // Aenderung am Schritt ueber das Hinweisfeld (Dauer-Rad hat keine Kennung).
+        let picker = element("workout.phaseEditor.exercisePicker")
+        XCTAssertTrue(picker.waitForExistence(timeout: 10), "Uebungsauswahl im Schritt-Editor fehlt")
+        let shown = (picker.value as? String).flatMap { $0.isEmpty ? nil : $0 } ?? picker.label
+        XCTAssertTrue(shown.contains(exercise), "Picker-Wert enthaelt den Namen der gelieferten Uebung nicht: \(shown)")
+        XCTAssertFalse(element("workout.phaseEditor.ownNameField").exists, "Namensfeld darf bei gelieferter Uebung nicht erscheinen")
         let hint = element("workout.phaseEditor.hintField")
         XCTAssertTrue(hint.isHittable)
         hint.tap()
