@@ -2,12 +2,14 @@
 //  TranscriptBuilderTests.swift
 //  LeanHealthTimerTests
 //
-//  #57 Schnitt 3: Abschrift Fassung 1 (Regeln R1 bis R14, AC-1 bis AC-21 und AC-25), umgesetzt in TranscriptBuilder.swift.
-//  Spec: DOCS/specs/features/feature-57-s3-abschrift.md
+//  #57 Schnitt 3: Abschrift Fassung 1 (Regeln R1 bis R14); #59: Fassung 2 (Regeln R15 bis R23, AC-1 bis AC-13).
+//  Spec: DOCS/specs/features/feature-57-s3-abschrift.md, DOCS/specs/features/feature-59-abschrift-v2.md
 //
 //  Getestete API:
-//    TranscriptBuilder.build(sets:presets:claudeExercises:log:now:) -> Data
-//    TranscriptBuilder.readCurrent(defaults:) -> TranscriptInput   (sets, presets, claudeExercises, log, unreadable)
+//    TranscriptBuilder.build(sets:presets:claudeExercises:log:diary:streaks:now:) -> Data
+//    TranscriptBuilder.readCurrent(defaults:) -> TranscriptInput
+//        (sets, presets, claudeExercises, log, diary, streaks, unreadable)
+//    TranscriptStreaks(meditation:workout:), TranscriptStreak(current:longest:)
 //    ClaudeStore.readState(from:) -> (state: ClaudeStoredState, unreadable: Bool)
 //
 //  Goldendateien: Contracts/transcript/app-generated/{empty,full,limits}.json. Sie wurden einmalig aus `emptyFixture()`,
@@ -17,6 +19,10 @@
 
 import XCTest
 @testable import Lean_Health_Timer
+
+/// Leere Serien (Test-Helfer, keine Konstante im App-Code vorausgesetzt).
+private let zeroStreaks = TranscriptStreaks(meditation: .init(current: 0, longest: 0),
+                                            workout: .init(current: 0, longest: 0))
 
 final class TranscriptBuilderTests: XCTestCase {
 
@@ -29,6 +35,8 @@ final class TranscriptBuilderTests: XCTestCase {
         var presets: [AtemView.Preset] = []
         var exercises: [ClaudeStoredExercise] = []
         var log: [ClaudeApplyLogEntry] = []
+        var diary: [SessionDiaryEntry] = []
+        var streaks: TranscriptStreaks = zeroStreaks
     }
 
     private func utc(_ s: String) -> Date {
@@ -82,8 +90,43 @@ final class TranscriptBuilderTests: XCTestCase {
 
     private func build(_ f: Fixture = Fixture(), now: Date? = nil) -> Data {
         TranscriptBuilder.build(sets: f.sets, presets: f.presets, claudeExercises: f.exercises, log: f.log,
-                                now: now ?? goldenNow)
+                                diary: f.diary, streaks: f.streaks, now: now ?? goldenNow)
     }
+
+    // MARK: - Hilfen Tagebuch und Serien (#59)
+
+    private func iso(_ d: Date) -> String {
+        let f = ISO8601DateFormatter()
+        f.timeZone = TimeZone(identifier: "UTC")!
+        f.formatOptions = [.withInternetDateTime]
+        return f.string(from: d)
+    }
+
+    private func session(_ kind: SessionDiaryEntry.Kind, _ at: Date, program: String? = nil, secs: Int = 600,
+                         done: Bool = true, rating: SessionDiaryEntry.Rating? = nil, note: String? = nil) -> SessionDiaryEntry {
+        SessionDiaryEntry(id: UUID(), startedAt: at, kind: kind, programId: program, durationSeconds: secs,
+                          completed: done, rating: rating, note: note)
+    }
+
+    private func streaks(_ m: (Int, Int), _ w: (Int, Int)) -> TranscriptStreaks {
+        TranscriptStreaks(meditation: .init(current: m.0, longest: m.1), workout: .init(current: w.0, longest: w.1))
+    }
+
+    private func sessions(_ d: Data) throws -> [Json] {
+        let history = try XCTUnwrap(try root(d)["history"] as? Json, "history fehlt")
+        return try XCTUnwrap(history["sessions"] as? [Json], "history.sessions fehlt")
+    }
+
+    private func streakValues(_ d: Data, _ name: String) throws -> [Int] {
+        let history = try XCTUnwrap(try root(d)["history"] as? Json, "history fehlt")
+        let all = try XCTUnwrap(history["streaks"] as? Json, "history.streaks fehlt")
+        let one = try XCTUnwrap(all[name] as? Json, "Serie \(name) fehlt")
+        return [one["current"] as? Int ?? -1, one["longest"] as? Int ?? -1]
+    }
+
+    private func starts(_ items: [Json]) -> [String] { items.compactMap { $0["startedAt"] as? String } }
+
+    private func ago(_ seconds: Double) -> Date { goldenNow.addingTimeInterval(-seconds) }
 
     private func root(_ d: Data) throws -> Json {
         try XCTUnwrap(try JSONSerialization.jsonObject(with: d) as? Json)
@@ -196,7 +239,22 @@ final class TranscriptBuilderTests: XCTestCase {
                    entry("lieferung-0003", .rejected(code: "CHANGED_ON_IPHONE", reason: "Bitte neu lesen"))]
         return Fixture(sets: [ownProgram, claudeProgram, claudeProgramEdited],
                        presets: [ownBreath, claudeBreath, claudeBreathEdited],
-                       exercises: [ex2, ex1], log: log)
+                       exercises: [ex2, ex1], log: log, diary: fullDiary(), streaks: streaks((4, 21), (0, 9)))
+    }
+
+    /// Tagebuch der Goldendatei `full.json`: jede Art, completed true und false, Rückmeldung mit und ohne Notiz.
+    private func fullDiary() -> [SessionDiaryEntry] {
+        let own = "own.a1b2c3d4-0000-4000-8000-00000000000a", ownBreathId = "own.b1b2c3d4-0000-4000-8000-00000000000b"
+        return [
+            session(.workout, utc("2026-11-22T17:00:00Z"), program: own, secs: 1200, rating: .tooHard, note: "Zu viele Wiederholungen."),
+            session(.meditation, utc("2026-11-23T06:00:00Z"), secs: 600),
+            session(.workout, utc("2026-11-21T17:00:00Z"), program: "claude.kern-runde", secs: 900, rating: .right),
+            session(.workout, utc("2026-11-20T17:00:00Z"), program: "claude.ruecken-b-7hq2mz", secs: 300, done: false),
+            session(.breath, utc("2026-11-19T21:00:00Z"), program: "claude.abendatem-k2m9", secs: 240),
+            session(.breath, utc("2026-11-18T07:00:00Z"), program: ownBreathId, secs: 180),
+            session(.meditation, utc("2026-11-17T06:00:00Z"), secs: 300, done: false),
+            session(.workout, utc("2026-11-16T17:30:00Z"), program: "claude.kern-runde", secs: 840, rating: .tooEasy, note: "Locker."),
+        ]
     }
 
     /// Goldendatei `limits.json`: Schemagrenzen, Klemmen, Kuerzen, Bereinigen, Auslassen.
@@ -240,7 +298,26 @@ final class TranscriptBuilderTests: XCTestCase {
             let r: ClaudeApplyResult = n % 3 == 0 ? .rejected(code: "X", reason: "Y") : (n % 3 == 1 ? .applied : .noEffect)
             return entry(String(format: "lieferung-%03d", n), r)
         }
-        return Fixture(sets: sets, presets: presets, exercises: exercises, log: log)
+        return Fixture(sets: sets, presets: presets, exercises: exercises, log: log,
+                       diary: limitsDiary(), streaks: streaks((15000, 12000), (7, 3)))
+    }
+
+    /// Tagebuch der Goldendatei `limits.json`: 1006 gültige Einheiten (die ältesten 6 fallen weg), Fenstergrenzen, Aussortiertes.
+    private func limitsDiary() -> [SessionDiaryEntry] {
+        let note = "Zeile\u{07}eins\nZeile\u{85}zwei " + String(repeating: "n", count: 201)
+        var list = (0..<1002).map { i in
+            session(.meditation, ago(600 + Double(i) * 900), secs: (i % 5) * 300, done: i % 4 != 0)
+        }
+        list += [
+            session(.meditation, ago(90 * 86_400)),                          // untere Grenze: bleibt gültig, fällt durch die Höchstzahl weg
+            session(.meditation, goldenNow, secs: 90_000),                   // obere Grenze, Dauer geklemmt
+            session(.workout, ago(60), program: ownId(1), secs: -5, rating: .tooEasy, note: note),
+            session(.breath, ago(30), program: ownId(21), rating: .tooHard),
+            session(.meditation, ago(90 * 86_400 + 1)),                      // außerhalb: entfällt
+            session(.meditation, goldenNow.addingTimeInterval(1)),           // Zukunft: entfällt
+            session(.workout, ago(90), program: ownId(99)),                  // Baustein fehlt: entfällt
+        ]
+        return list
     }
 
     // MARK: - AC-1 bis AC-3: Goldendateien
@@ -252,8 +329,12 @@ final class TranscriptBuilderTests: XCTestCase {
         // THEN Bytes gleich Goldendatei und Inhalt wie beschrieben
         XCTAssertTrue(data == (try golden("empty")), "Bytes weichen von app-generated/empty.json ab")
         let r = try root(data)
-        XCTAssertEqual(r["version"] as? Int, 1)
+        XCTAssertEqual(r["version"] as? Int, 2)
         XCTAssertEqual(r["generatedAt"] as? String, "2026-11-24T08:30:00Z")
+        XCTAssertEqual(try sessions(data).count, 0)
+        XCTAssertTrue(text(data).contains("\"sessions\" : ["), "sessions muss als Liste (leer) vorhanden sein")
+        XCTAssertEqual(try streakValues(data, "meditation"), [0, 0])
+        XCTAssertEqual(try streakValues(data, "workout"), [0, 0])
         let ex = try list(data, "exercises")
         XCTAssertEqual(ex.count, 67)
         XCTAssertTrue(ex.allSatisfy { $0["origin"] as? String == "builtin" })
@@ -270,14 +351,23 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(try list(data, "breaths").count, 3)
         XCTAssertEqual(try list(data, "deliveries").count, 3)
         XCTAssertEqual(try list(data, "exercises").count, 69)
+        XCTAssertEqual(try root(data)["version"] as? Int, 2)
+        let ses = try sessions(data)
+        XCTAssertEqual(ses.count, 8)
+        XCTAssertEqual(starts(ses), starts(ses).sorted(), "Einheiten müssen aufsteigend nach startedAt stehen")
+        XCTAssertEqual(try streakValues(data, "meditation"), [4, 21])
+        XCTAssertEqual(try streakValues(data, "workout"), [0, 9])
     }
 
     /// Verhalten: Grenzfälle (Klemmen, Kürzen, Auslassen, Bereinigen) ergeben die eingecheckte Datei und bleiben unter 256 KiB.
     func testGrenzfaelleGleichGoldendatei() throws {
         let data = build(limitsFixture())
         XCTAssertTrue(data == (try golden("limits")), "Bytes weichen von app-generated/limits.json ab")
-        XCTAssertLessThan(data.count, 256 * 1024)
+        XCTAssertLessThan(data.count, 262_144, "Abschrift über 256 KiB: \(data.count) Bytes")
         XCTAssertEqual(try list(data, "deliveries").count, 50)
+        XCTAssertEqual(try sessions(data).count, 1000)
+        XCTAssertEqual(try streakValues(data, "meditation"), [10000, 10000])
+        XCTAssertEqual(try streakValues(data, "workout"), [7, 7])
     }
 
     // MARK: - AC-4, AC-5: Form
@@ -307,17 +397,54 @@ final class TranscriptBuilderTests: XCTestCase {
         }
     }
 
-    /// Verhalten: Die oberste Ebene hat genau die Schemafelder; version ist 1; nirgends null.
-    func testHuelleHatGenauDieSchemafelder() throws {
-        for f in [emptyFixture(), fullFixture(), limitsFixture()] {
+    /// Verhalten: Hülle Fassung 2: genau die erlaubten Schlüssel auf jeder Ebene, version 2, nirgends null, nichts ausserhalb des Schemas.
+    func testHuelleUndSchluesselmengeFassung2() throws {
+        let schema = try schemaJson()
+        let defs = try XCTUnwrap(schema["$defs"] as? Json)
+        var rich = fullFixture()
+        rich.diary += [session(.meditation, ago(3600), program: "own.x", rating: .right, note: "Altlast")]
+        for f in [emptyFixture(), rich, limitsFixture()] {
             let data = build(f)
             let r = try root(data)
-            XCTAssertEqual(Set(r.keys), ["version", "generatedAt", "exercises", "programs", "breaths", "deliveries"])
-            XCTAssertEqual(r["version"] as? Int, 1)
-            XCTAssertTrue(text(data).contains("\"version\" : 1"), "version muss die Zahl 1 sein")
+            XCTAssertEqual(Set(r.keys), ["version", "generatedAt", "exercises", "programs", "breaths", "deliveries", "history"])
+            XCTAssertEqual(r["version"] as? Int, 2)
+            XCTAssertTrue(text(data).contains("\"version\" : 2"), "version muss die Zahl 2 sein")
             XCTAssertFalse(containsNull(r), "kein Wert darf null sein")
-            let g = try XCTUnwrap(r["generatedAt"] as? String)
-            XCTAssertNotNil(g.range(of: dateRegex, options: .regularExpression))
+            let history = try XCTUnwrap(r["history"] as? Json)
+            XCTAssertEqual(Set(history.keys), ["sessions", "streaks"])
+            let allowed: Set<String> = ["startedAt", "kind", "programId", "durationSeconds", "completed", "feedback"]
+            for one in try sessions(data) {
+                XCTAssertTrue(Set(one.keys).isSubset(of: allowed), "unerlaubte Schlüssel: \(Set(one.keys).subtracting(allowed))")
+                for forbidden in ["id", "rating", "note"] { XCTAssertNil(one[forbidden], "\(forbidden) steht auf Ebene der Einheit") }
+                if let fb = one["feedback"] as? Json { XCTAssertTrue(Set(fb.keys).isSubset(of: ["rating", "note"])) }
+            }
+            let streakObject = try XCTUnwrap(history["streaks"] as? Json)
+            XCTAssertEqual(Set(streakObject.keys), ["meditation", "workout"])
+            for v in streakObject.values { XCTAssertEqual(Set((v as? Json ?? [:]).keys), ["current", "longest"]) }
+            try assertKnownToSchema(r, node: schema, defs: defs, path: "$")
+        }
+    }
+
+    private func schemaJson(file: StaticString = #filePath) throws -> Json {
+        let url = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/transcript/transcript-v2.schema.json").standardized
+        return try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json)
+    }
+
+    /// Jeder Schlüssel der Ausgabe muss an dieser Stelle im Schema stehen (Erlaubnisliste kommt aus der Schemadatei).
+    private func assertKnownToSchema(_ value: Any, node: Json, defs: Json, path: String) throws {
+        var n = node
+        while let ref = n["$ref"] as? String { n = try XCTUnwrap(defs[String(ref.split(separator: "/").last ?? "")] as? Json, ref) }
+        if let obj = value as? Json {
+            let props = n["properties"] as? Json ?? [:]
+            for (k, v) in obj {
+                guard let sub = props[k] as? Json else { XCTFail("Schlüssel \(path).\(k) kennt das Schema nicht"); continue }
+                try assertKnownToSchema(v, node: sub, defs: defs, path: "\(path).\(k)")
+            }
+        } else if let arr = value as? [Any], let items = n["items"] as? Json {
+            for (i, v) in arr.enumerated() where v is Json || v is [Any] {
+                try assertKnownToSchema(v, node: items, defs: defs, path: "\(path)[\(i)]")
+            }
         }
     }
 
@@ -809,6 +936,73 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertTrue(r.unreadable)
     }
 
+    private func streakBytes(_ current: Int, _ longest: Int) -> Data {
+        var d = StreakData(); d.currentStreakDays = current; d.longestStreakDays = longest
+        return encode(d)
+    }
+
+    /// Verhalten: Fehlende Werte ergeben leeres Tagebuch und Serien 0/0; gültige Werte werden gelesen (längste mindestens aktuelle).
+    func testReadCurrentTagebuchUndSerienFehlendLesbar() {
+        // GIVEN nichts gespeichert  THEN leer
+        var (d, _) = makeSuite()
+        var r = TranscriptBuilder.readCurrent(defaults: d)
+        XCTAssertTrue(r.diary.isEmpty)
+        XCTAssertEqual(r.streaks, zeroStreaks)
+        XCTAssertFalse(r.unreadable)
+        // GIVEN Tagebuch über record und Serien als StreakData  THEN genau diese Werte
+        (d, _) = makeSuite()
+        let diary = SessionDiary(defaults: d)
+        diary.record(kind: .meditation, programId: nil, startedAt: Date().addingTimeInterval(-7200), durationSeconds: 600, completed: true)
+        diary.record(kind: .workout, programId: "own.abc", startedAt: Date().addingTimeInterval(-3600), durationSeconds: 300, completed: false)
+        d.set(streakBytes(4, 21), forKey: StreakManager.meditationStreakKey)
+        d.set(streakBytes(7, 3), forKey: StreakManager.workoutStreakKey)
+        r = TranscriptBuilder.readCurrent(defaults: d)
+        XCTAssertEqual(r.diary.count, 2)
+        XCTAssertEqual(r.diary, diary.entries())
+        XCTAssertEqual(r.streaks, streaks((4, 21), (7, 7)))
+        XCTAssertFalse(r.unreadable)
+    }
+
+    /// Verhalten: Unlesbares Tagebuch oder unlesbare Serie leeren nur sich selbst und blockieren den Abgleich nicht.
+    func testReadCurrentUnlesbaresTagebuchBlockiertNicht() {
+        let garbage = Data("kein json {".utf8)
+        func seed(_ d: UserDefaults) {
+            d.set(encode([program("Rest P", id: uuid(1))]), forKey: ClaudeStore.setsKey)
+            d.set(encode([breath("Rest A", id: uuid(2))]), forKey: ClaudeStore.presetsKey)
+            d.set(encode(ClaudeStoredState(exercises: [exercise("claude.rest-ex")], log: [entry("lieferung-rest")])), forKey: ClaudeStore.stateKey)
+        }
+        // GIVEN alles unlesbar  THEN leer, übrige Eingaben gelesen, nicht unreadable
+        var (d, _) = makeSuite()
+        seed(d)
+        d.set(garbage, forKey: SessionDiary.key)
+        d.set(garbage, forKey: StreakManager.meditationStreakKey)
+        d.set(garbage, forKey: StreakManager.workoutStreakKey)
+        var r = TranscriptBuilder.readCurrent(defaults: d)
+        XCTAssertTrue(r.diary.isEmpty)
+        XCTAssertEqual(r.streaks, zeroStreaks)
+        XCTAssertEqual(r.sets.first?.name, "Rest P")
+        XCTAssertEqual(r.presets.first?.name, "Rest A")
+        XCTAssertEqual(r.claudeExercises.count, 1)
+        XCTAssertEqual(r.log.count, 1)
+        XCTAssertFalse(r.unreadable, "Tagebuch und Serien blockieren nicht")
+        // GIVEN nur die Meditationsserie unlesbar  THEN nur sie ist 0/0
+        (d, _) = makeSuite()
+        seed(d)
+        d.set(garbage, forKey: StreakManager.meditationStreakKey)
+        d.set(streakBytes(3, 5), forKey: StreakManager.workoutStreakKey)
+        r = TranscriptBuilder.readCurrent(defaults: d)
+        XCTAssertEqual(r.streaks, streaks((0, 0), (3, 5)))
+        XCTAssertFalse(r.unreadable)
+        // GIVEN dazu unlesbare Programme  THEN unreadable wie bisher
+        (d, _) = makeSuite()
+        seed(d)
+        d.set(garbage, forKey: SessionDiary.key)
+        d.set(garbage, forKey: ClaudeStore.setsKey)
+        r = TranscriptBuilder.readCurrent(defaults: d)
+        XCTAssertTrue(r.unreadable)
+        XCTAssertTrue(r.diary.isEmpty)
+    }
+
     /// Verhalten: readState unterscheidet fehlend, lesbar und unlesbar und legt dabei keine Sicherung an.
     func testReadStateUnterscheidetFehlendLesbarUnlesbar() {
         let (d, name) = makeSuite()
@@ -828,6 +1022,10 @@ final class TranscriptBuilderTests: XCTestCase {
     /// Verhalten: Lesen und Bauen schreiben nichts: keine Sicherungsschlüssel, keine angelegten Listen, Speicher unverändert.
     func testLesenUndBauenSchreibenNichts() {
         let garbage = Data("kaputt".utf8)
+        let streakData: (Int, Int) -> Data = { c, l in
+            var d = StreakData(); d.currentStreakDays = c; d.longestStreakDays = l
+            return self.encode(d)
+        }
         let scenarios: [(String, (UserDefaults) -> Void)] = [
             ("fehlend", { _ in }),
             ("lesbar", { d in
@@ -835,21 +1033,34 @@ final class TranscriptBuilderTests: XCTestCase {
                 d.set(self.encode([self.breath("A", id: self.uuid(2))]), forKey: ClaudeStore.presetsKey)
                 d.set(self.encode(ClaudeStoredState(exercises: [self.exercise("claude.ro-ex")], log: [self.entry("lieferung-ro")])),
                       forKey: ClaudeStore.stateKey)
+                SessionDiary(defaults: d).record(kind: .meditation, programId: nil, startedAt: Date().addingTimeInterval(-3600),
+                                                 durationSeconds: 600, completed: true)
+                d.set(streakData(3, 5), forKey: StreakManager.meditationStreakKey)
+                d.set(streakData(2, 2), forKey: StreakManager.workoutStreakKey)
             }),
             ("unlesbar", { d in
                 d.set(garbage, forKey: ClaudeStore.setsKey)
                 d.set(garbage, forKey: ClaudeStore.presetsKey)
                 d.set(garbage, forKey: ClaudeStore.stateKey)
+                d.set(garbage, forKey: SessionDiary.key)
+                d.set(garbage, forKey: StreakManager.meditationStreakKey)
+                d.set(garbage, forKey: StreakManager.workoutStreakKey)
             }),
         ]
         for (label, seed) in scenarios {
             let (d, name) = makeSuite()
             seed(d)
             let before = d.persistentDomain(forName: name) as NSDictionary?
+            var notifications = 0
+            let token = NotificationCenter.default.addObserver(forName: SessionDiary.didChange, object: nil, queue: nil) { _ in
+                notifications += 1
+            }
+            defer { NotificationCenter.default.removeObserver(token) }
             let input = TranscriptBuilder.readCurrent(defaults: d)
             _ = TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises,
-                                        log: input.log, now: goldenNow)
+                                        log: input.log, diary: input.diary, streaks: input.streaks, now: goldenNow)
             let after = d.persistentDomain(forName: name) as NSDictionary?
+            XCTAssertEqual(notifications, 0, "\(label): SessionDiary.didChange wurde ausgelöst")
             XCTAssertEqual(before, after, "\(label): Speicher hat sich verändert")
             let keys = (after as? [String: Any])?.keys.map { $0 } ?? []
             for prefix in ["atemPresetsBackup.", "claudeStateBackup.", "workoutProgramSetsBackup."] {
@@ -863,20 +1074,179 @@ final class TranscriptBuilderTests: XCTestCase {
         }
     }
 
+    // MARK: - #59: Verlauf (AC-5 bis AC-9)
+
+    /// Verhalten: Nur Einheiten der letzten 90 Tage bis generatedAt bleiben; gerechnet mit abgerundeten Sekunden.
+    func testZeitfensterRelativZuGeneratedAt() throws {
+        // GIVEN Einheiten an und neben den Fenstergrenzen (goldenNow = 2026-11-24T08:30:00Z)
+        let day90: Double = 90 * 86_400
+        let f = Fixture(diary: [
+            session(.meditation, ago(day90)),                                  // bleibt
+            session(.meditation, ago(day90 + 1)),                              // entfällt
+            session(.meditation, goldenNow),                                   // bleibt
+            session(.meditation, goldenNow.addingTimeInterval(1)),             // entfällt
+            session(.meditation, ago(day90 + 0.5)),                            // entfällt (abgerundet -90 d - 1 s)
+            session(.meditation, goldenNow.addingTimeInterval(0.5)),           // bleibt (abgerundet = goldenNow)
+            session(.meditation, goldenNow.addingTimeInterval(0.9)),           // bleibt (…:30.9)
+        ])
+        // WHEN gebaut
+        let out = starts(try sessions(build(f)))
+        // THEN genau die "bleibt"-Einheiten, alle im Fenster der ausgegebenen Zeitstempel
+        XCTAssertEqual(out, ["2026-08-26T08:30:00Z", "2026-11-24T08:30:00Z", "2026-11-24T08:30:00Z", "2026-11-24T08:30:00Z"])
+        XCTAssertTrue(out.allSatisfy { $0 >= "2026-08-26T08:30:00Z" && $0 <= "2026-11-24T08:30:00Z" })
+    }
+
+    /// Verhalten: Aufsteigend nach Beginn, bei Gleichheit Meditation vor Atemübung, höchstens die neuesten 1000, deterministisch.
+    func testSessionsAufsteigendUndHoechstens1000() throws {
+        // GIVEN 1003 Meditationen in gemischter Reihenfolge plus Atemübung und Meditation mit gleichem Beginn (die neuesten)
+        let bulk = (0..<1003).map { (($0 * 7) % 1003) }.map { session(.meditation, ago(100 + Double($0) * 60)) }
+        let tieTime = ago(10)
+        let diary = [session(.breath, tieTime, program: ownId(1))] + bulk + [session(.meditation, tieTime)]
+        let presets = [breath("Atem", id: uuid(1))]
+        let f = Fixture(presets: presets, diary: diary)
+        // WHEN gebaut
+        let data = build(f)
+        let out = try sessions(data)
+        // THEN 1000 neueste, aufsteigend, Gleichstand: Meditation vor Atemübung
+        let expected = diary.map(\.startedAt).sorted().suffix(1000).map(iso)
+        XCTAssertEqual(out.count, 1000)
+        XCTAssertEqual(starts(out), Array(expected))
+        XCTAssertEqual(out.suffix(2).compactMap { $0["kind"] as? String }, ["meditation", "breath"])
+        XCTAssertTrue(data == build(f), "zweimal gebaut, verschiedene Bytes")
+        var reversed = f; reversed.diary.reverse()
+        XCTAssertTrue(data == build(reversed), "Ausgabe hängt von der Reihenfolge der Eingabe ab")
+    }
+
+    /// Verhalten: Je Art nur erlaubte Felder; Meditation ohne Programm und Rückmeldung, Atemübung ohne Rückmeldung.
+    func testAbbildungJeArtOhneUnerlaubteFelder() throws {
+        // GIVEN Meditation mit Programm und Bewertung (Altlast), Atemübung mit Bewertung, Workout mit Bewertung, abgebrochen
+        let f = Fixture(sets: [program("Mein Training", id: uuid(2))], presets: [breath("Atem", id: uuid(1))], diary: [
+            session(.meditation, ago(5000), program: ownId(2), secs: 700, done: true, rating: .right, note: "Altlast"),
+            session(.breath, ago(4000), program: ownId(1), secs: 200, done: false, rating: .tooEasy, note: "Altlast"),
+            session(.workout, ago(3000), program: ownId(2), secs: 900, done: false, rating: .tooHard),
+        ])
+        // WHEN gebaut
+        let out = try sessions(build(f))
+        // THEN
+        XCTAssertEqual(out.count, 3)
+        XCTAssertEqual(Set(out[0].keys), ["startedAt", "kind", "durationSeconds", "completed"])
+        XCTAssertEqual(out[0]["kind"] as? String, "meditation")
+        XCTAssertEqual(Set(out[1].keys), ["startedAt", "kind", "programId", "durationSeconds", "completed"])
+        XCTAssertEqual(out[1]["programId"] as? String, ownId(1))
+        XCTAssertEqual(out[1]["completed"] as? Bool, false)
+        XCTAssertEqual(out[1]["durationSeconds"] as? Int, 200)
+        XCTAssertEqual(Set(out[2].keys), ["startedAt", "kind", "programId", "durationSeconds", "completed", "feedback"])
+        XCTAssertEqual(out[2]["programId"] as? String, ownId(2))
+        XCTAssertEqual(out[2]["completed"] as? Bool, false)
+        XCTAssertEqual(starts(out), [iso(ago(5000)), iso(ago(4000)), iso(ago(3000))])
+    }
+
+    /// Verhalten: Notiz einzeilig und auf 200 Zeichen gekürzt, leere Notiz entfällt allein, Notiz ohne Bewertung ergibt keine Rückmeldung.
+    func testRueckmeldungNotizBereinigtUndLeerFaelltWeg() throws {
+        // GIVEN vier Workouts desselben Programms
+        let long = "Anfang\n" + String(repeating: "b", count: 250)
+        let f = Fixture(sets: [program("Training", id: uuid(2))], diary: [
+            session(.workout, ago(4000), program: ownId(2), rating: .tooHard, note: long),
+            session(.workout, ago(3000), program: ownId(2), rating: .right, note: "     "),
+            session(.workout, ago(2000), program: ownId(2), note: "Nur Notiz"),
+            session(.workout, ago(1000), program: ownId(2), rating: .tooEasy, note: "Kurz"),
+        ])
+        // WHEN gebaut
+        let out = try sessions(build(f))
+        // THEN
+        XCTAssertEqual(out.count, 4)
+        let first = try XCTUnwrap(out[0]["feedback"] as? Json)
+        XCTAssertEqual(first["rating"] as? String, "too_hard")
+        let note = try XCTUnwrap(first["note"] as? String)
+        XCTAssertEqual(scalars(note), 200)
+        XCTAssertFalse(note.contains("\n"))
+        XCTAssertEqual(note, String(("Anfang" + String(repeating: "b", count: 250)).unicodeScalars.prefix(200)))
+        let second = try XCTUnwrap(out[1]["feedback"] as? Json)
+        XCTAssertEqual(second["rating"] as? String, "right")
+        XCTAssertEqual(Set(second.keys), ["rating"], "leere Notiz: nur note entfällt")
+        XCTAssertNil(out[2]["feedback"], "Notiz ohne Bewertung ergibt keine Rückmeldung")
+        XCTAssertEqual((out[3]["feedback"] as? Json)?["note"] as? String, "Kurz")
+    }
+
+    /// Verhalten: Die Dauer wird auf 0 bis 86400 geklemmt, Werte dazwischen bleiben.
+    func testDauerWirdGeklemmt() throws {
+        let f = Fixture(diary: [
+            session(.meditation, ago(5000), secs: -5), session(.meditation, ago(4000), secs: 90_000),
+            session(.meditation, ago(3000), secs: 0), session(.meditation, ago(2000), secs: 86_400),
+            session(.meditation, ago(1000), secs: 1234),
+        ])
+        let out = try sessions(build(f)).compactMap { $0["durationSeconds"] as? Int }
+        XCTAssertEqual(out, [0, 86_400, 0, 86_400, 1234])
+    }
+
+    /// Verhalten: Einheiten ohne Baustein in der Abschrift entfallen; nur passende Workouts, Atemübungen und Meditationen bleiben.
+    func testEinheitenOhneBausteinWerdenAusgelassen() throws {
+        // GIVEN Programme: gültig (1), ausgelassen wegen leerem Namen (3), 199 Füller, Platz 201 (500); Atemübung (700)
+        var sets = [program("Gut", id: uuid(1)), program("   ", id: uuid(3))]
+        sets += (1...199).map { program(String(format: "F-%03d", $0), id: uuid(1000 + $0)) }
+        sets.append(program("Zu spät", id: uuid(500)))
+        let presets = [breath("Atem gut", id: uuid(700))]
+        let diary = [
+            session(.workout, ago(9000)),                                    // a freies Workout
+            session(.workout, ago(8000), program: ownId(9999)),              // b gelöschtes Programm
+            session(.workout, ago(7000), program: ownId(3)),                 // c nach R10 ausgelassen
+            session(.workout, ago(6000), program: ownId(500)),               // d Platz 201
+            session(.workout, ago(5000), program: ownId(700)),               // e Kennung einer Atemübung
+            session(.breath, ago(4000), program: ownId(1)),                  // f Kennung eines Programms
+            session(.breath, ago(3000), program: ownId(9998)),               // g gelöschte Atemübung
+            session(.workout, ago(2000), program: ownId(1)),                 // h Workout gültig
+            session(.breath, ago(1500), program: ownId(700)),                // h Atemübung gültig
+            session(.meditation, ago(1000)),                                 // i Meditation
+        ]
+        // WHEN gebaut
+        let data = build(Fixture(sets: sets, presets: presets, diary: diary))
+        let out = try sessions(data)
+        // THEN nur h und i, Referenzen stehen in der Ausgabe
+        XCTAssertEqual(out.compactMap { $0["kind"] as? String }, ["workout", "breath", "meditation"])
+        XCTAssertEqual(out.compactMap { $0["programId"] as? String }, [ownId(1), ownId(700)])
+        let programIds = try list(data, "programs").compactMap { $0["id"] as? String }
+        let breathIds = try list(data, "breaths").compactMap { $0["id"] as? String }
+        XCTAssertEqual(programIds.count, 200)
+        for one in out {
+            guard let id = one["programId"] as? String else { continue }
+            XCTAssertTrue(one["kind"] as? String == "workout" ? programIds.contains(id) : breathIds.contains(id), id)
+        }
+    }
+
+    /// Verhalten: Serien werden geklemmt (0 bis 10000) und sind konsistent (aktuell höchstens längste).
+    func testSerienWerdenGeklemmtUndSindKonsistent() throws {
+        // GIVEN vier Eingabepaare in zwei Läufen
+        let one = build(Fixture(streaks: streaks((4, 21), (7, 3))))
+        let two = build(Fixture(streaks: streaks((12_000, 12_000), (-2, -1))))
+        // THEN
+        XCTAssertEqual(try streakValues(one, "meditation"), [4, 21])
+        XCTAssertEqual(try streakValues(one, "workout"), [7, 7])
+        XCTAssertEqual(try streakValues(two, "meditation"), [10_000, 10_000])
+        XCTAssertEqual(try streakValues(two, "workout"), [0, 0])
+        for data in [one, two] {
+            for name in ["meditation", "workout"] {
+                let v = try streakValues(data, name)
+                XCTAssertLessThanOrEqual(v[0], v[1])
+                XCTAssertTrue(v.allSatisfy { (0...10_000).contains($0) })
+            }
+        }
+    }
+
     // MARK: - AC-25: Abdeckung
 
-    /// Verhalten: Jeder Feldname des Beispiels valid/full.json kommt auch in der App-Goldendatei full.json vor.
+    /// Verhalten: Jeder Feldname des Beispiels v2/valid/full.json (inklusive history) kommt auch in der App-Goldendatei full.json vor.
     func testGoldendateiDecktFelderVonValidFullAb() throws {
         let url = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent()
-            .appendingPathComponent("../Contracts/transcript/valid/full.json").standardized
+            .appendingPathComponent("../Contracts/transcript/v2/valid/full.json").standardized
         let example = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json)
         let transcript = try XCTUnwrap(example["transcript"] as? Json)
         var exampleKeys = Set<String>()
-        for k in ["exercises", "programs", "breaths"] { exampleKeys.formUnion(allKeys(transcript[k] ?? [])) }
+        for k in ["exercises", "programs", "breaths", "history"] { exampleKeys.formUnion(allKeys(transcript[k] ?? [])) }
         XCTAssertFalse(exampleKeys.isEmpty)
+        XCTAssertTrue(exampleKeys.isSuperset(of: ["sessions", "streaks", "feedback", "rating", "note", "current", "longest"]))
         let goldenRoot = try XCTUnwrap(try JSONSerialization.jsonObject(with: try golden("full")) as? Json)
         var goldenKeys = Set<String>()
-        for k in ["exercises", "programs", "breaths"] { goldenKeys.formUnion(allKeys(goldenRoot[k] ?? [])) }
+        for k in ["exercises", "programs", "breaths", "history"] { goldenKeys.formUnion(allKeys(goldenRoot[k] ?? [])) }
         XCTAssertEqual(exampleKeys.subtracting(goldenKeys), [], "Felder fehlen in app-generated/full.json")
     }
 }
