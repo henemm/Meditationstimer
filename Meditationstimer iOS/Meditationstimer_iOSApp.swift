@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 import HealthKit
 import UserNotifications
+import ActivityKit
 // Dynamic Island / Live Activity removed
 
 @main
@@ -38,6 +39,8 @@ struct Meditationstimer_iOSApp: App {
         Self.sharedModelContainer = modelContainer
         claudeAccount = ClaudeWiring.makeAccount(info: Bundle.main.infoDictionary, arguments: CommandLine.arguments)
         claudeSync = Self.makeClaudeSync(account: claudeAccount)
+        let stale = Activity<MeditationAttributes>.activities   // #15: Reste einer beendeten Sitzung
+        Task { await LiveActivityController.endStale(stale) }
         _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
         #if DEBUG
         Self.applyUITestDeliveryAtStart()

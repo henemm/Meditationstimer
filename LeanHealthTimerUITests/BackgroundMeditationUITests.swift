@@ -358,10 +358,10 @@ final class BackgroundMeditationUITests: XCTestCase {
 
         backgroundForegroundCycle()
 
-        // Play-Button darf NICHT erscheinen (Session noch aktiv)
-        let playButton = app.buttons["play.circle.fill"]
-        XCTAssertFalse(playButton.waitForExistence(timeout: 3), "Freie Meditation wurde beim Hintergrund-Wechsel beendet")
+        // Sitzung läuft noch: Die laufende Karte mit „Beenden“ ist bedienbar. Der Play-Knopf des
+        // Startbildschirms bleibt unter der Karte im Baum (nur weichgezeichnet), taugt also nicht als Kriterium.
         XCTAssertTrue(endButton.waitForExistence(timeout: 3), "'Beenden' sollte nach Rückkehr noch da sein")
+        XCTAssertTrue(endButton.isHittable, "Freie Meditation wurde beim Hintergrund-Wechsel beendet")
 
         // Lebendigkeit: Der Ring (einzige Zeitanzeige) muss sich zwischen zwei Messungen im
         // Abstand von mehreren Sekunden verändern. Wartend, nicht per sleep.
@@ -401,12 +401,10 @@ final class BackgroundMeditationUITests: XCTestCase {
 
         backgroundForegroundCycle()
 
-        // Play-Button darf NICHT erscheinen (Session noch aktiv)
-        let playButton = app.buttons["play.circle.fill"]
-        let sessionKilled = playButton.waitForExistence(timeout: 3)
-        XCTAssertFalse(sessionKilled, "Freies Workout wurde beim Hintergrund-Wechsel beendet")
-
+        // Sitzung läuft noch: Pause-Knopf der laufenden Karte ist bedienbar (Play-Knopf liegt
+        // weichgezeichnet darunter im Baum und taugt nicht als Kriterium).
         XCTAssertTrue(pauseButton.waitForExistence(timeout: 3), "Pause-Button sollte nach Rückkehr noch da sein")
+        XCTAssertTrue(pauseButton.isHittable, "Freies Workout wurde beim Hintergrund-Wechsel beendet")
     }
 
     // MARK: - Atemübung Tests

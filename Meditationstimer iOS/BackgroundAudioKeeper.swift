@@ -10,6 +10,36 @@ import AVFoundation
 
 final class BackgroundAudioKeeper {
     private var player: AVAudioPlayer?
+    private var interruptionObserver: NSObjectProtocol?
+
+    init(notificationCenter: NotificationCenter = .default) {
+        interruptionObserver = notificationCenter.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            self?.handleInterruption(note)
+        }
+    }
+
+    deinit {
+        if let token = interruptionObserver {
+            NotificationCenter.default.removeObserver(token)
+        }
+    }
+
+    var isRunning: Bool { player?.isPlaying ?? false }
+
+    /// Nach Ende einer Unterbrechung (Anruf, Siri, Wecker) Sitzung und Stillton wieder aufnehmen (#15).
+    private func handleInterruption(_ note: Notification) {
+        guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+              AVAudioSession.InterruptionType(rawValue: raw) == .ended,
+              player != nil else { return }
+        do {
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            print("BackgroundAudioKeeper resume failed: \(error)")
+        }
+        player?.play()
+    }
 
     // Public API
     func start() {
