@@ -55,6 +55,8 @@ struct ContentView: View {
 
     // Tab selection (for Shortcuts deep linking)
     @State private var selectedTab: AppTab = .meditation
+    // #61 Runde 61-2: angetipptes Erinnerungsziel
+    @ObservedObject private var router = ReminderRouter.shared
 
 
     var body: some View {
@@ -101,7 +103,13 @@ struct ContentView: View {
             .toolbarBackground(.visible, for: .tabBar)
             .navigationBarTitleDisplayMode(.inline)
         }
+        .simultaneousGesture(TapGesture().onEnded { router.highlight = nil })
+        .onChange(of: router.pending) { _, _ in routePendingReminder() }
+        .onChange(of: selectedTab) { _, tab in
+            if router.highlight?.tab != tab { router.highlight = nil }
+        }
         .onAppear {
+            routePendingReminder()
             // Permissions are now requested on-demand in each tab when needed
             #if DEBUG
             let isPreview = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
@@ -148,6 +156,19 @@ struct ContentView: View {
         .alert("Notice", isPresented: .constant(showingError != nil), actions: {
             Button("OK") { showingError = nil }
         }, message: { Text(showingError ?? "") })
+    }
+
+    /// Einziger Besitzer von „pending → Tab + Rahmen“ (R2, R4, R5); raeumt `pending` immer ab.
+    private func routePendingReminder() {
+        guard let target = router.pending else { return }
+        router.pending = nil
+        let ids = ReminderRouting.ids(sets: ClaudeStore.loadSets(from: .standard).list,
+                                      presets: ClaudeStore.loadPresets(from: .standard).list)
+        let plan = ReminderRouting.plan(for: target, sessionRunning: router.sessionRunning,
+                                        programIds: Set(ids.programIds), breathIds: Set(ids.breathIds))
+        guard case let .open(tab, highlight) = plan else { return }
+        selectedTab = tab
+        router.highlight = highlight
     }
 }
 

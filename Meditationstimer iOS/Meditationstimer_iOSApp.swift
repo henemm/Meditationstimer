@@ -41,6 +41,7 @@ struct Meditationstimer_iOSApp: App {
         _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
         #if DEBUG
         Self.applyUITestDeliveryAtStart()
+        if let t = Self.uitestReminderTap(), t.delay <= 0 { ReminderRouter.shared.pending = t.target }
         #endif
     }
 
@@ -94,6 +95,7 @@ struct Meditationstimer_iOSApp: App {
                 .environment(\.claudeAccount, claudeAccount)
                 #if DEBUG
                 .task { await Self.applyUITestDeliveryDelayed() }
+                .task { await Self.applyUITestReminderTapDelayed() }
                 #endif
                 .task { _ = await claudeSync?.run() }
                 .onChange(of: scenePhase) { _, phase in
@@ -127,6 +129,23 @@ struct Meditationstimer_iOSApp: App {
         guard let t = uitestDelivery(), t.delay > 0 else { return }
         try? await Task.sleep(for: .seconds(t.delay))
         _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date())
+    }
+
+    /// DEBUG-only (#61 Runde 61-2): `uitest-reminder-tap` simuliert den Mitteilungstipp mit `UITEST_REMINDER_TARGET`
+    /// (JSON wie `userInfo["target"]`); `UITEST_REMINDER_DELAY` Sekunden spaeter, Standard 0 = vor der Oberflaeche.
+    private static func uitestReminderTap() -> (target: ReminderTarget?, delay: Double)? {
+        guard CommandLine.arguments.contains("uitest-reminder-tap") else { return nil }
+        let env = ProcessInfo.processInfo.environment
+        let object = env["UITEST_REMINDER_TARGET"].flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) }
+        return (object.flatMap { ReminderTarget(userInfo: ["target": $0]) },
+                env["UITEST_REMINDER_DELAY"].flatMap(Double.init) ?? 0)
+    }
+
+    @MainActor
+    private static func applyUITestReminderTapDelayed() async {
+        guard let t = uitestReminderTap(), t.delay > 0 else { return }
+        try? await Task.sleep(for: .seconds(t.delay))
+        ReminderRouter.shared.pending = t.target
     }
     #endif
 
@@ -202,6 +221,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
+        // #61 Runde 61-2: Ziel des Standard-Tipps hier lesen (userInfo ist nicht Sendable)
+        let target = ReminderRouting.shouldRoute(actionIdentifier: response.actionIdentifier)
+            ? ReminderTarget(userInfo: response.notification.request.content.userInfo) : nil
         // Handle NoAlc direct logging via TrackerManager (unified logging)
         Task { @MainActor in
             let userInfo = response.notification.request.content.userInfo
@@ -216,6 +238,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                 // Find NoAlc tracker by HealthKit type
                 await logNoAlc(levelId: levelId)
             }
+            if let target { ReminderRouter.shared.pending = target }
 
             completionHandler()
         }

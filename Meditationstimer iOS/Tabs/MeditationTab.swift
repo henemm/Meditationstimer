@@ -83,6 +83,15 @@ struct MeditationTab: View {
               description: NSLocalizedString("Balanced rhythm with brief holds. Balance between activation and relaxation.", comment: ""))
     ]
 
+    // #61 Runde 61-2: Erinnerung angetippt → Zeile ins Bild
+    @ObservedObject private var router = ReminderRouter.shared
+    @State private var reminderScroll = ScrollPosition(idType: String.self)
+
+    private func scrollToReminderHighlight() {
+        guard let h = router.highlight, h.tab == .meditation else { return }
+        withAnimation(.smooth) { reminderScroll.scrollTo(id: h.rowId, anchor: .center) }
+    }
+
     private var isSessionActive: Bool {
         if case .phase1 = engine.state { return true }
         if case .phase2 = engine.state { return true }
@@ -126,7 +135,9 @@ struct MeditationTab: View {
                                 edit: { showingEditor = preset },
                                 showInfo: { showingInfo = preset }
                             )
+                            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id), tab: .meditation)
                             .padding(.horizontal, 16)
+                            .id(SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id))
                         }
 
                         // MARK: - Add Preset Card
@@ -144,6 +155,9 @@ struct MeditationTab: View {
                     }
                     .padding(.top, 8)
                 }
+                .scrollPosition($reminderScroll)
+                .onChange(of: router.highlight) { _, _ in scrollToReminderHighlight() }
+                .onChange(of: isSessionActive || runningPreset != nil) { _, running in router.sessionRunning = running }
                 .toolbar {
                     if !isSessionActive && runningPreset == nil {
                         ToolbarItem(placement: .topBarTrailing) {
@@ -196,6 +210,7 @@ struct MeditationTab: View {
                 .onAppear {
                     loadPresets()
                     lastState = engine.state
+                    DispatchQueue.main.async { scrollToReminderHighlight() }
                     // Fix invalid stored values
                     if phase1Minutes < 1 { phase1Minutes = 10 }
                     if phase2Minutes < 1 { phase2Minutes = 5 }
