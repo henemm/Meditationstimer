@@ -35,6 +35,7 @@
     "Geliefert am %@" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Geliefert am %@"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Delivered on %@"}}}},
     "Paket „%@“" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Paket „%@“"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Package “%@”"}}}},
     "Warum" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Warum"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Why"}}}},
+    "%@ · von Claude" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%@ · von Claude"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%@ · from Claude"}}}},
     "Von Claude geliefert am %@" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Von Claude geliefert am %@"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Delivered by Claude on %@"}}}},
     "" : {
 

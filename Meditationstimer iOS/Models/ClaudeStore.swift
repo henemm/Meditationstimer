@@ -106,6 +106,16 @@ enum ClaudeStore {
         storedExerciseEntry(id: id, defaults: defaults)?.claude
     }
 
+    /// #141: Gelieferte Uebungen (Kennung, Name) fuer die Uebungsauswahl, nach Name und Kennung sortiert.
+    static func deliveredExercises(defaults: UserDefaults = .standard) -> [(id: String, name: String)] {
+        let read = readState(from: defaults)
+        guard !read.unreadable else { return [] }
+        return read.state.exercises.map { (id: $0.claude.itemId, name: $0.name) }.sorted {
+            let order = $0.name.localizedCompare($1.name)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }
+    }
+
     /// Kapseltext in der Liste: "von Claude", nach Bearbeitung "von Claude · angepasst".
     static func badgeText(modifiedAt: Date?) -> String {
         modifiedAt == nil ? NSLocalizedString("von Claude", comment: "Badge on delivered items")
