@@ -20,6 +20,7 @@ Weitere feste Projektregeln (Begründung und Anlässe: `DOCS/arbeitsweise.md`):
 - **Hennings Geräte nur auf sein Wort:** nichts auf seinem iPhone/iPad/Watch/Mac, auch nichts Lesendes, bevor er wörtlich „jetzt ist ein Test möglich" schreibt. Simulator und eigene Rechner-Ressourcen sind frei.
 - **Einstieg jeder Aufgabe über `/00-intake`.** Workflow-Checkpoints (Keywords) setzt nur der Hook auf Hennings getippte Freigabe; nie `WORKFLOW_CALLER=phase_listener` o. ä. selbst setzen, nie einen Hook umgehen.
 - **Hintergrund-Klänge:** Claude optimiert nur den Klang; Auswahl, Endlosschleifen und Einbau macht Henning. Offene Punkte nennen, keinen eigenen nächsten Schritt vorschlagen.
+- **Kein Hinweis „von Claude“ in der App (PO 30.11.2026):** Was Claude liefert, sieht aus wie Eigenes; kein Kennzeichen, kein Abschnitt „Von Claude“. Henning gibt Claude selbst den Auftrag. Herkunft bleibt nur intern (Aktualisieren, Zurücknehmen, Überschreibschutz).
 - **Antworten an Henning ohne Git-Vokabular** (kein checkout, branch, merge, commit, PR); Befehle zum Eintippen bekommt er nie.
 
 ---
