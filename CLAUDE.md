@@ -143,6 +143,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 - `enable-testing`: SwiftData nur im Arbeitsspeicher (Standard aller UI-Tests).
 - `uitest-disk-store` (nur DEBUG): eigene Datei `Application Support/uitest.store`, übersteht einen Neustart.
 - `uitest-reset-store` (nur DEBUG, mit `uitest-disk-store`): löscht `uitest.store` samt `-wal`/`-shm` vor dem Öffnen.
+- `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).
 
 ### Health-Fenster in UI-Tests
 

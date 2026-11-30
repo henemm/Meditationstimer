@@ -86,6 +86,16 @@ Spec: `DOCS/specs/features/feature-61-erinnerung-annehmen.md`. In dieser Runde n
 - **Planung:** `SmartReminderEngine` lädt nach `.claudeStoreDidChange` neu und plant die Mitteilung mit `userInfo["target"]`.
   Claude-Erinnerungen melden sich nur bei eingeschaltetem Schalter „Smart Reminders aktivieren“.
 
+## 5b. App-Seite (B4b, #61 Runde 61-2, Stand 2026-11-30)
+
+Spec: `DOCS/specs/features/feature-61-2-erinnerung-antippen.md`.
+
+- **Antippen:** Tippt Henning auf die Mitteilung einer Erinnerung mit Ziel, öffnet die App den passenden Tab (Workout, Meditation, Tracker)
+  und rahmt die Zielzeile (Programm oder Atemübung) mit einem stehenbleibenden Rahmen. Der Rahmen verschwindet beim nächsten Tipp oder
+  Tabwechsel. Die Auswertung des Ziels liegt in `Models/ReminderRoute.swift`.
+- **Laufende Einheit:** Läuft gerade eine Einheit, wird der Tipp verworfen.
+- **UI-Tests:** DEBUG-Startargument `uitest-reminder-tap` (siehe `CLAUDE.md`, „Startargumente für UI-Tests“).
+
 ## 5. Fertig, wenn
 
 Prüfer (Contracts) und Dienst beurteilen den erweiterten Beispielsatz gleich; Abschrift-Beispiele mit und ohne `reminders`; Dienst-Tests

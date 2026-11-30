@@ -95,6 +95,9 @@ final class ReminderTapUITests: XCTestCase {
     // MARK: - Start und Hilfen
 
     /// Zeitpunkt direkt vor dem App-Start; der simulierte Tipp kommt `delay` Sekunden danach an.
+    /// Fruehestmoegliche Ankunft des verzoegerten Tipps rechnet ab `launchStartedAt` (vor `app.launch()`),
+    /// spaeteste ab `launchedAt` (nach `app.launch()`): die App startet ihre Wartezeit erst mit der Oberflaeche.
+    private var launchStartedAt = Date()
     private var launchedAt = Date()
     private var reminderDelay = 0
 
@@ -102,8 +105,11 @@ final class ReminderTapUITests: XCTestCase {
         max(1, launchedAt.addingTimeInterval(TimeInterval(reminderDelay) + extra).timeIntervalSinceNow)
     }
 
-    private func launch(delivery: String? = nil, target: String? = nil, delay: Int = 0, countdown: Int? = nil) {
+    private func launch(delivery: String? = nil, target: String? = nil, delay: Int = 0, countdown: Int? = nil,
+                        diskStore: Bool = false, resetStore: Bool = false) {
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        if diskStore { app.launchArguments.append("uitest-disk-store") }
+        if resetStore { app.launchArguments.append("uitest-reset-store") }
         if let countdown { app.launchArguments += ["-countdownBeforeStart", "<integer>\(countdown)</integer>"] }
         app.launchEnvironment = [:]
         if let delivery {
@@ -116,8 +122,9 @@ final class ReminderTapUITests: XCTestCase {
             if delay > 0 { app.launchEnvironment["UITEST_REMINDER_DELAY"] = String(delay) }
         }
         reminderDelay = target != nil ? delay : 0
-        launchedAt = Date()
+        launchStartedAt = Date()
         app.launch()
+        launchedAt = Date()
         dismissSystemAlertsIfAny()
     }
 
@@ -239,7 +246,7 @@ final class ReminderTapUITests: XCTestCase {
                 XCTAssertFalse(anyHighlight().exists, "noalc darf keinen Rahmen zeigen")
                 app.terminate()
             }
-            launch(target: c.target, delay: c.tab == 0 ? 0 : 0)
+            launch(target: c.target, delay: 0)
             XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
             assertSelectedTab(c.tab, "Falscher Tab fuer \(c.target)")
             XCTAssertFalse(anyHighlight().waitForExistence(timeout: 3), "Kein Rahmen erwartet fuer \(c.target)")
@@ -252,8 +259,12 @@ final class ReminderTapUITests: XCTestCase {
     /// Verhalten: Ein unbekanntes oder zurueckgenommenes Ziel oeffnet nur den richtigen Tab, ohne Rahmen und ohne Absturz.
     func testUnbekanntesZielNurTab() throws {
         let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("workout", id: "claude.uitest-rt-gibtesnicht-\(names.suffix)"))
+        launch(delivery: delivery(names), target: targetJSON("workout", id: "claude.uitest-rt-gibtesnicht-\(names.suffix)"),
+               diskStore: true, resetStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        // Aufbau-Check: Das Programm ist wirklich geliefert (Voraussetzung fuer den Ruecknahme-Teil unten).
+        XCTAssertTrue(element("workout.programRow.\(names.program).start").waitForExistence(timeout: 15),
+                      "Aufbau falsch: Programm wurde nicht geliefert")
         assertSelectedTab(1, "Unbekanntes Programm oeffnet trotzdem Workout")
         XCTAssertFalse(anyHighlight().waitForExistence(timeout: 3), "Kein Rahmen fuer unbekanntes Programm")
         XCTAssertEqual(app.state, .runningForeground, "App ist abgestuerzt")
@@ -267,7 +278,8 @@ final class ReminderTapUITests: XCTestCase {
         app.terminate()
 
         // Programm nach der Lieferung per Ruecknahme entfernt, Erinnerung verweist noch darauf.
-        launch(delivery: withdrawalJSON(packageId: names.package), target: targetJSON("workout", id: names.programId))
+        launch(delivery: withdrawalJSON(packageId: names.package), target: targetJSON("workout", id: names.programId),
+               diskStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         assertSelectedTab(1, "Zurueckgenommenes Programm oeffnet trotzdem Workout")
         XCTAssertFalse(element("workout.programRow.\(names.program).start").exists, "Programm ist nicht zurueckgenommen")
@@ -340,7 +352,7 @@ final class ReminderTapUITests: XCTestCase {
         }
         XCTAssertTrue(countdown.exists, "Programm laeuft nicht")
         // Der Tipp muss waehrend des laufenden Countdowns ankommen, sonst waere der Test aussagelos.
-        XCTAssertGreaterThan(launchedAt.addingTimeInterval(TimeInterval(reminderDelay)).timeIntervalSinceNow, 0,
+        XCTAssertGreaterThan(launchStartedAt.addingTimeInterval(TimeInterval(reminderDelay)).timeIntervalSinceNow, 0,
                              "Testaufbau: Tipp kam schon vor dem Programmstart an")
 
         // Warten, bis der verzoegerte Tipp eingetroffen sein muss (Ankunft plus 10 s).
