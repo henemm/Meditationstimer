@@ -57,6 +57,15 @@ struct WorkoutTab: View {
         return String(format: "%d:%02d", m, s)
     }
 
+    // #61 Runde 61-2: Erinnerung angetippt → Zeile ins Bild
+    @ObservedObject private var router = ReminderRouter.shared
+    @State private var reminderScroll = ScrollPosition(idType: String.self)
+
+    private func scrollToReminderHighlight() {
+        guard let h = router.highlight, h.tab == .workout else { return }
+        withAnimation(.smooth) { reminderScroll.scrollTo(id: h.rowId, anchor: .center) }
+    }
+
     private var isSessionActive: Bool {
         showFreeWorkoutRunner || runningSet != nil
     }
@@ -101,7 +110,9 @@ struct WorkoutTab: View {
                                 edit: { showingEditor = set },
                                 showInfo: { showingInfo = set }
                             )
+                            .reminderHighlight(rowId: SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id), tab: .workout)
                             .padding(.horizontal, 16)
+                            .id(SessionDiary.programId(claudeItemId: set.claude?.itemId, uuid: set.id))
                         }
 
                         // MARK: - Add Set Card
@@ -120,6 +131,9 @@ struct WorkoutTab: View {
                     }
                     .padding(.top, 8)
                 }
+                .scrollPosition($reminderScroll)
+                .onChange(of: router.highlight) { _, _ in scrollToReminderHighlight() }
+                .onChange(of: isSessionActive) { _, running in router.sessionRunning = running }
                 .toolbar {
                     if !isSessionActive {
                         ToolbarItem(placement: .topBarTrailing) {
@@ -172,6 +186,7 @@ struct WorkoutTab: View {
                 .onAppear {
                     loadSets()
                     if repeats < 1 { repeats = 10 }
+                    DispatchQueue.main.async { scrollToReminderHighlight() }
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .claudeStoreDidChange)) { _ in
                     loadSets()

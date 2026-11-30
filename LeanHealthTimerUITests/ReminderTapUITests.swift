@@ -94,6 +94,14 @@ final class ReminderTapUITests: XCTestCase {
 
     // MARK: - Start und Hilfen
 
+    /// Zeitpunkt direkt vor dem App-Start; der simulierte Tipp kommt `delay` Sekunden danach an.
+    private var launchedAt = Date()
+    private var reminderDelay = 0
+
+    private func secondsUntilTapArrival(extra: TimeInterval = 0) -> TimeInterval {
+        max(1, launchedAt.addingTimeInterval(TimeInterval(reminderDelay) + extra).timeIntervalSinceNow)
+    }
+
     private func launch(delivery: String? = nil, target: String? = nil, delay: Int = 0, countdown: Int? = nil) {
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         if let countdown { app.launchArguments += ["-countdownBeforeStart", "<integer>\(countdown)</integer>"] }
@@ -107,6 +115,8 @@ final class ReminderTapUITests: XCTestCase {
             app.launchEnvironment["UITEST_REMINDER_TARGET"] = target
             if delay > 0 { app.launchEnvironment["UITEST_REMINDER_DELAY"] = String(delay) }
         }
+        reminderDelay = target != nil ? delay : 0
+        launchedAt = Date()
         app.launch()
         dismissSystemAlertsIfAny()
     }
@@ -168,10 +178,15 @@ final class ReminderTapUITests: XCTestCase {
         XCTAssertEqual(selectedTab(), index, what)
     }
 
+    /// Countdown-Text (App laeuft hier auf Deutsch, Bestandstests auf Englisch): beide Sprachen.
+    private var countdownText: XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label == 'Get ready...' OR label == 'Bereit machen...'")).firstMatch
+    }
+
     /// Nichts laeuft: kein Countdown, Tab-Leiste da.
     private func assertNothingRuns() {
         XCTAssertTrue(app.tabBars.firstMatch.exists, "Tab-Leiste fehlt: ein Lauf-Bildschirm waere offen")
-        XCTAssertFalse(app.staticTexts["Get ready..."].exists, "Ein Programm laeuft, obwohl nur bereitgestellt werden sollte")
+        XCTAssertFalse(countdownText.exists, "Ein Programm laeuft, obwohl nur bereitgestellt werden sollte")
     }
 
     /// Zeile mit Rahmen: Rahmen existiert und die Zeile ist ohne eigenes Scrollen antippbar.
@@ -187,10 +202,11 @@ final class ReminderTapUITests: XCTestCase {
     /// Zeile ins Bild gescrollt, blauer Rahmen, nichts gestartet.
     func testProgrammZielWarmstart() throws {
         let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("workout", id: names.programId), delay: 8)
+        launch(delivery: delivery(names), target: targetJSON("workout", id: names.programId), delay: 45)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        XCTAssertLessThan(secondsUntilTapArrival(), 40, "Testaufbau: Vorher-Pruefung kommt zu spaet, Tipp schon da")
         assertSelectedTab(0, "Vor dem Tipp steht der Tab Meditation")
-        assertSelectedTab(1, "Nach dem Tipp muss Tab Workout gewaehlt sein", timeout: 30)
+        assertSelectedTab(1, "Nach dem Tipp muss Tab Workout gewaehlt sein", timeout: secondsUntilTapArrival(extra: 30))
         assertHighlighted(names.programId, rowElement: element("workout.programRow.\(names.program).start"), "Programm")
         assertNothingRuns()
     }
@@ -309,22 +325,30 @@ final class ReminderTapUITests: XCTestCase {
     /// kein Tabwechsel, kein Rahmen, und auch nach dem Beenden kein Rahmen.
     func testLaufendeEinheitWirdNichtUnterbrochen() throws {
         let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("breath", id: names.breathId), delay: 25, countdown: 60)
+        launch(delivery: delivery(names), target: targetJSON("breath", id: names.breathId), delay: 150, countdown: 300)
         openTab(1)
         let start = element("workout.programRow.\(names.program).start")
         XCTAssertTrue(start.waitForExistence(timeout: 30), "Start-Knopf des gelieferten Programms fehlt")
         for _ in 0..<10 where !start.isHittable { app.swipeUp() }
-        start.tap()
-        app.handleProgramStartHealthPrompts()
-        let countdown = app.staticTexts["Get ready..."]
-        XCTAssertTrue(countdown.waitForExistence(timeout: 15), "Programm laeuft nicht")
+        let countdown = countdownText
+        // Ein Tipp waehrend die Liste noch nachrollt, geht ins Leere: bis zu drei Versuche.
+        for _ in 0..<3 where !countdown.exists {
+            _ = waitUntil(5, "isHittable == true", start)
+            start.tap()
+            app.handleProgramStartHealthPrompts()
+            _ = countdown.waitForExistence(timeout: 8)
+        }
+        XCTAssertTrue(countdown.exists, "Programm laeuft nicht")
+        // Der Tipp muss waehrend des laufenden Countdowns ankommen, sonst waere der Test aussagelos.
+        XCTAssertGreaterThan(launchedAt.addingTimeInterval(TimeInterval(reminderDelay)).timeIntervalSinceNow, 0,
+                             "Testaufbau: Tipp kam schon vor dem Programmstart an")
 
-        // Warten, bis der verzoegerte Tipp eingetroffen sein muss.
-        XCTAssertFalse(anyHighlight().waitForExistence(timeout: 30), "Waehrend des Laufs darf kein Rahmen erscheinen")
+        // Warten, bis der verzoegerte Tipp eingetroffen sein muss (Ankunft plus 10 s).
+        XCTAssertFalse(anyHighlight().waitForExistence(timeout: secondsUntilTapArrival(extra: 10)), "Waehrend des Laufs darf kein Rahmen erscheinen")
         XCTAssertTrue(countdown.exists, "Lauf-Bildschirm wurde unterbrochen")
         XCTAssertEqual(app.state, .runningForeground)
 
-        let cancel = app.buttons["Cancel"]
+        let cancel = app.buttons.matching(NSPredicate(format: "label == 'Cancel' OR label == 'Abbrechen'")).firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 5), "Abbrechen im Countdown fehlt")
         cancel.tap()
         XCTAssertTrue(start.waitForExistence(timeout: 10), "Liste nach Abbruch nicht da")
