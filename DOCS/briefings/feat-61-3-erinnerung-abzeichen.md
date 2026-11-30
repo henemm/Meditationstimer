@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/features/feature-61-3-erinnerung-abzeichen.md
+spec_sha256: d75083a739ef7600e80be4a4e3fc52a607da70ca0cf2468a30d798ca1d9364a1
+spec_frozen_sha256: a7e6bde6ed0e51e1f71acedd95ba7313589ea5245c3ab7a11b290acf51ca9fc9
+---
+
 # PO-Briefing: feat-61-3-erinnerung-abzeichen
 
 - **Spec:** DOCS/specs/features/feature-61-3-erinnerung-abzeichen.md
