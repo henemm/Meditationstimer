@@ -81,3 +81,6 @@ Gesamt ~165 LoC App-Code in 3 Dateien (Plan 61-1 schätzte 100 nur für SmartRem
 - Seite: https://claude.ai/artifact/MuUY5wNikmbaYzW5yVn8PR
 - Repo: docs/artifacts/feat-61-3-erinnerung-abzeichen/ (index.html + heute-*.png aus Simulator, Wegwerf-Kopie mit DEBUG-Einstieg)
 - A (empfohlen): Zielwahl an Aktivität gekoppelt, Zeile „Beim Antippen öffnen“ im Zeitplan; B: freie Zielwahl.
+
+### Korrektur PO 2026-11-30
+Kein Abzeichen „von Claude“ (Grundsatz, siehe CLAUDE.md und Epic #44). `ReminderRow` bleibt unverändert; Runde 61-3 = nur Zielwahl + Ziel entfernen. Bestehende Hinweise an Programmen/Atemübungen: #149.
