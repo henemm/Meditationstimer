@@ -20,6 +20,11 @@ Lieferung** mit dem Referenz-Prüfer (B0); die App liest sie nur sauber ein und 
    `deliveredAt`, `modifiedAt` (letzte Änderung durch Henning). Alte gespeicherte Daten lesen sich unverändert (alle Felder optional).
    **Abweichung (Schnitt 2a):** Gelieferte Übungen liegen nicht im Übungskatalog, sondern im eigenen Speicher `claudeState`
    (`state.exercises` als `ClaudeStoredExercise`, seit 2b-1 unter dem Schlüssel `claudeState`); der eingebaute Katalog bleibt unverändert.
+   **Übungsauswahl (#141, 2026-11-30):** Gelieferte Einzelübungen erscheinen im Auswahlmenü „Name“ des Schritt-Editors eines
+   Workout-Programms, alphabetisch zwischen den 67 Katalogübungen, mit dem Zusatz „· von Claude“ (EN „· from Claude“). Katalog und
+   gelieferte Übungen werden erst in der Anzeige zusammengeführt (`pickerCatalog` und `ExerciseDatabase` bleiben reine Katalogquellen).
+   Nach einem Rückzug verschwindet der Eintrag; bestehende Schritte behalten Name und Kennung und erscheinen als „Eigene Übung…“.
+   Runden-Spec: `DOCS/specs/features/feature-141-claude-uebungen-auswahl.md`.
 3. **Ganz oder gar nicht, nur einmal:** Eine Lieferung wird vollständig angewendet oder gar nicht. Die App merkt sich die
    `deliveryId`s der letzten 50 Lieferungen mit Ergebnis; dieselbe Lieferung ein zweites Mal ändert nichts und liefert das gemerkte Ergebnis.
 4. **Änderung durch Claude** (höhere `revision`) ersetzt den Baustein. **Das iPhone gewinnt:** Hat Henning den Baustein geändert,
