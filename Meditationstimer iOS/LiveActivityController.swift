@@ -191,6 +191,13 @@ final class LiveActivityController: ObservableObject {
         }
     }
     
+    /// Beendet uebrig gebliebene Live Activities einer frueheren App-Sitzung (#15).
+    static func endStale(_ stale: [Activity<MeditationAttributes>]) async {
+        for activity in stale {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+    }
+
     // Watchdog removed — automatic auto-stop disabled
 }
 
