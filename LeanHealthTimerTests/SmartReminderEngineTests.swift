@@ -517,18 +517,26 @@ final class SmartReminderEngineTests: XCTestCase {
         XCTAssertNil(stored.modifiedAt, "geaenderte Sekunden setzen modifiedAt nicht")
     }
 
-    /// Verhalten (AC-13): Bearbeiten wie im Editor (ohne Herkunft und Ziel) erhaelt beides und setzt modifiedAt;
-    /// die naechste Lieferung wird dann nicht als zweite Erinnerung angelegt.
+    /// Verhalten (AC-8): Bearbeiten wie im Editor (Kopie der bestehenden Erinnerung, Ziel aus der Auswahl) erhaelt die
+    /// Herkunft; modifiedAt wird nur bei einer Aenderung gesetzt; die naechste Lieferung wird dann nicht als zweite
+    /// Erinnerung angelegt.
     func testBearbeitenErhaeltHerkunftUndSetztModifiedAt() throws {
         let delivered = try deliverReminder("claude.ed-1", deliveryId: "ed-1")
         XCTAssertNotNil(delivered.target)
+        XCTAssertNotNil(delivered.claude)
 
-        var edited = SmartReminder(id: delivered.id, title: "Von Henning geaendert", message: delivered.message,
-                                   hoursInactive: delivered.hoursInactive, triggerTime: delivered.triggerTime,
-                                   isEnabled: delivered.isEnabled, selectedDays: delivered.selectedDays,
-                                   activityType: delivered.activityType)
-        XCTAssertNil(edited.claude)
-        XCTAssertNil(edited.target)
+        // Unveraendert speichern: kein modifiedAt.
+        var unchanged = delivered
+        unchanged.target = delivered.target
+        engine.updateReminder(unchanged, now: fixedNow)
+        let afterUnchanged = try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id })
+        XCTAssertNil(afterUnchanged.modifiedAt, "unveraendertes Speichern setzt modifiedAt nicht")
+        XCTAssertEqual(afterUnchanged.claude, delivered.claude)
+
+        var edited = delivered
+        edited.title = "Von Henning geaendert"
+        edited.target = delivered.target
+        XCTAssertNotNil(edited.claude)
         engine.updateReminder(edited, now: fixedNow)
 
         let stored = try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id })
@@ -554,6 +562,103 @@ final class SmartReminderEngineTests: XCTestCase {
         XCTAssertEqual(storedOwn.title, "Eigen geaendert")
         XCTAssertNil(storedOwn.modifiedAt)
         XCTAssertNil(storedOwn.claude)
+    }
+
+    private func reminderItem(_ id: String, target: [String: Any]?, title: String = "Gelieferte Erinnerung") -> [String: Any] {
+        var item = reminderItem(id, title: title)
+        item["target"] = target
+        return item
+    }
+
+    /// Verhalten (AC-9): Ziel entfernen setzt modifiedAt (Claude-Erinnerung), erhaelt claude; die naechste Lieferung
+    /// wird als geaendert abgelehnt. Bleibt das Ziel unveraendert, bleibt modifiedAt leer.
+    func testZielEntfernenSetztModifiedAt() throws {
+        let item = reminderItem("claude.zt-1", target: ["type": "workout", "programId": "claude.a"])
+        let program: [String: Any] = ["kind": "program", "itemId": "claude.a", "revision": 1, "name": "Programm A",
+                                      "symbol": "💪", "rounds": 2,
+                                      "steps": [["exerciseId": "builtin.planke", "workSeconds": 30, "restSeconds": 10]]]
+        let d = try claudeDelivery("zt-1", items: [program, item])
+        XCTAssertEqual(ClaudeStore.apply(d, in: .standard, lastSnapshotAt: nil, now: fixedNow), .applied)
+        let delivered = try XCTUnwrap(engine.getReminders().first { $0.claude?.itemId == "claude.zt-1" })
+        XCTAssertEqual(delivered.target, .workout(programId: "claude.a"))
+
+        var same = delivered
+        same.target = .workout(programId: "claude.a")
+        engine.updateReminder(same, now: fixedNow)
+        XCTAssertNil(try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id }).modifiedAt,
+                     "unveraendertes Ziel setzt modifiedAt nicht")
+
+        var removed = delivered
+        removed.target = nil
+        engine.updateReminder(removed, now: fixedNow)
+        let stored = try XCTUnwrap(engine.getReminders().first { $0.id == delivered.id })
+        XCTAssertNil(stored.target, "Ziel muss entfernt sein")
+        XCTAssertEqual(stored.claude, delivered.claude)
+        XCTAssertEqual(stored.modifiedAt, fixedNow)
+        XCTAssertNil(try storedReminderList().first { $0.id == delivered.id }?.target, "Ziel auch gespeichert entfernt")
+
+        let next = try claudeDelivery("zt-2", items: [reminderItem("claude.zt-1", rev: 2, title: "Neu von Claude")])
+        let result = ClaudeStore.apply(next, in: .standard, lastSnapshotAt: fixedNow.addingTimeInterval(-100),
+                                       now: fixedNow.addingTimeInterval(10))
+        guard case .rejected(let code, _) = result else { return XCTFail("erwartet CHANGED_ON_IPHONE, war \(result)") }
+        XCTAssertEqual(code, "CHANGED_ON_IPHONE")
+    }
+
+    /// Verhalten (AC-10): Eigene Erinnerung: Ziel entfernen ohne modifiedAt; Wechsel von Programm auf Atemuebung gilt.
+    func testEigenesZielWechselnUndEntfernen() throws {
+        var own = reminderWithTarget(.workout(programId: "own.prog-a"))
+        engine.addReminder(own)
+
+        own.target = .breath(breathId: "own.breath-b")
+        engine.updateReminder(own, now: fixedNow)
+        var stored = try XCTUnwrap(engine.getReminders().first { $0.id == own.id })
+        XCTAssertEqual(stored.target, .breath(breathId: "own.breath-b"))
+        XCTAssertNil(stored.modifiedAt)
+
+        own.target = nil
+        engine.updateReminder(own, now: fixedNow)
+        stored = try XCTUnwrap(engine.getReminders().first { $0.id == own.id })
+        XCTAssertNil(stored.target, "Ziel muss entfernt sein")
+        XCTAssertNil(stored.modifiedAt)
+        XCTAssertNil(stored.claude)
+    }
+
+    /// Verhalten (AC-11): Die Mitteilungsdaten folgen dem gespeicherten Ziel, auch nach dem Entfernen.
+    func testMitteilungsdatenFolgenDemZiel() throws {
+        var own = reminderWithTarget(.workout(programId: "claude.prog-x"))
+        engine.addReminder(own)
+        var stored = try XCTUnwrap(engine.getReminders().first { $0.id == own.id })
+        var info = SmartReminderEngine.notificationUserInfo(for: stored)
+        XCTAssertEqual(info["target"] as? [String: String], ["type": "workout", "id": "claude.prog-x"])
+
+        own.target = nil
+        engine.updateReminder(own, now: fixedNow)
+        stored = try XCTUnwrap(engine.getReminders().first { $0.id == own.id })
+        info = SmartReminderEngine.notificationUserInfo(for: stored)
+        XCTAssertNil(info["target"], "ohne Ziel fehlt der Schluessel")
+    }
+
+    /// Verhalten (AC-14): Die fuenf neuen Texte stehen im Katalog mit DE und EN, Status translated.
+    func testNeueTexteSindUebersetzt() throws {
+        let catalogURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Meditationstimer iOS/Localizable.xcstrings")
+        let data = try Data(contentsOf: catalogURL)
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let strings = try XCTUnwrap(root["strings"] as? [String: Any])
+        let expected: [(key: String, en: String)] = [
+            ("Beim Antippen öffnen", "Open on tap"), ("Kein Ziel", "No target"), ("Programme", "Programs"),
+            ("Atemübungen", "Breathing exercises"), ("Ziel nicht mehr vorhanden", "Target no longer available")]
+        for (key, en) in expected {
+            let entry = strings[key] as? [String: Any]
+            XCTAssertNotNil(entry, "Schluessel fehlt: \(key)")
+            let locs = entry?["localizations"] as? [String: Any]
+            for (lang, value) in [("de", key), ("en", en)] {
+                let unit = (locs?[lang] as? [String: Any])?["stringUnit"] as? [String: Any]
+                XCTAssertEqual(unit?["value"] as? String, value, "\(key) [\(lang)] Text")
+                XCTAssertEqual(unit?["state"] as? String, "translated", "\(key) [\(lang)] Status")
+            }
+        }
     }
 
     /// Verhalten (AC-17): Ist der Hauptschalter aus, werden Erinnerungen von Claude nicht eingeplant, eigene schon.
