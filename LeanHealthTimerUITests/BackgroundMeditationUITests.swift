@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 /// Tests für Bug #7 — Session wird beim Hintergrund-Wechsel beendet
 ///
@@ -116,18 +117,36 @@ final class BackgroundMeditationUITests: XCTestCase {
         }
         playButton.tap()
 
-        // HealthKit-Dialog falls nötig
-        let allowButton = app.buttons["Allow"]
-        if allowButton.waitForExistence(timeout: 3) {
-            allowButton.tap()
-            sleep(2)
-            if playButton.waitForExistence(timeout: 2) {
-                playButton.tap()
-            }
-        }
+        // Health-Blatt falls nötig (Alert „Erlauben“ → System-Blatt), kein zweiter Play-Tipp.
+        allowHealthIfAsked()
 
-        let endButton = app.buttons["End"].firstMatch
-        return endButton.waitForExistence(timeout: 8)
+        // Nach dem Health-Blatt kann ein Countdown vor dem Start laufen.
+        return app.buttons["Beenden"].firstMatch.waitForExistence(timeout: 30)
+    }
+
+    /// Erscheint der Alert „Health Access“, wird er mit „Erlauben“ bestätigt und das
+    /// Health-Blatt über den Helfer komplett erlaubt (Muster `ProgrammFreigabeUITests`).
+    /// Erscheint er nicht (Freigabe schon erteilt), kehrt die Funktion nach kurzer Wartezeit zurück.
+    private func allowHealthIfAsked() {
+        let alert = app.healthAccessAlert
+        guard alert.waitForExistence(timeout: 5) else { return }
+        alert.buttons.matching(NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")).firstMatch.tap()
+        XCTAssertTrue(app.allowHealthSheetCompletely(), "Health-Blatt (Alle auswählen / Erlauben) erscheint nicht")
+    }
+
+    /// Momentaufnahme des Meditationsrings der laufenden freien Meditation.
+    ///
+    /// Die laufende Karte (`RunCard`) zeigt KEINE Zahl und der Ring trägt weder Kennung noch
+    /// Bedienhilfen-Wert (Beleg: `MeditationTab.swift` RunCard = Titel, `CircularRing`, Emoji,
+    /// „Beenden“; `CircularRing.swift` ohne `accessibilityIdentifier`/`accessibilityValue`).
+    /// Der einzige sichtbare Fortschritt ist deshalb der Ring selbst: Er schrumpft mit der
+    /// Restzeit. Verglichen wird der mittlere Bildausschnitt (ohne Statusleiste und ohne
+    /// untere Leiste), damit die Uhrzeit der Statusleiste kein Falsch-Grün erzeugt.
+    private func ringSnapshot() -> Data? {
+        guard let cg = app.screenshot().image.cgImage else { return nil }
+        let w = CGFloat(cg.width), h = CGFloat(cg.height)
+        let rect = CGRect(x: w * 0.1, y: h * 0.3, width: w * 0.8, height: h * 0.4)
+        return cg.cropping(to: rect).flatMap { UIImage(cgImage: $0).pngData() }
     }
 
     /// Startet ein freies Workout (Workout-Tab → play.circle.fill).
@@ -148,18 +167,11 @@ final class BackgroundMeditationUITests: XCTestCase {
         }
         playButton.tap()
 
-        // HealthKit-Dialog falls nötig
-        let allowButton = app.buttons["Allow"]
-        if allowButton.waitForExistence(timeout: 3) {
-            allowButton.tap()
-            sleep(2)
-            if playButton.waitForExistence(timeout: 2) && playButton.isHittable {
-                playButton.tap()
-            }
-        }
+        // Health-Blatt falls nötig (Alert „Erlauben“ → System-Blatt).
+        allowHealthIfAsked()
 
         let pauseButton = app.buttons["Pause"].firstMatch
-        return pauseButton.waitForExistence(timeout: 8)
+        return pauseButton.waitForExistence(timeout: 30)
     }
 
     /// Startet eine Atemübung (Meditation-Tab → ScrollView → Atem-Preset).
@@ -333,31 +345,55 @@ final class BackgroundMeditationUITests: XCTestCase {
 
     /// Verhalten: Freie Meditation läuft nach Hintergrund → Vordergrund weiter
     func test_freeMeditation_backgroundForeground_sessionStillRunning() throws {
-        let sessionStarted = startFreeMeditation()
-        guard sessionStarted else {
-            throw XCTSkip("Freie Meditation konnte nicht gestartet werden (HealthKit-Dialog?)")
+        guard startFreeMeditation() else {
+            XCTFail(
+                "VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — " +
+                "'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?)."
+            )
+            return
         }
 
-        let endButton = app.buttons["End"].firstMatch
-        XCTAssertTrue(endButton.waitForExistence(timeout: 5), "End-Button sollte vor Background sichtbar sein")
+        let endButton = app.buttons["Beenden"].firstMatch
+        XCTAssertTrue(endButton.waitForExistence(timeout: 5), "'Beenden' sollte vor Background sichtbar sein")
 
         backgroundForegroundCycle()
 
         // Play-Button darf NICHT erscheinen (Session noch aktiv)
         let playButton = app.buttons["play.circle.fill"]
-        let sessionKilled = playButton.waitForExistence(timeout: 3)
-        XCTAssertFalse(sessionKilled, "Freie Meditation wurde beim Hintergrund-Wechsel beendet")
+        XCTAssertFalse(playButton.waitForExistence(timeout: 3), "Freie Meditation wurde beim Hintergrund-Wechsel beendet")
+        XCTAssertTrue(endButton.waitForExistence(timeout: 3), "'Beenden' sollte nach Rückkehr noch da sein")
 
-        XCTAssertTrue(endButton.waitForExistence(timeout: 3), "End-Button sollte nach Rückkehr noch da sein")
+        // Lebendigkeit: Der Ring (einzige Zeitanzeige) muss sich zwischen zwei Messungen im
+        // Abstand von mehreren Sekunden verändern. Wartend, nicht per sleep.
+        guard let baseline = ringSnapshot() else {
+            XCTFail("Bildschirmfoto für die Zeitanzeige nicht lesbar")
+            return
+        }
+        let ringMoved = expectation(
+            for: NSPredicate(block: { [weak self] _, _ in
+                guard let self, let now = self.ringSnapshot() else { return false }
+                return now != baseline
+            }),
+            evaluatedWith: app,
+            handler: nil
+        )
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [ringMoved], timeout: 20), .completed,
+            "Die Sitzung steht still: Der Ring der laufenden Meditation hat sich 20s nach der " +
+            "Rückkehr aus dem Hintergrund nicht verändert (Uhrwerk nicht wieder angelaufen)."
+        )
     }
 
     // MARK: - Freies Workout Tests
 
     /// Verhalten: Freies Workout läuft nach Hintergrund → Vordergrund weiter
     func test_freeWorkout_backgroundForeground_sessionStillRunning() throws {
-        let sessionStarted = startFreeWorkout()
-        guard sessionStarted else {
-            throw XCTSkip("Freies Workout konnte nicht gestartet werden (HealthKit-Dialog?)")
+        guard startFreeWorkout() else {
+            XCTFail(
+                "VORBEDINGUNG FEHLGESCHLAGEN: Freies Workout ließ sich nicht starten — " +
+                "'Pause' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?)."
+            )
+            return
         }
 
         let pauseButton = app.buttons["Pause"].firstMatch
