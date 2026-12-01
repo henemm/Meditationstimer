@@ -122,7 +122,11 @@ if [ -n "$1" ]; then
     # Wenn der Parameter einen "/" enthält, wird er als "Klasse/Methode" interpretiert
     # z.B. "BackgroundMeditationUITests/test_foo" → -only-testing:LeanHealthTimerUITests/BackgroundMeditationUITests/test_foo
     # Andernfalls wird die Default-Klasse (LeanHealthTimerUITests) verwendet
-    if [[ "$1" == *"/"* ]]; then
+    # "Klasse/" (Schrägstrich am Ende) = ganze Klasse; sonst entstünde ein leerer Methodenfilter, der 0 Tests
+    # ausführt und trotzdem TEST SUCCEEDED meldet (#155)
+    if [[ "$1" == */ ]]; then
+        TEST_FILTER="-only-testing:$UITEST_TARGET/${1%/}"
+    elif [[ "$1" == *"/"* ]]; then
         TEST_FILTER="-only-testing:$UITEST_TARGET/$1"
     else
         TEST_FILTER="-only-testing:$UITEST_TARGET/$UITEST_TARGET/$1"
