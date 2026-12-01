@@ -34,14 +34,6 @@
     "Disconnecting …" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Verbindung wird getrennt …"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Disconnecting …"}}}},
     "This Apple account is not allowed." : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Dieses Apple-Konto ist nicht zugelassen."}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "This Apple account is not allowed."}}}},
     "Service currently unreachable, try again later." : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Dienst gerade nicht erreichbar, später erneut."}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Service currently unreachable, try again later."}}}},
-    "von Claude" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "von Claude"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "from Claude"}}}},
-    "von Claude · angepasst" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "von Claude · angepasst"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "from Claude · edited"}}}},
-    "Von Claude" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Von Claude"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "From Claude"}}}},
-    "Geliefert am %@" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Geliefert am %@"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Delivered on %@"}}}},
-    "Paket „%@“" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Paket „%@“"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Package “%@”"}}}},
-    "Warum" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Warum"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Why"}}}},
-    "%@ · von Claude" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%@ · von Claude"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%@ · from Claude"}}}},
-    "Von Claude geliefert am %@" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Von Claude geliefert am %@"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Delivered by Claude on %@"}}}},
     "" : {
 
     },

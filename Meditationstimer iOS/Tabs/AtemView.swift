@@ -185,10 +185,6 @@ enum AtemView {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(preset.name)
                                 .font(.system(size: 22, weight: .bold))
-                            if preset.claude != nil {
-                                ClaudeOriginBadge(modifiedAt: preset.modifiedAt,
-                                                  identifier: "atem.row.\(preset.name).claudeBadge")
-                            }
                         }
                         Spacer()
                         Button(action: play) {
@@ -270,22 +266,22 @@ enum AtemView {
         let preset: Preset
         @Environment(\.dismiss) private var dismiss
 
-        private var recommendedUsage: LocalizedStringKey {
+        private var recommendedUsage: String {
             switch preset.name {
             case "Box Breathing":
-                return "During acute stress, before important appointments or presentations. Ideal for quick calming in demanding situations."
+                return NSLocalizedString("During acute stress, before important appointments or presentations. Ideal for quick calming in demanding situations.", comment: "")
             case "Calming Breath":
-                return "In the evening for relaxation or before bedtime. Extended exhalation activates the body's rest mode."
+                return NSLocalizedString("In the evening for relaxation or before bedtime. Extended exhalation activates the body's rest mode.", comment: "")
             case "Coherent Breathing":
-                return "Daily in the morning or midday for HRV optimization. Regular practice improves stress resilience long-term."
+                return NSLocalizedString("Daily in the morning or midday for HRV optimization. Regular practice improves stress resilience long-term.", comment: "")
             case "Deep Calm":
-                return "During inner restlessness or when mental clarity is needed. Promotes focus and deep relaxation."
+                return NSLocalizedString("During inner restlessness or when mental clarity is needed. Promotes focus and deep relaxation.", comment: "")
             case "Relaxing Breath":
-                return "In the evening directly before falling asleep or with sleep problems. Calming effect for stress and anxiety."
+                return NSLocalizedString("In the evening directly before falling asleep or with sleep problems. Calming effect for stress and anxiety.", comment: "")
             case "Rhythmic Breath":
-                return "Anytime as a daily routine. Balanced rhythm for balance in everyday life."
+                return NSLocalizedString("Anytime as a daily routine. Balanced rhythm for balance in everyday life.", comment: "")
             default:
-                return "Regular practice for best results."
+                return NSLocalizedString("Regular practice for best results.", comment: "")
             }
         }
 
@@ -326,17 +322,13 @@ enum AtemView {
                             }
                         }
 
-                        // Recommended Usage Section (not for Claude items)
-                        if let origin = preset.claude {
-                            ClaudeOriginSection(origin: origin)
-                        } else {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(NSLocalizedString("Recommended Application", comment: "Section header in preset info"))
-                                    .font(.headline)
-                                    .foregroundStyle(.secondary)
-                                Text(recommendedUsage)
-                                    .font(.body)
-                            }
+                        // Recommended Usage Section (#149: Claudes Begruendung ersetzt den Standardtext)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(NSLocalizedString("Recommended Application", comment: "Section header in preset info"))
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
+                            Text(verbatim: ClaudeStore.infoText(why: preset.claude?.why, standard: recommendedUsage))
+                                .font(.body)
                         }
                     }
                     .padding()
