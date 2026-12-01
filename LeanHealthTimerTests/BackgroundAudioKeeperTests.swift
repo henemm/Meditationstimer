@@ -39,10 +39,12 @@ final class BackgroundAudioKeeperTests: XCTestCase {
     }
 
     /// Lässt die Haupt-Run-Loop kurz laufen, falls die Verarbeitung asynchron erfolgt.
+    /// Großzügige Frist: Auf dem CI-Runner blockiert das erste Aktivieren/Deaktivieren der
+    /// Audio-Sitzung die Haupt-Run-Loop mehrere Sekunden („Exceeded timeout of 2 seconds“, PR #154).
     private func settle() {
         let e = expectation(description: "Verarbeitung abgeschlossen")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { e.fulfill() }
-        wait(for: [e], timeout: 2)
+        wait(for: [e], timeout: 30)
     }
 
     // MARK: - AC-1
