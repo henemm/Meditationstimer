@@ -238,6 +238,9 @@ final class Tracker {
     var smartReminderID: UUID?
     var defaultLookbackHours: Int = 24
 
+    /// #65: Herkunft einer von Claude angelegten Gewohnheit (JSON, nil = eigene); Zugriff ueber `claudeOrigin` (iOS)
+    var claudeOriginData: Data?
+
     // MARK: Relationships
     @Relationship(deleteRule: .cascade, inverse: \TrackerLog.tracker)
     var logs: [TrackerLog] = []

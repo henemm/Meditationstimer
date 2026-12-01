@@ -85,6 +85,15 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         return try XCTUnwrap(items.first)
     }
 
+    private func sampleItems(_ file: String, sourceFile: StaticString = #filePath) throws -> [Json] {
+        let dir = URL(fileURLWithPath: "\(sourceFile)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries/valid").standardized
+        let data = try Data(contentsOf: dir.appendingPathComponent(file))
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? Json)
+        let delivery = try XCTUnwrap(root["delivery"] as? Json)
+        return try XCTUnwrap(delivery["items"] as? [Json])
+    }
+
     private func sampleDelivery(_ file: String, sourceFile: StaticString = #filePath) throws -> (ClaudeDelivery, Json) {
         let dir = URL(fileURLWithPath: "\(sourceFile)").deletingLastPathComponent()
             .appendingPathComponent("../Contracts/deliveries/valid").standardized
@@ -250,17 +259,23 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
                      "tracker-levels-full.json", "tracker-goal-bounds.json"]
         for file in files {
             let env = try makeEnv()
-            let (d, raw) = try sampleDelivery(file)
+            let (d, _) = try sampleDelivery(file)
+            let rawItems = try sampleItems(file).filter { $0["kind"] as? String == "tracker" }
             XCTAssertEqual(run(d, env), .applied, file)
-            let t = try onlyTracker(env)
-            XCTAssertEqual(t.name, raw["name"] as? String, file)
-            XCTAssertEqual(t.icon, raw["symbol"] as? String, file)
-            XCTAssertEqual(t.type.rawValue, raw["type"] as? String, file)
-            XCTAssertEqual(t.trackingMode.rawValue, raw["mode"] as? String, file)
-            XCTAssertEqual(t.dailyGoal, raw["dailyGoal"] as? Int, file)
-            XCTAssertEqual(t.levels?.count, (raw["levels"] as? [Json])?.count, file)
-            XCTAssertEqual(t.claudeOrigin?.itemId, raw["itemId"] as? String, file)
-            XCTAssertEqual(t.claudeOrigin?.revision, 1, file)
+            let all = try trackers(env)
+            XCTAssertEqual(all.count, rawItems.count, "\(file): je tracker-Element genau eine Gewohnheit")
+            for raw in rawItems {
+                let id = raw["itemId"] as? String
+                let ctx = "\(file) \(id ?? "?")"
+                let t = try XCTUnwrap(all.first { $0.claudeOrigin?.itemId == id }, ctx)
+                XCTAssertEqual(t.name, raw["name"] as? String, ctx)
+                XCTAssertEqual(t.icon, raw["symbol"] as? String, ctx)
+                XCTAssertEqual(t.type.rawValue, raw["type"] as? String, ctx)
+                XCTAssertEqual(t.trackingMode.rawValue, raw["mode"] as? String, ctx)
+                XCTAssertEqual(t.dailyGoal, raw["dailyGoal"] as? Int, ctx)
+                XCTAssertEqual(t.levels?.count, (raw["levels"] as? [Json])?.count, ctx)
+                XCTAssertEqual(t.claudeOrigin?.revision, 1, ctx)
+            }
         }
     }
 

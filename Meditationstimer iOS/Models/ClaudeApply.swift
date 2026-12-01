@@ -41,12 +41,27 @@ struct ClaudeStoredExercise: Codable, Hashable {
     var claude: ClaudeOrigin
 }
 
+/// #65: Vorhandene Claude-Gewohnheit (Eingang des Kerns, vom Gateway aus SwiftData gelesen).
+struct ClaudeTrackerSnapshot: Codable, Equatable {
+    var itemId: String
+    var revision: Int
+    var packageId: String?
+}
+
+/// #65: Auftrag an den Gateway (Ausgang des Kerns): anlegen/anpassen oder Herkunft loesen. Nie loeschen.
+enum ClaudeTrackerOp: Codable, Equatable {
+    case upsert(ClaudeTracker, origin: ClaudeOrigin)
+    case release(itemId: String)
+}
+
 struct ClaudeApplyState: Codable, Equatable {
     var sets: [WorkoutSet]
     var presets: [AtemView.Preset]
     var exercises: [ClaudeStoredExercise]
     var log: [ClaudeApplyLogEntry]   // neueste zuletzt, hoechstens 50
     var reminders: [SmartReminder] = []   // #61: smarte Erinnerungen (Ablage `smartReminders`)
+    var trackers: [ClaudeTrackerSnapshot] = []   // #65: Claude-Gewohnheiten (Ablage SwiftData)
+    var trackerOps: [ClaudeTrackerOp] = []   // #65: Ergebnis des Kerns fuer den Gateway, nicht gespeichert
 }
 
 /// Wendet eine Lieferung auf eine Kopie des Zustands an: ganz oder gar nicht (Bausteine), jedes Ergebnis wird gemerkt.
@@ -66,6 +81,7 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
         case .breath(let b): one = applyBreath(b, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt)
         case .withdrawal(let w): one = applyWithdrawal(w, to: &work, lastSnapshotAt: lastSnapshotAt)
         case .reminder(let r): one = applyReminder(r, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt, now: now)
+        case .tracker(let t): one = applyTracker(t, from: delivery, to: &work)
         default:
             one = .rejected(code: "KIND_NOT_SUPPORTED", reason: "Diese Art von Baustein kann die App noch nicht annehmen.")
         }
@@ -76,6 +92,7 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
     var final = state
     if case .rejected = result {} else {
         final.sets = work.sets; final.presets = work.presets; final.exercises = work.exercises; final.reminders = work.reminders
+        final.trackers = work.trackers; final.trackerOps = work.trackerOps
     }
     final.log.append(ClaudeApplyLogEntry(deliveryId: delivery.deliveryId, result: result, at: now))
     if final.log.count > 50 { final.log.removeFirst(final.log.count - 50) }
@@ -182,7 +199,10 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
     let presets = state.presets.filter { hit($0.claude) }
     let exercises = state.exercises.filter { hit($0.claude) }
     let reminders = state.reminders.filter { hit($0.claude) }
-    if sets.isEmpty && presets.isEmpty && exercises.isEmpty && reminders.isEmpty { return .noEffect }
+    let trackers = state.trackers.filter {   // #65: keine Sperrpruefung, Ruecknahme loest nur die Herkunft
+        (w.itemId != nil && $0.itemId == w.itemId) || (w.packageId != nil && $0.packageId == w.packageId)
+    }
+    if sets.isEmpty && presets.isEmpty && exercises.isEmpty && reminders.isEmpty && trackers.isEmpty { return .noEffect }
     let blocked = sets.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
         || presets.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
         || reminders.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
@@ -191,6 +211,8 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
     state.presets.removeAll { hit($0.claude) }
     state.exercises.removeAll { hit($0.claude) }
     state.reminders.removeAll { hit($0.claude) }
+    state.trackers.removeAll { trackers.contains($0) }
+    state.trackerOps += trackers.map { .release(itemId: $0.itemId) }
     return .applied
 }
 
@@ -259,4 +281,19 @@ private func reminderLimitResult(_ d: ClaudeDelivery, _ work: ClaudeApplyState) 
     let n = work.reminders.filter { $0.claude != nil && $0.isEnabled }.count
     guard n > 6 else { return nil }
     return .rejected(code: "REMINDER_LIMIT", reason: "Höchstens sechs Erinnerungen von Claude gleichzeitig; diese Lieferung ergäbe \(n).")
+}
+
+// MARK: - Gewohnheiten (#65)
+
+/// Festlegung 3: Treffer ueber den Snapshot; gleiche oder aeltere Revision ohne Wirkung. Tracker haben kein `modifiedAt`.
+func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
+    let snapshot = ClaudeTrackerSnapshot(itemId: t.itemId, revision: t.revision, packageId: d.package?.packageId)
+    if let i = state.trackers.firstIndex(where: { $0.itemId == t.itemId }) {
+        if t.revision <= state.trackers[i].revision { return .noEffect }
+        state.trackers[i] = snapshot
+    } else {
+        state.trackers.append(snapshot)
+    }
+    state.trackerOps.append(.upsert(t, origin: origin(t.itemId, t.revision, d)))
+    return .applied
 }

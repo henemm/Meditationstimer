@@ -17,7 +17,7 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
     private typealias Json = [String: Any]
     private struct Sample { let name: String; let delivery: Json }
 
-    private static let unsupportedKinds: Set<String> = ["challenge", "tracker"]
+    private static let unsupportedKinds: Set<String> = ["challenge"]
 
     private func testDir(_ file: StaticString = #filePath) -> URL {
         URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
@@ -74,10 +74,10 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         }
     }
 
-    /// Verhalten: Eine Position challenge/tracker lehnt die ganze Lieferung ab (mindestens 11).
+    /// Verhalten: Eine Position challenge lehnt die ganze Lieferung ab (mindestens 6; tracker wird seit #65 angenommen).
     func testNichtUnterstuetzteArtenLehnenGanzeLieferungAb() throws {
         let bad = try loadSamples().filter { isUnsupported($0.delivery) }
-        XCTAssertGreaterThanOrEqual(bad.count, 11)
+        XCTAssertGreaterThanOrEqual(bad.count, 6)
         for s in bad {
             let data = try bytes(s.delivery)
             do {
@@ -102,11 +102,12 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
                 case .breath: seen.insert("breath")
                 case .withdrawal: seen.insert("withdrawal")
                 case .reminder: seen.insert("reminder")
+                case .tracker: seen.insert("tracker")
                 case .unsupported: XCTFail("\(s.name): unsupported in lesbarer Lieferung")
                 }
             }
         }
-        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder"])
+        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder", "tracker"])
     }
 
     // MARK: - AC-5
@@ -140,6 +141,11 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
             XCTAssertEqual(w.packageId, raw["packageId"] as? String, ctx)
         case .reminder(let r):
             compareReminder(r, raw, ctx)
+        case .tracker(let t):
+            XCTAssertEqual(raw["kind"] as? String, "tracker", ctx)
+            XCTAssertEqual(t.itemId, raw["itemId"] as? String, ctx)
+            XCTAssertEqual(t.revision, int(raw["revision"]), ctx)
+            XCTAssertEqual(t.name, raw["name"] as? String, ctx)
         case .unsupported:
             XCTFail("\(ctx): unsupported")
         }
