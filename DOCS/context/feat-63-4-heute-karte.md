@@ -92,3 +92,24 @@ Offene PO-Fragen: (1) Karte A oder B, (2) Abschluss nur einen Tag (C1) oder bis 
 
 ### Recherche
 Keine unbekannte Schnittstelle: `@AppStorage(Data)`, `@Query` mit optionalem Predicate (in 63-3 belegt, AC-20/21), `sheet(item:)`, `NSCalendarDayChanged` sind etablierte SwiftUI/Foundation-Bausteine.
+
+## PO-Entscheidung 2026-12-01 (nach Entwurf) — Kurswechsel
+
+PO: „A ist schön. Aber … Denke generisch! Wie ist das abstrakte Prinzip, mit dem sich BELIEBIGE Dinge wie ZUM BEISPIEL eine
+Impuls-Challenge umsetzen lassen. … Das ist Teil des ADR!“ Bestätigt (AskUserQuestion) wurde dieses Prinzip:
+
+**ADR „Heute zeigt Tagesaufgaben“:** Jede Tagesaufgabe stammt aus einem Zeitraum (Challenge aus Stufen) und hat eine feste Form:
+Name + Symbol · Stelle im Zeitraum (Tag X von N, bei mehreren Stufen Stufe k von m) · Inhalt von heute (Impulstext oder Ziel) ·
+Erledigungsart (selbst abhaken mit optionaler Notiz | von selbst, wenn Ziel erreicht) · Zustand (startet am / offen / erledigt / vorbei).
+Die Karte kennt nur diese Form; je Inhaltsart eine kleine Übersetzung. Impuls = erste Art, Tagesziel (#65) = zweite.
+Erledigtes immer als Tracker-Eintrag (Konzept 6.5).
+
+**Befund (Verengung 63-2/63-3):** Annahme lehnt >1 Stufe und Ziel-Stufen ab (`ClaudeDelivery.swift:240,246`), Rahmen flach
+`days`+`impulses` (`ClaudeStoredChallenge`), Kern liefert `impulseIndex` statt Stufe/Tagesinhalt.
+
+**Neuer Schnitt:**
+- **63-4a Prinzip und Ablage:** Rahmen als Stufen ablegen (Altformat `days`+`impulses` weiter lesbar), Kern liefert Stufe und
+  Tagesinhalt generisch, Modell „Tagesaufgabe“ + Übersetzung Impuls. Annahme weiterhin nur Impuls-Stufen. Keine sichtbare Änderung.
+- **63-4b Heute-Karte:** Karte nach Entwurf A, gebaut auf „Tagesaufgabe“. Offen für 63-4b: Dauer des Abschlusses (C1 Vorschlag),
+  Wortlaut der Texte (PO hat noch nicht entschieden).
+- Entwurf A (Form) vom PO als „schön“ angenommen; B verworfen.
