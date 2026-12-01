@@ -54,6 +54,17 @@ enum ClaudeTrackerOp: Codable, Equatable {
     case release(itemId: String)
 }
 
+/// #63-2: Rahmen einer Challenge von Claude (Ablage `claudeChallenges`); `startDate` bleibt Kalendertag-Text.
+struct ClaudeStoredChallenge: Codable, Equatable {
+    var title: String
+    var symbol: String
+    var description: String?
+    var startDate: String
+    var days: Int
+    var impulses: [ClaudeChallenge.Impulse]
+    var claude: ClaudeOrigin
+}
+
 struct ClaudeApplyState: Codable, Equatable {
     var sets: [WorkoutSet]
     var presets: [AtemView.Preset]
@@ -62,6 +73,7 @@ struct ClaudeApplyState: Codable, Equatable {
     var reminders: [SmartReminder] = []   // #61: smarte Erinnerungen (Ablage `smartReminders`)
     var trackers: [ClaudeTrackerSnapshot] = []   // #65: Claude-Gewohnheiten (Ablage SwiftData)
     var trackerOps: [ClaudeTrackerOp] = []   // #65: Ergebnis des Kerns fuer den Gateway, nicht gespeichert
+    var challenges: [ClaudeStoredChallenge] = []   // #63-2: Challenge-Rahmen (Ablage `claudeChallenges`)
 }
 
 /// Wendet eine Lieferung auf eine Kopie des Zustands an: ganz oder gar nicht (Bausteine), jedes Ergebnis wird gemerkt.
@@ -82,6 +94,7 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
         case .withdrawal(let w): one = applyWithdrawal(w, to: &work, lastSnapshotAt: lastSnapshotAt)
         case .reminder(let r): one = applyReminder(r, from: delivery, to: &work, lastSnapshotAt: lastSnapshotAt, now: now)
         case .tracker(let t): one = applyTracker(t, from: delivery, to: &work)
+        case .challenge(let c): one = applyChallenge(c, from: delivery, to: &work)
         default:
             one = .rejected(code: "KIND_NOT_SUPPORTED", reason: "Diese Art von Baustein kann die App noch nicht annehmen.")
         }
@@ -92,7 +105,7 @@ func apply(_ delivery: ClaudeDelivery, to state: ClaudeApplyState,
     var final = state
     if case .rejected = result {} else {
         final.sets = work.sets; final.presets = work.presets; final.exercises = work.exercises; final.reminders = work.reminders
-        final.trackers = work.trackers; final.trackerOps = work.trackerOps
+        final.trackers = work.trackers; final.trackerOps = work.trackerOps; final.challenges = work.challenges
     }
     final.log.append(ClaudeApplyLogEntry(deliveryId: delivery.deliveryId, result: result, at: now))
     if final.log.count > 50 { final.log.removeFirst(final.log.count - 50) }
@@ -202,7 +215,9 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
     let trackers = state.trackers.filter {   // #65: keine Sperrpruefung, Ruecknahme loest nur die Herkunft
         (w.itemId != nil && $0.itemId == w.itemId) || (w.packageId != nil && $0.packageId == w.packageId)
     }
-    if sets.isEmpty && presets.isEmpty && exercises.isEmpty && reminders.isEmpty && trackers.isEmpty { return .noEffect }
+    let challenges = state.challenges.filter { hit($0.claude) }   // #63-2: ohne Sperrpruefung (kein `modifiedAt`)
+    if sets.isEmpty && presets.isEmpty && exercises.isEmpty && reminders.isEmpty && trackers.isEmpty
+        && challenges.isEmpty { return .noEffect }
     let blocked = sets.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
         || presets.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
         || reminders.contains { isBlockedByIphone(modifiedAt: $0.modifiedAt, lastSnapshotAt: lastSnapshotAt) }
@@ -211,6 +226,7 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
     state.presets.removeAll { hit($0.claude) }
     state.exercises.removeAll { hit($0.claude) }
     state.reminders.removeAll { hit($0.claude) }
+    state.challenges.removeAll { hit($0.claude) }
     state.trackers.removeAll { trackers.contains($0) }
     state.trackerOps += trackers.map { .release(itemId: $0.itemId) }
     return .applied
@@ -295,5 +311,20 @@ func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout Cl
         state.trackers.append(snapshot)
     }
     state.trackerOps.append(.upsert(t, origin: origin(t.itemId, t.revision, d)))
+    return .applied
+}
+
+// MARK: - Challenges (#63-2)
+
+/// Neue `itemId` anhaengen, hoehere Revision ersetzt den Rahmen an derselben Stelle, sonst ohne Wirkung.
+func applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
+    let stored = ClaudeStoredChallenge(title: c.title, symbol: c.symbol, description: c.description, startDate: c.startDate,
+                                       days: c.days, impulses: c.impulses, claude: origin(c.itemId, c.revision, d))
+    if let i = state.challenges.firstIndex(where: { $0.claude.itemId == c.itemId }) {
+        if c.revision <= state.challenges[i].claude.revision { return .noEffect }
+        state.challenges[i] = stored
+    } else {
+        state.challenges.append(stored)
+    }
     return .applied
 }

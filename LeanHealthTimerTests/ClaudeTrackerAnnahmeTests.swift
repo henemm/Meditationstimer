@@ -245,7 +245,7 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         guard case .challenge = try XCTUnwrap(single.items.first) else {
             return XCTFail("einstufige challenge haette gelesen werden muessen")
         }
-        let plan = try sampleItem("challenge-stages-plan.json")
+        let plan = try XCTUnwrap(try sampleItems("challenge-stages-plan.json").first { $0["kind"] as? String == "challenge" })
         do {
             _ = try ClaudeDelivery.read(rawDelivery("challenge-2", items: [plan]))
             XCTFail("Stufenplan haette KIND_NOT_SUPPORTED liefern muessen")
