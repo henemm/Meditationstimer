@@ -60,7 +60,6 @@ struct Meditationstimer_iOSApp: App {
     /// `uitest-disk-store` (separate on-disk store, wins over in-memory of `enable-testing`),
     /// `uitest-reset-store` (deletes that store's files before opening).
     private static func makeModelContainer() -> ModelContainer {
-        let schema = Schema([Tracker.self, TrackerLog.self])
         #if DEBUG
         let args = CommandLine.arguments
         if args.contains("uitest-disk-store") {
@@ -73,7 +72,7 @@ struct Meditationstimer_iOSApp: App {
                         try? FileManager.default.removeItem(at: URL(fileURLWithPath: storeURL.path + suffix))
                     }
                 }
-                return try ModelContainer(for: schema, configurations: [ModelConfiguration(url: storeURL)])
+                return try TrackerStore.makeContainer(configuration: ModelConfiguration(url: storeURL))
             } catch {
                 fatalError("Failed to create UI-test disk ModelContainer: \(error)")
             }
@@ -84,7 +83,7 @@ struct Meditationstimer_iOSApp: App {
         #endif
         do {
             let config = ModelConfiguration(isStoredInMemoryOnly: inMemory)
-            return try ModelContainer(for: schema, configurations: [config])
+            return try TrackerStore.makeContainer(configuration: config)
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }
