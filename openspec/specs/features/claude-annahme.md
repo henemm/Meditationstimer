@@ -1,5 +1,8 @@
 # Spec: App nimmt Lieferungen von Claude an (B1a, #51)
 
+> **Aufgehoben durch #149 (PO 2026-11-30/2026-12-01):** Kein sichtbarer Hinweis „von Claude“ mehr (Kapsel, Abschnitt „Von Claude“, Zusatz „· von Claude“ in der Übungsauswahl). Herkunft bleibt intern. Siehe `DOCS/specs/features/feature-149-kein-claude-hinweis.md`.
+
+
 **Epic:** #44 · **Analyse:** `DOCS/context/analyse-51-57-claude-app.md` · **Format:** `openspec/specs/integrations/claude-lieferformat.md`
 **Stand:** 21.11.2026 · **Umsetzung:** am Mac (Swift), hier nur Spezifikation
 **Runden-Spec Schnitt 1:** `docs/specs/features/feature-51-lieferung-annehmen.md` · **Elternspec Schnitt 2:** `DOCS/specs/features/feature-51-s2-bausteine-anwenden.md`

@@ -2,11 +2,12 @@
 //  ClaudeKennzeichenTests.swift
 //  LeanHealthTimerTests
 //
-//  TDD RED #51 Schnitt 3: Kennzeichen "von Claude", gelieferte Uebungen im Info-Blatt.
-//  Rundenspec: DOCS/specs/features/feature-51-s3-kennzeichen.md (AC-1 bis AC-5, Unit-Teil von AC-12).
-//  Neue APIs (fehlen noch, daher Compile-Fehler = RED):
-//    ClaudeStore.storedExercise(id:defaults:) -> ExerciseInfo?
-//    ClaudeStore.badgeText(modifiedAt:) -> String
+//  Gelieferte Uebungen im Info-Blatt (#51 Schnitt 3); Kennzeichen "von Claude" entfaellt (#149).
+//  Spec: DOCS/specs/features/feature-149-kein-claude-hinweis.md (AC-4 bis AC-6, AC-10).
+//  Neue API (fehlt noch, daher Compile-Fehler = RED), geteilt von Atem- und Programm-Info:
+//    ClaudeStore.infoText(why: String?, standard: String) -> String
+//    (why, wenn nach Trimmen nicht leer; sonst standard)
+//  Entfallen: ClaudeStore.badgeText(modifiedAt:)
 //
 
 import XCTest
@@ -106,23 +107,20 @@ final class ClaudeKennzeichenTests: XCTestCase {
         XCTAssertEqual(unknown.instructions, "Ausfuehrung")
     }
 
-    // MARK: - AC-4 und AC-5
+    // MARK: - AC-4 bis AC-6 (#149)
 
-    /// Verhalten: Ohne Bearbeitung steht in der Kapsel nur "von Claude" (ohne Zusatz).
-    func testBadgeTextPlainWhenNotModified() {
-        let text = ClaudeStore.badgeText(modifiedAt: nil)
-        XCTAssertTrue(text.localizedCaseInsensitiveContains("Claude"), "Kapseltext nennt Claude nicht: \(text)")
-        XCTAssertFalse(text.contains("·"), "Ohne Bearbeitung kein Zusatz: \(text)")
-        XCTAssertNotEqual(text, text.uppercased(), "Kapseltext erscheint als Grossbuchstaben-Schluessel: \(text)")
+    /// Verhalten: Hat Claude eine Begruendung mitgeliefert, zeigt die Info genau diesen Text
+    /// (ohne Hinweis auf Claude), egal ob Atem- oder Programm-Info.
+    func testInfoTextUsesWhyWhenPresent() {
+        let why = "Weil es dem Ruecken guttut."
+        XCTAssertEqual(ClaudeStore.infoText(why: why, standard: "Standardtext"), why)
     }
 
-    /// Verhalten: Nach Bearbeitung durch Henning steht "von Claude · angepasst"; der Grundtext bleibt Teil davon.
-    func testBadgeTextShowsAngepasstWhenModified() {
-        let plain = ClaudeStore.badgeText(modifiedAt: nil)
-        let edited = ClaudeStore.badgeText(modifiedAt: Date(timeIntervalSince1970: 1_800_000_000))
-        XCTAssertNotEqual(edited, plain)
-        XCTAssertTrue(edited.hasPrefix(plain), "Bearbeiteter Text beginnt nicht mit dem Grundtext: \(edited)")
-        XCTAssertTrue(edited.contains("·"), "Trenner fehlt: \(edited)")
-        XCTAssertNotEqual(edited, edited.uppercased(), "Kapseltext erscheint als Grossbuchstaben-Schluessel: \(edited)")
+    /// Verhalten: Fehlt die Begruendung (nil, leer oder nur Leerraum), steht der Standardtext wie bei eigenen Eintraegen.
+    func testInfoTextFallsBackToStandardWhenWhyEmpty() {
+        let standard = "Standardtext"
+        XCTAssertEqual(ClaudeStore.infoText(why: nil, standard: standard), standard)
+        XCTAssertEqual(ClaudeStore.infoText(why: "", standard: standard), standard)
+        XCTAssertEqual(ClaudeStore.infoText(why: "   ", standard: standard), standard)
     }
 }

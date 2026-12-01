@@ -3,7 +3,8 @@
 //  LeanHealthTimerUITests
 //
 //  TDD RED #141: Von Claude gelieferte Uebungen in der Uebungsauswahl des Schritt-Editors.
-//  Spec: DOCS/specs/features/feature-141-claude-uebungen-auswahl.md (AC-7 bis AC-13).
+//  Spec: DOCS/specs/features/feature-141-claude-uebungen-auswahl.md (AC-7 bis AC-13);
+//  seit #149 ohne Zusatz "von Claude" (DOCS/specs/features/feature-149-kein-claude-hinweis.md, AC-8, AC-9, AC-13).
 //  Aufruf: ./Scripts/run-uitests.sh ClaudeUebungsauswahlUITests/<Methode>
 //
 //  Lieferweg wie ClaudeSpeichernUITests: Startargument `uitest-claude-apply` + `UITEST_CLAUDE_DELIVERY`.
@@ -249,6 +250,13 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         return (ids, sawOwn)
     }
 
+    /// Kein Element im ganzen Baum traegt einen Herkunftshinweis (DE oder EN), ohne Ausnahme (#149).
+    private func assertNoClaudeHint(_ context: String) {
+        let hints = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] 'von Claude' OR label CONTAINS[c] 'from Claude'"))
+        XCTAssertEqual(hints.count, 0, "\(context): kein Hinweis 'von Claude'/'from Claude' erwartet")
+    }
+
     private func renameInOpenProgramEditor(to newName: String) {
         let field = app.textFields["Name"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10), "Namensfeld im Programm-Editor fehlt")
@@ -268,13 +276,15 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - AC-7
 
-    /// Verhalten: Eine gelieferte Uebung steht im Menue "Name" als "<Name> · von Claude", die 67 Katalogoptionen bleiben.
+    /// Verhalten (#149): Eine gelieferte Uebung steht im Menue "Name" nur mit ihrem Namen, ohne "von Claude";
+    /// die 67 Katalogoptionen bleiben.
     func testGelieferteUebungStehtImAuswahlmenue() throws {
         let names = makeNames()
         openMenuWithNewStep(delivery: delivery(names, program: true), program: names.program)
         let option = element(names.optionId)
         XCTAssertTrue(option.waitForExistence(timeout: 10), "Option \(names.optionId) fehlt im Menue")
-        XCTAssertEqual(option.label, "\(names.exercise) · von Claude")
+        XCTAssertEqual(option.label, names.exercise)
+        assertNoClaudeHint("Uebungsauswahl")
         let all = collectAllOptionIds()
         let catalogIds = all.ids.filter { !$0.contains(".claude.") }
         XCTAssertEqual(catalogIds.count, 67, "Katalogoptionen muessen weiter vorhanden sein (gefunden: \(catalogIds.count))")
@@ -284,7 +294,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - AC-8
 
-    /// Verhalten: Die Wahl uebernimmt die Uebung; Feld "Name" zeigt "<Name> · von Claude", kein Namensfeld,
+    /// Verhalten (#149): Die Wahl uebernimmt die Uebung; Feld "Name" zeigt nur den Namen, kein Namensfeld,
     /// und die Schrittzeile zeigt nach dem Speichern des Schritts den gelieferten Namen.
     func testWahlUebernimmtGelieferteUebungInSchritt() throws {
         let names = makeNames()
@@ -295,8 +305,9 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         option.tap()
 
         let shown = shownSelection()
-        XCTAssertTrue(shown.contains(names.exercise) && shown.contains("von Claude"),
-                      "Feld 'Name' zeigt nicht die gelieferte Uebung: \(shown)")
+        XCTAssertTrue(shown.contains(names.exercise), "Feld 'Name' zeigt nicht die gelieferte Uebung: \(shown)")
+        XCTAssertFalse(shown.contains("von Claude"), "Feld 'Name' zeigt einen Herkunftshinweis: \(shown)")
+        assertNoClaudeHint("Schrittdialog nach der Wahl")
         XCTAssertFalse(element("workout.phaseEditor.ownNameField").exists, "Namensfeld darf bei Auswahl nicht erscheinen")
 
         let save = element("workout.phaseEditor.save")
@@ -310,15 +321,17 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - AC-9
 
-    /// Verhalten: Ein bestehender Schritt auf eine gelieferte Uebung oeffnet mit dem Eintrag gewaehlt, ohne Namensfeld.
+    /// Verhalten (#149): Ein bestehender Schritt auf eine gelieferte Uebung oeffnet mit dem Eintrag gewaehlt
+    /// (nur Name, ohne "von Claude"), ohne Namensfeld.
     func testBestehenderSchrittZeigtGelieferteUebungAlsAuswahl() throws {
         let names = makeNames()
         launch(delivery: delivery(names, program: true, stepOnClaude: true))
         openProgramEditor(names.program)
         openStepEditor(row: 0)
         let shown = shownSelection()
-        XCTAssertTrue(shown.contains(names.exercise) && shown.contains("von Claude"),
-                      "Picker-Wert zeigt nicht '<Name> · von Claude': \(shown)")
+        XCTAssertTrue(shown.contains(names.exercise), "Picker-Wert zeigt nicht den Namen der Uebung: \(shown)")
+        XCTAssertFalse(shown.contains("von Claude"), "Picker-Wert zeigt einen Herkunftshinweis: \(shown)")
+        assertNoClaudeHint("Schrittdialog mit bestehendem Schritt")
         XCTAssertFalse(element("workout.phaseEditor.ownNameField").exists, "Namensfeld darf nicht erscheinen")
     }
 
@@ -377,16 +390,16 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - AC-12
 
-    /// Verhalten: Auf Englisch lautet der Eintrag "<Name> · from Claude", ohne deutschen Zusatz und ohne Grossbuchstaben-Schluessel.
+    /// Verhalten (#149): Auch auf Englisch steht der Eintrag nur mit dem Namen da, ohne "from Claude".
     func testEintragIstEnglischLokalisiert() throws {
         let names = makeNames()
         openMenuWithNewStep(delivery: delivery(names, program: true), language: "en", locale: "en_US",
                             add: "Add Exercise", program: names.program)
         let option = element(names.optionId)
         XCTAssertTrue(option.waitForExistence(timeout: 10), "Option \(names.optionId) fehlt im Menue")
-        XCTAssertEqual(option.label, "\(names.exercise) · from Claude")
-        XCTAssertFalse(option.label.contains("von Claude"), "Deutscher Zusatz im englischen Menue")
-        XCTAssertFalse(option.label.contains("FROM CLAUDE"), "Grossbuchstaben-Schluessel im Menue")
+        XCTAssertEqual(option.label, names.exercise)
+        XCTAssertFalse(option.label.contains("from Claude"), "Englischer Zusatz im Menue")
+        assertNoClaudeHint("Uebungsauswahl (EN)")
     }
 
     // MARK: - AC-13
