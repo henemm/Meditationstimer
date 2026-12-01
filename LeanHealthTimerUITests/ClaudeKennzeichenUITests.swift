@@ -118,7 +118,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// Nur eine Atemuebung ohne Beschreibung und ohne Paket (Form von breath-minimal.json), Rücknahme per itemId.
     private func minimalBreathDelivery(_ names: Names) -> String {
         withdrawals.append(withdrawalJSON("itemId", "claude.uitest-kz-atem-\(names.suffix)"))
-        return envelope([breathItem(names, description: nil)], why: names.why, package: nil)
+        return envelope([breathItem(names, description: nil)], why: "", package: nil)
     }
 
     // MARK: - Start und Tabs
@@ -273,7 +273,8 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     // MARK: - AC-6
 
     /// Verhalten: Auch eine Atemuebung ohne Beschreibung und ohne Paket hat einen Info-Knopf; das Blatt zeigt
-    /// "Empfohlene Anwendung" mit einem Text, aber keinen Abschnitt "Von Claude" und kein "Warum".
+    /// "Empfohlene Anwendung" mit dem Standardtext wie bei eigenen Eintraegen (leeres why, AC-6),
+    /// aber keinen Abschnitt "Von Claude" und kein "Warum".
     func testBreathMinimalDeliveryStillHasInfoButton() throws {
         let names = makeNames()
         launch(delivery: minimalBreathDelivery(names))
@@ -282,7 +283,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         let info = element("atem.row.\(names.breath).info")
         scrollUntilHittable(info, "Info-Knopf der Atem-Zeile ohne Beschreibung")
         info.tap()
-        assertInfoSheet(why: nil)
+        assertInfoSheet(why: "Regelmäßiges Üben für beste Ergebnisse.")
     }
 
     // MARK: - AC-10
