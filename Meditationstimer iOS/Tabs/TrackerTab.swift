@@ -29,11 +29,20 @@ struct TrackerTab: View {
     @State private var showingAddTracker = false
     @State private var trackerToEdit: Tracker?
 
+    // #155: Karte "Heute" fuer Challenges (Rahmen aus UserDefaults, Eintraege aus den Challenge-Trackern)
+    @Query(filter: #Predicate<Tracker> { $0.challengeItemId != nil }) private var challengeTrackers: [Tracker]
+    @State private var challengeFrames: [ClaudeStoredChallenge] = []
+    @State private var challengeToday = Date()
+    @State private var challengeSheetItem: ChallengeTodayItem?
+    @State private var challengeCompletions = 0
+
     var body: some View {
         NavigationStack {
             // BUG 1 FIX: Explicit .vertical axis prevents horizontal wobble
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 20) {
+                    ChallengeTodaySection(items: challengeItems) { challengeSheetItem = $0 }
+
                     // Unified Trackers Section (NoAlc + Custom Trackers)
                     trackersSection
 
@@ -61,6 +70,15 @@ struct TrackerTab: View {
             .sheet(item: $trackerToEdit) { tracker in
                 TrackerEditorSheet(tracker: tracker)
             }
+            .sheet(item: $challengeSheetItem) { item in
+                if let frame = challengeFrames.first(where: { $0.claude.itemId == item.itemId }) {
+                    ChallengeCompleteSheet(frame: frame, item: item, today: challengeToday) { challengeCompletions += 1 }
+                }
+            }
+            .sensoryFeedback(.success, trigger: challengeCompletions)
+            .onAppear(perform: reloadChallenges)
+            .onReceive(NotificationCenter.default.publisher(for: .claudeStoreDidChange)) { _ in reloadChallenges() }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in reloadChallenges() }
         }
     }
 
@@ -96,6 +114,24 @@ struct TrackerTab: View {
                 .frame(height: calculateListHeight())
             }
         }
+    }
+
+    private func reloadChallenges() {
+        challengeFrames = ClaudeStore.loadChallenges(from: .standard)
+        challengeToday = Date()
+    }
+
+    private var challengeItems: [ChallengeTodayItem] {
+        var entries = [String: Set<Date>](), notes = [String: [Date: String]]()
+        for tracker in challengeTrackers {
+            guard let id = tracker.challengeItemId else { continue }
+            for log in tracker.logs {
+                entries[id, default: []].insert(log.timestamp)
+                if let note = log.note { notes[id, default: [:]][log.timestamp] = note }
+            }
+        }
+        return ChallengeTodayState.items(frames: challengeFrames, entryDaysByItemId: entries, notesByItemId: notes,
+                                         today: challengeToday, calendar: .current, locale: .current)
     }
 
     // MARK: - List Height Calculation

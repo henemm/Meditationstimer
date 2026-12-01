@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Heute" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Heute"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Today"}}}},
+    "Tag %lld von %lld" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Tag %lld von %lld"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Day %lld of %lld"}}}},
+    "%lld Tage" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%lld Tage"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%lld days"}}}},
+    "Tagsüber" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Tagsüber"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Daytime"}}}},
+    "Abends" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abends"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Evening"}}}},
+    "Abschließen" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abschließen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Complete"}}}},
+    "Erledigt" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Erledigt"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Done"}}}},
+    "Tag %lld" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Tag %lld"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Day %lld"}}}},
+    "Notiz (freiwillig)" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Notiz (freiwillig)"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Note (optional)"}}}},
+    "Startet am %@." : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Startet am %@."}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Starts on %@."}}}},
+    "Die %lld Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender." : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Die %lld Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender."}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "The %lld days are over. You will find your notes on the individual days in the calendar."}}}},
     "Beim Antippen öffnen" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Beim Antippen öffnen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Open on tap"}}}},
     "Kein Ziel" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Kein Ziel"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "No target"}}}},
     "Programme" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Programme"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Programs"}}}},
