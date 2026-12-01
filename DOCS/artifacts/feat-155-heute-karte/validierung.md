@@ -25,3 +25,9 @@ Beide sind Code-Änderungen → zurück zu `phase6_implement`, Fix per `/50-impl
 
 ## Nebenbefund (nicht #155)
 Reihenfolge NoAlc/Stimmung unter der Karte wechselt zwischen Läufen (frischer Speicher je Lauf). Nur gemeldet, kein Ticket.
+
+## Stand nach Fix-Runde (2026-12-01, 23:45 MEZ) — Übergabe an Runde 2
+- Fix: Knopf „Abschließen“ kleine Kapsel, Notiz (Erledigt) und Beschreibung (Vor dem Start) kursiv/subheadline. Commit e2b9ccf.
+- Adversary Runde 3: VERIFIED (2 Runden, 27 Punkte), Screenshots dunkel+hell aller drei Zustände in `adv-shots/` (per `simctl ui appearance`). Unit 709/0/1 skip (qa_gate --run, 23:4x MEZ).
+- Nebenbefund an PO gemeldet (kein Ticket ohne PO-Ja): Titel bricht bei Dynamic Type XXXL im Wort um.
+- Offen für /60-validate Runde 2: AC-22 vollständige UI-Suite (nohup + Monitor, Sperrdatei, kein Parallellauf); AC-21-Beleg für die geänderten Zustände = `adv-shots/` (im Bericht verweisen); Spec-Compliance/Scope kurz bestätigen; dann Doku, phase8_complete, Auslieferung (AUTONOMY=auto).
