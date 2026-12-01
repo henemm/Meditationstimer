@@ -128,19 +128,33 @@ enum ClaudeStore {
         return try? JSONDecoder().decode([SmartReminder].self, from: data)
     }
 
-    /// Liest, wendet an, schreibt (Listen zuerst, `claudeState` zuletzt) und meldet nach dem Schreiben.
+    static let trackerStoreUnavailable = ClaudeApplyResult.rejected(
+        code: "TRACKER_STORE_UNAVAILABLE", reason: "Die Gewohnheiten sind gerade nicht erreichbar; bitte später neu liefern.")
+    static let trackerSaveFailed = ClaudeApplyResult.rejected(
+        code: "TRACKER_SAVE_FAILED", reason: "Die Gewohnheit ließ sich nicht speichern; bitte später neu liefern.")
+
+    /// #65: Snapshots der Claude-Gewohnheiten; nil, wenn eine `tracker`-Lieferung keinen lesbaren Speicher hat.
+    private static func trackerSnapshots(_ delivery: ClaudeDelivery, _ gateway: ClaudeTrackerGateway?) -> [ClaudeTrackerSnapshot]? {
+        if let gateway { return try? gateway.snapshots() }
+        return delivery.items.contains { if case .tracker = $0 { return true } else { return false } } ? nil : []
+    }
+
+    /// Liest, wendet an, schreibt (Gewohnheiten in SwiftData zuerst, dann Listen, `claudeState` zuletzt) und meldet danach.
     static func apply(_ delivery: ClaudeDelivery, in defaults: UserDefaults = .standard, lastSnapshotAt: Date?,
-                      now: Date = Date(), center: NotificationCenter? = .default) -> ClaudeApplyResult {
+                      now: Date = Date(), center: NotificationCenter? = .default,
+                      trackerGateway: ClaudeTrackerGateway? = nil) -> ClaudeApplyResult {
         let sets = loadSets(from: defaults, now: now), presets = loadPresets(from: defaults, now: now)
         if sets.state == .unreadable || presets.state == .unreadable { return unreadableResult }
         guard let reminders = loadReminders(from: defaults) else { return unreadableResult }
+        guard let trackers = trackerSnapshots(delivery, trackerGateway) else { return trackerStoreUnavailable }
         let old = loadState(from: defaults, now: now)
         let isNew = !old.log.contains { $0.deliveryId == delivery.deliveryId }
         let input = ClaudeApplyState(sets: sets.list, presets: presets.list, exercises: old.exercises, log: old.log,
-                                   reminders: reminders)
+                                   reminders: reminders, trackers: trackers)
         let (new, result) = applyToState(delivery, input, lastSnapshotAt, now)
 
         let wroteLists = isNew && result == .applied
+        if wroteLists, !new.trackerOps.isEmpty, trackerGateway?.perform(new.trackerOps) != true { return trackerSaveFailed }
         if wroteLists {
             if let data = try? JSONEncoder().encode(new.sets) { defaults.set(data, forKey: setsKey) }
             if let data = try? JSONEncoder().encode(new.presets) { defaults.set(data, forKey: presetsKey) }

@@ -395,7 +395,7 @@ final class TrackerSchemaMigrationTests: XCTestCase {
         XCTAssertNil(trackers.first?.challengeItemId)
     }
 
-    /// Verhalten: V1 = 1.0.0, V2 = 2.0.0, gleiche Entitäten, V2 nur um challengeItemId reicher.
+    /// Verhalten: V1 = 1.0.0, V2 = 2.0.0, gleiche Entitäten, V2 nur um challengeItemId (#63) und claudeOriginData (#65) reicher.
     func testSchemaVersionenUndFelder() throws {
         XCTAssertEqual(TrackerSchemaV1.versionIdentifier, Schema.Version(1, 0, 0))
         XCTAssertEqual(TrackerSchemaV2.versionIdentifier, Schema.Version(2, 0, 0))
@@ -405,7 +405,8 @@ final class TrackerSchemaMigrationTests: XCTestCase {
         XCTAssertEqual(Set(v2.entities.map(\.name)), ["Tracker", "TrackerLog"])
         let p1 = Set(try XCTUnwrap(v1.entities.first { $0.name == "Tracker" }).properties.map(\.name))
         let p2 = Set(try XCTUnwrap(v2.entities.first { $0.name == "Tracker" }).properties.map(\.name))
-        XCTAssertEqual(p2, p1.union(["challengeItemId"]))
+        XCTAssertEqual(p2, p1.union(["challengeItemId", "claudeOriginData"]))
         XCTAssertFalse(p1.contains("challengeItemId"))
+        XCTAssertFalse(p1.contains("claudeOriginData"))
     }
 }

@@ -15,10 +15,13 @@ import OSLog
     private let defaults: UserDefaults
     private let device: () throws -> UUID
     private let clock: () -> Date
+    private let trackerGateway: ClaudeTrackerGateway?   // #65: aus `modelContainer.mainContext`, genutzt auf dem Hauptakteur
     private var running = false
 
     init(account: AccountState, client: ServiceClient, defaults: UserDefaults = .standard,
-         device: @escaping () throws -> UUID, clock: @escaping () -> Date = Date.init) {
+         device: @escaping () throws -> UUID, clock: @escaping () -> Date = Date.init,
+         trackerGateway: ClaudeTrackerGateway? = nil) {
+        self.trackerGateway = trackerGateway
         self.account = account
         self.client = client
         self.defaults = defaults
@@ -71,7 +74,8 @@ import OSLog
 
     private func apply(_ raw: Data, _ snapshot: Date?) -> ClaudeApplyResult {
         do {
-            return ClaudeStore.apply(try ClaudeDelivery.read(raw), in: defaults, lastSnapshotAt: snapshot)
+            return ClaudeStore.apply(try ClaudeDelivery.read(raw), in: defaults, lastSnapshotAt: snapshot,
+                                     trackerGateway: trackerGateway)
         } catch {
             return .rejected(code: error.code, reason: error.reason)
         }

@@ -38,6 +38,15 @@ struct ClaudeReminder: Equatable {
     let lookbackHours: Int; let hour: Int; let minute: Int; let weekdays: [String]; let target: Target
 }
 
+/// Lesemodell einer Gewohnheit (#65); Typ und Modus gepaart geprueft, Abbildung auf `Tracker` im Gateway.
+struct ClaudeTracker: Codable, Equatable {
+    struct Level: Codable, Equatable { let name: String; let icon: String; let effect: StreakEffect }
+    struct Joker: Codable, Equatable { let earnEveryDays: Int; let maxOnHand: Int }
+    let itemId: String; let revision: Int; let name: String; let symbol: String
+    let type: TrackerType; let mode: TrackingMode; let dailyGoal: Int?
+    let levels: [Level]?; let joker: Joker?; let dayStartHour: Int?
+}
+
 struct ClaudeWithdrawal: Equatable { let itemId: String?; let packageId: String? }
 
 enum ClaudeItem: Equatable {
@@ -46,6 +55,7 @@ enum ClaudeItem: Equatable {
     case breath(ClaudeBreath)
     case withdrawal(ClaudeWithdrawal)
     case reminder(ClaudeReminder)
+    case tracker(ClaudeTracker)
     case unsupported(kind: String)
 }
 
@@ -63,7 +73,7 @@ struct ClaudeDelivery: Equatable {
     let package: ClaudePackage?
     let items: [ClaudeItem]
 
-    /// Liest Rohdaten. Ist alles lesbar und kommt reminder/challenge/tracker vor, lehnt die ganze Lieferung ab.
+    /// Liest Rohdaten. Ist alles lesbar und kommt challenge vor, lehnt die ganze Lieferung ab.
     static func read(_ data: Data) throws(ClaudeDeliveryError) -> ClaudeDelivery {
         guard let any = try? JSONSerialization.jsonObject(with: data), let root = any as? [String: Any] else {
             throw cannotRead("Die Datei ist kein lesbares JSON.")
@@ -138,8 +148,10 @@ struct ClaudeDelivery: Equatable {
             return .withdrawal(ClaudeWithdrawal(itemId: r["itemId"] as? String, packageId: r["packageId"] as? String))
         case "reminder":
             return .reminder(try readReminder(r))
-        case "challenge", "tracker":
+        case "challenge":
             return .unsupported(kind: kind)
+        case "tracker":
+            return .tracker(try readTracker(r))
         default:
             throw cannotRead("Unbekannte Art \"\(kind)\" in der Lieferung.")
         }
@@ -172,6 +184,42 @@ struct ClaudeDelivery: Equatable {
                               title: try Field.string(r, "title"), message: try Field.string(r, "message"),
                               lookbackHours: hours, hour: h, minute: m, weekdays: days,
                               target: ClaudeReminder.Target(type: type, targetId: id))
+    }
+
+    private static let trackerModes: [TrackerType: Set<TrackingMode>] = [
+        .good: [.counter, .yesNo, .levels], .saboteur: [.awareness, .avoidance, .levels]]
+
+    /// #65: Prueft nur, was zum sicheren Abbilden noetig ist (Festlegung 1); den Rest prueft der Dienst.
+    private static func readTracker(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeTracker {
+        guard let type = TrackerType(rawValue: try Field.string(r, "type")),
+              let mode = TrackingMode(rawValue: try Field.string(r, "mode")),
+              trackerModes[type]?.contains(mode) == true else { throw cannotRead("Typ oder Modus der Gewohnheit ist nicht lesbar.") }
+        let goal = r["dailyGoal"] == nil ? nil : try Field.int(r, "dailyGoal")
+        let hour = r["dayStartHour"] == nil ? nil : try Field.int(r, "dayStartHour")
+        guard goal.map({ (1...100).contains($0) }) ?? true, hour.map({ (0...23).contains($0) }) ?? true else {
+            throw cannotRead("Tagesziel oder Tagesbeginn der Gewohnheit liegt außerhalb der Grenzen.")
+        }
+        var levels: [ClaudeTracker.Level]?
+        if mode == .levels {
+            var list: [ClaudeTracker.Level] = []
+            for entry in try Field.array(r, "levels") {
+                let o = try Field.object(entry, "levels")
+                guard let effect = StreakEffect(rawValue: try Field.string(o, "effect")) else { throw cannotRead("Eine Stufe der Gewohnheit hat keine lesbare Wirkung.") }
+                list.append(ClaudeTracker.Level(name: try Field.string(o, "name"), icon: try Field.string(o, "icon"), effect: effect))
+            }
+            guard (2...5).contains(list.count), list.contains(where: { $0.effect == .success }) else { throw cannotRead("Die Gewohnheit braucht 2 bis 5 Stufen, mindestens eine davon Erfolg.") }
+            levels = list
+        }
+        var joker: ClaudeTracker.Joker?
+        if let raw = r["joker"] {
+            let j = try Field.object(raw, "joker")
+            let every = try Field.int(j, "earnEveryDays"), most = try Field.int(j, "maxOnHand")
+            guard every > 0, most > 0 else { throw cannotRead("Der Joker der Gewohnheit ist nicht lesbar.") }
+            joker = ClaudeTracker.Joker(earnEveryDays: every, maxOnHand: most)
+        }
+        return ClaudeTracker(itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
+                             name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"), type: type, mode: mode,
+                             dailyGoal: goal, levels: levels, joker: joker, dayStartHour: hour)
     }
 
     /// Feldzugriffe; jeder Fehler ist APP_CANNOT_READ mit deutschem Grund.

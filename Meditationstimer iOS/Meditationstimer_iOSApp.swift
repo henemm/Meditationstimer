@@ -38,21 +38,22 @@ struct Meditationstimer_iOSApp: App {
         modelContainer = Self.makeModelContainer()
         Self.sharedModelContainer = modelContainer
         claudeAccount = ClaudeWiring.makeAccount(info: Bundle.main.infoDictionary, arguments: CommandLine.arguments)
-        claudeSync = Self.makeClaudeSync(account: claudeAccount)
+        claudeSync = Self.makeClaudeSync(account: claudeAccount, container: modelContainer)
         let stale = Activity<MeditationAttributes>.activities   // #15: Reste einer beendeten Sitzung
         Task { await LiveActivityController.endStale(stale) }
         _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
         #if DEBUG
-        Self.applyUITestDeliveryAtStart()
+        Self.applyUITestDeliveryAtStart(container: modelContainer)
         if let t = Self.uitestReminderTap(), t.delay <= 0 { ReminderRouter.shared.pending = t.target }
         #endif
     }
 
-    private static func makeClaudeSync(account: AccountState?) -> ClaudeSync? {
+    private static func makeClaudeSync(account: AccountState?, container: ModelContainer) -> ClaudeSync? {
         guard let account, !ClaudeSync.isSilent(arguments: CommandLine.arguments,
                                                 environment: ProcessInfo.processInfo.environment) else { return nil }
         let client = ServiceClient(baseURL: ClaudeWiring.serviceURL(info: Bundle.main.infoDictionary))
-        return ClaudeSync(account: account, client: client, device: { try DeviceIdentity().current() })
+        return ClaudeSync(account: account, client: client, device: { try DeviceIdentity().current() },
+                          trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
 
     /// Builds the SwiftData container. DEBUG-only UI-test switches:
@@ -96,7 +97,7 @@ struct Meditationstimer_iOSApp: App {
                 .modelContainer(modelContainer)
                 .environment(\.claudeAccount, claudeAccount)
                 #if DEBUG
-                .task { await Self.applyUITestDeliveryDelayed() }
+                .task { await Self.applyUITestDeliveryDelayed(container: modelContainer) }
                 .task { await Self.applyUITestReminderTapDelayed() }
                 #endif
                 .task { _ = await claudeSync?.run() }
@@ -122,15 +123,19 @@ struct Meditationstimer_iOSApp: App {
         return (d, env["UITEST_CLAUDE_DELAY"].flatMap(Double.init) ?? 0)
     }
 
-    private static func applyUITestDeliveryAtStart() {
-        if let t = uitestDelivery(), t.delay <= 0 { _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date()) }
+    @MainActor
+    private static func applyUITestDeliveryAtStart(container: ModelContainer) {
+        guard let t = uitestDelivery(), t.delay <= 0 else { return }
+        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date(),
+                              trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
 
     @MainActor
-    private static func applyUITestDeliveryDelayed() async {
+    private static func applyUITestDeliveryDelayed(container: ModelContainer) async {
         guard let t = uitestDelivery(), t.delay > 0 else { return }
         try? await Task.sleep(for: .seconds(t.delay))
-        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date())
+        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date(),
+                              trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
 
     /// DEBUG-only (#61 Runde 61-2): `uitest-reminder-tap` simuliert den Mitteilungstipp mit `UITEST_REMINDER_TARGET`

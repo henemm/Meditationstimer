@@ -238,6 +238,8 @@ final class Tracker {
     var smartReminderID: UUID?
     var defaultLookbackHours: Int = 24
 
+    /// #65: Herkunft einer von Claude angelegten Gewohnheit (JSON, nil = eigene); Zugriff ueber `claudeOrigin` (iOS)
+    var claudeOriginData: Data?
     /// #63: Claude-Challenge, die diesen Tracker angelegt hat (nil = keine)
     var challengeItemId: String? = nil
 
