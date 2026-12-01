@@ -1,14 +1,14 @@
 ---
 spec_file: DOCS/specs/features/feature-63-1-tracker-datenbank-versionieren.md
-spec_sha256: 4f73bf0927e5f4a1ade2f8c8cf52d62c03f956dd888a7f96bc2d497ac763a246
-spec_frozen_sha256: 21502092e9d1a1cd0802bf70c03aaff42669f314cd163d771a3c040857f2aeef
+spec_sha256: 7cdab88a12b3b2d4e5efceb35a2c28f9b12e9a5e83667efcc87e9ff58e5dbbc5
+spec_frozen_sha256: a5b0a0f36f8fd4f862a76948e5613584d8b61ca5eba27a63f248da2f7d80371b
 ---
 
 # PO-Briefing: feat-63-impuls-challenge
 
 - **Spec:** DOCS/specs/features/feature-63-1-tracker-datenbank-versionieren.md
 - **Issue:** #63
-- **Erstellt:** 2026-11-30
+- **Erstellt:** 2026-12-01
 
 ## Was gebaut wird
 
