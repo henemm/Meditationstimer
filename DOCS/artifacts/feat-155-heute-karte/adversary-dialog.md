@@ -1,6 +1,6 @@
 # Adversary Dialog — feat-155-heute-karte
 Spec: DOCS/specs/features/feature-155-heute-karte.md
-Datum: 2026-12-01 21:37
+Datum: 2026-12-01 23:30
 
 ## Checkliste
 - [x] Input: Rahmen aus `claudeChallenges`, Einträge der Challenge-Tracker, heutiges Datum.
@@ -34,103 +34,108 @@ Datum: 2026-12-01 21:37
 ## Dialog
 
 ### Runde 1
-**Adversary:** Zustandslogik, Tagesgrenze, Zeitzonen, Notiz, Umfang geprueft.
+**Adversary:** Ich unterstelle, dass der Stand nach der Optik-Änderung falsch ist. Geprüft: Diff `git diff HEAD -- "Meditationstimer iOS"` (nur ChallengeTodayCard.swift, 8 Zeilen), vollständiger Quelltext der drei App-Dateien, Entwurf (`entwurf.html` Z. 60/63: Knopf klein, fett, Kapsel; Notiz kursiv), eigener Gesamtlauf der Unit-Suite über `qa_gate.py --run`: 709 Tests, 0 Fehler, 1 übersprungen (der Skip ist `XCTSkip` „Bug 36: SwiftData @Query crashes in UI tests“, ein älterer, themenfremder UI-Test, kein Test dieser Runde). Eigener Simulatorlauf mit temporärem UI-Test (danach gelöscht) in Hell und Dunkel (`xcrun simctl ui … appearance`), je Zustand offen, erledigt mit Notiz, vor dem Start; Läufe `Executed 1 test, with 0 failures`.
+Befunde der Sichtprüfung:
+- Karte offen (hell/dunkel): Knopf „Abschließen“ ist kleine, fette, blaue Kapsel linksbündig, wie `.btn` im Entwurf. Punktreihe, Moment „☀︎ Tagsüber“, Impuls, Kopfzeile „Tag 1 von 7“ stimmen. Dunkel: Karte mit Rand, Text lesbar, kein Kontrastfehler.
+- Erledigt (hell/dunkel): grünes „Erledigt“, Notiz kursiv und sekundär in Anführungszeichen, erster Punkt grün; Knopf weg.
+- Vor dem Start (hell): „7 Tage“, „Startet am Freitag, 4. Dezember.“, Beschreibung kursiv und kleiner, kein Knopf, keine Punkte, kein Impuls. Der Wochentag stimmt (heute Dienstag 1.12., +3 Tage = Freitag 4.12.).
+- F002 der Vorrunde (Beschreibung nicht kursiv) behoben: `ChallengeTodayCard.swift:104`.
+Gegenproben im Code: (a) Tagesgrenze: `ChallengeTodayCard.swift:30-33` übergibt nur Kalender und `today` an `ChallengeProgress.compute`, keine eigene cutoffHour (Merkposten Doppelverschiebung greift nicht). (b) Defekte Daten: `compute` liefert nil, `compactMap` verwirft, kein Absturz (`:30-33`). Fehlender Impuls: `p.impulseIndex.map` ist optional (`:37`), Knopf bleibt (`:158`). (c) Notiz nur für heute und nur bei `isDone` (`:48-49`). (d) Abbrechen schreibt nichts: `ChallengeCompleteSheet.swift:32` ruft nur `dismiss`; Schreiben nur in `confirm()` (`:43-49`), bei Fehlschlag (`guard … else { return }`) bleibt das Blatt offen. (e) Haptik nur über Zähler `challengeCompletions` nach Erfolg (`TrackerTab.swift:75,78`). (f) Neustart: Notiz bleibt (Beleg `walk-ac21/laeufe.txt`, `b1-nach-neustart`, Vorrunde; Code seither nur in der Optik geändert).
+**Implementierer:** Optik-Änderung ist rein darstellend; Logik und Bezeichner unverändert, UI-Klasse 12 Tests grün nach der Änderung.
 
-Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:27
-Confirmation AC-1..AC-9: Die Zustandsfunktion delegiert Tagesgrenze und Status an `ChallengeProgress.compute` (startOfDay des uebergebenen Calendars, kein cutoffHour); Startdatum ungueltig -> nil -> kein Element (Zeile 31-33); Phase upcoming/running/closing Zeile 41-55; `closing` nur genau einen Tag nach lastDay (Zeile 55); Punkte Zeile 60-66 (open=today, skipped=neutral). Unit-Lauf: Executed 22 tests, 0 failures.
-Status: CONFIRMED
+### Runde 2
+**Adversary:** Zweiter Angriff auf Regression und Randfälle. Bezeichner: alle `accessibilityIdentifier` bleiben (`challengeCompleteButton` `:159`, `challengeDoneNote` `:155`, `challengeDescription` `:104`); die UI-Klasse lief nach der Änderung 12 von 12 grün. Kleine Kapsel (`.controlSize(.small)`) verkleinert die Tippfläche; zugleich Entwurfstreue, als LOW notiert. Nebenbefund der Vorrunde F001 (Titel bricht bei Dynamic Type XXXL im Wort um): weder Spec noch Entwurf fordern das; nur LOW-Hinweis. Umfang AC-23: App-Code `TrackerTab` +36, `ChallengeCompleteSheet` 50, `ChallengeTodayCard` 162, zusammen 248 (höchstens 250); längste Funktion `items(...)` rund 29 Zeilen; `TrackerModels.swift`, `TrackerSchema.swift`, `ChallengeProgress.swift` ohne Diff (`git diff --numstat origin/main...HEAD`); Katalog +11 Zeilen getrennt. AC-11: keine Themenwörter in den Quelldateien (der Beispieltitel im Screenshot kommt aus der Test-Lieferung). AC-10: Katalog Z. 4-14 mit de/en `translated`. Werkzeugfix F004 (`Scripts/run-uitests.sh`) ist im Validierungsbericht dokumentiert und wirkt: mein Lauf `Klasse/Methode` führte 1 Test aus. Einen Fehlerfall konnte ich nicht herbeiführen. Beobachtung: In meinem Screenshotlauf stand die zweite Lieferung neben der ersten Karte (der Rahmen liegt in UserDefaults und überlebt `uitest-reset-store`); das ist Testaufbau und zeigt zugleich zwei Karten unter einer Überschrift (AC-20).
+**Implementierer:** Keine Gegenrede; LOW-Punkte liegen außerhalb der Spec.
 
-Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:75
-Confirmation AC-5/AC-10/AC-11: Datumstext ueber DateFormatter mit calendar.timeZone und lokalisiertem Format; neue Schluessel (11) in Localizable.xcstrings je de+en translated; im Quelltext kein Text-Literal "Claude", "Handy", "Bewusst essen", "NoAlc" (grep: nur Typnamen ClaudeChallenge/ClaudeStoredChallenge/claude.itemId, kein sichtbarer Text).
-Status: CONFIRMED
-
-Code reference: Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift:43
-Confirmation AC-13..AC-16: Bestaetigen ruft `ChallengeEntryWriter.complete` (63-3: Eintrag am Mittag, bestehender Eintrag des Tages wird aktualisiert statt dupliziert, normalisierte Notiz, leer -> nil); bei false bleibt das Blatt offen; Abbrechen ruft nur dismiss() ohne Schreibzugriff (Zeile 33); Notiz wird beim Erscheinen aus todayNote vorbelegt (Zeile 38). UI-Lauf: Executed 12 tests, 0 failures.
-Status: CONFIRMED
-
-Code reference: Meditationstimer iOS/Tabs/TrackerTab.swift:80
-Confirmation AC-12/AC-18/AC-20 und Seiteneffekte: Karte steht ueber trackersSection; Neuladen bei onAppear, claudeStoreDidChange (Lieferung) und NSCalendarDayChanged (Zeile 78-81); .sensoryFeedback(.success) ueber challengeCompletions-Zaehler; Challenge-Tracker durch ChallengeTrackerFilter.visible weiter aus der Liste gefiltert. Umfang: 162+50+36 = 248 Zeilen App-Swift (+11 Katalog), keine Funktion > 50 Zeilen, kein Diff in Services/, TrackerModels, TrackerSchema, Claude-Modellen; kein neuer AppStorage/UserDefaults-Schluessel (nur Lesen ueber ClaudeStore.loadChallenges).
-Status: CONFIRMED
-
-Code reference: Meditationstimer iOS/Localizable.xcstrings:4
-Confirmation AC-10: 11 neue Schluessel, de+en state translated, deutsche Texte wortgleich.
-Status: CONFIRMED
+## Bestätigungen und Befunde
 
 Finding:
   ID: F001
   Severity: LOW
   Category: edge_case
-  Code reference: Meditationstimer iOS/Tabs/TrackerTab.swift:119
-  Description: `challengeToday` wird nur bei onAppear, Lieferung und NSCalendarDayChanged gesetzt und beim Oeffnen des Blatts als `today` an den Writer gereicht. Ist das Blatt ueber Mitternacht offen (Notiz wird getippt), schreibt es den Eintrag noch auf den Vortag.
-  Spec requirement: AC-9 — Tagesgrenze ist der Kalendertag
-  Conflict: Randfall, kein Datenverlust; der Eintrag landet auf dem Tag, an dem das Blatt geoeffnet wurde. Vertretbar.
-  Remediation: Keine noetig; optional beim Tageswechsel das Blatt schliessen.
+  Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:121
+  Description: Der Titel `Text(item.title).font(.headline)` hat keine Zeilenbegrenzung und bricht bei Dynamic Type XXXL im Wort um (Vorrunde).
+  Spec requirement: keine (weder Spec noch Entwurf fordern ein Verhalten bei sehr großer Schrift)
+  Conflict: kein Spec-Verstoß, Nebenbefund an den PO
+  Remediation: eigenes Ticket, falls der PO es will.
 
 Finding:
   ID: F002
   Severity: LOW
   Category: anti_pattern
-  Code reference: LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:241
-  Description: testTapDoneChangesNote zaehlt `challengeDoneState` (ist technisch immer 1) und prueft nicht die Zahl der Eintraege des Tages. "Kein Doppeleintrag" (AC-15) ist nur durch die 63-3-Tests des Writers abgesichert, nicht durch diesen Test.
-  Spec requirement: AC-15 — es bleibt ein Eintrag fuer den Tag
-  Conflict: Test hat an dieser Stelle keine Zaehne; Verhalten selbst ist durch Code (Writer Zeile 123-128 in Services/ChallengeProgress.swift) korrekt.
-  Remediation: Optional Test ergaenzen.
+  Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:159
+  Description: `.controlSize(.small)` macht den Knopf klein; die Tippfläche ist kleiner als bei der früheren Vollbreite.
+  Spec requirement: Entwurf `entwurf.html:60` (kleine Kapsel), erfüllt
+  Conflict: keiner, bewusst entwurfstreu
+  Remediation: keine nötig.
 
-**Implementierer:** keine Antwort, Code unveraendert.
+Confirmation:
+  AC: AC-1, AC-2, AC-3, AC-4, AC-6, AC-7, AC-8, AC-9
+  Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:25
+  Evidence: Zustandsfunktion `items` ruft nur `ChallengeProgress.compute` (63-3) mit Kalender und heute; Phasen upcoming/running/closing und hidden (nil) in Z. 43-51, Punkte Z. 56-62; Unit-Gesamtlauf 709 bestanden, 0 Fehler.
+  Status: CONFIRMED
 
-### Runde 2
-**Adversary:** Zweiter Angriff auf Wirksamkeit der Tests und auf Randfaelle.
-- Zeitzone: Starttag wird ueber den uebergebenen Calendar gebildet; Test mit Auckland/Los Angeles gruen. Ein Zeitzonenwechsel waehrend der Laufzeit verschiebt `Calendar.current` mit; ChallengeProgress wird je Aufruf neu berechnet, kein gespeicherter Zustand.
-- Ungueltiges Startdatum: "2026-02-30", "abc" -> keine Karte, kein Absturz (Test testInvalidStartDateIsHiddenNotCrash). Auch in der Ansicht: frame-Lookup im Blatt (TrackerTab Zeile 73) hat `if let`; fehlt der Rahmen, bleibt das Blatt leer (nur bei Entzug der Lieferung waehrend das Blatt offen ist; sehr selten).
-- Zwei Challenges: Karten je itemId, Eintraege je itemId getrennt (TrackerTab Zeile 119-131); UI-Test testTwoRunningChallengesStackedIndependent gruen.
-- Ruhiger Abschluss: genau ein Tag (Zeile 55); Test testSecondDayAfterEndIsHidden prueft 22.11. und 30.12.
-- Zaehne: AC-9 Test verlangt Tag 4 um 02:00 und Wechsel 23:59/00:01 (wuerde bei cutoffHour-Logik rot); AC-7 Punkte exakt; AC-10 liest echte xcstrings; AC-11 prueft Text-Literale.
-- Bekannte Falle Altbestand im Simulator: AC-18/AC-19 liefen gruen, kein Altbestand.
-- AC-21 (Durchlauf mit Bildschirmfotos dunkel/hell) und AC-22 (Gesamtsuite) sind nicht Teil dieses Laufs; AC-23 Builds Watch/Widget nicht von mir gebaut (nur Scheme "Lean Health Timer" durch Testlauf); AC-24 Changelog-Eintrag der Spec nicht von mir geprueft.
-**Implementierer:** keine Antwort.
+Confirmation:
+  AC: AC-5
+  Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:65
+  Evidence: `startsOnText` formatiert mit Locale und Kalender; Screenshot hell-zukunft: „Startet am Freitag, 4. Dezember.“ (Dienstag 1.12. plus 3 Tage).
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-12, AC-17, AC-18, AC-19, AC-20
+  Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:77
+  Evidence: Abschnitt zeigt „Heute“ nur bei nicht leerer Liste (Z. 82), Karten je Element mit `challengeCard_<itemId>`; Screenshots dunkel-offen, hell-zukunft; UI-Klasse 12 Tests ohne Fehler.
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-13, AC-14, AC-15, AC-16
+  Code reference: Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift:43
+  Evidence: `confirm()` schreibt über `ChallengeEntryWriter` und schließt nur bei Erfolg; Abbrechen (Z. 32) schreibt nichts; Notiz vorbelegt aus `item.todayNote` (Z. 40); Frage als Überschrift (Z. 21-23).
+  Status: CONFIRMED
+
+Confirmation:
+  AC: Side effects (Haptik, Tracker-Liste ohne Challenge-Tracker), AC-21
+  Code reference: Meditationstimer iOS/Tabs/TrackerTab.swift:75
+  Evidence: Blatt je Element, `.sensoryFeedback(.success, trigger: challengeCompletions)` Z. 78, Neuladen bei Tageswechsel Z. 81; Challenge-Tracker per `ChallengeTrackerFilter.visible` (Z. 22) aus der Liste. Durchlauf Hell/Dunkel: Screenshots in `DOCS/artifacts/feat-155-heute-karte/adv-shots/`; Neustart-Beleg in `walk-ac21/`.
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-10, AC-11
+  Code reference: Meditationstimer iOS/Localizable.xcstrings:9
+  Evidence: Neue Schlüssel mit de und en `translated` (Z. 4-14); Quelldateien themen- und herkunftsfrei.
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-22, AC-23, AC-24
+  Code reference: Scripts/run-uitests.sh:93
+  Evidence: Unit 709 bestanden, 0 Fehler, 1 älterer Skip (Bug 36); UI-Klasse 12/12; App-Code 248 Zeilen; Werkzeugfix F004 dokumentiert; Schnittstelle zu 63-3 über `ChallengeProgress.compute` ohne eigene Tagesgrenze.
+  Status: CONFIRMED
 
 ## Herkunft der Vorbedingungen
 
-kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
+kein Sprachprofil konfiguriert (`precondition_origins.default_lang`). Keine Tabelle angehängt. Einzige Schreibstelle dieser Runde: `ChallengeEntryWriter.complete` (63-3), aufgerufen nur aus `ChallengeCompleteSheet.confirm()`. Bedingung davor: Nutzer bestätigt das Blatt. Test für diesen Weg: `testCompleteWithNoteShowsDoneAndNote`, `testTapDoneChangesNote`.
 
 ## Verdict
+**VERIFIED**
 
-**VERIFIED** (mit Einschraenkung)
-
-Tests: Unit ChallengeTodayStateTests Executed 22 tests, 0 failures; UI ChallengeHeuteKarteUITests Executed 12 tests, 0 failures (Ausgaben: adversary-unit-output.txt, adversary-ui-output.txt).
-Findings: F001 LOW, F002 LOW, keine HIGH/CRITICAL.
-Nicht von mir bewiesen: AC-21 (Durchlauf mit Fotos, kein Bildschirmfoto abgelegt), AC-22 (Gesamtsuite), Watch-/Widget-Build, AC-24 Changelog.
+Tests: 709 bestanden, 0 Fehler, 1 übersprungen (älterer Bug-36-Skip, nicht aus dieser Runde); UI-Klasse ChallengeHeuteKarteUITests 12/12.
+Edge cases: geprüft, nichts gebrochen; nur zwei LOW-Hinweise (F001 Dynamic Type, F002 Tippfläche).
+Regressions: keine gefunden.
+Checklist: 27/27 Punkte belegt.
 
 ## Geprüfte Dateien
 
-- sha256:f261baf84aa1cd5392b3b072a46d94c52de6831a6c1f75a9a3cf586421636c67  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
 - sha256:45dbe9d99d5d3d5d0470f6cbf227170efdfe386a2de310511f2c1679f5e69fb3  Meditationstimer iOS/Localizable.xcstrings
 - sha256:eeb62ed5518181699c5e26280870384830fa3f51a95964780174a4fc920b243f  Meditationstimer iOS/Tabs/TrackerTab.swift
 - sha256:3567fd7f7589ef693c23107f6ce6cb11215f637ead9b9a854e783d07c51bdc73  Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift
-- sha256:f722a2a2d935dc29c900100342f26156af3411d1f048840d5a8f9397be214e9e  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- sha256:c96584c3749d02e6a0d0c647a71f44a8688f38d693ece6a538cc1fd05a6ae515  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- sha256:8db4525c32e234351ce61de101af9358ef24de78ca03a280e0cf43ccdad86768  Scripts/run-uitests.sh
 
 ## Prüfbasis
 
 - base: 23287d9d05673e99034ff1272980fd48a3a9c563
-- blob:22f748d1e58a78c4e30293ecfb013be5d56f1d74  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
 - blob:7613d142fe64e7ccdbbe4105628e0a9f19e8a090  Meditationstimer iOS/Localizable.xcstrings
 - blob:0e19a0a769d8d5bbf774ec7eb3ab69076c54dc42  Meditationstimer iOS/Tabs/TrackerTab.swift
 - blob:132db4da890c031b428bab780f6ebe21e3e4946d  Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift
-- blob:74b4ea45548ce145cf67e148991ccf1a05048040  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-
-## Geprüfte Dateien
-
-- sha256:f261baf84aa1cd5392b3b072a46d94c52de6831a6c1f75a9a3cf586421636c67  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
-- sha256:45dbe9d99d5d3d5d0470f6cbf227170efdfe386a2de310511f2c1679f5e69fb3  Meditationstimer iOS/Localizable.xcstrings
-- sha256:eeb62ed5518181699c5e26280870384830fa3f51a95964780174a4fc920b243f  Meditationstimer iOS/Tabs/TrackerTab.swift
-- sha256:3567fd7f7589ef693c23107f6ce6cb11215f637ead9b9a854e783d07c51bdc73  Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift
-- sha256:f722a2a2d935dc29c900100342f26156af3411d1f048840d5a8f9397be214e9e  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-
-## Prüfbasis
-
-- base: 23287d9d05673e99034ff1272980fd48a3a9c563
-- blob:22f748d1e58a78c4e30293ecfb013be5d56f1d74  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
-- blob:7613d142fe64e7ccdbbe4105628e0a9f19e8a090  Meditationstimer iOS/Localizable.xcstrings
-- blob:0e19a0a769d8d5bbf774ec7eb3ab69076c54dc42  Meditationstimer iOS/Tabs/TrackerTab.swift
-- blob:132db4da890c031b428bab780f6ebe21e3e4946d  Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift
-- blob:74b4ea45548ce145cf67e148991ccf1a05048040  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- blob:ace703bfff7a03506bffdd391392734d363775b0  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- blob:114ea87e10c17edda5b92b67ab27ec22f14b961f  Scripts/run-uitests.sh

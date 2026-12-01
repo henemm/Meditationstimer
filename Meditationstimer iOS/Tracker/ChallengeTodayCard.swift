@@ -101,7 +101,7 @@ struct ChallengeTodayCard: View {
                 case .upcoming:
                     if let text = item.startsOnText { Text(text).accessibilityIdentifier("challengeStartsOn") }
                     if let text = item.description {
-                        Text(text).foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
+                        Text(text).font(.subheadline).italic().foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
                     }
                 case .running: runningBody
                 case .closing:
@@ -151,12 +151,12 @@ struct ChallengeTodayCard: View {
             }
             .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState")
             if let note = item.todayNote {
-                Text(verbatim: "„\(note)“").font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: "„\(note)“").font(.subheadline).italic().foregroundStyle(.secondary)
                     .accessibilityIdentifier("challengeDoneNote")
             }
         } else {
-            Button(action: onOpen) { Text("Abschließen").frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent).accessibilityIdentifier("challengeCompleteButton")
+            Button(action: onOpen) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule).controlSize(.small).accessibilityIdentifier("challengeCompleteButton")
         }
     }
 }
