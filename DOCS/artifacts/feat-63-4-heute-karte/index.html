@@ -1,0 +1,209 @@
+<title>Heute-Karte Impuls-Challenge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Abschnitte Heute / Entwurf A / Alternative B; je Zustand ein Telefon hell, darunter dasselbe dunkel */
+:root{--bg:#f3f4f7;--fg:#1b1d22;--muted:#5d6370;--line:#dde0e6;--panel:#ffffff;--accent:#0a6be0;
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--fg:#eceef2;--muted:#a2a8b4;--line:#2b2f37;--panel:#1a1d23;--accent:#5aa6ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--fg:#eceef2;--muted:#a2a8b4;--line:#2b2f37;--panel:#1a1d23;--accent:#5aa6ff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem}h2{font-size:1.35rem}h3{font-size:1rem}
+p{margin:0;max-width:70ch}
+.lead,section{display:grid;gap:14px}
+.tag{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+figure{margin:0;display:grid;gap:8px;width:280px;max-width:100%}
+figcaption{font-size:.85rem;color:var(--muted);min-width:0}
+figure img{width:100%;border-radius:26px;border:1px solid var(--line)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;max-width:820px}
+.note ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.tw{overflow-x:auto}
+table.texts{border-collapse:collapse;font-size:.92rem}
+.texts td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
+.texts td:first-child{color:var(--muted);white-space:nowrap}
+/* ---- iOS-Nachbau mit festen Systemfarben je Telefon ---- */
+.ph{width:280px;max-width:100%;border-radius:26px;overflow:hidden;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:13px;padding:12px 12px 16px;display:grid;gap:9px;border:1px solid var(--line);background:var(--g);color:var(--t)}
+.ph.l{--g:#f2f2f4;--c:#f7f7f8;--cb:rgba(255,255,255,.7);--t:#000;--s:#8a8a8e;--b:#007aff;--bt:#ffffff;--tint:#e3effd;--ok:#2e9e4c;--okbg:#e4f5e8;--in:#e9e9ee;--hl:#007aff;--gtile:#cde8d6;--ytile:#f3eac4;--rtile:#f2cfd3}
+.ph.d{--g:#000;--c:#1c1c1e;--cb:rgba(255,255,255,.12);--t:#fff;--s:#98989f;--b:#0a84ff;--bt:#ffffff;--tint:#13263d;--ok:#30d158;--okbg:#14301d;--in:#2c2c2e;--hl:#0a84ff;--gtile:#1f3a29;--ytile:#3a3420;--rtile:#3d2124}
+.top{display:flex;justify-content:flex-end}
+.pill{border:1px solid var(--cb);background:var(--c);border-radius:99px;padding:3px 11px;font-size:12px}
+.sec{color:var(--s);font-size:15px;padding:2px 4px 0}
+.card{background:var(--c);border:1px solid var(--cb);border-radius:16px;padding:11px 12px;display:grid;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.hd{display:flex;align-items:center;gap:8px}
+.emo{font-size:18px}
+.ttl{font-weight:600;font-size:14.5px}
+.sp{flex:1}
+.cnt{font-size:11.5px;color:var(--s);font-variant-numeric:tabular-nums;white-space:nowrap}
+.imp{font-size:13px;line-height:1.38}
+.mom{font-size:11px;color:var(--s);display:flex;gap:4px;align-items:center}
+.btn{background:var(--b);color:var(--bt);border-radius:99px;text-align:center;padding:7px 0;font-weight:600;font-size:13px}
+.btn.soft{background:var(--tint);color:var(--b)}
+.done{display:flex;gap:6px;align-items:center;color:var(--ok);font-weight:600;font-size:12.5px}
+.noteq{font-size:12.5px;color:var(--s);font-style:italic;line-height:1.35}
+.link{color:var(--b);font-size:12.5px}
+.quiet{font-size:12.5px;color:var(--s);line-height:1.4}
+.tiles{display:flex;gap:5px}
+.tiles span{flex:1;height:30px;border-radius:8px;background:var(--gtile)}
+.tiles.n span:nth-child(2){background:var(--ytile)}.tiles.n span:nth-child(3){background:var(--rtile)}
+.ng{font-size:11px;color:var(--s);text-align:center}
+.new{outline:2px dashed var(--hl);outline-offset:3px;border-radius:16px}
+.dots{display:flex;gap:5px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dots i.o{background:none;border:1.5px solid var(--s);width:6px;height:6px}
+.dots i.f{background:var(--in)}
+/* kompakte Zeile (Alternative B) */
+.cr{display:flex;align-items:center;gap:8px}
+.circ{width:26px;height:26px;border-radius:50%;border:2px solid var(--b);flex:none}
+.circ.ok{background:var(--ok);border-color:var(--ok);position:relative}
+.circ.ok::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* Blatt */
+.sheet{background:var(--c);border-radius:16px 16px 0 0;padding:10px 12px 60px;display:grid;gap:10px;margin-top:40px;border:1px solid var(--cb)}
+.snav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.snav b{font-weight:600}
+.field{background:var(--in);border-radius:10px;padding:10px;min-height:60px;color:var(--s);font-size:13px}
+.dim{opacity:.35}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+
+<div class="wrap">
+<header class="lead">
+<span class="tag">#63 · Runde 63-4 · Entwurf zur Freigabe</span>
+<h1>Der Impuls des Tages im Tracker-Reiter</h1>
+<p>Wenn Claude dir eine Impuls-Challenge liefert, siehst du sie heute nirgends. Neu: Oben im Tracker-Reiter steht der Abschnitt „Heute“ mit einer Karte je Challenge. Darauf der Impuls des Tages und „Tag 5 von 7“. Ein Tipp schließt ihn ab, auf Wunsch mit Notiz. Gestrichelt umrandet ist, was neu ist; alles andere bleibt wie heute.</p>
+<p>Beispiel ist die Test-Challenge „Bewusst essen“ (7 Abend-Impulse mit Nachfrage „Was hast du bemerkt?“).</p>
+</header>
+
+<section>
+<span class="tag">Heute (Aufnahme aus dem Simulator, Challenge bereits angenommen)</span>
+<h2>Die angenommene Challenge ist unsichtbar</h2>
+<div class="row">
+<figure><img src="heute-hell.png" alt="Tracker-Reiter heute mit Stimmung und NoAlc, keine Spur der Challenge"><figcaption>Tracker-Reiter, hell. Die Challenge ist angenommen, aber nirgends zu sehen.</figcaption></figure>
+</div>
+</section>
+
+<section>
+<span class="tag">Entwurf A · Empfehlung</span>
+<h2>Karte mit Impuls und Knopf „Abschließen“</h2>
+<p>Der Impuls steht ausgeschrieben auf der Karte, damit du ihn beim Öffnen sofort liest. Die Karte folgt den Tracker-Karten (gleiche Glasfläche, Symbol links, Name fett). Je Zustand zuerst hell, darunter dunkel.</p>
+<div class="row" id="rowA">
+
+<figure data-pair><div class="ph l">
+ <div class="top"><span class="pill">Bearbeiten</span></div>
+ <div class="sec new">Heute</div>
+ <div class="card new">
+  <div class="hd"><span class="emo">🍎</span><span class="ttl">Bewusst essen</span><span class="sp"></span><span class="cnt">Tag 5 von 7</span></div>
+  <div class="imp">Achte heute beim Essen einmal bewusst auf den ersten Bissen.</div>
+  <div class="mom">☾ am Abend</div>
+  <div class="btn">Abschließen</div>
+ </div>
+ <div class="sec">Tracker</div>
+ <div class="card"><div class="hd"><span class="emo">😊</span><span class="ttl">Stimmung</span></div><div class="tiles"><span></span><span></span><span></span><span></span><span></span></div><div class="ng">Nicht geloggt</div></div>
+ <div class="card"><div class="hd"><span class="emo">🍷</span><span class="ttl">NoAlc</span></div><div class="tiles n"><span></span><span></span><span></span></div></div>
+</div><figcaption><b>1 · Offen.</b> Tag 5, Impuls noch nicht abgeschlossen.</figcaption></figure>
+
+<figure data-pair><div class="ph l">
+ <div class="card dim"><div class="hd"><span class="emo">🍎</span><span class="ttl">Bewusst essen</span><span class="sp"></span><span class="cnt">Tag 5 von 7</span></div><div class="imp">Achte heute beim Essen …</div></div>
+ <div class="sheet new">
+  <div class="snav"><span class="link">Abbrechen</span><b>Tag 5</b><span class="link"><b>Fertig</b></span></div>
+  <div class="quiet">Achte heute beim Essen einmal bewusst auf den ersten Bissen.</div>
+  <div style="font-weight:600">Was hast du bemerkt?</div>
+  <div class="field">Notiz (optional)</div>
+ </div>
+</div><figcaption><b>2 · Abschließen.</b> Ein Blatt mit der Nachfrage aus dem Impuls. „Fertig“ schließt ab, auch ohne Notiz. Fehlt die Nachfrage, steht dort „Möchtest du etwas festhalten?“.</figcaption></figure>
+
+<figure data-pair><div class="ph l">
+ <div class="top"><span class="pill">Bearbeiten</span></div>
+ <div class="sec">Heute</div>
+ <div class="card new">
+  <div class="hd"><span class="emo">🍎</span><span class="ttl">Bewusst essen</span><span class="sp"></span><span class="cnt">Tag 5 von 7</span></div>
+  <div class="imp">Achte heute beim Essen einmal bewusst auf den ersten Bissen.</div>
+  <div class="done">✓ Heute abgeschlossen</div>
+  <div class="noteq">„Ich habe zum ersten Mal geschmeckt, wie süß der Apfel ist.“</div>
+  <div class="link">Notiz ändern</div>
+ </div>
+ <div class="sec">Tracker</div>
+ <div class="card"><div class="hd"><span class="emo">😊</span><span class="ttl">Stimmung</span></div><div class="tiles"><span></span><span></span><span></span><span></span><span></span></div></div>
+</div><figcaption><b>3 · Erledigt.</b> Haken und deine Notiz. „Notiz ändern“ öffnet das Blatt erneut; es bleibt bei einem Eintrag für den Tag.</figcaption></figure>
+
+<figure data-pair><div class="ph l">
+ <div class="top"><span class="pill">Bearbeiten</span></div>
+ <div class="sec">Heute</div>
+ <div class="card new">
+  <div class="hd"><span class="emo">🍎</span><span class="ttl">Bewusst essen</span></div>
+  <div class="quiet">Startet am Montag, 14. Dezember.<br>Sieben Tage, ein Impuls am Abend.</div>
+ </div>
+ <div class="sec">Tracker</div>
+ <div class="card"><div class="hd"><span class="emo">😊</span><span class="ttl">Stimmung</span></div><div class="tiles"><span></span><span></span><span></span><span></span><span></span></div></div>
+</div><figcaption><b>4 · Vor dem Start.</b> Datum und die Beschreibung von Claude, noch kein Impuls.</figcaption></figure>
+
+<figure data-pair><div class="ph l">
+ <div class="top"><span class="pill">Bearbeiten</span></div>
+ <div class="sec">Heute</div>
+ <div class="card new">
+  <div class="hd"><span class="emo">🍎</span><span class="ttl">Bewusst essen</span></div>
+  <div class="quiet">Die sieben Tage sind vorbei. Schön, dass du dabei warst.</div>
+ </div>
+ <div class="sec">Tracker</div>
+ <div class="card"><div class="hd"><span class="emo">😊</span><span class="ttl">Stimmung</span></div><div class="tiles"><span></span><span></span><span></span><span></span><span></span></div></div>
+</div><figcaption><b>5 · Ruhiger Abschluss.</b> Am Tag nach dem letzten Tag, ohne Zählung und ohne Bewertung. Am Tag darauf verschwindet die Karte von selbst.</figcaption></figure>
+
+</div>
+</section>
+
+<section>
+<span class="tag">Alternative B</span>
+<h2>Kompakte Zeile, Impuls erst beim Antippen</h2>
+<p>Eine Zeile je Challenge mit Kreis zum Abhaken, wie eine Aufgabe. Spart Platz, aber den Impuls siehst du erst, wenn du die Zeile antippst. Dazu eine Punktreihe der bisherigen Tage. Die Punkte zeigen ausgelassene Tage als leere Kreise; das rückt Lücken in den Blick, was dem Grundsatz „kein Urteilen“ entgegensteht.</p>
+<div class="row" id="rowB">
+<figure data-pair><div class="ph l">
+ <div class="top"><span class="pill">Bearbeiten</span></div>
+ <div class="sec new">Heute</div>
+ <div class="card new">
+  <div class="cr"><span class="emo">🍎</span><div style="display:grid;gap:3px"><span class="ttl">Bewusst essen</span><span class="dots"><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i class="f"></i><i class="f"></i></span></div><span class="sp"></span><span class="cnt">5/7</span><span class="circ"></span></div>
+ </div>
+ <div class="sec">Tracker</div>
+ <div class="card"><div class="hd"><span class="emo">😊</span><span class="ttl">Stimmung</span></div><div class="tiles"><span></span><span></span><span></span><span></span><span></span></div></div>
+</div><figcaption><b>B · Offen.</b> Kreis tippen öffnet dasselbe Notiz-Blatt wie in A.</figcaption></figure>
+<figure data-pair><div class="ph l">
+ <div class="top"><span class="pill">Bearbeiten</span></div>
+ <div class="sec">Heute</div>
+ <div class="card new">
+  <div class="cr"><span class="emo">🍎</span><div style="display:grid;gap:3px"><span class="ttl">Bewusst essen</span><span class="dots"><i></i><i class="o"></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i></span></div><span class="sp"></span><span class="cnt">5/7</span><span class="circ ok"></span></div>
+ </div>
+</div><figcaption><b>B · Erledigt.</b> Grüner Haken; die Notiz erscheint erst nach Antippen.</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>Was du entscheidest</h2>
+<div class="note">
+<ul>
+<li><b>Form der Karte:</b> A (Impuls ausgeschrieben, Knopf) oder B (kompakte Zeile).</li>
+<li><b>Ruhiger Abschluss:</b> nur einen Tag sichtbar, dann von selbst weg (Vorschlag), oder sichtbar, bis du ihn wegtippst.</li>
+<li><b>Nicht in dieser Runde:</b> Was mit ausgelassenen Tagen geschieht (nachholen, verlängern, so lassen) folgt als nächster Schritt; die Leiste über dem Kalender danach. Ein ausgelassener Tag zeigt bis dahin einfach den nächsten Impuls.</li>
+<li>Kein Hinweis darauf, dass die Challenge von Claude stammt.</li>
+</ul>
+</div>
+<h3>Neue Texte (Entwurf A)</h3>
+<div class="tw"><table class="texts">
+<tr><td>Abschnitt</td><td>Heute</td></tr>
+<tr><td>Zähler</td><td>Tag 5 von 7</td></tr>
+<tr><td>Abendimpuls</td><td>am Abend (bei Tagesimpulsen keine Zeile)</td></tr>
+<tr><td>Knopf</td><td>Abschließen</td></tr>
+<tr><td>Blatt</td><td>Titel „Tag 5“, Knöpfe „Abbrechen“ und „Fertig“, Feld „Notiz (optional)“, Nachfrage aus dem Impuls oder „Möchtest du etwas festhalten?“</td></tr>
+<tr><td>Erledigt</td><td>Heute abgeschlossen · Notiz ändern (ohne Notiz: Notiz hinzufügen)</td></tr>
+<tr><td>Vor Start</td><td>Startet am Montag, 14. Dezember.</td></tr>
+<tr><td>Abschluss</td><td>Die sieben Tage sind vorbei. Schön, dass du dabei warst.</td></tr>
+</table></div>
+</section>
+</div>
+
+<script>
+// Jedes helle Telefon bekommt darunter eine dunkle Kopie
+document.querySelectorAll('figure[data-pair]').forEach(f=>{
+  const ph=f.querySelector('.ph');const d=ph.cloneNode(true);d.classList.replace('l','d');
+  ph.after(d);
+});
+</script>
