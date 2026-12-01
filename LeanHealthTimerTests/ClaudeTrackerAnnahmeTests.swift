@@ -239,13 +239,16 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         }
     }
 
-    /// Verhalten (AC-1): `challenge` bleibt unlesbar-unterstuetzt: Lieferung wird weiter mit KIND_NOT_SUPPORTED abgelehnt.
-    func testChallengeStaysUnsupported() throws {
-        let challenge = try sampleItem("challenge-one-day.json")
-        let data = rawDelivery("challenge-1", items: [challenge])
+    /// Verhalten (AC-1, #63-2): Eine einstufige Impuls-Challenge wird gelesen; ein Stufenplan bleibt mit KIND_NOT_SUPPORTED abgelehnt.
+    func testChallengeSingleStageIsReadStagePlanStaysUnsupported() throws {
+        let single = try ClaudeDelivery.read(rawDelivery("challenge-1", items: [try sampleItem("challenge-one-day.json")]))
+        guard case .challenge = try XCTUnwrap(single.items.first) else {
+            return XCTFail("einstufige challenge haette gelesen werden muessen")
+        }
+        let plan = try XCTUnwrap(try sampleItems("challenge-stages-plan.json").first { $0["kind"] as? String == "challenge" })
         do {
-            _ = try ClaudeDelivery.read(data)
-            XCTFail("challenge haette KIND_NOT_SUPPORTED liefern muessen")
+            _ = try ClaudeDelivery.read(rawDelivery("challenge-2", items: [plan]))
+            XCTFail("Stufenplan haette KIND_NOT_SUPPORTED liefern muessen")
         } catch {
             XCTAssertEqual(error.code, "KIND_NOT_SUPPORTED")
         }

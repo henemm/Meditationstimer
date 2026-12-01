@@ -47,6 +47,16 @@ struct ClaudeTracker: Codable, Equatable {
     let levels: [Level]?; let joker: Joker?; let dayStartHour: Int?
 }
 
+/// Lesemodell einer einstufigen Impuls-Challenge (#63-2); `startDate` bleibt der Kalendertag-Text `JJJJ-MM-TT`.
+struct ClaudeChallenge: Equatable {
+    struct Impulse: Codable, Equatable {
+        enum Moment: String, Codable { case day, evening }
+        let text: String; let moment: Moment; let question: String?
+    }
+    let itemId: String; let revision: Int; let title: String; let symbol: String; let description: String?
+    let startDate: String; let days: Int; let impulses: [Impulse]
+}
+
 struct ClaudeWithdrawal: Equatable { let itemId: String?; let packageId: String? }
 
 enum ClaudeItem: Equatable {
@@ -56,6 +66,7 @@ enum ClaudeItem: Equatable {
     case withdrawal(ClaudeWithdrawal)
     case reminder(ClaudeReminder)
     case tracker(ClaudeTracker)
+    case challenge(ClaudeChallenge)
     case unsupported(kind: String)
 }
 
@@ -95,8 +106,9 @@ struct ClaudeDelivery: Equatable {
             why: try Field.string(root, "why"),
             package: package, items: items)
         for case .unsupported(let kind) in items {
-            throw ClaudeDeliveryError(code: "KIND_NOT_SUPPORTED",
-                                      reason: "Die Art \"\(kind)\" kann die App noch nicht annehmen.")
+            throw ClaudeDeliveryError(code: "KIND_NOT_SUPPORTED", reason: kind == "challenge"
+                                      ? "Stufenpläne und Ziele kann die App noch nicht annehmen."
+                                      : "Die Art \"\(kind)\" kann die App noch nicht annehmen.")
         }
         return delivery
     }
@@ -149,7 +161,7 @@ struct ClaudeDelivery: Equatable {
         case "reminder":
             return .reminder(try readReminder(r))
         case "challenge":
-            return .unsupported(kind: kind)
+            return try readChallenge(r)
         case "tracker":
             return .tracker(try readTracker(r))
         default:
@@ -220,6 +232,51 @@ struct ClaudeDelivery: Equatable {
         return ClaudeTracker(itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
                              name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"), type: type, mode: mode,
                              dailyGoal: goal, levels: levels, joker: joker, dayStartHour: hour)
+    }
+
+    /// #63-2: Nur eine Stufe mit Impulsen; mehrere Stufen oder ein Ziel sind (noch) nicht unterstuetzt, vor allen Einzelpruefungen.
+    private static func readChallenge(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeItem {
+        let stages = try Field.array(r, "stages")
+        if stages.count > 1 { return .unsupported(kind: "challenge") }
+        guard let first = stages.first else { throw cannotRead("Die Challenge hat keine Stufe.") }
+        let stage = try Field.object(first, "stages")
+        guard let rawContent = stage["content"] else { throw cannotRead("Pflichtfeld \"content\" fehlt.") }
+        let content = try Field.object(rawContent, "content")
+        let type = try Field.string(content, "type")
+        if type == "goal" { return .unsupported(kind: "challenge") }
+        guard type == "impulses" else { throw cannotRead("Unbekannter Inhalt \"\(type)\" der Challenge.") }
+        let days = try Field.int(stage, "days")
+        var impulses: [ClaudeChallenge.Impulse] = []
+        for entry in try Field.array(content, "impulses") {
+            let o = try Field.object(entry, "impulses")
+            guard Set(o.keys).isSubset(of: ["text", "moment", "question"]),
+                  let moment = ClaudeChallenge.Impulse.Moment(rawValue: try Field.string(o, "moment")) else {
+                throw cannotRead("Ein Impuls der Challenge ist nicht lesbar.")
+            }
+            let question = o["question"] == nil ? nil : try Field.string(o, "question")
+            impulses.append(ClaudeChallenge.Impulse(text: try Field.string(o, "text"), moment: moment, question: question))
+        }
+        guard impulses.count == days else { throw cannotRead("Die Challenge braucht genau einen Impuls je Tag.") }
+        let start = try Field.string(r, "startDate")
+        guard isCalendarDay(start) else { throw cannotRead("Das Startdatum der Challenge ist kein Kalendertag.") }
+        return .challenge(ClaudeChallenge(
+            itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
+            title: try Field.string(r, "title"), symbol: try Field.string(r, "symbol"),
+            description: r["description"] as? String, startDate: start, days: days, impulses: impulses))
+    }
+
+    /// `JJJJ-MM-TT` und ein echter Tag im gregorianischen Kalender (zeitzonenfest in UTC geprueft).
+    private static func isCalendarDay(_ text: String) -> Bool {
+        let chars = Array(text)
+        guard chars.count == 10, chars.indices.allSatisfy({ [4, 7].contains($0) ? chars[$0] == "-"
+                                                             : ("0"..."9").contains(chars[$0]) }) else { return false }
+        let parts = text.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return false }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? calendar.timeZone
+        guard let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return false }
+        let back = calendar.dateComponents([.year, .month, .day], from: date)
+        return back.year == parts[0] && back.month == parts[1] && back.day == parts[2]
     }
 
     /// Feldzugriffe; jeder Fehler ist APP_CANNOT_READ mit deutschem Grund.
