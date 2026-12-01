@@ -1,0 +1,99 @@
+// Wegwerf-Durchlauf AC-24 (#63 Runde 63-3), nur in der Scratch-Kopie, nie im Repo.
+import XCTest
+
+final class WalkChallenge633UITests: XCTestCase {
+    var app: XCUIApplication!
+    let out = "/private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-rippling-doodling-badger/97ed8896-02d6-4355-96c9-04b758634176/scratchpad/walk"
+
+    override func setUpWithError() throws {
+        continueAfterFailure = true
+        app = XCUIApplication()
+        try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
+    }
+
+    private func shot(_ name: String) {
+        let png = XCUIScreen.main.screenshot().pngRepresentation
+        try? png.write(to: URL(fileURLWithPath: "\(out)/\(name).png"))
+        let a = XCTAttachment(data: png, uniformTypeIdentifier: "public.png"); a.name = name; a.lifetime = .keepAlways; add(a)
+    }
+
+    private func log(_ s: String) {
+        print("WALK633 \(s)")
+        let url = URL(fileURLWithPath: "\(out)/walk-log.txt")
+        let line = Data((s + "\n").utf8)
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(line); h.closeFile() }
+        else { try? line.write(to: url) }
+    }
+
+    private func challengeJSON() -> String {
+        let f = ISO8601DateFormatter()
+        let day = DateFormatter(); day.dateFormat = "yyyy-MM-dd"; day.timeZone = .current
+        let impulses = (1...7).map { ["text": "Tag \($0): Achte heute beim Essen einmal bewusst auf den ersten Bissen.",
+                                      "moment": "evening", "question": "Was hast du bemerkt?"] }
+        let obj: [String: Any] = [
+            "format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+            "createdAt": f.string(from: Date()), "why": "Walk 63-3",
+            "items": [["kind": "challenge", "itemId": "claude.walk633-\(UUID().uuidString.prefix(6).lowercased())",
+                       "revision": 1, "title": "Bewusst essen Walk", "symbol": "🍎",
+                       "description": "Sieben Tage, ein Impuls am Abend.", "startDate": day.string(from: Date()),
+                       "stages": [["days": 7, "content": ["type": "impulses", "impulses": impulses]]]]]]
+        return String(decoding: try! JSONSerialization.data(withJSONObject: obj), as: UTF8.self)
+    }
+
+    private func launch(delivery: String?, reset: Bool) {
+        app.launchArguments = ["enable-testing", "uitest-disk-store", "uitest-reminders-list",
+                               "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        if reset { app.launchArguments.append("uitest-reset-store") }
+        app.launchEnvironment = [:]
+        if let delivery {
+            app.launchArguments.append("uitest-claude-apply")
+            app.launchEnvironment["UITEST_CLAUDE_DELIVERY"] = delivery
+        }
+        app.launch()
+    }
+
+    private func trackerTabLabels(_ tag: String) -> [String] {
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
+        app.dismissHealthSheetIfAny()
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        sleep(3)
+        shot("tracker-tab-\(tag)")
+        let labels = app.staticTexts.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
+        log("[\(tag)] Tracker-Tab Texte: \(labels)")
+        return labels
+    }
+
+    func testWalk() throws {
+        // (0) Ohne Lieferung: Bestand
+        launch(delivery: nil, reset: true)
+        let before = trackerTabLabels("ohne-lieferung")
+        app.terminate()
+
+        // (1) Mit Challenge-Lieferung, gleicher Store
+        launch(delivery: challengeJSON(), reset: false)
+        let after = trackerTabLabels("mit-challenge")
+        log("Absturz? state=\(app.state.rawValue) (4 = runningForeground)")
+        XCTAssertEqual(app.state, .runningForeground)
+        XCTAssertEqual(before, after, "Tracker-Liste veraendert")
+
+        // (2) Erinnerungs-Editor: Tracker-Auswahl
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        let gear = app.buttons["gearshape"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 30)); gear.tap()
+        let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+        for _ in 0..<10 where !(link.exists && link.isHittable) { app.swipeUp() }
+        link.tap()
+        let add = app.buttons["Neue Erinnerung hinzufügen"]
+        XCTAssertTrue(add.waitForExistence(timeout: 15))
+        for _ in 0..<8 where !add.isHittable { app.swipeUp() }
+        add.tap()
+        XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Editor oeffnet nicht")
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Aktivität'")).firstMatch
+        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        sleep(2)
+        shot("erinnerung-auswahl")
+        let menu = app.buttons.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
+        log("Auswahl-Menue: \(menu)")
+    }
+}

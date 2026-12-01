@@ -400,7 +400,7 @@ struct ReminderEditorView: View {
     @Environment(\.dismiss) private var dismiss
 
     // Query for active trackers (Generic Tracker System)
-    @Query(filter: #Predicate<Tracker> { $0.isActive }, sort: \Tracker.name)
+    @Query(filter: ChallengeTrackerFilter.visible, sort: \Tracker.name)
     private var trackers: [Tracker]
 
     @State private var title: String = ""

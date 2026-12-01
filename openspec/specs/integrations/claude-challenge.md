@@ -84,6 +84,20 @@ own, claude}`. `catalog`-Zeile: `{id, name (= title), origin, startDate, totalDa
 erwartet in `fields` alle Felder wie `challenge_create` ohne `why` und `package`.
 `day` ist vor dem Start 0. Ein Tag mit Notiz ohne zugehörigen Impuls (Verlängerungstag) erscheint in `notes` ohne `impulse`.
 
+## 4a. App-Seite: Fortschritt und Einträge (#63, Runde 63-3, 2026-12-01)
+
+Details: `docs/specs/features/feature-63-3-challenge-fortschritt.md`. Code: `Services/ChallengeProgress.swift`.
+
+- `ChallengeProgress`: reiner Rechenkern. Aus dem angenommenen Rahmen und den Einträgen ergeben sich aktueller Tag (vor Start 0),
+  heutiger Impuls, erledigte Tage und letzter Tag (Regeln wie Abschnitt 3 und 4).
+- `ChallengeEntryWriter` („Impuls abschließen“): schreibt einen Eintrag in einen versteckten Tracker mit `challengeItemId`
+  (entsteht beim ersten Abschließen). Ein Eintrag je Tag, Notiz bis 300 Zeichen, Zeitstempel 12:00 Uhr (vermeidet die
+  `cutoffHour`-Doppelverschiebung).
+- `ChallengeTrackerFilter.visible` (`isActive && challengeItemId == nil`): Challenge-Tracker erscheinen nicht in der
+  Tracker-Liste (`TrackerTab`), der Erinnerungs-Auswahl (`SmartRemindersView`) und der Gewohnheitsleiste (`HabitStrip`).
+- Entscheidungen (`extendedBy`, nachgeholte Tage) werden hier nicht gespeichert (63-5). Bedienfläche folgt in 63-4 (Heute-Karte).
+  Rücknahme einer Challenge deaktiviert den Tracker nicht; der Filter hält ihn ohnehin unsichtbar.
+
 ## 5. Fertig, wenn
 
 Prüfer und Dienst beurteilen den erweiterten Beispielsatz gleich; Abschrift-Beispiele mit Challenges (gültig, ungültig: Notiz an

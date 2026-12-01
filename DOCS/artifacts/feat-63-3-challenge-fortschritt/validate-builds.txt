@@ -1,0 +1,2 @@
+build-Meditationstimer_Watch_App.txt: ** BUILD SUCCEEDED **
+build-MeditationstimerWidgetExtension.txt: ** BUILD SUCCEEDED **
