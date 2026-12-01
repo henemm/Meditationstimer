@@ -222,6 +222,15 @@ The system SHALL provide UI for reminder management in Settings.
 - THEN editor opens with current values
 - AND all parameters are editable
 
+#### Scenario: Reminder Target Selection (#61, 2026-12-01)
+- GIVEN the editor is open for a Workout or Mindfulness reminder
+- WHEN user picks a target (Workout: program; Mindfulness: breath exercise)
+- THEN the target is saved with the reminder
+- AND tapping the notification opens the target highlighted
+- AND NoAlc reminders offer no target selection
+- AND changing the activity type resets the target
+- AND an unknown target is kept until the user chooses again
+
 #### Scenario: Delete Reminder
 - GIVEN reminder exists
 - WHEN user swipes to delete or taps delete button

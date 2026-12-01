@@ -96,6 +96,16 @@ Spec: `DOCS/specs/features/feature-61-2-erinnerung-antippen.md`.
 - **Laufende Einheit:** Läuft gerade eine Einheit, wird der Tipp verworfen.
 - **UI-Tests:** DEBUG-Startargument `uitest-reminder-tap` (siehe `CLAUDE.md`, „Startargumente für UI-Tests“).
 
+## 5c. Zielwahl im Editor (#61 Runde 61-3, Stand 2026-12-01)
+
+Spec: `DOCS/specs/features/feature-61-3-erinnerung-abzeichen.md`.
+
+- **Zielwahl:** Im Erinnerungs-Editor (Smart Reminders) wählt Henning bei Workout-Erinnerungen ein Programm, bei Meditations-Erinnerungen
+  eine Atemübung (`Views/ReminderTargetPicker.swift`). Bei NoAlc gibt es keine Zielwahl. Das Ziel wird gespeichert; Antippen der Mitteilung
+  öffnet es hervorgehoben (Mechanik aus 5b).
+- **Wechsel der Aktivität** setzt das Ziel zurück; ein unbekanntes Ziel (z. B. zurückgezogene Lieferung) bleibt bis zur Neuwahl stehen.
+- **UI-Tests:** DEBUG-Startargument `uitest-reminders-list` (siehe `CLAUDE.md`).
+
 ## 5. Fertig, wenn
 
 Prüfer (Contracts) und Dienst beurteilen den erweiterten Beispielsatz gleich; Abschrift-Beispiele mit und ohne `reminders`; Dienst-Tests

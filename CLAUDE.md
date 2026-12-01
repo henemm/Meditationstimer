@@ -146,6 +146,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 - `uitest-reset-store` (nur DEBUG, mit `uitest-disk-store`): löscht `uitest.store` samt `-wal`/`-shm` vor dem Öffnen.
 - `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).
 - `uitest-claude-apply` (nur DEBUG): speist eine Claude-Lieferung ein, ohne Verbindung zu Claude. `UITEST_CLAUDE_DELIVERY` = JSON der Lieferung (z. B. Art `tracker`, Gewohnheit von Claude, #65).
+- `uitest-reminders-list` (nur DEBUG): zeigt die Erinnerungsliste auch ohne Mitteilungsrechte.
 
 ### Health-Fenster in UI-Tests
 

@@ -1,0 +1,12 @@
+=== testZielwahlWorkoutBietetProgramme
+LOCK ACQUIRED Di.  1 Dez. 2026 03:51:38 CET
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testZielwahlWorkoutBietetProgramme]' passed (87.678 seconds).
+=== testUnbekanntesZielBleibtBisZurNeuwahl
+LOCK ACQUIRED Di.  1 Dez. 2026 03:54:19 CET
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testUnbekanntesZielBleibtBisZurNeuwahl]' passed (126.847 seconds).
+=== testGewaehltesZielWirdGespeichert
+LOCK ACQUIRED Di.  1 Dez. 2026 03:57:29 CET
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testGewaehltesZielWirdGespeichert]' passed (161.163 seconds).
+=== testAktivitaetWechselSetztZielZurueck
+LOCK ACQUIRED Di.  1 Dez. 2026 04:01:16 CET
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testAktivitaetWechselSetztZielZurueck]' passed (111.709 seconds).
