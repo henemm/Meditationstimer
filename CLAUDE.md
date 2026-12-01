@@ -200,6 +200,8 @@ iOS / watchOS / Widget Apps (UI)
     HealthKit, ActivityKit, WatchConnectivity
 ```
 
+**Tracker-Datenbank (versioniert, #63):** Den Tracker-`ModelContainer` baut allein `TrackerStore.makeContainer` (`Services/TrackerSchema.swift`), nie direkt. Jede Schemaänderung braucht eine neue `TrackerSchemaVn` plus Stufe in `TrackerMigrationPlan`; `TrackerSchemaV1` bleibt eingefroren und wird nie geändert. Prüfung gegen den Altbestand: Fixture `LeanHealthTimerTests/Fixtures/tracker-v1/` (`TrackerSchemaMigrationTests`).
+
 ### Build Commands
 
 ```bash

@@ -358,9 +358,7 @@ final class TrackerSchemaMigrationTests: XCTestCase {
         let fileURL = try copyFixture()
         let a = try TrackerStore.makeContainer(configuration: ModelConfiguration(url: fileURL))
         let (aTrackers, aLogs) = try readV2(a)
-        XCTAssertEqual(aTrackers.count, 4)
-        XCTAssertEqual(aLogs.count, 6)
-        XCTAssertEqual(Set(aTrackers.map(\.name)), Set(TrackerFixtureV1.trackers.map(\.name)))
+        assertMatchesFixture(trackers: aTrackers.map(TrackerSnap.init), logs: aLogs.map(LogSnap.init))
 
         // (b) Standard-Weg: benannte Konfiguration auf eigener Temp-URL
         let namedURL = try copyFixture(as: "Standard.store")
