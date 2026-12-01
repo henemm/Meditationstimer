@@ -403,9 +403,9 @@ final class ReminderListUITests: XCTestCase {
         cancel()
 
         XCTAssertTrue(app.staticTexts[names.ownTitle].firstMatch.waitForExistence(timeout: 10), "Eigene Erinnerung fehlt in der Liste")
-        // Atem-Liste (Meditation-Tab) liegt verdeckt weiter im Baum und traegt ihr eigenes Kennzeichen, nicht Teil der Erinnerungsliste.
+        // Ohne Ausnahme (#149): auch die verdeckte Atem-Liste traegt keinen Herkunftshinweis mehr.
         let withClaudeHint = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS %@ AND NOT (identifier BEGINSWITH 'atem.row.')", "von Claude"))
+            format: "label CONTAINS %@", "von Claude"))
         XCTAssertEqual(withClaudeHint.count, 0, "Liste darf keinen Herkunftshinweis 'von Claude' zeigen")
     }
 

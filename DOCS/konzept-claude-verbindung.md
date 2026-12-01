@@ -17,7 +17,7 @@ Das Denken bleibt bei Claude, die Regeln und das Abspielen bleiben in der App. D
 | Für wen | Zuerst nur für Henning. In der Store-Version unsichtbar, Öffnung für andere ist ein späterer eigener Schritt. |
 | Was Claude liest | Bausteine und Verlauf (absolvierte Einheiten, Serien, Challenge-Fortschritt). Keine einzelnen Tracker-Einträge wie Alkohol oder Stimmung. |
 | Impuls-Notizen | Claude darf die Notizen zu seinen Impulsen lesen und darauf aufbauen. |
-| Wie Lieferungen ankommen | Direkt an ihrem Platz, gekennzeichnet als „von Claude", jederzeit zurücknehmbar. Bestätigt wird im Gespräch. |
+| Wie Lieferungen ankommen | Direkt an ihrem Platz, gekennzeichnet als „von Claude" *(seit #149, 2026-12-01, ohne sichtbare Kennzeichnung)*, jederzeit zurücknehmbar. Bestätigt wird im Gespräch. |
 | Challenges | Im Kern Achtsamkeits-Impulse („Achte heute einmal bewusst darauf …", „Blicke auf den Tag zurück und frage dich …"). Dazu Zeitraum-Challenge, Tagesaufgaben, Stufenplan und dauerhafte Gewohnheit. |
 | Trainingsform | Übungen laufen weiter nach Zeit, können aber einen kurzen Hinweis tragen, der angezeigt und angesagt wird. |
 | Tagesbindung | Kein eigener Kalender. Claude nutzt die vorhandenen smarten Erinnerungen. |
@@ -201,7 +201,7 @@ Neu in der App: ein kleines Tagebuch der Einheiten, das festhält, welches Progr
 
 ## 9. In der App sichtbar
 
-- **Kennzeichnung:** Geliefertes trägt ein kleines Zeichen „von Claude". In der Detailansicht stehen Datum, Paket und Warum.
+- **Kennzeichnung:** Geliefertes trägt ein kleines Zeichen „von Claude". In der Detailansicht stehen Datum, Paket und Warum. *(Durch #149 (2026-12-01) aufgehoben: kein sichtbares Zeichen und kein Abschnitt „Von Claude“ mehr; Claudes Begründung steht als Text unter „Empfohlene Anwendung“. Herkunft bleibt nur intern.)*
 - **Zurücknehmen und Löschen (PO 13.11.2026):** Henning löscht Geliefertes wie jeden anderen Baustein (kein Papierkorb). Zieht Claude etwas zurück, verschwindet es ebenso aus der App, einzeln oder als Paket. Absolvierte Einheiten in Apple Health bleiben erhalten.
 - **Selbst ändern:** Henning kann Geliefertes bearbeiten wie Eigenes. Claude darf es danach weiter ändern oder zurückziehen; das iPhone lehnt nur ab, was Claude nicht kennen konnte (Änderung nach der letzten Abschrift).
 - **Einstellungen:** Abschnitt „Claude-Verbindung" mit Anmelden, Zeitpunkt des letzten Abgleichs und „Verbindung trennen" (löscht alles beim Dienst). Keine Lieferliste und kein „Was Claude sieht" in der App (PO 26.11.2026: „Ich sage Claude: Leg das jetzt an. Dann möchte ich nicht noch einmal auf der anderen Seite entscheiden müssen. Löschen ja, ganz normal … Aber nicht mehr.“).
@@ -305,7 +305,7 @@ Grundregeln, die der Dienst Claude zu Beginn jedes Gesprächs mitgibt:
 - **Apple Health.** Der Rückblick speist sich aus dem eigenen Tagebuch der App und nicht aus Apple Health. Die Serien-Zahlen stammen heute aus Health-Minuten; vor einer Öffnung für andere ist zu prüfen, ob sie anders berechnet oder weggelassen werden.
 - **Trennen.** „Verbindung trennen" löscht Konto, Abschrift und Lieferungen beim Dienst. Geliefertes bleibt auf dem Gerät.
 - **Claude kann wenig Schaden anrichten.** Es kann nur Bausteine liefern, nichts starten, nichts eintragen, nichts löschen, Eigenes nicht ändern. Längen- und Mengengrenzen gelten für alles, was angezeigt oder vorgelesen wird.
-- **Gesundheit.** Gelieferte Trainings tragen den Hinweis, dass sie von Claude zusammengestellt und kein medizinischer Rat sind. *(PO 2026-11-22, #51 Schnitt 3: in der App entfällt dieser Hinweis — Henning erzeugt die Bausteine selbst mit Claude, der Hinweis ist übertrieben. Das Kennzeichen „von Claude“ bleibt.)*
+- **Gesundheit.** Gelieferte Trainings tragen den Hinweis, dass sie von Claude zusammengestellt und kein medizinischer Rat sind. *(PO 2026-11-22, #51 Schnitt 3: in der App entfällt dieser Hinweis — Henning erzeugt die Bausteine selbst mit Claude, der Hinweis ist übertrieben. Das Kennzeichen „von Claude“ bleibt.)* *(Durch #149, 2026-12-01, aufgehoben: auch das Kennzeichen entfällt.)*
 
 ## 13. Stufenplan
 

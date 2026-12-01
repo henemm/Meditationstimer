@@ -12,6 +12,9 @@ parent: claude-annahme
 
 # Von Claude gelieferte Übungen in der Übungsauswahl des Schritt-Editors (#141)
 
+> **Aufgehoben durch #149 (PO 2026-11-30/2026-12-01):** Kein sichtbarer Hinweis „von Claude“ mehr (Kapsel, Abschnitt „Von Claude“, Zusatz „· von Claude“ in der Übungsauswahl). Herkunft bleibt intern. Siehe `DOCS/specs/features/feature-149-kein-claude-hinweis.md`.
+
+
 ## Approval
 
 - [ ] Approved

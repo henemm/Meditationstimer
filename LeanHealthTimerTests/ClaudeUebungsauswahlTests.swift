@@ -12,8 +12,7 @@
 //    WorkoutPhase.pickerOptions(catalog: [(id: String, name: String)],
 //                               delivered: [(id: String, name: String)],
 //                               bundle: Bundle = .main) -> [ExercisePickerOption]
-//      (Katalogeintrag: label = Name; Claude-Eintrag: label = "<Name> · von Claude" ueber das lokalisierte
-//       Format "%@ · von Claude" im uebergebenen Bundle)
+//      (Katalogeintrag und Claude-Eintrag: label = Name; seit #149 ohne Zusatz "von Claude")
 //    ExerciseSelection.claude(id: String)
 //    WorkoutPhase.apply(_ selection: ExerciseSelection, defaults: UserDefaults = .standard)
 //    WorkoutPhase.isPickerSelection(exerciseId: String?, options: [ExercisePickerOption]) -> Bool
@@ -116,19 +115,40 @@ final class ClaudeUebungsauswahlTests: XCTestCase {
 
     // MARK: - AC-4
 
-    /// Verhalten: Nur gelieferte Eintraege tragen den Zusatz "· von Claude"; Katalogeintraege bleiben unveraendert.
-    func testOptionLabelHasVonClaudeSuffixOnlyForDelivered() throws {
+    /// Verhalten (#149, AC-8): Eine gelieferte Uebung steht nur mit ihrem Namen da, ohne "von Claude"/"from Claude"
+    /// (auch auf Englisch); die Herkunft bleibt intern in `isClaude`. Katalogeintraege bleiben unveraendert.
+    func testOptionLabelIsPlainNameForDelivered() throws {
         let de = try langBundle("de")
         let catalog = WorkoutPhase.pickerCatalog(bundle: de)
         let options = WorkoutPhase.pickerOptions(
             catalog: catalog, delivered: [(id: "claude.adler-stand", name: "Adler-Stand")], bundle: de)
         let claude = try XCTUnwrap(options.first { $0.id == "claude.adler-stand" })
-        XCTAssertEqual(claude.label, "Adler-Stand · von Claude")
+        XCTAssertEqual(claude.label, "Adler-Stand")
         XCTAssertTrue(claude.isClaude)
         let catalogOptions = options.filter { !$0.isClaude }
         XCTAssertEqual(catalogOptions.count, 67)
         XCTAssertEqual(catalogOptions.map(\.label).sorted(), catalog.map(\.name).sorted())
-        XCTAssertFalse(catalogOptions.contains { $0.label.contains("von Claude") })
+
+        let en = try langBundle("en")
+        let enOptions = WorkoutPhase.pickerOptions(
+            catalog: WorkoutPhase.pickerCatalog(bundle: en),
+            delivered: [(id: "claude.adler-stand", name: "Adler-Stand")], bundle: en)
+        let enClaude = try XCTUnwrap(enOptions.first { $0.id == "claude.adler-stand" })
+        XCTAssertEqual(enClaude.label, "Adler-Stand")
+        XCTAssertFalse(enOptions.contains { $0.label.contains("Claude") }, "Englisches Label nennt Claude")
+        XCTAssertFalse(options.contains { $0.label.contains("Claude") }, "Deutsches Label nennt Claude")
+    }
+
+    /// Verhalten (#149, AC-9): Gleichnamige Katalog- und Claude-Eintraege: der Katalogeintrag steht vorn.
+    func testCatalogBeforeClaudeOnEqualName() throws {
+        let de = try langBundle("de")
+        let catalog = WorkoutPhase.pickerCatalog(bundle: de)
+        let same = catalog[30]
+        let options = WorkoutPhase.pickerOptions(
+            catalog: catalog, delivered: [(id: "claude.gleichnamig", name: same.name)], bundle: de)
+        let catalogIdx = try XCTUnwrap(options.firstIndex { $0.id == same.id })
+        let claudeIdx = try XCTUnwrap(options.firstIndex { $0.id == "claude.gleichnamig" })
+        XCTAssertLessThan(catalogIdx, claudeIdx, "Katalogeintrag muss vor dem gleichnamigen Claude-Eintrag stehen")
     }
 
     // MARK: - AC-5

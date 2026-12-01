@@ -103,10 +103,6 @@ enum ClaudeStore {
                             effect: e.effect, instructions: e.instructions, notes: e.notes)
     }
 
-    static func storedExerciseOrigin(id: String, defaults: UserDefaults = .standard) -> ClaudeOrigin? {
-        storedExerciseEntry(id: id, defaults: defaults)?.claude
-    }
-
     /// #141: Gelieferte Uebungen (Kennung, Name) fuer die Uebungsauswahl, nach Name und Kennung sortiert.
     static func deliveredExercises(defaults: UserDefaults = .standard) -> [(id: String, name: String)] {
         let read = readState(from: defaults)
@@ -117,10 +113,10 @@ enum ClaudeStore {
         }
     }
 
-    /// Kapseltext in der Liste: "von Claude", nach Bearbeitung "von Claude · angepasst".
-    static func badgeText(modifiedAt: Date?) -> String {
-        modifiedAt == nil ? NSLocalizedString("von Claude", comment: "Badge on delivered items")
-                          : NSLocalizedString("von Claude · angepasst", comment: "Badge on delivered items edited by the user")
+    /// #149: Claudes Begruendung als Info-Text, bei leerem Text der Standardtext.
+    static func infoText(why: String?, standard: String) -> String {
+        guard let why, !why.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return standard }
+        return why
     }
 
     /// #61: Fehlend oder leer -> `[]`, nicht lesbar -> nil.

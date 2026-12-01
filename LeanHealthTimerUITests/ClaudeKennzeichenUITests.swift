@@ -2,8 +2,8 @@
 //  ClaudeKennzeichenUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #51 Schnitt 3: Kennzeichen "von Claude", Herkunft in den Info-Ansichten, Texte gelieferter Uebungen.
-//  Rundenspec: DOCS/specs/features/feature-51-s3-kennzeichen.md (AC-6 bis AC-13).
+//  Gelieferte Bausteine sehen aus wie eigene (#149): kein Hinweis "von Claude"; Info zeigt "Empfohlene Anwendung".
+//  Spec: DOCS/specs/features/feature-149-kein-claude-hinweis.md (AC-1 bis AC-7, AC-10, AC-13); Alt: #51 Schnitt 3.
 //  Aufruf: ./Scripts/run-uitests.sh ClaudeKennzeichenUITests/<Methode>
 //
 //  Lieferung ueber den DEBUG-Testeinstieg (`uitest-claude-apply`, `UITEST_CLAUDE_DELIVERY`), Muster wie
@@ -118,7 +118,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// Nur eine Atemuebung ohne Beschreibung und ohne Paket (Form von breath-minimal.json), Rücknahme per itemId.
     private func minimalBreathDelivery(_ names: Names) -> String {
         withdrawals.append(withdrawalJSON("itemId", "claude.uitest-kz-atem-\(names.suffix)"))
-        return envelope([breathItem(names, description: nil)], why: names.why, package: nil)
+        return envelope([breathItem(names, description: nil)], why: "", package: nil)
     }
 
     // MARK: - Start und Tabs
@@ -185,84 +185,96 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         scrollUntilHittable(app.staticTexts[name].firstMatch, "Gelieferter Baustein \(name) (Lieferung angenommen?)")
     }
 
-    // MARK: - Pruefungen am Info-Blatt
+    // MARK: - Pruefungen (#149: kein Herkunftshinweis)
 
-    /// Abschnitt "Von Claude" im Blatt: Datum, optional Paket, Warum; kein "Empfohlene Anwendung", kein Gesundheitshinweis.
-    private func assertOriginSection(header: String, delivered: String, package: String?, why: String,
-                                     recommended: String = "Empfohlene Anwendung") {
-        let heading = app.staticTexts[header]
-        scrollUntilHittable(heading, "Abschnitt \(header)")
-        let date = element("claudeOrigin.deliveredAt")
-        scrollUntilHittable(date, "Zeile Geliefert am")
-        XCTAssertTrue(date.label.contains(delivered), "Lieferdatum falsch: \(date.label)")
-        let pkg = element("claudeOrigin.package")
-        if let package {
-            scrollUntilHittable(pkg, "Zeile Paket")
-            XCTAssertTrue(pkg.label.contains(package), "Paketname fehlt: \(pkg.label)")
-        } else {
-            XCTAssertFalse(pkg.exists, "Ohne Paket darf es keine Paketzeile geben")
-        }
-        let reason = element("claudeOrigin.why")
-        scrollUntilHittable(reason, "Warum-Text")
-        XCTAssertTrue(reason.label.contains(why), "Warum fehlt: \(reason.label)")
-        XCTAssertFalse(app.staticTexts[recommended].exists, "\(recommended) darf bei Claude-Bausteinen nicht erscheinen")
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'medizin' OR label CONTAINS[c] 'medical'"))
-            .firstMatch.exists, "Kein Gesundheitshinweis erwartet")
+    /// Zaehlt Elemente im ganzen Baum, deren Beschriftung einen Herkunftshinweis traegt (DE oder EN, ohne Ausnahme).
+    private func claudeHintCount() -> Int {
+        app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] 'von Claude' OR label CONTAINS[c] 'from Claude'")).count
     }
 
-    // MARK: - AC-6 und AC-7
+    private func assertNoClaudeHint(_ context: String) {
+        XCTAssertEqual(claudeHintCount(), 0, "\(context): kein Hinweis 'von Claude'/'from Claude' erwartet")
+    }
 
-    /// Verhalten: Ein gelieferte Programm traegt die Kapsel "von Claude"; die Info zeigt Abschnitt "Von Claude"
-    /// mit Datum, Paket und Warum, ohne "Empfohlene Anwendung" und ohne Gesundheitshinweis.
-    func testWorkoutRowShowsClaudeBadgeAndInfoShowsPackageAndWhy() throws {
+    /// Info-Blatt ohne Herkunft: Ueberschrift "Empfohlene Anwendung", optional der Warum-Text von Claude;
+    /// kein Abschnitt "Von Claude", keine Ueberschrift "Warum", kein Paketname, kein Lieferdatum.
+    private func assertInfoSheet(heading: String = "Empfohlene Anwendung", why: String?, package: String? = nil,
+                                 hiddenHeadings: [String] = ["Von Claude", "Warum"]) {
+        scrollUntilHittable(app.staticTexts[heading], "Ueberschrift \(heading)")
+        if let why {
+            let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", why)).firstMatch
+            scrollUntilHittable(text, "Warum-Text von Claude unter \(heading)")
+        }
+        for hidden in hiddenHeadings {
+            XCTAssertFalse(app.staticTexts[hidden].exists, "Ueberschrift '\(hidden)' darf es nicht mehr geben")
+        }
+        XCTAssertFalse(element("claudeOrigin.deliveredAt").exists, "Zeile 'Geliefert am' darf es nicht mehr geben")
+        XCTAssertFalse(element("claudeOrigin.package").exists, "Paketzeile darf es nicht mehr geben")
+        XCTAssertFalse(element("claudeOrigin.why").exists, "Abschnitt 'Von Claude' mit Warum darf es nicht mehr geben")
+        if let package {
+            XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(
+                format: "label CONTAINS %@", package)).count, 0, "Paketname darf nirgends stehen")
+        }
+        assertNoClaudeHint("Info-Blatt")
+    }
+
+    // MARK: - AC-2 und AC-5
+
+    /// Verhalten: Ein geliefertes Programm sieht aus wie ein eigenes (keine Kapsel); die Info zeigt Claudes Begruendung
+    /// unter "Empfohlene Anwendung", ohne "Von Claude", "Warum", Paketname oder Lieferdatum.
+    func testWorkoutRowHasNoBadgeAndInfoShowsWhy() throws {
         let names = makeNames()
         launch(delivery: mixedDelivery(names))
         openTab(1)
         assertDelivered(names.program)
-        let badge = element("workout.programRow.\(names.program).claudeBadge")
-        scrollUntilHittable(badge, "Kapsel der Programmzeile")
-        XCTAssertTrue(badge.label.contains("von Claude"), "Kapseltext falsch: \(badge.label)")
-        XCTAssertFalse(badge.label.contains("angepasst"), "Unbearbeitet darf nicht 'angepasst' stehen: \(badge.label)")
         let info = element("workout.programRow.\(names.program).info")
         scrollUntilHittable(info, "Info-Knopf der Programmzeile")
+        XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Programmzeile traegt noch eine Kapsel")
+        assertNoClaudeHint("Programm-Liste")
         info.tap()
-        assertOriginSection(header: "Von Claude", delivered: "13.11.2026", package: names.packageName, why: names.why)
+        assertInfoSheet(why: names.why, package: names.packageName)
     }
 
-    /// Verhalten: Eingebaute Programme tragen keine Kapsel; das gelieferte daneben schon.
-    /// Unabhaengig vom Vorzustand des Simulators: Reste frueherer Laeufe (andere Claude-Programme)
-    /// duerfen eine Kapsel tragen und werden deshalb nicht mitgezaehlt.
+    /// Verhalten: Eingebaute Programme tragen keine Kapsel, das gelieferte daneben ebenfalls nicht.
     func testBuiltinProgramHasNoClaudeBadge() throws {
         let names = makeNames()
         launch(delivery: mixedDelivery(names))
         openTab(1)
         assertDelivered(names.program)
-        scrollUntilHittable(element("workout.programRow.\(names.program).claudeBadge"), "Kapsel des gelieferten Programms")
+        scrollUntilHittable(element("workout.programRow.\(names.program).edit"), "Zeile des gelieferten Programms")
+        XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Gelieferte Zeile traegt eine Kapsel")
         for builtin in ["Tabata Classic", "Core Circuit", "Full Body Burn", "Quick Burn"] {
             scrollUntilHittable(element("workout.programRow.\(builtin).edit"), "Zeile \(builtin)")
             XCTAssertFalse(element("workout.programRow.\(builtin).claudeBadge").exists, "Eingebautes Programm \(builtin) darf keine Kapsel tragen")
         }
     }
 
-    // MARK: - AC-8 und AC-9
+    // MARK: - AC-1 und AC-4
 
-    /// Verhalten: Eine gelieferte Atemuebung traegt die Kapsel; ihre Info zeigt Datum, Paket und Warum.
-    func testBreathRowShowsClaudeBadgeAndInfo() throws {
+    /// Verhalten: Eine gelieferte Atemuebung sieht aus wie eine eigene (kein "von Claude", kein "angepasst");
+    /// ihre Info zeigt Claudes Begruendung unter "Empfohlene Anwendung".
+    func testBreathRowHasNoBadgeAndInfoShowsWhy() throws {
         let names = makeNames()
         launch(delivery: mixedDelivery(names))
         openTab(0)
         assertDelivered(names.breath)
-        let badge = element("atem.row.\(names.breath).claudeBadge")
-        scrollUntilHittable(badge, "Kapsel der Atem-Zeile")
-        XCTAssertTrue(badge.label.contains("von Claude"), "Kapseltext falsch: \(badge.label)")
         let info = element("atem.row.\(names.breath).info")
         scrollUntilHittable(info, "Info-Knopf der Atem-Zeile")
+        XCTAssertFalse(element("atem.row.\(names.breath).claudeBadge").exists, "Atem-Zeile traegt noch eine Kapsel")
+        let angepasst = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] 'angepasst' AND identifier BEGINSWITH 'atem.row.'"))
+        XCTAssertEqual(angepasst.count, 0, "Atem-Zeile darf kein 'angepasst' tragen")
+        assertNoClaudeHint("Atem-Liste")
         info.tap()
-        assertOriginSection(header: "Von Claude", delivered: "13.11.2026", package: names.packageName, why: names.why)
+        assertInfoSheet(why: names.why, package: names.packageName)
     }
 
+    // MARK: - AC-6
+
     /// Verhalten: Auch eine Atemuebung ohne Beschreibung und ohne Paket hat einen Info-Knopf; das Blatt zeigt
-    /// Datum und Warum, aber keine Paketzeile.
+    /// "Empfohlene Anwendung" mit dem Standardtext wie bei eigenen Eintraegen (leeres why, AC-6),
+    /// aber keinen Abschnitt "Von Claude" und kein "Warum".
     func testBreathMinimalDeliveryStillHasInfoButton() throws {
         let names = makeNames()
         launch(delivery: minimalBreathDelivery(names))
@@ -271,13 +283,13 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         let info = element("atem.row.\(names.breath).info")
         scrollUntilHittable(info, "Info-Knopf der Atem-Zeile ohne Beschreibung")
         info.tap()
-        assertOriginSection(header: "Von Claude", delivered: "13.11.2026", package: nil, why: names.why)
+        assertInfoSheet(why: "Regelmäßiges Üben für beste Ergebnisse.")
     }
 
     // MARK: - AC-10
 
-    /// Verhalten: Beim ersten Antippen der Info einer gelieferten Uebung zeigt das Blatt ihre Texte, die Kategorie
-    /// und die Zeile "Von Claude geliefert am", nicht "Uebungsinformationen nicht verfuegbar".
+    /// Verhalten: Beim ersten Antippen der Info einer gelieferten Uebung zeigt das Blatt ihre Texte und die Kategorie,
+    /// aber keine Zeile "Von Claude geliefert am"; nicht "Uebungsinformationen nicht verfuegbar".
     func testClaudeExerciseInfoShowsTextsOnFirstTap() throws {
         let names = makeNames()
         launch(delivery: exerciseDelivery(names))
@@ -297,29 +309,25 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         XCTAssertTrue(instructions.waitForExistence(timeout: 10), "Ausfuehrungstext fehlt")
         XCTAssertTrue(instructions.label.contains(names.instructionsText), "Ausfuehrung falsch: \(instructions.label)")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'core'")).firstMatch.exists, "Kategorie fehlt")
-        let origin = element("exerciseDetail.claudeOrigin")
-        scrollUntilHittable(origin, "Zeile Von Claude geliefert am")
-        XCTAssertTrue(origin.label.contains("Von Claude geliefert am"), "Zeile falsch: \(origin.label)")
-        XCTAssertTrue(origin.label.contains("13.11.2026"), "Lieferdatum fehlt: \(origin.label)")
+        XCTAssertFalse(element("exerciseDetail.claudeOrigin").exists, "Zeile 'Von Claude geliefert am' darf es nicht mehr geben")
+        assertNoClaudeHint("Uebungsdetail")
         XCTAssertFalse(app.staticTexts["Übungsinformationen nicht verfügbar"].exists, "Fallback 'nicht verfuegbar' darf nicht erscheinen")
     }
 
-    // MARK: - AC-11
+    // MARK: - AC-3
 
-    /// Verhalten: Nach dem Umbenennen und Speichern im Editor steht an der Kapsel "von Claude · angepasst";
-    /// vorher stand dort "von Claude".
-    func testEditedClaudeProgramShowsAngepasst() throws {
+    /// Verhalten: Nach dem Umbenennen und Speichern im Editor steht an der Programmzeile weder "von Claude"
+    /// noch "angepasst"; vorher ebenfalls nicht.
+    func testEditedClaudeProgramHasNoAngepasst() throws {
         let names = makeNames()
         let henning = "KZ Henning Fassung \(names.suffix.uppercased())"
         editedProgramNames.append(henning)
         launch(delivery: mixedDelivery(names))
         openTab(1)
         assertDelivered(names.program)
-        let before = element("workout.programRow.\(names.program).claudeBadge")
-        scrollUntilHittable(before, "Kapsel vor dem Bearbeiten")
-        XCTAssertFalse(before.label.contains("angepasst"), "Vorher darf nicht 'angepasst' stehen: \(before.label)")
         let edit = element("workout.programRow.\(names.program).edit")
         scrollUntilHittable(edit, "Bearbeiten-Knopf")
+        assertNoClaudeHint("Vor dem Bearbeiten")
         edit.tap()
         let field = app.textFields["Name"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10), "Namensfeld im Programm-Editor fehlt")
@@ -330,32 +338,32 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         XCTAssertTrue(save.isHittable, "Speichern nicht antippbar")
         save.tap()
         XCTAssertTrue(waitUntilGone(save), "Programm-Editor schliesst nicht")
-        let after = element("workout.programRow.\(henning).claudeBadge")
-        scrollUntilHittable(after, "Kapsel nach dem Bearbeiten")
-        XCTAssertTrue(after.label.contains("von Claude · angepasst"), "Kapsel zeigt nicht 'angepasst': \(after.label)")
+        scrollUntilHittable(element("workout.programRow.\(henning).edit"), "Programmzeile nach dem Bearbeiten")
+        XCTAssertFalse(element("workout.programRow.\(henning).claudeBadge").exists, "Kapsel nach dem Bearbeiten")
+        let angepasst = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] 'angepasst' AND identifier BEGINSWITH 'workout.programRow.'"))
+        XCTAssertEqual(angepasst.count, 0, "Programmzeile darf kein 'angepasst' tragen")
+        assertNoClaudeHint("Nach dem Bearbeiten")
     }
 
-    // MARK: - AC-13
+    // MARK: - AC-1, AC-2, AC-13
 
-    /// Verhalten: Mit englischer Gerätesprache lauten Kapsel und Abschnitt "from Claude", "From Claude" und
-    /// "Delivered on 11/13/2026"; keine deutschen Texte und keine Grossbuchstaben-Schluessel.
-    func testClaudeBadgeIsLocalizedInEnglish() throws {
+    /// Verhalten: Mit englischer Geraetesprache steht in Atem- und Workout-Liste nirgends "from Claude" (oder
+    /// "von Claude"); die Info zeigt "Recommended Application" mit Claudes Text, ohne "From Claude".
+    func testNoClaudeHintInEnglish() throws {
         let names = makeNames()
         launch(delivery: mixedDelivery(names), language: "en", locale: "en_US")
+        openTab(0)
+        assertDelivered(names.breath)
+        assertNoClaudeHint("Atem-Liste (EN)")
         openTab(1)
         assertDelivered(names.program)
-        let badge = element("workout.programRow.\(names.program).claudeBadge")
-        scrollUntilHittable(badge, "Kapsel der Programmzeile")
-        XCTAssertTrue(badge.label.contains("from Claude"), "Englischer Kapseltext falsch: \(badge.label)")
-        XCTAssertFalse(badge.label.contains("von Claude"), "Deutscher Kapseltext in englischer App: \(badge.label)")
-        XCTAssertNotEqual(badge.label, badge.label.uppercased(), "Kapseltext als Grossbuchstaben-Schluessel: \(badge.label)")
         let info = element("workout.programRow.\(names.program).info")
         scrollUntilHittable(info, "Info-Knopf")
+        XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Kapsel in englischer App")
+        assertNoClaudeHint("Workout-Liste (EN)")
         info.tap()
-        assertOriginSection(header: "From Claude", delivered: "Delivered on 11/13/2026", package: names.packageName,
-                            why: names.why, recommended: "Recommended Application")
-        XCTAssertFalse(app.staticTexts["Von Claude"].exists, "Deutsche Ueberschrift in englischer App")
-        XCTAssertFalse(app.staticTexts["FROM CLAUDE"].exists, "Grossbuchstaben-Schluessel in englischer App")
-        XCTAssertFalse(element("claudeOrigin.deliveredAt").label.contains("Geliefert"), "Deutscher Text in englischer App")
+        assertInfoSheet(heading: "Recommended Application", why: names.why, package: names.packageName,
+                        hiddenHeadings: ["From Claude", "Von Claude", "FROM CLAUDE"])
     }
 }

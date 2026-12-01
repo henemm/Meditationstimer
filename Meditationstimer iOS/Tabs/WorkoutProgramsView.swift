@@ -327,9 +327,8 @@ extension WorkoutPhase {
     /// Gleichstand: Katalog vor Claude, Claude untereinander nach Kennung.
     static func pickerOptions(catalog: [(id: String, name: String)], delivered: [(id: String, name: String)],
                               bundle: Bundle = .main) -> [ExercisePickerOption] {
-        let format = NSLocalizedString("%@ · von Claude", bundle: bundle, comment: "Picker option for an exercise delivered by Claude")
         let entries = catalog.map { (name: $0.name, option: ExercisePickerOption(id: $0.id, label: $0.name, isClaude: false)) }
-            + delivered.map { (name: $0.name, option: ExercisePickerOption(id: $0.id, label: String(format: format, $0.name), isClaude: true)) }
+            + delivered.map { (name: $0.name, option: ExercisePickerOption(id: $0.id, label: $0.name, isClaude: true)) }
         return entries.sorted { a, b in
             let order = a.name.localizedCompare(b.name)
             if order != .orderedSame { return order == .orderedAscending }
@@ -1325,10 +1324,6 @@ enum WorkoutProgramsView {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedStringKey(set.name))
                                 .font(.system(size: 22, weight: .bold))
-                            if set.claude != nil {
-                                ClaudeOriginBadge(modifiedAt: set.modifiedAt,
-                                                  identifier: "workout.programRow.\(set.name).claudeBadge")
-                            }
                         }
                         Spacer()
                         Button(action: play) {
@@ -1491,17 +1486,13 @@ enum WorkoutProgramsView {
                             }
                         }
 
-                        // Recommended Usage Section (not for Claude items)
-                        if let origin = set.claude {
-                            ClaudeOriginSection(origin: origin)
-                        } else {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(NSLocalizedString("Recommended Application", comment: ""))
-                                    .font(.headline)
-                                    .foregroundStyle(.secondary)
-                                Text(recommendedUsage)
-                                    .font(.body)
-                            }
+                        // Recommended Usage Section (#149: Claudes Begruendung ersetzt den Standardtext)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(NSLocalizedString("Recommended Application", comment: ""))
+                                .font(.headline)
+                                .foregroundStyle(.secondary)
+                            Text(verbatim: ClaudeStore.infoText(why: set.claude?.why, standard: recommendedUsage))
+                                .font(.body)
                         }
                     }
                     .padding()
