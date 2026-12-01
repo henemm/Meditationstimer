@@ -276,6 +276,12 @@ var assignedDay: Date {
 
 ---
 
+## Schema-Versionierung (#63, 2026-12-01)
+
+Die Tracker-Datenbank ist versioniert (`Services/TrackerSchema.swift`): `TrackerSchemaV1` (eingefroren, nie ändern), `TrackerSchemaV2` (+ optionales `challengeItemId: String?` an `Tracker`), `TrackerMigrationPlan` (leichtgewichtig). Der Container wird ausschließlich über `TrackerStore.makeContainer` gebaut. Jede weitere Schemaänderung = neue `TrackerSchemaVn` + Plan-Stufe; Prüfung gegen den Altbestand per Fixture `LeanHealthTimerTests/Fixtures/tracker-v1/`. Details: `DOCS/specs/features/feature-63-1-tracker-datenbank-versionieren.md`.
+
+---
+
 ## Streak Calculation
 
 ### DayOutcome

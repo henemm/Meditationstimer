@@ -238,6 +238,9 @@ final class Tracker {
     var smartReminderID: UUID?
     var defaultLookbackHours: Int = 24
 
+    /// #63: Claude-Challenge, die diesen Tracker angelegt hat (nil = keine)
+    var challengeItemId: String? = nil
+
     // MARK: Relationships
     @Relationship(deleteRule: .cascade, inverse: \TrackerLog.tracker)
     var logs: [TrackerLog] = []
