@@ -18,7 +18,7 @@ enum HabitStrip {
     /// Aktive Nicht-NoAlc-Tracker mit Schalter "Im Kalender anzeigen", sortiert wie die Tagesansicht.
     static func trackers(from trackers: [Tracker]) -> [Tracker] {
         trackers
-            .filter { $0.isActive && $0.showInCalendar && !TrackerDayEntries.isNoAlc($0) }
+            .filter { $0.isActive && $0.showInCalendar && $0.challengeItemId == nil && !TrackerDayEntries.isNoAlc($0) }
             .sorted(by: TrackerDayEntries.isOrderedBefore)
     }
 

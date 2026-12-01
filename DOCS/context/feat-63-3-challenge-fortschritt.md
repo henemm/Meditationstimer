@@ -109,3 +109,9 @@ nach Annahme + Abschließen → keine Änderung, nur Testhinweis.
 
 ### Open Questions
 Keine (keine Produktentscheidung offen; alles innerhalb Variante B und Spec `claude-challenge.md`).
+
+## Abstimmung mit Nachbarsitzungen (2026-12-01)
+
+- Nach dem Merge von 63-3 per SendMessage an `zazzy-chasing-waffle-f7` (Nachfolgerin von `-61`; bei Fehlschlag ListAgents nach „zazzy-chasing-waffle“) (#155, Runde 63-4 Heute-Karte) Bescheid geben; sie setzt an TrackerTab.swift erst danach an und rebased.
+- `feat-65-gewohnheiten-5f` meidet TrackerTab, SmartRemindersView, HabitStrip und pbxproj bis zum Merge.
+- 63-4-Spec ist freigegeben und nutzt die Schnittstelle aus dem Kopf von ChallengeProgressTests.swift wörtlich; jede Namens- oder Parameteränderung vor dem Merge sofort an diese Sitzung melden.

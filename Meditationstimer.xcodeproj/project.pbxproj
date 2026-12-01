@@ -31,6 +31,7 @@
 		B7F1234E2EF6000A000AAA0A /* TrackerSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1234D2EF60009000AAA09 /* TrackerSchema.swift */; };
 		B7F123492EF60005000AAA05 /* TrackerDayEntries.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1234A2EF60006000AAA06 /* TrackerDayEntries.swift */; };
 		B7F1234B2EF60007000AAA07 /* HabitStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1234C2EF60008000AAA08 /* HabitStrip.swift */; };
+		B7F123502EF6000C000AAA0C /* ChallengeProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F1234F2EF6000B000AAA0B /* ChallengeProgress.swift */; };
 		B7F123482EF60004000AAA04 /* TrackerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F123472EF60003000AAA03 /* TrackerManager.swift */; };
 /* End PBXBuildFile section */
 
@@ -118,6 +119,7 @@
 		B7F1234D2EF60009000AAA09 /* TrackerSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerSchema.swift; sourceTree = "<group>"; };
 		B7F1234A2EF60006000AAA06 /* TrackerDayEntries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerDayEntries.swift; sourceTree = "<group>"; };
 		B7F1234C2EF60008000AAA08 /* HabitStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitStrip.swift; sourceTree = "<group>"; };
+		B7F1234F2EF6000B000AAA0B /* ChallengeProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeProgress.swift; sourceTree = "<group>"; };
 		B7F123472EF60003000AAA03 /* TrackerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerManager.swift; sourceTree = "<group>"; };
 		B7UITEST012ED1000000002 /* LeanHealthTimerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LeanHealthTimerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -314,6 +316,7 @@
 				B7F123472EF60003000AAA03 /* TrackerManager.swift */,
 				B7F1234A2EF60006000AAA06 /* TrackerDayEntries.swift */,
 				B7F1234C2EF60008000AAA08 /* HabitStrip.swift */,
+				B7F1234F2EF6000B000AAA0B /* ChallengeProgress.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -622,6 +625,7 @@
 				B7F123482EF60004000AAA04 /* TrackerManager.swift in Sources */,
 				B7F123492EF60005000AAA05 /* TrackerDayEntries.swift in Sources */,
 				B7F1234B2EF60007000AAA07 /* HabitStrip.swift in Sources */,
+				B7F123502EF6000C000AAA0C /* ChallengeProgress.swift in Sources */,
 				B7C556842E66C66C00EFC1F5 /* HeartRateStream.swift in Sources */,
 				B7C5567B2E660A9000EFC1F5 /* NotificationHelper.swift in Sources */,
 				B7C5567A2E660A8500EFC1F5 /* TwoPhaseTimerEngine.swift in Sources */,

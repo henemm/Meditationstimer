@@ -19,7 +19,7 @@ struct TrackerTab: View {
 
     // SwiftData Query for ALL active trackers
     // FEAT-tracker-drag-drop: Sort by displayOrder for user-defined ordering
-    @Query(filter: #Predicate<Tracker> { $0.isActive }, sort: \Tracker.displayOrder)
+    @Query(filter: ChallengeTrackerFilter.visible, sort: \Tracker.displayOrder)
     private var allTrackers: [Tracker]
 
     // Edit mode for drag & drop reordering
