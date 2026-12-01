@@ -1,0 +1,4 @@
+[ohne-lieferung] Tracker-Tab Texte: ["Tracker", "Tracker hinzufügen", "😊", "Stimmung", "🔥", "0", "Nicht geloggt", "🍷", "NoAlc", "🔥", "0", "Nicht geloggt"]
+[mit-challenge] Tracker-Tab Texte: ["Tracker", "Tracker hinzufügen", "😊", "Stimmung", "🔥", "0", "Nicht geloggt", "🍷", "NoAlc", "🔥", "0", "Nicht geloggt"]
+Absturz? state=4 (4 = runningForeground)
+Auswahl-Menue: ["Einstellungen", "Meditation", "Workout", "NoAlc", "😊 Mood", "🍷 NoAlc", "Einstellungen öffnen", "Neue Erinnerung hinzufügen", "Abbrechen", "Speichern", "Aktivität, Meditation", "Beim Antippen öffnen, Kein Ziel", "Rückblick-Zeitraum, 12 hours", "Meditation", "Workout", "Tracker", "Erfolge", "Zeitauswahl", "Einstellungen", "Informationen", "Wiedergeben", "Start", "Info", "Bearbeiten", "Start", "Info", "Bearbeiten", "Start", "Info", "Bearbeiten", "Start", "Info", "Bearbeiten", "Start", "Info", "Bearbeiten", "Start", "Info", "Bearbeiten", "Neues Preset hinzufügen"]
