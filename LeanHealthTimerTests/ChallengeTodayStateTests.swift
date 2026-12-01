@@ -256,7 +256,8 @@ final class ChallengeTodayStateTests: XCTestCase {
     ]
 
     /// Verhalten: Alle neuen Texte haben Deutsch und Englisch, beide als translated.
-    func testNewKeysHaveGermanAndEnglish(file: StaticString = #filePath) throws {
+    func testNewKeysHaveGermanAndEnglish() throws {
+        let file = #filePath
         let url = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
             .appendingPathComponent("../Meditationstimer iOS/Localizable.xcstrings").standardized
         let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
@@ -277,7 +278,8 @@ final class ChallengeTodayStateTests: XCTestCase {
     // MARK: - AC-11
 
     /// Verhalten: Die Karte kennt kein Thema und kein "Claude" als sichtbaren Text.
-    func testCardSourcesAreGenericAndHaveNoOriginLabel(file: StaticString = #filePath) throws {
+    func testCardSourcesAreGenericAndHaveNoOriginLabel() throws {
+        let file = #filePath
         let base = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
         for name in ["ChallengeTodayCard.swift", "ChallengeCompleteSheet.swift"] {
             let url = base.appendingPathComponent("../Meditationstimer iOS/Tracker/\(name)").standardized
