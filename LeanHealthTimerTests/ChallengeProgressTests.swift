@@ -92,10 +92,10 @@ final class ChallengeProgressTests: XCTestCase {
         calendar.date(from: DateComponents(year: 2026, month: 11, day: d, hour: hour, minute: minute))!
     }
 
-    private func compute(today: Date, entries: Set<Date> = [], days: Int = 7, impulses: Int = 7,
+    private func compute(today: Date, entries: Set<Date> = [], days: Int = 7, stageDays: [Int]? = nil,
                          decisions: ChallengeProgress.Decisions = ChallengeProgress.Decisions(),
                          startDate: String? = nil) -> ChallengeProgress? {
-        ChallengeProgress.compute(startDate: startDate ?? start, days: days, impulseCount: impulses,
+        ChallengeProgress.compute(startDate: startDate ?? start, stageDays: stageDays ?? [days],
                                   decisions: decisions, entryDays: entries, today: today, calendar: calendar)
     }
 
@@ -109,7 +109,7 @@ final class ChallengeProgressTests: XCTestCase {
     func testBeforeStartDayZeroNoImpulse() throws {
         let p = try XCTUnwrap(compute(today: at(13, 10)))
         XCTAssertEqual(p.day, 0)
-        XCTAssertNil(p.impulseIndex)
+        XCTAssertNil(p.stage)
         XCTAssertTrue(p.dayList.isEmpty)
         XCTAssertFalse(p.isFinished)
         XCTAssertEqual(p.lastDay, day(20))
@@ -119,7 +119,9 @@ final class ChallengeProgressTests: XCTestCase {
     func testFirstDayOpenWithImpulseOne() throws {
         let p = try XCTUnwrap(compute(today: at(14, 8)))
         XCTAssertEqual(p.day, 1)
-        XCTAssertEqual(p.impulseIndex, 0)
+        XCTAssertEqual(p.stage?.dayInStage, 1)
+        XCTAssertEqual(p.stage?.index, 0)
+        XCTAssertEqual(p.stage?.count, 1)
         XCTAssertEqual(p.dayList, [.init(date: day(14), status: .open)])
     }
 
@@ -127,7 +129,7 @@ final class ChallengeProgressTests: XCTestCase {
     func testMiddleDayStatusList() throws {
         let p = try XCTUnwrap(compute(today: at(17, 9), entries: [day(14), day(16)]))
         XCTAssertEqual(p.day, 4)
-        XCTAssertEqual(p.impulseIndex, 3)
+        XCTAssertEqual(p.stage?.dayInStage, 4)
         XCTAssertEqual(p.dayList, [
             .init(date: day(14), status: .done),
             .init(date: day(15), status: .skipped),
@@ -146,7 +148,7 @@ final class ChallengeProgressTests: XCTestCase {
     func testLastDayStillRunning() throws {
         let p = try XCTUnwrap(compute(today: at(20, 23, 30)))
         XCTAssertEqual(p.day, 7)
-        XCTAssertEqual(p.impulseIndex, 6)
+        XCTAssertEqual(p.stage?.dayInStage, 7)
         XCTAssertFalse(p.isFinished)
         XCTAssertEqual(p.dayList.count, 7)
     }
@@ -156,7 +158,7 @@ final class ChallengeProgressTests: XCTestCase {
         for d in [21, 25, 30] {
             let p = try XCTUnwrap(compute(today: at(d, 10)))
             XCTAssertTrue(p.isFinished, "Tag \(d)")
-            XCTAssertNil(p.impulseIndex, "Tag \(d)")
+            XCTAssertNil(p.stage, "Tag \(d)")
             XCTAssertEqual(p.day, 7, "Tag \(d)")
             XCTAssertEqual(p.dayList.count, 7, "Tag \(d)")
             XCTAssertEqual(p.dayList.last?.date, day(20), "Tag \(d)")
@@ -170,7 +172,7 @@ final class ChallengeProgressTests: XCTestCase {
         XCTAssertEqual(p.totalDays, 9)
         XCTAssertEqual(p.lastDay, day(22))
         XCTAssertEqual(p.day, 9)
-        XCTAssertNil(p.impulseIndex)
+        XCTAssertNil(p.stage)
         XCTAssertFalse(p.isFinished)
 
         let after = try XCTUnwrap(compute(today: at(23, 12), decisions: dec))
@@ -247,7 +249,7 @@ final class ChallengeProgressTests: XCTestCase {
             let startOfFirst = cal.startOfDay(for: cal.date(from: DateComponents(year: 2026, month: 11, day: 14))!)
             for (h, m) in [(0, 30), (23, 30)] {
                 let now = cal.date(from: DateComponents(year: 2026, month: 11, day: 14, hour: h, minute: m))!
-                let p = try XCTUnwrap(ChallengeProgress.compute(startDate: "2026-11-14", days: 7, impulseCount: 7,
+                let p = try XCTUnwrap(ChallengeProgress.compute(startDate: "2026-11-14", stageDays: [7],
                                                                 entryDays: [], today: now, calendar: cal),
                                       "\(zone) \(h):\(m)")
                 XCTAssertEqual(p.day, 1, "\(zone) \(h):\(m)")
@@ -259,5 +261,56 @@ final class ChallengeProgressTests: XCTestCase {
             XCTAssertNil(compute(today: at(14, 10), startDate: bad), "Startdatum \"\(bad)\"")
         }
         XCTAssertNil(compute(today: at(14, 10), days: 0), "days < 1")
+    }
+
+    // MARK: - 63-4a AC-12 bis AC-15 (Kern ueber Stufen)
+
+    private func stagePos(_ p: ChallengeProgress) -> [Int?] { [p.stage?.index, p.stage?.count, p.stage?.dayInStage] }
+
+    /// Verhalten: Bei drei Stufen steht jeder Tag in der richtigen Stufe mit dem richtigen Tag in der Stufe.
+    func testStagePositionAcrossThreeStages() throws {
+        let expected: [(day: Int, pos: [Int?])] = [
+            (1, [0, 3, 1]), (3, [0, 3, 3]), (4, [1, 3, 1]), (7, [1, 3, 4]), (8, [2, 3, 1]), (9, [2, 3, 2]),
+        ]
+        for (n, pos) in expected {
+            let p = try XCTUnwrap(compute(today: at(13 + n, 10), stageDays: [3, 4, 2]), "Tag \(n)")
+            XCTAssertEqual(p.totalDays, 9, "Tag \(n)")
+            XCTAssertEqual(p.lastDay, day(22), "Tag \(n)")
+            XCTAssertEqual(p.day, n, "Tag \(n)")
+            XCTAssertEqual(stagePos(p), pos, "Tag \(n)")
+        }
+    }
+
+    /// Verhalten: Verlaengerungstage gehoeren zu keiner Stufe, die Challenge laeuft aber noch.
+    func testExtensionDaysHaveNoStage() throws {
+        let dec = ChallengeProgress.Decisions(extendedBy: 2)
+        for d in [21, 22] {
+            let p = try XCTUnwrap(compute(today: at(d, 10), stageDays: [3, 4], decisions: dec), "Tag \(d)")
+            XCTAssertEqual(p.totalDays, 9)
+            XCTAssertNil(p.stage, "Tag \(d)")
+            XCTAssertFalse(p.isFinished, "Tag \(d)")
+        }
+        let last = try XCTUnwrap(compute(today: at(20, 10), stageDays: [3, 4], decisions: dec))
+        XCTAssertEqual(last.stage?.dayInStage, 4)
+        let after = try XCTUnwrap(compute(today: at(23, 10), stageDays: [3, 4], decisions: dec))
+        XCTAssertTrue(after.isFinished)
+    }
+
+    /// Verhalten: Vor dem Start und nach dem Ende gibt es keine Stufe.
+    func testNoStageBeforeStartAndAfterEnd() throws {
+        let before = try XCTUnwrap(compute(today: at(13, 10), stageDays: [3, 4]))
+        XCTAssertEqual(before.day, 0)
+        XCTAssertNil(before.stage)
+        let after = try XCTUnwrap(compute(today: at(25, 10), stageDays: [3, 4]))
+        XCTAssertTrue(after.isFinished)
+        XCTAssertNil(after.stage)
+    }
+
+    /// Verhalten: Leere, null lange oder negative Stufenlaengen ergeben keinen Fortschritt und keinen Absturz.
+    func testInvalidStageDaysReturnNil() {
+        XCTAssertNil(compute(today: at(14, 10), stageDays: []))
+        XCTAssertNil(compute(today: at(14, 10), stageDays: [3, 0]))
+        XCTAssertNil(compute(today: at(14, 10), stageDays: [0]))
+        XCTAssertNil(compute(today: at(14, 10), stageDays: [3, -1]))
     }
 }

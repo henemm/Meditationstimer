@@ -56,9 +56,9 @@ final class ChallengeProgressWriteTests: XCTestCase {
 
     @discardableResult
     private func complete(_ writer: ChallengeEntryWriter, day: Int, today: Int, note: String? = nil,
-                          title: String = "Achtsamkeit", symbol: String = "🧘", days: Int = 7,
+                          title: String = "Achtsamkeit", symbol: String = "🧘", stageDays: [Int] = [7],
                           decisions: ChallengeProgress.Decisions = ChallengeProgress.Decisions()) -> Bool {
-        writer.complete(itemId: itemId, title: title, symbol: symbol, startDate: start, days: days,
+        writer.complete(itemId: itemId, title: title, symbol: symbol, startDate: start, stageDays: stageDays,
                         decisions: decisions, day: at(day, 8), note: note, today: at(today), calendar: calendar)
     }
 
@@ -210,7 +210,7 @@ final class ChallengeProgressWriteTests: XCTestCase {
 
         let tracker = try XCTUnwrap(writer.tracker(itemId: itemId))
         let entryDays = HabitStrip.entryDays(for: tracker, calendar: calendar)
-        let p = try XCTUnwrap(ChallengeProgress.compute(startDate: start, days: 7, impulseCount: 7,
+        let p = try XCTUnwrap(ChallengeProgress.compute(startDate: start, stageDays: [7],
                                                         entryDays: entryDays, today: at(16), calendar: calendar))
         XCTAssertEqual(p.dayList, [
             .init(date: dayStart(14), status: .done),
@@ -245,5 +245,29 @@ final class ChallengeProgressWriteTests: XCTestCase {
 
         let visible = try ctx.fetch(FetchDescriptor<Tracker>(predicate: ChallengeTrackerFilter.visible))
         XCTAssertTrue(visible.isEmpty, "Challenge-Tracker ist in der Liste unsichtbar")
+    }
+
+    // MARK: - 63-4a AC-16
+
+    /// Verhalten: Der Rahmen ist die Summe der Stufentage; darin darf abgeschlossen werden, sonst nicht.
+    func testCompleteUsesSumOfStageDays() throws {
+        let writer = ChallengeEntryWriter(context: context)
+        XCTAssertFalse(complete(writer, day: 13, today: 17, stageDays: [3, 4]), "vor Start")
+        XCTAssertFalse(complete(writer, day: 21, today: 25, stageDays: [3, 4]), "nach 20.11.")
+        XCTAssertFalse(complete(writer, day: 18, today: 17, stageDays: [3, 4]), "Zukunftstag")
+        XCTAssertEqual(try trackers().count, 0, "kein Tracker bei Ablehnung")
+        XCTAssertEqual(try logs().count, 0)
+
+        XCTAssertTrue(complete(writer, day: 17, today: 17, stageDays: [3, 4]), "heute")
+        XCTAssertTrue(complete(writer, day: 15, today: 17, stageDays: [3, 4]), "vergangener Tag im Rahmen")
+        XCTAssertTrue(complete(writer, day: 20, today: 25, stageDays: [3, 4]), "letzter Tag der zweiten Stufe")
+        let l = try logs()
+        XCTAssertEqual(l.count, 3)
+        XCTAssertTrue(l.allSatisfy { calendar.component(.hour, from: $0.timestamp) == 12 })
+
+        let ext = ChallengeProgress.Decisions(extendedBy: 2)
+        XCTAssertFalse(complete(writer, day: 22, today: 25, stageDays: [3, 4]), "ohne Verlaengerung")
+        XCTAssertTrue(complete(writer, day: 22, today: 25, stageDays: [3, 4], decisions: ext), "mit Verlaengerung")
+        XCTAssertEqual(try logs().count, 4)
     }
 }

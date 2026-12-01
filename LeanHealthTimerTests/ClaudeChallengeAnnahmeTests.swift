@@ -123,6 +123,11 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         list.map { "\($0.text)|\(String(describing: $0.moment))|\($0.question ?? "-")" }
     }
 
+    private func stageImpulses(_ stage: ClaudeStoredStage) -> [ClaudeChallenge.Impulse] {
+        if case .impulses(let list) = stage.content { return list }
+        return []
+    }
+
     private func rawImpulseTuples(_ raw: Json) -> [String] {
         let stage = ((raw["stages"] as? [Json]) ?? []).first ?? [:]
         let content = stage["content"] as? Json ?? [:]
@@ -295,14 +300,29 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         XCTAssertEqual(stored.symbol, c.symbol)
         XCTAssertEqual(stored.description, c.description)
         XCTAssertEqual(stored.startDate, "2026-11-14")
-        XCTAssertEqual(stored.days, 3)
-        XCTAssertEqual(impulseTuples(stored.impulses), impulseTuples(c.impulses))
+        XCTAssertEqual(stored.stages.count, 1)
+        XCTAssertEqual(stored.stages[0].days, 3)
+        XCTAssertEqual(impulseTuples(stageImpulses(stored.stages[0])), impulseTuples(c.impulses))
         XCTAssertEqual(stored.claude.itemId, "claude.essen-aaaaaa")
         XCTAssertEqual(stored.claude.revision, 1)
         XCTAssertEqual(stored.claude.why, "Weil es passt.")
         XCTAssertEqual(stored.claude.packageId, "pkg-1")
         XCTAssertEqual(stored.claude.packageName, "Essen-Paket")
         XCTAssertEqual(stored.claude.deliveredAt, d.createdAt)
+    }
+
+    /// Verhalten (63-4a AC-8): Die Annahme legt genau eine Impuls-Stufe mit den Tagen und Impulsen der Lieferung an.
+    func testApplyChallengeStoresOneImpulseStage() throws {
+        let d = try delivery("s-1", items: [challengeItem(days: 4)])
+        let (state, result) = run(d, empty())
+        XCTAssertEqual(result, .applied)
+        let stored = try XCTUnwrap(state.challenges.first)
+        let c = try challengeOf(d)
+        XCTAssertEqual(stored.stages.count, 1)
+        XCTAssertEqual(stored.stages[0].days, 4)
+        XCTAssertEqual(stored.stages[0].days, c.days)
+        XCTAssertEqual(impulseTuples(stageImpulses(stored.stages[0])), impulseTuples(c.impulses))
+        XCTAssertEqual(stageImpulses(stored.stages[0]).count, 4)
     }
 
     // MARK: - AC-6 Revision
@@ -326,8 +346,9 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         XCTAssertEqual(replaced.symbol, "🥗")
         XCTAssertEqual(replaced.description, "Anders.")
         XCTAssertEqual(replaced.startDate, "2026-12-01")
-        XCTAssertEqual(replaced.days, 5)
-        XCTAssertEqual(replaced.impulses.count, 5)
+        XCTAssertEqual(replaced.stages.count, 1)
+        XCTAssertEqual(replaced.stages[0].days, 5)
+        XCTAssertEqual(stageImpulses(replaced.stages[0]).count, 5)
         XCTAssertEqual(after.challenges[1].title, titleOfSecond, "andere Challenge unberuehrt")
     }
 

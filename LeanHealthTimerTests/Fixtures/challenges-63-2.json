@@ -1,0 +1,55 @@
+[
+  {
+    "title": "Bewusst essen",
+    "symbol": "🍎",
+    "description": "Sieben Tage lang achtsam essen.",
+    "startDate": "2026-11-14",
+    "days": 3,
+    "impulses": [
+      {"text": "Iss die erste Mahlzeit ohne Handy.", "moment": "day"},
+      {"text": "Kaue heute jeden Bissen langsam.", "moment": "evening", "question": "Was hast du geschmeckt?"},
+      {"text": "Lege zwischen den Bissen das Besteck ab.", "moment": "day"}
+    ],
+    "claude": {
+      "itemId": "claude.essen-aaaaaa",
+      "revision": 1,
+      "why": "Weil es passt.",
+      "deliveredAt": 784000000
+    }
+  },
+  {
+    "title": "Atempause",
+    "symbol": "🌬️",
+    "startDate": "2026-11-20",
+    "days": 2,
+    "impulses": [
+      {"text": "Atme dreimal tief durch.", "moment": "day"},
+      {"text": "Atme vor dem Schlafen bewusst aus.", "moment": "evening"}
+    ],
+    "claude": {
+      "itemId": "claude.atem-bbbbbb",
+      "revision": 2,
+      "why": "Kurze Pausen helfen.",
+      "deliveredAt": 784100000
+    }
+  },
+  {
+    "title": "Draußen sein",
+    "symbol": "🌳",
+    "description": "Jeden Tag kurz an die frische Luft.",
+    "startDate": "2026-12-01",
+    "days": 2,
+    "impulses": [
+      {"text": "Geh zehn Minuten vor die Tür.", "moment": "day", "question": "Wie war die Luft?"},
+      {"text": "Schau in den Himmel.", "moment": "evening", "question": "Was hast du gesehen?"}
+    ],
+    "claude": {
+      "itemId": "claude.draussen-cccccc",
+      "revision": 1,
+      "why": "Bewegung tut gut.",
+      "packageId": "pkg-woche",
+      "packageName": "Wochenpaket",
+      "deliveredAt": 784200000
+    }
+  }
+]
