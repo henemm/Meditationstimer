@@ -296,7 +296,10 @@ final class ReminderListUITests: XCTestCase {
         withOpenTargetMenu {
             XCTAssertTrue(labelled("Programme").waitForExistence(timeout: 5), "Ueberschrift 'Programme' fehlt")
             XCTAssertTrue(labelled(names.program).waitForExistence(timeout: 5), "Programm \(names.program) fehlt im Menue")
-            XCTAssertFalse(labelled(names.breath).exists, "Atemuebung darf bei Workout nicht angeboten werden")
+            // Menueeintraege sind Buttons; die verdeckte Atem-Liste (Meditation-Tab) bleibt im Baum und gehoert nicht zum Menue.
+            let breathOffered = app.buttons.matching(NSPredicate(
+                format: "label CONTAINS %@ AND NOT (identifier BEGINSWITH 'atem.row.')", names.breath)).firstMatch
+            XCTAssertFalse(breathOffered.exists, "Atemuebung darf bei Workout nicht angeboten werden")
         }
     }
 
@@ -400,7 +403,9 @@ final class ReminderListUITests: XCTestCase {
         cancel()
 
         XCTAssertTrue(app.staticTexts[names.ownTitle].firstMatch.waitForExistence(timeout: 10), "Eigene Erinnerung fehlt in der Liste")
-        let withClaudeHint = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "von Claude"))
+        // Atem-Liste (Meditation-Tab) liegt verdeckt weiter im Baum und traegt ihr eigenes Kennzeichen, nicht Teil der Erinnerungsliste.
+        let withClaudeHint = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS %@ AND NOT (identifier BEGINSWITH 'atem.row.')", "von Claude"))
         XCTAssertEqual(withClaudeHint.count, 0, "Liste darf keinen Herkunftshinweis 'von Claude' zeigen")
     }
 

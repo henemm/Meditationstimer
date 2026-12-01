@@ -136,11 +136,11 @@ public final class SmartReminderEngine {
         }
     }
 
-    /// R12: Bearbeiten erhaelt Herkunft und Ziel; `modifiedAt` nur bei inhaltlicher Aenderung einer Claude-Erinnerung.
+    /// R12: Bearbeiten erhaelt Herkunft, Ziel kommt aus der Auswahl (auch nil, 61-3); `modifiedAt` nur bei inhaltlicher Aenderung einer Claude-Erinnerung.
     private static func merging(_ updated: SmartReminder, onto old: SmartReminder, now: Date) -> SmartReminder {
         var r = updated
         r.claude = updated.claude ?? old.claude
-        r.target = updated.target ?? old.target
+        r.target = updated.target
         r.modifiedAt = old.modifiedAt
         let cal = Calendar.current
         let changed = r.title != old.title || r.message != old.message || r.hoursInactive != old.hoursInactive
