@@ -33,6 +33,23 @@ struct SmartRemindersView: View {
 
     private let engine = SmartReminderEngine.shared
 
+    /// R6 (61-3): UI-Tests sehen die Liste trotz fehlender Rechte (Simulator); nur DEBUG.
+    private var listUnlockedForUITest: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("uitest-reminders-list")
+        #else
+        return false
+        #endif
+    }
+
+    init() {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("uitest-reminders-list") {
+            UserDefaults.standard.set(true, forKey: "smartRemindersEnabled")
+        }
+        #endif
+    }
+
     var body: some View {
         List {
             // Toggle Section (disabled wenn Permissions fehlen)
@@ -110,7 +127,7 @@ struct SmartRemindersView: View {
             }
 
             // Reminders List (nur wenn aktiviert)
-            if smartRemindersEnabled && allPermissionsGranted {
+            if smartRemindersEnabled && (allPermissionsGranted || listUnlockedForUITest) {
                 Section(header: Text("Reminders")) {
                     if reminders.isEmpty {
                         Text("No Smart Reminders configured")
@@ -268,7 +285,7 @@ struct SmartRemindersView: View {
                 allPermissionsGranted = notificationsOK && backgroundOK && healthOK
 
                 // Toggle automatisch ausschalten wenn Permissions fehlen
-                if !allPermissionsGranted && smartRemindersEnabled {
+                if !allPermissionsGranted && smartRemindersEnabled && !listUnlockedForUITest {
                     smartRemindersEnabled = false
                 }
             }
@@ -396,6 +413,8 @@ struct ReminderEditorView: View {
 
     // Tracker selection
     @State private var selectedSource: ReminderSource = .activity(.mindfulness)
+    // Ziel beim Antippen der Mitteilung (#61, 61-3); nil = kein Ziel
+    @State private var target: ReminderTarget?
 
     let reminder: SmartReminder?
     let onSave: (SmartReminder) -> Void
@@ -412,6 +431,7 @@ struct ReminderEditorView: View {
             _isEnabled = State(initialValue: reminder.isEnabled)
             _selectedDays = State(initialValue: reminder.selectedDays)
             _activityType = State(initialValue: reminder.activityType)
+            _target = State(initialValue: reminder.target)
 
             // Determine source from existing reminder
             if let trackerID = reminder.trackerID, let trackerName = reminder.trackerName {
@@ -465,6 +485,11 @@ struct ReminderEditorView: View {
                                 }
                             }
                         }
+                    }
+                    .onChange(of: selectedSource) { _, _ in target = nil }
+
+                    if case .activity(let type) = selectedSource, type != .noalc {
+                        ReminderTargetPicker(target: $target, activity: type)
                     }
 
                     DatePicker("Time", selection: $triggerTime, displayedComponents: .hourAndMinute)
@@ -538,19 +563,21 @@ struct ReminderEditorView: View {
             effectiveActivityType = .mindfulness
         }
 
-        let newReminder = SmartReminder(
-            id: reminder?.id ?? UUID(),
-            title: title,
-            message: message,
-            hoursInactive: hoursInactive,
-            triggerTime: triggerTime,
-            isEnabled: isEnabled,
-            selectedDays: selectedDays,
-            activityType: effectiveActivityType,
-            trackerID: trackerID,
-            trackerName: trackerName
-        )
-        onSave(newReminder)
+        // Kopie der bestehenden Erinnerung: claude und modifiedAt bleiben unangetastet (61-3, R5)
+        var r = reminder ?? SmartReminder(
+            id: UUID(), title: title, message: message, hoursInactive: hoursInactive, triggerTime: triggerTime,
+            isEnabled: isEnabled, selectedDays: selectedDays, activityType: effectiveActivityType)
+        r.title = title
+        r.message = message
+        r.hoursInactive = hoursInactive
+        r.triggerTime = triggerTime
+        r.isEnabled = isEnabled
+        r.selectedDays = selectedDays
+        r.activityType = effectiveActivityType
+        r.trackerID = trackerID
+        r.trackerName = trackerName
+        r.target = target
+        onSave(r)
         dismiss()
     }
 }
