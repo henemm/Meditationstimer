@@ -20,6 +20,7 @@ Weitere feste Projektregeln (Begründung und Anlässe: `DOCS/arbeitsweise.md`):
 - **Hennings Geräte nur auf sein Wort:** nichts auf seinem iPhone/iPad/Watch/Mac, auch nichts Lesendes, bevor er wörtlich „jetzt ist ein Test möglich" schreibt. Simulator und eigene Rechner-Ressourcen sind frei.
 - **Einstieg jeder Aufgabe über `/00-intake`.** Workflow-Checkpoints (Keywords) setzt nur der Hook auf Hennings getippte Freigabe; nie `WORKFLOW_CALLER=phase_listener` o. ä. selbst setzen, nie einen Hook umgehen.
 - **Hintergrund-Klänge:** Claude optimiert nur den Klang; Auswahl, Endlosschleifen und Einbau macht Henning. Offene Punkte nennen, keinen eigenen nächsten Schritt vorschlagen.
+- **Kein Hinweis „von Claude“ in der App (PO 30.11.2026):** Was Claude liefert, sieht aus wie Eigenes; kein Kennzeichen, kein Abschnitt „Von Claude“. Henning gibt Claude selbst den Auftrag. Herkunft bleibt nur intern (Aktualisieren, Zurücknehmen, Überschreibschutz).
 - **Antworten an Henning ohne Git-Vokabular** (kein checkout, branch, merge, commit, PR); Befehle zum Eintippen bekommt er nie.
 
 ---
@@ -145,6 +146,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 - `uitest-reset-store` (nur DEBUG, mit `uitest-disk-store`): löscht `uitest.store` samt `-wal`/`-shm` vor dem Öffnen.
 - `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).
 - `uitest-claude-apply` (nur DEBUG): speist eine Claude-Lieferung ein, ohne Verbindung zu Claude. `UITEST_CLAUDE_DELIVERY` = JSON der Lieferung (z. B. Art `tracker`, Gewohnheit von Claude, #65).
+- `uitest-reminders-list` (nur DEBUG): zeigt die Erinnerungsliste auch ohne Mitteilungsrechte.
 
 ### Health-Fenster in UI-Tests
 

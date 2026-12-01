@@ -1,6 +1,11 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Beim Antippen öffnen" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Beim Antippen öffnen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Open on tap"}}}},
+    "Kein Ziel" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Kein Ziel"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "No target"}}}},
+    "Programme" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Programme"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Programs"}}}},
+    "Atemübungen" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Atemübungen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Breathing exercises"}}}},
+    "Ziel nicht mehr vorhanden" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Ziel nicht mehr vorhanden"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Target no longer available"}}}},
     "ausgewählt" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "ausgewählt"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "selected"}}}},
     "dauerhaft" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "dauerhaft"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "ongoing"}}}},
     "markiert" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "markiert"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "marked"}}}},

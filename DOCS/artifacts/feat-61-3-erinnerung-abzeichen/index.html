@@ -1,0 +1,177 @@
+<title>Erinnerungen von Claude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Abschnitte Heute / Entwurf A / Alternative B, je Telefone nebeneinander (hell + dunkel) */
+:root{--bg:#f4f5f8;--fg:#1b1d22;--muted:#5d6370;--line:#dde0e6;--panel:#ffffff;--accent:#0a6be0;--ok:#1f8a3f;
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--fg:#eceef2;--muted:#a2a8b4;--line:#2b2f37;--panel:#1a1d23;--accent:#5aa6ff;--ok:#4cc96f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--fg:#eceef2;--muted:#a2a8b4;--line:#2b2f37;--panel:#1a1d23;--accent:#5aa6ff;--ok:#4cc96f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem}h2{font-size:1.35rem}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+section{display:grid;gap:16px}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.tag.ok{color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+figure{margin:0;display:grid;gap:8px;width:290px;max-width:100%}
+figcaption{font-size:.85rem;color:var(--muted)}
+figure img{width:100%;border-radius:26px;border:1px solid var(--line)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px;max-width:760px}
+.note ul{margin:0;padding-left:20px}
+.texts td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
+.texts td:first-child{color:var(--muted);white-space:nowrap}
+.tw{overflow-x:auto}
+/* ---- iOS-Nachbau: feste Systemfarben je Telefon ---- */
+.ph{width:290px;max-width:100%;border-radius:26px;overflow:hidden;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:13px;padding:14px 12px 18px;display:grid;gap:6px;border:1px solid var(--line)}
+.ph.l{--g:#f2f2f7;--c:#ffffff;--t:#000000;--s:#8a8a8e;--sep:#e2e2e6;--b:#007aff;--gr:#34c759;--grbg:#e6f6ea;--grt:#2e9e4c;--in:#ececef;--mat:#eeeef1;--hl:#007aff}
+.ph.d{--g:#000000;--c:#1c1c1e;--t:#ffffff;--s:#98989f;--sep:#38383a;--b:#0a84ff;--gr:#30d158;--grbg:#16301e;--grt:#30d158;--in:#2c2c2e;--mat:#2e2e31;--hl:#0a84ff}
+.ph{background:var(--g);color:var(--t)}
+.nav{text-align:center;font-weight:600;font-size:14px;padding:4px 0 6px}
+.sheetnav{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:2px 0 6px}
+.pill{background:var(--in);border-radius:14px;padding:4px 10px}
+.sh{color:var(--s);font-size:11.5px;padding:8px 10px 2px}
+.card{background:var(--c);border-radius:14px;padding:0 12px}
+.it{padding:9px 0;border-bottom:1px solid var(--sep);display:grid;gap:2px}
+.it:last-child{border-bottom:0}
+.line{display:flex;align-items:center;gap:6px}
+.title{font-weight:700;font-size:14px}
+.sp{flex:1}
+.st{font-size:10.5px;padding:1px 7px;border-radius:4px;background:var(--grbg);color:var(--grt)}
+.st.off{background:var(--in);color:var(--s)}
+.desc{color:var(--s);font-size:12px;line-height:1.35}
+.badge{font-size:10px;font-weight:500;padding:1px 7px;border-radius:99px;background:var(--mat);white-space:nowrap}
+.add{color:var(--b);padding:9px 0}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--sep);gap:8px}
+.kv:last-child{border-bottom:0}
+.val{color:var(--s);white-space:nowrap}
+.val.new,.kv.new{color:var(--b)}
+.kv.new{color:var(--t)}
+.newmark{outline:2px dashed var(--hl);outline-offset:2px;border-radius:8px}
+.foot{color:var(--s);font-size:11px;padding:6px 0 9px;line-height:1.35}
+.tog{width:34px;height:20px;border-radius:99px;background:var(--gr);position:relative}
+.tog::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.menu{background:var(--c);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);margin:4px 0 0 60px;padding:4px 0;font-size:12.5px}
+.menu div{padding:6px 12px;display:flex;gap:6px}
+.menu .h{color:var(--s);font-size:10.5px;padding:6px 12px 2px}
+.menu .ck{width:12px;color:var(--b)}
+.menu .gone{color:var(--s);font-style:italic}
+@media (prefers-reduced-motion:no-preference){.newmark{transition:outline-color .2s}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+
+<div class="wrap">
+<header class="lead">
+<span class="tag">#61 · Runde 61-3 · Entwurf zur Freigabe</span>
+<h1>Erinnerungen auf ein Ziel zeigen lassen</h1>
+<p>Einstellungen → Smart Reminders. Korrektur 30.11.: Ein Kennzeichen „von Claude“ gibt es nicht, die Liste bleibt wie heute. Neu ist nur: Im Bearbeiten-Fenster legst du fest, was das Antippen der Mitteilung öffnet. Gestrichelt umrandet ist, was neu ist; alles andere bleibt wie heute.</p>
+</header>
+
+<section>
+<span class="tag">Heute (Aufnahmen aus dem Simulator)</span>
+<h2>Kein Feld für das Ziel beim Bearbeiten</h2>
+<div class="row">
+<figure><img src="heute-liste-hell.png" alt="Liste heute, hell"><figcaption>Liste, hell</figcaption></figure>
+<figure><img src="heute-liste-dunkel.png" alt="Liste heute, dunkel"><figcaption>Liste, dunkel</figcaption></figure>
+<figure><img src="heute-editor-hell.png" alt="Bearbeiten heute, hell"><figcaption>Bearbeiten, hell: kein Feld für das Ziel</figcaption></figure>
+<figure><img src="heute-editor-dunkel.png" alt="Bearbeiten heute, dunkel"><figcaption>Bearbeiten, dunkel</figcaption></figure>
+</div>
+</section>
+
+<section>
+<span class="tag ok">Entwurf A (empfohlen): Ziel passend zur Aktivität</span>
+<h2>Zeile „Beim Antippen öffnen“ im Zeitplan (Liste unverändert)</h2>
+<div class="row">
+<!-- Liste hell -->
+<div class="ph l"><div class="nav">Smart Reminders</div>
+<div class="card"><div class="kv">Smart Reminders aktivieren<span class="tog"></span></div></div>
+<div class="sh">Erinnerungen</div>
+<div class="card">
+<div class="it"><div class="line"><span class="title">Abendmeditation</span><span class="sp"></span><span class="st">Aktiv</span></div><div class="desc">Täglich um 20:00 wenn in den letzten 12 Stunden keine Meditation</div></div>
+<div class="it"><div class="line"><span class="title">Rücken A</span><span class="sp"></span><span class="st">Aktiv</span></div><div class="desc">Mo um 18:00 wenn in den letzten 12 Stunden kein Workout</div></div>
+<div class="it"><div class="line"><span class="title">NoAlc Check-In</span><span class="sp"></span><span class="st off">Inaktiv</span></div><div class="desc">Täglich um 09:00 wenn in den letzten 24 Stunden keinen Alkoholkonsum protokolliert</div></div>
+<div class="add">＋ Neue Erinnerung hinzufügen</div></div></div>
+<!-- Liste dunkel, geändert -->
+<div class="ph d"><div class="nav">Smart Reminders</div>
+<div class="card"><div class="kv">Smart Reminders aktivieren<span class="tog"></span></div></div>
+<div class="sh">Erinnerungen</div>
+<div class="card">
+<div class="it"><div class="line"><span class="title">Abendmeditation</span><span class="sp"></span><span class="st">Aktiv</span></div><div class="desc">Täglich um 20:00 wenn in den letzten 12 Stunden keine Meditation</div></div>
+<div class="it"><div class="line"><span class="title">Rücken A</span><span class="sp"></span><span class="st">Aktiv</span></div><div class="desc">Mo um 18:00 wenn in den letzten 12 Stunden kein Workout</div></div>
+<div class="it"><div class="line"><span class="title">NoAlc Check-In</span><span class="sp"></span><span class="st off">Inaktiv</span></div><div class="desc">Täglich um 09:00 wenn in den letzten 24 Stunden keinen Alkoholkonsum protokolliert</div></div>
+<div class="add">＋ Neue Erinnerung hinzufügen</div></div></div>
+<!-- Editor hell mit Menü -->
+<div class="ph l"><div class="sheetnav"><span class="pill">Abbrechen</span><b>Erinnerung…</b><span class="pill">Speichern</span></div>
+<div class="sh">Zeitplan</div>
+<div class="card">
+<div class="kv">Aktivität<span class="val">Workout ⌃⌄</span></div>
+<div class="kv newmark">Beim Antippen öffnen<span class="val new">Rücken A ⌃⌄</span></div>
+<div class="kv">Uhrzeit<span class="pill">18:00</span></div>
+<div class="kv">Rückblick-Zeitraum<span class="val">12 hours ⌃⌄</span></div>
+</div>
+<div class="menu newmark"><div class="h">Programme</div>
+<div><span class="ck"></span>Kein Ziel</div>
+<div><span class="ck">✓</span>Rücken A</div>
+<div><span class="ck"></span>Ganzkörper 20</div>
+<div><span class="ck"></span>Mobility Morgen</div></div>
+</div>
+<!-- Editor dunkel, Meditation + verschwundenes Ziel -->
+<div class="ph d"><div class="sheetnav"><span class="pill">Abbrechen</span><b>Erinnerung…</b><span class="pill">Speichern</span></div>
+<div class="sh">Zeitplan</div>
+<div class="card">
+<div class="kv">Aktivität<span class="val">Meditation ⌃⌄</span></div>
+<div class="kv newmark">Beim Antippen öffnen<span class="val new">Box Breathing ⌃⌄</span></div>
+<div class="kv">Uhrzeit<span class="pill">20:00</span></div>
+</div>
+<div class="menu newmark"><div class="h">Atemübungen</div>
+<div><span class="ck"></span>Kein Ziel</div>
+<div><span class="ck">✓</span>Box Breathing</div>
+<div><span class="ck"></span>Coherent Breathing</div>
+<div class="gone"><span class="ck"></span>Ziel nicht mehr vorhanden</div></div>
+</div>
+</div>
+<div class="note"><b>So verhält sich Entwurf A</b>
+<ul>
+<li>Bei Aktivität <b>Workout</b> stehen deine Programme zur Wahl, bei <b>Meditation</b> deine Atemübungen, jeweils mit „Kein Ziel“ als Möglichkeit. Bei <b>NoAlc</b> und eigenen Gewohnheiten fehlt die Zeile; das Antippen öffnet dann wie bisher nur den Reiter.</li>
+<li>Wechselst du die Aktivität, steht das Ziel wieder auf „Kein Ziel“.</li>
+<li>Ist das gewählte Programm inzwischen gelöscht, zeigt die Zeile „Ziel nicht mehr vorhanden“. Gelöscht wird das Ziel erst, wenn du selbst etwas anderes wählst.</li>
+</ul></div>
+</section>
+
+<section>
+<span class="tag">Alternative B: Ziel frei wählbar</span>
+<h2>Eine Liste mit allen Programmen und Atemübungen, unabhängig von der Aktivität</h2>
+<div class="row">
+<div class="ph l"><div class="sheetnav"><span class="pill">Abbrechen</span><b>Erinnerung…</b><span class="pill">Speichern</span></div>
+<div class="sh">Zeitplan</div>
+<div class="card">
+<div class="kv">Aktivität<span class="val">Meditation ⌃⌄</span></div>
+<div class="kv newmark">Beim Antippen öffnen<span class="val new">Rücken A ⌃⌄</span></div>
+<div class="kv">Uhrzeit<span class="pill">20:00</span></div>
+</div>
+<div class="menu newmark">
+<div><span class="ck"></span>Kein Ziel</div>
+<div class="h">Programme</div>
+<div><span class="ck">✓</span>Rücken A</div>
+<div><span class="ck"></span>Ganzkörper 20</div>
+<div class="h">Atemübungen</div>
+<div><span class="ck"></span>Box Breathing</div>
+<div><span class="ck"></span>Coherent Breathing</div></div>
+</div>
+<div class="note" style="max-width:420px"><b>Warum nicht empfohlen</b>
+<p>Die Erinnerung prüft „keine Meditation in den letzten 12 Stunden“, das Antippen öffnet aber ein Workout-Programm. Das passt nicht zusammen und muss erklärt werden. Dafür kannst du Ziele wählen, die nicht zur geprüften Aktivität gehören.</p></div>
+</div>
+</section>
+
+<section>
+<span class="tag">Neue Texte (wörtlich)</span>
+<div class="tw"><table class="texts" style="border-collapse:collapse">
+<tr><td>Bearbeiten, Zeitplan</td><td>Zeile „Beim Antippen öffnen“; nur bei Aktivität Workout oder Meditation</td></tr>
+<tr><td>Auswahl</td><td>„Kein Ziel“, danach die Namen deiner Programme bzw. Atemübungen</td></tr>
+<tr><td>Ziel gelöscht</td><td>„Ziel nicht mehr vorhanden“</td></tr>
+</table></div>
+<p style="color:var(--muted);font-size:.9rem">Die englischen Reste im Bearbeiten-Fenster („12 hours“, der Hinweis darunter) sind schon heute so und gehören nicht zu dieser Runde.</p>
+</section>
+</div>

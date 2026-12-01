@@ -1,0 +1,18 @@
+LOCK 04:36
+BUILD Meditationstimer Watch App RC=0 04:36
+BUILD MeditationstimerWidgetExtension RC=0 04:37
+UI ReminderTapUITests/testProgrammZielWarmstart RC=0 04:40
+UI ReminderTapUITests/testAtemuebungsZielKaltstart RC=0 04:42
+UI ReminderTapUITests/testNurTabOhneRahmen RC=0 04:45
+UI ReminderTapUITests/testUnbekanntesZielNurTab RC=0 04:48
+UI ReminderTapUITests/testRahmenBleibtStehen RC=0 04:51
+UI ReminderTapUITests/testRahmenVerschwindetBeimNaechstenTipp RC=0 04:54
+UI ReminderTapUITests/testLaufendeEinheitWirdNichtUnterbrochen RC=0 04:58
+UI ReminderTapUITests/testOhneZielBleibtAlles RC=0 05:00
+UI ClaudeKennzeichenUITests/testWorkoutRowShowsClaudeBadgeAndInfoShowsPackageAndWhy RC=0 05:03
+UI ClaudeKennzeichenUITests/testBuiltinProgramHasNoClaudeBadge RC=0 05:06
+UI ClaudeKennzeichenUITests/testBreathRowShowsClaudeBadgeAndInfo RC=0 05:08
+UI ClaudeKennzeichenUITests/testBreathMinimalDeliveryStillHasInfoButton RC=0 05:10
+UI ClaudeKennzeichenUITests/testClaudeExerciseInfoShowsTextsOnFirstTap RC=0 05:13
+UI ClaudeKennzeichenUITests/testEditedClaudeProgramShowsAngepasst RC=0 05:16
+UI ClaudeKennzeichenUITests/testClaudeBadgeIsLocalizedInEnglish RC=0 05:19
