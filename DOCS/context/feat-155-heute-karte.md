@@ -87,3 +87,11 @@ https://claude.ai/artifact/YT28KzDWZQPx8mX3NZqEqv — Repo: `DOCS/artifacts/feat
 ### Open Questions
 - PO: die drei Entwurfsfragen oben.
 - Technisch, nach 63-3: Tagesgrenze („heute“) und Statusregeln übernehmen, nicht selbst festlegen.
+
+### PO-Freigabe 2026-12-01
+Entwurf A, Blatt mit Notiz, ruhiger Abschluss einen Tag. Alle Texte wörtlich im Issue-Kommentar #155 („Entwurf freigegeben“).
+**Generisch (PO):** keine themenspezifische Logik; „Handy-Pausen“ ist nur Beispiel, alle Inhalte kommen aus der Challenge.
+63-3-Schnittstelle (Sitzung rippling-doodling-badger): `ChallengeProgress.compute(startDate:days:impulseCount:decisions:entryDays:today:calendar:) -> ChallengeProgress?`
+(day, totalDays, lastDay, isFinished, impulseIndex 0-basiert, dayList done/made_up/skipped/open), `ChallengeProgress.normalizedNote`,
+`ChallengeEntryWriter(context:save:).complete(itemId:title:symbol:startDate:days:decisions:day:note:today:calendar:) -> Bool`, `tracker(itemId:)`,
+`ChallengeTrackerFilter.visible`. 63-3 ändert bis Merge `TrackerTab.swift` (Query-Filter), `SmartRemindersView.swift`, `HabitStrip.swift`, pbxproj → erst danach rebasen.
