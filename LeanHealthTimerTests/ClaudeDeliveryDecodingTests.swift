@@ -17,7 +17,10 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
     private typealias Json = [String: Any]
     private struct Sample { let name: String; let delivery: Json }
 
-    private static let unsupportedKinds: Set<String> = ["challenge"]
+    /// #63-2: Nur Stufenplaene und Ziel-Stufen lehnt die App noch ab; einstufige Impuls-Challenges werden gelesen.
+    private static let unsupportedSamples: Set<String> = [
+        "challenge-goal-noalc.json", "challenge-six-stages.json", "challenge-stages-plan.json",
+    ]
 
     private func testDir(_ file: StaticString = #filePath) -> URL {
         URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
@@ -41,8 +44,8 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
 
     private func items(_ json: Json) -> [Json] { json["items"] as? [Json] ?? [] }
 
-    private func isUnsupported(_ json: Json) -> Bool {
-        items(json).contains { Self.unsupportedKinds.contains($0["kind"] as? String ?? "") }
+    private func isUnsupported(_ sample: Sample) -> Bool {
+        Self.unsupportedSamples.contains(sample.name)
     }
 
     private func int(_ value: Any?) -> Int? { (value as? NSNumber)?.intValue }
@@ -64,20 +67,20 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(try loadSamples().count, 51)
     }
 
-    /// Verhalten: Jede Lieferung ohne challenge/tracker wird gelesen (mindestens 40).
+    /// Verhalten: Jede Lieferung ausser Stufenplaenen/Zielen wird gelesen (mindestens 48, einstufige challenge inklusive).
     func testAlleLesbarenBeispieleWerdenGelesen() throws {
-        let readable = try loadSamples().filter { !isUnsupported($0.delivery) }
-        XCTAssertGreaterThanOrEqual(readable.count, 40)
+        let readable = try loadSamples().filter { !isUnsupported($0) }
+        XCTAssertGreaterThanOrEqual(readable.count, 48)
         for s in readable {
             do { _ = try ClaudeDelivery.read(try bytes(s.delivery)) }
             catch { XCTFail("\(s.name) nicht lesbar: \(error)") }
         }
     }
 
-    /// Verhalten: Eine Position challenge lehnt die ganze Lieferung ab (mindestens 6; tracker wird seit #65 angenommen).
+    /// Verhalten: Stufenplaene und Ziel-Stufen lehnen die ganze Lieferung ab (genau diese 3 Beispiele; einstufige challenge wird seit #63-2 gelesen).
     func testNichtUnterstuetzteArtenLehnenGanzeLieferungAb() throws {
-        let bad = try loadSamples().filter { isUnsupported($0.delivery) }
-        XCTAssertGreaterThanOrEqual(bad.count, 6)
+        let bad = try loadSamples().filter { isUnsupported($0) }
+        XCTAssertEqual(bad.count, 3)
         for s in bad {
             let data = try bytes(s.delivery)
             do {
@@ -85,7 +88,7 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
                 XCTFail("\(s.name) haette abgelehnt werden muessen")
             } catch {
                 XCTAssertEqual(error.code, "KIND_NOT_SUPPORTED", s.name)
-                XCTAssertFalse(error.reason.isEmpty, s.name)
+                XCTAssertEqual(error.reason, "Stufenpläne und Ziele kann die App noch nicht annehmen.", s.name)
             }
         }
     }
@@ -93,7 +96,7 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
     /// Verhalten: Uebung, Programm, Atemuebung und Ruecknahme kommen je mindestens einmal als passender Fall an.
     func testJedeArtMindestensEinmalGelesen() throws {
         var seen: Set<String> = []
-        for s in try loadSamples() where !isUnsupported(s.delivery) {
+        for s in try loadSamples() where !isUnsupported(s) {
             let d = try ClaudeDelivery.read(try bytes(s.delivery))
             for item in d.items {
                 switch item {
@@ -103,11 +106,12 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
                 case .withdrawal: seen.insert("withdrawal")
                 case .reminder: seen.insert("reminder")
                 case .tracker: seen.insert("tracker")
+                case .challenge: seen.insert("challenge")
                 case .unsupported: XCTFail("\(s.name): unsupported in lesbarer Lieferung")
                 }
             }
         }
-        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder", "tracker"])
+        XCTAssertEqual(seen, ["exercise", "program", "breath", "withdrawal", "reminder", "tracker", "challenge"])
     }
 
     // MARK: - AC-5
@@ -146,6 +150,12 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
             XCTAssertEqual(t.itemId, raw["itemId"] as? String, ctx)
             XCTAssertEqual(t.revision, int(raw["revision"]), ctx)
             XCTAssertEqual(t.name, raw["name"] as? String, ctx)
+        case .challenge(let c):
+            XCTAssertEqual(raw["kind"] as? String, "challenge", ctx)
+            XCTAssertEqual(c.itemId, raw["itemId"] as? String, ctx)
+            XCTAssertEqual(c.revision, int(raw["revision"]), ctx)
+            XCTAssertEqual(c.title, raw["title"] as? String, ctx)
+            XCTAssertEqual(c.startDate, raw["startDate"] as? String, ctx)
         case .unsupported:
             XCTFail("\(ctx): unsupported")
         }
@@ -186,7 +196,7 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
 
     /// Verhalten: Alle gelesenen Felder stimmen mit dem Roh-JSON jeder lesbaren Datei ueberein.
     func testFelderStimmenMitRohJsonUeberein() throws {
-        for s in try loadSamples() where !isUnsupported(s.delivery) {
+        for s in try loadSamples() where !isUnsupported(s) {
             let d = try ClaudeDelivery.read(try bytes(s.delivery))
             XCTAssertEqual(d.why, s.delivery["why"] as? String, s.name)
             XCTAssertEqual(d.deliveryId, s.delivery["deliveryId"] as? String, s.name)
