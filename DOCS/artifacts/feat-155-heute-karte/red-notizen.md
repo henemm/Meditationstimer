@@ -15,7 +15,7 @@ Vorgehen für den gültigen UI-RED-Beleg:
 1. Unit-Testdatei vorübergehend ins Scratchpad verschieben (nicht löschen).
 2. `/tmp/meditationstimer-uitest.lock` per `touch` anlegen (Umleitung dorthin blockt der secret_egress_guard), `pgrep -fl xcodebuild` muss leer sein.
 3. `caffeinate -d -u ./Scripts/run-uitests.sh "ChallengeHeuteKarteUITests/" > DOCS/artifacts/feat-155-heute-karte/test-red-ui-output.txt 2>&1`
-   (Schrägstrich am Ende nötig, sonst falscher Filter; prüfen: `Executed N tests`, N ≥ 1).
+   (ACHTUNG, 2026-12-01 Folgesitzung: mit Schrägstrich am Ende lief das Skript mit leerem Methodenfilter, 0 Tests, trotzdem „ALLE TESTS BESTANDEN“. Skript inzwischen korrigiert: `Klasse/` = ganze Klasse. Gültiger RED-Lauf direkt per `xcodebuild … -only-testing:LeanHealthTimerUITests/ChallengeHeuteKarteUITests`; prüfen: `Executed N tests`, N ≥ 1).
 4. Unit-Datei zurücklegen, Sperrdatei löschen.
 5. Unit-RED: `xcodebuild test … -only-testing:LeanHealthTimerTests/ChallengeTodayStateTests > DOCS/artifacts/feat-155-heute-karte/test-red-unit-output.txt 2>&1` → erwartet Kompilierfehler „cannot find 'ChallengeTodayState'“.
 
