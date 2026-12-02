@@ -140,6 +140,8 @@ Unit-Tests (XCTest, `@testable import Lean_Health_Timer`, deutsche `testXyz`-Nam
 - [ ] Unit Test AC-11: `TranscriptBuilder` gleiche Ausgabe mit und ohne `holdSeconds`
 - [ ] Unit Test AC-13: `liveActivityEndDate` mit `held` 0 gleich heute, mit `held` verschoben
 - [ ] UI Test AC-8, AC-9, AC-12 (`LeanHealthTimerUITests/AtemSectionsUITests.swift` oder neue Klasse, Start mit `enable-testing`): Atem-Vorgabe über die Plus-Karte anlegen, `atem.editor.addHold` tippen, Zeile „Halten bis Tippen“ prüfen, sichern; Sitzung starten; `atem.session.holdTimer` läuft hoch; nach der Sperre `atem.session.holdTap` tippen ⇒ `atem.session.heldLabel` („Gehalten:“) erscheint bzw. Übung schließt. Aufruf nur über `./Scripts/run-uitests.sh Klasse/testMethode`; gültig nur mit `Executed N tests`, N ≥ 1. Jeder Test unter einer Minute.
+- [ ] UI Test AC-16: `AtemSectionsUITests/test_AC16_163_letzterAbschnittOhneEntfernen` (neuer Atem, Halten hinzufügen, Abschnitt 1 entfernen ⇒ verbliebener Halte-Abschnitt ohne „Abschnitt entfernen“; nach Sichern und erneutem Öffnen genau ein Halte-Abschnitt); Unit Test: `withSections([])` erzeugt kein Preset ohne Abschnitt
+- [ ] UI Test AC-17: `AtemSectionsUITests/test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster` (Reihenfolge Halten, 4-4-4-4 ×5 ⇒ Karte „4-4-4-4 · 5x · ≈ 1:20 min + Halten“, kein „0-0-0-0“); Unit Tests `AtemView.Preset.cardSummary`: Halte-Anfang, ohne Halten unverändert, nur Halte-Abschnitt
 - [ ] UI-Regression AC-14: `BackgroundMeditationUITests/test_breathingExercise_backgroundForeground_sessionStillRunning`
 - [ ] Vollständige Unit-Suite grün
 
