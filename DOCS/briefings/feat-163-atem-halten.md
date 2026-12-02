@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/features/feature-163-atem-halten.md
+spec_sha256: a3f0e767bac3d6100f0d9bd18fe76db2da92e1bcd7d2016813e27c29af3302c4
+spec_frozen_sha256: c2b239f8c91f4c3a0d126f56ce6e16ff504f9be351e50a920336283fd6624a4b
+---
+
 # PO-Briefing: feat-163-atem-halten
 
 - **Spec:** DOCS/specs/features/feature-163-atem-halten.md
