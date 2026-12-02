@@ -208,6 +208,8 @@ iOS / watchOS / Widget Apps (UI)
 
 **Inhaltsmodell (ADR 0001, #159):** Inhalte folgen vier Grundformen – Ablauf, Erfassung, Plan, Anstoß (`DOCS/adr/0001-inhaltsmodell-grundformen.md`); Umbau schrittweise in Epic #160.
 
+**Ablauf-Modell (G1, #161):** `Meditationstimer iOS/Models/FlowSpec.swift` (FlowSpec/FlowSection/FlowStep) mit reiner Leser-Brücke `FlowSpec(AtemView.Preset)` und `FlowSpec(WorkoutSet)`; noch kein Aufrufer, nichts gespeichert (Abspieler ab G2). Neue Vorgaben brauchen einen Golden-Test in `FlowSpecBridgeTests`.
+
 ### Build Commands
 
 ```bash
