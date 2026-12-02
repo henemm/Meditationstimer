@@ -84,8 +84,16 @@ final class AtemSectionsUITests: XCTestCase {
         add.tap()
         let field = app.textFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 15), "Namensfeld im Atem-Editor fehlt")
+        clearAndType(field, name)
+        field.typeText("\n")
+    }
+
+    private func clearAndType(_ field: XCUIElement, _ text: String) {
         field.tap()
-        field.typeText(name + "\n")
+        if let current = field.value as? String, !current.isEmpty, current != field.placeholderValue {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        field.typeText(text)
     }
 
     private func tapAddSection() {
