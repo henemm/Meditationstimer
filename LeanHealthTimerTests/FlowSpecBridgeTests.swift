@@ -212,4 +212,38 @@ final class FlowSpecBridgeTests: XCTestCase {
         XCTAssertNil(step.text)
         XCTAssertNil(step.say)
     }
+
+    // MARK: - #162 AC-4: Bruecke mit N Abschnitten
+
+    /// Verhalten: Ein Preset mit drei Abschnitten wird als Ablauf mit drei Abschnitten gelesen, Halten bei 0 faellt weg.
+    func testAC4_162_DreiAbschnitteInReihenfolge() {
+        let id = UUID(uuidString: "11111111-2222-3333-4444-555555555555")!
+        let p = AtemView.Preset(id: id, name: "Mehr", emoji: "🌬️", inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, repetitions: 2,
+                                sections: [
+                                    AtemView.BreathSection(inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, rounds: 2),
+                                    AtemView.BreathSection(inhale: 4, holdIn: 7, exhale: 8, holdOut: 0, rounds: 3),
+                                    AtemView.BreathSection(inhale: 1, holdIn: 1, exhale: 1, holdOut: 1, rounds: 0),
+                                ])
+        let expected = FlowSpec(id: id, name: "Mehr", look: .breath, sections: [
+            FlowSection(steps: [s(.inhale, 4), s(.exhale, 4)], rounds: 2),
+            FlowSection(steps: [s(.inhale, 4), s(.holdIn, 7), s(.exhale, 8)], rounds: 3),
+            FlowSection(steps: [s(.inhale, 1), s(.holdIn, 1), s(.exhale, 1), s(.holdOut, 1)], rounds: 0),
+        ])
+        XCTAssertEqual(FlowSpec(p), expected)
+        XCTAssertEqual(FlowSpec(p).sections.count, 3)
+    }
+
+    /// Verhalten: Mit `sections` ignoriert die Bruecke die flachen Felder (sie spiegeln nur den ersten Abschnitt).
+    func testAC4_162_FlacheFelderSindBeiAbschnittenEgal() {
+        let id = UUID()
+        let p = AtemView.Preset(id: id, name: "X", emoji: "🌬️", inhale: 9, holdIn: 9, exhale: 9, holdOut: 9, repetitions: 9,
+                                sections: [
+                                    AtemView.BreathSection(inhale: 2, holdIn: 0, exhale: 3, holdOut: 0, rounds: 1),
+                                    AtemView.BreathSection(inhale: 5, holdIn: 0, exhale: 5, holdOut: 0, rounds: 4),
+                                ])
+        XCTAssertEqual(FlowSpec(p).sections, [
+            FlowSection(steps: [s(.inhale, 2), s(.exhale, 3)], rounds: 1),
+            FlowSection(steps: [s(.inhale, 5), s(.exhale, 5)], rounds: 4),
+        ])
+    }
 }
