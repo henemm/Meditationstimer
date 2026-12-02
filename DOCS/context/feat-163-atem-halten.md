@@ -88,3 +88,6 @@ wären ein späteres Thema.
 ### Open Questions (PO, per Entwurf)
 - Anzeige während des Haltens (hochlaufende Zeit in der Ringmitte, Tipp auf den Ring) und Editor-Knopf sind sichtbar neu → Entwurf vor Spec.
 - Ist das Halten der letzte Schritt, schließt die Übung sofort nach dem Tipp; die Zeit steht dann nur im Tagebuch. Variante im Entwurf: kurze Ergebnis-Einblendung vor dem Schließen (mehr Eingriff in den Beendigungsablauf).
+
+### PO-Entscheidung (2026-12-02)
+Entwurf freigegeben: Tipp auf den Ring beendet das Halten; Halten als letzter Schritt schließt sofort (wie heute). Texte wörtlich im Issue-Kommentar #163.
