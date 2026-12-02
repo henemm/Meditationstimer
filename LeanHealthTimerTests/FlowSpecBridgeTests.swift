@@ -1,0 +1,215 @@
+//
+//  FlowSpecBridgeTests.swift
+//  LeanHealthTimerTests
+//
+//  TDD RED #161 (G1): Ablauf-Modell und Leser-Bruecke.
+//  Spec: DOCS/specs/features/feature-161-ablauf-modell.md (AC-1 bis AC-8; AC-9 = bestehende Suite).
+//  Golden-Werte stehen als Literale hier, nie aus dem Code abgeleitet.
+//
+
+import XCTest
+@testable import Lean_Health_Timer
+
+final class FlowSpecBridgeTests: XCTestCase {
+
+    // MARK: - Hilfen
+
+    private func s(_ cue: StepCue, _ seconds: Int, _ text: String? = nil) -> FlowStep {
+        FlowStep(cue: cue, seconds: seconds, text: text, say: nil)
+    }
+
+    private func preset(_ id: String) -> AtemView.Preset? {
+        MeditationTab.defaultPresets.first { $0.id.uuidString.lowercased() == id }
+    }
+
+    private func workoutSet(_ id: String) -> WorkoutSet? {
+        defaultWorkoutSets.first { $0.id.uuidString.lowercased() == id }
+    }
+
+    private func assertBreath(_ id: String, name: String, rounds: Int, steps: [FlowStep],
+                              file: StaticString = #filePath, line: UInt = #line) {
+        guard let p = preset(id) else { return XCTFail("Vorgabe \(name) fehlt", file: file, line: line) }
+        let expected = FlowSpec(id: UUID(uuidString: id)!, name: name, look: .breath,
+                                sections: [FlowSection(steps: steps, rounds: rounds)])
+        XCTAssertEqual(FlowSpec(p), expected, name, file: file, line: line)
+    }
+
+    private func assertWorkout(_ id: String, name: String, rounds: Int, steps: [FlowStep],
+                               file: StaticString = #filePath, line: UInt = #line) {
+        guard let w = workoutSet(id) else { return XCTFail("Programm \(name) fehlt", file: file, line: line) }
+        let expected = FlowSpec(id: UUID(uuidString: id)!, name: name, look: .workout,
+                                sections: [FlowSection(steps: steps, rounds: rounds)])
+        XCTAssertEqual(FlowSpec(w), expected, name, file: file, line: line)
+    }
+
+    // MARK: - AC-1: Golden Atem
+
+    /// Verhalten: Es gibt genau 6 Atem-Vorgaben.
+    func testAC1_AnzahlAtemVorgaben() {
+        XCTAssertEqual(MeditationTab.defaultPresets.count, 6)
+    }
+
+    /// Verhalten: Box Breathing wird als Ablauf mit vier Schritten gelesen.
+    func testAC1_BoxBreathing() {
+        assertBreath("e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65", name: "Box Breathing", rounds: 10,
+                     steps: [s(.inhale, 4), s(.holdIn, 4), s(.exhale, 4), s(.holdOut, 4)])
+    }
+
+    /// Verhalten: Calming Breath hat kein Halten.
+    func testAC1_CalmingBreath() {
+        assertBreath("73c9b0f4-8a2e-4e61-bf05-1d6c4a97e836", name: "Calming Breath", rounds: 10,
+                     steps: [s(.inhale, 4), s(.exhale, 6)])
+    }
+
+    /// Verhalten: Coherent Breathing hat kein Halten.
+    func testAC1_CoherentBreathing() {
+        assertBreath("a8f24d61-3b97-4c0a-8e72-f40b6d1359c7", name: "Coherent Breathing", rounds: 12,
+                     steps: [s(.inhale, 5), s(.exhale, 5)])
+    }
+
+    /// Verhalten: Deep Calm hat kein Halten.
+    func testAC1_DeepCalm() {
+        assertBreath("0d6e9b35-c7a1-4f83-a248-8b9e31f5d078", name: "Deep Calm", rounds: 8,
+                     steps: [s(.inhale, 7), s(.exhale, 5)])
+    }
+
+    /// Verhalten: Relaxing Breath haelt nur nach dem Einatmen.
+    func testAC1_RelaxingBreath() {
+        assertBreath("4f91c7e8-52d0-4b3a-9c86-a2e7d0481b59", name: "Relaxing Breath", rounds: 10,
+                     steps: [s(.inhale, 4), s(.holdIn, 7), s(.exhale, 8)])
+    }
+
+    /// Verhalten: Rhythmic Breath haelt nach Ein- und Ausatmen.
+    func testAC1_RhythmicBreath() {
+        assertBreath("b3a07f52-9e64-4d1c-85f9-3c5d82e6a41a", name: "Rhythmic Breath", rounds: 8,
+                     steps: [s(.inhale, 6), s(.holdIn, 3), s(.exhale, 6), s(.holdOut, 3)])
+    }
+
+    // MARK: - AC-2: Golden Workout
+
+    /// Verhalten: Es gibt genau 4 Workout-Programme.
+    func testAC2_AnzahlProgramme() {
+        XCTAssertEqual(defaultWorkoutSets.count, 4)
+    }
+
+    /// Verhalten: Tabata Classic: 7 mal Burpees mit Pause, zuletzt Burpees ohne Pause.
+    func testAC2_TabataClassic() {
+        var steps: [FlowStep] = []
+        for _ in 0..<7 { steps += [s(.work, 20, "Burpees"), s(.rest, 10)] }
+        steps.append(s(.work, 20, "Burpees"))
+        XCTAssertEqual(steps.count, 15)
+        assertWorkout("5a1e8c32-7b4d-4f19-9c60-2d3e8a41b701", name: "Tabata Classic", rounds: 1, steps: steps)
+    }
+
+    /// Verhalten: Core Circuit mit sechs Uebungen und Pausen.
+    func testAC2_CoreCircuit() {
+        assertWorkout("9f3b72d4-1c85-4a6e-b2f7-6e0d54c8a912", name: "Core Circuit", rounds: 3, steps: [
+            s(.work, 45, "Planke"), s(.rest, 15),
+            s(.work, 30, "Seitliche Planke links"), s(.rest, 15),
+            s(.work, 30, "Seitliche Planke rechts"), s(.rest, 15),
+            s(.work, 40, "Fahrrad-Crunches"), s(.rest, 15),
+            s(.work, 30, "Beinheben"), s(.rest, 15),
+            s(.work, 40, "Russian Twists"), s(.rest, 10),
+        ])
+    }
+
+    /// Verhalten: Full Body Burn mit sechs Uebungen und Pausen.
+    func testAC2_FullBodyBurn() {
+        assertWorkout("c47d09ab-e2f6-4358-8a1b-93b7f5d20c43", name: "Full Body Burn", rounds: 3, steps: [
+            s(.work, 30, "Burpees"), s(.rest, 20),
+            s(.work, 40, "Kniebeugen"), s(.rest, 20),
+            s(.work, 30, "Liegestütze"), s(.rest, 20),
+            s(.work, 30, "Mountain Climbers"), s(.rest, 20),
+            s(.work, 40, "Ausfallschritte"), s(.rest, 20),
+            s(.work, 45, "Planke"), s(.rest, 10),
+        ])
+    }
+
+    /// Verhalten: Quick Burn endet ohne Pause nach der letzten Uebung.
+    func testAC2_QuickBurn() {
+        assertWorkout("2b86f1e7-04ca-4d92-a5e3-7c18d9b36f04", name: "Quick Burn", rounds: 3, steps: [
+            s(.work, 30, "Burpees"), s(.rest, 15),
+            s(.work, 30, "Mountain Climbers"), s(.rest, 15),
+            s(.work, 30, "Hampelmänner"), s(.rest, 15),
+            s(.work, 30, "Planke"),
+        ])
+    }
+
+    // MARK: - AC-3: gleiche Kennung = gleicher Ablauf
+
+    /// Verhalten: Dieselbe Vorgabe zweimal gelesen ergibt denselben Ablauf mit der festen Kennung.
+    func testAC3_ZweimalLesenGleich() throws {
+        let box = try XCTUnwrap(preset("e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65"))
+        XCTAssertEqual(FlowSpec(box), FlowSpec(box))
+        XCTAssertEqual(FlowSpec(box).id.uuidString.lowercased(), "e1d5a3c9-6f28-47b0-9d14-b5a07e8c2f65")
+        let tabata = try XCTUnwrap(workoutSet("5a1e8c32-7b4d-4f19-9c60-2d3e8a41b701"))
+        XCTAssertEqual(FlowSpec(tabata), FlowSpec(tabata))
+        XCTAssertEqual(FlowSpec(tabata).id.uuidString.lowercased(), "5a1e8c32-7b4d-4f19-9c60-2d3e8a41b701")
+    }
+
+    // MARK: - AC-4: Phasen-IDs irrelevant
+
+    /// Verhalten: Sets mit gleichem Inhalt, aber anderen Phasen-IDs ergeben denselben Ablauf.
+    func testAC4_PhasenIdsSindEgal() {
+        let id = UUID(uuidString: "5a1e8c32-7b4d-4f19-9c60-2d3e8a41b701")!
+        func make() -> WorkoutSet {
+            WorkoutSet(id: id, name: "Test", emoji: "💪",
+                       phases: [WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 10, exerciseId: "builtin.planke", hint: nil),
+                                WorkoutPhase(name: "Burpees", workDuration: 20, restDuration: 0, exerciseId: "builtin.burpees", hint: nil)],
+                       repetitions: 2, description: nil, claude: nil, modifiedAt: nil)
+        }
+        let a = make(), b = make()
+        XCTAssertNotEqual(a.phases[0].id, b.phases[0].id)
+        XCTAssertEqual(FlowSpec(a), FlowSpec(b))
+    }
+
+    // MARK: - AC-5 / AC-6: Alt-JSON
+
+    /// Verhalten: Ein altes Atem-Preset ohne description/claude/modifiedAt wird als Ablauf gelesen.
+    func testAC5_AltJsonAtem() throws {
+        let json = #"{"id":"11111111-2222-3333-4444-555555555555","name":"Alt","emoji":"🌬️","inhale":4,"holdIn":0,"exhale":6,"holdOut":2,"repetitions":5}"#
+        let p = try JSONDecoder().decode(AtemView.Preset.self, from: Data(json.utf8))
+        let expected = FlowSpec(id: UUID(uuidString: "11111111-2222-3333-4444-555555555555")!, name: "Alt", look: .breath,
+                                sections: [FlowSection(steps: [s(.inhale, 4), s(.exhale, 6), s(.holdOut, 2)], rounds: 5)])
+        XCTAssertEqual(FlowSpec(p), expected)
+    }
+
+    /// Verhalten: Ein altes Set ohne exerciseId/hint wird als Ablauf gelesen, say ist nil.
+    func testAC6_AltJsonWorkout() throws {
+        let json = """
+        {"id":"AAAAAAAA-0000-0000-0000-000000000001","name":"Alt","repetitions":2,"emoji":"🔥",
+         "phases":[{"id":"BBBBBBBB-0000-0000-0000-000000000001","name":"Planke","workDuration":30,"restDuration":10},
+                   {"id":"BBBBBBBB-0000-0000-0000-000000000002","name":"Beinheben","workDuration":20,"restDuration":0}]}
+        """
+        let w = try JSONDecoder().decode(WorkoutSet.self, from: Data(json.utf8))
+        let expected = FlowSpec(id: UUID(uuidString: "AAAAAAAA-0000-0000-0000-000000000001")!, name: "Alt", look: .workout,
+                                sections: [FlowSection(steps: [s(.work, 30, "Planke"), s(.rest, 10), s(.work, 20, "Beinheben")], rounds: 2)])
+        XCTAssertEqual(FlowSpec(w), expected)
+        XCTAssertNil(FlowSpec(w).sections[0].steps[0].say)
+    }
+
+    // MARK: - AC-7 / AC-8: Rundreise, optionale Felder
+
+    /// Verhalten: Kodieren und Dekodieren eines Ablaufs liefert dasselbe (Atem und Workout).
+    func testAC7_Rundreise() throws {
+        let breath = FlowSpec(id: UUID(), name: "Atem", look: .breath,
+                              sections: [FlowSection(steps: [s(.inhale, 4), s(.holdIn, 2), s(.exhale, 6)], rounds: 3)])
+        let workout = FlowSpec(id: UUID(), name: "Training", look: .workout,
+                               sections: [FlowSection(steps: [FlowStep(cue: .work, seconds: 30, text: "Planke", say: "Hüfte hoch"),
+                                                              s(.rest, 10)], rounds: 2)])
+        for spec in [breath, workout] {
+            let back = try JSONDecoder().decode(FlowSpec.self, from: try JSONEncoder().encode(spec))
+            XCTAssertEqual(back, spec)
+        }
+    }
+
+    /// Verhalten: Ein Schritt ohne text und say dekodiert mit beiden nil.
+    func testAC8_SchrittOhneTextUndSay() throws {
+        let json = #"{"cue":"inhale","seconds":4}"#
+        let step = try JSONDecoder().decode(FlowStep.self, from: Data(json.utf8))
+        XCTAssertEqual(step.cue, .inhale)
+        XCTAssertEqual(step.seconds, 4)
+        XCTAssertNil(step.text)
+        XCTAssertNil(step.say)
+    }
+}
