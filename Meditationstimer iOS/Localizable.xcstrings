@@ -2,6 +2,12 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Sections" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abschnitte"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Sections"}}}},
+    "＋ Hold until tap" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "＋ Halten bis Tippen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "＋ Hold until tap"}}}},
+    "Hold until tap" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Halten bis Tippen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Hold until tap"}}}},
+    "≈ %@ min + hold" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "≈ %@ min + Halten"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "≈ %@ min + hold"}}}},
+    "Hold your breath" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Luft anhalten"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Hold your breath"}}}},
+    "Tap to finish" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Tippen zum Beenden"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Tap to finish"}}}},
+    "Held: %@" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Gehalten: %@"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Held: %@"}}}},
     "Section %d" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abschnitt %d"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Section %d"}}}},
     "＋ Add Section" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "＋ Abschnitt hinzufügen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "＋ Add Section"}}}},
     "Remove Section" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abschnitt entfernen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Remove Section"}}}},

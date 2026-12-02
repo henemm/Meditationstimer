@@ -208,7 +208,7 @@ iOS / watchOS / Widget Apps (UI)
 
 **Inhaltsmodell (ADR 0001, #159):** Inhalte folgen vier Grundformen – Ablauf, Erfassung, Plan, Anstoß (`DOCS/adr/0001-inhaltsmodell-grundformen.md`); Umbau schrittweise in Epic #160.
 
-**Ablauf-Modell (G1, #161):** `Meditationstimer iOS/Models/FlowSpec.swift` (FlowSpec/FlowSection/FlowStep) mit reiner Leser-Brücke `FlowSpec(AtemView.Preset)` und `FlowSpec(WorkoutSet)`. Der Atem-Abspieler (`AtemView`) spielt seit #162 (G2) `FlowSpec(preset)` über `FlowCursor` ab (Schritt → Runde → Abschnitt); `AtemView.Preset` trägt optional `sections: [BreathSection]?` (bis 5 Abschnitte mit eigenem Muster und eigener Rundenzahl, Alt-Daten ohne Feld bleiben gültig). `FlowSpec(WorkoutSet)` hat noch keinen Aufrufer. Neue Vorgaben brauchen einen Golden-Test in `FlowSpecBridgeTests`.
+**Ablauf-Modell (G1, #161):** `Meditationstimer iOS/Models/FlowSpec.swift` (FlowSpec/FlowSection/FlowStep) mit reiner Leser-Brücke `FlowSpec(AtemView.Preset)` und `FlowSpec(WorkoutSet)`. Der Atem-Abspieler (`AtemView`) spielt seit #162 (G2) `FlowSpec(preset)` über `FlowCursor` ab (Schritt → Runde → Abschnitt); `AtemView.Preset` trägt optional `sections: [BreathSection]?` (bis 5 Abschnitte mit eigenem Muster und eigener Rundenzahl, Alt-Daten ohne Feld bleiben gültig). `FlowSpec(WorkoutSet)` hat noch keinen Aufrufer. Seit #163 (G3) kann ein Abschnitt „Halten bis Tippen“ sein (`BreathSection.untilTap`, `FlowStep` holdOut mit seconds 0 und untilTap true): endet nur per Tipp (Fehltipp-Sperre 1 s), zählt 0 zur Gesamtdauer, das Tagebuch speichert `holdSeconds`; der letzte Abschnitt ist nicht entfernbar. Neue Vorgaben brauchen einen Golden-Test in `FlowSpecBridgeTests`.
 
 ### Build Commands
 

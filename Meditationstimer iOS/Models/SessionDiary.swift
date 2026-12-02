@@ -22,6 +22,8 @@ struct SessionDiaryEntry: Codable, Sendable, Equatable, Identifiable {
     var completed: Bool
     var rating: Rating?
     var note: String?
+    /// #163: gehaltene Sekunden je "Halten bis Tippen" in Reihenfolge; nil ohne Halten.
+    var holdSeconds: [Int]?
 }
 
 struct SessionDiary {
@@ -45,11 +47,12 @@ struct SessionDiary {
     /// Haengt eine Einheit an (Dedupe ueber Art und Beginn) und bereinigt nach Alter und Anzahl.
     @discardableResult
     func record(kind: SessionDiaryEntry.Kind, programId: String?, startedAt: Date,
-                durationSeconds: Int, completed: Bool) -> UUID {
+                durationSeconds: Int, completed: Bool, holdSeconds: [Int] = []) -> UUID {
         var list = entries()
         if let existing = list.first(where: { $0.kind == kind && $0.startedAt == startedAt }) { return existing.id }
         let entry = SessionDiaryEntry(id: UUID(), startedAt: startedAt, kind: kind, programId: programId,
-                                      durationSeconds: min(max(durationSeconds, 0), 86_400), completed: completed)
+                                      durationSeconds: min(max(durationSeconds, 0), 86_400), completed: completed,
+                                      holdSeconds: holdSeconds.isEmpty ? nil : holdSeconds.map { max($0, 0) })
         list.append(entry)
         let cutoff = now().addingTimeInterval(-90 * 86_400)
         list = list.filter { $0.startedAt >= cutoff }.sorted { $0.startedAt < $1.startedAt }

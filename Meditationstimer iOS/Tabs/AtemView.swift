@@ -108,7 +108,7 @@ enum AtemView {
             p.exhale = first.exhale
             p.holdOut = first.holdOut
             p.repetitions = first.rounds
-            p.sections = list.count >= 2 ? list : nil
+            p.sections = (list.count >= 2 || first.untilTap == true) ? list : nil
             return p
         }
 
@@ -117,6 +117,26 @@ enum AtemView {
             let m = s / 60, r = s % 60
             return m > 0 ? String(format: "%d:%02d min", m, r) : "\(s) sec"
         }
+
+        /// #163: Dauer wie "Gesamtdauer" im Editor; mit Halte-Abschnitt "≈ m:ss min + Halten".
+        var durationLabel: String {
+            guard resolved.contains(where: { $0.untilTap == true }) else { return "≈ \(totalDurationString)" }
+            let s = totalSeconds
+            return String(format: NSLocalizedString("≈ %@ min + hold", comment: "Atem editor: total duration plus hold until tap"),
+                          String(format: "%d:%02d", s/60, s%60))
+        }
+
+        /// #163: Muster und Runden des ersten normalen Abschnitts (nur Halten: "Halten bis Tippen", 1).
+        var summaryRhythm: (pattern: String, rounds: Int) {
+            guard resolved.contains(where: { $0.untilTap == true }) else { return (rhythmString, repetitions) }
+            guard let n = resolved.first(where: { $0.untilTap != true }) else {
+                return (NSLocalizedString("Hold until tap", comment: "Atem: section held until tap"), 1)
+            }
+            return ("\(n.inhale)-\(n.holdIn)-\(n.exhale)-\(n.holdOut)", n.rounds)
+        }
+
+        /// #163: Zeile der Vorgaben-Karte; ohne Halten unveraendert wie bisher.
+        var cardSummary: String { "\(summaryRhythm.pattern) · \(summaryRhythm.rounds)x · \(durationLabel)" }
     }
 
     // MARK: - Breath Section (#162)
@@ -126,17 +146,36 @@ enum AtemView {
         var exhale: Int
         var holdOut: Int
         var rounds: Int
+        /// #163: "Halten bis Tippen" (Zeiten 0, 1 Runde); nil = normaler Abschnitt.
+        var untilTap: Bool? = nil
 
         /// "inhale-holdIn-exhale-holdOut", ein abschliessendes Halten von 0 entfaellt.
         var patternString: String {
-            holdOut == 0 ? "\(inhale)-\(holdIn)-\(exhale)" : "\(inhale)-\(holdIn)-\(exhale)-\(holdOut)"
+            if untilTap == true { return NSLocalizedString("Hold until tap", comment: "Atem: section held until tap") }
+            return holdOut == 0 ? "\(inhale)-\(holdIn)-\(exhale)" : "\(inhale)-\(holdIn)-\(exhale)-\(holdOut)"
         }
-        var totalSeconds: Int { (inhale + holdIn + exhale + holdOut) * max(1, rounds) }
+        var totalSeconds: Int { untilTap == true ? 0 : (inhale + holdIn + exhale + holdOut) * max(1, rounds) }
     }
 
     /// Ende der Live Activity: Start plus Gesamtdauer aller Abschnitte.
-    static func liveActivityEndDate(start: Date, preset: Preset) -> Date {
-        start.addingTimeInterval(TimeInterval(preset.totalSeconds))
+    /// `held`: gehaltene Sekunden bisheriger "Halten bis Tippen" (#163).
+    static func liveActivityEndDate(start: Date, preset: Preset, held: Int = 0) -> Date {
+        start.addingTimeInterval(TimeInterval(preset.totalSeconds + held))
+    }
+
+    /// Ganze Sekunden seit Beginn des Haltens, mindestens 0 (#163).
+    static func holdElapsedSeconds(phaseStart: Date, now: Date) -> Int {
+        max(0, Int(now.timeIntervalSince(phaseStart)))
+    }
+
+    /// Fehltipp-Sperre: ein Tipp in der ersten Sekunde des Haltens zaehlt nicht (#163).
+    static func holdTapAccepted(phaseStart: Date, now: Date) -> Bool {
+        now.timeIntervalSince(phaseStart) >= 1.0
+    }
+
+    /// Ein Tipp-Schritt endet nie von selbst, sonst nach `step.seconds`.
+    static func stepIsFinished(_ step: FlowStep, phaseStart: Date, now: Date) -> Bool {
+        step.untilTap != true && now.timeIntervalSince(phaseStart) >= Double(step.seconds)
     }
 
     // MARK: - Session Phase
@@ -274,7 +313,7 @@ enum AtemView {
 
                     // BOTTOM ~1/3: details left, info + edit right
                     HStack(alignment: .center) {
-                        Text("\(preset.rhythmString) · \(preset.repetitions)x · ≈ \(preset.totalDurationString)")
+                        Text(preset.cardSummary)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -375,9 +414,9 @@ enum AtemView {
                             Text(NSLocalizedString("Rhythm", comment: "Section header in preset info"))
                                 .font(.headline)
                                 .foregroundStyle(.secondary)
-                            Text(preset.rhythmString)
+                            Text(preset.summaryRhythm.pattern)
                                 .font(.title3)
-                            Text(String(format: NSLocalizedString("%lld Repetitions · ≈ %@", comment: "Repetitions count in preset info"), Int64(preset.repetitions), preset.totalDurationString))
+                            Text(String(format: NSLocalizedString("%lld Repetitions · ≈ %@", comment: "Repetitions count in preset info"), Int64(preset.summaryRhythm.rounds), preset.totalDurationString))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -439,6 +478,7 @@ enum AtemView {
         @State private var phaseEndFired = false
         @State private var finished = false
         @State private var started = false
+        @State private var holds: [Int] = []  // #163: gehaltene Sekunden je Halten
 
         // GongPlayer instance
         @State private var gong = GongPlayer()
@@ -469,7 +509,7 @@ enum AtemView {
             print("🫁 [AtemView] PHASE CHANGED: \(newPhase.rawValue) → phaseNumber=\(phaseNumber), section=\(cursor.section + 1), round=\(cursor.round + 1), timestamp=\(String(format: "%.3f", timestamp))")
             
             Task {
-                let endDate = AtemView.liveActivityEndDate(start: sessionStart, preset: preset)
+                let endDate = AtemView.liveActivityEndDate(start: sessionStart, preset: preset, held: holds.reduce(0, +))
                 print("🫁 [AtemView] SENDING Live Activity update: phase=\(phaseNumber), round=\(cursor.round + 1)")
                 await liveActivity.update(phase: phaseNumber, endDate: endDate, isPaused: false)
                 print("🫁 [AtemView] Live Activity update COMPLETED for phase \(phaseNumber)")
@@ -523,7 +563,7 @@ enum AtemView {
                 VStack(spacing: 12) {
                     if !finished {
                         Text(preset.name).font(.headline)
-                        PhaseProgressView(preset: preset, cursor: $cursor, phaseEndFired: $phaseEndFired, finished: $finished, phaseStart: $phaseStart, phaseDuration: $phaseDuration, gong: gong, soundTheme: soundTheme, sessionStart: sessionStart, sessionTotal: sessionTotal, onPhaseChanged: onPhaseChanged)
+                        PhaseProgressView(preset: preset, cursor: $cursor, phaseEndFired: $phaseEndFired, finished: $finished, holds: $holds, phaseStart: $phaseStart, phaseDuration: $phaseDuration, gong: gong, soundTheme: soundTheme, sessionStart: sessionStart, sessionTotal: sessionTotal, onPhaseChanged: onPhaseChanged)
                     } else {
                         VStack {
                             Image(systemName: "checkmark.circle.fill").font(.system(size: 40))
@@ -610,6 +650,7 @@ enum AtemView {
             @Binding var cursor: FlowCursor
             @Binding var phaseEndFired: Bool
             @Binding var finished: Bool
+            @Binding var holds: [Int]
             @Binding var phaseStart: Date?
             @Binding var phaseDuration: Double
             let gong: GongPlayer
@@ -627,9 +668,11 @@ enum AtemView {
             var body: some View {
                 VStack(spacing: 8) {
                     let now = currentTime
+                    let isHold = cursor.step(in: spec).untilTap == true
                     if spec.sections.count > 1 {
                         Text(String(format: NSLocalizedString("Section %d of %d · %@", comment: "Atem session: current section and pattern"),
-                                    cursor.section + 1, spec.sections.count, preset.resolved[cursor.section].patternString))
+                                    cursor.section + 1, spec.sections.count,
+                                    isHold ? NSLocalizedString("Hold your breath", comment: "Atem session: holding until tap") : preset.resolved[cursor.section].patternString))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("atem.session.sectionLabel")
@@ -638,7 +681,9 @@ enum AtemView {
                     // ---- OUTER (session) PROGRESS: continuous 0→1 over the whole session ----
                     let totalDuration = max(0.001, sessionTotal)
                     let elapsedSession = now.timeIntervalSince(sessionStart)
-                    let progressTotal = max(0.0, min(1.0, elapsedSession / totalDuration))
+                    // Haltezeit (bisherige und laufende) zaehlt nicht zum Fortschritt (#163)
+                    let heldNow = isHold ? max(0, now.timeIntervalSince(phaseStart ?? now)) : 0
+                    let progressTotal = max(0.0, min(1.0, (elapsedSession - Double(holds.reduce(0, +)) - heldNow) / totalDuration))
 
                     // ---- INNER (phase) PROGRESS: reset on phase change, linear 0→1 ----
                     let dur = max(0.001, phaseDuration)
@@ -654,18 +699,29 @@ enum AtemView {
                         CircularRing(progress: fractionPhase, lineWidth: 14)
                             .scaleEffect(0.72)
                             .foregroundStyle(.secondary)
-                        // Center icon: phase direction
-                        Image(systemName: SessionCard.iconName(for: phase))
-                            .font(.system(size: 64, weight: .regular))
-                            .foregroundStyle(.tint)
+                        if isHold { holdCenter(now: now) } else {
+                            // Center icon: phase direction
+                            Image(systemName: SessionCard.iconName(for: phase))
+                                .font(.system(size: 64, weight: .regular))
+                                .foregroundStyle(.tint)
+                        }
                     }
                     .frame(width: 320, height: 320)
                     .padding(.top, 6)
                     .contentShape(Rectangle())
-                    Text(String(format: NSLocalizedString("Round %d / %d", comment: "Round counter"), cursor.round + 1, max(1, spec.sections[cursor.section].rounds)))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .accessibilityIdentifier("atem.session.roundLabel")
+                    .overlay { if isHold { holdTapArea } }
+                    if !isHold {
+                        Text(String(format: NSLocalizedString("Round %d / %d", comment: "Round counter"), cursor.round + 1, max(1, spec.sections[cursor.section].rounds)))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("atem.session.roundLabel")
+                    }
+                    if let held = holds.last {
+                        Text(String(format: NSLocalizedString("Held: %@", comment: "Atem session: last held time"), Self.clock(held)))
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("atem.session.heldLabel")
+                    }
                 }
                 .onAppear {
                     startTimer()
@@ -675,9 +731,46 @@ enum AtemView {
                 }
             }
 
+            static func clock(_ seconds: Int) -> String { String(format: "%d:%02d", seconds / 60, seconds % 60) }
+
+            /// Ringmitte beim Halten: hochlaufende Zeit und Hinweis (#163).
+            private func holdCenter(now: Date) -> some View {
+                VStack(spacing: 6) {
+                    Text(Self.clock(AtemView.holdElapsedSeconds(phaseStart: phaseStart ?? now, now: now)))
+                        .font(.system(size: 56, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(.tint)
+                        .accessibilityIdentifier("atem.session.holdTimer")
+                    Text(NSLocalizedString("Tap to finish", comment: "Atem session: tap ring to end the hold"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            private var holdTapArea: some View {
+                Color.clear
+                    .contentShape(Rectangle())
+                    .onTapGesture { endHold() }
+                    .accessibilityElement()
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityLabel(NSLocalizedString("Tap to finish", comment: "Atem session: tap ring to end the hold"))
+                    .accessibilityIdentifier("atem.session.holdTap")
+            }
+
+            /// Tipp auf den Ring: Halten beenden (nicht in der ersten Sekunde), gehaltene Zeit merken, weiter.
+            private func endHold() {
+                let now = Date()
+                guard let start = phaseStart, AtemView.holdTapAccepted(phaseStart: start, now: now) else { return }
+                holds.append(AtemView.holdElapsedSeconds(phaseStart: start, now: now))
+                advance()
+            }
+
             private func startTimer() {
                 timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
-                    currentTime = Date()
+                    let tick = Date()
+                    // Beim Halten aendert sich nur die ganze Sekunde: ruhigere Oberflaeche (#163)
+                    if cursor.step(in: spec).untilTap == true, let s = phaseStart,
+                       AtemView.holdElapsedSeconds(phaseStart: s, now: tick) == AtemView.holdElapsedSeconds(phaseStart: s, now: currentTime) { return }
+                    currentTime = tick
                     checkPhaseProgress()
                 }
             }
@@ -689,15 +782,11 @@ enum AtemView {
 
             private func checkPhaseProgress() {
                 let now = currentTime
-                let dur = max(0.001, phaseDuration)
-                let start = phaseStart ?? now
-                let elapsedInPhase = max(0, now.timeIntervalSince(start))
-                let fractionPhase = max(0.0, min(1.0, elapsedInPhase / dur))
-                
-                if fractionPhase >= 1.0 && !phaseEndFired {
+                let done = AtemView.stepIsFinished(cursor.step(in: spec), phaseStart: phaseStart ?? now, now: now)
+                if done && !phaseEndFired {
                     phaseEndFired = true
                     advance()
-                } else if fractionPhase < 1.0 {
+                } else if !done {
                     phaseEndFired = false
                 }
             }
@@ -746,7 +835,7 @@ enum AtemView {
             if sessionStart.distance(to: endDate) > 3 {  // #49: Tagebuch, unabhaengig vom Health-Ergebnis
                 SessionDiary().record(kind: .breath, programId: SessionDiary.programId(claudeItemId: preset.claude?.itemId, uuid: preset.id),
                                       startedAt: sessionStart, durationSeconds: Int(sessionStart.distance(to: endDate).rounded()),
-                                      completed: !manual)
+                                      completed: !manual, holdSeconds: holds)
                 do {
                     if logMeditationAsYogaWorkout {
                         try await HealthKitManager.shared.logWorkout(start: sessionStart, end: endDate, activity: .yoga)
@@ -804,7 +893,7 @@ enum AtemView {
                 message: Text(messageText),
                 primaryButton: .destructive(Text(NSLocalizedString("Stop Timer and Start", comment: "Alert button")), action: {
                     // Force start now
-                    let endDate = AtemView.liveActivityEndDate(start: sessionStart, preset: preset)
+                    let endDate = AtemView.liveActivityEndDate(start: sessionStart, preset: preset, held: holds.reduce(0, +))
                     liveActivity.forceStart(title: preset.name, phase: 1, endDate: endDate, ownerId: "AtemTab")
                 }),
                 secondaryButton: .cancel(Text(NSLocalizedString("Cancel", comment: "Alert button")))
@@ -831,9 +920,7 @@ enum AtemView {
         }
 
         private var totalString: String {
-            let total = draft.withSections(sections).totalSeconds
-            if total >= 60 { return String(format: "≈ %d:%02d min", total/60, total%60) }
-            return "≈ \(total) sec"
+            draft.withSections(sections).durationLabel
         }
 
         var body: some View {
@@ -869,7 +956,7 @@ enum AtemView {
                         TextField(NSLocalizedString("Name", comment: "TextField placeholder"), text: $draft.name)
                             .textInputAutocapitalization(.words)
                     }
-                    if sections.count < 2 {
+                    if sections.count < 2 && sections.first?.untilTap != true {
                         Section(NSLocalizedString("Rhythm (Seconds)", comment: "Section header")) {
                             pickerRow(title: "Inhale", value: value(0, \.inhale))
                             pickerRow(title: "Hold (in)", value: value(0, \.holdIn))
@@ -879,7 +966,7 @@ enum AtemView {
                         Section(NSLocalizedString("Repetitions", comment: "Section header")) {
                             AtemWheelPicker(NSLocalizedString("Rounds", comment: "Picker label"), selection: value(0, \.rounds), range: 1...99)
                         }
-                        Section { addSectionButton }
+                        Section { addSectionButton; addHoldButton }
                     } else {
                         sectionList
                     }
@@ -935,12 +1022,25 @@ enum AtemView {
 
         @ViewBuilder
         private var addSectionButton: some View {
-            if sections.count < 5, let last = sections.last {
+            if sections.count < 5 {
                 Button(NSLocalizedString("＋ Add Section", comment: "Atem editor: add section")) {
-                    sections.append(last)
+                    // kopiert den letzten normalen Abschnitt, nie einen Halte-Abschnitt (#163)
+                    sections.append(sections.last(where: { $0.untilTap != true })
+                                    ?? BreathSection(inhale: 4, holdIn: 0, exhale: 6, holdOut: 0, rounds: 5))
                     expanded = nil
                 }
                 .accessibilityIdentifier("atem.editor.addSection")
+            }
+        }
+
+        @ViewBuilder
+        private var addHoldButton: some View {
+            if sections.count < 5 {
+                Button(NSLocalizedString("＋ Hold until tap", comment: "Atem editor: add hold-until-tap section")) {
+                    sections.append(BreathSection(inhale: 0, holdIn: 0, exhale: 0, holdOut: 0, rounds: 1, untilTap: true))
+                    expanded = nil
+                }
+                .accessibilityIdentifier("atem.editor.addHold")
             }
         }
 
@@ -951,6 +1051,7 @@ enum AtemView {
                     if expanded == i { sectionDetail(i) }
                 }
                 addSectionButton
+                addHoldButton
             } header: {
                 Text(NSLocalizedString("Sections", comment: "Atem editor: sections header"))
                     .accessibilityIdentifier("atem.editor.sections.header")
@@ -965,8 +1066,9 @@ enum AtemView {
                 HStack {
                     Text(String(format: NSLocalizedString("Section %d", comment: "Atem editor: section row"), i + 1))
                     Spacer()
-                    Text(String.localizedStringWithFormat(NSLocalizedString("%@ · %d rounds", comment: "Atem editor: pattern and rounds"),
-                                                          s.patternString, s.rounds))
+                    Text(s.untilTap == true ? s.patternString
+                         : String.localizedStringWithFormat(NSLocalizedString("%@ · %d rounds", comment: "Atem editor: pattern and rounds"),
+                                                            s.patternString, s.rounds))
                         .foregroundStyle(.secondary)
                 }
                 .foregroundStyle(.primary)
@@ -978,18 +1080,23 @@ enum AtemView {
         /// Aufgeklappter Abschnitt als eine Zeile, damit alle Raeder zugleich angelegt sind.
         private func sectionDetail(_ i: Int) -> some View {
             let id = "atem.editor.section.\(i + 1)"
+            let isHold = sections.indices.contains(i) && sections[i].untilTap == true
             return VStack {
-                pickerRow(title: "Inhale", value: value(i, \.inhale), id: "\(id).inhale")
-                pickerRow(title: "Hold (in)", value: value(i, \.holdIn), id: "\(id).holdIn")
-                pickerRow(title: "Exhale", value: value(i, \.exhale), id: "\(id).exhale")
-                pickerRow(title: "Hold (out)", value: value(i, \.holdOut), id: "\(id).holdOut")
-                pickerRow(title: "Rounds", value: value(i, \.rounds), range: 1...99, id: "\(id).rounds")
-                Button(NSLocalizedString("Remove Section", comment: "Atem editor: remove section"), role: .destructive) {
-                    expanded = nil
-                    if sections.indices.contains(i) { sections.remove(at: i) }
+                if !isHold {
+                    pickerRow(title: "Inhale", value: value(i, \.inhale), id: "\(id).inhale")
+                    pickerRow(title: "Hold (in)", value: value(i, \.holdIn), id: "\(id).holdIn")
+                    pickerRow(title: "Exhale", value: value(i, \.exhale), id: "\(id).exhale")
+                    pickerRow(title: "Hold (out)", value: value(i, \.holdOut), id: "\(id).holdOut")
+                    pickerRow(title: "Rounds", value: value(i, \.rounds), range: 1...99, id: "\(id).rounds")
                 }
-                .buttonStyle(.borderless)
-                .accessibilityIdentifier("\(id).remove")
+                if sections.count > 1 {
+                    Button(NSLocalizedString("Remove Section", comment: "Atem editor: remove section"), role: .destructive) {
+                        expanded = nil
+                        if sections.indices.contains(i) { sections.remove(at: i) }
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityIdentifier("\(id).remove")
+                }
             }
         }
     }
