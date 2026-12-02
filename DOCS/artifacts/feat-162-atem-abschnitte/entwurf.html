@@ -1,0 +1,184 @@
+<title>Atemübung mit Abschnitten</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Kopf mit Frage, dann je Variante eine Reihe Telefon-Attrappen (Hell/Dunkel), Heute als Screenshots */
+:root{
+  --page:#f4f5f8; --ink:#16181d; --muted:#5d6470; --line:#dde0e6; --accent:#0a84ff; --pick:#e9f2ff;
+  /* App-Farben iOS hell (aus Screenshot) */
+  --a-bg:#f2f2f7; --a-cell:#ffffff; --a-fg:#000; --a-sec:#8a8a8e; --a-sep:#e3e3e8; --a-pill:#ececf0; --a-red:#ff3b30; --a-blue:#007aff;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121417;--ink:#eef0f3;--muted:#9aa1ab;--line:#2a2e35;--pick:#0f2338;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121417;--ink:#eef0f3;--muted:#9aa1ab;--line:#2a2e35;--pick:#0f2338;color-scheme:dark}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:1.7rem;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 4px}
+p{margin:0;max-width:68ch;color:var(--muted)}
+.lead p{color:var(--ink)}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--pick);color:var(--accent);margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:14px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;max-width:270px}
+.shot{width:250px;max-width:100%;border-radius:28px;border:1px solid var(--line)}
+section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+
+/* Telefon-Attrappe in App-Farben */
+.ph{width:270px;max-width:100%;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:var(--a-bg);color:var(--a-fg);font-size:13px}
+.ph.dark{--a-bg:#1c1c1e;--a-cell:#2c2c2e;--a-fg:#fff;--a-sec:#8d8d93;--a-sep:#3a3a3c;--a-pill:#3a3a3c;--a-red:#ff453a;--a-blue:#0a84ff}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 8px}
+.bar b{font-size:13px}
+.cap{border-radius:999px;background:var(--a-cell);padding:6px 11px;font-weight:600;font-size:12px}
+.body{padding:2px 10px 14px;display:grid;gap:4px}
+.hd{color:var(--a-sec);font-weight:600;font-size:11.5px;padding:8px 10px 2px}
+.grp{background:var(--a-cell);border-radius:14px;overflow:hidden}
+.cell{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--a-sep);gap:8px}
+.cell:first-child{border-top:0}
+.val{background:var(--a-pill);border-radius:8px;min-width:54px;text-align:center;padding:2px 0;font-variant-numeric:tabular-nums}
+.sec{color:var(--a-sec);font-variant-numeric:tabular-nums}
+.blue{color:var(--a-blue)}
+.red{color:var(--a-red)}
+.chev{color:var(--a-sec);font-size:12px}
+.emo{display:flex;gap:6px;padding:8px 10px;font-size:18px}
+.new{outline:2px dashed var(--accent);outline-offset:2px;border-radius:14px}
+.note{font-size:.78rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="lead" style="display:grid;gap:8px">
+    <span class="tag">#162 · Entwurf zur Freigabe</span>
+    <h1>Atemübung mit Abschnitten bearbeiten</h1>
+    <p>Eine Atemübung kann künftig aus mehreren Abschnitten bestehen, etwa erst Box-Atmung, dann 4-7-8. Die Anzeige während der Übung ist schon freigegeben („Abschnitt 2 von 3 · 4-7-8“ über den Ringen). Offen ist, wie du die Abschnitte beim Bearbeiten einer eigenen Übung anlegst. Neu Hinzugekommenes ist gestrichelt umrandet, alles andere bleibt wie heute.</p>
+  </header>
+
+  <section>
+    <h2>Heute</h2>
+    <p>Bearbeiten einer Atemübung, Screenshots aus der App (oben und unten im Blatt).</p>
+    <div class="row">
+      <figure><img class="shot" src="img/heute-editor-oben-hell.png" alt="Bearbeiten heute, oberer Teil, hell"><figcaption>Hell, oben</figcaption></figure>
+      <figure><img class="shot" src="img/heute-editor-unten-hell.png" alt="Bearbeiten heute, unterer Teil, hell"><figcaption>Hell, unten</figcaption></figure>
+      <figure><img class="shot" src="img/heute-editor-oben-dunkel.png" alt="Bearbeiten heute, oberer Teil, dunkel"><figcaption>Dunkel, oben</figcaption></figure>
+      <figure><img class="shot" src="img/heute-editor-unten-dunkel.png" alt="Bearbeiten heute, unterer Teil, dunkel"><figcaption>Dunkel, unten</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Empfehlung</span>
+    <h2>Entwurf: Abschnitte zum Aufklappen</h2>
+    <p>Hat eine Übung nur ein Muster, sieht alles aus wie heute; nur unter „Wiederholungen“ steht die neue Zeile „Abschnitt hinzufügen“. Sobald es zwei oder mehr Abschnitte gibt, steht jeder Abschnitt als eine Zeile mit Muster und Runden da. Antippen klappt ihn auf, darin dieselben Räder wie heute und „Abschnitt entfernen“. So bleibt das Blatt kurz.</p>
+    <div class="row">
+      <figure>
+        <div class="ph">
+          <div class="bar"><span class="cap">Abbrechen</span><b>Atem-Preset</b><span class="cap">Speichern</span></div>
+          <div class="body">
+            <div class="hd">Rhythmus (Sekunden)</div>
+            <div class="grp">
+              <div class="cell">Einatmen<span class="val">4</span></div>
+              <div class="cell">Halten (ein)<span class="val">4</span></div>
+              <div class="cell">Ausatmen<span class="val">4</span></div>
+              <div class="cell">Halten (aus)<span class="val">4</span></div>
+            </div>
+            <div class="hd">Wiederholungen</div>
+            <div class="grp"><div class="cell" style="justify-content:center"><span class="val">6</span></div></div>
+            <div class="grp new" style="margin-top:8px"><div class="cell blue">＋ Abschnitt hinzufügen</div></div>
+            <div class="grp" style="margin-top:8px"><div class="cell">Gesamtdauer<span class="sec">≈ 1:36 min</span></div></div>
+            <div class="grp"><div class="cell red">Löschen</div></div>
+          </div>
+        </div>
+        <figcaption>Ein Muster: wie heute, plus eine Zeile (hell)</figcaption>
+      </figure>
+
+      <figure>
+        <div class="ph">
+          <div class="bar"><span class="cap">Abbrechen</span><b>Atem-Preset</b><span class="cap">Speichern</span></div>
+          <div class="body">
+            <div class="hd">Name</div>
+            <div class="grp"><div class="cell">Ruhig werden</div></div>
+            <div class="hd new" style="outline:none">Abschnitte</div>
+            <div class="grp new">
+              <div class="cell"><span>Abschnitt 1</span><span class="sec">4-4-4-4 · 6 Runden <span class="chev">›</span></span></div>
+              <div class="cell"><span><b>Abschnitt 2</b></span><span class="sec">4-7-8 · 4 Runden <span class="chev">⌄</span></span></div>
+              <div class="cell">Einatmen<span class="val">4</span></div>
+              <div class="cell">Halten (ein)<span class="val">7</span></div>
+              <div class="cell">Ausatmen<span class="val">8</span></div>
+              <div class="cell">Halten (aus)<span class="val">0</span></div>
+              <div class="cell">Runden<span class="val">4</span></div>
+              <div class="cell red">Abschnitt entfernen</div>
+              <div class="cell blue">＋ Abschnitt hinzufügen</div>
+            </div>
+            <div class="grp" style="margin-top:8px"><div class="cell">Gesamtdauer<span class="sec">≈ 2:52 min</span></div></div>
+            <div class="grp"><div class="cell red">Löschen</div></div>
+          </div>
+        </div>
+        <figcaption>Zwei Abschnitte, der zweite aufgeklappt (hell)</figcaption>
+      </figure>
+
+      <figure>
+        <div class="ph dark">
+          <div class="bar"><span class="cap">Abbrechen</span><b>Atem-Preset</b><span class="cap">Speichern</span></div>
+          <div class="body">
+            <div class="hd">Name</div>
+            <div class="grp"><div class="cell">Ruhig werden</div></div>
+            <div class="hd">Abschnitte</div>
+            <div class="grp new">
+              <div class="cell"><span>Abschnitt 1</span><span class="sec">4-4-4-4 · 6 Runden <span class="chev">›</span></span></div>
+              <div class="cell"><span><b>Abschnitt 2</b></span><span class="sec">4-7-8 · 4 Runden <span class="chev">⌄</span></span></div>
+              <div class="cell">Einatmen<span class="val">4</span></div>
+              <div class="cell">Halten (ein)<span class="val">7</span></div>
+              <div class="cell">Ausatmen<span class="val">8</span></div>
+              <div class="cell">Halten (aus)<span class="val">0</span></div>
+              <div class="cell">Runden<span class="val">4</span></div>
+              <div class="cell red">Abschnitt entfernen</div>
+              <div class="cell blue">＋ Abschnitt hinzufügen</div>
+            </div>
+            <div class="grp" style="margin-top:8px"><div class="cell">Gesamtdauer<span class="sec">≈ 2:52 min</span></div></div>
+            <div class="grp"><div class="cell red">Löschen</div></div>
+          </div>
+        </div>
+        <figcaption>Dasselbe dunkel</figcaption>
+      </figure>
+    </div>
+    <p class="note">In der App sind die Zahlen Drehräder wie heute; hier vereinfacht als Feld gezeichnet. Ein neuer Abschnitt übernimmt das Muster des letzten. Höchstens 5 Abschnitte.</p>
+  </section>
+
+  <section>
+    <span class="tag">Alternative</span>
+    <h2>Alle Abschnitte offen untereinander</h2>
+    <p>Jeder Abschnitt zeigt seine Räder immer, mit Überschrift „Abschnitt 1 · Rhythmus“, „Abschnitt 1 · Runden“ usw. Nichts muss aufgeklappt werden, dafür wird das Blatt je Abschnitt etwa eine Bildschirmhöhe länger.</p>
+    <div class="row">
+      <figure>
+        <div class="ph">
+          <div class="bar"><span class="cap">Abbrechen</span><b>Atem-Preset</b><span class="cap">Speichern</span></div>
+          <div class="body">
+            <div class="hd">Abschnitt 1 · Rhythmus (Sekunden)</div>
+            <div class="grp new">
+              <div class="cell">Einatmen<span class="val">4</span></div>
+              <div class="cell">Halten (ein)<span class="val">4</span></div>
+              <div class="cell">Ausatmen<span class="val">4</span></div>
+              <div class="cell">Halten (aus)<span class="val">4</span></div>
+            </div>
+            <div class="hd">Abschnitt 1 · Runden</div>
+            <div class="grp"><div class="cell" style="justify-content:center"><span class="val">6</span></div><div class="cell red">Abschnitt entfernen</div></div>
+            <div class="hd">Abschnitt 2 · Rhythmus (Sekunden)</div>
+            <div class="grp new">
+              <div class="cell">Einatmen<span class="val">4</span></div>
+              <div class="cell">Halten (ein)<span class="val">7</span></div>
+              <div class="cell">Ausatmen<span class="val">8</span></div>
+              <div class="cell">Halten (aus)<span class="val">0</span></div>
+            </div>
+            <div class="hd">Abschnitt 2 · Runden</div>
+            <div class="grp"><div class="cell" style="justify-content:center"><span class="val">4</span></div><div class="cell red">Abschnitt entfernen</div></div>
+            <div class="grp new" style="margin-top:8px"><div class="cell blue">＋ Abschnitt hinzufügen</div></div>
+          </div>
+        </div>
+        <figcaption>Zwei Abschnitte offen (hell); dunkel entsprechend</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Während der Übung (schon freigegeben)</h2>
+    <p>Über den Ringen steht „Abschnitt 2 von 3 · 4-7-8“, darunter „Runde 2 / 4“, gezählt im laufenden Abschnitt. Ein Halten mit 0 Sekunden am Ende fällt im Muster weg („4-7-8“ statt „4-7-8-0“). Übungen mit nur einem Muster zeigen keine Abschnittszeile und laufen wie heute.</p>
+  </section>
+</div>

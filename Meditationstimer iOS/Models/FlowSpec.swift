@@ -4,7 +4,7 @@
 //
 //  #161 (G1, ADR 0001): Grundform „Ablauf aus Schritten“ und reine Leser-Bruecke.
 //  Liest Atem-Vorgaben und Workout-Programme als Ablauf; nichts wird gespeichert,
-//  kein Bildschirm und kein Abspieler nutzt das Modell (folgt ab G2).
+//  Der Atem-Abspieler spielt seit #162 (G2) `FlowSpec(preset)` ab.
 //
 
 import Foundation
@@ -44,14 +44,17 @@ struct FlowSpec: Codable, Equatable {
 }
 
 extension FlowSpec {
-    /// Leser-Bruecke Atem: Halten bei 0 wird ausgelassen, Ein- und Ausatmen immer.
+    /// Leser-Bruecke Atem: ein Abschnitt je `resolved`-Element (#162);
+    /// Halten bei 0 wird ausgelassen, Ein- und Ausatmen immer.
     init(_ preset: AtemView.Preset) {
-        var steps = [FlowStep(cue: .inhale, seconds: preset.inhale)]
-        if preset.holdIn > 0 { steps.append(FlowStep(cue: .holdIn, seconds: preset.holdIn)) }
-        steps.append(FlowStep(cue: .exhale, seconds: preset.exhale))
-        if preset.holdOut > 0 { steps.append(FlowStep(cue: .holdOut, seconds: preset.holdOut)) }
-        self.init(id: preset.id, name: preset.name, look: .breath,
-                  sections: [FlowSection(steps: steps, rounds: preset.repetitions)])
+        let sections = preset.resolved.map { s -> FlowSection in
+            var steps = [FlowStep(cue: .inhale, seconds: s.inhale)]
+            if s.holdIn > 0 { steps.append(FlowStep(cue: .holdIn, seconds: s.holdIn)) }
+            steps.append(FlowStep(cue: .exhale, seconds: s.exhale))
+            if s.holdOut > 0 { steps.append(FlowStep(cue: .holdOut, seconds: s.holdOut)) }
+            return FlowSection(steps: steps, rounds: s.rounds)
+        }
+        self.init(id: preset.id, name: preset.name, look: .breath, sections: sections)
     }
 
     /// Leser-Bruecke Workout: je Phase `work`, danach `rest` nur bei Pause > 0.

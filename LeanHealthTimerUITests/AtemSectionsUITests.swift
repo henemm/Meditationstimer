@@ -1,0 +1,285 @@
+//
+//  AtemSectionsUITests.swift
+//  LeanHealthTimerUITests
+//
+//  TDD RED #162 (G2): Atem-Abschnitte im Editor und waehrend der Uebung.
+//  Spec: DOCS/specs/features/feature-162-atem-abschnitte.md (AC-9, AC-10, AC-11, AC-12b).
+//  Aufruf: ./Scripts/run-uitests.sh AtemSectionsUITests/<testMethode>
+//
+//  Kennungen laut Spec (Abschnitt "Accessibility-Kennungen"):
+//   atem.editor.addSection, atem.editor.sections.header, atem.editor.section.<n>,
+//   atem.editor.section.<n>.remove, atem.editor.section.<n>.{inhale,holdIn,exhale,holdOut,rounds},
+//   atem.editor.totalDuration, atem.session.sectionLabel, atem.session.roundLabel.
+//  Tab-Knoepfe haben keine Kennung: positionsbasiert (0 = Meditation/Atem).
+//  Die Plus-Karte und das Namensfeld des Editors haben bisher keine Kennung und werden ueber ihre
+//  deutsche Beschriftung gefunden (wie in ClaudeFelderUITests).
+//
+
+import XCTest
+
+final class AtemSectionsUITests: XCTestCase {
+    var app: XCUIApplication!
+    private var createdName: String?
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launch()
+        dismissSystemAlertsIfAny()
+    }
+
+    override func tearDownWithError() throws {
+        cleanUpCreatedPreset()
+        app = nil
+    }
+
+    // MARK: - Helfer
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    private func dismissSystemAlertsIfAny() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let hosts: [XCUIApplication] = [app!, XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService"), springboard]
+        let labels = ["OK", "Nicht erlauben", "Don’t Allow", "Don't Allow"]
+        for _ in 0..<6 {
+            var handled = false
+            for host in hosts {
+                for label in labels {
+                    let b = host.buttons[label]
+                    if b.waitForExistence(timeout: host === app ? 1 : 0.5), b.isHittable {
+                        b.tap()
+                        handled = true
+                        break
+                    }
+                }
+                if handled { break }
+            }
+            if !handled { return }
+        }
+    }
+
+    private func openMeditationTab() {
+        let bar = app.tabBars.firstMatch
+        XCTAssertTrue(bar.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        app.tabBars.buttons.element(boundBy: 0).tap()
+    }
+
+    /// Scrollt, bis das Element antippbar ist (verdeckte Elemente bleiben im Baum).
+    private func scrollUntilHittable(_ el: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        _ = el.waitForExistence(timeout: 20)
+        for _ in 0..<12 where !el.isHittable { app.swipeUp() }
+        XCTAssertTrue(el.isHittable, "Element \(el.identifier) \(el.label) nicht antippbar", file: file, line: line)
+    }
+
+    /// Oeffnet den Editor einer neuen Atem-Vorgabe mit eindeutigem Namen.
+    private func openNewPresetEditor() {
+        let name = "Abschn \(Int(Date().timeIntervalSince1970) % 100000)"
+        createdName = name
+        openMeditationTab()
+        let add = app.buttons["Neues Preset hinzufügen"]
+        scrollUntilHittable(add)
+        add.tap()
+        let field = app.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 15), "Namensfeld im Atem-Editor fehlt")
+        clearAndType(field, name)
+        field.typeText("\n")
+    }
+
+    private func clearAndType(_ field: XCUIElement, _ text: String) {
+        field.tap()
+        if let current = field.value as? String, !current.isEmpty, current != field.placeholderValue {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        field.typeText(text)
+    }
+
+    private func tapAddSection() {
+        let add = element("atem.editor.addSection")
+        scrollUntilHittable(add)
+        add.tap()
+    }
+
+    private func expandSectionIfNeeded(_ n: Int) {
+        let probe = element("atem.editor.section.\(n).inhale")
+        if probe.exists && probe.isHittable { return }
+        let row = element("atem.editor.section.\(n)")
+        scrollUntilHittable(row)
+        row.tap()
+        XCTAssertTrue(probe.waitForExistence(timeout: 5), "Abschnitt \(n) klappt nicht auf (Rad Einatmen fehlt)")
+    }
+
+    private func setWheel(_ id: String, to value: Int) {
+        let host = element(id)
+        scrollUntilHittable(host)
+        let wheel = host.elementType == .pickerWheel ? host : host.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout: 5), "Rad \(id) fehlt")
+        wheel.adjust(toPickerWheelValue: String(value))
+    }
+
+    private func setSection(_ n: Int, inhale: Int, holdIn: Int, exhale: Int, holdOut: Int, rounds: Int) {
+        expandSectionIfNeeded(n)
+        setWheel("atem.editor.section.\(n).inhale", to: inhale)
+        setWheel("atem.editor.section.\(n).holdIn", to: holdIn)
+        setWheel("atem.editor.section.\(n).exhale", to: exhale)
+        setWheel("atem.editor.section.\(n).holdOut", to: holdOut)
+        setWheel("atem.editor.section.\(n).rounds", to: rounds)
+    }
+
+    private func text(of el: XCUIElement) -> String {
+        let value = (el.value as? String) ?? ""
+        return el.label + " " + value
+    }
+
+    private func saveEditor() {
+        let save = app.buttons["Speichern"]
+        XCTAssertTrue(save.waitForExistence(timeout: 10), "Speichern fehlt im Atem-Editor")
+        save.tap()
+        if let name = createdName {
+            XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 10), "Neue Atemuebung \(name) nicht in der Liste")
+        }
+    }
+
+    /// Best-Effort: raeumt die angelegte Vorgabe wieder auf (Presets bleiben zwischen Laeufen erhalten).
+    private func cleanUpCreatedPreset() {
+        guard let name = createdName, app.state == .runningForeground else { return }
+        if app.buttons["Abbrechen"].exists { app.buttons["Abbrechen"].tap() }
+        if app.buttons["Beenden"].exists { app.buttons["Beenden"].tap(); dismissSystemAlertsIfAny() }
+        let title = app.staticTexts[name].firstMatch
+        guard title.waitForExistence(timeout: 3), title.isHittable else { return }
+        let rowY = title.frame.midY
+        let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
+            .first { $0.isHittable && abs($0.frame.midY - rowY) < 80 }
+        edit?.tap()
+        let delete = app.buttons["Löschen"]
+        if delete.waitForExistence(timeout: 5) {
+            for _ in 0..<10 where !delete.isHittable { app.swipeUp() }
+            if delete.isHittable { delete.tap() }
+        }
+    }
+
+    // MARK: - AC-9: Editor mit einem Muster
+
+    /// Verhalten: Der Editor einer neuen Vorgabe zeigt "＋ Abschnitt hinzufügen", aber weder Ueberschrift "Abschnitte" noch Abschnittszeilen.
+    func test_AC9_editorEinMusterZeigtNurAbschnittHinzufuegen() throws {
+        openNewPresetEditor()
+        let add = element("atem.editor.addSection")
+        scrollUntilHittable(add)
+        XCTAssertTrue(add.exists, "Zeile '＋ Abschnitt hinzufügen' fehlt")
+        XCTAssertFalse(element("atem.editor.sections.header").exists, "Ueberschrift 'Abschnitte' darf bei einem Muster nicht da sein")
+        XCTAssertFalse(element("atem.editor.section.1").exists, "Abschnittszeile 1 darf bei einem Muster nicht da sein")
+        XCTAssertTrue(element("atem.editor.totalDuration").exists, "Gesamtdauer fehlt im Editor")
+    }
+
+    // MARK: - AC-10: Editor mit Abschnitten
+
+    /// Verhalten: "＋ Abschnitt hinzufügen" erzeugt Abschnitt 2 mit dem Muster von Abschnitt 1; Ueberschrift und beide Zeilen erscheinen.
+    func test_AC10_addSectionErzeugtAbschnittZweiMitGleichemMuster() throws {
+        openNewPresetEditor()
+        tapAddSection()
+        XCTAssertTrue(element("atem.editor.sections.header").waitForExistence(timeout: 5), "Ueberschrift 'Abschnitte' fehlt")
+        let row1 = element("atem.editor.section.1")
+        let row2 = element("atem.editor.section.2")
+        XCTAssertTrue(row1.waitForExistence(timeout: 5), "Abschnittszeile 1 fehlt")
+        XCTAssertTrue(row2.waitForExistence(timeout: 5), "Abschnittszeile 2 fehlt")
+        XCTAssertTrue(text(of: row1).contains("Abschnitt 1"), "Zeile 1 traegt nicht 'Abschnitt 1': \(text(of: row1))")
+        XCTAssertTrue(text(of: row1).contains("·"), "Zeile 1 zeigt kein '<Muster> · <r> Runden': \(text(of: row1))")
+        let tail1 = text(of: row1).replacingOccurrences(of: "Abschnitt 1", with: "")
+        let tail2 = text(of: row2).replacingOccurrences(of: "Abschnitt 2", with: "")
+        XCTAssertEqual(tail2, tail1, "Abschnitt 2 muss Muster und Runden von Abschnitt 1 uebernehmen")
+    }
+
+    /// Verhalten: Antippen klappt den Abschnitt auf (Raeder und "Abschnitt entfernen"); Zeilentext und Gesamtdauer folgen den Werten.
+    func test_AC10_aufklappenRaederEntfernenKnopfUndGesamtdauer() throws {
+        openNewPresetEditor()
+        tapAddSection()
+        let row2 = element("atem.editor.section.2")
+        XCTAssertTrue(row2.waitForExistence(timeout: 5))
+        scrollUntilHittable(row2)
+        row2.tap()
+        for suffix in ["inhale", "holdIn", "exhale", "holdOut", "rounds"] {
+            XCTAssertTrue(element("atem.editor.section.2.\(suffix)").waitForExistence(timeout: 5), "Rad \(suffix) in Abschnitt 2 fehlt")
+        }
+        XCTAssertTrue(element("atem.editor.section.2.remove").exists, "Knopf 'Abschnitt entfernen' fehlt")
+
+        setSection(1, inhale: 1, holdIn: 0, exhale: 1, holdOut: 0, rounds: 1)
+        setSection(2, inhale: 1, holdIn: 0, exhale: 1, holdOut: 0, rounds: 1)
+        XCTAssertTrue(text(of: element("atem.editor.section.2")).contains("1-0-1"), "Zeile 2 zeigt das Muster 1-0-1 nicht: \(text(of: element("atem.editor.section.2")))")
+        let total = element("atem.editor.totalDuration")
+        scrollUntilHittable(total)
+        XCTAssertTrue(text(of: total).contains("4 sec"), "Gesamtdauer 2 + 2 s erwartet, ist: \(text(of: total))")
+
+        setWheel("atem.editor.section.2.rounds", to: 2)
+        XCTAssertTrue(text(of: element("atem.editor.totalDuration")).contains("6 sec"),
+                      "Gesamtdauer 2 + 4 s erwartet, ist: \(text(of: element("atem.editor.totalDuration")))")
+    }
+
+    /// Verhalten: Hoechstens fuenf Abschnitte; bei fuenf verschwindet "＋ Abschnitt hinzufügen".
+    func test_AC10_hoechstensFuenfAbschnitte() throws {
+        openNewPresetEditor()
+        for _ in 0..<4 { tapAddSection() }
+        XCTAssertTrue(element("atem.editor.section.5").waitForExistence(timeout: 5), "Abschnitt 5 fehlt")
+        XCTAssertFalse(element("atem.editor.section.6").exists, "Es darf keinen Abschnitt 6 geben")
+        XCTAssertFalse(element("atem.editor.addSection").exists, "Bei fuenf Abschnitten muss '＋ Abschnitt hinzufügen' entfallen")
+    }
+
+    /// Verhalten: Entfernen bis auf einen Abschnitt bringt den Editor zurueck auf ein Muster (wie AC-9).
+    func test_AC10_entfernenBisEinAbschnittZeigtEditorWieHeute() throws {
+        openNewPresetEditor()
+        tapAddSection()
+        XCTAssertTrue(element("atem.editor.sections.header").waitForExistence(timeout: 5))
+        expandSectionIfNeeded(2)
+        let remove = element("atem.editor.section.2.remove")
+        scrollUntilHittable(remove)
+        remove.tap()
+        let add = element("atem.editor.addSection")
+        XCTAssertTrue(add.waitForExistence(timeout: 5), "'＋ Abschnitt hinzufügen' fehlt nach dem Entfernen")
+        XCTAssertFalse(element("atem.editor.sections.header").exists, "Ueberschrift 'Abschnitte' muss nach dem Entfernen weg sein")
+        XCTAssertFalse(element("atem.editor.section.1").exists, "Abschnittszeile 1 muss nach dem Entfernen weg sein")
+    }
+
+    // MARK: - AC-11 / AC-12b: Anzeige in der Sitzung
+
+    /// Verhalten: Eine Uebung mit zwei Abschnitten zeigt "Abschnitt 1 von 2 · Muster", wechselt zu "Abschnitt 2 von 2",
+    /// zaehlt "Runde x / y" des laufenden Abschnitts und laeuft ueber die Dauer von Abschnitt 1 hinaus weiter.
+    func test_AC11_AC12b_sitzungZeigtAbschnittswechselUndLaeuftWeiter() throws {
+        openNewPresetEditor()
+        tapAddSection()
+        setSection(1, inhale: 3, holdIn: 0, exhale: 3, holdOut: 0, rounds: 1)   // 6 s
+        setSection(2, inhale: 2, holdIn: 0, exhale: 2, holdOut: 0, rounds: 3)   // 12 s
+        saveEditor()
+
+        // Start-Knopf in der Zeile der neuen Vorgabe
+        let name = try XCTUnwrap(createdName)
+        let title = app.staticTexts[name].firstMatch
+        for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(title.isHittable, "Zeile \(name) nicht sichtbar")
+        let rowY = title.frame.midY
+        let start = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
+            .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
+        try XCTUnwrap(start).tap()
+        app.handleProgramStartHealthPrompts()
+
+        let sectionLabel = element("atem.session.sectionLabel")
+        XCTAssertTrue(sectionLabel.waitForExistence(timeout: 30), "Text 'Abschnitt n von m · Muster' fehlt in der Sitzung")
+        XCTAssertTrue(text(of: sectionLabel).contains("Abschnitt 1 von 2"), "Erwartet 'Abschnitt 1 von 2', ist: \(text(of: sectionLabel))")
+        XCTAssertTrue(text(of: sectionLabel).contains("3-0-3"), "Muster 3-0-3 fehlt: \(text(of: sectionLabel))")
+        XCTAssertTrue(text(of: element("atem.session.roundLabel")).contains("1 / 1"),
+                      "Runde 1 / 1 erwartet (Abschnitt 1 hat eine Runde): \(text(of: element("atem.session.roundLabel")))")
+
+        // Wechsel zu Abschnitt 2
+        let switched = NSPredicate(format: "label CONTAINS 'Abschnitt 2 von 2'")
+        let switchedExp = XCTNSPredicateExpectation(predicate: switched, object: sectionLabel)
+        XCTAssertEqual(XCTWaiter().wait(for: [switchedExp], timeout: 20), .completed, "Wechsel zu 'Abschnitt 2 von 2' bleibt aus")
+        XCTAssertTrue(text(of: sectionLabel).contains("2-0-2"), "Muster 2-0-2 fehlt in Abschnitt 2: \(text(of: sectionLabel))")
+
+        // AC-12b: die Sitzung laeuft nach Abschnitt 1 weiter; Runde 2 / 3 von Abschnitt 2 wird erreicht.
+        let round2 = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS '2 / 3'"),
+                                               object: element("atem.session.roundLabel"))
+        XCTAssertEqual(XCTWaiter().wait(for: [round2], timeout: 20), .completed,
+                       "Die Sitzung endet vor Abschnitt 2 (Runde 2 / 3 nie erreicht): \(text(of: element("atem.session.roundLabel")))")
+        XCTAssertTrue(app.buttons["Beenden"].exists, "Sitzungskarte fehlt, obwohl Abschnitt 2 noch laeuft")
+    }
+}
