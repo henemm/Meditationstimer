@@ -1,0 +1,144 @@
+import XCTest
+
+final class WalkthroughAC21UITests: XCTestCase {
+    var app: XCUIApplication!
+    private var itemIds: [String] = []
+    private let shots = "/private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-zazzy-chasing-waffle/e3e5f065-8151-43f9-84f6-e8ff4dcbe6ad/scratchpad/walk-shots"
+    private var mode: String {
+        (try? String(contentsOfFile: "/private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-zazzy-chasing-waffle/e3e5f065-8151-43f9-84f6-e8ff4dcbe6ad/scratchpad/mode.txt", encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "x"
+    }
+    private let note = "Vor allem beim Warten auf den Bus."
+
+    override func setUpWithError() throws { continueAfterFailure = false; app = XCUIApplication() }
+
+    override func tearDown() {
+        for id in itemIds {
+            if app.state != .notRunning { app.terminate() }
+            launch(delivery: withdrawalJSON(itemId: id), reset: false)
+            _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+            app.terminate()
+        }
+        itemIds = []
+        super.tearDown()
+    }
+
+    private func shot(_ name: String) {
+        Thread.sleep(forTimeInterval: 1.0)
+        let s = XCUIScreen.main.screenshot()
+        try? s.pngRepresentation.write(to: URL(fileURLWithPath: "\(shots)/\(mode)-\(name).png"))
+        let a = XCTAttachment(screenshot: s); a.name = "\(mode)-\(name)"; a.lifetime = .keepAlways; add(a)
+    }
+
+    private func json(_ object: [String: Any]) -> String {
+        String(decoding: try! JSONSerialization.data(withJSONObject: object), as: UTF8.self)
+    }
+    private func dayString(offset: Int) -> String {
+        let cal = Calendar.current
+        let d = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: Date()))!
+        let c = cal.dateComponents([.year, .month, .day], from: d)
+        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+    }
+    private func newId(_ tag: String) -> String {
+        let id = "claude.walk-\(tag)-\(String(UUID().uuidString.prefix(6)).lowercased())"
+        itemIds.append(id); return id
+    }
+    private func deliveryJSON(id: String, title: String, startOffset: Int, days: Int = 7, question: String?, description: String?) -> String {
+        let impulses: [[String: Any]] = (1...days).map { n in
+            var i: [String: Any] = ["text": "Sprich heute bewusst langsamer, Impuls \(n).", "moment": n == 1 ? "day" : "evening"]
+            if let question { i["question"] = question }
+            return i
+        }
+        var it: [String: Any] = ["kind": "challenge", "itemId": id, "revision": 1, "title": title, "symbol": "🌿",
+                                 "startDate": dayString(offset: startOffset),
+                                 "stages": [["days": days, "content": ["type": "impulses", "impulses": impulses]]]]
+        if let description { it["description"] = description }
+        return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+                     "createdAt": "2026-12-01T10:15:00Z", "why": "Walkthrough", "items": [it]])
+    }
+    private func withdrawalJSON(itemId: String) -> String {
+        json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+              "createdAt": "2026-12-01T11:15:00Z", "why": "Ruecknahme", "items": [["kind": "withdrawal", "itemId": itemId]]])
+    }
+
+    private func launch(delivery: String?, reset: Bool) {
+        app.launchArguments = ["enable-testing", "uitest-disk-store"]
+        if reset { app.launchArguments.append("uitest-reset-store") }
+        app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchEnvironment = [:]
+        if let delivery {
+            app.launchArguments.append("uitest-claude-apply")
+            app.launchEnvironment["UITEST_CLAUDE_DELIVERY"] = delivery
+        }
+        app.launch()
+    }
+    private func openTrackerTab() {
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
+        app.dismissHealthSheetIfAny()
+        XCTAssertEqual(app.tabBars.buttons.count, 4)
+        app.tabBars.buttons.element(boundBy: 2).tap()
+    }
+    private func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+    private func card(_ id: String) -> XCUIElement { el("challengeCard_\(id)") }
+    private func inCard(_ id: String, _ sub: String) -> XCUIElement { card(id).descendants(matching: .any)[sub].firstMatch }
+    private func gone(_ e: XCUIElement) -> Bool {
+        let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: e)
+        return XCTWaiter().wait(for: [exp], timeout: 10) == .completed
+    }
+    private func openSheet(_ id: String, via: String) {
+        let b = inCard(id, via); XCTAssertTrue(b.waitForExistence(timeout: 10), "\(via) fehlt"); b.tap()
+        XCTAssertTrue(el("challengeSheetTitle").waitForExistence(timeout: 10), "Blatt oeffnet nicht")
+    }
+    private func confirm() {
+        let c = el("challengeSheetConfirm"); XCTAssertTrue(c.waitForExistence(timeout: 10)); c.tap()
+        XCTAssertTrue(gone(el("challengeSheetTitle")), "Blatt schliesst nicht")
+    }
+
+    func testWalkA_bis_B_Notiz_und_Neustart() throws {
+        let id = newId("a"); let title = "Achtsam sprechen"
+        launch(delivery: deliveryJSON(id: id, title: title, startOffset: 0, question: "Was ist dir aufgefallen?",
+                                      description: "Eine Woche lang kleine Impulse für ruhigeres Sprechen."), reset: true)
+        openTrackerTab()
+        XCTAssertTrue(card(id).waitForExistence(timeout: 20), "Karte fehlt")
+        shot("a1-karte")
+        openSheet(id, via: "challengeCompleteButton")
+        shot("a2-blatt-leer")
+        let field = el("challengeSheetNote"); XCTAssertTrue(field.waitForExistence(timeout: 10)); field.tap(); field.typeText(note)
+        shot("a3-blatt-notiz")
+        confirm()
+        XCTAssertTrue(inCard(id, "challengeDoneState").waitForExistence(timeout: 10))
+        XCTAssertTrue(inCard(id, "challengeDoneNote").label.contains(note))
+        shot("a4-erledigt-notiz")
+        openSheet(id, via: "challengeDoneState")
+        shot("a5-blatt-aendern")
+        let f2 = el("challengeSheetNote"); f2.tap(); f2.typeText(" Neu geaendert.")
+        confirm()
+        XCTAssertTrue(inCard(id, "challengeDoneNote").label.contains("Neu geaendert."))
+        shot("a6-erledigt-geaendert")
+
+        app.terminate()
+        launch(delivery: nil, reset: false)
+        openTrackerTab()
+        XCTAssertTrue(card(id).waitForExistence(timeout: 20), "Karte nach Neustart fehlt")
+        XCTAssertTrue(inCard(id, "challengeDoneState").waitForExistence(timeout: 10), "Erledigt nach Neustart fehlt")
+        XCTAssertTrue(inCard(id, "challengeDoneNote").label.contains("Neu geaendert."), "Notiz nach Neustart: \(inCard(id, "challengeDoneNote").label)")
+        shot("b1-nach-neustart")
+    }
+
+    func testWalkC_Zukunft() throws {
+        let id = newId("c")
+        launch(delivery: deliveryJSON(id: id, title: "Achtsam sprechen", startOffset: 3, question: nil, description: "Eine ruhige Woche."), reset: true)
+        openTrackerTab()
+        XCTAssertTrue(card(id).waitForExistence(timeout: 20))
+        XCTAssertFalse(inCard(id, "challengeCompleteButton").exists)
+        shot("c1-zukunft")
+    }
+
+    func testWalkD_Abschluss() throws {
+        let id = newId("d")
+        launch(delivery: deliveryJSON(id: id, title: "Achtsam sprechen", startOffset: -7, question: nil, description: nil), reset: true)
+        openTrackerTab()
+        XCTAssertTrue(card(id).waitForExistence(timeout: 20))
+        XCTAssertTrue(inCard(id, "challengeClosingText").exists)
+        shot("d1-abschluss")
+    }
+}

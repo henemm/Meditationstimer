@@ -1,0 +1,1042 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2" "-only-testing:LeanHealthTimerTests/ChallengeTodayStateTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 9bf21e1c525b16852f3bac7d57a8217a
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/XCBuildData/9bf21e1c525b16852f3bac7d57a8217a.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+SwiftDriver LeanHealthTimerUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LeanHealthTimerUITests -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver LeanHealthTimerTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LeanHealthTimerTests -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LeanHealthTimerUITests (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    
+
+SwiftCompile normal arm64 Compiling\ ReminderListUITests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/ReminderListUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/ReminderListUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ReminderListUITests.swift
+
+SwiftCompile normal arm64 Compiling\ ClaudeGewohnheitUITests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeGewohnheitUITests.swift
+
+SwiftCompile normal arm64 Compiling\ ChallengeHeuteKarteUITests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ChallengeHeuteKarteUITests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LeanHealthTimerTests (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:50:49: error: cannot find type 'ChallengeTodayItem' in scope
+ 48 |     private func run(_ frames: [ClaudeStoredChallenge], entries: [String: Set<Date>] = [:],
+ 49 |                      notes: [String: [Date: String]] = [:], today: Date, tz: String = "Europe/Berlin",
+ 50 |                      locale: Locale? = nil) -> [ChallengeTodayItem] {
+    |                                                 `- error: cannot find type 'ChallengeTodayItem' in scope
+ 51 |         ChallengeTodayState.items(frames: frames, entryDaysByItemId: entries, notesByItemId: notes, today: today,
+ 52 |                                   calendar: makeCalendar(tz), locale: locale ?? de)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:55:36: error: cannot find type 'ChallengeTodayItem' in scope
+ 53 |     }
+ 54 | 
+ 55 |     private func hasButton(_ item: ChallengeTodayItem) -> Bool { item.phase == .running && !item.isDone }
+    |                                    `- error: cannot find type 'ChallengeTodayItem' in scope
+ 56 | 
+ 57 |     // MARK: - AC-1
+Failed frontend command:
+
+SwiftCompile normal arm64 (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    
+
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AccountStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AudioTestModeCoverageTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AudioTestModeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/BackgroundAudioKeeperTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeProgressTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeProgressWriteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeEditorSpeichernTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeEinstellungenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeKennzeichenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeReminderApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeSyncTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ExerciseCatalogTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/GongVsWorkoutSoundTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/HabitStripTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/HealthKitManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/HealthKitWorkoutEventsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/InMemorySessionStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LeanHealthTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LiveActivityContentStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LocalizationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/NoAlcStreakTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ReminderRouteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ServiceClientTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SessionDiaryTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SessionDurationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ShortcutHandlerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SmartReminderEngineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StableDefaultIdsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerJokerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerDayEntriesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerModelTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TranscriptBuilderTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TwoPhaseTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutAudioTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutEffortScoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutHealthGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutSessionClockTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift -target arm64-apple-ios18.5-simulator -module-can-import-version ActivityKit 313.2.9 1.0.0 -disable-cross-import-overlay-search -swift-module-cross-import SwiftData /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/CoreData.swiftoverlay -swift-module-cross-import SwiftData /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/UIKit.swiftoverlay -swift-module-cross-import UserNotifications /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UserNotifications.framework/Modules/UserNotifications.swiftcrossimport/AppIntents.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libAppIntentsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#AppIntentsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftDataMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftDataMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -profile-generate -profile-coverage-mapping -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -enable-anonymous-context-mangled-names -file-compilation-dir /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name LeanHealthTimerTests -const-gather-protocols-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.2-simulator -target-sdk-version 27.2 -target-sdk-name iphonesimulator27.2 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -emit-module-doc-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftdoc -emit-module-source-info-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftsourceinfo -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-Swift.h -serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-primary-emit-module.dia -emit-dependencies-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-primary-emit-module.d -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -emit-abi-descriptor-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.abi.json
+SwiftCompile normal arm64 Compiling\ AccountStateTests.swift,\ AudioTestModeCoverageTests.swift,\ AudioTestModeTests.swift,\ BackgroundAudioKeeperTests.swift,\ CalendarViewStreakMigrationTests.swift,\ ChallengeProgressTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AccountStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AudioTestModeCoverageTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AudioTestModeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/BackgroundAudioKeeperTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeProgressTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AccountStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile AccountStateTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AudioTestModeCoverageTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile AudioTestModeCoverageTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/AudioTestModeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile AudioTestModeTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/BackgroundAudioKeeperTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile BackgroundAudioKeeperTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile CalendarViewStreakMigrationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeProgressTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ChallengeProgressTests.swift
+
+SwiftCompile normal arm64 Compiling\ StableDefaultIdsTests.swift,\ StreakManagerJokerTests.swift,\ StreakManagerTests.swift,\ TrackerDayEntriesTests.swift,\ TrackerMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StableDefaultIdsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerJokerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerDayEntriesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StableDefaultIdsTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile StableDefaultIdsTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerJokerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile StreakManagerJokerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile StreakManagerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerDayEntriesTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile TrackerDayEntriesTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile TrackerMigrationTests.swift
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/StreakManagerTests.swift:115:13: warning: initialization of variable 'streak' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+113 |     func testConsecutiveDaysStreak() {
+114 |         // Create a test helper that simulates the updateStreak logic
+115 |         var streak = StreakData()
+    |             `- warning: initialization of variable 'streak' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+116 |         let calendar = Calendar.current
+117 |         let today = calendar.startOfDay(for: Date())
+
+SwiftCompile normal arm64 Compiling\ InMemorySessionStoreTests.swift,\ LiveActivityContentStateTests.swift,\ LocalizationTests.swift,\ NoAlcStreakTests.swift,\ ReminderRouteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/InMemorySessionStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LiveActivityContentStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LocalizationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/NoAlcStreakTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ReminderRouteTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/InMemorySessionStoreTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile InMemorySessionStoreTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LiveActivityContentStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile LiveActivityContentStateTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/LocalizationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile LocalizationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/NoAlcStreakTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile NoAlcStreakTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ReminderRouteTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ReminderRouteTests.swift
+
+SwiftCompile normal arm64 Compiling\ ClaudeStoreTests.swift,\ ClaudeSyncTests.swift,\ ClaudeTrackerAnnahmeTests.swift,\ ClaudeUebungsauswahlTests.swift,\ ClaudeVerbindungBausteineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeSyncTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeStoreTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeStoreTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeSyncTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeSyncTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeTrackerAnnahmeTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeUebungsauswahlTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeVerbindungBausteineTests.swift
+
+SwiftCompile normal arm64 Compiling\ ChallengeProgressWriteTests.swift,\ ChallengeTodayStateTests.swift,\ ChallengeTrackerFilterTests.swift,\ ClaudeApplyTests.swift,\ ClaudeChallengeAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeProgressWriteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:50:49: error: cannot find type 'ChallengeTodayItem' in scope
+ 48 |     private func run(_ frames: [ClaudeStoredChallenge], entries: [String: Set<Date>] = [:],
+ 49 |                      notes: [String: [Date: String]] = [:], today: Date, tz: String = "Europe/Berlin",
+ 50 |                      locale: Locale? = nil) -> [ChallengeTodayItem] {
+    |                                                 `- error: cannot find type 'ChallengeTodayItem' in scope
+ 51 |         ChallengeTodayState.items(frames: frames, entryDaysByItemId: entries, notesByItemId: notes, today: today,
+ 52 |                                   calendar: makeCalendar(tz), locale: locale ?? de)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:55:36: error: cannot find type 'ChallengeTodayItem' in scope
+ 53 |     }
+ 54 | 
+ 55 |     private func hasButton(_ item: ChallengeTodayItem) -> Bool { item.phase == .running && !item.isDone }
+    |                                    `- error: cannot find type 'ChallengeTodayItem' in scope
+ 56 | 
+ 57 |     // MARK: - AC-1
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:51:9: error: cannot find 'ChallengeTodayState' in scope
+ 49 |                      notes: [String: [Date: String]] = [:], today: Date, tz: String = "Europe/Berlin",
+ 50 |                      locale: Locale? = nil) -> [ChallengeTodayItem] {
+ 51 |         ChallengeTodayState.items(frames: frames, entryDaysByItemId: entries, notesByItemId: notes, today: today,
+    |         `- error: cannot find 'ChallengeTodayState' in scope
+ 52 |                                   calendar: makeCalendar(tz), locale: locale ?? de)
+ 53 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:55:81: error: cannot infer contextual base in reference to member 'running'
+ 53 |     }
+ 54 | 
+ 55 |     private func hasButton(_ item: ChallengeTodayItem) -> Bool { item.phase == .running && !item.isDone }
+    |                                                                                 `- error: cannot infer contextual base in reference to member 'running'
+ 56 | 
+ 57 |     // MARK: - AC-1
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:61:24: error: argument passed to call that takes no arguments
+ 59 |     /// Verhalten: Vor dem Start zeigt die Karte "7 Tage", keinen Knopf, keinen Impuls, keine Punkte, aber die Beschreibung.
+ 60 |     func testBeforeStartIsUpcomingWithoutButton() throws {
+ 61 |         let items = run([frame(description: "Eine Woche.")], today: date(2026, 11, 13))
+    |                        `- error: argument passed to call that takes no arguments
+ 62 |         let item = try XCTUnwrap(items.first)
+ 63 |         XCTAssertEqual(items.count, 1)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:62:24: error: generic parameter 'T' could not be inferred
+ 60 |     func testBeforeStartIsUpcomingWithoutButton() throws {
+ 61 |         let items = run([frame(description: "Eine Woche.")], today: date(2026, 11, 13))
+ 62 |         let item = try XCTUnwrap(items.first)
+    |                        `- error: generic parameter 'T' could not be inferred
+ 63 |         XCTAssertEqual(items.count, 1)
+ 64 |         XCTAssertEqual(item.phase, .upcoming)
+
+XCTest.XCTUnwrap:1:13: note: in call to function 'XCTUnwrap(_:_:file:line:)'
+1 | public func XCTUnwrap<T>(_ expression: @autoclosure () throws -> T?, _ message: @autoclosure () -> String = "", file: StaticString = #filePath, line: UInt = #line) throws -> T
+  |             `- note: in call to function 'XCTUnwrap(_:_:file:line:)'
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:64:37: error: type 'Equatable' has no member 'upcoming'
+ 62 |         let item = try XCTUnwrap(items.first)
+ 63 |         XCTAssertEqual(items.count, 1)
+ 64 |         XCTAssertEqual(item.phase, .upcoming)
+    |                                     `- error: type 'Equatable' has no member 'upcoming'
+ 65 |         XCTAssertEqual(item.totalDays, 7)
+ 66 |         XCTAssertFalse(hasButton(item))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:78:37: error: argument passed to call that takes no arguments
+ 76 |     func testRunningOpenShowsDayImpulseAndButton() throws {
+ 77 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+ 78 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+ 79 |         XCTAssertEqual(item.phase, .running)
+ 80 |         XCTAssertEqual(item.day, 4)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:78:94: error: value of tuple type 'Void' has no member 'first'
+ 76 |     func testRunningOpenShowsDayImpulseAndButton() throws {
+ 77 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+ 78 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                                                                              `- error: value of tuple type 'Void' has no member 'first'
+ 79 |         XCTAssertEqual(item.phase, .running)
+ 80 |         XCTAssertEqual(item.day, 4)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:79:37: error: type 'Equatable' has no member 'running'
+ 77 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+ 78 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+ 79 |         XCTAssertEqual(item.phase, .running)
+    |                                     `- error: type 'Equatable' has no member 'running'
+ 80 |         XCTAssertEqual(item.day, 4)
+ 81 |         XCTAssertEqual(item.totalDays, 7)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:83:38: error: cannot convert value of type 'T?' to expected argument type 'T'
+ 81 |         XCTAssertEqual(item.totalDays, 7)
+ 82 |         XCTAssertEqual(item.impulse?.text, "Impuls 4")
+ 83 |         XCTAssertEqual(item.impulse?.moment, .evening)
+    |                                      `- error: cannot convert value of type 'T?' to expected argument type 'T'
+ 84 |         XCTAssertFalse(item.isDone)
+ 85 |         XCTAssertTrue(hasButton(item))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:83:47: error: type 'Equatable' has no member 'evening'
+ 81 |         XCTAssertEqual(item.totalDays, 7)
+ 82 |         XCTAssertEqual(item.impulse?.text, "Impuls 4")
+ 83 |         XCTAssertEqual(item.impulse?.moment, .evening)
+    |                                               `- error: type 'Equatable' has no member 'evening'
+ 84 |         XCTAssertFalse(item.isDone)
+ 85 |         XCTAssertTrue(hasButton(item))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:95:37: error: argument passed to call that takes no arguments
+ 93 |         let today = date(2026, 11, 17)
+ 94 |         let note = "Vor allem beim Warten auf den Bus."
+ 95 |         let item = try XCTUnwrap(run([frame()], entries: ["c1": [date(2026, 11, 17)]],
+    |                                     `- error: argument passed to call that takes no arguments
+ 96 |                                      notes: ["c1": [date(2026, 11, 17): note]], today: today).first)
+ 97 |         XCTAssertTrue(item.isDone)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:96:95: error: value of tuple type 'Void' has no member 'first'
+ 94 |         let note = "Vor allem beim Warten auf den Bus."
+ 95 |         let item = try XCTUnwrap(run([frame()], entries: ["c1": [date(2026, 11, 17)]],
+ 96 |                                      notes: ["c1": [date(2026, 11, 17): note]], today: today).first)
+    |                                                                                               `- error: value of tuple type 'Void' has no member 'first'
+ 97 |         XCTAssertTrue(item.isDone)
+ 98 |         XCTAssertFalse(hasButton(item))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:104:37: error: argument passed to call that takes no arguments
+102 |     /// Verhalten: Heute erledigt ohne Notiz ist erledigt, die Notiz ist leer.
+103 |     func testRunningDoneWithoutNote() throws {
+104 |         let item = try XCTUnwrap(run([frame()], entries: ["c1": [date(2026, 11, 17)]], today: date(2026, 11, 17)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+105 |         XCTAssertTrue(item.isDone)
+106 |         XCTAssertNil(item.todayNote)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:104:115: error: value of tuple type 'Void' has no member 'first'
+102 |     /// Verhalten: Heute erledigt ohne Notiz ist erledigt, die Notiz ist leer.
+103 |     func testRunningDoneWithoutNote() throws {
+104 |         let item = try XCTUnwrap(run([frame()], entries: ["c1": [date(2026, 11, 17)]], today: date(2026, 11, 17)).first)
+    |                                                                                                                   `- error: value of tuple type 'Void' has no member 'first'
+105 |         XCTAssertTrue(item.isDone)
+106 |         XCTAssertNil(item.todayNote)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:111:37: error: argument passed to call that takes no arguments
+109 |     /// Verhalten: Die Notiz eines anderen Tages erscheint heute nicht.
+110 |     func testNoteOfOtherDayIsNotShownToday() throws {
+111 |         let item = try XCTUnwrap(run([frame()], entries: ["c1": [date(2026, 11, 16)]],
+    |                                     `- error: argument passed to call that takes no arguments
+112 |                                      notes: ["c1": [date(2026, 11, 16): "Gestern"]], today: date(2026, 11, 17)).first)
+113 |         XCTAssertFalse(item.isDone)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:112:113: error: value of tuple type 'Void' has no member 'first'
+110 |     func testNoteOfOtherDayIsNotShownToday() throws {
+111 |         let item = try XCTUnwrap(run([frame()], entries: ["c1": [date(2026, 11, 16)]],
+112 |                                      notes: ["c1": [date(2026, 11, 16): "Gestern"]], today: date(2026, 11, 17)).first)
+    |                                                                                                                 `- error: value of tuple type 'Void' has no member 'first'
+113 |         XCTAssertFalse(item.isDone)
+114 |         XCTAssertNil(item.todayNote)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:121:37: error: argument passed to call that takes no arguments
+119 |     /// Verhalten: Am letzten Tag läuft die Challenge noch (Tag 7 von 7).
+120 |     func testLastDayIsStillRunning() throws {
+121 |         let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 20)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+122 |         XCTAssertEqual(item.phase, .running)
+123 |         XCTAssertEqual(item.day, 7)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:121:76: error: value of tuple type 'Void' has no member 'first'
+119 |     /// Verhalten: Am letzten Tag läuft die Challenge noch (Tag 7 von 7).
+120 |     func testLastDayIsStillRunning() throws {
+121 |         let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 20)).first)
+    |                                                                            `- error: value of tuple type 'Void' has no member 'first'
+122 |         XCTAssertEqual(item.phase, .running)
+123 |         XCTAssertEqual(item.day, 7)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:122:37: error: type 'Equatable' has no member 'running'
+120 |     func testLastDayIsStillRunning() throws {
+121 |         let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 20)).first)
+122 |         XCTAssertEqual(item.phase, .running)
+    |                                     `- error: type 'Equatable' has no member 'running'
+123 |         XCTAssertEqual(item.day, 7)
+124 |         XCTAssertEqual(item.totalDays, 7)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:129:37: error: argument passed to call that takes no arguments
+127 |     /// Verhalten: Am Tag nach dem letzten Tag steht der ruhige Abschluss ohne Knopf.
+128 |     func testDayAfterLastDayIsClosing() throws {
+129 |         let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 21)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+130 |         XCTAssertEqual(item.phase, .closing)
+131 |         XCTAssertEqual(item.totalDays, 7)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:129:76: error: value of tuple type 'Void' has no member 'first'
+127 |     /// Verhalten: Am Tag nach dem letzten Tag steht der ruhige Abschluss ohne Knopf.
+128 |     func testDayAfterLastDayIsClosing() throws {
+129 |         let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 21)).first)
+    |                                                                            `- error: value of tuple type 'Void' has no member 'first'
+130 |         XCTAssertEqual(item.phase, .closing)
+131 |         XCTAssertEqual(item.totalDays, 7)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:130:37: error: type 'Equatable' has no member 'closing'
+128 |     func testDayAfterLastDayIsClosing() throws {
+129 |         let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 21)).first)
+130 |         XCTAssertEqual(item.phase, .closing)
+    |                                     `- error: type 'Equatable' has no member 'closing'
+131 |         XCTAssertEqual(item.totalDays, 7)
+132 |         XCTAssertFalse(hasButton(item))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:139:26: error: argument passed to call that takes no arguments
+137 |     /// Verhalten: Ab dem zweiten Tag nach dem Ende gibt es keine Karte mehr.
+138 |     func testSecondDayAfterEndIsHidden() {
+139 |         XCTAssertTrue(run([frame()], today: date(2026, 11, 22)).isEmpty)
+    |                          `- error: argument passed to call that takes no arguments
+140 |         XCTAssertTrue(run([frame()], today: date(2026, 12, 30)).isEmpty)
+141 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:139:65: error: value of tuple type 'Void' has no member 'isEmpty'
+137 |     /// Verhalten: Ab dem zweiten Tag nach dem Ende gibt es keine Karte mehr.
+138 |     func testSecondDayAfterEndIsHidden() {
+139 |         XCTAssertTrue(run([frame()], today: date(2026, 11, 22)).isEmpty)
+    |                                                                 `- error: value of tuple type 'Void' has no member 'isEmpty'
+140 |         XCTAssertTrue(run([frame()], today: date(2026, 12, 30)).isEmpty)
+141 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:140:26: error: argument passed to call that takes no arguments
+138 |     func testSecondDayAfterEndIsHidden() {
+139 |         XCTAssertTrue(run([frame()], today: date(2026, 11, 22)).isEmpty)
+140 |         XCTAssertTrue(run([frame()], today: date(2026, 12, 30)).isEmpty)
+    |                          `- error: argument passed to call that takes no arguments
+141 |     }
+142 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:140:65: error: value of tuple type 'Void' has no member 'isEmpty'
+138 |     func testSecondDayAfterEndIsHidden() {
+139 |         XCTAssertTrue(run([frame()], today: date(2026, 11, 22)).isEmpty)
+140 |         XCTAssertTrue(run([frame()], today: date(2026, 12, 30)).isEmpty)
+    |                                                                 `- error: value of tuple type 'Void' has no member 'isEmpty'
+141 |     }
+142 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:148:24: error: cannot find 'ChallengeTodayState' in scope
+146 |     func testStartsOnTextGerman() {
+147 |         let cal = makeCalendar()
+148 |         XCTAssertEqual(ChallengeTodayState.startsOnText(startDay: cal.startOfDay(for: date(2026, 12, 7)),
+    |                        `- error: cannot find 'ChallengeTodayState' in scope
+149 |                                                         calendar: cal, locale: de), "Startet am Montag, 7. Dezember.")
+150 |         XCTAssertEqual(ChallengeTodayState.startsOnText(startDay: cal.startOfDay(for: date(2026, 12, 24)),
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:150:24: error: cannot find 'ChallengeTodayState' in scope
+148 |         XCTAssertEqual(ChallengeTodayState.startsOnText(startDay: cal.startOfDay(for: date(2026, 12, 7)),
+149 |                                                         calendar: cal, locale: de), "Startet am Montag, 7. Dezember.")
+150 |         XCTAssertEqual(ChallengeTodayState.startsOnText(startDay: cal.startOfDay(for: date(2026, 12, 24)),
+    |                        `- error: cannot find 'ChallengeTodayState' in scope
+151 |                                                         calendar: cal, locale: de), "Startet am Donnerstag, 24. Dezember.")
+152 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:157:24: error: cannot find 'ChallengeTodayState' in scope
+155 |     func testStartsOnTextEnglish() {
+156 |         let cal = makeCalendar()
+157 |         XCTAssertEqual(ChallengeTodayState.startsOnText(startDay: cal.startOfDay(for: date(2026, 12, 7)),
+    |                        `- error: cannot find 'ChallengeTodayState' in scope
+158 |                                                         calendar: cal, locale: en), "Starts on Monday, December 7.")
+159 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:165:24: error: argument passed to call that takes no arguments
+163 |     /// Verhalten: Mehrere Challenges behalten die gespeicherte Reihenfolge.
+164 |     func testTwoChallengesKeepStoredOrder() {
+165 |         let items = run([frame(id: "a", title: "Erste"), frame(id: "b", title: "Zweite", start: "2026-11-20")],
+    |                        `- error: argument passed to call that takes no arguments
+166 |                         today: date(2026, 11, 17))
+167 |         XCTAssertEqual(items.map(\.itemId), ["a", "b"])
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:167:34: error: cannot infer key path type from context; consider explicitly specifying a root type
+165 |         let items = run([frame(id: "a", title: "Erste"), frame(id: "b", title: "Zweite", start: "2026-11-20")],
+166 |                         today: date(2026, 11, 17))
+167 |         XCTAssertEqual(items.map(\.itemId), ["a", "b"])
+    |                                  `- error: cannot infer key path type from context; consider explicitly specifying a root type
+168 |         XCTAssertEqual(items.map(\.phase), [.running, .upcoming])
+169 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:168:9: error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+166 |                         today: date(2026, 11, 17))
+167 |         XCTAssertEqual(items.map(\.itemId), ["a", "b"])
+168 |         XCTAssertEqual(items.map(\.phase), [.running, .upcoming])
+    |         |- error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+    |         |- note: only concrete types such as structs, enums and classes can conform to protocols
+    |         `- note: requirement from conditional conformance of '[Any]' to 'Equatable'
+169 |     }
+170 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:168:46: error: reference to member 'running' cannot be resolved without a contextual type
+166 |                         today: date(2026, 11, 17))
+167 |         XCTAssertEqual(items.map(\.itemId), ["a", "b"])
+168 |         XCTAssertEqual(items.map(\.phase), [.running, .upcoming])
+    |                                              `- error: reference to member 'running' cannot be resolved without a contextual type
+169 |     }
+170 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:168:56: error: reference to member 'upcoming' cannot be resolved without a contextual type
+166 |                         today: date(2026, 11, 17))
+167 |         XCTAssertEqual(items.map(\.itemId), ["a", "b"])
+168 |         XCTAssertEqual(items.map(\.phase), [.running, .upcoming])
+    |                                                        `- error: reference to member 'upcoming' cannot be resolved without a contextual type
+169 |     }
+170 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:168:34: error: cannot infer key path type from context; consider explicitly specifying a root type
+166 |                         today: date(2026, 11, 17))
+167 |         XCTAssertEqual(items.map(\.itemId), ["a", "b"])
+168 |         XCTAssertEqual(items.map(\.phase), [.running, .upcoming])
+    |                                  `- error: cannot infer key path type from context; consider explicitly specifying a root type
+169 |     }
+170 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:173:24: error: argument passed to call that takes no arguments
+171 |     /// Verhalten: Beendete Challenges verschwinden, laufende bleiben.
+172 |     func testHiddenChallengesAreDropped() {
+173 |         let items = run([frame(id: "old", start: "2026-10-01"), frame(id: "now")], today: date(2026, 11, 17))
+    |                        `- error: argument passed to call that takes no arguments
+174 |         XCTAssertEqual(items.map(\.itemId), ["now"])
+175 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:174:34: error: cannot infer key path type from context; consider explicitly specifying a root type
+172 |     func testHiddenChallengesAreDropped() {
+173 |         let items = run([frame(id: "old", start: "2026-10-01"), frame(id: "now")], today: date(2026, 11, 17))
+174 |         XCTAssertEqual(items.map(\.itemId), ["now"])
+    |                                  `- error: cannot infer key path type from context; consider explicitly specifying a root type
+175 |     }
+176 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:179:26: error: argument passed to call that takes no arguments
+177 |     /// Verhalten: Ohne Challenges oder nur beendete gibt es nichts anzuzeigen.
+178 |     func testNoChallengesGivesEmptyList() {
+179 |         XCTAssertTrue(run([], today: date(2026, 11, 17)).isEmpty)
+    |                          `- error: argument passed to call that takes no arguments
+180 |         XCTAssertTrue(run([frame(start: "2026-10-01")], today: date(2026, 11, 17)).isEmpty)
+181 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:179:58: error: value of tuple type 'Void' has no member 'isEmpty'
+177 |     /// Verhalten: Ohne Challenges oder nur beendete gibt es nichts anzuzeigen.
+178 |     func testNoChallengesGivesEmptyList() {
+179 |         XCTAssertTrue(run([], today: date(2026, 11, 17)).isEmpty)
+    |                                                          `- error: value of tuple type 'Void' has no member 'isEmpty'
+180 |         XCTAssertTrue(run([frame(start: "2026-10-01")], today: date(2026, 11, 17)).isEmpty)
+181 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:180:26: error: argument passed to call that takes no arguments
+178 |     func testNoChallengesGivesEmptyList() {
+179 |         XCTAssertTrue(run([], today: date(2026, 11, 17)).isEmpty)
+180 |         XCTAssertTrue(run([frame(start: "2026-10-01")], today: date(2026, 11, 17)).isEmpty)
+    |                          `- error: argument passed to call that takes no arguments
+181 |     }
+182 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:180:84: error: value of tuple type 'Void' has no member 'isEmpty'
+178 |     func testNoChallengesGivesEmptyList() {
+179 |         XCTAssertTrue(run([], today: date(2026, 11, 17)).isEmpty)
+180 |         XCTAssertTrue(run([frame(start: "2026-10-01")], today: date(2026, 11, 17)).isEmpty)
+    |                                                                                    `- error: value of tuple type 'Void' has no member 'isEmpty'
+181 |     }
+182 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:188:37: error: argument passed to call that takes no arguments
+186 |     func testDotsColorsOpenToday() throws {
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+190 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:188:94: error: value of tuple type 'Void' has no member 'first'
+186 |     func testDotsColorsOpenToday() throws {
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                                                                              `- error: value of tuple type 'Void' has no member 'first'
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+190 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:9: error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |         |- error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+    |         |- note: only concrete types such as structs, enums and classes can conform to protocols
+    |         `- note: requirement from conditional conformance of '[Any]' to 'Equatable'
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:37: error: reference to member 'done' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                     `- error: reference to member 'done' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:44: error: reference to member 'neutral' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                            `- error: reference to member 'neutral' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:54: error: reference to member 'done' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                                      `- error: reference to member 'done' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:61: error: reference to member 'today' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                                             `- error: reference to member 'today' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:69: error: reference to member 'neutral' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                                                     `- error: reference to member 'neutral' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:79: error: reference to member 'neutral' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                                                               `- error: reference to member 'neutral' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:189:89: error: reference to member 'neutral' cannot be resolved without a contextual type
+187 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+188 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+189 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .today, .neutral, .neutral, .neutral])
+    |                                                                                         `- error: reference to member 'neutral' cannot be resolved without a contextual type
+190 |     }
+191 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:195:37: error: argument passed to call that takes no arguments
+193 |     func testDotsTodayDoneIsGreen() throws {
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+197 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:195:94: error: value of tuple type 'Void' has no member 'first'
+193 |     func testDotsTodayDoneIsGreen() throws {
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                                                                              `- error: value of tuple type 'Void' has no member 'first'
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+197 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:9: error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |         |- error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+    |         |- note: only concrete types such as structs, enums and classes can conform to protocols
+    |         `- note: requirement from conditional conformance of '[Any]' to 'Equatable'
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:37: error: reference to member 'done' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                     `- error: reference to member 'done' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:44: error: reference to member 'neutral' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                            `- error: reference to member 'neutral' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:54: error: reference to member 'done' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                                      `- error: reference to member 'done' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:61: error: reference to member 'done' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                                             `- error: reference to member 'done' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:68: error: reference to member 'neutral' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                                                    `- error: reference to member 'neutral' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:78: error: reference to member 'neutral' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                                                              `- error: reference to member 'neutral' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:196:88: error: reference to member 'neutral' cannot be resolved without a contextual type
+194 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 17)])]
+195 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+196 |         XCTAssertEqual(item.dots, [.done, .neutral, .done, .done, .neutral, .neutral, .neutral])
+    |                                                                                        `- error: reference to member 'neutral' cannot be resolved without a contextual type
+197 |     }
+198 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:202:37: error: argument passed to call that takes no arguments
+200 |     func testSkippedDayIsNeutralGrey() throws {
+201 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+202 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+203 |         XCTAssertEqual(item.dots[1], .neutral)
+204 |         XCTAssertEqual(item.dots[1], item.dots[5])
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:202:94: error: value of tuple type 'Void' has no member 'first'
+200 |     func testSkippedDayIsNeutralGrey() throws {
+201 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+202 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+    |                                                                                              `- error: value of tuple type 'Void' has no member 'first'
+203 |         XCTAssertEqual(item.dots[1], .neutral)
+204 |         XCTAssertEqual(item.dots[1], item.dots[5])
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:203:39: error: type 'Equatable' has no member 'neutral'
+201 |         let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 16)])]
+202 |         let item = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17)).first)
+203 |         XCTAssertEqual(item.dots[1], .neutral)
+    |                                       `- error: type 'Equatable' has no member 'neutral'
+204 |         XCTAssertEqual(item.dots[1], item.dots[5])
+205 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:211:26: error: argument passed to call that takes no arguments
+209 |     /// Verhalten: Ungültiges Startdatum ergibt keine Karte und keinen Absturz.
+210 |     func testInvalidStartDateIsHiddenNotCrash() {
+211 |         XCTAssertTrue(run([frame(start: "2026-02-30")], today: date(2026, 11, 17)).isEmpty)
+    |                          `- error: argument passed to call that takes no arguments
+212 |         XCTAssertTrue(run([frame(start: "abc")], today: date(2026, 11, 17)).isEmpty)
+213 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:211:84: error: value of tuple type 'Void' has no member 'isEmpty'
+209 |     /// Verhalten: Ungültiges Startdatum ergibt keine Karte und keinen Absturz.
+210 |     func testInvalidStartDateIsHiddenNotCrash() {
+211 |         XCTAssertTrue(run([frame(start: "2026-02-30")], today: date(2026, 11, 17)).isEmpty)
+    |                                                                                    `- error: value of tuple type 'Void' has no member 'isEmpty'
+212 |         XCTAssertTrue(run([frame(start: "abc")], today: date(2026, 11, 17)).isEmpty)
+213 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:212:26: error: argument passed to call that takes no arguments
+210 |     func testInvalidStartDateIsHiddenNotCrash() {
+211 |         XCTAssertTrue(run([frame(start: "2026-02-30")], today: date(2026, 11, 17)).isEmpty)
+212 |         XCTAssertTrue(run([frame(start: "abc")], today: date(2026, 11, 17)).isEmpty)
+    |                          `- error: argument passed to call that takes no arguments
+213 |     }
+214 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:212:77: error: value of tuple type 'Void' has no member 'isEmpty'
+210 |     func testInvalidStartDateIsHiddenNotCrash() {
+211 |         XCTAssertTrue(run([frame(start: "2026-02-30")], today: date(2026, 11, 17)).isEmpty)
+212 |         XCTAssertTrue(run([frame(start: "abc")], today: date(2026, 11, 17)).isEmpty)
+    |                                                                             `- error: value of tuple type 'Void' has no member 'isEmpty'
+213 |     }
+214 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:218:37: error: argument passed to call that takes no arguments
+216 |     func testMissingImpulseKeepsButton() throws {
+217 |         let f = frame(impulseList: impulses(2))   // nur Impuls 1 und 2, Tag 4 hat keinen
+218 |         let item = try XCTUnwrap(run([f], today: date(2026, 11, 17)).first)
+    |                                     `- error: argument passed to call that takes no arguments
+219 |         XCTAssertEqual(item.phase, .running)
+220 |         XCTAssertNil(item.impulse)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:218:70: error: value of tuple type 'Void' has no member 'first'
+216 |     func testMissingImpulseKeepsButton() throws {
+217 |         let f = frame(impulseList: impulses(2))   // nur Impuls 1 und 2, Tag 4 hat keinen
+218 |         let item = try XCTUnwrap(run([f], today: date(2026, 11, 17)).first)
+    |                                                                      `- error: value of tuple type 'Void' has no member 'first'
+219 |         XCTAssertEqual(item.phase, .running)
+220 |         XCTAssertNil(item.impulse)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:219:37: error: type 'Equatable' has no member 'running'
+217 |         let f = frame(impulseList: impulses(2))   // nur Impuls 1 und 2, Tag 4 hat keinen
+218 |         let item = try XCTUnwrap(run([f], today: date(2026, 11, 17)).first)
+219 |         XCTAssertEqual(item.phase, .running)
+    |                                     `- error: type 'Equatable' has no member 'running'
+220 |         XCTAssertNil(item.impulse)
+221 |         XCTAssertTrue(hasButton(item))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:229:38: error: argument passed to call that takes no arguments
+227 |     func testDayChangesAtMidnightNotCutoffHour() throws {
+228 |         let entries = ["c1": Set([date(2026, 11, 16)])]
+229 |         let early = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17, 2, 0)).first)
+    |                                      `- error: argument passed to call that takes no arguments
+230 |         XCTAssertEqual(early.day, 4)
+231 |         let before = try XCTUnwrap(run([frame()], today: date(2026, 11, 16, 23, 59)).first)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:229:101: error: value of tuple type 'Void' has no member 'first'
+227 |     func testDayChangesAtMidnightNotCutoffHour() throws {
+228 |         let entries = ["c1": Set([date(2026, 11, 16)])]
+229 |         let early = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17, 2, 0)).first)
+    |                                                                                                     `- error: value of tuple type 'Void' has no member 'first'
+230 |         XCTAssertEqual(early.day, 4)
+231 |         let before = try XCTUnwrap(run([frame()], today: date(2026, 11, 16, 23, 59)).first)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:231:39: error: argument passed to call that takes no arguments
+229 |         let early = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17, 2, 0)).first)
+230 |         XCTAssertEqual(early.day, 4)
+231 |         let before = try XCTUnwrap(run([frame()], today: date(2026, 11, 16, 23, 59)).first)
+    |                                       `- error: argument passed to call that takes no arguments
+232 |         XCTAssertEqual(before.day, 3)
+233 |         let after = try XCTUnwrap(run([frame()], today: date(2026, 11, 17, 0, 1)).first)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:231:86: error: value of tuple type 'Void' has no member 'first'
+229 |         let early = try XCTUnwrap(run([frame()], entries: entries, today: date(2026, 11, 17, 2, 0)).first)
+230 |         XCTAssertEqual(early.day, 4)
+231 |         let before = try XCTUnwrap(run([frame()], today: date(2026, 11, 16, 23, 59)).first)
+    |                                                                                      `- error: value of tuple type 'Void' has no member 'first'
+232 |         XCTAssertEqual(before.day, 3)
+233 |         let after = try XCTUnwrap(run([frame()], today: date(2026, 11, 17, 0, 1)).first)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:233:38: error: argument passed to call that takes no arguments
+231 |         let before = try XCTUnwrap(run([frame()], today: date(2026, 11, 16, 23, 59)).first)
+232 |         XCTAssertEqual(before.day, 3)
+233 |         let after = try XCTUnwrap(run([frame()], today: date(2026, 11, 17, 0, 1)).first)
+    |                                      `- error: argument passed to call that takes no arguments
+234 |         XCTAssertEqual(after.day, 4)
+235 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:233:83: error: value of tuple type 'Void' has no member 'first'
+231 |         let before = try XCTUnwrap(run([frame()], today: date(2026, 11, 16, 23, 59)).first)
+232 |         XCTAssertEqual(before.day, 3)
+233 |         let after = try XCTUnwrap(run([frame()], today: date(2026, 11, 17, 0, 1)).first)
+    |                                                                                   `- error: value of tuple type 'Void' has no member 'first'
+234 |         XCTAssertEqual(after.day, 4)
+235 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:241:42: error: argument passed to call that takes no arguments
+239 |         for tz in ["Pacific/Auckland", "America/Los_Angeles"] {
+240 |             let startNoon = date(2026, 11, 14, 12, 0, tz: tz)
+241 |             let first = try XCTUnwrap(run([frame()], today: startNoon, tz: tz).first, tz)
+    |                                          `- error: argument passed to call that takes no arguments
+242 |             XCTAssertEqual(first.phase, .running, tz)
+243 |             XCTAssertEqual(first.day, 1, tz)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:241:80: error: value of tuple type 'Void' has no member 'first'
+239 |         for tz in ["Pacific/Auckland", "America/Los_Angeles"] {
+240 |             let startNoon = date(2026, 11, 14, 12, 0, tz: tz)
+241 |             let first = try XCTUnwrap(run([frame()], today: startNoon, tz: tz).first, tz)
+    |                                                                                `- error: value of tuple type 'Void' has no member 'first'
+242 |             XCTAssertEqual(first.phase, .running, tz)
+243 |             XCTAssertEqual(first.day, 1, tz)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:242:42: error: type 'Equatable' has no member 'running'
+240 |             let startNoon = date(2026, 11, 14, 12, 0, tz: tz)
+241 |             let first = try XCTUnwrap(run([frame()], today: startNoon, tz: tz).first, tz)
+242 |             XCTAssertEqual(first.phase, .running, tz)
+    |                                          `- error: type 'Equatable' has no member 'running'
+243 |             XCTAssertEqual(first.day, 1, tz)
+244 |             let dayBefore = try XCTUnwrap(run([frame()], today: date(2026, 11, 13, 23, 59, tz: tz), tz: tz).first, tz)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:244:46: error: argument passed to call that takes no arguments
+242 |             XCTAssertEqual(first.phase, .running, tz)
+243 |             XCTAssertEqual(first.day, 1, tz)
+244 |             let dayBefore = try XCTUnwrap(run([frame()], today: date(2026, 11, 13, 23, 59, tz: tz), tz: tz).first, tz)
+    |                                              `- error: argument passed to call that takes no arguments
+245 |             XCTAssertEqual(dayBefore.phase, .upcoming, tz)
+246 |             XCTAssertEqual(dayBefore.startsOnText, "Startet am Samstag, 14. November.", tz)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift:244:109: error: value of tuple type 'Void' has no member 'first'
+242 |             XCTAssertEqual(first.phase, .running, tz)
+243 |             XCTAssertEqual(first.day, 1, tz)
+244 |             let dayBefore = try XCTUnwrap(run([frame()], today: date(2026, 11, 13, 23, 59, tz: tz), tz: tz).first, tz)
+    |                                                                                                             `- error: value of tuple type 'Void' has no member 'first'
+245 |             XCTAssertEqual(dayBefore.phase, .upcoming, tz)
+246 |             XCTAssertEqual(dayBefore.startsOnText, "Startet am Samstag, 14. November.", tz)
+
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeProgressWriteTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ChallengeProgressWriteTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTodayStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ChallengeTodayStateTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ChallengeTrackerFilterTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeApplyTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeApplyTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ClaudeChallengeAnnahmeTests.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Lean_Health_Timer (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for LeanHealthTimerUITests (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ClaudeGewohnheitUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftDriver\ Compilation\ Requirements LeanHealthTimerUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LeanHealthTimerUITests -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ WorkoutEffortScoreTests.swift,\ WorkoutHealthGateTests.swift,\ WorkoutPhaseMigrationTests.swift,\ WorkoutSessionClockTests.swift,\ WorkoutSoundPlayerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutEffortScoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutHealthGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutSessionClockTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutEffortScoreTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile WorkoutEffortScoreTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutHealthGateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile WorkoutHealthGateTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile WorkoutPhaseMigrationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutSessionClockTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile WorkoutSessionClockTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile WorkoutSoundPlayerTests.swift
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftmodule (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftmodule /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReminderListUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftdoc (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftdoc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.abi.json (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.abi.json /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftsourceinfo (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftsourceinfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ ServiceClientTests.swift,\ SessionDiaryTests.swift,\ SessionDurationTests.swift,\ ShortcutHandlerTests.swift,\ SmartReminderEngineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ServiceClientTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SessionDiaryTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SessionDurationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ShortcutHandlerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SmartReminderEngineTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ServiceClientTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ServiceClientTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SessionDiaryTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile SessionDiaryTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SessionDurationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile SessionDurationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/ShortcutHandlerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile ShortcutHandlerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/SmartReminderEngineTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile SmartReminderEngineTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling ChallengeHeuteKarteUITests.swift (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 Compiling\ TrackerModelTests.swift,\ TrackerSchemaMigrationTests.swift,\ TranscriptBuilderTests.swift,\ TwoPhaseTimerTests.swift,\ WorkoutAudioTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerModelTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TranscriptBuilderTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TwoPhaseTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutAudioTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerModelTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile TrackerModelTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile TrackerSchemaMigrationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TranscriptBuilderTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile TranscriptBuilderTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/TwoPhaseTimerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile TwoPhaseTimerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle/LeanHealthTimerTests/WorkoutAudioTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-SwiftPerFileCompile WorkoutAudioTests.swift
+
+SwiftDriver\ Compilation LeanHealthTimerUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LeanHealthTimerUITests -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/LeanHealthTimerUITests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/Objects-normal/arm64/LeanHealthTimerUITests-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/zazzy-chasing-waffle -experimental-emit-module-separately -disable-cmo
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-egnfsczkqqqiclcsqqqcpzobfdxo/Logs/Test/Test-Lean Health Timer-2026.12.01_11-58-27-+0100.xcresult
+
+Testing failed:
+	Cannot find type 'ChallengeTodayItem' in scope
+	Cannot find type 'ChallengeTodayItem' in scope
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	SwiftEmitModule normal arm64 Emitting\ module\ for\ LeanHealthTimerTests (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	Testing project Meditationstimer with scheme Lean Health Timer
+(3 failures)

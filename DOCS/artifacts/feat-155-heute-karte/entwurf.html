@@ -1,0 +1,238 @@
+<title>Karte „Heute“ für Challenges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Kopf mit Entscheidungsfragen, dann Reihen von iPhone-Rahmen (Heute | Entwurf A | Zustände | Alternative B) */
+:root{
+  --page:#f4f5f8; --ink:#1b1d22; --muted:#5d6370; --rule:#d9dce3; --accent:#0a7cff; --pick:#e8f1ff;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121317;--ink:#eceef3;--muted:#9aa0ad;--rule:#2b2e36;--accent:#4aa3ff;--pick:#16253a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121317;--ink:#eceef3;--muted:#9aa0ad;--rule:#2b2e36;--accent:#4aa3ff;--pick:#16253a;color-scheme:dark}
+body{background:var(--page);color:var(--ink);font-family:var(--font);line-height:1.5;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1{font-size:1.9rem;margin:0;text-wrap:balance}
+h2{font-size:1.25rem;margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.lead{color:var(--muted)}
+.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;width:300px;max-width:100%}
+figcaption{font-size:.85rem;color:var(--muted);min-width:0}
+figcaption b{color:var(--ink)}
+.shot{width:300px;max-width:100%;border-radius:34px;border:1px solid var(--rule)}
+.qs{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--rule);border-radius:14px;background:var(--pick)}
+.qs ol{margin:0;padding-left:20px;display:grid;gap:6px}
+
+/* ---------- iPhone-Nachbau (Massstab 300px ≈ 393pt) ---------- */
+.ph{--bg:#000;--card:rgba(255,255,255,.075);--cardline:rgba(255,255,255,.22);--txt:#fff;--sec:rgba(235,235,245,.6);--tab:#1c1c1e;--sheet:#1c1c1e;--field:#2c2c2e;
+  --blue:#0a84ff;--green:#30d158;--greenbg:rgba(48,209,88,.18);--yellowbg:rgba(255,214,10,.2);--redbg:rgba(255,69,58,.2);--fire:#ff9f0a;
+  width:300px;max-width:100%;aspect-ratio:300/652;background:var(--bg);color:var(--txt);border-radius:34px;overflow:hidden;position:relative;font-family:var(--font);border:1px solid var(--rule);font-size:11px}
+.ph.light{--bg:#fff;--card:#f3f3f5;--cardline:rgba(0,0,0,.04);--txt:#000;--sec:rgba(60,60,67,.6);--tab:#f2f2f4;--sheet:#f2f2f7;--field:#fff;
+  --blue:#007aff;--green:#34c759;--greenbg:rgba(52,199,89,.2);--yellowbg:rgba(255,204,0,.22);--redbg:rgba(255,59,48,.18);--fire:#ff9500}
+.ph .status{display:flex;justify-content:space-between;padding:13px 26px 0;font-weight:600;font-size:12px}
+.ph .edit{position:absolute;top:36px;right:14px;background:var(--card);border:1px solid var(--cardline);border-radius:16px;padding:5px 11px;font-size:11.5px;font-weight:500}
+.ph .body{padding:56px 10px 0;display:flex;flex-direction:column;gap:9px}
+.ph .sect{font-size:14.5px;color:var(--sec);padding:0 3px}
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:15px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.ph.light .card{box-shadow:0 1.5px 5px rgba(0,0,0,.08)}
+.hd{display:flex;align-items:center;gap:7px}
+.hd .ic{font-size:17px}
+.hd .nm{font-weight:600;font-size:12.5px}
+.hd .sp{flex:1}
+.fire{font-size:8.5px;color:var(--fire);background:rgba(255,159,10,.15);border-radius:6px;padding:1px 4px;font-weight:700}
+.dots{color:var(--sec);font-size:15px;letter-spacing:1px}
+.lv{display:flex;gap:5px}
+.lv span{flex:1;height:38px;border-radius:8px;display:grid;place-items:center;font-size:17px;background:var(--greenbg)}
+.lv.three span:nth-child(2){background:var(--yellowbg)} .lv.three span:nth-child(3){background:var(--redbg)}
+.nl{text-align:center;color:var(--sec);font-size:10.5px}
+.add{display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;font-weight:600;font-size:12.5px}
+.add i{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+.tabbar{position:absolute;left:10px;right:10px;bottom:10px;height:44px;border-radius:22px;background:var(--tab);display:flex;justify-content:space-around;align-items:center;font-size:8px;color:var(--txt)}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.tabbar .on{color:var(--blue);background:rgba(127,127,127,.18);border-radius:16px;padding:3px 12px}
+.tabbar b{font-size:14px;font-weight:400}
+
+/* Neue Teile */
+.new{outline:2px dashed var(--blue);outline-offset:3px}
+.ch .meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--sec)}
+.moment{display:inline-flex;gap:4px;align-items:center}
+.imp{font-size:13px;line-height:1.35;font-weight:500}
+.btn{align-self:flex-start;background:var(--blue);color:#fff;font-weight:700;font-size:11px;border-radius:13px;padding:6px 12px}
+.done{display:flex;gap:7px;align-items:flex-start;font-size:11px}
+.done .ok{width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.note{color:var(--sec);font-style:italic}
+.progress{display:flex;gap:2.5px}
+.progress i{flex:1;height:4px;border-radius:2px;background:rgba(127,127,127,.28)}
+.progress i.d{background:var(--green)} .progress i.t{background:var(--blue)}
+.quiet{font-size:11.5px;line-height:1.4}
+.circ{width:24px;height:24px;border-radius:50%;border:2px solid var(--blue);flex:none}
+.compact{flex-direction:row;align-items:center;gap:9px}
+.compact .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.compact .tx small{color:var(--sec);font-size:9.5px}
+
+/* Blatt */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:150px;background:var(--sheet);border-radius:22px 22px 0 0;padding:10px 14px;display:flex;flex-direction:column;gap:12px}
+.grab{width:34px;height:4px;border-radius:2px;background:var(--sec);opacity:.5;align-self:center}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.sbar .c{color:var(--blue)} .sbar .s{color:var(--blue);font-weight:700} .sbar .t{font-weight:600}
+.q{font-size:14px;font-weight:600;line-height:1.3}
+.field{background:var(--field);border-radius:10px;padding:10px;min-height:70px;color:var(--sec);font-size:11.5px}
+.hint{color:var(--sec);font-size:10px}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <span class="label">#63 · Teil 4 · Entwurf zur Freigabe</span>
+  <h1>Karte „Heute“ für Challenges</h1>
+  <p class="lead">Eine Challenge von Claude (zum Beispiel 14 Tage „Handy-Pausen“) ist heute in der App angenommen, aber unsichtbar. Die neue Karte steht oben im Tracker-Reiter: welcher Tag ist, was der Impuls des Tages ist, und ein Knopf zum Abschließen, auf Wunsch mit Notiz. Gestrichelt umrandet ist, was neu ist; alles andere bleibt wie heute.</p>
+  <p class="lead"><b>Für jede Challenge gleich:</b> „Handy-Pausen“, die Impulse und die Nachfrage sind nur Beispielinhalt. Titel, Symbol, Beschreibung, Impulse und Nachfrage kommen aus der jeweiligen Challenge; die Karte kennt kein bestimmtes Thema.</p>
+  <p class="lead"><b>Freigegeben am 1. Dezember 2026:</b> Entwurf A, Abschließen per Blatt mit Notiz, ruhiger Abschluss einen Tag lang.</p>
+  <div class="qs">
+    <span class="label">Was du entscheidest</span>
+    <ol>
+      <li><b>Entwurf A oder Alternative B?</b> A ist eine eigene Karte „Heute“ über den Trackern (meine Empfehlung, weil der Impuls ein ganzer Satz ist und Platz braucht). B ist eine schmale Zeile wie ein Ja/Nein-Tracker.</li>
+      <li><b>Abschließen:</b> Ein Tipp öffnet ein kleines Blatt mit der Nachfrage und einem freiwilligen Notizfeld. Ohne Nachfrage von Claude bleibt nur das Notizfeld. Passt das, oder soll ein Tipp sofort abhaken (Notiz danach)?</li>
+      <li><b>Ende:</b> Am Tag nach dem letzten Tag steht ein ruhiger Satz ohne Zahlen und Bewertung; am Tag darauf verschwindet die Karte von selbst. Einverstanden?</li>
+    </ol>
+  </div>
+</header>
+
+<section style="display:grid;gap:14px">
+  <div><h2>Heute und Entwurf A</h2><p class="lead">Tag 5 von 14, der Impuls ist noch offen.</p></div>
+  <div class="row">
+    <figure><img class="shot" src="heute-dunkel.png" alt="Tracker-Reiter heute, dunkel: Stimmung, NoAlc, Tracker hinzufügen"><figcaption><b>Heute (dunkel).</b> Bildschirmfoto aus dem Simulator.</figcaption></figure>
+
+    <figure>
+      <div class="ph"><div class="status"><span>09:41</span><span>●●● ▮</span></div><div class="edit">Bearbeiten</div>
+        <div class="body">
+          <div class="sect">Heute</div>
+          <div class="card ch new">
+            <div class="hd"><span class="ic">📵</span><span class="nm">Handy-Pausen</span><span class="sp"></span><span style="color:var(--sec);font-size:10.5px;font-weight:600">Tag 5 von 14</span></div>
+            <div class="progress"><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="meta"><span class="moment">☀︎ Tagsüber</span></div>
+            <div class="imp">Achte heute einmal bewusst darauf, wann du zum Handy greifst.</div>
+            <span class="btn">Abschließen</span>
+          </div>
+          <div class="sect">Tracker</div>
+          <div class="card"><div class="hd"><span class="ic">😊</span><span class="nm">Stimmung</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv"><span>😢</span><span>😕</span><span>😐</span><span>🙂</span><span>😊</span></div><div class="nl">Nicht geloggt</div></div>
+          <div class="card"><div class="hd"><span class="ic">🍷</span><span class="nm">NoAlc</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv three"><span>💧</span><span>✨</span><span>💥</span></div></div>
+        </div>
+        <div class="tabbar"><span><b>🧘</b>Meditation</span><span><b>🔥</b>Workout</span><span class="on"><b>📊</b>Tracker</span><span><b>🏆</b>Erfolge</span></div>
+      </div>
+      <figcaption><b>Entwurf A (dunkel).</b> Neue Überschrift „Heute“ über „Tracker“. Die Punktreihe zeigt die 14 Tage: grün erledigt, grau ohne Eintrag, blau heute. Ausgelassene Tage stehen neutral grau da, ohne Hinweis.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="ph light"><div class="status"><span>09:41</span><span>●●● ▮</span></div><div class="edit">Bearbeiten</div>
+        <div class="body">
+          <div class="sect">Heute</div>
+          <div class="card ch new">
+            <div class="hd"><span class="ic">📵</span><span class="nm">Handy-Pausen</span><span class="sp"></span><span style="color:var(--sec);font-size:10.5px;font-weight:600">Tag 5 von 14</span></div>
+            <div class="progress"><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="meta"><span class="moment">☾ Abends</span></div>
+            <div class="imp">Wann hast du heute zum Handy gegriffen, ohne es zu wollen?</div>
+            <span class="btn">Abschließen</span>
+          </div>
+          <div class="sect">Tracker</div>
+          <div class="card"><div class="hd"><span class="ic">😊</span><span class="nm">Stimmung</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv"><span>😢</span><span>😕</span><span>😐</span><span>🙂</span><span>😊</span></div><div class="nl">Nicht geloggt</div></div>
+          <div class="card"><div class="hd"><span class="ic">🍷</span><span class="nm">NoAlc</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv three"><span>💧</span><span>✨</span><span>💥</span></div></div>
+        </div>
+        <div class="tabbar"><span><b>🧘</b>Meditation</span><span><b>🔥</b>Workout</span><span class="on"><b>📊</b>Tracker</span><span><b>🏆</b>Erfolge</span></div>
+      </div>
+      <figcaption><b>Entwurf A (hell), Abend-Impuls.</b> Ein Abend-Impuls steht den ganzen Tag da, nur mit Mond statt Sonne. Er ist nicht gesperrt.</figcaption>
+    </figure>
+    <figure><img class="shot" src="heute-hell.png" alt="Tracker-Reiter heute, hell"><figcaption><b>Heute (hell).</b> Zum Vergleich.</figcaption></figure>
+  </div>
+</section>
+
+<section style="display:grid;gap:14px">
+  <div><h2>Abläufe in Entwurf A</h2><p class="lead">Abschließen, danach, vor dem Start und am Ende. Nur die Karte ist gezeigt; der Rest des Reiters bleibt wie oben.</p></div>
+  <div class="row">
+    <figure>
+      <div class="ph"><div class="status"><span>09:41</span><span>●●● ▮</span></div>
+        <div class="body"><div class="sect">Heute</div>
+          <div class="card ch"><div class="hd"><span class="ic">📵</span><span class="nm">Handy-Pausen</span><span class="sp"></span><span style="color:var(--sec);font-size:10.5px;font-weight:600">Tag 5 von 14</span></div><div class="imp">Achte heute einmal bewusst darauf, wann du zum Handy greifst.</div></div></div>
+        <div class="dim"></div>
+        <div class="sheet new"><div class="grab"></div>
+          <div class="sbar"><span class="c">Abbrechen</span><span class="t">Tag 5</span><span class="s">Abschließen</span></div>
+          <div class="q">Was ist dir aufgefallen?</div>
+          <div class="field">Notiz (freiwillig)</div>
+          <div class="hint">Die Nachfrage kommt von der Challenge. Fehlt sie, steht hier nur das Notizfeld.</div>
+        </div>
+      </div>
+      <figcaption><b>1 · Abschließen.</b> Tipp auf „Abschließen“ öffnet das Blatt. „Abschließen“ oben rechts geht auch mit leerem Notizfeld.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="ph"><div class="status"><span>09:41</span><span>●●● ▮</span></div>
+        <div class="body"><div class="sect">Heute</div>
+          <div class="card ch new"><div class="hd"><span class="ic">📵</span><span class="nm">Handy-Pausen</span><span class="sp"></span><span style="color:var(--sec);font-size:10.5px;font-weight:600">Tag 5 von 14</span></div>
+            <div class="progress"><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="imp" style="color:var(--sec)">Achte heute einmal bewusst darauf, wann du zum Handy greifst.</div>
+            <div class="done"><span class="ok">✓</span><span>Erledigt<br><span class="note">„Vor allem beim Warten auf den Bus.“</span></span></div>
+          </div></div>
+      </div>
+      <figcaption><b>2 · Erledigt.</b> Haken und Notiz bleiben bis zum Tageswechsel stehen. Antippen öffnet das Blatt wieder, um die Notiz zu ändern.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="ph light"><div class="status"><span>09:41</span><span>●●● ▮</span></div>
+        <div class="body"><div class="sect">Heute</div>
+          <div class="card ch new"><div class="hd"><span class="ic">📵</span><span class="nm">Handy-Pausen</span><span class="sp"></span><span style="color:var(--sec);font-size:10.5px;font-weight:600">14 Tage</span></div>
+            <div class="quiet">Startet am Montag, 7. Dezember.</div>
+            <div class="note" style="font-size:10.5px">Vierzehn kleine Pausen vom Handy, jeden Tag ein Impuls.</div>
+          </div></div>
+      </div>
+      <figcaption><b>3 · Vor dem Start.</b> Titel, Dauer und die Beschreibung von Claude. Kein Knopf, nichts zu tun.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="ph light"><div class="status"><span>09:41</span><span>●●● ▮</span></div>
+        <div class="body"><div class="sect">Heute</div>
+          <div class="card ch new"><div class="hd"><span class="ic">📵</span><span class="nm">Handy-Pausen</span><span class="sp"></span></div>
+            <div class="quiet">Die 14 Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.</div>
+          </div></div>
+      </div>
+      <figcaption><b>4 · Ruhiger Abschluss.</b> Am Tag nach dem letzten Tag. Keine Zahl, kein Lob, keine Wertung. Am Tag darauf ist die Karte weg.</figcaption>
+    </figure>
+  </div>
+  <p class="lead">Laufen zwei Challenges gleichzeitig, stehen zwei Karten untereinander unter „Heute“. Ohne laufende Challenge gibt es weder Karte noch Überschrift „Heute“; der Reiter sieht dann aus wie bisher.</p>
+</section>
+
+<section style="display:grid;gap:14px">
+  <div><h2>Alternative B: schmale Zeile</h2><p class="lead">Die Challenge sieht aus wie ein Ja/Nein-Tracker und steht als erste Zeile in der Liste. Der Kreis rechts hakt mit einem Tipp ab; die Notiz kommt über einen langen Druck. Spart Platz, aber lange Impulse werden abgeschnitten, und die Nachfrage sieht man erst nach dem Abhaken.</p></div>
+  <div class="row">
+    <figure>
+      <div class="ph"><div class="status"><span>09:41</span><span>●●● ▮</span></div><div class="edit">Bearbeiten</div>
+        <div class="body"><div class="sect">Tracker</div>
+          <div class="card compact new"><span class="ic" style="font-size:17px">📵</span><div class="tx"><span style="font-weight:600;font-size:12px">Achte heute einmal bewusst darauf, wann du …</span><small>Handy-Pausen · Tag 5 von 14</small></div><span class="circ"></span></div>
+          <div class="card"><div class="hd"><span class="ic">😊</span><span class="nm">Stimmung</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv"><span>😢</span><span>😕</span><span>😐</span><span>🙂</span><span>😊</span></div><div class="nl">Nicht geloggt</div></div>
+          <div class="card"><div class="hd"><span class="ic">🍷</span><span class="nm">NoAlc</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv three"><span>💧</span><span>✨</span><span>💥</span></div></div>
+        </div>
+        <div class="tabbar"><span><b>🧘</b>Meditation</span><span><b>🔥</b>Workout</span><span class="on"><b>📊</b>Tracker</span><span><b>🏆</b>Erfolge</span></div>
+      </div>
+      <figcaption><b>Alternative B (dunkel).</b></figcaption>
+    </figure>
+    <figure>
+      <div class="ph light"><div class="status"><span>09:41</span><span>●●● ▮</span></div><div class="edit">Bearbeiten</div>
+        <div class="body"><div class="sect">Tracker</div>
+          <div class="card compact new"><span class="ic" style="font-size:17px">📵</span><div class="tx"><span style="font-weight:600;font-size:12px">Achte heute einmal bewusst darauf, wann du …</span><small>Handy-Pausen · Tag 5 von 14</small></div><span class="circ"></span></div>
+          <div class="card"><div class="hd"><span class="ic">😊</span><span class="nm">Stimmung</span><span class="fire">🔥 0</span><span class="sp"></span><span class="dots">▦ ···</span></div>
+            <div class="lv"><span>😢</span><span>😕</span><span>😐</span><span>🙂</span><span>😊</span></div><div class="nl">Nicht geloggt</div></div>
+        </div>
+        <div class="tabbar"><span><b>🧘</b>Meditation</span><span><b>🔥</b>Workout</span><span class="on"><b>📊</b>Tracker</span><span><b>🏆</b>Erfolge</span></div>
+      </div>
+      <figcaption><b>Alternative B (hell).</b></figcaption>
+    </figure>
+  </div>
+</section>
+
+<p class="lead" style="font-size:.85rem">Noch nicht Teil dieser Runde: nachholen oder verlängern bei ausgelassenen Tagen (Teil 5), die Leiste über dem Kalender (Teil 6) und Tagesziele aus Stufenplänen (#65). Die Karte lässt dafür Platz.</p>
+</div>
