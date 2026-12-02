@@ -208,7 +208,7 @@ iOS / watchOS / Widget Apps (UI)
 
 **Inhaltsmodell (ADR 0001, #159):** Inhalte folgen vier Grundformen – Ablauf, Erfassung, Plan, Anstoß (`DOCS/adr/0001-inhaltsmodell-grundformen.md`); Umbau schrittweise in Epic #160.
 
-**Ablauf-Modell (G1, #161):** `Meditationstimer iOS/Models/FlowSpec.swift` (FlowSpec/FlowSection/FlowStep) mit reiner Leser-Brücke `FlowSpec(AtemView.Preset)` und `FlowSpec(WorkoutSet)`; noch kein Aufrufer, nichts gespeichert (Abspieler ab G2). Neue Vorgaben brauchen einen Golden-Test in `FlowSpecBridgeTests`.
+**Ablauf-Modell (G1, #161):** `Meditationstimer iOS/Models/FlowSpec.swift` (FlowSpec/FlowSection/FlowStep) mit reiner Leser-Brücke `FlowSpec(AtemView.Preset)` und `FlowSpec(WorkoutSet)`. Der Atem-Abspieler (`AtemView`) spielt seit #162 (G2) `FlowSpec(preset)` über `FlowCursor` ab (Schritt → Runde → Abschnitt); `AtemView.Preset` trägt optional `sections: [BreathSection]?` (bis 5 Abschnitte mit eigenem Muster und eigener Rundenzahl, Alt-Daten ohne Feld bleiben gültig). `FlowSpec(WorkoutSet)` hat noch keinen Aufrufer. Neue Vorgaben brauchen einen Golden-Test in `FlowSpecBridgeTests`.
 
 ### Build Commands
 

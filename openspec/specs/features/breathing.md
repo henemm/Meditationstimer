@@ -40,6 +40,14 @@ The system SHALL support multiple breathing patterns with 4-phase rhythm.
 - AND user can set repetition count
 - AND preset is saved to persistent storage
 
+#### Scenario: Preset mit mehreren Abschnitten (#162)
+- GIVEN user edits a breathing preset
+- WHEN user taps "＋ Abschnitt hinzufügen" (up to 5 sections)
+- THEN each section has its own breathing pattern and its own round count
+- AND the session shows "Abschnitt n von m · Muster" and "Runde x / y"
+- AND total duration and Live Activity sum up all sections
+- AND presets without sections (legacy data) remain valid and play as one section
+
 #### Scenario: Preset Editing
 - GIVEN preset list contains custom presets
 - WHEN user long-presses or taps edit on preset
@@ -218,6 +226,7 @@ The system SHALL log completed breathing sessions to HealthKit.
 ## Technical Notes
 
 - **Preset Model:** `BreathPreset` with id, name, emoji, inhale, holdIn, exhale, holdOut, repetitions, description
+- **Abschnitte (#162, 2026-12-02):** `Preset.sections: [BreathSection]?` (optional; `resolved` liefert immer mindestens einen Abschnitt, `withSections` normalisiert 1 Abschnitt auf flache Felder). Die Brücke `FlowSpec(AtemView.Preset)` bildet je Abschnitt eine `FlowSection`; `FlowCursor.next(in:)` läuft Schritt → Runde → Abschnitt. Details: `DOCS/specs/features/feature-162-atem-abschnitte.md`
 - **Sound Themes:** Audio files organized by theme in bundle (e.g., einatmen-marimba.caf)
 - **Completion Handler:** `GongPlayer.play(named:completion:)` with `AVAudioPlayerDelegate`
 - **Ambient Looping:** `AmbientSoundPlayer` with cross-fade between Player A and B (7s overlap)
