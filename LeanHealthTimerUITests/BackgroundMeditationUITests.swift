@@ -185,33 +185,31 @@ final class BackgroundMeditationUITests: XCTestCase {
         }
         meditationTab.tap()
 
-        // Scrolle zu den Atem-Presets und starte das erste
-        let scrollView = app.scrollViews.firstMatch
-        if scrollView.exists {
-            scrollView.swipeUp()
+        // Atem-Vorgabe "Box Breathing": Titel der Zeile suchen (ggf. nach unten scrollen),
+        // dann den "Start"-Knopf (play.fill) tippen, der in derselben Zeile liegt.
+        let title = app.staticTexts["Box Breathing"].firstMatch
+        var tries = 0
+        while !(title.exists && title.isHittable) && tries < 6 {
+            app.scrollViews.firstMatch.swipeUp()
+            tries += 1
         }
-
-        // Suche nach einem Atem-Preset-Button (z.B. "4-7-8" oder ähnlich)
-        let presetButtons = ["4-7-8", "Box", "Wim Hof"]
-        var presetFound = false
-        for preset in presetButtons {
-            let btn = app.buttons[preset].firstMatch
-            if btn.waitForExistence(timeout: 2) && btn.isHittable {
-                btn.tap()
-                presetFound = true
-                break
-            }
-            // Auch als StaticText probieren
-            let text = app.staticTexts[preset].firstMatch
-            if text.waitForExistence(timeout: 1) && text.isHittable {
-                text.tap()
-                presetFound = true
-                break
-            }
+        guard title.exists && title.isHittable else {
+            XCTFail("Kein Atem-Preset gefunden: Zeile 'Box Breathing' nicht sichtbar")
+            return false
         }
+        let rowY = title.frame.midY
+        let starts = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
+            .filter { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
+        guard let startButton = starts.first else {
+            XCTFail("Start-Knopf der Zeile 'Box Breathing' nicht gefunden")
+            return false
+        }
+        startButton.tap()
+        app.handleProgramStartHealthPrompts()
 
-        guard presetFound else {
-            XCTFail("Kein Atem-Preset gefunden")
+        // Die Atem-Sitzungskarte steht, wenn ihr Abbruch-Knopf "Beenden" erscheint.
+        guard app.buttons["Beenden"].waitForExistence(timeout: 10) else {
+            XCTFail("Atemübung läuft nicht: Knopf 'Beenden' der Sitzungskarte fehlt")
             return false
         }
 
@@ -418,10 +416,15 @@ final class BackgroundMeditationUITests: XCTestCase {
 
         backgroundForegroundCycle()
 
-        // Nach Rückkehr sollte die Atemübung noch aktiv sein
-        // Meditation-Tab sollte noch sichtbar sein, kein Reset auf Picker-View
-        let meditationTab = app.tabBars.buttons["Meditation"]
-        XCTAssertTrue(meditationTab.waitForExistence(timeout: 3), "Meditation-Tab sollte nach Rückkehr sichtbar sein")
+        // Nach Rückkehr sollte die Atemübung noch aktiv sein. Die Sitzungskarte liegt als
+        // Vollbild-Überlagerung über dem Tab-Reiter (er ist dabei nicht im Baum, Lauf 1 belegt das);
+        // "Meditation-Tab sichtbar" ist deshalb kein Kriterium, sondern der Knopf "Beenden".
+        XCTAssertTrue(app.buttons["Beenden"].waitForExistence(timeout: 3), "Atem-Sitzung sollte nach Rückkehr noch stehen")
+        // Die Sitzungskarte der Atemübung steht noch, auch fünf Sekunden nach der Rückkehr.
+        XCTAssertTrue(app.buttons["Beenden"].exists, "Atem-Sitzung sollte nach Rückkehr noch laufen")
+        sleep(5)
+        XCTAssertTrue(app.buttons["Beenden"].exists, "Atem-Sitzung sollte fünf Sekunden nach Rückkehr noch laufen")
+        XCTAssertTrue(app.staticTexts["Box Breathing"].exists, "Titel der laufenden Atem-Sitzung fehlt")
     }
 
     // MARK: - Geführtes Workout: Expliziter Stop
