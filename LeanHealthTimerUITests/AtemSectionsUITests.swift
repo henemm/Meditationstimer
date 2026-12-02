@@ -74,6 +74,12 @@ final class AtemSectionsUITests: XCTestCase {
         XCTAssertTrue(el.isHittable, "Element \(el.identifier) \(el.label) nicht antippbar", file: file, line: line)
     }
 
+    /// Scrollt nach oben, bis das Element im Baum steht (Listenzeilen ausserhalb des Bildes entfallen).
+    private func scrollUpUntilExists(_ el: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<12 where !el.exists { app.swipeDown() }
+        XCTAssertTrue(el.exists, "Element \(el.identifier) nach Hochscrollen nicht im Baum", file: file, line: line)
+    }
+
     /// Oeffnet den Editor einer neuen Atem-Vorgabe mit eindeutigem Namen.
     private func openNewPresetEditor() {
         let name = "Abschn \(Int(Date().timeIntervalSince1970) % 100000)"
@@ -206,12 +212,14 @@ final class AtemSectionsUITests: XCTestCase {
 
         setSection(1, inhale: 1, holdIn: 0, exhale: 1, holdOut: 0, rounds: 1)
         setSection(2, inhale: 1, holdIn: 0, exhale: 1, holdOut: 0, rounds: 1)
+        scrollUpUntilExists(element("atem.editor.section.2"))
         XCTAssertTrue(text(of: element("atem.editor.section.2")).contains("1-0-1"), "Zeile 2 zeigt das Muster 1-0-1 nicht: \(text(of: element("atem.editor.section.2")))")
         let total = element("atem.editor.totalDuration")
         scrollUntilHittable(total)
         XCTAssertTrue(text(of: total).contains("4 sec"), "Gesamtdauer 2 + 2 s erwartet, ist: \(text(of: total))")
 
         setWheel("atem.editor.section.2.rounds", to: 2)
+        scrollUntilHittable(element("atem.editor.totalDuration"))
         XCTAssertTrue(text(of: element("atem.editor.totalDuration")).contains("6 sec"),
                       "Gesamtdauer 2 + 4 s erwartet, ist: \(text(of: element("atem.editor.totalDuration")))")
     }
