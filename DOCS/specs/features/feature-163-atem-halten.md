@@ -123,6 +123,8 @@ Atmender Kreis (G4, #164), Lieferformat v2 und Claude-Lieferung von „bis Tippe
 - **AC-13 (Live Activity):** Given nach dem Tipp, Then wird die Endzeit mit `liveActivityEndDate(…, held:)` um die gehaltene Zeit neu gerechnet; bestehende Aufrufe mit Standardwert 0 liefern denselben Zeitpunkt wie heute.
 - **AC-14 (Regression):** Alle bestehenden Unit-Tests und `test_breathingExercise_backgroundForeground_sessionStillRunning` bleiben grün.
 - **AC-15 (Umfang):** Produktiv-Diff höchstens 250 Zeilen App-Code; keine neue Audiodatei.
+- **AC-16 (Letzter Abschnitt bleibt, Nachtrag Adversary-Runde 1):** Given der Editor zeigt die Abschnittsliste, When nur noch ein Abschnitt übrig ist (auch ein einzelner Halte-Abschnitt), Then hat dessen Detail keinen Knopf „Abschnitt entfernen“; die Liste wird nie leer. Beispiel: neuer Atem, „＋ Halten bis Tippen“, Abschnitt 1 entfernen ⇒ Abschnitt „Halten bis Tippen“ bleibt, ohne „Abschnitt entfernen“; nach „Sichern“ und erneutem Öffnen steht genau dieser eine Halte-Abschnitt da.
+- **AC-17 (Vorgaben-Karte bei Halte-Anfang, Nachtrag Adversary-Runde 1):** Given ein gespeichertes Preset, dessen erster Abschnitt ein Halte-Abschnitt ist, gefolgt von einem normalen Abschnitt 4-4-4-4 mit 5 Runden, Then zeigt die Vorgaben-Karte „4-4-4-4 · 5x · ≈ 1:20 min + Halten“ (Muster und Runden des ersten normalen Abschnitts, Dauer in derselben Formulierung wie „Gesamtdauer“ im Editor), nie „0-0-0-0“ oder „≈ 0 sec“. Ein Preset ohne normalen Abschnitt zeigt „Halten bis Tippen · 1x · ≈ 0:00 min + Halten“. Presets ohne Halte-Abschnitt zeigen unverändert dieselbe Zeile wie heute. Keine neuen Texte.
 
 ## Test Plan
 
@@ -158,7 +160,7 @@ Zusätzlich nach der Umsetzung der übliche Durchlauf im Simulator als Nutzer: �
 
 ## Definition of Done
 
-- [ ] AC-1 bis AC-15 nachgewiesen, im Protokoll `Executed N tests` mit N ≥ 1
+- [ ] AC-1 bis AC-17 nachgewiesen, im Protokoll `Executed N tests` mit N ≥ 1
 - [ ] Vollständige Unit-Suite grün; neue UI-Tests und die Regression grün
 - [ ] Build grün (Simulator `iPhone 17 Pro`, iOS 27.2)
 - [ ] Produktiv-Diff höchstens 250 Zeilen App-Code
@@ -168,3 +170,4 @@ Zusätzlich nach der Umsetzung der übliche Durchlauf im Simulator als Nutzer: �
 ## Changelog
 
 - 2026-12-02: Initial spec created
+- 2026-12-02: AC-16/AC-17 nachgetragen (Tech Lead, Befunde 1 und 2 aus Adversary-Runde 1; nur Verhalten, kein neuer Text). Befunde 3 (3-s-Regel bei Abbruch im Halten) und 4 (kein Abschnittstext bei nur einem Abschnitt) bleiben bewusst wie bisher.
