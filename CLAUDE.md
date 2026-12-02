@@ -206,6 +206,8 @@ iOS / watchOS / Widget Apps (UI)
 
 **Tracker-Datenbank (versioniert, #63):** Den Tracker-`ModelContainer` baut allein `TrackerStore.makeContainer` (`Services/TrackerSchema.swift`), nie direkt. Jede Schemaänderung braucht eine neue `TrackerSchemaVn` plus Stufe in `TrackerMigrationPlan`; `TrackerSchemaV1` bleibt eingefroren und wird nie geändert. Prüfung gegen den Altbestand: Fixture `LeanHealthTimerTests/Fixtures/tracker-v1/` (`TrackerSchemaMigrationTests`). Sichtbare Tracker-Listen (`@Query` für Liste, Erinnerungs-Auswahl, Gewohnheitsleiste) filtern mit `ChallengeTrackerFilter.visible` (`Services/ChallengeProgress.swift`), damit versteckte Challenge-Tracker nie auftauchen.
 
+**Inhaltsmodell (ADR 0001, #159):** Inhalte folgen vier Grundformen – Ablauf, Erfassung, Plan, Anstoß (`DOCS/adr/0001-inhaltsmodell-grundformen.md`); Umbau schrittweise in Epic #160.
+
 ### Build Commands
 
 ```bash
