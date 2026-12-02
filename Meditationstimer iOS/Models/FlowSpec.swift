@@ -27,6 +27,8 @@ struct FlowStep: Codable, Equatable {
     var seconds: Int
     var text: String?
     var say: String?
+    /// #163: Schritt ohne Zeitgrenze, endet per Tipp; nil wird nicht kodiert.
+    var untilTap: Bool? = nil
 }
 
 /// Ein Muster aus Schritten, das `rounds`-mal laeuft.
@@ -48,6 +50,9 @@ extension FlowSpec {
     /// Halten bei 0 wird ausgelassen, Ein- und Ausatmen immer.
     init(_ preset: AtemView.Preset) {
         let sections = preset.resolved.map { s -> FlowSection in
+            if s.untilTap == true {
+                return FlowSection(steps: [FlowStep(cue: .holdOut, seconds: 0, text: nil, say: nil, untilTap: true)], rounds: 1)
+            }
             var steps = [FlowStep(cue: .inhale, seconds: s.inhale)]
             if s.holdIn > 0 { steps.append(FlowStep(cue: .holdIn, seconds: s.holdIn)) }
             steps.append(FlowStep(cue: .exhale, seconds: s.exhale))

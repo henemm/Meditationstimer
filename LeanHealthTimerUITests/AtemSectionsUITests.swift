@@ -148,6 +148,13 @@ final class AtemSectionsUITests: XCTestCase {
         }
     }
 
+    /// Bearbeiten-Knopf liegt ~91 pt UNTER dem Titel; der Knopf der Karte darueber liegt knapp ueber dem Titel (#163)
+    private func editButton(belowTitleAt rowY: CGFloat) -> XCUIElement? {
+        app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
+            .filter { $0.isHittable && $0.frame.midY > rowY && $0.frame.midY - rowY < 150 }
+            .min { $0.frame.midY < $1.frame.midY }
+    }
+
     /// Best-Effort: raeumt die angelegte Vorgabe wieder auf (Presets bleiben zwischen Laeufen erhalten).
     private func cleanUpCreatedPreset() {
         guard let name = createdName, app.state == .runningForeground else { return }
@@ -156,8 +163,7 @@ final class AtemSectionsUITests: XCTestCase {
         let title = app.staticTexts[name].firstMatch
         guard title.waitForExistence(timeout: 3), title.isHittable else { return }
         let rowY = title.frame.midY
-        let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 80 }
+        let edit = editButton(belowTitleAt: rowY)
         edit?.tap()
         let delete = app.buttons["Löschen"]
         if delete.waitForExistence(timeout: 5) {
@@ -398,8 +404,7 @@ final class AtemSectionsUITests: XCTestCase {
         let title = app.staticTexts[name].firstMatch
         for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         let rowY = title.frame.midY
-        let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 80 }
+        let edit = editButton(belowTitleAt: rowY)
         try XCTUnwrap(edit).tap()
         XCTAssertTrue(element("atem.editor.section.1").waitForExistence(timeout: 10), "Gesicherter Halte-Abschnitt fehlt nach erneutem Oeffnen")
         XCTAssertTrue(text(of: element("atem.editor.section.1")).contains("Halten bis Tippen"))
