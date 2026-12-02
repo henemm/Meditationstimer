@@ -1,0 +1,14 @@
+# RED Runde 2 (AC-16/AC-17), UI-Tests; je Test 3 Versuche des Skripts, hier einmal gelistet
+=== test_AC16_163_letzterAbschnittOhneEntfernen
+** TEST FAILED **
+AtemSectionsUITests.swift:393: error: -[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen] : XCTAssertEqual failed: ("1") is not equal to ("0") - Beim letzten Abschnitt darf es keinen Knopf 'Abschnitt entfernen' geben
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' failed (86.703 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' failed (87.013 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' failed (90.166 seconds).
+=== test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster
+** TEST FAILED **
+AtemSectionsUITests.swift:430: error: -[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster] : XCTAssertTrue failed - Kartenzeile zeigt nicht das normale Muster: 0-0-0-0 · 1x · ≈ 1:20 min
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster]' failed (125.409 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster]' failed (126.698 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster]' failed (127.062 seconds).
+=== Unit (BreathSectionsTests AC-16/17): Target kompiliert nicht, solange AtemView.Preset.cardSummary fehlt (erwartetes RED, nicht ausgefuehrt)

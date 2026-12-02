@@ -348,4 +348,36 @@ final class BreathSectionsTests: XCTestCase {
         XCTAssertEqual(AtemView.liveActivityEndDate(start: start, preset: p, held: 0), start.addingTimeInterval(32))
         XCTAssertEqual(AtemView.liveActivityEndDate(start: start, preset: p, held: 45), start.addingTimeInterval(77))
     }
+
+    // MARK: - AC-16 / AC-17 (Nachtrag Adversary-Runde 1, #163)
+    //  API-Festlegung: `AtemView.Preset.cardSummary: String` (Zeile der Vorgaben-Karte).
+
+    /// Verhalten (AC-17): Beginnt ein Preset mit Halten, zeigt die Karte Muster und Runden des ersten normalen Abschnitts.
+    func testAC17_163_KarteBeiHalteAnfangZeigtNormalesMuster() {
+        let p = preset(sections: [hold(), sec(4, 4, 4, 4, 5)], flat: sec(0, 0, 0, 0, 1))
+        XCTAssertTrue(p.cardSummary.hasPrefix("4-4-4-4 · 5x · ≈ "), p.cardSummary)
+        XCTAssertTrue(p.cardSummary.contains("1:20"), p.cardSummary)
+        XCTAssertFalse(p.cardSummary.contains("0-0-0-0"), p.cardSummary)
+        XCTAssertFalse(p.cardSummary.contains("0 sec"), p.cardSummary)
+    }
+
+    /// Verhalten (AC-17): Ohne Halten bleibt die Kartenzeile unveraendert wie heute.
+    func testAC17_163_KarteOhneHaltenUnveraendert() {
+        let p = preset(sections: nil, flat: sec(4, 4, 4, 4, 5))
+        XCTAssertEqual(p.cardSummary, "\(p.rhythmString) · \(p.repetitions)x · ≈ \(p.totalDurationString)")
+    }
+
+    /// Verhalten (AC-17): Ein einzelner Halte-Abschnitt zeigt "1x" und nie "0-0-0-0".
+    func testAC17_163_KarteNurHalteAbschnitt() {
+        let p = preset(sections: nil).withSections([hold()])
+        XCTAssertTrue(p.cardSummary.contains("1x"), p.cardSummary)
+        XCTAssertFalse(p.cardSummary.contains("0-0-0-0"), p.cardSummary)
+    }
+
+    /// Verhalten (AC-16): Eine leere Abschnittsliste macht das Preset nie abschnittslos leer.
+    func testAC16_163_LeereListeLaesstPresetUnveraendertGueltig() {
+        let base = preset(sections: [sec(4, 0, 4, 0, 3), hold()])
+        let saved = base.withSections([])
+        XCTAssertFalse(saved.resolved.isEmpty, "Preset darf nie ohne Abschnitt enden")
+    }
 }

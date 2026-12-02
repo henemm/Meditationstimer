@@ -373,6 +373,65 @@ final class AtemSectionsUITests: XCTestCase {
         XCTAssertTrue(text(of: element("atem.editor.section.2")).contains("Halten bis Tippen"), "Abschnitt 2 bleibt der Halte-Abschnitt")
     }
 
+    /// Verhalten (AC-16): Der letzte verbliebene Abschnitt (auch ein Halte-Abschnitt) hat keinen Knopf "Abschnitt entfernen".
+    func test_AC16_163_letzterAbschnittOhneEntfernen() throws {
+        openNewPresetEditor()
+        tapAddHold()
+        expandSectionIfNeeded(1)
+        let remove1 = element("atem.editor.section.1.remove")
+        scrollUntilHittable(remove1)
+        remove1.tap()
+        let row = element("atem.editor.section.1")
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Halte-Abschnitt bleibt als Abschnitt 1 stehen")
+        XCTAssertTrue(text(of: row).contains("Halten bis Tippen"), "Verbliebener Abschnitt ist nicht der Halte-Abschnitt: \(text(of: row))")
+        XCTAssertFalse(element("atem.editor.section.2").exists, "Es darf nur noch ein Abschnitt da sein")
+        scrollUntilHittable(row)
+        row.tap()
+        // Verdeckte Elemente bleiben im Baum: Zaehlung ueber alle Treffer, nicht nur firstMatch.
+        _ = XCTWaiter().wait(for: [XCTestExpectation()], timeout: 1)
+        let removeButtons = app.descendants(matching: .any).matching(NSPredicate(format: "identifier ENDSWITH '.remove' OR label == 'Abschnitt entfernen'"))
+        XCTAssertEqual(removeButtons.count, 0, "Beim letzten Abschnitt darf es keinen Knopf 'Abschnitt entfernen' geben")
+        XCTAssertFalse(app.buttons["Abschnitt entfernen"].exists, "'Abschnitt entfernen' beim letzten Abschnitt vorhanden")
+        saveEditor()
+        // Erneut oeffnen
+        let name = try XCTUnwrap(createdName)
+        let title = app.staticTexts[name].firstMatch
+        for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        let rowY = title.frame.midY
+        let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
+            .first { $0.isHittable && abs($0.frame.midY - rowY) < 80 }
+        try XCTUnwrap(edit).tap()
+        XCTAssertTrue(element("atem.editor.section.1").waitForExistence(timeout: 10), "Gesicherter Halte-Abschnitt fehlt nach erneutem Oeffnen")
+        XCTAssertTrue(text(of: element("atem.editor.section.1")).contains("Halten bis Tippen"))
+        XCTAssertFalse(element("atem.editor.section.2").exists, "Nach erneutem Oeffnen darf genau ein Abschnitt da sein")
+    }
+
+    /// Verhalten (AC-17): Beginnt ein Atem mit Halten, zeigt die Vorgaben-Karte das normale Muster, nie "0-0-0-0".
+    func test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster() throws {
+        openNewPresetEditor()
+        tapAddHold()
+        setSection(1, inhale: 4, holdIn: 4, exhale: 4, holdOut: 4, rounds: 5)
+        tapAddSection()
+        expandSectionIfNeeded(1)
+        let remove1 = element("atem.editor.section.1.remove")
+        scrollUntilHittable(remove1)
+        remove1.tap()
+        XCTAssertTrue(text(of: element("atem.editor.section.1")).contains("Halten bis Tippen"), "Abschnitt 1 muss der Halte-Abschnitt sein")
+        XCTAssertTrue(text(of: element("atem.editor.section.2")).contains("4-4-4-4"), "Abschnitt 2 muss das normale Muster sein")
+        saveEditor()
+        let name = try XCTUnwrap(createdName)
+        let title = app.staticTexts[name].firstMatch
+        for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
+        // Kartenzeile "Muster · Runden · ≈ Dauer" der soeben angelegten Vorgabe (Text kann als staticText oder in einem Karten-Element stehen).
+        let cardLines = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'x · ≈'")).allElementsBoundByIndex
+        let rowY = title.frame.midY
+        let line = cardLines.min { abs($0.frame.midY - rowY) < abs($1.frame.midY - rowY) }
+        let summary = try XCTUnwrap(line, "Keine Kartenzeile (Muster · Runden · Dauer) im Baum; Titel \(name) bei y=\(rowY)").label
+        XCTAssertTrue(summary.contains("4-4-4-4 · 5x · ≈ 1:20 min"), "Kartenzeile zeigt nicht das normale Muster: \(summary)")
+        XCTAssertFalse(summary.contains("0-0-0-0"), "Karte zeigt 0-0-0-0: \(summary)")
+        XCTAssertFalse(summary.contains("0 sec"), "Karte zeigt ≈ 0 sec: \(summary)")
+    }
+
     /// Verhalten (AC-8): In der Sitzung zeigt der Text "Luft anhalten", die Zeit laeuft hoch, ein Tipp nach der Sperre
     /// geht weiter und danach steht "Gehalten: m:ss" unter den Ringen.
     func test_AC8_163_sitzungHaltenZeigtZeitUndGehaltenNachTipp() throws {
