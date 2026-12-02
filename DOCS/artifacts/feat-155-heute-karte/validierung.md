@@ -47,3 +47,8 @@ Ergebnis: **PASS**
 - AC-21 für die geänderten Zustände (Kapsel-Knopf, Notiz/Beschreibung kursiv): Belege `adv-shots/` (dunkel + hell).
 - AC-23 Umfang: App-Code 248 Zeilen in 3 Swift-Dateien + 11 Katalogzeilen; `Scripts/run-uitests.sh` Werkzeugfix; Testdateien getrennt.
 - Doku: `CLAUDE.md` Abschnitt XCUITest um Aufruf `Klasse/` ergänzt.
+
+## Nachlauf nach Aktualisierung auf main (1bbb233, #149) — 2026-12-02 02:2x MEZ
+- Unit-Gesamtsuite (`qa_gate.py --run`): 710 Tests, 0 Fehler, 1 übersprungen.
+- `ChallengeHeuteKarteUITests/` (ganze Klasse): 12 von 12 bestanden, 0 rot.
+- Überschneidung mit #149 nur `Localizable.xcstrings`, konfliktfrei, JSON gültig.
