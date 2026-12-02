@@ -48,6 +48,15 @@ The system SHALL support multiple breathing patterns with 4-phase rhythm.
 - AND total duration and Live Activity sum up all sections
 - AND presets without sections (legacy data) remain valid and play as one section
 
+#### Scenario: Abschnitt „Halten bis Tippen“ (#163)
+- GIVEN user edits a breathing preset
+- WHEN user taps "＋ Halten bis Tippen"
+- THEN a section is added whose hold step ends only by a tap (mis-tap lock 1 s)
+- AND it counts 0 seconds towards total duration; card and editor show "≈ m:ss min + Halten"
+- AND the diary stores the held seconds (holdSeconds) per hold; the transcript is unchanged
+- AND the Live Activity end time is shifted by the held time after the tap
+- AND the last section cannot be removed
+
 #### Scenario: Preset Editing
 - GIVEN preset list contains custom presets
 - WHEN user long-presses or taps edit on preset
