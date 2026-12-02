@@ -84,6 +84,8 @@ Das Denken bleibt bei Claude, die Regeln und das Abspielen bleiben in der App. D
 
 ## 6. Der Baukasten
 
+> Abgelöst durch ADR 0001 (#159), siehe `DOCS/adr/0001-inhaltsmodell-grundformen.md`.
+
 Jede Lieferung trägt zusätzlich: Herkunft „Claude", Datum, ein kurzes „Warum" (ein bis zwei Sätze, in der App lesbar) und optional den Namen eines Pakets.
 
 ### 6.1 Übung
@@ -237,6 +239,8 @@ Entwürfe: Artefakt „Challenges im Kalender“ (https://claude.ai/artifact/W4p
 - Daraus folgt: viele dauerhafte Gewohnheiten parallel sind sinnvoll, solange nur wenige gleichzeitig neu aufgebaut werden. Entschieden 13.11.2026: höchstens zwei gleichzeitig neu anstoßen (Abschnitt 2, Nachtrag).
 
 ## 10. Claudes Werkzeuge
+
+> Abgelöst durch ADR 0001 (#159), siehe `DOCS/adr/0001-inhaltsmodell-grundformen.md`.
 
 Englische Namen, deutsche Beschreibungen, wie in beiden Vorbildern.
 
