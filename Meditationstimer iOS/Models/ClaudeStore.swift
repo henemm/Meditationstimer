@@ -132,7 +132,9 @@ enum ClaudeStore {
     /// #63-2: Fehlend oder leer -> `[]`, nicht lesbar -> nil.
     private static func readChallenges(from defaults: UserDefaults) -> [ClaudeStoredChallenge]? {
         guard let data = defaults.data(forKey: challengesKey), !data.isEmpty else { return [] }
-        return try? JSONDecoder().decode([ClaudeStoredChallenge].self, from: data)
+        // Element fuer Element: ein unlesbares Element faellt allein weg
+        guard let elements = try? JSONDecoder().decode([ClaudeLenient<ClaudeStoredChallenge>].self, from: data) else { return nil }
+        return elements.compactMap(\.value)
     }
 
     /// #63-2: Challenge-Rahmen fuer die Folgerunden; fehlend oder unlesbar -> leere Liste, ohne Schreiben.

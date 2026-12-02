@@ -60,9 +60,64 @@ struct ClaudeStoredChallenge: Codable, Equatable {
     var symbol: String
     var description: String?
     var startDate: String
-    var days: Int
-    var impulses: [ClaudeChallenge.Impulse]
+    var stages: [ClaudeStoredStage]
     var claude: ClaudeOrigin
+}
+
+/// #63-4a: Eine Stufe des Rahmens; Inhalt je Art (heute nur Impulse), JSON `{"type":"impulses","impulses":[...]}`.
+struct ClaudeStoredStage: Codable, Equatable {
+    enum Content: Codable, Equatable {
+        case impulses([ClaudeChallenge.Impulse])
+
+        private enum Keys: String, CodingKey { case type, impulses }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: Keys.self)
+            guard try c.decode(String.self, forKey: .type) == "impulses" else {
+                throw DecodingError.dataCorruptedError(forKey: .type, in: c, debugDescription: "unbekannte Inhaltsart")
+            }
+            self = .impulses(try c.decode([ClaudeChallenge.Impulse].self, forKey: .impulses))
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var c = encoder.container(keyedBy: Keys.self)
+            switch self {
+            case .impulses(let list):
+                try c.encode("impulses", forKey: .type)
+                try c.encode(list, forKey: .impulses)
+            }
+        }
+    }
+
+    var days: Int
+    var content: Content
+}
+
+/// Liest ein Element oder merkt sich, dass es unlesbar war (`value == nil`).
+struct ClaudeLenient<T: Decodable>: Decodable {
+    let value: T?
+    init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+}
+
+extension ClaudeStoredChallenge {
+    private enum LegacyKeys: String, CodingKey { case days, impulses }
+
+    /// Fehlt `stages`, gilt das Altformat (`days` + `impulses`) als eine Impuls-Stufe; kodiert wird nur `stages`.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        title = try c.decode(String.self, forKey: .title)
+        symbol = try c.decode(String.self, forKey: .symbol)
+        description = try c.decodeIfPresent(String.self, forKey: .description)
+        startDate = try c.decode(String.self, forKey: .startDate)
+        claude = try c.decode(ClaudeOrigin.self, forKey: .claude)
+        if let list = try c.decodeIfPresent([ClaudeStoredStage].self, forKey: .stages) {
+            stages = list
+        } else {
+            let old = try decoder.container(keyedBy: LegacyKeys.self)
+            stages = [ClaudeStoredStage(days: try old.decode(Int.self, forKey: .days),
+                                        content: .impulses(try old.decode([ClaudeChallenge.Impulse].self, forKey: .impulses)))]
+        }
+    }
 }
 
 struct ClaudeApplyState: Codable, Equatable {
@@ -319,7 +374,8 @@ func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout Cl
 /// Neue `itemId` anhaengen, hoehere Revision ersetzt den Rahmen an derselben Stelle, sonst ohne Wirkung.
 func applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
     let stored = ClaudeStoredChallenge(title: c.title, symbol: c.symbol, description: c.description, startDate: c.startDate,
-                                       days: c.days, impulses: c.impulses, claude: origin(c.itemId, c.revision, d))
+                                       stages: [ClaudeStoredStage(days: c.days, content: .impulses(c.impulses))],
+                                       claude: origin(c.itemId, c.revision, d))
     if let i = state.challenges.firstIndex(where: { $0.claude.itemId == c.itemId }) {
         if c.revision <= state.challenges[i].claude.revision { return .noEffect }
         state.challenges[i] = stored

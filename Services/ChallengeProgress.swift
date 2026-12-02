@@ -28,12 +28,19 @@ struct ChallengeProgress: Equatable {
         }
     }
 
+    /// Stufe des Tages: `index` 0-basiert, `dayInStage` 1-basiert.
+    struct StagePosition: Equatable {
+        let index: Int
+        let count: Int
+        let dayInStage: Int
+    }
+
     let day: Int
     let totalDays: Int
     let startDay: Date
     let lastDay: Date
     let isFinished: Bool
-    let impulseIndex: Int?
+    let stage: StagePosition?
     let dayList: [Day]
 
     /// Startdatum `JJJJ-MM-TT` als lokaler Kalendertag; nil bei ungueltigem Text oder nicht existierendem Tag.
@@ -47,18 +54,20 @@ struct ChallengeProgress: Equatable {
         return calendar.startOfDay(for: date)
     }
 
-    /// nil bei ungueltigem startDate oder days < 1
-    static func compute(startDate: String, days: Int, impulseCount: Int,
+    /// nil bei ungueltigem startDate, leerer Stufenliste oder Stufe mit weniger als 1 Tag
+    static func compute(startDate: String, stageDays: [Int],
                         decisions: Decisions = Decisions(), entryDays: Set<Date>,
                         today: Date, calendar: Calendar) -> ChallengeProgress? {
-        guard days >= 1, let start = startDay(from: startDate, calendar: calendar) else { return nil }
+        guard !stageDays.isEmpty, !stageDays.contains(where: { $0 < 1 }),
+              let start = startDay(from: startDate, calendar: calendar) else { return nil }
+        let days = stageDays.reduce(0, +)
         let total = days + max(0, decisions.extendedBy)
         guard let last = calendar.date(byAdding: .day, value: total - 1, to: start) else { return nil }
         let todayKey = calendar.startOfDay(for: today)
         let sinceStart = calendar.dateComponents([.day], from: start, to: todayKey).day ?? 0
         let day = todayKey < start ? 0 : min(sinceStart + 1, total)
         let finished = todayKey > last
-        let impulse: Int? = (day >= 1 && day <= days && !finished && day <= impulseCount) ? day - 1 : nil
+        let stage = (day >= 1 && day <= days && !finished) ? stagePosition(day: day, stageDays: stageDays) : nil
 
         let entries = Set(entryDays.map { calendar.startOfDay(for: $0) })
         let madeUp = Set(decisions.madeUp.map { calendar.startOfDay(for: $0) })
@@ -68,7 +77,16 @@ struct ChallengeProgress: Equatable {
             return Day(date: date, status: date == todayKey ? .open : .skipped)
         }
         return ChallengeProgress(day: day, totalDays: total, startDay: start, lastDay: last,
-                                 isFinished: finished, impulseIndex: impulse, dayList: list)
+                                 isFinished: finished, stage: stage, dayList: list)
+    }
+
+    private static func stagePosition(day: Int, stageDays: [Int]) -> StagePosition? {
+        var before = 0
+        for (i, length) in stageDays.enumerated() {
+            if day <= before + length { return StagePosition(index: i, count: stageDays.count, dayInStage: day - before) }
+            before += length
+        }
+        return nil
     }
 
     /// Trimmt, macht einzeilig (\n, \r\n, \r -> ein Leerzeichen), kuerzt auf 300 Zeichen; leer -> nil.
@@ -105,10 +123,10 @@ struct ChallengeEntryWriter {
     }
 
     @discardableResult
-    func complete(itemId: String, title: String, symbol: String, startDate: String, days: Int,
+    func complete(itemId: String, title: String, symbol: String, startDate: String, stageDays: [Int],
                   decisions: ChallengeProgress.Decisions = ChallengeProgress.Decisions(),
                   day: Date, note: String?, today: Date, calendar: Calendar) -> Bool {
-        guard let frame = ChallengeProgress.compute(startDate: startDate, days: days, impulseCount: 0,
+        guard let frame = ChallengeProgress.compute(startDate: startDate, stageDays: stageDays,
                                                     decisions: decisions, entryDays: [],
                                                     today: today, calendar: calendar) else { return false }
         let key = calendar.startOfDay(for: day)
