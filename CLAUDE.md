@@ -137,6 +137,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 ```bash
 ./Scripts/run-uitests.sh                            # Alle UI Tests
 ./Scripts/run-uitests.sh Klasse/testMethodName      # Einzelner Test — IMMER mit Klasse!
+./Scripts/run-uitests.sh Klasse/                    # Ganze Klasse (Schrägstrich am Ende, #155)
 ```
 
 ### Startargumente für UI-Tests

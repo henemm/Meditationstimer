@@ -31,3 +31,19 @@ Reihenfolge NoAlc/Stimmung unter der Karte wechselt zwischen Läufen (frischer S
 - Adversary Runde 3: VERIFIED (2 Runden, 27 Punkte), Screenshots dunkel+hell aller drei Zustände in `adv-shots/` (per `simctl ui appearance`). Unit 709/0/1 skip (qa_gate --run, 23:4x MEZ).
 - Nebenbefund an PO gemeldet (kein Ticket ohne PO-Ja): Titel bricht bei Dynamic Type XXXL im Wort um.
 - Offen für /60-validate Runde 2: AC-22 vollständige UI-Suite (nohup + Monitor, Sperrdatei, kein Parallellauf); AC-21-Beleg für die geänderten Zustände = `adv-shots/` (im Bericht verweisen); Spec-Compliance/Scope kurz bestätigen; dann Doku, phase8_complete, Auslieferung (AUTONOMY=auto).
+
+# Validierung #155 Runde 2 (2026-12-02, 02:05 MEZ)
+
+Ergebnis: **PASS**
+
+- Unit-Gesamtsuite (`qa_gate.py --run`, 2026-12-01 23:4x MEZ): 709 Tests, 0 Fehler, 1 übersprungen (`Executed 708 tests … 0 failures`).
+- AC-22 UI-Gesamtsuite (`Scripts/run-uitests.sh` ohne Argument, nohup + Sperrdatei, ein Simulator, 23:4x–02:02 MEZ):
+  171 Tests, 152 bestanden, 18 übersprungen, 1 rot.
+  - Alle 12 `ChallengeHeuteKarteUITests` grün, alle Tracker-UI-Tests grün.
+  - Rot: `BackgroundMeditationUITests/test_breathingExercise_backgroundForeground_sessionStillRunning` — Altfehler, offen als #30
+    (Test sucht falsche Preset-Namen und kann nie grün werden; scheitert in `startBreathingExercise()` vor jeder Aktion).
+    Datei gegenüber `main` unverändert, Atem-Ablauf nicht Teil von #155 → keine Regression.
+  - 18 Skips: unbedingte `throw XCTSkip(...)` in `LeanHealthTimerUITests.swift` (Bug 36 u. a.), Datei gegenüber `main` unverändert.
+- AC-21 für die geänderten Zustände (Kapsel-Knopf, Notiz/Beschreibung kursiv): Belege `adv-shots/` (dunkel + hell).
+- AC-23 Umfang: App-Code 248 Zeilen in 3 Swift-Dateien + 11 Katalogzeilen; `Scripts/run-uitests.sh` Werkzeugfix; Testdateien getrennt.
+- Doku: `CLAUDE.md` Abschnitt XCUITest um Aufruf `Klasse/` ergänzt.
