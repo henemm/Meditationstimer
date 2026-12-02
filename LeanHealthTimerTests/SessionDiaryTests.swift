@@ -234,4 +234,43 @@ final class SessionDiaryTests: XCTestCase {
         XCTAssertEqual(entries.first { $0.id == neg }?.durationSeconds, 0)
         XCTAssertEqual(entries.first { $0.id == huge }?.durationSeconds, 86_400)
     }
+
+    // MARK: - #163 AC-10: holdSeconds
+
+    /// Verhalten (AC-10): Eine Einheit mit zwei Halten speichert die gehaltenen Sekunden in Reihenfolge.
+    func testHoldSecondsRundreise() {
+        let diary = makeDiary()
+        let t0 = clock.addingTimeInterval(-3600)
+        diary.record(kind: .breath, programId: nil, startedAt: t0, durationSeconds: 300, completed: true, holdSeconds: [42, 65])
+        XCTAssertEqual(diary.entries().first?.holdSeconds, [42, 65])
+        let again = makeDiary().entries()
+        XCTAssertEqual(again.first?.holdSeconds, [42, 65])
+    }
+
+    /// Verhalten (AC-10): Ohne Halten (Standard und leere Liste) ist `holdSeconds` nil.
+    func testHoldSecondsLeerIstNil() {
+        let diary = makeDiary()
+        diary.record(kind: .breath, programId: nil, startedAt: clock.addingTimeInterval(-3600), durationSeconds: 300, completed: true)
+        diary.record(kind: .breath, programId: nil, startedAt: clock.addingTimeInterval(-1800), durationSeconds: 300, completed: true, holdSeconds: [])
+        let entries = diary.entries()
+        XCTAssertEqual(entries.count, 2)
+        XCTAssertTrue(entries.allSatisfy { $0.holdSeconds == nil })
+    }
+
+    /// Verhalten (AC-10): Negative Werte werden auf 0 geklemmt.
+    func testHoldSecondsNegativeWerteAufNullGeklemmt() {
+        let diary = makeDiary()
+        diary.record(kind: .breath, programId: nil, startedAt: clock.addingTimeInterval(-3600), durationSeconds: 300, completed: true, holdSeconds: [-4, 10])
+        XCTAssertEqual(diary.entries().first?.holdSeconds, [0, 10])
+    }
+
+    /// Verhalten (AC-10): Ein Altbestand im Speicher ohne das Feld wird unveraendert gelesen.
+    func testHoldSecondsEintragOhneFeldDekodiertUndKodiertNichts() throws {
+        let diary = makeDiary()
+        diary.record(kind: .meditation, programId: nil, startedAt: clock.addingTimeInterval(-60), durationSeconds: 60, completed: true)
+        let stored = try XCTUnwrap(diary.entries().first)
+        let data = try JSONEncoder().encode(stored)
+        XCTAssertFalse(String(decoding: data, as: UTF8.self).contains("holdSeconds"), "nil darf nicht kodiert werden")
+        XCTAssertNil(try JSONDecoder().decode(SessionDiaryEntry.self, from: data).holdSeconds)
+    }
 }

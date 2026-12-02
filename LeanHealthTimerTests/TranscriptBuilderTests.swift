@@ -1249,6 +1249,31 @@ final class TranscriptBuilderTests: XCTestCase {
         for k in ["exercises", "programs", "breaths", "history"] { goldenKeys.formUnion(allKeys(goldenRoot[k] ?? [])) }
         XCTAssertEqual(exampleKeys.subtracting(goldenKeys), [], "Felder fehlen in app-generated/full.json")
     }
+
+    // MARK: - #163 AC-11: holdSeconds erscheint nicht in der Abschrift
+
+    /// Verhalten (AC-11): Einheiten mit und ohne `holdSeconds` ergeben dieselbe Abschrift, kein Haltefeld darin.
+    func testAC11_163_HoldSecondsNichtInDerAbschrift() {
+        let t = utc("2026-11-23T07:00:00Z")
+        let presets = [breath("Atem", id: uuid(1))]
+        let program = "own." + uuid(1).uuidString.lowercased()
+        func entries(_ hold: [Int]) -> [SessionDiaryEntry] {
+            let name = "TranscriptHold." + UUID().uuidString
+            let d = UserDefaults(suiteName: name)!
+            defer { d.removePersistentDomain(forName: name) }
+            let diary = SessionDiary(defaults: d, now: { self.goldenNow })
+            diary.record(kind: .breath, programId: program, startedAt: t, durationSeconds: 300, completed: true, holdSeconds: hold)
+            return diary.entries()
+        }
+        let plainEntries = entries([]), heldEntries = entries([42, 65])
+        XCTAssertNil(plainEntries.first?.holdSeconds)
+        XCTAssertEqual(heldEntries.first?.holdSeconds, [42, 65])
+        let a = build(Fixture(presets: presets, diary: plainEntries))
+        let b = build(Fixture(presets: presets, diary: heldEntries))
+        XCTAssertTrue(a == b, "Abschrift mit holdSeconds weicht ab")
+        XCTAssertFalse(text(b).lowercased().contains("hold"), "Haltefeld darf nicht in der Abschrift stehen")
+        XCTAssertEqual(try sessions(b).count, 1)
+    }
 }
 
 private extension ClaudeOrigin {

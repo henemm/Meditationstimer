@@ -246,4 +246,49 @@ final class FlowSpecBridgeTests: XCTestCase {
             FlowSection(steps: [s(.inhale, 5), s(.exhale, 5)], rounds: 4),
         ])
     }
+
+    // MARK: - #163 AC-4: Bruecke Halte-Abschnitt
+
+    /// Verhalten (AC-4): Ein Halte-Abschnitt wird ein Abschnitt mit genau einem Schritt holdOut, 0 s, untilTap true, 1 Runde.
+    func testAC4_163_HalteAbschnittWirdTippSchritt() {
+        let id = UUID(uuidString: "11111111-2222-3333-4444-555555555555")!
+        let p = AtemView.Preset(id: id, name: "Halten", emoji: "🌬️", inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, repetitions: 2,
+                                sections: [
+                                    AtemView.BreathSection(inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, rounds: 2),
+                                    AtemView.BreathSection(inhale: 0, holdIn: 0, exhale: 0, holdOut: 0, rounds: 1, untilTap: true),
+                                    AtemView.BreathSection(inhale: 4, holdIn: 7, exhale: 8, holdOut: 0, rounds: 3),
+                                ])
+        let tap = FlowStep(cue: .holdOut, seconds: 0, text: nil, say: nil, untilTap: true)
+        let expected = FlowSpec(id: id, name: "Halten", look: .breath, sections: [
+            FlowSection(steps: [s(.inhale, 4), s(.exhale, 4)], rounds: 2),
+            FlowSection(steps: [tap], rounds: 1),
+            FlowSection(steps: [s(.inhale, 4), s(.holdIn, 7), s(.exhale, 8)], rounds: 3),
+        ])
+        XCTAssertEqual(FlowSpec(p), expected)
+        XCTAssertEqual(FlowSpec(p).sections[1].steps.count, 1)
+        XCTAssertEqual(FlowSpec(p).sections[1].steps[0].untilTap, true)
+        XCTAssertEqual(FlowSpec(p).sections[1].steps[0].seconds, 0)
+    }
+
+    /// Verhalten (AC-4): Normale Schritte kodieren `untilTap` nicht (Golden-Werte bleiben byte-gleich); Tipp-Schritte schon, mit Rundreise.
+    func testAC4_163_UntilTapNurBeiTippSchrittKodiert() throws {
+        let plain = s(.inhale, 4)
+        XCTAssertNil(plain.untilTap)
+        let plainJson = String(decoding: try JSONEncoder().encode(plain), as: UTF8.self)
+        XCTAssertFalse(plainJson.contains("untilTap"), plainJson)
+        let tap = FlowStep(cue: .holdOut, seconds: 0, text: nil, say: nil, untilTap: true)
+        let tapData = try JSONEncoder().encode(tap)
+        XCTAssertTrue(String(decoding: tapData, as: UTF8.self).contains("untilTap"))
+        XCTAssertEqual(try JSONDecoder().decode(FlowStep.self, from: tapData), tap)
+        let spec = FlowSpec(id: UUID(), name: "X", look: .breath, sections: [FlowSection(steps: [s(.inhale, 4), tap], rounds: 1)])
+        XCTAssertEqual(try JSONDecoder().decode(FlowSpec.self, from: try JSONEncoder().encode(spec)), spec)
+    }
+
+    /// Verhalten (AC-4): Alle sechs eingebauten Vorgaben haben nach der Bruecke keinen Tipp-Schritt.
+    func testAC4_163_BestandsVorgabenOhneTippSchritt() {
+        for p in MeditationTab.defaultPresets {
+            let steps = FlowSpec(p).sections.flatMap(\.steps)
+            XCTAssertTrue(steps.allSatisfy { $0.untilTap == nil }, p.name)
+        }
+    }
 }
