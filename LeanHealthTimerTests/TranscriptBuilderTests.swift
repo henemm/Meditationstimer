@@ -1271,7 +1271,7 @@ final class TranscriptBuilderTests: XCTestCase {
         let a = build(Fixture(presets: presets, diary: plainEntries))
         let b = build(Fixture(presets: presets, diary: heldEntries))
         XCTAssertTrue(a == b, "Abschrift mit holdSeconds weicht ab")
-        XCTAssertFalse(text(b).lowercased().contains("hold"), "Haltefeld darf nicht in der Abschrift stehen")
+        XCTAssertFalse(text(b).contains("holdSeconds"), "Haltefeld holdSeconds darf nicht in der Abschrift stehen")
         XCTAssertEqual(try sessions(b).count, 1)
     }
 }

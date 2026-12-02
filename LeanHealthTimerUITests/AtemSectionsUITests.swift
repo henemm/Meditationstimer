@@ -310,10 +310,18 @@ final class AtemSectionsUITests: XCTestCase {
     private func waitUntilHoldTimerPastLock() {
         let timer = element("atem.session.holdTimer")
         XCTAssertTrue(timer.waitForExistence(timeout: 30), "Hochlaufende Zeit atem.session.holdTimer fehlt")
-        let past = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "label CONTAINS '0:02' OR value CONTAINS '0:02'"), object: timer)
-        XCTAssertEqual(XCTWaiter().wait(for: [past], timeout: 15), .completed,
-                       "Haltezeit laeuft nicht hoch: \(text(of: timer))")
+        func seconds(_ s: String) -> Int? {
+            guard let r = s.range(of: #"\d+:\d{2}"#, options: .regularExpression) else { return nil }
+            let parts = s[r].split(separator: ":")
+            guard parts.count == 2, let m = Int(parts[0]), let sec = Int(parts[1]) else { return nil }
+            return m * 60 + sec
+        }
+        let deadline = Date().addingTimeInterval(15)
+        while Date() < deadline {
+            if let s = seconds(text(of: timer)), s >= 2 { return }
+            _ = XCTWaiter().wait(for: [XCTestExpectation()], timeout: 0.25)
+        }
+        XCTFail("Haltezeit laeuft nicht hoch: \(text(of: timer))")
     }
 
     /// Verhalten (AC-12): "＋ Halten bis Tippen" legt einen Halte-Abschnitt an; Zeile, Detail ohne Raeder, Gesamtdauer mit "Halten".
