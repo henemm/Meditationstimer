@@ -133,19 +133,46 @@ final class AtemKreisUITests: XCTestCase {
         wheel.adjust(toPickerWheelValue: String(value))
     }
 
-    private func setSection1(inhale: Int, exhale: Int, rounds: Int) {
-        let probe = element("atem.editor.section.1.inhale")
-        if !(probe.exists && probe.isHittable) {
-            let row = element("atem.editor.section.1")
-            scrollUntilHittable(row)
-            row.tap()
-            XCTAssertTrue(probe.waitForExistence(timeout: 5), "Abschnitt 1 klappt nicht auf")
+    private func tapAddSection() {
+        let add = element("atem.editor.addSection")
+        scrollUntilHittable(add)
+        add.tap()
+    }
+
+    private func expandSectionIfNeeded(_ n: Int) {
+        let probe = element("atem.editor.section.\(n).inhale")
+        if probe.exists && probe.isHittable { return }
+        let row = element("atem.editor.section.\(n)")
+        scrollUntilHittable(row)
+        row.tap()
+        XCTAssertTrue(probe.waitForExistence(timeout: 5), "Abschnitt \(n) klappt nicht auf (Rad Einatmen fehlt)")
+    }
+
+    private func setSection(_ n: Int, inhale: Int, holdIn: Int, exhale: Int, holdOut: Int, rounds: Int) {
+        expandSectionIfNeeded(n)
+        setWheel("atem.editor.section.\(n).inhale", to: inhale)
+        setWheel("atem.editor.section.\(n).holdIn", to: holdIn)
+        setWheel("atem.editor.section.\(n).exhale", to: exhale)
+        setWheel("atem.editor.section.\(n).holdOut", to: holdOut)
+        setWheel("atem.editor.section.\(n).rounds", to: rounds)
+    }
+
+    /// Wartet, bis die hochlaufende Haltezeit mindestens `0:02` zeigt (Fehltipp-Sperre sicher vorbei).
+    private func waitUntilHoldTimerPastLock() {
+        let timer = element("atem.session.holdTimer")
+        XCTAssertTrue(timer.waitForExistence(timeout: 30), "Hochlaufende Zeit atem.session.holdTimer fehlt")
+        func seconds(_ s: String) -> Int? {
+            guard let r = s.range(of: #"\d+:\d{2}"#, options: .regularExpression) else { return nil }
+            let parts = s[r].split(separator: ":")
+            guard parts.count == 2, let m = Int(parts[0]), let sec = Int(parts[1]) else { return nil }
+            return m * 60 + sec
         }
-        setWheel("atem.editor.section.1.inhale", to: inhale)
-        setWheel("atem.editor.section.1.holdIn", to: 0)
-        setWheel("atem.editor.section.1.exhale", to: exhale)
-        setWheel("atem.editor.section.1.holdOut", to: 0)
-        setWheel("atem.editor.section.1.rounds", to: rounds)
+        let deadline = Date().addingTimeInterval(15)
+        while Date() < deadline {
+            if let s = seconds(text(of: timer)), s >= 2 { return }
+            _ = XCTWaiter().wait(for: [XCTestExpectation()], timeout: 0.25)
+        }
+        XCTFail("Haltezeit laeuft nicht hoch: \(text(of: timer))")
     }
 
     private func cleanUpCreatedPreset() {
@@ -209,8 +236,8 @@ final class AtemKreisUITests: XCTestCase {
         XCTAssertFalse(element("atem.session.phaseIcon").exists, "Pfeil darf im Kreis-Modus nicht da sein")
     }
 
-    /// Verhalten: In der ersten Phase (Einatmen) steht "Einatmen" in der Kreismitte.
-    func test_AC11_kreismitteZeigtEinatmenInDerErstenPhase() throws {
+    /// Verhalten: In der Kreismitte steht erst "Einatmen", danach "Ausatmen".
+    func test_AC11_kreismitteZeigtEinatmenUndAusatmen() throws {
         openNewPresetEditor()
         chooseDisplay("Kreis")
         saveEditor()
@@ -218,7 +245,9 @@ final class AtemKreisUITests: XCTestCase {
         let word = element("atem.session.circleWord")
         XCTAssertTrue(word.waitForExistence(timeout: 30), "Phasenwort atem.session.circleWord fehlt")
         let einatmen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'Einatmen'"), object: word)
-        XCTAssertEqual(XCTWaiter().wait(for: [einatmen], timeout: 5), .completed, "Erwartet 'Einatmen', ist: \(text(of: word))")
+        XCTAssertEqual(XCTWaiter().wait(for: [einatmen], timeout: 20), .completed, "Erwartet 'Einatmen', ist: \(text(of: word))")
+        let ausatmen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'Ausatmen'"), object: word)
+        XCTAssertEqual(XCTWaiter().wait(for: [ausatmen], timeout: 20), .completed, "Erwartet 'Ausatmen', ist: \(text(of: word))")
     }
 
     // MARK: - AC-10 Sitzung im Ringe-Modus
@@ -243,20 +272,23 @@ final class AtemKreisUITests: XCTestCase {
         let add = element("atem.editor.addHold")
         scrollUntilHittable(add)
         add.tap()
-        setSection1(inhale: 1, exhale: 1, rounds: 1)
+        tapAddSection()
+        setSection(1, inhale: 1, holdIn: 0, exhale: 1, holdOut: 0, rounds: 1)
+        setSection(3, inhale: 30, holdIn: 0, exhale: 30, holdOut: 0, rounds: 1)
         saveEditor()
         try startCreatedPreset()
 
         let timer = element("atem.session.holdTimer")
         XCTAssertTrue(timer.waitForExistence(timeout: 30), "Halte-Uhr atem.session.holdTimer fehlt im Kreis-Modus")
         XCTAssertTrue(element("atem.session.circle").exists, "Kreis fehlt waehrend des Haltens")
-        let past = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label MATCHES '.*0:0[2-9].*' OR label MATCHES '.*0:[1-5][0-9].*'"), object: timer)
-        XCTAssertEqual(XCTWaiter().wait(for: [past], timeout: 15), .completed, "Haltezeit laeuft nicht hoch: \(text(of: timer))")
+        waitUntilHoldTimerPastLock()
         let tap = element("atem.session.holdTap")
         XCTAssertTrue(tap.waitForExistence(timeout: 5), "Tipp-Flaeche atem.session.holdTap fehlt")
         tap.tap()
         let held = element("atem.session.heldLabel")
         XCTAssertTrue(held.waitForExistence(timeout: 10), "'Gehalten: m:ss' erscheint nach dem Tipp nicht")
         XCTAssertTrue(text(of: held).contains("Gehalten:"), "Erwartet 'Gehalten: m:ss': \(text(of: held))")
+        XCTAssertFalse(element("atem.session.holdTimer").exists, "Haltezeit darf nach dem Tipp nicht mehr hochlaufen")
+        XCTAssertTrue(app.buttons["Beenden"].exists, "Uebung muss nach dem Tipp weiterlaufen (Abschnitt 3)")
     }
 }

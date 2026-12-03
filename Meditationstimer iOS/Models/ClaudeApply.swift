@@ -198,6 +198,7 @@ func applyBreath(_ b: ClaudeBreath, from d: ClaudeDelivery, to state: inout Clau
                                  inhale: b.inhaleSeconds, holdIn: b.holdInSeconds, exhale: b.exhaleSeconds,
                                  holdOut: b.holdOutSeconds, repetitions: b.rounds, description: b.description)
     preset.claude = origin(b.itemId, b.revision, d)
+    preset.display = index.map { state.presets[$0].display } ?? nil  // #164: Darstellung bleibt
     if let i = index { state.presets[i] = preset } else { state.presets.append(preset) }
     return .applied
 }

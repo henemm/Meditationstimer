@@ -1,0 +1,581 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,id=9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B" -retry-tests-on-failure -test-iterations 3 -parallel-testing-enabled NO "-only-testing:LeanHealthTimerUITests/AtemKreisUITests/test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis"
+
+Retrying tests on failure. Running tests repeatedly up to 3 times.
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: db732b8d4bac114b05de29c6578acd8e
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/XCBuildData/db732b8d4bac114b05de29c6578acd8e.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+SwiftDriver Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Lean_Health_Timer (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    
+
+SwiftCompile normal arm64 Compiling\ AtemView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer\ iOS/Tabs/AtemView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer\ iOS/Tabs/AtemView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-SwiftPerFileCompile AtemView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling AtemView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriver\ Compilation Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Lean_Health_Timer (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriver\ Compilation\ Requirements Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean_Health_Timer.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.abi.json (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.abi.json /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean_Health_Timer.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean_Health_Timer.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftsourceinfo (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftsourceinfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean_Health_Timer.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+Ld /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib normal (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.5-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -filelist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.LinkFileList -install_name @rpath/Lean\ Health\ Timer.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-ExecutorLinkFileList-normal-arm64.txt (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    construct-stub-executor-link-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+Ld /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer normal (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.5-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.app-Simulated.xcent.der /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer
+
+ExtractAppIntentsMetadata (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Lean_Health_Timer --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.5 --bundle-identifier henemm.Meditationstimer-iOS --output /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app --target-triple arm64-apple-ios18.5-simulator --binary-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer --dependency-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_dependency_info.dat --stringsdata-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList --metadata-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.DependencyMetadataFileList --static-metadata-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.DependencyStaticMetadataFileList --swift-const-vals-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-03 01:11:58.794 appintentsmetadataprocessor[79692:15222092] Starting App Intents metadata extraction
+2026-12-03 01:11:58.899 appintentsmetadataprocessor[79692:15222092] Writing Metadata.appintents
+2026-12-03 01:11:58.899 appintentsmetadataprocessor[79692:15222092] Metadata root: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean Health Timer.app/Metadata.appintents
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer-iOS-Info.plist (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer-iOS-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/MeditationstimerWidgetExtension.appex -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist
+
+Ld /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/LeanHealthTimerTests normal (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.5-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer -Xlinker -object_path_lto -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -framework SwiftUI -framework WidgetKit /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/LeanHealthTimerTests
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/LeanHealthTimerTests --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Extensions --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftUI.framework --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/WidgetKit.framework --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name LeanHealthTimerTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 18.5 --bundle-identifier henemm.LeanHealthTimerTests --output /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest --target-triple arm64-apple-ios18.5-simulator --binary-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/LeanHealthTimerTests --dependency-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_dependency_info.dat --stringsdata-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftFileList --metadata-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests.DependencyMetadataFileList --static-metadata-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-03 01:11:59.281 appintentsmetadataprocessor[79711:15222271] Starting App Intents metadata extraction
+2026-12-03 01:11:59.346 appintentsmetadataprocessor[79711:15222271] Extracted no relevant App Intents symbols, skipping writing output
+
+CodeSign /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest
+
+CodeSign /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib
+
+CodeSign /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/__preview.dylib (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/__preview.dylib
+/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean Health Timer.app/__preview.dylib: replacing existing signature
+
+CodeSign /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app
+
+Validate /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-validationUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app -shallow-bundle -infoplist-subpath Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/LeanHealthTimerUITests --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+2026-12-03 01:12:06.224000+0100 LeanHealthTimerUITests-Runner[79834:15223697] [Default] Running tests...
+objc[79834]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3lrUEg/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108078310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3lrUEg/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1080ac398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 01:12:10.116.
+Test Suite 'LeanHealthTimerUITests.xctest' started at 2026-12-03 01:12:10.116.
+Test Suite 'AtemKreisUITests' started at 2026-12-03 01:12:10.116.
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' started (Iteration 1 of 3).
+    t =     0.00s Start Test at 2026-12-03 01:12:10.120
+    t =     0.11s Set Up
+    t =     0.12s     Open henemm.Meditationstimer-iOS
+    t =     0.12s         Launch henemm.Meditationstimer-iOS
+2026-12-03 01:12:10.292 xcodebuild[79468:15219421] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-03 01:12:10.292 xcodebuild[79468:15219421] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.22s             Setting up automation session
+    t =     3.27s             Wait for henemm.Meditationstimer-iOS to idle
+    t =     5.14s     Waiting 1.0s for "OK" Button to exist
+    t =     6.14s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     6.14s             Checking existence of `"OK" Button`
+    t =     6.42s             Capturing element debug description
+    t =     6.42s         Checking existence of `"OK" Button`
+    t =     6.48s     Collecting debug information to assist test failure triage
+    t =     6.48s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =     6.56s     Waiting 1.0s for "Nicht erlauben" Button to exist
+    t =     7.57s         Checking `Expect predicate `existsNoRetry == 1` for object "Nicht erlauben" Button`
+    t =     7.57s             Checking existence of `"Nicht erlauben" Button`
+    t =     7.62s             Capturing element debug description
+    t =     7.62s         Checking existence of `"Nicht erlauben" Button`
+    t =     7.67s     Collecting debug information to assist test failure triage
+    t =     7.67s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =     7.77s     Waiting 1.0s for "Don’t Allow" Button to exist
+    t =     8.78s         Checking `Expect predicate `existsNoRetry == 1` for object "Don’t Allow" Button`
+    t =     8.78s             Checking existence of `"Don’t Allow" Button`
+    t =     8.83s             Capturing element debug description
+    t =     8.83s         Checking existence of `"Don’t Allow" Button`
+    t =     8.87s     Collecting debug information to assist test failure triage
+    t =     8.87s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =     8.95s     Waiting 1.0s for "Don't Allow" Button to exist
+    t =     9.95s         Checking `Expect predicate `existsNoRetry == 1` for object "Don't Allow" Button`
+    t =     9.95s             Checking existence of `"Don't Allow" Button`
+    t =    10.00s             Capturing element debug description
+    t =    10.00s         Checking existence of `"Don't Allow" Button`
+    t =    10.04s     Collecting debug information to assist test failure triage
+    t =    10.04s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =    10.11s     Waiting 0.5s for "OK" Button to exist
+    t =    10.62s         Checking existence of `"OK" Button`
+    t =    11.63s         Checking existence of `"OK" Button` (retry 1)
+    t =    12.64s         Checking existence of `"OK" Button` (retry 2)
+    t =    12.64s     Collecting debug information to assist test failure triage
+    t =    12.64s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =    13.14s         Checking existence of `"Nicht erlauben" Button`
+    t =  1025.43s         Checking existence of `"Nicht erlauben" Button` (retry 1)
+    t =  1026.44s         Checking existence of `"Nicht erlauben" Button` (retry 2)
+    t =  1026.45s     Collecting debug information to assist test failure triage
+    t =  1026.45s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =  1026.96s         Checking existence of `"Don’t Allow" Button`
+    t =  1027.96s         Checking existence of `"Don’t Allow" Button` (retry 1)
+    t =  1028.97s         Checking existence of `"Don’t Allow" Button` (retry 2)
+    t =  1028.97s     Collecting debug information to assist test failure triage
+    t =  1028.97s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =  1029.48s         Checking existence of `"Don't Allow" Button`
+    t =  1030.49s         Checking existence of `"Don't Allow" Button` (retry 1)
+    t =  1031.49s         Checking existence of `"Don't Allow" Button` (retry 2)
+    t =  1031.50s     Collecting debug information to assist test failure triage
+    t =  1031.50s     Waiting 0.5s for "OK" Button to exist
+    t =  1032.00s         Checking existence of `"OK" Button`
+    t =  1032.06s     Collecting debug information to assist test failure triage
+    t =  1032.06s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1032.08s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =  1032.59s         Checking existence of `"Nicht erlauben" Button`
+    t =  1032.60s     Collecting debug information to assist test failure triage
+    t =  1032.60s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1032.63s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =  1033.13s         Checking existence of `"Don’t Allow" Button`
+    t =  1033.15s     Collecting debug information to assist test failure triage
+    t =  1033.15s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1033.18s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =  1033.69s         Checking existence of `"Don't Allow" Button`
+    t =  1033.71s     Collecting debug information to assist test failure triage
+    t =  1033.71s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1033.74s Waiting 30.0s for TabBar (First Match) to exist
+    t =  1034.78s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =  1034.78s         Checking existence of `TabBar (First Match)`
+    t =  1034.81s Tap Button (Element at index 0)
+    t =  1034.81s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1034.82s     Find the Button (Element at index 0)
+    t =  1034.87s     Check for interrupting elements affecting "figure.mind.and.body" Button
+    t =  1034.91s     Synthesize event
+    t =  1035.32s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1036.96s Waiting 20.0s for "Neues Preset hinzufügen" Button to exist
+    t =  1038.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Neues Preset hinzufügen" Button`
+    t =  1038.00s         Checking existence of `"Neues Preset hinzufügen" Button`
+    t =  1038.06s Find the "Neues Preset hinzufügen" Button
+    t =  1038.11s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =  1038.11s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1038.11s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =  1038.15s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =  1038.18s     Synthesize event
+    t =  1038.60s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1040.71s Find the "plus.circle.fill" Button
+    t =  1040.76s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =  1040.76s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1040.76s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =  1040.80s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =  1040.83s     Synthesize event
+    t =  1041.26s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1043.36s Find the "plus.circle.fill" Button
+    t =  1043.43s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =  1043.43s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1043.43s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =  1043.46s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =  1043.49s     Synthesize event
+    t =  1043.91s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1046.03s Find the "plus.circle.fill" Button
+    t =  1046.10s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =  1046.10s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1046.10s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =  1046.13s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =  1046.16s     Synthesize event
+    t =  1046.58s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1048.69s Find the "plus.circle.fill" Button
+    t =  1048.77s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =  1048.77s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1048.77s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =  1048.80s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =  1048.84s     Synthesize event
+    t =  1049.26s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1049.91s Find the "plus.circle.fill" Button
+    t =  1049.97s Find the "plus.circle.fill" Button
+    t =  1050.02s Find the "plus.circle.fill" Button
+    t =  1050.07s Find the "plus.circle.fill" Button
+    t =  1050.12s Find the "plus.circle.fill" Button
+    t =  1050.17s Find the "plus.circle.fill" Button
+    t =  1050.23s Find the "plus.circle.fill" Button
+    t =  1050.28s Find the "plus.circle.fill" Button
+    t =  1050.33s Tap "plus.circle.fill" Button
+    t =  1050.33s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1050.33s     Find the "plus.circle.fill" Button
+    t =  1050.38s     Check for interrupting elements affecting "plus.circle.fill" Button
+    t =  1050.41s     Synthesize event
+    t =  1050.71s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1050.76s Waiting 15.0s for TextField (First Match) to exist
+    t =  1051.82s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1051.82s         Checking existence of `TextField (First Match)`
+    t =  1051.91s Tap TextField (First Match)
+    t =  1051.91s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1051.91s     Find the TextField (First Match)
+    t =  1051.95s     Check for interrupting elements affecting "Name" TextField
+    t =  1052.13s     Synthesize event
+    t =  1052.42s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1053.10s Find the "Name" TextField
+    t =  1053.18s Find the "Name" TextField
+    t =  1053.25s Type '' into "Name" TextField
+    t =  1053.25s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1053.47s     Find the "Name" TextField
+    t =  1053.55s     Check for interrupting elements affecting "Name" TextField
+    t =  1053.74s     Synthesize event
+    t =  1054.11s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1054.11s Type 'Kreis 57763' into "Name" TextField
+    t =  1054.11s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1054.11s     Find the "Name" TextField
+    t =  1054.19s     Check for interrupting elements affecting "Name" TextField
+    t =  1054.26s     Synthesize event
+    t =  1054.65s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1054.65s Type '
+' into "Name" TextField
+    t =  1054.65s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1054.65s     Find the "Name" TextField
+    t =  1054.73s     Check for interrupting elements affecting "Name" TextField
+    t =  1054.80s     Synthesize event
+    t =  1055.02s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1055.23s Waiting 10.0s for "Speichern" Button to exist
+    t =  1056.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Speichern" Button`
+    t =  1056.29s         Checking existence of `"Speichern" Button`
+    t =  1056.39s Tap "Speichern" Button
+    t =  1056.39s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1056.39s     Find the "Speichern" Button
+    t =  1056.47s     Check for interrupting elements affecting "Speichern" Button
+    t =  1056.53s     Synthesize event
+    t =  1056.82s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1057.36s Waiting 10.0s for "Kreis 57763" StaticText to exist
+    t =  1058.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Kreis 57763" StaticText`
+    t =  1058.37s         Checking existence of `"Kreis 57763" StaticText`
+    t =  1058.44s Checking existence of `"Kreis 57763" StaticText`
+    t =  1058.52s Find the "Kreis 57763" StaticText
+    t =  1058.61s Checking existence of `"Kreis 57763" StaticText`
+    t =  1058.68s Find the "Kreis 57763" StaticText
+    t =  1058.77s Checking existence of `"Kreis 57763" StaticText`
+    t =  1058.85s Find the "Kreis 57763" StaticText
+    t =  1058.94s Checking existence of `"Kreis 57763" StaticText`
+    t =  1059.01s Find the "Kreis 57763" StaticText
+    t =  1059.10s Checking existence of `"Kreis 57763" StaticText`
+    t =  1059.17s Find the "Kreis 57763" StaticText
+    t =  1059.26s Checking existence of `"Kreis 57763" StaticText`
+    t =  1059.34s Find the "Kreis 57763" StaticText
+    t =  1059.43s Find the "Kreis 57763" StaticText
+    t =  1059.51s Find the "Kreis 57763" StaticText
+    t =  1059.59s Get all elements bound by index for: Elements matching predicate 'label == "Start"'
+    t =  1059.63s Find the Button (Element at index 0)
+    t =  1059.67s Find the Button (Element at index 1)
+    t =  1059.72s Find the Button (Element at index 2)
+    t =  1059.76s Find the Button (Element at index 3)
+    t =  1059.80s Find the Button (Element at index 4)
+    t =  1059.85s Find the Button (Element at index 5)
+    t =  1059.89s Find the Button (Element at index 6)
+    t =  1059.94s Find the Button (Element at index 7)
+    t =  1059.98s Find the Button (Element at index 8)
+    t =  1060.02s Find the Button (Element at index 9)
+    t =  1060.07s Find the Button (Element at index 10)
+    t =  1060.11s Find the Button (Element at index 11)
+    t =  1060.16s Find the Button (Element at index 12)
+    t =  1060.22s Find the Button (Element at index 13)
+    t =  1060.27s Find the "play.fill" Button
+    t =  1060.32s Find the Button (Element at index 14)
+    t =  1060.37s Find the "play.fill" Button
+    t =  1060.42s Find the Button (Element at index 15)
+    t =  1060.47s Find the "play.fill" Button
+    t =  1060.52s Tap "play.fill" Button
+    t =  1060.52s     Wait for henemm.Meditationstimer-iOS to idle
+    t =  1060.52s     Find the "play.fill" Button
+    t =  1060.56s     Check for interrupting elements affecting "play.fill" Button
+    t =  1060.60s     Synthesize event
+<unknown>:0: warning: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =  1060.89s     Wait for henemm.Meditationstimer-iOS to idle
+<unknown>:0: warning: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+    t =  1106.17s Checking existence of `Button (First Match)`
+    t =  1106.25s Checking existence of `Button (First Match)`
+    t =  1106.31s Waiting 0.3s for Button (First Match) to exist
+    t =  1106.62s     Checking existence of `Button (First Match)`
+    t =  1106.69s Collecting debug information to assist test failure triage
+    t =  1106.69s     Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1106.75s Checking existence of `Button (First Match)`
+    t =  1106.81s Checking existence of `Button (First Match)`
+    t =  1106.88s Waiting 0.3s for Button (First Match) to exist
+    t =  1107.18s     Checking existence of `Button (First Match)`
+    t =  1107.26s Collecting debug information to assist test failure triage
+    t =  1107.27s     Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1107.32s Checking existence of `Button (First Match)`
+    t =  1107.38s Checking existence of `Button (First Match)`
+    t =  1107.45s Waiting 0.3s for Button (First Match) to exist
+    t =  1107.76s     Checking existence of `Button (First Match)`
+    t =  1107.84s Collecting debug information to assist test failure triage
+    t =  1107.84s     Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1107.90s Checking existence of `Button (First Match)`
+    t =  1107.96s Checking existence of `Button (First Match)`
+    t =  1108.02s Waiting 0.3s for Button (First Match) to exist
+    t =  1108.33s     Checking existence of `Button (First Match)`
+    t =  1108.40s Collecting debug information to assist test failure triage
+    t =  1108.40s     Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1108.45s Waiting 30.0s for "atem.session.roundLabel" Any to exist
+    t =  1109.49s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.roundLabel" Any`
+    t =  1109.49s         Checking existence of `"atem.session.roundLabel" Any`
+    t =  1109.54s Waiting 5.0s for "atem.session.phaseRing" Any to exist
+    t =  1110.57s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.phaseRing" Any`
+    t =  1110.57s         Checking existence of `"atem.session.phaseRing" Any`
+    t =  1110.60s Checking existence of `"atem.session.phaseIcon" Any`
+    t =  1110.63s Checking existence of `"atem.session.circle" Any`
+    t =  1110.77s Tear Down
+    t =  1110.77s     Checking existence of `"Abbrechen" Button`
+    t =  1110.81s     Checking existence of `"Beenden" Button`
+    t =  1110.85s     Tap "Beenden" Button
+    t =  1110.85s         Wait for henemm.Meditationstimer-iOS to idle
+    t =  1110.85s         Find the "Beenden" Button
+    t =  1110.89s         Check for interrupting elements affecting "Beenden" Button
+    t =  1110.93s         Synthesize event
+    t =  1111.23s         Wait for henemm.Meditationstimer-iOS to idle
+    t =  1112.06s     Waiting 1.0s for "OK" Button to exist
+    t =  1113.07s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =  1113.07s             Checking existence of `"OK" Button`
+    t =  1113.14s             Capturing element debug description
+    t =  1113.14s         Checking existence of `"OK" Button`
+    t =  1113.18s     Collecting debug information to assist test failure triage
+    t =  1113.18s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1113.25s     Waiting 1.0s for "Nicht erlauben" Button to exist
+    t =  1114.25s         Checking `Expect predicate `existsNoRetry == 1` for object "Nicht erlauben" Button`
+    t =  1114.25s             Checking existence of `"Nicht erlauben" Button`
+    t =  1114.32s             Capturing element debug description
+    t =  1114.32s         Checking existence of `"Nicht erlauben" Button`
+    t =  1114.36s     Collecting debug information to assist test failure triage
+    t =  1114.36s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1114.43s     Waiting 1.0s for "Don’t Allow" Button to exist
+    t =  1115.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Don’t Allow" Button`
+    t =  1115.43s             Checking existence of `"Don’t Allow" Button`
+    t =  1115.49s             Capturing element debug description
+    t =  1115.49s         Checking existence of `"Don’t Allow" Button`
+    t =  1115.53s     Collecting debug information to assist test failure triage
+    t =  1115.53s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1115.60s     Waiting 1.0s for "Don't Allow" Button to exist
+    t =  1116.60s         Checking `Expect predicate `existsNoRetry == 1` for object "Don't Allow" Button`
+    t =  1116.60s             Checking existence of `"Don't Allow" Button`
+    t =  1116.67s             Capturing element debug description
+    t =  1116.67s         Checking existence of `"Don't Allow" Button`
+    t =  1116.71s     Collecting debug information to assist test failure triage
+    t =  1116.71s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+    t =  1116.78s     Waiting 0.5s for "OK" Button to exist
+    t =  1117.28s         Checking existence of `"OK" Button`
+    t =  1118.29s         Checking existence of `"OK" Button` (retry 1)
+    t =  1119.29s         Checking existence of `"OK" Button` (retry 2)
+    t =  1119.29s     Collecting debug information to assist test failure triage
+    t =  1119.29s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =  1119.79s         Checking existence of `"Nicht erlauben" Button`
+    t =  1120.80s         Checking existence of `"Nicht erlauben" Button` (retry 1)
+    t =  1121.80s         Checking existence of `"Nicht erlauben" Button` (retry 2)
+    t =  1121.81s     Collecting debug information to assist test failure triage
+    t =  1121.81s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =  1122.31s         Checking existence of `"Don’t Allow" Button`
+    t =  1123.32s         Checking existence of `"Don’t Allow" Button` (retry 1)
+    t =  1124.33s         Checking existence of `"Don’t Allow" Button` (retry 2)
+    t =  1124.33s     Collecting debug information to assist test failure triage
+    t =  1124.33s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =  1124.84s         Checking existence of `"Don't Allow" Button`
+    t =  1125.84s         Checking existence of `"Don't Allow" Button` (retry 1)
+    t =  1126.84s         Checking existence of `"Don't Allow" Button` (retry 2)
+    t =  1126.84s     Collecting debug information to assist test failure triage
+    t =  1126.85s     Waiting 0.5s for "OK" Button to exist
+    t =  1127.35s         Checking existence of `"OK" Button`
+    t =  1127.38s     Collecting debug information to assist test failure triage
+    t =  1127.38s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1127.41s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =  1127.91s         Checking existence of `"Nicht erlauben" Button`
+    t =  1127.93s     Collecting debug information to assist test failure triage
+    t =  1127.93s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1127.96s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =  1128.47s         Checking existence of `"Don’t Allow" Button`
+    t =  1128.50s     Collecting debug information to assist test failure triage
+    t =  1128.50s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1128.53s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =  1129.04s         Checking existence of `"Don't Allow" Button`
+    t =  1129.06s     Collecting debug information to assist test failure triage
+    t =  1129.06s         Requesting snapshot of accessibility hierarchy for app with pid 79336
+    t =  1129.09s     Waiting 3.0s for "Kreis 57763" StaticText to exist
+    t =  1130.14s         Checking `Expect predicate `existsNoRetry == 1` for object "Kreis 57763" StaticText`
+    t =  1130.14s             Checking existence of `"Kreis 57763" StaticText`
+    t =  1130.24s     Find the "Kreis 57763" StaticText
+    t =  1130.33s     Find the "Kreis 57763" StaticText
+    t =  1130.41s     Get all elements bound by index for: Elements matching predicate '"Bearbeiten" IN identifiers'
+    t =  1130.46s     Find the "Bearbeiten" Button
+    t =  1130.51s     Find the "Bearbeiten" Button
+    t =  1130.55s     Find the "Bearbeiten" Button
+    t =  1130.60s     Find the "Bearbeiten" Button
+    t =  1130.64s     Find the "Bearbeiten" Button
+    t =  1130.69s     Find the "Bearbeiten" Button
+    t =  1130.74s     Find the "Bearbeiten" Button
+    t =  1130.78s     Find the "Bearbeiten" Button
+    t =  1130.83s     Find the "Bearbeiten" Button
+    t =  1130.88s     Find the "Bearbeiten" Button
+    t =  1130.93s     Find the "Bearbeiten" Button
+    t =  1130.98s     Find the "Bearbeiten" Button
+    t =  1131.03s     Find the "Bearbeiten" Button
+    t =  1131.10s     Find the "ellipsis" Button
+    t =  1131.15s     Find the "Bearbeiten" Button
+    t =  1131.21s     Find the "ellipsis" Button
+    t =  1131.26s     Find the "Bearbeiten" Button
+    t =  1131.32s     Find the "ellipsis" Button
+    t =  1131.37s     Find the "Bearbeiten" Button
+    t =  1131.44s     Find the "ellipsis" Button
+    t =  1131.49s     Find the "ellipsis" Button
+    t =  1131.54s     Tap "ellipsis" Button
+    t =  1131.54s         Wait for henemm.Meditationstimer-iOS to idle
+    t =  1131.54s         Find the "ellipsis" Button
+    t =  1131.59s         Check for interrupting elements affecting "ellipsis" Button
+    t =  1131.63s         Synthesize event
+    t =  1131.93s         Wait for henemm.Meditationstimer-iOS to idle
+    t =  1132.44s     Waiting 5.0s for "Löschen" Button to exist
+    t =  1133.49s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =  1133.49s             Checking existence of `"Löschen" Button`
+    t =  1133.71s             Capturing element debug description
+    t =  1134.45s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =  1134.45s             Checking existence of `"Löschen" Button`
+    t =  1134.55s             Capturing element debug description
+    t =  1135.49s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =  1135.49s             Checking existence of `"Löschen" Button`
+    t =  1135.58s             Capturing element debug description
+    t =  1136.51s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =  1136.51s             Checking existence of `"Löschen" Button`
+    t =  1136.61s             Capturing element debug description
+    t =  1137.45s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =  1137.45s             Checking existence of `"Löschen" Button`
+    t =  1137.54s             Capturing element debug description
+    t =  1137.54s         Checking existence of `"Löschen" Button`
+    t =  1137.61s     Collecting debug information to assist test failure triage
+    t =  1137.61s         Requesting snapshot of accessibility hierarchy for app with pid 79948
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' passed (1138.088 seconds).
+Test Suite 'AtemKreisUITests' passed at 2026-12-03 01:31:08.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1138.088 (1138.092) seconds
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-03 01:31:08.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1138.088 (1138.093) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 01:31:08.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1138.088 (1138.094) seconds
+2026-12-03 01:31:16.861 xcodebuild[79468:15219421] [MT] IDETestOperationsObserverDebug: 1157.207 elapsed -- Testing started completed.
+2026-12-03 01:31:16.861 xcodebuild[79468:15219421] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 01:31:16.861 xcodebuild[79468:15219421] [MT] IDETestOperationsObserverDebug: 1157.207 sec, +1157.207 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Logs/Test/Test-Lean Health Timer-2026.12.03_01-11-49-+0100.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

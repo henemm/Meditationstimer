@@ -56,6 +56,11 @@ struct FlowCursor: Equatable {
     func step(in spec: FlowSpec) -> FlowStep { spec.sections[section].steps[step] }
 }
 
+// MARK: - Darstellung (#164)
+
+/// Darstellung einer Atemuebung; nil am Preset = Ringe.
+enum BreathDisplay: String, Codable { case rings, circle }
+
 // MARK: - Atem Tab
 
 enum AtemView {
@@ -74,9 +79,12 @@ enum AtemView {
         var modifiedAt: Date?
         /// #162: ab zwei Abschnitten gesetzt; die flachen Felder spiegeln dann den ersten Abschnitt.
         var sections: [BreathSection]?
+        /// #164: Darstellung; nil = Ringe, wird dann nicht kodiert.
+        var display: BreathDisplay?
 
         init(id: UUID = UUID(), name: String, emoji: String, inhale: Int, holdIn: Int, exhale: Int, holdOut: Int, repetitions: Int, description: String? = nil,
-             claude: ClaudeOrigin? = nil, modifiedAt: Date? = nil, sections: [BreathSection]? = nil) {
+             claude: ClaudeOrigin? = nil, modifiedAt: Date? = nil, sections: [BreathSection]? = nil,
+             display: BreathDisplay? = nil) {
             self.id = id
             self.name = name
             self.emoji = emoji
@@ -89,6 +97,7 @@ enum AtemView {
             self.claude = claude
             self.modifiedAt = modifiedAt
             self.sections = sections
+            self.display = display
         }
 
         var rhythmString: String { "\(inhale)-\(holdIn)-\(exhale)-\(holdOut)" }
@@ -176,6 +185,37 @@ enum AtemView {
     /// Ein Tipp-Schritt endet nie von selbst, sonst nach `step.seconds`.
     static func stepIsFinished(_ step: FlowStep, phaseStart: Date, now: Date) -> Bool {
         step.untilTap != true && now.timeIntervalSince(phaseStart) >= Double(step.seconds)
+    }
+
+    // MARK: - Atmender Kreis (#164)
+
+    static let circleMinScale = 0.35
+    static let circleMaxScale = 1.0
+
+    /// Kreisgroesse relativ zur Innenflaeche des Sitzungsrings; stetig an allen Phasengrenzen.
+    static func circleScale(cue: StepCue, fraction: Double, untilTap: Bool) -> Double {
+        if untilTap { return circleMinScale }
+        let f = max(0, min(1, fraction)), span = circleMaxScale - circleMinScale
+        switch cue {
+        case .inhale: return circleMinScale + span * f
+        case .holdIn: return circleMaxScale
+        case .exhale: return circleMaxScale - span * f
+        default: return circleMinScale
+        }
+    }
+
+    /// Deckkraft bei "Bewegung reduzieren": dieselbe Kurve wie der Massstab.
+    static func circleOpacity(cue: StepCue, fraction: Double, untilTap: Bool) -> Double {
+        circleScale(cue: cue, fraction: fraction, untilTap: untilTap)
+    }
+
+    /// Lokalisierungsschluessel des Phasenworts in der Kreismitte.
+    static func circleWord(for cue: StepCue) -> String {
+        switch cue {
+        case .holdIn, .holdOut: return "Hold"
+        case .exhale: return "Exhale"
+        default: return "Inhale"
+        }
     }
 
     // MARK: - Session Phase
@@ -661,6 +701,7 @@ enum AtemView {
 
             @State private var currentTime: Date = Date()
             @State private var timer: Timer?
+            @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
             private var spec: FlowSpec { FlowSpec(preset) }
             private var phase: Phase { Phase(cursor.step(in: spec).cue) }
@@ -695,16 +736,7 @@ enum AtemView {
                         // Outer ring: total session progress (continuous)
                         CircularRing(progress: progressTotal, lineWidth: 22)
                             .foregroundStyle(.tint)
-                        // Inner ring: current phase progress (resets each phase)
-                        CircularRing(progress: fractionPhase, lineWidth: 14)
-                            .scaleEffect(0.72)
-                            .foregroundStyle(.secondary)
-                        if isHold { holdCenter(now: now) } else {
-                            // Center icon: phase direction
-                            Image(systemName: SessionCard.iconName(for: phase))
-                                .font(.system(size: 64, weight: .regular))
-                                .foregroundStyle(.tint)
-                        }
+                        phaseLayer(fraction: fractionPhase, isHold: isHold, now: now)
                     }
                     .frame(width: 320, height: 320)
                     .padding(.top, 6)
@@ -729,6 +761,44 @@ enum AtemView {
                 .onDisappear {
                     stopTimer()
                 }
+            }
+
+            /// Innerer Teil: Phasenring mit Pfeil (Ringe) oder atmender Kreis mit Phasenwort (#164).
+            @ViewBuilder
+            private func phaseLayer(fraction fractionPhase: Double, isHold: Bool, now: Date) -> some View {
+                if preset.display == .circle { breathingCircle(fraction: fractionPhase, untilTap: isHold) } else {
+                    // Inner ring: current phase progress (resets each phase)
+                    CircularRing(progress: fractionPhase, lineWidth: 14)
+                        .scaleEffect(0.72)
+                        .foregroundStyle(.secondary)
+                        .accessibilityElement()
+                        .accessibilityIdentifier("atem.session.phaseRing")
+                }
+                if isHold { holdCenter(now: now) } else if preset.display == .circle {
+                    Text(LocalizedStringKey(AtemView.circleWord(for: cursor.step(in: spec).cue)))
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .accessibilityIdentifier("atem.session.circleWord")
+                } else {
+                    // Center icon: phase direction
+                    Image(systemName: SessionCard.iconName(for: phase))
+                        .font(.system(size: 64, weight: .regular))
+                        .foregroundStyle(.tint)
+                        .accessibilityIdentifier("atem.session.phaseIcon")
+                }
+            }
+
+            /// #164: gefuellter Kreis in Ringfarbe; Groesse aus `circleScale`, bei "Bewegung reduzieren" fest mit Deckkraft.
+            private func breathingCircle(fraction: Double, untilTap: Bool) -> some View {
+                let cue = cursor.step(in: spec).cue
+                let scale = AtemView.circleScale(cue: cue, fraction: fraction, untilTap: untilTap)
+                return Circle()
+                    .fill(LinearGradient(colors: [.blue, .cyan], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .frame(width: 246, height: 246)  // Innenkante Sitzungsring: 320 - 3*22 = 254; 4 pt Luft je Seite
+                    .scaleEffect(reduceMotion ? AtemView.circleMaxScale : scale)
+                    .opacity(reduceMotion ? AtemView.circleOpacity(cue: cue, fraction: fraction, untilTap: untilTap) : 1)
+                    .accessibilityElement()
+                    .accessibilityIdentifier("atem.session.circle")
             }
 
             static func clock(_ seconds: Int) -> String { String(format: "%d:%02d", seconds / 60, seconds % 60) }
@@ -956,6 +1026,15 @@ enum AtemView {
                         TextField(NSLocalizedString("Name", comment: "TextField placeholder"), text: $draft.name)
                             .textInputAutocapitalization(.words)
                     }
+                    Section(NSLocalizedString("Display", comment: "Atem editor: display section header")) {
+                        Picker(NSLocalizedString("Display", comment: "Atem editor: display picker"), selection: displayBinding) {
+                            Text(NSLocalizedString("Rings", comment: "Atem display: rings")).tag(BreathDisplay.rings)
+                            Text(NSLocalizedString("Circle", comment: "Atem display: breathing circle")).tag(BreathDisplay.circle)
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                        .accessibilityIdentifier("atem.editor.display")
+                    }
                     if sections.count < 2 && sections.first?.untilTap != true {
                         Section(NSLocalizedString("Rhythm (Seconds)", comment: "Section header")) {
                             pickerRow(title: "Inhale", value: value(0, \.inhale))
@@ -999,6 +1078,11 @@ enum AtemView {
                     }
                 }
             }
+        }
+
+        /// #164: "Ringe" speichert nil, "Kreis" `.circle`.
+        private var displayBinding: Binding<BreathDisplay> {
+            Binding(get: { draft.display ?? .rings }, set: { draft.display = $0 == .circle ? .circle : nil })
         }
 
         @ViewBuilder
