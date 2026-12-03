@@ -198,15 +198,17 @@ struct WorkoutSet: Identifiable, Hashable, Codable {
 
     /// Total duration in seconds (all phases × repetitions)
     var totalSeconds: Int {
-        let singleRound = phases.reduce(0) { $0 + $1.workDuration + $1.restDuration }
+        let singleRound = phases.reduce(0) { $0 + $1.stepSeconds(isWork: true) + $1.restDuration }
         return singleRound * max(1, repetitions)
     }
 
-    /// Formatted duration string (e.g., "14:00 min")
+    /// Formatted duration string (e.g., "14:00 min"); with reps steps "… min + Wdh." (#165)
     var totalDurationString: String {
         let s = totalSeconds
         let m = s / 60, r = s % 60
-        return String(format: "%d:%02d min", m, r)
+        let text = String(format: "%d:%02d min", m, r)
+        guard phases.contains(where: { $0.reps != nil }) else { return text }
+        return String(format: NSLocalizedString("%@ + reps", comment: "Program duration with repetition steps"), text)
     }
 
     /// Number of phases in this set
@@ -224,19 +226,31 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
                                 // NOTE: restDuration of last phase is used for pauses between rounds
     var exerciseId: String?     // #48: catalog id (builtin.*, own.*, claude.*); optional in stored JSON
     var hint: String?           // #48: optional one-line hint; optional in stored JSON
+    var reps: Int?              // #165: repetitions (1-99) instead of workDuration; optional in stored JSON
+
+    static let repsRange = 1...99
 
     init(id: UUID = UUID(), name: String, workDuration: Int, restDuration: Int,
-         exerciseId: String? = nil, hint: String? = nil) {
+         exerciseId: String? = nil, hint: String? = nil, reps: Int? = nil) {
         self.id = id
         self.name = name
         self.workDuration = workDuration
         self.restDuration = restDuration
         self.exerciseId = exerciseId
         self.hint = hint
+        self.reps = reps
+    }
+
+    /// #165: "12×" for reps, otherwise "30s" (step rows).
+    var workLabel: String { reps.map { "\($0)×" } ?? "\(workDuration)s" }
+
+    /// #165: step length in seconds; a work step with reps has no fixed length (0).
+    func stepSeconds(isWork: Bool) -> Int {
+        isWork ? (reps == nil ? workDuration : 0) : restDuration
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, workDuration, restDuration, exerciseId, hint
+        case id, name, workDuration, restDuration, exerciseId, hint, reps
     }
 
     /// #48 A2b-0: missing/null/blank exerciseId is derived from the name; hint is normalized.
@@ -253,6 +267,7 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
             exerciseId = ExerciseDatabase.exerciseId(forName: name)
         }
         hint = Self.normalizedHint(try c.decodeIfPresent(String.self, forKey: .hint))
+        reps = try c.decodeIfPresent(Int.self, forKey: .reps).flatMap { Self.repsRange.contains($0) ? $0 : nil }
     }
 
     func encode(to encoder: Encoder) throws {
@@ -263,6 +278,7 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
         try c.encode(restDuration, forKey: .restDuration)
         try c.encodeIfPresent(exerciseId, forKey: .exerciseId)
         try c.encodeIfPresent(hint, forKey: .hint)
+        try c.encodeIfPresent(reps, forKey: .reps)
     }
 }
 
@@ -447,6 +463,17 @@ enum WorkoutProgramsView {
             case .work(let index), .rest(let index): return index
             }
         }
+
+        /// #165: Arbeitsschritt mit Wiederholungen (endet per "Fertig").
+        func isRepsWork(in set: WorkoutSet) -> Bool { isWork && set.phases[phaseIndex].reps != nil }
+
+        /// #165: Schrittlaenge in Sekunden (0 bei Wiederholungs-Arbeitsschritt).
+        func seconds(in set: WorkoutSet) -> Double { Double(set.phases[phaseIndex].stepSeconds(isWork: isWork)) }
+
+        /// #165: Phasenende fuer die Live Activity; nil bei Wiederholungen (Widget zeigt Programm-Restzeit).
+        func endDate(in set: WorkoutSet, from now: Date, remaining: Double) -> Date? {
+            isRepsWork(in: set) ? nil : now.addingTimeInterval(remaining)
+        }
     }
 
     // MARK: - WorkoutProgramSessionCard (overlay during run)
@@ -477,6 +504,7 @@ enum WorkoutProgramsView {
         @State private var pausedPhaseAccum: TimeInterval = 0
         @State private var pausedSessionAccum: TimeInterval = 0
         @State private var sessionEnded: Bool = false  // Prevent double HealthKit logging
+        @State private var doneTaps = 0  // #165: "Fertig" beendet den Wiederholungs-Arbeitsschritt
         @AppStorage("countdownBeforeStart") private var countdownBeforeStart: Int = 0
         @State private var showCountdown = false
 
@@ -509,15 +537,19 @@ enum WorkoutProgramsView {
                             isPaused: $isPaused,
                             pausedPhaseAccum: $pausedPhaseAccum,
                             pausedSessionAccum: $pausedSessionAccum,
+                            doneTaps: doneTaps,
                             onSessionEnd: { await endSession(manual: false) }
                         )
 
-                        Button(isPaused ? NSLocalizedString("Continue", comment: "Button") : NSLocalizedString("Pause", comment: "Button")) {
-                            togglePause()
+                        HStack(spacing: 12) {
+                            Button(isPaused ? NSLocalizedString("Continue", comment: "Button") : NSLocalizedString("Pause", comment: "Button")) {
+                                togglePause()
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.red)
+                            .controlSize(.large)
+                            if currentPhase.isRepsWork(in: set) { doneButton }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.red)
-                        .controlSize(.large)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 4)
                     } else if finished {
@@ -535,11 +567,7 @@ enum WorkoutProgramsView {
                     let elapsedSession = max(0, now.timeIntervalSince(sessionStart) - pausedSessionAccum)
                     let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
                     let updatedEndDate = now.addingTimeInterval(remaining)
-                    let phaseDur: Double = {
-                        let idx = newPhase.phaseIndex
-                        return Double(newPhase.isWork ? set.phases[idx].workDuration : set.phases[idx].restDuration)
-                    }()
-                    let phaseEnd = now.addingTimeInterval(phaseDur)
+                    let phaseEnd = newPhase.endDate(in: set, from: now, remaining: newPhase.seconds(in: set))
                     Task { await liveActivity.update(phase: newPhase.isWork ? 1 : 2, endDate: updatedEndDate, phaseEndDate: phaseEnd, isPaused: false) }
                 }
                 .frame(minWidth: 280, maxWidth: 360)
@@ -622,6 +650,26 @@ enum WorkoutProgramsView {
                 Button("OK", role: .cancel) { close() }
             } message: {
                 Text("This workout couldn't be saved to Apple Health and won't count toward your streak.")
+            }
+        }
+
+        /// #165: Schrittzeit fuer die Fehltipp-Sperre (wie ProgressRingsView, ohne Pausen).
+        private func stepElapsed(at now: Date) -> Double {
+            now.timeIntervalSince(phaseStart) - pausedPhaseAccum
+        }
+
+        /// #165: "Fertig" neben "Pause"; gesperrt in der ersten Sekunde und waehrend der Pause.
+        private var doneButton: some View {
+            TimelineView(.periodic(from: .now, by: 0.25)) { context in
+                Button(NSLocalizedString("Done", comment: "Session completed")) {
+                    guard RepsFinishGate.isAllowed(stepElapsed: stepElapsed(at: Date()), isPaused: isPaused) else { return }
+                    doneTaps += 1
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.workoutViolet)
+                .controlSize(.large)
+                .disabled(!RepsFinishGate.isAllowed(stepElapsed: stepElapsed(at: context.date), isPaused: isPaused))
+                .accessibilityIdentifier("workout.training.doneButton")
             }
         }
 
@@ -738,8 +786,8 @@ enum WorkoutProgramsView {
 
             // 3. Start Live Activity
             let endDate = sessionStart.addingTimeInterval(TimeInterval(set.totalSeconds))
-            let firstPhaseDuration = TimeInterval(set.phases.first?.workDuration ?? 30)
-            let firstPhaseEnd = sessionStart.addingTimeInterval(firstPhaseDuration)
+            let first = SessionPhase.work(phaseIndex: 0)
+            let firstPhaseEnd = first.endDate(in: set, from: sessionStart, remaining: first.seconds(in: set))
             liveActivity.start(
                 title: set.name,
                 phase: 1,
@@ -838,12 +886,8 @@ enum WorkoutProgramsView {
                 let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
                 let pausedEndDate = now.addingTimeInterval(remaining)
                 let elapsedPhase = max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum)
-                let phaseDur: Double = {
-                    let idx = currentPhase.phaseIndex
-                    return Double(currentPhase.isWork ? set.phases[idx].workDuration : set.phases[idx].restDuration)
-                }()
-                let remainingPhase = max(0, phaseDur - elapsedPhase)
-                let pausedPhaseEnd = now.addingTimeInterval(remainingPhase)
+                let remainingPhase = max(0, currentPhase.seconds(in: set) - elapsedPhase)
+                let pausedPhaseEnd = currentPhase.endDate(in: set, from: now, remaining: remainingPhase)
                 Task { await liveActivity.update(phase: currentPhase.isWork ? 1 : 2, endDate: pausedEndDate, phaseEndDate: pausedPhaseEnd, isPaused: true) }
             } else {
                 // RESUME
@@ -881,12 +925,8 @@ enum WorkoutProgramsView {
                 let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
                 let resumedEndDate = now.addingTimeInterval(remaining)
                 let elapsedPhaseR = max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum)
-                let phaseDurR: Double = {
-                    let idx = currentPhase.phaseIndex
-                    return Double(currentPhase.isWork ? set.phases[idx].workDuration : set.phases[idx].restDuration)
-                }()
-                let remainingPhaseR = max(0, phaseDurR - elapsedPhaseR)
-                let resumedPhaseEnd = now.addingTimeInterval(remainingPhaseR)
+                let remainingPhaseR = max(0, currentPhase.seconds(in: set) - elapsedPhaseR)
+                let resumedPhaseEnd = currentPhase.endDate(in: set, from: now, remaining: remainingPhaseR)
                 Task { await liveActivity.update(phase: currentPhase.isWork ? 1 : 2, endDate: resumedEndDate, phaseEndDate: resumedPhaseEnd, isPaused: false) }
             }
         }
@@ -905,6 +945,7 @@ enum WorkoutProgramsView {
         @Binding var isPaused: Bool
         @Binding var pausedPhaseAccum: TimeInterval
         @Binding var pausedSessionAccum: TimeInterval
+        var doneTaps: Int = 0
         let onSessionEnd: () async -> Void
 
         @State private var currentTime: Date = Date()
@@ -947,13 +988,13 @@ enum WorkoutProgramsView {
                 // Calculate total session progress (accounting for paused time)
                 let totalSeconds = Double(set.totalSeconds)
                 let elapsedTotal = now.timeIntervalSince(sessionStart) - pausedSessionAccum
-                let progressTotal = max(0.0, min(1.0, elapsedTotal / totalSeconds))
+                let progressTotal = max(0.0, min(1.0, elapsedTotal / max(1, totalSeconds)))
 
-                // Calculate current phase progress (accounting for paused time)
+                // Calculate current phase progress (accounting for paused time); reps step: inner ring full (#165)
                 let phase = set.phases[currentPhase.phaseIndex]
-                let phaseDuration = Double(currentPhase.isWork ? phase.workDuration : phase.restDuration)
+                let phaseDuration = currentPhase.seconds(in: set)
                 let elapsedPhase = now.timeIntervalSince(phaseStart) - pausedPhaseAccum
-                let progressPhase = max(0.0, min(1.0, elapsedPhase / phaseDuration))
+                let progressPhase = currentPhase.isRepsWork(in: set) ? 1.0 : max(0.0, min(1.0, elapsedPhase / phaseDuration))
 
                 ZStack {
                     // Outer ring: total session
@@ -1000,7 +1041,9 @@ enum WorkoutProgramsView {
                             }
                         } else {
                             // During SESSION
-                            if currentPhase.isWork {
+                            if let reps = phase.reps, currentPhase.isWork {
+                                repsCenter(reps: reps, phase: phase)
+                            } else if currentPhase.isWork {
                                 // WORK phase: show flame icon + current exercise
                                 Image(systemName: "flame")
                                     .font(.system(size: 48, weight: .regular))
@@ -1055,6 +1098,11 @@ enum WorkoutProgramsView {
                 stopTimer()
                 cancelScheduled()  // Clean up scheduled sounds on disappear
             }
+            .onChange(of: doneTaps) { _, _ in
+                // #165: "Fertig" (Sperre prueft die Karte); nur im Wiederholungs-Arbeitsschritt
+                guard !isPaused, !finished, currentPhase.isRepsWork(in: set) else { return }
+                advancePhase()
+            }
             .onChange(of: isPaused) { _, newValue in
                 if newValue {  // Paused
                     cancelScheduled()  // Cancel all scheduled sounds
@@ -1065,6 +1113,22 @@ enum WorkoutProgramsView {
             .sheet(isPresented: $showExerciseSheet) {
                 ExerciseDetailSheet(exerciseName: selectedExerciseName, exerciseId: selectedExerciseId)
             }
+        }
+
+        /// #165: Ringmitte bei Wiederholungen: grosse "12×", Name mit ⓘ, Zeile "Wiederholungen".
+        @ViewBuilder
+        private func repsCenter(reps: Int, phase: WorkoutPhase) -> some View {
+            Text("\(reps)×")
+                .font(.system(size: 48, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color.workoutViolet)
+                .accessibilityIdentifier("workout.training.repsCount")
+
+            exerciseNameWithInfoButton(phase)
+
+            Text(NSLocalizedString("Repetitions", comment: "Workout session: label under the repetition count"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("workout.training.repsLabel")
         }
 
         @ViewBuilder
@@ -1168,22 +1232,19 @@ enum WorkoutProgramsView {
             if isPaused { return }
 
             let now = currentTime
-            let phase = set.phases[currentPhase.phaseIndex]
-            let phaseDuration = Double(currentPhase.isWork ? phase.workDuration : phase.restDuration)
+            let timing = RepsStepTiming(isRepsWork: currentPhase.isRepsWork(in: set),
+                                        stepSeconds: Int(currentPhase.seconds(in: set)))
             let elapsed = now.timeIntervalSince(phaseStart) - pausedPhaseAccum
 
             // COUNTDOWN MONITORING (exactly like Frei-Tab)
-            // During WORK phase: play countdown-transition at remaining <= 3.0s
-            if currentPhase.isWork && !countdownTriggered {
-                let remaining = phaseDuration - elapsed
-                if remaining <= 3.0 && remaining > 0 {
-                    countdownTriggered = true
-                    sounds.play(.countdownTransition)
-                    print("[WorkoutPrograms] countdown-transition triggered, remaining: \(remaining)s")
-                }
+            // During WORK phase: play countdown-transition at remaining <= 3.0s (never for reps, #165)
+            if currentPhase.isWork && !countdownTriggered && timing.countdownBeepDue(elapsed: elapsed) {
+                countdownTriggered = true
+                sounds.play(.countdownTransition)
+                print("[WorkoutPrograms] countdown-transition triggered, elapsed: \(elapsed)s")
             }
 
-            if elapsed >= phaseDuration {
+            if timing.isFinished(elapsed: elapsed) {
                 advancePhase()
             }
         }
@@ -1532,7 +1593,7 @@ enum WorkoutProgramsView {
                         .font(.body)
                 }
                 .buttonStyle(.plain)
-                Text("\(phase.workDuration)s")
+                Text(phase.workLabel)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .frame(width: 40, alignment: .trailing)
@@ -1568,9 +1629,7 @@ enum WorkoutProgramsView {
         }
 
         private var totalString: String {
-            let s = draft.totalSeconds
-            let m = s / 60, r = s % 60
-            return String(format: "≈ %d:%02d min", m, r)
+            "≈ " + draft.totalDurationString
         }
 
         var body: some View {
@@ -1623,7 +1682,7 @@ enum WorkoutProgramsView {
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text(LocalizedStringKey(phase.name))
                                                 .foregroundStyle(.primary)
-                                            Text(String(format: NSLocalizedString("Work: %llds  Rest: %llds", comment: ""), Int64(phase.workDuration), Int64(phase.restDuration)))
+                                            Text(String(format: NSLocalizedString("Work: %@  Rest: %llds", comment: "Step row: work (30s or 12×) and rest"), phase.workLabel, Int64(phase.restDuration)))
                                                 .font(.caption)
                                                 .foregroundStyle(.secondary)
                                         }
@@ -1756,8 +1815,17 @@ enum WorkoutProgramsView {
         }
 
         private var totalString: String {
-            let total = draft.workDuration + draft.restDuration
-            return "\(total)s"
+            guard let reps = draft.reps else { return "\(draft.workDuration + draft.restDuration)s" }
+            return "\(reps)× + \(draft.restDuration)s"
+        }
+
+        /// #165: Umschalter "Zeit | Wiederholungen"; zurueck auf Zeit setzt reps = nil, workDuration bleibt.
+        private var repsMode: Binding<Bool> {
+            Binding(get: { draft.reps != nil }, set: { draft.reps = $0 ? (draft.reps ?? 12) : nil })
+        }
+
+        private var repsBinding: Binding<Int> {
+            Binding(get: { draft.reps ?? 12 }, set: { draft.reps = $0 })
         }
 
         /// Selection value: catalog or `claude.*` id, or `ownTag` for a free-text exercise.
@@ -1812,12 +1880,28 @@ enum WorkoutProgramsView {
                             .accessibilityIdentifier("workout.phaseEditor.hintField")
                     }
                     Section(NSLocalizedString("Work", comment: "Section header")) {
-                        HStack {
-                            Text(NSLocalizedString("Duration", comment: "Label"))
-                            Spacer()
-                            WorkoutWheelPicker("", selection: $draft.workDuration, range: 1...600)
-                                .frame(width: 120, height: 100)
-                            Text(NSLocalizedString("s", comment: "Seconds abbreviation")).foregroundStyle(.secondary)
+                        Picker("", selection: repsMode) {
+                            Text(NSLocalizedString("Timed", comment: "Work mode: seconds")).tag(false)
+                            Text(NSLocalizedString("Repetitions", comment: "Work mode: repetitions")).tag(true)
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("workout.phaseEditor.modePicker")
+                        if draft.reps != nil {
+                            HStack {
+                                Text(NSLocalizedString("Count", comment: "Label: number of repetitions"))
+                                Spacer()
+                                WorkoutWheelPicker("", selection: repsBinding, range: WorkoutPhase.repsRange, suffix: "×")
+                                    .frame(width: 120, height: 100)
+                                    .accessibilityIdentifier("workout.phaseEditor.repsPicker")
+                            }
+                        } else {
+                            HStack {
+                                Text(NSLocalizedString("Duration", comment: "Label"))
+                                Spacer()
+                                WorkoutWheelPicker("", selection: $draft.workDuration, range: 1...600)
+                                    .frame(width: 120, height: 100)
+                                Text(NSLocalizedString("s", comment: "Seconds abbreviation")).foregroundStyle(.secondary)
+                            }
                         }
                     }
                     Section(footer: isLastPhase ? Text(NSLocalizedString("Pause is used for pauses between rounds.", comment: "Section footer")) : nil) {
@@ -1875,16 +1959,18 @@ enum WorkoutProgramsView {
         let title: String
         @Binding var selection: Int
         let range: ClosedRange<Int>
+        var suffix = ""
 
-        init(_ title: String, selection: Binding<Int>, range: ClosedRange<Int>) {
+        init(_ title: String, selection: Binding<Int>, range: ClosedRange<Int>, suffix: String = "") {
             self.title = title
             self._selection = selection
             self.range = range
+            self.suffix = suffix
         }
 
         var body: some View {
             Picker(title, selection: $selection) {
-                ForEach(Array(range), id: \.self) { n in Text("\(n)").tag(n) }
+                ForEach(Array(range), id: \.self) { n in Text("\(n)\(suffix)").tag(n) }
             }
             .labelsHidden()
             .pickerStyle(.wheel)
@@ -1921,5 +2007,30 @@ enum WorkoutSaveCheck {
         case .skipped: return false
         case .written(let workout): return workout == nil
         }
+    }
+}
+
+// MARK: - Wiederholungen (#165)
+
+/// Fehltipp-Sperre fuer "Fertig": erst ab 1 s nach Schrittbeginn, nie in der Pause (Vorbild Atem #163).
+enum RepsFinishGate {
+    static func isAllowed(stepElapsed: Double, isPaused: Bool) -> Bool {
+        !isPaused && stepElapsed >= 1.0
+    }
+}
+
+/// Entscheidungshelfer des Abspielers: Countdown-Ton und Auto-Ende eines Schritts.
+/// Ein Wiederholungs-Arbeitsschritt piept nie und endet nie von selbst.
+struct RepsStepTiming {
+    let isRepsWork: Bool
+    let stepSeconds: Int
+
+    func countdownBeepDue(elapsed: Double) -> Bool {
+        let remaining = Double(stepSeconds) - elapsed
+        return !isRepsWork && remaining <= 3.0 && remaining > 0
+    }
+
+    func isFinished(elapsed: Double) -> Bool {
+        !isRepsWork && elapsed >= Double(stepSeconds)
     }
 }

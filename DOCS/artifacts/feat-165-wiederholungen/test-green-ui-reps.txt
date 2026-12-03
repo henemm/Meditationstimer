@@ -1,0 +1,124 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutRepsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-03 05:53:01 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-03 05:53:01 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-03 05:53:02 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:02.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' started (Iteration 1 of 3).
+2026-12-03 06:53:17.206 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    79.31s                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' failed (90.514 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' started (Iteration 2 of 3).
+2026-12-03 06:54:48.629 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    67.08s                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' failed (78.382 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' started (Iteration 3 of 3).
+2026-12-03 06:56:06.987 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    65.93s                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' failed (77.320 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' started (Iteration 1 of 3).
+2026-12-03 06:57:24.302 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    65.69s                                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' failed (76.751 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' started (Iteration 2 of 3).
+2026-12-03 06:58:41.061 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    66.38s                                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' failed (77.476 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' started (Iteration 3 of 3).
+2026-12-03 06:59:58.576 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    66.80s                                                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' failed (78.071 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' started (Iteration 1 of 3).
+2026-12-03 07:01:16.657 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    66.30s                                                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' failed (77.621 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' started (Iteration 2 of 3).
+2026-12-03 07:02:34.265 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    66.02s                                                                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' failed (77.109 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' started (Iteration 3 of 3).
+2026-12-03 07:03:51.374 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:82: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x] : Requested adjust to value '12×' which is not one of the possible values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99 for the picker wheel "3" PickerWheel
+    t =    67.14s                                                                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' failed (78.379 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' started (Iteration 1 of 3).
+2026-12-03 07:05:09.737 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' passed (135.523 seconds).
+Test Suite 'WorkoutRepsUITests' failed at 2026-12-03 07:07:24.166.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-03 07:07:24.176.
+Test Suite 'Selected tests' failed at 2026-12-03 07:07:24.176.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-03 06:53:17.206 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    79.31s                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' failed (90.514 seconds).
+2026-12-03 06:54:48.629 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    67.08s                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' failed (78.382 seconds).
+2026-12-03 06:56:06.987 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    65.93s                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' failed (77.320 seconds).
+2026-12-03 06:57:24.302 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    65.69s                                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' failed (76.751 seconds).
+2026-12-03 06:58:41.061 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    66.38s                                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' failed (77.476 seconds).
+2026-12-03 06:59:58.576 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    66.80s                                                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' failed (78.071 seconds).
+2026-12-03 07:01:16.657 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    66.30s                                                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' failed (77.621 seconds).
+2026-12-03 07:02:34.265 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    66.02s                                                                                     Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' failed (77.109 seconds).
+2026-12-03 07:03:51.374 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    67.14s                                                                                             Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' failed (78.379 seconds).
+2026-12-03 07:05:09.737 xcodebuild[79058:16011882] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'WorkoutRepsUITests' failed at 2026-12-03 07:07:24.166.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-03 07:07:24.176.
+Test Suite 'Selected tests' failed at 2026-12-03 07:07:24.176.
+

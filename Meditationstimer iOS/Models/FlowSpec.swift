@@ -29,6 +29,8 @@ struct FlowStep: Codable, Equatable {
     var say: String?
     /// #163: Schritt ohne Zeitgrenze, endet per Tipp; nil wird nicht kodiert.
     var untilTap: Bool? = nil
+    /// #165: Wiederholungszahl eines Workout-Arbeitsschritts; nil wird nicht kodiert.
+    var reps: Int? = nil
 }
 
 /// Ein Muster aus Schritten, das `rounds`-mal laeuft.
@@ -46,6 +48,11 @@ struct FlowSpec: Codable, Equatable {
 }
 
 extension FlowSpec {
+    /// #165: Gesamtdauer in Sekunden; Tipp-Schritte (seconds 0) zaehlen 0.
+    var totalSeconds: Int {
+        sections.reduce(0) { $0 + $1.steps.reduce(0) { $0 + $1.seconds } * $1.rounds }
+    }
+
     /// Leser-Bruecke Atem: ein Abschnitt je `resolved`-Element (#162);
     /// Halten bei 0 wird ausgelassen, Ein- und Ausatmen immer.
     init(_ preset: AtemView.Preset) {
@@ -67,7 +74,11 @@ extension FlowSpec {
     init(_ set: WorkoutSet) {
         var steps: [FlowStep] = []
         for phase in set.phases {
-            steps.append(FlowStep(cue: .work, seconds: phase.workDuration, text: phase.name, say: phase.hint))
+            if let reps = phase.reps {
+                steps.append(FlowStep(cue: .work, seconds: 0, text: phase.name, say: phase.hint, untilTap: true, reps: reps))
+            } else {
+                steps.append(FlowStep(cue: .work, seconds: phase.workDuration, text: phase.name, say: phase.hint))
+            }
             if phase.restDuration > 0 { steps.append(FlowStep(cue: .rest, seconds: phase.restDuration)) }
         }
         self.init(id: set.id, name: set.name, look: .workout,
