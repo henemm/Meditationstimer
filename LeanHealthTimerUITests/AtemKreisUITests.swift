@@ -281,6 +281,15 @@ final class AtemKreisUITests: XCTestCase {
         let timer = element("atem.session.holdTimer")
         XCTAssertTrue(timer.waitForExistence(timeout: 30), "Halte-Uhr atem.session.holdTimer fehlt im Kreis-Modus")
         XCTAssertTrue(element("atem.session.circle").exists, "Kreis fehlt waehrend des Haltens")
+        // Validierungsbefund: Halte-Uhr muss lesbar IM kleinen Kreis liegen, nicht darueber hinausragen
+        let circleFrame = element("atem.session.circle").frame
+        XCTAssertTrue(circleFrame.contains(timer.frame),
+                      "Halte-Uhr \(timer.frame) ragt aus dem Kreis \(circleFrame)")
+        // Validierungsbefund F001: Hinweis "Tippen zum Beenden" liegt unter dem kleinen Kreis, nicht darin
+        let hint = element("atem.session.holdHint")
+        XCTAssertTrue(hint.waitForExistence(timeout: 5), "Hinweis atem.session.holdHint fehlt im Kreis-Modus")
+        XCTAssertGreaterThanOrEqual(hint.frame.minY, circleFrame.maxY,
+                                    "Hinweis \(hint.frame) liegt nicht unter dem Kreis \(circleFrame)")
         waitUntilHoldTimerPastLock()
         let tap = element("atem.session.holdTap")
         XCTAssertTrue(tap.waitForExistence(timeout: 5), "Tipp-Flaeche atem.session.holdTap fehlt")

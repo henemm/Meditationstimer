@@ -1,6 +1,6 @@
 # Adversary Dialog — feat-164-atem-kreis
 Spec: DOCS/specs/features/feature-164-atem-kreis.md
-Datum: 2026-12-03 08:35
+Datum: 2026-12-03 10:46
 
 ## Checkliste
 - [x] Input: ein Preset mit oder ohne `display`; Wahl im Editor; Sitzungsstart.
@@ -27,111 +27,40 @@ Datum: 2026-12-03 08:35
 ## Dialog
 
 ### Runde 1
-**Adversary:** Diff gelesen (AtemView +106/-11, ClaudeApply +1, xcstrings +4; App-Diff 3 Dateien, 100 Zeilen, unter 250; phaseLayer ca. 20, breathingCircle ca. 12 Zeilen, alle Funktionen unter 50). Unit BreathCircleTests selbst gelaufen: 16 Tests, 0 Fehler (adversary-unit-output.txt). UI AC11 selbst gelaufen: bestanden. Alt-JSON/nil-Kodierung: synthesiertes Codable mit Optional, kein eigener init(from:), Tests AC1/AC2 belegen. Editor: displayBinding schreibt nil bei Ringe, .circle bei Kreis; withSections kopiert self, display bleibt. applyBreath: `index.map{...} ?? nil` ergibt BreathDisplay?, neue Vorgabe nil, Update behaelt display.
-Code reference: Meditationstimer iOS/Models/ClaudeApply.swift:201
-Code reference: Meditationstimer iOS/Tabs/AtemView.swift:190
-Finding F001 (siehe unten): Geometrie. CircularRing paddet um lineWidth 22 im 320er Rahmen: Pfad-Durchmesser 276, Strich 22 mittig, Innenkante-Durchmesser 254. Der Kreis hat Rahmen 256 bei Maßstab 1.0, ragt also je Seite 1 pt in den Sitzungsring (Kommentar im Code behauptet das Gegenteil). Bei Bewegung reduzieren dauerhaft.
-Code reference: Meditationstimer iOS/Tabs/AtemView.swift:799
-**Implementierer:** keine Antwort erforderlich (Isolation).
+**Adversary:**
+Code reference: Meditationstimer iOS/Tabs/AtemView.swift:196 — circleScale: Klemmung max(0,min(1,f)), untilTap vor cue, Kurve und Grenzen wie AC-4/5/6; Unit-Suite BreathCircleTests (17 Tests) im Gesamtlauf `-only-testing:LeanHealthTimerTests`: 787 Tests, 0 Fehler (adv-r6/unit.log).
+Code reference: Meditationstimer iOS/Models/ClaudeApply.swift:201 — `preset.display = index.map { state.presets[$0].display } ?? nil`: Aktualisierung behaelt .circle, neue Vorgabe nil (AC-15).
+Angriff 1 (Bewegung reduzieren, Halten bis Tippen): ReduceMotionEnabled=true gesetzt, `test_AC14_kreisMitHaltenBisTippen` gelaufen (passed, 1 Test, 0 Fehler; adv-r6/test-rm4.log). Bild adv-r6/hold-reducemotion.png: kleiner, voll deckender Kreis, weisse Uhr 0:01 liegt im Kreis, Hinweis "Tippen zum Beenden" mit Oberkante unter dem Kreis. Vorheriger Fehler widerlegt.
+Angriff 2 (AC-13 normales Atmen mit Bewegung reduzieren): AtemView.swift breathingCircle: `fixed = reduceMotion && !untilTap` -> Groesse max fest, Deckkraft = circleScale; Bild adv-r6/einatmen-reducemotion.png (Abschnitt 3, Einatmen): grosser blasser Kreis, Phasenwort sichtbar. Nicht verschlechtert.
+Angriff 3 (Ringe-Modus AC-10, #163): `phaseLayer` Zweig preset.display != .circle behaelt CircularRing/Pfeil/holdCenter-VStack unveraendert (nur Kennungen ergaenzt); test_AC10 passed.
+**Implementierer:**
+(kein Einspruch; keine Aenderung)
 
 ### Runde 2
-**Adversary:** Testgüte der korrigierten UI-Tests: AC14 legt Halten jetzt als Abschnitt 3 an (nach zwei Abschnitten), beendet per Tipp nach Sperre, prueft heldLabel, Wegfall holdTimer und dass die Uebung weiterlaeuft: echt. Schwaeche: prueft nicht, dass der Kreis klein ist (nur Existenz), das deckt nur der Unit-Test circleScale(untilTap) ab; im Code wird isHold als untilTap uebergeben (AtemView.swift:769), korrekt. AC11 wartet jetzt je 20 s auf Einatmen und Ausatmen; das Wort Halten (holdIn/holdOut) wird nur als reine Funktion getestet, nie in der Oberflaeche (Standardrhythmus 4-0-4-0). Tippflaeche: holdTapArea liegt als overlay ueber dem ganzen ZStack, Kreis und Wort liegen darunter; nicht verdeckt, UI-Test tippt sie erfolgreich. Ringe-Modus: Diff liest sich unveraendert, nur Kennungen phaseRing/phaseIcon neu, `.accessibilityElement()` am Ring ergaenzt (kein Layouteffekt). Regression: Hintergrund- und AtemSections-Laeufe zeigen je Test `Test Case ... passed`, `** TEST SUCCEEDED **`, kein Nulllauf. Lokalisierung: Display/Rings/Circle/Hold neu, Inhale/Exhale vorhanden, alle manual/translated, keine doppelten Schluessel (JSON-Pruefung). Screenshot: Mein Versuch (simctl io booted) traf den Home-Bildschirm, weil der UI-Lauf schon beendet war; Datei geloescht, kein Screenshot vorhanden. Optische Lesbarkeit des weissen Phasenworts im kleinsten Kreis (ca. 90 pt) ist deshalb ungeprueft.
-**Implementierer:** keine Antwort erforderlich.
-
-### Runde 3
-**Adversary:** F001-Nachprüfung. Geometrie selbst gerechnet: CircularRing.swift `.padding(lineWidth)` = 22, Rahmen 320 -> Pfad-Durchmesser 320-2*22 = 276; Strich 22 mittig -> Innenkante-Durchmesser 276-22 = 254. Kreis jetzt 246 bei Maßstab 1.0: 4 pt Luft je Seite, kein Überlapp mehr (auch bei Bewegung reduzieren, dort fest Maßstab 1.0). BreathCircleTests erneut: 16 Tests, 0 Fehler, TEST SUCCEEDED (adversary-unit-output-r3.txt). Screenshot: zwei Versuche mit UI-Lauf AC9 (Test bestanden), aber die Sitzungsansicht war zwischen den Aufnahmen nicht zu erwischen (Editor, dann Home-Bildschirm); kein Bild. F002 bleibt LOW und ungeprueft.
-Code reference: Meditationstimer iOS/Tabs/AtemView.swift:797
-Code reference: Meditationstimer iOS/Models/ClaudeApply.swift:201
-**Implementierer:** F001 behoben (Rahmen 246).
+**Adversary:**
+Code reference: Meditationstimer iOS/Tabs/AtemView.swift:811 — holdCenter Kreis-Modus: Uhr 26 pt fest in 246*0.35 = 86 pt Kreis, Hinweis `.fixedSize()` mit `alignmentGuide(.bottom){ $0[.top]-8 }`: Oberkante unabhaengig von der Schriftgroesse unter dem Kreis (Bild bestaetigt bei Standardgroesse). Uhr >= 10:00 ("10:00") ca. 78 pt breit, passt; erst ab "100:00" (ueber 100 Min Halten) ragt sie geringfuegig aus dem Kreis.
+Gesamte UI-Klasse AtemKreisUITests (AC-7, 8, 9, 10, 11, 14), Bewegung reduzieren aus (per defaults read = 0 geprueft): `Executed 6 tests, with 0 failures` (adv-r6/ui-class.log). Sprache EN: Texte per Stringkatalog (LocalizedStringKey "Inhale/Hold/Exhale", NSLocalizedString "Tap to finish"), nicht im UI-Lauf nachgestellt (UNKLAR, kein Defekt).
+Hinweise ohne AC-Verstoss: (a) Bei Bewegung reduzieren steht weisser Text auf blassem Kreis (Deckkraft bis 0.35, Hellmodus), Kontrast gering; durch AC-13 so vorgegeben. (b) Bei sehr grosser Dynamic Type kann der Hinweis (fixedSize, footnote) breiter werden als die Ringinnenflaeche; nur durch Code-Lesen, nicht im Lauf belegt.
+**Implementierer:**
+(kein Einspruch)
 
 ## Herkunft der Vorbedingungen
 
-kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
-
-Hinweis: `Preset.display` wird produktiv nur an zwei Stellen geschrieben: Editor-Binding (Bedingung: Nutzer waehlt Kreis, sonst nil; Test: AtemKreisUITests.test_AC8) und applyBreath (Bedingung: Update uebernimmt Altwert; Test: BreathCircleTests.testAC15_aktualisierungBehaeltKreis).
-
-## Findings
-
-Finding:
-  ID: F001
-  Severity: MEDIUM (behoben in Runde 3)
-  Category: spec_violation
-  Code reference: Meditationstimer iOS/Tabs/AtemView.swift:797
-  Description: Kreisrahmen war 256 bei Innenkante-Durchmesser 254 des Sitzungsrings; jetzt 246.
-  Spec requirement: AC-12 — Kreis hoechstens so gross wie die Innenflaeche des Sitzungsrings
-  Conflict: behoben, 246 < 254.
-  Remediation: umgesetzt.
-
-Finding:
-  ID: F002
-  Severity: LOW
-  Category: edge_case
-  Code reference: Meditationstimer iOS/Tabs/AtemView.swift:785
-  Description: Phasenwort fest weiss in .headline im kleinsten Kreis (ca. 90 pt); bei Bewegung reduzieren kontrastarm moeglich. Kein Screenshot.
-  Spec requirement: AC-11 — Kreismitte zeigt das Phasenwort
-  Conflict: Lesbarkeit ungeprueft, kein Spec-Bruch nachgewiesen.
-  Remediation: Im Simulator-Durchlauf von /60-validate ansehen.
-
-Finding:
-  ID: F003
-  Severity: LOW
-  Category: edge_case
-  Code reference: Meditationstimer iOS/Tabs/AtemView.swift:769
-  Description: Kein UI-Test fuer Wort "Halten", Kreisgroesse beim Halten bis Tippen und Reduce-Motion-Zweig; nur reine Funktionen getestet.
-  Spec requirement: AC-11, AC-13, AC-14
-  Conflict: Verdrahtung ohne Test.
-  Remediation: Optional UI-Test 4-4-4-4.
-
-Confirmation: AC-1 AC-2 AC-3 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:83 — Optional ohne eigenes Codable, Unit gruen.
-Confirmation: AC-4 AC-5 AC-6 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:197 — Kurve, Klemmung, untilTap.
-Confirmation: AC-7 AC-8 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:1085 — Binding nil/.circle.
-Confirmation: AC-9 AC-10 AC-11 AC-14 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:768 — Zweige und Kennungen, UI gruen.
-Confirmation: AC-12 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:797 — 246 < 254.
-Confirmation: AC-13 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:795 — reduceMotion fester Massstab, Deckkraft = circleScale.
-Confirmation: AC-15 — Code reference: Meditationstimer iOS/Models/ClaudeApply.swift:201 — display bleibt, neu nil.
-Confirmation: AC-16 AC-17 — Code reference: Meditationstimer iOS/Tabs/AtemView.swift:59 — Regression gruen, 100 Zeilen, 3 Dateien.
+Keine Vorbedingungen ausser Bewegung reduzieren (vom Pruefer per simctl gesetzt, danach auf false zurueckgesetzt und per defaults read = 0 bestaetigt).
 
 ## Verdict
 
 **VERIFIED**
 
-F001 behoben und nachgerechnet (246 < 254). F002 (Lesbarkeit Phasenwort, kein Screenshot) und F003 (UI-Zweige Halten-Wort/Kreisgröße/Reduce-Motion ohne UI-Test) bleiben LOW und tragen das Verdict nicht; Belege im Simulator-Durchlauf von /60-validate. Unit 16/16, AC-1 bis AC-17 belegt.
-
 ## Geprüfte Dateien
 
 - sha256:d79d23c9a8aa04116a13984afc680e40b4e905917da5de906b276000f723d292  Meditationstimer iOS/Models/ClaudeApply.swift
-- sha256:6be9a0cf67f8566d94d454cf47a73a169db98420d043102c9debb2c52ece409a  Meditationstimer iOS/Tabs/AtemView.swift
+- sha256:5292a7b6e61d05ed97db44c1e47d79d2fbd5e63d86230405cf0182572fd39a72  Meditationstimer iOS/Tabs/AtemView.swift
 
 ## Prüfbasis
 
 - base: 2ebd4b0407da30dbd45d0b9569d8e59f9b50bcaf
 - blob:c818114d483352ad8ebfd8e55b5df1f87b981270  Meditationstimer iOS/Models/ClaudeApply.swift
-- blob:1a72cb6bab94e8676551e524bc830ba6114794d9  Meditationstimer iOS/Tabs/AtemView.swift
+- blob:fa92deb439d1f94ad159b0a925efd4c9f2e751df  Meditationstimer iOS/Tabs/AtemView.swift
 - fp:2dfd0e5c07022dd9c47a6fbcfb7449b8a63b0cb62dfbb470de7f7eaf37d64e19  Meditationstimer iOS/Models/ClaudeApply.swift
-- fp:c0381eef5b4f277655adf1c9cc0575bbcd779109cb71278d8262621f7407d3b4  Meditationstimer iOS/Tabs/AtemView.swift
-
-## Geprüfte Dateien
-
-- sha256:d79d23c9a8aa04116a13984afc680e40b4e905917da5de906b276000f723d292  Meditationstimer iOS/Models/ClaudeApply.swift
-- sha256:6be9a0cf67f8566d94d454cf47a73a169db98420d043102c9debb2c52ece409a  Meditationstimer iOS/Tabs/AtemView.swift
-
-## Prüfbasis
-
-- base: 2ebd4b0407da30dbd45d0b9569d8e59f9b50bcaf
-- blob:c818114d483352ad8ebfd8e55b5df1f87b981270  Meditationstimer iOS/Models/ClaudeApply.swift
-- blob:1a72cb6bab94e8676551e524bc830ba6114794d9  Meditationstimer iOS/Tabs/AtemView.swift
-- fp:2dfd0e5c07022dd9c47a6fbcfb7449b8a63b0cb62dfbb470de7f7eaf37d64e19  Meditationstimer iOS/Models/ClaudeApply.swift
-- fp:c0381eef5b4f277655adf1c9cc0575bbcd779109cb71278d8262621f7407d3b4  Meditationstimer iOS/Tabs/AtemView.swift
-
-## Geprüfte Dateien
-
-- sha256:d79d23c9a8aa04116a13984afc680e40b4e905917da5de906b276000f723d292  Meditationstimer iOS/Models/ClaudeApply.swift
-- sha256:6be9a0cf67f8566d94d454cf47a73a169db98420d043102c9debb2c52ece409a  Meditationstimer iOS/Tabs/AtemView.swift
-
-## Prüfbasis
-
-- base: 2ebd4b0407da30dbd45d0b9569d8e59f9b50bcaf
-- blob:c818114d483352ad8ebfd8e55b5df1f87b981270  Meditationstimer iOS/Models/ClaudeApply.swift
-- blob:1a72cb6bab94e8676551e524bc830ba6114794d9  Meditationstimer iOS/Tabs/AtemView.swift
-- fp:2dfd0e5c07022dd9c47a6fbcfb7449b8a63b0cb62dfbb470de7f7eaf37d64e19  Meditationstimer iOS/Models/ClaudeApply.swift
-- fp:c0381eef5b4f277655adf1c9cc0575bbcd779109cb71278d8262621f7407d3b4  Meditationstimer iOS/Tabs/AtemView.swift
+- fp:814d152fcf2c637a1649e10b92206e26974cec0f52adcc225e011c6131e5f48e  Meditationstimer iOS/Tabs/AtemView.swift

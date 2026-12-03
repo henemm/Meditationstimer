@@ -1,0 +1,917 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,id=9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B" -parallel-testing-enabled NO "-only-testing:LeanHealthTimerUITests/AtemKreisUITests/test_AC14_kreisMitHaltenBisTippen"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 00ae3b13599c8e2d4bf48573c4ce6e95
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/XCBuildData/00ae3b13599c8e2d4bf48573c4ce6e95.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer-iOS-Info.plist (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer-iOS-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/MeditationstimerWidgetExtension.appex -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+2026-12-03 10:18:43.761802+0100 LeanHealthTimerUITests-Runner[98388:16975673] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 10:18:48.595.
+Test Suite 'LeanHealthTimerUITests.xctest' started at 2026-12-03 10:18:48.595.
+Test Suite 'AtemKreisUITests' started at 2026-12-03 10:18:48.595.
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' started.
+    t =     0.00s Start Test at 2026-12-03 10:18:48.597
+    t =     0.03s Set Up
+    t =     0.04s     Open henemm.Meditationstimer-iOS
+    t =     0.04s         Launch henemm.Meditationstimer-iOS
+2026-12-03 10:18:48.807 xcodebuild[98118:16973123] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-03 10:18:48.807 xcodebuild[98118:16973123] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[98388]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3lrUEg/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107724310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3lrUEg/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107758398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.03s             Setting up automation session
+    t =     3.06s             Wait for henemm.Meditationstimer-iOS to idle
+    t =     5.16s     Waiting 1.0s for "OK" Button to exist
+    t =     6.16s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     6.16s             Checking existence of `"OK" Button`
+    t =     6.47s             Capturing element debug description
+    t =     6.47s         Checking existence of `"OK" Button`
+    t =     6.53s     Collecting debug information to assist test failure triage
+    t =     6.53s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =     6.61s     Waiting 1.0s for "Nicht erlauben" Button to exist
+    t =     7.62s         Checking `Expect predicate `existsNoRetry == 1` for object "Nicht erlauben" Button`
+    t =     7.62s             Checking existence of `"Nicht erlauben" Button`
+    t =     7.66s             Capturing element debug description
+    t =     7.67s         Checking existence of `"Nicht erlauben" Button`
+    t =     7.71s     Collecting debug information to assist test failure triage
+    t =     7.71s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =     7.78s     Waiting 1.0s for "Don’t Allow" Button to exist
+    t =     8.79s         Checking `Expect predicate `existsNoRetry == 1` for object "Don’t Allow" Button`
+    t =     8.79s             Checking existence of `"Don’t Allow" Button`
+    t =     8.84s             Capturing element debug description
+    t =     8.84s         Checking existence of `"Don’t Allow" Button`
+    t =     8.88s     Collecting debug information to assist test failure triage
+    t =     8.88s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =     8.95s     Waiting 1.0s for "Don't Allow" Button to exist
+    t =     9.95s         Checking `Expect predicate `existsNoRetry == 1` for object "Don't Allow" Button`
+    t =     9.95s             Checking existence of `"Don't Allow" Button`
+    t =    10.00s             Capturing element debug description
+    t =    10.01s         Checking existence of `"Don't Allow" Button`
+    t =    10.05s     Collecting debug information to assist test failure triage
+    t =    10.05s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =    10.12s     Waiting 0.5s for "OK" Button to exist
+    t =    10.62s         Checking existence of `"OK" Button`
+    t =    11.63s         Checking existence of `"OK" Button` (retry 1)
+    t =    12.64s         Checking existence of `"OK" Button` (retry 2)
+    t =    12.64s     Collecting debug information to assist test failure triage
+    t =    12.64s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =    13.14s         Checking existence of `"Nicht erlauben" Button`
+    t =    14.15s         Checking existence of `"Nicht erlauben" Button` (retry 1)
+    t =    15.15s         Checking existence of `"Nicht erlauben" Button` (retry 2)
+    t =    15.16s     Collecting debug information to assist test failure triage
+    t =    15.16s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =    15.66s         Checking existence of `"Don’t Allow" Button`
+    t =    16.66s         Checking existence of `"Don’t Allow" Button` (retry 1)
+    t =    17.67s         Checking existence of `"Don’t Allow" Button` (retry 2)
+    t =    17.67s     Collecting debug information to assist test failure triage
+    t =    17.67s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =    18.18s         Checking existence of `"Don't Allow" Button`
+    t =    19.18s         Checking existence of `"Don't Allow" Button` (retry 1)
+    t =    20.19s         Checking existence of `"Don't Allow" Button` (retry 2)
+    t =    20.19s     Collecting debug information to assist test failure triage
+    t =    20.19s     Waiting 0.5s for "OK" Button to exist
+    t =    20.69s         Checking existence of `"OK" Button`
+    t =    20.77s     Collecting debug information to assist test failure triage
+    t =    20.77s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =    20.80s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =    21.30s         Checking existence of `"Nicht erlauben" Button`
+    t =    21.32s     Collecting debug information to assist test failure triage
+    t =    21.32s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =    21.34s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =    21.85s         Checking existence of `"Don’t Allow" Button`
+    t =    21.86s     Collecting debug information to assist test failure triage
+    t =    21.86s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =    21.89s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =    22.39s         Checking existence of `"Don't Allow" Button`
+    t =    22.41s     Collecting debug information to assist test failure triage
+    t =    22.41s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =    22.44s Waiting 30.0s for TabBar (First Match) to exist
+    t =    23.47s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =    23.47s         Checking existence of `TabBar (First Match)`
+    t =    23.49s Tap Button (Element at index 0)
+    t =    23.49s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    23.49s     Find the Button (Element at index 0)
+    t =    23.53s     Check for interrupting elements affecting "figure.mind.and.body" Button
+    t =    23.56s     Synthesize event
+    t =    23.97s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    25.62s Waiting 20.0s for "Neues Preset hinzufügen" Button to exist
+    t =    26.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Neues Preset hinzufügen" Button`
+    t =    26.66s         Checking existence of `"Neues Preset hinzufügen" Button`
+    t =    26.70s Find the "Neues Preset hinzufügen" Button
+    t =    26.75s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    26.75s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    26.75s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    26.77s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    26.80s     Synthesize event
+    t =    27.22s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    29.32s Find the "plus.circle.fill" Button
+    t =    29.37s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    29.37s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    29.37s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    29.39s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    29.42s     Synthesize event
+    t =    29.84s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    30.76s Find the "plus.circle.fill" Button
+    t =    30.80s Find the "plus.circle.fill" Button
+    t =    30.84s Find the "plus.circle.fill" Button
+    t =    30.88s Find the "plus.circle.fill" Button
+    t =    30.92s Find the "plus.circle.fill" Button
+    t =    30.97s Find the "plus.circle.fill" Button
+    t =    31.00s Find the "plus.circle.fill" Button
+    t =    31.05s Find the "plus.circle.fill" Button
+    t =    31.08s Find the "plus.circle.fill" Button
+    t =    31.13s Find the "plus.circle.fill" Button
+    t =    31.17s Find the "plus.circle.fill" Button
+    t =    31.20s Tap "plus.circle.fill" Button
+    t =    31.20s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    31.21s     Find the "plus.circle.fill" Button
+    t =    31.24s     Check for interrupting elements affecting "plus.circle.fill" Button
+    t =    31.27s     Synthesize event
+    t =    31.56s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    31.63s Waiting 15.0s for TextField (First Match) to exist
+    t =    32.67s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    32.67s         Checking existence of `TextField (First Match)`
+    t =    32.74s Tap TextField (First Match)
+    t =    32.74s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    32.74s     Find the TextField (First Match)
+    t =    32.78s     Check for interrupting elements affecting "Name" TextField
+    t =    32.96s     Synthesize event
+    t =    33.24s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    33.83s Find the "Name" TextField
+    t =    33.93s Find the "Name" TextField
+    t =    34.00s Type '' into "Name" TextField
+    t =    34.00s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    34.22s     Find the "Name" TextField
+    t =    34.30s     Check for interrupting elements affecting "Name" TextField
+    t =    34.49s     Synthesize event
+    t =    34.86s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    34.86s Type 'Kreis 89551' into "Name" TextField
+    t =    34.86s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    34.86s     Find the "Name" TextField
+    t =    34.93s     Check for interrupting elements affecting "Name" TextField
+    t =    35.00s     Synthesize event
+    t =    35.38s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    35.38s Type '
+' into "Name" TextField
+    t =    35.38s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    35.38s     Find the "Name" TextField
+    t =    35.46s     Check for interrupting elements affecting "Name" TextField
+    t =    35.52s     Synthesize event
+    t =    35.73s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    35.95s Waiting 20.0s for "atem.editor.display" Any to exist
+    t =    36.98s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.display" Any`
+    t =    36.98s         Checking existence of `"atem.editor.display" Any`
+    t =    37.08s Find the "atem.editor.display" Any
+    t =    37.18s Find the "atem.editor.display" SegmentedControl
+    t =    37.28s Find the "atem.editor.display" SegmentedControl
+    t =    37.37s Find the "atem.editor.display" SegmentedControl
+    t =    37.47s Find the "atem.editor.display" SegmentedControl
+    t =    37.57s Find the "atem.editor.display" SegmentedControl
+    t =    37.67s Find the "atem.editor.display" SegmentedControl
+    t =    37.76s Find the "atem.editor.display" SegmentedControl
+    t =    37.86s Find the "atem.editor.display" SegmentedControl
+    t =    37.96s Find the "atem.editor.display" SegmentedControl
+    t =    38.05s Find the "atem.editor.display" SegmentedControl
+    t =    38.15s Find the "atem.editor.display" SegmentedControl
+    t =    38.24s Find the "atem.editor.display" SegmentedControl
+    t =    38.34s Waiting 5.0s for "Kreis" Button to exist
+    t =    39.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Kreis" Button`
+    t =    39.37s         Checking existence of `"Kreis" Button`
+    t =    39.56s Tap "Kreis" Button
+    t =    39.56s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    39.57s     Find the "Kreis" Button
+    t =    39.69s     Check for interrupting elements affecting "Kreis" Button
+    t =    39.76s     Synthesize event
+    t =    40.05s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    41.63s Waiting 20.0s for "atem.editor.addHold" Any to exist
+    t =    42.66s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    42.66s         Checking existence of `"atem.editor.addHold" Any`
+    t =    42.88s         Capturing element debug description
+    t =    43.71s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    43.71s         Checking existence of `"atem.editor.addHold" Any`
+    t =    43.92s         Capturing element debug description
+    t =    44.65s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    44.65s         Checking existence of `"atem.editor.addHold" Any`
+    t =    44.86s         Capturing element debug description
+    t =    45.69s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    45.69s         Checking existence of `"atem.editor.addHold" Any`
+    t =    45.91s         Capturing element debug description
+    t =    46.63s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    46.63s         Checking existence of `"atem.editor.addHold" Any`
+    t =    46.85s         Capturing element debug description
+    t =    47.68s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    47.68s         Checking existence of `"atem.editor.addHold" Any`
+    t =    47.90s         Capturing element debug description
+    t =    48.73s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    48.73s         Checking existence of `"atem.editor.addHold" Any`
+    t =    48.96s         Capturing element debug description
+    t =    49.68s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    49.68s         Checking existence of `"atem.editor.addHold" Any`
+    t =    49.90s         Capturing element debug description
+    t =    50.73s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    50.73s         Checking existence of `"atem.editor.addHold" Any`
+    t =    50.93s         Capturing element debug description
+    t =    51.65s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    51.65s         Checking existence of `"atem.editor.addHold" Any`
+    t =    51.87s         Capturing element debug description
+    t =    52.70s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    52.70s         Checking existence of `"atem.editor.addHold" Any`
+    t =    52.91s         Capturing element debug description
+    t =    53.64s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    53.64s         Checking existence of `"atem.editor.addHold" Any`
+    t =    53.85s         Capturing element debug description
+    t =    54.68s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    54.68s         Checking existence of `"atem.editor.addHold" Any`
+    t =    54.89s         Capturing element debug description
+    t =    55.72s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    55.72s         Checking existence of `"atem.editor.addHold" Any`
+    t =    55.93s         Capturing element debug description
+    t =    56.65s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    56.65s         Checking existence of `"atem.editor.addHold" Any`
+    t =    56.87s         Capturing element debug description
+    t =    57.68s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    57.68s         Checking existence of `"atem.editor.addHold" Any`
+    t =    57.90s         Capturing element debug description
+    t =    58.63s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    58.63s         Checking existence of `"atem.editor.addHold" Any`
+    t =    58.85s         Capturing element debug description
+    t =    59.67s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    59.67s         Checking existence of `"atem.editor.addHold" Any`
+    t =    59.88s         Capturing element debug description
+    t =    60.70s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    60.70s         Checking existence of `"atem.editor.addHold" Any`
+    t =    60.93s         Capturing element debug description
+    t =    61.63s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addHold" Any`
+    t =    61.63s         Checking existence of `"atem.editor.addHold" Any`
+    t =    61.84s         Capturing element debug description
+    t =    61.84s     Checking existence of `"atem.editor.addHold" Any`
+    t =    62.04s Collecting debug information to assist test failure triage
+    t =    62.04s     Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =    62.15s Find the "atem.editor.addHold" Any
+    t =    63.36s     Find the "atem.editor.addHold" Any (retry 1)
+    t =    64.58s     Find the "atem.editor.addHold" Any (retry 2)
+    t =    64.80s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    64.80s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    64.80s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    64.85s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    64.90s     Synthesize event
+    t =    65.32s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    67.43s Find the "atem.editor.addHold" Any
+    t =    67.55s Find the "atem.editor.addHold" Button
+    t =    67.64s Find the "atem.editor.addHold" Button
+    t =    67.73s Find the "atem.editor.addHold" Button
+    t =    67.82s Find the "atem.editor.addHold" Button
+    t =    67.92s Find the "atem.editor.addHold" Button
+    t =    68.01s Find the "atem.editor.addHold" Button
+    t =    68.11s Find the "atem.editor.addHold" Button
+    t =    68.20s Find the "atem.editor.addHold" Button
+    t =    68.29s Find the "atem.editor.addHold" Button
+    t =    68.39s Find the "atem.editor.addHold" Button
+    t =    68.48s Find the "atem.editor.addHold" Button
+    t =    68.57s Tap "atem.editor.addHold" Button
+    t =    68.57s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    68.72s     Find the "atem.editor.addHold" Button
+    t =    68.82s     Check for interrupting elements affecting "atem.editor.addHold" Button
+    t =    69.00s     Synthesize event
+    t =    69.29s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    69.56s Waiting 20.0s for "atem.editor.addSection" Any to exist
+    t =    70.57s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.addSection" Any`
+    t =    70.57s         Checking existence of `"atem.editor.addSection" Any`
+    t =    70.67s Find the "atem.editor.addSection" Any
+    t =    70.78s Find the "atem.editor.addSection" Button
+    t =    70.89s Find the "atem.editor.addSection" Button
+    t =    71.00s Find the "atem.editor.addSection" Button
+    t =    71.11s Find the "atem.editor.addSection" Button
+    t =    71.23s Find the "atem.editor.addSection" Button
+    t =    71.34s Find the "atem.editor.addSection" Button
+    t =    71.46s Find the "atem.editor.addSection" Button
+    t =    71.61s Find the "atem.editor.addSection" Button
+    t =    71.77s Find the "atem.editor.addSection" Button
+    t =    71.93s Find the "atem.editor.addSection" Button
+    t =    72.09s Find the "atem.editor.addSection" Button
+    t =    72.27s Find the "atem.editor.addSection" Button
+    t =    72.46s Tap "atem.editor.addSection" Button
+    t =    72.46s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    72.46s     Find the "atem.editor.addSection" Button
+    t =    72.60s     Check for interrupting elements affecting "atem.editor.addSection" Button
+    t =    72.69s     Synthesize event
+    t =    72.98s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    73.25s Checking existence of `"atem.editor.section.1.inhale" Any`
+    t =    73.54s Waiting 20.0s for "atem.editor.section.1" Any to exist
+    t =    74.57s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1" Any`
+    t =    74.57s         Checking existence of `"atem.editor.section.1" Any`
+    t =    74.69s Find the "atem.editor.section.1" Any
+    t =    74.80s Find the "atem.editor.section.1" Button
+    t =    74.92s Find the "atem.editor.section.1" Button
+    t =    75.03s Find the "atem.editor.section.1" Button
+    t =    75.14s Find the "atem.editor.section.1" Button
+    t =    75.25s Find the "atem.editor.section.1" Button
+    t =    75.37s Find the "atem.editor.section.1" Button
+    t =    75.48s Find the "atem.editor.section.1" Button
+    t =    75.59s Find the "atem.editor.section.1" Button
+    t =    75.70s Find the "atem.editor.section.1" Button
+    t =    75.81s Find the "atem.editor.section.1" Button
+    t =    75.93s Find the "atem.editor.section.1" Button
+    t =    76.04s Find the "atem.editor.section.1" Button
+    t =    76.16s Tap "atem.editor.section.1" Button
+    t =    76.16s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    76.16s     Find the "atem.editor.section.1" Button
+    t =    76.26s     Check for interrupting elements affecting "atem.editor.section.1" Button
+    t =    76.32s     Synthesize event
+    t =    76.61s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    76.93s Waiting 5.0s for "atem.editor.section.1.inhale" Any to exist
+    t =    77.96s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1.inhale" Any`
+    t =    77.96s         Checking existence of `"atem.editor.section.1.inhale" Any`
+    t =    78.07s Waiting 20.0s for "atem.editor.section.1.inhale" Any to exist
+    t =    79.10s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1.inhale" Any`
+    t =    79.10s         Checking existence of `"atem.editor.section.1.inhale" Any`
+    t =    79.20s Find the "atem.editor.section.1.inhale" Any
+    t =    79.35s Find the "atem.editor.section.1.inhale" Picker
+    t =    79.45s Find the "atem.editor.section.1.inhale" Picker
+    t =    79.55s Find the "atem.editor.section.1.inhale" Picker
+    t =    79.64s Find the "atem.editor.section.1.inhale" Picker
+    t =    79.74s Find the "atem.editor.section.1.inhale" Picker
+    t =    79.84s Find the "atem.editor.section.1.inhale" Picker
+    t =    79.94s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.04s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.14s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.24s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.34s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.44s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.54s Find the "atem.editor.section.1.inhale" Picker
+    t =    80.63s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =    81.67s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =    81.67s         Checking existence of `PickerWheel (First Match)`
+    t =    81.76s Set value of PickerWheel (First Match) to 1
+    t =    81.76s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    81.77s     Find the PickerWheel (First Match)
+    t =    81.86s     Check for interrupting elements affecting "4" PickerWheel
+    t =    82.14s     Synthesize event
+    t =    82.17s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    82.19s Waiting 20.0s for "atem.editor.section.1.holdIn" Any to exist
+    t =    83.22s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1.holdIn" Any`
+    t =    83.22s         Checking existence of `"atem.editor.section.1.holdIn" Any`
+    t =    83.32s Find the "atem.editor.section.1.holdIn" Any
+    t =    83.42s Find the "atem.editor.section.1.holdIn" Picker
+    t =    83.51s Find the "atem.editor.section.1.holdIn" Picker
+    t =    83.61s Find the "atem.editor.section.1.holdIn" Picker
+    t =    83.70s Find the "atem.editor.section.1.holdIn" Picker
+    t =    83.80s Find the "atem.editor.section.1.holdIn" Picker
+    t =    83.90s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.00s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.10s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.19s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.29s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.39s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.48s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.58s Find the "atem.editor.section.1.holdIn" Picker
+    t =    84.67s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =    85.71s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =    85.71s         Checking existence of `PickerWheel (First Match)`
+    t =    85.81s Set value of PickerWheel (First Match) to 0
+    t =    85.81s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    85.82s     Find the PickerWheel (First Match)
+    t =    85.91s     Check for interrupting elements affecting "0" PickerWheel
+    t =    86.00s     Synthesize event
+    t =    86.00s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    86.00s Waiting 20.0s for "atem.editor.section.1.exhale" Any to exist
+    t =    87.03s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1.exhale" Any`
+    t =    87.03s         Checking existence of `"atem.editor.section.1.exhale" Any`
+    t =    87.14s Find the "atem.editor.section.1.exhale" Any
+    t =    87.23s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.33s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.43s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.52s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.62s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.72s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.82s Find the "atem.editor.section.1.exhale" Picker
+    t =    87.92s Find the "atem.editor.section.1.exhale" Picker
+    t =    88.01s Find the "atem.editor.section.1.exhale" Picker
+    t =    88.11s Find the "atem.editor.section.1.exhale" Picker
+    t =    88.21s Find the "atem.editor.section.1.exhale" Picker
+    t =    88.31s Find the "atem.editor.section.1.exhale" Picker
+    t =    88.41s Find the "atem.editor.section.1.exhale" Picker
+    t =    88.50s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =    89.53s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =    89.53s         Checking existence of `PickerWheel (First Match)`
+    t =    89.63s Set value of PickerWheel (First Match) to 1
+    t =    89.64s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    89.64s     Find the PickerWheel (First Match)
+    t =    89.73s     Check for interrupting elements affecting "4" PickerWheel
+    t =    89.82s     Synthesize event
+    t =    89.85s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    89.86s Waiting 20.0s for "atem.editor.section.1.holdOut" Any to exist
+    t =    90.90s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1.holdOut" Any`
+    t =    90.90s         Checking existence of `"atem.editor.section.1.holdOut" Any`
+    t =    90.99s Find the "atem.editor.section.1.holdOut" Any
+    t =    91.09s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    91.09s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    91.09s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    91.15s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    91.22s     Synthesize event
+    t =    91.63s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    93.37s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.47s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.55s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.63s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.71s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.80s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.88s Find the "atem.editor.section.1.holdOut" Picker
+    t =    93.97s Find the "atem.editor.section.1.holdOut" Picker
+    t =    94.05s Find the "atem.editor.section.1.holdOut" Picker
+    t =    94.14s Find the "atem.editor.section.1.holdOut" Picker
+    t =    94.22s Find the "atem.editor.section.1.holdOut" Picker
+    t =    94.31s Find the "atem.editor.section.1.holdOut" Picker
+    t =    94.39s Find the "atem.editor.section.1.holdOut" Picker
+    t =    94.47s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =    95.48s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =    95.48s         Checking existence of `PickerWheel (First Match)`
+    t =    95.57s Set value of PickerWheel (First Match) to 0
+    t =    95.57s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    95.57s     Find the PickerWheel (First Match)
+    t =    95.65s     Check for interrupting elements affecting "0" PickerWheel
+    t =    95.73s     Synthesize event
+    t =    95.73s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    95.73s Waiting 20.0s for "atem.editor.section.1.rounds" Any to exist
+    t =    96.75s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.1.rounds" Any`
+    t =    96.75s         Checking existence of `"atem.editor.section.1.rounds" Any`
+    t =    96.84s Find the "atem.editor.section.1.rounds" Any
+    t =    96.93s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.01s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.10s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.18s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.27s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.35s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.44s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.53s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.61s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.70s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.79s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.87s Find the "atem.editor.section.1.rounds" Picker
+    t =    97.96s Find the "atem.editor.section.1.rounds" Picker
+    t =    98.04s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =    99.05s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =    99.05s         Checking existence of `PickerWheel (First Match)`
+    t =    99.14s Set value of PickerWheel (First Match) to 1
+    t =    99.14s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    99.14s     Find the PickerWheel (First Match)
+    t =    99.22s     Check for interrupting elements affecting "10" PickerWheel
+    t =    99.32s     Synthesize event
+    t =    99.44s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    99.45s Checking existence of `"atem.editor.section.3.inhale" Any`
+    t =    99.71s Waiting 20.0s for "atem.editor.section.3" Any to exist
+    t =   100.72s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3" Any`
+    t =   100.73s         Checking existence of `"atem.editor.section.3" Any`
+    t =   100.81s Find the "atem.editor.section.3" Any
+    t =   100.90s Find the "atem.editor.section.3" Button
+    t =   100.99s Find the "atem.editor.section.3" Button
+    t =   101.08s Find the "atem.editor.section.3" Button
+    t =   101.16s Find the "atem.editor.section.3" Button
+    t =   101.25s Find the "atem.editor.section.3" Button
+    t =   101.34s Find the "atem.editor.section.3" Button
+    t =   101.42s Find the "atem.editor.section.3" Button
+    t =   101.51s Find the "atem.editor.section.3" Button
+    t =   101.59s Find the "atem.editor.section.3" Button
+    t =   101.68s Find the "atem.editor.section.3" Button
+    t =   101.77s Find the "atem.editor.section.3" Button
+    t =   101.86s Find the "atem.editor.section.3" Button
+    t =   101.94s Tap "atem.editor.section.3" Button
+    t =   101.94s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   101.95s     Find the "atem.editor.section.3" Button
+    t =   102.03s     Check for interrupting elements affecting "atem.editor.section.3" Button
+    t =   102.11s     Synthesize event
+    t =   102.40s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   102.40s Waiting 5.0s for "atem.editor.section.3.inhale" Any to exist
+    t =   103.40s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3.inhale" Any`
+    t =   103.40s         Checking existence of `"atem.editor.section.3.inhale" Any`
+    t =   103.48s Waiting 20.0s for "atem.editor.section.3.inhale" Any to exist
+    t =   104.51s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3.inhale" Any`
+    t =   104.51s         Checking existence of `"atem.editor.section.3.inhale" Any`
+    t =   104.59s Find the "atem.editor.section.3.inhale" Any
+    t =   104.71s Find the "atem.editor.section.3.inhale" Picker
+    t =   104.79s Find the "atem.editor.section.3.inhale" Picker
+    t =   104.86s Find the "atem.editor.section.3.inhale" Picker
+    t =   104.94s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.01s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.09s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.16s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.24s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.31s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.39s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.46s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.54s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.61s Find the "atem.editor.section.3.inhale" Picker
+    t =   105.68s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =   106.68s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =   106.68s         Checking existence of `PickerWheel (First Match)`
+    t =   106.75s Set value of PickerWheel (First Match) to 30
+    t =   106.75s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   106.75s     Find the PickerWheel (First Match)
+    t =   106.82s     Check for interrupting elements affecting "4" PickerWheel
+    t =   107.08s     Synthesize event
+    t =   107.41s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   107.42s Waiting 20.0s for "atem.editor.section.3.holdIn" Any to exist
+    t =   108.45s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3.holdIn" Any`
+    t =   108.45s         Checking existence of `"atem.editor.section.3.holdIn" Any`
+    t =   108.53s Find the "atem.editor.section.3.holdIn" Any
+    t =   108.61s Find the "atem.editor.section.3.holdIn" Picker
+    t =   108.68s Find the "atem.editor.section.3.holdIn" Picker
+    t =   108.75s Find the "atem.editor.section.3.holdIn" Picker
+    t =   108.82s Find the "atem.editor.section.3.holdIn" Picker
+    t =   108.90s Find the "atem.editor.section.3.holdIn" Picker
+    t =   108.97s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.04s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.13s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.20s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.28s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.35s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.42s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.50s Find the "atem.editor.section.3.holdIn" Picker
+    t =   109.56s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =   110.57s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =   110.57s         Checking existence of `PickerWheel (First Match)`
+    t =   110.65s Set value of PickerWheel (First Match) to 0
+    t =   110.65s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   110.65s     Find the PickerWheel (First Match)
+    t =   110.72s     Check for interrupting elements affecting "0" PickerWheel
+    t =   110.80s     Synthesize event
+    t =   110.81s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   110.81s Waiting 20.0s for "atem.editor.section.3.exhale" Any to exist
+    t =   111.84s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3.exhale" Any`
+    t =   111.84s         Checking existence of `"atem.editor.section.3.exhale" Any`
+    t =   111.92s Find the "atem.editor.section.3.exhale" Any
+    t =   111.99s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.07s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.15s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.22s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.30s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.37s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.45s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.52s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.60s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.67s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.75s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.82s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.90s Find the "atem.editor.section.3.exhale" Picker
+    t =   112.97s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =   113.98s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =   113.98s         Checking existence of `PickerWheel (First Match)`
+    t =   114.07s Set value of PickerWheel (First Match) to 30
+    t =   114.07s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   114.07s     Find the PickerWheel (First Match)
+    t =   114.14s     Check for interrupting elements affecting "4" PickerWheel
+    t =   114.22s     Synthesize event
+    t =   114.51s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   114.52s Waiting 20.0s for "atem.editor.section.3.holdOut" Any to exist
+    t =   115.53s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3.holdOut" Any`
+    t =   115.53s         Checking existence of `"atem.editor.section.3.holdOut" Any`
+    t =   115.62s Find the "atem.editor.section.3.holdOut" Any
+    t =   115.69s Find the "atem.editor.section.3.holdOut" Picker
+    t =   115.77s Find the "atem.editor.section.3.holdOut" Picker
+    t =   115.85s Find the "atem.editor.section.3.holdOut" Picker
+    t =   115.92s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.00s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.07s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.15s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.23s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.30s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.38s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.45s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.53s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.60s Find the "atem.editor.section.3.holdOut" Picker
+    t =   116.67s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =   117.70s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =   117.70s         Checking existence of `PickerWheel (First Match)`
+    t =   117.78s Set value of PickerWheel (First Match) to 0
+    t =   117.78s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   117.78s     Find the PickerWheel (First Match)
+    t =   117.86s     Check for interrupting elements affecting "0" PickerWheel
+    t =   117.93s     Synthesize event
+    t =   117.94s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   117.94s Waiting 20.0s for "atem.editor.section.3.rounds" Any to exist
+    t =   118.94s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.editor.section.3.rounds" Any`
+    t =   118.94s         Checking existence of `"atem.editor.section.3.rounds" Any`
+    t =   119.02s Find the "atem.editor.section.3.rounds" Any
+    t =   119.10s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.18s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.25s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.33s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.41s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.49s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.57s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.65s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.73s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.80s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.88s Find the "atem.editor.section.3.rounds" Picker
+    t =   119.96s Find the "atem.editor.section.3.rounds" Picker
+    t =   120.04s Find the "atem.editor.section.3.rounds" Picker
+    t =   120.10s Waiting 5.0s for PickerWheel (First Match) to exist
+    t =   121.14s     Checking `Expect predicate `existsNoRetry == 1` for object PickerWheel (First Match)`
+    t =   121.14s         Checking existence of `PickerWheel (First Match)`
+    t =   121.23s Set value of PickerWheel (First Match) to 1
+    t =   121.23s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   121.23s     Find the PickerWheel (First Match)
+    t =   121.30s     Check for interrupting elements affecting "10" PickerWheel
+    t =   121.38s     Synthesize event
+    t =   121.50s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   121.51s Waiting 10.0s for "Speichern" Button to exist
+    t =   122.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Speichern" Button`
+    t =   122.53s         Checking existence of `"Speichern" Button`
+    t =   122.61s Tap "Speichern" Button
+    t =   122.61s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   122.61s     Find the "Speichern" Button
+    t =   122.68s     Check for interrupting elements affecting "Speichern" Button
+    t =   122.75s     Synthesize event
+    t =   123.04s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   123.71s Waiting 10.0s for "Kreis 89551" StaticText to exist
+    t =   124.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Kreis 89551" StaticText`
+    t =   124.72s         Checking existence of `"Kreis 89551" StaticText`
+    t =   124.76s Checking existence of `"Kreis 89551" StaticText`
+    t =   124.82s Find the "Kreis 89551" StaticText
+    t =   124.88s Checking existence of `"Kreis 89551" StaticText`
+    t =   124.93s Find the "Kreis 89551" StaticText
+    t =   124.98s Checking existence of `"Kreis 89551" StaticText`
+    t =   125.03s Find the "Kreis 89551" StaticText
+    t =   125.10s Checking existence of `"Kreis 89551" StaticText`
+    t =   125.16s Find the "Kreis 89551" StaticText
+    t =   125.21s Checking existence of `"Kreis 89551" StaticText`
+    t =   125.26s Find the "Kreis 89551" StaticText
+    t =   125.32s Checking existence of `"Kreis 89551" StaticText`
+    t =   125.37s Find the "Kreis 89551" StaticText
+    t =   125.43s Find the "Kreis 89551" StaticText
+    t =   125.48s Find the "Kreis 89551" StaticText
+    t =   125.54s Get all elements bound by index for: Elements matching predicate 'label == "Start"'
+    t =   125.57s Find the Button (Element at index 0)
+    t =   125.60s Find the Button (Element at index 1)
+    t =   125.64s Find the Button (Element at index 2)
+    t =   125.67s Find the Button (Element at index 3)
+    t =   125.72s Find the Button (Element at index 4)
+    t =   125.76s Find the "play.fill" Button
+    t =   125.80s Find the Button (Element at index 5)
+    t =   125.84s Find the "play.fill" Button
+    t =   125.87s Find the Button (Element at index 6)
+    t =   125.91s Find the "play.fill" Button
+    t =   125.95s Tap "play.fill" Button
+    t =   125.95s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   125.95s     Find the "play.fill" Button
+    t =   125.98s     Check for interrupting elements affecting "play.fill" Button
+    t =   126.01s     Synthesize event
+<unknown>:0: warning: -[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =   126.30s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   126.38s Checking existence of `Button (First Match)`
+    t =   126.43s Checking existence of `Button (First Match)`
+    t =   126.48s Waiting 0.3s for Button (First Match) to exist
+    t =   126.78s     Checking existence of `Button (First Match)`
+    t =   126.83s Collecting debug information to assist test failure triage
+    t =   126.83s     Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   126.88s Checking existence of `Button (First Match)`
+    t =   126.93s Checking existence of `Button (First Match)`
+    t =   126.97s Waiting 0.3s for Button (First Match) to exist
+<unknown>:0: warning: -[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen] : This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+    t =   127.27s     Checking existence of `Button (First Match)`
+    t =   127.32s Collecting debug information to assist test failure triage
+    t =   127.32s     Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   127.36s Checking existence of `Button (First Match)`
+    t =   127.41s Checking existence of `Button (First Match)`
+    t =   127.45s Waiting 0.3s for Button (First Match) to exist
+    t =   127.75s     Checking existence of `Button (First Match)`
+    t =   127.80s Collecting debug information to assist test failure triage
+    t =   127.80s     Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   127.84s Checking existence of `Button (First Match)`
+    t =   127.89s Checking existence of `Button (First Match)`
+    t =   127.94s Waiting 0.3s for Button (First Match) to exist
+    t =   128.24s     Checking existence of `Button (First Match)`
+    t =   128.29s Collecting debug information to assist test failure triage
+    t =   128.29s     Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   128.34s Checking existence of `Button (First Match)`
+    t =   128.39s Checking existence of `Button (First Match)`
+    t =   128.44s Waiting 0.3s for Button (First Match) to exist
+    t =   128.74s     Checking existence of `Button (First Match)`
+    t =   128.79s Collecting debug information to assist test failure triage
+    t =   128.79s     Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   128.83s Waiting 30.0s for "atem.session.holdTimer" Any to exist
+    t =   129.85s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.holdTimer" Any`
+    t =   129.85s         Checking existence of `"atem.session.holdTimer" Any`
+    t =   129.89s Checking existence of `"atem.session.circle" Any`
+    t =   129.92s Find the "atem.session.circle" Any
+    t =   129.95s Find the "atem.session.holdTimer" Any
+    t =   129.98s Waiting 30.0s for "atem.session.holdTimer" Any to exist
+    t =   131.01s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.holdTimer" Any`
+    t =   131.01s         Checking existence of `"atem.session.holdTimer" Any`
+    t =   131.04s Find the "atem.session.holdTimer" Any
+    t =   131.07s Find the "atem.session.holdTimer" StaticText
+    t =   131.10s Waiting 5.0s for "atem.session.holdTap" Any to exist
+    t =   132.11s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.holdTap" Any`
+    t =   132.11s         Checking existence of `"atem.session.holdTap" Any`
+    t =   132.15s Tap "atem.session.holdTap" Any
+    t =   132.15s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   132.15s     Find the "atem.session.holdTap" Any
+    t =   132.18s     Check for interrupting elements affecting "atem.session.holdTap" Button
+    t =   132.22s     Synthesize event
+    t =   132.52s     Wait for henemm.Meditationstimer-iOS to idle
+    t =   132.52s Waiting 10.0s for "atem.session.heldLabel" Any to exist
+    t =   133.53s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.heldLabel" Any`
+    t =   133.53s         Checking existence of `"atem.session.heldLabel" Any`
+    t =   133.57s Find the "atem.session.heldLabel" Any
+    t =   133.60s Find the "atem.session.heldLabel" StaticText
+    t =   133.63s Checking existence of `"atem.session.holdTimer" Any`
+    t =   133.73s Checking existence of `"Beenden" Button`
+    t =   133.76s Tear Down
+    t =   133.76s     Checking existence of `"Abbrechen" Button`
+    t =   133.79s     Checking existence of `"Beenden" Button`
+    t =   133.82s     Tap "Beenden" Button
+    t =   133.82s         Wait for henemm.Meditationstimer-iOS to idle
+    t =   133.82s         Find the "Beenden" Button
+    t =   133.85s         Check for interrupting elements affecting "Beenden" Button
+    t =   133.88s         Synthesize event
+    t =   134.18s         Wait for henemm.Meditationstimer-iOS to idle
+    t =   135.03s     Waiting 1.0s for "OK" Button to exist
+    t =   136.03s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =   136.03s             Checking existence of `"OK" Button`
+    t =   136.08s             Capturing element debug description
+    t =   136.08s         Checking existence of `"OK" Button`
+    t =   136.11s     Collecting debug information to assist test failure triage
+    t =   136.11s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   136.17s     Waiting 1.0s for "Nicht erlauben" Button to exist
+    t =   137.17s         Checking `Expect predicate `existsNoRetry == 1` for object "Nicht erlauben" Button`
+    t =   137.17s             Checking existence of `"Nicht erlauben" Button`
+    t =   137.21s             Capturing element debug description
+    t =   137.21s         Checking existence of `"Nicht erlauben" Button`
+    t =   137.24s     Collecting debug information to assist test failure triage
+    t =   137.24s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   137.29s     Waiting 1.0s for "Don’t Allow" Button to exist
+    t =   138.30s         Checking `Expect predicate `existsNoRetry == 1` for object "Don’t Allow" Button`
+    t =   138.30s             Checking existence of `"Don’t Allow" Button`
+    t =   138.34s             Capturing element debug description
+    t =   138.34s         Checking existence of `"Don’t Allow" Button`
+    t =   138.38s     Collecting debug information to assist test failure triage
+    t =   138.38s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   138.43s     Waiting 1.0s for "Don't Allow" Button to exist
+    t =   139.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Don't Allow" Button`
+    t =   139.43s             Checking existence of `"Don't Allow" Button`
+    t =   139.47s             Capturing element debug description
+    t =   139.47s         Checking existence of `"Don't Allow" Button`
+    t =   139.51s     Collecting debug information to assist test failure triage
+    t =   139.51s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+    t =   139.56s     Waiting 0.5s for "OK" Button to exist
+    t =   140.06s         Checking existence of `"OK" Button`
+    t =   141.06s         Checking existence of `"OK" Button` (retry 1)
+    t =   142.06s         Checking existence of `"OK" Button` (retry 2)
+    t =   142.06s     Collecting debug information to assist test failure triage
+    t =   142.06s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =   142.57s         Checking existence of `"Nicht erlauben" Button`
+    t =   143.57s         Checking existence of `"Nicht erlauben" Button` (retry 1)
+    t =   144.58s         Checking existence of `"Nicht erlauben" Button` (retry 2)
+    t =   144.58s     Collecting debug information to assist test failure triage
+    t =   144.58s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =   145.08s         Checking existence of `"Don’t Allow" Button`
+    t =   146.08s         Checking existence of `"Don’t Allow" Button` (retry 1)
+    t =   147.09s         Checking existence of `"Don’t Allow" Button` (retry 2)
+    t =   147.09s     Collecting debug information to assist test failure triage
+    t =   147.09s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =   147.60s         Checking existence of `"Don't Allow" Button`
+    t =   148.60s         Checking existence of `"Don't Allow" Button` (retry 1)
+    t =   149.60s         Checking existence of `"Don't Allow" Button` (retry 2)
+    t =   149.60s     Collecting debug information to assist test failure triage
+    t =   149.60s     Waiting 0.5s for "OK" Button to exist
+    t =   150.10s         Checking existence of `"OK" Button`
+    t =   150.12s     Collecting debug information to assist test failure triage
+    t =   150.12s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =   150.15s     Waiting 0.5s for "Nicht erlauben" Button to exist
+    t =   150.65s         Checking existence of `"Nicht erlauben" Button`
+    t =   150.67s     Collecting debug information to assist test failure triage
+    t =   150.67s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =   150.69s     Waiting 0.5s for "Don’t Allow" Button to exist
+    t =   151.19s         Checking existence of `"Don’t Allow" Button`
+    t =   151.21s     Collecting debug information to assist test failure triage
+    t =   151.21s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =   151.23s     Waiting 0.5s for "Don't Allow" Button to exist
+    t =   151.74s         Checking existence of `"Don't Allow" Button`
+    t =   151.75s     Collecting debug information to assist test failure triage
+    t =   151.75s         Requesting snapshot of accessibility hierarchy for app with pid 98171
+    t =   151.78s     Waiting 3.0s for "Kreis 89551" StaticText to exist
+    t =   152.80s         Checking `Expect predicate `existsNoRetry == 1` for object "Kreis 89551" StaticText`
+    t =   152.80s             Checking existence of `"Kreis 89551" StaticText`
+    t =   152.86s     Find the "Kreis 89551" StaticText
+    t =   152.92s     Find the "Kreis 89551" StaticText
+    t =   152.98s     Get all elements bound by index for: Elements matching predicate '"Bearbeiten" IN identifiers'
+    t =   153.01s     Find the "Bearbeiten" Button
+    t =   153.05s     Find the "Bearbeiten" Button
+    t =   153.08s     Find the "Bearbeiten" Button
+    t =   153.12s     Find the "Bearbeiten" Button
+    t =   153.16s     Find the "ellipsis" Button
+    t =   153.20s     Find the "Bearbeiten" Button
+    t =   153.24s     Find the "ellipsis" Button
+    t =   153.27s     Find the "Bearbeiten" Button
+    t =   153.31s     Find the "ellipsis" Button
+    t =   153.35s     Find the "Bearbeiten" Button
+    t =   153.39s     Find the "ellipsis" Button
+    t =   153.43s     Find the "ellipsis" Button
+    t =   153.47s     Tap "ellipsis" Button
+    t =   153.47s         Wait for henemm.Meditationstimer-iOS to idle
+    t =   153.47s         Find the "ellipsis" Button
+    t =   153.50s         Check for interrupting elements affecting "ellipsis" Button
+    t =   153.54s         Synthesize event
+    t =   153.83s         Wait for henemm.Meditationstimer-iOS to idle
+    t =   154.30s     Waiting 5.0s for "Löschen" Button to exist
+    t =   155.32s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =   155.32s             Checking existence of `"Löschen" Button`
+    t =   155.39s             Capturing element debug description
+    t =   156.39s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =   156.39s             Checking existence of `"Löschen" Button`
+    t =   156.46s             Capturing element debug description
+    t =   157.37s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =   157.37s             Checking existence of `"Löschen" Button`
+    t =   157.43s             Capturing element debug description
+    t =   158.35s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =   158.35s             Checking existence of `"Löschen" Button`
+    t =   158.41s             Capturing element debug description
+    t =   159.30s         Checking `Expect predicate `existsNoRetry == 1` for object "Löschen" Button`
+    t =   159.30s             Checking existence of `"Löschen" Button`
+    t =   159.38s             Capturing element debug description
+    t =   159.38s         Checking existence of `"Löschen" Button`
+    t =   159.45s     Collecting debug information to assist test failure triage
+    t =   159.45s         Requesting snapshot of accessibility hierarchy for app with pid 98502
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' passed (159.871 seconds).
+Test Suite 'AtemKreisUITests' passed at 2026-12-03 10:21:28.469.
+	 Executed 1 test, with 0 failures (0 unexpected) in 159.871 (159.873) seconds
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-03 10:21:28.469.
+	 Executed 1 test, with 0 failures (0 unexpected) in 159.871 (159.874) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 10:21:28.470.
+	 Executed 1 test, with 0 failures (0 unexpected) in 159.871 (159.875) seconds
+2026-12-03 10:21:36.104 xcodebuild[98118:16973123] [MT] IDETestOperationsObserverDebug: 181.100 elapsed -- Testing started completed.
+2026-12-03 10:21:36.104 xcodebuild[98118:16973123] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 10:21:36.104 xcodebuild[98118:16973123] [MT] IDETestOperationsObserverDebug: 181.100 sec, +181.100 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Logs/Test/Test-Lean Health Timer-2026.12.03_10-18-32-+0100.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

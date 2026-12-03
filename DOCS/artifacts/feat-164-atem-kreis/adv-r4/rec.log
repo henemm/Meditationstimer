@@ -1,0 +1,5 @@
+Note: No display specified. Defaulting to display: AB777F89-48BF-4582-9034-CCDE63544650 (screenID: 1, name: LCD)
+Recording started
+
+Error stopping video recorder: Error Domain=NSPOSIXErrorDomain Code=22 "Invalid argument" (Invalid connection UUID specified.) UserInfo={NSDebugDescription=Invalid connection UUID specified., connectionUUID=DD04EADD-5DE9-40A9-9CB4-F88438241964}.
+Recording completed. Writing to disk.

@@ -789,14 +789,16 @@ enum AtemView {
             }
 
             /// #164: gefuellter Kreis in Ringfarbe; Groesse aus `circleScale`, bei "Bewegung reduzieren" fest mit Deckkraft.
+            /// Halten bis Tippen ist ein ruhender Zustand: immer kleiner, voll deckender Kreis (ohne Animation), auch bei "Bewegung reduzieren".
             private func breathingCircle(fraction: Double, untilTap: Bool) -> some View {
                 let cue = cursor.step(in: spec).cue
                 let scale = AtemView.circleScale(cue: cue, fraction: fraction, untilTap: untilTap)
+                let fixed = reduceMotion && !untilTap
                 return Circle()
                     .fill(LinearGradient(colors: [.blue, .cyan], startPoint: .topLeading, endPoint: .bottomTrailing))
                     .frame(width: 246, height: 246)  // Innenkante Sitzungsring: 320 - 3*22 = 254; 4 pt Luft je Seite
-                    .scaleEffect(reduceMotion ? AtemView.circleMaxScale : scale)
-                    .opacity(reduceMotion ? AtemView.circleOpacity(cue: cue, fraction: fraction, untilTap: untilTap) : 1)
+                    .scaleEffect(fixed ? AtemView.circleMaxScale : scale)
+                    .opacity(fixed ? AtemView.circleOpacity(cue: cue, fraction: fraction, untilTap: untilTap) : 1)
                     .accessibilityElement()
                     .accessibilityIdentifier("atem.session.circle")
             }
@@ -804,15 +806,36 @@ enum AtemView {
             static func clock(_ seconds: Int) -> String { String(format: "%d:%02d", seconds / 60, seconds % 60) }
 
             /// Ringmitte beim Halten: hochlaufende Zeit und Hinweis (#163).
+            /// Kreis-Modus (#164): Zeit weiss und kleiner im kleinen Kreis, Hinweis unterhalb des Kreises.
+            @ViewBuilder
             private func holdCenter(now: Date) -> some View {
-                VStack(spacing: 6) {
-                    Text(Self.clock(AtemView.holdElapsedSeconds(phaseStart: phaseStart ?? now, now: now)))
-                        .font(.system(size: 56, weight: .semibold).monospacedDigit())
-                        .foregroundStyle(.tint)
-                        .accessibilityIdentifier("atem.session.holdTimer")
-                    Text(NSLocalizedString("Tap to finish", comment: "Atem session: tap ring to end the hold"))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                let time = Text(Self.clock(AtemView.holdElapsedSeconds(phaseStart: phaseStart ?? now, now: now)))
+                let hint = Text(NSLocalizedString("Tap to finish", comment: "Atem session: tap ring to end the hold"))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                if preset.display == .circle {
+                    let d = 246 * AtemView.circleMinScale  // kleiner Kreis beim Halten
+                    // Uhr exakt in der Mitte; Oberkante des Hinweises 8 pt unter dem Kreis, unabhaengig von der Schriftgroesse
+                    Color.clear.frame(width: d, height: d)
+                        .overlay {
+                            time
+                                .font(.system(size: 26, weight: .semibold).monospacedDigit())
+                                .foregroundStyle(.white)
+                                .accessibilityIdentifier("atem.session.holdTimer")
+                        }
+                        .overlay(alignment: .bottom) {
+                            hint.fixedSize()
+                                .accessibilityIdentifier("atem.session.holdHint")
+                                .alignmentGuide(.bottom) { $0[.top] - 8 }
+                        }
+                } else {
+                    VStack(spacing: 6) {
+                        time
+                            .font(.system(size: 56, weight: .semibold).monospacedDigit())
+                            .foregroundStyle(.tint)
+                            .accessibilityIdentifier("atem.session.holdTimer")
+                        hint
+                    }
                 }
             }
 
