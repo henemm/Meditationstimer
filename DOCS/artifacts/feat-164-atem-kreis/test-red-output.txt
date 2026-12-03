@@ -1,0 +1,320 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2" "-only-testing:LeanHealthTimerTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b00e69be10ce7bbda1dc4d553d3702f6
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/XCBuildData/b00e69be10ce7bbda1dc4d553d3702f6.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer-iOS-Info.plist (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/Meditationstimer-iOS-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/MeditationstimerWidgetExtension.appex -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist
+
+WriteAuxiliaryFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftFileList (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    write-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.LinkFileList (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    write-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.LinkFileList
+
+WriteAuxiliaryFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftConstValuesFileList (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    write-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-OutputFileMap.json (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    write-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-OutputFileMap.json
+
+SwiftDriver LeanHealthTimerTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LeanHealthTimerTests -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j15 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist
+
+SwiftCompile normal arm64 Compiling\ BreathCircleTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:17:34: error: cannot find type 'BreathDisplay' in scope
+ 15 |     private typealias Json = [String: Any]
+ 16 | 
+ 17 |     private func preset(display: BreathDisplay? = nil) -> AtemView.Preset {
+    |                                  `- error: cannot find type 'BreathDisplay' in scope
+ 18 |         AtemView.Preset(id: UUID(uuidString: "11111111-2222-3333-4444-555555555555")!,
+ 19 |                         name: "Kreis", emoji: "🌬️", inhale: 4, holdIn: 2, exhale: 6, holdOut: 0,
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:20:50: error: extra argument 'display' in call
+ 18 |         AtemView.Preset(id: UUID(uuidString: "11111111-2222-3333-4444-555555555555")!,
+ 19 |                         name: "Kreis", emoji: "🌬️", inhale: 4, holdIn: 2, exhale: 6, holdOut: 0,
+ 20 |                         repetitions: 5, display: display)
+    |                                                  `- error: extra argument 'display' in call
+ 21 |     }
+ 22 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:38:24: error: value of type 'AtemView.Preset' has no member 'display'
+ 36 |         """
+ 37 |         let p = try JSONDecoder().decode(AtemView.Preset.self, from: Data(json.utf8))
+ 38 |         XCTAssertNil(p.display, "Alt-JSON ohne display muss nil ergeben (Ringe)")
+    |                        `- error: value of type 'AtemView.Preset' has no member 'display'
+ 39 |         XCTAssertEqual(p.name, "Alt")
+ 40 |         XCTAssertEqual(p.inhale, 4)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:53:39: error: type 'Equatable' has no member 'circle'
+ 51 |         let back = try JSONDecoder().decode(AtemView.Preset.self, from: data)
+ 52 |         XCTAssertEqual(back, p)
+ 53 |         XCTAssertEqual(back.display, .circle)
+    |                                       `- error: type 'Equatable' has no member 'circle'
+ 54 |     }
+ 55 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:73:24: error: value of type 'AtemView.Preset' has no member 'display'
+ 71 |     func testAC3_initOhneDisplayIstNil() {
+ 72 |         let p = AtemView.Preset(name: "X", emoji: "🌬️", inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, repetitions: 3)
+ 73 |         XCTAssertNil(p.display)
+    |                        `- error: value of type 'AtemView.Preset' has no member 'display'
+ 74 |     }
+ 75 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:79:18: error: type 'AtemView' has no member 'circleScale'
+ 77 | 
+ 78 |     private func scale(_ cue: StepCue, _ f: Double, untilTap: Bool = false) -> Double {
+ 79 |         AtemView.circleScale(cue: cue, fraction: f, untilTap: untilTap)
+    |                  `- error: type 'AtemView' has no member 'circleScale'
+ 80 |     }
+ 81 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:160:21: error: no exact matches in call to global function 'XCTAssertEqual'
+158 |             for f in [-1.0, 0, 0.2, 0.5, 0.8, 1, 2] {
+159 |                 for tap in [false, true] {
+160 |                     XCTAssertEqual(AtemView.circleOpacity(cue: cue, fraction: f, untilTap: tap),
+    |                     `- error: no exact matches in call to global function 'XCTAssertEqual'
+161 |                                    AtemView.circleScale(cue: cue, fraction: f, untilTap: tap), accuracy: 1e-9,
+162 |                                    "\(cue) f=\(f) tap=\(tap)")
+
+XCTest.XCTAssertEqual:1:13: note: candidate expects value of type 'T' for parameter #2 (got '_')
+1 | public func XCTAssertEqual<T>(_ expression1: @autoclosure () throws -> T, _ expression2: @autoclosure () throws -> T, accuracy: T, _ message: @autoclosure () -> String = "", file: StaticString = #filePath, line: UInt = #line) where T : FloatingPoint
+  |             `- note: candidate expects value of type 'T' for parameter #2 (got '_')
+
+XCTest.XCTAssertEqual:1:13: note: candidate expects value of type 'T' for parameter #2 (got '_')
+1 | public func XCTAssertEqual<T>(_ expression1: @autoclosure () throws -> T, _ expression2: @autoclosure () throws -> T, accuracy: T, _ message: @autoclosure () -> String = "", file: StaticString = #filePath, line: UInt = #line) where T : Numeric
+  |             `- note: candidate expects value of type 'T' for parameter #2 (got '_')
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:160:45: error: type 'AtemView' has no member 'circleOpacity'
+158 |             for f in [-1.0, 0, 0.2, 0.5, 0.8, 1, 2] {
+159 |                 for tap in [false, true] {
+160 |                     XCTAssertEqual(AtemView.circleOpacity(cue: cue, fraction: f, untilTap: tap),
+    |                                             `- error: type 'AtemView' has no member 'circleOpacity'
+161 |                                    AtemView.circleScale(cue: cue, fraction: f, untilTap: tap), accuracy: 1e-9,
+162 |                                    "\(cue) f=\(f) tap=\(tap)")
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:161:45: error: type 'AtemView' has no member 'circleScale'
+159 |                 for tap in [false, true] {
+160 |                     XCTAssertEqual(AtemView.circleOpacity(cue: cue, fraction: f, untilTap: tap),
+161 |                                    AtemView.circleScale(cue: cue, fraction: f, untilTap: tap), accuracy: 1e-9,
+    |                                             `- error: type 'AtemView' has no member 'circleScale'
+162 |                                    "\(cue) f=\(f) tap=\(tap)")
+163 |                 }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:170:39: error: type 'AtemView' has no member 'circleOpacity'
+168 |     /// Verhalten: Heller beim Einatmen (Ende), blasser beim Ausatmen (Ende).
+169 |     func testAC13_heller_beimEinatmen_blasser_beimAusatmen() {
+170 |         XCTAssertGreaterThan(AtemView.circleOpacity(cue: .inhale, fraction: 1, untilTap: false),
+    |                                       `- error: type 'AtemView' has no member 'circleOpacity'
+171 |                              AtemView.circleOpacity(cue: .inhale, fraction: 0, untilTap: false))
+172 |         XCTAssertLessThan(AtemView.circleOpacity(cue: .exhale, fraction: 1, untilTap: false),
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:171:39: error: type 'AtemView' has no member 'circleOpacity'
+169 |     func testAC13_heller_beimEinatmen_blasser_beimAusatmen() {
+170 |         XCTAssertGreaterThan(AtemView.circleOpacity(cue: .inhale, fraction: 1, untilTap: false),
+171 |                              AtemView.circleOpacity(cue: .inhale, fraction: 0, untilTap: false))
+    |                                       `- error: type 'AtemView' has no member 'circleOpacity'
+172 |         XCTAssertLessThan(AtemView.circleOpacity(cue: .exhale, fraction: 1, untilTap: false),
+173 |                           AtemView.circleOpacity(cue: .exhale, fraction: 0, untilTap: false))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:172:36: error: type 'AtemView' has no member 'circleOpacity'
+170 |         XCTAssertGreaterThan(AtemView.circleOpacity(cue: .inhale, fraction: 1, untilTap: false),
+171 |                              AtemView.circleOpacity(cue: .inhale, fraction: 0, untilTap: false))
+172 |         XCTAssertLessThan(AtemView.circleOpacity(cue: .exhale, fraction: 1, untilTap: false),
+    |                                    `- error: type 'AtemView' has no member 'circleOpacity'
+173 |                           AtemView.circleOpacity(cue: .exhale, fraction: 0, untilTap: false))
+174 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:173:36: error: type 'AtemView' has no member 'circleOpacity'
+171 |                              AtemView.circleOpacity(cue: .inhale, fraction: 0, untilTap: false))
+172 |         XCTAssertLessThan(AtemView.circleOpacity(cue: .exhale, fraction: 1, untilTap: false),
+173 |                           AtemView.circleOpacity(cue: .exhale, fraction: 0, untilTap: false))
+    |                                    `- error: type 'AtemView' has no member 'circleOpacity'
+174 |     }
+175 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:180:33: error: type 'AtemView' has no member 'circleWord'
+178 |     /// Verhalten: Einatmen zeigt "Inhale" (DE Einatmen), Halten nach Ein- und Ausatmen zeigt "Hold", Ausatmen "Exhale".
+179 |     func testAC11_phasenwortSchluessel() {
+180 |         XCTAssertEqual(AtemView.circleWord(for: .inhale), "Inhale")
+    |                                 `- error: type 'AtemView' has no member 'circleWord'
+181 |         XCTAssertEqual(AtemView.circleWord(for: .holdIn), "Hold")
+182 |         XCTAssertEqual(AtemView.circleWord(for: .holdOut), "Hold")
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:181:33: error: type 'AtemView' has no member 'circleWord'
+179 |     func testAC11_phasenwortSchluessel() {
+180 |         XCTAssertEqual(AtemView.circleWord(for: .inhale), "Inhale")
+181 |         XCTAssertEqual(AtemView.circleWord(for: .holdIn), "Hold")
+    |                                 `- error: type 'AtemView' has no member 'circleWord'
+182 |         XCTAssertEqual(AtemView.circleWord(for: .holdOut), "Hold")
+183 |         XCTAssertEqual(AtemView.circleWord(for: .exhale), "Exhale")
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:182:33: error: type 'AtemView' has no member 'circleWord'
+180 |         XCTAssertEqual(AtemView.circleWord(for: .inhale), "Inhale")
+181 |         XCTAssertEqual(AtemView.circleWord(for: .holdIn), "Hold")
+182 |         XCTAssertEqual(AtemView.circleWord(for: .holdOut), "Hold")
+    |                                 `- error: type 'AtemView' has no member 'circleWord'
+183 |         XCTAssertEqual(AtemView.circleWord(for: .exhale), "Exhale")
+184 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:183:33: error: type 'AtemView' has no member 'circleWord'
+181 |         XCTAssertEqual(AtemView.circleWord(for: .holdIn), "Hold")
+182 |         XCTAssertEqual(AtemView.circleWord(for: .holdOut), "Hold")
+183 |         XCTAssertEqual(AtemView.circleWord(for: .exhale), "Exhale")
+    |                                 `- error: type 'AtemView' has no member 'circleWord'
+184 |     }
+185 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:206:24: error: value of type 'AtemView.Preset' has no member 'display'
+204 |         XCTAssertEqual(result, .applied)
+205 |         let p = try XCTUnwrap(state.presets.first)
+206 |         XCTAssertNil(p.display)
+    |                        `- error: value of type 'AtemView.Preset' has no member 'display'
+207 |     }
+208 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:214:26: error: value of type 'AtemView.Preset' has no member 'display'
+212 |         var (state, _) = apply(d1, to: ClaudeApplyState(sets: [], presets: [], exercises: [], log: []),
+213 |                                lastSnapshotAt: nil, now: Date(timeIntervalSince1970: 1_800_000_000))
+214 |         state.presets[0].display = .circle
+    |                          `- error: value of type 'AtemView.Preset' has no member 'display'
+215 |         let d2 = try delivery("k-3", items: [breathItem("claude.atem", rev: 2, name: "B")])
+216 |         let (after, result) = apply(d2, to: state, lastSnapshotAt: nil, now: Date(timeIntervalSince1970: 1_800_000_100))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:214:37: error: cannot infer contextual base in reference to member 'circle'
+212 |         var (state, _) = apply(d1, to: ClaudeApplyState(sets: [], presets: [], exercises: [], log: []),
+213 |                                lastSnapshotAt: nil, now: Date(timeIntervalSince1970: 1_800_000_000))
+214 |         state.presets[0].display = .circle
+    |                                     `- error: cannot infer contextual base in reference to member 'circle'
+215 |         let d2 = try delivery("k-3", items: [breathItem("claude.atem", rev: 2, name: "B")])
+216 |         let (after, result) = apply(d2, to: state, lastSnapshotAt: nil, now: Date(timeIntervalSince1970: 1_800_000_100))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:220:26: error: value of type 'AtemView.Preset' has no member 'display'
+218 |         let p = try XCTUnwrap(after.presets.first)
+219 |         XCTAssertEqual(p.name, "B", "Update muss angewendet sein")
+220 |         XCTAssertEqual(p.display, .circle, "Darstellung Kreis darf durch Claude-Update nicht verloren gehen")
+    |                          `- error: value of type 'AtemView.Preset' has no member 'display'
+221 |     }
+222 | }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift:220:36: error: type 'Equatable' has no member 'circle'
+218 |         let p = try XCTUnwrap(after.presets.first)
+219 |         XCTAssertEqual(p.name, "B", "Update muss angewendet sein")
+220 |         XCTAssertEqual(p.display, .circle, "Darstellung Kreis darf durch Claude-Update nicht verloren gehen")
+    |                                    `- error: type 'Equatable' has no member 'circle'
+221 |     }
+222 | }
+Failed frontend command:
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    builtin-SwiftPerFileCompile BreathCircleTests.swift
+
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/AccountStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/AudioTestModeCoverageTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/AudioTestModeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BackgroundAudioKeeperTests.swift -primary-file /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathSectionsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ChallengeProgressTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ChallengeProgressWriteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ChallengeTodayStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeEditorSpeichernTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeEinstellungenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeKennzeichenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeReminderApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeSyncTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ExerciseCatalogTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/GongVsWorkoutSoundTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/HabitStripTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/HealthKitManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/HealthKitWorkoutEventsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/InMemorySessionStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/LeanHealthTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/LiveActivityContentStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/LocalizationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/NoAlcStreakTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ReminderRouteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ServiceClientTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/SessionDiaryTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/SessionDurationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/ShortcutHandlerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/SmartReminderEngineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/StableDefaultIdsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/StreakManagerJokerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/StreakManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/TrackerDayEntriesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/TrackerMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/TrackerModelTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/TranscriptBuilderTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/TwoPhaseTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutAudioTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutEffortScoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutHealthGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSessionClockTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift -emit-dependencies-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/BreathCircleTests.d -emit-const-values-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/BreathCircleTests.swiftconstvalues -emit-reference-dependencies-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/BreathCircleTests.swiftdeps -serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/BreathCircleTests.dia -target arm64-apple-ios18.5-simulator -module-can-import-version ActivityKit 313.2.9 1.0.0 -disable-cross-import-overlay-search -swift-module-cross-import SwiftData /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/CoreData.swiftoverlay -swift-module-cross-import SwiftData /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/UIKit.swiftoverlay -swift-module-cross-import UserNotifications /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UserNotifications.framework/Modules/UserNotifications.swiftcrossimport/AppIntents.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libAppIntentsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#AppIntentsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftDataMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftDataMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -profile-generate -profile-coverage-mapping -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho -enable-anonymous-context-mangled-names -file-compilation-dir /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name LeanHealthTimerTests -const-gather-protocols-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.2-simulator -target-sdk-version 27.2 -target-sdk-name iphonesimulator27.2 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/BreathCircleTests.o -debug-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -index-unit-output-path /Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/BreathCircleTests.o -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Index.noindex/DataStore -index-system-modules
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LeanHealthTimerTests (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho
+    
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-gvpadfnuepodwyejzncqxrllemzn/Logs/Test/Test-Lean Health Timer-2026.12.02_22-48-21-+0100.xcresult
+
+Testing failed:
+	Cannot find type 'BreathDisplay' in scope
+	Extra argument 'display' in call
+	Value of type 'AtemView.Preset' has no member 'display'
+	Type 'Equatable' has no member 'circle'
+	Value of type 'AtemView.Preset' has no member 'display'
+	Type 'AtemView' has no member 'circleScale'
+	No exact matches in call to global function 'XCTAssertEqual'
+	Type 'AtemView' has no member 'circleOpacity'
+	Type 'AtemView' has no member 'circleScale'
+	Type 'AtemView' has no member 'circleOpacity'
+	Type 'AtemView' has no member 'circleOpacity'
+	Type 'AtemView' has no member 'circleOpacity'
+	Type 'AtemView' has no member 'circleOpacity'
+	Type 'AtemView' has no member 'circleWord'
+	Type 'AtemView' has no member 'circleWord'
+	Type 'AtemView' has no member 'circleWord'
+	Type 'AtemView' has no member 'circleWord'
+	Value of type 'AtemView.Preset' has no member 'display'
+	Value of type 'AtemView.Preset' has no member 'display'
+	Cannot infer contextual base in reference to member 'circle'
+	Value of type 'AtemView.Preset' has no member 'display'
+	Type 'Equatable' has no member 'circle'
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	SwiftCompile normal arm64 Compiling\ BreathCircleTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/BreathCircleTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	Testing project Meditationstimer with scheme Lean Health Timer
+(3 failures)

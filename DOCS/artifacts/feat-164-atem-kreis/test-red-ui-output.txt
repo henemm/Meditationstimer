@@ -1,0 +1,158 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: AtemKreisUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-02 21:49:26 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-02 21:49:26 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:02.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' started (Iteration 1 of 3).
+2026-12-02 22:49:49.781 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:232: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : XCTAssertTrue failed - Phasenring atem.session.phaseRing fehlt im Ringe-Modus
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' failed (79.303 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' started (Iteration 2 of 3).
+2026-12-02 22:51:08.583 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:232: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : XCTAssertTrue failed - Phasenring atem.session.phaseRing fehlt im Ringe-Modus
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' failed (75.205 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' started (Iteration 3 of 3).
+2026-12-02 22:52:23.761 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:232: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : XCTAssertTrue failed - Phasenring atem.session.phaseRing fehlt im Ringe-Modus
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' failed (76.505 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' started (Iteration 1 of 3).
+2026-12-02 22:53:40.271 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 16870
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' failed (119.211 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' started (Iteration 2 of 3).
+2026-12-02 22:55:39.482 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 19525
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' failed (119.120 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' started (Iteration 3 of 3).
+2026-12-02 22:57:38.589 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 21646
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' failed (119.708 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' started (Iteration 1 of 3).
+2026-12-02 22:59:38.298 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 23590
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' failed (119.134 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' started (Iteration 2 of 3).
+2026-12-02 23:01:37.464 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 26488
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' failed (120.726 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' started (Iteration 3 of 3).
+2026-12-02 23:03:38.170 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 29154
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' failed (119.898 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' started (Iteration 1 of 3).
+2026-12-02 23:05:38.070 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 31412
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' failed (119.798 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' started (Iteration 2 of 3).
+2026-12-02 23:07:37.861 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 33129
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' failed (119.937 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' started (Iteration 3 of 3).
+2026-12-02 23:09:37.788 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 34876
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' failed (119.605 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' started (Iteration 1 of 3).
+2026-12-02 23:11:37.388 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 36589
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' failed (119.769 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' started (Iteration 2 of 3).
+2026-12-02 23:13:37.179 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 38396
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' failed (119.405 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' started (Iteration 3 of 3).
+2026-12-02 23:15:36.578 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 40152
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' failed (119.215 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' started (Iteration 1 of 3).
+2026-12-02 23:17:35.755 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 41927
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' failed (120.383 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' started (Iteration 2 of 3).
+2026-12-02 23:19:36.178 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 43818
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' failed (119.645 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' started (Iteration 3 of 3).
+2026-12-02 23:21:35.822 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:66: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"atem.editor.display" IN identifiers'`, given input App element pid: 45749
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' failed (119.479 seconds).
+Test Suite 'AtemKreisUITests' failed at 2026-12-02 23:23:34.241.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-02 23:23:34.241.
+Test Suite 'Selected tests' failed at 2026-12-02 23:23:34.242.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-02 22:49:49.781 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:232: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : XCTAssertTrue failed - Phasenring atem.session.phaseRing fehlt im Ringe-Modus
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' failed (79.303 seconds).
+2026-12-02 22:51:08.583 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:232: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : XCTAssertTrue failed - Phasenring atem.session.phaseRing fehlt im Ringe-Modus
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' failed (75.205 seconds).
+2026-12-02 22:52:23.761 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/AtemKreisUITests.swift:232: error: -[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis] : XCTAssertTrue failed - Phasenring atem.session.phaseRing fehlt im Ringe-Modus
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' failed (76.505 seconds).
+2026-12-02 22:53:40.271 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' failed (119.211 seconds).
+2026-12-02 22:55:39.482 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' failed (119.120 seconds).
+2026-12-02 22:57:38.589 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenInDerErstenPhase]' failed (119.708 seconds).
+2026-12-02 22:59:38.298 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' failed (119.134 seconds).
+2026-12-02 23:01:37.464 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' failed (120.726 seconds).
+2026-12-02 23:03:38.170 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' failed (119.898 seconds).
+2026-12-02 23:05:38.070 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' failed (119.798 seconds).
+2026-12-02 23:07:37.861 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' failed (119.937 seconds).
+2026-12-02 23:09:37.788 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' failed (119.605 seconds).
+2026-12-02 23:11:37.388 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' failed (119.769 seconds).
+2026-12-02 23:13:37.179 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' failed (119.405 seconds).
+2026-12-02 23:15:36.578 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' failed (119.215 seconds).
+2026-12-02 23:17:35.755 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' failed (120.383 seconds).
+2026-12-02 23:19:36.178 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' failed (119.645 seconds).
+2026-12-02 23:21:35.822 xcodebuild[10246:14694899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' failed (119.479 seconds).
+Test Suite 'AtemKreisUITests' failed at 2026-12-02 23:23:34.241.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-02 23:23:34.241.
+Test Suite 'Selected tests' failed at 2026-12-02 23:23:34.242.
+

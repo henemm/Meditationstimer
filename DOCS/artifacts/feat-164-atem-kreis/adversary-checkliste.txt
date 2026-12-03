@@ -1,0 +1,21 @@
+20 Expected-Behavior-Punkte gefunden:
+  1. Input: ein Preset mit oder ohne `display`; Wahl im Editor; Sitzungsstart.
+  2. Output: Kreis-Modus zeigt Sitzungsring plus atmenden Kreis mit Phasenwort; Ringe-Modus unverändert.
+  3. Side effects: `Preset.display` im AppStorage-JSON `atemPresets` (optional, kein neuer Schlüssel); keine neue Berechtigung, kein Audio.
+  4. **AC-1 (Alt-JSON):** Given JSON eines Presets ohne Feld `display`, When es dekodiert wird, Then ist `display == nil` und alle anderen Felder sind unverändert; das Preset wird als Ringe dargestellt.
+  5. **AC-2 (Rundreise):** Given ein Preset mit `display == .circle`, When es kodiert und dekodiert wird, Then ist das Ergebnis gleich; ein Preset mit `display == nil` kodiert das Feld nicht.
+  6. **AC-3 (Init-Default):** Given `Preset(...)` ohne Parameter `display`, Then ist `display == nil`; bestehende Aufrufer kompilieren unverändert.
+  7. **AC-4 (Kurve):** Given `circleScale`, Then gilt: inhale fraction 0 = 0.35 und fraction 1 = 1.0 (monoton steigend); holdIn = 1.0; exhale fraction 0 = 1.0 und fraction 1 = 0.35 (monoton fallend); holdOut = 0.35; die Werte sind an allen Phasengrenzen stetig.
+  8. **AC-5 (Grenzen):** Given `fraction` unter 0 oder über 1, Then wird auf 0…1 geklemmt; das Ergebnis liegt immer in 0.35…1.0.
+  9. **AC-6 (Halten bis Tippen):** Given `untilTap == true`, Then liefert `circleScale` unabhängig von `cue` und `fraction` 0.35.
+  10. **AC-7 (Editor-Umschalter):** Given der Editor einer ein- oder mehrteiligen Übung, Then steht „Darstellung“ direkt unter „Name“ mit Umschalter „Ringe | Kreis“ (`atem.editor.display`), vorgewählt „Ringe“.
+  11. **AC-8 (Speichern):** Given „Kreis“ gewählt und gesichert, When die Übung erneut zum Bearbeiten geöffnet wird, Then ist „Kreis“ gewählt; Given „Ringe“ gewählt und gesichert, Then ist `display == nil` gespeichert.
+  12. **AC-9 (Sitzung Kreis):** Given eine Übung mit „Kreis“, When die Sitzung läuft, Then existiert `atem.session.circle` und der Sitzungsring ist sichtbar; der innere Phasenring und der Pfeil sind nicht sichtbar; `atem.session.roundLabel` und `atem.session.sectionLabel` bleiben wie heute.
+  13. **AC-10 (Sitzung Ringe):** Given eine Übung mit „Ringe“ oder ohne Feld, When die Sitzung läuft, Then existiert `atem.session.circle` nicht und die Darstellung ist wie heute.
+  14. **AC-11 (Phasenwort):** Given der Kreis-Modus, Then zeigt die Kreismitte beim Einatmen „Einatmen“, beim Halten (nach Ein- und Ausatmen) „Halten“, beim Ausatmen „Ausatmen“ (EN „Inhale“/„Hold“/„Exhale“).
+  15. **AC-12 (Nie über den Ring):** Given jede Phase im Kreis-Modus, Then bleibt der Kreis höchstens so groß wie die Innenfläche des Sitzungsrings (Maßstab höchstens 1.0).
+  16. **AC-13 (Bewegung reduzieren):** Given „Bewegung reduzieren“ ist an, Then ist die Kreisgröße konstant und die Deckkraft folgt derselben Kurve wie der Maßstab (heller beim Einatmen, blasser beim Ausatmen); die Deckkraft ist als reine Funktion von `circleScale` testbar.
+  17. **AC-14 (Halten bis Tippen im Kreis):** Given eine Übung im Kreis-Modus mit Halte-Abschnitt, Then ist der Kreis klein, die Halte-Uhr (`atem.session.holdTimer`) und „Tippen zum Beenden“ erscheinen wie heute, ein Tipp auf `atem.session.holdTap` nach der Fehltipp-Sperre beendet das Halten; „Gehalten: m:ss“ (`atem.session.heldLabel`) erscheint wie in #163.
+  18. **AC-15 (Claude-Aktualisierung):** Given eine vorhandene Claude-Vorgabe mit `display == .circle`, When `applyBreath` sie aktualisiert, Then bleibt `display == .circle`; Given eine neue Claude-Vorgabe, Then ist `display == nil`.
+  19. **AC-16 (Regression):** Alle bestehenden Unit-Tests, alle `atem.session.*`-Kennungen und `BackgroundMeditationUITests/test_breathingExercise_backgroundForeground_sessionStillRunning` bleiben grün; Golden-Tests in `FlowSpecBridgeTests` bleiben byte-gleich (Brücke unverändert).
+  20. **AC-17 (Umfang):** Produktiv-Diff höchstens 250 Zeilen App-Code, 3 App-Dateien; keine neue Audiodatei, keine neue Berechtigung.

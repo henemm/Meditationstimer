@@ -1,6 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Display" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Darstellung"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Display"}}}},
+    "Rings" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Ringe"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Rings"}}}},
+    "Circle" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Kreis"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Circle"}}}},
+    "Hold" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Halten"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Hold"}}}},
     "Sections" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abschnitte"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Sections"}}}},
     "＋ Hold until tap" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "＋ Halten bis Tippen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "＋ Hold until tap"}}}},
     "Hold until tap" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Halten bis Tippen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Hold until tap"}}}},

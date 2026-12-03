@@ -1,0 +1,204 @@
+<title>Atem: atmender Kreis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Kopf mit Frage, dann je Variante eine Reihe Telefon-Attrappen (Hell/Dunkel), Heute als Screenshots */
+:root{
+  --page:#f4f5f8; --ink:#16181d; --muted:#5d6470; --line:#dde0e6; --accent:#0a84ff; --pick:#e9f2ff;
+  --a-bg:#f2f2f7; --a-cell:#ffffff; --a-fg:#000; --a-sec:#8a8a8e; --a-sep:#e3e3e8; --a-pill:#e3e3e8; --a-red:#ff3b30; --a-blue:#007aff; --a-ring-bg:#e1e1e6;
+  --t1:#2fc6ff; --t2:#0a8cff;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121417;--ink:#eef0f3;--muted:#9aa1ab;--line:#2a2e35;--pick:#0f2338;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121417;--ink:#eef0f3;--muted:#9aa1ab;--line:#2a2e35;--pick:#0f2338;color-scheme:dark}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:1.7rem;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:70ch;color:var(--muted)}
+.lead p{color:var(--ink)}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--pick);color:var(--accent);margin-bottom:6px;justify-self:start}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:14px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;max-width:270px}
+.shot{width:250px;max-width:100%;border-radius:28px;border:1px solid var(--line)}
+section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+.texts{font-size:.85rem;color:var(--ink);display:grid;gap:2px;margin-top:6px}
+.texts code{font-family:var(--sans);background:var(--pick);padding:0 5px;border-radius:4px}
+
+/* Telefon-Attrappe in App-Farben */
+.ph{width:270px;max-width:100%;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:var(--a-bg);color:var(--a-fg);font-size:13px;position:relative}
+.ph.dark{--a-bg:#1c1c1e;--a-cell:#2c2c2e;--a-fg:#fff;--a-sec:#8d8d93;--a-sep:#3a3a3c;--a-pill:#3a3a3c;--a-red:#ff453a;--a-blue:#0a84ff;--a-ring-bg:#333336}
+.sbody{display:grid;justify-items:center;gap:8px;padding:56px 12px 26px;text-align:center;min-height:470px;align-content:center}
+.x{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#8e8e93;color:#fff;display:grid;place-items:center;font-size:13px}
+.ttl{font-weight:700;font-size:14px}
+.sm{font-size:11.5px;color:var(--a-sec)}
+.end{background:var(--a-red);color:#fff;border-radius:999px;padding:9px 22px;margin-top:6px}
+
+/* Buehne des Kreises */
+.stage{width:210px;height:210px;position:relative;display:grid;place-items:center;margin:6px 0}
+.guide{position:absolute;inset:0;border-radius:50%;border:2px solid var(--a-ring-bg)}
+.orb{position:absolute;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--t1),var(--t2));transform:scale(.45)}
+.word{position:relative;color:#fff;font-weight:600;font-size:17px;display:grid}
+.word span{grid-area:1/1}
+.big{transform:scale(1)}
+.mid{transform:scale(.72)}
+.small{transform:scale(.45)}
+.small-word{color:#fff}
+/* Variante B: Sitzungsring aussen */
+.ringB{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(var(--t2) 0 62%,var(--a-ring-bg) 62% 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 12px),#000 calc(100% - 11px))}
+.stage.b .orb{width:80%;height:80%}
+/* Bewegung reduziert: feste Groesse, Helligkeit wechselt */
+.calm{transform:scale(.8)}
+.dim{opacity:.45}
+
+/* Live-Vorfuehrung: 4 s ein, 2 s halten, 4 s aus, 2 s halten */
+@keyframes breathe{0%{transform:scale(.45)}33.3%{transform:scale(1)}50%{transform:scale(1)}83.3%{transform:scale(.45)}100%{transform:scale(.45)}}
+@keyframes glow{0%{opacity:.45}33.3%{opacity:1}50%{opacity:1}83.3%{opacity:.45}100%{opacity:.45}}
+@keyframes w1{0%,33%{opacity:1}33.4%,100%{opacity:0}}
+@keyframes w2{0%,33.2%{opacity:0}33.3%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes w3{0%,49.9%{opacity:0}50%,83.2%{opacity:1}83.3%,100%{opacity:0}}
+@keyframes w4{0%,83.2%{opacity:0}83.3%,100%{opacity:1}}
+.live .orb{animation:breathe 12s ease-in-out infinite}
+.live.calmlive .orb{animation:glow 12s ease-in-out infinite;transform:scale(.8)}
+.live .word span:nth-child(1){animation:w1 12s linear infinite}
+.live .word span:nth-child(2){animation:w2 12s linear infinite}
+.live .word span:nth-child(3){animation:w3 12s linear infinite}
+.live .word span:nth-child(4){animation:w4 12s linear infinite}
+.stage:not(.live) .word span+span{display:none}
+@media (prefers-reduced-motion:reduce){.live .orb{animation:none}.live .word span{animation:none;opacity:0}.live .word span:first-child{opacity:1}}
+
+/* Editor */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 8px}
+.cap{border-radius:999px;background:var(--a-cell);padding:6px 11px;font-weight:600;font-size:12px}
+.body{padding:2px 10px 14px;display:grid;gap:4px}
+.hd{color:var(--a-sec);font-weight:600;font-size:11.5px;padding:8px 10px 2px}
+.grp{background:var(--a-cell);border-radius:14px;overflow:hidden}
+.cell{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--a-sep);gap:8px}
+.cell:first-child{border-top:0}
+.val{background:var(--a-pill);border-radius:8px;min-width:54px;text-align:center;padding:2px 0;font-variant-numeric:tabular-nums}
+.sec{color:var(--a-sec);font-variant-numeric:tabular-nums}
+.blue{color:var(--a-blue)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--a-pill);border-radius:9px;padding:2px;margin:8px 10px}
+.seg span{text-align:center;padding:5px 0;border-radius:7px;font-weight:600;font-size:12px}
+.seg .on{background:var(--a-cell);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.new{outline:2px dashed var(--accent);outline-offset:2px;border-radius:14px}
+.note{font-size:.78rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="lead" style="display:grid;gap:8px">
+    <span class="tag">#164 · Entwurf zur Freigabe</span>
+    <h1>Atem: atmender Kreis als Darstellung</h1>
+    <p>Neben den beiden Ringen gibt es je Atemübung die Darstellung „Kreis“. Der Kreis wächst beim Einatmen, bleibt beim Halten groß, schrumpft beim Ausatmen und bleibt danach klein. Ringe bleiben für alle bestehenden und neuen Übungen der Standard. Gewählt wird im Bearbeiten-Blatt der Übung.</p>
+  </header>
+
+  <section>
+    <span class="tag">Heute</span>
+    <h2>Zwei Ringe, Pfeil in der Mitte</h2>
+    <p>Außen läuft die ganze Sitzung, innen die aktuelle Phase. Im Bearbeiten-Blatt gibt es keine Wahl der Darstellung.</p>
+    <div class="row">
+      <figure><img class="shot" src="img/heute-sitzung-hell.png" alt="Atem-Sitzung heute, hell: zwei Ringe, Pfeil nach unten, Runde 1 / 3"><figcaption>Sitzung, hell</figcaption></figure>
+      <figure><img class="shot" src="img/heute-sitzung-dunkel.png" alt="Atem-Sitzung heute, dunkel"><figcaption>Sitzung, dunkel</figcaption></figure>
+      <figure><img class="shot" src="img/heute-editor-hell.png" alt="Bearbeiten-Blatt heute: Symbol, Name, Abschnitte, Gesamtdauer"><figcaption>Bearbeiten-Blatt heute</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Entwurf A · Empfehlung</span>
+    <h2>Kreis allein, Phasenwort in der Mitte</h2>
+    <p>Ein gefüllter Kreis in der Farbe der Ringe. Ein dünner grauer Umriss zeigt, wie groß er beim vollen Einatmen wird. In der Mitte steht, was gerade dran ist. Darunter wie heute Runde und Abschnitt. Die erste Attrappe läuft im echten Takt 4-2-4-2.</p>
+    <div class="row">
+      <figure><div class="ph"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Box-Atmung</div>
+        <div class="stage live"><div class="guide"></div><div class="orb"></div><div class="word"><span>Einatmen</span><span>Halten</span><span>Ausatmen</span><span>Halten</span></div></div>
+        <div class="sm">Runde 2 / 6</div><div class="end">Beenden</div></div></div>
+        <figcaption>Hell, läuft im Takt</figcaption></figure>
+      <figure><div class="ph dark"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Box-Atmung</div>
+        <div class="stage"><div class="guide"></div><div class="orb big"></div><div class="word"><span>Halten</span></div></div>
+        <div class="sm">Runde 2 / 6</div><div class="end">Beenden</div></div></div>
+        <figcaption>Dunkel, nach dem Einatmen: Kreis voll</figcaption></figure>
+      <figure><div class="ph dark"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Box-Atmung</div>
+        <div class="stage"><div class="guide"></div><div class="orb mid"></div><div class="word"><span>Ausatmen</span></div></div>
+        <div class="sm">Runde 2 / 6</div><div class="end">Beenden</div></div></div>
+        <figcaption>Dunkel, mitten im Ausatmen</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Neu im Bearbeiten-Blatt</span>
+    <h2>Darstellung: Ringe oder Kreis</h2>
+    <p>Ein Umschalter unter dem Namen. Vorgewählt ist „Ringe“. Die Wahl gilt nur für diese Übung und bleibt gespeichert; gilt auch für Übungen mit mehreren Abschnitten.</p>
+    <div class="row">
+      <figure><div class="ph"><div class="bar"><span class="cap">Abbrechen</span><b>Atemübung</b><span class="cap">Sichern</span></div><div class="body">
+        <div class="hd">Name</div><div class="grp"><div class="cell">Box-Atmung</div></div>
+        <div class="new"><div class="hd">Darstellung</div><div class="grp"><div class="seg"><span>Ringe</span><span class="on">Kreis</span></div></div></div>
+        <div class="hd">Rhythmus (Sekunden)</div><div class="grp">
+          <div class="cell">Einatmen<span class="val">4</span></div><div class="cell">Halten (ein)<span class="val">4</span></div>
+          <div class="cell">Ausatmen<span class="val">4</span></div><div class="cell">Halten (aus)<span class="val">4</span></div></div>
+        <div class="grp" style="margin-top:8px"><div class="cell">Gesamtdauer<span class="sec">≈ 1:36 min</span></div></div>
+      </div></div><figcaption>Hell, „Kreis“ gewählt (gestrichelt = neu)</figcaption></figure>
+      <figure><div class="ph dark"><div class="bar"><span class="cap">Abbrechen</span><b>Atemübung</b><span class="cap">Sichern</span></div><div class="body">
+        <div class="hd">Name</div><div class="grp"><div class="cell">Box-Atmung</div></div>
+        <div class="new"><div class="hd">Darstellung</div><div class="grp"><div class="seg"><span class="on">Ringe</span><span>Kreis</span></div></div></div>
+        <div class="hd">Rhythmus (Sekunden)</div><div class="grp">
+          <div class="cell">Einatmen<span class="val">4</span></div><div class="cell">Halten (ein)<span class="val">4</span></div>
+          <div class="cell">Ausatmen<span class="val">4</span></div><div class="cell">Halten (aus)<span class="val">4</span></div></div>
+        <div class="grp" style="margin-top:8px"><div class="cell">Gesamtdauer<span class="sec">≈ 1:36 min</span></div></div>
+      </div></div><figcaption>Dunkel, Standard „Ringe“</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Sonderfälle in Entwurf A</span>
+    <h2>„Bewegung reduzieren“ und „Halten bis Tippen“</h2>
+    <p>Hat das iPhone „Bewegung reduzieren“ eingeschaltet, bleibt der Kreis gleich groß und wird beim Einatmen heller, beim Ausatmen blasser. Apple zählt Vergrößern und Verkleinern zu den Bewegungen, für die es dann eine ruhigere Alternative geben soll. Beim Luftanhalten bis zum Tippen bleibt der Kreis klein, die Zeit läuft in der Mitte hoch, Tippen beendet wie heute.</p>
+    <div class="row">
+      <figure><div class="ph"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Box-Atmung</div>
+        <div class="stage live calmlive"><div class="guide"></div><div class="orb"></div><div class="word"><span>Einatmen</span><span>Halten</span><span>Ausatmen</span><span>Halten</span></div></div>
+        <div class="sm">Runde 2 / 6</div><div class="end">Beenden</div></div></div>
+        <figcaption>Hell, Bewegung reduziert: nur Helligkeit wechselt</figcaption></figure>
+      <figure><div class="ph dark"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Wim-Hof-Runde</div><div class="sm">Abschnitt 2 von 3 · Luft anhalten</div>
+        <div class="stage"><div class="guide"></div><div class="orb small"></div><div class="word" style="font-size:24px;font-variant-numeric:tabular-nums"><span>1:12</span></div></div>
+        <div class="sm">Tippen zum Beenden</div><div class="end">Beenden</div></div></div>
+        <figcaption>Dunkel, Halten bis Tippen</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <span class="tag">Alternative B</span>
+    <h2>Kreis im Sitzungsring</h2>
+    <p>Wie A, aber der äußere Ring für die ganze Sitzung bleibt um den Kreis herum. Man sieht, wie weit die Übung ist; dafür ist das Bild unruhiger, und der Kreis wird etwas kleiner.</p>
+    <div class="row">
+      <figure><div class="ph"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Box-Atmung</div>
+        <div class="stage b live"><div class="ringB"></div><div class="orb"></div><div class="word"><span>Einatmen</span><span>Halten</span><span>Ausatmen</span><span>Halten</span></div></div>
+        <div class="sm">Runde 2 / 6</div><div class="end">Beenden</div></div></div>
+        <figcaption>Hell, läuft im Takt</figcaption></figure>
+      <figure><div class="ph dark"><div class="x">✕</div><div class="sbody">
+        <div class="ttl">Box-Atmung</div>
+        <div class="stage b"><div class="ringB"></div><div class="orb big"></div><div class="word"><span>Halten</span></div></div>
+        <div class="sm">Runde 2 / 6</div><div class="end">Beenden</div></div></div>
+        <figcaption>Dunkel, nach dem Einatmen</figcaption></figure>
+    </div>
+    <p class="note">Weitere verworfene Alternative: eine einzige Einstellung für alle Atemübungen statt je Übung. Einfacher, aber das Ticket verlangt die Wahl je Übung, und Claude soll sie später je Übung mitliefern können.</p>
+  </section>
+
+  <section>
+    <span class="tag">Neue Texte (Deutsch / Englisch)</span>
+    <div class="texts">
+      <div>Überschrift im Bearbeiten-Blatt: <code>Darstellung</code> / <code>Display</code></div>
+      <div>Umschalter: <code>Ringe</code> / <code>Rings</code> · <code>Kreis</code> / <code>Circle</code></div>
+      <div>Im Kreis je Phase: <code>Einatmen</code> · <code>Halten</code> · <code>Ausatmen</code> (Englisch <code>Inhale</code> · <code>Hold</code> · <code>Exhale</code>)</div>
+      <div>Halten bis Tippen im Kreis: gleiche Texte wie heute (<code>Tippen zum Beenden</code>)</div>
+    </div>
+  </section>
+</div>
