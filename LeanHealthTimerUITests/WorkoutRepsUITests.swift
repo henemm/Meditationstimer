@@ -77,7 +77,10 @@ final class WorkoutRepsUITests: XCTestCase {
         repsButton.tap()
         let wheel = element("workout.phaseEditor.repsPicker")
         XCTAssertTrue(wheel.waitForExistence(timeout: 10), "Rad 'Anzahl' fehlt nach Umschalten")
-        let wheelPicker = app.pickerWheels.firstMatch
+        // Rad nur innerhalb des Anzahl-Pickers suchen: das Rad "Runden" des
+        // darunterliegenden Programm-Editors bleibt im Baum und waere sonst der erste Treffer.
+        let innerWheel = wheel.pickerWheels.firstMatch
+        let wheelPicker = (wheel.elementType == .pickerWheel || !innerWheel.exists) ? wheel : innerWheel
         if wheelPicker.waitForExistence(timeout: 5), (wheelPicker.value as? String) != "12×" {
             wheelPicker.adjust(toPickerWheelValue: "12×")
         }
