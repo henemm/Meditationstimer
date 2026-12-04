@@ -40,6 +40,8 @@ struct CircularRing: View {
     var lineWidth: CGFloat = 20
     var gradient: LinearGradient? = nil
     var background: Color = Color.primary.opacity(0.08)
+    /// #167: Glockenpunkte als Anteil der Dauer (0...1); Ring schrumpft, Punkt sitzt bei 1 - Anteil.
+    var bellMarks: [Double] = []
 
     var body: some View {
         let defaultGradient = LinearGradient(colors: [.blue, .cyan],
@@ -63,8 +65,33 @@ struct CircularRing: View {
                     )
                 )
                 .rotationEffect(.degrees(-90)) // start at top
+
+            if !bellMarks.isEmpty { bellDots }
         }
         // Equal white space around equal to the ring thickness
         .padding(lineWidth)
+    }
+}
+
+private extension CircularRing {
+    /// Orange Punkte auf dem Ring; vergangene (Restanteil <= Position) verblasst.
+    var bellDots: some View {
+        GeometryReader { geo in
+            let radius = min(geo.size.width, geo.size.height) / 2
+            ForEach(Array(bellMarks.enumerated()), id: \.offset) { index, mark in
+                let position = 1 - mark
+                let angle = Angle.degrees(position * 360 - 90)
+                let past = progress <= position
+                Circle()
+                    .fill(Color.orange)
+                    .frame(width: lineWidth * 0.5, height: lineWidth * 0.5)
+                    .opacity(past ? 0.25 : 1)
+                    .position(x: geo.size.width / 2 + radius * CGFloat(cos(angle.radians)),
+                              y: geo.size.height / 2 + radius * CGFloat(sin(angle.radians)))
+                    .accessibilityElement()
+                    .accessibilityIdentifier("meditation.bellMark.\(index + 1)")
+                    .accessibilityValue(past ? "past" : "upcoming")
+            }
+        }
     }
 }

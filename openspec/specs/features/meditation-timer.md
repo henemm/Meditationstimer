@@ -2,7 +2,7 @@
 
 ## Overview
 
-Two-phase meditation timer with customizable durations, audio cues, HealthKit logging, and Live Activity support. Located in the **top section** of the Meditation Tab. The timer runs in foreground-only mode to avoid iOS background execution limits.
+Two-phase meditation timer with customizable durations, audio cues, HealthKit logging, and Live Activity support. Located in the **top section** of the Meditation Tab. The timer keeps running with the screen locked: `BackgroundAudioKeeper` (silent loop, `UIBackgroundModes` audio) keeps the app alive, so gongs and bells still sound.
 
 See `app-navigation.md` for tab structure.
 
@@ -186,11 +186,20 @@ The system SHALL maintain accurate timing regardless of UI interruptions.
 - THEN timer updates every 50ms (Timer.publish interval)
 - AND displayed time is always accurate to the second
 
+## Intervallglocken (#167)
+
+- Einstellung `bellEveryMinutes` (Aus, 1, 2, 3, 5, 10, 15, 20, 30 Min; Standard Aus), Zeile "Glocke" unter dem Rädchen "Ausklang".
+- In der Phase "Dauer" klingt `takt` bei k·Abstand, strikt vor dem Ende der Dauer; nie im Ausklang, nie im Durchlauf eines Gongs.
+- Verpasste Glocken werden nicht im Pulk nachgeholt (höchstens die jüngste, nicht älter als 3 s).
+- Orange Punkte auf dem Ring (vergangene verblasst) und Zeile "Glocke alle N Minuten" unter dem Ring.
+- Zeitpunkte aus `IntervalBells` über die Brücke `FlowSpec(meditationMinutes:bellEveryMinutes:)` (`StepCue.bell`, `FlowLook.meditation`).
+- Spec: `DOCS/specs/features/feature-167-intervallglocken.md`
+
 ## Technical Notes
 
 - **Engine:** `TwoPhaseTimerEngine` with state machine: `.idle` → `.phase1(remaining)` → `.phase2(remaining)` → `.finished`
 - **Date Properties:** `startDate`, `phase1EndDate`, `endDate` for external systems
-- **Foreground-Only:** Timer uses `Timer.publish` which only fires in foreground
+- **Hintergrund:** Der Timer nutzt `Timer.publish`; bei gesperrtem Bildschirm hält `BackgroundAudioKeeper` die App aktiv
 - **App Termination:** Automatic cleanup via `UIApplication.willTerminateNotification`
 - **Audio:** `GongPlayer` searches .caf, .wav, .mp3 in priority order
 - **Completion Handlers:** Used for audio sequencing (gong-Ende → ambient stop)
