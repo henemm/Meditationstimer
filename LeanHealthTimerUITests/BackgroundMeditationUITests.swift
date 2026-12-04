@@ -101,11 +101,9 @@ final class BackgroundMeditationUITests: XCTestCase {
         sessionCloseButton.exists && !progressCounters().isEmpty
     }
 
-    /// Startet eine freie Meditation (Meditation-Tab → play.circle.fill).
-    /// Gibt true zurück wenn die Session läuft (End-Button vorhanden).
-    @discardableResult
     /// Startet die offene Meditation über den gemeinsamen Helfer (räumt das Start-Blatt „Health-Zugriff“
     /// von iOS 27.2 zuerst weg, #167). True, sobald „Beenden“ steht.
+    @discardableResult
     private func startFreeMeditation() -> Bool {
         app.startOpenMeditation()
     }

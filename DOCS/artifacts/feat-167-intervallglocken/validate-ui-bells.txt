@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: IntervalBellsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-04 21:58:15 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-04 21:58:15 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-04 21:58:15 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-04 21:58:16 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' started (Iteration 1 of 3).
+2026-12-04 22:58:42.290 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' passed (40.981 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' started (Iteration 1 of 3).
+2026-12-04 22:59:23.741 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 22:59:55.005 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' passed (63.984 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' started (Iteration 1 of 3).
+2026-12-04 23:00:27.727 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 23:01:01.962 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' passed (68.794 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' started (Iteration 1 of 3).
+2026-12-04 23:01:36.495 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 23:02:10.574 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' passed (68.504 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' started (Iteration 1 of 3).
+2026-12-04 23:02:45.026 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' passed (147.592 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' started (Iteration 1 of 3).
+2026-12-04 23:05:12.593 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' passed (40.471 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' started (Iteration 1 of 3).
+2026-12-04 23:05:53.082 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' passed (26.467 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' started (Iteration 1 of 3).
+2026-12-04 23:06:19.527 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' passed (34.352 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' started (Iteration 1 of 3).
+2026-12-04 23:06:53.884 xcodebuild[8735:102843146] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' passed (87.845 seconds).
+Test Suite 'IntervalBellsUITests' passed at 2026-12-04 23:08:20.646.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-04 23:08:20.647.
+Test Suite 'Selected tests' passed at 2026-12-04 23:08:20.647.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
