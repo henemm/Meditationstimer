@@ -570,6 +570,7 @@ enum WorkoutProgramsView {
                     let phaseEnd = newPhase.endDate(in: set, from: now, remaining: newPhase.seconds(in: set))
                     Task { await liveActivity.update(phase: newPhase.isWork ? 1 : 2, endDate: updatedEndDate, phaseEndDate: phaseEnd, isPaused: false) }
                 }
+                .onChange(of: phaseStart) { _, _ in pausedPhaseAccum = 0 }  // F001: Pause zaehlt nur im eigenen Schritt
                 .frame(minWidth: 280, maxWidth: 360)
                 .padding(16)
             }
