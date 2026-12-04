@@ -28,3 +28,5 @@ UI-Läufe: vorher `pgrep -x xcodebuild` (leer) und `touch /tmp/meditationstimer-
 - PO 2026-12-04: Planke-Test → eigenes Ticket #196, Ausnahme für AC-13 (Kommentar an #165).
 - 2026-12-04 abends: F101 behoben (nur Test: endTrainingIfRunning tippt xmark, restoreTimeSteps in setUp/tearDown mit XCTFail), Belege f101-*.txt. Wartet auf PO „override“ für Adversary Runde 3.
 - 2026-12-04 ~21:40 MEZ: Adversary Runde 3 VERIFIED, qa_gate --checklist PASSED (798/0), Bild adversary-screenshot.png (12× + Fertig), auf origin/main aufgesetzt, Phase phase7_validate. Nächstes: /60-validate #165.
+- Hinweis: lokaler Branch auf origin/main aufgesetzt (55fa168), Push steht noch aus (Remote-Branch hat alten Stand; normaler Push abgelehnt, Force-Push in dieser Sitzung vom Klassifikator gesperrt) — beim PR-Schritt klären.
+- 2026-12-04 ~21:55 MEZ: /60-validate PASS — Unit 797+1 übersprungen/0 Fehler, WorkoutRepsUITests 5/5 auf finalem Stand (`validate-ui-reps-final.txt`), AC-1…AC-12 belegt, Umfang 3 App-Dateien/249 Zeilen. AC-13: Planke-Test PO-Ausnahme (#196); `PhaseEditorView.body` 88 Zeilen (main schon 72) bleibt, Aufteilen sprengt das Budget. Phase phase8_complete.
