@@ -204,3 +204,30 @@ extension XCUIApplication {
         if ok.waitForExistence(timeout: 2) { ok.tap() }
     }
 }
+
+// MARK: - #167 Offene Meditation starten
+
+extension XCUIApplication {
+    /// Startet die offene Meditation (Tab "Meditation", Knopf `play.circle.fill`) und gibt true zurueck,
+    /// sobald die laufende Karte mit "Beenden" steht.
+    /// iOS 27.2: Das Start-Blatt "Health-Zugriff" (nur "Minuten der Achtsamkeit") liegt schon ab dem
+    /// App-Start ueber allem und schluckt Tab- und Play-Tipp; es wird zuerst abgelehnt (#167).
+    /// Danach optional Alert "Health Access" → "Erlauben" und System-Blatt komplett erlauben.
+    func startOpenMeditation() -> Bool {
+        dismissStartHealthSheetIfAny()
+        let meditationTab = tabBars.buttons["Meditation"]
+        guard meditationTab.waitForExistence(timeout: 10) else { return false }
+        meditationTab.tap()
+        let playButton = buttons["play.circle.fill"]
+        guard playButton.waitForExistence(timeout: 5) else { return false }
+        playButton.tap()
+        if healthAccessAlert.waitForExistence(timeout: 5) {
+            healthAccessAlert.buttons.matching(
+                NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")
+            ).firstMatch.tap()
+            if !allowHealthSheetCompletely() { dismissHealthSheetIfAny() }
+        }
+        // Nach dem Health-Blatt kann ein Countdown vor dem Start laufen.
+        return buttons["Beenden"].firstMatch.waitForExistence(timeout: 30)
+    }
+}

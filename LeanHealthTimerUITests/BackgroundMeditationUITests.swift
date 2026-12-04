@@ -14,6 +14,8 @@ final class BackgroundMeditationUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["enable-testing"]
         app.launch()
+        // iOS 27.2: Start-Blatt „Health-Zugriff“ liegt ab dem Start über allem und schluckt Tipps (#167).
+        app.dismissStartHealthSheetIfAny()
     }
 
     override func tearDownWithError() throws {
@@ -102,26 +104,10 @@ final class BackgroundMeditationUITests: XCTestCase {
     /// Startet eine freie Meditation (Meditation-Tab → play.circle.fill).
     /// Gibt true zurück wenn die Session läuft (End-Button vorhanden).
     @discardableResult
+    /// Startet die offene Meditation über den gemeinsamen Helfer (räumt das Start-Blatt „Health-Zugriff“
+    /// von iOS 27.2 zuerst weg, #167). True, sobald „Beenden“ steht.
     private func startFreeMeditation() -> Bool {
-        let meditationTab = app.tabBars.buttons["Meditation"]
-        guard meditationTab.waitForExistence(timeout: 10) else {
-            XCTFail("Meditation-Tab nicht gefunden")
-            return false
-        }
-        meditationTab.tap()
-
-        let playButton = app.buttons["play.circle.fill"]
-        guard playButton.waitForExistence(timeout: 5) else {
-            XCTFail("Play-Button nicht gefunden")
-            return false
-        }
-        playButton.tap()
-
-        // Health-Blatt falls nötig (Alert „Erlauben“ → System-Blatt), kein zweiter Play-Tipp.
-        allowHealthIfAsked()
-
-        // Nach dem Health-Blatt kann ein Countdown vor dem Start laufen.
-        return app.buttons["Beenden"].firstMatch.waitForExistence(timeout: 30)
+        app.startOpenMeditation()
     }
 
     /// Erscheint der Alert „Health Access“, wird er mit „Erlauben“ bestätigt und das

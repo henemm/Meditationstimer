@@ -1,0 +1,77 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: IntervalBellsUITests/testBellRowShowsOffByDefault
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-04 20:46:08 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-04 20:46:08 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-04 20:46:08 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-04 20:46:09 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-04 20:46:10 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' started (Iteration 1 of 3).
+2026-12-04 21:46:40.732 xcodebuild[61068:102339401] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/IntervalBellsUITests.swift:90: error: -[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault] : XCTAssertTrue failed - Zeile meditation.bellInterval fehlt
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' failed (45.638 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' started (Iteration 2 of 3).
+2026-12-04 21:47:25.787 xcodebuild[61068:102339401] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/IntervalBellsUITests.swift:90: error: -[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault] : XCTAssertTrue failed - Zeile meditation.bellInterval fehlt
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' failed (35.727 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' started (Iteration 3 of 3).
+2026-12-04 21:48:01.538 xcodebuild[61068:102339401] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/IntervalBellsUITests.swift:90: error: -[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault] : XCTAssertTrue failed - Zeile meditation.bellInterval fehlt
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' failed (35.567 seconds).
+Test Suite 'IntervalBellsUITests' failed at 2026-12-04 21:48:35.986.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 21:48:35.997.
+Test Suite 'Selected tests' failed at 2026-12-04 21:48:35.998.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-04 21:46:40.732 xcodebuild[61068:102339401] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/IntervalBellsUITests.swift:90: error: -[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault] : XCTAssertTrue failed - Zeile meditation.bellInterval fehlt
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' failed (45.638 seconds).
+2026-12-04 21:47:25.787 xcodebuild[61068:102339401] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/IntervalBellsUITests.swift:90: error: -[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault] : XCTAssertTrue failed - Zeile meditation.bellInterval fehlt
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' failed (35.727 seconds).
+2026-12-04 21:48:01.538 xcodebuild[61068:102339401] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/IntervalBellsUITests.swift:90: error: -[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault] : XCTAssertTrue failed - Zeile meditation.bellInterval fehlt
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' failed (35.567 seconds).
+Test Suite 'IntervalBellsUITests' failed at 2026-12-04 21:48:35.986.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 21:48:35.997.
+Test Suite 'Selected tests' failed at 2026-12-04 21:48:35.998.
+

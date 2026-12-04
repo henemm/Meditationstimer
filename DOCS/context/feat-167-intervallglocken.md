@@ -120,3 +120,23 @@ Neue sichtbare Texte (DE / EN):
 - Auswahlliste beim Antippen: „Aus“, „1 Min“, „2 Min“, „3 Min“, „5 Min“, „10 Min“, „15 Min“, „20 Min“, „30 Min“ (EN „Off“, „1 min“ …).
 - Laufende Meditation (nur Phase Dauer, nur wenn Glocke an und mindestens ein Punkt): unter dem Ring „Glocke alle 5 Minuten“ / „Bell every 5 minutes“ (bei 1: „Glocke jede Minute“ / „Bell every minute“).
 - Ring: orange Punkte an den Glockenzeitpunkten; vergangene verblasst. Kein Punkt am Ende der Dauer; im Ausklang keine Punkte und keine Zeile.
+
+### Phase 4 (TDD RED) — Festlegungen Tech Lead 2026-12-04
+
+**Testumfeld repariert:** Ursache war nicht der Helfer selbst, sondern dass `BackgroundMeditationUITests` das
+Start-Blatt „Health-Zugriff“ (nur „Minuten der Achtsamkeit“, liegt ab App-Start über allem, iOS 27.2) nie wegräumt;
+Tab- und Play-Tipp gingen ins Leere (Video/Baum im xcresult: `HKHealthPrivacyHostAuthorizationView` 35 s lang).
+Neu: `XCUIApplication.startOpenMeditation()` in `HealthSheetHelper.swift` (Start-Blatt ablehnen → Tab → Play →
+optional Alert/Blatt → wartet auf „Beenden“); `BackgroundMeditationUITests` ruft `dismissStartHealthSheetIfAny()`
+im setUp. Beleg: `DOCS/artifacts/feat-167-intervallglocken/helper-red-output.txt` (3/3 rot) →
+`helper-green-output.txt` (grün).
+
+**Schnittstellen (Tests prüfen genau diese):**
+- `enum IntervalBells`: `offsets(durationSeconds:everySeconds:) -> [Int]`;
+  `bellToPlay(elapsed: TimeInterval, offsets:, lastIndex: Int?, tolerance: TimeInterval = 3) -> (play: Int?, lastIndex: Int?)`
+  (Abweichung von Spec `-> Int?`: neuer Zähler wird mitgeliefert, sonst ist „Zähler überspringt“ nicht ausdrückbar);
+  `shouldCheckBell(inPhase1:gongPlayedThisPass:) -> Bool`.
+- `StepCue.bell`; unbekannte Cue-Rohwerte dekodieren zu `.rest`. `FlowLook.meditation`.
+- `FlowSpec(meditationMinutes:bellEveryMinutes:)`: ein Abschnitt, rounds 1, `.rest`-Strecken und `.bell` (seconds 0)
+  abwechselnd, z. B. 20/5 → rest 300, bell, rest 300, bell, rest 300, bell, rest 300; `var bellOffsets: [Int]`.
+- UI-Tests setzen Werte per UserDefaults-Startargument (`-bellEveryMinutes 1 -phase1Minutes 3`), kein App-Code dafür.
