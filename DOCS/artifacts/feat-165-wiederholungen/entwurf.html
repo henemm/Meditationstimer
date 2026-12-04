@@ -1,0 +1,174 @@
+<title>Workout: 12× und Fertig</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Kopf mit Frage, dann je Bildschirm eine Reihe: Heute (Foto) | Entwurf hell | Entwurf dunkel | Alternative */
+:root{
+  --page:#f4f3f8; --ink:#17161d; --muted:#5e5b6b; --line:#dcdae4; --accent:#8e44ad; --pick:#f1e7f7;
+  /* App-Farben iOS hell */
+  --a-bg:#f2f2f7; --a-cell:#ffffff; --a-fg:#000; --a-sec:#8a8a8e; --a-sep:#e3e3e8; --a-pill:#ececf0;
+  --a-red:#ff3b30; --a-blue:#007aff; --a-violet:#9b4fc0; --a-violet-soft:#d9c3e6;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#131217;--ink:#efedf4;--muted:#a19dae;--line:#2c2a33;--pick:#2a1d33;--accent:#c47ee6;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#131217;--ink:#efedf4;--muted:#a19dae;--line:#2c2a33;--pick:#2a1d33;--accent:#c47ee6;color-scheme:dark}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:1.7rem;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:68ch;color:var(--muted)}
+.lead{display:grid;gap:10px}
+.lead p{color:var(--ink)}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--pick);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:14px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:.8rem;color:var(--muted);text-align:center;max-width:250px}
+.shot{width:240px;max-width:100%;border-radius:28px;border:1px solid var(--line)}
+section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+button.t{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--pick);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;justify-self:start}
+button.t:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Telefon-Attrappe */
+.ph{width:250px;max-width:100%;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:var(--a-bg);color:var(--a-fg);font-size:13px}
+.ph.dark{--a-bg:#000;--a-cell:#1c1c1e;--a-fg:#fff;--a-sec:#8d8d93;--a-sep:#38383a;--a-pill:#3a3a3c;--a-red:#ff453a;--a-blue:#0a84ff;--a-violet:#bf5af2;--a-violet-soft:#4a2b5c}
+.scr{padding:18px 14px 20px;display:grid;gap:12px;justify-items:center}
+.ttl{font-weight:600;font-size:15px;text-align:center}
+.sec{color:var(--a-sec);font-variant-numeric:tabular-nums;font-size:12px;text-align:center}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:0;text-align:center}
+.big{font-size:44px;font-weight:700;color:var(--a-violet);line-height:1;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:10px}
+.pill{border:0;border-radius:999px;padding:9px 20px;font-weight:600;font-size:15px;color:#fff;font-family:var(--sans)}
+.red{background:var(--a-red)} .vio{background:var(--a-violet)}
+.card{background:var(--a-cell);border-radius:16px;padding:14px;width:100%;box-sizing:border-box;display:grid;gap:8px;text-align:center}
+.kind{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--a-sec)}
+/* Formular */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 6px;font-size:13px}
+.nav b{font-size:13.5px}
+.nav .blue{color:var(--a-blue)}
+.body{padding:0 10px 14px;display:grid;gap:4px}
+.hd{color:var(--a-sec);font-weight:600;font-size:11px;padding:8px 10px 2px;text-transform:uppercase;letter-spacing:.03em}
+.grp{background:var(--a-cell);border-radius:12px;overflow:hidden}
+.cell{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--a-sep);gap:8px}
+.cell:first-child{border-top:0}
+.val{background:var(--a-pill);border-radius:8px;min-width:50px;text-align:center;padding:2px 6px;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--a-pill);border-radius:8px;padding:2px;width:100%;font-size:12px;text-align:center}
+.seg span{padding:4px 0;border-radius:6px}
+.seg .on{background:var(--a-cell);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sw{width:34px;height:20px;border-radius:999px;background:#34c759;position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.mut{color:var(--a-sec)}
+.texts{display:grid;gap:4px;font-size:14px}
+.texts code{background:var(--pick);color:var(--ink);padding:1px 6px;border-radius:5px;font-family:inherit;font-weight:600}
+</style>
+
+<div class="wrap">
+<div class="lead">
+  <span class="tag">Entwurf zur Freigabe · #165</span>
+  <h1>Workout-Übung nach Wiederholungen</h1>
+  <p>Eine Übung kann statt Sekunden eine Zahl haben, zum Beispiel 12 Liegestütze. Während der Übung läuft dann kein Countdown, die Zahl steht groß in den Ringen. Ein Tipp auf „Fertig“ führt zur Pause und zur nächsten Übung. Übungen nach Zeit bleiben genau wie heute. Apple Health bekommt die tatsächlich gebrauchte Zeit wie bisher.</p>
+  <p>Grundlage ist der gewählte Entwurf A2 aus dem Formenkatalog. Der Seitenwechsel kommt erst im nächsten Schritt.</p>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</div>
+
+<!-- 1 Sitzung -->
+<section>
+  <h2>1 · Während der Übung</h2>
+  <p>Die Ringe bleiben. Der äußere Ring zeigt weiter den Fortschritt des ganzen Programms. Der innere Ring steht voll, weil es kein Zeitende gibt. In der Mitte steht statt der Flamme die Zahl, darunter wie heute der Name der Übung. „Fertig“ steht neben „Pause“.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-sitzung-hell.png" data-dark="img/heute-sitzung-dunkel.png" data-light="img/heute-sitzung-hell.png" alt="Workout heute: zwei lila Ringe, Flamme in der Mitte, roter Pause-Knopf"><figcaption>Heute: Übung nach Zeit, Flamme in der Mitte</figcaption></figure>
+
+    <figure><div class="ph"><div class="scr">
+      <div class="ttl">Core Circuit</div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--a-pill)" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--a-violet)" stroke-width="8" stroke-dasharray="276" stroke-dashoffset="250" stroke-linecap="round" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="33" fill="none" stroke="var(--a-violet-soft)" stroke-width="6"/></svg>
+        <div class="c"><div class="big">12×</div><div style="font-weight:600;font-size:14px">Liegestütze <span style="color:var(--a-violet)">ⓘ</span></div><div class="sec">Wiederholungen</div></div></div>
+      <div class="sec">Übung 2 / 6<br>Runde 1 / 3</div>
+      <div class="btns"><button class="pill red" type="button">Pause</button><button class="pill vio" type="button">Fertig</button></div>
+    </div></div><figcaption><b>Empfehlung</b>, hell</figcaption></figure>
+
+    <figure><div class="ph dark"><div class="scr">
+      <div class="ttl">Core Circuit</div>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--a-pill)" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--a-violet)" stroke-width="8" stroke-dasharray="276" stroke-dashoffset="250" stroke-linecap="round" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="33" fill="none" stroke="var(--a-violet-soft)" stroke-width="6"/></svg>
+        <div class="c"><div class="big">12×</div><div style="font-weight:600;font-size:14px">Liegestütze <span style="color:var(--a-violet)">ⓘ</span></div><div class="sec">Wiederholungen</div></div></div>
+      <div class="sec">Übung 2 / 6<br>Runde 1 / 3</div>
+      <div class="btns"><button class="pill red" type="button">Pause</button><button class="pill vio" type="button">Fertig</button></div>
+    </div></div><figcaption><b>Empfehlung</b>, dunkel</figcaption></figure>
+
+    <figure><div class="ph"><div class="scr">
+      <div class="sec">Übung 3 von 6</div>
+      <div class="card"><div class="kind">Liegestütze</div><div class="big">12×</div><div class="sec">Langsam, Ellbogen eng am Körper</div></div>
+      <button class="pill vio" type="button">Fertig</button>
+      <div class="sec">danach: 15 s Pause</div>
+      <button class="pill red" type="button">Pause</button>
+    </div></div><figcaption>Alternative: Karte ohne Ringe wie im Formenkatalog. Anderes Bild als bei Übungen nach Zeit.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 Editor -->
+<section>
+  <h2>2 · Übung bearbeiten</h2>
+  <p>Im Abschnitt „Belastung“ kommt ein Umschalter „Zeit | Wiederholungen“ dazu. Bei Wiederholungen wählt das Rad 1 bis 99. Die Pause bleibt in Sekunden. Die Gesamtdauer der Übung lautet dann „12× + 15s“ statt „60s“.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-editor-hell.png" data-dark="img/heute-editor-dunkel.png" data-light="img/heute-editor-hell.png" alt="Übung bearbeiten heute: Übung, Belastung Dauer in Sekunden, Pause, Gesamtdauer"><figcaption>Heute: Belastung nur als Dauer in Sekunden</figcaption></figure>
+
+    <figure><div class="ph"><div class="nav"><span class="blue">Abbrechen</span><b>Übung bear…</b><span>Speichern</span></div><div class="body">
+      <div class="hd">Übung</div><div class="grp"><div class="cell"><span>Name</span><span class="blue">Liegestütze ⌃</span></div><div class="cell mut">z. B. 12 Wiederholungen, langsam</div></div>
+      <div class="hd">Belastung</div><div class="grp"><div class="cell"><div class="seg"><span>Zeit</span><span class="on">Wiederholungen</span></div></div><div class="cell"><span>Anzahl</span><span><span class="val">12</span> <span class="mut">×</span></span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell"><span>Pause</span><span><span class="val">15</span> <span class="mut">s</span></span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell"><span>Gesamtdauer</span><span class="mut">12× + 15s</span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell" style="color:var(--a-red)">Löschen</div></div>
+    </div></div><figcaption><b>Empfehlung</b>, hell</figcaption></figure>
+
+    <figure><div class="ph dark"><div class="nav"><span class="blue">Abbrechen</span><b>Übung bear…</b><span>Speichern</span></div><div class="body">
+      <div class="hd">Übung</div><div class="grp"><div class="cell"><span>Name</span><span class="blue">Liegestütze ⌃</span></div><div class="cell mut">z. B. 12 Wiederholungen, langsam</div></div>
+      <div class="hd">Belastung</div><div class="grp"><div class="cell"><div class="seg"><span>Zeit</span><span class="on">Wiederholungen</span></div></div><div class="cell"><span>Anzahl</span><span><span class="val">12</span> <span class="mut">×</span></span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell"><span>Pause</span><span><span class="val">15</span> <span class="mut">s</span></span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell"><span>Gesamtdauer</span><span class="mut">12× + 15s</span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell" style="color:var(--a-red)">Löschen</div></div>
+    </div></div><figcaption><b>Empfehlung</b>, dunkel</figcaption></figure>
+
+    <figure><div class="ph"><div class="nav"><span class="blue">Abbrechen</span><b>Übung bear…</b><span>Speichern</span></div><div class="body">
+      <div class="hd">Belastung</div><div class="grp"><div class="cell"><span>Nach Wiederholungen</span><span class="sw"></span></div><div class="cell"><span>Anzahl</span><span><span class="val">12</span> <span class="mut">×</span></span></div></div>
+      <div class="hd">Pause</div><div class="grp"><div class="cell"><span>Pause</span><span><span class="val">15</span> <span class="mut">s</span></span></div></div>
+    </div></div><figcaption>Alternative: Schalter „Nach Wiederholungen“ statt Umschalter</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3 Liste -->
+<section>
+  <h2>3 · Programm-Übersicht</h2>
+  <p>In der Liste der Übungen steht „12×“, wo heute „30s“ steht. Die Gesamtdauer eines Programms zählt nur die Zeit-Übungen und Pausen und bekommt den Zusatz „+ Wdh.“, sobald eine Wiederholungs-Übung dabei ist.</p>
+  <div class="row">
+    <figure><div class="ph"><div class="nav"><span class="blue">Abbrechen</span><b>Morgenrunde</b><span class="blue">Speichern</span></div><div class="body">
+      <div class="hd">Übungen</div><div class="grp">
+        <div class="cell"><span>Hampelmann</span><span class="mut">30s</span></div>
+        <div class="cell"><span>Liegestütze</span><span class="mut">12×</span></div>
+        <div class="cell"><span>Planke</span><span class="mut">45s</span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell"><span>Gesamtdauer</span><span class="mut">6:00 min + Wdh.</span></div></div>
+    </div></div><figcaption><b>Empfehlung</b></figcaption></figure>
+  </div>
+</section>
+
+<!-- 4 Verhalten -->
+<section>
+  <h2>4 · Verhalten und neue Texte</h2>
+  <div class="texts">
+    <p>„Fertig“ reagiert erst eine Sekunde nach Beginn der Übung, damit ein versehentlicher Doppeltipp nichts überspringt (wie beim Luft-Anhalten).</p>
+    <p>Während „Pause“ ist „Fertig“ gesperrt. Nach „Weiter“ geht es normal weiter.</p>
+    <p>Kein Countdown-Ton vor dem Ende einer Wiederholungs-Übung. Die Ansage nennt wie heute nur den Namen der Übung.</p>
+    <p>Auf dem Sperrbildschirm läuft nur die Restzeit des ganzen Programms, für die Wiederholungs-Übung gibt es keinen eigenen Countdown.</p>
+    <p>Neue Texte wörtlich: <code>Zeit</code> · <code>Wiederholungen</code> (Umschalter) · <code>Anzahl</code> · <code>12×</code> · <code>Wiederholungen</code> (unter der Zahl) · <code>Fertig</code> · <code>12× + 15s</code> · <code>+ Wdh.</code></p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,b=document.getElementById('tgl');
+  function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function sync(){document.querySelectorAll('img[data-dark]').forEach(function(i){i.src=dark()?i.dataset.dark:i.dataset.light})}
+  b.addEventListener('click',function(){root.setAttribute('data-theme',dark()?'light':'dark');sync()});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);sync();
+})();
+</script>

@@ -1,0 +1,157 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutHintUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-04 15:50:07 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-04 15:50:07 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogNames_german]' started (Iteration 1 of 3).
+2026-12-04 16:50:20.649 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogNames_german]' passed (265.566 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' started (Iteration 1 of 3).
+2026-12-04 16:54:46.128 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (46.600 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' started (Iteration 1 of 3).
+2026-12-04 16:55:32.777 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' failed (192.515 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' started (Iteration 2 of 3).
+2026-12-04 16:58:45.285 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' failed (193.688 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' started (Iteration 3 of 3).
+2026-12-04 17:01:58.993 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' failed (195.494 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' started (Iteration 1 of 3).
+2026-12-04 17:05:14.437 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' failed (225.901 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' started (Iteration 2 of 3).
+2026-12-04 17:09:00.351 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' failed (221.582 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' started (Iteration 3 of 3).
+2026-12-04 17:12:41.921 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' failed (222.682 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_english]' started (Iteration 1 of 3).
+2026-12-04 17:16:24.614 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_english]' passed (38.113 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_german]' started (Iteration 1 of 3).
+2026-12-04 17:17:02.728 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_german]' passed (38.099 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' started (Iteration 1 of 3).
+2026-12-04 17:17:40.815 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (170.122 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' started (Iteration 2 of 3).
+2026-12-04 17:20:30.929 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (111.878 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' started (Iteration 3 of 3).
+2026-12-04 17:22:22.814 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (111.433 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' started (Iteration 1 of 3).
+2026-12-04 17:24:14.269 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:25:59.192 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+2026-12-04 17:28:12.161 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' failed (336.889 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' started (Iteration 2 of 3).
+2026-12-04 17:29:51.139 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:31:38.385 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+2026-12-04 17:33:52.275 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' failed (339.951 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' started (Iteration 3 of 3).
+2026-12-04 17:35:31.090 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:37:18.609 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+2026-12-04 17:39:32.867 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' failed (340.279 seconds).
+Test Suite 'WorkoutHintUITests' failed at 2026-12-04 17:41:10.295.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 17:41:10.296.
+Test Suite 'Selected tests' failed at 2026-12-04 17:41:10.296.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-04 16:50:20.649 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 16:54:46.128 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 16:55:32.777 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' failed (192.515 seconds).
+2026-12-04 16:58:45.285 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' failed (193.688 seconds).
+2026-12-04 17:01:58.993 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' failed (195.494 seconds).
+2026-12-04 17:05:14.437 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' failed (225.901 seconds).
+2026-12-04 17:09:00.351 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' failed (221.582 seconds).
+2026-12-04 17:12:41.921 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' failed (222.682 seconds).
+2026-12-04 17:16:24.614 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:17:02.728 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:17:40.815 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (170.122 seconds).
+2026-12-04 17:20:30.929 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (111.878 seconds).
+2026-12-04 17:22:22.814 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (111.433 seconds).
+2026-12-04 17:24:14.269 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:25:59.192 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+2026-12-04 17:28:12.161 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' failed (336.889 seconds).
+2026-12-04 17:29:51.139 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:31:38.385 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+2026-12-04 17:33:52.275 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' failed (339.951 seconds).
+2026-12-04 17:35:31.090 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-04 17:37:18.609 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:124: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch] : XCTAssertTrue failed - Trainingsring mit Text 'Übung' erscheint nicht
+2026-12-04 17:39:32.867 xcodebuild[8621:26139326] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' failed (340.279 seconds).
+Test Suite 'WorkoutHintUITests' failed at 2026-12-04 17:41:10.295.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 17:41:10.296.
+Test Suite 'Selected tests' failed at 2026-12-04 17:41:10.296.
+
