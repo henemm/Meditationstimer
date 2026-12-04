@@ -1,0 +1,4 @@
+--- iteration 1
+   33.2 idle  60.0s next: App animations complete notification not received, will attempt to continue.
+  113.5 idle  60.0s next: App animations complete notification not received, will attempt to continue.
+--- iteration 2

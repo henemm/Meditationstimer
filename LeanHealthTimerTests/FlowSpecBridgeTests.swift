@@ -291,4 +291,39 @@ final class FlowSpecBridgeTests: XCTestCase {
             XCTAssertTrue(steps.allSatisfy { $0.untilTap == nil }, p.name)
         }
     }
+
+    // MARK: - #165 AC-6: Bruecke Wiederholungen
+
+    /// Verhalten (AC-6): Wiederholungsphase wird Tipp-Schritt mit reps, Erholung bleibt Zeit.
+    func testWorkoutRepsPhaseBridgesToUntilTapStepWithReps() {
+        let id = UUID(uuidString: "11111111-2222-3333-4444-666666666666")!
+        let set = WorkoutSet(id: id, name: "Wdh", emoji: "💪",
+                             phases: [WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 15,
+                                                   exerciseId: "builtin.planke", hint: nil, reps: 12)],
+                             repetitions: 2, description: nil, claude: nil, modifiedAt: nil)
+        let work = FlowStep(cue: .work, seconds: 0, text: "Planke", say: nil, untilTap: true, reps: 12)
+        let spec = FlowSpec(set)
+        XCTAssertEqual(spec.sections.count, 1)
+        let steps = spec.sections[0].steps
+        XCTAssertEqual(steps.first, work)
+        XCTAssertEqual(steps.first?.seconds, 0)
+        XCTAssertEqual(steps.first?.untilTap, true)
+        XCTAssertEqual(steps.first?.reps, 12)
+        XCTAssertEqual(steps.last?.cue, .rest)
+        XCTAssertEqual(steps.last?.seconds, 15)
+        XCTAssertNil(steps.last?.reps)
+        XCTAssertEqual(spec.totalSeconds, 15 * 2)
+    }
+
+    /// Verhalten (AC-6): Zeitbasierte Sets bleiben unveraendert (kein reps, kein untilTap).
+    func testTimedWorkoutBridgeUnchanged() throws {
+        var steps: [FlowStep] = []
+        for _ in 0..<7 { steps += [s(.work, 20, "Burpees"), s(.rest, 10)] }
+        steps.append(s(.work, 20, "Burpees"))
+        assertWorkout("5a1e8c32-7b4d-4f19-9c60-2d3e8a41b701", name: "Tabata Classic", rounds: 1, steps: steps)
+        for w in defaultWorkoutSets {
+            let all = FlowSpec(w).sections.flatMap(\.steps)
+            XCTAssertTrue(all.allSatisfy { $0.reps == nil && $0.untilTap == nil }, w.name)
+        }
+    }
 }

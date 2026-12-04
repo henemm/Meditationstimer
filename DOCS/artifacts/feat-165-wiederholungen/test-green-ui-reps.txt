@@ -1,0 +1,51 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutRepsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-04 13:58:14 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-04 13:58:14 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' started (Iteration 1 of 3).
+2026-12-04 14:58:31.133 xcodebuild[27656:25430884] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' passed (119.352 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' started (Iteration 1 of 3).
+2026-12-04 15:00:31.251 xcodebuild[27656:25430884] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' passed (107.445 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' started (Iteration 1 of 3).
+2026-12-04 15:02:18.699 xcodebuild[27656:25430884] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' passed (93.353 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' started (Iteration 1 of 3).
+2026-12-04 15:03:52.049 xcodebuild[27656:25430884] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' passed (264.326 seconds).
+Test Suite 'WorkoutRepsUITests' passed at 2026-12-04 15:08:15.296.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-04 15:08:15.297.
+Test Suite 'Selected tests' passed at 2026-12-04 15:08:15.297.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

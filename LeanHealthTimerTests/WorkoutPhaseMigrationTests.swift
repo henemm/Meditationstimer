@@ -411,4 +411,57 @@ final class WorkoutPhaseMigrationTests: XCTestCase {
         XCTAssertEqual(migrated3[0].phases, changedPhases, "Schritte der Vorgabe verändert")
         XCTAssertEqual(migrated3.last, custom, "Eigenes Programm verändert")
     }
+
+    // MARK: - #165 Wiederholungen (AC-1 bis AC-5)
+
+    private func repsJson(_ value: String?) -> String {
+        let extra = value.map { #","reps":\#($0)"# } ?? ""
+        return #"{"id":"11111111-1111-1111-1111-111111111111","name":"Planke","workDuration":30,"restDuration":10\#(extra)}"#
+    }
+
+    /// AC-1: Altdaten ohne `reps` bleiben gueltig und zeitbasiert.
+    func testLegacyPhaseWithoutRepsDecodes() throws {
+        let phase = try decodePhase(repsJson(nil))
+        XCTAssertNil(phase.reps)
+        XCTAssertEqual(phase.workDuration, 30)
+        XCTAssertEqual(phase.restDuration, 10)
+    }
+
+    /// AC-2: `reps` ueberlebt Kodieren/Dekodieren; ohne Wert steht der Schluessel nicht im JSON.
+    func testRepsRoundTripAndNilNotEncoded() throws {
+        let withReps = WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 10, reps: 12)
+        let back = try JSONDecoder().decode(WorkoutPhase.self, from: JSONEncoder().encode(withReps))
+        XCTAssertEqual(back.reps, 12)
+        let without = WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 10)
+        let json = String(decoding: try JSONEncoder().encode(without), as: UTF8.self)
+        XCTAssertFalse(json.contains("\"reps\""), json)
+    }
+
+    /// AC-3: Werte ausserhalb 1...99 werden zu nil, 1 und 99 bleiben.
+    func testRepsOutsideRangeBecomesNil() throws {
+        for bad in ["0", "-3", "100", "500"] {
+            XCTAssertNil(try decodePhase(repsJson(bad)).reps, "reps \(bad)")
+        }
+        XCTAssertEqual(try decodePhase(repsJson("1")).reps, 1)
+        XCTAssertEqual(try decodePhase(repsJson("99")).reps, 99)
+    }
+
+    /// AC-4: `reps` hat Vorrang vor workDuration; Erholung bleibt Zeit.
+    func testRepsTakesPrecedenceOverWorkDuration() {
+        let reps = WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 15, reps: 12)
+        XCTAssertEqual(reps.stepSeconds(isWork: true), 0)
+        XCTAssertEqual(reps.stepSeconds(isWork: false), 15)
+        let timed = WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 15)
+        XCTAssertEqual(timed.stepSeconds(isWork: true), 30)
+        XCTAssertEqual(timed.stepSeconds(isWork: false), 15)
+    }
+
+    /// AC-5: Wiederholungs-Arbeitsschritt zaehlt 0 s in der Gesamtdauer.
+    func testTotalSecondsCountsRepsStepAsZero() {
+        let set = WorkoutSet(id: UUID(), name: "Test", emoji: "💪",
+                             phases: [WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 10),
+                                      WorkoutPhase(name: "Burpees", workDuration: 20, restDuration: 15, reps: 12)],
+                             repetitions: 2, description: nil, claude: nil, modifiedAt: nil)
+        XCTAssertEqual(set.totalSeconds, (30 + 10 + 0 + 15) * 2)
+    }
 }

@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutHintUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-03 17:23:15 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-03 17:23:15 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-03 17:23:16 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:02.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogNames_german]' started (Iteration 1 of 3).
+2026-12-03 18:23:31.312 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogNames_german]' passed (298.084 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' started (Iteration 1 of 3).
+2026-12-03 18:28:29.201 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (49.153 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' started (Iteration 1 of 3).
+2026-12-03 18:29:18.372 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' passed (189.448 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' started (Iteration 1 of 3).
+2026-12-03 18:32:27.827 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' passed (170.766 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_english]' started (Iteration 1 of 3).
+2026-12-03 18:35:18.592 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_english]' passed (39.163 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_german]' started (Iteration 1 of 3).
+2026-12-03 18:35:57.758 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_german]' passed (38.025 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' started (Iteration 1 of 3).
+2026-12-03 18:36:35.769 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutHintUITests.swift:415: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : Failed to tap "workout.training.infoButton" Any: No matches found for first query match sequence: `Descendants matching type Any` -> `Elements matching predicate '"workout.training.infoButton" IN identifiers'`, given input App element pid: 14301
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (174.010 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' started (Iteration 2 of 3).
+2026-12-03 18:39:29.788 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' passed (55.904 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' started (Iteration 1 of 3).
+2026-12-03 18:40:25.690 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-03 18:42:13.676 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-03 18:43:37.103 xcodebuild[98288:18675021] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' passed (293.210 seconds).
+Test Suite 'WorkoutHintUITests' failed at 2026-12-03 18:45:17.818.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-03 18:45:17.819.
+Test Suite 'Selected tests' failed at 2026-12-03 18:45:17.820.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

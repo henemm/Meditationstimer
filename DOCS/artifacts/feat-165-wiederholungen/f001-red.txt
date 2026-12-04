@@ -1,0 +1,66 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutRepsUITests/testPauseInFruehererUebungSperrtFertigSpaeterNicht
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-04 14:49:21 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-04 14:49:22 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' started (Iteration 1 of 3).
+2026-12-04 15:49:41.304 xcodebuild[65156:25754328] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:219: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - 'Fertig' in Schritt 2 nach 3 s noch gesperrt (Pause aus Schritt 1 zaehlt mit)
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' failed (170.949 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' started (Iteration 2 of 3).
+2026-12-04 15:52:32.095 xcodebuild[65156:25754328] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:219: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - 'Fertig' in Schritt 2 nach 3 s noch gesperrt (Pause aus Schritt 1 zaehlt mit)
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' failed (164.756 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' started (Iteration 3 of 3).
+2026-12-04 15:55:16.861 xcodebuild[65156:25754328] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:219: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - 'Fertig' in Schritt 2 nach 3 s noch gesperrt (Pause aus Schritt 1 zaehlt mit)
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' failed (164.202 seconds).
+Test Suite 'WorkoutRepsUITests' failed at 2026-12-04 15:57:59.981.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 15:57:59.982.
+Test Suite 'Selected tests' failed at 2026-12-04 15:57:59.982.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-04 15:49:41.304 xcodebuild[65156:25754328] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:219: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - 'Fertig' in Schritt 2 nach 3 s noch gesperrt (Pause aus Schritt 1 zaehlt mit)
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' failed (170.949 seconds).
+2026-12-04 15:52:32.095 xcodebuild[65156:25754328] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:219: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - 'Fertig' in Schritt 2 nach 3 s noch gesperrt (Pause aus Schritt 1 zaehlt mit)
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' failed (164.756 seconds).
+2026-12-04 15:55:16.861 xcodebuild[65156:25754328] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/rippling-doodling-badger/LeanHealthTimerUITests/WorkoutRepsUITests.swift:219: error: -[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - 'Fertig' in Schritt 2 nach 3 s noch gesperrt (Pause aus Schritt 1 zaehlt mit)
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' failed (164.202 seconds).
+Test Suite 'WorkoutRepsUITests' failed at 2026-12-04 15:57:59.981.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 15:57:59.982.
+Test Suite 'Selected tests' failed at 2026-12-04 15:57:59.982.
+
