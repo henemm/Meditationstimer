@@ -30,20 +30,21 @@ export async function putDelivery(pool: pg.Pool | pg.PoolClient, account: string
 // Eine Anweisung: die älteste wartende oder rückholbare Lieferung des Kontos geht an genau ein Gerät. Mindestens einmal:
 // eine zurückgeholte Lieferung kann zweimal laufen, das alte Gerät bekommt dann beim Ergebnis "conflict".
 export async function claimDelivery(
-  pool: pg.Pool | pg.PoolClient, account: string, device: string, now: Date = new Date(),
+  pool: pg.Pool | pg.PoolClient, account: string, device: string, now: Date = new Date(), formats: string[] = ["hhhaven.delivery/1"],
 ): Promise<{ deliveryId: string; delivery: unknown } | undefined> {
   const result = await pool.query(
     `WITH picked AS (
        SELECT id FROM deliveries
        WHERE account_id = $1 AND (state = 'waiting'
          OR (state = 'claimed' AND claimed_at < $3::timestamptz - make_interval(mins => $4)))
+         AND doc->>'format' = ANY($5::text[])
        ORDER BY created_at, seq FOR UPDATE SKIP LOCKED LIMIT 1),
      upd AS (
        UPDATE deliveries d SET state = 'claimed', claimed_by = $2, claimed_at = $3::timestamptz
        FROM picked WHERE d.id = picked.id RETURNING d.id, d.doc),
      ev AS (INSERT INTO delivery_events (delivery_id, at, state, device) SELECT id, $3::timestamptz, 'claimed', $2 FROM upd)
      SELECT id, doc FROM upd`,
-    [account, device, now, CLAIM_TIMEOUT_MINUTES],
+    [account, device, now, CLAIM_TIMEOUT_MINUTES, formats],
   );
   const row = result.rows[0];
   return row === undefined ? undefined : { deliveryId: row.id, delivery: row.doc };

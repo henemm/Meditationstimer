@@ -125,13 +125,20 @@ async function transcript(deps: AppDeps, request: Request): Promise<Response> {
   return status(outcome === "invalid" ? 400 : 204);
 }
 
+// Header X-Delivery-Formats: kommagetrennte Nummern; nur genau "1" oder "2" zählen, sonst gilt v1. Nie ein Fehler.
+export function deliveryFormats(request: Request): string[] {
+  const parts = (request.headers.get("x-delivery-formats") ?? "").split(",").map((p) => p.trim());
+  const found = ["1", "2"].filter((n) => parts.includes(n)).map((n) => `hhhaven.delivery/${n}`);
+  return found.length > 0 ? found : ["hhhaven.delivery/1"];
+}
+
 // Die nächste wartende (oder zurückgeholte) Lieferung des Kontos für dieses Gerät; 204, wenn keine offen ist. Ein Körper wird ignoriert.
 async function claim(deps: AppDeps, request: Request): Promise<Response> {
   const checked = await admitted(deps, request, true);
   if (checked instanceof Response) return checked;
   const body = await jsonBody(request, () => {}, true);
   if (body instanceof Response) return body;
-  const found = await claimDelivery(deps.pool, checked.account, checked.device);
+  const found = await claimDelivery(deps.pool, checked.account, checked.device, new Date(), deliveryFormats(request));
   if (found === undefined) return status(204);
   return Response.json(found, { headers: { "cache-control": "no-store" } });
 }

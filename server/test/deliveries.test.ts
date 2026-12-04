@@ -213,3 +213,92 @@ test("Konten getrennt: Rueckholung gilt nicht fuer fremdes Konto", async (t) => 
   await claimDelivery(pool, A, randomUUID(), t0);
   assert.equal(await claimDelivery(pool, B, randomUUID(), new Date(t0.getTime() + 11 * 60_000)), undefined);
 });
+
+// ---------- Lieferformat v2 (Issue #179): Formatfilter in der Warteschlange ----------
+const V1 = "hhhaven.delivery/1";
+const V2 = "hhhaven.delivery/2";
+
+// Die neue vierte Stelle `formats` gibt es erst nach der Umsetzung; der Cast haelt den Typecheck offen.
+const claimF = (pool: Parameters<typeof claimDelivery>[0], account: string, device: string, now: Date | undefined, formats?: string[]) =>
+  (claimDelivery as unknown as (...a: unknown[]) => ReturnType<typeof claimDelivery>)(pool, account, device, now, formats);
+
+async function putV2(pool: Parameters<typeof putDelivery>[0], account: string, id: string = randomUUID()): Promise<string> {
+  await putDelivery(pool, account, { ...(await sample(id)), format: V2 } as { deliveryId: string });
+  return id;
+}
+
+async function events(pool: Parameters<typeof putDelivery>[0], id: string): Promise<number> {
+  return (await pool.query("SELECT count(*)::int AS n FROM delivery_events WHERE delivery_id = $1", [id])).rows[0].n;
+}
+
+test("Format v2 AC-1: ohne Formatmeldung bekommt die App nur v1, v2 bleibt waiting", async (t) => {
+  const pool = await migrated(t);
+  const v1 = await put(pool, A);
+  const v2 = await putV2(pool, A);
+  const d = randomUUID();
+  assert.equal((await claimDelivery(pool, A, d))?.deliveryId, v1);
+  assert.equal(await claimDelivery(pool, A, d), undefined);
+  assert.equal((await listDeliveries(pool, A, { deliveryId: v2 }))[0].state, "waiting");
+});
+
+test("Format v2 AC-3: aeltere v2 blockiert die juengere v1 nicht, v2 bleibt unveraendert ohne neues Ereignis", async (t) => {
+  const pool = await migrated(t);
+  const v2 = await putV2(pool, A);
+  const v1 = await put(pool, A);
+  const before = await events(pool, v2);
+  for (const formats of [undefined, [V1]]) {
+    const got = await claimF(pool, A, randomUUID(), undefined, formats);
+    assert.equal(got?.deliveryId, v1, `Meldung ${formats}`);
+    await pool.query("UPDATE deliveries SET state = 'waiting', claimed_by = NULL, claimed_at = NULL WHERE id = $1", [v1]);
+  }
+  assert.equal((await listDeliveries(pool, A, { deliveryId: v2 }))[0].state, "waiting");
+  assert.equal(await events(pool, v2), before);
+});
+
+test("Format v2 AC-2: Meldung [v1, v2] holt beide in Altersreihenfolge, dann leer", async (t) => {
+  const pool = await migrated(t);
+  const v2 = await putV2(pool, A);
+  const v1 = await put(pool, A);
+  const d = randomUUID();
+  assert.equal((await claimF(pool, A, d, undefined, [V1, V2]))?.deliveryId, v2);
+  assert.equal((await claimF(pool, A, d, undefined, [V1, V2]))?.deliveryId, v1);
+  assert.equal(await claimF(pool, A, d, undefined, [V1, V2]), undefined);
+});
+
+test("Format v2 AC-4: Meldung [v2] holt nur die v2-Lieferung, v1 bleibt waiting", async (t) => {
+  const pool = await migrated(t);
+  const v1 = await put(pool, A);
+  const v2 = await putV2(pool, A);
+  const d = randomUUID();
+  assert.equal((await claimF(pool, A, d, undefined, [V2]))?.deliveryId, v2);
+  assert.equal(await claimF(pool, A, d, undefined, [V2]), undefined);
+  assert.equal((await listDeliveries(pool, A, { deliveryId: v1 }))[0].state, "waiting");
+});
+
+test("Format v2 AC-5: Rueckholung einer v1 nach 10 min mit Meldung v1", async (t) => {
+  const pool = await migrated(t);
+  const id = await put(pool, A);
+  const t0 = new Date();
+  assert.equal((await claimF(pool, A, randomUUID(), t0, [V1]))?.deliveryId, id);
+  assert.equal((await claimF(pool, A, randomUUID(), new Date(t0.getTime() + 11 * 60_000), [V1]))?.deliveryId, id);
+});
+
+test("Format v2 AC-5: zurueckholbare v2 geht nicht an Geraet ohne Meldung oder mit v1, wohl mit v2", async (t) => {
+  const pool = await migrated(t);
+  const id = await putV2(pool, A);
+  const t0 = new Date();
+  const first = randomUUID();
+  assert.equal((await claimF(pool, A, first, t0, [V2]))?.deliveryId, id);
+  const later = new Date(t0.getTime() + 11 * 60_000);
+  assert.equal(await claimF(pool, A, randomUUID(), later, undefined), undefined);
+  assert.equal(await claimF(pool, A, randomUUID(), later, [V1]), undefined);
+  assert.equal((await listDeliveries(pool, A, { deliveryId: id }))[0].state, "claimed");
+  const neu = randomUUID();
+  assert.equal((await claimF(pool, A, neu, later, [V2]))?.deliveryId, id);
+});
+
+test("Format v2: Konten bleiben mit Formatfilter getrennt", async (t) => {
+  const pool = await migrated(t);
+  await putV2(pool, A);
+  assert.equal(await claimF(pool, B, randomUUID(), undefined, [V1, V2]), undefined);
+});

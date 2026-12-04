@@ -22,12 +22,13 @@ async function setup(t: Parameters<typeof freshPool>[0], account: (req: Request)
   return { pool, routes: appRoutes({ pool, appAccount: account }) };
 }
 
-type Opts = { method?: string; device?: string | null; account?: string | null; type?: string | null; body?: string };
+type Opts = { formats?: string; method?: string; device?: string | null; account?: string | null; type?: string | null; body?: string };
 function req(path: string, o: Opts = {}): Request {
   const headers: Record<string, string> = {};
   if (o.account !== null) headers["X-Test-Account"] = o.account ?? ACC;
   if (o.device !== null) headers["X-Device"] = o.device ?? randomUUID();
   if (o.type !== null) headers["Content-Type"] = o.type ?? "application/json";
+  if (o.formats !== undefined) headers["X-Delivery-Formats"] = o.formats;
   const method = o.method ?? "POST";
   return new Request(`http://localhost${path}`, { method, headers, body: method === "GET" || method === "HEAD" ? undefined : (o.body ?? "{}") });
 }
@@ -251,3 +252,124 @@ test("Parallele Abholung ueber die Route: jede Lieferung hoechstens einmal", asy
   assert.equal(new Set(await Promise.all(ok.map(async (r) => ((await r.json()) as { deliveryId: string }).deliveryId))).size, 3);
   void claimDelivery;
 });
+
+// ---------- Lieferformat v2 (Issue #179): Header X-Delivery-Formats ----------
+const V1 = "hhhaven.delivery/1";
+const V2 = "hhhaven.delivery/2";
+const CLAIM = "/app/deliveries/claim";
+
+async function putV2(pool: Parameters<typeof putDelivery>[0], id: string = randomUUID()) {
+  const doc = { ...(await sample(id)), format: V2 };
+  await putDelivery(pool, ACC, doc);
+  return doc;
+}
+
+test("Claim Format AC-1: ohne Header nur v1, danach 204, v2 bleibt waiting", async (t) => {
+  const { pool, routes } = await setup(t);
+  const v1 = await sample();
+  await putDelivery(pool, ACC, v1);
+  const v2 = await putV2(pool);
+  const res = await routes[CLAIM](req(CLAIM));
+  assert.equal(res.status, 200);
+  assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, v1.deliveryId);
+  assert.equal((await routes[CLAIM](req(CLAIM))).status, 204);
+  assert.equal((await listDeliveries(pool, ACC, { deliveryId: v2.deliveryId }))[0].state, "waiting");
+});
+
+test("Claim Format AC-2: Header 1,2 liefert beide in Altersreihenfolge, dann 204", async (t) => {
+  const { pool, routes } = await setup(t);
+  const v2 = await putV2(pool);
+  const v1 = await sample();
+  await putDelivery(pool, ACC, v1);
+  const ids: string[] = [];
+  for (let i = 0; i < 2; i++) {
+    const res = await routes[CLAIM](req(CLAIM, { formats: "1,2" }));
+    assert.equal(res.status, 200);
+    ids.push(((await res.json()) as { deliveryId: string }).deliveryId);
+  }
+  assert.deepEqual(ids, [v2.deliveryId, v1.deliveryId]);
+  assert.equal((await routes[CLAIM](req(CLAIM, { formats: "1,2" }))).status, 204);
+});
+
+test("Claim Format: Header 2 liefert nur v2", async (t) => {
+  const { pool, routes } = await setup(t);
+  await putDelivery(pool, ACC, await sample());
+  const v2 = await putV2(pool);
+  const res = await routes[CLAIM](req(CLAIM, { formats: "2" }));
+  assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, v2.deliveryId);
+  assert.equal((await routes[CLAIM](req(CLAIM, { formats: "2" }))).status, 204);
+});
+
+// Erwartung: nur v1 (Fallback) oder beide.
+const GARBAGE: Array<[string, string, string[]]> = [
+  ["leer", "", [V1]],
+  ["abc", "abc", [V1]],
+  ["1;2", "1;2", [V1]],
+  ["-1", "-1", [V1]],
+  ["3", "3", [V1]],
+  ["1,,2x", "1,,2x", [V1]],
+  ["2000 Zeichen", "x".repeat(2000), [V1]],
+  ["2, 1", "2, 1", [V1, V2]],
+  ["1,2", "1,2", [V1, V2]],
+  ["1,1,2", "1,1,2", [V1, V2]],
+];
+for (const [name, header, want] of GARBAGE) {
+  test(`Claim Format AC-6: Header "${name}" gibt nie 400, Auswahl ${want.length === 1 ? "nur v1" : "v1 und v2"}`, async (t) => {
+    const { pool, routes } = await setup(t);
+    await putV2(pool);
+    const v1 = await sample();
+    await putDelivery(pool, ACC, v1);
+    const first = await routes[CLAIM](req(CLAIM, { formats: header }));
+    assert.notEqual(first.status, 400);
+    assert.equal(first.status, 200);
+    const second = await routes[CLAIM](req(CLAIM, { formats: header }));
+    if (want.length === 1) {
+      assert.equal(((await first.json()) as { deliveryId: string }).deliveryId, v1.deliveryId);
+      assert.equal(second.status, 204);
+    } else {
+      assert.equal(second.status, 200);
+    }
+  });
+}
+
+test("Claim Format AC-7: fremdes Konto, fehlende Konto- und Geraetekennung unveraendert", async (t) => {
+  const { pool, routes } = await setup(t);
+  await putV2(pool);
+  assert.equal((await routes[CLAIM](req(CLAIM, { account: "konto-b", formats: "1,2" }))).status, 204);
+  assert.equal((await routes[CLAIM](req(CLAIM, { device: null, formats: "1,2" }))).status, 400);
+  assert.equal((await routes[CLAIM](req(CLAIM, { device: null, formats: "abc" }))).status, 400);
+  const none = await setup(t, async () => undefined);
+  assert.equal((await none.routes[CLAIM](req(CLAIM, { formats: "1,2" }))).status, 401);
+});
+
+// AC-6 als reine Funktion. Der Zugriff ueber das Modul haelt den Typecheck offen, solange sie fehlt.
+const TABLE: Array<[string, string | undefined, string[]]> = [
+  ["ohne Header", undefined, [V1]],
+  ["leer", "", [V1]],
+  ["abc", "abc", [V1]],
+  [";;", ";;", [V1]],
+  ["1;2", "1;2", [V1]],
+  ["-1", "-1", [V1]],
+  ["3", "3", [V1]],
+  ["0", "0", [V1]],
+  ["1,,2x", "1,,2x", [V1]],
+  ["1", "1", [V1]],
+  ["2", "2", [V2]],
+  ["1,2", "1,2", [V1, V2]],
+  ["2, 1", "2, 1", [V1, V2]],
+  [" 1 , 2 ", " 1 , 2 ", [V1, V2]],
+  ["1,1,2,2", "1,1,2,2", [V1, V2]],
+  ["2000 Zeichen", "9".repeat(2000), [V1]],
+  ["2000 Zeichen mit 2", "9".repeat(2000) + ",2", [V2]],
+];
+for (const [name, header, want] of TABLE) {
+  test(`deliveryFormats AC-6: ${name}`, async () => {
+    const mod = (await import("../src/app-routes.ts")) as unknown as Record<string, unknown>;
+    assert.equal(typeof mod.deliveryFormats, "function", "deliveryFormats fehlt in app-routes.ts");
+    const headers: Record<string, string> = {};
+    if (header !== undefined) headers["X-Delivery-Formats"] = header;
+    const got = (mod.deliveryFormats as (r: Request) => string[])(new Request("http://localhost/app/deliveries/claim", { method: "POST", headers }));
+    assert.deepEqual([...got].sort(), [...want].sort());
+    assert.equal(new Set(got).size, got.length, "keine Dubletten");
+  });
+}

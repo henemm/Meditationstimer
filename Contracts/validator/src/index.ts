@@ -18,7 +18,7 @@ export type { DeliveryError, ErrorCode, ValidationResult } from './messages.ts';
 export type KnownExercise = { id: string; name: string };
 export type ValidationContext = { knownExercises?: KnownExercise[]; knownPrograms?: string[]; knownBreaths?: string[]; knownTrackers?: string[]; keepStartDate?: string };
 
-const FORMAT = 'hhhaven.delivery/1';
+const FORMATS = ['hhhaven.delivery/1', 'hhhaven.delivery/2'];
 const CATEGORIES = ['strength', 'stretching', 'core', 'cardio', 'legs', 'upperBody', 'fullBody', 'warmup', 'cooldown'];
 const ITEM_ID_FORM = 'Muster: „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang), z. B. claude.ruecken-a.';
 const EXERCISE_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang).';
@@ -56,7 +56,7 @@ function checkPackage(st: State, pkg: unknown, path: string): void {
 
 function checkEnvelope(st: State, d: Obj): void {
   noUnknown(st, d, '', ['format', 'deliveryId', 'source', 'createdAt', 'why', 'package', 'items']);
-  field(st, d, 'format', '', true, (v, p) => (typeof v !== 'string' ? M.type(p, 'ein Text') : v === FORMAT ? null : M.formatUnknown(p)));
+  field(st, d, 'format', '', true, (v, p) => (typeof v !== 'string' ? M.type(p, 'ein Text') : FORMATS.includes(v) ? null : M.formatUnknown(p)));
   field(st, d, 'deliveryId', '', true, (v, p) => checkId(v, p, isDeliveryId, DELIVERY_ID_FORM));
   field(st, d, 'source', '', true, (v, p) => (typeof v !== 'string' ? M.type(p, 'ein Text') : v === 'claude' ? null : M.notAllowed(p, '„claude“')));
   field(st, d, 'createdAt', '', true, checkDate);
