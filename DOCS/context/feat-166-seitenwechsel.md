@@ -87,3 +87,12 @@ Ringmitte, nicht als Karte). Neuer Entwurf mit Heute/Entwurf/Alternative in `/20
 ### Scope/Risk
 ~110–140 App-LoC, 3 Dateien. Risiko mittel: zentraler Abspieler, Zusammenspiel mit „Fertig“ (#165), Live-Activity-Phasenende je Seite.
 Reihenfolge: Entwurf → PO-Freigabe → Spec erst nach Merge #165 (Code-Basis), dann RED/Umsetzung.
+
+### PO-Freigabe Entwurf (2026-12-04)
+Entwurf: `DOCS/artifacts/feat-166-seitenwechsel/entwurf.html` (Issue-Kommentar mit Bildern, Commit 2aba3a1). Freigegeben, jeweils die Empfehlung:
+- **Wechsel A:** 5 s Wechselzeit zwischen rechts und links; Ringmitte ⇄-Symbol, „Seite wechseln“, „als Nächstes: Linke Seite“, Restsekunden. B (ohne Wechselzeit) und C (normale Pause dazwischen) verworfen.
+- **Anzeige:** eigene Zeile unter dem Namen „Rechte Seite“ / „Linke Seite“ (violett) statt „Übung“; Alternative „Seite im Namen“ verworfen. Mit Wiederholungen: „12×“ / Name / „Rechte Seite“; „Fertig“ rechts → Wechsel, „Fertig“ links → Pause.
+- **Ansage** „Seite wechseln“ (EN „Switch sides“) folgt „Übungsnamen ansagen“.
+- **Editor:** Schalter „Beide Seiten“ im Abschnitt „Belastung“, Fußzeile „Erst rechts, dann links.“; Gesamtdauer „30s je Seite + 15s“; Übungsliste „30s je Seite“ / „12× je Seite“.
+- Standardprogramme bleiben unverändert; Claude-Lieferformat und Watch nicht in diesem Schritt.
+- Spec/RED erst nach Merge von #165 in main (Sitzung rippling-doodling-badger meldet sich).
