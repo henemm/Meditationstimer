@@ -14,11 +14,18 @@ import Foundation
 /// Klang-Vorgabe eines Schritts (feste Liste). Das Klangthema bleibt Nutzereinstellung.
 enum StepCue: String, Codable, Equatable {
     case inhale, holdIn, exhale, holdOut, work, rest
+    /// #167: Glocke (Dauer 0); unbekannte Rohwerte dekodieren zu `.rest`.
+    case bell
+
+    init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        self = StepCue(rawValue: raw) ?? .rest
+    }
 }
 
 /// Darstellungs-Vorgabe eines Ablaufs (feste Liste).
 enum FlowLook: String, Codable, Equatable {
-    case breath, workout
+    case breath, workout, meditation
 }
 
 /// Ein Schritt ohne eigene Kennung; `text` und `say` sind optional.
@@ -83,6 +90,35 @@ extension FlowSpec {
         }
         self.init(id: set.id, name: set.name, look: .workout,
                   sections: [FlowSection(steps: steps, rounds: set.repetitions)])
+    }
+}
+
+extension FlowSpec {
+    /// #167: Leser-Bruecke offene Meditation (Phase "Dauer"): stille Strecken, dazwischen `bell` (Dauer 0).
+    init(meditationMinutes: Int, bellEveryMinutes: Int) {
+        let total = meditationMinutes * 60
+        let offsets = IntervalBells.offsets(durationSeconds: total, everySeconds: bellEveryMinutes * 60)
+        var steps: [FlowStep] = []
+        var previous = 0
+        for o in offsets {
+            steps.append(FlowStep(cue: .rest, seconds: o - previous))
+            steps.append(FlowStep(cue: .bell, seconds: 0))
+            previous = o
+        }
+        steps.append(FlowStep(cue: .rest, seconds: total - previous))
+        self.init(id: UUID(), name: "Meditation", look: .meditation,
+                  sections: [FlowSection(steps: steps, rounds: 1)])
+    }
+
+    /// Zeitpunkte der `bell`-Schritte in Sekunden seit Beginn.
+    var bellOffsets: [Int] {
+        var t = 0
+        var result: [Int] = []
+        for step in sections.flatMap(\.steps) {
+            if step.cue == .bell { result.append(t) }
+            t += step.seconds
+        }
+        return result
     }
 }
 

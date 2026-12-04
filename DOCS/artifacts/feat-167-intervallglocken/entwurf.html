@@ -1,0 +1,158 @@
+<title>Intervallglocken Entwurf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: Prüfdokument für den PO, wie der Formenkatalog des Epics
+   IDEA Heute | Entwurf | Alternative als drei Telefone nebeneinander
+   PICTURE der laufende Meditationsring mit Glockenpunkten
+   COLOUR App-Farben iOS (System-Blau/Cyan-Verlauf, Orange für Glocken), Seite neutral
+   TYPE Space Grotesk + Inter, im Telefon SF
+   LAYOUT drei Spalten ab 820px, darunter gestapelt */
+:root{--page:#ECECF1;--ink:#1B1B22;--muted:#5D5D6B;--rule:#D4D4DD;--chip:#E1E1EA;
+--app-bg:#F2F2F7;--app-card:#F7F7F9;--app-fill:#E5E5EA;--app-text:#000;--app-sec:#8A8A8E;--track:rgba(0,0,0,.08);
+--blue:#007AFF;--cyan:#32ADE6;--red:#FF3B30;--orange:#FF9500;--sys:#FFFFFF;
+--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--ios:-apple-system,"SF Pro Text",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121216;--ink:#ECECF2;--muted:#A0A0AE;--rule:#2C2C34;--chip:#26262E;
+--app-bg:#000;--app-card:#1C1C1E;--app-fill:#2C2C2E;--app-text:#FFF;--app-sec:#98989F;--track:rgba(255,255,255,.08);--blue:#0A84FF;--cyan:#64D2FF;--red:#FF453A;--orange:#FF9F0A;--sys:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121216;--ink:#ECECF2;--muted:#A0A0AE;--rule:#2C2C34;--chip:#26262E;
+--app-bg:#000;--app-card:#1C1C1E;--app-fill:#2C2C2E;--app-text:#FFF;--app-sec:#98989F;--track:rgba(255,255,255,.08);--blue:#0A84FF;--cyan:#64D2FF;--red:#FF453A;--orange:#FF9F0A;--sys:#000;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:15px/1.5 var(--body);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:2rem;line-height:1.1}h2{font-size:1.3rem}
+p{margin:0;max-width:70ch}
+header{display:grid;gap:12px}
+.lead{color:var(--muted)}
+button.t{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;justify-self:start}
+section{display:grid;gap:14px;border-top:1px solid var(--rule);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:8px;align-content:start}
+.lab{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--muted)}
+.id{font-family:var(--display);font-weight:600;background:var(--ink);color:var(--page);border-radius:6px;padding:1px 7px}
+.rec{color:var(--blue);font-weight:600}
+.note{font-size:13.5px;color:var(--muted)}
+.phone{background:var(--sys);color:var(--app-text);font-family:var(--ios);border-radius:28px;border:1px solid var(--rule);aspect-ratio:9/16;max-width:290px;width:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;position:relative}
+.phone.top{justify-content:flex-start;padding-top:26px;background:var(--sys)}
+.shot{max-width:290px;width:100%;border-radius:28px;border:1px solid var(--rule);display:block}
+.rtitle{font-weight:600;font-size:17px;letter-spacing:.02em}
+.ring{position:relative;width:210px;height:210px}
+.ring svg{width:100%;height:100%;display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;font-size:48px}
+.end{background:var(--red);color:#fff;border-radius:999px;padding:10px 26px;font-weight:600;font-size:16px}
+.sec{color:var(--app-sec);font-size:14px;text-align:center}
+.card{background:var(--app-card);border-radius:20px;padding:14px;width:100%;display:grid;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr{font-weight:600;font-size:17px;color:var(--app-sec);align-self:flex-start}
+.prow{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.emo{display:grid;justify-items:center;gap:2px;font-size:34px}
+.emo span{font-size:11px;color:var(--app-sec)}
+.wheel{display:grid;justify-items:center;font-size:13px;color:var(--app-sec);line-height:1.5}
+.wheel b{font-weight:400;font-size:18px;color:var(--app-text);background:var(--app-fill);border-radius:10px;width:100%;text-align:center;padding:2px 0}
+.play{width:56px;height:56px;border-radius:50%;background:var(--blue);display:grid;place-items:center;justify-self:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.menu{display:flex;justify-content:space-between;align-items:center;background:var(--app-fill);border-radius:12px;padding:9px 12px;font-size:15px}
+.menu em{font-style:normal;color:var(--blue)}
+.new{outline:2px dashed var(--orange);outline-offset:3px;border-radius:12px}
+.pop{position:absolute;right:26px;top:55%;background:var(--app-card);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);border:1px solid var(--app-fill);font-size:12.5px;width:120px;overflow:hidden}
+.pop div{padding:2px 12px;border-bottom:1px solid var(--app-fill);display:flex;justify-content:space-between}
+.pop div:last-child{border-bottom:0}
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.snd{background:var(--chip);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.snd b{font-family:var(--display)}
+.snd audio{width:100%}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Intervallglocken in der Meditation</h1>
+  <p class="lead">Issue #167 (Epic #160, G7). Während der Dauer klingt eine Glocke in festen Abständen; orange Punkte auf dem Ring zeigen, wann. Unverändertes ist wie in der App gezeichnet, Neues ist orange umrandet.</p>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</header>
+
+<section>
+  <h2>1 · Einstellen: wo der Abstand gewählt wird</h2>
+  <p class="lead">Heute stellt die Karte zwei Rädchen (Dauer, Ausklang) und den Startknopf dar. Neu kommt nur die Wahl „Glocke“ dazu. Ab Werk steht sie auf „Aus“, damit sich für dich nichts ändert, bis du sie einschaltest.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (Bildschirmfoto)</div><img class="shot" src="img/heute-karte.png" alt="Meditationsreiter heute: Karte Offene Meditation mit Dauer 10 und Ausklang 5, blauer Startknopf"></div>
+    <div class="col"><div class="lab"><span class="id">E1</span> Entwurf <span class="rec">Empfehlung</span></div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation ⓘ</div>
+        <div class="card">
+          <div class="prow"><div class="emo">🧘<span>Dauer</span></div><div class="wheel">9<b>20</b>21</div></div>
+          <div class="prow"><div class="emo">🪷<span>Ausklang</span></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="menu new"><span>🔔 Glocke</span><em>alle 5 Min ⌃⌄</em></div>
+          <div class="play"></div>
+        </div>
+        <div class="pop"><div>Aus</div><div>1 Min</div><div>2 Min</div><div>3 Min</div><div>5 Min <span style="color:var(--blue)">✓</span></div><div>10 Min</div><div>15 Min</div><div>20 Min</div><div>30 Min</div></div>
+      </div>
+      <p class="note">Eine schmale Zeile unter den Rädchen; Antippen öffnet die Auswahl Aus, 1, 2, 3, 5, 10, 15, 20, 30 Minuten. Die Karte wird kaum höher, die Atemübungen rutschen nicht nach unten.</p></div>
+    <div class="col"><div class="lab"><span class="id">E1-alt</span> Alternative</div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation ⓘ</div>
+        <div class="card">
+          <div class="prow"><div class="emo">🧘<span>Dauer</span></div><div class="wheel">9<b>20</b>21</div></div>
+          <div class="prow"><div class="emo">🪷<span>Ausklang</span></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="prow new"><div class="emo">🔔<span>Glocke</span></div><div class="wheel">3<b>5</b>10</div></div>
+          <div class="play"></div>
+        </div>
+      </div>
+      <p class="note">Drittes Rädchen im selben Stil wie Dauer und Ausklang (ganz oben „Aus“). Einheitlich, aber die Karte wird ein Drittel höher. Eine weitere Möglichkeit wäre, die Glocke nur in den Einstellungen (Zahnrad) zu wählen; dann sieht man vor dem Start nicht, ob sie an ist.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Während der Meditation: Punkte auf dem Ring</h2>
+  <p class="lead">Beispiel: 20 Minuten Dauer, Glocke alle 5 Minuten, noch 12 Minuten übrig. Der Ring schrumpft wie heute; die Glocken bei 5, 10 und 15 Minuten sind Punkte. Die erste ist schon vorbei und verblasst. Am Ende (20 Minuten) gibt es keinen Punkt, dort klingt wie bisher der Schlussgong.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (nachgezeichnet)</div>
+      <div class="phone"><div class="rtitle">MEDITATION</div><div class="ring" data-p="0.6" data-bells=""><div class="c">🧘</div></div><div class="end">Beenden</div></div>
+      <p class="note">Blau-türkiser Ring, der sich leert; in der Mitte das Symbol, darunter „Beenden“.</p></div>
+    <div class="col"><div class="lab"><span class="id">E2</span> Entwurf <span class="rec">Empfehlung</span></div>
+      <div class="phone"><div class="rtitle">MEDITATION</div><div class="ring" data-p="0.6" data-bells="0.75,0.5,0.25"><div class="c">🧘</div></div><div class="sec">Glocke alle 5 Minuten</div><div class="end">Beenden</div></div>
+      <p class="note">Orange Punkte auf dem Ring, darunter eine Zeile „Glocke alle 5 Minuten“. Im Ausklang gibt es keine Glocken und keine Punkte. Ist die Glocke aus, sieht alles aus wie heute.</p></div>
+    <div class="col"><div class="lab"><span class="id">E2-alt</span> Alternative</div>
+      <div class="phone"><div class="rtitle">MEDITATION</div><div class="ring" data-p="0.6" data-bells="0.75,0.5,0.25" data-ticks="1"><div class="c">🧘</div></div><div class="end">Beenden</div></div>
+      <p class="note">Kurze Striche quer über den Ring statt Punkten, ohne Textzeile. Ruhiger, aber man liest nicht ab, wie oft es klingt.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Klang der Glocke</h2>
+  <p class="lead">Vorhandene Klänge der App zum Anhören. Der Start- und Schlussgong („Gong Ende“) als Glocke wäre verwechselbar: man hält ihn für das Ende. Deshalb empfehle ich einen anderen Klang. Ein neuer, eigens aufbereiteter Klang wäre auch möglich, dann aus deiner Auswahl.</p>
+  <div class="sounds">
+    <div class="snd"><b>Gong Ende</b><span class="note">heute: Start und Ende der Meditation · 6 s</span><audio controls preload="none" src="audio/gong-ende.wav"></audio></div>
+    <div class="snd"><b>Takt</b><span class="note">heute ungenutzt · 2 s</span><audio controls preload="none" src="audio/takt.wav"></audio></div>
+    <div class="snd"><b>Auftakt</b><span class="note">heute: Workout, Beginn einer Übung · 2 s</span><audio controls preload="none" src="audio/auftakt.wav"></audio></div>
+    <div class="snd"><b>Abschluss</b><span class="note">heute ungenutzt · 3 s</span><audio controls preload="none" src="audio/abschluss.wav"></audio></div>
+    <div class="snd"><b>Ausklang</b><span class="note">heute: Workout, Ende · 6 s</span><audio controls preload="none" src="audio/ausklang.wav"></audio></div>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Feste Regeln (keine Wahl nötig)</h2>
+  <ul>
+    <li>Die Glocke klingt nur während der Dauer, nicht im Ausklang.</li>
+    <li>Fällt eine Glocke auf das Ende der Dauer, klingt nur der gewohnte Gong, nicht beides.</li>
+    <li>Ist der Abstand so lang wie die Dauer oder länger, klingt keine Glocke.</li>
+    <li>Auch bei gesperrtem Bildschirm klingt sie. Wird die Meditation unterbrochen (z. B. Anruf), werden verpasste Glocken nicht nachträglich auf einmal gespielt.</li>
+    <li>Apple Watch und Sperrbildschirm-Anzeige bleiben unverändert.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+{
+const root=document.documentElement;
+document.getElementById('tgl').addEventListener('click',()=>{const d=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.setAttribute('data-theme',d?'light':'dark')});
+const R=40,C=2*Math.PI*R;
+document.querySelectorAll('.ring').forEach((el,i)=>{
+  const p=+el.dataset.p,bells=el.dataset.bells?el.dataset.bells.split(',').map(Number):[],ticks=!!el.dataset.ticks;
+  const marks=bells.map(f=>{const a=(f*360-90)*Math.PI/180,x=50+R*Math.cos(a),y=50+R*Math.sin(a),op=f>p?0.35:1;
+    if(ticks){const x1=50+(R-7)*Math.cos(a),y1=50+(R-7)*Math.sin(a),x2=50+(R+7)*Math.cos(a),y2=50+(R+7)*Math.sin(a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round" opacity="${op}"/>`}
+    return `<circle cx="${x}" cy="${y}" r="3.6" fill="var(--orange)" stroke="var(--sys)" stroke-width="1" opacity="${op}"/>`}).join('');
+  el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--cyan)"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--track)" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#g${i})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 50 50)"/>${marks}</svg>`);
+});
+}
+</script>

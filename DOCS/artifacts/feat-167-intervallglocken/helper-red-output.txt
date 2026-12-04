@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: BackgroundMeditationUITests/test_freeMeditation_backgroundForeground_sessionStillRunning
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-04 20:35:59 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-04 20:36:00 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-04 20:36:00 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-04 20:36:01 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-04 20:36:02 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' started (Iteration 1 of 3).
+2026-12-04 21:36:33.292 xcodebuild[53677:102265577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:347: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — 'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' failed (50.800 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' started (Iteration 2 of 3).
+2026-12-04 21:37:24.465 xcodebuild[53677:102265577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:347: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — 'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' failed (45.001 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' started (Iteration 3 of 3).
+2026-12-04 21:38:09.518 xcodebuild[53677:102265577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:347: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — 'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' failed (44.608 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-12-04 21:38:53.035.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 21:38:53.036.
+Test Suite 'Selected tests' failed at 2026-12-04 21:38:53.037.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-04 21:36:33.292 xcodebuild[53677:102265577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:347: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — 'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' failed (50.800 seconds).
+2026-12-04 21:37:24.465 xcodebuild[53677:102265577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:347: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — 'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' failed (45.001 seconds).
+2026-12-04 21:38:09.518 xcodebuild[53677:102265577] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:347: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN: Freie Meditation ließ sich nicht starten — 'Beenden' war 30s nach dem Start nicht sichtbar (Health-Blatt oder Countdown?).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' failed (44.608 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-12-04 21:38:53.035.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-04 21:38:53.036.
+Test Suite 'Selected tests' failed at 2026-12-04 21:38:53.037.
+

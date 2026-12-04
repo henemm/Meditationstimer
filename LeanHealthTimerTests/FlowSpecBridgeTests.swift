@@ -292,6 +292,42 @@ final class FlowSpecBridgeTests: XCTestCase {
         }
     }
 
+    // MARK: - #167 AC-3: Bruecke Meditation mit Intervallglocken
+
+    /// Verhalten: 20 Min mit Glocke alle 5 Min = vier stille Strecken, dazwischen drei Glocken; Summe 20 Min.
+    func testMeditationFlowSpecGoldenWithBells() {
+        let spec = FlowSpec(meditationMinutes: 20, bellEveryMinutes: 5)
+        XCTAssertEqual(spec.look, .meditation)
+        XCTAssertEqual(spec.sections, [FlowSection(steps: [
+            s(.rest, 300), s(.bell, 0), s(.rest, 300), s(.bell, 0),
+            s(.rest, 300), s(.bell, 0), s(.rest, 300),
+        ], rounds: 1)])
+        XCTAssertEqual(spec.bellOffsets, [300, 600, 900])
+        XCTAssertEqual(spec.sections[0].steps.reduce(0) { $0 + $1.seconds }, 1200)
+    }
+
+    /// Verhalten: Ohne Glocke (0 oder Abstand >= Dauer) ist die Meditation eine einzige stille Strecke ohne bell-Cue.
+    func testMeditationFlowSpecWithoutBells() {
+        for every in [0, 20, 30] {
+            let spec = FlowSpec(meditationMinutes: 20, bellEveryMinutes: every)
+            XCTAssertEqual(spec.look, .meditation, "every \(every)")
+            XCTAssertEqual(spec.sections, [FlowSection(steps: [s(.rest, 1200)], rounds: 1)], "every \(every)")
+            XCTAssertEqual(spec.bellOffsets, [], "every \(every)")
+            XCTAssertFalse(spec.sections.flatMap(\.steps).contains { $0.cue == .bell }, "every \(every)")
+        }
+    }
+
+    /// Verhalten: Ein bell-Schritt ueberlebt Kodieren/Dekodieren; ein unbekannter Cue wird zu rest statt Fehler.
+    func testBellCueCodableRoundtripAndFallback() throws {
+        let bell = s(.bell, 0)
+        XCTAssertEqual(try JSONDecoder().decode(FlowStep.self, from: try JSONEncoder().encode(bell)), bell)
+        let spec = FlowSpec(meditationMinutes: 10, bellEveryMinutes: 5)
+        XCTAssertEqual(try JSONDecoder().decode(FlowSpec.self, from: try JSONEncoder().encode(spec)), spec)
+        let unknown = try JSONDecoder().decode(FlowStep.self, from: Data(#"{"cue":"gibtsnicht","seconds":5}"#.utf8))
+        XCTAssertEqual(unknown.cue, .rest)
+        XCTAssertEqual(unknown.seconds, 5)
+    }
+
     // MARK: - #165 AC-6: Bruecke Wiederholungen
 
     /// Verhalten (AC-6): Wiederholungsphase wird Tipp-Schritt mit reps, Erholung bleibt Zeit.

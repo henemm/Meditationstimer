@@ -33,6 +33,11 @@ struct MeditationTab: View {
     // Open Meditation state (from OffenView)
     @AppStorage("phase1Minutes") private var phase1Minutes: Int = 10
     @AppStorage("phase2Minutes") private var phase2Minutes: Int = 5
+    @AppStorage("bellEveryMinutes") private var bellEveryMinutes: Int = 0   // #167: 0 = aus
+    // #167: beim Start festgehalten (Brücke FlowSpec), Änderung wirkt erst bei der nächsten Meditation
+    @State private var bellEverySnapshot = 0
+    @State private var bellOffsets: [Int] = []
+    @State private var bellLastIndex: Int? = nil
     @State private var sessionStart = Date()
     @State private var showOffenInfo = false
 
@@ -254,7 +259,9 @@ struct MeditationTab: View {
 
             // MARK: - Open Meditation Session Overlay
             if case .phase1 = engine.state {
-                RunCard(title: "Meditation", endDate: engine.phase1EndDate ?? Date(), totalSeconds: phase1Minutes * 60, phase: 1) {
+                RunCard(title: "Meditation", endDate: engine.phase1EndDate ?? Date(), totalSeconds: phase1Minutes * 60, phase: 1,
+                        bellMarks: bellOffsets.map { Double($0) / Double(phase1Minutes * 60) },
+                        bellLabel: bellRunningLabel) {
                     Task { await endSession(manual: true) }
                 }
                 .padding(.horizontal, 20)
@@ -332,6 +339,8 @@ struct MeditationTab: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 }
 
+                bellRow
+
                 // Start Button
                 Button(action: startOpenMeditation) {
                     Image(systemName: "play.circle.fill")
@@ -368,9 +377,60 @@ struct MeditationTab: View {
         }
     }
 
+    // MARK: - Intervallglocken (#167)
+    private static let bellChoices = [0, 1, 2, 3, 5, 10, 15, 20, 30]
+
+    private func bellChoiceTitle(_ minutes: Int) -> String {
+        minutes == 0 ? NSLocalizedString("Off", comment: "Bell interval off")
+            : String(format: NSLocalizedString("%lld Min", comment: "Bell interval choice"), minutes)
+    }
+
+    private var bellValueText: String {
+        switch bellEveryMinutes {
+        case 0: return NSLocalizedString("Off", comment: "Bell interval off")
+        case 1: return NSLocalizedString("every min", comment: "Bell interval every minute")
+        default: return String(format: NSLocalizedString("every %lld min", comment: "Bell interval value"), bellEveryMinutes)
+        }
+    }
+
+    private var bellRow: some View {
+        Menu {
+            ForEach(Self.bellChoices, id: \.self) { minutes in
+                Button(bellChoiceTitle(minutes)) { bellEveryMinutes = minutes }
+            }
+        } label: {
+            HStack {
+                Text("🔔 " + NSLocalizedString("Bell", comment: "Interval bell row title"))
+                Spacer()
+                Text(bellValueText).foregroundStyle(.secondary)
+            }
+            .font(.callout)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("meditation.bellInterval")
+    }
+
+    private var bellRunningLabel: String? {
+        guard !bellOffsets.isEmpty else { return nil }
+        return bellEverySnapshot == 1
+            ? NSLocalizedString("Bell every minute", comment: "Bell label while running")
+            : String(format: NSLocalizedString("Bell every %lld minutes", comment: "Bell label while running"), bellEverySnapshot)
+    }
+
+    private func playDueBell() {
+        guard let start = engine.startDate else { return }
+        let r = IntervalBells.bellToPlay(elapsed: Date().timeIntervalSince(start), offsets: bellOffsets, lastIndex: bellLastIndex)
+        bellLastIndex = r.lastIndex
+        if r.play != nil { gong.play(named: "takt") }
+    }
+
     private func beginSessionAfterCountdown() {
         let now = Date()
         engine.start(phase1Minutes: phase1Minutes, phase2Minutes: phase2Minutes)
+        bellEverySnapshot = bellEveryMinutes
+        bellOffsets = FlowSpec(meditationMinutes: phase1Minutes, bellEveryMinutes: bellEveryMinutes).bellOffsets
+        bellLastIndex = nil
         guard let phase1End = engine.phase1EndDate else { return }
 
         let result = liveActivity.requestStart(title: "Meditation", phase: 1, endDate: phase1End, ownerId: "OffenTab")
@@ -392,9 +452,11 @@ struct MeditationTab: View {
     }
 
     private func handleEngineStateChange(_ newValue: TwoPhaseTimerEngine.State) {
+        var gongPlayed = false
         // Phase 1 → Phase 2 transition
         if case .phase1 = lastState, case .phase2 = newValue {
             gong.play(named: "gong-dreimal")
+            gongPlayed = true
             didPlayPhase2Gong = true
             if let phase2End = engine.endDate {
                 Task { await liveActivity.update(phase: 2, endDate: phase2End, isPaused: false) }
@@ -403,6 +465,7 @@ struct MeditationTab: View {
         // Direct Phase 2 entry
         else if case .phase2 = newValue, didPlayPhase2Gong == false {
             gong.play(named: "gong-dreimal")
+            gongPlayed = true
             didPlayPhase2Gong = true
             if let phase2End = engine.endDate {
                 Task { await liveActivity.update(phase: 2, endDate: phase2End, isPaused: false) }
@@ -418,6 +481,8 @@ struct MeditationTab: View {
             pendingEndStop = nil
             didPlayPhase2Gong = false
         }
+        if case .phase1 = newValue,
+           IntervalBells.shouldCheckBell(inPhase1: true, gongPlayedThisPass: gongPlayed) { playDueBell() }
         lastState = newValue
     }
 
@@ -466,6 +531,8 @@ struct MeditationTab: View {
         pendingEndStop?.cancel()
         pendingEndStop = nil
         didPlayPhase2Gong = false
+        bellLastIndex = nil
+        bellOffsets = []
         sessionStart = Date()
         showConflictAlert = false
         conflictOwnerId = nil
@@ -524,6 +591,8 @@ private struct RunCard: View {
     let endDate: Date
     let totalSeconds: Int
     let phase: Int
+    var bellMarks: [Double] = []
+    var bellLabel: String? = nil
     var onEnd: () -> Void
 
     @State private var currentTime = Date()
@@ -537,11 +606,20 @@ private struct RunCard: View {
 
             let progress = max(0, min(1, (endDate.timeIntervalSince(currentTime)) / Double(totalSeconds)))
             ZStack {
-                CircularRing(progress: progress, lineWidth: 30)
+                CircularRing(progress: progress, lineWidth: 30, bellMarks: bellMarks)
                     .aspectRatio(1, contentMode: .fit)
                     .frame(width: 320, height: 320)
                 Text(phase == 1 ? "🧘" : "🪷")
                     .font(.system(size: 64, weight: .semibold))
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("meditation.ring")
+
+            if let bellLabel {
+                Text(bellLabel)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("meditation.bellLabel")
             }
 
             Button(NSLocalizedString("End", comment: "Button to end session")) {
