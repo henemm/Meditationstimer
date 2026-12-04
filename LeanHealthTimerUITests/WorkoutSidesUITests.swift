@@ -5,10 +5,10 @@
 //  TDD RED fuer #166 (AC-14 bis AC-18): Workout-Uebung "Beide Seiten" mit Seitenwechsel.
 //  Aufruf: ./Scripts/run-uitests.sh WorkoutSidesUITests/<methode>
 //
-//  Testdaten: Vorgabe "Core Circuit" (erster Schritt "Planke", 30 s Arbeit, 10 s Pause). Es gibt keine Kennung
+//  Testdaten: Vorgabe "Core Circuit" (erster Schritt "Planke", 45 s Arbeit, 15 s Pause). Es gibt keine Kennung
 //  fuer "Neues Programm", daher wird die Vorgabe ueber die Oberflaeche veraendert. UserDefaults ueberleben Laeufe:
 //  Setup und Teardown stellen Schritt 0 ueber die Oberflaeche auf "Zeit" und "Beide Seiten" aus.
-//  Die Arbeitszeit bleibt bei 30 s (kein Weg, 4 s ohne geratene Kennungen einzustellen); Wartezeiten sind danach bemessen.
+//  Die Arbeitszeit bleibt bei 45 s (kein Weg, 4 s ohne geratene Kennungen einzustellen); Wartezeiten sind danach bemessen.
 //
 
 import XCTest
@@ -162,7 +162,7 @@ final class WorkoutSidesUITests: XCTestCase {
     // MARK: - AC-14
 
     /// AC-14: Given "Beide Seiten" im Schrittdialog an, Then zeigt der Dialog "je Seite" und die Fusszeile
-    /// "Erst rechts, dann links."; nach dem Speichern zeigt die Schrittzeile "30s je Seite".
+    /// "Erst rechts, dann links."; nach dem Speichern zeigt die Schrittzeile "45s je Seite".
     func testBeideSeitenAnlegenZeigtJeSeite() throws {
         openSetEditor()
         openPhaseEditor(0)
@@ -174,7 +174,7 @@ final class WorkoutSidesUITests: XCTestCase {
         let row = element("workout.setEditor.phaseRow.0")
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         let texts = ([row.label] + row.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: "|")
-        XCTAssertTrue(texts.contains("30s je Seite"), "Zeile zeigt '30s je Seite' nicht: \(texts)")
+        XCTAssertTrue(texts.contains("45s je Seite"), "Zeile zeigt '45s je Seite' nicht: \(texts)")
     }
 
     // MARK: - AC-15
@@ -187,14 +187,14 @@ final class WorkoutSidesUITests: XCTestCase {
         XCTAssertTrue(side.waitForExistence(timeout: 60), "Seitenzeile erscheint nicht")
         XCTAssertEqual(side.label, "Rechte Seite")
         let switchLabel = element("workout.training.switchLabel")
-        XCTAssertTrue(switchLabel.waitForExistence(timeout: 45), "'Seite wechseln' erscheint nicht nach der rechten Seite")
+        XCTAssertTrue(switchLabel.waitForExistence(timeout: 70), "'Seite wechseln' erscheint nicht nach der rechten Seite")
         XCTAssertEqual(switchLabel.label, "Seite wechseln")
         XCTAssertEqual(element("workout.training.switchNext").label, "als Nächstes: Linke Seite")
         XCTAssertTrue(element("workout.training.switchCountdown").exists, "Restsekunden fehlen")
         XCTAssertFalse(side.exists, "Seitenzeile steht noch waehrend der Wechselzeit")
         XCTAssertTrue(side.waitForExistence(timeout: 10), "Seitenzeile kommt nach der Wechselzeit nicht zurueck")
         XCTAssertTrue(waitForLabel(side, "Linke Seite", timeout: 5), "Nach dem Wechsel steht nicht 'Linke Seite'")
-        XCTAssertTrue(waitUntilGone(side, timeout: 45), "Seitenzeile bleibt nach der linken Seite stehen")
+        XCTAssertTrue(waitUntilGone(side, timeout: 70), "Seitenzeile bleibt nach der linken Seite stehen")
         XCTAssertFalse(switchLabel.exists, "Wechselanzeige nach der linken Seite")
         let again = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true"), object: side)
         XCTAssertEqual(XCTWaiter().wait(for: [again], timeout: 20), .timedOut, "Naechste Uebung zeigt eine Seite")
