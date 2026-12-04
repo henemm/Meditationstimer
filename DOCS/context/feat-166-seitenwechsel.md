@@ -55,3 +55,35 @@ Ringmitte, nicht als Karte). Neuer Entwurf mit Heute/Entwurf/Alternative in `/20
 - Konflikt mit #165 in derselben großen Datei → erst nach Merge von #165 weiter.
 - Zustandsmaschine `SessionPhase` bekommt eine dritte Dimension (Seite) → Fortschritt, Gesamtring, Live Activity, „als Nächstes“-Text.
 - Budget 250 App-Zeilen: Modell + Abspieler + Editor + Texte, knapp, wenn Standardprogramme umgebaut werden.
+
+## Analysis (2026-12-04, auf Basis #165-Branch 991ec23)
+
+**Type:** Feature. **Track:** voll, Score 3.
+
+### Basis aus #165 (Stand origin/feat/165-wiederholungen)
+- `WorkoutPhase.reps: Int?`, `workLabel` („12×“/„30s“), `stepSeconds(isWork:)`, `totalSeconds` über `stepSeconds`.
+- `SessionPhase.isRepsWork(in:)`; Ringmitte: `repsCenter` (12× / Name ⓘ / „Wiederholungen“) bzw. Flamme / Name ⓘ / „Exercise“; Pause: Pause-Symbol + nächste Übung.
+- `advancePhase`: work → rest (TTS `nextAnnouncement` + Auftakt-Pre-Roll) oder `goToNextPhase`; „Fertig“ via `doneTaps` → `advancePhase`.
+- #165-Diff liegt bei ~248 LoC in WorkoutProgramsView.swift — eigenes Budget von #166 getrennt, aber Datei ist eng.
+
+### Technical Approach (Empfehlung)
+1. **Modell:** `WorkoutPhase.bothSides: Bool?` (nil = einseitig wie heute), `decodeIfPresent`/`encodeIfPresent`, Altdaten gültig. `stepSeconds`/`totalSeconds` zählen Arbeitsschritt doppelt bei `bothSides`.
+2. **Abspieler:** `@State currentSide` (rechts/links) statt neuer `SessionPhase`-Fälle. Arbeit rechts endet (Zeit oder „Fertig“) → Seitenwechsel → Arbeit links → normale Erholung/nächste Übung. Ansage beim Wechsel „Seite wechseln“ (EN „Switch sides“).
+3. **Anzeige (Ringe bleiben, PO-Linie aus #165):** Unterzeile in der Ringmitte „Rechte Seite“ / „Linke Seite“ statt „Übung“ bzw. „Wiederholungen · rechte Seite“; in der Pause vor einer beidseitigen Übung „als Nächstes … rechte Seite“.
+4. **Editor:** Schalter „Beide Seiten“ im Abschnitt „Belastung“ (Erklärzeile „erst rechts, dann links“); Phasenzeile „30s je Seite“ / „12× je Seite“.
+5. **FlowSpec:** `FlowStep.side: StepSide?` (.right/.left); Brücke erzeugt zwei Arbeitsschritte; Golden-Test.
+6. **Nicht im Schritt:** Claude-Lieferformat (eigenes Issue analog #193), Umbau der Standardprogramme (Core Circuit „Seitliche Planke links/rechts“ bleibt), Watch, Widget.
+
+### PO-Fragen (für den Entwurf)
+- **Wechsel:** (A) kurze Wechselpause 5 s mit Ansage „Seite wechseln“, Ring zeigt „linke Seite“ als Nächstes — Empfehlung; (B) Wechsel ohne Pause, Ansage und sofort links; (C) die normale Erholungszeit der Übung auch zwischen den Seiten.
+- Ansage folgt der Einstellung „Übungsnamen ansagen“ (Empfehlung) oder immer.
+
+### Affected Files (erwartet)
+- `Meditationstimer iOS/Tabs/WorkoutProgramsView.swift` MODIFY (~90–120): Modell, Abspieler, Ringmitte, Editor, Phasenzeile.
+- `Meditationstimer iOS/Models/FlowSpec.swift` MODIFY (~10).
+- `Meditationstimer iOS/Localizable.xcstrings` MODIFY (Texte DE/EN).
+- Tests: `WorkoutPhaseMigrationTests`, `FlowSpecBridgeTests`, neue `WorkoutSidesUITests`.
+
+### Scope/Risk
+~110–140 App-LoC, 3 Dateien. Risiko mittel: zentraler Abspieler, Zusammenspiel mit „Fertig“ (#165), Live-Activity-Phasenende je Seite.
+Reihenfolge: Entwurf → PO-Freigabe → Spec erst nach Merge #165 (Code-Basis), dann RED/Umsetzung.
