@@ -161,6 +161,11 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 | iOS Version | 27.2 |
 | Destination | `platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2` |
 
+**Rechner:** Entwickelt wird auf dem MacBook Pro und (seit 2026-12-04) auf dem iMac (`ssh imac`),
+beide mit Checkout unter `/Users/hem/Developer/Meditationstimer/Meditationstimer`, Xcode 27.2 und
+Simulator iOS 27.2. Die UI-Test-Sperrdatei gilt je Rechner; dieselbe Aufgabe nie auf beiden zugleich
+(`workflow.py claim`).
+
 Immer per **Name + OS** adressieren, nie per fester UDID — die ändert sich mit jedem
 Runtime-Update (#19). `run-uitests.sh` löst die UDID zur Laufzeit selbst auf.
 
