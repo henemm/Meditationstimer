@@ -249,7 +249,7 @@ test("Format v2 AC-3: aeltere v2 blockiert die juengere v1 nicht, v2 bleibt unve
   for (const formats of [undefined, [V1]]) {
     const got = await claimF(pool, A, randomUUID(), undefined, formats);
     assert.equal(got?.deliveryId, v1, `Meldung ${formats}`);
-    await pool.query("UPDATE deliveries SET state = 'waiting' WHERE id = $1", [v1]);
+    await pool.query("UPDATE deliveries SET state = 'waiting', claimed_by = NULL, claimed_at = NULL WHERE id = $1", [v1]);
   }
   assert.equal((await listDeliveries(pool, A, { deliveryId: v2 }))[0].state, "waiting");
   assert.equal(await events(pool, v2), before);

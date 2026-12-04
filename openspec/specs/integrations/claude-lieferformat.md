@@ -27,7 +27,7 @@ Maßgeblich ist der Prüfer; das Schema ist die lesbare Beschreibung und lehnt n
 
 | Feld | Pflicht | Regel |
 |---|---|---|
-| `format` | ja | Genau `"hhhaven.delivery/1"`. Anderer Text: `FORMAT_UNKNOWN`. |
+| `format` | ja | `"hhhaven.delivery/1"` oder `"hhhaven.delivery/2"` (siehe „Fassung 2 und Versionsabgleich“). Anderer Text: `FORMAT_UNKNOWN`. |
 | `deliveryId` | ja | Feste Lieferkennung, `^[A-Za-z0-9][A-Za-z0-9-]{7,63}$` (UUID passt). Zweimal dieselbe Lieferung anwenden ändert nichts (Regel für die App, siehe 6). |
 | `source` | ja | Genau `"claude"`. Sonst `VALUE_NOT_ALLOWED`. |
 | `createdAt` | ja | UTC-Zeitpunkt `JJJJ-MM-TTThh:mm:ssZ`, optional mit 1–3 Nachkommastellen der Sekunde (`…:ss.sssZ`). Muss ein echtes Kalenderdatum sein (kein 30.2.), Stunde 00–23, Minute und Sekunde 00–59. |
@@ -37,7 +37,15 @@ Maßgeblich ist der Prüfer; das Schema ist die lesbare Beschreibung und lehnt n
 
 Weitere Felder sind nicht erlaubt (`FIELD_UNKNOWN`), auf jeder Ebene. Neue Felder kommen nur mit einer neuen Formatfassung.
 Ausnahme bis zum ersten App-Release, das Lieferungen annimmt (B1a): Fassung 1 wird um neue Arten erweitert (B4a `reminder`,
-siehe `claude-erinnerung.md`; später B5a/B6a). Danach ist Fassung 1 eingefroren.
+siehe `claude-erinnerung.md`; später B5a/B6a). Danach ist Fassung 1 eingefroren. Fassung 2 und Abgleich: siehe nächster Abschnitt.
+
+### Fassung 2 und Versionsabgleich (#179)
+
+- Die App meldet beim Abholen (`POST /app/deliveries/claim`) im Header `X-Delivery-Formats` kommagetrennte Formatnummern, z. B. `1,2`; `N` steht für `hhhaven.delivery/N`.
+- Gelesen werden nur Teile, die genau `1` oder `2` lauten (Leerzeichen am Rand erlaubt); alles andere wird ignoriert. Fehlt der Header oder bleibt nichts übrig, gilt `1`. Nie ein Fehler wegen des Headers.
+- Der Dienst liefert nur Lieferungen mit gemeldetem Format. Unpassende bleiben `waiting` (unverändert, kein Ereignis) und blockieren nicht; die Rückholung nach Zeitüberschreitung gilt mit demselben Filter.
+- Der Prüfer akzeptiert beide Fassungen; v2 nimmt vorerst dieselben Arten und Felder wie v1. Eigene v2-Formen kommen mit ihren Werkzeugen (G21–G23, G26). Die Dienst-Werkzeuge schreiben weiter `/1`.
+- Fassung 2 bleibt offen bis zum ersten App-Release, das v2 liest; danach ist sie eingefroren.
 
 ## 2. Gemeinsame Felder eines Bausteins
 

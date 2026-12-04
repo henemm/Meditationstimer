@@ -1,7 +1,7 @@
 {
   "description": "Unbekannte Formatfassung.",
   "delivery": {
-    "format": "hhhaven.delivery/2",
+    "format": "hhhaven.delivery/3",
     "deliveryId": "6f1c2a9e-3b7d-4c11-9a0e-5d2f8b4e7a10",
     "source": "claude",
     "createdAt": "2026-11-13T10:15:00Z",
@@ -45,8 +45,8 @@
         "path": "/format"
       }
     ],
-    "reason": "Diese Formatfassung kennt die App nicht.",
-    "remedy": "Setze format auf \"hhhaven.delivery/1\".",
+    "reason": "Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“.",
+    "remedy": "format muss „hhhaven.delivery/1“ oder „hhhaven.delivery/2“ lauten.",
     "schemaRejects": true
   }
 }
