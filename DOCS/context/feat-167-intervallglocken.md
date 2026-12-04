@@ -108,3 +108,15 @@ nicht geschlossen, „Beenden“ erscheint nie. Der neue UI-Test startet die Med
 3. Klang: welcher der vorhandenen (nicht „Gong Ende“ empfohlen) oder ein neuer.
 4. Abstände: Aus, 1, 2, 3, 5, 10, 15, 20, 30 Min (Vorschlag), Standard Aus.
 5. Spec-Abweichung: „foreground-only“ in `openspec/specs/features/meditation-timer.md` ist veraltet → in Spec mitkorrigieren.
+
+### PO-Entscheidung 2026-12-04
+
+Gewählt: **E1** (schmale Zeile unter den Rädchen) und **E2** (orange Punkte auf dem Ring + Textzeile). Verworfen: E1-alt (drittes Rädchen), „nur in den Einstellungen“, E2-alt (Striche ohne Zeile).
+Klang: **Takt** (`takt.caf`, ca. 2 s; Gong Ende verworfen wegen Verwechslung mit dem Ende).
+Abstände: **Aus, 1, 2, 3, 5, 10, 15, 20, 30 Minuten**, ab Werk **Aus**.
+
+Neue sichtbare Texte (DE / EN):
+- Zeile auf der Karte „Offene Meditation“, immer sichtbar unter dem Rädchen „Ausklang“: links „🔔 Glocke“ / „🔔 Bell“; rechts der gewählte Wert: „Aus“ / „Off“ bzw. „alle 5 Min“ / „every 5 min“ (bei 1: „jede Min“ / „every min“).
+- Auswahlliste beim Antippen: „Aus“, „1 Min“, „2 Min“, „3 Min“, „5 Min“, „10 Min“, „15 Min“, „20 Min“, „30 Min“ (EN „Off“, „1 min“ …).
+- Laufende Meditation (nur Phase Dauer, nur wenn Glocke an und mindestens ein Punkt): unter dem Ring „Glocke alle 5 Minuten“ / „Bell every 5 minutes“ (bei 1: „Glocke jede Minute“ / „Bell every minute“).
+- Ring: orange Punkte an den Glockenzeitpunkten; vergangene verblasst. Kein Punkt am Ende der Dauer; im Ausklang keine Punkte und keine Zeile.
