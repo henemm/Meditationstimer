@@ -109,8 +109,29 @@ test('format fehlt: andere Fehler werden trotzdem gemeldet', () => {
 });
 
 test('format unbekannt: andere Fehler werden trotzdem gemeldet', () => {
-  const input = delivery([breath({ rounds: 100 })], { format: 'hhhaven.delivery/2' });
+  const input = delivery([breath({ rounds: 100 })], { format: 'hhhaven.delivery/3' });
   assert.deepEqual(run(input), ['FORMAT_UNKNOWN @ /format', 'OUT_OF_RANGE @ /items/0/rounds']);
+});
+
+/** Verhalten: AC-9, /3 ist unbekannt; Meldung und Ausweg nennen beide Fassungen. */
+test('format /3: genau ein FORMAT_UNKNOWN, Text nennt /1 und /2', () => {
+  const r = validateDelivery(delivery([exercise()], { format: 'hhhaven.delivery/3' }));
+  assert.equal(r.valid, false);
+  assert.equal(r.errors.length, 1);
+  const [e] = r.errors;
+  assert.equal(e.code, 'FORMAT_UNKNOWN');
+  assert.equal(e.path, '/format');
+  for (const text of [e.message, e.hint]) {
+    assert.ok(text.includes('hhhaven.delivery/1'), text);
+    assert.ok(text.includes('hhhaven.delivery/2'), text);
+  }
+});
+
+/** Verhalten: AC-8, eine sonst gültige Lieferung im Format /2 wird angenommen. */
+test('format /2: sonst gültige Lieferung ist valid', () => {
+  const r = validateDelivery(delivery([exercise(), program(), breath()], { format: 'hhhaven.delivery/2' }));
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.valid, true);
 });
 
 /** Verhalten: Wurzel, die kein Objekt ist, ergibt nur FIELD_TYPE an "". */
