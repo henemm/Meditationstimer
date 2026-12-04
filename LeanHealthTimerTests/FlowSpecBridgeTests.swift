@@ -362,4 +362,78 @@ final class FlowSpecBridgeTests: XCTestCase {
             XCTAssertTrue(all.allSatisfy { $0.reps == nil && $0.untilTap == nil }, w.name)
         }
     }
+
+    // MARK: - #166 Beide Seiten (AC-6 bis AC-8)
+
+    private func sidesSet(_ phase: WorkoutPhase) -> WorkoutSet {
+        WorkoutSet(id: UUID(uuidString: "11111111-2222-3333-4444-777777777777")!, name: "Seiten", emoji: "💪",
+                   phases: [phase], repetitions: 1, description: nil, claude: nil, modifiedAt: nil)
+    }
+
+    /// AC-6: Beidseitige Zeitphase wird rechts, Wechsel (5 s), links, Pause.
+    func testBothSidesPhaseBridgesToTwoWorkStepsAndSwitchStep() {
+        var phase = WorkoutPhase(name: "Seitstuetz", workDuration: 30, restDuration: 15,
+                                 exerciseId: "builtin.planke", hint: nil)
+        phase.bothSides = true
+        let spec = FlowSpec(sidesSet(phase))
+        XCTAssertEqual(spec.sections.count, 1)
+        let steps = spec.sections[0].steps
+        XCTAssertEqual(steps.count, 4)
+        XCTAssertEqual(steps.map(\.cue), [.work, .rest, .work, .rest])
+        XCTAssertEqual(steps.map(\.seconds), [30, 5, 30, 15])
+        XCTAssertEqual(steps.map(\.side), [.right, nil, .left, nil])
+        XCTAssertNil(steps[0].untilTap)
+        XCTAssertNil(steps[1].reps)
+        XCTAssertEqual(spec.totalSeconds, 80)
+    }
+
+    /// AC-7: Beidseitige Wiederholungsphase: beide Arbeitsschritte Tipp-Schritte mit reps, Wechsel 5 s dazwischen.
+    func testBothSidesRepsPhaseBridgesWithSides() {
+        var phase = WorkoutPhase(name: "Ausfallschritt", workDuration: 30, restDuration: 15,
+                                 exerciseId: "builtin.planke", hint: nil, reps: 12)
+        phase.bothSides = true
+        let steps = FlowSpec(sidesSet(phase)).sections[0].steps
+        XCTAssertEqual(steps.count, 4)
+        for (i, side) in [(0, StepSide.right), (2, StepSide.left)] {
+            XCTAssertEqual(steps[i].cue, .work)
+            XCTAssertEqual(steps[i].seconds, 0)
+            XCTAssertEqual(steps[i].untilTap, true)
+            XCTAssertEqual(steps[i].reps, 12)
+            XCTAssertEqual(steps[i].side, side)
+        }
+        XCTAssertEqual(steps[1].cue, .rest)
+        XCTAssertEqual(steps[1].seconds, 5)
+        XCTAssertNil(steps[1].side)
+        XCTAssertEqual(steps[3].cue, .rest)
+        XCTAssertEqual(steps[3].seconds, 15)
+    }
+
+    /// AC-8: Einseitige Phasen (Zeit und reps) bleiben strukturgleich, side ueberall nil.
+    func testOneSidedBridgeUnchanged() {
+        let timed = FlowSpec(sidesSet(WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 15,
+                                                   exerciseId: "builtin.planke", hint: nil))).sections[0].steps
+        XCTAssertEqual(timed, [FlowStep(cue: .work, seconds: 30, text: "Planke", say: nil),
+                               FlowStep(cue: .rest, seconds: 15, text: nil, say: nil)])
+        let reps = FlowSpec(sidesSet(WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 15,
+                                                  exerciseId: "builtin.planke", hint: nil, reps: 12))).sections[0].steps
+        XCTAssertEqual(reps.count, 2)
+        XCTAssertTrue((timed + reps).allSatisfy { $0.side == nil })
+        for w in defaultWorkoutSets {
+            XCTAssertTrue(FlowSpec(w).sections.flatMap(\.steps).allSatisfy { $0.side == nil }, w.name)
+        }
+    }
+
+    /// AC-8: side == nil wird nicht kodiert, .right kodiert als "right".
+    func testFlowStepSideCodable() throws {
+        let plain = FlowStep(cue: .work, seconds: 30, text: "Planke", say: nil)
+        let plainJson = String(decoding: try JSONEncoder().encode(plain), as: UTF8.self)
+        XCTAssertFalse(plainJson.contains("side"), plainJson)
+        let right = FlowStep(cue: .work, seconds: 30, text: "Planke", say: nil, side: .right)
+        let rightJson = String(decoding: try JSONEncoder().encode(right), as: UTF8.self)
+        XCTAssertTrue(rightJson.contains("\"side\":\"right\""), rightJson)
+        XCTAssertEqual(try JSONDecoder().decode(FlowStep.self, from: Data(rightJson.utf8)), right)
+        let leftJson = String(decoding: try JSONEncoder().encode(FlowStep(cue: .work, seconds: 1, text: nil, say: nil, side: .left)),
+                              as: UTF8.self)
+        XCTAssertTrue(leftJson.contains("\"side\":\"left\""), leftJson)
+    }
 }

@@ -464,4 +464,70 @@ final class WorkoutPhaseMigrationTests: XCTestCase {
                              repetitions: 2, description: nil, claude: nil, modifiedAt: nil)
         XCTAssertEqual(set.totalSeconds, (30 + 10 + 0 + 15) * 2)
     }
+
+    // MARK: - #166 Beide Seiten (AC-1 bis AC-5)
+
+    private func sidesSet(_ phases: [WorkoutPhase], repetitions: Int = 1) -> WorkoutSet {
+        WorkoutSet(id: UUID(), name: "Seiten", emoji: "💪", phases: phases,
+                   repetitions: repetitions, description: nil, claude: nil, modifiedAt: nil)
+    }
+
+    /// AC-1: Altdaten ohne `bothSides` bleiben gueltig und einseitig; uebrige Felder unveraendert.
+    func testLegacyPhaseWithoutBothSidesDecodes() throws {
+        let json = #"{"id":"11111111-1111-1111-1111-111111111111","name":"Planke","workDuration":30,"restDuration":10,"reps":12}"#
+        let phase = try decodePhase(json)
+        XCTAssertNil(phase.bothSides)
+        XCTAssertFalse(phase.isBothSides)
+        XCTAssertEqual(phase.name, "Planke")
+        XCTAssertEqual(phase.workDuration, 30)
+        XCTAssertEqual(phase.restDuration, 10)
+        XCTAssertEqual(phase.reps, 12)
+    }
+
+    /// AC-2: `bothSides = true` ueberlebt Kodieren/Dekodieren; nil und false stehen nicht im JSON.
+    func testBothSidesRoundTripAndNilNotEncoded() throws {
+        var phase = WorkoutPhase(name: "Seitstuetz", workDuration: 30, restDuration: 15)
+        phase.bothSides = true
+        let back = try JSONDecoder().decode(WorkoutPhase.self, from: JSONEncoder().encode(phase))
+        XCTAssertEqual(back.bothSides, true)
+        XCTAssertTrue(back.isBothSides)
+        for value in [nil, false] as [Bool?] {
+            var p = WorkoutPhase(name: "Seitstuetz", workDuration: 30, restDuration: 15)
+            p.bothSides = value
+            let json = String(decoding: try JSONEncoder().encode(p), as: UTF8.self)
+            XCTAssertFalse(json.contains("bothSides"), "bothSides=\(String(describing: value)): \(json)")
+        }
+    }
+
+    /// AC-3: Beidseitige Zeitphase zaehlt 2 x Arbeit + 5 s Wechsel + Pause.
+    func testTotalSecondsCountsBothSides() {
+        XCTAssertEqual(WorkoutPhase.switchSeconds, 5)
+        var both = WorkoutPhase(name: "Seitstuetz", workDuration: 30, restDuration: 15)
+        both.bothSides = true
+        XCTAssertEqual(sidesSet([both]).totalSeconds, 30 + 5 + 30 + 15)
+        let one = WorkoutPhase(name: "Seitstuetz", workDuration: 30, restDuration: 15)
+        XCTAssertEqual(sidesSet([one]).totalSeconds, 45)
+    }
+
+    /// AC-4: Beidseitige Wiederholungsphase zaehlt nur Wechselzeit und Pause; mit Runden verdoppelt.
+    func testTotalSecondsBothSidesWithRepsCountsSwitchOnly() {
+        var both = WorkoutPhase(name: "Ausfallschritt", workDuration: 30, restDuration: 15, reps: 12)
+        both.bothSides = true
+        XCTAssertEqual(sidesSet([both]).totalSeconds, 0 + 5 + 0 + 15)
+        XCTAssertEqual(sidesSet([both], repetitions: 2).totalSeconds, (0 + 5 + 0 + 15) * 2)
+    }
+
+    /// AC-5: Programmdauer-Text: beidseitige Zeit = doppelte Arbeit ohne "+ Wdh."; mit Wdh. bleibt "+ Wdh.".
+    func testTotalDurationStringWithBothSides() {
+        var timed = WorkoutPhase(name: "Seitstuetz", workDuration: 30, restDuration: 15)
+        timed.bothSides = true
+        let timedText = sidesSet([timed]).totalDurationString
+        XCTAssertTrue(timedText.hasPrefix("1:20"), timedText)  // 80 s
+        XCTAssertFalse(timedText.contains("Wdh."), timedText)
+        var reps = WorkoutPhase(name: "Ausfallschritt", workDuration: 30, restDuration: 15, reps: 12)
+        reps.bothSides = true
+        let repsText = sidesSet([reps]).totalDurationString
+        XCTAssertTrue(repsText.hasPrefix("0:20"), repsText)  // 20 s
+        XCTAssertTrue(repsText.contains("+ Wdh.") || repsText.contains("+ reps"), repsText)
+    }
 }
