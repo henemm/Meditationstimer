@@ -114,3 +114,22 @@ Claude-Lieferweg (`tracker_create`) bleibt draußen (Gruppe F).
 **Entwurf:** `DOCS/artifacts/feat-173-checkin/index.html` (https://claude.ai/artifact/2UEsF3QHPyi2WiZ5cYJrEE), A/B, hell/dunkel.
 
 **Open Questions (PO):** Entwurf A oder B freigeben (inkl. neue Texte). Danach /30-write-spec.
+
+## PO-Entscheidung 2026-12-05
+
+Henning: „Für mich ist die einzige relevante Frage: was ist generisch, so dass es auf möglichst viele unterschiedliche
+Fälle trifft. […] ein System zu schaffen, was offen für zukünftige Ideen ist.“ Sechs Dateien: freigegeben.
+
+**Entscheidung (Tech Lead, nach diesem Kriterium): Variante B, verallgemeinert.** Begründung: ADR 0001 (Präzisierung
+2026-12-05) sagt „Check-in ist dieselbe Tageskarte ohne Plan … nie neue Kartenart“. Variante A baut eine zweite Karte in
+`TrackerRow` (Sonderfall). B macht die Tageskarte selbst generisch:
+- **Eine Tageskarte** (`ChallengeTodayCard`) mit **Antwortart** `none` (Impuls) / `note` (Frage, #170) / `scale` (1–5 +
+  Notiz). Weitere Antwortarten (z. B. Emoji-Skala für Stimmung, G14) kommen als neuer Fall dazu, keine neue Karte.
+- **Zwei Quellen** füttern sie: Challenge-Tag (Plan, bestehend) und Check-in-Tracker (täglich, ohne Plan, neu).
+  Schreiben je Quelle: Challenge → `ChallengeEntryWriter`, Check-in → `TrackerManager.logEntry(value:note:)`.
+- Check-in-Tracker erscheinen im Bereich „Heute dran“ und nicht mehr in der Tracker-Liste (nur Filter der Liste in
+  `TrackerTab`, nicht `ChallengeTrackerFilter.visible`, damit Kalender/Tagesblatt sie weiter zeigen). Bearbeiten über
+  „•••“ auf der Karte → `TrackerEditorSheet` (Stufen-Editor für Check-ins gesperrt, Label „Frage“).
+- Datenmodell unverändert wie oben (checkInLevels, isCheckIn, Frage = name, kein Schema V3), Tagesblatt „n von 5“.
+- Geschätzt ~190 LoC, 6 Dateien (TrackerModels, ChallengeTodayCard, TrackerTab, TrackerDayEntries, TrackerEditorSheet,
+  ggf. TrackerManager/Strings). Spec legt Schnitt fest; über 250 Zeilen → in Runden schneiden.
