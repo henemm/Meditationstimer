@@ -1,0 +1,11 @@
+FAIL AC-1 Datei fehlt: DOCS/vertrag/lieferformat.md
+FAIL AC-2 Datei fehlt: DOCS/vertrag/lieferformat.md
+FAIL AC-3 Datei fehlt: DOCS/vertrag/lieferformat.md
+FAIL AC-4 Ordner fehlt: Contracts/deliveries/vertrag
+FAIL AC-5 Datei fehlt: DOCS/vertrag/felder.json
+ok   AC-6 unter server/test/ nur neue Dateien (Vergleich mit origin/main)
+FAIL AC-7 ADR 0002: Überschrift „## Nachtrag 2026-12: Lieferformat und Werkzeuge“ fehlt
+FAIL AC-8 CLAUDE.md: Absatz „Inhaltsmodell“ nennt DOCS/vertrag/lieferformat.md nicht
+ok   AC-9 kein App-Code, nichts unter server/src/, Schema, Prüfer, valid/, invalid/ (Vergleich mit origin/main)
+FAIL AC-10 Datei fehlt: DOCS/vertrag/lieferformat.md
+Checks: 2 passed, 8 failed

@@ -1,0 +1,236 @@
+Postgres on 127.0.0.1:52712
+== typecheck
+
+> typecheck
+> tsc --noEmit
+
+== node --test test/vertrag.test.ts
+✖ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.475709ms)
+✖ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.059417ms)
+✖ Lieferproben: S1 bis S11 je genau einmal (0.045459ms)
+✖ Bereiche: je Bereich mindestens drei Beispiele (0.036083ms)
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (0.080417ms)
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.0385ms)
+✖ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.037084ms)
+✖ felder.json: Form, eindeutige Namen, gültige area, step und status (0.056333ms)
+✖ newFields: jeder Name steht in felder.json (0.044ms)
+✖ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (1.202292ms)
+✖ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (0.085ms)
+✔ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (9.799084ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (146.202666ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 2
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.916833
+
+✖ failing tests:
+
+test at test/vertrag.test.ts:137:1
+✖ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.475709ms)
+  AssertionError [ERR_ASSERTION]: Ordner fehlt: Contracts/deliveries/vertrag/
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:138:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:144:1
+✖ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.059417ms)
+  AssertionError [ERR_ASSERTION]: Ordner fehlt: Contracts/deliveries/vertrag/
+      at parsed (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:59:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:145:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:151:1
+✖ Lieferproben: S1 bis S11 je genau einmal (0.045459ms)
+  AssertionError [ERR_ASSERTION]: Ordner fehlt: Contracts/deliveries/vertrag/
+      at parsed (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:59:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:152:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:163:1
+✖ Bereiche: je Bereich mindestens drei Beispiele (0.036083ms)
+  AssertionError [ERR_ASSERTION]: Ordner fehlt: Contracts/deliveries/vertrag/
+      at parsed (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:59:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:164:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:195:1
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (0.080417ms)
+  AssertionError [ERR_ASSERTION]: Datei fehlt: DOCS/vertrag/felder.json
+      at readFelder (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:66:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:196:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:216:1
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.0385ms)
+  AssertionError [ERR_ASSERTION]: Datei fehlt: DOCS/vertrag/felder.json
+      at readFelder (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:66:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:217:29)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:224:1
+✖ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.037084ms)
+  AssertionError [ERR_ASSERTION]: Datei fehlt: DOCS/vertrag/lieferformat.md
+      at readDoc (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:70:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:225:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:234:1
+✖ felder.json: Form, eindeutige Namen, gültige area, step und status (0.056333ms)
+  AssertionError [ERR_ASSERTION]: Datei fehlt: DOCS/vertrag/felder.json
+      at readFelder (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:66:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:235:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:252:1
+✖ newFields: jeder Name steht in felder.json (0.044ms)
+  AssertionError [ERR_ASSERTION]: Datei fehlt: DOCS/vertrag/felder.json
+      at readFelder (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:66:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:253:29)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:260:1
+✖ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (1.202292ms)
+  AssertionError [ERR_ASSERTION]: Ordner fehlt: Contracts/deliveries/vertrag/
+      at parsed (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:59:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:267:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:278:1
+✖ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (0.085ms)
+  AssertionError [ERR_ASSERTION]: Ordner fehlt: Contracts/deliveries/vertrag/
+      at parsed (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:59:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-215-vertrag/server/test/vertrag.test.ts:279:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
