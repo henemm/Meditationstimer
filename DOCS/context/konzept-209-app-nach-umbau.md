@@ -132,3 +132,37 @@ K3 (Probe mit einem nie dagewesenen Inhalt nur über die Beschreibung) ist bei k
 3. Meditation braucht zuerst einen Rahmen (benannte Meditationen als Inhalt), bevor Glocken und Text einen Platz haben.
 4. Löschen von Challenges in der App fehlt (K2).
 5. Widerspruch im Bestand: Der Dienst sagt Claude Fähigkeiten zu (Stufenpläne), die die App nicht annimmt.
+
+## Analysis: Schritt 3 Konzept je Bereich (2026-12-05, wartet auf PO-Freigabe)
+
+**Von Claude lieferbar: noch nein** (Entwurf, nichts Neues gebaut). Entwurfsseite: `DOCS/artifacts/konzept-160-app-nach-umbau/index.html`, Bilder je Abschnitt hell/dunkel unter `img/`; Zusatz https://claude.ai/artifact/8n7StLm8EZHyngQexKvU3A. Wortlaut und Bilder stehen als Kommentar „Schritt 3“ in #209.
+
+### Kern
+Drei Bereiche, je ein fester Rahmen, den Claude per Beschreibung füllt. Atem gehört zu Meditation (schon heute derselbe Reiter, derselbe Abspieler).
+- **Meditation:** Folge von Abschnitten. Je Abschnitt: Stille oder Atemtakt · Ende nach Zeit/Runden/Tippen · Titel und Satz (neu) · Bild Symbol/Pfeile/Kreis · Glocke am Anfang/alle N min, Schlussgong ja/nein. Sitzung: Name, Symbol, Beschreibung, Wiederholen. Rahmen = Abspieler der Atemübung (Name, „Abschnitt x von y · Titel“, Ring, Satz, Beenden) plus eine Liste „Meditationen“. Beispiele: Zazen 25, Wim-Hof-Runden, Körperreise am Abend, Box Breathing (Bestand).
+- **Workout:** Teile (neu) → Runden → Schritte. Je Schritt: Übung (Katalog oder von Claude) · Ende nach Zeit oder Wiederholungen · Seiten · Pause · Hinweis. Beispiele: Tabata klassisch (heute lieferbar), Kraft zu Hause, Hüfte öffnen.
+- **Gewohnheiten:** eine Karte unter „Heute“. Bausteine: Antwort (Abschließen, Zahl, Stufen/Skala, Notiz, füllt sich selbst) · Erfüllt-Regel · Rhythmus (täglich, N×/Woche) · Verlauf (dauerhaft, bis 6 Stufen) · Text des Tages (keiner, fest, je Tag Impuls/Frage). Dauerhafte Tracker ohne Tagestext bleiben Zeilen. Beispiele: Abendrückblick, Meditation einüben, Schlaf-Check, Kraft dreimal die Woche, Wasser (heute lieferbar).
+- **Quer:** Erinnerung als Angabe an jedem Inhalt; Kalender unverändert; „füllt sich selbst“ als einzige Brücke; Löschen/Beenden für alles Gelieferte; Sperrbildschirm für jede Sitzung.
+- **Draußen:** gesprochene Anleitung (später: Satz vorlesen, Sprachausgabe gibt es im Workout), Musik, Messung, Gewichte mitschreiben, Strecke/Video, Health-Werte, Fotos/Teilen.
+
+### Fakten aus dem Bestand (für die Spec)
+- Vertrag v1: kein reps/bothSides (Programm), keine sections/untilTap/display (Atem), kein `kind` am Impuls; mehrstufige und Ziel-Challenges (`goal` meditation/workout Minuten, tracker) sind im Vertrag gültig, die App lehnt sie ab (`ClaudeDelivery.swift:252-260`).
+- `FlowStep` hat `text`/`say`/`untilTap`/`reps`/`side`; `text`/`say` liest kein Abspieler. Sprachausgabe nur im Workout (`speakExerciseNames`).
+- Meditation: keine benannten Sitzungen; Gongs fest (`takt`, `gong-dreimal`, `gong-ende`).
+
+### Gebautes
+G1 umdrehen (wird das Format, das Claude füllt) · G2–G6 Bausteine, Beschreibung fehlt · G7/G8 werden Bausteine je Abschnitt · G9 Teil des Rahmens · G10 Baustein der Karte · G19 wird mit Schritt 1 wirksam. Bearbeiten-Oberflächen G2–G8: Empfehlung einfrieren, Alternative Rückbau (~2 Runden).
+
+### Offene Schritte
+G9b bleibt, weiter gefasst · G13+G22+G24 zusammenlegen (Antwort Skala, ohne Anlegen in der App) · G15 bleibt · G16 neu anlegen (#172/#176 beide zu) · G17 bleibt · G18+G26+G27 zusammenlegen, Auswahlliste entfällt · G20/G21 je Bereich neu schneiden · G23/G25 gehen auf · G11/G14 bleiben zu.
+
+### Neuer Zuschnitt (11 Schritte, jeder mit Lieferprobe, App und Dienst im selben Schritt)
+1 Workout Wdh./Seiten/Teile („Kraft zu Hause“) · 2 Atem Teile/Halten/Kreis („Wim-Hof-Runden“) · 3 Löschen/Beenden · 4 benannte Meditation, Stille mit Glocken („Zazen 25“) · 5 Satz je Abschnitt („Körperreise“) · 6 Karte Frage und Skala · 7 Stufen · 8 füllt sich selbst · 9 N×/Woche · 10 Erinnerung an jedem Inhalt · 11 Sperrbildschirm jede Meditation.
+
+### Alternativen
+A drei Rahmen (empfohlen, 11 Schritte; ersetzt in ADR 0001 die vier Grundformen quer durch drei Bereiche, Plan/Anstoß werden Angaben) · B beim Erreichten bleiben (Schritte 1, 2, 3, 6) · C jetzt aufhören · D ein Baukasten für alles (bisheriger Weg, 14 offen) · E freie Seiten von Claude (kippt K5).
+
+### Offene PO-Entscheidungen
+1. Weg A / B / Korrektur. 2. Bearbeiten-Oberflächen einfrieren oder zurückbauen. 3. Eine Liste „Meditationen“ samt Atemübungen oder zwei Listen.
+
+Nach Freigabe: ADR 0001 neu fassen, Epic #160 und Issues anpassen. Vorher nichts ändern.
