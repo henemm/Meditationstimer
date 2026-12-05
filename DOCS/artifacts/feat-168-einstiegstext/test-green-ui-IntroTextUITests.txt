@@ -1,0 +1,10 @@
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testClosingPhaseShowsClosingTitle]' passed (89.286 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testEditingReplacesSentence]' passed (52.630 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' passed (28.172 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testPrefilledSentenceShownAndStartVisible]' passed (27.234 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionShowsSentenceInsteadOfTitle]' passed (33.800 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionWithoutTextShowsMeditationTitle]' passed (34.749 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testSentencePersistsAfterRelaunch]' passed (67.018 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testTypingAndDoneSavesSentence]' passed (42.556 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testWhitespaceOnlyKeepsHint]' passed (42.257 seconds).
+** TEST SUCCEEDED **

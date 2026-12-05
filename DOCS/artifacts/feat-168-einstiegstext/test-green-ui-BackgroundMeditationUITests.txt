@@ -1,0 +1,6 @@
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' passed (64.580 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' passed (42.684 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' passed (40.522 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' passed (57.936 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning]' passed (44.654 seconds).
+** TEST SUCCEEDED **

@@ -186,6 +186,33 @@ The system SHALL maintain accurate timing regardless of UI interruptions.
 - THEN timer updates every 50ms (Timer.publish interval)
 - AND displayed time is always accurate to the second
 
+### Requirement: Intro Text
+The system SHALL let the user enter a short intro text for the free meditation, shown during the "Dauer" phase of a running session.
+
+#### Scenario: Enter and Persist Intro Text
+- GIVEN user is on Meditation Tab (free meditation section)
+- AND timer is in idle state
+- WHEN user types a sentence into the intro text field
+- THEN the text is limited to 140 characters
+- AND leading/trailing whitespace is trimmed when editing ends
+- AND the text is persisted to AppStorage and survives app restart
+
+#### Scenario: No Intro Text
+- GIVEN no intro text is stored (or only whitespace)
+- WHEN the Meditation Tab is shown
+- THEN the field shows the hint "✎ Einstiegstext hinzufügen"
+
+#### Scenario: Intro Text During Session
+- GIVEN an intro text is stored
+- WHEN user starts the meditation
+- THEN during phase "Dauer" the intro text is shown above the ring instead of the title "Meditation"
+- AND changes to the field after start do not affect the running session
+
+#### Scenario: Closing Phase
+- GIVEN a session with intro text is running
+- WHEN the timer transitions to phase "Ausklang"
+- THEN the title "Ausklang" is shown above the ring, not the intro text
+
 ## Intervallglocken (#167)
 
 - Einstellung `bellEveryMinutes` (Aus, 1, 2, 3, 5, 10, 15, 20, 30 Min; Standard Aus), Zeile "Glocke" unter dem Rädchen "Ausklang".

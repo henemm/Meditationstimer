@@ -1,6 +1,8 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Add intro text" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Einstiegstext hinzufügen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Add intro text"}}}},
+    "Intro text" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Einstiegstext"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Intro text"}}}},
     "Bell" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Glocke"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Bell"}}}},
     "every %lld min" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "alle %lld Min"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "every %lld min"}}}},
     "every min" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "jede Min"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "every min"}}}},
