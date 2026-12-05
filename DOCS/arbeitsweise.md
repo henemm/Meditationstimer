@@ -23,10 +23,10 @@ Quelle: Vorgaben des Product Owners Henning (Stand 2026-11-08).
 - Anlass #171 „Aufgabe zum Abhaken“: bis zum Entwurf getrieben, obwohl die Impuls-Karte genau das schon kann (Text + Abschließen).
   Henning: „Es ist doch generell zu erkennen, dass du schon zum mehrfachen Mal dahin gelaufen bist, irgendwelche individuellen
   Dinge erledigen zu wollen, anstatt dem eigentlichen Ziel zu folgen.“
-- Ursachen: ADR 0001 zählte die Tageskarte als Liste von Einzelfällen auf; Epic #160 schnitt je Listeneintrag ein Ticket; der
+- Ursachen: ADR 0001 (inzwischen abgelöst durch ADR 0002) zählte die Tageskarte als Liste von Einzelfällen auf; Epic #160 schnitt je Listeneintrag ein Ticket; der
   Ablauf fragte nur „wie baue ich das Ticket“, nie „kann die App das schon“. Ein weiteres ADR hilft dagegen nicht.
-- Regel: Vor jedem Umbau-Ticket Grundform, vorhandene Fähigkeit und echten Unterschied benennen; bleibt nur Kosmetik, wird nicht
-  gebaut. Tickets beschreiben Fähigkeiten einer Grundform, keine Einzelfälle.
+- Regel: Vor jedem Umbau-Ticket Bereich, Baustein des Rahmens, vorhandene Fähigkeit und echten Unterschied benennen; bleibt nur
+  Kosmetik, wird nicht gebaut. Tickets beschreiben Fähigkeiten eines Bausteins, keine Einzelfälle.
 
 ## Vorgehen bei Fehlern und Änderungen
 

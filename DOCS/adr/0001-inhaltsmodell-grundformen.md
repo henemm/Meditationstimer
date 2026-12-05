@@ -4,7 +4,7 @@
 
 Angenommen, 2026-12-02. Issue #159 (Spike Formenkatalog, Teil von #44). Maßgeblich ist die PO-Auswahl im Kommentar an #159 vom 2026-12-02: alle vollen Entwürfe gewählt (A1, A2, A3, B, C, D, E), alle Alternativen verworfen; Plan-Fortschritt erscheint in der Leiste über dem Kalender.
 
-**In Überarbeitung seit 2026-12-05 (#209).** Die Rückschau hat gezeigt: Diese Entscheidung nennt das Ziel nur als Satz und darunter eine Funktionsliste; kein Schritt musste belegen, dass Claude den Inhalt liefern kann. Bis zur Neufassung gelten vorrangig: die Kriterien K1–K7 und die PO-Präzisierung in #209 (je Bereich Meditation, Workout, Habits ein fester Rahmen, den Claude per Beschreibung füllt; keine neue Anlege-Oberfläche) sowie die Regeln „Claude konfiguriert, die App spielt ab“ und „Lieferprobe zuerst“ in `CLAUDE.md`. Der Satz „Claude und Henning befüllen sie frei“ ist überholt: Neues kommt von Claude. Die Neufassung folgt nach PO-Freigabe des Konzepts (#209 Schritt 3) und enthält je Bereich Rahmen, Beschreibung und die Lieferprobe als Prüfkriterium.
+**Abgelöst durch ADR 0002 (#209), 2026-12-05** (`DOCS/adr/0002-inhaltsmodell-drei-bereiche.md`). Dieser Text bleibt unverändert als Geschichte lesbar.
 
 ## Kontext
 
