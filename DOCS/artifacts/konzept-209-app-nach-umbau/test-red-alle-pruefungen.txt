@@ -1,0 +1,19 @@
+FAIL AC-1 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+FAIL AC-2 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+FAIL AC-3 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+FAIL AC-4 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+FAIL AC-5 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+FAIL AC-6 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+FAIL AC-7 ADR 0001: Status nennt nicht „Abgelöst durch ADR 0002“
+FAIL AC-8a CLAUDE.md: Zeile mit „Grundform“/„ADR 0001“ ohne „abgelöst“: - **Ziel vor Ticket (PO 05.12.2026):** Vor Kontext, Entwurf oder Analyse eines Umbau-Ticke
+FAIL AC-9 Epic #160: „Lieferprobe zuerst“ fehlt im Text
+FAIL AC-10 Schritt S1/11: 0 offene Issues mit Titel „S1/11 “ (erwartet genau 1)
+FAIL AC-11 Schritt S1/11: kein genau-eines offenes Issue
+FAIL AC-12 #193: Titel beginnt nicht mit „S1/11 “ (ist: Claude-Lieferung: Workout-Übungen mit Wiederholungen)
+FAIL AC-13 Schritt S8/11: kein genau-eines offenes Issue
+FAIL AC-14 #209: nicht CLOSED/COMPLETED (ist: OPEN/)
+ok   AC-15 nur Dateien aus dem Scope, kein Code (Vergleich mit origin/main)
+FAIL AC-16 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+ok   AC-17 Entwurfsseite vorhanden
+Checks: 2 passed, 15 failed
+exit=1

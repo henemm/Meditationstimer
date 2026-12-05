@@ -1,0 +1,7 @@
+FAIL AC-1 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+Checks: 0 passed, 1 failed
+exit=1
+=== STATIC_ONLY=1 ===
+FAIL AC-1 Datei fehlt: DOCS/adr/0002-inhaltsmodell-drei-bereiche.md
+Checks: 0 passed, 1 failed
+exit=1
