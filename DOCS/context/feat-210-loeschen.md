@@ -89,3 +89,8 @@ Variante A (Plan-Bewertung, Tabelle): „…“-Menü + Rückfrage, Rahmen entfe
 
 - Wortlaut (PO, AC-4) – Entwurf im Issue-Kommentar 7440176286.
 - Erneute Lieferung nach Löschen bringt Inhalt zurück (keine Grabstein-Liste); in Spec als Verhalten festhalten.
+
+### PO-Entscheidung 05.12.2026 (Issue-Kommentar 7440213665)
+
+- Beenden wie Entwurf (①/②). Zusätzlich: Löschen von Atemübung, Programm, Erinnerung fragt nach („„<Name>“ löschen?“ / „Das lässt sich nicht rückgängig machen.“ / „Löschen“).
+- Dateischnitt angepasst (max. 5 Swift-Dateien): Rückfrage Beenden lebt in `ChallengeTodayCard.swift` (ruft `ClaudeStore.endChallenge` direkt; TrackerTab lädt per `.claudeStoreDidChange`), Mitgeliefert-Prüfung und Lösch-Rückfrage in den Editoren `AtemView.swift` / `WorkoutProgramsView.swift`, Wisch-Rückfrage in `SmartRemindersView.swift`. MeditationTab/WorkoutTab/TrackerTab bleiben unverändert. Dazu `Localizable.xcstrings`.
