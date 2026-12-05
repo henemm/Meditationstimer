@@ -1,0 +1,187 @@
+<title>Einstiegstext Entwurf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: Prüfdokument für den PO, gleiche Machart wie der #167-Entwurf
+   IDEA Heute | Entwurf | Alternative als drei Telefone nebeneinander
+   PICTURE die Karte „Offene Meditation“ mit einem stillen Satz über dem Startknopf
+   COLOUR App-Farben iOS (System-Blau/Cyan), Neues orange gestrichelt umrandet
+   TYPE Space Grotesk + Inter, im Telefon SF
+   LAYOUT drei Spalten ab 820px, darunter gestapelt */
+:root{--page:#ECECF1;--ink:#1B1B22;--muted:#5D5D6B;--rule:#D4D4DD;--chip:#E1E1EA;
+--app-card:#F7F7F9;--app-fill:#E5E5EA;--app-text:#000;--app-sec:#8A8A8E;--track:rgba(0,0,0,.08);
+--blue:#007AFF;--cyan:#32ADE6;--red:#FF3B30;--orange:#FF9500;--sys:#FFFFFF;--kbd:#D1D3D9;--key:#FFFFFF;
+--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--ios:-apple-system,"SF Pro Text",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121216;--ink:#ECECF2;--muted:#A0A0AE;--rule:#2C2C34;--chip:#26262E;
+--app-card:#1C1C1E;--app-fill:#2C2C2E;--app-text:#FFF;--app-sec:#98989F;--track:rgba(255,255,255,.08);--blue:#0A84FF;--cyan:#64D2FF;--red:#FF453A;--orange:#FF9F0A;--sys:#000;--kbd:#2B2B2D;--key:#5A5A5E;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121216;--ink:#ECECF2;--muted:#A0A0AE;--rule:#2C2C34;--chip:#26262E;
+--app-card:#1C1C1E;--app-fill:#2C2C2E;--app-text:#FFF;--app-sec:#98989F;--track:rgba(255,255,255,.08);--blue:#0A84FF;--cyan:#64D2FF;--red:#FF453A;--orange:#FF9F0A;--sys:#000;--kbd:#2B2B2D;--key:#5A5A5E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:15px/1.5 var(--body);overflow-x:clip;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:2rem;line-height:1.1}h2{font-size:1.3rem}
+p{margin:0;max-width:70ch}
+header{display:grid;gap:12px}
+.lead{color:var(--muted)}
+button.t{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;justify-self:start}
+section{display:grid;gap:14px;border-top:1px solid var(--rule);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:8px;align-content:start}
+.lab{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--muted)}
+.id{font-family:var(--display);font-weight:600;background:var(--ink);color:var(--page);border-radius:6px;padding:1px 7px}
+.rec{color:var(--blue);font-weight:600}
+.note{font-size:13.5px;color:var(--muted)}
+.phone{background:var(--sys);color:var(--app-text);font-family:var(--ios);border-radius:28px;border:1px solid var(--rule);aspect-ratio:9/16;max-width:290px;width:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;position:relative}
+.phone.top{justify-content:flex-start;padding-top:26px}
+.shot{max-width:290px;width:100%;border-radius:28px;border:1px solid var(--rule);display:block}
+.rtitle{font-weight:600;font-size:17px;letter-spacing:.02em}
+.ring{position:relative;width:190px;height:190px}
+.ring svg{width:100%;height:100%;display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.end{background:var(--red);color:#fff;border-radius:999px;padding:10px 26px;font-weight:600;font-size:16px}
+.sec{color:var(--app-sec);font-size:14px;text-align:center}
+.card{background:var(--app-card);border-radius:20px;padding:14px;width:100%;display:grid;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr{font-weight:600;font-size:17px;color:var(--app-sec);align-self:flex-start}
+.prow{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.emo{display:grid;justify-items:center;gap:2px;font-size:30px}
+.emo span{font-size:11px;color:var(--app-sec)}
+.wheel{display:grid;justify-items:center;font-size:12px;color:var(--app-sec);line-height:1.45}
+.wheel b{font-weight:400;font-size:17px;color:var(--app-text);background:var(--app-fill);border-radius:10px;width:100%;text-align:center;padding:1px 0}
+.play{width:56px;height:56px;border-radius:50%;background:var(--blue);display:grid;place-items:center;justify-self:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.menu{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:0 4px}
+.menu em{font-style:normal;color:var(--app-sec)}
+.intro{font-size:14px;line-height:1.4;color:var(--app-sec);font-style:italic;text-align:center;padding:6px 8px}
+.intro.empty{font-style:normal;color:var(--blue);font-size:13.5px}
+.intro.edit{font-style:normal;color:var(--app-text);text-align:left;background:var(--app-fill);border-radius:10px}
+.intro.edit::after{content:"";display:inline-block;width:2px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:1px}
+.runintro{font-size:15px;line-height:1.4;color:var(--app-sec);font-style:italic;text-align:center;max-width:220px}
+.new{outline:2px dashed var(--orange);outline-offset:3px;border-radius:12px}
+.kbd{position:absolute;left:0;right:0;bottom:0;background:var(--kbd);padding:8px 6px 14px;display:grid;gap:6px}
+.kbd .bar{display:flex;justify-content:flex-end;font-size:14px;font-weight:600;color:var(--blue);padding:0 8px 2px}
+.kbd .keys{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.kbd .keys i{height:26px;background:var(--key);border-radius:5px}
+.arrive{font-size:20px;line-height:1.35;text-align:center;font-weight:500;max-width:220px}
+.tap{color:var(--app-sec);font-size:13px}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:75ch}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Einstiegstext vor der Meditation</h1>
+  <p class="lead">Issue #168 (Epic #160, G8). Ein kurzer Satz, den du selbst schreibst, steht vor dem Start in der Karte „Offene Meditation“. Unverändertes ist wie in der App gezeichnet, Neues ist orange umrandet. Beispieltext aus dem Issue: „Spüre, wo der Atem gerade ist. Nichts ändern.“</p>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</header>
+
+<section>
+  <h2>1 · Vor dem Start: wo der Text steht</h2>
+  <p class="lead">Heute zeigt die Karte zwei Rädchen, die Glocke und den Startknopf. Neu ist der Satz zwischen Glocke und Startknopf: dort liest du ihn, kurz bevor du tippst.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (Bildschirmfoto)</div><img class="shot" id="shot" src="img/heute-hell.png" alt="Meditationsreiter heute: Karte Offene Meditation mit Dauer 10, Ausklang 5, Glocke Aus und blauem Startknopf"></div>
+    <div class="col"><div class="lab"><span class="id">E1</span> Entwurf <span class="rec">Empfehlung</span></div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation ⓘ</div>
+        <div class="card">
+          <div class="prow"><div class="emo">🧘<span>Dauer</span></div><div class="wheel">9<b>10</b>11</div></div>
+          <div class="prow"><div class="emo">🪷<span>Ausklang</span></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="menu"><span>🔔 Glocke</span><em>Aus</em></div>
+          <div class="intro new">„Spüre, wo der Atem gerade ist. Nichts ändern.“</div>
+          <div class="play"></div>
+        </div>
+      </div>
+      <p class="note">Der Satz steht leise grau und kursiv über dem Startknopf. Ein Tipp darauf öffnet ihn zum Ändern (siehe 2). Höchstens drei Zeilen; ohne Text steht dort nur ein kleiner Hinweis „Einstiegstext hinzufügen“.</p></div>
+    <div class="col"><div class="lab"><span class="id">E1-alt</span> Alternative</div>
+      <div class="phone">
+        <div class="arrive new">Spüre, wo der Atem gerade ist. Nichts ändern.</div>
+        <div class="tap">Zum Beginnen tippen</div>
+      </div>
+      <p class="note">Die Karte bleibt wie heute. Nach dem Tipp auf Start erscheint ein eigener ruhiger Bildschirm „Ankommen“ mit dem Satz; erst ein weiterer Tipp (oder nach 10 Sekunden) startet Gong und Zeit. Mehr Ruhe, aber ein Schritt mehr bei jedem Start, und der Text wird an einer anderen Stelle eingegeben (Einstellungen).</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Text eingeben und ändern</h2>
+  <p class="lead">Ohne Text bleibt die Karte fast wie heute. Wer einen Satz möchte, tippt auf den Hinweis und schreibt direkt in der Karte.</p>
+  <div class="row">
+    <div class="col"><div class="lab"><span class="id">E2a</span> Ohne Text</div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation ⓘ</div>
+        <div class="card">
+          <div class="prow"><div class="emo">🧘<span>Dauer</span></div><div class="wheel">9<b>10</b>11</div></div>
+          <div class="prow"><div class="emo">🪷<span>Ausklang</span></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="menu"><span>🔔 Glocke</span><em>Aus</em></div>
+          <div class="intro empty new">✎ Einstiegstext hinzufügen</div>
+          <div class="play"></div>
+        </div>
+      </div>
+      <p class="note">Ab Werk leer: es ändert sich nichts, bis du einen Satz schreibst.</p></div>
+    <div class="col"><div class="lab"><span class="id">E2b</span> Beim Schreiben</div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation ⓘ</div>
+        <div class="card">
+          <div class="menu"><span>🔔 Glocke</span><em>Aus</em></div>
+          <div class="intro edit new">Spüre, wo der Atem gerade ist. Nichts ändern.</div>
+          <div class="play"></div>
+        </div>
+        <div class="kbd"><div class="bar">Fertig</div><div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <p class="note">Die Tastatur hat oben „Fertig“. Der Satz bleibt gespeichert, bis du ihn änderst. Alles löschen = kein Text mehr.</p></div>
+    <div class="col"><div class="lab"><span class="id">E2-alt</span> Alternative</div>
+      <div class="phone top">
+        <div class="hdr">Offene Meditation ⓘ</div>
+        <div class="card">
+          <div class="prow"><div class="emo">🧘<span>Dauer</span></div><div class="wheel">9<b>10</b>11</div></div>
+          <div class="prow"><div class="emo">🪷<span>Ausklang</span></div><div class="wheel">4<b>5</b>6</div></div>
+          <div class="menu"><span>🔔 Glocke</span><em>Aus</em></div>
+          <div class="menu new"><span>💬 Einstieg</span><em>„Spüre, wo …“</em></div>
+          <div class="play"></div>
+        </div>
+      </div>
+      <p class="note">Eine Zeile wie „Glocke“; Antippen öffnet ein Blatt zum Schreiben. Aufgeräumter, aber vor dem Start sieht man nur den Anfang des Satzes.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Während der Meditation</h2>
+  <p class="lead">Die meisten schließen die Augen. Öffnest du sie zwischendurch, kann der Satz dich zurückholen. Der Formenkatalog des Epics zeigte ihn über dem Ring.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (nachgezeichnet)</div>
+      <div class="phone"><div class="rtitle">MEDITATION</div><div class="ring" data-p="0.6"><div class="c">🧘</div></div><div class="end">Beenden</div></div>
+      <p class="note">Ring, Symbol, „Beenden“.</p></div>
+    <div class="col"><div class="lab"><span class="id">E3</span> Entwurf <span class="rec">Empfehlung</span></div>
+      <div class="phone"><div class="runintro new">Spüre, wo der Atem gerade ist. Nichts ändern.</div><div class="ring" data-p="0.6"><div class="c">🧘</div></div><div class="end">Beenden</div></div>
+      <p class="note">Der Satz steht über dem Ring, an Stelle des Titels „Meditation“, nur während der Dauer. Im Ausklang wieder „Ausklang“ wie heute. Ohne Text sieht alles aus wie heute.</p></div>
+    <div class="col"><div class="lab"><span class="id">E3-alt</span> Alternative</div>
+      <div class="phone"><div class="rtitle">MEDITATION</div><div class="ring" data-p="0.6"><div class="c">🧘</div></div><div class="end">Beenden</div></div>
+      <p class="note">Der Satz erscheint nur vor dem Start; die laufende Meditation bleibt wie heute.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Feste Regeln (keine Wahl nötig)</h2>
+  <ul>
+    <li>Gilt nur für die offene Meditation, nicht für Atemübungen.</li>
+    <li>Ein Satz, kein Vorlesen. Gesprochene Meditation bleibt zurückgestellt.</li>
+    <li>Leerer Text = keine Anzeige; Zeit, Gong und Glocken laufen wie bisher.</li>
+    <li>Apple Watch und Sperrbildschirm-Anzeige bleiben unverändert.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+{
+const root=document.documentElement,shot=document.getElementById('shot');
+if(location.hash==='#dark'||location.hash==='#light')root.setAttribute('data-theme',location.hash.slice(1));
+const dark=()=>root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const sync=()=>{shot.src=dark()?'img/heute-dunkel.png':'img/heute-hell.png'};
+document.getElementById('tgl').addEventListener('click',()=>{root.setAttribute('data-theme',dark()?'light':'dark');sync()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);sync();
+const R=40,C=2*Math.PI*R;
+document.querySelectorAll('.ring').forEach((el,i)=>{
+  const p=+el.dataset.p;
+  el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--cyan)"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--track)" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#g${i})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 50 50)"/></svg>`);
+});
+}
+</script>
