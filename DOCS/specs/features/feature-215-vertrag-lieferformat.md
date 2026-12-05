@@ -57,7 +57,7 @@ Quelle: Abschnitt „Analysis“ in `DOCS/context/feat-215-vertrag.md` (Nr. 1 bi
 3. **Feldnamen maschinell:** `DOCS/vertrag/felder.json` ist die Liste. Zwei Prüfungen: jeder Schlüssel jeder `input`-Nutzlast steht darin (rekursiv), und jeder Eintrag steht als Backtick-Wort in `lieferformat.md`.
 4. **Gemeinsame Begriffe mit echten Feldnamen:** `seconds`, `reps`, `bothSides`, `name`, `itemId`, `text`, `reminder`, `rhythm`. Bestandsnamen bleiben gültig (Nur Ergänzen).
 5. **Kein neues Werkzeug nötig** (Beleg für Entscheidung 2): Meditation über `breath_create` mit `sections`, Workout über `program_create` mit `parts`, Gewohnheiten über `challenge_create` und `tracker_create`, Erinnerung über `reminder_create`, Löschen und Beenden über `item_withdraw`. Geprüfte Alternative `meditation_create` verworfen: zwei Arten legen zwei Listen nahe, der PO hat eine Liste „Meditationen“ gewählt.
-6. **S11** braucht nichts am Format (`newFields: []`), lieferbar erst, wenn S2 die Abschnitte kann.
+6. **S11** führt kein eigenes Feld ein; seine Probe nutzt die Felder von S2, deshalb `newFields: ["sections", "display"]` (wie S2, Regel „newFields“ unten), lieferbar erst, wenn S2 die Abschnitte kann.
 7. **S3, S7, S8** stehen als `deliverableToday: true`; Meldung an #175 und #213 (Abgleich Karte gegen Challenge), keine Entscheidung hier.
 8. **Git-Prüfungen im Skript** (flacher CI-Checkout kennt `origin/main` nicht): AC-9 und der Git-Teil von AC-6. Fehlt `$BASE`, ist das ein FAIL mit Grund.
 9. **Gegenprobe über `ROOT`** gegen eine Kopie, Ausgabe im Beleg.
@@ -65,7 +65,9 @@ Quelle: Abschnitt „Analysis“ in `DOCS/context/feat-215-vertrag.md` (Nr. 1 bi
 
 Weitere geprüfte Varianten: ganze Lieferung mit Umschlag in der Beispieldatei (Claude schreibt keine Umschläge), Markdown-Tabellen parsen statt `felder.json` (fragil).
 
-## Affected Files
+## Scope
+
+### Affected Files
 
 | Datei | Change Type | Zweck |
 |---|---|---|
@@ -80,7 +82,17 @@ Weitere geprüfte Varianten: ganze Lieferung mit Umschlag in der Beispieldatei (
 
 Ausdrücklich unverändert: jede Swift-Datei und `Meditationstimer iOS/`, `server/src/**`, `Contracts/schema/**`, `Contracts/validator/**`, `Contracts/deliveries/valid/**` und `invalid/**`, `LeanHealthTimerTests/**`, `LeanHealthTimerUITests/**`.
 
-Umfang: App-Code 0 Zeilen. Dokumente und Daten zusammen etwa 600 Zeilen, Test etwa 150, Skript etwa 150, ADR etwa 40. Alle Dateien sind Dokumente, Daten oder Testcode.
+### Estimated Changes
+
+| Art | Dateien | Zeilen (geschätzt) |
+|---|---|---|
+| App-Code (Swift, `server/src/`) | 0 | 0 |
+| Dokumente (`lieferformat.md`, ADR-Nachtrag, `CLAUDE.md`) | 3 | etwa 300 |
+| Daten (`felder.json`, 13 Beispieldateien) | 14 | etwa 340 |
+| Testcode (`vertrag.test.ts`, `test-vertrag.sh`) | 2 | etwa 300 |
+| CI-Konfiguration (`server.yml`) | 1 | 4 |
+
+Zur Dateigrenze (4 bis 5 Dateien je Änderung): Die 13 Beispieldateien sind eine Datensammlung mit einer gemeinsamen Form, die AC-4 („mindestens neun, je Bereich mindestens drei, alle elf Lieferproben“) ausdrücklich verlangt; Teilen würde AC-4 in keiner Runde erfüllen. Das Zeilenlimit gilt nur für App-Code, der hier 0 ist. Deshalb eine Runde, kein Schnitt.
 
 ## Beispieldatei: genaue Form
 
@@ -126,7 +138,7 @@ Die Kennungen `builtin.*` stammen aus `Contracts/catalog/builtin-exercises.json`
 | `s8-meditation-einueben.json` | S8 | habits | `challenge_create` | true | leer |
 | `s9-kraft-dreimal-die-woche.json` | S9 | habits | `tracker_create` | false | `answer`, `rhythm` |
 | `s10-zazen-25-erinnerung.json` | S10 | meditation | `reminder_create` | false | `itemId` |
-| `s11-wim-hof-sperrbildschirm.json` | S11 | meditation | `breath_create` | false | leer |
+| `s11-wim-hof-sperrbildschirm.json` | S11 | meditation | `breath_create` | false | `sections`, `display` |
 
 Je Bereich: Meditation 5 (S2, S4, S5, S10, S11), Workout 3 (S1 und zwei Zusatzbeispiele aus der Entwurfsseite: „Tabata klassisch“, „Hüfte öffnen“), Gewohnheiten 5 (S3, S6, S7, S8, S9). S10 zählt zum Bereich des Ziels (Zazen 25, Meditation). S3, S7, S8 sind heute lieferbar, weil `challenge_create` Impuls- und Ziel-Stufen schon kann.
 
@@ -186,7 +198,7 @@ Je Bereich: Meditation 5 (S2, S4, S5, S10, S11), Workout 3 (S1 und zwei Zusatzbe
 
 In S2 tragen die Abschnitte kein `type`: Ohne `type` ist ein Abschnitt Atem (wie die Abschnitte der App heute); `type` mit `silence` führt erst S4 ein. Der Abschnitt mit `untilTap` ist „Halten bis Tippen“.
 
-**`s11-wim-hof-sperrbildschirm.json`:** gleiche Form und gleicher Inhalt wie S2 (`name`, `symbol`, `description`, `display`, `rounds`, `sections` mit allen drei Abschnitten), nur `why` lautet „Probe für den Sperrbildschirm.“. `newFields` ist leer, weil S11 nichts am Format braucht; der Dienst lehnt die Datei heute ab, weil S2 die Abschnitte noch nicht kann (siehe Prüfregel c).
+**`s11-wim-hof-sperrbildschirm.json`:** gleiche Form und gleicher Inhalt wie S2 (`name`, `symbol`, `description`, `display`, `rounds`, `sections` mit allen drei Abschnitten), nur `why` lautet „Probe für den Sperrbildschirm.“. `newFields` ist `["sections", "display"]`: S11 führt kein eigenes Feld ein, die Probe nutzt aber die Felder von S2, die der heutige Prüfer als „nicht vorgesehen“ meldet (Regel „newFields führt die Schlüssel …“ oben). Der Dienst lehnt die Datei heute ab, bis S2 die Abschnitte kann.
 
 **`s4-zazen-25.json`:**
 
@@ -441,7 +453,7 @@ AC-1 bis AC-10 stehen wörtlich im Issue #215 und sind bindend; die Spec schärf
 | AC-7 | ADR-Nachtrag mit sechs Entscheidungen, drei Alternativen, Verweis; Satz zum Werkzeugzuschnitt abgelöst; A-3 entschieden | – | Skript AC-7 |
 | AC-8 | `CLAUDE.md`, Absatz „Inhaltsmodell“: Vertrag mit Pfad und Regel „jeder Schritt schreibt ihn im selben Änderungssatz fort“, höchstens zwei Zeilen | – | Skript AC-8 |
 | AC-9 | Kein App-Code (`.swift`, `.xcstrings`, `.plist`, `.pbxproj`); unter `server/src/` ändert sich nichts | zusätzlich Schema, Prüfer, `valid/`, `invalid/` unverändert | Skript AC-9 |
-| AC-10 | `Scripts/test-vertrag.sh` prüft AC-1 bis AC-4 und AC-7 bis AC-9, Exit 0, scheitert nachweislich bei fehlender Beispieldatei oder fehlendem Begriff | sieben Gegenproben | Skriptlauf und Gegenproben im Beleg |
+| AC-10 | `Scripts/test-vertrag.sh` prüft AC-1 bis AC-4 und AC-7 bis AC-9, Exit 0, scheitert nachweislich bei fehlender Beispieldatei oder fehlendem Begriff | zusätzlich statischer Teil von AC-5 und Git-Teil von AC-6; sieben Gegenproben | Skriptlauf und Gegenproben im Beleg |
 
 ## Test Plan
 
@@ -467,6 +479,32 @@ Keine an den PO. Annahmen:
 - A-5: `soft`, `atStart`, `everyMinutes`, `note`, `rule`, `value`, `unit`, `times` sind Namensvorschläge dieser Spec; der jeweilige Schritt darf Wertebereiche schärfen, nicht die Namen ändern.
 - A-6: Die Bereichszuordnung von S10 ist Meditation (Zielinhalt Zazen 25); die zwei Workout-Zusatzbeispiele „Tabata klassisch“ und „Hüfte öffnen“ stammen von der Entwurfsseite.
 
+## Dependencies
+
+| Richtung | Issue | Art |
+|---|---|---|
+| Vorgänger | – | S0 hat keinen Vorgänger im Epic #160 |
+| Nachfolger | #193 (S1) und alle weiteren Schritte S2 bis S11 | starten erst, wenn dieser Vertrag im Hauptstand liegt; jeder schreibt ihn fort |
+| Parallel | #210 (S3) | ändert das Format nicht, keine Abhängigkeit |
+| Meldung | #175 (S7), #213 (S8) | Befund „Lieferproben heute schon lieferbar“, keine Entscheidung |
+
+## Architektur-Entscheidung (ADR)
+
+**ADR-Nr.:** ADR-0002 (Nachtrag 2026-12 „Lieferformat und Werkzeuge“)
+
+ADR 0002 (`DOCS/adr/0002-inhaltsmodell-drei-bereiche.md`), Nachtrag 2026-12 „Lieferformat und Werkzeuge“. Rationale: Ein gemeinsames Format mit festen Namen verhindert, dass parallele Sitzungen abweichende Schreibweisen erfinden (verworfene Alternative a); die vorhandenen Werkzeuge tragen alle drei Rahmen (Beleg in Entscheidung 5 der Analyse), deshalb kein neues Werkzeug (Alternative b); Einzelheiten bleiben beim jeweiligen Schritt (Alternative c). Annahme A-3 der ADR 0002 wird zur Entscheidung.
+
+## Definition of Done
+
+- [ ] `Scripts/test-vertrag.sh` mit `KEEP_GOING=1` und `BASE=origin/main`: Exit 0, alle Prüfungen AC-1 bis AC-9 ok
+- [ ] Sieben Gegenproben laufen wie beschrieben (FAIL bei 1 bis 6, Exit 0 bei 7), Ausgabe im Beleg
+- [ ] `server/test/vertrag.test.ts` grün lokal (`server/scripts/test-local.sh`) und in der CI (`server.yml`), Testfälle 1 bis 13 sichtbar bestanden
+- [ ] Bestehende Tests des Dienstes unverändert grün (`npm test` in `server/`)
+- [ ] Kein App-Code geändert (AC-9 im Skript belegt)
+- [ ] ADR-Nachtrag und `CLAUDE.md`-Zeile im Hauptstand; Issue #215 geschlossen
+- [ ] Befund S3/S7/S8 als Kommentar an #175 und #213 (erledigt 2026-12-05)
+
 ## Changelog
 
 - 2026-12-05: Initial spec created (Workflow feat-215-vertrag, Issue #215)
+- 2026-12-05: Nach Spec-Validierung ergänzt: Scope mit Schätzung, Dependencies, ADR, Definition of Done; S11 `newFields` auf `sections`, `display` (Widerspruch zur newFields-Regel behoben)
