@@ -15,13 +15,20 @@ struct ClaudeExercise: Equatable {
     let category: String; let effect: String; let instructions: String; let notes: String?
 }
 
+/// #193: genau eines von `workSeconds` (Zeit) oder `reps` (Wiederholungen); `bothSides` optional.
 struct ClaudeProgramStep: Equatable {
-    let exerciseId: String; let workSeconds: Int; let restSeconds: Int; let hint: String?
+    let exerciseId: String; let workSeconds: Int?; let restSeconds: Int; let hint: String?
+    var reps: Int? = nil; var bothSides: Bool? = nil
 }
 
+/// #193: Teil eines Programms mit eigener Rundenzahl.
+struct ClaudeProgramPart: Equatable { let name: String; let rounds: Int; let steps: [ClaudeProgramStep] }
+
+/// Entweder `rounds` mit `steps` (ohne Teile) oder `parts` (dann `rounds` nil, `steps` leer).
 struct ClaudeProgram: Equatable {
     let itemId: String; let revision: Int; let name: String; let symbol: String
-    let description: String?; let rounds: Int; let steps: [ClaudeProgramStep]
+    let description: String?; let rounds: Int?; let steps: [ClaudeProgramStep]
+    var parts: [ClaudeProgramPart]? = nil
 }
 
 struct ClaudeBreath: Equatable {
@@ -150,18 +157,7 @@ struct ClaudeDelivery: Equatable {
                 category: try Field.string(r, "category"), effect: try Field.string(r, "effect"),
                 instructions: try Field.string(r, "instructions"), notes: r["notes"] as? String))
         case "program":
-            var steps: [ClaudeProgramStep] = []
-            for entry in try Field.array(r, "steps") {
-                let o = try Field.object(entry, "steps")
-                steps.append(ClaudeProgramStep(
-                    exerciseId: try Field.string(o, "exerciseId"),
-                    workSeconds: try Field.int(o, "workSeconds"), restSeconds: try Field.int(o, "restSeconds"),
-                    hint: o["hint"] as? String))
-            }
-            return .program(ClaudeProgram(
-                itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
-                name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"),
-                description: r["description"] as? String, rounds: try Field.int(r, "rounds"), steps: steps))
+            return .program(try readProgram(r))
         case "breath":
             return .breath(ClaudeBreath(
                 itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
@@ -181,6 +177,47 @@ struct ClaudeDelivery: Equatable {
         default:
             throw cannotRead("Unbekannte Art \"\(kind)\" in der Lieferung.")
         }
+    }
+
+    /// #193: `parts` oder `rounds` mit `steps`, nie beides; jeder Schritt endet nach Zeit oder nach Wiederholungen.
+    private static func readProgram(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeProgram {
+        let hasParts = r["parts"] != nil, hasFlat = r["rounds"] != nil || r["steps"] != nil
+        guard hasParts != hasFlat else { throw cannotRead("Das Programm braucht entweder \"parts\" oder \"rounds\" mit \"steps\".") }
+        var parts: [ClaudeProgramPart]?
+        if hasParts {
+            var list: [ClaudeProgramPart] = []
+            for entry in try Field.array(r, "parts") {
+                let o = try Field.object(entry, "parts")
+                let name = try Field.string(o, "name"), rounds = try Field.int(o, "rounds")
+                guard (1...40).contains(name.count), (1...99).contains(rounds) else { throw cannotRead("Ein Teil des Programms hat keinen gültigen Namen oder keine gültige Rundenzahl.") }
+                list.append(ClaudeProgramPart(name: name, rounds: rounds, steps: try readSteps(o)))
+            }
+            guard (1...8).contains(list.count) else { throw cannotRead("Das Programm braucht 1 bis 8 Teile.") }
+            parts = list
+        }
+        return ClaudeProgram(
+            itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
+            name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"),
+            description: r["description"] as? String, rounds: hasParts ? nil : try Field.int(r, "rounds"),
+            steps: hasParts ? [] : try readSteps(r), parts: parts)
+    }
+
+    private static func readSteps(_ r: [String: Any]) throws(ClaudeDeliveryError) -> [ClaudeProgramStep] {
+        var steps: [ClaudeProgramStep] = []
+        for entry in try Field.array(r, "steps") {
+            let o = try Field.object(entry, "steps")
+            let work = o["workSeconds"] == nil ? nil : try Field.int(o, "workSeconds")
+            let reps = o["reps"] == nil ? nil : try Field.int(o, "reps")
+            guard (work == nil) != (reps == nil), reps.map({ WorkoutPhase.repsRange.contains($0) }) ?? true else {
+                throw cannotRead("Ein Schritt braucht genau eines von \"workSeconds\" oder \"reps\" (1 bis 99).")
+            }
+            guard o["bothSides"] == nil || o["bothSides"] is Bool else { throw cannotRead("\"bothSides\" ist kein Wahrheitswert.") }
+            steps.append(ClaudeProgramStep(
+                exerciseId: try Field.string(o, "exerciseId"), workSeconds: work,
+                restSeconds: try Field.int(o, "restSeconds"), hint: o["hint"] as? String,
+                reps: reps, bothSides: o["bothSides"] as? Bool))
+        }
+        return steps
     }
 
     private static let weekdayNames: Set<String> = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]

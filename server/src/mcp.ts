@@ -73,9 +73,12 @@ const EXERCISE_FIELDS = {
   effect: field("Pflicht: Wirkung, höchstens 600 Zeichen"), instructions: field("Pflicht: Anleitung, höchstens 1500 Zeichen"),
   notes: field("Optional: Hinweise, höchstens 600 Zeichen"),
 };
+const STEP = "{exerciseId, genau eines von workSeconds 1-600 (nach Zeit) oder reps 1-99 (nach Wiederholungen, Ende mit „Fertig“), bothSides? (true = rechts, Wechsel, links), restSeconds 0-600, hint? bis 80}; exerciseId aus catalog oder einer eigenen Lieferung";
 const PROGRAM_FIELDS = {
-  name: NAME, symbol: SYMBOL, description: DESCRIPTION, rounds: ROUNDS,
-  steps: field("Pflicht: 1 bis 40 Schritte {exerciseId, workSeconds 1-600, restSeconds 0-600, hint?}; exerciseId aus catalog oder einer eigenen Lieferung"),
+  name: NAME, symbol: SYMBOL, description: DESCRIPTION,
+  rounds: field("Entweder rounds mit steps oder parts: Runden des ganzen Programms, ganze Zahl 1 bis 99"),
+  steps: field(`Entweder rounds mit steps oder parts: 1 bis 40 Schritte ${STEP}`),
+  parts: field(`Entweder parts oder rounds mit steps: 1 bis 8 Teile {name bis 40, rounds 1-99, steps: 1 bis 40 Schritte}; Schritt ${STEP}; ausgerollt (Runden × Schritte über alle Teile) höchstens 120 Schritte, zusammen höchstens 14400 s`),
 };
 const BREATH_FIELDS = {
   name: NAME, symbol: SYMBOL, description: DESCRIPTION, rounds: ROUNDS,
@@ -156,7 +159,7 @@ function registerWriteTools(server: McpServer, pool: pg.Pool): void {
     inputSchema: loose(EXERCISE_FIELDS), annotations: Writes,
   }, create("exercise"));
   server.registerTool("program_create", {
-    description: "Neues Programm aus Übungen liefern (Schritte verweisen per Kennung auf Übungen); vorher forms und catalog lesen und Henning bestätigen lassen",
+    description: "Neues Programm aus Übungen liefern (Schritte verweisen per Kennung auf Übungen; entweder rounds mit steps oder Teile parts mit eigener Rundenzahl; Schritte nach Zeit workSeconds oder Wiederholungen reps, optional bothSides); vorher forms und catalog lesen und Henning bestätigen lassen",
     inputSchema: loose(PROGRAM_FIELDS), annotations: Writes,
   }, create("program"));
   server.registerTool("breath_create", {

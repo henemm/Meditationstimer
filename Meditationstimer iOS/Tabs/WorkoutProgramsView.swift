@@ -229,6 +229,9 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
     var reps: Int?              // #165: repetitions (1-99) instead of workDuration; optional in stored JSON
 
     var bothSides: Bool?        // #166: "Beide Seiten" (nil/false = einseitig); optional in stored JSON
+    var partName: String?       // #193: Teil-Marken einer ausgerollten Claude-Lieferung; optional in stored JSON
+    var partRound: Int?
+    var partRounds: Int?
 
     static let repsRange = 1...99
     static let switchSeconds = 5   // #166: Wechselzeit zwischen den Seiten
@@ -266,7 +269,7 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, workDuration, restDuration, exerciseId, hint, reps, bothSides
+        case id, name, workDuration, restDuration, exerciseId, hint, reps, bothSides, partName, partRound, partRounds
     }
 
     /// #48 A2b-0: missing/null/blank exerciseId is derived from the name; hint is normalized.
@@ -285,6 +288,9 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
         hint = Self.normalizedHint(try c.decodeIfPresent(String.self, forKey: .hint))
         reps = try c.decodeIfPresent(Int.self, forKey: .reps).flatMap { Self.repsRange.contains($0) ? $0 : nil }
         bothSides = try c.decodeIfPresent(Bool.self, forKey: .bothSides)
+        partName = try c.decodeIfPresent(String.self, forKey: .partName)
+        partRound = try c.decodeIfPresent(Int.self, forKey: .partRound)
+        partRounds = try c.decodeIfPresent(Int.self, forKey: .partRounds)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -297,6 +303,9 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
         try c.encodeIfPresent(hint, forKey: .hint)
         try c.encodeIfPresent(reps, forKey: .reps)
         if isBothSides { try c.encode(true, forKey: .bothSides) }
+        try c.encodeIfPresent(partName, forKey: .partName)
+        try c.encodeIfPresent(partRound, forKey: .partRound)
+        try c.encodeIfPresent(partRounds, forKey: .partRounds)
     }
 }
 
@@ -984,6 +993,16 @@ enum WorkoutProgramsView {
 
         // MARK: - Computed Properties
 
+        /// #193: "Hauptteil · Runde 2 / 3" bei Teil-Marken (nur ohne Programmwiederholung), sonst "Runde x / y".
+        private var roundText: String {
+            let index = currentPhase.phaseIndex
+            if set.repetitions == 1, set.phases.indices.contains(index), let name = set.phases[index].partName,
+               let round = set.phases[index].partRound, let rounds = set.phases[index].partRounds {
+                return String(format: NSLocalizedString("%@ · Round %lld / %lld", comment: "Part and round"), name, round, rounds)
+            }
+            return String(format: NSLocalizedString("Round %lld / %lld", comment: ""), currentRound, set.repetitions)
+        }
+
         /// Returns what's coming next: "Als nächstes: Planke" or "Als nächstes: Runde 3 mit Planke"
         /// Used for REST phase display AND pause display
         private var nextExerciseInfo: String {
@@ -1116,9 +1135,10 @@ enum WorkoutProgramsView {
                     Text(String(format: NSLocalizedString("Exercise %lld / %lld", comment: ""), currentPhase.phaseIndex + 1, set.phases.count))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    Text(String(format: NSLocalizedString("Round %lld / %lld", comment: ""), currentRound, set.repetitions))
+                    Text(roundText)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("workout.training.roundLabel")
                 }
             }
             .onAppear {

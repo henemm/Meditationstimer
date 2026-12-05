@@ -4,7 +4,7 @@ Dieser Vertrag legt fest, wie Claude Inhalte in den drei Bereichen der ADR 0002 
 
 ## Regeln
 
-1. Neue Felder gehören zur Formatfassung 2 (`hhhaven.delivery/2`). Der Dienst schreibt heute `/1`; der Prüfer behandelt `/1` und `/2` gleich. Der Vertrag sagt offen: Was hier „neu“ heißt, nimmt der Dienst heute nicht an (siehe Spalte „heute lieferbar“).
+1. Neue Felder gehören zur Formatfassung 2 (`hhhaven.delivery/2`). Der Dienst schreibt `/2`, sobald eine Lieferung neue Felder enthält, die er annimmt (seit S1: `parts`, `reps`, `bothSides`), sonst `/1`; der Prüfer behandelt `/1` und `/2` gleich. Der Vertrag sagt offen: Was hier „neu“ heißt, nimmt der Dienst heute nicht an (siehe Spalte „heute lieferbar“).
 2. **Nur Ergänzen:** Bestandsnamen und Bestandsfelder bleiben gültig und unverändert; keine Umbenennung, kein Entfernen.
 3. Der Vertrag legt Namen und Bausteine fest. Grenzen, Wertebereiche und Einzelheiten schärft der jeweilige Schritt (S1 bis S11) in seiner Spec und schreibt sie hier fort.
 4. Claude liefert eine Beschreibung (die Werkzeug-Eingabe), nie einen Umschlag. Dienst und Prüfer bauen den Umschlag.
@@ -53,13 +53,23 @@ Werkzeug `program_create` (Bestand: `name`, `symbol`, `description`, `rounds`, `
 
 | Baustein | Felder | Werkzeug | Schritt | heute lieferbar |
 |---|---|---|---|---|
-| Teil | `parts` (Liste) mit je `name`, `steps` | `program_create` | S1 | nein |
-| Rundenzahl | `rounds` je Teil (am ganzen Programm: Bestand) | `program_create` | S1 | je Teil nein, am Programm ja |
+| Teil | `parts` (Liste) mit je `name`, `steps` | `program_create` | S1 | ja |
+| Rundenzahl | `rounds` je Teil (am ganzen Programm: Bestand) | `program_create` | S1 | ja |
 | Schritt nach Zeit | `exerciseId`, `workSeconds`, `restSeconds`, `hint` | `program_create` | S1 | ja |
-| Schritt nach Wiederholungen | `reps` statt `workSeconds`, Ende mit „Fertig“ | `program_create` | S1 | nein |
-| Seitenwechsel | `bothSides` am Schritt | `program_create` | S1 | nein |
+| Schritt nach Wiederholungen | `reps` statt `workSeconds`, Ende mit „Fertig“ | `program_create` | S1 | ja |
+| Seitenwechsel | `bothSides` am Schritt | `program_create` | S1 | ja |
 
-Ein Programm hat entweder `rounds` und `steps` (Bestand) oder `parts`; ein Schritt mit `reps` trägt `workSeconds` nicht. Das ist die Schärfung durch S1, hier nur als Richtung vermerkt. Workout-Schritte behalten `workSeconds` und `restSeconds` (Nur Ergänzen); der Gemeinsame Begriff `seconds` gilt für neue Zeitfelder.
+Workout-Schritte behalten `workSeconds` und `restSeconds` (Nur Ergänzen); der Gemeinsame Begriff `seconds` gilt für neue Zeitfelder.
+
+Schärfung durch S1 (#193), geprüft im Prüfer (`Contracts/validator`) und im App-Leser:
+
+- **Programm:** entweder `rounds` (1 bis 99) und `steps` (1 bis 40), oder `parts`; beides zugleich oder keines von beiden ist ein Fehler.
+- **`parts`:** 1 bis 8 Teile; je Teil `name` (Text, höchstens 40 Zeichen, nicht leer), `rounds` (1 bis 99), `steps` (1 bis 40).
+- **Schritt:** `exerciseId` (Pflicht), `restSeconds` (0 bis 600, Pflicht), `hint` (höchstens 80 Zeichen, optional), genau eines von `workSeconds` (1 bis 600) oder `reps` (1 bis 99), `bothSides` (Wahrheitswert, optional).
+- **Ausgerollt:** Summe über alle Teile von `rounds` × Schrittzahl, höchstens 120 Schritte.
+- **Gesamtzeit:** höchstens 14 400 s. Je Schritt: Zeitschritt `workSeconds + restSeconds`; Wiederholungsschritt `0 + restSeconds`; mit `bothSides` `2 × Arbeit + 5 + restSeconds` (Arbeit ist 0 bei `reps`). Je Teil mal `rounds`, dann Summe über alle Teile; die Schlusspause zählt mit.
+- **Fassung:** Der Dienst schreibt `hhhaven.delivery/2`, sobald `parts`, `reps` oder `bothSides` in der Eingabe vorkommen, sonst `/1`. Er liefert `/2` nur an Apps, die im Kopf `X-Delivery-Formats` die `2` melden (die App meldet `1,2`); sonst bleibt die Lieferung `waiting`.
+- **In der App:** Teile werden beim Annehmen zu einer flachen Schrittfolge ausgerollt (Teil × Runde × Schritt); der Abspieler zeigt „<Teil> · Runde x / y“.
 
 ## Gewohnheiten
 

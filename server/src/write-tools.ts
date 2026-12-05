@@ -106,9 +106,17 @@ const isLive = (entries: Known[]): boolean => {
 };
 const inApp = (e: Known): boolean => (e.source === "transcript" ? e.state !== "withdrawn" : e.source !== "waiting");
 
+// #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; sonst bleibt alles /1.
+const V2_FIELDS = ["parts", "reps", "bothSides"];
+function usesV2(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(usesV2);
+  if (typeof value !== "object" || value === null) return false;
+  return Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || usesV2(v));
+}
+
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
   return {
-    format: "hhhaven.delivery/1", deliveryId: randomUUID(), source: "claude", createdAt: new Date().toISOString(),
+    format: usesV2(items) ? "hhhaven.delivery/2" : "hhhaven.delivery/1", deliveryId: randomUUID(), source: "claude", createdAt: new Date().toISOString(),
     ...(why === undefined ? {} : { why }), ...(pkg === undefined ? {} : { package: pkg }), items,
   };
 }

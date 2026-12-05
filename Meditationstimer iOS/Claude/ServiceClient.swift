@@ -61,7 +61,9 @@ struct ServiceClient: Sendable {
 
     /// `POST /app/deliveries/claim`: nil bei 204 (nichts offen), sonst Kennung und rohe Lieferung.
     func claimDelivery(token: String, device: UUID) async throws -> (deliveryId: String, delivery: Data)? {
-        let (data, status) = try await perform(json(path: "app/deliveries/claim", token, device, Data("{}".utf8)), success: [200, 204])
+        var request = json(path: "app/deliveries/claim", token, device, Data("{}".utf8))
+        request.setValue("1,2", forHTTPHeaderField: "X-Delivery-Formats")   // #193: Leser kann Fassung 2 (Teile, reps, bothSides)
+        let (data, status) = try await perform(request, success: [200, 204])
         if status == 204 { return nil }
         guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
               let id = root["deliveryId"] as? String, !id.isEmpty, let delivery = root["delivery"] as? [String: Any],

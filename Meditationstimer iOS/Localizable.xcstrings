@@ -9080,6 +9080,23 @@
         }
       }
     },
+    "%@ · Round %lld / %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Runde %lld / %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Round %lld / %lld"
+          }
+        }
+      }
+    },
     "Round %lld / %lld" : {
       "extractionState" : "manual",
       "localizations" : {

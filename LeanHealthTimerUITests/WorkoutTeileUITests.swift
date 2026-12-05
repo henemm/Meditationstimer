@@ -27,9 +27,20 @@ final class WorkoutTeileUITests: XCTestCase {
 
     private typealias Json = [String: Any]
 
+    /// Alle Programme, die diese Klasse liefert. Einmal je Lauf vorab zurueckgenommen, damit ein abgebrochener frueherer Lauf
+    /// (Teardown nicht erreicht) keine Reste hinterlaesst, die Folgetests vergiften.
+    private static let allItemIds = ["claude.kraft-zu-hause", "claude.huefte-oeffnen", "claude.physio-ruecken", "claude.tabata-klassisch-193"]
+    private static var cleaned = false
+
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        if !Self.cleaned {
+            Self.cleaned = true
+            launch(delivery: withdrawalJSON(Self.allItemIds))
+            _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+            app.terminate()
+        }
     }
 
     override func tearDown() {
@@ -120,14 +131,17 @@ final class WorkoutTeileUITests: XCTestCase {
         return XCTWaiter().wait(for: [exp], timeout: timeout) == .completed
     }
 
-    /// Fragt in kurzem Takt ab; ein fehlendes Element ist kein Fehler, sondern "noch nicht da" (kein Zugriff auf den Namen ohne `exists`).
+    /// Aktueller Text des Elements oder nil, wenn es fehlt. Ueber `snapshot()` (wirft statt den Test abzubrechen), denn
+    /// `exists` und danach `label` ist ein Wettlauf: verschwindet die Zeile dazwischen, scheitert der Test am Zugriff.
+    private func currentLabel(_ element: XCUIElement) -> String? {
+        (try? element.snapshot())?.label
+    }
+
+    /// Fragt in kurzem Takt ab; ein fehlendes Element ist kein Fehler, sondern "noch nicht da".
     private func waitForLabel(_ element: XCUIElement, contains: Bool = false, _ label: String, timeout: TimeInterval) -> Bool {
         let end = Date().addingTimeInterval(timeout)
         repeat {
-            if element.exists {
-                let current = element.label
-                if contains ? current.contains(label) : current == label { return true }
-            }
+            if let current = currentLabel(element), contains ? current.contains(label) : current == label { return true }
             wait(seconds: 0.5)
         } while Date() < end
         return false
@@ -135,6 +149,31 @@ final class WorkoutTeileUITests: XCTestCase {
 
     private func waitUntilGone(_ element: XCUIElement, timeout: TimeInterval) -> Bool {
         waitUntil("exists == false", element, timeout: timeout)
+    }
+
+    /// Wartet, bis das Element den Text `label` nicht mehr zeigt (verschwunden oder anderer Text).
+    private func waitWhileLabel(_ element: XCUIElement, _ label: String, timeout: TimeInterval) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            guard currentLabel(element) == label else { return true }
+            wait(seconds: 0.5)
+        } while Date() < end
+        return false
+    }
+
+    /// Blaettert im Programm-Editor, indem auf einer sichtbaren Schrittzeile gezogen wird, nie ueber dem Rad
+    /// "Wiederholungen" (ein Wischen darueber dreht das Rad und veraendert das Programm). `up` = weiter nach unten blaettern.
+    /// Gezogen wird nur auf einer Zeile im mittleren Band des Fensters: am unteren Rand loest das Ziehen die Home-Geste aus
+    /// (App geht in den Hintergrund), oben liegen die Knoepfe "Abbrechen"/"Speichern".
+    private func dragEditorList(up: Bool) -> Bool {
+        let window = app.windows.firstMatch.frame
+        let band = (window.minY + window.height * 0.2)...(window.minY + window.height * 0.9)
+        let rows = (0..<12).map { element("workout.setEditor.phaseRow.\($0)") }
+            .filter { $0.exists && band.contains($0.frame.midY) }
+        guard let row = rows.min(by: { abs($0.frame.midY - window.midY) < abs($1.frame.midY - window.midY) }) else { return false }
+        let start = row.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: up ? -300 : 300)))
+        return true
     }
 
     private func scrollUntilHittable(_ button: XCUIElement) {
@@ -167,15 +206,16 @@ final class WorkoutTeileUITests: XCTestCase {
     }
 
     private var roundLabel: XCUIElement { element("workout.training.roundLabel") }
-    private var roundLabelText: String { roundLabel.exists ? roundLabel.label : "(Rundenzeile fehlt)" }
+    private var roundLabelText: String { currentLabel(roundLabel) ?? "(Rundenzeile fehlt)" }
     private var doneButton: XCUIElement { element("workout.training.doneButton") }
 
     private func checkHint(_ hint: String?, _ ctx: String) {
         guard let hint else { return }
         let el = element("workout.training.hint")
         XCTAssertTrue(el.waitForExistence(timeout: 10), "Hinweis fehlt (\(ctx)): \(hint)")
-        XCTAssertTrue(el.label.contains(hint) || (el.value as? String)?.contains(hint) == true,
-                      "Hinweis stimmt nicht (\(ctx)): \(el.label) statt \(hint)")
+        let snap = try? el.snapshot()
+        XCTAssertTrue(snap?.label.contains(hint) == true || (snap?.value as? String)?.contains(hint) == true,
+                      "Hinweis stimmt nicht (\(ctx)): \(snap?.label ?? "(fehlt)") statt \(hint)")
     }
 
     private func tapDone(_ ctx: String) {
@@ -184,24 +224,30 @@ final class WorkoutTeileUITests: XCTestCase {
         doneButton.tap()
     }
 
-    /// Spielt die Schritte der Reihe nach. Jede Anzeige wartet mit eigener Frist (Pause + 20 s, der erste Schritt 60 s).
+    /// Restzeit, die nach dem letzten gespielten Schritt hoechstens noch laeuft (Ende nicht beobachtet); fuer `assertSessionEnds`.
+    private var unobservedSeconds: TimeInterval = 0
+
+    /// Spielt die Schritte der Reihe nach. Jede Anzeige wird abgefragt (nie fester Schlaf bis zum naechsten Schritt), mit
+    /// eigener Frist ab Beginn des Wartens: 20 s plus die Zeit, die davor hoechstens noch laufen kann. Ist das Ende eines
+    /// Schritts beobachtet ("Fertig" getippt, Seite beendet), ist das nur seine Pause; sonst (Zeitschritt ohne Seiten)
+    /// kommen Arbeit und Pause dieses Schritts zur bisherigen Restzeit dazu, denn sein Beginn kann zu frueh erkannt sein.
     /// Gibt je Schritt den Zeitpunkt zurueck, an dem er erschien, und den, an dem "Fertig" getippt wurde (nur Wiederholungen).
     @discardableResult
     private func play(_ steps: [Step]) -> [(shown: Date, done: Date?)] {
         var log: [(shown: Date, done: Date?)] = []
-        var deadline: TimeInterval = 60
-        var previousRest = 0
+        var pending: TimeInterval = 40   // erster Schritt: Start, Health-Hinweise, Vorlauf (Frist 60 s)
         for (i, step) in steps.enumerated() {
             let ctx = "Schritt \(i + 1): \(step.round)"
-            // Anzeige: Wiederholungen ueber "n×", Zeit mit Hinweis ueber den Hinweis, sonst ueber die Rundenzeile.
+            let deadline = pending + 20
+            // Anzeige: Wiederholungen ueber "n×", Zeit mit Hinweis ueber den Hinweis, sonst ueber den Text der Rundenzeile.
             if let reps = step.reps {
                 XCTAssertTrue(waitForLabel(element("workout.training.repsCount"), "\(reps)×", timeout: deadline), "'\(reps)×' erscheint nicht (\(ctx))")
             } else if let hint = step.hint {
                 XCTAssertTrue(waitForLabel(element("workout.training.hint"), contains: true, hint, timeout: deadline),
                               "Hinweis erscheint nicht (\(ctx))")
             } else {
-                XCTAssertTrue(waitUntil("exists == true", roundLabel, timeout: deadline), "Rundenzeile erscheint nicht (\(ctx))")
-                wait(seconds: Double(previousRest))   // Schritt ohne Marke beginnt erst nach der Pause davor
+                XCTAssertTrue(waitForLabel(roundLabel, step.round, timeout: deadline),
+                              "Rundenzeile zeigt nicht '\(step.round)' (\(ctx)): \(roundLabelText)")
             }
             let shown = Date()
             XCTAssertTrue(waitForLabel(roundLabel, step.round, timeout: 10), "Rundenzeile zeigt nicht '\(step.round)' (\(ctx)): \(roundLabelText)")
@@ -227,20 +273,28 @@ final class WorkoutTeileUITests: XCTestCase {
                 XCTAssertTrue(element("workout.training.switchLabel").waitForExistence(timeout: Double(step.work) + 20), "Seitenwechsel fehlt (\(ctx))")
                 XCTAssertTrue(waitForLabel(element("workout.training.sideLabel"), "Linke Seite", timeout: 25), "'Linke Seite' fehlt (\(ctx))")
                 checkHint(step.hint, ctx + " links")
-                XCTAssertTrue(waitUntilGone(element("workout.training.sideLabel"), timeout: Double(step.work) + 20), "Seite endet nicht (\(ctx))")
-            } else {
-                wait(seconds: Double(step.work) - Date().timeIntervalSince(shown) - 1)
+                // Ende der linken Seite: die Seitenzeile verschwindet oder zeigt schon die rechte Seite des naechsten
+                // beidseitigen Schritts (Pause 0, gewolltes Verhalten).
+                XCTAssertTrue(waitWhileLabel(element("workout.training.sideLabel"), "Linke Seite", timeout: Double(step.work) + 20),
+                              "Linke Seite endet nicht (\(ctx))")
             }
             log.append((shown, doneAt))
-            deadline = Double(step.rest) + 20
-            previousRest = step.rest
+            if step.reps != nil || step.both {
+                pending = Double(step.rest)
+            } else {
+                // Beginn sicher erkannt, wenn ein eigener Hinweis oder eine neue Rundenzeile ihn markiert; sonst kann der
+                // Schritt schon waehrend des vorigen erkannt sein, dessen Restzeit dann dazukommt.
+                let startSeen = step.hint != nil || (i > 0 && steps[i - 1].round != step.round)
+                pending = (startSeen ? 0 : pending) + Double(step.work + step.rest)
+            }
         }
+        unobservedSeconds = pending
         return log
     }
 
     /// Nach dem letzten Schritt: die Sitzung endet, der Abspieler schliesst (Health-Hinweise werden quittiert).
     private func assertSessionEnds(within seconds: TimeInterval) {
-        let end = Date().addingTimeInterval(seconds)
+        let end = Date().addingTimeInterval(seconds + unobservedSeconds)
         while Date() < end, roundLabel.exists {
             app.acknowledgeWriteFailedAlertIfAny()
             app.dismissHealthSheetIfAny()
@@ -332,14 +386,19 @@ final class WorkoutTeileUITests: XCTestCase {
         let save = element("workout.setEditor.save")
         XCTAssertTrue(save.waitForExistence(timeout: 15), "Programm-Editor oeffnet nicht")
         let last = element("workout.setEditor.phaseRow.11")
-        for _ in 0..<8 where !last.exists { app.swipeUp() }
+        XCTAssertTrue(element("workout.setEditor.phaseRow.0").waitForExistence(timeout: 10), "Schritt 1 fehlt im Editor")
+        for _ in 0..<12 where !(last.exists && last.isHittable) {
+            XCTAssertTrue(dragEditorList(up: true), "Keine sichtbare Schrittzeile zum Blaettern im Editor")
+        }
         XCTAssertTrue(last.exists, "Schritt 12 fehlt im Editor")
         XCTAssertFalse(element("workout.setEditor.phaseRow.12").exists, "Mehr als 12 Schritte im Editor")
         for part in ["Aufwärmen", "Hauptteil", "Ausklang"] {
             XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch.exists,
                            "Teilname '\(part)' im Editor sichtbar")
         }
-        for _ in 0..<8 where !(save.exists && save.isHittable) { app.swipeDown() }
+        for _ in 0..<8 where !(save.exists && save.isHittable) {
+            XCTAssertTrue(dragEditorList(up: false), "Keine sichtbare Schrittzeile zum Blaettern im Editor")
+        }
         save.tap()
         XCTAssertTrue(waitUntilGone(save, timeout: 10), "Programm-Editor schliesst nicht")
         XCTAssertTrue(startProgram("Kraft zu Hause"))

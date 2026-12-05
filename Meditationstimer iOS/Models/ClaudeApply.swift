@@ -170,17 +170,25 @@ func applyProgram(_ p: ClaudeProgram, from d: ClaudeDelivery, to state: inout Cl
         if isBlockedByIphone(modifiedAt: old.modifiedAt, lastSnapshotAt: lastSnapshotAt) { return changedOnIphone }
     }
     var phases: [WorkoutPhase] = []
-    for step in p.steps {
-        guard let name = resolveStepName(step.exerciseId, delivery: d, exercises: state.exercises,
-                                         initialSets: initialSets) else {
-            return .rejected(code: "EXERCISE_UNKNOWN",
-                             reason: "Die Übung \"\(step.exerciseId)\" kennt die App nicht; bitte neu lesen.")
+    // #193: Teile x Runden x Schritte ausrollen, Marken je Phase; ohne Teile ein Durchgang wie bisher
+    for part in p.parts ?? [ClaudeProgramPart(name: "", rounds: 1, steps: p.steps)] {
+        for round in 1...max(1, part.rounds) {
+            for step in part.steps {
+                guard let name = resolveStepName(step.exerciseId, delivery: d, exercises: state.exercises,
+                                                 initialSets: initialSets) else {
+                    return .rejected(code: "EXERCISE_UNKNOWN",
+                                     reason: "Die Übung \"\(step.exerciseId)\" kennt die App nicht; bitte neu lesen.")
+                }
+                var phase = WorkoutPhase(name: name, workDuration: step.workSeconds ?? 30, restDuration: step.restSeconds,
+                                         exerciseId: step.exerciseId, hint: step.hint, reps: step.reps)
+                phase.bothSides = step.bothSides == true ? true : nil
+                if p.parts != nil { (phase.partName, phase.partRound, phase.partRounds) = (part.name, round, part.rounds) }
+                phases.append(phase)
+            }
         }
-        phases.append(WorkoutPhase(name: name, workDuration: step.workSeconds, restDuration: step.restSeconds,
-                                   exerciseId: step.exerciseId, hint: step.hint))
     }
     var set = WorkoutSet(id: index.map { state.sets[$0].id } ?? UUID(), name: p.name, emoji: p.symbol,
-                         phases: phases, repetitions: p.rounds, description: p.description)
+                         phases: phases, repetitions: p.rounds ?? 1, description: p.description)
     set.claude = origin(p.itemId, p.revision, d)
     if let i = index { state.sets[i] = set } else { state.sets.append(set) }
     return .applied

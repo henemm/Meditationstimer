@@ -127,7 +127,18 @@ export function overviewDoc(transcript: Transcript | undefined, open: OpenDelive
   };
 }
 
-const roundsTotal = (e: Entry): number => (e.rounds ?? 1) * (e.steps ?? []).reduce((sum, s) => sum + s.workSeconds + s.restSeconds, 0);
+// #193: Schritt wie in der App: Wiederholungsschritt 0 s Arbeit, beide Seiten 2 × Arbeit + 5 s Wechsel, dann die Pause.
+type Step = { workSeconds?: number; reps?: number; bothSides?: boolean; restSeconds: number };
+type Part = { rounds: number; steps: Step[] };
+const stepSeconds = (s: Step): number => {
+  const work = s.reps === undefined ? (s.workSeconds ?? 0) : 0;
+  return (s.bothSides === true ? 2 * work + 5 : work) + s.restSeconds;
+};
+// Ohne Teile ein Teil aus rounds und steps; Summen über alle Teile (Runden × Schritte).
+const partsOf = (e: Entry): Part[] => (e as Doc).parts ?? [{ rounds: e.rounds ?? 1, steps: e.steps ?? [] }];
+const roundsTotal = (e: Entry): number => partsOf(e).reduce((sum, p) => sum + p.rounds * p.steps.reduce((a, s) => a + stepSeconds(s), 0), 0);
+const stepCount = (e: Entry): number => ((e as Doc).parts === undefined ? (e.steps?.length ?? 0)
+  : partsOf(e).reduce((sum, p) => sum + p.rounds * p.steps.length, 0));
 const breathTotal = (e: Doc): number => e.rounds * (e.inhaleSeconds + e.holdInSeconds + e.exhaleSeconds + e.holdOutSeconds);
 
 function row(kind: Kind, e: Entry): Doc {
@@ -136,7 +147,7 @@ function row(kind: Kind, e: Entry): Doc {
   if (kind === "tracker") return { id, name, origin, type: e.type, mode: e.mode };
   if (kind === "challenge") return { id, name, origin, startDate: e.startDate, totalDays: totalDays(e) };
   if (kind === "reminder") return { id, name, origin, time: e.time, weekdays: e.weekdays, target: e.target };
-  if (kind === "program") return { id, name, origin, steps: e.steps?.length ?? 0, durationSeconds: roundsTotal(e) };
+  if (kind === "program") return { id, name, origin, steps: stepCount(e), durationSeconds: roundsTotal(e) };
   return { id, name, origin, durationSeconds: breathTotal(e) };
 }
 
