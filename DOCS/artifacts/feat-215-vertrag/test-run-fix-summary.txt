@@ -1,0 +1,14 @@
+# Läufe der ganzen Dienst-Suite (Wegwerf-Postgres, 15 Kerne, Node v26.14.0), 2026-12-05
+# Standard-Concurrency von node --test = Kerne - 1 = 14
+concurrency=2 Lauf 1: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 (22s)
+concurrency=2 Lauf 2: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 (22s)
+concurrency=4 Lauf 1: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 (14s)
+concurrency=4 Lauf 2: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 (15s)
+concurrency=Standard Lauf 1: rc=1 ℹ tests 778 ℹ pass 777 ℹ fail 1 (12s) ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5284.159375m
+concurrency=Standard Lauf 2: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 (13s) 
+concurrency=Standard Lauf 3: rc=1 ℹ tests 778 ℹ pass 777 ℹ fail 1 (13s) ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5247.514375m
+OHNE vertrag.test.ts, concurrency=Standard Lauf 1: rc=1 ℹ tests 752 ℹ pass 751 ℹ fail 1  ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5235.450125m
+OHNE vertrag.test.ts, concurrency=Standard Lauf 2: rc=1 ℹ tests 752 ℹ pass 751 ℹ fail 1  ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5244.843375m
+OHNE vertrag.test.ts, concurrency=Standard Lauf 3: rc=1 ℹ tests 752 ℹ pass 751 ℹ fail 1  ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5229.900167m
+ALTE vertrag.test.ts (Migration je Fall), concurrency=2 Lauf 1: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 
+ALTE vertrag.test.ts (Migration je Fall), concurrency=2 Lauf 2: rc=0 ℹ tests 778 ℹ pass 778 ℹ fail 0 

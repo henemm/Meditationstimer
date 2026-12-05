@@ -1,7 +1,8 @@
 // S0 Vertrag der Beschreibungen (Issue #215): TDD RED. Spec: DOCS/specs/features/feature-215-vertrag-lieferformat.md
 // Abschnitt „Test server/test/vertrag.test.ts“ (Testfälle 1 bis 13). Muster: mcp-challenge.test.ts (MCP-Client gegen echtes Postgres).
 // Fehlende Vertragsdateien führen zu klaren Fehlschlägen, nie zu stillem Grün mit null Fällen.
-import { test } from "node:test";
+import { after, test } from "node:test";
+import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +14,6 @@ import { call, connect, type Doc, type T } from "./mcp-client.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const migrations = join(import.meta.dirname, "..", "migrations");
-const HENNING = "henning";
 const VERTRAG_DIR = join(root, "Contracts", "deliveries", "vertrag");
 const VALID_DIR = join(root, "Contracts", "deliveries", "valid");
 const INVALID_DIR = join(root, "Contracts", "deliveries", "invalid");
@@ -123,13 +123,22 @@ function formProblems(file: string, d: Doc): string[] {
   return p;
 }
 
-async function migrated(t: T): Promise<pg.Pool> {
-  const pool = await freshPool(t);
-  await migrate(pool, migrations);
-  return pool;
+// Ein Schema und eine Migration je Datei: migrate() hält die clusterweite Sperre MIGRATE_LOCK_ID, die
+// migrate.test.ts (lockIsFree) parallel frei sehen muss. Die Fälle trennt je ein eigenes Konto: Abschrift,
+// Lieferungen und Erinnerungsgrenze gelten je Konto (snapshot und locked in src/write-tools.ts).
+const cleanups: (() => Promise<void>)[] = [];
+let shared: Promise<pg.Pool> | undefined;
+function migrated(): Promise<pg.Pool> {
+  shared ??= (async () => {
+    const pool = await freshPool({ after: (fn) => { cleanups.push(fn); } });
+    await migrate(pool, migrations);
+    return pool;
+  })();
+  return shared;
 }
+after(async () => { for (const fn of cleanups.reverse()) await fn(); });
 async function deliver(t: T, tool: string, input: Doc): Promise<{ text: string; isError: boolean }> {
-  return call(await connect(t, await migrated(t), HENNING), tool, input);
+  return call(await connect(t, await migrated(), `vertrag-${randomUUID()}`), tool, input);
 }
 
 // 0. Mindestzahl (macht einen fehlenden Ordner sichtbar)

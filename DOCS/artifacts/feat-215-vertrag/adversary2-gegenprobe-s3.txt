@@ -1,0 +1,78 @@
+Postgres on 127.0.0.1:59017
+== typecheck
+
+> typecheck
+> tsc --noEmit
+
+✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.330083ms)
+✔ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.392833ms)
+✔ Lieferproben: S1 bis S11 je genau einmal (0.086833ms)
+✔ Bereiche: je Bereich mindestens drei Beispiele (0.044708ms)
+✔ Ablehnung: s1-kraft-zu-hause.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (50.614209ms)
+✔ Ablehnung: s10-zazen-25-erinnerung.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.176583ms)
+✔ Ablehnung: s11-wim-hof-sperrbildschirm.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.463042ms)
+✔ Ablehnung: s2-wim-hof-runden.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.256541ms)
+✖ Ablehnung: s3-handy-beim-essen-weg.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.333083ms)
+✔ Ablehnung: s4-zazen-25.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.14375ms)
+✔ Ablehnung: s5-koerperreise-am-abend.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (1.803375ms)
+✔ Ablehnung: s6-schlaf-check.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (1.856875ms)
+✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (2.110958ms)
+✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (3.391792ms)
+✔ Ablehnung: s9-kraft-dreimal-die-woche.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (1.702792ms)
+✔ Ablehnung: zusatz-s1-huefte-oeffnen.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (1.609875ms)
+✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (1.759042ms)
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (8.800875ms)
+✔ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.309ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.327125ms)
+✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.227084ms)
+✔ newFields: jeder Name steht in felder.json (0.066958ms)
+✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.307ms)
+✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (15.080416ms)
+✔ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (3.644792ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (10.505542ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 24
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.982791
+
+✖ failing tests:
+
+test at test/vertrag.test.ts:191:5
+✖ Ablehnung: s3-handy-beim-essen-weg.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.333083ms)
+  AssertionError [ERR_ASSERTION]: s3-handy-beim-essen-weg.json wurde angenommen: {"deliveryId":"3a89abfd-9ad3-4d63-abb2-cfc25b5a7f15","itemId":"claude.handy-beim-essen-weg-vmrxrh","revision":1,"state":"waiting"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-215-vertrag/859e3b2c-33f4-43c1-8202-e76dd3a3408b/scratchpad/kopie2/server/test/vertrag.test.ts:193:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:204:1
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (8.800875ms)
+  AssertionError [ERR_ASSERTION]: s3-handy-beim-essen-weg.json wurde angenommen: {"deliveryId":"5949bcb8-4661-4f98-a556-570fe45baae3","itemId":"claude.handy-beim-essen-weg-5vkxcc","revision":1,"state":"waiting"}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-215-vertrag/859e3b2c-33f4-43c1-8202-e76dd3a3408b/scratchpad/kopie2/server/test/vertrag.test.ts:211:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
