@@ -40,5 +40,4 @@ ok   AC-9 kein App-Code, nichts unter server/src/, Schema, Prüfer, valid/, inva
     [G7] Checks: 9 passed
     Gegenprobe 7 (unveränderter Baum): Exit 0
 ok   AC-10 sieben Gegenproben wie erwartet
-Scripts/test-vertrag.sh: line 393: tmp: unbound variable
 Checks: 10 passed
