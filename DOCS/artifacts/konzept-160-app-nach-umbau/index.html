@@ -1,0 +1,484 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Die App nach dem Umbau</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Aufbau: ein Dokument in einer Spalte; je Bereich erst das Raster (Tabelle), dann der Rahmen als Reihe von Telefonen, hell über dunkel. */
+:root{
+  --bg:#F6F6F9; --surface:#FFFFFF; --fg:#17171C; --muted:#5E5E6B; --line:#DCDCE4;
+  --accent:#0A6CE0; --accent-soft:#E4EEFC; --ok:#1F8A4C; --ok-soft:#E0F3E7; --warn:#A8620A; --warn-soft:#FBEFD9; --off:#7A7A86; --off-soft:#EBEBF0;
+  --display:"Space Grotesk","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --text:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --ios:-apple-system,"SF Pro Text","Helvetica Neue","Inter",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111115; --surface:#1B1B21; --fg:#F1F1F5; --muted:#A3A3B2; --line:#30303A;
+  --accent:#5AA2FF; --accent-soft:#16283F; --ok:#5FD08C; --ok-soft:#14301F; --warn:#F0B45A; --warn-soft:#3A2A10; --off:#9A9AA8; --off-soft:#26262E; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111115; --surface:#1B1B21; --fg:#F1F1F5; --muted:#A3A3B2; --line:#30303A;
+  --accent:#5AA2FF; --accent-soft:#16283F; --ok:#5FD08C; --ok-soft:#14301F; --warn:#F0B45A; --warn-soft:#3A2A10; --off:#9A9AA8; --off-soft:#26262E; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+section{display:flex;flex-direction:column;gap:20px;min-width:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:28px;font-weight:700;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:18px;font-weight:600;margin-top:10px}
+p{margin:0;max-width:68ch}
+.lead{font-size:17px;color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.status{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;max-width:760px}
+.status b{font-family:var(--display);font-size:17px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.neu{background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.off{background:var(--off-soft);color:var(--off)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.step b{font-family:var(--display)}
+.step span{color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.bau{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bau div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.bau b{display:block;font-family:var(--display);margin-bottom:2px}
+.bau span{color:var(--muted)}
+.rowlabel{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+.phones{display:flex;flex-wrap:wrap;gap:18px 10px;padding:4px 2px 12px;min-width:0}
+.pcol{display:flex;flex-direction:column;gap:8px;flex:0 0 auto;width:208px}
+.pcap{font-size:12.5px;color:var(--muted);line-height:1.4}
+.pcap b{color:var(--fg)}
+.briefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.brief h4{margin:0;font-family:var(--display);font-size:16px}
+.brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px}
+.brief dt{color:var(--muted)} .brief dd{margin:0}
+.brief .foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:26px;height:14px;border:1.5px dashed #1E88FF;border-radius:4px}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.alt .step.best{border:2px solid var(--accent)}
+ol.dec{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+
+/* ---------- Telefon: feste App-Farben je Variante, unabhängig vom Seitenthema ---------- */
+.ph{--pbg:#FFFFFF;--psess:#F2F2F7;--pcard:#F4F4F6;--pcardb:rgba(0,0,0,.04);--pfg:#000000;--psec:#8A8A8E;--ptrack:rgba(0,0,0,.09);
+  --pblue:#007AFF;--pcyan:#32ADE6;--pred:#FF3B30;--pgreen:#34C759;--porange:#FF9500;--pviolet:#944FBA;--pfield:#E9E9EE;--pglass:rgba(250,250,252,.92);--pglassb:rgba(0,0,0,.10);
+  --tg:rgba(52,199,89,.20);--ty:rgba(255,204,0,.22);--tr:rgba(255,59,48,.20);--pgrey:#8E8E93;
+  width:236px;height:500px;zoom:.88;border-radius:34px;background:var(--pbg);color:var(--pfg);font-family:var(--ios);position:relative;overflow:hidden;
+  border:1px solid rgba(128,128,140,.45);box-shadow:0 6px 18px rgba(0,0,0,.10);font-size:10px;line-height:1.3;flex:0 0 auto}
+.ph.dunkel{--pbg:#000000;--psess:#1C1C1E;--pcard:#1F1F21;--pcardb:rgba(255,255,255,.30);--pfg:#FFFFFF;--psec:#98989F;--ptrack:rgba(255,255,255,.12);
+  --pblue:#0A84FF;--pcyan:#64D2FF;--pred:#FF453A;--pgreen:#30D158;--porange:#FF9F0A;--pfield:#2C2C2E;--pglass:rgba(38,38,40,.92);--pglassb:rgba(255,255,255,.16);
+  --tg:rgba(48,209,88,.26);--ty:rgba(255,214,10,.26);--tr:rgba(255,69,58,.28);--pgrey:#8E8E93}
+.ph.sess{background:var(--psess)}
+.ph .sb{display:flex;justify-content:space-between;padding:13px 22px 0;font-weight:600;font-size:10.5px}
+.ph .sb i{font-style:normal;letter-spacing:1px;font-size:8px}
+.ph .x{position:absolute;right:12px;top:40px;width:22px;height:22px;border-radius:50%;background:var(--pgrey);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.ph .sec{color:var(--psec)}
+.ph .scr{padding:10px 10px 0;display:flex;flex-direction:column;gap:9px}
+.ph .hd{color:var(--psec);font-weight:600;font-size:10.5px;padding:2px 6px 0}
+.ph .hd.t3{font-weight:400;font-size:12.5px}
+.ph .card{background:var(--pcard);border:1px solid var(--pcardb);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.ph .lrow{display:flex;align-items:center;gap:8px}
+.ph .emo{font-size:23px;line-height:1}
+.ph .nm{font-weight:700;font-size:13px;flex:1;min-width:0}
+.ph .play{width:24px;height:24px;border-radius:50%;background:var(--pblue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;padding-left:1px;flex:0 0 auto}
+.ph .sum{display:flex;align-items:center;gap:8px;color:var(--psec);font-size:9px;margin-top:8px}
+.ph .sum span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .sum b{color:var(--pfg);font-weight:500;font-size:11px}
+.ph .stub{border:1px dashed var(--psec);border-radius:10px;color:var(--psec);font-size:9px;text-align:center;padding:6px}
+.ph .tab{position:absolute;left:12px;right:12px;bottom:10px;height:38px;border-radius:20px;background:var(--pglass);border:1px solid var(--pglassb);display:flex;align-items:center;justify-content:space-around;font-size:6.5px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ph .tab div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 9px;border-radius:14px}
+.ph .tab svg{width:14px;height:14px;fill:currentColor}
+.ph .tab .on{color:var(--pblue);background:var(--ptrack)}
+/* laufende Sitzung */
+.ph .run{display:flex;flex-direction:column;align-items:center;gap:7px;padding:52px 12px 0;text-align:center}
+.ph .ttl{font-weight:600;font-size:11.5px}
+.ph .sub{color:var(--psec);font-size:8.5px;margin-top:-4px}
+.ph .ringbox{position:relative;width:186px;height:186px;margin-top:2px}
+.ph .ringbox svg{position:absolute;inset:0}
+.ph .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ph .mid .big{font-size:36px;line-height:1}
+.ph .mid .reps{font-size:29px;font-weight:600;color:var(--pviolet);font-family:ui-rounded,var(--ios)}
+.ph .mid .nm2{font-weight:600;font-size:11px}
+.ph .mid .cap{font-size:8px;color:var(--psec)}
+.ph .mid .cap.v{color:var(--pviolet)}
+.ph .dot{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--pblue),var(--pcyan));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.ph .say{font-style:italic;color:var(--psec);font-size:10px;max-width:190px;min-height:26px}
+.ph .hint{color:var(--psec);font-size:9.5px}
+.ph .meta{color:var(--psec);font-size:8.5px;line-height:1.35}
+.ph .btns{display:flex;gap:7px;margin-top:4px}
+.ph .btn{border-radius:999px;color:#fff;font-size:10.5px;padding:7px 15px;background:var(--pred)}
+.ph .btn.v{background:var(--pviolet)}
+/* Gewohnheiten */
+.ph .khead{display:flex;align-items:center;gap:6px}
+.ph .khead .e{font-size:15px} .ph .khead b{font-size:10.5px;flex:1;min-width:0}
+.ph .khead span{color:var(--psec);font-size:8.5px;white-space:nowrap}
+.ph .dots{display:flex;gap:3.5px;flex-wrap:wrap}
+.ph .dots i{width:5px;height:5px;border-radius:50%;background:var(--psec);opacity:.4}
+.ph .dots i.g{background:var(--pgreen);opacity:1} .ph .dots i.b{background:var(--pblue);opacity:1}
+.ph .mom{color:var(--psec);font-size:7.5px}
+.ph .txt{font-size:10.5px}
+.ph .field{background:var(--pfield);border-radius:7px;color:var(--psec);padding:6px 8px;font-size:9.5px}
+.ph .cbtn{align-self:flex-start;background:var(--pblue);color:#fff;font-weight:700;border-radius:999px;padding:4px 10px;font-size:9px}
+.ph .bar{height:6px;border-radius:3px;background:var(--ptrack);overflow:hidden}
+.ph .bar i{display:block;height:100%;background:var(--pblue);border-radius:3px}
+.ph .tiles{display:flex;gap:5px}
+.ph .tiles div{flex:1;background:var(--tg);border-radius:7px;text-align:center;padding:7px 0;font-size:15px}
+.ph .tiles div.n{font-size:11px;font-weight:600;padding:8px 0}
+.ph .tiles .y{background:var(--ty)} .ph .tiles .r{background:var(--tr)}
+.ph .week{display:flex;gap:6px;font-size:7px;color:var(--psec);text-align:center}
+.ph .week div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ph .week i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--psec);opacity:.5}
+.ph .week i.f{background:var(--pviolet);border-color:var(--pviolet);opacity:1}
+.ph .week i.t{border-color:var(--pviolet);opacity:1}
+.ph .badge{background:rgba(255,149,0,.16);color:var(--porange);border-radius:5px;padding:1px 4px;font-size:8px;font-weight:600}
+.ph .cnt{display:flex;align-items:center;gap:7px}
+.ph .cnt .e{font-size:23px}
+.ph .cnt .pm{width:17px;height:17px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;background:var(--pgrey)}
+.ph .cnt .pm.p{background:var(--pblue)}
+.ph .neu{outline:1.5px dashed #1E88FF;outline-offset:2px;border-radius:5px}
+.ph .card.neu{border-radius:13px}
+.ph .okc{color:var(--pgreen);font-weight:600;font-size:9.5px}
+</style>
+
+<div class="wrap">
+
+<section id="kopf">
+  <span class="eyebrow">Konzept zu Epic #160 · Issue #209 · Schritt 3 · 5. Dezember 2026</span>
+  <h1>Die App nach dem Umbau</h1>
+  <p class="lead">Du sagst Claude, was du willst. Claude schickt der App eine Beschreibung. Die App spielt sie in einem festen Rahmen ab, den es je Bereich genau einmal gibt: Meditation, Workout, Gewohnheiten.</p>
+  <div class="status">
+    <b>Von Claude lieferbar: noch nein.</b>
+    <span>Diese Seite ist ein Entwurf, gebaut ist davon nichts Neues. Bei jedem Beispiel steht, was Claude heute schon liefern kann, was die App schon abspielen kann und was fehlt.</span>
+  </div>
+  <div class="three">
+    <div class="step"><b>1 · Was denkbar ist</b><span>Je Bereich eine Liste der Arten, die es gibt. Daneben steht, ob der Rahmen sie trägt oder ob sie bewusst draußen bleiben.</span></div>
+    <div class="step"><b>2 · Ein Rahmen</b><span>Liste, laufende Sitzung, Abschluss. Der Rahmen sieht immer gleich aus. Claude wählt nur aus festen Bausteinen und gestaltet nichts frei.</span></div>
+    <div class="step"><b>3 · Die Beschreibung</b><span>Ein Steckbrief aus wenigen Angaben. Mehr braucht die App nicht. In der App legst du nichts an, du nutzt und löschst.</span></div>
+  </div>
+  <div class="legend"><i></i> Blau gestrichelt umrandet: neu. Alles andere sieht aus wie heute in der App.</div>
+</section>
+
+<!-- ============================ MEDITATION ============================ -->
+<section id="med">
+  <h2>Meditation</h2>
+  <p>Atemübungen gehören dazu. Sie stehen schon heute im selben Reiter und laufen im selben Abspieler, den der Rahmen übernimmt. Die offene Meditation oben bleibt, wie sie ist.</p>
+
+  <h3>Was denkbar ist</h3>
+  <div class="scroll"><table>
+    <tr><th>Art</th><th>Beispiel</th><th>Im Rahmen?</th></tr>
+    <tr><td>Stille mit fester Dauer</td><td>20 Minuten sitzen, danach Ausklang</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Stille mit Glocken</td><td>Zazen 25 Minuten, Glocke alle 5 Minuten</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Atem im Takt</td><td>Box 4-4-4-4, 4-7-8, ruhiger Abendatem</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Atem mit Teilen und Anhalten</td><td>Wim Hof, Anhalte-Tabellen</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Reise durch Stationen</td><td>Körperreise von den Füßen bis zum Kopf, je Station ein Satz</td><td><span class="pill neu">ja, neu: Satz je Abschnitt</span></td></tr>
+    <tr><td>Sätze und Wünsche</td><td>Metta, Dankbarkeit, ein Leitsatz für den Tag</td><td><span class="pill neu">ja, neu: Satz je Abschnitt</span></td></tr>
+    <tr><td>Anspannen und Lösen</td><td>Muskelentspannung: 5 Sekunden anspannen, 20 lösen, je Körperteil</td><td><span class="pill neu">ja, neu: Satz je Abschnitt</span></td></tr>
+    <tr><td>Gehen und Stehen</td><td>Gehmeditation, Wechsel auf die Glocke</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Einschlafen</td><td>Lange Ausatmung, kein Gong am Ende</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Zählen</td><td>Atemzüge bis zehn, Mantra mit Tippen</td><td><span class="pill warn">teilweise: Abschnitt endet auf Tippen, ohne Zählwerk</span></td></tr>
+    <tr><td>Gesprochene Anleitung</td><td>Eine Stimme führt durch die Sitzung</td><td><span class="pill off">draußen. Später möglich: die App liest den Satz vor, wie im Workout</span></td></tr>
+    <tr><td>Musik, eigene Aufnahmen, Puls messen</td><td>Klangreise, Herzschlag als Rückmeldung</td><td><span class="pill off">draußen</span></td></tr>
+  </table></div>
+
+  <h3>Der Rahmen und seine Bausteine</h3>
+  <p>Eine Meditation ist eine Folge von Abschnitten. Mehr gibt es nicht. Jeder Abschnitt wählt aus diesen Bausteinen:</p>
+  <div class="bau">
+    <div><b>Was geschieht</b><span>Stille oder Atem im Takt (ein, halten, aus, halten in Sekunden)</span></div>
+    <div><b>Wann er endet</b><span>nach Zeit, nach Runden oder wenn du tippst</span></div>
+    <div><b>Was du liest</b><span>ein kurzer Titel und ein Satz, beides freiwillig</span></div>
+    <div><b>Was du siehst</b><span>Symbol, Pfeile oder atmender Kreis</span></div>
+    <div><b>Was du hörst</b><span>Glocke am Anfang, Glocke alle N Minuten, Gong am Ende ja oder nein</span></div>
+    <div><b>Für die ganze Sitzung</b><span>Name, Symbol, kurze Beschreibung, Abschnitte mehrfach wiederholen</span></div>
+  </div>
+
+  <h3>Vier Meditationen im selben Rahmen</h3>
+  <div id="med-phones"></div>
+
+  <h3>Die Beschreibung, die Claude schickt</h3>
+  <div class="briefs">
+    <div class="brief"><h4>🧘 Zazen 25</h4>
+      <dl><dt>Abschnitt 1</dt><dd>Sitzen · Stille 25 Minuten · Glocke alle 5 Minuten</dd><dt>Abschnitt 2</dt><dd>Ausklang · Stille 2 Minuten · Glocke am Anfang</dd><dt>Ende</dt><dd>Gong</dd></dl>
+      <div class="foot"><span><span class="pill warn">App kann es: von Hand</span> als Einstellung der offenen Meditation</span><span><span class="pill off">Claude liefert es: nein</span> es gibt keine benannte Meditation</span></div></div>
+    <div class="brief"><h4>🌬️ Wim-Hof-Runden</h4>
+      <dl><dt>Abschnitt 1</dt><dd>30 Atemzüge · ein 2, aus 2 · atmender Kreis</dd><dt>Abschnitt 2</dt><dd>Luft anhalten · endet, wenn du tippst</dd><dt>Abschnitt 3</dt><dd>Einatmen und 15 Sekunden halten</dd><dt>Wiederholen</dt><dd>3 Runden</dd></dl>
+      <div class="foot"><span><span class="pill ok">App kann es: ja</span> gebaut in G2 bis G4, bis auf „alles 3-mal wiederholen“</span><span><span class="pill off">Claude liefert es: nein</span> die Beschreibung kennt nur vier Zeiten und Runden</span></div></div>
+    <div class="brief"><h4>🌙 Körperreise am Abend</h4>
+      <dl><dt>Abschnitte 1–8</dt><dd>Füße, Beine, Becken, Bauch, Schultern, Arme, Gesicht, ganzer Körper · je 90 Sekunden Stille mit einem Satz</dd><dt>Glocke</dt><dd>leise am Anfang jedes Abschnitts</dd><dt>Ende</dt><dd>kein Gong</dd></dl>
+      <div class="foot"><span><span class="pill off">App kann es: nein</span> Satz je Abschnitt fehlt</span><span><span class="pill off">Claude liefert es: nein</span></span></div></div>
+  </div>
+</section>
+
+<!-- ============================ WORKOUT ============================ -->
+<section id="wo">
+  <h2>Workout</h2>
+  <p>Hier gibt es den Rahmen schon: Programm aus Schritten, ein Abspieler, Sperrbildschirm. Es fehlt, dass Claude alles beschreiben kann, was der Abspieler inzwischen beherrscht.</p>
+
+  <h3>Was denkbar ist</h3>
+  <div class="scroll"><table>
+    <tr><th>Art</th><th>Beispiel</th><th>Im Rahmen?</th></tr>
+    <tr><td>Intervalle nach Zeit</td><td>Tabata 20/10, HIIT</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Zirkel in Runden</td><td>Sechs Übungen, drei Runden</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Kraft nach Wiederholungen</td><td>3 Sätze mit 12 Liegestützen, weiter mit „Fertig“</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Dehnen je Seite</td><td>45 Sekunden rechts, Wechsel, 45 Sekunden links</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Yoga-Folge</td><td>Haltungen nacheinander, teils je Seite</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Aufwärmen, Hauptteil, Ausklang</td><td>Teile mit eigener Rundenzahl</td><td><span class="pill neu">ja, neu: Teile</span></td></tr>
+    <tr><td>Leiter und Pyramide</td><td>10, 8, 6 Wiederholungen</td><td><span class="pill ok">ja, als einzelne Schritte</span></td></tr>
+    <tr><td>Laufen und Gehen im Wechsel</td><td>2 Minuten laufen, 1 Minute gehen, ohne Strecke</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Übungen aus der Physio</td><td>Wenige Wiederholungen, langsam, mit Hinweis</td><td><span class="pill ok">ja, mit eigener Übung samt Anleitung</span></td></tr>
+    <tr><td>So viele Runden wie möglich</td><td>10 Minuten lang drei Übungen im Kreis</td><td><span class="pill warn">teilweise: Teil endet nach Zeit fehlt</span></td></tr>
+    <tr><td>Gewichte und Leistung mitschreiben</td><td>60 kg, 8 Wiederholungen, Verlauf über Wochen</td><td><span class="pill off">draußen</span></td></tr>
+    <tr><td>Strecke, Tempo, Puls, Videos</td><td>Lauf mit Karte, Übung als Film</td><td><span class="pill off">draußen</span></td></tr>
+  </table></div>
+
+  <h3>Der Rahmen und seine Bausteine</h3>
+  <p>Ein Workout besteht aus Teilen, jeder Teil aus Schritten. Jeder Schritt wählt aus diesen Bausteinen:</p>
+  <div class="bau">
+    <div><b>Welche Übung</b><span>aus dem Katalog der App oder neu von Claude, mit Wirkung und Anleitung hinter dem ⓘ</span></div>
+    <div><b>Wann er endet</b><span>nach Zeit oder nach Wiederholungen mit „Fertig“</span></div>
+    <div><b>Seiten</b><span>einmal oder rechts und links mit Wechsel</span></div>
+    <div><b>Pause danach</b><span>in Sekunden, auch keine</span></div>
+    <div><b>Hinweis</b><span>ein Satz unter dem Ring, wird auf Wunsch angesagt</span></div>
+    <div><b>Für das ganze Programm</b><span>Name, Symbol, Beschreibung, Teile mit Runden</span></div>
+  </div>
+
+  <h3>Drei Workouts im selben Rahmen</h3>
+  <div id="wo-phones"></div>
+
+  <h3>Die Beschreibung, die Claude schickt</h3>
+  <div class="briefs">
+    <div class="brief"><h4>🔥 Tabata klassisch</h4>
+      <dl><dt>Runden</dt><dd>4</dd><dt>Schritt 1</dt><dd>Burpees · 20 Sekunden · Pause 10</dd><dt>Schritt 2</dt><dd>Bergsteiger · 20 Sekunden · Pause 10</dd></dl>
+      <div class="foot"><span><span class="pill ok">App kann es: ja</span></span><span><span class="pill ok">Claude liefert es: ja</span> schon heute</span></div></div>
+    <div class="brief"><h4>💪 Kraft zu Hause</h4>
+      <dl><dt>Aufwärmen</dt><dd>1 Runde · Hampelmann 40 Sekunden · Armkreisen 30 Sekunden</dd><dt>Hauptteil</dt><dd>3 Runden · 12 Liegestütze · 15 Kniebeugen · 10 Rudern je Seite · Pause 45</dd><dt>Ausklang</dt><dd>1 Runde · Kindhaltung 60 Sekunden</dd></dl>
+      <div class="foot"><span><span class="pill warn">App kann es: fast</span> Wiederholungen und Seiten ja (G5, G6), Teile nein</span><span><span class="pill off">Claude liefert es: nein</span> Wiederholungen werden heute abgelehnt</span></div></div>
+    <div class="brief"><h4>🤸 Hüfte öffnen</h4>
+      <dl><dt>Runden</dt><dd>1</dd><dt>Schritte 1–5</dt><dd>Ausfallschritt, Taube, Schmetterling, Hüftbeuger, Figur Vier · je 45 Sekunden je Seite</dd><dt>Hinweis</dt><dd>je Übung ein Satz</dd></dl>
+      <div class="foot"><span><span class="pill ok">App kann es: ja</span> gebaut in G6</span><span><span class="pill off">Claude liefert es: nein</span> „je Seite“ kennt die Beschreibung nicht</span></div></div>
+  </div>
+</section>
+
+<!-- ============================ GEWOHNHEITEN ============================ -->
+<section id="hab">
+  <h2>Gewohnheiten</h2>
+  <p>Der Rahmen ist die Karte unter „Heute“. Sie hat immer denselben Aufbau: Kopf, Fortschritt, Text des Tages, Antwort. Dauerhafte Tracker ohne Tagestext bleiben darunter in ihrer Zeile, wie heute.</p>
+
+  <h3>Was denkbar ist</h3>
+  <div class="scroll"><table>
+    <tr><th>Art</th><th>Beispiel</th><th>Im Rahmen?</th></tr>
+    <tr><td>Zählen bis zum Tagesziel</td><td>8 Gläser Wasser</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Ja oder Nein</td><td>Zahnseide</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Stufen wählen</td><td>Stimmung, NoAlc</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Etwas lassen</td><td>Tage ohne Süßes</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Impuls des Tages</td><td>14 Tage, jeden Tag ein anderer Anstoß</td><td><span class="pill ok">ja, liefert Claude heute schon</span></td></tr>
+    <tr><td>Aufgabe zum Abhaken</td><td>„Leg das Handy beim Essen weg“</td><td><span class="pill ok">ja, ist ein Impuls mit „Abschließen“</span></td></tr>
+    <tr><td>Frage mit Notiz</td><td>Abendrückblick, Dankbarkeit</td><td><span class="pill ok">ja</span></td></tr>
+    <tr><td>Skala mit Notiz</td><td>„Wie erholt bist du aufgewacht?“ 1 bis 5</td><td><span class="pill neu">ja, neu auf der Karte</span></td></tr>
+    <tr><td>Ziel, das sich selbst füllt</td><td>10 Minuten Meditation am Tag</td><td><span class="pill neu">ja, neu</span></td></tr>
+    <tr><td>Serie mit Stufen</td><td>Erst 2, dann 5, dann 10 Minuten</td><td><span class="pill neu">ja, neu</span></td></tr>
+    <tr><td>Einige Male pro Woche</td><td>3-mal Kraft, Wochenrückblick am Sonntag</td><td><span class="pill neu">ja, neu</span></td></tr>
+    <tr><td>Wenn-dann-Anker</td><td>„Nach dem Zähneputzen eine Minute atmen“</td><td><span class="pill ok">ja, als Erinnerung mit Text</span></td></tr>
+    <tr><td>Werte aus Health</td><td>Schritte, Schlafdauer</td><td><span class="pill off">draußen, vorerst</span></td></tr>
+    <tr><td>Fotos, Orte, mit anderen teilen</td><td>Foto vom Essen, Gruppen-Challenge</td><td><span class="pill off">draußen</span></td></tr>
+  </table></div>
+
+  <h3>Der Rahmen und seine Bausteine</h3>
+  <p>Eine Gewohnheit ist eine Karte. Claude wählt aus diesen Bausteinen:</p>
+  <div class="bau">
+    <div><b>Die Antwort</b><span>Abschließen, Zahl, Stufen oder Skala, Notiz, oder sie füllt sich selbst aus Meditation, Workout oder einem Tracker</span></div>
+    <div><b>Wann der Tag zählt</b><span>eingetragen, mindestens N oder höchstens N</span></div>
+    <div><b>Der Rhythmus</b><span>täglich oder N-mal pro Woche</span></div>
+    <div><b>Der Verlauf</b><span>dauerhaft oder bis zu sechs Stufen nacheinander, jede mit eigener Dauer und eigenem Ziel</span></div>
+    <div><b>Der Text des Tages</b><span>keiner, immer derselbe oder je Tag ein anderer: Impuls oder Frage</span></div>
+    <div><b>Für die ganze Gewohnheit</b><span>Name, Symbol, Beschreibung, Starttag</span></div>
+  </div>
+
+  <h3>Fünf Gewohnheiten im selben Rahmen</h3>
+  <div id="hab-phones"></div>
+
+  <h3>Die Beschreibung, die Claude schickt</h3>
+  <div class="briefs">
+    <div class="brief"><h4>🌙 Abendrückblick</h4>
+      <dl><dt>Verlauf</dt><dd>14 Tage</dd><dt>Text des Tages</dt><dd>je Tag eine andere Frage, abends</dd><dt>Antwort</dt><dd>Notiz</dd></dl>
+      <div class="foot"><span><span class="pill ok">App kann es: ja</span> gebaut in G10</span><span><span class="pill off">Claude liefert es: nein</span> der Dienst lehnt Fragen noch ab</span></div></div>
+    <div class="brief"><h4>🌱 Meditation einüben</h4>
+      <dl><dt>Stufe 1</dt><dd>7 Tage · 2 Minuten Meditation</dd><dt>Stufe 2</dt><dd>7 Tage · 5 Minuten</dd><dt>Stufe 3</dt><dd>14 Tage · 10 Minuten</dd><dt>Antwort</dt><dd>füllt sich selbst</dd></dl>
+      <div class="foot"><span><span class="pill off">App kann es: nein</span> Stufen und Ziele lehnt sie ab</span><span><span class="pill warn">Claude liefert es: zum Schein</span> der Dienst nimmt es an, die App nicht</span></div></div>
+    <div class="brief"><h4>😴 Schlaf-Check</h4>
+      <dl><dt>Verlauf</dt><dd>dauerhaft</dd><dt>Text des Tages</dt><dd>„Wie erholt bist du aufgewacht?“</dd><dt>Antwort</dt><dd>Skala 1 bis 5, Notiz freiwillig</dd></dl>
+      <div class="foot"><span><span class="pill warn">App kann es: fast</span> liegt fertig auf einem Nebenzweig (#173), mit Anlegen in der App</span><span><span class="pill off">Claude liefert es: nein</span></span></div></div>
+    <div class="brief"><h4>💪 Kraft dreimal die Woche</h4>
+      <dl><dt>Verlauf</dt><dd>dauerhaft</dd><dt>Rhythmus</dt><dd>3-mal pro Woche</dd><dt>Antwort</dt><dd>füllt sich selbst nach einem Workout ab 15 Minuten</dd></dl>
+      <div class="foot"><span><span class="pill off">App kann es: nein</span></span><span><span class="pill off">Claude liefert es: nein</span></span></div></div>
+  </div>
+</section>
+
+<!-- ============================ PLAN ============================ -->
+<section id="plan">
+  <h2>Was die drei Bereiche verbindet</h2>
+  <div class="bau">
+    <div><b>Erinnerung</b><span>Keine eigene Form mehr, sondern eine Angabe an jedem Inhalt: Uhrzeit und Wochentage. Antippen öffnet genau diesen Inhalt. Ist er schon erledigt, entfällt sie.</span></div>
+    <div><b>Kalender</b><span>Bleibt, wie er ist: blauer Ring für Meditation, violetter Ring für Workout, Leiste darüber für Gewohnheiten. Jede Sitzung von Claude zählt wie eine eigene.</span></div>
+    <div><b>Sich selbst füllen</b><span>Die einzige Brücke: Eine Gewohnheit kann Minuten aus Meditation oder Workout oder einen Tracker als Antwort nehmen.</span></div>
+    <div><b>Löschen</b><span>Alles, was Claude liefert, kannst du in der App löschen oder beenden. Bei Challenges fehlt das heute.</span></div>
+    <div><b>Sperrbildschirm</b><span>Zeigt jede laufende Sitzung mit Abschnitt und Zeit, ohne dass Claude etwas dazu angibt.</span></div>
+  </div>
+
+  <h2>Was aus dem Gebauten wird</h2>
+  <div class="scroll"><table>
+    <tr><th>Gebaut</th><th>Rolle im Konzept</th><th>Was fehlt</th></tr>
+    <tr><td>G1 Ablauf-Modell</td><td>Innenleben beider Abspieler</td><td>Umdrehen: Es wird die Beschreibung, die Claude füllt, statt Altes nachzulesen.</td></tr>
+    <tr><td>G2 Abschnitte, G3 Halten, G4 Kreis</td><td>Bausteine der Meditation</td><td>Beschreibung von Claude</td></tr>
+    <tr><td>G5 Wiederholungen, G6 Seiten</td><td>Bausteine des Workouts</td><td>Beschreibung von Claude</td></tr>
+    <tr><td>G7 Glocken, G8 Einstiegstext</td><td>Werden Bausteine je Abschnitt: Glocke und Satz</td><td>Der Rahmen für benannte Meditationen</td></tr>
+    <tr><td>G9 Sperrbildschirm Workout</td><td>Teil des Rahmens</td><td>Dasselbe für Meditationen</td></tr>
+    <tr><td>G10 Frage mit Notiz</td><td>Baustein der Karte</td><td>Der Dienst muss Fragen annehmen</td></tr>
+    <tr><td>G19 Neue Fassung der Beschreibung</td><td>Wird mit dem ersten Schritt wirksam</td><td>Die App meldet ihre Fassung noch nicht</td></tr>
+  </table></div>
+  <p><b>Die sieben Bearbeiten-Oberflächen aus G2 bis G8.</b> Empfehlung: einfrieren. Sie bleiben, wie sie sind, bekommen aber nichts Neues mehr; neue Bausteine wie „Satz je Abschnitt“ oder „Teile“ gibt es nur über Claude. Alternative: zurückbauen. Das kostet etwa zwei Runden und bringt dir im Alltag nichts außer Ordnung.</p>
+
+  <h2>Die offenen Schritte, neu geprüft</h2>
+  <div class="scroll"><table>
+    <tr><th>Schritt</th><th>Urteil</th><th>Begründung</th></tr>
+    <tr><td>G9b Sperrbildschirm Atem (#202)</td><td><span class="pill ok">bleibt, weiter gefasst</span></td><td>Gilt für jede Meditation des Rahmens, nicht nur für Atem.</td></tr>
+    <tr><td>G13 Check-in (#173) mit G22, G24</td><td><span class="pill neu">zusammenlegen</span></td><td>Ist die Antwort „Skala“ auf der Karte. Anlegen in der App entfällt.</td></tr>
+    <tr><td>G15 Stufen (#175)</td><td><span class="pill ok">bleibt</span></td><td>Echte Fähigkeit des Rahmens. Annahme und Dienst gehören in denselben Schritt.</td></tr>
+    <tr><td>G16 Ziel aus Quelle (#172, #176)</td><td><span class="pill warn">neu anlegen</span></td><td>Beide Tickets sind geschlossen und verweisen aufeinander. Die Fähigkeit „füllt sich selbst“ hat kein Ticket mehr.</td></tr>
+    <tr><td>G17 Wochenrhythmus (#177)</td><td><span class="pill ok">bleibt</span></td><td>Echte Fähigkeit. Annahme und Dienst im selben Schritt.</td></tr>
+    <tr><td>G18 Erinnerung auf jede Form (#178) mit G26, G27</td><td><span class="pill neu">zusammenlegen</span></td><td>Ein Schritt. Die Auswahlliste in der App entfällt, Claude gibt das Ziel an.</td></tr>
+    <tr><td>G20, G21 Abläufe annehmen und liefern (#180, #181)</td><td><span class="pill neu">neu schneiden</span></td><td>Nicht mehr „App“ und „Dienst“ getrennt, sondern je Bereich ein Schritt von der Beschreibung bis zur laufenden Sitzung.</td></tr>
+    <tr><td>G23, G25 Pläne liefern und annehmen (#183, #185)</td><td><span class="pill neu">gehen auf</span></td><td>Stecken in den Schritten Frage, Stufen, Selbstfüllen und Rhythmus.</td></tr>
+    <tr><td>G11 Aufgabe (#171), G14 Vorlagen (#174)</td><td><span class="pill off">bleiben geschlossen</span></td><td>Abgedeckt durch Impuls und Skala.</td></tr>
+  </table></div>
+
+  <h2>Der neue Zuschnitt: elf Schritte</h2>
+  <p>Jeder Schritt beginnt mit einer Probe: Claude liefert einen Inhalt, den es vorher nie gab. Fertig ist der Schritt, wenn er ohne dein Zutun im Rahmen läuft. Kein Schritt baut eine Oberfläche zum Anlegen.</p>
+  <div class="scroll"><table>
+    <tr><th>Nr.</th><th>Schritt</th><th>Probe</th><th>Nutzt</th></tr>
+    <tr><td>1</td><td>Workout: Wiederholungen, Seiten und Teile beschreiben</td><td>„Kraft zu Hause“</td><td>G5, G6, G9</td></tr>
+    <tr><td>2</td><td>Meditation: Atem mit Teilen, Anhalten und Kreis beschreiben</td><td>„Wim-Hof-Runden“</td><td>G2, G3, G4</td></tr>
+    <tr><td>3</td><td>Löschen und Beenden für alles Gelieferte</td><td>Eine laufende Challenge beenden</td><td>–</td></tr>
+    <tr><td>4</td><td>Meditation: stille Abschnitte mit Glocken als benannte Meditation</td><td>„Zazen 25“</td><td>G7</td></tr>
+    <tr><td>5</td><td>Meditation: Satz je Abschnitt</td><td>„Körperreise am Abend“</td><td>G8</td></tr>
+    <tr><td>6</td><td>Karte: Frage und Skala</td><td>„Abendrückblick“, „Schlaf-Check“</td><td>G10, #173</td></tr>
+    <tr><td>7</td><td>Karte: Stufen nacheinander</td><td>Serie mit drei Stufen</td><td>Vorarbeit aus #65</td></tr>
+    <tr><td>8</td><td>Karte: füllt sich selbst</td><td>„Meditation einüben“</td><td>–</td></tr>
+    <tr><td>9</td><td>Karte: einige Male pro Woche</td><td>„Kraft dreimal die Woche“</td><td>–</td></tr>
+    <tr><td>10</td><td>Erinnerung an jedem Inhalt</td><td>Erinnerung, die „Zazen 25“ öffnet</td><td>–</td></tr>
+    <tr><td>11</td><td>Sperrbildschirm für jede Meditation</td><td>„Wim-Hof-Runden“ gesperrt</td><td>G9</td></tr>
+  </table></div>
+  <p>Bisher offen waren vierzehn Schritte, davon neun nur für die Verbindung zu Claude am Ende. Jetzt sind es elf, und nach jedem einzelnen kann Claude etwas liefern, das vorher nicht ging.</p>
+
+  <h2>Alternativen</h2>
+  <div class="alt">
+    <div class="step best"><b>A · Drei Rahmen (empfohlen)</b><span>Wie oben. Elf Schritte. Ersetzt in der Grundsatzentscheidung zum Inhaltsmodell die vier Grundformen quer durch die App durch drei Bereiche mit je einem Rahmen; Plan und Erinnerung werden Angaben an einem Inhalt.</span></div>
+    <div class="step"><b>B · Beim Erreichten bleiben</b><span>Nur die Schritte 1, 2, 3 und 6. Claude kann dann alles liefern, was schon gebaut ist. Es gibt keine benannten Meditationen, keine Körperreise, keine Stufen. Vier Schritte.</span></div>
+    <div class="step"><b>C · Jetzt aufhören</b><span>Kein weiterer Schritt. Claude liefert wie vor dem Umbau. Wiederholungen, Seiten, Abschnitte und Kreis gibt es nur, wenn du sie von Hand einstellst.</span></div>
+    <div class="step"><b>D · Ein Baukasten für alles</b><span>Der bisherige Weg: vier Grundformen über alle Bereiche, vierzehn offene Schritte. Mächtiger auf dem Papier, aber ohne festen Rahmen je Bereich. Genau hier ist der Umbau in Einzelfälle gelaufen.</span></div>
+    <div class="step"><b>E · Freie Seiten von Claude</b><span>Claude gestaltet jede Sitzung selbst, die App zeigt sie nur an. Größte Vielfalt, etwa fünf Schritte. Dafür keine feste, gute Darstellung, kein Sperrbildschirm, kein Eintrag in Health.</span></div>
+  </div>
+
+  <h2>Was du entscheidest</h2>
+  <ol class="dec">
+    <li><b>Der Weg:</b> A mit elf Schritten, B mit vier, oder Korrekturen am Rahmen.</li>
+    <li><b>Die Bearbeiten-Oberflächen aus G2 bis G8:</b> einfrieren oder zurückbauen.</li>
+    <li><b>Die Liste im Reiter Meditation:</b> eine Liste „Meditationen“, in der auch die Atemübungen stehen, oder zwei Listen untereinander.</li>
+  </ol>
+</section>
+</div>
+
+<script>
+(function(){
+  var gid=0;
+  function ring(o){ // o: size,lw,p (0..1),c1,c2,scale,marks[]
+    var s=o.size||186, lw=o.lw, r=(s-lw)/2*(o.scale||1), c=2*Math.PI*r, id='g'+(gid++);
+    var h='<svg viewBox="0 0 '+s+' '+s+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+o.c1+'"/><stop offset="1" stop-color="'+o.c2+'"/></linearGradient></defs>'
+      +'<circle cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke="var(--ptrack)" stroke-width="'+lw+'"/>'
+      +'<circle cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-opacity="'+(o.op||1)+'" stroke-width="'+lw+'" stroke-linecap="round" stroke-dasharray="'+(c*o.p)+' '+c+'" transform="rotate(-90 '+s/2+' '+s/2+')"/>';
+    (o.marks||[]).forEach(function(m){var a=m*2*Math.PI-Math.PI/2; h+='<circle cx="'+(s/2+r*Math.cos(a))+'" cy="'+(s/2+r*Math.sin(a))+'" r="'+lw*0.25+'" fill="var(--porange)"/>';});
+    return h+'</svg>';
+  }
+  var sb='<div class="sb"><span>9:41</span><i>●●● ▰</i></div>';
+  var ic={m:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.6"/><path d="M3.5 18.5c3.2-.8 4-6 8.5-6s5.300 5.200 8.500 6c-3.200 2.200-13.800 2.200-17 0z"/></svg>',
+          w:'<svg viewBox="0 0 24 24"><path d="M12.500 2c.8 4.200 5.500 6.200 5.500 11.500a6 6 0 0 1-12 0c0-2.300 1.200-3.800 2.400-4.800 0 2 1 3.200 2.100 3.200.3-3.900-.9-6.400 2-9.900z"/></svg>',
+          t:'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="5" height="9" rx="1.200"/><rect x="9.500" y="7" width="5" height="13" rx="1.200"/><rect x="16" y="4" width="5" height="16" rx="1.200"/></svg>',
+          e:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5.500a5 5 0 0 1-10 0zM10.500 14h3v4h-3zM7.500 18.500h9V21h-9z"/><path d="M4 4.500h3v2H5.800c.2 1.500.9 2.400 1.900 2.900l-.8 1.700C5 10.200 4 8 4 4.500zm16 0h-3v2h1.200c-.2 1.500-.9 2.400-1.900 2.900l.8 1.700C19 10.200 20 8 20 4.500z"/></svg>'};
+  function tab(on){var n=[['m','Meditation'],['w','Workout'],['t','Tracker'],['e','Erfolge']];
+    return '<div class="tab">'+n.map(function(x){return '<div class="'+(x[0]===on?'on':'')+'">'+ic[x[0]]+x[1]+'</div>';}).join('')+'</div>';}
+  function lcard(e,n,s,neu){return '<div class="card'+(neu?' neu':'')+'"><div class="lrow"><span class="emo">'+e+'</span><span class="nm">'+n+'</span><span class="play">▶</span></div><div class="sum"><span>'+s+'</span><b>ⓘ</b><b>•••</b></div></div>';}
+  function phone(cls,inner){return function(th){return '<div class="ph '+th+' '+cls+'">'+sb+inner+'</div>';};}
+  var B='var(--pblue)',C='var(--pcyan)',V='var(--pviolet)';
+
+  /* ---- Meditation ---- */
+  var medList=phone('', '<div class="scr"><div class="stub">Offene Meditation · unverändert darüber</div><div class="hd"><span class="neu">Meditationen</span></div>'
+    +lcard('🧘','Box Breathing','4-4-4-4 · 10x · ≈ 2:40 min')
+    +lcard('🧘','Zazen 25','Stille · Glocke alle 5 min · 27 min',1)
+    +lcard('🌬️','Wim-Hof-Runden','3 Runden · ≈ 9 min + Halten',1)
+    +lcard('🌙','Körperreise am Abend','8 Abschnitte · 12 min',1)+'</div>'+tab('m'));
+  function medRun(t,sub,p,marks,mid,below,neuSub){return phone('sess','<div class="x">✕</div><div class="run"><div class="ttl">'+t+'</div><div class="sub'+(neuSub?' neu':'')+'">'+sub+'</div>'
+    +'<div class="ringbox">'+ring({lw:13,p:p,c1:B,c2:C,marks:marks})+'<div class="mid">'+mid+'</div></div>'+below+'<div class="btns"><span class="btn">Beenden</span></div></div>');}
+  var med=[
+    {p:medList,c:'<b>Die Liste.</b> Eine Karte je Meditation, gebaut wie die Atem-Karte heute. Starten, ⓘ für die Beschreibung, ••• zum Löschen.'},
+    {p:medRun('Zazen 25','Abschnitt 1 von 2 · Sitzen',.42,[.2,.4,.6,.8],'<span class="big">🧘</span>','<div class="hint">Glocke alle 5 Minuten</div>'),c:'<b>Stille mit Glocken.</b> Orange Punkte zeigen, wann die Glocke kommt. Diese Darstellung gibt es schon in der offenen Meditation.'},
+    {p:medRun('Wim-Hof-Runden','Abschnitt 2 von 3 · Luft anhalten',.5,[],'<span class="dot">1:12</span><span class="cap" style="margin-top:6px">Tippen zum Beenden</span>','<div class="meta">Runde 2 / 3</div>'),c:'<b>Atem mit Anhalten.</b> Genau so läuft es heute schon, wenn man die Übung von Hand baut.'},
+    {p:medRun('Körperreise am Abend','Abschnitt 5 von 8 · Schultern',.58,[],'<span class="big">🌙</span>','<div class="say neu">Lass die Schultern sinken. Spüre, wie schwer sie werden.</div>',0),c:'<b>Reise durch Stationen.</b> Neu ist nur der Satz unter dem Ring, der mit jedem Abschnitt wechselt.'},
+    {p:medRun('Box Breathing','Runde 4 / 10',.36,[],ring({lw:8,p:.6,c1:B,c2:C,scale:.66})+'<span style="font-size:34px;font-weight:300;color:var(--pblue);position:relative">↑</span>','<div class="meta">Einatmen</div>'),c:'<b>Bestand.</b> Die vorhandenen Atemübungen laufen unverändert im selben Rahmen.'}
+  ];
+
+  /* ---- Workout ---- */
+  var woList=phone('', '<div class="scr"><div class="stub">Freies Workout · unverändert darüber</div><div class="hd">Workout-Programme</div>'
+    +lcard('🏃','Full Body Burn','6 x 3 = 16:15 min')
+    +lcard('🔥','Tabata klassisch','2 x 4 = 4:00 min')
+    +lcard('💪','Kraft zu Hause','<span class="neu">3 Teile</span> · ≈ 24 min + Wdh.')
+    +lcard('🤸','Hüfte öffnen','5 x 1 = 8:20 min')+'</div>'+tab('w'));
+  function woRun(t,p,pi,mid,hint,meta,btn){return phone('sess','<div class="x">✕</div><div class="run"><div class="ttl">'+t+'</div>'
+    +'<div class="ringbox">'+ring({lw:13,p:p,c1:V,c2:V})+ring({lw:8,p:pi,c1:V,c2:V,scale:.7,op:.6})+'<div class="mid">'+mid+'</div></div><div class="hint">'+hint+'</div><div class="meta">'+meta+'</div><div class="btns">'+btn+'</div></div>');}
+  var flame='<svg viewBox="0 0 24 24" width="30" height="30" style="position:static;fill:var(--pviolet)"><path d="M12.500 2c.8 4.200 5.500 6.200 5.500 11.500a6 6 0 0 1-12 0c0-2.300 1.200-3.800 2.400-4.800 0 2 1 3.200 2.100 3.200.3-3.900-.9-6.400 2-9.900z"/></svg>';
+  var wo=[
+    {p:woList,c:'<b>Die Liste.</b> Unverändert. Neu ist nur die Zusammenfassung, wenn ein Programm Teile hat.'},
+    {p:woRun('Tabata klassisch',.4,.55,flame+'<span class="nm2">Burpees <span style="color:var(--pviolet);font-weight:400">ⓘ</span></span><span class="cap">Übung</span>','Explosiv hoch, weich landen','Übung 1 / 2<br>Runde 2 / 4','<span class="btn">Pause</span>'),c:'<b>Nach Zeit.</b> So liefert Claude schon heute.'},
+    {p:woRun('Kraft zu Hause',.35,1,'<span class="reps">12×</span><span class="nm2">Liegestütze <span style="color:var(--pviolet);font-weight:400">ⓘ</span></span><span class="cap">Wiederholungen</span>','Brust bis knapp über den Boden','Übung 1 / 3<br><span class="neu">Hauptteil</span> · Runde 2 / 3','<span class="btn">Pause</span><span class="btn v">Fertig</span>'),c:'<b>Nach Wiederholungen.</b> Der Abspieler kann es. Neu ist nur der Name des Teils in der Zeile darunter.'},
+    {p:woRun('Hüfte öffnen',.3,.45,flame+'<span class="nm2">Tiefer Ausfallschritt <span style="color:var(--pviolet);font-weight:400">ⓘ</span></span><span class="cap v">Rechte Seite</span>','Becken nach vorn schieben','Übung 1 / 5<br>Runde 1 / 1','<span class="btn">Pause</span>'),c:'<b>Je Seite.</b> Der Abspieler kann es, mit Wechsel und Ansage.'}
+  ];
+
+  /* ---- Gewohnheiten ---- */
+  function dots(n,g,b){var h='<div class="dots">';for(var i=0;i<n;i++)h+='<i class="'+(i<g?'g':(i<g+(b||1)?'b':''))+'"></i>';return h+'</div>';}
+  function khead(e,t,r,neu){return '<div class="khead"><span class="e">'+e+'</span><b>'+t+'</b><span'+(neu?' class="neu"':'')+'>'+r+'</span></div>';}
+  var hA=phone('','<div class="scr"><div class="hd t3">Heute</div>'
+    +'<div class="card">'+khead('🌙','Abendrückblick','Frage · Tag 4 von 14')+dots(14,3)+'<div class="mom">☾ Abends</div><div class="txt">Was ist dir heute gelungen?</div><div class="field">Notiz …</div><span class="cbtn">Abschließen</span></div>'
+    +'<div class="card neu">'+khead('🌱','Meditation einüben','Stufe 2 von 3 · Tag 3 von 7')+dots(7,2)+'<div class="txt">5 Minuten Meditation</div><div class="bar"><i style="width:60%"></i></div><div class="mom">3 von 5 Minuten · füllt sich von selbst</div></div>'
+    +'</div>'+tab('t'));
+  var hB=phone('','<div class="scr"><div class="hd t3">Heute</div>'
+    +'<div class="card neu">'+khead('😴','Schlaf-Check','Dauerhaft')+'<div class="txt">Wie erholt bist du aufgewacht?</div><div class="tiles"><div class="n">1</div><div class="n">2</div><div class="n">3</div><div class="n">4</div><div class="n">5</div></div><div class="field">Notiz …</div></div>'
+    +'<div class="card neu">'+khead('💪','Kraft dreimal die Woche','2 von 3 diese Woche')
+      +'<div class="week"><div><i class="f"></i>Mo</div><div><i></i>Di</div><div><i class="f"></i>Mi</div><div><i></i>Do</div><div><i class="t"></i>Fr</div><div><i></i>Sa</div><div><i></i>So</div></div><div class="mom">Füllt sich von selbst nach einem Workout</div></div>'
+    +'</div>'+tab('t'));
+  var hC=phone('','<div class="scr"><div class="hd t3">Tracker</div>'
+    +'<div class="card"><div class="cnt"><span class="e">💧</span><div style="flex:1"><b style="font-size:10.5px">Wasser</b> <span class="badge">🔥 6</span><div class="sec" style="font-size:9px">5/8</div></div><span class="pm">−</span><span class="pm p">+</span><b style="font-size:11px">•••</b></div></div>'
+    +'<div class="card">'+khead('😊','Stimmung <span class="badge">🔥 0</span>','•••')+'<div class="tiles"><div>😢</div><div>😕</div><div>😐</div><div>🙂</div><div>😊</div></div><div class="sec" style="text-align:center;font-size:9px">Nicht geloggt</div></div>'
+    +'<div class="card">'+khead('🍷','NoAlc <span class="badge">🔥 0</span>','•••')+'<div class="tiles"><div>💧</div><div class="y">✨</div><div class="r">💥</div></div><div class="sec" style="text-align:center;font-size:9px">Nicht geloggt</div></div>'
+    +'</div>'+tab('t'));
+  var hab=[
+    {p:hA,c:'<b>Frage und Serie.</b> Oben die Frage mit Notiz, wie sie heute schon aussieht. Darunter eine Serie mit Stufen, deren Balken sich beim Meditieren füllt.'},
+    {p:hB,c:'<b>Skala und Wochenrhythmus.</b> Dieselbe Karte, andere Antwort: fünf Felder mit Notiz, darunter sieben Wochentage, die ein Workout von selbst ausfüllt.'},
+    {p:hC,c:'<b>Bestand.</b> Dauerhafte Tracker ohne Tagestext bleiben in ihrer Zeile. Wasser als Zähler liefert Claude schon heute.'}
+  ];
+
+  function render(id,list){
+    var h='';[['hell','Hell'],['dunkel','Dunkel']].forEach(function(t){
+      h+='<div class="rowlabel">'+t[1]+'</div><div class="phones">'+list.map(function(x){return '<div class="pcol">'+x.p(t[0])+(t[0]==='hell'?'<div class="pcap">'+x.c+'</div>':'')+'</div>';}).join('')+'</div>';});
+    document.getElementById(id).innerHTML=h;
+  }
+  render('med-phones',med); render('wo-phones',wo); render('hab-phones',hab);
+
+  /* Nur einen Abschnitt zeigen (für die Bilder im Issue) */
+  var nur=new URLSearchParams(location.search).get('nur');
+  if(nur){document.querySelectorAll('.wrap>section').forEach(function(s){if(nur.split(',').indexOf(s.id)<0)s.hidden=true;});}
+  var th=new URLSearchParams(location.search).get('thema'); if(th)document.documentElement.setAttribute('data-theme',th);
+  document.documentElement.setAttribute('data-h',document.documentElement.scrollHeight);
+})();
+</script>
