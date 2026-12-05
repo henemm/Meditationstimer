@@ -1,0 +1,6 @@
+== Lean Health Timer (generic/platform=iOS Simulator)
+** BUILD SUCCEEDED **
+== Meditationstimer Watch App (generic/platform=watchOS Simulator)
+** BUILD SUCCEEDED **
+== MeditationstimerWidgetExtension (generic/platform=iOS Simulator)
+** BUILD SUCCEEDED **

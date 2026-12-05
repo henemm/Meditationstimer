@@ -1,0 +1,4 @@
+Test Case '-[LeanHealthTimerUITests.Walk168UITests testWalk]' passed (164.466 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 164.466 (164.468) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 164.466 (164.469) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 164.466 (164.470) seconds
