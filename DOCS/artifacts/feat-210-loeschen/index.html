@@ -1,0 +1,152 @@
+<title>Challenge beenden – Entwurf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work, product review for the PO
+   IDEA iPhone screens side by side: today vs. draft, as Apple would show them
+   PICTURE phone frames with the real Heute card, the new … button, menu and Apple confirmation sheet
+   COLOUR app colours: iOS system grey ground, white cards, system blue, system red for destructive
+   TYPE system sans (SF) throughout
+   LAYOUT row of phones (Heute | Entwurf A: menu | Entwurf A: Rückfrage), then light/dark, then alternative and fixed texts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111113);--ink:light-dark(#1c1c1e,#f2f2f7);--mut:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#2c2c2e);--blue:#0a84ff;--red:light-dark(#ff3b30,#ff453a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 8px}
+.lead{max-width:68ch;color:var(--mut);margin:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:24px;align-items:start}
+.cap{font-weight:600;margin:10px 0 2px}.sub{color:var(--mut);font-size:14px;margin:0}
+.shot{width:100%;max-width:300px;border-radius:28px;border:1px solid var(--line);display:block}
+.phone{--sbg:#f2f2f7;--card:#fff;--t:#1c1c1e;--m:#8e8e93;--sep:#e5e5ea;--sheet:rgba(242,242,247,.96);width:100%;max-width:300px;aspect-ratio:300/560;border-radius:28px;background:var(--sbg);color:var(--t);border:1px solid var(--line);padding:46px 14px 14px;position:relative;overflow:hidden;font-size:13px}
+.phone.dark{--sbg:#000;--card:#1c1c1e;--t:#f2f2f7;--m:#8e8e93;--sep:#38383a;--sheet:rgba(44,44,46,.96)}
+.ph{font-size:17px;font-weight:600;color:var(--m);margin:0 2px 8px}
+.card{background:var(--card);border-radius:16px;padding:12px 12px 12px;position:relative}
+.ct{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.ct .day{margin-left:auto;color:var(--m);font-weight:400;font-size:11.5px}
+.dots{display:flex;gap:5px;margin:8px 0 6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--sep)}.dots i:first-child{background:var(--blue)}
+.mom{color:var(--m);font-size:11px}
+.imp{margin:4px 0 8px;font-size:14px;line-height:1.35}
+.btn{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:4px 10px;font-weight:600;font-size:12px}
+.more{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--m);font-size:18px;letter-spacing:1px;line-height:1}
+.more.hi{outline:2px solid var(--blue);outline-offset:1px}
+.menu{position:absolute;right:20px;top:118px;background:var(--sheet);border-radius:14px;min-width:190px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:15px;overflow:hidden;backdrop-filter:blur(20px)}
+.menu div{padding:11px 14px;display:flex;justify-content:space-between;gap:10px;color:var(--red)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.sheet{position:absolute;left:10px;right:10px;bottom:12px;background:var(--sheet);border-radius:22px;text-align:center;overflow:hidden;backdrop-filter:blur(20px)}
+.sheet .q{padding:14px 16px 12px;color:var(--m);font-size:12.5px;line-height:1.35}
+.sheet .q b{display:block;color:var(--t);font-size:13px;margin-bottom:3px}
+.sheet .a{border-top:1px solid var(--sep);padding:13px;font-size:17px;color:var(--red)}
+.tracker{background:var(--card);border-radius:16px;height:96px;margin-top:10px;opacity:.9}
+.texts{margin-top:18px;border-collapse:collapse;width:100%}
+.texts th,.texts td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.texts th{font-size:14px;color:var(--mut);font-weight:600}
+.texts td:nth-child(2){font-weight:600}
+.scroll{overflow-x:auto}
+.rec{display:inline-block;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;margin-left:6px}
+ul{margin:8px 0 0;padding-left:20px;max-width:70ch}li{margin:4px 0}
+</style>
+
+<section class="band">
+  <h1>Challenge beenden, Geliefertes löschen</h1>
+  <p class="lead">Entwurf für Schritt 3 (Issue #210). Eine laufende Challenge bekommt oben rechts denselben „…“-Knopf wie die Tracker-Karten. Er enthält nur „Challenge beenden“; danach fragt die App einmal nach. Für Atemübungen, Programme und Erinnerungen gibt es das Löschen schon. Neu ist dort nur, dass mitgelieferte Übungen keinen Löschen-Knopf mehr haben.</p>
+
+  <div class="row">
+    <div>
+      <img class="shot" src="heute-hell.jpg" alt="Heute: Challenge-Karte Handy beim Essen weg, ohne Knopf zum Beenden">
+      <p class="cap">Heute</p><p class="sub">Simulator, gelieferte Challenge „Handy beim Essen weg“. Es gibt keinen Weg, sie zu beenden.</p>
+    </div>
+    <div>
+      <div class="phone" aria-label="Entwurf: Menü geöffnet">
+        <div class="ph">Heute</div>
+        <div class="card">
+          <div class="ct">📵 Handy beim Essen weg <span class="day">Tag 1 von 7</span><span class="more hi">•••</span></div>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mom">☀︎ Tagsüber</div>
+          <div class="imp">Tag 1: Leg das Handy heute beim Essen außer Reichweite.</div>
+          <span class="btn">Abschließen</span>
+        </div>
+        <div class="tracker"></div>
+        <div class="menu"><div>Challenge beenden <span>⊘</span></div></div>
+      </div>
+      <p class="cap">Entwurf ①: Menü <span class="rec">Empfehlung</span></p><p class="sub">Ein Tipp auf „…“ öffnet das Menü mit einem einzigen Eintrag.</p>
+    </div>
+    <div>
+      <div class="phone" aria-label="Entwurf: Rückfrage">
+        <div class="ph">Heute</div>
+        <div class="card">
+          <div class="ct">📵 Handy beim Essen weg <span class="day">Tag 1 von 7</span><span class="more">•••</span></div>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mom">☀︎ Tagsüber</div>
+          <div class="imp">Tag 1: Leg das Handy heute beim Essen außer Reichweite.</div>
+          <span class="btn">Abschließen</span>
+        </div>
+        <div class="tracker"></div>
+        <div class="dim"></div>
+        <div class="sheet"><div class="q"><b>„Handy beim Essen weg“ beenden?</b>Die Karte verschwindet aus „Heute“. Bisherige Tage bleiben im Kalender.</div><div class="a">Beenden</div></div>
+      </div>
+      <p class="cap">Entwurf ②: Rückfrage</p><p class="sub">Die Apple-Sprechblase; „Abbrechen“ erfolgt durch einen Tipp daneben, wie überall in der App.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Dunkel</h2>
+  <div class="row">
+    <div><img class="shot" src="heute-dunkel.jpg" alt="Heute im dunklen Modus"><p class="cap">Heute</p></div>
+    <div>
+      <div class="phone dark" aria-label="Entwurf dunkel: Menü">
+        <div class="ph">Heute</div>
+        <div class="card">
+          <div class="ct">📵 Handy beim Essen weg <span class="day">Tag 1 von 7</span><span class="more hi">•••</span></div>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mom">☀︎ Tagsüber</div>
+          <div class="imp">Tag 1: Leg das Handy heute beim Essen außer Reichweite.</div>
+          <span class="btn">Abschließen</span>
+        </div>
+        <div class="tracker"></div>
+        <div class="menu"><div>Challenge beenden <span>⊘</span></div></div>
+      </div><p class="cap">Entwurf ①: Menü</p>
+    </div>
+    <div>
+      <div class="phone dark" aria-label="Entwurf dunkel: Rückfrage">
+        <div class="ph">Heute</div>
+        <div class="card">
+          <div class="ct">📵 Handy beim Essen weg <span class="day">Tag 1 von 7</span><span class="more">•••</span></div>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mom">☀︎ Tagsüber</div>
+          <div class="imp">Tag 1: Leg das Handy heute beim Essen außer Reichweite.</div>
+          <span class="btn">Abschließen</span>
+        </div>
+        <div class="tracker"></div>
+        <div class="dim"></div>
+        <div class="sheet"><div class="q"><b>„Handy beim Essen weg“ beenden?</b>Die Karte verschwindet aus „Heute“. Bisherige Tage bleiben im Kalender.</div><div class="a">Beenden</div></div>
+      </div><p class="cap">Entwurf ②: Rückfrage</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Alle Texte und wo sie stehen</h2>
+  <div class="scroll"><table class="texts">
+    <thead><tr><th>Ort</th><th>Text</th><th>Was passiert</th></tr></thead>
+    <tbody>
+      <tr><td>Challenge-Karte, Menü „…“</td><td>Challenge beenden</td><td>Neu. Öffnet die Rückfrage.</td></tr>
+      <tr><td>Rückfrage, Titel</td><td>„&lt;Titel&gt;“ beenden?</td><td>Neu, z. B. „Handy beim Essen weg“ beenden?</td></tr>
+      <tr><td>Rückfrage, Text</td><td>Die Karte verschwindet aus „Heute“. Bisherige Tage bleiben im Kalender.</td><td>Neu.</td></tr>
+      <tr><td>Rückfrage, Knopf</td><td>Beenden</td><td>Neu, rot. Die Karte verschwindet sofort und bleibt nach einem Neustart weg.</td></tr>
+      <tr><td>Atemübung, Programm: Bearbeiten-Fenster</td><td>Löschen</td><td>Wie heute, ohne Rückfrage. Neu: fehlt bei mitgelieferten Übungen (z. B. Box Breathing, Tabata Classic).</td></tr>
+      <tr><td>Erinnerungen: Zeile nach links wischen</td><td>Löschen</td><td>Unverändert.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="band">
+  <h2>Alternativen</h2>
+  <ul>
+    <li><b>Ⓑ Langes Drücken statt „…“:</b> Die Karte bleibt optisch unverändert, und das Beenden steckt im Kontextmenü. Allerdings ist das unsichtbar, und die Tracker-Karten nutzen bereits „…“.</li>
+    <li><b>Ⓒ Rückfrage auch beim Löschen</b> von Atemübungen, Programmen und Erinnerungen: Das ist einheitlicher, kostet aber bei jedem Löschen einen Tipp mehr; bisher fragt die App dort nicht nach.</li>
+    <li><b>Ⓓ Kurzer Wortlaut</b> „Beenden“ im Menü statt „Challenge beenden“. Er ist kürzer, aber weniger eindeutig neben „Abschließen“.</li>
+  </ul>
+  <p class="sub" style="margin-top:12px">Liefert Claude dieselbe Challenge später erneut, erscheint sie wieder, so wie heute auch bei Atemübungen und Programmen.</p>
+</section>
