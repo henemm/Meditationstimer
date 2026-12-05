@@ -64,5 +64,71 @@ Nachbarsitzung und wird nicht angefasst. Vom Ergebnis abhängig: alle offenen Is
 - Mockups müssen Unverändertes exakt wie die App zeigen (Memory `feedback_entwurf-originalgetreu`).
 - Kontextgröße: Schritt 2 und Schritt 3 je in frischer Sitzung; der Stand liegt hier und in #209.
 
-## Schritt 1 (Verständnis)
+## Schritt 1 (Verständnis, PO-Freigabe „stimmt“ 2026-12-05)
 Wortlaut und PO-Antworten stehen als Kommentar in #209.
+
+## Analysis: Schritt 2 Rückschau (2026-12-05, wartet auf PO-Freigabe)
+
+Maßstab: K1–K7 aus Schritt 1, dazu die PO-Präzisierung vom 05.12. (je Bereich Meditation, Workout, Habits ein fester Rahmen, den Claude per Beschreibung füllt). Belege aus Code, Vertrag und Dienst gelesen und stichprobenhaft gegengeprüft; die genannten Tests existieren, wurden für die Rückschau aber nicht neu ausgeführt. Pfade: `iOS/` = `Meditationstimer iOS/`.
+
+### Gesamturteil
+Von den elf gebauten Schritten kann Claude heute keinen einzigen liefern; nur einer (Sperrbildschirm im Workout) erfüllt das Ziel, weil er ohne Zutun für jedes Workout gilt. Die Abspieler können mehr als vorher und der Bestand ist unversehrt, aber sieben Schritte haben Bearbeiten-Oberflächen in der App gebaut statt des Lieferwegs, und für Meditation gibt es gar keinen Rahmen, den Claude füllen könnte.
+
+### Was Claude heute liefern kann (Ausgangslage aller Urteile)
+- Lieferarten: Übung, Workout-Programm, Atemübung, Erinnerung, Challenge, Tracker, Rücknahme (`Contracts/schema/delivery-v1.schema.json:133-141`, `server/src/mcp.ts:86`). **Keine Art für Meditation, keine für einen Ablauf.**
+- Atemübung: Name, Symbol, Beschreibung, vier Zeiten, Runden; jedes weitere Feld wird abgelehnt (`schema:388-452`, `server/src/mcp.ts:80-84`, `iOS/Models/ClaudeApply.swift:197-199`).
+- Workout-Schritt: Übung, Arbeitszeit, Pause, Hinweis; `reps` wird ausdrücklich abgelehnt mit dem Rat „gehört in den Hinweis“ (`Contracts/validator/src/index.ts:115`, `Contracts/deliveries/invalid/unknown-field-step.json:34-38`).
+- Challenge-Tag: Text, Tageszeit, Zusatzfrage; kein `kind` (`Contracts/validator/src/challenge.ts:28`).
+
+### Urteil je Schritt
+
+| Schritt | K1 Claude liefert | K2 kein Zutun | K4 Raster | K6 Bestand | K7 keine neue Oberfläche | Urteil |
+|---|---|---|---|---|---|---|
+| G1 Ablauf-Modell #161 | nein | – | teils | ja | ja | nur teilweise |
+| G2 Atem-Abschnitte #162 | nein | nein | ja | ja | **verletzt** | nur teilweise |
+| G3 Halten bis Tippen #163 | nein | nein | ja | ja | **verletzt** | nur teilweise |
+| G4 Atmender Kreis #164 | nein | nein | ja | ja | **verletzt** | nur teilweise |
+| G5 Wiederholungen #165 | nein (aktiv abgelehnt) | nein | ja | ja | **verletzt** | nur teilweise |
+| G6 Seitenwechsel #166 | nein | nein | ja | ja | **verletzt** | nur teilweise |
+| G7 Intervallglocken #167 | nein (keine Lieferart) | nein | nein | ja | **verletzt** | Abweichung |
+| G8 Einstiegstext #168 | nein (keine Lieferart) | nein | nein | ja | **verletzt** | Abweichung |
+| G9 Sperrbildschirm Workout #169 | nicht nötig | ja | ja (nur Workout) | ja | ja | zielgerecht |
+| G10 Frage mit Notiz #170 | nein (Dienst lehnt ab) | ja, aber Löschen fehlt | ja | ja | ja | nur teilweise |
+| G19 Format v2 + Abgleich #179 | bewirkt noch nichts | – | – | ja | ja | nur teilweise |
+
+K3 (Probe mit einem nie dagewesenen Inhalt nur über die Beschreibung) ist bei keinem Schritt möglich, weil K1 fehlt; am nächsten kommt G10 (Test speist eine Lieferung ein). K5 (feste Darstellung) ist bei G2–G6, G9, G10 auf der Abspielseite erfüllt.
+
+**G1 Ablauf-Modell.** Neu: eine gemeinsame Beschreibung für Schritte, Runden, Abschnitte (`iOS/Models/FlowSpec.swift:35-60`). Es ist eine Lese-Brücke aus den alten Daten, nicht das Format, das Claude füllt (`FlowSpec.swift:5-7`); in Vertrag und Dienst kommt es nicht vor. Nur der Atem-Abspieler spielt danach ab (`iOS/Tabs/AtemView.swift:573,706`); die Workout-Brücke hat außerhalb der Tests keinen Aufrufer, die Meditation nutzt sie nur für Glockenzeiten (`iOS/Tabs/MeditationTab.swift:472`). Bestand: `FlowSpecBridgeTests.testAC5_AltJsonAtem`, `testAC6_AltJsonWorkout`, Golden-Tests je Vorgabe. Beitrag zum gemeinsamen Rahmen: Ansatz richtig, aber nur für Atem wirksam und falsch herum gebaut (App liest Altes, statt Neues anzunehmen).
+
+**G2 Atem-Abschnitte.** Neu: eine Atemübung aus bis zu fünf Teilen mit eigenem Muster (`AtemView.swift:81,152-167`, Abspieler `:42-57`). Deckt mehrere Arten ab (Aufwärmen + Hauptteil, Runden mit Wechsel, Ausklang). Erreichbar nur über den neu gebauten Editor (`AtemView.swift:1130-1209`, Commit #190). Lieferung kennt `sections` nicht; eine Aktualisierung durch Claude baut die Übung ohne Abschnitte neu (`ClaudeApply.swift:197-202`). Tests: `BreathSectionsTests`, `AtemSectionsUITests`; Bestand `testAC1_AltJsonOhneSectionsIstNil`.
+
+**G3 Halten bis Tippen.** Neu: ein Teil endet erst auf Tipp, mit Halte-Uhr (`AtemView.swift:159,180-188`). Deckt Atemanhalten nach Wim Hof, Anhalte-Tabellen, freies Halten. Nur über neuen Knopf im Editor (`AtemView.swift:1144-1152`, #192); `untilTap` kommt in Vertrag, Dienst und Annahme nicht vor. Tests: `BreathSectionsTests.testAC6_163_TippSchrittEndetNieVonSelbst`, `AtemSectionsUITests.test_AC8_163_…`; Bestand `testAC1_163_AltJsonOhneUntilTapIstNil`.
+
+**G4 Atmender Kreis.** Neu: zweite feste Darstellung der Atemübung (`AtemView.swift:62,83,769-816`). Passt zu „Claude wählt aus Vorgaben“, aber die Wahl trifft Henning im Editor (`AtemView.swift:1051-1060`, #194); eine neue Atemübung von Claude hat immer Ringe (`BreathCircleTests.testAC15_neueClaudeVorgabeHatKeinDisplay`). Bestand: `testAC1_altJsonOhneDisplayDekodiertMitNil`.
+
+**G5 Wiederholungen + „Fertig“.** Neu: Übung nach Anzahl statt Zeit, endet auf „Fertig“ (`iOS/Tabs/WorkoutProgramsView.swift:229,686-699,2105-2125`). Deckt Kraftübungen aller Art. Nur über neuen Umschalter im Editor (`:1970-1983`, #198). Der Vertrag weist `reps` aktiv zurück (siehe oben); die Annahme baut Schritte ohne Wiederholungen (`ClaudeApply.swift:177-178`). Tests: `WorkoutRepsFinishGateTests`, `WorkoutRepsUITests`; Bestand `WorkoutPhaseMigrationTests.testLegacyPhaseWithoutRepsDecodes`.
+
+**G6 Seitenwechsel.** Neu: rechts, Wechselzeit, links mit Ansage (`WorkoutProgramsView.swift:231,2129-2167,1363-1371`). Deckt Dehnungen, einbeinige und einarmige Übungen. Nur über neuen Schalter im Editor (`:1993-1994`, #200); in Vertrag und Dienst nicht vorhanden. Tests: `WorkoutSidesTests`, `WorkoutSidesUITests`; Bestand `testLegacyPhaseWithoutBothSidesDecodes`.
+
+**G7 Intervallglocken.** Neu: Glocke alle N Minuten mit Marken am Ring (`iOS/Models/IntervalBells.swift:11-31`, `MeditationTab.swift:460-473`). Es ist eine Einstellung der einen offenen Meditation (`MeditationTab.swift:36`, Menü `:435-451`, #199). Gespeicherte oder benannte Meditationen gibt es nicht, eine Lieferart für Meditation auch nicht. Der Baustein wäre in einem Meditations-Rahmen brauchbar; gebaut wurde ein Schalter. Tests: `IntervalBellsTests`, `IntervalBellsUITests`.
+
+**G8 Einstiegstext.** Neu: ein Satz, den Henning eintippt und der in der Sitzung statt des Titels steht (`iOS/Models/IntroText.swift:11-22`, `MeditationTab.swift:41,391-419,640-651`, #203). Gleiche Lage wie G7: Einstellung statt Inhalt, kein Lieferweg, ein Einzelfall. Tests: `IntroTextTests`, `IntroTextUITests`.
+
+**G9 Sperrbildschirm im Workout.** Neu: Sperrbildschirm zeigt Übung, Seite, „12×“ und Zeit (`WorkoutProgramsView.swift:816-823,2171-2194`, `MeditationstimerWidget/MeditationstimerWidgetLiveActivity.swift:352-398`). Gilt ohne Einstellung für jedes Programm, auch für ein von Claude geliefertes, weil es derselbe Abspieler ist (`ClaudeApply.swift:183`; aus dem Code geschlossen, nicht durch einen Lauf belegt). Nur Workout; Atem und Meditation fehlen (#202). Tests: `LiveStepFieldsTests`, `LiveActivityStepUITests`; Bestand `LiveActivityContentStateTests.testContentState_decode_withoutStepFields_backwardCompatible`.
+
+**G10 Frage mit Notiz.** Neu: ein Challenge-Tag kann eine Frage mit Notizfeld sein, auf der Heute-Karte und im Kalender (`iOS/Tracker/ChallengeTodayCard.swift:106-181`, `iOS/Views/DayDetailSheet.swift:156-157,464-470`). App-Seite ist richtig herum gebaut: ohne Editor, per eingespeister Lieferung geprüft (`ChallengeHeuteKarteUITests.testQuestionDayShowsHeaderQuestionNoteField` u. a.). Aber der Dienst lehnt `kind: question` ab (`Contracts/validator/src/challenge.ts:28`), Claude kann also keine Frage schicken (offen: #183, #185). Zusätzlich: Eine Challenge kann Henning in der App weder löschen noch beenden; sie verschwindet nur nach Ablauf oder durch Rücknahme von Claude (`ClaudeApply.swift:207-236`, kein Löschweg in `iOS/Tracker`, `iOS/Views`). Bestand: `ClaudeChallengeAnnahmeTests.testKindMissingReadsAsImpulse`.
+
+**G19 Format v2 + Abgleich.** Gebaut: Der Prüfer nimmt die Kennung „/2“ an, der Dienst gibt nur Lieferungen heraus, deren Fassung die App meldet (`Contracts/validator/src/index.ts:21,59`, `server/src/app-routes.ts:128-133`). Fassung 2 hat denselben Inhalt wie Fassung 1, die Werkzeuge schreiben weiter „/1“ (`server/src/write-tools.ts:111`), und die App meldet ihre Fassung gar nicht (kein `X-Delivery-Formats` in `iOS/Claude/ServiceClient.swift`). Eine neue Fähigkeit ist dadurch nicht entstanden.
+
+### Beitrag je Bereich
+- **Meditation:** kein Rahmen. Eine offene Meditation mit Einstellungen; G7 und G8 sind zwei weitere Einstellungen. Nichts davon ist beschreibbar.
+- **Workout:** Rahmen vorhanden (Programm aus Schritten, ein Abspieler, Sperrbildschirm). G5, G6, G9 erweitern den Abspieler sinnvoll; die Beschreibung von Claude kennt davon nichts.
+- **Atem:** wie Workout. G2–G4 erweitern den Abspieler; die Beschreibung kennt davon nichts. Ob Atem ein eigener Bereich ist oder zu Meditation gehört, ist offen.
+- **Habits:** am weitesten (Tracker und Challenge kommen schon von Claude). G10 ist die Hälfte; mehrstufige Challenges und Ziel-Stufen bietet der Dienst Claude an, die App lehnt sie aber noch ab (`iOS/Models/ClaudeDelivery.swift:251-260`, `server/src/mcp.ts:98`).
+
+### Was daraus folgt (für Schritt 3, noch keine Entscheidung)
+1. Die Abspiel-Fähigkeiten aus G2–G6, G9, G10 bleiben brauchbar; es fehlt je Bereich die Beschreibung, mit der Claude sie setzt.
+2. Die sieben neuen Bearbeiten-Oberflächen (G2–G8) widersprechen K7. Ob sie bleiben oder zurückgebaut werden, entscheidet der PO mit dem Konzept.
+3. Meditation braucht zuerst einen Rahmen (benannte Meditationen als Inhalt), bevor Glocken und Text einen Platz haben.
+4. Löschen von Challenges in der App fehlt (K2).
+5. Widerspruch im Bestand: Der Dienst sagt Claude Fähigkeiten zu (Stufenpläne), die die App nicht annimmt.
