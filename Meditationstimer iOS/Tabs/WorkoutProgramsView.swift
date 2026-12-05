@@ -586,15 +586,9 @@ enum WorkoutProgramsView {
                         }
                     }
                 }
-                .onChange(of: LiveStep(phase: currentPhase, part: sidePart)) { _, step in
-                    let newPhase = step.phase
+                .onChange(of: LiveStep(phase: currentPhase, part: sidePart, round: currentRound)) { _, _ in
                     guard !finished, !isPaused else { return }
-                    let now = Date()
-                    let elapsedSession = max(0, now.timeIntervalSince(sessionStart) - pausedSessionAccum)
-                    let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
-                    let updatedEndDate = now.addingTimeInterval(remaining)
-                    let phaseEnd = newPhase.endDate(in: set, part: step.part, from: now, remaining: newPhase.seconds(in: set, part: step.part))
-                    Task { await liveActivity.update(phase: newPhase.isWork && step.part != .switching ? 1 : 2, endDate: updatedEndDate, phaseEndDate: phaseEnd, isPaused: false) }
+                    updateLiveActivity(paused: false, stepStart: Date())  // #169: neuer Schritt beginnt jetzt
                 }
                 .onChange(of: phaseStart) { _, _ in pausedPhaseAccum = 0 }  // F001: Pause zaehlt nur im eigenen Schritt
                 .frame(minWidth: 280, maxWidth: 360)
@@ -824,8 +818,24 @@ enum WorkoutProgramsView {
                 phase: 1,
                 endDate: endDate,
                 phaseEndDate: firstPhaseEnd,
-                ownerId: "WorkoutsTab"
+                ownerId: "WorkoutsTab",
+                step: .workout(set: set, phase: first, part: .right, round: 1, stepStart: startedAt, pausedElapsed: 0, paused: false)
             )
+        }
+
+        /// #169: Live-Activity-Update mit Schritt-Feldern; `stepStart` nur bei neuem Schritt (Restzeit = volle Schrittlaenge).
+        private func updateLiveActivity(paused: Bool, stepStart: Date? = nil) {
+            let now = Date()
+            let elapsedSession = max(0, now.timeIntervalSince(sessionStart) - pausedSessionAccum)
+            let endDate = now.addingTimeInterval(max(0, TimeInterval(set.totalSeconds) - elapsedSession))
+            let elapsedPhase = stepStart == nil ? max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum) : 0
+            let remainingPhase = max(0, currentPhase.seconds(in: set, part: sidePart) - elapsedPhase)
+            let phaseEnd = currentPhase.endDate(in: set, part: sidePart, from: now, remaining: remainingPhase)
+            let step = LiveStepFields.workout(set: set, phase: currentPhase, part: sidePart, round: currentRound,
+                                              stepStart: stepStart ?? LiveStepFields.resumedStart(now: now, elapsed: Int(elapsedPhase)),
+                                              pausedElapsed: Int(elapsedPhase), paused: paused)
+            let phase = currentPhase.isWork && sidePart != .switching ? 1 : 2
+            Task { await liveActivity.update(phase: phase, endDate: endDate, phaseEndDate: phaseEnd, isPaused: paused, step: step) }
         }
 
         func endSession(manual: Bool) async {
@@ -911,15 +921,7 @@ enum WorkoutProgramsView {
                 sounds.stopAll()
                 // Scheduled sounds cancelled by ProgressRingsView's checkProgress guard
                 print("[WorkoutPrograms] Session PAUSED")
-                // LiveActivity: Pause-Status setzen
-                let now = Date()
-                let elapsedSession = max(0, now.timeIntervalSince(sessionStart) - pausedSessionAccum)
-                let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
-                let pausedEndDate = now.addingTimeInterval(remaining)
-                let elapsedPhase = max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum)
-                let remainingPhase = max(0, currentPhase.seconds(in: set, part: sidePart) - elapsedPhase)
-                let pausedPhaseEnd = currentPhase.endDate(in: set, part: sidePart, from: now, remaining: remainingPhase)
-                Task { await liveActivity.update(phase: currentPhase.isWork && sidePart != .switching ? 1 : 2, endDate: pausedEndDate, phaseEndDate: pausedPhaseEnd, isPaused: true) }
+                updateLiveActivity(paused: true)  // LiveActivity: Pause-Status setzen
             } else {
                 // RESUME
                 if let p = pausedAt {
@@ -950,15 +952,7 @@ enum WorkoutProgramsView {
                     }
                 }
 
-                // LiveActivity: Pause-Status zurücknehmen
-                let now = Date()
-                let elapsedSession = max(0, now.timeIntervalSince(sessionStart) - pausedSessionAccum)
-                let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
-                let resumedEndDate = now.addingTimeInterval(remaining)
-                let elapsedPhaseR = max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum)
-                let remainingPhaseR = max(0, currentPhase.seconds(in: set, part: sidePart) - elapsedPhaseR)
-                let resumedPhaseEnd = currentPhase.endDate(in: set, part: sidePart, from: now, remaining: remainingPhaseR)
-                Task { await liveActivity.update(phase: currentPhase.isWork && sidePart != .switching ? 1 : 2, endDate: resumedEndDate, phaseEndDate: resumedPhaseEnd, isPaused: false) }
+                updateLiveActivity(paused: false)  // LiveActivity: Pause-Status zurücknehmen (#169: Zaehler ab eingefrorenem Wert)
             }
         }
     }
@@ -2133,8 +2127,8 @@ struct RepsStepTiming: StepTiming {
 // MARK: - Beide Seiten (#166)
 
 enum SidePart: Equatable { case right, switching, left }
-/// Schrittkennung fuer die Live Activity (Phase und Seitenanteil).
-struct LiveStep: Equatable { let phase: WorkoutProgramsView.SessionPhase; let part: SidePart }
+/// Schrittkennung fuer die Live Activity (Phase, Seitenanteil, #169: Runde).
+struct LiveStep: Equatable { let phase: WorkoutProgramsView.SessionPhase; let part: SidePart; let round: Int }
 enum SideTransition: Equatable { case advance(to: SidePart), exerciseDone }
 
 /// Reihenfolge einer beidseitigen Uebung (einseitig endet nach `.right`).
@@ -2169,5 +2163,41 @@ struct SideStepTiming: StepTiming {
 enum SideFinishGate {
     static func isAllowed(phase: WorkoutPhase, part: SidePart, stepElapsed: Double, isPaused: Bool) -> Bool {
         phase.reps != nil && part != .switching && RepsFinishGate.isAllowed(stepElapsed: stepElapsed, isPaused: isPaused)
+    }
+}
+
+// MARK: - Live Activity Schritt-Felder (#169)
+
+extension LiveStepFields {
+    /// Felder fuer Sperrbildschirm und Dynamic Island eines Workout-Programms (rein, ohne Zustand).
+    static func workout(set: WorkoutSet, phase: WorkoutProgramsView.SessionPhase, part: SidePart, round: Int,
+                        stepStart: Date, pausedElapsed: Int, paused: Bool, bundle: Bundle = .main) -> LiveStepFields {
+        var fields = LiveStepFields(totalOpen: repsOpen(in: set, phase: phase, round: round))
+        guard phase.isWork else { return fields }  // Erholung: heutige Darstellung
+        let exercise = set.phases[phase.phaseIndex]
+        if part == .switching {
+            fields.stepKind = "switch"
+            fields.stepLabel = "⇄ " + bundle.localizedString(forKey: "Switch sides", value: "Switch sides", table: nil)
+            return fields
+        }
+        let side = part == .left ? "Left" : "Right"
+        fields.stepLabel = exercise.isBothSides
+            ? exercise.name + " · " + bundle.localizedString(forKey: side, value: side, table: nil) : exercise.name
+        guard let reps = exercise.reps else {
+            fields.stepKind = "timed"
+            return fields
+        }
+        fields.stepKind = "reps"
+        fields.stepReps = reps
+        if paused { fields.stepElapsed = pausedElapsed } else { fields.stepStartDate = stepStart }
+        return fields
+    }
+
+    /// true, solange ab dem aktuellen Schritt noch ein Wiederholungs-Arbeitsschritt offen ist (AC-11).
+    private static func repsOpen(in set: WorkoutSet, phase: WorkoutProgramsView.SessionPhase, round: Int) -> Bool {
+        let index = phase.phaseIndex
+        if phase.isWork && set.phases[index].reps != nil { return true }
+        if set.phases.indices.contains(where: { $0 > index && set.phases[$0].reps != nil }) { return true }
+        return round < set.repetitions && set.phases.contains { $0.reps != nil }
     }
 }

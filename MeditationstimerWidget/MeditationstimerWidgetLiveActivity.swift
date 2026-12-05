@@ -25,12 +25,21 @@ struct MeditationstimerWidgetLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: MeditationAttributes.self) { context in
             // Sperrbildschirm / Banner – große, gut lesbare Anzeige
-            LockScreenView(title: context.attributes.title,
-                           endDate: context.state.endDate,
-                           phase: context.state.phase,
-                           ownerId: context.state.ownerId,
-                           isPaused: context.state.isPaused,
-                           phaseEndDate: context.state.phaseEndDate)
+            Group {
+                if context.state.stepKind != nil {  // #169: Workout-Schritt
+                    WorkoutStepContent(state: context.state, bigSize: 40, smallSize: 24, stacked: false)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                } else {
+                    LockScreenView(title: context.attributes.title,
+                                   endDate: context.state.endDate,
+                                   phase: context.state.phase,
+                                   ownerId: context.state.ownerId,
+                                   isPaused: context.state.isPaused,
+                                   phaseEndDate: context.state.phaseEndDate, hideTotal: context.state.totalOpen == true)
+                }
+            }
             .activityBackgroundTint(.black.opacity(0.2))
             .activitySystemActionForegroundColor(.white)
 
@@ -65,6 +74,7 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                                 }
                             } else if owner == "WorkoutsTab" {
                                 let iconName: String = {
+                                    if context.state.stepKind == "switch" { return "arrow.left.arrow.right" }  // #169
                                     if context.state.phase == 1 { return "flame" } // work phase
                                     return "pause" // rest phase or default
                                 }()
@@ -101,7 +111,15 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                     .padding(.vertical, 12)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if let phaseEnd = context.state.phaseEndDate {
+                    if context.state.stepKind != nil {  // #169: wie Sperrbildschirm, untereinander
+                        WorkoutStepContent(state: context.state, bigSize: 28, smallSize: 14, stacked: true)
+                            .minimumScaleFactor(0.6)
+                            .lineLimit(1)
+                            .layoutPriority(1)
+                            .padding(.trailing, 16)
+                            .padding(.vertical, 12)
+                            .padding(.top, 4)
+                    } else if let phaseEnd = context.state.phaseEndDate {
                         // Dual Timer: Phase (groß) + Gesamt (klein)
                         VStack(alignment: .trailing, spacing: 2) {
                             if context.state.isPaused {
@@ -109,19 +127,23 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                                     .font(.system(size: 28, weight: .semibold, design: .rounded))
                                     .monospacedDigit()
                                     .foregroundStyle(.white)
+                                if context.state.totalOpen != true {  // #169
                                 Text(timeString(from: context.state.endDate))
                                     .font(.system(size: 14, weight: .medium, design: .rounded))
                                     .monospacedDigit()
                                     .foregroundStyle(.white.opacity(0.6))
+                                }
                             } else {
                                 Text(phaseEnd, style: .timer)
                                     .font(.system(size: 28, weight: .semibold, design: .rounded))
                                     .monospacedDigit()
                                     .foregroundStyle(.white)
+                                if context.state.totalOpen != true {  // #169
                                 Text(context.state.endDate, style: .timer)
                                     .font(.system(size: 14, weight: .medium, design: .rounded))
                                     .monospacedDigit()
                                     .foregroundStyle(.white.opacity(0.6))
+                                }
                             }
                         }
                         .minimumScaleFactor(0.6)
@@ -188,6 +210,7 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                         }
                     } else if owner == "WorkoutsTab" {
                         let iconName: String = {
+                            if context.state.stepKind == "switch" { return "arrow.left.arrow.right" }  // #169
                             if context.state.phase == 1 { return "flame" } // work phase
                             return "pause" // rest phase or default
                         }()
@@ -226,7 +249,12 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                 Text("00:00")
                     .hidden()
                     .overlay(alignment: .leading) {
-                        if context.state.isPaused {
+                        if context.state.stepKind == "reps" {  // #169: Zeit seit Schrittbeginn
+                            StepElapsedText(state: context.state)
+                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                .monospacedDigit()
+                                .foregroundStyle(.white)
+                        } else if context.state.isPaused {
                             Text(timeString(from: timerDate))
                                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                                 .monospacedDigit()
@@ -266,6 +294,7 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                         }
                     } else if owner == "WorkoutsTab" {
                         let iconName: String = {
+                            if context.state.stepKind == "switch" { return "arrow.left.arrow.right" }  // #169
                             if context.state.phase == 1 { return "flame" } // work phase
                             return "pause" // rest phase or default
                         }()
@@ -303,6 +332,82 @@ struct MeditationstimerWidgetLiveActivity: Widget {
     }
 }
 
+// MARK: - Workout-Schritt (#169)
+
+/// Zeit seit Schrittbeginn: laeuft ohne App-Updates aufwaerts, bei Pause eingefroren (m:ss).
+private struct StepElapsedText: View {
+    let state: MeditationAttributes.ContentState
+
+    var body: some View {
+        if !state.isPaused, let start = state.stepStartDate {
+            Text(start, style: .timer)
+        } else {
+            let seconds = state.stepElapsed ?? 0
+            Text(String(format: "%d:%02d", seconds / 60, seconds % 60))
+        }
+    }
+}
+
+/// Farbige Zeile, grosser Wert (Schrittzeit oder "12×"), kleine Zeit (Programm-Restzeit oder Zeit seit Beginn).
+private struct WorkoutStepContent: View {
+    let state: MeditationAttributes.ContentState
+    let bigSize: CGFloat
+    let smallSize: CGFloat
+    let stacked: Bool  // Dynamic Island: untereinander; Sperrbildschirm: gross links, klein rechts
+
+    var body: some View {
+        VStack(alignment: stacked ? .trailing : .leading, spacing: 2) {
+            if let label = state.stepLabel {
+                Text(label)
+                    .font(.system(size: stacked ? 13 : 16, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Color.orange)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            if stacked {
+                big
+                small
+            } else {
+                HStack {
+                    big
+                    Spacer()
+                    small
+                }
+            }
+        }
+    }
+
+    private var big: some View {
+        Group {
+            if state.stepKind == "reps" {
+                Text("\(state.stepReps ?? 0)×")
+            } else {
+                countdown(to: state.phaseEndDate ?? state.endDate)
+            }
+        }
+        .font(.system(size: bigSize, weight: .semibold, design: .rounded))
+        .monospacedDigit()
+        .foregroundStyle(.white)
+    }
+
+    private var small: some View {
+        Group {
+            if state.stepKind == "reps" {
+                StepElapsedText(state: state)
+            } else if state.totalOpen != true {
+                countdown(to: state.endDate)
+            }
+        }
+        .font(.system(size: smallSize, weight: .medium, design: .rounded))
+        .monospacedDigit()
+        .foregroundStyle(.white.opacity(0.6))
+    }
+
+    private func countdown(to date: Date) -> Text {
+        state.isPaused ? Text(timeString(from: date)) : Text(date, style: .timer)
+    }
+}
+
 // MARK: - Lock Screen View
 
 private struct LockScreenView: View {
@@ -312,6 +417,7 @@ private struct LockScreenView: View {
     let ownerId: String?
     let isPaused: Bool
     let phaseEndDate: Date?
+    var hideTotal = false  // #169: Erholung vor offener Wiederholungs-Uebung, keine Programm-Restzeit
 
     var body: some View {
         HStack {
@@ -324,20 +430,24 @@ private struct LockScreenView: View {
                         .monospacedDigit()
                         .foregroundStyle(.white)
                     Spacer()
+                    if !hideTotal {
                     Text(timeString(from: endDate))
                         .font(.system(size: 24, weight: .medium, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(.white.opacity(0.6))
+                    }
                 } else {
                     Text(phaseEnd, style: .timer)
                         .font(.system(size: 40, weight: .semibold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(.white)
                     Spacer()
+                    if !hideTotal {
                     Text(endDate, style: .timer)
                         .font(.system(size: 24, weight: .medium, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(.white.opacity(0.6))
+                    }
                 }
             } else {
                 // Single Timer Layout (Meditation/Atem): Icon + Timer
@@ -463,6 +573,12 @@ extension MeditationAttributes.ContentState {
     static var sampleWorkout: MeditationAttributes.ContentState {
         .init(endDate: Date().addingTimeInterval(734), phase: 1, ownerId: "WorkoutsTab", isPaused: false, phaseEndDate: Date().addingTimeInterval(28))
     }
+    static var sampleReps: MeditationAttributes.ContentState {  // #169
+        .init(endDate: Date().addingTimeInterval(734), phase: 1, ownerId: "WorkoutsTab", isPaused: false, phaseEndDate: nil, stepLabel: "Ausfallschritt · Rechts", stepKind: "reps", stepReps: 12, stepStartDate: Date().addingTimeInterval(-23), totalOpen: true)
+    }
+    static var sampleSwitch: MeditationAttributes.ContentState {
+        .init(endDate: Date().addingTimeInterval(734), phase: 2, ownerId: "WorkoutsTab", isPaused: false, phaseEndDate: Date().addingTimeInterval(4), stepLabel: "⇄ Seite wechseln", stepKind: "switch", totalOpen: true)
+    }
 }
 
 #Preview("Lock Screen – Phase 1", as: .content, using: MeditationAttributes.preview) {
@@ -499,6 +615,20 @@ extension MeditationAttributes.ContentState {
     MeditationstimerWidgetLiveActivity()
 } contentStates: {
     MeditationAttributes.ContentState.sampleWorkout
+}
+
+#Preview("Lock Screen – Workout-Schritte", as: .content, using: MeditationAttributes.preview) {
+    MeditationstimerWidgetLiveActivity()
+} contentStates: {
+    MeditationAttributes.ContentState.sampleReps
+    MeditationAttributes.ContentState.sampleSwitch
+}
+
+#Preview("Dynamic Island – Workout-Schritte", as: .dynamicIsland(.expanded), using: MeditationAttributes.preview) {
+    MeditationstimerWidgetLiveActivity()
+} contentStates: {
+    MeditationAttributes.ContentState.sampleReps
+    MeditationAttributes.ContentState.sampleSwitch
 }
 #else
 // Live Activities are not supported on non-iOS platforms

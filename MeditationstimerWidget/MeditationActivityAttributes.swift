@@ -19,6 +19,13 @@ struct MeditationAttributes: ActivityAttributes {
     var isPaused: Bool
     /// Optional: Ende des aktuellen Workout-Intervalls (Work/Rest).
     var phaseEndDate: Date?
+    /// #169: Schritt-Felder fuer Workout-Programme (alle optional; nil = heutige Darstellung).
+    var stepLabel: String?
+    var stepKind: String?
+    var stepReps: Int?
+    var stepStartDate: Date?
+    var stepElapsed: Int?
+    var totalOpen: Bool?
     }
     var title: String
 }

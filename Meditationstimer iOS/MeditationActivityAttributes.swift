@@ -24,6 +24,13 @@ struct MeditationAttributes: ActivityAttributes {
     /// Optional: Ende des aktuellen Workout-Intervalls (Work/Rest).
     /// Wenn gesetzt, zeigt das Widget zwei Timer: Intervall-Countdown + Gesamt-Countdown.
     var phaseEndDate: Date?
+    /// #169: Schritt-Felder fuer Workout-Programme (alle optional; nil = heutige Darstellung).
+    var stepLabel: String?
+    var stepKind: String?
+    var stepReps: Int?
+    var stepStartDate: Date?
+    var stepElapsed: Int?
+    var totalOpen: Bool?
     }
 
     /// Titel oder Bezeichnung der Aktivität

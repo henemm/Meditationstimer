@@ -11,6 +11,8 @@
     "Right side" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Rechte Seite"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Right side"}}}},
     "Left side" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Linke Seite"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Left side"}}}},
     "Switch sides" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Seite wechseln"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Switch sides"}}}},
+    "Right" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Rechts"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Right"}}}},
+    "Left" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Links"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Left"}}}},
     "Next: Left side" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "als Nächstes: Linke Seite"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Next: Left side"}}}},
     "per side" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "je Seite"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "per side"}}}},
     "Display" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Darstellung"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Display"}}}},
