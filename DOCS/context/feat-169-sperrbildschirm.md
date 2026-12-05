@@ -86,3 +86,6 @@ A zeigt weder Seite noch Anzahl → verfehlt das Issue-Ziel.
 1. Entwurf Sperrbildschirm (Pflicht vor Spec).
 2. Gesamtzeit bei offenen Schritten: ausblenden (Empfehlung) oder „mind. mm:ss“.
 3. Schnitt: Atem als eigenes Issue.
+
+## PO-Entscheidung (2026-12-05)
+Entwurf freigegeben: W1 Zeit seit Beginn (Restzeit ausblenden bei offenen Schritten), W2 „Übung · Seite“, W3 „⇄ Seite wechseln“ + Wechsel-Zeichen in der Dynamic Island. Atem abgespalten → #202 (G9b). Wortlaut der Texte: Issue-Kommentar #169 „Entwurf freigegeben“. Entwurf: DOCS/artifacts/feat-169-sperrbildschirm/entwurf.html, https://claude.ai/artifact/CPqD9deaVVDCRupG9cGtdi
