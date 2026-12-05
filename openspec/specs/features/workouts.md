@@ -278,6 +278,8 @@ The system SHALL display workout progress on Dynamic Island.
 - THEN current exercise name shows
 - AND remaining time shows
 - AND phase indicator (work/rest) shows
+- AND (#169) a colored step line shows exercise name with side suffix ("· Rechts"/"· Links"), "12×" with an elapsed counter for rep exercises, and "⇄ Seite wechseln" during the switch window
+- AND program remaining time is hidden while a rep exercise is still ahead (details: `openspec/specs/platforms/widget.md`)
 
 #### Scenario: Free Workout Live Activity
 - GIVEN free workout is active
