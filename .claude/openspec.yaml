@@ -28,6 +28,9 @@ scope_guard:
     # PO 2026-11-20 („Nur App-Code"): Doku und Werkzeug-Dateien zählen nicht (#51, Gate zählte 341 statt 32 Zeilen).
     - '^DOCS/'
     - '^\.claude/'
+    # PO 2026-12-05 (#193): Dienst und Lieferprüfung sind kein App-Code und zählen nie zur Grenze.
+    - '^Contracts/'
+    - '^server/'
   # Die Test-Targets heißen nach Xcode-Konvention `LeanHealthTimerTests/` bzw. `…UITests/`;
   # die Plugin-Vorgabe `(^|/)tests?/` trifft sie nicht, sie zählten als App-Code. Liste ersetzt die Vorgabe.
   test_path_patterns:
