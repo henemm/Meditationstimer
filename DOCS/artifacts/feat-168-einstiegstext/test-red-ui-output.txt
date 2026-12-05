@@ -1,0 +1,68 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: IntroTextUITests/testHintShownWithoutText
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-05 06:09:37 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 06:09:37 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' started (Iteration 1 of 3).
+2026-12-05 07:09:53.722 xcodebuild[45759:30833572] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/IntroTextUITests.swift:111: error: -[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText] : XCTAssertTrue failed - meditation.introText fehlt
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' failed (37.746 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' started (Iteration 2 of 3).
+2026-12-05 07:10:32.298 xcodebuild[45759:30833572] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/IntroTextUITests.swift:111: error: -[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText] : XCTAssertTrue failed - meditation.introText fehlt
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' failed (34.902 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' started (Iteration 3 of 3).
+2026-12-05 07:11:07.202 xcodebuild[45759:30833572] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/IntroTextUITests.swift:111: error: -[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText] : XCTAssertTrue failed - meditation.introText fehlt
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' failed (34.787 seconds).
+Test Suite 'IntroTextUITests' failed at 2026-12-05 07:11:40.904.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:11:40.904.
+Test Suite 'Selected tests' failed at 2026-12-05 07:11:40.904.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-05 07:09:53.722 xcodebuild[45759:30833572] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/IntroTextUITests.swift:111: error: -[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText] : XCTAssertTrue failed - meditation.introText fehlt
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' failed (37.746 seconds).
+2026-12-05 07:10:32.298 xcodebuild[45759:30833572] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/IntroTextUITests.swift:111: error: -[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText] : XCTAssertTrue failed - meditation.introText fehlt
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' failed (34.902 seconds).
+2026-12-05 07:11:07.202 xcodebuild[45759:30833572] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerUITests/IntroTextUITests.swift:111: error: -[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText] : XCTAssertTrue failed - meditation.introText fehlt
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' failed (34.787 seconds).
+Test Suite 'IntroTextUITests' failed at 2026-12-05 07:11:40.904.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:11:40.904.
+Test Suite 'Selected tests' failed at 2026-12-05 07:11:40.904.
+
