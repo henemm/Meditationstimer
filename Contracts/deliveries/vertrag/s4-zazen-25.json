@@ -1,0 +1,38 @@
+{
+  "description": "Stille-Meditation mit Abschnitten nach Zeit, Glocken und Schlussgong.",
+  "formatVersion": 2,
+  "step": "S4",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": false,
+  "newFields": [
+    "sections",
+    "endGong"
+  ],
+  "input": {
+    "name": "Zazen 25",
+    "symbol": "🧘",
+    "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+    "endGong": true,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Sitzen",
+        "seconds": 1500,
+        "bell": {
+          "atStart": true,
+          "everyMinutes": 5
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Ausklang",
+        "seconds": 120,
+        "bell": {
+          "atStart": true
+        }
+      }
+    ],
+    "why": "Zazen mit Glocke alle fünf Minuten."
+  }
+}

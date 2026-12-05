@@ -1,0 +1,36 @@
+{
+  "description": "Meditation als Folge von Atem-Abschnitten mit Halten bis Tippen, drei Runden, Darstellung Kreis.",
+  "formatVersion": 2,
+  "step": "S2",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": false,
+  "newFields": [
+    "sections",
+    "display"
+  ],
+  "input": {
+    "name": "Wim-Hof-Runden",
+    "symbol": "🫁",
+    "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+    "display": "circle",
+    "rounds": 3,
+    "sections": [
+      {
+        "inhaleSeconds": 2,
+        "exhaleSeconds": 2,
+        "rounds": 30
+      },
+      {
+        "untilTap": true
+      },
+      {
+        "inhaleSeconds": 5,
+        "holdInSeconds": 15,
+        "exhaleSeconds": 1,
+        "rounds": 1
+      }
+    ],
+    "why": "Atemfolge mit Anhalten bis Tippen."
+  }
+}

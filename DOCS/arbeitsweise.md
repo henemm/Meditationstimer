@@ -27,6 +27,8 @@ Quelle: Vorgaben des Product Owners Henning (Stand 2026-11-08).
   Ablauf fragte nur „wie baue ich das Ticket“, nie „kann die App das schon“. Ein weiteres ADR hilft dagegen nicht.
 - Regel: Vor jedem Umbau-Ticket Bereich, Baustein des Rahmens, vorhandene Fähigkeit und echten Unterschied benennen; bleibt nur
   Kosmetik, wird nicht gebaut. Tickets beschreiben Fähigkeiten eines Bausteins, keine Einzelfälle.
+- Die Bausteine je Bereich und die Schreibweise ihrer Beschreibungen stehen im Vertrag `DOCS/vertrag/lieferformat.md` (#215,
+  Beispiele `Contracts/deliveries/vertrag/`, Prüfung `Scripts/test-vertrag.sh`).
 
 ## Vorgehen bei Fehlern und Änderungen
 

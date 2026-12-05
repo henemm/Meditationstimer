@@ -1,0 +1,29 @@
+{
+  "description": "Erinnerung, die genau die Meditation Zazen 25 öffnet.",
+  "formatVersion": 2,
+  "step": "S10",
+  "area": "meditation",
+  "tool": "reminder_create",
+  "deliverableToday": false,
+  "newFields": [
+    "itemId"
+  ],
+  "input": {
+    "title": "Zazen 25",
+    "message": "Zeit für Zazen 25. Ein ruhiger Moment wartet.",
+    "time": "06:30",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday"
+    ],
+    "lookbackHours": 12,
+    "target": {
+      "type": "meditation",
+      "itemId": "claude.zazen-25"
+    },
+    "why": "Erinnerung an die Meditation Zazen 25."
+  }
+}

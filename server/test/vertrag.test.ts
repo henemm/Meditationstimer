@@ -1,0 +1,331 @@
+// S0 Vertrag der Beschreibungen (Issue #215): TDD RED. Spec: DOCS/specs/features/feature-215-vertrag-lieferformat.md
+// Abschnitt „Test server/test/vertrag.test.ts“ (Testfälle 1 bis 13). Muster: mcp-challenge.test.ts (MCP-Client gegen echtes Postgres).
+// Fehlende Vertragsdateien führen zu klaren Fehlschlägen, nie zu stillem Grün mit null Fällen.
+import { after, test } from "node:test";
+import { randomUUID } from "node:crypto";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type pg from "pg";
+import { migrate } from "../src/migrate.ts";
+import { validateDelivery } from "../../Contracts/validator/src/index.ts";
+import { freshPool } from "./db.ts";
+import { call, connect, type Doc, type T } from "./mcp-client.ts";
+
+const root = join(import.meta.dirname, "..", "..");
+const migrations = join(import.meta.dirname, "..", "migrations");
+const VERTRAG_DIR = join(root, "Contracts", "deliveries", "vertrag");
+const VALID_DIR = join(root, "Contracts", "deliveries", "valid");
+const INVALID_DIR = join(root, "Contracts", "deliveries", "invalid");
+const FELDER_PATH = join(root, "DOCS", "vertrag", "felder.json");
+const DOC_PATH = join(root, "DOCS", "vertrag", "lieferformat.md");
+const DAY = 24 * 3_600_000;
+const NOW = Date.now();
+// UTC-Kalendertag „heute plus N Tage“ (wie day(offset) in mcp-challenge.test.ts)
+const day = (offset: number) => new Date(NOW + offset * DAY).toISOString().slice(0, 10);
+
+const KEYS = ["description", "formatVersion", "step", "area", "tool", "deliverableToday", "newFields", "input"];
+const AREAS = ["meditation", "workout", "habits"];
+const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
+const STEP = /^S([1-9]|1[01])$/;
+const PLACEHOLDER = /^\+[0-9]{1,2}$/;
+// Pflichtfelder der heutigen Form, die eine neue Form ersetzt (Spec „Beispieldatei: genaue Form“)
+const REPLACED_REQUIRED = new Set(["rounds", "steps", "inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds", "mode"]);
+// Meldungsarten, die eine Ablehnung nicht enthalten darf (Typ, Länge, Zeichen, Bezug und übrige Prüferfehler, Contracts/validator/src/messages.ts)
+const OTHER_ERRORS: RegExp[] = [
+  /falschen Typ/, /länger als/, /\bleer\b/, /Bezug/, /unzulässige Zeichen/, /kein gültiges/, /kein gültiger/, /keine gültige/,
+  /erlaubten Bereich/, /Kennungs-Muster/, /nicht erlaubten Wert/, /ist unbekannt/, /weder eingebaut/, /zeigt auf/,
+  /Vergangenheit/, /Gesamtdauer/, /mehr als 30 Tage/, /schon vor\./, /namens/,
+];
+
+type Example = { file: string; data?: Doc; error?: string };
+
+function loadExamples(): Example[] {
+  if (!existsSync(VERTRAG_DIR)) return [];
+  return readdirSync(VERTRAG_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((file) => {
+      try {
+        return { file, data: JSON.parse(readFileSync(join(VERTRAG_DIR, file), "utf8")) as Doc };
+      } catch (err) {
+        return { file, error: String(err) };
+      }
+    });
+}
+
+const EXAMPLES = loadExamples();
+const parsed = (): { file: string; data: Doc }[] => {
+  assert.ok(existsSync(VERTRAG_DIR), `Ordner fehlt: Contracts/deliveries/vertrag/`);
+  assert.ok(EXAMPLES.length > 0, "keine Beispieldatei unter Contracts/deliveries/vertrag/");
+  for (const ex of EXAMPLES) assert.equal(ex.error, undefined, `${ex.file}: kein gültiges JSON (${ex.error})`);
+  return EXAMPLES.map((ex) => ({ file: ex.file, data: ex.data as Doc }));
+};
+
+function readFelder(): Doc {
+  assert.ok(existsSync(FELDER_PATH), "Datei fehlt: DOCS/vertrag/felder.json");
+  return JSON.parse(readFileSync(FELDER_PATH, "utf8"));
+}
+function readDoc(): string {
+  assert.ok(existsSync(DOC_PATH), "Datei fehlt: DOCS/vertrag/lieferformat.md");
+  return readFileSync(DOC_PATH, "utf8");
+}
+const felderNames = (felder: Doc): Set<string> => new Set((felder.fields as Doc[]).map((f) => f.name as string));
+const newNames = (felder: Doc): Set<string> =>
+  new Set((felder.fields as Doc[]).filter((f) => f.status === "neu").map((f) => f.name as string));
+
+// Alle Schlüssel eines Werts, rekursiv durch Objekte und Listen
+function allKeys(value: unknown, out: Set<string> = new Set()): Set<string> {
+  if (Array.isArray(value)) for (const v of value) allKeys(v, out);
+  else if (value !== null && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) { out.add(k); allKeys(v, out); }
+  }
+  return out;
+}
+
+// Ersetzt jeden Platzhalter "+N" unter dem Schlüssel startDate (rekursiv) durch day(N); ein anderer Wert ist ein Fehler.
+function withStartDates(value: unknown, file: string): any {
+  if (Array.isArray(value)) return value.map((v) => withStartDates(v, file));
+  if (value === null || typeof value !== "object") return value;
+  const out: Doc = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (k === "startDate") {
+      assert.ok(typeof v === "string" && PLACEHOLDER.test(v), `${file}: startDate ist kein Platzhalter „+N“ (ist ${JSON.stringify(v)})`);
+      const n = Number(v.slice(1));
+      assert.ok(n >= 0 && n <= 30, `${file}: startDate „${v}“ liegt nicht zwischen +0 und +30`);
+      out[k] = day(n);
+    } else out[k] = withStartDates(v, file);
+  }
+  return out;
+}
+
+// Prüft eine Beispieldatei gegen die Form laut Spec; Rückgabe: Liste der Abweichungen
+function formProblems(file: string, d: Doc): string[] {
+  const p: string[] = [];
+  const keys = Object.keys(d).sort();
+  if (JSON.stringify(keys) !== JSON.stringify([...KEYS].sort())) p.push(`${file}: Schlüssel ${keys.join(",")} statt genau ${KEYS.join(",")}`);
+  if (typeof d.description !== "string" || d.description.trim() === "") p.push(`${file}: description ist kein Text`);
+  if (d.formatVersion !== 2) p.push(`${file}: formatVersion ist nicht die Zahl 2`);
+  if (typeof d.step !== "string" || !STEP.test(d.step)) p.push(`${file}: step ist nicht S1 bis S11`);
+  if (!AREAS.includes(d.area)) p.push(`${file}: area ist nicht meditation, workout oder habits`);
+  if (!TOOLS.includes(d.tool)) p.push(`${file}: tool ist kein Lieferwerkzeug`);
+  if (typeof d.deliverableToday !== "boolean") p.push(`${file}: deliverableToday ist kein Wahrheitswert`);
+  if (!Array.isArray(d.newFields) || !d.newFields.every((n: unknown) => typeof n === "string")) p.push(`${file}: newFields ist keine Liste von Namen`);
+  const input = d.input;
+  if (input === null || typeof input !== "object" || Array.isArray(input)) p.push(`${file}: input ist kein Objekt`);
+  else {
+    for (const k of ["kind", "revision", "itemId"]) if (k in input) p.push(`${file}: input hat „${k}“ auf oberster Ebene`);
+    if (typeof input.why !== "string" || input.why.length < 1 || input.why.length > 300) p.push(`${file}: input.why fehlt oder ist nicht 1 bis 300 Zeichen`);
+  }
+  const m = /^(zusatz-)?s([0-9]+)-[^/]+\.json$/.exec(file);
+  if (!m) p.push(`${file}: Dateiname ist weder s<N>-<name>.json noch zusatz-s<N>-<name>.json`);
+  else if (d.step !== `S${m[2]}`) p.push(`${file}: step ${d.step} passt nicht zum Dateinamen (S${m[2]})`);
+  return p;
+}
+
+// Ein Schema und eine Migration je Datei: migrate() hält die clusterweite Sperre MIGRATE_LOCK_ID, die
+// migrate.test.ts (lockIsFree) parallel frei sehen muss. Die Fälle trennt je ein eigenes Konto: Abschrift,
+// Lieferungen und Erinnerungsgrenze gelten je Konto (snapshot und locked in src/write-tools.ts).
+const cleanups: (() => Promise<void>)[] = [];
+let shared: Promise<pg.Pool> | undefined;
+function migrated(): Promise<pg.Pool> {
+  shared ??= (async () => {
+    const pool = await freshPool({ after: (fn) => { cleanups.push(fn); } });
+    await migrate(pool, migrations);
+    return pool;
+  })();
+  return shared;
+}
+after(async () => { for (const fn of cleanups.reverse()) await fn(); });
+async function deliver(t: T, tool: string, input: Doc): Promise<{ text: string; isError: boolean }> {
+  return call(await connect(t, await migrated(), `vertrag-${randomUUID()}`), tool, input);
+}
+
+// 0. Mindestzahl (macht einen fehlenden Ordner sichtbar)
+
+test("Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien", () => {
+  assert.ok(existsSync(VERTRAG_DIR), "Ordner fehlt: Contracts/deliveries/vertrag/");
+  assert.ok(EXAMPLES.length >= 9, `nur ${EXAMPLES.length} Beispieldateien, erwartet mindestens neun`);
+});
+
+// 1. Form
+
+test("Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec", () => {
+  const problems = parsed().flatMap((ex) => formProblems(ex.file, ex.data));
+  assert.deepEqual(problems, []);
+});
+
+// 2. Lieferproben
+
+test("Lieferproben: S1 bis S11 je genau einmal", () => {
+  const files = parsed().map((ex) => ex.file);
+  for (let n = 1; n <= 11; n++) {
+    const hits = files.filter((f) => f.startsWith(`s${n}-`));
+    assert.equal(hits.length, 1, `Lieferprobe S${n}: ${hits.length} Dateien s${n}-*.json (erwartet genau eine)`);
+    const ex = EXAMPLES.find((e) => e.file === hits[0]) as Example;
+    assert.equal(ex.data?.step, `S${n}`, `${hits[0]}: step ist nicht S${n}`);
+  }
+});
+
+// 3. Bereiche
+
+test("Bereiche: je Bereich mindestens drei Beispiele", () => {
+  const examples = parsed();
+  for (const area of AREAS) {
+    const n = examples.filter((ex) => ex.data.area === area).length;
+    assert.ok(n >= 3, `Bereich ${area}: nur ${n} Beispiele (erwartet mindestens drei)`);
+  }
+});
+
+// 4. und 5. je Beispieldatei: Annahme oder Ablehnung, wie deliverableToday sagt
+
+for (const ex of EXAMPLES) {
+  const d = ex.data;
+  if (d?.deliverableToday === true) {
+    test(`Annahme: ${ex.file} wird angenommen (deliverableToday true)`, async (t) => {
+      const { text, isError } = await deliver(t, d.tool, withStartDates(d.input, ex.file));
+      assert.equal(isError, false, `${ex.file} abgelehnt: ${text}`);
+      assert.equal(JSON.parse(text).state, "waiting", text);
+    });
+  } else if (d?.deliverableToday === false) {
+    test(`Ablehnung: ${ex.file} wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false)`, async (t) => {
+      const { text, isError } = await deliver(t, d.tool, withStartDates(d.input, ex.file));
+      assert.equal(isError, true, `${ex.file} wurde angenommen: ${text}`);
+      assert.ok(Array.isArray(d.newFields) && d.newFields.length > 0, `${ex.file}: deliverableToday false ohne newFields`);
+      for (const name of d.newFields as string[]) {
+        assert.ok(text.includes(`Feld „${name}“ ist im Format nicht vorgesehen`), `${ex.file}: „${name}“ nicht als nicht vorgesehen gemeldet: ${text}`);
+      }
+    });
+  }
+}
+
+// 6. Ablehnung nur aus bekannten Gründen
+
+test("Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder", async (t) => {
+  const felder = readFelder();
+  const neu = newNames(felder);
+  const rejected = parsed().filter((ex) => ex.data.deliverableToday === false);
+  assert.ok(rejected.length > 0, "keine Beispieldatei mit deliverableToday false");
+  for (const ex of rejected) {
+    const { text, isError } = await deliver(t, ex.data.tool, withStartDates(ex.data.input, ex.file));
+    assert.equal(isError, true, `${ex.file} wurde angenommen: ${text}`);
+    for (const m of text.matchAll(/Feld „([^“]+)“ ist im Format nicht vorgesehen/g)) {
+      const name = m[1] as string;
+      assert.ok((ex.data.newFields as string[]).includes(name) || neu.has(name), `${ex.file}: „${name}“ nicht vorgesehen, steht aber weder in newFields noch als neu in felder.json`);
+    }
+    for (const m of text.matchAll(/Feld „([^“]+)“ fehlt, ist aber Pflicht/g)) {
+      assert.ok(REPLACED_REQUIRED.has(m[1] as string), `${ex.file}: Pflichtfeld „${m[1]}“ fehlt, wird aber von keiner neuen Form ersetzt`);
+    }
+    for (const re of OTHER_ERRORS) assert.doesNotMatch(text, re, `${ex.file}: andere Fehlerart (${re}) in: ${text}`);
+  }
+});
+
+// 7. Feldnamen
+
+test("Feldnamen: jeder Schlüssel jedes input steht in felder.json", () => {
+  const names = felderNames(readFelder());
+  const missing = parsed().flatMap((ex) => [...allKeys(ex.data.input)].filter((k) => !names.has(k)).map((k) => `${ex.file}: ${k}`));
+  assert.deepEqual(missing, []);
+});
+
+// 8. Rückbezug ins Dokument
+
+test("Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md", () => {
+  const doc = readDoc();
+  const felder = readFelder();
+  assert.ok(Array.isArray(felder.fields) && felder.fields.length > 0, "felder.json ohne Einträge");
+  const missing = (felder.fields as Doc[]).map((f) => f.name as string).filter((n) => !doc.includes(`\`${n}\``));
+  assert.deepEqual(missing, []);
+});
+
+// 9. felder.json
+
+test("felder.json: Form, eindeutige Namen, gültige area, step und status", () => {
+  const felder = readFelder();
+  assert.deepEqual(Object.keys(felder).sort(), ["fields", "formatVersion"]);
+  assert.equal(felder.formatVersion, 2);
+  assert.ok(Array.isArray(felder.fields) && felder.fields.length > 0, "fields ist keine nicht-leere Liste");
+  const seen = new Set<string>();
+  for (const f of felder.fields as Doc[]) {
+    assert.deepEqual(Object.keys(f).sort(), ["area", "name", "status", "step"], JSON.stringify(f));
+    assert.ok(typeof f.name === "string" && f.name.length > 0, JSON.stringify(f));
+    assert.ok(!seen.has(f.name), `Name doppelt: ${f.name}`);
+    seen.add(f.name);
+    assert.ok(["common", "meditation", "workout", "habits"].includes(f.area), `${f.name}: area ${f.area}`);
+    assert.ok(["bestand", "neu"].includes(f.status), `${f.name}: status ${f.status}`);
+    if (f.status === "bestand") assert.equal(f.step, null, `${f.name}: bestand mit step ${f.step}`);
+    else assert.ok(typeof f.step === "string" && STEP.test(f.step), `${f.name}: neu ohne step S1 bis S11`);
+  }
+});
+
+test("newFields: jeder Name steht in felder.json", () => {
+  const names = felderNames(readFelder());
+  const missing = parsed().flatMap((ex) => ((ex.data.newFields ?? []) as string[]).filter((n) => !names.has(n)).map((n) => `${ex.file}: ${n}`));
+  assert.deepEqual(missing, []);
+});
+
+// 10. Startdatum
+
+test("Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler", () => {
+  // Die Ersetzung selbst
+  assert.deepEqual(withStartDates({ startDate: "+1", stages: [{ days: 7 }] }, "probe"), { startDate: day(1), stages: [{ days: 7 }] });
+  assert.deepEqual(withStartDates({ startDate: "+0" }, "probe"), { startDate: day(0) });
+  assert.throws(() => withStartDates({ startDate: "2026-12-06" }, "probe"));
+  assert.throws(() => withStartDates({ startDate: "+31" }, "probe"));
+  // Jede Beispieldatei mit startDate trägt nur Platzhalter
+  const withStart = parsed().filter((ex) => allKeys(ex.data.input).has("startDate"));
+  assert.ok(withStart.length > 0, "keine Beispieldatei mit startDate (erwartet S3, S7, S8)");
+  for (const ex of withStart) {
+    const replaced = withStartDates(ex.data.input, ex.file);
+    assert.ok(!JSON.stringify(replaced).includes('"+'), `${ex.file}: Platzhalter nicht ersetzt`);
+    assert.match(replaced.startDate, /^\d{4}-\d{2}-\d{2}$/, ex.file);
+  }
+});
+
+// 11. Ort
+
+test("Ort: keine Beispieldatei liegt in valid/ oder invalid/", () => {
+  const files = parsed().map((ex) => ex.file);
+  for (const dir of [VALID_DIR, INVALID_DIR]) {
+    const there = readdirSync(dir).filter((f) => f.endsWith(".json"));
+    assert.deepEqual(files.filter((f) => there.includes(f)), [], `gleiche Dateinamen in ${dir}`);
+    for (const f of there) {
+      const d = JSON.parse(readFileSync(join(dir, f), "utf8"));
+      assert.ok(!("newFields" in d) && !("deliverableToday" in d), `${f} in ${dir} hat die Form einer Vertrags-Beispieldatei`);
+    }
+  }
+});
+
+// 12. Nur Ergänzen: Prüfer
+
+test("Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter", () => {
+  const files = readdirSync(VALID_DIR).filter((f) => f.endsWith(".json")).sort();
+  assert.ok(files.length > 0, "keine Dateien in valid/");
+  for (const f of files) {
+    const ex = JSON.parse(readFileSync(join(VALID_DIR, f), "utf8"));
+    const result = validateDelivery(ex.delivery, ex.context);
+    assert.equal(ex.expected.valid, true, `${f}: expected.valid ist nicht true`);
+    assert.equal(result.valid, ex.expected.valid, `${f}: ${JSON.stringify(result.errors)}`);
+  }
+});
+
+// 13. Nur Ergänzen: Werkzeuge
+
+test("Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen", async (t) => {
+  const picks: [string, string][] = [
+    ["program-builtin.json", "program_create"],
+    ["breath.json", "breath_create"],
+    ["reminder-meditation.json", "reminder_create"],
+    ["challenge-week.json", "challenge_create"],
+    ["tracker-counter.json", "tracker_create"],
+  ];
+  for (const [file, tool] of picks) {
+    const ex = JSON.parse(readFileSync(join(VALID_DIR, file), "utf8"));
+    const { kind, itemId, revision, ...rest } = ex.delivery.items[0] as Doc;
+    const input: Doc = { ...rest, why: ex.delivery.why };
+    if ("startDate" in input) input.startDate = "+1";
+    const { text, isError } = await deliver(t, tool, withStartDates(input, file));
+    assert.equal(isError, false, `${file} (${tool}) abgelehnt: ${text}`);
+    assert.equal(JSON.parse(text).state, "waiting", `${file}: ${text}`);
+  }
+});

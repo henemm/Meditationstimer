@@ -1,0 +1,28 @@
+{
+  "description": "Intervalltraining nur mit Bestandsfeldern, heute schon lieferbar.",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "program_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Tabata klassisch",
+    "symbol": "🔥",
+    "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause.",
+    "rounds": 4,
+    "steps": [
+      {
+        "exerciseId": "builtin.burpees",
+        "workSeconds": 20,
+        "restSeconds": 10
+      },
+      {
+        "exerciseId": "builtin.mountain-climbers",
+        "workSeconds": 20,
+        "restSeconds": 10
+      }
+    ],
+    "why": "Kurzes Intervalltraining."
+  }
+}

@@ -1,0 +1,48 @@
+## P1: s3 deliverableToday true->false
+✖ Ablehnung: s3-handy-beim-essen-weg.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (21.745583ms)
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (98.460542ms)
+ℹ pass 24
+ℹ fail 2
+✖ failing tests:
+✖ Ablehnung: s3-handy-beim-essen-weg.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (21.745583ms)
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (98.460542ms)
+## P2: s4 deliverableToday false->true
+✖ Annahme: s4-zazen-25.json wird angenommen (deliverableToday true) (20.70125ms)
+ℹ pass 25
+ℹ fail 1
+✖ failing tests:
+✖ Annahme: s4-zazen-25.json wird angenommen (deliverableToday true) (20.70125ms)
+## P3: Name bell aus felder.json entfernt
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.7565ms)
+ℹ pass 25
+ℹ fail 1
+✖ failing tests:
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.7565ms)
+## P4: unbekanntes Feld foo in s7 input
+✖ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (22.08525ms)
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.540333ms)
+ℹ pass 24
+ℹ fail 2
+✖ failing tests:
+✖ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (22.08525ms)
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.540333ms)
+## P5: echtes Datum in startDate s3
+✖ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (0.357625ms)
+✖ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.319792ms)
+ℹ pass 24
+ℹ fail 2
+✖ failing tests:
+✖ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (0.357625ms)
+✖ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.319792ms)
+## P6: newFields s1 enthaelt reps (Unterfeld)
+✖ Ablehnung: s1-kraft-zu-hause.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (53.014667ms)
+ℹ pass 25
+ℹ fail 1
+✖ failing tests:
+✖ Ablehnung: s1-kraft-zu-hause.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (53.014667ms)
+## P7: s1 input mit Typfehler (name Zahl)
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (20.076084ms)
+ℹ pass 25
+ℹ fail 1
+✖ failing tests:
+✖ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (20.076084ms)

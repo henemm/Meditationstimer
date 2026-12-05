@@ -1,0 +1,2 @@
+✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5246.11125ms) ℹ tests 778 ℹ pass 777 ℹ fail 1 ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5246.11125ms)  (c=4)
+✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5245.037667ms) ℹ tests 778 ℹ pass 777 ℹ fail 1 ✖ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5245.037667ms)  (c=2)

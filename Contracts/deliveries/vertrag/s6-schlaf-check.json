@@ -1,0 +1,27 @@
+{
+  "description": "Gewohnheit mit täglicher Frage, Antwort auf einer Skala mit Notiz und Erfüllt-Regel.",
+  "formatVersion": 2,
+  "step": "S6",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": false,
+  "newFields": [
+    "answer",
+    "text",
+    "fulfilled"
+  ],
+  "input": {
+    "name": "Schlaf-Check",
+    "symbol": "😴",
+    "type": "good",
+    "text": "Wie erholt bist du aufgewacht?",
+    "answer": {
+      "type": "scale",
+      "note": true
+    },
+    "fulfilled": {
+      "rule": "entered"
+    },
+    "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz."
+  }
+}

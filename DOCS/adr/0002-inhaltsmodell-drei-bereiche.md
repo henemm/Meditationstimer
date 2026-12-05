@@ -78,8 +78,8 @@ Nicht Teil dieses Inhaltsmodells (laut Entwurfsseite): gesprochene Anleitung (sp
 ## Konsequenzen
 
 - Epic #160 wird in elf Schritten neu geschnitten; die Tabelle der Schritte steht im Epic, nicht hier. Jeder Schritt ist ein eigenes Issue mit Bereich, Grundfähigkeit, mindestens drei Beispielinhalten, Lieferprobe, neuen sichtbaren Texten, Abhängigkeiten und Ort.
-- App und Dienst entstehen im selben Schritt, wo beide betroffen sind. Der Werkzeugzuschnitt im Dienst (ein Ablauf-Werkzeug für alle Bereiche, ein Werkzeug je Rahmen oder Erweiterung der vorhandenen) wird je Schritt in dessen Analyse entschieden. Annahme A-2: In keiner Quelle steht er fest; der Werkzeug-Abgleich der ADR 0001 ist nur noch Ausgangspunkt.
-- Annahme A-3: Die festen Regeln der ADR 0001 gelten weiter, weil der PO ihnen nicht widersprochen hat und K6 sie stützt: Leser-Brücke und Bestand, Lieferformat v1 neben v2 mit Versionsabgleich, kein Tracker-Schema V3 ohne neue `TrackerSchemaVn`, Dekodier-Fallback für Codable-Enums, Grenzen (höchstens sechs Claude-Erinnerungen, höchstens zwei neue Gewohnheiten gleichzeitig, Challenge höchstens 90 Tage, kein Leistungsdruck, Claude startet nichts und trägt nichts ein). Der PO hat das nicht gesondert bestätigt.
+- App und Dienst entstehen im selben Schritt, wo beide betroffen sind. Der Werkzeugzuschnitt im Dienst (ein Ablauf-Werkzeug für alle Bereiche, ein Werkzeug je Rahmen oder Erweiterung der vorhandenen) wird je Schritt in dessen Analyse entschieden (abgelöst durch den Nachtrag 2026-12). Annahme A-2: In keiner Quelle steht er fest; der Werkzeug-Abgleich der ADR 0001 ist nur noch Ausgangspunkt.
+- Annahme A-3: Die festen Regeln der ADR 0001 gelten weiter, weil der PO ihnen nicht widersprochen hat und K6 sie stützt: Leser-Brücke und Bestand, Lieferformat v1 neben v2 mit Versionsabgleich, kein Tracker-Schema V3 ohne neue `TrackerSchemaVn`, Dekodier-Fallback für Codable-Enums, Grenzen (höchstens sechs Claude-Erinnerungen, höchstens zwei neue Gewohnheiten gleichzeitig, Challenge höchstens 90 Tage, kein Leistungsdruck, Claude startet nichts und trägt nichts ein). Der PO hat das nicht gesondert bestätigt. (entschieden, siehe Nachtrag 2026-12)
 - Die Zuordnung der vierzehn offenen Issues zu den elf Schritten steht in der Spec `DOCS/specs/features/konzept-209-app-nach-umbau.md`; die Vorarbeit bleibt als Quelle erhalten, kein Zweig wird gelöscht.
 - Die Fähigkeit „Ziel, das sich von selbst füllt“ (#172/#176, beide geschlossen) hat ein eigenes Issue im Schritt S8.
 
@@ -90,3 +90,20 @@ Nicht Teil dieses Inhaltsmodells (laut Entwurfsseite): gesprochene Anleitung (sp
 - ADR 0001: die Umsetzungsreihenfolge G1 bis G27 mit der Claude-Seite am Ende ist abgelöst durch elf Schritte mit Lieferprobe zuerst.
 - Konzept §6 (Baukasten) und §10 (Werkzeuge) bleiben abgelöst; ihre Hinweise nennen jetzt ADR 0002.
 - Konzept §15 bleibt gültig: Ein offenes Schema wie bei Frieda bleibt verworfen, die App muss jeden Inhalt abspielen können.
+
+## Nachtrag 2026-12: Lieferformat und Werkzeuge
+
+Issue #215 (S0 im Epic #160). Entscheidungen des Tech Leads:
+
+1. **Ein Lieferformat für alle drei Bereiche.** Grundlage ist das vorhandene Format v2 mit Versionsabgleich (#179). Kein zweites Format daneben.
+2. **Vorhandene Werkzeuge des Dienstes werden erweitert** (`program_create`, `breath_create`, `tracker_create`, `challenge_create`, `reminder_create`, `item_update`, `item_withdraw`). Kein Sammelwerkzeug für alles. Ein neues Werkzeug nur, wenn die Analyse belegt, dass kein vorhandenes den Rahmen trägt, und dann höchstens eines je Bereich.
+3. **Nur Ergänzen, nie Brechen:** Neue Felder sind optional. Jede heute gültige Lieferung bleibt gültig und verhält sich gleich. Unbekannte Felder und unbekannte Aufzählungswerte bringen die App nicht zum Absturz (Dekodier-Fallback), sie meldet ihre Fassung, und der Dienst liefert nur, was die Fassung der App abspielen kann.
+4. **Gleiche Dinge heißen überall gleich:** ein Feldname und eine Einheit je Begriff (Dauer, Wiederholungen, Seitenwechsel, Name, Kennung, Text, Erinnerung, Rhythmus) in allen drei Bereichen.
+5. **Die festen Regeln der ADR 0001 gelten weiter** (Annahme A-3 der ADR 0002 wird zur Entscheidung): Bestand und Kennungen unverändert, kein Tracker-Schema ohne neue `TrackerSchemaVn`, höchstens sechs Erinnerungen von Claude, höchstens zwei neue Gewohnheiten gleichzeitig, Challenge höchstens 90 Tage, kein Leistungsdruck, Claude startet nichts und trägt nichts ein.
+6. **Der Vertrag lebt im Repo und wird je Schritt fortgeschrieben:** Jeder Schritt S1 bis S11 ergänzt seine Felder und Beispiele im selben Änderungssatz wie den Code.
+
+Verworfene Alternativen: (a) Format je Schritt entscheiden, wie in der ADR 0002 vorgesehen: bei parallelen Sitzungen entstehen abweichende Schreibweisen. (b) Ein neues Ablauf-Werkzeug für alle Bereiche: bricht die vorhandenen Werkzeuge und deren Bauplan (`forms`) ohne Gewinn. (c) Das ganze Format für alle elf Schritte jetzt fertig entwerfen: zu viel auf Vorrat, Einzelheiten zeigen sich erst im Schritt.
+
+Beleg für Entscheidung 2: Kein neues Werkzeug nötig (Meditation über `breath_create` mit `sections`, Workout über `program_create` mit `parts`, Gewohnheiten über `challenge_create` und `tracker_create`, Erinnerung über `reminder_create`, Zurückziehen über `item_withdraw`).
+
+Namen und Bausteine stehen in `DOCS/vertrag/lieferformat.md`, die Feldliste in `DOCS/vertrag/felder.json`, die Beispiele in `Contracts/deliveries/vertrag/`.

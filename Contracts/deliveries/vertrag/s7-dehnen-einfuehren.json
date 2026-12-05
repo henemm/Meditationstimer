@@ -1,0 +1,98 @@
+{
+  "description": "Challenge mit drei Stufen und einem Impuls je Tag, heute schon lieferbar.",
+  "formatVersion": 2,
+  "step": "S7",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Dehnen einführen",
+    "symbol": "🤸",
+    "description": "Drei Stufen, vom Einstieg zur Routine.",
+    "startDate": "+1",
+    "stages": [
+      {
+        "days": 3,
+        "content": {
+          "type": "impulses",
+          "impulses": [
+            {
+              "text": "Tag 1: Dehne eine Minute die Waden.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 2: Dehne eine Minute die Oberschenkel.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 3: Dehne eine Minute die Hüfte.",
+              "moment": "day"
+            }
+          ]
+        }
+      },
+      {
+        "days": 4,
+        "content": {
+          "type": "impulses",
+          "impulses": [
+            {
+              "text": "Tag 4: Dehne zwei Minuten Waden und Oberschenkel.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 5: Dehne zwei Minuten Hüfte und Rücken.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 6: Dehne zwei Minuten Schultern und Nacken.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 7: Dehne zwei Minuten, was sich heute steif anfühlt.",
+              "moment": "day"
+            }
+          ]
+        }
+      },
+      {
+        "days": 7,
+        "content": {
+          "type": "impulses",
+          "impulses": [
+            {
+              "text": "Tag 8: Dehne drei Minuten nach dem Aufstehen.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 9: Dehne drei Minuten vor dem Mittagessen.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 10: Dehne drei Minuten nach der Arbeit.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 11: Dehne drei Minuten vor dem Schlafen.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 12: Dehne drei Minuten zu deiner Lieblingsmusik.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 13: Dehne drei Minuten und atme dabei ruhig.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 14: Dehne drei Minuten zu der Zeit, die dir am besten passt.",
+              "moment": "day"
+            }
+          ]
+        }
+      }
+    ],
+    "why": "Dehnen in drei Stufen einführen."
+  }
+}

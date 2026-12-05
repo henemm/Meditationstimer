@@ -1,0 +1,55 @@
+{
+  "description": "Dehnprogramm mit Seitenwechsel an jedem Schritt.",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "program_create",
+  "deliverableToday": false,
+  "newFields": [
+    "bothSides"
+  ],
+  "input": {
+    "name": "Hüfte öffnen",
+    "symbol": "🤸",
+    "description": "Fünf Dehnungen, je Seite 45 Sekunden.",
+    "rounds": 1,
+    "steps": [
+      {
+        "exerciseId": "builtin.ausfallschritte",
+        "workSeconds": 45,
+        "restSeconds": 0,
+        "bothSides": true,
+        "hint": "Hüfte nach vorn sinken lassen."
+      },
+      {
+        "exerciseId": "builtin.schmetterlings-dehnung",
+        "workSeconds": 45,
+        "restSeconds": 0,
+        "bothSides": true,
+        "hint": "Knie sanft sinken lassen."
+      },
+      {
+        "exerciseId": "builtin.hueftkreisen",
+        "workSeconds": 45,
+        "restSeconds": 0,
+        "bothSides": true,
+        "hint": "Große, langsame Kreise."
+      },
+      {
+        "exerciseId": "builtin.beinpendel",
+        "workSeconds": 45,
+        "restSeconds": 0,
+        "bothSides": true,
+        "hint": "Locker aus der Hüfte schwingen."
+      },
+      {
+        "exerciseId": "builtin.kindspose",
+        "workSeconds": 45,
+        "restSeconds": 0,
+        "bothSides": true,
+        "hint": "Ruhig ausatmen."
+      }
+    ],
+    "why": "Hüfte lockern, je Seite."
+  }
+}
