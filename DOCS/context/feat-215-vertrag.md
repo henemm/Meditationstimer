@@ -118,3 +118,10 @@ Unverändert: `server/src/**`, `Contracts/schema/**`, `Contracts/validator/**`, 
 ### Open Questions
 
 keine an den PO. AC-4-Ort: Issue-Zusatz gilt (`Contracts/deliveries/vertrag/`), wird im Beleg ausgewiesen.
+
+## Stand der Spec-Phase (Übergabe 2026-12-05)
+
+- Spec liegt vor und ist gegen den Wortlaut des Issues berichtigt: `DOCS/specs/features/feature-215-vertrag-lieferformat.md` (`spec_file` gesetzt). **Nicht neu schreiben.**
+- Offen in `/30-write-spec`: Step 3 (spec-validator), Step 3b (po-briefer → `DOCS/briefings/feat-215-vertrag.md`, `set-briefing`), Step 4b (`auto-approve`).
+- Auftrag des PO (Zusatz): #215 ohne Halt zwischen den Phasen bis in den Hauptstand und Schließen von #215; AC-1 bis AC-10 bindend; kein App-Code; PO nur zu echten Produktfragen per AskUserQuestion. Befund S3/S7/S8 („heute schon lieferbar“) an #175 und #213 als Kommentar melden. Nach Abschluss S1 #193 in frischer Sitzung mit `--model opus` in eigenem Worktree starten (Start-Regel Epic #160). Tab `wC:t1B` nicht schließen.
+- Am Prüfer geprüft: unbekanntes Feld → „… ist im Format nicht vorgesehen.“, fehlendes → „… fehlt, ist aber Pflicht.“; bekannte Unterobjekte (Schritt, Ziel, Stufe) werden auf unbekannte Felder geprüft, in unbekannte Felder geht er nicht hinein.
