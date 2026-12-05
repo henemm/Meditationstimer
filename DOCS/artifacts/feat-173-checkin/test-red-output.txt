@@ -1,0 +1,33 @@
+RED #173 Unit (2026-12-05): Das Test-Target kompiliert nicht, weil die Spec-Bausteine fehlen.
+
+Befehl: xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer"
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2'
+  -only-testing:LeanHealthTimerTests/CheckInTests -only-testing:LeanHealthTimerTests/TrackerDayEntriesTests
+  -only-testing:LeanHealthTimerTests/ChallengeTrackerFilterTests -only-testing:LeanHealthTimerTests/HabitStripTests
+Ergebnis: exit 65, "Testing cancelled because the build failed", 0 Tests ausgefuehrt.
+
+Fehlende Spec-Bausteine (jeweils mehrfach gemeldet):
+  - TrackerLevel.checkInLevels
+  - Tracker.isCheckIn
+  - TrackerPreset.PresetCategory.checkIn
+  - ChallengeTodayItem.AnswerKind, .answer, .trackerID
+  - ChallengeTodayState.listTrackers(from:)   (checkInItems folgt als Folgefehler, sobald die Typen stehen)
+  - CheckInWriter
+Nicht gemeldet, aber ebenfalls vom Compiler noch nicht erreicht: ChallengeTodayItem.scaleValue, ChallengeTodayState.checkInItems.
+Die vier Tests in TrackerDayEntriesTests (Check-in-Anzeige) haengen an der Vorlage "Check-in" und laufen erst nach dem Build.
+
+=== Fehler mit Pfad (aus xcodebuild) ===
+LeanHealthTimerTests/ChallengeTrackerFilterTests.swift:121:31: error: value of type 'Tracker' has no member 'isCheckIn'
+LeanHealthTimerTests/ChallengeTrackerFilterTests.swift:123:44: error: type 'ChallengeTodayState' has no member 'listTrackers'
+LeanHealthTimerTests/CheckInTests.swift:83:35: error: type 'TrackerLevel' has no member 'checkInLevels'
+LeanHealthTimerTests/CheckInTests.swift:93:25: error: value of type 'Tracker' has no member 'isCheckIn'
+LeanHealthTimerTests/CheckInTests.swift:100:51: error: value of type 'Tracker' has no member 'isCheckIn'
+LeanHealthTimerTests/CheckInTests.swift:121:47: error: type 'TrackerLevel' has no member 'checkInLevels'
+LeanHealthTimerTests/CheckInTests.swift:134:53: error: type 'TrackerPreset.PresetCategory' has no member 'checkIn'
+LeanHealthTimerTests/CheckInTests.swift:148:61: error: type 'ChallengeTodayItem' has no member 'AnswerKind'
+LeanHealthTimerTests/CheckInTests.swift:224:28: error: value of type 'ChallengeTodayItem' has no member 'answer'
+LeanHealthTimerTests/CheckInTests.swift:225:27: error: value of type 'ChallengeTodayItem' has no member 'trackerID'
+LeanHealthTimerTests/CheckInTests.swift:240:22: error: cannot find 'CheckInWriter' in scope
+LeanHealthTimerTests/CheckInTests.swift:347:40: error: type 'ChallengeTodayState' has no member 'listTrackers'
+LeanHealthTimerTests/HabitStripTests.swift:276:31: error: value of type 'Tracker' has no member 'isCheckIn'
+(Auszug; weitere gleichartige Zeilen in CheckInTests.swift: 85, 86, 104, 146, 231, 232, 252-332)

@@ -106,4 +106,20 @@ final class ChallengeTrackerFilterTests: XCTestCase {
         XCTAssertEqual(Set(strip.map(\.name)), Set(expectedStrip.map(\.name)))
         XCTAssertTrue(strip.contains { $0.name == "Wasser von Claude" })
     }
+
+    /// Verhalten (#173 AC-8): Ein Check-in bleibt im Filter fuer Kalender, Tagesblatt und Auswahl sichtbar;
+    /// nur die Gewohnheiten-Liste im Tracker-Reiter blendet ihn aus (`ChallengeTodayState.listTrackers`).
+    func testChallengeFilterStillIncludesCheckIn() throws {
+        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Check-in" }, "Vorlage Check-in fehlt")
+        let checkIn = preset.createTracker()
+        context.insert(checkIn)
+        make("Eigener")
+        try context.save()
+
+        let visible = try context.fetch(FetchDescriptor<Tracker>(predicate: ChallengeTrackerFilter.visible))
+        XCTAssertTrue(visible.contains { $0.id == checkIn.id }, "Check-in muss im Filter bleiben")
+        XCTAssertTrue(checkIn.isCheckIn)
+        let all = try context.fetch(FetchDescriptor<Tracker>())
+        XCTAssertFalse(ChallengeTodayState.listTrackers(from: all).contains { $0.id == checkIn.id })
+    }
 }
