@@ -18,6 +18,16 @@ Quelle: Vorgaben des Product Owners Henning (Stand 2026-11-08).
 - Beim Problem bleiben: erst klären, was erreicht werden soll, bevor Detailfragen gestellt werden. Rechte (was Claude darf) und
   Ort der Wahrheit (wer führt) sind getrennte Fragen.
 
+## Ziel vor Ticket (PO-Vorgabe 05.12.2026)
+
+- Anlass #171 „Aufgabe zum Abhaken“: bis zum Entwurf getrieben, obwohl die Impuls-Karte genau das schon kann (Text + Abschließen).
+  Henning: „Es ist doch generell zu erkennen, dass du schon zum mehrfachen Mal dahin gelaufen bist, irgendwelche individuellen
+  Dinge erledigen zu wollen, anstatt dem eigentlichen Ziel zu folgen.“
+- Ursachen: ADR 0001 zählte die Tageskarte als Liste von Einzelfällen auf; Epic #160 schnitt je Listeneintrag ein Ticket; der
+  Ablauf fragte nur „wie baue ich das Ticket“, nie „kann die App das schon“. Ein weiteres ADR hilft dagegen nicht.
+- Regel: Vor jedem Umbau-Ticket Grundform, vorhandene Fähigkeit und echten Unterschied benennen; bleibt nur Kosmetik, wird nicht
+  gebaut. Tickets beschreiben Fähigkeiten einer Grundform, keine Einzelfälle.
+
 ## Vorgehen bei Fehlern und Änderungen
 
 1. Zuerst im Internet recherchieren: wörtliche Fehlermeldung, Stand der Apple-Schnittstelle in der Zielversion, WWDC/Doku, Fallberichte.

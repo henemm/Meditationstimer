@@ -25,7 +25,7 @@ Einschränkung: Die Recherche stützt sich überwiegend auf App-Store-Texte, nic
 Variante V1, schrittweise: Inhalte folgen vier Grundformen mit festen Abspiel-Regeln. Claude und Henning befüllen sie frei; Darstellung und Klang wählen sie aus festen Vorgaben.
 
 1. **Ablauf:** Abschnitte oder Schritte mit Dauer oder Wiederholungen; Muster je Abschnitt; „halten bis Tippen“; Seitenwechsel; Intervallglocken; Einstiegstext. Darstellung und Klang sind auswählbare Vorgaben, keine Freiwerte. Atem, Workout und Meditation sind Spezialfälle davon.
-2. **Erfassung:** Tageskarte (Impuls, Frage mit Notiz, Aufgabe, Ziel mit Fortschritt); Check-in (eigene Frage, Skala 1 bis 5, Notiz); Stimmung und Dankbarkeit als Vorlagen.
+2. **Erfassung:** Tageskarte (Präzisierung 2026-12-05 unten: Text + Antwortart + Erledigt-Regel; Impuls, Frage, Ziel sind Befüllungen); Check-in (eigene Frage, Skala 1 bis 5, Notiz); Stimmung und Dankbarkeit als Vorlagen.
 3. **Plan:** höchstens 6 Stufen nacheinander, je Stufe täglich oder n× pro Woche. Fortschritt in der Leiste über dem Kalender (Konzept §9.1, #50), keine eigene Wochenkarte. Ausgelassene Tage sind neutral.
 4. **Anstoß:** Erinnerung mit Ziel auf jeden Inhalt; „entfällt, wenn schon erledigt“ bleibt.
 
@@ -91,3 +91,20 @@ Der Umbau läuft in Epic #160 als Reihenfolge G1 bis G27 (Issues #161 bis #187),
 - **F** Lieferformat v2, zuletzt
 
 Die Einzelheiten stehen in den Issues, nicht in dieser ADR.
+
+
+## Präzisierung 2026-12-05: Tageskarte als Prinzip, nicht als Liste
+
+Anlass #171 (PO 2026-12-05): Die Aufzählung „Impuls, Frage mit Notiz, Aufgabe, Ziel“ wurde als Liste von Kartenarten gelesen und
+je Eintrag ein Ticket gebaut, obwohl „Aufgabe“ nur ein Impuls ist.
+
+Eine Tageskarte ist ein Text für einen Tag plus zwei Einstellungen:
+
+- **Antwortart:** keine (Notiz freiwillig im Abschluss-Blatt), Notiz auf der Karte (seit #170 `kind: question`), später Skala 1–5.
+- **Erledigt-Regel:** von Hand („Abschließen“) oder automatisch, wenn eine Quelle (Minuten Meditation/Workout oder Stand einer
+  Gewohnheit) einen Zielwert erreicht.
+
+Impuls und Aufgabe sind dieselbe Befüllung (keine Antwort, von Hand); Frage = Notiz auf der Karte, von Hand; Ziel = automatisch mit
+Quelle. Ziel als Tageskarte und Tagesziel als Stufeninhalt sind dasselbe Objekt. Der Check-in ist dieselbe Karte ohne Plan, täglich
+wiederkehrend, mit Antwortart Skala. Neue Wünsche werden als neue Antwortart oder neue Quelle beschrieben, nie als neue Kartenart.
+Das Feld `kind` aus #170 bleibt als Lieferangabe der Antwortart bestehen; weitere Werte nur für echte neue Antwortarten.
