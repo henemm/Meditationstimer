@@ -51,7 +51,21 @@ struct ClaudeTracker: Codable, Equatable {
 struct ClaudeChallenge: Equatable {
     struct Impulse: Codable, Equatable {
         enum Moment: String, Codable { case day, evening }
-        let text: String; let moment: Moment; let question: String?
+        /// #170: Art des Tages; weitere Werte spaeter (Aufgabe, Ziel). Unbekannte gespeicherte Werte gelten als Impuls.
+        enum Kind: String, Codable { case impulse, question }
+        let text: String; let moment: Moment; let question: String?; let kind: Kind
+
+        init(text: String, moment: Moment, question: String?, kind: Kind = .impulse) {
+            self.text = text; self.moment = moment; self.question = question; self.kind = kind
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            text = try c.decode(String.self, forKey: .text)
+            moment = try c.decode(Moment.self, forKey: .moment)
+            question = try c.decodeIfPresent(String.self, forKey: .question)
+            kind = (try? c.decodeIfPresent(Kind.self, forKey: .kind)) ?? .impulse
+        }
     }
     let itemId: String; let revision: Int; let title: String; let symbol: String; let description: String?
     let startDate: String; let days: Int; let impulses: [Impulse]
@@ -249,12 +263,21 @@ struct ClaudeDelivery: Equatable {
         var impulses: [ClaudeChallenge.Impulse] = []
         for entry in try Field.array(content, "impulses") {
             let o = try Field.object(entry, "impulses")
-            guard Set(o.keys).isSubset(of: ["text", "moment", "question"]),
+            guard Set(o.keys).isSubset(of: ["text", "moment", "question", "kind"]),
                   let moment = ClaudeChallenge.Impulse.Moment(rawValue: try Field.string(o, "moment")) else {
                 throw cannotRead("Ein Impuls der Challenge ist nicht lesbar.")
             }
+            let kind = o["kind"] == nil ? ClaudeChallenge.Impulse.Kind.impulse
+                : ClaudeChallenge.Impulse.Kind(rawValue: try Field.string(o, "kind"))
             let question = o["question"] == nil ? nil : try Field.string(o, "question")
-            impulses.append(ClaudeChallenge.Impulse(text: try Field.string(o, "text"), moment: moment, question: question))
+            let text = try Field.string(o, "text")
+            guard let kind, kind == .impulse || question == nil else {
+                throw cannotRead("Ein Tag der Challenge hat eine unbekannte Art oder ein unzulässiges Feld \"question\".")
+            }
+            guard kind == .impulse || (1...300).contains(text.count) else {
+                throw cannotRead("Die Frage eines Tages ist leer oder länger als 300 Zeichen.")
+            }
+            impulses.append(ClaudeChallenge.Impulse(text: text, moment: moment, question: question, kind: kind))
         }
         guard impulses.count == days else { throw cannotRead("Die Challenge braucht genau einen Impuls je Tag.") }
         let start = try Field.string(r, "startDate")

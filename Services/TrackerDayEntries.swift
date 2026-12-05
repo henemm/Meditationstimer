@@ -24,6 +24,7 @@ enum TrackerDayEntries {
         let name: String
         let icon: String
         let entry: Entry?
+        var challengeItemId: String? = nil
 
         var id: UUID { trackerID }
     }
@@ -58,11 +59,23 @@ enum TrackerDayEntries {
                     trackerID: item.tracker.id,
                     name: item.tracker.name,
                     icon: item.tracker.icon,
-                    entry: item.days[day].flatMap { entry(for: item.tracker, logs: $0) }
+                    entry: item.days[day].flatMap { entry(for: item.tracker, logs: $0) },
+                    challengeItemId: item.tracker.challengeItemId
                 )
             }
         }
         return result
+    }
+
+    /// #170: Fragetext des Tages einer Challenge (aus dem gespeicherten Rahmen), sonst nil (Impuls-Tag, kein Rahmen, ausserhalb).
+    static func question(challengeItemId: String?, day: Date, frames: [ClaudeStoredChallenge],
+                         calendar: Calendar) -> String? {
+        guard let id = challengeItemId, let frame = frames.first(where: { $0.claude.itemId == id }),
+              let start = ChallengeProgress.startDay(from: frame.startDate, calendar: calendar),
+              let index = calendar.dateComponents([.day], from: start, to: calendar.startOfDay(for: day)).day,
+              frame.impulses.indices.contains(index), index < frame.days,
+              frame.impulses[index].kind == .question else { return nil }
+        return frame.impulses[index].text
     }
 
     // MARK: - Helpers

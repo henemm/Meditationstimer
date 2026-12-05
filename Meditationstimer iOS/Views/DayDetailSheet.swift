@@ -14,6 +14,7 @@ struct DayDetailSheet: View {
     let mindfulnessMinutes: Double
     let workoutMinutes: Double
     var habitRows: [TrackerDayEntries.Row] = []
+    @State private var challengeFrames: [ClaudeStoredChallenge] = []
     @Environment(\.dismiss) private var dismiss
 
     @State private var sessions: [ActivitySession] = []
@@ -139,6 +140,7 @@ struct DayDetailSheet: View {
         }
         .onAppear {
             loadSessions()
+            challengeFrames = ClaudeStore.loadChallenges(from: .standard)
         }
     }
 
@@ -151,7 +153,8 @@ struct DayDetailSheet: View {
                 .accessibilityIdentifier("dayDetail.habitsSection")
 
             ForEach(habitRows) { row in
-                HabitRow(row: row)
+                HabitRow(row: row, question: TrackerDayEntries.question(
+                    challengeItemId: row.challengeItemId, day: date, frames: challengeFrames, calendar: calendar))
             }
         }
     }
@@ -442,6 +445,7 @@ struct SessionRow: View {
 // MARK: - HabitRow
 struct HabitRow: View {
     let row: TrackerDayEntries.Row
+    var question: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -457,10 +461,16 @@ struct HabitRow: View {
                     Text(entry.value)
                         .font(.caption)
                         .accessibilityIdentifier("dayDetail.habitValue.\(row.trackerID.uuidString)")
+                    if let question {
+                        Text(question)
+                            .font(.caption.weight(.medium))
+                            .accessibilityIdentifier("dayDetail.habitQuestion.\(row.trackerID.uuidString)")
+                    }
                     if let note = entry.note {
-                        Text(note)
+                        Text(question == nil ? note : "„\(note)“")
                             .font(.caption)
                             .foregroundColor(.secondary)
+                            .accessibilityIdentifier("dayDetail.habitNote.\(row.trackerID.uuidString)")
                     }
                 } else {
                     Text("kein Eintrag")

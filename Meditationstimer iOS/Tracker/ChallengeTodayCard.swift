@@ -4,11 +4,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ChallengeTodayItem: Equatable, Identifiable {
     enum Phase: Equatable { case upcoming, running, closing }
     enum Dot: Equatable { case done, today, neutral }
-    let itemId, title, symbol: String
+    let itemId, title, symbol, startDate: String
     let description: String?
     let phase: Phase
     let day, totalDays: Int
@@ -35,7 +36,7 @@ enum ChallengeTodayState {
             func make(_ phase: ChallengeTodayItem.Phase, isDone: Bool = false, note: String? = nil,
                       dots: [ChallengeTodayItem.Dot] = [], startsOn: String? = nil) -> ChallengeTodayItem {
                 let impulse = phase == .running ? p.impulseIndex.map { frame.impulses[$0] } : nil
-                return ChallengeTodayItem(itemId: id, title: frame.title, symbol: frame.symbol,
+                return ChallengeTodayItem(itemId: id, title: frame.title, symbol: frame.symbol, startDate: frame.startDate,
                                           description: frame.description, phase: phase, day: p.day,
                                           totalDays: p.totalDays, impulse: impulse, isDone: isDone,
                                           todayNote: note, dots: dots, startsOnText: startsOn)
@@ -50,6 +51,12 @@ enum ChallengeTodayState {
             }
             return calendar.date(byAdding: .day, value: 1, to: p.lastDay) == todayKey ? make(.closing) : nil
         }
+    }
+
+    /// #170: Entscheidung beim Abschliessen aus der Karte: Feld nur bei erfolgreichem Schreiben leeren.
+    static func submitInlineNote(_ text: String, write: (String) -> Bool) -> (clearField: Bool, done: Bool) {
+        let ok = write(text)
+        return (ok, ok)
     }
 
     /// Je Tag ein Punkt: erledigt gruen, heute offen blau, sonst (ausgelassen oder kuenftig) neutral.
@@ -92,6 +99,11 @@ struct ChallengeTodaySection: View {
 struct ChallengeTodayCard: View {
     let item: ChallengeTodayItem
     let onOpen: () -> Void
+    @Environment(\.modelContext) private var modelContext
+    @State private var inlineNote = ""
+    @State private var saved = false
+
+    private var isQuestion: Bool { item.impulse?.kind == .question }
 
     var body: some View {
         GlassCard {
@@ -122,6 +134,7 @@ struct ChallengeTodayCard: View {
             Spacer()
             if item.phase != .closing {
                 Text(item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
+                     : isQuestion ? LocalizedStringKey("Frage · Tag \(item.day) von \(item.totalDays)")
                      : LocalizedStringKey("Tag \(item.day) von \(item.totalDays)"))
                     .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
             }
@@ -143,7 +156,7 @@ struct ChallengeTodayCard: View {
             }
             .font(.caption).foregroundStyle(.secondary)
             .accessibilityElement(children: .combine).accessibilityIdentifier("challengeMoment")
-            Text(impulse.text).accessibilityIdentifier("challengeImpulseText")
+            Text(impulse.text).accessibilityIdentifier(isQuestion ? "challengeQuestionText" : "challengeImpulseText")
         }
         if item.isDone {
             Button(action: onOpen) {
@@ -154,9 +167,25 @@ struct ChallengeTodayCard: View {
                 Text(verbatim: "„\(note)“").font(.subheadline).italic().foregroundStyle(.secondary)
                     .accessibilityIdentifier("challengeDoneNote")
             }
+        } else if isQuestion {
+            TextField("Notiz …", text: $inlineNote).accessibilityIdentifier("challengeInlineNote")
+            Button(action: submitInline) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule).controlSize(.small).accessibilityIdentifier("challengeCompleteButton")
+                .sensoryFeedback(.success, trigger: saved)
         } else {
             Button(action: onOpen) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule).controlSize(.small).accessibilityIdentifier("challengeCompleteButton")
         }
+    }
+
+    private func submitInline() {
+        let now = Date()
+        let result = ChallengeTodayState.submitInlineNote(inlineNote) { note in
+            ChallengeEntryWriter(context: modelContext).complete(
+                itemId: item.itemId, title: item.title, symbol: item.symbol, startDate: item.startDate,
+                days: item.totalDays, day: now, note: note, today: now, calendar: .current)
+        }
+        if result.clearField { inlineNote = "" }
+        if result.done { saved.toggle() }
     }
 }
