@@ -76,6 +76,41 @@ The system SHALL use MeditationActivityAttributes for Live Activity.
 - THEN only ContentState is updated (not attributes)
 - AND updates happen via Activity.update(using:)
 
+### Requirement: Workout-Schrittanzeige (#169, Epic #160 G9)
+Bei Workout-Programmen SHALL Sperrbildschirm und Dynamic Island den aktuellen Schritt zeigen. Atem folgt in #202.
+
+#### Scenario: Schritt-Felder in ContentState
+- GIVEN ein Workout-Programm läuft
+- WHEN die App ContentState setzt
+- THEN trägt er sechs optionale Felder (in beiden Kopien von `MeditationActivityAttributes.swift` identisch, App und Widget):
+  - `stepLabel: String?` – Übungsname, bei „Beide Seiten“ mit Zusatz „· Rechts“/„· Links“; beim Wechsel „⇄ Seite wechseln“
+  - `stepKind: String?` – `timed` (Zeitübung), `reps` (Wiederholungen), `switch` (Wechsel-Fenster); `nil` = keine Schrittzeile
+  - `stepReps: Int?` – Zielanzahl, Anzeige „12×“ (nur `reps`)
+  - `stepStartDate: Date?` – Schrittbeginn für den Aufwärtszähler (nur `reps`, laufend)
+  - `stepElapsed: Int?` – eingefrorene Sekunden, gesetzt statt `stepStartDate`, solange pausiert
+  - `totalOpen: Bool?` – true, solange ab dem aktuellen Schritt noch eine offene Wiederholungsübung kommt
+
+#### Scenario: Darstellung
+- GIVEN `stepKind != nil`
+- THEN zeigt das Widget eine farbige Schrittzeile mit `stepLabel`
+- AND bei `reps` „N×“ plus Aufwärtszähler (pausiert eingefroren auf `stepElapsed`)
+- AND bei `switch` das Symbol `arrow.left.arrow.right` und den Wechsel-Countdown (`phaseEndDate`)
+- AND bei Erholung bleibt `stepKind` nil (heutige Darstellung)
+
+#### Scenario: Programm-Restzeit bei offenen Wiederholungen
+- GIVEN `totalOpen == true`
+- THEN ist die Programm-Restzeit ausgeblendet (sie wäre bei Wiederholungsübungen ohne festes Ende falsch)
+
+#### Scenario: staleDate
+- GIVEN die App aktualisiert die Activity
+- THEN ist `staleDate` nil bei `reps`-Schritten oder pausiert (kein festes Ende)
+- AND sonst jetzt + 15 s (`LiveActivityController.staleDate(step:isPaused:now:)`)
+
+#### Scenario: Abwärtskompatibilität
+- GIVEN ein alter ContentState (JSON) ohne Schritt-Felder
+- THEN dekodiert er ohne Fehler (alle sechs Felder optional) und zeigt die bisherige Darstellung
+- AND `LiveActivityController.start/update` nehmen `step: LiveStepFields = .none`; Aufrufer ohne Schritt (Meditation, Atem, freies Workout) bleiben unverändert
+
 ### Requirement: Home Screen Widget (NOT IMPLEMENTED)
 The Home Screen widget is **placeholder only** - not yet developed.
 
@@ -128,6 +163,10 @@ The system SHALL provide Control Center widget on iOS 18+.
 - **Bundle:** `MeditationstimerWidgetBundle` with `@main` entry point
 - **Attributes File:** `MeditationActivityAttributes.swift` shared with main app
 - **Timer Logic:** `LiveActivityTimerLogic.swift` for countdown calculations
+
+## Changelog
+
+- 2026-12-05: Workout-Schrittanzeige (ContentState-Schrittfelder, totalOpen, staleDate, Abwärtskompatibilität) ergänzt (#169)
 
 Reference Standards:
 - `.agent-os/standards/swiftui/lifecycle-patterns.md`

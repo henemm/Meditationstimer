@@ -8,6 +8,21 @@
 
 import Foundation
 
+/// #169: Schritt-Felder fuer Sperrbildschirm und Dynamic Island (nil = heutige Darstellung).
+struct LiveStepFields: Equatable {
+    var stepLabel: String?
+    var stepKind: String?
+    var stepReps: Int?
+    var stepStartDate: Date?
+    var stepElapsed: Int?
+    var totalOpen: Bool?
+
+    static let none = LiveStepFields()
+
+    /// Fortsetzen nach Pause: der Aufwaertszaehler laeuft ab dem eingefrorenen Wert weiter.
+    static func resumedStart(now: Date, elapsed: Int) -> Date { now.addingTimeInterval(-TimeInterval(elapsed)) }
+}
+
 #if os(iOS)
 import ActivityKit
 import SwiftUI
@@ -47,7 +62,7 @@ final class LiveActivityController: ObservableObject {
 
     /// Start a Live Activity. Pass an optional `ownerId` to identify the caller.
     /// When another owner already holds the activity, this will end the previous activity and start a new one.
-    func start(title: String, phase: Int, endDate: Date, phaseEndDate: Date? = nil, ownerId: String? = nil) {
+    func start(title: String, phase: Int, endDate: Date, phaseEndDate: Date? = nil, ownerId: String? = nil, step: LiveStepFields = .none) {
         guard !isPreview else { 
             print("🔍 [LiveActivity] PREVIEW MODE - start skipped")
             return 
@@ -64,12 +79,13 @@ final class LiveActivityController: ObservableObject {
         }
         if #available(iOS 16.1, *), ActivityAuthorizationInfo().areActivitiesEnabled {
             let attributes = MeditationAttributes(title: title)
-            let state = MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: ownerId, isPaused: false, phaseEndDate: phaseEndDate)
+            let state = MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: ownerId, isPaused: false, phaseEndDate: phaseEndDate,
+                stepLabel: step.stepLabel, stepKind: step.stepKind, stepReps: step.stepReps, stepStartDate: step.stepStartDate, stepElapsed: step.stepElapsed, totalOpen: step.totalOpen)
             // Small retry loop for transient visibility/entitlement errors when requesting an Activity.
             var lastError: Error?
             for attempt in 1...2 {
                 do {
-                    print("🚀 [LiveActivity] START attempt \(attempt): owner=\(ownerId ?? "nil"), title='\(title)', phase=\(phase), ends=\(endDate)")
+                    print("🚀 [LiveActivity] START attempt \(attempt): owner=\(ownerId ?? "nil"), title='\(title)', phase=\(phase), ends=\(endDate), stepKind=\(step.stepKind ?? "nil")")
                     activity = try Activity.request(
                         attributes: attributes,
                         content: ActivityContent(state: state, staleDate: nil)
@@ -99,7 +115,7 @@ final class LiveActivityController: ObservableObject {
 
     /// Request to start a Live Activity. If another owner holds the activity, returns `.conflict`.
     /// The caller (UI) should prompt the user and call `forceStart` if the user confirms.
-    func requestStart(title: String, phase: Int, endDate: Date, phaseEndDate: Date? = nil, ownerId: String?) -> StartResult {
+    func requestStart(title: String, phase: Int, endDate: Date, phaseEndDate: Date? = nil, ownerId: String?, step: LiveStepFields = .none) -> StartResult {
         print("📋 [LiveActivity] REQUEST START: owner=\(ownerId ?? "nil"), currentOwner=\(self.ownerId ?? "nil"), hasActivity=\(activity != nil)")
         // If there's an existing active activity owned by someone else, report conflict
         if let existingOwner = self.ownerId, existingOwner != ownerId, activity != nil {
@@ -109,13 +125,13 @@ final class LiveActivityController: ObservableObject {
         // No conflict — invoke the existing start path asynchronously
         print("✅ [LiveActivity] NO CONFLICT: starting activity for owner=\(ownerId ?? "nil")")
         Task { @MainActor in
-            self.start(title: title, phase: phase, endDate: endDate, phaseEndDate: phaseEndDate, ownerId: ownerId)
+            self.start(title: title, phase: phase, endDate: endDate, phaseEndDate: phaseEndDate, ownerId: ownerId, step: step)
         }
         return .started
     }
 
     /// Forcefully end any existing activity and start a new one for `ownerId`.
-    func forceStart(title: String, phase: Int, endDate: Date, phaseEndDate: Date? = nil, ownerId: String?) {
+    func forceStart(title: String, phase: Int, endDate: Date, phaseEndDate: Date? = nil, ownerId: String?, step: LiveStepFields = .none) {
         Task { @MainActor in
             #if DEBUG
             print("[LiveActivity] forceStart requested by owner=\(ownerId ?? "nil") title=\(title) phase=\(phase)")
@@ -129,11 +145,11 @@ final class LiveActivityController: ObservableObject {
                 self.ownerId = nil
                 self.ownerTitle = nil
             }
-            self.start(title: title, phase: phase, endDate: endDate, phaseEndDate: phaseEndDate, ownerId: ownerId)
+            self.start(title: title, phase: phase, endDate: endDate, phaseEndDate: phaseEndDate, ownerId: ownerId, step: step)
         }
     }
 
-    func update(phase: Int, endDate: Date, phaseEndDate: Date? = nil, isPaused: Bool = false) async {
+    func update(phase: Int, endDate: Date, phaseEndDate: Date? = nil, isPaused: Bool = false, step: LiveStepFields = .none) async {
         guard !isPreview else { 
             print("🔍 [LiveActivity] PREVIEW MODE - update skipped")
             return 
@@ -144,12 +160,13 @@ final class LiveActivityController: ObservableObject {
                 print("⚠️ [LiveActivity] UPDATE called but NO ACTIVE ACTIVITY (ignored)")
                 return
             }
-            let state = MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: self.ownerId, isPaused: isPaused, phaseEndDate: phaseEndDate)
+            let state = MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: self.ownerId, isPaused: isPaused, phaseEndDate: phaseEndDate,
+                stepLabel: step.stepLabel, stepKind: step.stepKind, stepReps: step.stepReps, stepStartDate: step.stepStartDate, stepElapsed: step.stepElapsed, totalOpen: step.totalOpen)
             // For background updates, set staleDate to ensure the update is processed
             // staleDate tells the system when this content becomes stale and needs updating
-            // Use reasonable staleDate for Atem phase updates
-            let staleDate = Date().addingTimeInterval(15) // 15 seconds from now
-            print("🔄 [LiveActivity] UPDATE: phase=\(phase), ends=\(endDate), paused=\(isPaused), owner=\(self.ownerId ?? "nil"), staleDate=\(staleDate)")
+            // #169: offene (reps) oder pausierte Schritte haben kein Ende -> nil
+            let staleDate = Self.staleDate(step: step, isPaused: isPaused, now: Date())
+            print("🔄 [LiveActivity] UPDATE: phase=\(phase), ends=\(endDate), paused=\(isPaused), owner=\(self.ownerId ?? "nil"), staleDate=\(staleDate.map { "\($0)" } ?? "nil"), stepKind=\(step.stepKind ?? "nil")")
             await activity?.update(ActivityContent(state: state, staleDate: staleDate))
         }
     }
@@ -196,6 +213,11 @@ final class LiveActivityController: ObservableObject {
         for activity in stale {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
+    }
+
+    /// #169: staleDate nil bei offenen (reps) oder pausierten Schritten, sonst jetzt + 15 s.
+    nonisolated static func staleDate(step: LiveStepFields, isPaused: Bool, now: Date) -> Date? {
+        isPaused || step.stepKind == "reps" ? nil : now.addingTimeInterval(15)
     }
 
     // Watchdog removed — automatic auto-stop disabled

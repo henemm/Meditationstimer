@@ -143,5 +143,93 @@ final class LiveActivityContentStateTests: XCTestCase {
 
         XCTAssertEqual(state1, state2, "States mit gleichem phaseEndDate (nil) sollen gleich sein")
     }
+
+    // MARK: - #169 Schritt-Felder (AC-1 bis AC-3)
+
+    private func decodeState(_ json: String) throws -> MeditationAttributes.ContentState {
+        try JSONDecoder().decode(MeditationAttributes.ContentState.self, from: Data(json.utf8))
+    }
+
+    /// AC-1: Alte JSON ohne die sechs neuen Felder bleibt gueltig (mit und ohne phaseEndDate).
+    func testContentState_decode_withoutStepFields_backwardCompatible() throws {
+        let withoutPhase = try decodeState(#"{"endDate": 1000000000, "phase": 1, "isPaused": false}"#)
+        let withPhase = try decodeState(
+            #"{"endDate": 1000000000, "phase": 2, "isPaused": true, "ownerId": "WorkoutsTab", "phaseEndDate": 999999990}"#)
+        for state in [withoutPhase, withPhase] {
+            XCTAssertNil(state.stepLabel)
+            XCTAssertNil(state.stepKind)
+            XCTAssertNil(state.stepReps)
+            XCTAssertNil(state.stepStartDate)
+            XCTAssertNil(state.stepElapsed)
+            XCTAssertNil(state.totalOpen)
+        }
+        XCTAssertNil(withoutPhase.phaseEndDate)
+        XCTAssertEqual(withoutPhase.phase, 1)
+        XCTAssertFalse(withoutPhase.isPaused)
+        XCTAssertNotNil(withPhase.phaseEndDate)
+        XCTAssertEqual(withPhase.phase, 2)
+        XCTAssertTrue(withPhase.isPaused)
+        XCTAssertEqual(withPhase.ownerId, "WorkoutsTab")
+    }
+
+    /// AC-2: Round-Trip mit allen sechs Feldern; alle nil kodieren keinen der sechs Schluessel.
+    func testContentState_stepFields_roundTrip() throws {
+        let start = Date(timeIntervalSince1970: 1_000_000_000)
+        var full = MeditationAttributes.ContentState(endDate: start.addingTimeInterval(600), phase: 1,
+                                                     ownerId: "WorkoutsTab", isPaused: false, phaseEndDate: nil)
+        full.stepLabel = "Ausfallschritt · Rechts"
+        full.stepKind = "reps"
+        full.stepReps = 12
+        full.stepStartDate = start
+        full.stepElapsed = 42
+        full.totalOpen = true
+        let decoded = try JSONDecoder().decode(MeditationAttributes.ContentState.self,
+                                               from: JSONEncoder().encode(full))
+        XCTAssertEqual(decoded.stepLabel, "Ausfallschritt · Rechts")
+        XCTAssertEqual(decoded.stepKind, "reps")
+        XCTAssertEqual(decoded.stepReps, 12)
+        XCTAssertEqual(decoded.stepStartDate, start)
+        XCTAssertEqual(decoded.stepElapsed, 42)
+        XCTAssertEqual(decoded.totalOpen, true)
+
+        let empty = MeditationAttributes.ContentState(endDate: start, phase: 1, ownerId: nil, isPaused: false,
+                                                      phaseEndDate: nil)
+        let json = try XCTUnwrap(String(data: JSONEncoder().encode(empty), encoding: .utf8))
+        for key in ["stepLabel", "stepKind", "stepReps", "stepStartDate", "stepElapsed", "totalOpen"] {
+            XCTAssertFalse(json.contains(key), "Schluessel \(key) steht im JSON trotz nil: \(json)")
+        }
+    }
+
+    /// AC-3: Beide Attribut-Kopien deklarieren dieselben ContentState-Felder (inkl. der sechs neuen).
+    func testAttributeCopiesDeclareIdenticalContentStateFields() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        func fields(_ relative: String) throws -> [String] {
+            let text = try String(contentsOf: root.appendingPathComponent(relative), encoding: .utf8)
+            let lines = text.components(separatedBy: "\n")
+            let start = try XCTUnwrap(lines.firstIndex { $0.contains("struct ContentState") }, "\(relative): ContentState fehlt")
+            var depth = 0
+            var seenOpen = false
+            var result: [String] = []
+            for line in lines[start...] {
+                let code = line.components(separatedBy: "//").first ?? ""
+                depth += code.filter { $0 == "{" }.count
+                if code.contains("{") { seenOpen = true }
+                let trimmed = code.trimmingCharacters(in: .whitespaces)
+                if depth == 1, trimmed.hasPrefix("var ") || trimmed.hasPrefix("let ") {
+                    result.append(trimmed.replacingOccurrences(of: " ", with: ""))
+                }
+                depth -= code.filter { $0 == "}" }.count
+                if seenOpen && depth <= 0 { break }
+            }
+            return result
+        }
+        let app = try fields("Meditationstimer iOS/MeditationActivityAttributes.swift")
+        let widget = try fields("MeditationstimerWidget/MeditationActivityAttributes.swift")
+        XCTAssertEqual(app, widget, "ContentState-Felder der beiden Kopien weichen ab")
+        let names = app.map { $0.dropFirst(3).prefix { $0 != ":" } }.map(String.init)
+        for name in ["stepLabel", "stepKind", "stepReps", "stepStartDate", "stepElapsed", "totalOpen"] {
+            XCTAssertTrue(names.contains(name), "Feld \(name) fehlt in den Kopien: \(names)")
+        }
+    }
 }
 #endif
