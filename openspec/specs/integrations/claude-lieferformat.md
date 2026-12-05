@@ -23,6 +23,9 @@ den beide Seiten in ihren automatischen Tests gleich beurteilen müssen.
 Was das Schema nicht ausdrücken kann (Bezüge, Dubletten, Kalenderdatum, Gesamtdauer), prüft nur der Prüfer.
 Maßgeblich ist der Prüfer; das Schema ist die lesbare Beschreibung und lehnt nie etwas ab, das der Prüfer annimmt.
 
+Siehe auch: Der Vertrag der Beschreibungen für die drei Bereiche (Meditation, Workout, Gewohnheiten) steht in `DOCS/vertrag/lieferformat.md`
+(#215, Beispiele `Contracts/deliveries/vertrag/`, Prüfung `Scripts/test-vertrag.sh`); er setzt auf diesem Format auf.
+
 ## 1. Umschlag (Lieferung)
 
 | Feld | Pflicht | Regel |
