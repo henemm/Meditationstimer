@@ -180,3 +180,13 @@ Henning hat nach Ansicht der Entwurfsseite Weg **A, drei Rahmen** gewählt (Antw
 Neue sichtbare Texte laut Entwurf: Überschrift „Meditationen“ (ersetzt „Atemübungen“ im Reiter Meditation); im Abspieler „Abschnitt x von y · <Titel>“ für jede Meditation; im Workout-Abspieler „<Name des Teils> · Runde x / y“; auf der Karte „Stufe x von y · Tag x von y“, „x von y diese Woche“, „füllt sich von selbst“.
 
 Als Nächstes (noch nicht getan): ADR 0001 neu fassen (drei Bereiche mit je einem Rahmen; Plan und Erinnerung als Angaben an einem Inhalt), danach Epic #160 und seine Issues auf den Zuschnitt in elf Schritten umstellen (Tabelle im Kommentar „Schritt 3“).
+
+## Stand nach Phase 3 (05.12.2026): Spec freigegeben (Ampel grün, automatisch)
+
+Spec `DOCS/specs/features/konzept-209-app-nach-umbau.md`, Briefing `DOCS/briefings/konzept-209-app-nach-umbau.md`. Nächster Schritt: `/40-tdd-red #209` (Prüfskript `Scripts/test-konzept-209.sh` schreiben, rot zeigen).
+
+Hinweise der Spec-Prüfung, die beim Schreiben der Schritt-Issues zu beachten sind (keine Fehler der Spec, sie bleibt unverändert, sonst wird das Briefing ungültig):
+- S6: setzt auf der Vorarbeit #173 auf, die nicht auf main liegt; im Issue unter „Vorarbeit“ und „Abhängigkeiten“ nennen. Lieferprobe = nur „Schlaf-Check“; „Abendrückblick“ (Frage-Tage) ist ein zweiter Test.
+- S3: Beispiele für gelieferte Atemübung/Programm/Erinnerung betreffen Inhalte, die es heute schon als Lieferart gibt (v1); Lieferprobe bleibt die Challenge.
+- #173 trägt einen aktiven Claim einer anderen Sitzung (geprüft 05.12.); vor dem Umformulieren per SendMessage klären. Alle übrigen offenen Epic-Issues sind frei.
+- Tab der Vorgängerin (wC:t18) war schon geschlossen.
