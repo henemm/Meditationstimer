@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/features/feature-210-loeschen-beenden.md
+spec_sha256: ecc9db6ed15fe5cb59aea88875ddc5a081c996ea895cd951132b662ab6bb3655
+spec_frozen_sha256: 27543900f8269c75a480a2318aaec77eef3cea96446d34fee0e26fa9fc2a8578
+---
+
 # PO-Briefing: feat-210-loeschen
 
 - **Spec:** DOCS/specs/features/feature-210-loeschen-beenden.md
