@@ -1,0 +1,444 @@
+✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.337458ms)
+✔ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.362791ms)
+✔ Lieferproben: S1 bis S11 je genau einmal (0.072875ms)
+✔ Bereiche: je Bereich mindestens drei Beispiele (0.039167ms)
+✖ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (51.336292ms)
+✔ Ablehnung: s10-zazen-25-erinnerung.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (4.508709ms)
+✔ Ablehnung: s11-wim-hof-sperrbildschirm.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.8655ms)
+✔ Ablehnung: s2-wim-hof-runden.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.166125ms)
+✔ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (3.453167ms)
+✔ Ablehnung: s4-zazen-25.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.061375ms)
+✔ Ablehnung: s5-koerperreise-am-abend.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (1.96325ms)
+✔ Ablehnung: s6-schlaf-check.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.195833ms)
+✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (3.690875ms)
+✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (2.478167ms)
+✔ Ablehnung: s9-kraft-dreimal-die-woche.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (1.976542ms)
+✖ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (1.87775ms)
+✖ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (2.306042ms)
+✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (2.098416ms)
+✔ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (13.611667ms)
+✔ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.276125ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.167416ms)
+✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.234584ms)
+✔ newFields: jeder Name steht in felder.json (0.074458ms)
+✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.3355ms)
+✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (5.2705ms)
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (2.597208ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (11.123208ms)
+✖ program_create: Kraft zu Hause (Teile, reps, bothSides) wird angenommen und mit /2 gespeichert (69.228125ms)
+✖ program_create: AC-5 gespeicherter Eintrag gleicht program-kraft-zu-hause.json (ohne Kennungen und Zeitstempel) (28.246292ms)
+✔ program_create: Programm im Bestandsformat bleibt hhhaven.delivery/1 (26.751042ms)
+✖ program_create: Hüfte öffnen (bothSides) wird angenommen und mit /2 gespeichert (22.700375ms)
+✖ program_create: Physio (parts, reps, bothSides, hint) wird angenommen und mit /2 gespeichert (20.925333ms)
+✖ Claim AC-4: App mit Header 1 bekommt die Lieferung mit Teilen nicht, sie bleibt waiting; mit 1,2 schon (20.180292ms)
+✖ Ablehnung: Schritt ohne Ende (weder workSeconds noch reps) -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (20.042083ms)
+✖ Ablehnung: Schritt mit workSeconds und reps -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (21.221ms)
+✖ Ablehnung: parts zusammen mit rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (20.124166ms)
+✖ Ablehnung: weder parts noch rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (19.402666ms)
+✖ Ablehnung: 9 Teile -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (19.761792ms)
+✖ Ablehnung: 121 ausgerollte Schritte -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (19.560125ms)
+✖ Ablehnung: Gesamtzeit über 14 400 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (19.634625ms)
+✖ Ablehnung: reps 0 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (20.34025ms)
+✖ Ablehnung: reps 100 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (19.234667ms)
+✖ Ablehnung: bothSides kein Wahrheitswert -> isError, Pfad /items/0/parts/0/steps/0/bothSides, Ausweg, nichts gespeichert (20.579292ms)
+✖ catalog: Kraft zu Hause zählt 12 Schritte und 560 s über alle Teile (0.47925ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 24
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 604.612625
+
+✖ failing tests:
+
+test at test/vertrag.test.ts:185:5
+✖ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (51.336292ms)
+  AssertionError [ERR_ASSERTION]: s1-kraft-zu-hause.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/vertrag.test.ts:187:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:185:5
+✖ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (1.87775ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s1-huefte-oeffnen.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/steps/0/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/1/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/2/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/3/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/4/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/vertrag.test.ts:187:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:185:5
+✖ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (2.306042ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s1-physio-ruecken.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/vertrag.test.ts:187:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:301:1
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (2.597208ms)
+  AssertionError [ERR_ASSERTION]: program-huefte-oeffnen.json: [{"code":"FIELD_UNKNOWN","path":"/items/0/steps/0/bothSides","message":"Feld „bothSides“ ist im Format nicht vorgesehen.","hint":"Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/steps/1/bothSides","message":"Feld „bothSides“ ist im Format nicht vorgesehen.","hint":"Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/steps/2/bothSides","message":"Feld „bothSides“ ist im Format nicht vorgesehen.","hint":"Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/steps/3/bothSides","message":"Feld „bothSides“ ist im Format nicht vorgesehen.","hint":"Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/steps/4/bothSides","message":"Feld „bothSides“ ist im Format nicht vorgesehen.","hint":"Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/vertrag.test.ts:308:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:46:1
+✖ program_create: Kraft zu Hause (Teile, reps, bothSides) wird angenommen und mit /2 gespeichert (69.228125ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:51:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:62:1
+✖ program_create: AC-5 gespeicherter Eintrag gleicht program-kraft-zu-hause.json (ohne Kennungen und Zeitstempel) (28.246292ms)
+  Error: program_create lieferte einen Fehler: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at json (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/mcp-client.ts:30:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:65:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/workout-teile.test.ts:84:3
+✖ program_create: Hüfte öffnen (bothSides) wird angenommen und mit /2 gespeichert (22.700375ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/steps/0/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/1/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/2/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/3/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/steps/4/bothSides: Feld „bothSides“ ist im Format nicht vorgesehen. Ausweg: Feld „bothSides“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:87:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:84:3
+✖ program_create: Physio (parts, reps, bothSides, hint) wird angenommen und mit /2 gespeichert (20.925333ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:87:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:95:1
+✖ Claim AC-4: App mit Header 1 bekommt die Lieferung mit Teilen nicht, sie bleibt waiting; mit 1,2 schon (20.180292ms)
+  Error: program_create lieferte einen Fehler: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at json (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/mcp-client.ts:30:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:98:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: Schritt ohne Ende (weder workSeconds noch reps) -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (20.042083ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/parts/1/steps/0 fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:132:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: Schritt mit workSeconds und reps -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (21.221ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/parts/1/steps/0 fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:132:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: parts zusammen mit rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (20.124166ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /parts.*rounds/s. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:134:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+    expected: /parts.*rounds/s,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: weder parts noch rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (19.402666ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /parts.*rounds/s. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n' +
+    '/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:134:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.',
+    expected: /parts.*rounds/s,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: 9 Teile -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (19.761792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /1 bis 8/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n' +
+    '/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:134:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.',
+    expected: /1 bis 8/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: 121 ausgerollte Schritte -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (19.560125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /121/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n' +
+    '/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:134:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.',
+    expected: /121/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: Gesamtzeit über 14 400 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (19.634625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /14400/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n' +
+    '/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:134:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.\n/items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.',
+    expected: /14400/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: reps 0 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (20.34025ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/parts/0/steps/0/reps fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:132:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: reps 100 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (19.234667ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/parts/0/steps/0/reps fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:132:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:128:3
+✖ Ablehnung: bothSides kein Wahrheitswert -> isError, Pfad /items/0/parts/0/steps/0/bothSides, Ausweg, nichts gespeichert (20.579292ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/parts/0/steps/0/bothSides fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/parts: Feld „parts“ ist im Format nicht vorgesehen. Ausweg: Feld „parts“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  /items/0/steps: Feld „steps“ fehlt, ist aber Pflicht. Ausweg: Feld „steps“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:132:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/workout-teile.test.ts:141:1
+✖ catalog: Kraft zu Hause zählt 12 Schritte und 560 s über alle Teile (0.47925ms)
+  AssertionError [ERR_ASSERTION]: {"id":"claude.kraft-zu-hause","name":"Kraft zu Hause","origin":"claude","steps":0,"durationSeconds":0}
+  
+  0 !== 12
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/server/test/workout-teile.test.ts:148:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 12,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

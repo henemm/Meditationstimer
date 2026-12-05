@@ -1,0 +1,80 @@
+{
+  "description": "Physio-Folge in drei Teilen mit Hinweisen.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "7a1c2a9e-3b7d-4c11-9a0e-5d2f8b4e7a33",
+    "source": "claude",
+    "createdAt": "2026-12-05T10:15:00Z",
+    "why": "Rücken in drei Schritten lockern und stabilisieren.",
+    "items": [
+      {
+        "kind": "program",
+        "itemId": "claude.physio-ruecken",
+        "revision": 1,
+        "name": "Rücken stabilisieren",
+        "symbol": "🧘",
+        "description": "Mobilisieren, Kräftigen, Dehnen. Vorschlag, kein medizinischer Rat.",
+        "parts": [
+          {
+            "name": "Mobilisieren",
+            "rounds": 1,
+            "steps": [
+              {
+                "exerciseId": "builtin.cat-cow",
+                "reps": 10,
+                "restSeconds": 10,
+                "hint": "Langsam mit dem Atem bewegen."
+              },
+              {
+                "exerciseId": "builtin.cobra-dehnung",
+                "workSeconds": 30,
+                "restSeconds": 15,
+                "hint": "Schultern weg von den Ohren, nur so weit wie angenehm."
+              }
+            ]
+          },
+          {
+            "name": "Kräftigen",
+            "rounds": 2,
+            "steps": [
+              {
+                "exerciseId": "builtin.glute-bridges",
+                "reps": 12,
+                "restSeconds": 30,
+                "hint": "Becken anheben, ohne ins Hohlkreuz zu gehen."
+              },
+              {
+                "exerciseId": "builtin.dead-bug",
+                "reps": 8,
+                "bothSides": true,
+                "restSeconds": 30,
+                "hint": "Unteren Rücken am Boden halten."
+              }
+            ]
+          },
+          {
+            "name": "Dehnen",
+            "rounds": 1,
+            "steps": [
+              {
+                "exerciseId": "builtin.sitzende-vorbeuge",
+                "workSeconds": 45,
+                "restSeconds": 10,
+                "hint": "Rücken lang, Atem fließen lassen."
+              },
+              {
+                "exerciseId": "builtin.kindspose",
+                "workSeconds": 60,
+                "restSeconds": 0,
+                "hint": "Stirn ablegen, ruhig ausatmen."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

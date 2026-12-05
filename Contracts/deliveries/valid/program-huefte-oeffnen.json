@@ -1,0 +1,61 @@
+{
+  "description": "Dehnprogramm mit Seitenwechsel und Hinweis je Schritt.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "7a1c2a9e-3b7d-4c11-9a0e-5d2f8b4e7a32",
+    "source": "claude",
+    "createdAt": "2026-12-05T10:15:00Z",
+    "why": "Hüfte lockern, je Seite.",
+    "items": [
+      {
+        "kind": "program",
+        "itemId": "claude.huefte-oeffnen",
+        "revision": 1,
+        "name": "Hüfte öffnen",
+        "symbol": "🤸",
+        "description": "Fünf Dehnungen, je Seite 45 Sekunden.",
+        "rounds": 1,
+        "steps": [
+          {
+            "exerciseId": "builtin.ausfallschritte",
+            "workSeconds": 45,
+            "restSeconds": 0,
+            "bothSides": true,
+            "hint": "Hüfte nach vorn sinken lassen."
+          },
+          {
+            "exerciseId": "builtin.schmetterlings-dehnung",
+            "workSeconds": 45,
+            "restSeconds": 0,
+            "bothSides": true,
+            "hint": "Knie sanft sinken lassen."
+          },
+          {
+            "exerciseId": "builtin.hueftkreisen",
+            "workSeconds": 45,
+            "restSeconds": 0,
+            "bothSides": true,
+            "hint": "Große, langsame Kreise."
+          },
+          {
+            "exerciseId": "builtin.beinpendel",
+            "workSeconds": 45,
+            "restSeconds": 0,
+            "bothSides": true,
+            "hint": "Locker aus der Hüfte schwingen."
+          },
+          {
+            "exerciseId": "builtin.kindspose",
+            "workSeconds": 45,
+            "restSeconds": 0,
+            "bothSides": true,
+            "hint": "Ruhig ausatmen."
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,6 @@
+testHuefteOeffnenLaeuftBisZumEndeMitHinweis exit 1
+testPhysioLaeuftBisZumEndeMitHinweis exit 1
+testEditorZeigtAusgerollteSchritteUndBehaeltTeile exit 1
+testProgrammOhneTeileZeigtBisherigeRundenzeile exit 0
+testRuecknahmeEntferntProgramm exit 1
+ALLDONE

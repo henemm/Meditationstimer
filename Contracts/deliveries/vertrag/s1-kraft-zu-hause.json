@@ -4,7 +4,7 @@
   "step": "S1",
   "area": "workout",
   "tool": "program_create",
-  "deliverableToday": false,
+  "deliverableToday": true,
   "newFields": [
     "parts"
   ],
