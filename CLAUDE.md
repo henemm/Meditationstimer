@@ -69,18 +69,7 @@ Die Keywords gibt Henning als getippte Freigabe der Produktergebnisse; sie sind 
 
 ## Agenten-Team (.claude/agents/)
 
-| Agent | Modell | Rolle | Wann |
-|-------|--------|-------|------|
-| **bug-intake** | Haiku | Strukturierte Bug-Erfassung | Phase 1 (Bugs) |
-| **user-advocate** | Haiku | User-Perspektive (kein Code!) | Phase 2 |
-| **bug-investigator** | Sonnet | Root Cause Analysis (5 parallel) | Phase 2 (Bugs) |
-| **feature-planner** | Sonnet | Technische Machbarkeit | Phase 2 (Features) |
-| **spec-writer** | Sonnet | Spezifikation erstellen | Phase 3 |
-| **qa-writer** | Sonnet | TDD RED Tests (kein Source-Code!) | Phase 4 |
-| **developer** | Sonnet | Implementation in Worktree | Phase 5 |
-| **implementation-validator** | Sonnet | Adversary (bricht, nicht validiert) | Phase 6 |
-| **test-runner** | Haiku | Tests ausfuehren + Report | Jederzeit |
-| **localizer** | Haiku | DE/EN Lokalisierung | Vor Commit |
+Rolle, Modell und Phase je Agent stehen im Kopf der Dateien in `.claude/agents/`.
 
 ### Informations-Isolation (KRITISCH)
 
@@ -195,25 +184,11 @@ Entwickler-Werkzeug, kein Teil der App.
 
 **Healthy Habits Haven (HHHaven)** — Meditation & Wellness App (SwiftUI)
 
-**Version:** 3.2.0 | **Xcode 27.0 / Swift 6.4** | **iOS 18.5+, watchOS 9.0+**
-
-### Architecture
-
-```
-iOS / watchOS / Widget Apps (UI)
-            |
-    Shared Service Layer (Services/)
-    - TwoPhaseTimerEngine, HealthKitManager
-    - StreakManager, GongPlayer
-            |
-    HealthKit, ActivityKit, WatchConnectivity
-```
-
 **Tracker-Datenbank (versioniert, #63):** Den Tracker-`ModelContainer` baut allein `TrackerStore.makeContainer` (`Services/TrackerSchema.swift`), nie direkt. Jede Schemaänderung braucht eine neue `TrackerSchemaVn` plus Stufe in `TrackerMigrationPlan`; `TrackerSchemaV1` bleibt eingefroren und wird nie geändert. Prüfung gegen den Altbestand: Fixture `LeanHealthTimerTests/Fixtures/tracker-v1/` (`TrackerSchemaMigrationTests`). Sichtbare Tracker-Listen (`@Query` für Liste, Erinnerungs-Auswahl, Gewohnheitsleiste) filtern mit `ChallengeTrackerFilter.visible` (`Services/ChallengeProgress.swift`), damit versteckte Challenge-Tracker nie auftauchen.
 
 **Inhaltsmodell (ADR 0001, #159):** Inhalte folgen vier Grundformen – Ablauf, Erfassung, Plan, Anstoß (`DOCS/adr/0001-inhaltsmodell-grundformen.md`); Umbau schrittweise in Epic #160.
 
-**Ablauf-Modell (G1, #161):** `Meditationstimer iOS/Models/FlowSpec.swift` (FlowSpec/FlowSection/FlowStep) mit reiner Leser-Brücke `FlowSpec(AtemView.Preset)` und `FlowSpec(WorkoutSet)`. Der Atem-Abspieler (`AtemView`) spielt seit #162 (G2) `FlowSpec(preset)` über `FlowCursor` ab (Schritt → Runde → Abschnitt); `AtemView.Preset` trägt optional `sections: [BreathSection]?` (bis 5 Abschnitte mit eigenem Muster und eigener Rundenzahl, Alt-Daten ohne Feld bleiben gültig). `FlowSpec(WorkoutSet)` hat noch keinen Aufrufer. Seit #163 (G3) kann ein Abschnitt „Halten bis Tippen“ sein (`BreathSection.untilTap`, `FlowStep` holdOut mit seconds 0 und untilTap true): endet nur per Tipp (Fehltipp-Sperre 1 s), zählt 0 zur Gesamtdauer, das Tagebuch speichert `holdSeconds`; der letzte Abschnitt ist nicht entfernbar. Neue Vorgaben brauchen einen Golden-Test in `FlowSpecBridgeTests`. Seit #164 (G4) hat jede Atem-Übung eine Darstellung: „Ringe“ (Standard, `Preset.display == nil`) oder „Kreis“ (`.circle`, optional, Alt-Daten bleiben gültig): ein gefüllter Kreis wächst im Sitzungsring beim Einatmen (`AtemView.circleScale` 0.35→1.0, Phasenwort in der Mitte); bei „Bewegung reduzieren“ feste Größe, Deckkraft folgt der Kurve (`circleOpacity`); „Halten bis Tippen“ zeigt den Kreis klein und voll deckend mit weißer Halte-Uhr, Hinweis `atem.session.holdHint` darunter; `applyBreath` (Claude-Aktualisierung) behält `display`. Kennungen: `atem.editor.display`, `atem.session.circle`, `atem.session.circleWord`, `atem.session.holdHint`. Seit #165 (G5) kann eine Workout-Übung statt einer Zeit eine Anzahl Wiederholungen haben (`WorkoutPhase.reps`, optional, 1…99, Alt-Daten ohne Feld bleiben gültig): Der Editor schaltet zwischen Zeit und Anzahl um, die Liste zeigt „12×“; im Training endet ein Wiederholungsschritt nur per Knopf „Fertig“ (`RepsFinishGate`: gesperrt in der ersten Sekunde und während Pause, kein Auto-Ende, kein Piepton), die Erholung bleibt zeitbasiert, der Schritt zählt 0 zur Gesamtdauer, und die Pausenzeit wird bei jedem Schrittwechsel zurückgesetzt; `FlowSpec(WorkoutSet)` bildet ihn als untilTap-Schritt mit reps ab. Kennungen: `workout.phaseEditor.modePicker`, `workout.phaseEditor.repsPicker`, `workout.training.doneButton`, `workout.training.repsCount`, `workout.training.repsLabel`. Seit #167 (G7) hat die offene Meditation Intervallglocken: Zeile „🔔 Glocke“ (`meditation.bellInterval`, Auswahl aus/1/2/3/5/10/15/20/30 min, `@AppStorage("bellEveryMinutes")`, 0 = aus) im Meditation-Tab; Brücke `FlowSpec(meditationMinutes:bellEveryMinutes:)` baut stille `rest`-Strecken mit `bell`-Schritten (Dauer 0) dazwischen, `bellOffsets` liest sie zurück. Reine Logik in `Models/IntervalBells.swift`: Glocken nur in Phase „Dauer“, nie zum Endzeitpunkt, nie im selben Durchlauf wie ein Gong; versäumte Glocken (> 3 s alt, z. B. nach Hintergrund) werden übersprungen, nie nachgeholt. Der Ring zeigt die Glockenzeitpunkte als Marken (`CircularRing.bellMarks`) und darunter „Glocke alle N Minuten“. Unbekannte `StepCue`-Rohwerte dekodieren zu `.rest`. Seit #166 (G6) kann eine Workout-Übung „Beide Seiten“ sein (`WorkoutPhase.bothSides`, optional, nur bei true kodiert, Alt-Daten bleiben gültig): erst rechte Seite, 5 s Wechselzeit (`WorkoutPhase.switchSeconds`, Ansage „Seite wechseln“ nach `speakExerciseNames`), dann linke Seite, dann die normale Pause; der Abspieler führt einen Seitenanteil `SidePart` (rechts, Wechsel, links) neben `currentPhase`, „Fertig“ gilt je Seite und nie in der Wechselzeit (`SideFinishGate`); `FlowStep.side` (`StepSide`) und die Brücke `FlowSpec(WorkoutSet)` bilden es als Arbeit rechts, Wechselschritt (5 s), Arbeit links ab. Kennungen: `workout.phaseEditor.bothSidesToggle`, `workout.training.sideLabel`, `workout.training.switchLabel`, `workout.training.switchNext`, `workout.training.switchCountdown`.
+**Ablauf-Modell (G1–G7, Epic #160):** Details zu FlowSpec, Atem-Abschnitten, Wiederholungen, Seitenwechsel und Intervallglocken stehen in `Meditationstimer iOS/CLAUDE.md` (lädt bei Arbeit im App-Ordner). Neue Teile des Ablauf-Modells dort ergänzen, nicht hier.
 
 ### Build Commands
 
@@ -229,32 +204,6 @@ xcodebuild test -project Meditationstimer.xcodeproj \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' \
   -only-testing:LeanHealthTimerTests
 ```
-
-### Project Structure
-
-```
-Meditationstimer/
-├── .claude/agents/          # Spezialisierte Agenten (10 Agenten)
-├── .claude/commands/        # Orchestrator Entry-Points
-├── .claude/hooks/           # Nur noch session_start.py lokal — edit_gate, bash_gate, post_bash,
-│                             #   phase_listener, workflow.py liegen im Plugin agent-os-openspec (3.26.6)
-├── .claude/workflows/       # Workflow JSON-Dateien (pro Workflow)
-├── .agent-os/standards/     # Coding Standards
-├── openspec/specs/          # Feature Specifications
-├── Services/                # Shared Business Logic
-├── Meditationstimer iOS/    # iOS App
-├── Meditationstimer Watch/  # watchOS App
-├── Tests/                   # Unit Tests (66 tests)
-└── Scripts/                 # Build/Test Automation
-```
-
-### Documentation
-
-| Location | Content |
-|----------|---------|
-| `.agent-os/standards/` | Coding Standards |
-| `openspec/specs/` | Feature Specifications |
-| **GitHub Issues** | Bugs & Tasks (`gh issue list`) |
 
 ### Localization
 
