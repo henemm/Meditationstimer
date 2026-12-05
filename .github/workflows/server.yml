@@ -10,6 +10,8 @@ on:
       - "Contracts/schema/**"
       - "Contracts/catalog/**"
       - "Contracts/validator/src/**"
+      - "Contracts/deliveries/**"
+      - "DOCS/vertrag/**"
       - ".dockerignore"
       - ".github/workflows/server.yml"
   push:
@@ -20,6 +22,8 @@ on:
       - "Contracts/schema/**"
       - "Contracts/catalog/**"
       - "Contracts/validator/src/**"
+      - "Contracts/deliveries/**"
+      - "DOCS/vertrag/**"
       - ".dockerignore"
       - ".github/workflows/server.yml"
 

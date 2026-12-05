@@ -1,0 +1,29 @@
+{
+  "description": "Dauerhafte Gewohnheit mit Rhythmus dreimal die Woche, die sich nach einem Workout selbst füllt.",
+  "formatVersion": 2,
+  "step": "S9",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": false,
+  "newFields": [
+    "answer",
+    "rhythm"
+  ],
+  "input": {
+    "name": "Kraft dreimal die Woche",
+    "symbol": "💪",
+    "type": "good",
+    "answer": {
+      "type": "auto",
+      "goal": {
+        "type": "workout",
+        "minutes": 15
+      }
+    },
+    "rhythm": {
+      "unit": "week",
+      "times": 3
+    },
+    "why": "Drei Einheiten pro Woche; der Tag füllt sich nach einem Workout ab 15 Minuten."
+  }
+}

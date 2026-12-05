@@ -1,0 +1,68 @@
+{
+  "description": "Workout in drei Teilen mit eigener Rundenzahl, Wiederholungen und Seitenwechsel.",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "program_create",
+  "deliverableToday": false,
+  "newFields": [
+    "parts"
+  ],
+  "input": {
+    "name": "Kraft zu Hause",
+    "symbol": "💪",
+    "description": "Kraft ohne Geräte in drei Teilen.",
+    "parts": [
+      {
+        "name": "Aufwärmen",
+        "rounds": 1,
+        "steps": [
+          {
+            "exerciseId": "builtin.hampelmaenner",
+            "workSeconds": 40,
+            "restSeconds": 10
+          },
+          {
+            "exerciseId": "builtin.hueftkreisen",
+            "workSeconds": 30,
+            "restSeconds": 0
+          }
+        ]
+      },
+      {
+        "name": "Hauptteil",
+        "rounds": 3,
+        "steps": [
+          {
+            "exerciseId": "builtin.liegestuetze",
+            "reps": 12,
+            "restSeconds": 45
+          },
+          {
+            "exerciseId": "builtin.kniebeugen",
+            "reps": 15,
+            "restSeconds": 45
+          },
+          {
+            "exerciseId": "builtin.umgekehrtes-rudern",
+            "reps": 10,
+            "bothSides": true,
+            "restSeconds": 45
+          }
+        ]
+      },
+      {
+        "name": "Ausklang",
+        "rounds": 1,
+        "steps": [
+          {
+            "exerciseId": "builtin.kindspose",
+            "workSeconds": 60,
+            "restSeconds": 0
+          }
+        ]
+      }
+    ],
+    "why": "Kraftprogramm für zu Hause, wie besprochen."
+  }
+}

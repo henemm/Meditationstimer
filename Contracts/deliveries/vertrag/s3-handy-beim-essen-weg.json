@@ -1,0 +1,54 @@
+{
+  "description": "Challenge mit einer Stufe und einem Impuls je Tag, heute schon lieferbar.",
+  "formatVersion": 2,
+  "step": "S3",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Handy beim Essen weg",
+    "symbol": "📵",
+    "description": "Sieben Tage ohne Handy am Tisch.",
+    "startDate": "+1",
+    "stages": [
+      {
+        "days": 7,
+        "content": {
+          "type": "impulses",
+          "impulses": [
+            {
+              "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+              "moment": "day"
+            },
+            {
+              "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+              "moment": "day"
+            }
+          ]
+        }
+      }
+    ],
+    "why": "Eine Woche bewusst essen."
+  }
+}

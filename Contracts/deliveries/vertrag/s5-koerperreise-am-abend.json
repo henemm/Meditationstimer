@@ -1,0 +1,73 @@
+{
+  "description": "Geführte Körperreise: Stille-Abschnitte mit einem Satz je Station und sanfter Glocke.",
+  "formatVersion": 2,
+  "step": "S5",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": false,
+  "newFields": [
+    "sections",
+    "endGong"
+  ],
+  "input": {
+    "name": "Körperreise am Abend",
+    "symbol": "🌙",
+    "description": "Acht Stationen durch den Körper.",
+    "endGong": false,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Füße",
+        "text": "Spüre das Gewicht deiner Füße.",
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Unterschenkel",
+        "text": "Lass die Waden schwer und weich werden.",
+        "seconds": 90
+      },
+      {
+        "type": "silence",
+        "title": "Oberschenkel",
+        "text": "Spüre, wie die Oberschenkel aufliegen.",
+        "seconds": 90
+      },
+      {
+        "type": "silence",
+        "title": "Becken",
+        "text": "Lass das Becken ganz in die Unterlage sinken.",
+        "seconds": 90
+      },
+      {
+        "type": "silence",
+        "title": "Bauch und Brust",
+        "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+        "seconds": 90
+      },
+      {
+        "type": "silence",
+        "title": "Arme und Hände",
+        "text": "Spüre die Wärme in Armen und Händen.",
+        "seconds": 90
+      },
+      {
+        "type": "silence",
+        "title": "Schultern und Nacken",
+        "text": "Lass Schultern und Nacken los.",
+        "seconds": 90
+      },
+      {
+        "type": "silence",
+        "title": "Ganzer Körper",
+        "text": "Nimm den ganzen Körper als Einheit wahr.",
+        "seconds": 90
+      }
+    ],
+    "why": "Ruhige Körperreise zum Einschlafen."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "description": "Challenge mit drei Ziel-Stufen, die sich nach Meditationsminuten selbst füllen, heute schon lieferbar.",
+  "formatVersion": 2,
+  "step": "S8",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Meditation einüben",
+    "symbol": "🌱",
+    "description": "Von zwei auf zehn Minuten.",
+    "startDate": "+1",
+    "stages": [
+      {
+        "days": 7,
+        "content": {
+          "type": "goal",
+          "goal": {
+            "type": "meditation",
+            "minutes": 2
+          }
+        }
+      },
+      {
+        "days": 7,
+        "content": {
+          "type": "goal",
+          "goal": {
+            "type": "meditation",
+            "minutes": 5
+          }
+        }
+      },
+      {
+        "days": 14,
+        "content": {
+          "type": "goal",
+          "goal": {
+            "type": "meditation",
+            "minutes": 10
+          }
+        }
+      }
+    ],
+    "why": "Meditation schrittweise aufbauen."
+  }
+}
