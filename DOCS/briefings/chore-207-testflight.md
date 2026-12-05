@@ -1,32 +1,31 @@
 ---
 spec_file: docs/specs/release/testflight-3-2-0-build-5.md
-spec_sha256: 884402498eb07ea9b433ffff050d32bffac669c287e113192fc15dcf51bd1315
-spec_frozen_sha256: 73380320006bcc9da3d1252b0e741287a4fcdf36fb8218959bc0c2e1c2add0e0
+spec_sha256: b7873b63d795bf1af66db4d8e033d236aba65ee17449cfde067d01fc81d2a21a
+spec_frozen_sha256: 6e31a68d5e383dcfeddf69970e90a6fb9a0d47fca9be56c5dddc0e479cf91623
 ---
 
 # PO-Briefing: chore-207-testflight
 
-- **Spec:** docs/specs/release/testflight-3-2-0-build-5.md
+- **Spec:** DOCS/specs/release/testflight-3-2-0-build-5.md
 - **Issue:** #207
 - **Erstellt:** 2026-12-05
 
 ## Was gebaut wird
 
-Eine neue Testversion 3.2.0 (Build 5) mit allen Ablauf-Änderungen wird für interne Tester in TestFlight bereitgestellt.
+Die App erhält Build-Nummer 5 und ein Werkzeug für den TestFlight-Upload; hochgeladen wird noch nichts.
 
 ## Definition of Done
 
-Die Version erscheint in TestFlight als verarbeitet und installierbar, alle Tests sind grün, und der Versionsstand ist auf dem Hauptzweig markiert.
+Nummer 5 und das Upload-Werkzeug sind übernommen, alle Tests laufen bis auf den bekannten Altfehler, und der Upload steht ausdrücklich noch aus.
 
 ## Wie geprüft wird
 
-Ein Skript prüft Versionsnummern und Upload-Einstellungen, die volle Test-Suite läuft; ob TestFlight den Build annimmt, zeigt erst der echte Upload.
+Ein Prüfskript belegt Nummer, Verschlüsselungsangabe und Werkzeug-Einstellungen, die Testsuiten laufen; der echte Upload wird nicht nachgewiesen.
 
 ## Kritische Anmerkungen
 
-- Zusätzlich zum Ticket: Die App erklärt gegenüber Apple, nur Standard-Verschlüsselung zu nutzen, damit keine Rückfrage kommt.
-- Lehnt Apple 3.2.0 ab, wird die Version automatisch auf 3.2.1 erhöht; der Grund steht dann im Issue.
-- Verarbeitungsstatus in TestFlight ist nicht automatisch abfragbar; die Bereitstellung wird nur beim Upload geklärt.
+- Upload entfällt auf deine Entscheidung; Version 3.2.0 erreicht Tester erst, wenn ein Apple-Konto in Xcode angemeldet ist.
+- Ein Oberflächentest bleibt wegen Altfehler #124 rot; das Upload-Skript ist nur bis zum Abbruch erprobt.
 
 ## Freigabe-Frage
 

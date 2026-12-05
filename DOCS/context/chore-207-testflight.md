@@ -73,10 +73,18 @@ für eine einzelne Version unverhältnismäßig, braucht Secrets-Einrichtung; de
 ### Open Questions
 - keine an den PO. Technisch offen: Abfrage des Verarbeitungsstatus ohne API-Schlüssel; wird beim Upload geklärt.
 
-## Stand bei Übergabe (2026-12-05, Phase 5 TDD RED begonnen)
-- Spec automatisch freigegeben (Ampel grün). RED-Test noch nicht geschrieben.
-- Edit-Gate erlaubt in Phase 5 nur Testpfade (`Tests/`, `tests/`, …), `Scripts/` zählt als App-Code →
-  Prüfskript als `Tests/release/test-testflight-config.sh` anlegen (statt `Scripts/…`), Spec-Pfad gilt sinngemäß.
-- Kein ASC-API-Schlüssel lokal eingerichtet; Upload über in Xcode angemeldetes Konto (`-allowProvisioningUpdates`).
-- Nur `Lean Health Timer.app` + Widget gehen hoch; Watch nur Build-Prüfung.
-- Andere Sitzungen arbeiten parallel an #170/#171 (eigene PRs) — vor Archiv main frisch holen.
+## Stand bei Übergabe (2026-12-05 nachmittags, Phase 6b Adversary)
+- Umsetzung fertig, nicht committet (Commit-Gate verlangt VERIFIED via qa_gate): pbxproj Build 5, Info.plist ITSAppUsesNonExemptEncryption, Scripts/ExportOptions-testflight.plist + Scripts/testflight-upload.sh (beide untracked → `git add`). Spec unter DOCS/specs/release/ ist ebenfalls noch untracked → `git add -f DOCS/specs/release/…`.
+- origin/main (#170, #171-docs) bereits per Merge-Commit caeaaf3 eingeflossen.
+- Belege in DOCS/artifacts/chore-207-testflight/: Unit 847/0 (test-run-output.txt), UI-Suite 201/1 (uitest-full-output.txt; einziger Fehler test_explicitStop_endsSession = Altfehler #124), ChallengeHeuteKarteUITests auf Merge-Stand 19/0 (uitest-merged-challenge.txt), Watch- + Widget-Build SUCCEEDED (build-watch.txt, build-widget.txt).
+- Adversary Runde 1–2: VERIFIED für Input/AC-1..3, F001 (Skript gibt Widget-Build nicht aus → Archiv selbst prüfen), F002 (Watch eingebettet → Spec korrigiert).
+- Spec geändert (F002, AC-6 → DoD, Tag nachgelagert). DESHALB: phase3_spec → po-briefer neu → set-briefing → auto-approve → phase5_tdd_red → phase6_implement → phase6b_adversary (wie heute vormittag).
+- Nächste Schritte: (1) Briefing/Freigabe wie oben. (2) `./Scripts/testflight-upload.sh > DOCS/artifacts/chore-207-testflight/upload-output.txt` (Simulator-Läufe vorher beenden), Archiv prüfen: App/Widget(PlugIns/*.appex)/Watch(Watch/*.app) CFBundleVersion 5, App 3.2.0. (3) Adversary Runde 3 auf neues Gerüst (scaffold) inkl. Upload-Beleg, stamp, add-artifact. (4) `qa_gate.py --run --checklist … --infra --no-visual "Release-Konfiguration ohne UI-Änderung"` (bei „test runner hung“: App im Simulator deinstallieren, Simulator neu booten). (5) Commit, PR, CI, Merge, Tag v3.2.0-b5 auf Merge-Commit, Verarbeitung in TestFlight prüfen, /60-validate.
+
+## Stand 2026-12-05 abends (Phase 6b, Upload blockiert)
+- Spec nach F002-Korrektur neu gebrieft und automatisch freigegeben (Ampel grün), Phasen wieder bis phase6b_adversary vorgerückt.
+- `./Scripts/testflight-upload.sh` scheitert beim Archivieren: „No Accounts: Add a new account in Accounts settings“ (rc=65, Beleg `DOCS/artifacts/chore-207-testflight/upload-output.txt`).
+- Ursache belegt: In Xcode ist auf MacBook Pro und iMac kein Apple-Konto angemeldet (`DVTDeveloperAccountManagerAppleIDLists` leer). Die Annahme der Spec („in Xcode angemeldetes Konto“) stimmt nicht.
+- Recherche: Apple-Foren 765893, 764554, 742458. Ohne Konto geht es nur mit App-Store-Connect-API-Schlüssel (`-authenticationKeyPath/-KeyID/-KeyIssuerID`), der lokal nicht vorliegt.
+- Wartet auf PO: Apple-Konto in Xcode anmelden (empfohlen) oder Upload-Schlüssel bereitstellen. Danach: Upload wiederholen, Archiv prüfen (App/Widget/Watch Build 5), Adversary Runde 3 auf neuem Gerüst, qa_gate, Commit/PR/Merge, Tag, /60-validate.
+- UI-Suite 201/1: einziger Fehler ist Altfehler #124; AC-4 fordert „grün“ → dem Adversary offen vorlegen.
