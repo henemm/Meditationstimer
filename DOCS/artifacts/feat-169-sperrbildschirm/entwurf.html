@@ -1,0 +1,103 @@
+<title>Sperrbildschirm bei Workouts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday
+   IDEA the real iPhone lock screen: banner on wallpaper, same type and sizes as the widget code
+   PICTURE three situations side by side, today vs. draft vs. alternative
+   COLOUR app ground, banner black glass, workout orange #ff9500 as accent
+   TYPE system SF (rounded digits) as on the device
+   LAYOUT one row per situation: Heute | Entwurf | Alternative; stack below 720px */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#0b0b0d);--ink:light-dark(#141417,#efeff3);--muted:light-dark(#5d5d66,#a3a3ad);--line:light-dark(#dcdce3,#2b2b31);--pick:light-dark(#fff1de,#33240f);--acc:light-dark(#b85f00,#ffb143)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:21px;margin:0}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+.lead{display:grid;gap:10px}
+section{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;display:grid;gap:8px;align-content:start}
+figcaption{font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink)}
+.rec{outline:2px solid var(--acc);outline-offset:6px;border-radius:22px}
+.tag{font-size:13px;font-weight:700;color:var(--acc)}
+/* Sperrbildschirm-Ausschnitt */
+.wall{border-radius:22px;padding:22px 12px;background:linear-gradient(160deg,#c9b8a2,#6f5a49 55%,#3a3340)}
+.la{background:rgba(20,20,22,.86);border-radius:20px;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;min-height:76px;font-family:ui-rounded,-apple-system,system-ui,sans-serif}
+.la .big{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.la .small{font-size:24px;font-weight:500;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+.la .stack{display:grid;gap:2px}
+.la .lbl{font-size:15px;font-weight:600;color:#ffb143;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la .hint{font-size:13px;color:rgba(255,255,255,.65)}
+.ico{width:40px;height:40px;border-radius:50%;background:rgba(255,149,0,.28);display:grid;place-items:center;flex:none;font-size:18px}
+.center{flex:1;text-align:center}
+.shot{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.qs{display:grid;gap:8px;background:var(--pick);border-radius:16px;padding:18px 20px}
+.qs ol{margin:0;padding-left:20px;display:grid;gap:6px}
+ul.txt{margin:0;padding-left:20px;display:grid;gap:4px}
+</style>
+
+<div class="wrap">
+  <div class="lead">
+    <h1>Sperrbildschirm bei Workouts mit Wiederholungen und Seitenwechsel</h1>
+    <p>Heute zeigt der Sperrbildschirm nur Zeiten. Bei einer Übung mit „12×“ läuft dort die Restzeit des Programms ab, als gäbe es die Übung nicht, und beim Seitenwechsel sieht man nicht, welche Seite dran ist. Der Entwurf zeigt, was gerade zu tun ist. Gleiche Schrift, Größen und Farben wie heute; neu ist nur die farbige Zeile.</p>
+    <p class="muted">Dieser Schritt betrifft nur Workouts. Atem (Abschnitte, „Halten bis Tippen“) folgt als eigener Schritt mit derselben Anzeige.</p>
+  </div>
+
+  <section>
+    <h2>So sieht es heute aus</h2>
+    <div class="row">
+      <figure><img class="shot" src="img/heute-insel-oben.png" alt="Heute: Dynamic Island mit Flamme, 0:19 groß, 6:19 klein"><figcaption><b>Heute, echter Simulator-Lauf:</b> Flamme, Zeit der Übung groß, Restzeit des Programms klein. Kein Hinweis, welche Übung oder Seite.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>1 · Übung mit Wiederholungen (Kniebeugen, 12×)</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><div class="ico">🔥</div><div class="center big">2:41</div></div></div><figcaption><b>Heute:</b> Nur die Restzeit des Programms. Die 12× zählen darin mit 0 Sekunden, die Zeit läuft also zu früh ab und zählt dann wieder hoch.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">Kniebeugen</span><span class="big">12×</span></div><span class="small">0:23</span></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> Übung und Anzahl groß. Rechts klein, wie lange du schon dabei bist. Die Restzeit des Programms fehlt, solange noch eine Übung mit Wiederholungen kommt, weil sie nicht stimmen kann.</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="stack"><span class="lbl">Kniebeugen</span><span class="big">12×</span></div><span class="small">≥ 2:41</span></div></div><figcaption><b>Alternative:</b> Statt der Zeit seit Beginn steht rechts die Restzeit ohne die Wiederholungs-Übungen, mit „≥“ als „mindestens“.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Übung mit Seiten, rechte Seite läuft (Ausfallschritt, 30 s je Seite)</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><span class="big">0:19</span><span class="small">6:19</span></div></div><figcaption><b>Heute:</b> Zwei Zeiten, keine Seite.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">Ausfallschritt · Rechts</span><span class="big">0:19</span></div><span class="small">6:19</span></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> Darüber Übung und Seite, die Zeiten bleiben wie heute.</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="stack"><span class="lbl">Rechts</span><span class="big">0:19</span></div><span class="small">6:19</span></div></div><figcaption><b>Alternative:</b> Nur die Seite, ohne Namen der Übung.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>3 · Seitenwechsel (5 Sekunden zwischen rechts und links)</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><span class="big">0:04</span><span class="small">5:44</span></div></div><figcaption><b>Heute:</b> Sieht aus wie jede Pause. In der Dynamic Island steht dazu das Pausen-Zeichen.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">⇄ Seite wechseln</span><span class="big">0:04</span></div><span class="small">5:44</span></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> „Seite wechseln“ mit Wechsel-Zeichen. In der Dynamic Island steht das Wechsel-Zeichen statt der Pause.</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="stack"><span class="lbl">Gleich: Links</span><span class="big">0:04</span></div><span class="small">5:44</span></div></div><figcaption><b>Alternative:</b> Nennt die kommende Seite statt des Wechsels.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was gleich bleibt und neue Texte</h2>
+    <ul class="txt">
+      <li>Pausiert: Alle Zeiten stehen still, auch die Zeit seit Beginn einer Wiederholungs-Übung.</li>
+      <li>Übungen nur mit Zeit, Meditation, Atem und das alte Workout sehen aus wie heute.</li>
+      <li>Die Dynamic Island zeigt dieselbe farbige Zeile, wenn man sie lang drückt; klein bleibt sie wie heute.</li>
+      <li>Neue Texte (DE / EN): „Rechts“ / „Right“, „Links“ / „Left“, „Seite wechseln“ / „Switch sides“, Anzahl als „12×“, dazu der Name der Übung, wie du ihn angelegt hast.</li>
+    </ul>
+  </section>
+
+  <div class="qs">
+    <h2>Deine Entscheidung</h2>
+    <ol>
+      <li>Wiederholungen: rechts die Zeit seit Beginn (Empfehlung) oder „mindestens“-Restzeit?</li>
+      <li>Seite: mit Namen der Übung (Empfehlung) oder nur die Seite?</li>
+      <li>Wechsel: „Seite wechseln“ (Empfehlung) oder „Gleich: Links“?</li>
+    </ol>
+  </div>
+</div>
