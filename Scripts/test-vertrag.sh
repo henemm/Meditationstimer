@@ -343,7 +343,7 @@ ac_10() {
   ls "$EXDIR"/s5-*.json >/dev/null 2>&1 || fail "AC-10 Lieferprobe s5-*.json fehlt (Gegenprobe 1 nicht ausführbar)"
   local tmp c last out rc
   tmp=$(mktemp -d "${TMPDIR:-/tmp}/test-vertrag.XXXXXX") || fail "AC-10 mktemp schlug fehl"
-  trap 'rm -rf "$tmp"' EXIT
+  trap "rm -rf '$tmp'" EXIT
 
   c="$tmp/g1"; copy_tree "$c" || fail "AC-10 Kopie schlug fehl"
   rm -f "$c"/Contracts/deliveries/vertrag/s5-*.json
