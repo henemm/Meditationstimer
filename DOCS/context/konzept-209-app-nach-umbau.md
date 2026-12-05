@@ -172,3 +172,11 @@ Nach Freigabe: ADR 0001 neu fassen, Epic #160 und Issues anpassen. Vorher nichts
 - **Bearbeiten-Oberflächen aus G2 bis G8:** einfrieren. Sie bleiben, wie sie sind, bekommen nichts Neues; neue Bausteine nur über Claude.
 - **Liste im Reiter Meditation:** eine Liste „Meditationen“, in der Atemübungen und neue Meditationen gemeinsam stehen.
 - **Weg (A drei Rahmen / B beim Erreichten bleiben / C aufhören):** noch offen. Henning hatte die Entwurfsseite beim Fragen nicht vor Augen („wonach soll ich entscheiden? Wolltest du mir etwas zeigen?“); er sieht sie sich erst an.
+
+### Schritt 3 freigegeben: Weg A (PO, 05.12.2026)
+
+Henning hat nach Ansicht der Entwurfsseite Weg **A, drei Rahmen** gewählt (Antwort „A“). Verworfen: B (beim Erreichten bleiben), C (aufhören), D (ein Baukasten für alles, bisheriger Weg), E (freie Seiten von Claude). Dazu gelten: Bearbeiten-Oberflächen aus G2 bis G8 einfrieren; eine Liste „Meditationen“ samt Atemübungen.
+
+Neue sichtbare Texte laut Entwurf: Überschrift „Meditationen“ (ersetzt „Atemübungen“ im Reiter Meditation); im Abspieler „Abschnitt x von y · <Titel>“ für jede Meditation; im Workout-Abspieler „<Name des Teils> · Runde x / y“; auf der Karte „Stufe x von y · Tag x von y“, „x von y diese Woche“, „füllt sich von selbst“.
+
+Als Nächstes (noch nicht getan): ADR 0001 neu fassen (drei Bereiche mit je einem Rahmen; Plan und Erinnerung als Angaben an einem Inhalt), danach Epic #160 und seine Issues auf den Zuschnitt in elf Schritten umstellen (Tabelle im Kommentar „Schritt 3“).
