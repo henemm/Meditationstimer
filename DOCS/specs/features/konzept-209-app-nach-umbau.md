@@ -47,6 +47,37 @@ Henning hat Weg A (drei Rahmen: Meditation, Workout, Gewohnheiten) gewählt, daz
 - Regeln „Ziel vor Ticket“, „Claude konfiguriert, die App spielt ab“, „Lieferprobe zuerst“: `CLAUDE.md`
 - Stilvorbild für eine Runde ohne App-Code: `DOCS/specs/features/spike-159-formenkatalog.md`
 
+## Scope
+
+### Affected Files
+
+| Datei | Art | Was |
+|---|---|---|
+| `DOCS/adr/0002-inhaltsmodell-drei-bereiche.md` | neu | geltende Grundsatzentscheidung |
+| `DOCS/adr/0001-inhaltsmodell-grundformen.md` | ändern | nur Statuszeile „Abgelöst durch ADR 0002“ |
+| `CLAUDE.md` | ändern | zwei Stellen (Regel „Ziel vor Ticket“, Abschnitt „Inhaltsmodell“) |
+| `Meditationstimer iOS/CLAUDE.md` | ändern | Hinweis auf ADR 0002, Verweise auf S6 und S11 |
+| `DOCS/konzept-claude-verbindung.md` | ändern | je ein Satz in §6 und §10 |
+| `DOCS/arbeitsweise.md` | ändern | Regel „Ziel vor Ticket“ auf Bereich und Baustein |
+| `Scripts/test-konzept-209.sh` | neu | Prüfskript dieser Runde |
+
+Dazu auf GitHub: Epic #160 (neuer Text), sieben Issues umformulieren, sieben schließen, vier neu anlegen, je ein Kommentar in #172 und #176, Abschluss von #209.
+
+### Estimated Changes
+
+6 Textdateien und 1 Prüfskript; App-Code: 0 Zeilen. ADR 0002 etwa 120 Zeilen, Prüfskript etwa 200 Zeilen, übrige Dateien je 1 bis 6 Zeilen.
+
+## Dependencies
+
+| Abhängigkeit | Art | Bemerkung |
+|---|---|---|
+| PO-Freigabe „Weg A“ in #209 | Voraussetzung | liegt vor (2026-12-05) |
+| `gh` mit Anmeldung | Werkzeug | für die Issue-Prüfungen AC-9 bis AC-14 |
+| Sitzung mit Claim auf #173 | Abstimmung | #173 trägt einen aktiven Claim (Stand 2026-12-05); vor dem Umformulieren per `SendMessage` klären |
+| Dienst-Repo, `Contracts/` | keine | werden nicht geändert |
+
+Die Abhängigkeiten der elf Schritte untereinander stehen in Tabelle 1.
+
 ## Abgrenzung
 
 ### Nicht Teil dieser Runde
@@ -85,12 +116,12 @@ Abschnitte in dieser Reihenfolge: **Status** (angenommen 2026-12-05, löst ADR 0
 - **Betrachtete Alternativen** (Tabelle mit Spalten Variante, Kern, Grund): A drei Rahmen (gewählt, elf Schritte); B beim Erreichten bleiben (nur Schritte 1, 2, 3, 6; keine benannten Meditationen, keine Stufen); C jetzt aufhören (Claude liefert wie vor dem Umbau); D ein Baukasten für alles (bisheriger Weg, vier Grundformen quer, vierzehn offene Schritte; Umbau lief in Einzelfälle); E freie Seiten von Claude (kippt K5: keine feste, gute Darstellung, kein Sperrbildschirm, kein Eintrag in Health). Begründungen aus der Entwurfsseite; D und die vier Grundformen verweisen auf ADR 0001.
 - **PO-Entscheidungen (2026-12-05):** Weg A; Bearbeiten-Oberflächen aus G2 bis G8 einfrieren (bleiben, bekommen nichts Neues, neue Bausteine nur über Claude); eine Liste „Meditationen“, in der Atemübungen und neue Meditationen gemeinsam stehen.
 - **Draußen:** gesprochene Anleitung (später möglich: die App liest den Satz vor), Musik und eigene Aufnahmen, Messung (Puls), Gewichte und Leistung mitschreiben, Strecke, Tempo, Video, Health-Werte, Fotos, Orte, Teilen mit anderen. Teilweise: „Teil endet nach Zeit“ im Workout, Zählwerk in der Meditation.
-- **Konsequenzen:** Epic #160 in elf Schritten (Verweis auf die Epic-Tabelle, keine Kopie); je Schritt App und Dienst gemeinsam; Werkzeugzuschnitt im Dienst wird je Schritt in dessen Analyse entschieden (Werkzeug-Abgleich der ADR 0001 ist nur noch Ausgangspunkt, siehe Annahme A-2).
+- **Konsequenzen:** Epic #160 in elf Schritten (Verweis auf die Epic-Tabelle, keine Kopie); App und Dienst im selben Schritt, wo beide betroffen sind; Werkzeugzuschnitt im Dienst wird je Schritt in dessen Analyse entschieden (Werkzeug-Abgleich der ADR 0001 ist nur noch Ausgangspunkt, siehe Annahme A-2).
 - **Gekippte frühere Entscheidungen:** ADR 0001 („vier Grundformen quer durch die App“; Satz „Claude und Henning befüllen sie frei“; Umsetzungsreihenfolge G1 bis G27 mit Claude-Seite am Ende). Konzept §6 und §10 bleiben abgelöst. §15 bleibt gültig.
 
 ## Der Zuschnitt: elf Schritte
 
-Maßgeblich ist die freigegebene Entwurfsseite (Abschnitt „Der neue Zuschnitt: elf Schritte“). Reihenfolge = Nummer. Ort ist bei jedem Schritt mit App und Dienst „Mac und Cloud“ (Regel „App und Dienst im selben Schritt“); die Aufteilung auf Sitzungen legt der Schritt selbst fest.
+Maßgeblich ist die freigegebene Entwurfsseite (Abschnitt „Der neue Zuschnitt: elf Schritte“). Reihenfolge = Nummer. Ort ist „Mac und Cloud“, wo App und Dienst betroffen sind (S1, S2, S4 bis S10; Regel „App und Dienst im selben Schritt“); S3 und S11 sind reine App-Schritte mit Ort „Mac“. Die Aufteilung auf Sitzungen legt der Schritt selbst fest.
 
 ### Tabelle 1: Schritte, Titel, Abhängigkeiten, alte Issues
 
@@ -100,17 +131,17 @@ Titel-Regel: `S<N>/11 <Titel>`; daran findet das Prüfskript je Schritt genau ei
 |---|---|---|---|---|---|---|
 | 1 | S1/11 Workout: Teile, Wiederholungen und Seiten von Claude beschreiben | Workout | G5, G6, G9 | keine (G19 vorhanden; dieser Schritt macht die Fassung wirksam) | Mac und Cloud | #193 (umformuliert) |
 | 2 | S2/11 Meditation: Atem mit Teilen, Anhalten, Kreis und Wiederholen von Claude beschreiben | Meditation | G2, G3, G4 | S1 | Mac und Cloud | #180 (umformuliert, nimmt #181 auf) |
-| 3 | S3/11 Löschen und Beenden für alles Gelieferte | quer | – | keine | Mac (Dienst nur, wenn die Analyse es braucht) | neu |
+| 3 | S3/11 Löschen und Beenden für alles Gelieferte | quer | – | keine | Mac | neu |
 | 4 | S4/11 Meditation: benannte Meditation mit Stille und Glocken, Liste „Meditationen“ | Meditation | G7 | S2, S3 | Mac und Cloud | neu |
 | 5 | S5/11 Meditation: Satz je Abschnitt | Meditation | G8 | S4 | Mac und Cloud | neu |
 | 6 | S6/11 Karte: Frage und Skala 1–5 mit Notiz | Gewohnheiten | G10, Vorarbeit #173 | S1 | Mac und Cloud | #173 (umformuliert, nimmt #182, #184 auf, übernimmt „Frage“ aus #183) |
 | 7 | S7/11 Karte: Stufen nacheinander | Gewohnheiten | Vorarbeit #65, Branch `feat/63-4-heute-karte` | S6 | Mac und Cloud | #175 (umformuliert, übernimmt Stufen aus #183, #185) |
 | 8 | S8/11 Karte: füllt sich selbst aus Meditation, Workout oder Tracker | Gewohnheiten | – | S7 | Mac und Cloud | neu (löst #172/#176 auf) |
-| 9 | S9/11 Karte: einige Male pro Woche | Gewohnheiten | – | S7 | Mac und Cloud | #177 (umformuliert, übernimmt Rhythmus aus #183, #185) |
+| 9 | S9/11 Karte: einige Male pro Woche | Gewohnheiten | – | S7, S8 | Mac und Cloud | #177 (umformuliert, übernimmt Rhythmus aus #183, #185) |
 | 10 | S10/11 Erinnerung an jedem Inhalt | quer | – | S4, S6 | Mac und Cloud | #178 (umformuliert, nimmt #186, #187 auf) |
-| 11 | S11/11 Sperrbildschirm für jede Meditation | Meditation | G9 | S4 | Mac | #202 (umformuliert) |
+| 11 | S11/11 Sperrbildschirm für jede Meditation | Meditation | G9 | S2, S4 | Mac | #202 (umformuliert) |
 
-Abhängigkeiten ohne Vorbild im alten Epic sind Annahmen (A-4). Übernommen aus dem alten Epic: S8 und S9 hängen an S7 (alt: #176 und #177 an #175).
+Herkunft der Abhängigkeiten: Nur „S8 und S9 hängen an S7“ ist aus dem alten Epic übernommen (alt: #176 und #177 an #175); alle übrigen sind aus dem Inhalt abgeleitete Annahmen (A-4).
 
 ### Tabelle 2: Grundfähigkeit, Beispielinhalte, Lieferprobe
 
@@ -204,7 +235,7 @@ Inhalt der Abschnitte aus den Tabellen 1 und 2 und aus der Liste der neuen Texte
 
 ## Verweise im Repo (Befund per Grep, 2026-12-05)
 
-Grep nach „Grundform“ / „ADR 0001“ in `*.md`, `*.sh`, `*.swift` ergab 83 Treffer in 30 Dateien. Einordnung:
+Grep nach „Grundform“ / „ADR 0001“ in `*.md`, `*.sh`, `*.swift` ergab Treffer in rund 30 Dateien (ohne diese Spec). Einordnung:
 
 | Datei | Fund | Maßnahme |
 |---|---|---|
@@ -217,7 +248,7 @@ Grep nach „Grundform“ / „ADR 0001“ in `*.md`, `*.sh`, `*.swift` ergab 83
 | `Scripts/test-adr-0001.sh`, `DOCS/specs|context|briefings/*16x*`, `*159*` | historisch | unverändert |
 | `Meditationstimer iOS/Models/FlowSpec.swift:5` | Code-Kommentar | unverändert (kein App-Code in dieser Runde) |
 
-Gesamtumfang: 7 Textdateien und ein Prüfskript, 0 Zeilen App-Code. Die Zahl liegt über den üblichen 4 bis 5 Dateien, weil vier der Änderungen Ein- bis Fünf-Zeilen-Hinweise sind; siehe Annahme A-6.
+Gesamtumfang: 6 Textdateien und ein Prüfskript, 0 Zeilen App-Code. Die Zahl liegt über den üblichen 4 bis 5 Dateien, weil vier der Änderungen Ein- bis Fünf-Zeilen-Hinweise sind; siehe Annahme A-6.
 
 ## Ablauf der Umsetzung (Reihenfolge)
 
@@ -239,7 +270,7 @@ Runde ohne App-Code: kein Xcode-Test, kein UI-Test, kein Gerätetest, kein Simul
 
 - Bash, nur `grep`, `awk`, `test` und `gh` (mit `--jq`, kein `jq` nötig). Repo-Adresse `REPO` (Standard `henemm/Meditationstimer`), Wurzel `ROOT` (Standard Repo-Wurzel), Vergleichsstand `BASE` (Standard `origin/main`) für AC-15.
 - Ausgabe je Prüfung eine Zeile `ok AC-n …` oder `FAIL AC-n …` mit Grund, am Ende `Checks: N passed`; Exit 1 beim ersten Fehler (Stil von `Scripts/test-adr-0001.sh`).
-- Schalter `STATIC_ONLY=1` führt nur AC-1 bis AC-8, AC-15 und AC-16 aus (ohne Netz). Ohne `gh` oder ohne Anmeldung scheitern die Issue-Prüfungen AC-9 bis AC-14 mit FAIL; sie werden nie still übersprungen.
+- Schalter `STATIC_ONLY=1` führt nur AC-1 bis AC-8 und AC-15 bis AC-17 aus (ohne Netz). Ohne `gh` oder ohne Anmeldung scheitern die Issue-Prüfungen AC-9 bis AC-14 mit FAIL; sie werden nie still übersprungen.
 - Schalter `STEP_TOTAL` (Standard 11) macht die Issue-Prüfung parametrierbar; damit lässt sich zeigen, dass sie nicht blind ist.
 - Bindung der Prüfungen an AC: Jede AC-Prüfung steht im Skript unter einem Kommentar `# AC-n`.
 
@@ -301,7 +332,7 @@ Alle per `Scripts/test-konzept-209.sh` prüfbar. Pfade relativ zur Repo-Wurzel; 
   - Prüfregel: `git diff --name-only $BASE` plus unversionierte Dateien enthält nur Dateien aus `affected_files`, diese Spec, Dokumente unter `DOCS/context|specs|briefings|artifacts` und `.claude/*`; keine Datei `*.swift`, keine unter `Contracts/` oder `LeanHealthTimer*`; ohne Vergleichsstand wird die Prüfung gemeldet, nicht still bestanden.
   - Test: `Scripts/test-konzept-209.sh` (Block AC-15)
 - **AC-16:** Qualität von Spec und ADR 0002.
-  - Prüfregel: kein Treffer für die Platzhalter-Marker aus `workflow.PLACEHOLDER_MARKERS` (ohne Unterscheidung von Groß- und Kleinschreibung) in Spec und ADR 0002; keine Codeblöcke über 30 Zeilen; die Spec enthält die Zeile „Von Claude lieferbar: nein (Konzeptrunde; die elf Schritte machen es je Schritt lieferbar)“; die Approval-Checkbox der Spec ist `[ ]` oder `[x]`.
+  - Prüfregel: kein Treffer für die im Skript fest hinterlegten Platzhalter-Marker (die vier üblichen Arbeitsmarker in Großbuchstaben, ohne Unterscheidung von Groß- und Kleinschreibung) in Spec und ADR 0002; keine Codeblöcke über 30 Zeilen; die Spec enthält die Zeile „Von Claude lieferbar: nein (Konzeptrunde; die elf Schritte machen es je Schritt lieferbar)“; die Approval-Checkbox der Spec ist `[ ]` oder `[x]`.
   - Test: `Scripts/test-konzept-209.sh` (Block AC-16)
 - **AC-17:** Die Entwurfsseite als Quelle ist vorhanden.
   - Prüfregel: `test -f DOCS/artifacts/konzept-160-app-nach-umbau/index.html`.
@@ -333,9 +364,9 @@ Empfehlung: wie in dieser Spec (ADR 0002, #160 umbauen, 7 umformulieren, 7 schli
 - **A-1:** Die Titel `S<N>/11 …` und die Abschnittsüberschriften der Schritt-Issues sind Vorschläge dieser Spec für prüfbare Struktur; der PO hat nur die Zuschnitte und Beispiele freigegeben.
 - **A-2:** Der Werkzeugzuschnitt im Dienst (ein Ablauf-Werkzeug für alle Bereiche, ein Werkzeug je Rahmen oder Erweiterung von `program_create`/`breath_create`) steht in keiner Quelle fest. Die ADR 0002 überlässt ihn der Analyse je Schritt; der Werkzeug-Abgleich der ADR 0001 ist nur Ausgangspunkt.
 - **A-3:** Die festen Regeln der ADR 0001 (Leser-Brücke und Bestand, Lieferformat v1 neben v2 mit Versionsabgleich, kein Schema V3, Dekodier-Fallback, Grenzen wie höchstens sechs Claude-Erinnerungen, Challenge höchstens 90 Tage) gelten weiter, weil der PO ihnen nicht widersprochen hat und K6 sie stützt. Die ADR 0002 übernimmt sie ausdrücklich; der PO hat das nicht gesondert bestätigt.
-- **A-4:** Abhängigkeiten außer „S8 und S9 an S7“ (aus dem alten Epic) sind aus dem Inhalt abgeleitet: S2 an S1 (Fassung melden), S4 an S2 und S3, S5 an S4, S6 an S1, S7 an S6, S10 an S4 und S6, S11 an S4. Die Entwurfsseite nennt nur die Reihenfolge, nicht die Abhängigkeiten.
+- **A-4:** Abhängigkeiten außer „S8 und S9 an S7“ (aus dem alten Epic) sind aus dem Inhalt abgeleitet: S2 an S1 (Fassung melden), S4 an S2 und S3, S5 an S4, S6 an S1, S7 an S6, S9 zusätzlich an S8 (die Lieferprobe füllt sich aus Workout-Minuten), S10 an S4 und S6, S11 an S2 und S4 (die Lieferprobe nutzt Halten bis Tippen). Die Entwurfsseite nennt nur die Reihenfolge, nicht die Abhängigkeiten.
 - **A-5:** Beispielnamen mit „(Vorschlag)“ (u. a. „Handy beim Essen weg“ als Probe für S3, „Dehnen einführen“, „Abendroutine aufbauen“, „Dehnen zweimal die Woche“) stammen von dieser Spec; „Handy beim Essen weg“ beruht auf dem Beispiel „Aufgabe zum Abhaken“ der Entwurfsseite. Die Specs der Schritte dürfen sie ersetzen, solange es mindestens drei benannte Beispiele und eine nie dagewesene Lieferprobe bleiben.
-- **A-6:** Das Limit „4 bis 5 Dateien“ ist für App-Code gedacht und wird hier auf eine reine Dokumentationsrunde angewendet; sieben Textdateien plus Skript gelten als eine Runde, weil nur drei davon mehr als wenige Zeilen ändern (ADR 0002 neu, Prüfskript neu, `CLAUDE.md` zwei Stellen). Falls der Orchestrator das anders sieht, ist `DOCS/arbeitsweise.md` die erste Datei, die entfallen kann (AC-8 d entfällt dann mit).
+- **A-6:** Das Limit „4 bis 5 Dateien“ ist für App-Code gedacht und wird hier auf eine reine Dokumentationsrunde angewendet; sechs Textdateien plus Skript gelten als eine Runde, weil nur drei davon mehr als wenige Zeilen ändern (ADR 0002 neu, Prüfskript neu, `CLAUDE.md` zwei Stellen). Falls der Orchestrator das anders sieht, ist `DOCS/arbeitsweise.md` die erste Datei, die entfallen kann (AC-8 d entfällt dann mit).
 - **A-7:** S2 erweitert die vorhandene Lieferart Atemübung, S4 schafft die Lieferart für benannte Meditation mit Stille. Ob beide später in eine Art münden, entscheidet S4 (A-2).
 - **A-8:** Das Projekt hat keine Regeldatei `.github/einordnung.md`; Meilenstein und Label der neuen Issues bleiben daher leer (wie bei #209).
 - **A-9:** Ob `Scripts/test-adr-0001.sh` heute grün läuft, ist nicht geprüft (keine Ausführung beim Schreiben der Spec).
