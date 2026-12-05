@@ -305,6 +305,15 @@ The system SHALL check the Health write permission before a program starts and S
 - THEN the alert "Not Saved to Health" appears
 - AND the card closes only after the user confirms
 
+## Both Sides (#166)
+
+- An exercise can be marked "Both sides" (`WorkoutPhase.bothSides`, editor toggle `workout.phaseEditor.bothSidesToggle`, footer "Right first, then left.").
+- GIVEN a both-sides exercise WHEN it runs THEN: right side (timed, or reps with "Done") -> 5 s switch time (centre shows "Switch sides", "Next: Left side", countdown; announcement "Switch sides" if `speakExerciseNames`) -> left side -> the normal rest.
+- AND the line under the name reads "Right side" / "Left side" instead of "Exercise" / "Repetitions".
+- AND "Done" is available per side, never during the switch time; Pause works during the switch time.
+- AND `WorkoutSet.totalSeconds` counts `2 x work + 5 + rest` for such exercises; list and editor show "30s per side".
+- One-sided exercises behave as before.
+
 ## Technical Notes
 
 - **Health Gate (#122):** `WorkoutHealthGate.startAction(for:)` (pure decision, `HealthKitManager.swift`) maps `workoutShareStatus()` to an action; used by `WorkoutTab.startProgram`. Write errors surface in `WorkoutProgramsView.logSession`.

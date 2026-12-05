@@ -1,0 +1,176 @@
+<title>Workout Seitenwechsel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday, Entwurfsblatt zur Freigabe, gleiche Machart wie #165
+   IDEA Telefon-Attrappen in den echten App-Farben neben dem Foto von heute
+   PICTURE die Ringe während einer beidseitigen Übung, rechts und links
+   COLOUR App-Grau, App-Violett, Rot für Pause; Seite violett
+   TYPE Systemschrift wie die App
+   LAYOUT je Bildschirm eine Reihe: Heute | Empfehlung hell | Empfehlung dunkel | Alternativen; Telefon: untereinander */
+:root{
+  --page:#f4f3f8; --ink:#17161d; --muted:#5e5b6b; --line:#dcdae4; --accent:#8e44ad; --pick:#f1e7f7;
+  --a-bg:#f2f2f7; --a-cell:#ffffff; --a-fg:#000; --a-sec:#8a8a8e; --a-sep:#e3e3e8; --a-pill:#e3e3e8;
+  --a-red:#ff3b30; --a-blue:#007aff; --a-violet:#9b4fc0; --a-violet-soft:#c49ad8; --a-green:#34c759;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#131217;--ink:#efedf4;--muted:#a19dae;--line:#2c2a33;--pick:#2a1d33;--accent:#c47ee6;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#131217;--ink:#efedf4;--muted:#a19dae;--line:#2c2a33;--pick:#2a1d33;--accent:#c47ee6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:70ch;color:var(--muted)}
+.lead{display:grid;gap:10px}
+.lead p{color:var(--ink)}
+.tag{justify-self:start;font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pick);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:14px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:.82rem;color:var(--muted);text-align:center;max-width:250px}
+.shot{width:240px;max-width:100%;border-radius:28px;border:1px solid var(--line)}
+section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+button.t{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--pick);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;justify-self:start}
+button.t:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ph{width:250px;max-width:100%;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:var(--a-bg);color:var(--a-fg);font-size:13px}
+.ph.dark{--a-bg:#000;--a-cell:#1c1c1e;--a-fg:#fff;--a-sec:#8d8d93;--a-sep:#38383a;--a-pill:#2c2c2e;--a-red:#ff453a;--a-blue:#0a84ff;--a-violet:#bf5af2;--a-violet-soft:#8a4fa8;--a-green:#30d158}
+.scr{padding:18px 14px 20px;display:grid;gap:12px;justify-items:center}
+.ttl{font-weight:600;font-size:15px;text-align:center}
+.sec{color:var(--a-sec);font-variant-numeric:tabular-nums;font-size:12px;text-align:center}
+.ring{position:relative;width:200px;height:200px}
+.ring>svg{width:100%;height:100%;display:block}
+.ring .c svg{width:22px;height:27px}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;padding:0 44px;gap:1px}
+.nm{font-weight:600;font-size:13px;line-height:1.25}
+.nm i{font-style:normal;color:var(--a-violet)}
+.side{color:var(--a-violet);font-weight:600;font-size:12.5px}
+.big{font-size:32px;font-weight:700;color:var(--a-violet);line-height:1;font-variant-numeric:tabular-nums}
+.ico{font-size:22px;line-height:1.1;color:var(--a-violet)}
+.btns{display:flex;gap:10px}
+.pill{border:0;border-radius:999px;padding:9px 20px;font-weight:600;font-size:15px;color:#fff;font-family:var(--sans)}
+.red{background:var(--a-red)} .vio{background:var(--a-violet)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 6px;font-size:13px}
+.nav b{font-size:13.5px}
+.blue{color:var(--a-blue)}
+.body{padding:0 10px 14px;display:grid;gap:4px}
+.hd{color:var(--a-sec);font-weight:600;font-size:11px;padding:8px 10px 2px;text-transform:uppercase;letter-spacing:.03em}
+.ft{color:var(--a-sec);font-size:11px;padding:2px 10px 4px}
+.grp{background:var(--a-cell);border-radius:12px;overflow:hidden}
+.cell{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--a-sep);gap:8px}
+.cell:first-child{border-top:0}
+.val{background:var(--a-pill);border-radius:8px;min-width:46px;text-align:center;padding:2px 6px;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--a-pill);border-radius:8px;padding:2px;width:100%;font-size:12px;text-align:center}
+.seg span{padding:4px 0;border-radius:6px}
+.seg .on{background:var(--a-cell);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sw{width:36px;height:21px;border-radius:999px;background:var(--a-green);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#fff}
+.mut{color:var(--a-sec)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.flow span{background:var(--pick);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.flow b{color:var(--accent)}
+.texts{display:grid;gap:6px;font-size:15px}
+.texts code{background:var(--pick);color:var(--ink);padding:1px 6px;border-radius:5px;font-family:inherit;font-weight:600}
+</style>
+
+<div class="wrap">
+<div class="lead">
+  <span class="tag">Entwurf zur Freigabe · #166</span>
+  <h1>Einseitige Übungen: erst rechts, dann links</h1>
+  <p>Bei Übungen wie Seitstütz, Ausfallschritt oder Dehnungen schaltest du in der Übung „Beide Seiten“ ein. Dann läuft sie einmal rechts, kurz Seite wechseln, einmal links, danach wie gewohnt die Pause. Heute braucht man dafür zwei getrennte Übungen „… links“ und „… rechts“.</p>
+  <p>Die Ringe bleiben wie bei den Wiederholungen (#165) festgelegt. Neu ist nur eine Zeile in der Ringmitte, die die Seite nennt. Bestehende Programme bleiben unverändert.</p>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</div>
+
+<section>
+  <h2>1 · Während der Übung</h2>
+  <p>Unter dem Namen steht statt „Übung“ die Seite: „Rechte Seite“, nach dem Wechsel „Linke Seite“. Der innere Ring zählt die Zeit je Seite, der äußere wie bisher das ganze Programm.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-sitzung-hell.png" data-dark="img/heute-sitzung-dunkel.png" data-light="img/heute-sitzung-hell.png" alt="Workout heute: zwei Ringe, Flamme, Name Planke, darunter Übung"><figcaption>Heute: unter dem Namen steht „Übung“</figcaption></figure>
+    <figure data-ring="work" data-mode=""></figure>
+    <figure data-ring="work" data-mode="dark"></figure>
+    <figure data-ring="alt" data-mode=""></figure>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Der Wechsel zwischen den Seiten</h2>
+  <p>Hier brauche ich deine Wahl. Die Ansage sagt in allen drei Fällen „Seite wechseln“.</p>
+  <div class="flow"><span>Rechte Seite 30 s</span>→<span><b>Wechsel</b></span>→<span>Linke Seite 30 s</span>→<span>Pause 15 s</span>→<span>nächste Übung</span></div>
+  <div class="row">
+    <figure data-ring="switch" data-mode=""></figure>
+    <figure data-ring="switch" data-mode="dark"></figure>
+    <figure data-ring="direct" data-mode=""></figure>
+    <figure data-ring="rest" data-mode=""></figure>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Zusammen mit Wiederholungen</h2>
+  <p>Eine Übung kann beides sein: 12× je Seite. „Fertig“ nach der rechten Seite startet den Wechsel, „Fertig“ nach der linken führt zur Pause.</p>
+  <div class="row">
+    <figure data-ring="reps" data-mode=""></figure>
+    <figure data-ring="reps" data-mode="dark"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Übung bearbeiten und Übersicht</h2>
+  <p>Im Abschnitt „Belastung“ kommt der Schalter „Beide Seiten“ dazu, mit einer Erklärzeile darunter. Die Gesamtdauer und die Liste der Übungen nennen „je Seite“.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-editor-hell.png" data-dark="img/heute-editor-dunkel.png" data-light="img/heute-editor-hell.png" alt="Übung bearbeiten heute: Name, Belastung, Pause, Gesamtdauer"><figcaption>Heute: keine Angabe zur Seite</figcaption></figure>
+    <figure data-ed="" ></figure>
+    <figure data-ed="dark"></figure>
+    <figure><div class="ph"><div class="nav"><span class="blue">Abbrechen</span><b>Core Circuit</b><span class="blue">Speichern</span></div><div class="body">
+      <div class="hd">Übungen</div><div class="grp">
+        <div class="cell"><span>Planke</span><span class="mut">45s</span></div>
+        <div class="cell"><span>Seitliche Planke</span><span class="mut">30s je Seite</span></div>
+        <div class="cell"><span>Ausfallschritt</span><span class="mut">12× je Seite</span></div></div>
+    </div></div><figcaption><b>Empfehlung</b>: Liste der Übungen</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>5 · Verhalten und neue Texte</h2>
+  <div class="texts">
+    <p>Die Ansage „Seite wechseln“ folgt der Einstellung „Übungsnamen ansagen“, wie alle Ansagen im Workout. Ist sie aus, zeigt nur der Bildschirm den Wechsel.</p>
+    <p>Apple Health bekommt wie bisher die tatsächlich gebrauchte Zeit, beide Seiten zusammen.</p>
+    <p>Programme mit zwei getrennten Übungen „… links“ und „… rechts“ bleiben, wie sie sind. Umstellen kannst du sie selbst über den neuen Schalter.</p>
+    <p>Neue Texte wörtlich: <code>Beide Seiten</code> · <code>Erst rechts, dann links.</code> · <code>Rechte Seite</code> · <code>Linke Seite</code> · <code>Seite wechseln</code> (Anzeige und Ansage, englisch „Switch sides“) · <code>30s je Seite</code> · <code>12× je Seite</code></p>
+  </div>
+</section>
+</div>
+
+<script>
+{
+  const ring = (inner, top) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--a-pill)" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--a-violet)" stroke-width="8" stroke-dasharray="${top} 276" stroke-linecap="round" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="33" fill="none" stroke="var(--a-pill)" stroke-width="5"/><circle cx="50" cy="50" r="33" fill="none" stroke="var(--a-violet-soft)" stroke-width="5" stroke-dasharray="${inner} 208" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>`;
+  const flame = '<svg width="26" height="32" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 2c1 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 2 2 2 4 2 6 2-4 3-8 3-13z" fill="none" stroke="var(--a-violet)" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 19c2 2 4 3 4 6a4 4 0 0 1-8 0c0-2 2-3 4-6z" fill="var(--a-violet)"/></svg>';
+  const V = {
+    work:{inner:140,top:24,c:`${flame}<div class="nm">Seitliche Planke <i>ⓘ</i></div><div class="side">Rechte Seite</div>`,b:'<button class="pill red" type="button">Pause</button>',cap:'<b>Empfehlung</b>'},
+    alt:{inner:140,top:24,c:`${flame}<div class="nm">Seitliche Planke rechts <i>ⓘ</i></div><div class="sec">Übung</div>`,b:'<button class="pill red" type="button">Pause</button>',cap:'Alternative: Seite im Namen, Zeile „Übung“ bleibt. Unauffälliger, der Wechsel fällt weniger ins Auge.'},
+    switch:{inner:170,top:30,c:'<div class="ico">⇄</div><div class="nm">Seite wechseln</div><div class="sec">als Nächstes:<br>Linke Seite</div><div class="big" style="font-size:20px">4 s</div>',b:'<button class="pill red" type="button">Pause</button>',cap:'<b>Empfehlung A</b>: kurzer Wechsel von 5 Sekunden, Zeit zum Umdrehen'},
+    direct:{inner:205,top:30,c:`${flame}<div class="nm">Seitliche Planke <i>ⓘ</i></div><div class="side">Linke Seite</div>`,b:'<button class="pill red" type="button">Pause</button>',cap:'B: ohne Wechselzeit. Die Ansage kommt, links läuft sofort. Die Zeit zum Umdrehen geht von der linken Seite ab.'},
+    rest:{inner:120,top:30,c:'<div class="ico">⏸︎</div><div class="nm">Seitliche Planke <i>ⓘ</i></div><div class="sec">als Nächstes:<br>Linke Seite</div>',b:'<button class="pill red" type="button">Pause</button>',cap:'C: die normale Pause der Übung (hier 15 s) auch zwischen den Seiten, wie im Formenkatalog A2 angedeutet. Verlängert das Programm.'},
+    reps:{inner:208,top:24,c:'<div class="big">12×</div><div class="nm">Ausfallschritt <i>ⓘ</i></div><div class="side">Rechte Seite</div>',b:'<button class="pill red" type="button">Pause</button><button class="pill vio" type="button">Fertig</button>',cap:'<b>Empfehlung</b>'}
+  };
+  document.querySelectorAll('[data-ring]').forEach(f => {
+    const v = V[f.dataset.ring], d = f.dataset.mode;
+    const step = f.dataset.ring === 'reps' ? 'Übung 3 / 6' : 'Übung 2 / 6';
+    f.innerHTML = `<div class="ph ${d}"><div class="scr"><div class="ttl">Core Circuit</div><div class="ring">${ring(v.inner, v.top)}<div class="c">${v.c}</div></div><div class="sec">${step}<br>Runde 1 / 3</div><div class="btns">${v.b}</div></div></div><figcaption>${v.cap}${d ? ', dunkel' : (v.cap.startsWith('<b>') ? ', hell' : '')}</figcaption>`;
+  });
+  document.querySelectorAll('[data-ed]').forEach(f => {
+    const d = f.dataset.ed;
+    f.innerHTML = `<div class="ph ${d}"><div class="nav"><span class="blue">Abbrechen</span><b>Übung bear…</b><span>Speichern</span></div><div class="body">
+      <div class="hd">Übung</div><div class="grp"><div class="cell"><span>Name</span><span class="blue">Seitliche Planke ⌃</span></div></div>
+      <div class="hd">Belastung</div><div class="grp"><div class="cell"><div class="seg"><span class="on">Zeit</span><span>Wiederholungen</span></div></div><div class="cell"><span>Dauer</span><span><span class="val">30</span> <span class="mut">s</span></span></div><div class="cell"><span>Beide Seiten</span><span class="sw"></span></div></div>
+      <div class="ft">Erst rechts, dann links.</div>
+      <div class="grp" style="margin-top:4px"><div class="cell"><span>Pause</span><span><span class="val">15</span> <span class="mut">s</span></span></div></div>
+      <div class="grp" style="margin-top:8px"><div class="cell"><span>Gesamtdauer</span><span class="mut">30s je Seite + 15s</span></div></div>
+    </div></div><figcaption><b>Empfehlung</b>, ${d ? 'dunkel' : 'hell'}</figcaption>`;
+  });
+  const root = document.documentElement, b = document.getElementById('tgl');
+  const dark = () => { const t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  const sync = () => document.querySelectorAll('img[data-dark]').forEach(i => { i.src = dark() ? i.dataset.dark : i.dataset.light; });
+  b.addEventListener('click', () => { root.setAttribute('data-theme', dark() ? 'light' : 'dark'); sync(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); sync();
+}
+</script>

@@ -1,0 +1,140 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutSidesUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-04 21:28:22 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-04 21:28:22 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-04 21:28:23 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:02.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:341:15: error: value of type 'WorkoutPhase' has no member 'bothSides'
+    |               `- error: value of type 'WorkoutPhase' has no member 'bothSides'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:348:34: error: value of type 'FlowStep' has no member 'side'
+    |                                  `- error: value of type 'FlowStep' has no member 'side'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:348:45: error: type 'Equatable' has no member 'right'
+    |                                             `- error: type 'Equatable' has no member 'right'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:348:58: error: type 'Equatable' has no member 'left'
+    |                                                          `- error: type 'Equatable' has no member 'left'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:358:15: error: value of type 'WorkoutPhase' has no member 'bothSides'
+    |               `- error: value of type 'WorkoutPhase' has no member 'bothSides'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:361:31: error: cannot find 'StepSide' in scope
+    |                               `- error: cannot find 'StepSide' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:361:52: error: cannot find 'StepSide' in scope
+    |                                                    `- error: cannot find 'StepSide' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:366:37: error: reference to member 'side' cannot be resolved without a contextual type
+    |                                     `- error: reference to member 'side' cannot be resolved without a contextual type
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/FlowSpecBridgeTests.swift:370:31: error: value of type 'FlowStep' has no member 'side'
+    |                               `- error: value of type 'FlowStep' has no member 'side'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:17:11: error: value of type 'WorkoutPhase' has no member 'bothSides'
+    |           `- error: value of type 'WorkoutPhase' has no member 'bothSides'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:23:11: error: value of type 'WorkoutPhase' has no member 'bothSides'
+    |           `- error: value of type 'WorkoutPhase' has no member 'bothSides'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:35:24: error: cannot find 'SideSequence' in scope
+    |                        `- error: cannot find 'SideSequence' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:35:77: error: type 'Equatable' has no member 'advance'
+    |                                                                             `- error: type 'Equatable' has no member 'advance'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:36:24: error: cannot find 'SideSequence' in scope
+    |                        `- error: cannot find 'SideSequence' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:36:81: error: type 'Equatable' has no member 'advance'
+    |                                                                                 `- error: type 'Equatable' has no member 'advance'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:37:24: error: cannot find 'SideSequence' in scope
+    |                        `- error: cannot find 'SideSequence' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:37:76: error: type 'Equatable' has no member 'exerciseDone'
+    |                                                                            `- error: type 'Equatable' has no member 'exerciseDone'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:42:24: error: cannot find 'SideSequence' in scope
+    |                        `- error: cannot find 'SideSequence' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:42:78: error: type 'Equatable' has no member 'exerciseDone'
+    |                                                                              `- error: type 'Equatable' has no member 'exerciseDone'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:47:17: error: cannot find 'SideStepTiming' in scope
+    |                 `- error: cannot find 'SideStepTiming' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:59:22: error: cannot find 'SidePart' in scope
+    |                      `- error: cannot find 'SidePart' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:59:39: error: reference to member 'left' cannot be resolved without a contextual type
+    |                                       `- error: reference to member 'left' cannot be resolved without a contextual type
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:60:21: error: cannot find 'SideStepTiming' in scope
+    |                     `- error: cannot find 'SideStepTiming' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:74:22: error: cannot find 'SidePart' in scope
+    |                      `- error: cannot find 'SidePart' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:74:39: error: reference to member 'left' cannot be resolved without a contextual type
+    |                                       `- error: reference to member 'left' cannot be resolved without a contextual type
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:75:28: error: cannot find 'SideFinishGate' in scope
+    |                            `- error: cannot find 'SideFinishGate' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:76:27: error: cannot find 'SideFinishGate' in scope
+    |                           `- error: cannot find 'SideFinishGate' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:77:28: error: cannot find 'SideFinishGate' in scope
+    |                            `- error: cannot find 'SideFinishGate' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:80:28: error: cannot find 'SideFinishGate' in scope
+    |                            `- error: cannot find 'SideFinishGate' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:83:24: error: cannot find 'SideFinishGate' in scope
+    |                        `- error: cannot find 'SideFinishGate' in scope
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:91:44: error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+    |                                            `- error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:92:44: error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+    |                                            `- error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:93:42: error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+    |                                          `- error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:94:42: error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+    |                                          `- error: type 'WorkoutAnnouncement' has no member 'switchSidesAnnouncement'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:103:58: error: extra argument 'part' in call
+    |                                                          `- error: extra argument 'part' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:103:58: error: cannot infer contextual base in reference to member 'right'
+    |                                                          `- error: cannot infer contextual base in reference to member 'right'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:104:58: error: extra argument 'part' in call
+    |                                                          `- error: extra argument 'part' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:104:58: error: cannot infer contextual base in reference to member 'switching'
+    |                                                          `- error: cannot infer contextual base in reference to member 'switching'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:105:58: error: extra argument 'part' in call
+    |                                                          `- error: extra argument 'part' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:105:58: error: cannot infer contextual base in reference to member 'left'
+    |                                                          `- error: cannot infer contextual base in reference to member 'left'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:109:55: error: extra argument 'part' in call
+    |                                                       `- error: extra argument 'part' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:109:55: error: cannot infer contextual base in reference to member 'right'
+    |                                                       `- error: cannot infer contextual base in reference to member 'right'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:110:55: error: extra argument 'part' in call
+    |                                                       `- error: extra argument 'part' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:110:55: error: cannot infer contextual base in reference to member 'left'
+    |                                                       `- error: cannot infer contextual base in reference to member 'left'
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:111:57: error: extra argument 'part' in call
+    |                                                         `- error: extra argument 'part' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/gentle-sparking-aho/LeanHealthTimerTests/WorkoutSidesTests.swift:111:57: error: cannot infer contextual base in reference to member 'switching'
+    |                                                         `- error: cannot infer contextual base in reference to member 'switching'
+Testing failed:
+	Testing cancelled because the build failed.
+** TEST FAILED **
+The following build commands failed:
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+Testing failed:
+	Testing cancelled because the build failed.
+The following build commands failed:
+

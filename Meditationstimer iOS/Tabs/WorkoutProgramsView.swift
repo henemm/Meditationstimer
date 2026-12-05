@@ -198,7 +198,7 @@ struct WorkoutSet: Identifiable, Hashable, Codable {
 
     /// Total duration in seconds (all phases × repetitions)
     var totalSeconds: Int {
-        let singleRound = phases.reduce(0) { $0 + $1.stepSeconds(isWork: true) + $1.restDuration }
+        let singleRound = phases.reduce(0) { $0 + $1.totalStepSeconds }
         return singleRound * max(1, repetitions)
     }
 
@@ -228,7 +228,10 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
     var hint: String?           // #48: optional one-line hint; optional in stored JSON
     var reps: Int?              // #165: repetitions (1-99) instead of workDuration; optional in stored JSON
 
+    var bothSides: Bool?        // #166: "Beide Seiten" (nil/false = einseitig); optional in stored JSON
+
     static let repsRange = 1...99
+    static let switchSeconds = 5   // #166: Wechselzeit zwischen den Seiten
 
     init(id: UUID = UUID(), name: String, workDuration: Int, restDuration: Int,
          exerciseId: String? = nil, hint: String? = nil, reps: Int? = nil) {
@@ -249,8 +252,21 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
         isWork ? (reps == nil ? workDuration : 0) : restDuration
     }
 
+    var isBothSides: Bool { bothSides == true }
+
+    /// #166: Arbeit (je Seite) plus Wechselzeit plus Pause.
+    var totalStepSeconds: Int {
+        let work = stepSeconds(isWork: true)
+        return isBothSides ? 2 * work + Self.switchSeconds + restDuration : work + restDuration
+    }
+
+    /// #166: "30s je Seite" bzw. "12× je Seite" in Liste und Editor.
+    var workLabelWithSide: String {
+        isBothSides ? workLabel + " " + NSLocalizedString("per side", comment: "Both-sides suffix") : workLabel
+    }
+
     private enum CodingKeys: String, CodingKey {
-        case id, name, workDuration, restDuration, exerciseId, hint, reps
+        case id, name, workDuration, restDuration, exerciseId, hint, reps, bothSides
     }
 
     /// #48 A2b-0: missing/null/blank exerciseId is derived from the name; hint is normalized.
@@ -268,6 +284,7 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
         }
         hint = Self.normalizedHint(try c.decodeIfPresent(String.self, forKey: .hint))
         reps = try c.decodeIfPresent(Int.self, forKey: .reps).flatMap { Self.repsRange.contains($0) ? $0 : nil }
+        bothSides = try c.decodeIfPresent(Bool.self, forKey: .bothSides)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -279,6 +296,7 @@ struct WorkoutPhase: Identifiable, Hashable, Codable {
         try c.encodeIfPresent(exerciseId, forKey: .exerciseId)
         try c.encodeIfPresent(hint, forKey: .hint)
         try c.encodeIfPresent(reps, forKey: .reps)
+        if isBothSides { try c.encode(true, forKey: .bothSides) }
     }
 }
 
@@ -443,6 +461,9 @@ enum WorkoutAnnouncement {
                             bundle: Bundle = .main) -> String? {
         speakExerciseNames ? spokenText(form, phase: phase, bundle: bundle) : nil
     }
+    static func switchSidesAnnouncement(speakExerciseNames: Bool, bundle: Bundle = .main) -> String? {
+        speakExerciseNames ? bundle.localizedString(forKey: "Switch sides", value: "Switch sides", table: nil) : nil
+    }
 }
 
 // MARK: - Namespace
@@ -465,14 +486,16 @@ enum WorkoutProgramsView {
         }
 
         /// #165: Arbeitsschritt mit Wiederholungen (endet per "Fertig").
-        func isRepsWork(in set: WorkoutSet) -> Bool { isWork && set.phases[phaseIndex].reps != nil }
+        func isRepsWork(in set: WorkoutSet, part: SidePart = .right) -> Bool { isWork && part != .switching && set.phases[phaseIndex].reps != nil }
 
-        /// #165: Schrittlaenge in Sekunden (0 bei Wiederholungs-Arbeitsschritt).
-        func seconds(in set: WorkoutSet) -> Double { Double(set.phases[phaseIndex].stepSeconds(isWork: isWork)) }
+        /// #165: Schrittlaenge in Sekunden (0 bei Wiederholungs-Arbeitsschritt); #166: Wechselzeit 5 s.
+        func seconds(in set: WorkoutSet, part: SidePart = .right) -> Double {
+            Double(isWork && part == .switching ? WorkoutPhase.switchSeconds : set.phases[phaseIndex].stepSeconds(isWork: isWork))
+        }
 
         /// #165: Phasenende fuer die Live Activity; nil bei Wiederholungen (Widget zeigt Programm-Restzeit).
-        func endDate(in set: WorkoutSet, from now: Date, remaining: Double) -> Date? {
-            isRepsWork(in: set) ? nil : now.addingTimeInterval(remaining)
+        func endDate(in set: WorkoutSet, part: SidePart = .right, from now: Date, remaining: Double) -> Date? {
+            isRepsWork(in: set, part: part) ? nil : now.addingTimeInterval(remaining)
         }
     }
 
@@ -504,6 +527,7 @@ enum WorkoutProgramsView {
         @State private var pausedPhaseAccum: TimeInterval = 0
         @State private var pausedSessionAccum: TimeInterval = 0
         @State private var sessionEnded: Bool = false  // Prevent double HealthKit logging
+        @State private var sidePart: SidePart = .right  // #166
         @State private var doneTaps = 0  // #165: "Fertig" beendet den Wiederholungs-Arbeitsschritt
         @AppStorage("countdownBeforeStart") private var countdownBeforeStart: Int = 0
         @State private var showCountdown = false
@@ -536,6 +560,7 @@ enum WorkoutProgramsView {
                             speakExerciseNames: speakExerciseNames,
                             isPaused: $isPaused,
                             pausedPhaseAccum: $pausedPhaseAccum,
+                            sidePart: $sidePart,
                             pausedSessionAccum: $pausedSessionAccum,
                             doneTaps: doneTaps,
                             onSessionEnd: { await endSession(manual: false) }
@@ -548,7 +573,7 @@ enum WorkoutProgramsView {
                             .buttonStyle(.borderedProminent)
                             .tint(.red)
                             .controlSize(.large)
-                            if currentPhase.isRepsWork(in: set) { doneButton }
+                            if currentPhase.isRepsWork(in: set, part: sidePart) { doneButton }
                         }
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 4)
@@ -561,14 +586,15 @@ enum WorkoutProgramsView {
                         }
                     }
                 }
-                .onChange(of: currentPhase) { _, newPhase in
+                .onChange(of: LiveStep(phase: currentPhase, part: sidePart)) { _, step in
+                    let newPhase = step.phase
                     guard !finished, !isPaused else { return }
                     let now = Date()
                     let elapsedSession = max(0, now.timeIntervalSince(sessionStart) - pausedSessionAccum)
                     let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
                     let updatedEndDate = now.addingTimeInterval(remaining)
-                    let phaseEnd = newPhase.endDate(in: set, from: now, remaining: newPhase.seconds(in: set))
-                    Task { await liveActivity.update(phase: newPhase.isWork ? 1 : 2, endDate: updatedEndDate, phaseEndDate: phaseEnd, isPaused: false) }
+                    let phaseEnd = newPhase.endDate(in: set, part: step.part, from: now, remaining: newPhase.seconds(in: set, part: step.part))
+                    Task { await liveActivity.update(phase: newPhase.isWork && step.part != .switching ? 1 : 2, endDate: updatedEndDate, phaseEndDate: phaseEnd, isPaused: false) }
                 }
                 .onChange(of: phaseStart) { _, _ in pausedPhaseAccum = 0 }  // F001: Pause zaehlt nur im eigenen Schritt
                 .frame(minWidth: 280, maxWidth: 360)
@@ -659,17 +685,21 @@ enum WorkoutProgramsView {
             now.timeIntervalSince(phaseStart) - pausedPhaseAccum
         }
 
+        private func canFinish(at now: Date) -> Bool {
+            SideFinishGate.isAllowed(phase: set.phases[currentPhase.phaseIndex], part: sidePart, stepElapsed: stepElapsed(at: now), isPaused: isPaused)
+        }
+
         /// #165: "Fertig" neben "Pause"; gesperrt in der ersten Sekunde und waehrend der Pause.
         private var doneButton: some View {
             TimelineView(.periodic(from: .now, by: 0.25)) { context in
                 Button(NSLocalizedString("Done", comment: "Session completed")) {
-                    guard RepsFinishGate.isAllowed(stepElapsed: stepElapsed(at: Date()), isPaused: isPaused) else { return }
+                    guard canFinish(at: Date()) else { return }
                     doneTaps += 1
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(Color.workoutViolet)
                 .controlSize(.large)
-                .disabled(!RepsFinishGate.isAllowed(stepElapsed: stepElapsed(at: context.date), isPaused: isPaused))
+                .disabled(!canFinish(at: context.date))
                 .accessibilityIdentifier("workout.training.doneButton")
             }
         }
@@ -887,9 +917,9 @@ enum WorkoutProgramsView {
                 let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
                 let pausedEndDate = now.addingTimeInterval(remaining)
                 let elapsedPhase = max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum)
-                let remainingPhase = max(0, currentPhase.seconds(in: set) - elapsedPhase)
-                let pausedPhaseEnd = currentPhase.endDate(in: set, from: now, remaining: remainingPhase)
-                Task { await liveActivity.update(phase: currentPhase.isWork ? 1 : 2, endDate: pausedEndDate, phaseEndDate: pausedPhaseEnd, isPaused: true) }
+                let remainingPhase = max(0, currentPhase.seconds(in: set, part: sidePart) - elapsedPhase)
+                let pausedPhaseEnd = currentPhase.endDate(in: set, part: sidePart, from: now, remaining: remainingPhase)
+                Task { await liveActivity.update(phase: currentPhase.isWork && sidePart != .switching ? 1 : 2, endDate: pausedEndDate, phaseEndDate: pausedPhaseEnd, isPaused: true) }
             } else {
                 // RESUME
                 if let p = pausedAt {
@@ -926,9 +956,9 @@ enum WorkoutProgramsView {
                 let remaining = max(0, TimeInterval(set.totalSeconds) - elapsedSession)
                 let resumedEndDate = now.addingTimeInterval(remaining)
                 let elapsedPhaseR = max(0, now.timeIntervalSince(phaseStart) - pausedPhaseAccum)
-                let remainingPhaseR = max(0, currentPhase.seconds(in: set) - elapsedPhaseR)
-                let resumedPhaseEnd = currentPhase.endDate(in: set, from: now, remaining: remainingPhaseR)
-                Task { await liveActivity.update(phase: currentPhase.isWork ? 1 : 2, endDate: resumedEndDate, phaseEndDate: resumedPhaseEnd, isPaused: false) }
+                let remainingPhaseR = max(0, currentPhase.seconds(in: set, part: sidePart) - elapsedPhaseR)
+                let resumedPhaseEnd = currentPhase.endDate(in: set, part: sidePart, from: now, remaining: remainingPhaseR)
+                Task { await liveActivity.update(phase: currentPhase.isWork && sidePart != .switching ? 1 : 2, endDate: resumedEndDate, phaseEndDate: resumedPhaseEnd, isPaused: false) }
             }
         }
     }
@@ -945,6 +975,7 @@ enum WorkoutProgramsView {
         let speakExerciseNames: Bool
         @Binding var isPaused: Bool
         @Binding var pausedPhaseAccum: TimeInterval
+        @Binding var sidePart: SidePart
         @Binding var pausedSessionAccum: TimeInterval
         var doneTaps: Int = 0
         let onSessionEnd: () async -> Void
@@ -993,9 +1024,9 @@ enum WorkoutProgramsView {
 
                 // Calculate current phase progress (accounting for paused time); reps step: inner ring full (#165)
                 let phase = set.phases[currentPhase.phaseIndex]
-                let phaseDuration = currentPhase.seconds(in: set)
+                let phaseDuration = currentPhase.seconds(in: set, part: sidePart)
                 let elapsedPhase = now.timeIntervalSince(phaseStart) - pausedPhaseAccum
-                let progressPhase = currentPhase.isRepsWork(in: set) ? 1.0 : max(0.0, min(1.0, elapsedPhase / phaseDuration))
+                let progressPhase = currentPhase.isRepsWork(in: set, part: sidePart) ? 1.0 : max(0.0, min(1.0, elapsedPhase / phaseDuration))
 
                 ZStack {
                     // Outer ring: total session
@@ -1021,7 +1052,9 @@ enum WorkoutProgramsView {
                     .scaleEffect(0.72)
                     // Center: Phase name + icon (or Pause message)
                     VStack(spacing: 8) {
-                        if isPaused {
+                        if currentPhase.isWork && sidePart == .switching {
+                            switchCenter(remaining: max(0, Int(ceil(phaseDuration - elapsedPhase))))
+                        } else if isPaused {
                             // During PAUSE
                             if currentPhase.isWork {
                                 // WORK phase paused: show current exercise
@@ -1052,9 +1085,11 @@ enum WorkoutProgramsView {
 
                                 exerciseNameWithInfoButton(phase)
 
-                                Text("Exercise")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                if phase.isBothSides { sideLabel } else {
+                                    Text("Exercise")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
                             } else {
                                 // REST phase: show pause icon + ONLY next exercise
                                 Image(systemName: "pause")
@@ -1101,7 +1136,7 @@ enum WorkoutProgramsView {
             }
             .onChange(of: doneTaps) { _, _ in
                 // #165: "Fertig" (Sperre prueft die Karte); nur im Wiederholungs-Arbeitsschritt
-                guard !isPaused, !finished, currentPhase.isRepsWork(in: set) else { return }
+                guard !isPaused, !finished, currentPhase.isRepsWork(in: set, part: sidePart) else { return }
                 advancePhase()
             }
             .onChange(of: isPaused) { _, newValue in
@@ -1126,10 +1161,39 @@ enum WorkoutProgramsView {
 
             exerciseNameWithInfoButton(phase)
 
-            Text(NSLocalizedString("Repetitions", comment: "Workout session: label under the repetition count"))
+            if phase.isBothSides {
+                sideLabel
+            } else {
+                Text(NSLocalizedString("Repetitions", comment: "Workout session: label under the repetition count"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("workout.training.repsLabel")
+            }
+        }
+
+        private var sideLabel: some View {
+            Text(NSLocalizedString(sidePart == .left ? "Left side" : "Right side", comment: "Both-sides exercise: current side"))
+                .font(.caption)
+                .foregroundStyle(Color.workoutViolet)
+                .accessibilityIdentifier("workout.training.sideLabel")
+        }
+
+        @ViewBuilder
+        private func switchCenter(remaining: Int) -> some View {
+            Image(systemName: "arrow.left.arrow.right")
+                .font(.system(size: 48, weight: .regular))
+                .foregroundStyle(Color.workoutViolet)
+            Text(NSLocalizedString("Switch sides", comment: "Both-sides exercise: switch time title"))
+                .font(.headline)
+                .accessibilityIdentifier("workout.training.switchLabel")
+            Text(NSLocalizedString("Next: Left side", comment: "Both-sides exercise: switch time next line"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .accessibilityIdentifier("workout.training.repsLabel")
+                .accessibilityIdentifier("workout.training.switchNext")
+            Text("\(remaining)")
+                .font(.system(.title3, design: .rounded).monospacedDigit())
+                .foregroundStyle(Color.workoutViolet)
+                .accessibilityIdentifier("workout.training.switchCountdown")
         }
 
         @ViewBuilder
@@ -1233,8 +1297,10 @@ enum WorkoutProgramsView {
             if isPaused { return }
 
             let now = currentTime
-            let timing = RepsStepTiming(isRepsWork: currentPhase.isRepsWork(in: set),
-                                        stepSeconds: Int(currentPhase.seconds(in: set)))
+            let phase = set.phases[currentPhase.phaseIndex]
+            let timing: any StepTiming = currentPhase.isWork
+                ? SideStepTiming(phase: phase, part: sidePart)
+                : RepsStepTiming(isRepsWork: false, stepSeconds: phase.restDuration)
             let elapsed = now.timeIntervalSince(phaseStart) - pausedPhaseAccum
 
             // COUNTDOWN MONITORING (exactly like Frei-Tab)
@@ -1300,7 +1366,27 @@ enum WorkoutProgramsView {
             return nil
         }
 
+        private func beginSide(_ part: SidePart) {
+            sidePart = part
+            phaseStart = Date()
+            countdownTriggered = false
+            if part == .switching,
+               let text = WorkoutAnnouncement.switchSidesAnnouncement(speakExerciseNames: speakExerciseNames) {
+                sounds.speak(text)
+            }
+        }
+
         private func advancePhase() {
+            if case .work(let index) = currentPhase,
+               case .advance(let next) = SideSequence.afterEnd(of: sidePart, bothSides: set.phases[index].isBothSides) {
+                beginSide(next)
+                return
+            }
+            sidePart = .right
+            advanceExercisePhase()
+        }
+
+        private func advanceExercisePhase() {
             switch currentPhase {
             case .work(let index):
                 // Work finished → check if we need a REST phase
@@ -1683,7 +1769,7 @@ enum WorkoutProgramsView {
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text(LocalizedStringKey(phase.name))
                                                 .foregroundStyle(.primary)
-                                            Text(String(format: NSLocalizedString("Work: %@  Rest: %llds", comment: "Step row: work (30s or 12×) and rest"), phase.workLabel, Int64(phase.restDuration)))
+                                            Text(String(format: NSLocalizedString("Work: %@  Rest: %llds", comment: "Step row: work (30s or 12×) and rest"), phase.workLabelWithSide, Int64(phase.restDuration)))
                                                 .font(.caption)
                                                 .foregroundStyle(.secondary)
                                         }
@@ -1816,13 +1902,18 @@ enum WorkoutProgramsView {
         }
 
         private var totalString: String {
-            guard let reps = draft.reps else { return "\(draft.workDuration + draft.restDuration)s" }
-            return "\(reps)× + \(draft.restDuration)s"
+            guard draft.isBothSides || draft.reps != nil else { return "\(draft.workDuration + draft.restDuration)s" }
+            return "\(draft.workLabelWithSide) + \(draft.restDuration)s"
         }
 
         /// #165: Umschalter "Zeit | Wiederholungen"; zurueck auf Zeit setzt reps = nil, workDuration bleibt.
         private var repsMode: Binding<Bool> {
             Binding(get: { draft.reps != nil }, set: { draft.reps = $0 ? (draft.reps ?? 12) : nil })
+        }
+
+        /// #166: Ausschalten setzt bothSides = nil (nicht false).
+        private var bothSidesBinding: Binding<Bool> {
+            Binding(get: { draft.isBothSides }, set: { draft.bothSides = $0 ? true : nil })
         }
 
         private var repsBinding: Binding<Int> {
@@ -1880,7 +1971,8 @@ enum WorkoutProgramsView {
                             .accessibilityLabel(NSLocalizedString("Hinweis (optional)", comment: "Hint field label"))
                             .accessibilityIdentifier("workout.phaseEditor.hintField")
                     }
-                    Section(NSLocalizedString("Work", comment: "Section header")) {
+                    Section(header: Text(NSLocalizedString("Work", comment: "Section header")),
+                            footer: Text(NSLocalizedString("Right first, then left.", comment: "Both sides footer"))) {
                         Picker("", selection: repsMode) {
                             Text(NSLocalizedString("Timed", comment: "Work mode: seconds")).tag(false)
                             Text(NSLocalizedString("Repetitions", comment: "Work mode: repetitions")).tag(true)
@@ -1904,6 +1996,8 @@ enum WorkoutProgramsView {
                                 Text(NSLocalizedString("s", comment: "Seconds abbreviation")).foregroundStyle(.secondary)
                             }
                         }
+                        Toggle(NSLocalizedString("Both sides", comment: "Toggle: exercise on both sides"), isOn: bothSidesBinding)
+                            .accessibilityIdentifier("workout.phaseEditor.bothSidesToggle")
                     }
                     Section(footer: isLastPhase ? Text(NSLocalizedString("Pause is used for pauses between rounds.", comment: "Section footer")) : nil) {
                         HStack {
@@ -2022,7 +2116,7 @@ enum RepsFinishGate {
 
 /// Entscheidungshelfer des Abspielers: Countdown-Ton und Auto-Ende eines Schritts.
 /// Ein Wiederholungs-Arbeitsschritt piept nie und endet nie von selbst.
-struct RepsStepTiming {
+struct RepsStepTiming: StepTiming {
     let isRepsWork: Bool
     let stepSeconds: Int
 
@@ -2033,5 +2127,47 @@ struct RepsStepTiming {
 
     func isFinished(elapsed: Double) -> Bool {
         !isRepsWork && elapsed >= Double(stepSeconds)
+    }
+}
+
+// MARK: - Beide Seiten (#166)
+
+enum SidePart: Equatable { case right, switching, left }
+/// Schrittkennung fuer die Live Activity (Phase und Seitenanteil).
+struct LiveStep: Equatable { let phase: WorkoutProgramsView.SessionPhase; let part: SidePart }
+enum SideTransition: Equatable { case advance(to: SidePart), exerciseDone }
+
+/// Reihenfolge einer beidseitigen Uebung (einseitig endet nach `.right`).
+enum SideSequence {
+    static func afterEnd(of part: SidePart, bothSides: Bool) -> SideTransition {
+        guard bothSides else { return .exerciseDone }
+        switch part {
+        case .right: return .advance(to: .switching)
+        case .switching: return .advance(to: .left)
+        case .left: return .exerciseDone
+        }
+    }
+}
+
+protocol StepTiming {
+    func countdownBeepDue(elapsed: Double) -> Bool
+    func isFinished(elapsed: Double) -> Bool
+}
+
+/// Wechselzeit: 5 s, zeitbasiert, kein Ton; Seiten wie #165.
+struct SideStepTiming: StepTiming {
+    let phase: WorkoutPhase
+    let part: SidePart
+    var stepSeconds: Int { part == .switching ? WorkoutPhase.switchSeconds : phase.stepSeconds(isWork: true) }
+    var isTimeBased: Bool { part == .switching || phase.reps == nil }
+    private var base: RepsStepTiming { RepsStepTiming(isRepsWork: !isTimeBased, stepSeconds: stepSeconds) }
+    func countdownBeepDue(elapsed: Double) -> Bool { part != .switching && base.countdownBeepDue(elapsed: elapsed) }
+    func isFinished(elapsed: Double) -> Bool { base.isFinished(elapsed: elapsed) }
+}
+
+/// "Fertig" nur bei Wiederholungen auf einer Seite, nie in der Wechselzeit.
+enum SideFinishGate {
+    static func isAllowed(phase: WorkoutPhase, part: SidePart, stepElapsed: Double, isPaused: Bool) -> Bool {
+        phase.reps != nil && part != .switching && RepsFinishGate.isAllowed(stepElapsed: stepElapsed, isPaused: isPaused)
     }
 }

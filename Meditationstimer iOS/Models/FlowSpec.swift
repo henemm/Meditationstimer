@@ -28,6 +28,9 @@ enum FlowLook: String, Codable, Equatable {
     case breath, workout, meditation
 }
 
+/// #166: Seite eines beidseitigen Workout-Arbeitsschritts.
+enum StepSide: String, Codable, Equatable { case right, left }
+
 /// Ein Schritt ohne eigene Kennung; `text` und `say` sind optional.
 struct FlowStep: Codable, Equatable {
     var cue: StepCue
@@ -38,6 +41,8 @@ struct FlowStep: Codable, Equatable {
     var untilTap: Bool? = nil
     /// #165: Wiederholungszahl eines Workout-Arbeitsschritts; nil wird nicht kodiert.
     var reps: Int? = nil
+    /// #166: Seite eines beidseitigen Arbeitsschritts; nil wird nicht kodiert.
+    var side: StepSide? = nil
 }
 
 /// Ein Muster aus Schritten, das `rounds`-mal laeuft.
@@ -80,11 +85,17 @@ extension FlowSpec {
     /// Phasen-Kennung, `exerciseId` und `emoji` gehen nicht ein.
     init(_ set: WorkoutSet) {
         var steps: [FlowStep] = []
-        for phase in set.phases {
+        func work(_ phase: WorkoutPhase, _ side: StepSide?) -> FlowStep {
             if let reps = phase.reps {
-                steps.append(FlowStep(cue: .work, seconds: 0, text: phase.name, say: phase.hint, untilTap: true, reps: reps))
+                return FlowStep(cue: .work, seconds: 0, text: phase.name, say: phase.hint, untilTap: true, reps: reps, side: side)
+            }
+            return FlowStep(cue: .work, seconds: phase.workDuration, text: phase.name, say: phase.hint, side: side)
+        }
+        for phase in set.phases {
+            if phase.isBothSides {
+                steps += [work(phase, .right), FlowStep(cue: .rest, seconds: WorkoutPhase.switchSeconds), work(phase, .left)]
             } else {
-                steps.append(FlowStep(cue: .work, seconds: phase.workDuration, text: phase.name, say: phase.hint))
+                steps.append(work(phase, nil))
             }
             if phase.restDuration > 0 { steps.append(FlowStep(cue: .rest, seconds: phase.restDuration)) }
         }
