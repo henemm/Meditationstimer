@@ -1,0 +1,9 @@
+== Test 3: ADR 0001 Status zurückgesetzt (Kopie, ONLY=AC-7) ==
+FAIL AC-7 ADR 0001: Status nennt nicht „Abgelöst durch ADR 0002“
+Checks: 0 passed, 1 failed
+== Test 4: STEP_TOTAL=12 (echte Issues) ==
+FAIL AC-10 Schritt S12/11: 0 offene Issues mit Titel „S12/11 “ (erwartet genau 1)
+Checks: 9 passed, 1 failed
+== Test 5: Spec ohne Satz Von Claude lieferbar (Kopie, ONLY=AC-16) ==
+FAIL AC-16 Spec: Zeile „Von Claude lieferbar: nein (Konzeptrunde; …)“ fehlt
+Checks: 0 passed, 1 failed

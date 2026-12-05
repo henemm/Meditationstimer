@@ -1,0 +1,24 @@
+G1 ADR1 Status zurück auf 'In Überarbeitung' -> AC-7 soll FAIL
+FAIL AC-7 ADR 0001: Status nennt nicht „Abgelöst durch ADR 0002“ Checks: 0 passed, 1 failed  [exit ]
+G2 ADR2 K1 durch Unsinn ersetzt (nicht wörtlich) -> AC-3 soll (fälschlich) OK
+ok   AC-3 K1 bis K7, K4 mit „drei“ Checks: 1 passed  [exit ]
+G3 ADR2 Gewohnheiten-Zeile mit falschen Bausteinen -> AC-2 soll (fälschlich) OK
+ok   AC-2 drei Bereiche, Atem bei Meditation, Plan/Erinnerung als Angaben Checks: 1 passed  [exit ]
+G4 ADR2 Alternative D Grund sinnlos, E Kern sinnlos -> AC-4 soll (fälschlich) OK
+ok   AC-4 Alternativen A bis E mit Grund, A gewählt Checks: 1 passed  [exit ]
+G5 CLAUDE.md Zeile 'Grundform gilt' ohne abgelöst -> AC-8 FAIL
+FAIL AC-8a CLAUDE.md: Zeile mit „Grundform“/„ADR 0001“ ohne „abgelöst“: - Die vier Grundformen gelten. Checks: 0 passed, 1 failed  [exit ]
+G6 ADR2 §15-Zeile entfernt -> AC-6 FAIL
+FAIL AC-6 ADR 0002: §15 nicht als gültig/bleibt festgehalten Checks: 0 passed, 1 failed  [exit ]
+G7 ADR2 Draußen: Musik entfernt -> AC-5 FAIL
+FAIL AC-5 ADR 0002: Begriff fehlt: Musik Checks: 0 passed, 1 failed  [exit ]
+G8 Spec ohne Lieferbar-Zeile -> AC-16 FAIL
+FAIL AC-16 Spec: Zeile „Von Claude lieferbar: nein (Konzeptrunde; …)“ fehlt Checks: 0 passed, 1 failed  [exit ]
+G9 STEP_TOTAL=12 -> AC-10 FAIL
+FAIL AC-10 Schritt S12/11: 0 offene Issues mit Titel „S12/11 “ (erwartet genau 1) Checks: 0 passed, 1 failed 
+G10 Falsches Repo -> AC-9 FAIL (nicht still)
+FAIL AC-9 Epic #160: Text leer oder nicht lesbar Checks: 0 passed, 1 failed 
+G11 ADR 0002 verweist nicht mehr auf Pfad ADR 0001 -> AC-7 FAIL
+FAIL AC-7 ADR 0002 verlinkt den Pfad der ADR 0001 nicht Checks: 0 passed, 1 failed  [exit ]
+G12 ADR2: A-3-Satz und Annahmen gestrichen -> AC-6 (Annahmen nicht geprüft) soll OK
+FAIL AC-6 ADR 0002: keine Zeile mit „Werkzeug“ und „je Schritt“ Checks: 0 passed, 1 failed  [exit ]

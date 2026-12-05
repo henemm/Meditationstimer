@@ -4,6 +4,8 @@
 
 Angenommen, 2026-12-02. Issue #159 (Spike Formenkatalog, Teil von #44). Maßgeblich ist die PO-Auswahl im Kommentar an #159 vom 2026-12-02: alle vollen Entwürfe gewählt (A1, A2, A3, B, C, D, E), alle Alternativen verworfen; Plan-Fortschritt erscheint in der Leiste über dem Kalender.
 
+**Abgelöst durch ADR 0002 (#209), 2026-12-05** (`DOCS/adr/0002-inhaltsmodell-drei-bereiche.md`). Dieser Text bleibt unverändert als Geschichte lesbar.
+
 ## Kontext
 
 Heute hat jede Erlebnisform der App ein eigenes Modell und eine eigene Engine:
