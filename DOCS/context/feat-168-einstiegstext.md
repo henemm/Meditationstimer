@@ -60,7 +60,7 @@ Bilder `img/entwurf-light.png`, `img/entwurf-dark.png`, Heute-Screenshots `img/h
 Varianten: E1 Text in der Karte über dem Start-Knopf (Empfehlung) vs. E1-alt eigener „Ankommen“-Bildschirm nach Start;
 E2 direkt in der Karte schreiben (Hinweis „✎ Einstiegstext hinzufügen“, Tastatur mit „Fertig“) vs. E2-alt Zeile „💬 Einstieg“
 mit Blatt; E3 Text während der Dauer über dem Ring statt Titel „Meditation“ (Empfehlung, wie Epic-Entwurf A3) vs. E3-alt
-nur vor dem Start. **Wartet auf PO-Freigabe.**
+nur vor dem Start. **PO-Freigabe 05.12.2026: E1 + E2 + E3** (Issue-Kommentar mit wörtlichen Texten).
 
 ### Affected Files
 | Datei | Change | Inhalt |
@@ -89,4 +89,4 @@ nur vor dem Start. **Wartet auf PO-Freigabe.**
 - #167 erledigt. Watch/Live Activity unberührt (teilen nur phase1/phase2Minutes). Claude-Lieferung nicht im Umfang.
 
 ### Open Questions
-- PO: Varianten E1/E2/E3 freigeben oder korrigieren (Entwurf oben).
+- keine (PO hat E1+E2+E3 am 05.12.2026 freigegeben).
