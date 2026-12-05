@@ -1,0 +1,57 @@
+======== ChallengeBeendenUITests/ (RED erwartet)
+ChallengeBeendenUITests.swift:126: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart] : XCTAssertTrue failed - Menue challengeMenu_claude.uitest-handy-X fehlt an der Karte
+ChallengeBeendenUITests.swift:252: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue] : XCTAssertTrue failed - Menue fehlt an der Karte
+ChallengeBeendenUITests.swift:126: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge] : XCTAssertTrue failed - Menue challengeMenu_claude.uitest-handy-X fehlt an der Karte
+ChallengeBeendenUITests.swift:126: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen] : XCTAssertTrue failed - Menue challengeMenu_claude.uitest-handy-X fehlt an der Karte
+ChallengeBeendenUITests.swift:126: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden] : XCTAssertTrue failed - Menue challengeMenu_claude.uitest-handy-X fehlt an der Karte
+Executed 15 tests, with 15 failures (0 unexpected) in 794.210 (794.234) seconds
+Executed 15 tests, with 15 failures (0 unexpected) in 794.210 (794.235) seconds
+Executed 15 tests, with 15 failures (0 unexpected) in 794.210 (794.236) seconds
+
+======== LoeschenRueckfrageUITests/ (RED erwartet; testMitgelieferteAtemuebungOhneLoeschen nach Selektor-Korrektur separat, siehe unten; testGelieferteGleichnamigeBehaeltLoeschen = Absicherung, gruen)
+LoeschenRueckfrageUITests.swift:225: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungLoeschenFragtNach] : XCTAssertTrue failed - Loeschen muss nachfragen (keine Rueckfrage erschienen)
+LoeschenRueckfrageUITests.swift:185: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut] : XCTAssertTrue failed - Rueckfrage '„UITest LR Atem X“ löschen?' fehlt
+LoeschenRueckfrageUITests.swift:185: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testErinnerungLoeschenFragtNach] : XCTAssertTrue failed - Rueckfrage '„UITest LR Erinnerung X“ löschen?' fehlt
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testGelieferteGleichnamigeBehaeltLoeschen]' passed .
+LoeschenRueckfrageUITests.swift:171: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen] : XCTAssertNotNil failed - Bearbeiten-Knopf unter Box Breathing fehlt
+LoeschenRueckfrageUITests.swift:363: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen] : XCTAssertFalse failed - Mitgeliefertes Programm darf kein 'Löschen' zeigen
+LoeschenRueckfrageUITests.swift:185: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach] : XCTAssertTrue failed - Rueckfrage '„UITest LR Prog X“ löschen?' fehlt
+LoeschenRueckfrageUITests.swift:305: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testRueckfrageAbbrechenBehaeltElement] : XCTAssertTrue failed - Rueckfrage (Atemuebung) fehlt
+Executed 22 tests, with 21 failures (0 unexpected) in 1365.977 (1366.033) seconds
+Executed 22 tests, with 21 failures (0 unexpected) in 1365.977 (1366.034) seconds
+
+======== ReminderListUITests/ (Gegenprobe, muss gruen bleiben)
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testAktivitaetWechselSetztZielZurueck]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testGewaehltesZielWirdGespeichert]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testNeueErinnerungOhneZiel]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testUnbekanntesZielBleibtBisZurNeuwahl]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testZielwahlMeditationBietetAtemuebungen]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testZielwahlUnsichtbarBeiNoAlc]' passed .
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testZielwahlWorkoutBietetProgramme]' passed .
+Executed 8 tests, with 0 failures (0 unexpected) in 705.044 (705.060) seconds
+Executed 8 tests, with 0 failures (0 unexpected) in 705.044 (705.061) seconds
+Executed 8 tests, with 0 failures (0 unexpected) in 705.044 (705.062) seconds
+
+======== ClaudeKennzeichenUITests/ (Gegenprobe, muss gruen bleiben)
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBreathMinimalDeliveryStillHasInfoButton]' passed .
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBreathRowHasNoBadgeAndInfoShowsWhy]' passed .
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBuiltinProgramHasNoClaudeBadge]' passed .
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testClaudeExerciseInfoShowsTextsOnFirstTap]' passed .
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testEditedClaudeProgramHasNoAngepasst]' passed .
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testNoClaudeHintInEnglish]' passed .
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testWorkoutRowHasNoBadgeAndInfoShowsWhy]' passed .
+Executed 7 tests, with 0 failures (0 unexpected) in 599.425 (599.432) seconds
+Executed 7 tests, with 0 failures (0 unexpected) in 599.425 (599.433) seconds
+Executed 7 tests, with 0 failures (0 unexpected) in 599.425 (599.434) seconds
+
+======== LoeschenRueckfrageUITests/testMitgelieferteAtemuebungOhneLoeschen (Wiederholung nach Selektor-Korrektur)
+LoeschenRueckfrageUITests.swift:358: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen] : XCTAssertFalse failed - Mitgelieferte Atemuebung darf kein 'Löschen' zeigen
+Executed 3 tests, with 3 failures (0 unexpected) in 176.225 (176.231) seconds
+Executed 3 tests, with 3 failures (0 unexpected) in 176.225 (176.234) seconds
+Executed 3 tests, with 3 failures (0 unexpected) in 176.225 (176.235) seconds
+
+Hinweis: Der Eintrag "Bearbeiten-Knopf unter Box Breathing fehlt" im ersten Lauf von LoeschenRueckfrageUITests war ein Fehler im Testaufbau
+(die erste Zeile liegt unter der Tab-Leiste). Korrigiert; der Wiederholungslauf oben scheitert an der Zusicherung "Mitgelieferte Atemuebung darf kein 'Löschen' zeigen".
+Jeder Test laeuft dreimal (run-uitests.sh: -test-iterations 3), daher je Fehler mehrere Zeilen; hier gekuerzt.
+

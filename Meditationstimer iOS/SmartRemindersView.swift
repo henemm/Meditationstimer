@@ -21,6 +21,7 @@ struct SmartRemindersView: View {
     @State private var reminders: [SmartReminder] = []
     @State private var showingAddReminder = false
     @State private var editingReminder: SmartReminder?
+    @State private var pendingDelete: SmartReminder?
 
     // Permission States
     @State private var notificationsGranted: Bool = false
@@ -140,7 +141,7 @@ struct SmartRemindersView: View {
                             }
                             .swipeActions {
                                 Button(role: .destructive) {
-                                    deleteReminder(reminder)
+                                    pendingDelete = reminder
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
@@ -166,6 +167,11 @@ struct SmartRemindersView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .confirmationDialog(Text("„\(pendingDelete?.title ?? "")“ löschen?"),
+                            isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
+                            titleVisibility: .visible, presenting: pendingDelete) { reminder in
+            Button("Delete", role: .destructive) { deleteReminder(reminder) }
+        } message: { _ in Text("Das lässt sich nicht rückgängig machen.") }
         .onAppear {
             loadReminders()
             checkAllPermissions()

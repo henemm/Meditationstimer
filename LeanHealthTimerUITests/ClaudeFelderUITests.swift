@@ -147,7 +147,7 @@ final class ClaudeFelderUITests: XCTestCase {
         editButton.tap()
         let delete = app.buttons["Löschen"]
         scrollUntilHittable(delete)
-        delete.tap()
+        app.tapDeleteConfirmingIfAsked(delete)
     }
 
     private func cleanUp() {

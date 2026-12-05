@@ -1,0 +1,62 @@
+{
+  "description": "Lieferprobe #210: sieben Tage, ein Impuls je Tag, nie zuvor geliefert.",
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "7a1c3e5f-9b2d-4e6f-8a0c-1d3e5f7a9b21",
+    "source": "claude",
+    "createdAt": "2026-12-05T15:00:00Z",
+    "why": "Eine Woche ohne Handy beim Essen, wie besprochen.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.handy-essen-x7q2m9",
+        "revision": 1,
+        "title": "Handy beim Essen weg",
+        "symbol": "📵",
+        "description": "Sieben Tage, ein Impuls je Tag.",
+        "startDate": "2026-12-06",
+        "stages": [
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Leg das Handy heute beim Essen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Iss heute eine Mahlzeit ohne Bildschirm.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Lass das Handy beim Essen in einem anderen Raum.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 4: Achte beim Essen auf den Moment, in dem du zum Handy greifen willst.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 5: Iss heute langsam und ohne Handy auf dem Tisch.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 6: Lade jemanden ein, beim Essen ebenfalls das Handy wegzulegen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 7: Iss heute jede Mahlzeit ohne Handy.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

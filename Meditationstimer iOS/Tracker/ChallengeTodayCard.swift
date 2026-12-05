@@ -102,6 +102,7 @@ struct ChallengeTodayCard: View {
     @Environment(\.modelContext) private var modelContext
     @State private var inlineNote = ""
     @State private var saved = false
+    @State private var confirmEnd = false
 
     private var isQuestion: Bool { item.impulse?.kind == .question }
 
@@ -137,7 +138,24 @@ struct ChallengeTodayCard: View {
                      : isQuestion ? LocalizedStringKey("Frage · Tag \(item.day) von \(item.totalDays)")
                      : LocalizedStringKey("Tag \(item.day) von \(item.totalDays)"))
                     .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
+                endMenu
             }
+        }
+    }
+
+    /// #210: "…" mit genau einem Eintrag; Beenden erst nach der Rueckfrage.
+    private var endMenu: some View {
+        Menu {
+            Button(role: .destructive) { confirmEnd = true } label: { Label("Challenge beenden", systemImage: "nosign") }
+        } label: {
+            Image(systemName: "ellipsis").font(.system(size: 20)).foregroundStyle(.secondary)
+                .frame(width: 44, height: 44).contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("challengeMenu_\(item.itemId)")
+        .confirmationDialog(Text("„\(item.title)“ beenden?"), isPresented: $confirmEnd, titleVisibility: .visible) {
+            Button("End", role: .destructive) { ClaudeStore.endChallenge(itemId: item.itemId) }
+        } message: {
+            Text("Die Karte verschwindet aus „Heute“. Bisherige Tage bleiben im Kalender.")
         }
     }
 

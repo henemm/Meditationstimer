@@ -37,7 +37,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
                 // Loeschen liegt am Formularende (Lazy-Liste): erst hinscrollen, sonst bleibt das Programm stehen und
                 // die Ruecknahme des Pakets scheitert (CHANGED_ON_IPHONE); die gelieferte Uebung bliebe in der Auswahl (#141).
                 for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
-                if delete.waitForExistence(timeout: 8) { delete.tap() }
+                if delete.waitForExistence(timeout: 8) { app.tapDeleteConfirmingIfAsked(delete) }
             }
             app.terminate()
             editedProgramNames = []

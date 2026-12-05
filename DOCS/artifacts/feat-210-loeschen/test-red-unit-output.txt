@@ -1,0 +1,25 @@
+== Lauf 1: -only-testing ClaudeChallengeBeendenTests + MitgeliefertErkennungTests (Uebersetzung bricht ab, kein Test laeuft)
+** TEST FAILED **
+MitgeliefertErkennungTests.swift:23:27: error: cannot convert value of type '_' to expected argument type 'Bool'
+MitgeliefertErkennungTests.swift:23:27: error: cannot find 'isBuiltInPreset' in scope
+MitgeliefertErkennungTests.swift:26:27: error: cannot convert value of type '_' to expected argument type 'Bool'
+MitgeliefertErkennungTests.swift:26:27: error: cannot find 'isBuiltInWorkoutSet' in scope
+MitgeliefertErkennungTests.swift:29:24: error: cannot convert value of type '_' to expected argument type 'Bool'
+MitgeliefertErkennungTests.swift:29:24: error: cannot find 'isBuiltInPreset' in scope
+MitgeliefertErkennungTests.swift:30:24: error: cannot convert value of type '_' to expected argument type 'Bool'
+MitgeliefertErkennungTests.swift:30:24: error: cannot find 'isBuiltInWorkoutSet' in scope
+MitgeliefertErkennungTests.swift:34:23: error: cannot find 'isBuiltInPreset' in scope
+MitgeliefertErkennungTests.swift:35:24: error: cannot convert value of type '_' to expected argument type 'Bool'
+MitgeliefertErkennungTests.swift:35:24: error: cannot find 'isBuiltInPreset' in scope
+MitgeliefertErkennungTests.swift:38:24: error: cannot find 'isBuiltInWorkoutSet' in scope
+MitgeliefertErkennungTests.swift:39:24: error: cannot find 'isBuiltInPreset' in scope
+
+== Lauf 2: nur ClaudeChallengeBeendenTests (MitgeliefertErkennungTests beiseite, weil der Compiler je Modul beim ersten Dateifehler stoppt)
+** TEST FAILED **
+ClaudeChallengeBeendenTests.swift:110:54: error: type 'ClaudeStore' has no member 'endChallenge'
+ClaudeChallengeBeendenTests.swift:135:21: error: type 'ClaudeStore' has no member 'endChallenge'
+ClaudeChallengeBeendenTests.swift:193:21: error: type 'ClaudeStore' has no member 'endChallenge'
+ClaudeChallengeBeendenTests.swift:206:21: error: type 'ClaudeStore' has no member 'endChallenge'
+ClaudeChallengeBeendenTests.swift:220:21: error: type 'ClaudeStore' has no member 'endChallenge'
+ClaudeChallengeBeendenTests.swift:82:54: error: type 'ClaudeStore' has no member 'endChallenge'
+ClaudeChallengeBeendenTests.swift:97:54: error: type 'ClaudeStore' has no member 'endChallenge'

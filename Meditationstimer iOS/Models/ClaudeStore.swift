@@ -136,6 +136,17 @@ enum ClaudeStore {
         readChallenges(from: defaults) ?? []
     }
 
+    /// #210: Beendet eine Challenge: entfernt nur ihren Rahmen; Tracker und Eintraege bleiben (Kalender unveraendert).
+    /// Unlesbarer Speicher oder unbekannte Kennung: nichts schreiben, nichts melden.
+    static func endChallenge(itemId: String, in defaults: UserDefaults = .standard,
+                             center: NotificationCenter? = .default) {
+        guard let challenges = readChallenges(from: defaults) else { return }
+        let remaining = challenges.filter { $0.claude.itemId != itemId }
+        guard remaining.count != challenges.count, let data = try? JSONEncoder().encode(remaining) else { return }
+        defaults.set(data, forKey: challengesKey)
+        center?.post(name: .claudeStoreDidChange, object: nil)
+    }
+
     static let trackerStoreUnavailable = ClaudeApplyResult.rejected(
         code: "TRACKER_STORE_UNAVAILABLE", reason: "Die Gewohnheiten sind gerade nicht erreichbar; bitte später neu liefern.")
     static let trackerSaveFailed = ClaudeApplyResult.rejected(

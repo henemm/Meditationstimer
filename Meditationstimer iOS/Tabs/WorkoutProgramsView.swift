@@ -1698,6 +1698,7 @@ enum WorkoutProgramsView {
         @Environment(\.dismiss) private var dismiss
         @State private var draft: WorkoutSet
         @State private var editingPhase: WorkoutPhase? = nil
+        @State private var confirmDelete = false
         let isNew: Bool
         let onSave: (WorkoutSet) -> Void
         let onDelete: ((UUID) -> Void)?
@@ -1799,12 +1800,15 @@ enum WorkoutProgramsView {
                             Text(totalString).monospacedDigit().foregroundStyle(.secondary)
                         }
                     }
-                    if !isNew, let onDelete {
+                    if !isNew, !isBuiltInWorkoutSet(draft.id), let onDelete {
                         Section {
                             Button(role: .destructive) {
-                                onDelete(draft.id)
-                                dismiss()
+                                confirmDelete = true
                             } label: { Text(NSLocalizedString("Delete", comment: "Button")) }
+                            .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
+                                                titleVisibility: .visible) {
+                                Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
+                            } message: { Text("Das lässt sich nicht rückgängig machen.") }
                         }
                     }
                 }
@@ -2080,6 +2084,11 @@ enum WorkoutProgramsView {
                 .shadow(color: Color.black.opacity(0.08), radius: 6, x: 0, y: 2)
         }
     }
+}
+
+/// #210: Mitgeliefertes Programm? Erkennung nur per id, nie per Name.
+func isBuiltInWorkoutSet(_ id: UUID) -> Bool {
+    defaultWorkoutSets.contains { $0.id == id }
 }
 
 #endif

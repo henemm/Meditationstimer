@@ -186,7 +186,7 @@ final class AtemKreisUITests: XCTestCase {
         let delete = app.buttons["Löschen"]
         if delete.waitForExistence(timeout: 5) {
             for _ in 0..<10 where !delete.isHittable { app.swipeUp() }
-            if delete.isHittable { delete.tap() }
+            if delete.isHittable { app.tapDeleteConfirmingIfAsked(delete) }
         }
     }
 

@@ -38,7 +38,7 @@ final class ReminderListUITests: XCTestCase {
                 guard row.waitForExistence(timeout: 5) else { continue }
                 row.swipeLeft()
                 let delete = app.buttons["Löschen"].firstMatch
-                if delete.waitForExistence(timeout: 3) { delete.tap() }
+                if delete.waitForExistence(timeout: 3) { app.tapDeleteConfirmingIfAsked(delete) }
             }
             app.terminate()
             createdTitles = []
