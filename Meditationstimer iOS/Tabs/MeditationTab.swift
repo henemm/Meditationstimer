@@ -38,6 +38,10 @@ struct MeditationTab: View {
     @State private var bellEverySnapshot = 0
     @State private var bellOffsets: [Int] = []
     @State private var bellLastIndex: Int? = nil
+    @AppStorage("introText") private var introText: String = ""   // #168: leer = kein Einstiegstext
+    @FocusState private var introFocused: Bool
+    @State private var introSelection: TextSelection? = nil
+    @State private var introSnapshot: String? = nil
     @State private var sessionStart = Date()
     @State private var showOffenInfo = false
 
@@ -161,6 +165,7 @@ struct MeditationTab: View {
                     .padding(.top, 8)
                 }
                 .scrollPosition($reminderScroll)
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: router.highlight) { _, _ in scrollToReminderHighlight() }
                 .onChange(of: isSessionActive || runningPreset != nil) { _, running in router.sessionRunning = running }
                 .toolbar {
@@ -259,7 +264,7 @@ struct MeditationTab: View {
 
             // MARK: - Open Meditation Session Overlay
             if case .phase1 = engine.state {
-                RunCard(title: "Meditation", endDate: engine.phase1EndDate ?? Date(), totalSeconds: phase1Minutes * 60, phase: 1,
+                RunCard(title: "Meditation", intro: introSnapshot, endDate: engine.phase1EndDate ?? Date(), totalSeconds: phase1Minutes * 60, phase: 1,
                         bellMarks: bellOffsets.map { Double($0) / Double(phase1Minutes * 60) },
                         bellLabel: bellRunningLabel) {
                     Task { await endSession(manual: true) }
@@ -341,6 +346,8 @@ struct MeditationTab: View {
 
                 bellRow
 
+                introField
+
                 // Start Button
                 Button(action: startOpenMeditation) {
                     Image(systemName: "play.circle.fill")
@@ -356,6 +363,7 @@ struct MeditationTab: View {
     // MARK: - Actions
 
     private func startOpenMeditation() {
+        introFocused = false
         Task { @MainActor in
             if !(await HealthKitManager.shared.isAuthorized()) {
                 showHealthAlert = true
@@ -373,6 +381,37 @@ struct MeditationTab: View {
                 showCountdown = true
             } else {
                 beginSessionAfterCountdown()
+            }
+        }
+    }
+
+    // MARK: - Einstiegstext (#168)
+    private var introHint: String { "✎ " + NSLocalizedString("Add intro text", comment: "Intro text hint") }
+
+    private var introField: some View {
+        TextField(text: $introText, selection: $introSelection,
+                  prompt: Text(introHint).foregroundStyle(.tint), axis: .vertical) {
+            Text(NSLocalizedString("Intro text", comment: "Intro text field label"))
+        }
+        .lineLimit(1...3)
+        .font(.callout.italic())
+        .foregroundStyle(.secondary)
+        .focused($introFocused)
+        .accessibilityLabel(introText.isEmpty ? introHint : NSLocalizedString("Intro text", comment: "Intro text field label"))
+        .accessibilityIdentifier("meditation.introText")
+        .onChange(of: introText) { _, new in
+            let clamped = IntroText.clamped(new)
+            if clamped != new { introText = clamped }
+        }
+        .onChange(of: introFocused) { _, focused in
+            guard focused else { introText = IntroText.normalized(introText) ?? ""; return }
+            // Antippen zum Ändern: Cursor ans Ende des gespeicherten Satzes
+            DispatchQueue.main.async { introSelection = TextSelection(insertionPoint: introText.endIndex) }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button(NSLocalizedString("Done", comment: "Keyboard done button")) { introFocused = false }
             }
         }
     }
@@ -429,6 +468,7 @@ struct MeditationTab: View {
         let now = Date()
         engine.start(phase1Minutes: phase1Minutes, phase2Minutes: phase2Minutes)
         bellEverySnapshot = bellEveryMinutes
+        introSnapshot = IntroText.normalized(introText)
         bellOffsets = FlowSpec(meditationMinutes: phase1Minutes, bellEveryMinutes: bellEveryMinutes).bellOffsets
         bellLastIndex = nil
         guard let phase1End = engine.phase1EndDate else { return }
@@ -588,6 +628,7 @@ struct MeditationTab: View {
 // MARK: - RunCard (from OffenView)
 private struct RunCard: View {
     let title: String
+    var intro: String? = nil   // #168: Einstiegstext ersetzt in Phase 1 den Titel
     let endDate: Date
     let totalSeconds: Int
     let phase: Int
@@ -600,9 +641,19 @@ private struct RunCard: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text(title)
-                .font(.title3.weight(.semibold))
-                .textCase(.uppercase)
+            if let intro {
+                Text(intro)
+                    .font(.body.italic())
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.7)
+                    .accessibilityIdentifier("meditation.runIntro")
+            } else {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+                    .textCase(.uppercase)
+            }
 
             let progress = max(0, min(1, (endDate.timeIntervalSince(currentTime)) / Double(totalSeconds)))
             ZStack {

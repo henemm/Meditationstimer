@@ -1,0 +1,10 @@
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' passed (37.540 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' passed (62.426 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' passed (67.653 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' passed (67.435 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' passed (146.915 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' passed (39.747 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' passed (25.860 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' passed (33.831 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' passed (87.073 seconds).
+** TEST SUCCEEDED **
