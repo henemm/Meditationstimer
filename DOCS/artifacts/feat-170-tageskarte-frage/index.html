@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frage-Karte Entwurf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --page:#ECECF1; --ink:#1B1B22; --muted:#5D5D6B; --rule:#D4D4DD; --chip:#E1E1EA;
+  --app-bg:#F2F2F7; --app-card:#FFFFFF; --app-fill:#E5E5EA; --app-text:#000; --app-sec:#8A8A8E;
+  --blue:#007AFF; --green:#34C759; --dot:#C7C7CC;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --ios:-apple-system,"SF Pro Text",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#121216; --ink:#ECECF2; --muted:#A0A0AE; --rule:#2C2C34; --chip:#26262E;
+  --app-bg:#000; --app-card:#1C1C1E; --app-fill:#2C2C2E; --app-text:#FFF; --app-sec:#98989F;
+  --blue:#0A84FF; --green:#30D158; --dot:#48484A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#121216; --ink:#ECECF2; --muted:#A0A0AE; --rule:#2C2C34; --chip:#26262E;
+  --app-bg:#000; --app-card:#1C1C1E; --app-fill:#2C2C2E; --app-text:#FFF; --app-sec:#98989F;
+  --blue:#0A84FF; --green:#30D158; --dot:#48484A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 64px;display:grid;gap:40px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.35rem}
+p{margin:0;max-width:70ch}
+header{display:grid;gap:12px}
+.lead{color:var(--muted)}
+button.t{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;justify-self:start}
+section{display:grid;gap:14px;border-top:1px solid var(--rule);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:8px;align-content:start;min-width:0}
+.lab{display:flex;gap:8px;align-items:baseline;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.id{font-family:var(--display);font-weight:600;letter-spacing:0;text-transform:none;background:var(--ink);color:var(--page);border-radius:6px;padding:1px 7px;font-size:13px}
+.rec{color:var(--green);font-weight:600;text-transform:none;letter-spacing:0}
+.note{font-size:13.5px;color:var(--muted)}
+.shot{max-width:290px;width:100%;border-radius:28px;border:1px solid var(--rule);display:block}
+.phone{background:var(--app-bg);color:var(--app-text);font-family:var(--ios);border-radius:28px;border:1px solid var(--rule);max-width:290px;width:100%;padding:22px 12px;display:grid;gap:10px;align-content:start;min-height:420px}
+.h{font-size:19px;color:var(--app-sec)}
+.card{background:var(--app-card);border-radius:20px;padding:14px;display:grid;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top{display:flex;align-items:center;gap:8px}
+.top b{font-size:16px}
+.top .r{margin-left:auto;color:var(--app-sec);font-size:13px;white-space:nowrap}
+.dots{display:flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.dots i.g{background:var(--green)}.dots i.b{background:var(--blue)}
+.cap{font-size:12px;color:var(--app-sec)}
+.q{font-size:16px;font-weight:600}
+.btn{justify-self:start;background:var(--blue);color:#fff;border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px}
+.field{background:var(--app-fill);border-radius:10px;padding:8px 10px;color:var(--app-sec);font-size:14px}
+.done{color:var(--green);font-size:15px}
+.quote{font-style:italic;color:var(--app-sec);font-size:14px}
+.sheet{background:var(--app-card);border-radius:20px 20px 0 0;padding:14px;display:grid;gap:12px;margin-top:auto}
+.sbar{display:flex;justify-content:space-between;font-size:15px}.sbar span:first-child{color:var(--blue)}.sbar span:last-child{color:var(--blue);font-weight:600}
+.list{background:var(--app-card);border-radius:14px;overflow:hidden}
+.li{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--app-fill);align-items:flex-start}
+.li:last-child{border-bottom:0}
+.li .ic{font-size:20px;width:28px}
+.li .tx{display:grid;gap:2px;flex:1;min-width:0}
+.li .nm{font-weight:500;font-size:15px}
+.li .c{font-size:12px}.li .s{font-size:12px;color:var(--app-sec)}
+.li .tm{font-size:12px;color:var(--app-sec)}
+.new{outline:2px dashed var(--blue);outline-offset:3px;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tw{overflow-x:auto}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>Heute-Karte: Frage mit Notiz</h1>
+  <p class="lead">Issue #170 (G10 aus Epic #160). Eine Challenge kann an einem Tag statt eines Impulses eine Frage stellen. Die Antwort wird als Notiz gespeichert und ist später im Kalender zu sehen. Blau gestrichelt umrandet ist, was neu ist; alles andere entspricht der App.</p>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</header>
+
+<section>
+  <h2>1 · Karte an einem Frage-Tag</h2>
+  <p class="lead">Heute zeigt die Karte immer einen Impuls und den Knopf „Abschließen“. Eine Nachfrage gibt es nur im Blatt danach.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (Bildschirmfoto)</div>
+      <img class="shot" id="shot" src="img/heute-karte-hell.png" alt="Tracker-Reiter mit Karte Heute: Ruhiger Abend, Tag 4 von 14, Impuls und Knopf Abschließen">
+      <p class="note">Impuls-Tag, wie er heute aussieht.</p></div>
+    <div class="col"><div class="lab"><span class="id">K1</span> Entwurf <span class="rec">empfohlen</span></div>
+      <div class="phone"><div class="h">Heute</div>
+        <div class="card">
+          <div class="top"><span>🌿</span><b>Ruhiger Abend</b><span class="r"><span class="new">Frage ·</span> Tag 4 von 14</span></div>
+          <div class="dots"><i class="g"></i><i class="g"></i><i class="g"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cap">☾ Abends</div>
+          <div class="q new">Was hat dich heute ruhig gemacht?</div>
+          <span class="btn new">Antworten</span>
+        </div>
+        <div class="sheet">
+          <div class="sbar"><span>Abbrechen</span><span style="color:var(--app-text);font-weight:600">Tag 4</span><span>Abschließen</span></div>
+          <div class="q">Was hat dich heute ruhig gemacht?</div>
+          <div class="field">Notiz (freiwillig)</div>
+        </div>
+      </div>
+      <p class="note">Die Kopfzeile sagt „Frage“, die Frage steht groß auf der Karte, der Knopf heißt „Antworten“. Er öffnet das bekannte Blatt mit der Frage als Überschrift und dem Notizfeld. Die Notiz bleibt freiwillig. Danach zeigt die Karte „Erledigt“ und die Antwort, wie heute.</p></div>
+    <div class="col"><div class="lab"><span class="id">K2</span> Alternative (wie Formenkatalog B)</div>
+      <div class="phone"><div class="h">Heute</div>
+        <div class="card">
+          <div class="top"><span>🌿</span><b>Ruhiger Abend</b><span class="r"><span class="new">Frage ·</span> Tag 4 von 14</span></div>
+          <div class="dots"><i class="g"></i><i class="g"></i><i class="g"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="cap">☾ Abends</div>
+          <div class="q new">Was hat dich heute ruhig gemacht?</div>
+          <div class="field new">Notiz …</div>
+          <span class="btn">Abschließen</span>
+        </div>
+      </div>
+      <p class="note">Das Notizfeld steht direkt auf der Karte, kein Blatt. So war es im Formenkatalog skizziert. Mehr Aufwand: Tastatur in der Liste, ein zweiter Speicherweg und mehr Tests.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Rückblick im Kalender</h2>
+  <p class="lead">Die Antwort landet schon heute im Kalender: Tag antippen, dort steht die Challenge mit der Notiz. Offen ist, ob dort auch die Frage dazu stehen soll.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (nachgezeichnet)</div>
+      <div class="phone"><div class="h">Freitag, 4. Dezember</div>
+        <div class="list">
+          <div class="li"><span class="ic">😊</span><div class="tx"><span class="nm">Stimmung</span><span class="c">🙂 Gut</span></div><span class="tm">08:10</span></div>
+          <div class="li"><span class="ic">🌿</span><div class="tx"><span class="nm">Ruhiger Abend</span><span class="c">✓</span><span class="s">Der Spaziergang ohne Kopfhörer.</span></div><span class="tm">12:00</span></div>
+        </div></div>
+      <p class="note">Tagesblatt im Kalender: Name, Haken, darunter die Notiz.</p></div>
+    <div class="col"><div class="lab"><span class="id">R1</span> Entwurf <span class="rec">empfohlen</span></div>
+      <div class="phone"><div class="h">Freitag, 4. Dezember</div>
+        <div class="list">
+          <div class="li"><span class="ic">😊</span><div class="tx"><span class="nm">Stimmung</span><span class="c">🙂 Gut</span></div><span class="tm">08:10</span></div>
+          <div class="li"><span class="ic">🌿</span><div class="tx"><span class="nm">Ruhiger Abend</span><span class="c">✓</span><span class="s new">Was hat dich heute ruhig gemacht?</span><span class="s">„Der Spaziergang ohne Kopfhörer.“</span></div><span class="tm">12:00</span></div>
+        </div></div>
+      <p class="note">An Frage-Tagen steht die Frage über der Antwort, damit die Notiz auch Wochen später verständlich bleibt. An Impuls-Tagen bleibt alles wie heute.</p></div>
+    <div class="col"><div class="lab"><span class="id">R2</span> Alternative</div>
+      <div class="phone"><div class="h">Freitag, 4. Dezember</div>
+        <div class="list">
+          <div class="li"><span class="ic">😊</span><div class="tx"><span class="nm">Stimmung</span><span class="c">🙂 Gut</span></div><span class="tm">08:10</span></div>
+          <div class="li"><span class="ic">🌿</span><div class="tx"><span class="nm">Ruhiger Abend</span><span class="c">✓</span><span class="s">Der Spaziergang ohne Kopfhörer.</span></div><span class="tm">12:00</span></div>
+        </div></div>
+      <p class="note">Nichts ändern: Die Antwort steht ohne Frage da, wie heute. Weniger Arbeit, aber die Notiz ist später schwerer zu deuten.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Neue Texte</h2>
+  <div class="tw"><table>
+    <tr><th>Wo</th><th>Deutsch</th><th>Englisch</th><th>Wann</th></tr>
+    <tr><td>Kopfzeile der Karte</td><td>Frage · Tag 4 von 14</td><td>Question · Day 4 of 14</td><td>an Tagen mit Frage</td></tr>
+    <tr><td>Knopf (K1)</td><td>Antworten</td><td>Answer</td><td>Frage-Tag, noch nicht beantwortet</td></tr>
+    <tr><td>Kalender-Tagesblatt (R1)</td><td>der Fragetext aus der Challenge</td><td>wie geliefert</td><td>nur an Frage-Tagen</td></tr>
+  </table></div>
+  <p class="note">Die Fragen selbst schreibt Claude beim Anlegen der Challenge. Die Kennzeichnung „Frage“ je Tag kommt als neue Angabe in der Lieferung dazu; ältere App-Versionen nehmen solche Challenges nicht an, statt sie falsch zu zeigen.</p>
+</section>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,b=document.getElementById('tgl'),img=document.getElementById('shot');
+  function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function sync(){img.src=dark()?'img/heute-karte-dunkel.png':'img/heute-karte-hell.png'}
+  b.addEventListener('click',function(){root.setAttribute('data-theme',dark()?'light':'dark');sync()});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);sync();
+})();
+</script>
+</body></html>

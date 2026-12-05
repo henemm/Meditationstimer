@@ -18,6 +18,8 @@ final class ChallengeHeuteKarteUITests: XCTestCase {
     var app: XCUIApplication!
     private var itemIds: [String] = []
     private let note = "Vor allem beim Warten auf den Bus."
+    private let dayQuestion = "Was hat dich heute ruhig gemacht?"
+    private let answer = "Der Spaziergang ohne Kopfhörer."
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -62,11 +64,15 @@ final class ChallengeHeuteKarteUITests: XCTestCase {
 
     /// startOffset: Tage ab heute (0 = Start heute, -7 = Start vor 7 Tagen, 3 = Start in drei Tagen).
     private func deliveryJSON(_ c: Challenge, startOffset: Int = 0, days: Int = 7, question: String? = nil,
-                              description: String? = nil, extra: [Challenge] = [], extraOffsets: [Int] = []) -> String {
+                              description: String? = nil, kinds: [Int: String] = [:], extra: [Challenge] = [], extraOffsets: [Int] = []) -> String {
         func item(_ ch: Challenge, _ offset: Int) -> [String: Any] {
             let impulses: [[String: Any]] = (1...days).map { n in
                 var i: [String: Any] = ["text": "Impulstext \(n) \(ch.id.suffix(6))", "moment": n == 1 ? "day" : "evening"]
                 if let question { i["question"] = question }
+                if ch.id == c.id, let kind = kinds[n] {
+                    i["kind"] = kind
+                    if kind == "question" { i["text"] = dayQuestion; i.removeValue(forKey: "question") }
+                }
                 return i
             }
             var it: [String: Any] = ["kind": "challenge", "itemId": ch.id, "revision": 1, "title": ch.title,
@@ -350,5 +356,163 @@ final class ChallengeHeuteKarteUITests: XCTestCase {
         XCTAssertTrue(inCard(a, "challengeDoneState").waitForExistence(timeout: 10), "A nicht erledigt")
         XCTAssertTrue(inCard(b, "challengeCompleteButton").exists, "B muss offen bleiben")
         XCTAssertFalse(inCard(b, "challengeDoneState").exists)
+    }
+
+    // MARK: - #170 Frage-Tag auf der Karte
+
+    private func assertQuestionCard(_ c: Challenge, dayText: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(inCard(c, "challengeDayLabel").label, dayText, file: file, line: line)
+        let q = inCard(c, "challengeQuestionText")
+        XCTAssertTrue(q.waitForExistence(timeout: 10), "Fragetext fehlt", file: file, line: line)
+        XCTAssertTrue(q.label.contains(dayQuestion), "Fragetext falsch: \(q.label)", file: file, line: line)
+        XCTAssertFalse(inCard(c, "challengeImpulseText").exists, "Impulstext darf an Frage-Tagen fehlen", file: file, line: line)
+        let field = inCard(c, "challengeInlineNote")
+        let button = inCard(c, "challengeCompleteButton")
+        XCTAssertTrue(field.exists, "Notizfeld fehlt", file: file, line: line)
+        XCTAssertTrue(button.exists, "Abschliessen fehlt", file: file, line: line)
+        XCTAssertEqual(button.label, "Abschließen", file: file, line: line)
+        let moment = inCard(c, "challengeMoment")
+        XCTAssertLessThanOrEqual(moment.frame.maxY, q.frame.minY + 1, "Moment steht nicht ueber der Frage", file: file, line: line)
+        XCTAssertLessThanOrEqual(q.frame.maxY, field.frame.minY + 1, "Frage steht nicht ueber dem Notizfeld", file: file, line: line)
+        XCTAssertLessThanOrEqual(field.frame.maxY, button.frame.minY + 1, "Notizfeld steht nicht ueber dem Knopf", file: file, line: line)
+    }
+
+    private func typeInlineAndComplete(_ c: Challenge, text: String?) {
+        let field = inCard(c, "challengeInlineNote")
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "Notizfeld fehlt")
+        if let text {
+            field.tap()
+            field.typeText(text)
+        }
+        let button = inCard(c, "challengeCompleteButton")
+        XCTAssertTrue(button.exists, "Abschliessen fehlt")
+        if !button.isHittable { app.swipeUp() }
+        button.tap()
+    }
+
+    /// Verhalten (AC-5): Frage-Tag zeigt "Frage · Tag 1 von 7", die Frage, Notizfeld und Abschliessen in dieser Reihenfolge.
+    func testQuestionDayShowsHeaderQuestionNoteField() throws {
+        let c = makeChallenge("q5")
+        start(deliveryJSON(c, kinds: [1: "question"]))
+        waitForCard(c)
+        assertQuestionCard(c, dayText: "Frage · Tag 1 von 7")
+    }
+
+    /// Verhalten (AC-6): Antwort ins Feld tippen und Abschliessen zeigt Erledigt samt Antwort, ohne Blatt; Frage bleibt.
+    func testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet() throws {
+        let c = makeChallenge("q6")
+        start(deliveryJSON(c, kinds: [1: "question"]))
+        waitForCard(c)
+        typeInlineAndComplete(c, text: answer)
+
+        XCTAssertTrue(inCard(c, "challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
+        XCTAssertTrue(inCard(c, "challengeDoneState").label.contains("Erledigt"))
+        XCTAssertFalse(el("challengeSheetTitle").exists, "Es darf kein Blatt erscheinen")
+        XCTAssertEqual(inCard(c, "challengeDoneNote").label, "„\(answer)“", "Antwort in Anfuehrungszeichen erwartet")
+        XCTAssertTrue(inCard(c, "challengeQuestionText").exists, "Frage muss sichtbar bleiben")
+        XCTAssertFalse(inCard(c, "challengeInlineNote").exists, "Notizfeld muss weg sein")
+        XCTAssertFalse(inCard(c, "challengeCompleteButton").exists, "Knopf muss weg sein")
+    }
+
+    /// Verhalten (AC-7): Abschliessen ohne Text zeigt nur Erledigt, keine Antwort.
+    func testQuestionDayCompleteWithEmptyNoteShowsDoneOnly() throws {
+        let c = makeChallenge("q7")
+        start(deliveryJSON(c, kinds: [1: "question"]))
+        waitForCard(c)
+        typeInlineAndComplete(c, text: nil)
+
+        XCTAssertTrue(inCard(c, "challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
+        XCTAssertFalse(inCard(c, "challengeDoneNote").exists, "Ohne Eingabe keine Antwort")
+        XCTAssertFalse(el("challengeSheetTitle").exists)
+        XCTAssertTrue(inCard(c, "challengeQuestionText").exists)
+    }
+
+    /// Verhalten (AC-9): Impuls-Tage (ohne kind und mit kind impulse) bleiben unveraendert und oeffnen das Blatt.
+    func testImpulseDayKeepsHeaderAndSheetFlow() throws {
+        let plain = makeChallenge("q9a")
+        let explicit = makeChallenge("q9b")
+        start(deliveryJSON(explicit, kinds: [1: "impulse"], extra: [plain], extraOffsets: [0]))
+        waitForCard(explicit)
+        waitForCard(plain)
+        for c in [plain, explicit] {
+            XCTAssertEqual(inCard(c, "challengeDayLabel").label, "Tag 1 von 7")
+            XCTAssertTrue(inCard(c, "challengeImpulseText").label.contains("Impulstext 1"))
+            XCTAssertFalse(inCard(c, "challengeQuestionText").exists)
+            XCTAssertFalse(inCard(c, "challengeInlineNote").exists)
+        }
+        openSheet(explicit)
+        XCTAssertTrue(el("challengeSheetTitle").exists)
+    }
+
+    /// Verhalten (AC-10): In einer gemischten Challenge ist nur der markierte Tag eine Frage (heute Tag 2).
+    func testQuestionOnlyOnMarkedDayInMixedChallenge() throws {
+        let c = makeChallenge("q10")
+        start(deliveryJSON(c, startOffset: -1, kinds: [1: "impulse", 2: "question"]))
+        waitForCard(c)
+        assertQuestionCard(c, dayText: "Frage · Tag 2 von 7")
+    }
+
+    // MARK: - #170 Tagesblatt im Kalender
+
+    private func dayCellID(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = Calendar.current.timeZone
+        f.dateFormat = "yyyy-MM-dd"
+        return "calendar.day.\(f.string(from: date))"
+    }
+
+    private func openCalendarToday() {
+        XCTAssertEqual(app.tabBars.buttons.count, 4, "Erwartet 4 Tabs")
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.dismissHealthSheetIfAny()
+        let cell = el(dayCellID(Date()))
+        XCTAssertTrue(cell.waitForExistence(timeout: 15), "Tageszelle fehlt")
+        cell.tap()
+    }
+
+    private func firstElement(prefix: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix)).firstMatch
+    }
+
+    /// Verhalten (AC-11): Im Tagesblatt steht an einem Frage-Tag die Frage ueber der Antwort in Anfuehrungszeichen.
+    func testDayDetailShowsQuestionAboveAnswerOnQuestionDay() throws {
+        let c = makeChallenge("q11")
+        start(deliveryJSON(c, kinds: [1: "question"]))
+        waitForCard(c)
+        typeInlineAndComplete(c, text: "Notiz")
+        XCTAssertTrue(inCard(c, "challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
+
+        openCalendarToday()
+        let question = firstElement(prefix: "dayDetail.habitQuestion.")
+        XCTAssertTrue(question.waitForExistence(timeout: 10), "Frage fehlt im Tagesblatt")
+        XCTAssertEqual(question.label, dayQuestion)
+        let uuid = question.identifier.replacingOccurrences(of: "dayDetail.habitQuestion.", with: "")
+        let note = el("dayDetail.habitNote.\(uuid)")
+        let value = el("dayDetail.habitValue.\(uuid)")
+        XCTAssertTrue(el("dayDetail.habitRow.\(uuid)").exists, "Zeile fehlt")
+        XCTAssertTrue(note.waitForExistence(timeout: 5), "Antwort fehlt")
+        XCTAssertEqual(note.label, "„Notiz“")
+        XCTAssertEqual(value.label, "✓")
+        XCTAssertLessThanOrEqual(value.frame.maxY, question.frame.minY + 1, "Haken steht nicht ueber der Frage")
+        XCTAssertLessThan(question.frame.minY, note.frame.minY, "Frage steht nicht ueber der Antwort")
+    }
+
+    /// Verhalten (AC-11): An einem Impuls-Tag zeigt das Tagesblatt keine Frage, die Notiz steht ohne Anfuehrungszeichen.
+    func testDayDetailImpulseDayUnchanged() throws {
+        let c = makeChallenge("q11i")
+        start(deliveryJSON(c))
+        waitForCard(c)
+        openSheet(c)
+        typeNote("Notiz")
+        confirmSheet()
+        XCTAssertTrue(inCard(c, "challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
+
+        openCalendarToday()
+        let note = firstElement(prefix: "dayDetail.habitNote.")
+        XCTAssertTrue(note.waitForExistence(timeout: 10), "Notiz fehlt im Tagesblatt")
+        XCTAssertEqual(note.label, "Notiz", "Notiz ohne Anfuehrungszeichen erwartet")
+        XCTAssertFalse(firstElement(prefix: "dayDetail.habitQuestion.").exists, "Impuls-Tag zeigt keine Frage")
     }
 }

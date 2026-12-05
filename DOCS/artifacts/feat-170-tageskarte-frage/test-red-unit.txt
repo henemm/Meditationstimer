@@ -1,0 +1,732 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2" -parallel-testing-enabled NO "-only-testing:LeanHealthTimerTests/ClaudeChallengeAnnahmeTests" "-only-testing:LeanHealthTimerTests/ClaudeDeliveryDecodingTests" "-only-testing:LeanHealthTimerTests/TrackerDayEntriesTests" "-only-testing:LeanHealthTimerTests/ChallengeProgressWriteTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 16717c32e850294a639ca3c9a9a2fb14
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/XCBuildData/16717c32e850294a639ca3c9a9a2fb14.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+SwiftDriver Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ TrackerEditorSheet.swift,\ TrackerHistorySheet.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/TrackerEditorSheet.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/TrackerHistorySheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/TrackerEditorSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerEditorSheet.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/TrackerHistorySheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerHistorySheet.swift
+
+SwiftCompile normal arm64 Compiling\ FeelingsSelectionView.swift,\ GratitudeLogView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/FeelingsSelectionView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/GratitudeLogView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/FeelingsSelectionView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile FeelingsSelectionView.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/GratitudeLogView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile GratitudeLogView.swift
+
+SwiftCompile normal arm64 Compiling\ AddTrackerSheet.swift,\ CustomTrackerSheet.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/AddTrackerSheet.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/CustomTrackerSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/AddTrackerSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile AddTrackerSheet.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/CustomTrackerSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile CustomTrackerSheet.swift
+
+SwiftCompile normal arm64 Compiling\ TrackerTab.swift,\ WorkoutTab.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tabs/TrackerTab.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tabs/WorkoutTab.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tabs/TrackerTab.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerTab.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tabs/WorkoutTab.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutTab.swift
+
+SwiftCompile normal arm64 Compiling\ ReminderTargetPicker.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Views/ReminderTargetPicker.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Views/ReminderTargetPicker.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ReminderTargetPicker.swift
+
+SwiftCompile normal arm64 Compiling\ TrackerRow.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/TrackerRow.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/TrackerRow.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerRow.swift
+
+SwiftCompile normal arm64 Compiling\ InfoSheet.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/InfoSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/InfoSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile InfoSheet.swift
+
+SwiftCompile normal arm64 Compiling\ ContentView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/ContentView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/ContentView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftCompile normal arm64 Compiling\ SmartRemindersView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/SmartRemindersView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/SmartRemindersView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile SmartRemindersView.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Lean_Health_Timer (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    
+
+SwiftCompile normal arm64 Compiling\ LevelSelectionView.swift,\ MoodSelectionView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/LevelSelectionView.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/MoodSelectionView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/LevelSelectionView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile LevelSelectionView.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/Meditationstimer\ iOS/Tracker/MoodSelectionView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile MoodSelectionView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling ReminderTargetPicker.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling InfoSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FeelingsSelectionView.swift, GratitudeLogView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TrackerRow.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SmartRemindersView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddTrackerSheet.swift, CustomTrackerSheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LevelSelectionView.swift, MoodSelectionView.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TrackerEditorSheet.swift, TrackerHistorySheet.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Lean_Health_Timer (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriver\ Compilation\ Requirements Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean_Health_Timer.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.abi.json (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.abi.json /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean_Health_Timer.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+SwiftDriver LeanHealthTimerTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LeanHealthTimerTests -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling TrackerTab.swift, WorkoutTab.swift (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriver\ Compilation Lean\ Health\ Timer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lean_Health_Timer -Onone @/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios18.5-simulator -g -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer-Swift.h -working-directory /Users/hem/Developer/Meditationstimer/Meditationstimer -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib normal (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.5-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -filelist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer.LinkFileList -install_name @rpath/Lean\ Health\ Timer.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean\ Health\ Timer_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Objects-normal/arm64/Lean_Health_Timer.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib
+
+SwiftCompile normal arm64 Compiling\ CalendarViewStreakMigrationTests.swift,\ ChallengeProgressTests.swift,\ ChallengeProgressWriteTests.swift,\ ChallengeTodayStateTests.swift,\ ChallengeTrackerFilterTests.swift,\ ClaudeApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressWriteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeTodayStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeApplyTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile CalendarViewStreakMigrationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ChallengeProgressTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressWriteTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ChallengeProgressWriteTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeTodayStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ChallengeTodayStateTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ChallengeTrackerFilterTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeApplyTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeApplyTests.swift
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressWriteTests.swift:257:42: error: type 'ChallengeTodayState' has no member 'submitInlineNote'
+255 |     func testInlineNoteKeptWhenWriteFails() throws {
+256 |         let failing = ChallengeEntryWriter(context: context, save: { _ in throw SaveFailure() })
+257 |         let failed = ChallengeTodayState.submitInlineNote("Mein Spaziergang") { note in
+    |                                          `- error: type 'ChallengeTodayState' has no member 'submitInlineNote'
+258 |             failing.complete(itemId: self.itemId, title: "Achtsamkeit", symbol: "🧘", startDate: self.start, days: 7,
+259 |                              day: self.at(17, 8), note: note, today: self.at(17), calendar: self.calendar)
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LeanHealthTimerTests (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    
+
+SwiftCompile normal arm64 Compiling\ HealthKitManagerTests.swift,\ HealthKitWorkoutEventsTests.swift,\ InMemorySessionStoreTests.swift,\ IntervalBellsTests.swift,\ LiveActivityContentStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HealthKitManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HealthKitWorkoutEventsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/InMemorySessionStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/IntervalBellsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LiveActivityContentStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HealthKitManagerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile HealthKitManagerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HealthKitWorkoutEventsTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile HealthKitWorkoutEventsTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/InMemorySessionStoreTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile InMemorySessionStoreTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/IntervalBellsTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile IntervalBellsTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LiveActivityContentStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile LiveActivityContentStateTests.swift
+
+SwiftCompile normal arm64 Compiling\ ClaudeChallengeAnnahmeTests.swift,\ ClaudeDeliveryDecodingTests.swift,\ ClaudeEditorSpeichernTests.swift,\ ClaudeEinstellungenTests.swift,\ ClaudeKennzeichenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEditorSpeichernTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEinstellungenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeKennzeichenTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:578:26: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+576 |     func testKindMissingReadsAsImpulse() throws {
+577 |         let i = try firstImpulse(kindChallenge { _ in })
+578 |         XCTAssertEqual(i.kind, .impulse)
+    |                          `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+579 |     }
+580 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:578:33: error: type 'Equatable' has no member 'impulse'
+576 |     func testKindMissingReadsAsImpulse() throws {
+577 |         let i = try firstImpulse(kindChallenge { _ in })
+578 |         XCTAssertEqual(i.kind, .impulse)
+    |                                 `- error: type 'Equatable' has no member 'impulse'
+579 |     }
+580 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:584:26: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+582 |     func testKindImpulseReadsAsImpulse() throws {
+583 |         let i = try firstImpulse(kindChallenge { $0["kind"] = "impulse" })
+584 |         XCTAssertEqual(i.kind, .impulse)
+    |                          `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+585 |     }
+586 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:584:33: error: type 'Equatable' has no member 'impulse'
+582 |     func testKindImpulseReadsAsImpulse() throws {
+583 |         let i = try firstImpulse(kindChallenge { $0["kind"] = "impulse" })
+584 |         XCTAssertEqual(i.kind, .impulse)
+    |                                 `- error: type 'Equatable' has no member 'impulse'
+585 |     }
+586 | 
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:590:26: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+588 |     func testKindQuestionReadsAsQuestion() throws {
+589 |         let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = questionText })
+590 |         XCTAssertEqual(i.kind, .question)
+    |                          `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+591 |         XCTAssertEqual(i.text, questionText)
+592 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:590:33: error: type 'Equatable' has no member 'question'
+588 |     func testKindQuestionReadsAsQuestion() throws {
+589 |         let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = questionText })
+590 |         XCTAssertEqual(i.kind, .question)
+    |                                 `- error: type 'Equatable' has no member 'question'
+591 |         XCTAssertEqual(i.text, questionText)
+592 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:626:26: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+624 |         let exact = String(repeating: "a", count: 300)
+625 |         let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = exact })
+626 |         XCTAssertEqual(i.kind, .question)
+    |                          `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+627 |         XCTAssertEqual(i.text.count, 300)
+628 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:626:33: error: type 'Equatable' has no member 'question'
+624 |         let exact = String(repeating: "a", count: 300)
+625 |         let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = exact })
+626 |         XCTAssertEqual(i.kind, .question)
+    |                                 `- error: type 'Equatable' has no member 'question'
+627 |         XCTAssertEqual(i.text.count, 300)
+628 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:370:26: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+368 |     func testStoredImpulseWithoutKindDecodesAsImpulse() throws {
+369 |         let i = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: nil))
+370 |         XCTAssertEqual(i.kind, .impulse)
+    |                          `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+371 |         XCTAssertEqual(i.text, "Altbestand")
+372 |         XCTAssertEqual(i.question, "Und?")
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:370:33: error: type 'Equatable' has no member 'impulse'
+368 |     func testStoredImpulseWithoutKindDecodesAsImpulse() throws {
+369 |         let i = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: nil))
+370 |         XCTAssertEqual(i.kind, .impulse)
+    |                                 `- error: type 'Equatable' has no member 'impulse'
+371 |         XCTAssertEqual(i.text, "Altbestand")
+372 |         XCTAssertEqual(i.question, "Und?")
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:379:26: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+377 |     func testStoredImpulseUnknownKindFallsBackToImpulse() throws {
+378 |         let i = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "zukunft"))
+379 |         XCTAssertEqual(i.kind, .impulse)
+    |                          `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+380 |         XCTAssertEqual(i.text, "Altbestand")
+381 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:379:33: error: type 'Equatable' has no member 'impulse'
+377 |     func testStoredImpulseUnknownKindFallsBackToImpulse() throws {
+378 |         let i = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "zukunft"))
+379 |         XCTAssertEqual(i.kind, .impulse)
+    |                                 `- error: type 'Equatable' has no member 'impulse'
+380 |         XCTAssertEqual(i.text, "Altbestand")
+381 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:386:33: error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+384 |     func testStoredQuestionKindRoundtrip() throws {
+385 |         let fromJSON = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "question"))
+386 |         XCTAssertEqual(fromJSON.kind, .question)
+    |                                 `- error: value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+387 |         let original = ClaudeChallenge.Impulse(text: "Was war ruhig?", moment: .evening, question: nil, kind: .question)
+388 |         let back = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try JSONEncoder().encode(original))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:386:40: error: type 'Equatable' has no member 'question'
+384 |     func testStoredQuestionKindRoundtrip() throws {
+385 |         let fromJSON = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "question"))
+386 |         XCTAssertEqual(fromJSON.kind, .question)
+    |                                        `- error: type 'Equatable' has no member 'question'
+387 |         let original = ClaudeChallenge.Impulse(text: "Was war ruhig?", moment: .evening, question: nil, kind: .question)
+388 |         let back = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try JSONEncoder().encode(original))
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:387:112: error: extra argument 'kind' in call
+385 |         let fromJSON = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "question"))
+386 |         XCTAssertEqual(fromJSON.kind, .question)
+387 |         let original = ClaudeChallenge.Impulse(text: "Was war ruhig?", moment: .evening, question: nil, kind: .question)
+    |                                                                                                                `- error: extra argument 'kind' in call
+388 |         let back = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try JSONEncoder().encode(original))
+389 |         XCTAssertEqual(back.kind, .question)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:387:112: error: cannot infer contextual base in reference to member 'question'
+385 |         let fromJSON = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "question"))
+386 |         XCTAssertEqual(fromJSON.kind, .question)
+387 |         let original = ClaudeChallenge.Impulse(text: "Was war ruhig?", moment: .evening, question: nil, kind: .question)
+    |                                                                                                                `- error: cannot infer contextual base in reference to member 'question'
+388 |         let back = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try JSONEncoder().encode(original))
+389 |         XCTAssertEqual(back.kind, .question)
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift:389:36: error: type 'Equatable' has no member 'question'
+387 |         let original = ClaudeChallenge.Impulse(text: "Was war ruhig?", moment: .evening, question: nil, kind: .question)
+388 |         let back = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try JSONEncoder().encode(original))
+389 |         XCTAssertEqual(back.kind, .question)
+    |                                    `- error: type 'Equatable' has no member 'question'
+390 |         XCTAssertEqual(back.text, "Was war ruhig?")
+391 |     }
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/AccountStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/AudioTestModeCoverageTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/AudioTestModeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/BackgroundAudioKeeperTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/BreathCircleTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/BreathSectionsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/CalendarViewStreakMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeProgressWriteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeTodayStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ChallengeTrackerFilterTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeApplyTests.swift -primary-file /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift -primary-file /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift -primary-file /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEditorSpeichernTests.swift -primary-file /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEinstellungenTests.swift -primary-file /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeKennzeichenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeReminderApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeSyncTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ExerciseCatalogTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/FlowSpecBridgeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/GongVsWorkoutSoundTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HabitStripTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HealthKitManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HealthKitWorkoutEventsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/InMemorySessionStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/IntervalBellsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LeanHealthTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LiveActivityContentStateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LocalizationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/NoAlcStreakTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ReminderRouteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ServiceClientTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SessionDiaryTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SessionDurationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ShortcutHandlerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SmartReminderEngineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StableDefaultIdsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerJokerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerModelTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TranscriptBuilderTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TwoPhaseTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutAudioTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutEffortScoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutHealthGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutRepsFinishGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSessionClockTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSidesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift -supplementary-output-file-map /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/supplementaryOutputs-2 -target arm64-apple-ios18.5-simulator -module-can-import-version ActivityKit 313.2.9 1.0.0 -disable-cross-import-overlay-search -swift-module-cross-import SwiftData /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/CoreData.swiftoverlay -swift-module-cross-import SwiftData /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftData.framework/Modules/SwiftData.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/UIKit.swiftoverlay -swift-module-cross-import UserNotifications /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UserNotifications.framework/Modules/UserNotifications.swiftcrossimport/AppIntents.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libAppIntentsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#AppIntentsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftDataMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftDataMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -I /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -module-cache-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -profile-generate -profile-coverage-mapping -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/hem/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/hem/Developer/Meditationstimer/Meditationstimer -enable-anonymous-context-mangled-names -file-compilation-dir /Users/hem/Developer/Meditationstimer/Meditationstimer -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-generated-files.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-own-target-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/LeanHealthTimerTests-project-headers.hmap -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources/arm64 -Xcc -I/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/DerivedSources -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name LeanHealthTimerTests -const-gather-protocols-file /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-ios27.2-simulator -target-sdk-version 27.2 -target-sdk-name iphonesimulator27.2 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeChallengeAnnahmeTests.o -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeDeliveryDecodingTests.o -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeEditorSpeichernTests.o -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeEinstellungenTests.o -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeKennzeichenTests.o -debug-module-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/LeanHealthTimerTests.swiftmodule -index-unit-output-path /Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeChallengeAnnahmeTests.o -index-unit-output-path /Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeDeliveryDecodingTests.o -index-unit-output-path /Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeEditorSpeichernTests.o -index-unit-output-path /Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeEinstellungenTests.o -index-unit-output-path /Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/Objects-normal/arm64/ClaudeKennzeichenTests.o -index-store-path /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Index.noindex/DataStore -index-system-modules
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeChallengeAnnahmeTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeDeliveryDecodingTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEditorSpeichernTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeEditorSpeichernTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEinstellungenTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeEinstellungenTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeKennzeichenTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeKennzeichenTests.swift
+
+SwiftCompile normal arm64 Compiling\ LocalizationTests.swift,\ NoAlcStreakTests.swift,\ ReminderRouteTests.swift,\ ServiceClientTests.swift,\ SessionDiaryTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LocalizationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/NoAlcStreakTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ReminderRouteTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ServiceClientTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SessionDiaryTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/LocalizationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile LocalizationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/NoAlcStreakTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile NoAlcStreakTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ReminderRouteTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ReminderRouteTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ServiceClientTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ServiceClientTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SessionDiaryTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile SessionDiaryTests.swift
+
+SwiftCompile normal arm64 Compiling\ StreakManagerTests.swift,\ TrackerDayEntriesTests.swift,\ TrackerMigrationTests.swift,\ TrackerModelTests.swift,\ TrackerSchemaMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerModelTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerTests.swift:115:13: warning: initialization of variable 'streak' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+113 |     func testConsecutiveDaysStreak() {
+114 |         // Create a test helper that simulates the updateStreak logic
+115 |         var streak = StreakData()
+    |             `- warning: initialization of variable 'streak' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+116 |         let calendar = Calendar.current
+117 |         let today = calendar.startOfDay(for: Date())
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerTests.swift:275:13: warning: immutable value 'dailyMinutes' was never used; consider replacing with '_' or removing it [#NoUsage]
+273 |         // Simulate: no activity today but had rewards
+274 |         // According to code: rewards decrease by 1, streak remains
+275 |         let dailyMinutes: [Date: Double] = [:] // No activity
+    |             `- warning: immutable value 'dailyMinutes' was never used; consider replacing with '_' or removing it [#NoUsage]
+276 | 
+277 |         // After decay logic:
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:439:71: error: extra argument 'kind' in call
+437 |             ClaudeChallenge.Impulse(text: questionIndexes.contains(i) ? "Frage \(i + 1)?" : "Impuls \(i + 1)",
+438 |                                     moment: .day, question: nil,
+439 |                                     kind: questionIndexes.contains(i) ? .question : .impulse)
+    |                                                                       `- error: extra argument 'kind' in call
+440 |         }
+441 |         return ClaudeStoredChallenge(title: "Ruhe", symbol: "🌿", description: nil, startDate: start, days: days,
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:439:74: error: cannot infer contextual base in reference to member 'question'
+437 |             ClaudeChallenge.Impulse(text: questionIndexes.contains(i) ? "Frage \(i + 1)?" : "Impuls \(i + 1)",
+438 |                                     moment: .day, question: nil,
+439 |                                     kind: questionIndexes.contains(i) ? .question : .impulse)
+    |                                                                          `- error: cannot infer contextual base in reference to member 'question'
+440 |         }
+441 |         return ClaudeStoredChallenge(title: "Ruhe", symbol: "🌿", description: nil, startDate: start, days: days,
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:450:35: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+448 |     func testQuestionLookupReturnsTextOnQuestionDay() {
+449 |         let frame = questionFrame(start: "2026-11-14")
+450 |         let q = TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+    |                                   `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+451 |                                            frames: [frame], calendar: calendar)
+452 |         XCTAssertEqual(q, "Frage 4?")
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:458:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+456 |     func testQuestionLookupNilOnImpulseDay() {
+457 |         let frame = questionFrame(start: "2026-11-14")
+458 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(15),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+459 |                                                 frames: [frame], calendar: calendar))
+460 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:465:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+463 |     func testQuestionLookupNilWithoutFrame() {
+464 |         let frame = questionFrame(start: "2026-11-14")
+465 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.andere-zzz999", day: date(17),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+466 |                                                 frames: [frame], calendar: calendar))
+467 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: nil, day: date(17),
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:467:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+465 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.andere-zzz999", day: date(17),
+466 |                                                 frames: [frame], calendar: calendar))
+467 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: nil, day: date(17),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+468 |                                                 frames: [frame], calendar: calendar))
+469 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:469:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+467 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: nil, day: date(17),
+468 |                                                 frames: [frame], calendar: calendar))
+469 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+470 |                                                 frames: [], calendar: calendar))
+471 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:476:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+474 |     func testQuestionLookupNilOutsideRange() {
+475 |         let frame = questionFrame(start: "2026-11-14", days: 4, questionIndexes: [0, 3])
+476 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(13),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+477 |                                                 frames: [frame], calendar: calendar), "vor dem Start")
+478 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(18),
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:478:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+476 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(13),
+477 |                                                 frames: [frame], calendar: calendar), "vor dem Start")
+478 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(18),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+479 |                                                 frames: [frame], calendar: calendar), "nach dem letzten Tag")
+480 |         XCTAssertEqual(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:480:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+478 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(18),
+479 |                                                 frames: [frame], calendar: calendar), "nach dem letzten Tag")
+480 |         XCTAssertEqual(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+481 |                                                   frames: [frame], calendar: calendar), "Frage 4?", "letzter Tag zählt")
+482 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:487:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+485 |     func testQuestionLookupAcrossMonthBoundary() {
+486 |         let frame = questionFrame(start: "2026-11-29")
+487 |         XCTAssertEqual(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123",
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+488 |                                                   day: date(2, month: 12), frames: [frame], calendar: calendar),
+489 |                        "Frage 4?")
+
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile StreakManagerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerDayEntriesTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerMigrationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerModelTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerModelTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TrackerSchemaMigrationTests.swift
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:490:9: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+488 |                                                   day: date(2, month: 12), frames: [frame], calendar: calendar),
+489 |                        "Frage 4?")
+490 |         XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123",
+    |         `- error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+491 |                                                 day: date(1, month: 12), frames: [frame], calendar: calendar))
+492 |     }
+
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TrackerDayEntriesTests.swift:505:72: error: value of type 'TrackerDayEntries.Row' has no member 'challengeItemId'
+503 | 
+504 |         let dayRows = rows(result, day: 17)
+505 |         XCTAssertEqual(dayRows.first { $0.trackerID == challenge.id }?.challengeItemId, "claude.frage-abc123")
+    |                                                                        `- error: value of type 'TrackerDayEntries.Row' has no member 'challengeItemId'
+506 |         XCTAssertNil(try XCTUnwrap(dayRows.first { $0.trackerID == normal.id }).challengeItemId)
+507 |     }
+
+SwiftCompile normal arm64 Compiling\ WorkoutPhaseMigrationTests.swift,\ WorkoutRepsFinishGateTests.swift,\ WorkoutSessionClockTests.swift,\ WorkoutSidesTests.swift,\ WorkoutSoundPlayerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutRepsFinishGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSessionClockTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSidesTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutPhaseMigrationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutPhaseMigrationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutRepsFinishGateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutRepsFinishGateTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSessionClockTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutSessionClockTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSidesTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutSidesTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutSoundPlayerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutSoundPlayerTests.swift
+
+SwiftCompile normal arm64 Compiling\ TranscriptBuilderTests.swift,\ TwoPhaseTimerTests.swift,\ WorkoutAudioTests.swift,\ WorkoutEffortScoreTests.swift,\ WorkoutHealthGateTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TranscriptBuilderTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TwoPhaseTimerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutAudioTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutEffortScoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutHealthGateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TranscriptBuilderTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TranscriptBuilderTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/TwoPhaseTimerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile TwoPhaseTimerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutAudioTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutAudioTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutEffortScoreTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutEffortScoreTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/WorkoutHealthGateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile WorkoutHealthGateTests.swift
+
+SwiftCompile normal arm64 Compiling\ ClaudeReminderApplyTests.swift,\ ClaudeStoreTests.swift,\ ClaudeSyncTests.swift,\ ClaudeTrackerAnnahmeTests.swift,\ ClaudeUebungsauswahlTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeReminderApplyTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeStoreTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeSyncTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeReminderApplyTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeReminderApplyTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeStoreTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeStoreTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeSyncTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeSyncTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeTrackerAnnahmeTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeUebungsauswahlTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeUebungsauswahlTests.swift
+
+SwiftCompile normal arm64 Compiling\ ClaudeVerbindungBausteineTests.swift,\ ExerciseCatalogTests.swift,\ FlowSpecBridgeTests.swift,\ GongVsWorkoutSoundTests.swift,\ HabitStripTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ExerciseCatalogTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/FlowSpecBridgeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/GongVsWorkoutSoundTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HabitStripTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeVerbindungBausteineTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ClaudeVerbindungBausteineTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ExerciseCatalogTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ExerciseCatalogTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/FlowSpecBridgeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile FlowSpecBridgeTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/GongVsWorkoutSoundTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile GongVsWorkoutSoundTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/HabitStripTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile HabitStripTests.swift
+
+ConstructStubExecutorLinkFileList /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-ExecutorLinkFileList-normal-arm64.txt (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    construct-stub-executor-link-file-list /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lean Health Timer' from project 'Meditationstimer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling HealthKitManagerTests.swift, HealthKitWorkoutEventsTests.swift, InMemorySessionStoreTests.swift, IntervalBellsTests.swift, LiveActivityContentStateTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 Compiling\ SessionDurationTests.swift,\ ShortcutHandlerTests.swift,\ SmartReminderEngineTests.swift,\ StableDefaultIdsTests.swift,\ StreakManagerJokerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SessionDurationTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ShortcutHandlerTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SmartReminderEngineTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StableDefaultIdsTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerJokerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SessionDurationTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile SessionDurationTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ShortcutHandlerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile ShortcutHandlerTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/SmartReminderEngineTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile SmartReminderEngineTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StableDefaultIdsTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile StableDefaultIdsTests.swift
+
+SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/StreakManagerJokerTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    builtin-SwiftPerFileCompile StreakManagerJokerTests.swift
+
+Ld /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer normal (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.5-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -F/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/Lean\ Health\ Timer.app-Simulated.xcent.der /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer
+Command Ld failed with a nonzero exit code
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Logs/Test/Test-Lean Health Timer-2026.12.05_07-39-32-+0100.xcresult
+
+Testing failed:
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'impulse'
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'impulse'
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'question'
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'question'
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'impulse'
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'impulse'
+	Value of type 'ClaudeChallenge.Impulse' has no member 'kind'
+	Type 'Equatable' has no member 'question'
+	Extra argument 'kind' in call
+	Cannot infer contextual base in reference to member 'question'
+	Type 'Equatable' has no member 'question'
+	Command Ld failed with a nonzero exit code
+	Testing cancelled because the build failed.
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ ClaudeChallengeAnnahmeTests.swift,\ ClaudeDeliveryDecodingTests.swift,\ ClaudeEditorSpeichernTests.swift,\ ClaudeEinstellungenTests.swift,\ ClaudeKennzeichenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEditorSpeichernTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeEinstellungenTests.swift /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeKennzeichenTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	SwiftCompile normal arm64 /Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	Ld /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-hjegnbxhfbosrxbjaxlxaikjlitn/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer normal (in target 'Lean Health Timer' from project 'Meditationstimer')
+	Testing project Meditationstimer with scheme Lean Health Timer
+(5 failures)
