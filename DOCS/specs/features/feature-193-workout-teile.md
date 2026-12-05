@@ -157,7 +157,7 @@ Gesamtzeiten der anderen Beispiele zur Kontrolle: „Kraft zu Hause“ 560 s, 12
 - Kennung: `workout.training.roundLabel`. Sie steht auf dem Text der Rundenzeile in beiden Fällen (mit Teil und ohne), damit Tests auch den unveränderten Bestandstext lesen.
 - Texttabelle `Localizable.xcstrings`: Schlüssel `%@ · Round %lld / %lld` mit EN „%@ · Round %lld / %lld“ und DE „%@ · Runde %lld / %lld“, beide mit `extractionState` `manual` und `state` `translated` (sonst erscheint der Schlüssel im Debug-Build großgeschrieben). Der Bestandsschlüssel „Round %lld / %lld“ bleibt.
 
-## Akzeptanzkriterien
+## Acceptance Criteria
 
 AC-1 bis AC-9 wörtlich aus Issue #193 (Stand 2026-12-05); einzige Abweichung ist AC-3 (nächster Abschnitt). AC-10 ist ein Zusatz. Jedes Kriterium ist ein automatischer Test.
 
@@ -254,3 +254,4 @@ Keine an den PO. Am Code geprüft (2026-12-05):
 ## Changelog
 
 - 2026-12-05: Initial spec created (Workflow feat-193-workout-teile, Issue #193)
+- 2026-12-05: Überschrift „Akzeptanzkriterien“ in „Acceptance Criteria“ umbenannt, weil das Edit-Gate der Umsetzung nur diese Überschrift erkennt; Inhalt der AC unverändert.

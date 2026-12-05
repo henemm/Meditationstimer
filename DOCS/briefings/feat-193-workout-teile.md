@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-193-workout-teile.md
-spec_sha256: c9b918ebcf6729ffde8a5155dd1fe5c0c7c96aa7f419ab74f222f3b409882135
-spec_frozen_sha256: 543b91f03c3b5ca529bf77805187c86d60483888eff04edbf0a73e7af6c590ac
+spec_sha256: 6cf159a9be2f5d6cc52df02466e03e58e595cbc4cdd8ae0657773d6bc2855cd4
+spec_frozen_sha256: 7f9bfafa04e7191699862f3a4f245409293cb43831aac6314f3599f7dc8fbce8
 ---
 
 # PO-Briefing: feat-193-workout-teile
@@ -12,7 +12,7 @@ spec_frozen_sha256: 543b91f03c3b5ca529bf77805187c86d60483888eff04edbf0a73e7af6c5
 
 ## Was gebaut wird
 
-Von Claude lieferbar: ja. Claude beschreibt Workouts mit Teilen, Runden, Wiederholungsschritten und beiden Seiten; die App spielt sie ohne Zutun ab.
+Von Claude lieferbar: ja – Workouts mit Teilen, Runden, Wiederholungen und beiden Seiten laufen ohne Zutun in der App.
 
 ## Definition of Done
 
