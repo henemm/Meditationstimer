@@ -82,3 +82,5 @@ Werkzeug `reminder_create` (Bestand: `title`, `message`, `time`, `weekdays`, `lo
 ## Löschen und Beenden
 
 Werkzeug `item_withdraw` (Bestand: `itemId` oder `package`, `why`). Claude zieht nur eigene Lieferungen zurück und löscht nie; Löschen und Beenden in der App macht Henning (S3). Kein neues Feld.
+
+Was Henning in der App löscht oder beendet (#210): eine Challenge beenden (Rahmen weg, Tracker und Einträge bleiben), gelieferte Atemübungen, Programme und Erinnerungen löschen, je mit Rückfrage; Mitgeliefertes (Erkennung per `id`) zeigt kein „Löschen“. Liefert Claude dieselbe `itemId` mit neuer `deliveryId` erneut, erscheint der Inhalt wieder (keine Grabstein-Liste). Das Format ändert sich nicht; neue Beispieldatei `Contracts/deliveries/valid/challenge-handy-essen.json`.

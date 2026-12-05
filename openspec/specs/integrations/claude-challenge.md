@@ -113,6 +113,19 @@ Details: `docs/specs/features/feature-170-tageskarte-frage.md`.
 - Bis G23 #183 (Vertrag) und G25 #185 (Dienst) liefert der Dienst noch kein `kind`; erreichbar ist der Frage-Tag bis dahin nur über
   die Testeinspeisung der App.
 
+## 4c. App-Seite: Challenge beenden (#210, Epic #160 S3, 2026-12-05)
+
+Details: `DOCS/specs/features/feature-210-loeschen-beenden.md`.
+
+- Die Heute-Karte hat oben rechts ein „…“-Menü (`challengeMenu_<itemId>`) mit „Challenge beenden“, auch bei angekündigter Challenge.
+  Eine Rückfrage (`confirmationDialog`, roter Knopf „Beenden“) geht voraus; Abbruch durch Tipp daneben.
+- `ClaudeStore.endChallenge(itemId:)` entfernt nur den Rahmen aus `claudeChallenges` und postet `.claudeStoreDidChange`. Ist der Speicher
+  unlesbar oder die `itemId` unbekannt, wird nichts geschrieben und nichts gepostet.
+- Tracker (`challengeItemId`) und alle Einträge bleiben; vergangene Kalendertage bleiben sichtbar (wie bei der Rücknahme).
+- Rücknahme (`withdrawal`) auf eine beendete Challenge ist `.noEffect`. Der Zustand für den Dienst (ClaudeSync) enthält sie nicht mehr.
+- Keine Grabstein-Liste: Liefert Claude dieselbe `itemId` mit neuer `deliveryId` erneut, entsteht der Rahmen wieder (gewollt).
+- Kein neues Feld im Lieferformat, keine Änderung unter `server/`; Beispieldatei `Contracts/deliveries/valid/challenge-handy-essen.json`.
+
 ## 5. Fertig, wenn
 
 Prüfer und Dienst beurteilen den erweiterten Beispielsatz gleich; Abschrift-Beispiele mit Challenges (gültig, ungültig: Notiz an
