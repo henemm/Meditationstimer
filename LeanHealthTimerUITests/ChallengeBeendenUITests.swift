@@ -253,9 +253,17 @@ final class ChallengeBeendenUITests: XCTestCase {
         menu.tap()
         XCTAssertTrue(app.buttons["Challenge beenden"].firstMatch.waitForExistence(timeout: 10), "Eintrag 'Challenge beenden' fehlt")
 
-        let opened = app.menus.firstMatch
-        XCTAssertTrue(opened.waitForExistence(timeout: 5), "Geoeffnetes Menue nicht als menu im Baum")
-        let entries = max(opened.buttons.count, opened.menuItems.count)
+        // iOS 27: das geoeffnete Menue steht als CollectionView mit Cells im Baum, nicht als Menu.
+        // Beide Darstellungen zulassen; Container ueber das Label des Eintrags finden.
+        let entryPredicate = NSPredicate(format: "label == 'Challenge beenden'")
+        let asCollection = app.collectionViews.containing(entryPredicate).firstMatch
+        let asMenu = app.menus.firstMatch
+        XCTAssertTrue(asMenu.waitForExistence(timeout: 3) || asCollection.waitForExistence(timeout: 5),
+                      "Geoeffnetes Menue weder als menu noch als Liste mit 'Challenge beenden' im Baum")
+        let opened = asMenu.exists ? asMenu : asCollection
+        let entries = asMenu.exists
+            ? max(opened.buttons.count, opened.menuItems.count)
+            : opened.cells.count
         XCTAssertEqual(entries, 1, "Menue darf genau einen Eintrag haben")
         for other in ["Bearbeiten", "Löschen", "Hinzufügen", "Neu starten"] {
             XCTAssertFalse(opened.buttons[other].exists, "Unerwarteter Eintrag \(other)")

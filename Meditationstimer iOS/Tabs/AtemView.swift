@@ -1000,6 +1000,7 @@ enum AtemView {
         @State private var draft: Preset
         @State private var sections: [BreathSection]
         @State private var expanded: Int?
+        @State private var confirmDelete = false
         let isNew: Bool
         let onSave: (Preset) -> Void
         let onDelete: ((UUID) -> Void)?
@@ -1081,12 +1082,15 @@ enum AtemView {
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("atem.editor.totalDuration")
                     }
-                    if !isNew, let onDelete {
+                    if !isNew, !isBuiltInPreset(draft.id), let onDelete {
                         Section {
                             Button(role: .destructive) {
-                                onDelete(draft.id)
-                                dismiss()
+                                confirmDelete = true
                             } label: { Text(NSLocalizedString("Delete", comment: "Button")) }
+                            .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
+                                                titleVisibility: .visible) {
+                                Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
+                            } message: { Text("Das lässt sich nicht rückgängig machen.") }
                         }
                     }
                 }
@@ -1243,6 +1247,11 @@ enum AtemView {
                 .shadow(color: Color.black.opacity(0.08), radius: 6, x: 0, y: 2)
         }
     }
+}
+
+/// #210: Mitgelieferte Atemuebung? Erkennung nur per id, nie per Name.
+func isBuiltInPreset(_ id: UUID) -> Bool {
+    MeditationTab.defaultPresets.contains { $0.id == id }
 }
 
 // End of iOS-only implementation
