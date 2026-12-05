@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check-in Entwurf</title>
+<style>
+:root{
+  --page:#ECECF1; --ink:#1B1B22; --muted:#5D5D6B; --rule:#D4D4DD; --chip:#E1E1EA;
+  --app-bg:#FFFFFF; --app-card:#F4F4F6; --app-fill:#E5E5EA; --app-text:#000; --app-sec:#8A8A8E;
+  --blue:#007AFF; --green:#34C759; --lvl:#CFE8D6; --orange:#FF9500; --fire-bg:#FCE3CF;
+  --ios:-apple-system,"SF Pro Text",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#121216; --ink:#ECECF2; --muted:#A0A0AE; --rule:#2C2C34; --chip:#26262E;
+  --app-bg:#000; --app-card:#1C1C1E; --app-fill:#2C2C2E; --app-text:#FFF; --app-sec:#98989F;
+  --blue:#0A84FF; --green:#30D158; --lvl:#1F3A27; --orange:#FF9F0A; --fire-bg:#3A2A1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#121216; --ink:#ECECF2; --muted:#A0A0AE; --rule:#2C2C34; --chip:#26262E;
+  --app-bg:#000; --app-card:#1C1C1E; --app-fill:#2C2C2E; --app-text:#FFF; --app-sec:#98989F;
+  --blue:#0A84FF; --green:#30D158; --lvl:#1F3A27; --orange:#FF9F0A; --fire-bg:#3A2A1C; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--ios)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 64px;display:grid;gap:36px}
+h1,h2{margin:0;text-wrap:balance} h1{font-size:1.8rem} h2{font-size:1.25rem}
+p{margin:0;max-width:70ch} .lead{color:var(--muted)}
+button.t{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+section{display:grid;gap:14px;border-top:1px solid var(--rule);padding-top:22px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.row{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:8px;align-content:start;min-width:0}
+.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.id{font-weight:700;background:var(--ink);color:var(--page);border-radius:6px;padding:1px 7px;margin-right:6px;letter-spacing:0}
+.note{font-size:13.5px;color:var(--muted)}
+.shot{width:100%;max-width:300px;border-radius:28px;border:1px solid var(--rule);display:block}
+.phone{background:var(--app-bg);color:var(--app-text);border-radius:28px;border:1px solid var(--rule);max-width:300px;width:100%;min-height:520px;padding:18px 12px;display:flex;flex-direction:column;gap:12px}
+.hd{color:var(--app-sec);font-size:22px;padding:0 6px}
+.card{background:var(--app-card);border-radius:20px;padding:14px;display:grid;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top{display:flex;align-items:center;gap:8px}
+.top .ic{font-size:22px}.top .nm{font-weight:600;font-size:15px;flex:1}
+.fire{background:var(--fire-bg);color:var(--orange);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.dots3{color:var(--app-sec);letter-spacing:2px}
+.lv{display:grid;gap:6px}
+.lv span{background:var(--lvl);border-radius:10px;text-align:center;padding:9px 0;font-weight:600;font-size:17px}
+.lv span.sel{background:var(--blue);color:#fff}
+.field{background:var(--app-fill);border-radius:10px;padding:8px 10px;color:var(--app-sec);font-size:13px}
+.btn{justify-self:start;background:var(--blue);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px}
+.st{color:var(--app-sec);font-size:13px;text-align:center}
+.done{color:var(--green);font-weight:600;font-size:13px}
+.q{font-size:14px}
+.small{font-size:12px;color:var(--app-sec);text-transform:uppercase;letter-spacing:.05em}
+.list{background:var(--app-card);border-radius:14px;overflow:hidden}
+.list div span:last-child{white-space:nowrap}.list div{padding:9px 12px;border-bottom:1px solid var(--app-fill);font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+.list div:last-child{border-bottom:0}
+.it{font-style:italic;color:var(--app-sec);font-size:13px}
+.form{background:var(--app-card);border-radius:12px;padding:10px 12px;font-size:13.5px;display:grid;gap:6px}
+.form b{font-weight:600}
+.texts{border-collapse:collapse;width:100%;font-size:14px}
+.texts th,.texts td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <h1>Check-in: eigene Frage, Antwort 1–5, Notiz</h1>
+  <p class="lead">Issue #173. Du legst eine Gewohnheit „Check-in“ an, schreibst deine Frage hinein und beantwortest sie jeden Tag mit einer Zahl von 1 bis 5, auf Wunsch mit einer Notiz. Die Antwort steht danach im Kalender am jeweiligen Tag. Unverändertes ist wie in der App gezeichnet, nur der Check-in ist neu.</p>
+  <div><button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button></div>
+</header>
+
+<section>
+  <h2>1 · Gewohnheiten-Seite</h2>
+  <p class="lead">Heute gibt es Stufen-Gewohnheiten wie „Stimmung“ (fünf Gesichter, ein Tipp trägt ein). Eine eigene Frage und eine freie Notiz gibt es dort nicht. Die Notiz auf der Karte kennt bisher nur die Frage-Karte einer Challenge.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (Bildschirmfoto)</div>
+      <img class="shot" src="img/heute-tracker-hell.png" alt="Gewohnheiten-Seite heute mit Stimmung und NoAlc"></div>
+    <div class="col"><div class="lab"><span class="id">A</span>Entwurf: in der Liste</div>
+      <div class="phone"><div class="hd">Tracker</div>
+        <div class="card"><div class="top"><span class="ic">🌅</span><span class="nm">Wie erholt bist du aufgewacht?</span><span class="dots3">•••</span></div>
+          <div class="lv" style="grid-template-columns:repeat(5,1fr)"><span>1</span><span>2</span><span>3</span><span class="sel">4</span><span>5</span></div>
+          <div class="field">Notiz …</div>
+          <div class="btn">Abschließen</div></div>
+        <div class="card"><div class="top"><span class="ic">😊</span><span class="nm">Stimmung</span><span class="fire">🔥 0</span><span class="dots3">•••</span></div>
+          <div class="lv" style="grid-template-columns:repeat(5,1fr)"><span>😢</span><span>😕</span><span>😐</span><span>🙂</span><span>😊</span></div>
+          <div class="st">Nicht geloggt</div></div>
+      </div>
+      <p class="note">Der Check-in ist eine Karte in deiner Gewohnheiten-Liste, sortierbar wie alle anderen. Die Frage ist die Überschrift. Du tippst eine Zahl, schreibst optional eine Notiz und tippst „Abschließen“. Das Notizfeld ist dasselbe wie auf der Frage-Karte. Es gibt keine Flamme, weil ein Check-in keine Serie zählt.</p></div>
+    <div class="col"><div class="lab"><span class="id">B</span>Alternative: oben bei „Heute dran“</div>
+      <div class="phone">
+        <div class="card"><div class="top"><span class="ic">🌿</span><span class="nm">Ruhiger Abend</span><span class="st">Frage · Tag 1 von 7</span></div>
+          <div class="q">Was hat dich heute ruhig gemacht?</div><div class="field">Notiz …</div><div class="btn">Abschließen</div></div>
+        <div class="card"><div class="top"><span class="ic">🌅</span><span class="nm">Check-in</span><span class="st">täglich</span></div>
+          <div class="q">Wie erholt bist du aufgewacht?</div>
+          <div class="lv" style="grid-template-columns:repeat(5,1fr)"><span>1</span><span>2</span><span>3</span><span class="sel">4</span><span>5</span></div>
+          <div class="field">Notiz …</div><div class="btn">Abschließen</div></div>
+        <div class="hd" style="font-size:18px">Tracker</div>
+        <div class="card"><div class="top"><span class="ic">😊</span><span class="nm">Stimmung</span><span class="fire">🔥 0</span></div><div class="st">…</div></div>
+      </div>
+      <p class="note">Der Check-in steht oben neben den Challenge-Karten, sieht aus wie die Frage-Karte und verschwindet aus der Gewohnheiten-Liste. Das wirkt einheitlicher, ist aber etwa die Hälfte mehr Umbau. Bearbeiten und Sortieren müssten dafür einen eigenen Weg bekommen.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Nach dem Abschließen und im Kalender</h2>
+  <div class="row">
+    <div class="col"><div class="lab">Karte nach dem Abschließen (A)</div>
+      <div class="phone" style="min-height:0">
+        <div class="card"><div class="top"><span class="ic">🌅</span><span class="nm">Wie erholt bist du aufgewacht?</span><span class="dots3">•••</span></div>
+          <div class="lv" style="grid-template-columns:repeat(5,1fr)"><span>1</span><span>2</span><span>3</span><span class="sel">4</span><span>5</span></div>
+          <div class="done">✓ 4 von 5</div><div class="it">„Lange geschlafen, Kopf klar.“</div></div></div>
+      <p class="note">Die Antwort bleibt sichtbar. Tippst du am selben Tag eine andere Zahl, ersetzt sie die alte Antwort. Es gibt also nie zwei Antworten für einen Tag.</p></div>
+    <div class="col"><div class="lab">Kalender: Tagesblatt</div>
+      <div class="phone" style="min-height:0"><div class="small">Gewohnheiten</div>
+        <div class="list"><div><span>🌅 Wie erholt bist du aufgewacht?</span><span>4 von 5</span></div>
+          <div><span class="it">„Lange geschlafen, Kopf klar.“</span><span></span></div>
+          <div><span>😊 Stimmung</span><span>🙂 Gut</span></div></div></div>
+      <p class="note">Im Tagesblatt erscheinen Frage, Zahl und Notiz an dem Tag, an dem du geantwortet hast. Stimmung und andere Gewohnheiten bleiben, wie sie sind.</p></div>
+    <div class="col"><div class="lab">Anlegen</div>
+      <div class="phone" style="min-height:0"><div class="small">Tracker hinzufügen</div>
+        <div class="list"><div><span>😊 Stimmung</span></div><div><span>💭 Gefühle</span></div><div><span>🌅 Check-in</span><span style="color:var(--blue)">neu</span></div></div>
+        <div class="form"><b>Frage</b><div class="field" style="color:var(--app-text)">Wie erholt bist du aufgewacht?</div><b>Symbol</b><div>🌅</div></div></div>
+      <p class="note">Unter „Tracker hinzufügen“ gibt es die neue Vorlage „Check-in“. Im Bearbeiten-Blatt heißt das Namensfeld bei einem Check-in „Frage“. Die Stufen 1 bis 5 sind fest und lassen sich dort nicht verändern.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Neue Texte</h2>
+  <table class="texts">
+    <tr><th>Wo</th><th>Text</th><th>Wann</th></tr>
+    <tr><td>Vorlagen-Liste</td><td>Check-in</td><td>immer, unter „Tracker hinzufügen“</td></tr>
+    <tr><td>Bearbeiten-Blatt</td><td>Frage</td><td>statt „Name“, nur bei Check-ins</td></tr>
+    <tr><td>Karte</td><td>Notiz … · Abschließen</td><td>solange heute noch keine Antwort da ist (wie bei der Frage-Karte)</td></tr>
+    <tr><td>Karte, Tagesblatt</td><td>✓ 4 von 5</td><td>nach der Antwort; die Zahl ist die gewählte Stufe</td></tr>
+  </table>
+  <p class="note">Nicht enthalten: Stimmung und Dankbarkeit auf Check-in umstellen (eigenes Issue), Check-ins über Claude liefern, Erinnerungen an einen Check-in.</p>
+</section>
+</div>
+<script>
+(function(){var r=document.documentElement;if(location.hash==="#dark")r.setAttribute("data-theme","dark");if(location.hash==="#light")r.setAttribute("data-theme","light");document.getElementById('tgl').addEventListener('click',function(){var t=r.getAttribute('data-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.setAttribute('data-theme',d?'light':'dark')})})();
+</script>
+</body>
+</html>
