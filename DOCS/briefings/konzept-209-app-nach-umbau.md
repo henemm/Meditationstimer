@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/features/konzept-209-app-nach-umbau.md
+spec_sha256: 1631c52423f1f349d5f7f1eb21b87e8718d45cbb41adf52584d1362fd386340f
+spec_frozen_sha256: 827ad84d848fb59a7c3823dbecfe9e47d5d59ac81b9e2ea6d981b2dfbba324e0
+---
+
 # PO-Briefing: konzept-209-app-nach-umbau
 
 - **Spec:** DOCS/specs/features/konzept-209-app-nach-umbau.md
