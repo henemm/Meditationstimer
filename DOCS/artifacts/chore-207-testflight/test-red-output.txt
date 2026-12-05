@@ -1,0 +1,7 @@
+FAIL: AC-1 Build-Nummer 5 in allen 12 Konfigurationen — gefunden: 0 von 12
+PASS: AC-1 Marketing-Version der App 3.2.0 (oder dokumentiert 3.2.1)
+FAIL: AC-2 ITSAppUsesNonExemptEncryption = false — gefunden: 'fehlt'
+FAIL: AC-3 ExportOptions-Datei vorhanden — Scripts/ExportOptions-testflight.plist fehlt
+FAIL: AC-3 Upload-Skript vorhanden — Scripts/testflight-upload.sh fehlt
+---
+Executed 5 checks, 1 passed, 4 failed

@@ -181,6 +181,11 @@ beinahe ein falsches Grün durchgewinkt.
 Float32-PCM; Prüfskript `Scripts/test-apac-export.sh` (benoetigt ffmpeg/ffprobe). Reines
 Entwickler-Werkzeug, kein Teil der App.
 
+`Scripts/testflight-upload.sh` archiviert "Lean Health Timer" (Release) und lädt den Build mit
+`Scripts/ExportOptions-testflight.plist` zu TestFlight hoch (#207). Voraussetzung: in Xcode angemeldetes
+Apple-Konto (Cloud-Signierung); ohne Konto bricht es mit „No Accounts“ ab. Stand 2026-12-05: Build-Nummer 5
+vorbereitet, noch nicht hochgeladen. Statische Prüfung: `Tests/release/test-testflight-config.sh`.
+
 ---
 
 ## Project Overview
