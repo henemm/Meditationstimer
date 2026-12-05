@@ -353,4 +353,40 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         XCTAssertFalse(imports.isEmpty, "mindestens ein import erwartet")
         for line in imports { XCTAssertEqual(line, "import Foundation") }
     }
+
+    // MARK: - #170 AC-3: gespeicherter Rahmen, kind
+
+    private func impulseJSON(kind: Any?, removeKind: Bool = false) throws -> Data {
+        let encoded = try JSONEncoder().encode(ClaudeChallenge.Impulse(text: "Altbestand", moment: .day, question: "Und?"))
+        var obj = try XCTUnwrap(try JSONSerialization.jsonObject(with: encoded) as? Json)
+        obj.removeValue(forKey: "kind")
+        if let kind, !removeKind { obj["kind"] = kind }
+        return try JSONSerialization.data(withJSONObject: obj)
+    }
+
+    /// Verhalten (AC-3): Ein gespeicherter Tag ohne `kind` (Bestand von vor #170) bleibt ein Impuls, Felder unverändert.
+    func testStoredImpulseWithoutKindDecodesAsImpulse() throws {
+        let i = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: nil))
+        XCTAssertEqual(i.kind, .impulse)
+        XCTAssertEqual(i.text, "Altbestand")
+        XCTAssertEqual(i.question, "Und?")
+        XCTAssertEqual(String(describing: i.moment), "day")
+    }
+
+    /// Verhalten (AC-3): Ein unbekannter `kind` fällt auf Impuls zurück, ohne Fehler.
+    func testStoredImpulseUnknownKindFallsBackToImpulse() throws {
+        let i = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "zukunft"))
+        XCTAssertEqual(i.kind, .impulse)
+        XCTAssertEqual(i.text, "Altbestand")
+    }
+
+    /// Verhalten (AC-3): `kind: question` wird gelesen, und kodieren/dekodieren erhält die Frage.
+    func testStoredQuestionKindRoundtrip() throws {
+        let fromJSON = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try impulseJSON(kind: "question"))
+        XCTAssertEqual(fromJSON.kind, .question)
+        let original = ClaudeChallenge.Impulse(text: "Was war ruhig?", moment: .evening, question: nil, kind: .question)
+        let back = try JSONDecoder().decode(ClaudeChallenge.Impulse.self, from: try JSONEncoder().encode(original))
+        XCTAssertEqual(back.kind, .question)
+        XCTAssertEqual(back.text, "Was war ruhig?")
+    }
 }

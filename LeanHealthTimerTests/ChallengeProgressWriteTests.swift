@@ -246,4 +246,29 @@ final class ChallengeProgressWriteTests: XCTestCase {
         let visible = try ctx.fetch(FetchDescriptor<Tracker>(predicate: ChallengeTrackerFilter.visible))
         XCTAssertTrue(visible.isEmpty, "Challenge-Tracker ist in der Liste unsichtbar")
     }
+
+    // MARK: - #170 AC-8: Frage-Karte, Fehlerfall behält den Text
+
+    /// Verhalten: Scheitert das Speichern, behält die Karte den getippten Text und bleibt offen;
+    /// gelingt es, wird das Feld geleert und der Tag ist erledigt.
+    /// Signatur: ChallengeTodayState.submitInlineNote(_ text: String, write: (String) -> Bool) -> (clearField: Bool, done: Bool)
+    func testInlineNoteKeptWhenWriteFails() throws {
+        let failing = ChallengeEntryWriter(context: context, save: { _ in throw SaveFailure() })
+        let failed = ChallengeTodayState.submitInlineNote("Mein Spaziergang") { note in
+            failing.complete(itemId: self.itemId, title: "Achtsamkeit", symbol: "🧘", startDate: self.start, days: 7,
+                             day: self.at(17, 8), note: note, today: self.at(17), calendar: self.calendar)
+        }
+        XCTAssertFalse(failed.clearField, "Text muss im Feld bleiben")
+        XCTAssertFalse(failed.done, "Karte darf nicht erledigt zeigen")
+        XCTAssertEqual(try logs().count, 0)
+
+        let working = ChallengeEntryWriter(context: context)
+        let ok = ChallengeTodayState.submitInlineNote("Mein Spaziergang") { note in
+            working.complete(itemId: self.itemId, title: "Achtsamkeit", symbol: "🧘", startDate: self.start, days: 7,
+                             day: self.at(17, 8), note: note, today: self.at(17), calendar: self.calendar)
+        }
+        XCTAssertTrue(ok.clearField)
+        XCTAssertTrue(ok.done)
+        XCTAssertEqual(try logs().first?.note, "Mein Spaziergang")
+    }
 }

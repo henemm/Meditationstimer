@@ -536,6 +536,98 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
     }
 }
 
+// MARK: - #170 Frage-Tag (kind)
+
+extension ClaudeChallengeAnnahmeTests {
+
+    private typealias J = [String: Any]
+
+    private var questionText: String { "Was hat dich heute ruhig gemacht?" }
+
+    /// Challenge mit 3 Tagen; `mutate` ändert den Eintrag von Tag 1.
+    private func kindChallenge(_ mutate: (inout J) -> Void) -> J {
+        var item = challengeItemRaw()
+        var stages = item["stages"] as! [J]
+        var content = stages[0]["content"] as! J
+        var impulses = content["impulses"] as! [J]
+        mutate(&impulses[0])
+        content["impulses"] = impulses
+        stages[0]["content"] = content
+        item["stages"] = stages
+        return ["format": "hhhaven.delivery/1", "deliveryId": "kind-1", "source": "claude",
+                "createdAt": "2026-11-13T10:15:00Z", "why": "Weil es passt.", "items": [item]]
+    }
+
+    private func challengeItemRaw() -> J {
+        let impulses: [J] = (1...3).map { ["text": "Tag \($0): Impuls", "moment": "day"] }
+        return ["kind": "challenge", "itemId": "claude.frage-aaaaaa", "revision": 1, "title": "Ruhe", "symbol": "🌿",
+                "startDate": "2026-11-14", "stages": [["days": 3, "content": ["type": "impulses", "impulses": impulses]]]]
+    }
+
+    private func firstImpulse(_ raw: J) throws -> ClaudeChallenge.Impulse {
+        let d = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
+        guard case .challenge(let c) = try XCTUnwrap(d.items.first) else { throw XCTSkip("keine challenge") }
+        return try XCTUnwrap(c.impulses.first)
+    }
+
+    private func readCode(_ raw: J) -> String? { codeOf(raw) }
+
+    /// Verhalten (AC-1): Ohne `kind` ist der Tag ein Impuls.
+    func testKindMissingReadsAsImpulse() throws {
+        let i = try firstImpulse(kindChallenge { _ in })
+        XCTAssertEqual(i.kind, .impulse)
+    }
+
+    /// Verhalten (AC-1): `kind: impulse` ist ein Impuls.
+    func testKindImpulseReadsAsImpulse() throws {
+        let i = try firstImpulse(kindChallenge { $0["kind"] = "impulse" })
+        XCTAssertEqual(i.kind, .impulse)
+    }
+
+    /// Verhalten (AC-1): `kind: question` ist eine Frage, der Text bleibt unverändert.
+    func testKindQuestionReadsAsQuestion() throws {
+        let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = questionText })
+        XCTAssertEqual(i.kind, .question)
+        XCTAssertEqual(i.text, questionText)
+    }
+
+    /// Verhalten (AC-2): Ein unbekannter `kind`-Wert lehnt die Lieferung ab.
+    func testUnknownKindRejected() {
+        XCTAssertEqual(readCode(kindChallenge { $0["kind"] = "task" }), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (AC-2): Ein `kind`, der kein Text ist, lehnt die Lieferung ab.
+    func testKindNotAStringRejected() {
+        XCTAssertEqual(readCode(kindChallenge { $0["kind"] = 5 }), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (AC-2): Frage-Tag mit zusätzlichem `question` ist unzulässig.
+    func testQuestionKindWithQuestionFieldRejected() {
+        XCTAssertEqual(readCode(kindChallenge {
+            $0["kind"] = "question"; $0["text"] = questionText; $0["question"] = "Noch eine?"
+        }), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (AC-2): Leere Frage wird abgelehnt.
+    func testQuestionTextEmptyRejected() {
+        XCTAssertEqual(readCode(kindChallenge { $0["kind"] = "question"; $0["text"] = "" }), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (AC-2): Frage mit 301 Zeichen wird abgelehnt.
+    func testQuestionTextOver300Rejected() {
+        let long = String(repeating: "a", count: 301)
+        XCTAssertEqual(readCode(kindChallenge { $0["kind"] = "question"; $0["text"] = long }), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (AC-2): Frage mit genau 300 Zeichen wird angenommen.
+    func testQuestionText300Accepted() throws {
+        let exact = String(repeating: "a", count: 300)
+        let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = exact })
+        XCTAssertEqual(i.kind, .question)
+        XCTAssertEqual(i.text.count, 300)
+    }
+}
+
 private extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
 }

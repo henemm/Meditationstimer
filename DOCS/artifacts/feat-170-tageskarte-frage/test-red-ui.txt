@@ -1,0 +1,602 @@
+=== testCardShowsDayImpulseAndMoment
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testCardShowsDayImpulseAndMoment
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 06:42:30 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 06:42:30 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-05 06:42:31 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:42:32 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCardShowsDayImpulseAndMoment]' started (Iteration 1 of 3).
+2026-12-05 07:43:18.648 xcodebuild[88711:105784599] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:43:56.791 xcodebuild[88711:105784599] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCardShowsDayImpulseAndMoment]' passed (46.042 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' passed at 2026-12-05 07:44:03.739.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-05 07:44:03.741.
+Test Suite 'Selected tests' passed at 2026-12-05 07:44:03.741.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+=== testQuestionDayShowsHeaderQuestionNoteField
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testQuestionDayShowsHeaderQuestionNoteField
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 06:44:10 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 06:44:10 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-05 06:44:10 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:44:11 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' started (Iteration 1 of 3).
+2026-12-05 07:44:40.054 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:397: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField] : XCTAssertTrue failed - Karte UITest Heute q5 a5943b fehlt
+2026-12-05 07:45:36.167 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' failed (63.129 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' started (Iteration 2 of 3).
+2026-12-05 07:45:42.632 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:397: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField] : XCTAssertTrue failed - Karte UITest Heute q5 1ce427 fehlt
+2026-12-05 07:46:30.961 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' failed (54.540 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' started (Iteration 3 of 3).
+2026-12-05 07:46:37.149 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:397: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField] : XCTAssertTrue failed - Karte UITest Heute q5 316e3b fehlt
+2026-12-05 07:47:25.761 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' failed (54.658 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:47:31.795.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:47:31.800.
+Test Suite 'Selected tests' failed at 2026-12-05 07:47:31.801.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 07:44:40.054 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:397: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField] : XCTAssertTrue failed - Karte UITest Heute q5 a5943b fehlt
+2026-12-05 07:45:36.167 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' failed (63.129 seconds).
+2026-12-05 07:45:42.632 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:397: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField] : XCTAssertTrue failed - Karte UITest Heute q5 1ce427 fehlt
+2026-12-05 07:46:30.961 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' failed (54.540 seconds).
+2026-12-05 07:46:37.149 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:397: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField] : XCTAssertTrue failed - Karte UITest Heute q5 316e3b fehlt
+2026-12-05 07:47:25.761 xcodebuild[91830:105803222] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' failed (54.658 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:47:31.795.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:47:31.800.
+Test Suite 'Selected tests' failed at 2026-12-05 07:47:31.801.
+
+=== testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 06:47:53 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-05 06:47:54 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:47:54 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:47:55 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' started (Iteration 1 of 3).
+2026-12-05 07:48:23.178 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:405: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet] : XCTAssertTrue failed - Karte UITest Heute q6 f5d48c fehlt
+2026-12-05 07:49:16.490 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' failed (60.189 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' started (Iteration 2 of 3).
+2026-12-05 07:49:22.743 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:405: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet] : XCTAssertTrue failed - Karte UITest Heute q6 65a64d fehlt
+2026-12-05 07:50:11.256 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' failed (54.796 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' started (Iteration 3 of 3).
+2026-12-05 07:50:17.541 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:405: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet] : XCTAssertTrue failed - Karte UITest Heute q6 6471a1 fehlt
+2026-12-05 07:51:05.826 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' failed (54.124 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:51:11.651.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:51:11.652.
+Test Suite 'Selected tests' failed at 2026-12-05 07:51:11.653.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 07:48:23.178 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:405: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet] : XCTAssertTrue failed - Karte UITest Heute q6 f5d48c fehlt
+2026-12-05 07:49:16.490 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' failed (60.189 seconds).
+2026-12-05 07:49:22.743 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:405: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet] : XCTAssertTrue failed - Karte UITest Heute q6 65a64d fehlt
+2026-12-05 07:50:11.256 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' failed (54.796 seconds).
+2026-12-05 07:50:17.541 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:405: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet] : XCTAssertTrue failed - Karte UITest Heute q6 6471a1 fehlt
+2026-12-05 07:51:05.826 xcodebuild[97400:105842175] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' failed (54.124 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:51:11.651.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:51:11.652.
+Test Suite 'Selected tests' failed at 2026-12-05 07:51:11.653.
+
+=== testQuestionDayCompleteWithEmptyNoteShowsDoneOnly
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testQuestionDayCompleteWithEmptyNoteShowsDoneOnly
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 06:51:34 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 06:51:35 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:51:35 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:51:35 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' started (Iteration 1 of 3).
+2026-12-05 07:52:03.312 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly] : XCTAssertTrue failed - Karte UITest Heute q7 3ad56c fehlt
+2026-12-05 07:52:58.334 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' failed (64.510 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' started (Iteration 2 of 3).
+2026-12-05 07:53:07.368 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly] : XCTAssertTrue failed - Karte UITest Heute q7 7620c2 fehlt
+2026-12-05 07:53:56.096 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' failed (54.684 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' started (Iteration 3 of 3).
+2026-12-05 07:54:02.036 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly] : XCTAssertTrue failed - Karte UITest Heute q7 390e94 fehlt
+2026-12-05 07:54:50.133 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' failed (53.992 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:54:56.009.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:54:56.021.
+Test Suite 'Selected tests' failed at 2026-12-05 07:54:56.021.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 07:52:03.312 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly] : XCTAssertTrue failed - Karte UITest Heute q7 3ad56c fehlt
+2026-12-05 07:52:58.334 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' failed (64.510 seconds).
+2026-12-05 07:53:07.368 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly] : XCTAssertTrue failed - Karte UITest Heute q7 7620c2 fehlt
+2026-12-05 07:53:56.096 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' failed (54.684 seconds).
+2026-12-05 07:54:02.036 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly] : XCTAssertTrue failed - Karte UITest Heute q7 390e94 fehlt
+2026-12-05 07:54:50.133 xcodebuild[2393:105875294] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' failed (53.992 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:54:56.009.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:54:56.021.
+Test Suite 'Selected tests' failed at 2026-12-05 07:54:56.021.
+
+=== testImpulseDayKeepsHeaderAndSheetFlow
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testImpulseDayKeepsHeaderAndSheetFlow
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 06:55:18 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-05 06:55:19 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:55:19 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:55:20 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' started (Iteration 1 of 3).
+2026-12-05 07:55:58.611 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:435: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow] : XCTAssertTrue failed - Karte UITest Heute q9b 47e05e fehlt
+2026-12-05 07:56:53.812 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:56:59.790 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' failed (68.295 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' started (Iteration 2 of 3).
+2026-12-05 07:57:05.930 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:435: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow] : XCTAssertTrue failed - Karte UITest Heute q9b 681e16 fehlt
+2026-12-05 07:57:54.166 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:58:00.093 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' failed (60.105 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' started (Iteration 3 of 3).
+2026-12-05 07:58:06.030 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:435: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow] : XCTAssertTrue failed - Karte UITest Heute q9b 0bc0b6 fehlt
+2026-12-05 07:58:54.168 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:59:00.057 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' failed (60.021 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:59:06.035.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:59:06.036.
+Test Suite 'Selected tests' failed at 2026-12-05 07:59:06.037.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 07:55:58.611 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:435: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow] : XCTAssertTrue failed - Karte UITest Heute q9b 47e05e fehlt
+2026-12-05 07:56:53.812 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:56:59.790 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' failed (68.295 seconds).
+2026-12-05 07:57:05.930 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:435: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow] : XCTAssertTrue failed - Karte UITest Heute q9b 681e16 fehlt
+2026-12-05 07:57:54.166 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:58:00.093 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' failed (60.105 seconds).
+2026-12-05 07:58:06.030 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:435: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow] : XCTAssertTrue failed - Karte UITest Heute q9b 0bc0b6 fehlt
+2026-12-05 07:58:54.168 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 07:59:00.057 xcodebuild[5257:105904816] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' failed (60.021 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 07:59:06.035.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 07:59:06.036.
+Test Suite 'Selected tests' failed at 2026-12-05 07:59:06.037.
+
+=== testQuestionOnlyOnMarkedDayInMixedChallenge
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testQuestionOnlyOnMarkedDayInMixedChallenge
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 06:59:30 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-05 06:59:31 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:59:31 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 06:59:32 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' started (Iteration 1 of 3).
+2026-12-05 08:00:07.227 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:451: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge] : XCTAssertTrue failed - Karte UITest Heute q10 ad7bdf fehlt
+2026-12-05 08:01:03.014 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' failed (62.790 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' started (Iteration 2 of 3).
+2026-12-05 08:01:09.243 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:451: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge] : XCTAssertTrue failed - Karte UITest Heute q10 64f052 fehlt
+2026-12-05 08:01:57.457 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' failed (54.427 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' started (Iteration 3 of 3).
+2026-12-05 08:02:03.669 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:451: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge] : XCTAssertTrue failed - Karte UITest Heute q10 4fb7c4 fehlt
+2026-12-05 08:02:51.939 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' failed (54.206 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 08:02:57.852.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 08:02:57.852.
+Test Suite 'Selected tests' failed at 2026-12-05 08:02:57.853.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 08:00:07.227 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:451: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge] : XCTAssertTrue failed - Karte UITest Heute q10 ad7bdf fehlt
+2026-12-05 08:01:03.014 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' failed (62.790 seconds).
+2026-12-05 08:01:09.243 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:451: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge] : XCTAssertTrue failed - Karte UITest Heute q10 64f052 fehlt
+2026-12-05 08:01:57.457 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' failed (54.427 seconds).
+2026-12-05 08:02:03.669 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:451: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge] : XCTAssertTrue failed - Karte UITest Heute q10 4fb7c4 fehlt
+2026-12-05 08:02:51.939 xcodebuild[7932:105934843] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' failed (54.206 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 08:02:57.852.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 08:02:57.852.
+Test Suite 'Selected tests' failed at 2026-12-05 08:02:57.853.
+
+=== testDayDetailShowsQuestionAboveAnswerOnQuestionDay
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testDayDetailShowsQuestionAboveAnswerOnQuestionDay
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 07:03:22 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 07:03:23 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 07:03:23 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 07:03:24 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' started (Iteration 1 of 3).
+2026-12-05 08:03:52.997 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:483: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Karte UITest Heute q11 db5bf2 fehlt
+2026-12-05 08:04:46.349 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (60.291 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' started (Iteration 2 of 3).
+2026-12-05 08:04:52.732 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:483: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Karte UITest Heute q11 605ec7 fehlt
+2026-12-05 08:05:40.913 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (54.300 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' started (Iteration 3 of 3).
+2026-12-05 08:05:47.027 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:483: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Karte UITest Heute q11 052a18 fehlt
+2026-12-05 08:06:35.214 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (54.170 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 08:06:41.178.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 08:06:41.185.
+Test Suite 'Selected tests' failed at 2026-12-05 08:06:41.185.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 08:03:52.997 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:483: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Karte UITest Heute q11 db5bf2 fehlt
+2026-12-05 08:04:46.349 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (60.291 seconds).
+2026-12-05 08:04:52.732 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:483: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Karte UITest Heute q11 605ec7 fehlt
+2026-12-05 08:05:40.913 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (54.300 seconds).
+2026-12-05 08:05:47.027 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:483: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Karte UITest Heute q11 052a18 fehlt
+2026-12-05 08:06:35.214 xcodebuild[10395:105962190] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (54.170 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 08:06:41.178.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 08:06:41.185.
+Test Suite 'Selected tests' failed at 2026-12-05 08:06:41.185.
+
+=== testDayDetailImpulseDayUnchanged
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeHeuteKarteUITests/testDayDetailImpulseDayUnchanged
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-05 07:07:02 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-05 07:07:03 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 07:07:03 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-05 07:07:04 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' started (Iteration 1 of 3).
+2026-12-05 08:07:31.539 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:514: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Notiz fehlt im Tagesblatt
+2026-12-05 08:08:51.499 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (87.101 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' started (Iteration 2 of 3).
+2026-12-05 08:08:58.113 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:514: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Notiz fehlt im Tagesblatt
+2026-12-05 08:10:11.575 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (79.567 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' started (Iteration 3 of 3).
+2026-12-05 08:10:17.668 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:514: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Notiz fehlt im Tagesblatt
+2026-12-05 08:11:31.745 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (80.023 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 08:11:37.674.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 08:11:37.678.
+Test Suite 'Selected tests' failed at 2026-12-05 08:11:37.678.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 08:07:31.539 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:514: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Notiz fehlt im Tagesblatt
+2026-12-05 08:08:51.499 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (87.101 seconds).
+2026-12-05 08:08:58.113 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:514: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Notiz fehlt im Tagesblatt
+2026-12-05 08:10:11.575 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (79.567 seconds).
+2026-12-05 08:10:17.668 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:514: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Notiz fehlt im Tagesblatt
+2026-12-05 08:11:31.745 xcodebuild[12895:105990249] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (80.023 seconds).
+Test Suite 'ChallengeHeuteKarteUITests' failed at 2026-12-05 08:11:37.674.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 08:11:37.678.
+Test Suite 'Selected tests' failed at 2026-12-05 08:11:37.678.
+

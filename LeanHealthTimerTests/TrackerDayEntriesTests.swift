@@ -428,4 +428,81 @@ final class TrackerDayEntriesTests: XCTestCase {
         XCTAssertNotEqual(try lookup("Gewohnheiten", lang: "de"), "GEWOHNHEITEN")
         XCTAssertNotEqual(try lookup("kein Eintrag", lang: "de"), "KEIN EINTRAG")
     }
+
+    // MARK: - #170: Frage-Tag nachschlagen (AC-4, AC-12)
+
+    private func questionFrame(id: String = "claude.frage-abc123", start: String, days: Int = 14,
+                               questionIndexes: Set<Int> = [3]) -> ClaudeStoredChallenge {
+        let impulses = (0..<days).map { i in
+            ClaudeChallenge.Impulse(text: questionIndexes.contains(i) ? "Frage \(i + 1)?" : "Impuls \(i + 1)",
+                                    moment: .day, question: nil,
+                                    kind: questionIndexes.contains(i) ? .question : .impulse)
+        }
+        return ClaudeStoredChallenge(title: "Ruhe", symbol: "🌿", description: nil, startDate: start, days: days,
+                                     impulses: impulses,
+                                     claude: ClaudeOrigin(itemId: id, revision: 1, why: "", packageId: nil,
+                                                          packageName: nil, deliveredAt: Date()))
+    }
+
+    /// Verhalten: An einem Frage-Tag liefert das Nachschlagen den Fragetext dieses Tages.
+    func testQuestionLookupReturnsTextOnQuestionDay() {
+        let frame = questionFrame(start: "2026-11-14")
+        let q = TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+                                           frames: [frame], calendar: calendar)
+        XCTAssertEqual(q, "Frage 4?")
+    }
+
+    /// Verhalten: An einem Impuls-Tag gibt es keine Frage.
+    func testQuestionLookupNilOnImpulseDay() {
+        let frame = questionFrame(start: "2026-11-14")
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(15),
+                                                frames: [frame], calendar: calendar))
+    }
+
+    /// Verhalten: Ohne Rahmen (unbekannte Kennung, keine Kennung) bleibt nur die Antwort, keine Frage.
+    func testQuestionLookupNilWithoutFrame() {
+        let frame = questionFrame(start: "2026-11-14")
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.andere-zzz999", day: date(17),
+                                                frames: [frame], calendar: calendar))
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: nil, day: date(17),
+                                                frames: [frame], calendar: calendar))
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+                                                frames: [], calendar: calendar))
+    }
+
+    /// Verhalten: Vor dem Start und nach dem letzten Tag gibt es keine Frage.
+    func testQuestionLookupNilOutsideRange() {
+        let frame = questionFrame(start: "2026-11-14", days: 4, questionIndexes: [0, 3])
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(13),
+                                                frames: [frame], calendar: calendar), "vor dem Start")
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(18),
+                                                frames: [frame], calendar: calendar), "nach dem letzten Tag")
+        XCTAssertEqual(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123", day: date(17),
+                                                  frames: [frame], calendar: calendar), "Frage 4?", "letzter Tag zählt")
+    }
+
+    /// Verhalten: Beginnt die Challenge im November, trifft der 2. Dezember Tag 4 (Index 3).
+    func testQuestionLookupAcrossMonthBoundary() {
+        let frame = questionFrame(start: "2026-11-29")
+        XCTAssertEqual(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123",
+                                                  day: date(2, month: 12), frames: [frame], calendar: calendar),
+                       "Frage 4?")
+        XCTAssertNil(TrackerDayEntries.question(challengeItemId: "claude.frage-abc123",
+                                                day: date(1, month: 12), frames: [frame], calendar: calendar))
+    }
+
+    /// Verhalten: Die Zeile eines Challenge-Trackers trägt seine Kennung, normale Tracker nicht.
+    func testRowCarriesChallengeItemId() throws {
+        let challenge = makeTracker(name: "Ruhe", mode: .yesNo, displayOrder: 0)
+        challenge.challengeItemId = "claude.frage-abc123"
+        let normal = makeTracker(name: "Dehnen", mode: .yesNo, displayOrder: 1)
+        addLog(challenge, at: date(17, 12, 0), note: "Antwort")
+        addLog(normal, at: date(17, 10, 0))
+
+        let result = TrackerDayEntries.group(trackers: [challenge, normal], calendar: calendar)
+
+        let dayRows = rows(result, day: 17)
+        XCTAssertEqual(dayRows.first { $0.trackerID == challenge.id }?.challengeItemId, "claude.frage-abc123")
+        XCTAssertNil(try XCTUnwrap(dayRows.first { $0.trackerID == normal.id }).challengeItemId)
+    }
 }
