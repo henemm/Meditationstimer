@@ -166,3 +166,9 @@ A drei Rahmen (empfohlen, 11 Schritte; ersetzt in ADR 0001 die vier Grundformen 
 1. Weg A / B / Korrektur. 2. Bearbeiten-Oberflächen einfrieren oder zurückbauen. 3. Eine Liste „Meditationen“ samt Atemübungen oder zwei Listen.
 
 Nach Freigabe: ADR 0001 neu fassen, Epic #160 und Issues anpassen. Vorher nichts ändern.
+
+### PO-Entscheidungen zu Schritt 3 (05.12.2026)
+
+- **Bearbeiten-Oberflächen aus G2 bis G8:** einfrieren. Sie bleiben, wie sie sind, bekommen nichts Neues; neue Bausteine nur über Claude.
+- **Liste im Reiter Meditation:** eine Liste „Meditationen“, in der Atemübungen und neue Meditationen gemeinsam stehen.
+- **Weg (A drei Rahmen / B beim Erreichten bleiben / C aufhören):** noch offen. Henning hatte die Entwurfsseite beim Fragen nicht vor Augen („wonach soll ich entscheiden? Wolltest du mir etwas zeigen?“); er sieht sie sich erst an.
