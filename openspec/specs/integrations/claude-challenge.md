@@ -39,6 +39,7 @@ Impuls:
 | `text` | ja | mehrzeilig 1–300: die Einladung („Achte heute einmal bewusst darauf …“) |
 | `moment` | ja | `day` (tagsüber, Aufmerksamkeit) oder `evening` (abends, Rückblick); sonst `VALUE_NOT_ALLOWED` |
 | `question` | nein | einzeilig 1–120: Nachfrage beim Abschließen („Was ist dir aufgefallen?“) |
+| `kind` | nein | Art des Tages (#170, App-Seite): `impulse` (Standard, fehlt das Feld) oder `question` (Frage-Tag: `text` ist die Frage, 1–300, `question` verboten). Vertrag, Prüfer und Dienst ziehen mit G23 #183 und G25 #185 nach |
 
 Gesamtdauer (Summe `days`) höchstens 90 (bestätigte Annahme 4), sonst `TOTAL_TOO_LONG` am Baustein.
 `IMPULSE_COUNT` und `TOTAL_TOO_LONG` werden nur geprüft, wenn die beteiligten `days` für sich gültig sind (keine Folgefehler).
@@ -97,6 +98,20 @@ Details: `docs/specs/features/feature-63-3-challenge-fortschritt.md`. Code: `Ser
   Tracker-Liste (`TrackerTab`), der Erinnerungs-Auswahl (`SmartRemindersView`) und der Gewohnheitsleiste (`HabitStrip`).
 - Entscheidungen (`extendedBy`, nachgeholte Tage) werden hier nicht gespeichert (63-5). Bedienfläche folgt in 63-4 (Heute-Karte).
   Rücknahme einer Challenge deaktiviert den Tracker nicht; der Filter hält ihn ohnehin unsichtbar.
+
+## 4b. App-Seite: Frage-Tage (#170, Epic #160 G10, 2026-12-05)
+
+Details: `docs/specs/features/feature-170-tageskarte-frage.md`.
+
+- `ClaudeChallenge.Impulse.kind` (`impulse` | `question`): fehlt das Feld oder ist ein gespeicherter Wert unbekannt, gilt der Tag
+  als Impuls. Beim Annehmen lehnt die App unbekannte Werte und `question` an Frage-Tagen ab; ältere App-Versionen lehnen
+  Frage-Challenges ganz ab (gewollt).
+- Heute-Karte an Frage-Tagen: Kopfzeile „Frage · Tag N von M“, die Frage, ein Notizfeld und „Abschließen“ direkt auf der Karte;
+  geschrieben wird über `ChallengeEntryWriter` wie bei Impulsen (Notiz bis 300 Zeichen).
+- Kalender-Tagesblatt: An Frage-Tagen steht die Frage über der Notiz. Die Frage wird nicht im Eintrag gespeichert, sondern aus dem
+  gespeicherten Challenge-Rahmen nachgeschlagen (kein neues Schema); ist der Rahmen gelöscht, steht nur die Antwort da.
+- Bis G23 #183 (Vertrag) und G25 #185 (Dienst) liefert der Dienst noch kein `kind`; erreichbar ist der Frage-Tag bis dahin nur über
+  die Testeinspeisung der App.
 
 ## 5. Fertig, wenn
 
