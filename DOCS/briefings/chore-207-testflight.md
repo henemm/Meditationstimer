@@ -1,3 +1,9 @@
+---
+spec_file: docs/specs/release/testflight-3-2-0-build-5.md
+spec_sha256: 884402498eb07ea9b433ffff050d32bffac669c287e113192fc15dcf51bd1315
+spec_frozen_sha256: 73380320006bcc9da3d1252b0e741287a4fcdf36fb8218959bc0c2e1c2add0e0
+---
+
 # PO-Briefing: chore-207-testflight
 
 - **Spec:** docs/specs/release/testflight-3-2-0-build-5.md
