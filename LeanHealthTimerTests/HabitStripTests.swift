@@ -263,4 +263,18 @@ final class HabitStripTests: XCTestCase {
         XCTAssertNotEqual(try lookup("ausgewählt", lang: "de"), "AUSGEWÄHLT")
         XCTAssertNotEqual(try lookup("markiert", lang: "de"), "MARKIERT")
     }
+
+    /// Verhalten (#173 AC-8): Ein Check-in (showInCalendar aus der Vorlage = false) steht nicht in der Gewohnheitsleiste.
+    func testHabitStripExcludesCheckIn() throws {
+        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Check-in" }, "Vorlage Check-in fehlt")
+        let checkIn = preset.createTracker()
+        context.insert(checkIn)
+        let other = makeTracker(name: "Dehnen", mode: .yesNo, showInCalendar: true)
+
+        let strip = HabitStrip.trackers(from: [checkIn, other])
+
+        XCTAssertTrue(checkIn.isCheckIn)
+        XCTAssertFalse(strip.contains { $0.id == checkIn.id })
+        XCTAssertTrue(strip.contains { $0.id == other.id })
+    }
 }

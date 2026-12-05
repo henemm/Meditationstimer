@@ -505,4 +505,81 @@ final class TrackerDayEntriesTests: XCTestCase {
         XCTAssertEqual(dayRows.first { $0.trackerID == challenge.id }?.challengeItemId, "claude.frage-abc123")
         XCTAssertNil(try XCTUnwrap(dayRows.first { $0.trackerID == normal.id }).challengeItemId)
     }
+
+    // MARK: - #173 Check-in (AC-9)
+
+    @discardableResult
+    private func makeCheckIn(question: String = "Wie erholt bist du aufgewacht?") throws -> Tracker {
+        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Check-in" }, "Vorlage Check-in fehlt")
+        let t = preset.createTracker()
+        t.name = question
+        context.insert(t)
+        return t
+    }
+
+    /// Verhalten: Ein Check-in mit 4 steht im Tagesblatt als "4 von 5", der Zeilenname ist die Frage.
+    func testCheckInDisplaysNOfFive() throws {
+        let t = try makeCheckIn()
+        addLog(t, at: date(17, 8, 0), value: 4, note: "gut")
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        let row = try XCTUnwrap(rows(result, day: 17).first)
+        XCTAssertEqual(row.name, "Wie erholt bist du aufgewacht?")
+        XCTAssertEqual(row.entry?.value, "4 von 5")
+    }
+
+    /// Verhalten: Die Notiz eines Check-ins erscheint in Anfuehrungszeichen.
+    func testCheckInNoteIsQuoted() throws {
+        let t = try makeCheckIn()
+        addLog(t, at: date(17, 8, 0), value: 4, note: "gut")
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        XCTAssertEqual(rows(result, day: 17).first?.entry?.note, "„gut“")
+    }
+
+    /// Verhalten: Ohne Notiz (leer oder fehlend) zeigt das Tagesblatt keine Notiz.
+    func testCheckInWithoutNoteHasNoNote() throws {
+        let t = try makeCheckIn()
+        addLog(t, at: date(17, 8, 0), value: 3, note: "")
+        let u = try makeCheckIn(question: "Zweite Frage")
+        addLog(u, at: date(17, 9, 0), value: 5, note: nil)
+
+        let result = TrackerDayEntries.group(trackers: [t, u], calendar: calendar)
+
+        let dayRows = rows(result, day: 17)
+        XCTAssertEqual(dayRows.count, 2)
+        XCTAssertTrue(dayRows.allSatisfy { $0.entry != nil && $0.entry?.note == nil })
+    }
+
+    /// Verhalten: Die Stimmung wird weiter als "Icon Label" angezeigt, nicht als "n von 5".
+    func testMoodDisplayUnchanged() throws {
+        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Mood" })
+        let mood = preset.createTracker()
+        context.insert(mood)
+        addLog(mood, at: date(17, 8, 0), value: 4)
+        let level = try XCTUnwrap(mood.levels?.first { $0.id == 4 })
+
+        let result = TrackerDayEntries.group(trackers: [mood], calendar: calendar)
+
+        let value = try XCTUnwrap(rows(result, day: 17).first?.entry?.value)
+        XCTAssertTrue(value.contains(level.icon), "Stimmung zeigt das Icon: \(value)")
+        XCTAssertFalse(value.contains("von 5"), "Stimmung ist kein Check-in: \(value)")
+        // Check-in-Vorlage muss existieren, sonst beweist der Test nichts ueber die Abgrenzung.
+        _ = try makeCheckIn()
+    }
+
+    /// Verhalten: Gibt es im Altbestand zwei Antworten an einem Tag, zaehlt die spaeteste.
+    func testCheckInLatestLogOfDayWins() throws {
+        let t = try makeCheckIn()
+        addLog(t, at: date(17, 8, 0), value: 2, note: "frueh")
+        addLog(t, at: date(17, 18, 0), value: 5, note: "spaet")
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        let entry = try XCTUnwrap(rows(result, day: 17).first?.entry)
+        XCTAssertEqual(entry.value, "5 von 5")
+        XCTAssertEqual(entry.note, "„spaet“")
+    }
 }
