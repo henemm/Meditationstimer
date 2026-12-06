@@ -1,29 +1,6 @@
-RED #175 Unit (2026-12-06, S7 Stufen nacheinander): Das Test-Target kompiliert nicht, weil die Spec-Bausteine fehlen.
-
-Befehl: xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer"
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' -parallel-testing-enabled NO
-  -only-testing:LeanHealthTimerTests
-Ergebnis: exit 65, Build der Tests scheitert, 0 Tests ausgefuehrt.
-
-Fehlende Bausteine (Compiler meldet nur die ersten; weitere folgen als Folgefehler):
-  - ChallengeStages.position(stageDays:total:day:)   ChallengeStagesTests.swift:18   (Services/ChallengeStages.swift fehlt)
-  - ClaudeStoredChallenge.init(..., stageDays:)      ChallengeTodayStateTests.swift:47
-  - ChallengeTodayItem.stagePosition                 ChallengeTodayStateTests.swift:268, 278, 283, 301, 307, 318
-Vom Compiler noch nicht erreicht (aus Tests ersichtlich): ClaudeChallenge.stageDays und ClaudeStoredChallenge.stageDays
-  (ClaudeChallengeAnnahmeTests), Annahme von Impuls-Stufen (heute KIND_NOT_SUPPORTED), Katalogtexte
-  "Stufe %lld von %lld · Tag %lld von %lld" und "Frage · Stufe ..." (KarteStufenWortlautTests).
-
-Testdateien:
-  - ChallengeStagesTests (neu): testDehnenLastDayOfStageOne, testDehnenFirstDayOfStageTwo, testDehnenFirstDay,
-    testPositionLastDayOfStageThree, testMeditationEinuebenTagAchtUndFuenfzehn, testAbendroutineStufenwechsel,
-    testPositionNilWithoutStageDays, testPositionNilForSingleStage, testPositionNilWhenSumDoesNotMatchTotal, testPositionDayZeroIsNil
-  - ChallengeTodayStateTests (ergaenzt): testItemInStageTwoHasStagePosition, testCardEndedAfterLastDayOfStageThree,
-    testItemsDotsOnlyOfRunningStage, testUpcomingShowsTotalDaysOfAllStages, testSingleStageItemHasNoStagePosition,
-    testQuestionDayInLaterStageKeepsNoteAndStagePosition
-  - ClaudeChallengeAnnahmeTests (ergaenzt/umgebaut): testReadChallengeGoalStagesStillNotSupported (umbenannt),
-    testReadChallengeImpulseStagesAreAccepted, testRasterMeditationUndAbendroutineAngenommen, testGoalStageAfterImpulseStageIsNotSupported,
-    testStageWithWrongImpulseCountIsCannotRead, testUnknownStageContentTypeIsCannotRead, testStoredChallengeWithoutStageDaysStillDecodes,
-    testSingleStageHasNoStageDays, testApplyKeepsStageDays
-  - KarteStufenWortlautTests (neu): testKatalogEnthaeltStufenTexteDeutschUndEnglisch
-UI (nicht ausgefuehrt, Hauptsitzung): LeanHealthTimerUITests/ChallengeStufenUITests.swift mit testDehnenEinfuehrenZeigtStufeEinsVonDrei,
-  testStufeZweiAmVierenTag, testMeditationEinuebenAmAchtenTag, testChallengeInStufeZweiBeenden.
+# RED Unit-Tests #175 — echter xcodebuild-Lauf 2026-12-06T10:19:55Z, Stand d9ea36c, exit 65
+	Testing cancelled because the build failed.
+   |                       `- error: cannot find 'ChallengeStages' in scope
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerTests/ChallengeStagesTests.swift:18:23: error: cannot find 'ChallengeStages' in scope
+Testing failed:
