@@ -35,6 +35,10 @@ struct TrackerTab: View {
     @State private var challengeToday = Date()
     @State private var challengeSheetItem: ChallengeTodayItem?
     @State private var challengeCompletions = 0
+    // #213: aus der Quelle erfuellte Ziel-Tage je itemId; neu geladen beim Oeffnen und bei Rueckkehr in den Vordergrund
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var sourceDays: [String: Set<Date>] = [:]
+    @State private var sourceReload = 0
 
     var body: some View {
         NavigationStack {
@@ -79,6 +83,8 @@ struct TrackerTab: View {
             .onAppear(perform: reloadChallenges)
             .onReceive(NotificationCenter.default.publisher(for: .claudeStoreDidChange)) { _ in reloadChallenges() }
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in reloadChallenges() }
+            .onChange(of: scenePhase) { _, phase in if phase == .active { reloadChallenges() } }
+            .task(id: sourceReload) { await reloadSources() }
         }
     }
 
@@ -119,6 +125,43 @@ struct TrackerTab: View {
     private func reloadChallenges() {
         challengeFrames = ClaudeStore.loadChallenges(from: .standard)
         challengeToday = Date()
+        sourceReload += 1
+    }
+
+    /// #213: Minuten (app-eigene Sitzungen, Kalendertag) und Tagesregel der Ziel-Tracker; Lesefehler = Tag bleibt offen.
+    private func reloadSources() async {
+        let cal = Calendar.current, today = challengeToday
+        let frames = challengeFrames.filter { $0.impulses.contains { $0.kind == .goal } }
+        guard let from = frames.compactMap({ ChallengeProgress.startDay(from: $0.startDate, calendar: cal) }).min(),
+              let end = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: today)) else { sourceDays = [:]; return }
+        var minutes = [Date: ChallengeSource.DayMinutes]()
+        if let raw = try? await HealthKitManager.shared.fetchDailyMinutesFiltered(from: from, to: end) {
+            minutes = raw.mapValues { .init(meditation: ChallengeSource.wholeMinutes($0.mindfulnessMinutes),
+                                            workout: ChallengeSource.wholeMinutes($0.workoutMinutes)) }
+        }
+        guard !Task.isCancelled else { return }
+        var result = [String: Set<Date>]()
+        for f in frames {
+            var days = ChallengeSource.fulfilledDays(startDate: f.startDate, impulses: f.impulses, minutes: minutes,
+                                                     trackerSuccessDays: [], today: today, calendar: cal)
+            for id in Set(f.impulses.compactMap(\.goal?.trackerId)) {
+                guard let tracker = goalTracker(id) else { continue }
+                let only = f.impulses.map { $0.goal?.trackerId == id ? $0 : .init(text: "", moment: .day, question: nil) }
+                days.formUnion(ChallengeSource.fulfilledDays(
+                    startDate: f.startDate, impulses: only, minutes: [:],
+                    trackerSuccessDays: tracker.successDays(from: from, to: today, calendar: cal), today: today, calendar: cal))
+            }
+            result[f.claude.itemId] = days
+        }
+        sourceDays = result
+    }
+
+    /// #213: Ziel-Tracker zur Kennung der Lieferung (`builtin.noalc`, `own.<uuid>`, `claude.<id>`).
+    private func goalTracker(_ id: String) -> Tracker? {
+        allTrackers.first { t in
+            id == "builtin.noalc" ? TrackerDayEntries.isNoAlc(t)
+                : id.hasPrefix("own.") ? "own.\(t.id.uuidString)".lowercased() == id.lowercased() : t.claudeOrigin?.itemId == id
+        }
     }
 
     private var listTrackers: [Tracker] { ChallengeTodayState.listTrackers(from: allTrackers) }
@@ -137,7 +180,12 @@ struct TrackerTab: View {
             }
         }
         return ChallengeTodayState.items(frames: challengeFrames, entryDaysByItemId: entries, notesByItemId: notes,
-                                         today: challengeToday, calendar: .current, locale: .current)
+                                         sourceDaysByItemId: sourceDays, today: challengeToday, calendar: .current,
+                                         locale: .current).map { item in
+            var item = item   // #213: Name eines Claude-Trackers, der beim Annehmen noch nicht bekannt war
+            if let id = item.goal?.trackerId, item.goal?.trackerName?.isEmpty ?? true { item.goal?.trackerName = goalTracker(id)?.name }
+            return item
+        }
     }
 
     // MARK: - List Height Calculation

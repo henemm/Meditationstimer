@@ -1,0 +1,8 @@
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' passed (72.686 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' passed (61.755 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' passed (50.106 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' passed (134.943 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' passed (123.896 seconds).
+Test Suite 'ProgrammFreigabeUITests' passed at 2026-12-06 19:01:56.838.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-06 19:01:56.847.
+Test Suite 'Selected tests' passed at 2026-12-06 19:01:56.847.

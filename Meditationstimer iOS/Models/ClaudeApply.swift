@@ -89,6 +89,7 @@ struct ClaudeApplyState: Codable, Equatable {
     var trackers: [ClaudeTrackerSnapshot] = []   // #65: Claude-Gewohnheiten (Ablage SwiftData)
     var trackerOps: [ClaudeTrackerOp] = []   // #65: Ergebnis des Kerns fuer den Gateway, nicht gespeichert
     var challenges: [ClaudeStoredChallenge] = []   // #63-2: Challenge-Rahmen (Ablage `claudeChallenges`)
+    var knownTrackers: [String: String] = [:]   // #213: eigene Tracker `own.<uuid>` -> Name, fuer Ziel-Stufen
 }
 
 /// Wendet eine Lieferung auf eine Kopie des Zustands an: ganz oder gar nicht (Bausteine), jedes Ergebnis wird gemerkt.
@@ -356,8 +357,15 @@ func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout Cl
 
 /// Neue `itemId` anhaengen, hoehere Revision ersetzt den Rahmen an derselben Stelle, sonst ohne Wirkung.
 func applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
+    var impulses = c.impulses
+    for i in impulses.indices where impulses[i].goal?.source == .tracker {
+        guard let name = challengeTrackerName(impulses[i].goal?.trackerId ?? "", d, state) else {
+            return .rejected(code: "TARGET_UNKNOWN", reason: "Den Tracker der Challenge „\(c.title)“ gibt es in der App nicht.")
+        }
+        impulses[i].goal?.trackerName = name
+    }
     let stored = ClaudeStoredChallenge(title: c.title, symbol: c.symbol, description: c.description, startDate: c.startDate,
-                                       days: c.days, impulses: c.impulses, claude: origin(c.itemId, c.revision, d),
+                                       days: c.days, impulses: impulses, claude: origin(c.itemId, c.revision, d),
                                        stageDays: c.stageDays)
     if let i = state.challenges.firstIndex(where: { $0.claude.itemId == c.itemId }) {
         if c.revision <= state.challenges[i].claude.revision { return .noEffect }
@@ -366,4 +374,15 @@ func applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inou
         state.challenges.append(stored)
     }
     return .applied
+}
+
+/// #213: Name des Ziel-Trackers; nil = unbekannt. `builtin.noalc` immer, `own.<uuid>` ueber `knownTrackers`,
+/// `claude.<id>` bei angenommener Tracker-Lieferung (Name aus dieser Lieferung, sonst leer und in der Anzeige nachgeschlagen).
+private func challengeTrackerName(_ id: String, _ d: ClaudeDelivery, _ state: ClaudeApplyState) -> String? {
+    if id == "builtin.noalc" { return "NoAlc" }
+    if let name = state.knownTrackers[id] { return name }
+    guard id.hasPrefix("claude."), state.trackers.contains(where: { $0.itemId == id }) else { return nil }
+    for case .tracker(let t) in d.items where t.itemId == id { return t.name }
+    for case .upsert(let t, _) in state.trackerOps where t.itemId == id { return t.name }
+    return ""
 }

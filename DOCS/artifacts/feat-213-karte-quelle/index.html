@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karte füllt sich von selbst – Entwurf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{
+  --page:#ECECF1; --ink:#1B1B22; --muted:#5D5D6B; --rule:#D4D4DD; --chip:#E1E1EA;
+  --app-bg:#F2F2F7; --app-card:#FFFFFF; --app-fill:#E5E5EA; --app-text:#000; --app-sec:#8A8A8E;
+  --blue:#007AFF; --green:#34C759; --dot:#C7C7CC;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --ios:-apple-system,"SF Pro Text",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#121216; --ink:#ECECF2; --muted:#A0A0AE; --rule:#2C2C34; --chip:#26262E;
+  --app-bg:#000; --app-card:#1C1C1E; --app-fill:#2C2C2E; --app-text:#FFF; --app-sec:#98989F;
+  --blue:#0A84FF; --green:#30D158; --dot:#48484A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#121216; --ink:#ECECF2; --muted:#A0A0AE; --rule:#2C2C34; --chip:#26262E;
+  --app-bg:#000; --app-card:#1C1C1E; --app-fill:#2C2C2E; --app-text:#FFF; --app-sec:#98989F;
+  --blue:#0A84FF; --green:#30D158; --dot:#48484A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 64px;display:grid;gap:40px}
+h1,h2{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.35rem}
+p{margin:0;max-width:70ch}
+header{display:grid;gap:12px}
+.lead{color:var(--muted)}
+button.t{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;justify-self:start}
+section{display:grid;gap:14px;border-top:1px solid var(--rule);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:8px;align-content:start;min-width:0}
+.lab{display:flex;gap:8px;align-items:baseline;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.id{font-family:var(--display);font-weight:600;letter-spacing:0;text-transform:none;background:var(--ink);color:var(--page);border-radius:6px;padding:1px 7px;font-size:13px}
+.rec{color:var(--green);font-weight:600;text-transform:none;letter-spacing:0}
+.note{font-size:13.5px;color:var(--muted)}
+.shot{max-width:290px;width:100%;border-radius:28px;border:1px solid var(--rule);display:block}
+.phone{background:var(--app-bg);color:var(--app-text);font-family:var(--ios);border-radius:28px;border:1px solid var(--rule);max-width:290px;width:100%;padding:22px 12px;display:grid;gap:10px;align-content:start;min-height:420px}
+.h{font-size:19px;color:var(--app-sec)}
+.card{background:var(--app-card);border-radius:20px;padding:14px;display:grid;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.top{display:flex;align-items:center;gap:8px}
+.top b{font-size:16px}
+.top .r{margin-left:auto;color:var(--app-sec);font-size:13px;white-space:nowrap}
+.dots{display:flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.dots i.g{background:var(--green)}.dots i.b{background:var(--blue)}
+.cap{font-size:12px;color:var(--app-sec)}
+.q{font-size:16px;font-weight:600}
+.btn{justify-self:start;background:var(--blue);color:#fff;border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px}
+.field{background:var(--app-fill);border-radius:10px;padding:8px 10px;color:var(--app-sec);font-size:14px}
+.done{color:var(--green);font-size:15px}
+.quote{font-style:italic;color:var(--app-sec);font-size:14px}
+.sheet{background:var(--app-card);border-radius:20px 20px 0 0;padding:14px;display:grid;gap:12px;margin-top:auto}
+.sbar{display:flex;justify-content:space-between;font-size:15px}.sbar span:first-child{color:var(--blue)}.sbar span:last-child{color:var(--blue);font-weight:600}
+.list{background:var(--app-card);border-radius:14px;overflow:hidden}
+.li{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--app-fill);align-items:flex-start}
+.li:last-child{border-bottom:0}
+.li .ic{font-size:20px;width:28px}
+.li .tx{display:grid;gap:2px;flex:1;min-width:0}
+.li .nm{font-weight:500;font-size:15px}
+.li .c{font-size:12px}.li .s{font-size:12px;color:var(--app-sec)}
+.li .tm{font-size:12px;color:var(--app-sec)}
+.new{outline:2px dashed var(--blue);outline-offset:3px;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tw{overflow-x:auto}
+.chk{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--green);flex:none}
+.chk.on{background:var(--green);border-color:var(--green);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.task{display:flex;align-items:center;gap:10px}
+</head>
+.goal{font-size:16px;font-weight:600}
+.auto{font-size:13px;color:var(--app-sec)}
+.bar{height:6px;border-radius:3px;background:var(--app-fill);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.ex3{display:grid;gap:10px}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>Heute-Karte: Ziel, das sich von selbst füllt</h1>
+  <p class="lead">Issue #213 (Schritt 8 von 11 im Umbau #160). Claude kann eine Challenge liefern, deren Tage kein Impuls sind, sondern ein Ziel: Minuten Meditation, Minuten Workout oder ein gelungener Tag bei einem Tracker. Die Karte füllt sich dann aus dem, was ohnehin aufgezeichnet wird; du trägst auf der Karte nichts ein. Blau gestrichelt umrandet ist, was neu ist; alles andere entspricht der App.</p>
+  <p class="lead"><b>Von Claude lieferbar: ja.</b> Der Dienst nimmt Ziel-Stufen schon an, die App bisher nicht.</p>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</header>
+
+<section>
+  <h2>1 · Karte an einem Ziel-Tag („Meditation einüben“, 10 Minuten am Tag)</h2>
+  <p class="lead">Heute zeigt jede Challenge-Karte einen Impuls und den Knopf „Abschließen“. Im Bild unten: „Meditation einüben“, wie es heute als Impuls-Challenge geliefert wird. Im Entwurf ist es eine Ziel-Challenge mit einer Stufe, daher ohne „Stufe 1 von 3“.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Heute (Bildschirmfoto Simulator)</div>
+      <img class="shot" id="shot" src="img/heute-karte-hell.png" alt="Bereich Heute mit zwei Karten: Dehnen einführen und Meditation einüben, je mit Impuls und Knopf Abschließen">
+      <p class="note">Impuls-Tage, wie sie heute aussehen. Ein Ziel-Tag wird heute gar nicht angenommen.</p></div>
+    <div class="col"><div class="lab"><span class="id">E1</span> Entwurf <span class="rec">empfohlen</span></div>
+      <div class="phone"><div class="h">Heute</div>
+        <div class="card">
+          <div class="top"><span>🧘</span><b>Meditation einüben</b><span class="r">Tag 1 von 7</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+          <div class="dots"><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="goal new">10 Minuten Meditation</div>
+          <div class="auto new">füllt sich von selbst</div>
+        </div>
+        <div class="cap" style="text-align:center">nach einer Meditation von 10 Minuten (oder 4 + 6):</div>
+        <div class="card">
+          <div class="top"><span>🧘</span><b>Meditation einüben</b><span class="r">Tag 1 von 7</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+          <div class="dots"><i class="g"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="goal">10 Minuten Meditation</div>
+          <div class="done">✓ Erledigt</div>
+        </div>
+      </div>
+      <p class="note">Statt Impuls steht das Ziel, darunter „füllt sich von selbst“. Kein Knopf. Ist das Ziel erreicht (alle Sitzungen des Tages zusammen), wird der Tagespunkt grün und es steht „Erledigt“ da, wie bei anderen erledigten Tagen.</p></div>
+    <div class="col"><div class="lab"><span class="id">E2</span> Alternative</div>
+      <div class="phone"><div class="h">Heute</div>
+        <div class="card">
+          <div class="top"><span>🧘</span><b>Meditation einüben</b><span class="r">Tag 1 von 7</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+          <div class="dots"><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="goal new">10 Minuten Meditation</div>
+          <div class="bar new"><i style="width:60%"></i></div>
+          <div class="auto new">6 von 10 Min. · füllt sich von selbst</div>
+        </div>
+        <div class="cap" style="text-align:center">nach 4 weiteren Minuten:</div>
+        <div class="card">
+          <div class="top"><span>🧘</span><b>Meditation einüben</b><span class="r">Tag 1 von 7</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+          <div class="dots"><i class="g"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="goal">10 Minuten Meditation</div>
+          <div class="done">✓ Erledigt</div>
+        </div>
+      </div>
+      <p class="note">Wie E1, zusätzlich ein Balken mit dem Stand des Tages („6 von 10 Min.“). Zeigt den Weg zum Ziel, macht die Karte aber zur Leistungsanzeige; beim Tracker gibt es keinen Zwischenstand, dort bliebe nur E1.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Drei Quellen, ein Rahmen (Entwurf E1)</h2>
+  <p class="lead">Dieselbe Karte, drei verschiedene Lieferungen von Claude. Die App kennt nur die drei Quellen; was Claude daraus macht (Minuten, Titel, Stufen), steht in der Lieferung.</p>
+  <div class="row">
+    <div class="col"><div class="lab">Meditation, erfüllt</div>
+      <div class="phone" style="min-height:0"><div class="card">
+        <div class="top"><span>🧘</span><b>Meditation einüben</b><span class="r">Tag 3 von 7</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+        <div class="dots"><i class="g"></i><i class="g"></i><i class="g"></i><i></i><i></i><i></i><i></i></div>
+        <div class="goal">10 Minuten Meditation</div><div class="done">✓ Erledigt</div></div></div>
+      <p class="note">Zählt nur Meditationen aus der App, wie Kalender und Serien.</p></div>
+    <div class="col"><div class="lab">Workout, noch offen</div>
+      <div class="phone" style="min-height:0"><div class="card">
+        <div class="top"><span>🏃</span><b>Bewegung am Tag</b><span class="r">Tag 5 von 14</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+        <div class="dots"><i class="g"></i><i class="g"></i><i></i><i class="g"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="goal">20 Minuten Workout</div><div class="auto">füllt sich von selbst</div></div></div>
+      <p class="note">Eine Meditation zählt hier nicht. Ausgelassene Tage bleiben grau, ohne Wertung.</p></div>
+    <div class="col"><div class="lab">Tracker als Quelle</div>
+      <div class="phone" style="min-height:0"><div class="card">
+        <div class="top"><span>🍃</span><b>30 Tage ohne Alkohol</b><span class="r">Tag 12 von 30</span><span style="color:var(--blue);letter-spacing:1px">•••</span></div>
+        <div class="dots"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="b"></i></div>
+        <div class="goal">NoAlc: Tag gelungen</div><div class="auto">füllt sich von selbst</div></div></div>
+      <p class="note">Gilt als erledigt, wenn der Tag beim Tracker nach dessen eigener Regel gelungen ist. Eingetragen wird wie immer im Tracker darunter.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Neue Texte</h2>
+  <div class="tw"><table>
+    <tr><th>Wo</th><th>Deutsch</th><th>Englisch</th><th>Wann</th></tr>
+    <tr><td>Karte, unter dem Ziel</td><td>füllt sich von selbst</td><td>fills in by itself</td><td>an Ziel-Tagen, solange nicht erreicht</td></tr>
+    <tr><td>Ziel-Zeile</td><td>10 Minuten Meditation · 20 Minuten Workout · NoAlc: Tag gelungen</td><td>10 minutes meditation · 20 minutes workout · NoAlc: day succeeded</td><td>an Ziel-Tagen; Zahl und Tracker-Name aus der Lieferung</td></tr>
+    <tr><td>nur E2</td><td>6 von 10 Min.</td><td>6 of 10 min</td><td>Zwischenstand bei Minuten-Zielen</td></tr>
+  </table></div>
+  <p class="note">„Erledigt“ gibt es schon. Es gibt keine Stelle, an der man Quelle oder Ziel wählt oder ändert; das liefert Claude. Kalender und Tracker bleiben unverändert.</p>
+</section>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;if(location.hash==='#dark'||location.hash==='#light')root.setAttribute('data-theme',location.hash.slice(1));var b=document.getElementById('tgl'),img=document.getElementById('shot');
+  function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function sync(){img.src=dark()?'img/heute-karte-dunkel.png':'img/heute-karte-hell.png'}
+  b.addEventListener('click',function(){root.setAttribute('data-theme',dark()?'light':'dark');sync()});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);sync();
+})();
+</script>
+</body></html>

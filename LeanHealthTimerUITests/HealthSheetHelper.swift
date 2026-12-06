@@ -154,6 +154,86 @@ extension XCUIApplication {
         return false
     }
 
+    /// #213: Erlaubt ALLE nacheinander erscheinenden Health-Blaetter. Nach frischer Freigabe kommt zuerst ein
+    /// Ein-Typ-Blatt ("Minuten der Achtsamkeit", Einzelschalter statt "Alle ..."-Knopf), danach das grosse Blatt.
+    /// Je Blatt: "Alle ..." waehlen, sonst alle ausgeschalteten Einzelschalter einschalten; dann "Erlauben".
+    /// Gibt true zurueck, wenn mindestens ein Blatt erlaubt wurde und danach binnen `quiet` Sekunden keines mehr kam;
+    /// false, wenn gar kein Blatt erschien oder eines nicht bedient werden konnte.
+    @discardableResult
+    func allowAllHealthSheets(timeout: TimeInterval = 30, quiet: TimeInterval = 6) -> Bool {
+        let selectAll = NSPredicate(format: """
+            identifier == 'UIA.Health.AuthSheet.AllCategoryButton' OR label BEGINSWITH 'Alle ' \
+            OR label == 'Turn On All'
+            """)
+        let allowPredicate = NSPredicate(
+            format: "identifier == 'UIA.Health.Allow.Button' OR label == 'Allow' OR label == 'Erlauben'"
+        )
+        // Ein Blatt gilt als da, sobald Erlauben, Nicht erlauben oder "Alle ..." im Baum steht (auf dem grossen Blatt
+        // hat "Erlauben" erst nach dem Scrollen eine Position).
+        let anyControl = NSPredicate(format: """
+            identifier == 'UIA.Health.Allow.Button' OR identifier == 'UIA.Health.DoNotAllow.Button' \
+            OR identifier == 'UIA.Health.AuthSheet.AllCategoryButton'
+            """)
+        // Tipp relativ zum Element (die Rahmen im Health-Dienst-Prozess sind skaliert, absolute Punkte treffen daneben).
+        func press(_ element: XCUIElement) {
+            element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        var handled = 0
+        var wait = timeout
+        while true {
+            let deadline = Date().addingTimeInterval(wait)
+            var sheetHost: XCUIApplication?
+            while Date() < deadline, sheetHost == nil {
+                for host in healthSheetHosts {
+                    // Nur sichtbare Bedienelemente zaehlen: ein Rest im Health-Dienst-Prozess nach dem Schliessen
+                    // liegt noch im Baum, ein Tipp darauf holt den Dienst nach vorn (schwarzer Bildschirm).
+                    let control = host.descendants(matching: .any).matching(anyControl).firstMatch
+                    // Frames im Health-Dienst-Prozess sind skaliert; isHittable kann dort false sein, obwohl das Blatt oben liegt.
+                    // Dann zeigt die verdeckte Tab-Leiste der App das Blatt an.
+                    if control.waitForExistence(timeout: 1), control.isHittable || !tabBars.firstMatch.isHittable {
+                        sheetHost = host
+                        break
+                    }
+                }
+            }
+            guard let host = sheetHost else { return handled > 0 }
+            if handled >= 4 { return false } // Sicherung gegen Endlosschleife
+            let all = host.descendants(matching: .any).matching(selectAll).firstMatch
+            if all.exists {
+                press(all)
+            } else {
+                // Ein-Typ-Blatt: Einzelschalter einschalten (Wert "0" = aus).
+                for index in 0..<host.switches.count {
+                    let toggle = host.switches.element(boundBy: index)
+                    if toggle.exists, "\(toggle.value ?? "0")" == "0" { press(toggle) }
+                }
+            }
+            var tapped = false
+            for _ in 0..<8 where !tapped {
+                for h in healthSheetHosts {
+                    // Auf dem grossen Blatt liegen "Erlauben"/"Nicht erlauben" als Zellen mit Text (ohne Button).
+                    let allow = h.descendants(matching: .any).matching(allowPredicate).firstMatch
+                    if allow.exists, allow.isEnabled, allow.isHittable {
+                        press(allow)
+                        confirmTimeBoundedPageIfAny()
+                        tapped = true
+                        break
+                    }
+                }
+                if tapped { break }
+                // wie allowHealthSheetCompletely: gescrollt wird ueber die App, nicht ueber den Health-Dienst
+                let table = tables.firstMatch
+                if table.exists { table.swipeUp() } else { swipeUp() }
+            }
+            guard tapped else {
+                print("[allowAllHealthSheets] kein Erlauben-Knopf bedienbar (Blatt \(handled + 1)):\n\(host.debugDescription)")
+                return false
+            }
+            handled += 1
+            wait = quiet
+        }
+    }
+
     /// Zweite Seite des Blatts (Lesetypen): "Wie viele Daten ...". Kennung der Leiste
     /// `HealthUI.HKAuthorizationTimeBoundedView`. Waehlt "Alle Dateneinträge ..." und bestaetigt mit "Erlauben".
     /// Erscheint die Seite nicht (nur Schreibtypen), kehrt die Funktion nach kurzer Wartezeit zurueck.

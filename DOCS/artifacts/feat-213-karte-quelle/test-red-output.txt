@@ -1,0 +1,10 @@
+# RED Unit-Tests #213 — echter xcodebuild-Lauf 2026-12-06T14:00:52Z, Stand a10b47d (+ RED-Dateien), exit 65
+Erwartet: Build scheitert an fehlender API (Impulse.Goal, ChallengeSource).
+	Testing cancelled because the build failed.
+    |                                                                                                   `- error: 'Goal' is not a member type of struct 'Lean_Health_Timer.ClaudeChallenge.Impulse'
+    |                                                                                   `- error: cannot find type 'ChallengeSource' in scope
+    |                                                                         `- error: 'Goal' is not a member type of struct 'Lean_Health_Timer.ClaudeChallenge.Impulse'
+** TEST FAILED **
+LeanHealthTimerTests/ChallengeSourceTests.swift:58:73: error: 'Goal' is not a member type of struct 'Lean_Health_Timer.ClaudeChallenge.Impulse'
+LeanHealthTimerTests/ChallengeSourceTests.swift:66:83: error: cannot find type 'ChallengeSource' in scope
+LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift:189:99: error: 'Goal' is not a member type of struct 'Lean_Health_Timer.ClaudeChallenge.Impulse'

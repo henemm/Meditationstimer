@@ -370,4 +370,27 @@ final class ChallengeTodayStateTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - #213 S8 Ziel-Tage
+
+    /// Verhalten (S8 AC-1): Ein Ziel-Tag liefert ein Item, das sich selbst fuellt (`answer == .auto`), mit Ziel und ohne Knopf-Zustand.
+    func testGoalDayItemFillsItselfWithGoal() throws {
+        let goal = ClaudeChallenge.Impulse.Goal(source: .meditation, minutes: 10, trackerId: nil, trackerName: nil)
+        let list = (1...7).map { _ in
+            ClaudeChallenge.Impulse(text: "", moment: .day, question: nil, kind: .goal, goal: goal)
+        }
+        let item = try XCTUnwrap(run([frame(impulseList: list)], today: date(2026, 11, 17)).first)
+        XCTAssertEqual(item.phase, .running)
+        XCTAssertEqual(item.answer, .auto)
+        XCTAssertEqual(item.goal?.source, .meditation)
+        XCTAssertEqual(item.goal?.minutes, 10)
+        XCTAssertFalse(item.isDone, "ohne Quelle offen")
+    }
+
+    /// Verhalten (S8): Ein Impuls-Tag bleibt unveraendert ohne Ziel und ohne `.auto`.
+    func testImpulseDayItemHasNoGoalAndIsNotAuto() throws {
+        let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 17)).first)
+        XCTAssertNil(item.goal)
+        XCTAssertNotEqual(item.answer, .auto)
+    }
 }

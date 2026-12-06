@@ -1,0 +1,7 @@
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' passed (144.267 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' passed (164.722 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' passed (70.043 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' passed (36.664 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' passed (72.370 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' passed (152.281 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' passed (162.245 seconds).

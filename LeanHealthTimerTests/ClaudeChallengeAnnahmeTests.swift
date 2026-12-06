@@ -16,6 +16,13 @@
 //     die stehen in `claude`) plus `claude: ClaudeOrigin`; `impulses` ist ebenfalls `[ClaudeChallenge.Impulse]`.
 //  3. `ClaudeApplyState.challenges: [ClaudeStoredChallenge] = []` (am Ende, Vorgabewert).
 //  4. Kern: `applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult`.
+//  6. S8 (#213, Spec feature-213-karte-quelle, Entscheidung 1 bis 3): `ClaudeChallenge.Impulse.Kind.goal`;
+//     `ClaudeChallenge.Impulse.goal: Goal?` (init-Parameter `goal:` am Ende, Vorgabe nil) mit `Goal.source`
+//     (.meditation/.workout/.tracker), `minutes: Int?`, `trackerId: String?`, `trackerName: String?`.
+//     Fuer das Aufloesen der Tracker beim Anwenden (Kern bleibt rein, kennt keine Datenbank) legt der QA-Writer fest:
+//     `ClaudeApplyState.knownTrackers: [String: String] = [:]` (Tracker-Kennung -> Anzeigename, fuer eigene Tracker
+//     "own.<uuid>"; am Ende des init, Vorgabe leer). `builtin.noalc` gilt immer als bekannt, `claude.<id>` ist bekannt,
+//     wenn ein Snapshot in `state.trackers` dazu existiert (vorher angenommene Tracker-Lieferung).
 //  5. Speicher: Schluessel "claudeChallenges" (JSON-Liste), `ClaudeStore.loadChallenges(from: UserDefaults) -> [ClaudeStoredChallenge]`.
 //
 
@@ -29,7 +36,6 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
     private let key = "claudeChallenges"
     private let otherKeys = ["workoutProgramSets", "atemPresets", "smartReminders", "claudeState"]
-    private let stagePlanText = "Stufenpläne und Ziele kann die App noch nicht annehmen."
 
     // MARK: - Hilfen
 
@@ -178,25 +184,77 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         XCTAssertTrue(type(of: c.startDate) == String.self)
     }
 
-    // MARK: - AC-2 Ziele (S7 #175: Impuls-Stufen werden angenommen, Ziel-Stufen erst S8)
+    // MARK: - AC-2 Ziele (S8 #213: Ziel-Stufen werden angenommen)
 
-    /// Verhalten (S7 AC-4): Stufen mit Ziel lehnt die App weiter ganz ab, auch neben einem gueltigen Element.
-    func testReadChallengeGoalStagesStillNotSupported() throws {
-        for name in ["challenge-goal-noalc.json", "challenge-six-stages.json", "challenge-stages-plan.json"] {
-            let raw = try sampleRaw("valid", name)
-            do {
-                _ = try read(raw)
-                XCTFail("\(name): haette KIND_NOT_SUPPORTED liefern muessen")
-            } catch {
-                XCTAssertEqual(error.code, "KIND_NOT_SUPPORTED", name)
-                XCTAssertEqual(error.reason, stagePlanText, name)
-            }
-            // gueltiges Element daneben: die ganze Lieferung faellt
-            var mixed = raw
-            let planItems = try XCTUnwrap(raw["items"] as? [Json])
-            mixed["items"] = [exerciseItem("claude.ex-aaaaaa")] + planItems
-            XCTAssertEqual(codeOf(mixed), "KIND_NOT_SUPPORTED", "\(name) gemischt")
+    private func goalOf(_ c: ClaudeChallenge, _ index: Int = 0) throws -> ClaudeChallenge.Impulse.Goal {
+        try XCTUnwrap(c.impulses[index].goal, "Eintrag \(index) ohne Ziel")
+    }
+
+    /// Verhalten (S8 AC-1): "Meditation einueben" (7 Tage, 10 Minuten Meditation) wird angenommen, je Tag ein Ziel-Eintrag.
+    func testReadChallengeGoalMeditationIsAccepted() throws {
+        let c: ClaudeChallenge
+        do { c = try firstChallenge(try sampleRaw("valid", "challenge-goal-meditation-einueben.json")) }
+        catch { return XCTFail("nicht lesbar: \(error)") }
+        XCTAssertEqual(c.itemId, "claude.meditation-einueben-s8a1b2")
+        XCTAssertEqual(c.days, 7)
+        XCTAssertEqual(c.impulses.count, 7)
+        XCTAssertTrue(c.impulses.allSatisfy { $0.kind == .goal })
+        for i in 0..<7 {
+            let g = try goalOf(c, i)
+            XCTAssertEqual(g.source, .meditation)
+            XCTAssertEqual(g.minutes, 10)
+            XCTAssertNil(g.trackerId)
         }
+    }
+
+    /// Verhalten (S8 AC-3): "Bewegung am Tag" (14 Tage, 20 Minuten Workout) wird angenommen.
+    func testReadChallengeGoalWorkoutIsAccepted() throws {
+        let c: ClaudeChallenge
+        do { c = try firstChallenge(try sampleRaw("valid", "challenge-goal-bewegung-am-tag.json")) }
+        catch { return XCTFail("nicht lesbar: \(error)") }
+        XCTAssertEqual(c.days, 14)
+        XCTAssertEqual(c.impulses.count, 14)
+        XCTAssertTrue(c.impulses.allSatisfy { $0.kind == .goal })
+        let g = try goalOf(c, 13)
+        XCTAssertEqual(g.source, .workout)
+        XCTAssertEqual(g.minutes, 20)
+    }
+
+    /// Verhalten (S8 AC-4): Die Tracker-Quelle (NoAlc, 30 Tage) wird angenommen (heute KIND_NOT_SUPPORTED).
+    func testReadChallengeGoalNoalcIsAccepted() throws {
+        let c: ClaudeChallenge
+        do { c = try firstChallenge(try sampleRaw("valid", "challenge-goal-noalc.json")) }
+        catch { return XCTFail("nicht lesbar: \(error)") }
+        XCTAssertEqual(c.days, 30)
+        XCTAssertEqual(c.impulses.count, 30)
+        let g = try goalOf(c, 0)
+        XCTAssertEqual(g.source, .tracker)
+        XCTAssertEqual(g.trackerId, "builtin.noalc")
+        XCTAssertNil(g.minutes)
+    }
+
+    /// Verhalten (S8 AC-4): Der Sechs-Stufen-Plan und der Stufenplan mit Impulsen, Minuten und Tracker werden angenommen.
+    func testReadChallengeSixStagesAndStagesPlanAreAccepted() throws {
+        let six: ClaudeChallenge
+        do { six = try firstChallenge(try sampleRaw("valid", "challenge-six-stages.json")) }
+        catch { return XCTFail("six-stages nicht lesbar: \(error)") }
+        XCTAssertEqual(six.stageDays, [15, 15, 15, 15, 15, 15])
+        XCTAssertEqual(six.days, 90)
+        XCTAssertEqual(six.impulses.count, 90)
+        XCTAssertEqual(try goalOf(six, 0).source, .workout)
+        XCTAssertEqual(try goalOf(six, 89).minutes, 180)
+
+        let plan: ClaudeChallenge
+        do { plan = try firstChallenge(try sampleRaw("valid", "challenge-stages-plan.json")) }
+        catch { return XCTFail("stages-plan nicht lesbar: \(error)") }
+        XCTAssertEqual(plan.impulses.count, plan.days)
+        XCTAssertEqual(plan.stageDays?.reduce(0, +), plan.days)
+        XCTAssertEqual(plan.impulses[0].kind, .impulse, "erste Stufe bleibt Impuls")
+        XCTAssertNil(plan.impulses[0].goal)
+        XCTAssertEqual(plan.impulses[3].kind, .goal)
+        XCTAssertEqual(try goalOf(plan, 3).source, .meditation)
+        XCTAssertEqual(try goalOf(plan, 3).minutes, 5)
+        XCTAssertEqual(plan.impulses.last?.goal?.source, .tracker)
     }
 
     // MARK: - #175 S7 Stufen nacheinander
@@ -213,7 +271,10 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
     }
 
     private func firstChallenge(_ raw: Json) throws -> ClaudeChallenge {
-        try challengeOf(try read(raw))
+        let d = try read(raw)
+        let index = try XCTUnwrap(d.items.firstIndex { if case .challenge = $0 { return true } else { return false } },
+                                  "Lieferung enthaelt keine Challenge")
+        return try challengeOf(d, at: index)
     }
 
     /// Verhalten (S7 AC-1/AC-4): "Dehnen einfuehren" mit drei Impuls-Stufen wird angenommen (heute KIND_NOT_SUPPORTED).
@@ -243,10 +304,34 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         }
     }
 
-    /// Verhalten (S7 AC-4): Ein Ziel erst in Stufe 2 lehnt die ganze Challenge ab (nicht halb annehmen).
-    func testGoalStageAfterImpulseStageIsNotSupported() {
+    /// Verhalten (S8 AC-4): Ein Ziel erst in Stufe 2 wird angenommen; Impuls-Stufe und Ziel-Stufe duerfen gemischt sein.
+    func testGoalStageAfterImpulseStageIsAccepted() throws {
         let goal: Json = ["days": 7, "content": ["type": "goal", "goal": ["type": "meditation", "minutes": 5]]]
-        XCTAssertEqual(codeOf(stagedDelivery([impulseStage(days: 3), goal])), "KIND_NOT_SUPPORTED")
+        let c: ClaudeChallenge
+        do { c = try firstChallenge(stagedDelivery([impulseStage(days: 3), goal])) }
+        catch { return XCTFail("nicht lesbar: \(error)") }
+        XCTAssertEqual(c.stageDays, [3, 7])
+        XCTAssertEqual(c.impulses.count, 10)
+        XCTAssertEqual(c.impulses.prefix(3).map(\.kind), [.impulse, .impulse, .impulse])
+        XCTAssertEqual(c.impulses.suffix(7).map(\.kind), Array(repeating: .goal, count: 7))
+        XCTAssertEqual(c.impulses.last?.goal?.minutes, 5)
+    }
+
+    /// Verhalten (S8): Eine Ziel-Stufe ohne gueltige Minuten (0) ist nicht lesbar, die ganze Lieferung faellt.
+    func testGoalStageWithZeroMinutesIsCannotRead() {
+        let goal: Json = ["days": 2, "content": ["type": "goal", "goal": ["type": "workout", "minutes": 0]]]
+        XCTAssertEqual(codeOf(stagedDelivery([goal])), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (Adversary F002): Tage einer Ziel-Stufe wie beim Dienst begrenzt (CHALLENGE_MAX_DAYS = 90); die Grenze
+    /// wird angenommen, darueber, unter 1 und in der Summe ueber 90 ist die Lieferung nicht lesbar, ohne Absturz.
+    func testGoalStageDaysAreLimitedLikeService() throws {
+        func goal(_ days: Any) -> Json { ["days": days, "content": ["type": "goal", "goal": ["type": "meditation", "minutes": 5]]] }
+        XCTAssertEqual(try firstChallenge(stagedDelivery([goal(90)])).impulses.count, 90)
+        for days: Any in [91, 1_000_000_000_000, Int.max, 0, -1] {
+            XCTAssertEqual(codeOf(stagedDelivery([goal(days)])), "APP_CANNOT_READ", "days \(days)")
+        }
+        XCTAssertEqual(codeOf(stagedDelivery([goal(60), goal(31)])), "APP_CANNOT_READ", "Summe ueber 90")
     }
 
     /// Verhalten (S7 AC-4): Stimmt in einer Stufe die Impulszahl nicht zu den Tagen, ist die Lieferung nicht lesbar.
@@ -340,9 +425,10 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
 
     // MARK: - AC-4 Dienstgrenzen
 
-    /// Verhalten (AC-4): Jede invalid/challenge-*-Datei endet gelesen, als APP_CANNOT_READ oder KIND_NOT_SUPPORTED, ohne Absturz.
+    /// Verhalten (AC-4): Jede invalid/challenge-*-Datei endet gelesen oder als APP_CANNOT_READ, ohne Absturz (Ziel-Stufen sind seit S8 nicht mehr KIND_NOT_SUPPORTED).
     func testInvalidChallengeSamplesNeverCrashAndAreClassified() throws {
         let readable = "gelesen"
+        let notUnsupported = "nicht KIND_NOT_SUPPORTED"   // Grenzfall: gelesen oder APP_CANNOT_READ, nur nie die alte Ablehnung
         let expected: [String: String] = [
             "challenge-title-missing.json": "APP_CANNOT_READ",
             "challenge-impulse-count.json": "APP_CANNOT_READ",
@@ -355,14 +441,16 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
             "challenge-start-invalid-date.json": "APP_CANNOT_READ",
             "challenge-days-91.json": "APP_CANNOT_READ",       // 90 Impulse bei days 91
             "challenge-days-zero.json": "APP_CANNOT_READ",      // 1 Impuls bei days 0
-            "challenge-goal-minutes-181.json": "KIND_NOT_SUPPORTED",
-            "challenge-goal-minutes-zero.json": "KIND_NOT_SUPPORTED",
-            "challenge-goal-tracker-unknown.json": "KIND_NOT_SUPPORTED",
-            "challenge-goal-tracker-with-minutes.json": "KIND_NOT_SUPPORTED",
-            "challenge-goal-type-unknown.json": "KIND_NOT_SUPPORTED",
-            "challenge-goal-with-impulses.json": "KIND_NOT_SUPPORTED",
-            "challenge-stages-91.json": "KIND_NOT_SUPPORTED",
-            "challenge-stages-seven.json": "KIND_NOT_SUPPORTED",
+            // S8: Ziel-Stufen sind nicht mehr KIND_NOT_SUPPORTED. Bereich (1 bis 180), Stufenzahl und Tagesgrenze prueft der
+            // Dienst, die Tracker-Kennung loest erst das Anwenden auf (TARGET_UNKNOWN); die App liest sie.
+            "challenge-goal-minutes-181.json": readable,
+            "challenge-goal-minutes-zero.json": "APP_CANNOT_READ",
+            "challenge-goal-tracker-unknown.json": readable,
+            "challenge-goal-tracker-with-minutes.json": notUnsupported,
+            "challenge-goal-type-unknown.json": "APP_CANNOT_READ",
+            "challenge-goal-with-impulses.json": "APP_CANNOT_READ",
+            "challenge-stages-91.json": notUnsupported,
+            "challenge-stages-seven.json": notUnsupported,
             "challenge-impulse-text-301.json": readable,        // Laenge prueft der Dienst
             "challenge-question-121.json": readable,
             "challenge-start-in-past.json": readable,
@@ -373,8 +461,87 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
             .filter { $0.hasPrefix("challenge-") && $0.hasSuffix(".json") }.sorted()
         XCTAssertEqual(files, expected.keys.sorted(), "Zuordnung deckt genau die Beispieldateien ab")
         for name in files {
-            XCTAssertEqual(codeOf(try sampleRaw("invalid", name)) ?? readable, expected[name], name)
+            let code = codeOf(try sampleRaw("invalid", name)) ?? readable
+            if expected[name] == notUnsupported {
+                XCTAssertNotEqual(code, "KIND_NOT_SUPPORTED", name)
+            } else {
+                XCTAssertEqual(code, expected[name], name)
+            }
         }
+    }
+
+    // MARK: - S8 Tracker aufloesen und Altdaten
+
+    /// Verhalten (S8 AC-4): Ein Ziel mit unbekanntem Tracker lehnt die Lieferung mit TARGET_UNKNOWN ab, nichts wird gespeichert.
+    func testApplyChallengeUnknownTrackerIsTargetUnknown() throws {
+        let d = try read(try sampleRaw("invalid", "challenge-goal-tracker-unknown.json"))
+        let (state, result) = run(d, empty())
+        XCTAssertEqual(rejectionCode(result), "TARGET_UNKNOWN")
+        XCTAssertTrue(state.challenges.isEmpty, "nichts gespeichert")
+    }
+
+    /// Verhalten (S8 AC-4): builtin.noalc, ein eigener und ein von Claude angelegter Tracker werden aufgeloest; der Name wird abgelegt.
+    func testApplyChallengeResolvesBuiltinOwnAndClaudeTracker() throws {
+        func goalDelivery(_ id: String, _ trackerId: String) throws -> ClaudeDelivery {
+            var item = challengeItem("claude.ziel-\(id)")
+            item["stages"] = [["days": 2, "content": ["type": "goal", "goal": ["type": "tracker", "trackerId": trackerId]]]]
+            return try delivery("goal-\(id)", items: [item])
+        }
+        // builtin.noalc: immer bekannt
+        var (state, result) = run(try goalDelivery("b", "builtin.noalc"), empty())
+        XCTAssertEqual(result, .applied)
+        XCTAssertEqual(state.challenges.first?.impulses.first?.goal?.trackerId, "builtin.noalc")
+        XCTAssertFalse((state.challenges.first?.impulses.first?.goal?.trackerName ?? "").isEmpty, "Name abgelegt")
+
+        // eigener Tracker: bekannt ueber knownTrackers, Name wird uebernommen
+        let own = "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+        var known = empty()
+        known.knownTrackers = [own: "Dehnen"]
+        (state, result) = run(try goalDelivery("o", own), known)
+        XCTAssertEqual(result, .applied)
+        XCTAssertEqual(state.challenges.first?.impulses.first?.goal?.trackerName, "Dehnen")
+        XCTAssertEqual(state.challenges.first?.impulses.last?.goal?.trackerName, "Dehnen", "jeder Ziel-Tag traegt den Namen")
+
+        // Claude-Tracker: zuerst die Tracker-Lieferung, dann die Challenge
+        let claudeId = "claude.wasser-n5r7t2"
+        let (withTracker, r1) = run(try delivery("t-1", items: [trackerItem(claudeId)]), empty())
+        XCTAssertEqual(r1, .applied)
+        (state, result) = run(try goalDelivery("c", claudeId), withTracker)
+        XCTAssertEqual(result, .applied)
+        XCTAssertEqual(state.challenges.count, 1)
+        XCTAssertEqual(state.challenges.first?.impulses.first?.goal?.trackerId, claudeId)
+
+        // ohne vorherige Tracker-Lieferung: abgelehnt
+        (state, result) = run(try goalDelivery("x", claudeId), empty())
+        XCTAssertEqual(rejectionCode(result), "TARGET_UNKNOWN")
+        XCTAssertTrue(state.challenges.isEmpty)
+    }
+
+    /// Verhalten (S8 AC-6): Gespeicherte Rahmen ohne `goal` und ohne `kind` (Altdaten) lesen sich weiter als Impulse; ein Ziel ueberlebt Speichern.
+    func testStoredChallengeWithoutGoalStillDecodes() throws {
+        let origin = ClaudeOrigin(itemId: "claude.alt-aaaaaa", revision: 1, why: "", packageId: nil, packageName: nil,
+                                  deliveredAt: now)
+        let old = ClaudeStoredChallenge(title: "Alt", symbol: "🌿", description: nil, startDate: "2026-11-14", days: 1,
+                                        impulses: [ClaudeChallenge.Impulse(text: "Tag 1", moment: .day, question: nil)],
+                                        claude: origin)
+        var json = try XCTUnwrap(try JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as? Json)
+        var list = try XCTUnwrap(json["impulses"] as? [Json])
+        list[0].removeValue(forKey: "goal")
+        list[0].removeValue(forKey: "kind")
+        json["impulses"] = list
+        let decoded = try JSONDecoder().decode(ClaudeStoredChallenge.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertEqual(decoded.impulses.first?.kind, .impulse)
+        XCTAssertNil(decoded.impulses.first?.goal)
+        XCTAssertEqual(decoded.title, "Alt")
+
+        // Rundlauf eines Ziel-Rahmens
+        let c = try firstChallenge(try sampleRaw("valid", "challenge-goal-meditation-einueben.json"))
+        let stored = ClaudeStoredChallenge(title: c.title, symbol: c.symbol, description: c.description, startDate: c.startDate,
+                                           days: c.days, impulses: c.impulses, claude: origin, stageDays: c.stageDays)
+        let back = try JSONDecoder().decode(ClaudeStoredChallenge.self, from: JSONEncoder().encode(stored))
+        XCTAssertEqual(back.impulses.first?.kind, .goal)
+        XCTAssertEqual(back.impulses.first?.goal?.minutes, 10)
+        XCTAssertEqual(back.impulses.first?.goal?.source, .meditation)
     }
 
     // MARK: - AC-5 anhaengen

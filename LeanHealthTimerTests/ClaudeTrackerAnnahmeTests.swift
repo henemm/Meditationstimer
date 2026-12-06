@@ -239,18 +239,17 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         }
     }
 
-    /// Verhalten (AC-1, #63-2): Eine einstufige Impuls-Challenge wird gelesen; ein Stufenplan bleibt mit KIND_NOT_SUPPORTED abgelehnt.
-    func testChallengeSingleStageIsReadStagePlanStaysUnsupported() throws {
+    /// Verhalten (AC-1, #63-2; S8 AC-4): Eine einstufige Impuls-Challenge und der Stufenplan werden beide gelesen
+    /// (der Stufenplan lieferte vor S8 KIND_NOT_SUPPORTED).
+    func testChallengeSingleStageAndStagePlanAreRead() throws {
         let single = try ClaudeDelivery.read(rawDelivery("challenge-1", items: [try sampleItem("challenge-one-day.json")]))
         guard case .challenge = try XCTUnwrap(single.items.first) else {
             return XCTFail("einstufige challenge haette gelesen werden muessen")
         }
         let plan = try XCTUnwrap(try sampleItems("challenge-stages-plan.json").first { $0["kind"] as? String == "challenge" })
-        do {
-            _ = try ClaudeDelivery.read(rawDelivery("challenge-2", items: [plan]))
-            XCTFail("Stufenplan haette KIND_NOT_SUPPORTED liefern muessen")
-        } catch {
-            XCTAssertEqual(error.code, "KIND_NOT_SUPPORTED")
+        let read = try ClaudeDelivery.read(rawDelivery("challenge-2", items: [plan]))
+        guard case .challenge = try XCTUnwrap(read.items.first) else {
+            return XCTFail("Stufenplan haette gelesen werden muessen")
         }
     }
 
@@ -808,5 +807,48 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         XCTAssertNil(after.claudeOrigin)
         XCTAssertNil(after.claudeOrigin?.card)
         XCTAssertEqual(after.logs.count, 1)
+    }
+
+    // MARK: - #213 Ziel-Stufe auf eigenen Tracker ueber den echten Weg (ClaudeStore.apply)
+
+    private func goalChallenge(_ deliveryId: String, trackerId: String) throws -> ClaudeDelivery {
+        let item: Json = ["kind": "challenge", "itemId": "claude.ziel-\(deliveryId)", "revision": 1, "title": "Dehnen",
+                          "symbol": "🧘", "startDate": "2026-11-14",
+                          "stages": [["days": 2, "content": ["type": "goal",
+                                                             "goal": ["type": "tracker", "trackerId": trackerId]]]]]
+        return try delivery(deliveryId, items: [item])
+    }
+
+    private func storedChallenges(_ env: Env) throws -> [ClaudeStoredChallenge] {
+        guard let data = env.defaults.data(forKey: "claudeChallenges") else { return [] }
+        return try JSONDecoder().decode([ClaudeStoredChallenge].self, from: data)
+    }
+
+    /// Verhalten (S8 Entscheidung 3): Ein vorhandener eigener Tracker wird im echten Betrieb als `own.<uuid>` aufgeloest.
+    func testStoreApplyResolvesExistingOwnTrackerForGoalStage() throws {
+        let env = try makeEnv()
+        let own = Tracker(name: "Dehnen", icon: "🧘", type: .good, trackingMode: .counter, dailyGoal: 1)
+        env.context.insert(own)
+        try env.context.save()
+
+        let result = run(try goalChallenge("own-ok", trackerId: "own.\(own.id.uuidString.lowercased())"), env)
+
+        XCTAssertEqual(result, .applied)
+        let stored = try storedChallenges(env)
+        XCTAssertEqual(stored.count, 1)
+        XCTAssertEqual(stored.first?.impulses.map { $0.goal?.trackerName }, ["Dehnen", "Dehnen"], "jeder Ziel-Tag traegt den Namen")
+    }
+
+    /// Verhalten (S8 Entscheidung 3): Unbekannte eigene Kennung bleibt `TARGET_UNKNOWN`, nichts wird gespeichert.
+    func testStoreApplyRejectsUnknownOwnTrackerForGoalStage() throws {
+        let env = try makeEnv()
+        env.context.insert(Tracker(name: "Dehnen", icon: "🧘", type: .good, trackingMode: .counter, dailyGoal: 1))
+        try env.context.save()
+
+        let result = run(try goalChallenge("own-unknown", trackerId: "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"), env)
+
+        guard case .rejected(let code, _) = result else { return XCTFail("erwartet Ablehnung, war \(result)") }
+        XCTAssertEqual(code, "TARGET_UNKNOWN")
+        XCTAssertNil(env.defaults.data(forKey: "claudeChallenges"), "nichts gespeichert")
     }
 }

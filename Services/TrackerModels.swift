@@ -413,6 +413,23 @@ final class Tracker {
 // MARK: - Tracker Convenience Methods
 
 extension Tracker {
+    /// #213: Tage (ueber `effectiveDayAssignment` zugeordnet, startOfDay) von `from` bis `to`, die die eigene Tagesregel
+    /// als gelungen bewertet (`evaluateDayOutcome == .success`).
+    func successDays(from: Date, to: Date, calendar: Calendar = .current) -> Set<Date> {
+        let calculator = StreakCalculator(calendar: calendar), assignment = effectiveDayAssignment
+        let byDay = Dictionary(grouping: logs.sorted { $0.timestamp < $1.timestamp }) {
+            assignment.assignedDay(for: $0.timestamp, calendar: calendar)
+        }
+        var result = Set<Date>(), day = calendar.startOfDay(for: from)
+        while day <= to {
+            if calculator.evaluateDayOutcome(logs: byDay[day] ?? [], valueType: effectiveValueType,
+                                             successCondition: effectiveSuccessCondition) == .success { result.insert(day) }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+            day = next
+        }
+        return result
+    }
+
     /// Log a level for this tracker (creates a TrackerLog with level.id as value)
     /// - Parameters:
     ///   - level: The TrackerLevel to log
@@ -784,7 +801,8 @@ final class StreakCalculator {
         return result
     }
 
-    private func evaluateDayOutcome(logs: [TrackerLog], valueType: TrackerValueType, successCondition: SuccessCondition) -> DayOutcome {
+    /// #213: intern freigegeben (Quelle Tracker der Challenge-Karte), Verhalten unveraendert.
+    func evaluateDayOutcome(logs: [TrackerLog], valueType: TrackerValueType, successCondition: SuccessCondition) -> DayOutcome {
         switch successCondition {
         case .logExists:
             return logs.isEmpty ? .noData : .success
