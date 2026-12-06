@@ -1,0 +1,87 @@
+# RED UI-Tests #213 ChallengeQuelleUITests/ — echter Lauf ./Scripts/run-uitests.sh, 2026-12-06T14:00:52Z, Stand a10b47d (Unit-Änderungen für den Lauf beiseite, danach byte-gleich zurück)
+Ergebnis: 7 von 7 Tests ausgeführt und gescheitert (je Lauf inkl. Wiederholungen).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-a254df fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (55.804 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-1d7313 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (52.018 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-fab989 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (52.177 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-db9e39 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' failed (52.244 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-535149 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' failed (52.470 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-8f32b0 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' failed (51.875 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-aad984 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (54.708 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-325f67 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (54.328 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-acdee7 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (55.007 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-93d72a fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (54.938 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-86dfce fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (54.703 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-f93ef9 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (55.607 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-6f5442 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' failed (52.629 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-4c9b90 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' failed (115.478 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-7f83ee fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' failed (54.132 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-e8c5da fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' failed (51.798 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-588a4f fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' failed (52.266 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-7e4b3b fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' failed (52.533 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-8b8949 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' failed (55.478 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-99a913 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' failed (55.072 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-1e23b6 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' failed (55.208 seconds).
+** TEST FAILED **
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-a254df fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (55.804 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-1d7313 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (52.018 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-fab989 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (52.177 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-db9e39 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' failed (52.244 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-535149 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' failed (52.470 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-8f32b0 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' failed (51.875 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-aad984 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (54.708 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-325f67 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (54.328 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-acdee7 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (55.007 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-93d72a fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (54.938 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-86dfce fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (54.703 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-f93ef9 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (55.607 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-6f5442 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' failed (52.629 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-4c9b90 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' failed (115.478 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-7f83ee fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' failed (54.132 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-e8c5da fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' failed (51.798 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-588a4f fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' failed (52.266 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-7e4b3b fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' failed (52.533 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-8b8949 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' failed (55.478 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-99a913 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' failed (55.072 seconds).
+LeanHealthTimerUITests/ChallengeQuelleUITests.swift:171: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-quelle-1e23b6 fehlt (Lieferung angenommen? heute KIND_NOT_SUPPORTED)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' failed (55.208 seconds).

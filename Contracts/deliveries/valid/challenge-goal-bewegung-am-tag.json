@@ -1,0 +1,36 @@
+{
+  "description": "Bewegung am Tag als Ziel: vierzehn Tage, jeden Tag 20 Minuten Workout; die Karte füllt sich von selbst.",
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "7d9f1b3c-5e6a-4c82-9b4d-f8a0b2c4d6e8",
+    "source": "claude",
+    "createdAt": "2026-12-06T18:00:00Z",
+    "why": "Ein freundlicher Rahmen für regelmäßige Bewegung ohne Druck.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.bewegung-am-tag-s8c3d4",
+        "revision": 1,
+        "title": "Bewegung am Tag",
+        "symbol": "🏃",
+        "description": "Zwanzig Minuten Bewegung am Tag, wann es dir passt. Die App merkt sich, wenn du trainiert hast.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 14,
+            "content": {
+              "type": "goal",
+              "goal": {
+                "type": "workout",
+                "minutes": 20
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

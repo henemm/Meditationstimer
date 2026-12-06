@@ -260,4 +260,28 @@ final class ChallengeProgressTests: XCTestCase {
         }
         XCTAssertNil(compute(today: at(14, 10), days: 0), "days < 1")
     }
+
+    // MARK: - #213 S8 Quelle (sourceDays)
+
+    /// Verhalten (S8 AC-6): Ohne `sourceDays` ist das Ergebnis wie bisher (Default leer, byte-gleich).
+    func testComputeWithoutSourceDaysUnchanged() throws {
+        let entries: Set<Date> = [day(14), day(16)]
+        let without = try XCTUnwrap(compute(today: at(18, 10), entries: entries))
+        let explicit = try XCTUnwrap(ChallengeProgress.compute(startDate: start, days: 7, impulseCount: 7,
+                                                               decisions: ChallengeProgress.Decisions(), entryDays: entries,
+                                                               sourceDays: [], today: at(18, 10), calendar: calendar))
+        XCTAssertEqual(without, explicit)
+        XCTAssertEqual(status(without, 15), .skipped)
+    }
+
+    /// Verhalten (S8 AC-2): Ein Tag aus der Quelle gilt wie ein Eintragstag als erledigt, auch ohne Eintrag.
+    func testComputeSourceDayCountsAsDone() throws {
+        let p = try XCTUnwrap(ChallengeProgress.compute(startDate: start, days: 7, impulseCount: 7,
+                                                        decisions: ChallengeProgress.Decisions(), entryDays: [day(14)],
+                                                        sourceDays: [day(15), day(18)], today: at(18, 10), calendar: calendar))
+        XCTAssertEqual(status(p, 14), .done)
+        XCTAssertEqual(status(p, 15), .done)
+        XCTAssertEqual(status(p, 16), .skipped)
+        XCTAssertEqual(status(p, 18), .done, "heute aus der Quelle erfuellt")
+    }
 }
