@@ -72,6 +72,7 @@ extension FlowSpec {
             if s.untilTap == true {
                 return FlowSection(steps: [FlowStep(cue: .holdOut, seconds: 0, text: nil, say: nil, untilTap: true)], rounds: 1)
             }
+            if let total = s.silenceSeconds { return Self.silence(total, s) }
             var steps = [FlowStep(cue: .inhale, seconds: s.inhale)]
             if s.holdIn > 0 { steps.append(FlowStep(cue: .holdIn, seconds: s.holdIn)) }
             steps.append(FlowStep(cue: .exhale, seconds: s.exhale))
@@ -79,6 +80,19 @@ extension FlowSpec {
             return FlowSection(steps: steps, rounds: s.rounds)
         }
         self.init(id: preset.id, name: preset.name, look: .breath, sections: sections)
+    }
+
+    /// #211: Stille = [Glocke bei `bellAtStart`] + stille `rest`-Stuecke mit `bell`-Schritten (Dauer 0) dazwischen;
+    /// keine Glocke am Abschnittsende (`IntervalBells.offsets`).
+    private static func silence(_ total: Int, _ s: AtemView.BreathSection) -> FlowSection {
+        var steps: [FlowStep] = s.bellAtStart == true ? [FlowStep(cue: .bell, seconds: 0)] : []
+        var previous = 0
+        for o in IntervalBells.offsets(durationSeconds: total, everySeconds: (s.bellEveryMinutes ?? 0) * 60) {
+            steps += [FlowStep(cue: .rest, seconds: o - previous), FlowStep(cue: .bell, seconds: 0)]
+            previous = o
+        }
+        steps.append(FlowStep(cue: .rest, seconds: total - previous))
+        return FlowSection(steps: steps, rounds: 1)
     }
 
     /// Leser-Bruecke Workout: je Phase `work`, danach `rest` nur bei Pause > 0.

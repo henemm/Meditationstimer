@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "More" : {"comment" : "Atem row: menu button (#211)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Mehr"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "More"}}}},
+    "Silence" : {"comment" : "Atem session: silence section (#211)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Stille"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Silence"}}}},
+    "%lld sections · %@ min" : {"comment" : "Atem row: sections and duration (#211)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%1$lld Abschnitte · %2$@ min"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%1$lld sections · %2$@ min"}}}},
     "Add intro text" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Einstiegstext hinzufügen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Add intro text"}}}},
     "Intro text" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Einstiegstext"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Intro text"}}}},
     "Bell" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Glocke"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Bell"}}}},
@@ -1660,13 +1663,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atemübungen"
+            "value" : "Meditationen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Breathing Exercises"
+            "value" : "Meditations"
           }
         }
       }

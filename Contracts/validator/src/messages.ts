@@ -144,7 +144,7 @@ export const M = {
     e('LIST_SIZE', path, `Das Programm hat ausgerollt ${count} Schritte, erlaubt sind ${max}.`, 'Weniger Runden oder weniger Schritte.'),
   sectionsCount: (path: string, count: number) =>
     e('LIST_SIZE', path, `Die Folge hat ${count} Abschnitte, erlaubt sind 1 bis 5.`,
-      'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.'),
+      count === 0 ? 'Füge mindestens einen Abschnitt mit Stille oder Atem hinzu.' : 'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.'),
   sectionsAndFlat: (path: string) =>
     e('VALUE_NOT_ALLOWED', path,
       '„sections“ und die Atemzeiten („inhaleSeconds“, „holdInSeconds“, „exhaleSeconds“, „holdOutSeconds“, „rounds“) gelten nicht zusammen.',
@@ -155,8 +155,14 @@ export const M = {
   untilTapTrue: (path: string) =>
     e('VALUE_NOT_ALLOWED', path, '„untilTap“ darf nur „true“ sein.', 'Lass das Feld weg oder setze „true“.'),
   noBreathSection: (path: string) =>
-    e('FIELD_MISSING', path, 'Die Folge hat keinen Atem-Abschnitt.',
-      'Füge mindestens einen Abschnitt mit „inhaleSeconds“ und „exhaleSeconds“ hinzu.'),
+    e('FIELD_MISSING', path, 'Die Folge hat keinen Abschnitt mit Atem oder Stille.',
+      'Füge einen Abschnitt mit „inhaleSeconds“ und „exhaleSeconds“ oder mit „type“: „silence“ und „seconds“ hinzu.'),
+  sectionType: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path, '„type“ darf nur „breath“ oder „silence“ sein.', 'Lass das Feld weg (Atem) oder setze „silence“.'),
+  silenceBreath: (path: string, field: string) =>
+    e('FIELD_UNKNOWN', path, `Ein Stille-Abschnitt hat keine Atemzeiten (${show(field)}).`, 'Lass die Atemzeiten weg oder setze „type“: „breath“.'),
+  silenceOnly: (path: string, field: string) =>
+    e('FIELD_UNKNOWN', path, `${show(field)} gilt nur im Stille-Abschnitt.`, `Setze „type“: „silence“ oder lass ${show(field)} weg.`),
   sectionsRolledOut: (path: string, count: number, max: number) =>
     e('LIST_SIZE', path, `Die Folge hat ausgerollt ${count} Abschnitte, erlaubt sind ${max}.`,
       'Weniger Runden der Folge oder weniger Abschnitte.'),

@@ -224,10 +224,13 @@ func applyBreath(_ b: ClaudeBreath, from d: ClaudeDelivery, to state: inout Clau
         // #180: Folgerunden x Abschnitte ausrollen; ein Atem-Abschnitt bei Folgerunde 1 bleibt flach (withSections)
         let round = sections.map {
             AtemView.BreathSection(inhale: $0.inhaleSeconds, holdIn: $0.holdInSeconds, exhale: $0.exhaleSeconds,
-                                   holdOut: $0.holdOutSeconds, rounds: $0.rounds, untilTap: $0.untilTap ? true : nil)
+                                   holdOut: $0.holdOutSeconds, rounds: $0.rounds, untilTap: $0.untilTap ? true : nil,
+                                   silenceSeconds: $0.silenceSeconds, bellAtStart: $0.bellAtStart ? true : nil,
+                                   bellEveryMinutes: $0.bellEveryMinutes, title: $0.title)  // #211: Stille, Glocken, Titel
         }
         preset = preset.withSections((0..<(b.rounds ?? 1)).flatMap { _ in round })
     }
+    preset.endGong = b.endGong   // #211: nil = Schlussgong
     preset.claude = origin(b.itemId, b.revision, d)
     // #180: geliefertes "circle" gilt; fehlt display, bleibt die lokale Darstellung (#164)
     preset.display = b.display == "circle" ? .circle : index.map { state.presets[$0].display } ?? nil

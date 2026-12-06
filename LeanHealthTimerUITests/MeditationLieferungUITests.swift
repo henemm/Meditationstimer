@@ -166,11 +166,12 @@ final class MeditationLieferungUITests: XCTestCase {
     }
 
     /// Zeilentext (Zusammenfassung) der Zeile `name`: das Element, dessen Text `expected` enthaelt und der Zeile am naechsten ist.
+    /// Der Text liegt in der 140-pt-Karte ~91 pt unter dem Titel (#211, wie #163); Karte darueber liegt ueber dem Titel und zaehlt nicht.
     private func rowSummary(_ name: String, containing expected: String) -> String? {
         let rowY = rowTitle(name).frame.midY
         let candidates = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@ AND label != %@", expected, name)).allElementsBoundByIndex
-        return candidates.filter { abs($0.frame.midY - rowY) < 80 }
+        return candidates.filter { $0.frame.midY > rowY - 30 && $0.frame.midY - rowY < 150 }
             .min { abs($0.frame.midY - rowY) < abs($1.frame.midY - rowY) }?.label
     }
 

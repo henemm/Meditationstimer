@@ -81,6 +81,8 @@ enum AtemView {
         var sections: [BreathSection]?
         /// #164: Darstellung; nil = Ringe, wird dann nicht kodiert.
         var display: BreathDisplay?
+        /// #211: Schlussgong; nil = ja (wird dann nicht kodiert), false = endet still.
+        var endGong: Bool?
 
         init(id: UUID = UUID(), name: String, emoji: String, inhale: Int, holdIn: Int, exhale: Int, holdOut: Int, repetitions: Int, description: String? = nil,
              claude: ClaudeOrigin? = nil, modifiedAt: Date? = nil, sections: [BreathSection]? = nil,
@@ -117,9 +119,12 @@ enum AtemView {
             p.exhale = first.exhale
             p.holdOut = first.holdOut
             p.repetitions = first.rounds
-            p.sections = (list.count >= 2 || first.untilTap == true) ? list : nil
+            p.sections = (list.count >= 2 || first.untilTap == true || first.silenceSeconds != nil || first.title != nil) ? list : nil
             return p
         }
+
+        /// #211: Vorlage mit mindestens einem Stille-Abschnitt (Meditation; nur Loeschen, kein Bearbeiten).
+        var hasSilence: Bool { resolved.contains { $0.silenceSeconds != nil } }
 
         var totalDurationString: String {
             let s = totalSeconds
@@ -145,7 +150,14 @@ enum AtemView {
         }
 
         /// #163: Zeile der Vorgaben-Karte; ohne Halten unveraendert wie bisher.
-        var cardSummary: String { "\(summaryRhythm.pattern) · \(summaryRhythm.rounds)x · \(durationLabel)" }
+        /// #211: mit Stille "n Abschnitte · m:ss min", bei einem Abschnitt nur "m:ss min".
+        var cardSummary: String {
+            guard hasSilence else { return "\(summaryRhythm.pattern) · \(summaryRhythm.rounds)x · \(durationLabel)" }
+            let s = totalSeconds, time = String(format: "%d:%02d", s / 60, s % 60)
+            guard resolved.count > 1 else { return "\(time) min" }
+            return String(format: NSLocalizedString("%lld sections · %@ min", comment: "Atem row: sections and duration"),
+                          resolved.count, time)
+        }
     }
 
     // MARK: - Breath Section (#162)
@@ -157,13 +169,21 @@ enum AtemView {
         var rounds: Int
         /// #163: "Halten bis Tippen" (Zeiten 0, 1 Runde); nil = normaler Abschnitt.
         var untilTap: Bool? = nil
+        /// #211: Stille-Abschnitt (Dauer in s, Zeiten 0, 1 Runde); nil = Atem. Glocke am Anfang, Intervallglocke, Titel.
+        var silenceSeconds: Int? = nil
+        var bellAtStart: Bool? = nil
+        var bellEveryMinutes: Int? = nil
+        var title: String? = nil
 
         /// "inhale-holdIn-exhale-holdOut", ein abschliessendes Halten von 0 entfaellt.
         var patternString: String {
             if untilTap == true { return NSLocalizedString("Hold until tap", comment: "Atem: section held until tap") }
             return holdOut == 0 ? "\(inhale)-\(holdIn)-\(exhale)" : "\(inhale)-\(holdIn)-\(exhale)-\(holdOut)"
         }
-        var totalSeconds: Int { untilTap == true ? 0 : (inhale + holdIn + exhale + holdOut) * max(1, rounds) }
+        var totalSeconds: Int {
+            if let silenceSeconds { return silenceSeconds }
+            return untilTap == true ? 0 : (inhale + holdIn + exhale + holdOut) * max(1, rounds)
+        }
     }
 
     /// Ende der Live Activity: Start plus Gesamtdauer aller Abschnitte.
@@ -379,7 +399,8 @@ enum AtemView {
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Edit")
+                        .accessibilityLabel("More")  // #211: Menue „…“ (bei Stille nur Loeschen); Kennung bleibt fuer Tests
+                        .accessibilityIdentifier("Bearbeiten")
                     }
                 }
                 .frame(minHeight: 140)
@@ -569,11 +590,17 @@ enum AtemView {
 
         /// Startet den ersten Schritt des Ablaufs (#162).
         func startFirstStep() {
+            let spec = FlowSpec(preset)
             cursor = FlowCursor(section: 0, round: 0, step: 0)
-            let step = cursor.step(in: FlowSpec(preset))
+            var step = cursor.step(in: spec)
+            if step.cue == .bell, let next = cursor.next(in: spec) {  // #211: Glocke am Anfang, dann Stille
+                gong.play(named: "takt")
+                cursor = next
+                step = next.step(in: spec)
+            }
             phaseStart = Date()
             phaseDuration = Double(step.seconds)
-            gong.play(named: soundName(for: Phase(step.cue)))
+            if step.cue != .rest { gong.play(named: soundName(for: Phase(step.cue))) }
         }
 
         /// Starts the actual breathing session (called after optional countdown)
@@ -710,10 +737,10 @@ enum AtemView {
                 VStack(spacing: 8) {
                     let now = currentTime
                     let isHold = cursor.step(in: spec).untilTap == true
-                    if spec.sections.count > 1 {
+                    let isSilence = section.silenceSeconds != nil
+                    if spec.sections.count > 1 || preset.hasSilence {
                         Text(String(format: NSLocalizedString("Section %d of %d · %@", comment: "Atem session: current section and pattern"),
-                                    cursor.section + 1, spec.sections.count,
-                                    isHold ? NSLocalizedString("Hold your breath", comment: "Atem session: holding until tap") : preset.resolved[cursor.section].patternString))
+                                    cursor.section + 1, spec.sections.count, sectionName(isHold: isHold)))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("atem.session.sectionLabel")
@@ -736,13 +763,15 @@ enum AtemView {
                         // Outer ring: total session progress (continuous)
                         CircularRing(progress: progressTotal, lineWidth: 22)
                             .foregroundStyle(.tint)
-                        phaseLayer(fraction: fractionPhase, isHold: isHold, now: now)
+                        if isSilence { silenceLayer(now: now) } else {
+                            phaseLayer(fraction: fractionPhase, isHold: isHold, now: now)
+                        }
                     }
                     .frame(width: 320, height: 320)
                     .padding(.top, 6)
                     .contentShape(Rectangle())
                     .overlay { if isHold { holdTapArea } }
-                    if !isHold {
+                    if !isHold && !isSilence {
                         Text(String(format: NSLocalizedString("Round %d / %d", comment: "Round counter"), cursor.round + 1, max(1, spec.sections[cursor.section].rounds)))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -760,6 +789,50 @@ enum AtemView {
                 }
                 .onDisappear {
                     stopTimer()
+                }
+            }
+
+            private var section: BreathSection { preset.resolved[cursor.section] }
+
+            /// #211: Titel des Abschnitts, sonst "Stille", Halten oder das Atemmuster.
+            private func sectionName(isHold: Bool) -> String {
+                if isHold { return NSLocalizedString("Hold your breath", comment: "Atem session: holding until tap") }
+                if let title = section.title { return title }
+                return section.silenceSeconds != nil ? NSLocalizedString("Silence", comment: "Atem session: silence section") : section.patternString
+            }
+
+            /// #211: Stille: innerer Ring mit Abschnittsfortschritt, Glockenpunkten und Restzeit in der Mitte.
+            private func silenceLayer(now: Date) -> some View {
+                let steps = spec.sections[cursor.section].steps
+                let total = max(1, steps.reduce(0) { $0 + $1.seconds })
+                let before = steps.prefix(cursor.step).reduce(0) { $0 + $1.seconds }
+                let elapsed = Double(before) + min(Double(steps[cursor.step].seconds), max(0, now.timeIntervalSince(phaseStart ?? now)))
+                var marks: [Double] = [], t = 0
+                for step in steps {
+                    if step.cue == .bell, t > 0 { marks.append(Double(t) / Double(total)) }
+                    t += step.seconds
+                }
+                return ZStack {
+                    CircularRing(progress: elapsed / Double(total), lineWidth: 14)
+                        .overlay {
+                            GeometryReader { geo in
+                                let r = min(geo.size.width, geo.size.height) / 2 - 14
+                                ForEach(Array(marks.enumerated()), id: \.offset) { i, mark in
+                                    let a = Angle.degrees(mark * 360 - 90)
+                                    Circle().fill(Color.orange).frame(width: 8, height: 8)
+                                        .position(x: geo.size.width / 2 + r * CGFloat(cos(a.radians)),
+                                                  y: geo.size.height / 2 + r * CGFloat(sin(a.radians)))
+                                        .accessibilityElement()
+                                        .accessibilityIdentifier("atem.session.bellMark.\(i)")
+                                }
+                            }
+                        }
+                        .scaleEffect(0.72)
+                        .foregroundStyle(.secondary)
+                    Text(Self.clock(max(0, Int((Double(total) - elapsed).rounded(.up)))))
+                        .font(.system(size: 48, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(.tint)
+                        .accessibilityIdentifier("atem.session.remaining")
                 }
             }
 
@@ -905,7 +978,9 @@ enum AtemView {
                 let step = next.step(in: spec)
                 phaseStart = Date()
                 phaseDuration = Double(step.seconds)
-                gong.play(named: soundName(for: Phase(step.cue)))
+                // #211: Glocke "takt" (Dauer 0, sofort weiter), Stille ohne Ton
+                if step.cue == .bell { gong.play(named: "takt"); advance(); return }
+                if step.cue != .rest { gong.play(named: soundName(for: Phase(step.cue))) }
                 // Notify about phase change for Live Activity update
                 onPhaseChanged(Phase(step.cue))
             }
@@ -942,7 +1017,7 @@ enum AtemView {
 
             // 3. End-Gong nur bei natürlichem Ende (nicht beim manuellen Abbrechen)
             // IMPORTANT: Use completion handler + delayed audio stop (exactly like OffenView)
-            if !manual {
+            if !manual, preset.endGong != false {  // #211: endGong false = endet still
                 gong.play(named: "gong-ende") {
                     // Completion handler: called after gong finishes playing
                     self.pendingEndStop?.cancel()
@@ -1017,7 +1092,38 @@ enum AtemView {
             draft.withSections(sections).durationLabel
         }
 
+        /// #211: Meditation mit Stille: nur Loeschen, kein Bearbeiten (K7).
         var body: some View {
+            if draft.hasSilence {
+                NavigationView {
+                    Form { deleteSection }
+                        .navigationTitle(draft.name)
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) { Button(NSLocalizedString("Cancel", comment: "Button")) { dismiss() } }
+                        }
+                }
+            } else {
+                editor
+            }
+        }
+
+        @ViewBuilder
+        private var deleteSection: some View {
+            if !isNew, !isBuiltInPreset(draft.id), let onDelete {
+                Section {
+                    Button(role: .destructive) {
+                        confirmDelete = true
+                    } label: { Text(NSLocalizedString("Delete", comment: "Button")) }
+                    .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
+                                        titleVisibility: .visible) {
+                        Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
+                    } message: { Text("Das lässt sich nicht rückgängig machen.") }
+                }
+            }
+        }
+
+        private var editor: some View {
             NavigationView {
                 Form {
                     Section(NSLocalizedString("Icon", comment: "Section header")) {
@@ -1082,17 +1188,7 @@ enum AtemView {
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("atem.editor.totalDuration")
                     }
-                    if !isNew, !isBuiltInPreset(draft.id), let onDelete {
-                        Section {
-                            Button(role: .destructive) {
-                                confirmDelete = true
-                            } label: { Text(NSLocalizedString("Delete", comment: "Button")) }
-                            .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
-                                                titleVisibility: .visible) {
-                                Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
-                            } message: { Text("Das lässt sich nicht rückgängig machen.") }
-                        }
-                    }
+                    deleteSection
                 }
                 .navigationTitle(isNew ? NSLocalizedString("New Breathe Preset", comment: "Navigation title") : NSLocalizedString("Breathe Preset", comment: "Navigation title"))
                 .navigationBarTitleDisplayMode(.inline)
