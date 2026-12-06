@@ -1,0 +1,314 @@
+✔ ERROR_CODES == Spec-Liste (0.507834ms)
+✔ Beispielsatz ist nicht leer (4.927041ms)
+✔ jede ungültige Datei erwartet genau einen Fehler (2.857916ms)
+✔ gültige Dateien erwarten valid: true (1.065833ms)
+✔ jeder Code ist durch ein Beispiel abgedeckt (2.822584ms)
+✔ valid/breath-bounds-2.json (1.613917ms)
+✔ valid/breath-bounds.json (0.400959ms)
+✔ valid/breath-minimal.json (0.102333ms)
+✔ valid/breath-total-1h.json (0.07175ms)
+✔ valid/breath.json (0.070708ms)
+✔ valid/challenge-goal-noalc.json (0.185ms)
+✔ valid/challenge-ninety-days.json (0.538834ms)
+✔ valid/challenge-one-day.json (0.087333ms)
+✔ valid/challenge-six-stages.json (0.092708ms)
+✔ valid/challenge-stages-plan.json (0.17225ms)
+✔ valid/challenge-week.json (0.077625ms)
+✔ valid/created-at-millis.json (0.144333ms)
+✔ valid/delivery-id-short.json (0.05625ms)
+✔ valid/exercise-and-program.json (0.107292ms)
+✔ valid/exercise-minimal.json (0.049292ms)
+✔ valid/exercise-update-same-name.json (0.052833ms)
+✔ valid/exercise-with-notes.json (0.044625ms)
+✔ valid/items-20.json (0.070792ms)
+✔ valid/name-greek-sigma.json (0.101958ms)
+✔ valid/number-as-float-integral.json (0.088125ms)
+✔ valid/own-exercise-reference.json (0.080125ms)
+✔ valid/package-mixed.json (0.11325ms)
+✔ valid/package-with-withdrawal.json (0.058667ms)
+✔ valid/program-before-exercise.json (0.065542ms)
+✔ valid/program-bounds-high.json (0.050167ms)
+✔ valid/program-bounds-low.json (0.056584ms)
+✔ valid/program-builtin.json (0.054333ms)
+✖ valid/program-huefte-oeffnen.json (0.450584ms)
+✖ valid/program-kraft-zu-hause.json (0.12875ms)
+✖ valid/program-physio-ruecken.json (0.206375ms)
+✔ valid/program-rounds-99.json (0.067625ms)
+✔ valid/program-steps-40.json (0.075542ms)
+✔ valid/program-total-4h.json (0.038292ms)
+✔ valid/reminder-breath.json (0.167541ms)
+✔ valid/reminder-meditation.json (0.043542ms)
+✔ valid/reminder-noalc.json (0.039208ms)
+✔ valid/reminder-program-in-delivery.json (0.048875ms)
+✔ valid/reminder-six.json (0.071666ms)
+✔ valid/reminder-text-limits.json (0.04075ms)
+✔ valid/reminder-workout-program.json (0.043417ms)
+✔ valid/reminder-workout-without-program.json (0.035709ms)
+✔ valid/symbol-16.json (0.075208ms)
+✔ valid/symbol-zwj.json (0.062417ms)
+✔ valid/text-limits.json (0.052791ms)
+✔ valid/text-max.json (0.1745ms)
+✔ valid/text-min.json (0.066291ms)
+✔ valid/tracker-awareness.json (0.048125ms)
+✔ valid/tracker-counter.json (0.05275ms)
+✔ valid/tracker-goal-bounds.json (0.070542ms)
+✔ valid/tracker-levels-full.json (0.164583ms)
+✔ valid/tracker-yesno.json (0.05475ms)
+✔ valid/update-with-context.json (0.057916ms)
+✔ valid/withdraw-item.json (0.136875ms)
+✔ valid/withdraw-package.json (0.031625ms)
+✔ invalid/breath-exhale-61.json (0.130666ms)
+✔ invalid/breath-exhale-zero.json (0.042084ms)
+✔ invalid/breath-hold-in-61.json (0.039917ms)
+✔ invalid/breath-hold-in-negative.json (0.038791ms)
+✔ invalid/breath-hold-out-61.json (0.046125ms)
+✔ invalid/breath-hold-out-negative.json (0.038792ms)
+✔ invalid/breath-inhale-61.json (0.04375ms)
+✔ invalid/breath-inhale-zero.json (0.039125ms)
+✔ invalid/breath-rounds-100.json (0.037791ms)
+✔ invalid/breath-rounds-zero.json (0.03975ms)
+✔ invalid/breath-symbol-missing.json (0.038083ms)
+✔ invalid/breath-total-too-long.json (0.046667ms)
+✔ invalid/breath-unknown-field.json (0.03775ms)
+✔ invalid/challenge-content-tracker.json (0.051875ms)
+✔ invalid/challenge-days-91.json (0.214542ms)
+✔ invalid/challenge-days-zero.json (0.042375ms)
+✔ invalid/challenge-goal-minutes-181.json (0.045834ms)
+✔ invalid/challenge-goal-minutes-zero.json (0.042958ms)
+✔ invalid/challenge-goal-tracker-unknown.json (0.058875ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json (0.207208ms)
+✔ invalid/challenge-goal-type-unknown.json (0.077ms)
+✔ invalid/challenge-goal-with-impulses.json (0.043833ms)
+✔ invalid/challenge-impulse-count.json (0.064167ms)
+✔ invalid/challenge-impulse-extra.json (0.042584ms)
+✔ invalid/challenge-impulse-text-301.json (0.0645ms)
+✔ invalid/challenge-moment-unknown.json (0.037125ms)
+✔ invalid/challenge-no-stage.json (0.043625ms)
+✔ invalid/challenge-question-121.json (0.036625ms)
+✔ invalid/challenge-stages-91.json (0.043ms)
+✔ invalid/challenge-stages-seven.json (0.039ms)
+✔ invalid/challenge-start-format.json (0.05175ms)
+✔ invalid/challenge-start-in-past.json (0.056708ms)
+✔ invalid/challenge-start-invalid-date.json (0.051791ms)
+✔ invalid/challenge-start-too-late.json (0.050292ms)
+✔ invalid/challenge-title-missing.json (0.045708ms)
+✔ invalid/created-at-feb-29-non-leap.json (0.052542ms)
+✔ invalid/created-at-feb-30.json (0.044792ms)
+✔ invalid/created-at-format.json (0.039958ms)
+✔ invalid/created-at-hour-24.json (0.033292ms)
+✔ invalid/created-at-no-z.json (0.031667ms)
+✔ invalid/created-at-second-60.json (0.032209ms)
+✔ invalid/delivery-id-65.json (0.037959ms)
+✔ invalid/delivery-id-invalid.json (0.03275ms)
+✔ invalid/delivery-id-missing.json (0.034541ms)
+✔ invalid/duplicate-item-id.json (0.0495ms)
+✔ invalid/duplicate-withdrawal-and-item.json (0.034916ms)
+✔ invalid/exercise-category-german.json (0.042083ms)
+✔ invalid/exercise-category-unknown.json (0.033834ms)
+✔ invalid/exercise-effect-missing.json (0.036166ms)
+✔ invalid/exercise-effect-too-long.json (0.042041ms)
+✔ invalid/exercise-instructions-blank.json (0.176459ms)
+✔ invalid/exercise-instructions-missing.json (0.050834ms)
+✔ invalid/exercise-instructions-too-long.json (0.06ms)
+✔ invalid/exercise-name-en-too-long.json (0.0375ms)
+✔ invalid/exercise-name-taken-builtin.json (0.042416ms)
+✔ invalid/exercise-name-taken-context.json (0.039875ms)
+✔ invalid/exercise-name-taken-delivery.json (0.041833ms)
+✔ invalid/exercise-notes-tab.json (0.045542ms)
+✔ invalid/exercise-notes-too-long.json (0.043334ms)
+✔ invalid/format-missing.json (0.039958ms)
+✔ invalid/format-unknown.json (0.039209ms)
+✔ invalid/item-id-invalid.json (0.032583ms)
+✔ invalid/item-id-uppercase.json (0.041416ms)
+✔ invalid/item-not-object.json (0.037458ms)
+✔ invalid/items-21.json (0.056459ms)
+✔ invalid/items-empty.json (0.029166ms)
+✔ invalid/items-not-array.json (0.027667ms)
+✔ invalid/kind-missing.json (0.033458ms)
+✔ invalid/kind-unknown.json (0.033334ms)
+✔ invalid/number-too-large.json (0.0355ms)
+✔ invalid/package-id-invalid.json (0.033916ms)
+✔ invalid/package-name-missing.json (0.033583ms)
+✔ invalid/package-name-too-long.json (0.033334ms)
+✔ invalid/program-description-too-long.json (0.040042ms)
+✔ invalid/program-name-bidi.json (0.032375ms)
+✔ invalid/program-name-empty.json (0.035458ms)
+✔ invalid/program-name-missing.json (0.0415ms)
+✔ invalid/program-name-nul.json (0.035541ms)
+✔ invalid/program-name-too-long.json (0.033208ms)
+✔ invalid/program-rounds-100.json (0.031833ms)
+✔ invalid/program-rounds-bool.json (0.032416ms)
+✔ invalid/program-rounds-text.json (0.031541ms)
+✔ invalid/program-rounds-zero.json (0.157333ms)
+✖ invalid/program-step-ohne-ende.json (0.266333ms)
+✔ invalid/program-steps-41.json (0.069542ms)
+✔ invalid/program-steps-empty.json (0.03275ms)
+✔ invalid/program-symbol-17.json (0.041625ms)
+✔ invalid/program-symbol-empty.json (0.0335ms)
+✔ invalid/program-symbol-letters.json (0.03325ms)
+✔ invalid/program-symbol-space.json (0.032041ms)
+✔ invalid/program-total-too-long.json (0.043375ms)
+✔ invalid/reminder-breath-unknown.json (0.052209ms)
+✔ invalid/reminder-breath-without-id.json (0.032625ms)
+✔ invalid/reminder-lookback-25.json (0.034417ms)
+✔ invalid/reminder-lookback-zero.json (0.03175ms)
+✔ invalid/reminder-meditation-with-program.json (0.031416ms)
+✔ invalid/reminder-message-201.json (0.033084ms)
+✔ invalid/reminder-message-missing.json (0.035709ms)
+✔ invalid/reminder-program-id-invalid.json (0.034916ms)
+✔ invalid/reminder-program-is-breath.json (0.031917ms)
+✔ invalid/reminder-program-unknown.json (0.031167ms)
+✔ invalid/reminder-seven.json (0.056959ms)
+✔ invalid/reminder-target-not-object.json (0.034709ms)
+✔ invalid/reminder-target-type-missing.json (0.034ms)
+✔ invalid/reminder-target-type-unknown.json (0.030584ms)
+✔ invalid/reminder-time-24.json (0.036334ms)
+✔ invalid/reminder-time-format.json (0.033875ms)
+✔ invalid/reminder-time-minute-60.json (0.030792ms)
+✔ invalid/reminder-title-41.json (0.0345ms)
+✔ invalid/reminder-weekday-duplicate.json (0.035375ms)
+✔ invalid/reminder-weekday-german.json (0.030208ms)
+✔ invalid/reminder-weekdays-empty.json (0.033416ms)
+✔ invalid/revision-missing.json (0.03475ms)
+✔ invalid/revision-too-high.json (0.033417ms)
+✔ invalid/revision-zero.json (0.038584ms)
+✔ invalid/root-array.json (0.111542ms)
+✔ invalid/source-not-claude.json (0.036084ms)
+✔ invalid/step-exercise-builtin-unknown.json (0.053833ms)
+✔ invalid/step-exercise-claude-unknown.json (0.037042ms)
+✔ invalid/step-exercise-id-invalid.json (0.033417ms)
+✔ invalid/step-exercise-is-program.json (0.037666ms)
+✔ invalid/step-exercise-own-unknown.json (0.037875ms)
+✔ invalid/step-hint-blank.json (0.030417ms)
+✔ invalid/step-hint-newline.json (0.031ms)
+✔ invalid/step-hint-too-long.json (0.031041ms)
+✔ invalid/step-rest-601.json (0.0315ms)
+✔ invalid/step-rest-missing.json (0.032875ms)
+✔ invalid/step-rest-negative.json (0.030292ms)
+✔ invalid/step-work-601.json (0.036625ms)
+✔ invalid/step-work-fraction.json (0.03725ms)
+✔ invalid/step-work-zero.json (0.0305ms)
+✔ invalid/tracker-day-start-24.json (0.04175ms)
+✔ invalid/tracker-goal-101.json (0.031166ms)
+✔ invalid/tracker-goal-yesno.json (0.031084ms)
+✔ invalid/tracker-goal-zero.json (0.030584ms)
+✔ invalid/tracker-healthkit.json (0.037917ms)
+✔ invalid/tracker-joker-31.json (0.040708ms)
+✔ invalid/tracker-joker-max-11.json (0.037125ms)
+✔ invalid/tracker-joker-without-levels.json (0.032209ms)
+✔ invalid/tracker-level-name-21.json (0.035042ms)
+✔ invalid/tracker-levels-duplicate.json (0.032ms)
+✔ invalid/tracker-levels-missing.json (0.029125ms)
+✔ invalid/tracker-levels-no-success.json (0.038791ms)
+✔ invalid/tracker-levels-one.json (0.033875ms)
+✔ invalid/tracker-levels-six.json (0.039292ms)
+✔ invalid/tracker-mode-mismatch.json (0.029167ms)
+✔ invalid/unknown-field-root.json (0.038125ms)
+✔ invalid/unknown-field-step.json (0.036042ms)
+✔ invalid/why-blank.json (0.033375ms)
+✔ invalid/why-missing.json (0.031ms)
+✔ invalid/why-newline.json (0.1155ms)
+✔ invalid/why-too-long.json (0.048ms)
+✔ invalid/withdrawal-both.json (0.035166ms)
+✔ invalid/withdrawal-none.json (0.026791ms)
+✔ invalid/withdrawal-revision.json (0.030791ms)
+ℹ tests 214
+ℹ suites 0
+ℹ pass 210
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.404083
+
+✖ failing tests:
+
+test at test/examples.test.ts:9:5
+✖ valid/program-huefte-oeffnen.json (0.450584ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/program-kraft-zu-hause.json (0.12875ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/program-physio-ruecken.json (0.206375ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/program-step-ohne-ende.json (0.266333ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_MISSING @ /items/0/steps',
+  +   'FIELD_UNKNOWN @ /items/0/parts'
+  -   'FIELD_MISSING @ /items/0/parts/1/steps/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/rounds', 'FIELD_MISSING @ /items/0/steps', 'FIELD_UNKNOWN @ /items/0/parts' ],
+    expected: [ 'FIELD_MISSING @ /items/0/parts/1/steps/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

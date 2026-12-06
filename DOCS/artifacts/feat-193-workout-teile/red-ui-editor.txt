@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutTeileUITests/testEditorZeigtAusgerollteSchritteUndBehaeltTeile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-05 18:42:55 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 18:42:55 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' started (Iteration 1 of 3).
+2026-12-05 19:43:08.902 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:319: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:44:08.277 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' failed (84.524 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' started (Iteration 2 of 3).
+2026-12-05 19:44:33.300 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:319: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:45:31.451 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' failed (83.092 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' started (Iteration 3 of 3).
+2026-12-05 19:45:56.391 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:319: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:46:54.296 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' failed (83.092 seconds).
+Test Suite 'WorkoutTeileUITests' failed at 2026-12-05 19:47:19.470.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 19:47:19.470.
+Test Suite 'Selected tests' failed at 2026-12-05 19:47:19.471.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 19:43:08.902 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:319: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:44:08.277 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' failed (84.524 seconds).
+2026-12-05 19:44:33.300 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:319: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:45:31.451 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' failed (83.092 seconds).
+2026-12-05 19:45:56.391 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:319: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:46:54.296 xcodebuild[10805:35576076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' failed (83.092 seconds).
+Test Suite 'WorkoutTeileUITests' failed at 2026-12-05 19:47:19.470.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 19:47:19.470.
+Test Suite 'Selected tests' failed at 2026-12-05 19:47:19.471.
+

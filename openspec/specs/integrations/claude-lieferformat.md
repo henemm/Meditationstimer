@@ -47,7 +47,7 @@ siehe `claude-erinnerung.md`; später B5a/B6a). Danach ist Fassung 1 eingefroren
 - Die App meldet beim Abholen (`POST /app/deliveries/claim`) im Header `X-Delivery-Formats` kommagetrennte Formatnummern, z. B. `1,2`; `N` steht für `hhhaven.delivery/N`.
 - Gelesen werden nur Teile, die genau `1` oder `2` lauten (Leerzeichen am Rand erlaubt); alles andere wird ignoriert. Fehlt der Header oder bleibt nichts übrig, gilt `1`. Nie ein Fehler wegen des Headers.
 - Der Dienst liefert nur Lieferungen mit gemeldetem Format. Unpassende bleiben `waiting` (unverändert, kein Ereignis) und blockieren nicht; die Rückholung nach Zeitüberschreitung gilt mit demselben Filter.
-- Der Prüfer akzeptiert beide Fassungen; v2 nimmt vorerst dieselben Arten und Felder wie v1. Eigene v2-Formen kommen mit ihren Werkzeugen (G21–G23, G26). Die Dienst-Werkzeuge schreiben weiter `/1`.
+- Der Prüfer akzeptiert beide Fassungen. Seit #193 gehören Workout-Teile (`parts` mit je `rounds`), Wiederholungsschritte (`reps`) und `bothSides` zu v2: `program_create` schreibt `/2`, sobald eine dieser Angaben vorkommt, sonst `/1`. Weitere v2-Formen kommen mit ihren Werkzeugen (G22, G23, G26). Maßgeblich ist `DOCS/vertrag/lieferformat.md`.
 - Fassung 2 bleibt offen bis zum ersten App-Release, das v2 liest; danach ist sie eingefroren.
 
 ## 2. Gemeinsame Felder eines Bausteins

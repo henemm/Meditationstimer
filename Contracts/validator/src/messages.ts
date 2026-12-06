@@ -129,6 +129,19 @@ export const M = {
   contentType: (path: string) =>
     e('VALUE_NOT_ALLOWED', path, `${label(path)} hat einen nicht erlaubten Wert.`,
       'Erlaubt sind „impulses“ (Impuls-Stufe) und „goal“ (Ziel-Stufe: Meditation, Workout oder ein Tracker).'),
+  stepNoEnd: (path: string) =>
+    e('FIELD_MISSING', path, 'Der Schritt hat weder „workSeconds“ noch „reps“.',
+      'Gib genau eines davon an: „workSeconds“ für einen Schritt nach Zeit oder „reps“ für einen Schritt nach Wiederholungen.'),
+  stepBothEnds: (path: string) =>
+    e('FIELD_UNKNOWN', path, 'Der Schritt hat „workSeconds“ und „reps“.', 'Lass eines davon weg.'),
+  partsAndRounds: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path, '„parts“ und „rounds“ mit „steps“ gelten nicht zusammen.',
+      'Nimm entweder „parts“ oder „rounds“ mit „steps“.'),
+  partsOrRounds: (path: string) =>
+    e('FIELD_MISSING', path, 'Das Programm braucht „parts“ oder „rounds“ mit „steps“; beides fehlt.',
+      'Nimm entweder „parts“ oder „rounds“ mit „steps“.'),
+  rolledOut: (path: string, count: number, max: number) =>
+    e('LIST_SIZE', path, `Das Programm hat ausgerollt ${count} Schritte, erlaubt sind ${max}.`, 'Weniger Runden oder weniger Schritte.'),
   levelsNoSuccess: (path: string) =>
     e('LEVELS_NO_SUCCESS', path, `${label(path)} enthält keine Stufe, die als gelungen zählt.`,
       'Mindestens eine Stufe mit effect „success“ angeben, sonst kann der Tag nie gelingen.'),

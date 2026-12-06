@@ -106,32 +106,90 @@ function exerciseRef(st: State): Check {
   };
 }
 
-/** Prüft einen Schritt; gibt Arbeits- plus Pausenzeit zurück, wenn beide gültig sind, sonst undefined. */
+const SWITCH_SECONDS = 5;
+const MAX_ROLLED_OUT = 120;
+const boolCheck: Check = (v, p) => (typeof v === 'boolean' ? null : M.type(p, 'ein Wahrheitswert (true oder false)'));
+
+/** Prüft einen Schritt; gibt seine Dauer zurück (Zeit oder 0 bei reps, beide Seiten doppelt plus Wechsel, plus Pause), sonst undefined. */
 function checkStep(st: State, step: unknown, path: string): number | undefined {
   if (!isObj(step)) {
     st.errors.push(M.type(path, 'ein Objekt', true));
     return undefined;
   }
-  noUnknown(st, step, path, ['exerciseId', 'workSeconds', 'restSeconds', 'hint']);
+  noUnknown(st, step, path, ['exerciseId', 'workSeconds', 'reps', 'bothSides', 'restSeconds', 'hint']);
   field(st, step, 'exerciseId', path, true, exerciseRef(st));
-  const work = field(st, step, 'workSeconds', path, true, int(1, 600));
+  const hasWork = has(step, 'workSeconds');
+  const hasReps = has(step, 'reps');
+  let endOk = false;
+  if (!hasWork && !hasReps) st.errors.push(M.stepNoEnd(path));
+  else if (hasWork && hasReps) st.errors.push(M.stepBothEnds(ptr(path, 'reps')));
+  else endOk = hasWork ? field(st, step, 'workSeconds', path, true, int(1, 600)) : field(st, step, 'reps', path, true, int(1, 99));
+  const sidesOk = !has(step, 'bothSides') || field(st, step, 'bothSides', path, false, boolCheck);
   const rest = field(st, step, 'restSeconds', path, true, int(0, 600));
   field(st, step, 'hint', path, false, single(80));
-  return work && rest ? (step.workSeconds as number) + (step.restSeconds as number) : undefined;
+  if (!endOk || !sidesOk || !rest) return undefined;
+  const work = hasWork ? (step.workSeconds as number) : 0;
+  const active = step.bothSides === true ? 2 * work + SWITCH_SECONDS : work;
+  return active + (step.restSeconds as number);
+}
+
+/** Schrittliste (1 bis 40) prüfen; gibt Anzahl und Summe einer Runde zurück, wenn alles gültig ist. */
+function checkSteps(st: State, o: Obj, base: string): { count: number; sum: number } | undefined {
+  const steps = list(st, o, 'steps', base, 1, 40);
+  if (steps === undefined) return undefined;
+  const sums = steps.map((s, i) => checkStep(st, s, ptr(ptr(base, 'steps'), i)));
+  if (steps.length < 1 || steps.length > 40 || sums.some((s) => s === undefined)) return undefined;
+  return { count: steps.length, sum: (sums as number[]).reduce((a, b) => a + b, 0) };
+}
+
+/** Teile (1 bis 8): je Name, Runden und Schritte; gibt ausgerollte Schrittzahl und Gesamtzeit zurück, wenn alles gültig ist. */
+function checkParts(st: State, item: Obj, base: string): { count: number; total: number } | undefined {
+  const parts = list(st, item, 'parts', base, 1, 8);
+  if (parts === undefined) return undefined;
+  let ok = parts.length >= 1 && parts.length <= 8;
+  let count = 0;
+  let total = 0;
+  for (const [i, part] of parts.entries()) {
+    const path = ptr(ptr(base, 'parts'), i);
+    if (!isObj(part)) {
+      st.errors.push(M.type(path, 'ein Objekt', true));
+      ok = false;
+      continue;
+    }
+    noUnknown(st, part, path, ['name', 'rounds', 'steps']);
+    field(st, part, 'name', path, true, single(40));
+    const roundsOk = field(st, part, 'rounds', path, true, int(1, 99));
+    const steps = checkSteps(st, part, path);
+    if (!roundsOk || steps === undefined) {
+      ok = false;
+      continue;
+    }
+    count += (part.rounds as number) * steps.count;
+    total += (part.rounds as number) * steps.sum;
+  }
+  return ok ? { count, total } : undefined;
 }
 
 function checkProgram(st: State, item: Obj, base: string): void {
-  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'name', 'symbol', 'description', 'rounds', 'steps']);
+  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'name', 'symbol', 'description', 'rounds', 'steps', 'parts']);
   field(st, item, 'name', base, true, single(40));
   field(st, item, 'symbol', base, true, checkSymbol);
   field(st, item, 'description', base, false, multi(500));
+  const hasParts = has(item, 'parts');
+  const hasFlat = has(item, 'rounds') || has(item, 'steps');
+  if (hasParts && hasFlat) return void st.errors.push(M.partsAndRounds(base));
+  if (!hasParts && !hasFlat) return void st.errors.push(M.partsOrRounds(base));
+  if (hasParts) {
+    const rolled = checkParts(st, item, base);
+    if (rolled === undefined) return;
+    if (rolled.count > MAX_ROLLED_OUT) st.errors.push(M.rolledOut(ptr(base, 'parts'), rolled.count, MAX_ROLLED_OUT));
+    else if (rolled.total > 14400) st.errors.push(M.total(base, rolled.total, 14400));
+    return;
+  }
   const roundsOk = field(st, item, 'rounds', base, true, int(1, 99));
-  const steps = list(st, item, 'steps', base, 1, 40);
-  if (steps === undefined) return;
-  const sums = steps.map((s, i) => checkStep(st, s, ptr(ptr(base, 'steps'), i)));
-  const sizeOk = steps.length >= 1 && steps.length <= 40;
-  if (!roundsOk || !sizeOk || sums.some((s) => s === undefined)) return;
-  const total = (item.rounds as number) * (sums as number[]).reduce((a, b) => a + b, 0);
+  const steps = checkSteps(st, item, base);
+  if (!roundsOk || steps === undefined) return;
+  const total = (item.rounds as number) * steps.sum;
   if (total > 14400) st.errors.push(M.total(base, total, 14400));
 }
 

@@ -4,6 +4,8 @@
 # AC-Zuordnung: AC-1 Abschnitte, AC-2 Gemeinsame Begriffe, AC-3 Bausteintabellen, AC-4 Beispieldateien,
 #   AC-5 statischer Teil (Test, felder.json, server.yml), AC-6 Git-Teil (server/test nur neu), AC-7 ADR-Nachtrag,
 #   AC-8 CLAUDE.md, AC-9 kein App-Code, AC-10 Gegenproben über ROOT gegen eine Kopie.
+#   AC-9 war die einmalige Zusicherung von #215 (Schritt 0 ohne Code). Ab Schritt 1 (#193) ändern die Umbau-Schritte
+#   App-Code, Schema, Prüfer und valid/ bewusst; AC-9 läuft deshalb nicht mehr im Standardlauf, nur noch per ONLY=AC-9.
 #
 # Schalter (Umgebungsvariablen):
 #   ROOT         Wurzel der Dateien (Standard Repo-Wurzel); erlaubt Läufe gegen eine Kopie
@@ -385,9 +387,10 @@ ac_10() {
 if [ -n "$ONLY" ]; then
   LIST="${ONLY#AC-}"
 elif [ "$VERTRAG_INNER" = "1" ]; then
-  LIST="1 2 3 4 5 6 7 8 9"
+  LIST="1 2 3 4 5 6 7 8"
 else
-  LIST="1 2 3 4 5 6 7 8 9 10"
+  # AC-9 (nur #215) bewusst nicht im Standardlauf, siehe Kopfkommentar
+  LIST="1 2 3 4 5 6 7 8 10"
 fi
 
 for n in $LIST; do

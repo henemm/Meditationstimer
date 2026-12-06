@@ -1,0 +1,82 @@
+{
+  "description": "Schritt ohne Ende.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "7a1c2a9e-3b7d-4c11-9a0e-5d2f8b4e7a34",
+    "source": "claude",
+    "createdAt": "2026-12-05T10:15:00Z",
+    "why": "Kraftprogramm für zu Hause, wie besprochen.",
+    "items": [
+      {
+        "kind": "program",
+        "itemId": "claude.kraft-zu-hause",
+        "revision": 1,
+        "name": "Kraft zu Hause",
+        "symbol": "💪",
+        "description": "Kraft ohne Geräte in drei Teilen.",
+        "parts": [
+          {
+            "name": "Aufwärmen",
+            "rounds": 1,
+            "steps": [
+              {
+                "exerciseId": "builtin.hampelmaenner",
+                "workSeconds": 40,
+                "restSeconds": 10
+              },
+              {
+                "exerciseId": "builtin.hueftkreisen",
+                "workSeconds": 30,
+                "restSeconds": 0
+              }
+            ]
+          },
+          {
+            "name": "Hauptteil",
+            "rounds": 3,
+            "steps": [
+              {
+                "exerciseId": "builtin.liegestuetze",
+                "restSeconds": 45
+              },
+              {
+                "exerciseId": "builtin.kniebeugen",
+                "reps": 15,
+                "restSeconds": 45
+              },
+              {
+                "exerciseId": "builtin.umgekehrtes-rudern",
+                "reps": 10,
+                "bothSides": true,
+                "restSeconds": 45
+              }
+            ]
+          },
+          {
+            "name": "Ausklang",
+            "rounds": 1,
+            "steps": [
+              {
+                "exerciseId": "builtin.kindspose",
+                "workSeconds": 60,
+                "restSeconds": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_MISSING",
+        "path": "/items/0/parts/1/steps/0"
+      }
+    ],
+    "reason": "Der Schritt hat weder „workSeconds“ noch „reps“.",
+    "remedy": "Gib genau eines davon an: „workSeconds“ für einen Schritt nach Zeit oder „reps“ für einen Schritt nach Wiederholungen.",
+    "schemaRejects": true
+  }
+}

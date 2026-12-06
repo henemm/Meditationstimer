@@ -15,7 +15,10 @@
   ],
   "properties": {
     "format": {
-      "const": "hhhaven.delivery/1"
+      "enum": [
+        "hhhaven.delivery/1",
+        "hhhaven.delivery/2"
+      ]
     },
     "deliveryId": {
       "type": "string",
@@ -319,9 +322,39 @@
         "itemId",
         "revision",
         "name",
-        "symbol",
-        "rounds",
-        "steps"
+        "symbol"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "rounds",
+            "steps"
+          ],
+          "not": {
+            "required": [
+              "parts"
+            ]
+          }
+        },
+        {
+          "required": [
+            "parts"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "rounds"
+                ]
+              },
+              {
+                "required": [
+                  "steps"
+                ]
+              }
+            ]
+          }
+        }
       ],
       "properties": {
         "kind": {
@@ -354,6 +387,41 @@
           "items": {
             "$ref": "#/$defs/step"
           }
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "rounds",
+        "steps"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
         }
       }
     },
@@ -362,8 +430,29 @@
       "additionalProperties": false,
       "required": [
         "exerciseId",
-        "workSeconds",
         "restSeconds"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "workSeconds"
+          ],
+          "not": {
+            "required": [
+              "reps"
+            ]
+          }
+        },
+        {
+          "required": [
+            "reps"
+          ],
+          "not": {
+            "required": [
+              "workSeconds"
+            ]
+          }
+        }
       ],
       "properties": {
         "exerciseId": {
@@ -374,6 +463,14 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 600
+        },
+        "reps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "bothSides": {
+          "type": "boolean"
         },
         "restSeconds": {
           "type": "integer",

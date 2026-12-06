@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutTeileUITests/testRuecknahmeEntferntProgramm
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-05 18:49:24 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-05 18:49:25 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' started (Iteration 1 of 3).
+2026-12-05 19:49:36.506 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:347: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:50:35.212 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' failed (83.888 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' started (Iteration 2 of 3).
+2026-12-05 19:51:00.273 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:347: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:51:58.041 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' failed (82.799 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' started (Iteration 3 of 3).
+2026-12-05 19:52:23.067 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:347: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:53:21.034 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' failed (83.029 seconds).
+Test Suite 'WorkoutTeileUITests' failed at 2026-12-05 19:53:46.084.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 19:53:46.085.
+Test Suite 'Selected tests' failed at 2026-12-05 19:53:46.085.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-05 19:49:36.506 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:347: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:50:35.212 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' failed (83.888 seconds).
+2026-12-05 19:51:00.273 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:347: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:51:58.041 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' failed (82.799 seconds).
+2026-12-05 19:52:23.067 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-193-workout-teile/LeanHealthTimerUITests/WorkoutTeileUITests.swift:347: error: -[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm] : XCTAssertTrue failed - Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen
+2026-12-05 19:53:21.034 xcodebuild[13958:35601291] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' failed (83.029 seconds).
+Test Suite 'WorkoutTeileUITests' failed at 2026-12-05 19:53:46.084.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-05 19:53:46.085.
+Test Suite 'Selected tests' failed at 2026-12-05 19:53:46.085.
+
