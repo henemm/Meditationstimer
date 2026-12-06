@@ -1,9 +1,3 @@
----
-spec_file: DOCS/specs/features/feature-178-erinnerung.md
-spec_sha256: 4cb72b3579b260b33acbdb21c7c1a4fcc28720c941db05142f5b2d0a5f38683a
-spec_frozen_sha256: ba56aa76dafcb655f2f111c297c942ed62c78ead4000f6cc61e5d4fc7682ed38
----
-
 # PO-Briefing: feat-178-erinnerung
 
 - **Spec:** DOCS/specs/features/feature-178-erinnerung.md
@@ -12,21 +6,21 @@ spec_frozen_sha256: ba56aa76dafcb655f2f111c297c942ed62c78ead4000f6cc61e5d4fc7682
 
 ## Was gebaut wird
 
-Von Claude lieferbar: ja – jede Erinnerung zeigt auf einen Inhalt und öffnet ihn; die Auswahlliste in der App entfällt.
+Claude liefert eine Erinnerung an Meditation, Atemübung, Workout oder Karte; Antippen öffnet genau diesen Inhalt, die Auswahlliste entfällt.
 
 ## Definition of Done
 
-Antippen einer Erinnerung öffnet genau Zazen 25, Kraft zu Hause oder Schlaf-Check; erledigte Inhalte lösen am Tag keine Mitteilung aus.
+Eine gelieferte Zazen-25-Erinnerung öffnet beim Antippen Zazen 25; ein erledigter Inhalt löst am Tag keine Mitteilung aus, auch nach App-Neustart.
 
 ## Wie geprüft wird
 
-Automatische Tests im Simulator prüfen geplante Mitteilung und simulierten Tipp; nicht geprüft: tatsächliches Erscheinen zur Uhrzeit und Hennings Geräte.
+Automatische Simulator-Tests belegen Planung, Antippen, Entfallen und Neustart; nicht geprüft: Erscheinen zur Uhrzeit und Hennings Geräte.
 
 ## Kritische Anmerkungen
 
-- Auswahlliste entfällt: Henning kann keine Erinnerung mehr selbst anlegen; seine bisherigen bleiben, Zeit und Tage sind änderbar, löschbar.
-- Umfang: acht App-Dateien statt Richtzahl vier bis fünf, plus eine gelöschte; rund 200 von 250 Zeilen.
-- Eine zweite Prüfung mit echt durchgespielter Meditation gilt nur, falls tragfähig; sonst genügt simulierte Sitzung.
+- Auswahlliste entfällt: Henning legt keine Erinnerung selbst an; bestehende bleiben änderbar und löschbar.
+- Umfang: acht App-Dateien statt vier bis fünf, rund 200 von 250 Zeilen; bei Überschreitung wird der Kartenteil abgetrennt.
+- Echt durchgespielte Meditation als Test nur, falls im Simulator tragfähig; sonst gilt die simulierte Sitzung.
 
 ## Freigabe-Frage
 
