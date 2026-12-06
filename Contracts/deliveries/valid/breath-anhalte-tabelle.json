@@ -1,0 +1,55 @@
+{
+  "description": "Anhalte-Tabelle: fünf Abschnitte mit eigenem Muster und eigener Rundenzahl, 395 s (S2, #180).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b02",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Anhalte-Training in Stufen, wie besprochen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.anhalte-tabelle",
+        "revision": 1,
+        "name": "Anhalte-Tabelle",
+        "symbol": "⏱️",
+        "description": "Fünf Abschnitte, das Halten nach dem Einatmen wird länger.",
+        "sections": [
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 10,
+            "exhaleSeconds": 6,
+            "rounds": 4
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 15,
+            "exhaleSeconds": 6,
+            "rounds": 3
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 20,
+            "exhaleSeconds": 6,
+            "rounds": 3
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 25,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 30,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

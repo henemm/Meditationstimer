@@ -1,0 +1,1824 @@
+Postgres on 127.0.0.1:61687, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.7Vh9t5lvjy
+
+added 94 packages, and audited 95 packages in 901ms
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+1 critical severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+> typecheck
+> tsc --noEmit
+
+
+> test
+> node --test 'test/*.test.ts'
+
+✔ AC-1: all migrations apply once, and the account tables exist (351.865708ms)
+✔ AC-2: findOrCreate gives one account per apple_sub, also when called at the same time (188.323209ms)
+✔ AC-3: createSession hands out 43-character tokens and stores only their SHA-256 (200.058125ms)
+✔ AC-4/AC-5: resolveSession finds a valid session, refreshes it, and ends only the one session (184.573625ms)
+✔ AC-6: createSession for an unknown account is refused by the foreign key (192.258125ms)
+✔ AC-7/AC-8/AC-10: deleteAccount removes every row of the account and leaves the other one untouched (206.828458ms)
+✔ deleteAccount: zwei token-zeilen kommen als sortierte liste, konto ganz weg (197.556125ms)
+✔ deleteAccount: ohne token-zeile und unbekanntes konto (167.002459ms)
+✔ delete: rundweg mit client_id (197.492709ms)
+✔ accounts: delete nimmt oauth zeilen mit (198.748875ms)
+✔ AC-12: the account functions write nothing to the console, and an error names neither token nor apple_sub (182.1515ms)
+✔ tuer: erstes konto schliesst die tuer, vorhandenes bleibt nutzbar (193.957ms)
+✔ tuer: gleichzeitige erstanmeldungen ergeben genau ein konto (404.826917ms)
+✔ tuer: liste entscheidet, auch ueber vorhandene konten (238.913833ms)
+✔ tuer: allowedSubsFromEnv liest streng und nennt nie den wert (0.425583ms)
+✔ sitzungsablauf: innerhalb der frist gilt (323.256417ms)
+✔ sitzungsablauf: abgelaufen ist null (472.739125ms)
+✔ sitzungsablauf: grenze genau 90 tage (492.854042ms)
+✔ sitzungsablauf: benutzung verlaengert (171.676541ms)
+✔ sitzungsablauf: abgelaufene wird nicht belebt (170.394209ms)
+✔ sitzungsablauf: je sitzung (161.383042ms)
+✔ sitzungsablauf: logout und delete mit abgelaufener sitzung (164.439ms)
+2026-12-06T06:21:12.245Z listening
+2026-12-06T06:21:12.421Z migrated
+✔ kreuz: gueltige app-sitzung an /mcp -> 401 mit www-authenticate (301.151792ms)
+2026-12-06T06:21:12.539Z listening
+2026-12-06T06:21:12.712Z migrated
+✔ kreuz: claude-access- und refresh-token an den app-tueren -> 401 (242.578625ms)
+2026-12-06T06:21:12.782Z listening
+2026-12-06T06:21:12.959Z migrated
+✔ kreuz: claude-token von A sieht und aendert nur A, app-sitzung von A holt nichts von B (260.164792ms)
+2026-12-06T06:21:12.208Z listening
+2026-12-06T06:21:12.361Z migrated
+✔ mcp revisionen: initialize wird in allen drei Revisionen beantwortet (194.75ms)
+2026-12-06T06:21:12.394Z listening
+2026-12-06T06:21:12.558Z migrated
+✔ claude code: loopback-ruecksprung mit port wird abgelehnt, ohne weiterleitung (181.4225ms)
+2026-12-06T06:21:12.576Z listening
+2026-12-06T06:21:12.744Z migrated
+✔ proxy: x-forwarded-proto bestimmt das secure-cookie, der aussteller bleibt der konfigurierte origin (181.32775ms)
+2026-12-06T06:21:12.757Z listening
+2026-12-06T06:21:12.911Z migrated
+✔ es256: der aussteller kennt nur ES256 und claudes dokument ohne angabe wird angenommen (164.983334ms)
+2026-12-06T06:21:12.225Z listening
+2026-12-06T06:21:12.400Z migrated
+2026-12-06T06:21:12.406Z account refused
+✔ tuer app: fremdes konto wird abgewiesen, nichts gespeichert (208.895ms)
+2026-12-06T06:21:12.426Z listening
+2026-12-06T06:21:12.617Z migrated
+2026-12-06T06:21:12.630Z account refused
+✔ tuer web: fremdes konto wird abgewiesen, nichts gespeichert (231.980958ms)
+2026-12-06T06:21:12.657Z listening
+2026-12-06T06:21:12.832Z migrated
+2026-12-06T06:21:12.837Z account refused
+2026-12-06T06:21:12.844Z account refused
+✔ tuer ohne liste: erstes konto, danach nur noch dieses, ueber beide wege (212.427084ms)
+2026-12-06T06:21:12.871Z listening
+2026-12-06T06:21:13.038Z migrated
+✔ ende zu ende: dasselbe konto ueber app und web, claude liefert, app holt ab (249.052542ms)
+2026-12-06T06:21:13.119Z listening
+2026-12-06T06:21:13.298Z migrated
+✔ verbindung trennen: alles des kontos weg, 401 fuer sitzung und claude-token, anderes konto unberuehrt (239.882083ms)
+✔ Goldendateien der App sind vorhanden und Fassung 2 (4.428666ms)
+✔ Dienst nimmt empty.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (5.579084ms)
+✔ Dienst nimmt full.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.6765ms)
+✔ Dienst nimmt limits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.968166ms)
+✔ Dienst lehnt veränderte Kopien von full.json je mit Begründung ab (3.631167ms)
+✔ /app/transcript: ungültiges UTF-8 (0xFF) -> 400, nie 500, nichts gespeichert (185.875166ms)
+✔ /app/transcript: \u0000 in einem Wert -> 400, nie 500, nichts gespeichert (141.298583ms)
+✔ /app/transcript: \u0000 in einem Schlüssel -> 400, nie 500, nichts gespeichert (182.020542ms)
+✔ /app/transcript: einzelnes Surrogat \ud800 tief verschachtelt in einem Wert -> 400, nie 500, nichts gespeichert (176.788708ms)
+✔ /app/transcript: einzelnes Surrogat \ud800 in einem Schlüssel -> 400, nie 500, nichts gespeichert (182.085209ms)
+✔ /app/deliveries/result: ungültiges UTF-8 (0xFF) -> 400, nie 500, Lieferung bleibt claimed (196.73025ms)
+✔ /app/deliveries/result: \u0000 in einem Wert -> 400, nie 500, Lieferung bleibt claimed (191.97575ms)
+✔ /app/deliveries/result: \u0000 in einem Schlüssel -> 400, nie 500, Lieferung bleibt claimed (202.967709ms)
+✔ /app/deliveries/result: einzelnes Surrogat \ud800 tief verschachtelt in einem Wert -> 400, nie 500, Lieferung bleibt claimed (189.473709ms)
+✔ /app/deliveries/result: einzelnes Surrogat \ud800 in einem Schlüssel -> 400, nie 500, Lieferung bleibt claimed (183.97375ms)
+✔ /app/deliveries/claim: Körper mit \u0000 oder ungültigem UTF-8 -> 400, nie 500 (196.547208ms)
+✔ Routen: die drei Schluessel sind da (162.118917ms)
+✔ /app/transcript: GET gibt 405 (175.35725ms)
+✔ /app/transcript: ohne Konto 401, vor Geraetepruefung (186.643125ms)
+✔ /app/transcript: 405 kommt vor 401 (198.800959ms)
+✔ /app/deliveries/claim: GET gibt 405 (169.542083ms)
+✔ /app/deliveries/claim: ohne Konto 401, vor Geraetepruefung (187.593834ms)
+✔ /app/deliveries/claim: 405 kommt vor 401 (194.706291ms)
+✔ /app/deliveries/result: GET gibt 405 (218.215292ms)
+✔ /app/deliveries/result: ohne Konto 401, vor Geraetepruefung (173.785583ms)
+✔ /app/deliveries/result: 405 kommt vor 401 (197.3215ms)
+✔ /app/deliveries/claim: fehlender X-Device 400 (197.74ms)
+✔ /app/deliveries/claim: X-Device keine UUID 400 (185.570042ms)
+✔ /app/deliveries/claim: 400 (Geraet) kommt vor 415 (197.6775ms)
+✔ /app/deliveries/result: fehlender X-Device 400 (193.412584ms)
+✔ /app/deliveries/result: X-Device keine UUID 400 (197.414834ms)
+✔ /app/deliveries/result: 400 (Geraet) kommt vor 415 (207.455334ms)
+✔ /app/transcript: kein application/json gibt 415, vor 413 (366.740375ms)
+✔ /app/transcript: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (476.006417ms)
+✔ /app/transcript: kein JSON gibt 400 ohne Inhalt aus dem Koerper (488.59625ms)
+✔ /app/deliveries/claim: kein application/json gibt 415, vor 413 (175.1325ms)
+✔ /app/deliveries/claim: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (167.877625ms)
+✔ /app/deliveries/claim: kein JSON gibt 400 ohne Inhalt aus dem Koerper (152.808375ms)
+✔ /app/deliveries/result: kein application/json gibt 415, vor 413 (161.105833ms)
+✔ /app/deliveries/result: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (174.885041ms)
+✔ /app/deliveries/result: kein JSON gibt 400 ohne Inhalt aus dem Koerper (133.748917ms)
+✔ /app/transcript: gueltig gibt 204 und wird gespeichert (129.286916ms)
+✔ /app/transcript: ungueltige Form gibt 400, nichts gespeichert, Antwort ohne Inhalte (162.627333ms)
+✔ /app/transcript: generatedAt am 30. Februar gibt 400 (nicht 500), nichts gespeichert (145.258584ms)
+✔ /app/transcript: aeltere oder gleich alte gibt 204 ohne Wirkung (158.11325ms)
+✔ /app/transcript: Konto kommt aus appAccount (152.206542ms)
+✔ /app/deliveries/claim: 204 wenn nichts wartet (142.263833ms)
+✔ /app/deliveries/claim: 200 mit deliveryId und delivery, aelteste zuerst (92.831458ms)
+✔ /app/deliveries/claim: fremdes Konto sieht nichts (91.622875ms)
+✔ /app/deliveries/result: accepted gibt 204 und Zustand accepted (97.671959ms)
+✔ /app/deliveries/result: rejected mit errors gibt 204 und speichert sie (121.548292ms)
+✔ /app/deliveries/result: fremdes Geraet gibt 409 (85.397833ms)
+✔ /app/deliveries/result: zweites Ergebnis gibt 409 (91.522291ms)
+✔ /app/deliveries/result: fremdes Konto gibt 409 (71.5905ms)
+✔ /app/deliveries/result: errors an accepted gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (135.849125ms)
+✔ /app/deliveries/result: rejected ohne errors gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (135.963209ms)
+✔ /app/deliveries/result: rejected mit leerer errors-Liste gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (134.328042ms)
+✔ /app/deliveries/result: 101 Fehler gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (106.7235ms)
+✔ /app/deliveries/result: message ueber 300 Zeichen gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (100.505959ms)
+✔ /app/deliveries/result: leere message gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (99.606041ms)
+✔ /app/deliveries/result: fehlendes code gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (96.146125ms)
+✔ /app/deliveries/result: unbekannter outcome gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (96.706209ms)
+✔ /app/deliveries/result: fehlender outcome gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (73.597042ms)
+✔ /app/deliveries/result: fehlende deliveryId gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (79.254375ms)
+✔ /app/deliveries/result: Koerper kein Objekt gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (64.394375ms)
+✔ /app/deliveries/result: genau 100 Fehler und message mit 300 Zeichen sind erlaubt (64.554667ms)
+✔ Parallele Abholung ueber die Route: jede Lieferung hoechstens einmal (66.990042ms)
+✔ Claim Format AC-1: ohne Header nur v1, danach 204, v2 bleibt waiting (60.850541ms)
+✔ Claim Format AC-2: Header 1,2 liefert beide in Altersreihenfolge, dann 204 (62.258125ms)
+✔ Claim Format: Header 2 liefert nur v2 (74.9805ms)
+✔ Claim Format AC-6: Header "leer" gibt nie 400, Auswahl nur v1 (65.044292ms)
+✔ Claim Format AC-6: Header "abc" gibt nie 400, Auswahl nur v1 (64.401875ms)
+✔ Claim Format AC-6: Header "1;2" gibt nie 400, Auswahl nur v1 (69.720958ms)
+✔ Claim Format AC-6: Header "-1" gibt nie 400, Auswahl nur v1 (48.377333ms)
+✔ Claim Format AC-6: Header "3" gibt nie 400, Auswahl nur v1 (49.341ms)
+✔ Claim Format AC-6: Header "1,,2x" gibt nie 400, Auswahl nur v1 (49.433667ms)
+✔ Claim Format AC-6: Header "2000 Zeichen" gibt nie 400, Auswahl nur v1 (54.3435ms)
+✔ Claim Format AC-6: Header "2, 1" gibt nie 400, Auswahl v1 und v2 (52.34525ms)
+✔ Claim Format AC-6: Header "1,2" gibt nie 400, Auswahl v1 und v2 (48.476125ms)
+✔ Claim Format AC-6: Header "1,1,2" gibt nie 400, Auswahl v1 und v2 (61.834542ms)
+✔ Claim Format AC-7: fremdes Konto, fehlende Konto- und Geraetekennung unveraendert (122.575917ms)
+✔ deliveryFormats AC-6: ohne Header (0.3175ms)
+✔ deliveryFormats AC-6: leer (0.060167ms)
+✔ deliveryFormats AC-6: abc (0.028416ms)
+✔ deliveryFormats AC-6: ;; (0.021625ms)
+✔ deliveryFormats AC-6: 1;2 (0.0245ms)
+✔ deliveryFormats AC-6: -1 (0.017875ms)
+✔ deliveryFormats AC-6: 3 (0.014917ms)
+✔ deliveryFormats AC-6: 0 (0.014209ms)
+✔ deliveryFormats AC-6: 1,,2x (0.018583ms)
+✔ deliveryFormats AC-6: 1 (0.020667ms)
+✔ deliveryFormats AC-6: 2 (0.026375ms)
+✔ deliveryFormats AC-6: 1,2 (0.016375ms)
+✔ deliveryFormats AC-6: 2, 1 (0.013959ms)
+✔ deliveryFormats AC-6:  1 , 2  (0.022333ms)
+✔ deliveryFormats AC-6: 1,1,2,2 (0.01525ms)
+✔ deliveryFormats AC-6: 2000 Zeichen (0.019792ms)
+✔ deliveryFormats AC-6: 2000 Zeichen mit 2 (0.017791ms)
+✔ secret: kopf, nutzlast, signatur (1.424541ms)
+✔ secret: je aufruf neu, manipulation fällt auf (0.218375ms)
+✔ fehlbedienung: wirft ohne netz (0.29225ms)
+✔ redeem: anfrage (13.658625ms)
+✔ redeem: erfolg (1.582708ms)
+✔ redeem: apple-fehler und status (Fallliste) (5.477791ms)
+✔ redeem: malformed 200 (Fallliste) (4.936208ms)
+✔ redeem: id_token geprüft (Fallliste) (11.181875ms)
+✔ redeem: unavailable und zeitlimit (Fallliste) (2.395208ms)
+✔ revoke: anfrage (0.638208ms)
+✔ revoke: erfolg (0.294542ms)
+✔ revoke: apple-fehler und status (Fallliste) (1.700209ms)
+✔ revoke: unavailable und zeitlimit (Fallliste) (2.908166ms)
+✔ revoke fehlbedienung: wirft ohne netz (0.239458ms)
+✔ reason: feste menge, keine geheimnisse (7.916042ms)
+✔ silence (20.784083ms)
+✔ revoke: silence (3.399917ms)
+✔ redeem: app-formular bytegleich ohne redirect_uri (0.886917ms)
+✔ redeem: redirect_uri nur mit option, leer wirft (1.393709ms)
+✔ redeem: id_token aud gleich web-id (1.726875ms)
+✔ client: web-id zugelassen, fremde id wirft (0.373292ms)
+✔ authorizeUrl: parameter vollständig, ohne scope (0.37025ms)
+✔ authorizeUrl: nonce passt zu verifyIdentityToken (0.943959ms)
+✔ authorizeUrl: wirft ohne web-id und bei leeren feldern (0.068542ms)
+✔ appleReturnUrl: origin plus fester pfad (0.074417ms)
+✔ silence: web-bausteine (0.785708ms)
+✔ cache: laden und wiederverwenden (17.885833ms)
+✔ kid: unbekannt lädt einmal nach (0.266792ms)
+✔ sperre: 59 s und 60 s (1.101875ms)
+✔ parallel: ein Abruf (0.33725ms)
+✔ fehlschlag: ohne Cache (0.50075ms)
+✔ fehlschlag: alter Cache bleibt (0.648833ms)
+✔ sperre: auch nach Fehlschlag (0.185584ms)
+✔ ttl: nach einer Stunde neuer Stand (0.122083ms)
+✔ ttl: abgelaufen und Abruf misslingt (0.140083ms)
+✔ rotation: entfernter kid (0.155917ms)
+✔ einträge: ungültige übersprungen (0.107917ms)
+✔ fetch: url und signal (0.1255ms)
+✔ zusammenspiel: verifyIdentityToken (8.9835ms)
+✔ silence und feste Werte (4.773458ms)
+✔ roundtrip: blobform (1.539708ms)
+✔ attack: manipuliert, falsch, zu kurz (0.394792ms)
+✔ attack: kein Buffer (0.093833ms)
+✔ decrypt: schlüssellänge (0.0465ms)
+✔ decrypt: 29 Byte (0.05275ms)
+✔ encrypt: wirft bei Fehleingabe (0.350458ms)
+✔ encrypt: iv je blob verschieden (15.117ms)
+✔ encrypt: kein klartext im blob (0.146458ms)
+✔ store: überschreibt (186.06375ms)
+✔ store: gleiches paar ersetzt blob und created_at (163.107584ms)
+✔ store: anderer client steht daneben und beruehrt die erste zeile nicht (175.411292ms)
+✔ vault fehlbedienung: client_id (190.869709ms)
+✔ store: unbekanntes konto (173.501292ms)
+✔ store: rundweg ueber deleteAccount mit zwei clients (186.412958ms)
+✔ store: blob gehört zum konto (204.843166ms)
+✔ silence (200.682625ms)
+✔ config: gültige Umgebung (0.993583ms)
+✔ config: fehlend und ungültig (1.191125ms)
+✔ verify: aud im erfolg (5.094458ms)
+✔ verify: gültiges Token (1.460416ms)
+✔ attack: malformed (1.107833ms)
+✔ attack: alg none (0.755792ms)
+✔ attack: HS256 mit öffentlichem Schlüssel (0.303375ms)
+✔ attack: ES256 (0.100916ms)
+✔ attack: kid und Schlüsselsuche (1.0285ms)
+✔ attack: JWK mit fremdem alg oder kty (0.871334ms)
+✔ attack: Signatur (1.831291ms)
+✔ attack: iss (1.489542ms)
+✔ attack: aud (6.598292ms)
+✔ attack: abgelaufen (2.918417ms)
+✔ attack: iat (1.808ms)
+✔ attack: nonce (5.963708ms)
+✔ reasons: feste Liste (0.168ms)
+✔ verify: fehlerformen (0.057834ms)
+✔ silence (2.543375ms)
+✔ config: web-id leer (0.329125ms)
+✔ config: web-id gültig und nicht in clientIds (0.081458ms)
+✔ config: web-id gleich app-id oder mit komma wirft (0.304ms)
+✔ verify: web-token ohne audiences abgelehnt (0.691625ms)
+✔ verify: web-token mit audiences angenommen (0.623208ms)
+✔ verify: app-token mit web-audiences abgelehnt, Standard unverändert (1.154333ms)
+✔ auth: web-token am app-weg abgelehnt (1.08675ms)
+✖ breath_create: Wim-Hof-Runden (sections, untilTap, display, Folgerunden) wird angenommen und mit /2 gespeichert (208.090667ms)
+✖ breath_create: gespeicherter Eintrag zu s2-wim-hof-runden.json gleicht valid/breath-wim-hof-runden.json (ohne Kennungen und Zeitstempel) (159.086834ms)
+✖ breath_create: Anhalte-Tabelle (5 Abschnitte) wird angenommen und mit /2 gespeichert (196.980125ms)
+✖ breath_create: Abendatem mit Kreis (2 Abschnitte, display) wird angenommen und mit /2 gespeichert (177.816667ms)
+✖ breath_create: flache Atemübung mit display circle wird angenommen und mit /2 gespeichert (192.340125ms)
+✔ breath_create: flache Atemübung ohne sections und display bleibt hhhaven.delivery/1 (Bestand) (197.02075ms)
+✖ Claim AC-4: App mit Header 1 bekommt die Atemübung mit Abschnitten nicht, sie bleibt waiting; mit 1,2 schon (201.167625ms)
+✖ Ablehnung: sechs Abschnitte -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (191.418625ms)
+✖ Ablehnung: sections und flache Atemzeiten zugleich -> isError, Pfad /items/0, Ausweg, nichts gespeichert (186.2925ms)
+✖ Ablehnung: Halten bis Tippen mit weiterem Feld -> isError, Pfad /items/0/sections/1, Ausweg, nichts gespeichert (197.834834ms)
+✖ Ablehnung: untilTap false -> isError, Pfad /items/0/sections/1/untilTap, Ausweg, nichts gespeichert (197.339666ms)
+✖ Ablehnung: kein Atem-Abschnitt -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (198.844959ms)
+✖ Ablehnung: ausgerollt 32 Abschnitte -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (196.757209ms)
+✖ Ablehnung: Gesamtzeit über 3600 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (194.309417ms)
+✖ Ablehnung: display nicht circle -> isError, Pfad /items/0/display, Ausweg, nichts gespeichert (173.4425ms)
+✖ Ablehnung: title im Abschnitt -> isError, Pfad /items/0/sections/0/title, Ausweg, nichts gespeichert (366.734458ms)
+✔ auth: rundweg anmelden (163.316709ms)
+✔ auth: zweite anmeldung ersetzt schluessel nur je client (185.100709ms)
+✔ auth: fremde sub wird abgewiesen, kein konto, keine sitzung, kein token (185.691042ms)
+✔ auth: eingabe abgelehnt, nichts angefasst (174.682917ms)
+✔ auth: identity-token abgelehnt (211.885792ms)
+✔ auth: einloesen scheitert, nichts abgelegt (198.487167ms)
+✔ auth: sub weicht ab (194.0125ms)
+✔ auth: createSession zuletzt (193.083584ms)
+✔ auth: ohne apple-konfiguration (193.125958ms)
+✔ auth: abmelden (184.480542ms)
+✔ auth: bearerToken (0.209416ms)
+✔ auth: stille und einheitliche ablehnung (201.128542ms)
+✔ auth: rundweg loeschen (191.22575ms)
+✔ auth: loeschen widerruft einmal (181.204958ms)
+✔ auth: loeschen beruehrt kein anderes konto (193.776875ms)
+✔ auth: loeschen abgelehnt, nichts angefasst (350.811667ms)
+✔ auth: loeschen rennen (233.133792ms)
+✔ auth: zwei loeschungen gleichzeitig (467.942667ms)
+✔ auth: loeschen widerruft app und web token je mit eigener client_id (494.493208ms)
+✔ auth: ein widerruf scheitert, der andere laeuft, 204 und genau ein failed (182.450167ms)
+✔ auth: web token ohne webClientId wird uebersprungen ohne netz (165.429ms)
+✔ auth: zwei loeschungen gleichzeitig mit zwei tokens, widerrufe nur einmal (163.680792ms)
+✔ auth: widerruf scheitert, konto weg (5179.824166ms)
+✔ auth: widerruf entfaellt je zeile, keine zeile genau ein skipped (62.500875ms)
+✔ auth: log ohne geheimnisse (87.293042ms)
+✔ auth: stille und einheitliche ablehnung loeschen (43.34825ms)
+2026-12-06T06:21:22.431Z listening
+2026-12-06T06:21:22.439Z migrated
+✔ auth: loeschen datenbankfehler (43.957958ms)
+✔ Abholen: aelteste zuerst, in Reihenfolge des Eingangs, dann leer (258.897959ms)
+✔ Abholen: ohne Lieferungen undefined (161.069375ms)
+✔ Abholen: dieselbe Lieferung nie an zwei Geraete (139.813208ms)
+✔ Rueckholung: nach mehr als 10 min ohne Ergebnis wieder abholbar, davor nicht (191.424541ms)
+✔ Rueckholung: das neue Geraet haelt die Lieferung, das alte bekommt conflict (172.746083ms)
+✔ Parallel: 5 Geraete, 3 Lieferungen, jede hoechstens einmal (192.948459ms)
+✔ Ergebnis: accepted vom haltenden Geraet, Zustand accepted, zweites Ergebnis conflict (199.681ms)
+✔ Ergebnis: rejected speichert die Fehler (199.878834ms)
+✔ Ergebnis: fremdes Geraet bekommt conflict, Zustand bleibt claimed (206.624958ms)
+✔ Ergebnis: nicht abgeholte oder unbekannte Lieferung gibt conflict (187.471416ms)
+✔ Verlauf: delivery_events enthaelt waiting, claimed, accepted mit Geraet beim Abholen (182.623541ms)
+✔ Ueberholen: aus waiting true, Zustand superseded, nie abholbar (202.224584ms)
+✔ Ueberholen: aus claimed, accepted, rejected und bei unbekannter Kennung false (193.240834ms)
+✔ Ueberholen: zweites Mal false (185.985625ms)
+✔ Liste: Zustand, Zeitpunkte, Dokument; Filter und Limit (186.888625ms)
+✔ Konten getrennt: fremde Lieferung nicht abholbar, meldbar, sichtbar oder ueberholbar (192.363167ms)
+✔ Konten getrennt: Rueckholung gilt nicht fuer fremdes Konto (330.723042ms)
+✔ Format v2 AC-1: ohne Formatmeldung bekommt die App nur v1, v2 bleibt waiting (244.007583ms)
+✔ Format v2 AC-3: aeltere v2 blockiert die juengere v1 nicht, v2 bleibt unveraendert ohne neues Ereignis (482.048125ms)
+✔ Format v2 AC-2: Meldung [v1, v2] holt beide in Altersreihenfolge, dann leer (493.982625ms)
+✔ Format v2 AC-4: Meldung [v2] holt nur die v2-Lieferung, v1 bleibt waiting (166.920791ms)
+✔ Format v2 AC-5: Rueckholung einer v1 nach 10 min mit Meldung v1 (168.128791ms)
+✔ Format v2 AC-5: zurueckholbare v2 geht nicht an Geraet ohne Meldung oder mit v1, wohl mit v2 (163.927875ms)
+✔ Format v2: Konten bleiben mit Formatfilter getrennt (164.192625ms)
+✔ Türen im Betrieb: Prozess nach Migration -> /mcp (POST, GET) und /app/deliveries/claim ohne Anmeldung 401, GET /app/transcript 405 (562.178833ms)
+2026-12-06T06:21:12.410Z listening
+2026-12-06T06:21:12.603Z migrated
+✔ AC-1 (S1): after ready, /health answers 200 with exactly five keys (214.249583ms)
+2026-12-06T06:21:12.618Z listening
+2026-12-06T06:21:12.621Z migrate failed, retrying (1/20)
+2026-12-06T06:21:12.673Z migrate failed, retrying (2/20)
+2026-12-06T06:21:12.725Z migrate failed, retrying (3/20)
+2026-12-06T06:21:12.779Z migrate failed, retrying (4/20)
+2026-12-06T06:21:12.832Z migrate failed, retrying (5/20)
+2026-12-06T06:21:12.885Z migrate failed, retrying (6/20)
+2026-12-06T06:21:12.937Z migrate failed, retrying (7/20)
+2026-12-06T06:21:12.989Z migrate failed, retrying (8/20)
+2026-12-06T06:21:13.043Z migrate failed, retrying (9/20)
+2026-12-06T06:21:13.095Z migrate failed, retrying (10/20)
+2026-12-06T06:21:13.148Z migrate failed, retrying (11/20)
+2026-12-06T06:21:13.199Z migrate failed, retrying (12/20)
+2026-12-06T06:21:13.250Z migrate failed, retrying (13/20)
+2026-12-06T06:21:13.303Z migrate failed, retrying (14/20)
+2026-12-06T06:21:13.356Z migrate failed, retrying (15/20)
+2026-12-06T06:21:13.409Z migrate failed, retrying (16/20)
+2026-12-06T06:21:13.461Z migrate failed, retrying (17/20)
+2026-12-06T06:21:13.513Z migrate failed, retrying (18/20)
+2026-12-06T06:21:13.565Z migrate failed, retrying (19/20)
+✔ AC-2 (S1): without a database /health and a gated route answer 503, ready is refused, close does not throw (1000.933834ms)
+2026-12-06T06:21:13.621Z listening
+2026-12-06T06:21:13.787Z migrated
+✔ AC-3 (B2a-1): a gated route answers 200 after ready (174.076625ms)
+2026-12-06T06:21:13.795Z listening
+2026-12-06T06:21:13.973Z migrated
+✔ AC-4 (S1): an unknown path answers 404 and counts in the next /health (188.763333ms)
+2026-12-06T06:21:13.984Z listening
+2026-12-06T06:21:14.174Z migrated
+✔ AC-5 (S1): terminated pool connections leave the process alive and /health recovers within 5 s, without error text (204.715333ms)
+2026-12-06T06:21:14.188Z listening
+2026-12-06T06:21:14.366Z migrated
+✔ AC-6 (S1): close ends server and pool, a second close does not throw, keep-alive does not hold it (189.203916ms)
+✔ AC-7 (S1): ErrorWindow trips only above half of at least 20 answers and forgets after five minutes (0.238ms)
+2026-12-06T06:21:14.378Z listening
+2026-12-06T06:21:14.555Z migrated
+✔ AC-8 (S1): /health turns 503 on a high error rate and recovers when the window passes (190.671916ms)
+✔ AC-9 (S1): a database that never answers gives 503 with db down within a second, no exception (52.150542ms)
+✔ AC-10 (S1): no error text, URL or connection data in any answer or log line; every log line starts ISO (382.374625ms)
+✔ process: starts, migrates, answers /health and ends cleanly on SIGTERM with ISO log lines (633.15125ms)
+✔ process: without DATABASE_URL it exits 1 and names only the variable (237.17125ms)
+2026-12-06T06:21:15.875Z listening
+2026-12-06T06:21:16.096Z migrated
+✔ einhaengen: body ueber 1 mib 413 (232.325125ms)
+2026-12-06T06:21:16.106Z listening
+2026-12-06T06:21:16.588Z migrated
+✔ einhaengen: luegende content-length (491.772375ms)
+2026-12-06T06:21:16.598Z listening
+2026-12-06T06:21:16.757Z migrated
+✔ einhaengen: 413 kippt health nicht (190.892208ms)
+2026-12-06T06:21:16.789Z listening
+2026-12-06T06:21:16.936Z migrated
+✔ einhaengen: /health is not replaceable by extraRoutes (154.191416ms)
+2026-12-06T06:21:16.943Z listening
+2026-12-06T06:21:17.100Z migrated
+✔ einhaengen: the log never throws (468.884917ms)
+✔ Werkzeugliste: challenge_create ist da und nicht schreibgeschützt (208.871167ms)
+✔ challenge_create ohne Konto: „kein Konto“ (191.203417ms)
+✔ challenge_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (169.629834ms)
+✔ challenge_create: Impuls ohne Nachfrage und Start heute sind gültig (198.181375ms)
+✔ challenge_create: sieben Stufen -> isError mit Pfad /items/0/stages, nichts gespeichert (187.753333ms)
+✔ challenge_create: Impulse zu wenig -> isError mit Pfad /items/0/stages/0/content/impulses, nichts gespeichert (221.443125ms)
+✔ challenge_create: Start zwei Tage in der Vergangenheit -> isError mit Pfad /items/0/startDate, nichts gespeichert (171.474625ms)
+✔ challenge_create: Start 40 Tage in der Zukunft -> isError mit Pfad /items/0/startDate, nichts gespeichert (192.731ms)
+✔ challenge_create: 31. November -> isError mit Pfad /items/0/startDate, nichts gespeichert (183.69375ms)
+✔ challenge_create: Stufe 91 Tage -> isError mit Pfad /items/0/stages/0/days, nichts gespeichert (187.363042ms)
+✔ challenge_create: Titel leer -> isError mit Pfad /items/0/title, nichts gespeichert (197.483458ms)
+✔ challenge_create: moment unbekannt -> isError mit Pfad /items/0/stages/0/content/impulses/0/moment, nichts gespeichert (197.146583ms)
+✔ challenge_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (195.297083ms)
+✔ challenge_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (175.786458ms)
+✔ challenge_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (377.60575ms)
+✔ catalog kind challenge: Challenge mit id, name und origin (193.104084ms)
+✔ show: zeigt eine Challenge (464.767042ms)
+✔ forms: Art challenge mit Grenzen 90 (Tage), 300 (Impuls), 120 (Nachfrage) (492.216875ms)
+✔ Server-Anweisung: Grundregel 10 wörtlich und Ausgelassene Tage sind neutral (167.787417ms)
+✔ overview: counts.challenge zählt Challenges je Herkunft (169.183083ms)
+✔ overview: aktive Challenge, die in 2 Tagen endet, meldet challenge_ending mit Kennung (162.065208ms)
+✔ overview: endet am letzten Tag heute oder morgen -> challenge_ending (168.724584ms)
+✔ overview: endet erst in 3 Tagen -> keine Meldung challenge_ending (129.430917ms)
+✔ overview: Verlängerung (extendedBy) verschiebt das Ende, dann keine Meldung (133.11025ms)
+✔ overview: zurückgezogene Challenge, die bald endet, meldet nichts (153.878208ms)
+✔ history.challenges: Felder, Zählung, aktueller Tag und Notizen mit Impuls-Text (150.606291ms)
+✔ history.challenges: ohne Notizen ist notes leer, und es erscheinen keine fremden Felder (147.67675ms)
+✔ history.challenges: Notiz steht nur, wenn sie in progress steht (Nachfrage-Text des Impulses ist keine Notiz) (144.481375ms)
+✔ history.challenges: day ist höchstens totalDays + extendedBy (141.574792ms)
+✔ history.challenges: nur Challenges, deren Zeitraum den Abfragezeitraum berührt (Grenzen einschließlich) (134.678542ms)
+✔ history.challenges: ohne Challenges in der Abschrift eine leere Liste (94.877708ms)
+✔ item_update einer wartenden Challenge: neue Fassung Revision 2 als gültige Lieferung (86.592542ms)
+✔ item_update einer Challenge aus der Abschrift: Revision 2 (387.715083ms)
+✔ item_withdraw einer Challenge aus der Abschrift: Rücknahme-Lieferung (135.0715ms)
+✔ item_update einer laufenden Challenge (Start vor 5 Tagen) mit unverändertem startDate: Revision 2 (128.78725ms)
+✔ item_update einer laufenden Challenge mit anderem vergangenen startDate: Fehler START_IN_PAST (154.848208ms)
+✔ Werkzeugliste: tracker_create ist da und nicht schreibgeschützt (232.835709ms)
+✔ tracker_create ohne Konto: „kein Konto“ (188.048542ms)
+✔ tracker_create: Zähler mit Tagesziel -> Antwort und gespeicherte Lieferung besteht den Prüfer (172.145833ms)
+✔ tracker_create: Zähler ohne Tagesziel -> Antwort und gespeicherte Lieferung besteht den Prüfer (184.160125ms)
+✔ tracker_create: Ja/Nein -> Antwort und gespeicherte Lieferung besteht den Prüfer (196.012334ms)
+✔ tracker_create: Saboteur Bewusstsein -> Antwort und gespeicherte Lieferung besteht den Prüfer (212.0845ms)
+✔ tracker_create: Saboteur Vermeiden -> Antwort und gespeicherte Lieferung besteht den Prüfer (181.566459ms)
+✔ tracker_create: Stufen mit Joker und Tagesbeginn -> Antwort und gespeicherte Lieferung besteht den Prüfer (196.64575ms)
+✔ tracker_create: Stufen ohne Joker -> Antwort und gespeicherte Lieferung besteht den Prüfer (197.981834ms)
+✔ tracker_create: Name leer -> isError mit Pfad /items/0/name, nichts gespeichert (181.818083ms)
+✔ tracker_create: Name 41 Zeichen -> isError mit Pfad /items/0/name, nichts gespeichert (200.164166ms)
+✔ tracker_create: type unbekannt -> isError mit Pfad /items/0/type, nichts gespeichert (193.450709ms)
+✔ tracker_create: mode passt nicht zum Typ -> isError mit Pfad /items/0/mode, nichts gespeichert (196.849417ms)
+✔ tracker_create: dailyGoal 0 -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (181.250625ms)
+✔ tracker_create: dailyGoal 101 -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (387.191041ms)
+✔ tracker_create: dailyGoal bei yesNo -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (172.183375ms)
+✔ tracker_create: levels fehlen bei mode levels -> isError mit Pfad /items/0/levels, nichts gespeichert (466.871083ms)
+✔ tracker_create: levels ohne Erfolgsstufe -> isError mit Pfad /items/0/levels, nichts gespeichert (492.169291ms)
+✔ tracker_create: nur eine Stufe -> isError mit Pfad /items/0/levels, nichts gespeichert (168.57525ms)
+✔ tracker_create: sechs Stufen -> isError mit Pfad /items/0/levels, nichts gespeichert (168.633125ms)
+✔ tracker_create: Stufenname doppelt -> isError mit Pfad /items/0/levels/1/name, nichts gespeichert (160.101458ms)
+✔ tracker_create: joker ohne levels -> isError mit Pfad /items/0/joker, nichts gespeichert (172.698583ms)
+✔ tracker_create: joker earnEveryDays 31 -> isError mit Pfad /items/0/joker/earnEveryDays, nichts gespeichert (134.546042ms)
+✔ tracker_create: joker maxOnHand 11 -> isError mit Pfad /items/0/joker/maxOnHand, nichts gespeichert (126.219125ms)
+✔ tracker_create: dayStartHour 24 -> isError mit Pfad /items/0/dayStartHour, nichts gespeichert (165.081292ms)
+✔ tracker_create: dayStartHour ohne levels -> isError mit Pfad /items/0/dayStartHour, nichts gespeichert (146.748834ms)
+✔ tracker_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (154.858ms)
+✔ tracker_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (141.15425ms)
+✔ tracker_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (141.408292ms)
+✔ tracker_create mit Feld healthKit (keine Kopplung an Apple Health) -> isError, nichts gespeichert (253.114541ms)
+✔ item_update: Claude-Tracker aus der Abschrift -> Revision 2 als gültige Lieferung (396.891042ms)
+✔ item_update: wartende tracker_create-Lieferung -> Revision 2 als gültige Lieferung (111.527875ms)
+✔ item_update: eigener und eingebauter Tracker -> isError „Nur eigene“, nichts gespeichert (139.73925ms)
+✔ challenge_create: mehrere Stufen mit Impuls- und Ziel-Stufen -> gültige Lieferung (159.883375ms)
+✔ challenge_create: sechs Stufen gültig, sieben abgelehnt mit Pfad /items/0/stages (122.071125ms)
+✔ challenge_create: Ziel-Stufe auf Tracker aus der Abschrift (Claude, eigen, builtin.noalc) (87.298334ms)
+✔ challenge_create: Ziel-Stufe auf Tracker einer wartenden tracker_create-Lieferung (97.983959ms)
+✔ challenge_create: Ziel-Stufe auf unbekannten Tracker -> isError mit Pfad, nichts gespeichert (84.799125ms)
+✔ challenge_create: Summe der Tage 91 -> isError mit Pfad /items/0, nichts gespeichert (101.58675ms)
+✔ challenge_create: Ziel mit 181 Minuten -> isError mit Pfad /items/0/stages/0/content/goal/minutes, nichts gespeichert (66.407333ms)
+✔ challenge_create: Ziel mit 0 Minuten -> isError mit Pfad /items/0/stages/0/content/goal/minutes, nichts gespeichert (91.64275ms)
+✔ challenge_create: Ziel-Art unbekannt -> isError mit Pfad /items/0/stages/0/content/goal/type, nichts gespeichert (62.253833ms)
+✔ challenge_create: Ziel-Stufe mit Impulsliste -> isError mit Pfad /items/0/stages/0/content/impulses, nichts gespeichert (67.351083ms)
+✔ challenge_create: Ziel-Stufe ohne goal -> isError mit Pfad /items/0/stages/0/content/goal, nichts gespeichert (62.647417ms)
+✔ catalog kind tracker: Zeilen {id, name, origin, type, mode} (64.553417ms)
+✔ show: zeigt einen Tracker mit Stufen bzw. Tagesziel (63.443334ms)
+✔ forms: Art tracker mit Grenzen und Werten, Art challenge mit Ziel-Arten (67.4895ms)
+✔ overview: counts.tracker zählt Tracker je Herkunft (69.539709ms)
+✔ overview.building: ohne Gewohnheiten count 0, limit 2, keine Meldung (63.558916ms)
+✔ overview.building: Claude-Tracker mit deliveredAt vor höchstens 66 Tagen zählt, mit Eintrag {id, name, kind, since} (68.254417ms)
+✔ overview.building: Tracker mit deliveredAt vor 67 Tagen zählt nicht (65.388167ms)
+✔ overview.building: zurückgenommener Claude-Tracker zählt nicht (49.433916ms)
+✔ overview.building: eigene und eingebaute Tracker zählen nicht (49.140084ms)
+✔ overview.building: aktive Claude-Challenge mit Ziel-Stufe, nicht beendet, zählt (kind challenge) (52.923291ms)
+✔ overview.building: beendete Challenge mit Ziel-Stufe zählt nicht (53.083291ms)
+✔ overview.building: Challenge nur mit Impuls-Stufen zählt nicht (49.526209ms)
+✔ overview.building: zurückgezogene Challenge mit Ziel-Stufe zählt nicht (48.374041ms)
+✔ overview.building: Tracker und Challenge zählen zusammen (62.041ms)
+✔ overview: building_limit erst ab zwei, bei einer Gewohnheit keine Meldung (114.326041ms)
+✔ overview: bei drei Gewohnheiten weiterhin eine Meldung building_limit, count 3 (51.233ms)
+✔ Keine Sperre: bei zwei laufenden Gewohnheiten werden tracker_create und challenge_create trotzdem angenommen (53.038041ms)
+✔ Server-Anweisung: Grundregel zu höchstens zwei neuen Gewohnheiten und tracker_create (43.937542ms)
+✔ history.challenges: goals wie in der Abschrift (Ziel-Stufe, nur Summe) (49.766834ms)
+✔ overview.building: aktiver Claude-Tracker mit mode awareness zählt nicht (27.991375ms)
+✔ overview.building: aktive Claude-Tracker mit avoidance bzw. counter zählen (86.277625ms)
+✔ history: Werkzeug ist da und schreibgeschützt markiert (233.293917ms)
+✔ Server-Anweisung nennt history (193.672125ms)
+✔ history ohne Konto: „kein Konto“ (228.182292ms)
+✔ history ohne Abschrift: Ablehnung „noch keine Abschrift“ (166.533875ms)
+✔ history bei Abschrift Fassung 1: Ablehnung mit Hinweis zu aktualisieren (189.788417ms)
+✔ history: Vorgabe sind die letzten 30 Tage bis generatedAt (197.458167ms)
+✔ history: from und to gelten einschließlich (UTC-Tage) (185.544542ms)
+✔ history: ältere Einheiten bis 90 Tage sind mit explizitem from erreichbar (196.672125ms)
+✔ history: Filter kind und programId (203.354208ms)
+✔ history: neueste zuerst, unabhängig von der Reihenfolge in der Abschrift (188.7905ms)
+✔ history: höchstens 200 Einheiten, count nennt alle 250 Treffer (309.140542ms)
+✔ history: Einheit trägt programName aus der Abschrift, Rückmeldung und Dauer (267.160333ms)
+✔ history: fehlt der Baustein in der Abschrift, steht die Einheit ohne programName da (481.118042ms)
+✔ history: summary.byKind zählt Einheiten, beendete und Minuten (eine Nachkommastelle) (495.227833ms)
+✔ history: summary.byProgram nach count absteigend, dann Name, mit Durchschnitt und Rückmeldungen (166.649708ms)
+✔ history: streaks stehen wie in der Abschrift in der Antwort (169.036625ms)
+✔ history: ungültige Eingaben werden mit Ausweg abgelehnt (165.168458ms)
+✔ history: Konten sind getrennt (165.844458ms)
+✔ overview: Fassung 1 meldet history_missing, Fassung 2 nicht (289.4865ms)
+✔ history: zusätzliche Felder in Einheit, Rückmeldung und Serie erscheinen nicht in der Antwort (132.988917ms)
+✔ Werkzeugliste: die fünf Lesewerkzeuge sind da und schreibgeschützt markiert (214.471208ms)
+✔ Server-Anweisung: alle elf Grundregeln und die zwei Zusätze stehen drin (205.555042ms)
+✔ Ohne Konto: jedes der fünf Werkzeuge lehnt mit „kein Konto“ ab (170.822417ms)
+✔ overview ohne Abschrift: Meldung no_transcript, eingebaute Übungen aus dem Katalog, sonst 0 (194.572666ms)
+✔ overview mit Abschrift: Zählung je Art und Herkunft wie in full.json, generatedAt, bei Fassung 1 nur history_missing (197.357875ms)
+✔ overview mit Abschrift Fassung 2: keine Meldung history_missing (187.286917ms)
+✔ overview: eine abgelehnte Lieferung erscheint als Meldung rejected mit deliveryId (196.704542ms)
+✔ overview: eine vor über 14 Tagen abgelehnte Lieferung meldet sich nicht mehr (202.060708ms)
+✔ overview: eine über 24 h wartende Lieferung meldet waiting_long, eine frische nicht (193.552959ms)
+✔ overview: Abschrift älter als 7 Tage meldet transcript_old, jünger nicht (577.291167ms)
+✔ overview: Reihenfolge der Meldungen ist abgelehnt, lange wartend, Abschrift (478.956791ms)
+✔ catalog ohne Abschrift: eingebaute Übungen mit Kategorie und Hinweis, Programme leer (496.959042ms)
+✔ catalog mit Abschrift: Filter origin trennt eigene und Claude-Übungen (164.969875ms)
+✔ catalog: Suche ignoriert Groß-/Kleinschreibung und Akzente, alle Wörter müssen vorkommen (171.72675ms)
+✔ catalog: Programme mit Schrittzahl und Dauer = Runden × Σ(Arbeit + Pause) (159.28625ms)
+✔ catalog: Atemübungen mit Herkunft und Dauer (164.723208ms)
+✔ catalog: nach Name sortiert und auf höchstens 100 Einträge begrenzt (291.165833ms)
+✔ show: Programm aus der Abschrift vollständig, mit Stand und Herkunft (132.377375ms)
+✔ show: eingebaute Übung ohne Abschrift kommt aus dem Katalog (169.745667ms)
+✔ show: pending nennt wartende Lieferungen zu diesem Baustein, aber keine fremden oder erledigten (157.86175ms)
+✔ show: unbekannte Kennung wird abgelehnt und verweist auf catalog (149.642792ms)
+✔ forms: alle vier Arten mit Grenzen aus dem Lieferformat (140.976875ms)
+✔ forms: die neun Kategorien mit deutschem Namen (142.241209ms)
+✔ forms: mit kind nur die gewünschte Art (96.287166ms)
+✔ delivery_status: Zustände nach außen, mit Fehlern und Inhalt kurz (88.12825ms)
+✔ delivery_status: neueste zuerst, höchstens 20 (117.150666ms)
+✔ delivery_status: einzelne Lieferung per deliveryId, unbekannte wird abgelehnt (103.893625ms)
+✔ delivery_status: ein fremdes Konto sieht nichts, auch nicht per deliveryId (81.383042ms)
+✔ Werkzeugliste: reminder_create ist da und nicht schreibgeschützt (247.013709ms)
+✔ reminder_create ohne Konto: „kein Konto“ (172.978584ms)
+✔ reminder_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (204.748667ms)
+✔ reminder_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (190.228ms)
+✔ reminder_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (181.498792ms)
+✔ reminder_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (201.935583ms)
+✔ Bezug: eingebautes und Claude-Programm aus der Abschrift sind gültig (196.78825ms)
+✔ Bezug: Programm aus wartender Lieferung (program_create) ist gültig (195.206667ms)
+✔ Bezug: unbekanntes Programm -> isError mit Pfad /items/0/target/programId (179.238125ms)
+✔ Bezug: Atemübung aus Abschrift und aus wartender Lieferung gültig, unbekannte abgelehnt mit Pfad …/breathId (390.355417ms)
+✔ Grenze: bei 5 aktiven in der Abschrift ist die 6. erlaubt, die 7. abgelehnt (Text mit „sechs“ und item_withdraw), nichts gespeichert (173.90975ms)
+✔ Grenze: wartende Lieferungen zählen mit (ohne Abschrift: 6 gehen, die 7. nicht) (469.95275ms)
+✔ Grenze: abgeschaltete und zurückgezogene Erinnerungen in der Abschrift zählen nicht (488.187791ms)
+✔ Grenze: eine Erinnerung mit wartender Rücknahme zählt nicht (168.75475ms)
+✔ Grenze: item_update einer bestehenden Erinnerung bei voller Grenze ist erlaubt (165.041667ms)
+✔ Grenze: eigene Erinnerungen zählen nicht (162.393209ms)
+✔ Grenze: Konten sind getrennt (172.786542ms)
+✔ catalog kind reminder: eigene und Claude-Erinnerungen mit id, name, origin, time, weekdays, target (130.208209ms)
+✔ show: zeigt eine Erinnerung (128.46425ms)
+✔ forms: Art reminder mit lookbackHours 1–24 und den Wochentagen (164.197916ms)
+✔ overview: Erinnerungen je Herkunft und activeClaudeReminders (144.109417ms)
+✔ Server-Anweisung: höchstens sechs Erinnerungen, laden ein und mahnen nicht (143.770709ms)
+✔ item_update einer wartenden Erinnerung: neue Fassung Revision 2 als gültige Lieferung (158.449125ms)
+✔ item_withdraw einer Erinnerung aus der Abschrift: Rücknahme-Lieferung (402.858541ms)
+✔ Ein Schreiber: 6 gleichzeitige item_update mit gleicher basedOnRevision -> genau 1 Erfolg, 5 mal „neu lesen“, eine Lieferung Revision + 1 (213.740625ms)
+✔ Ein Schreiber: 6 gleichzeitige item_withdraw auf einen aktiven Abschrift-Baustein -> genau eine Rücknahme-Lieferung (207.570958ms)
+✔ Ein Schreiber: gleichzeitige Aufrufe zweier Konten blockieren sich nicht, beide gelingen (201.08525ms)
+✔ Doppelte Rücknahme: zweimal nacheinander auf aktiven Abschrift-Baustein -> zweite „schon bereit“, nur eine Lieferung (197.209583ms)
+✔ Doppelte Rücknahme: erste Rücknahme claimed, Abschrift zeigt noch active -> zweite „schon bereit“ (195.950833ms)
+✔ Doppelte Rücknahme: erste Rücknahme accepted, Abschrift zeigt noch active -> zweite „schon bereit“ (194.451667ms)
+✔ Doppelte Rücknahme (Paket): zweimal nacheinander -> zweite „schon bereit“, nur eine Rücknahme (170.432125ms)
+✔ Doppelte Rücknahme (Paket): erste Rücknahme claimed, Abschrift zeigt noch active -> zweite „schon bereit“ (357.980458ms)
+✔ Doppelte Rücknahme (Paket): erste Rücknahme accepted, Abschrift zeigt noch active -> zweite „schon bereit“ (228.706958ms)
+✔ Dienstfeld: exercise_define mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (465.511541ms)
+✔ Dienstfeld: exercise_define mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (493.400708ms)
+✔ Dienstfeld: exercise_define mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (167.762708ms)
+✔ Dienstfeld: program_create mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (155.575ms)
+✔ Dienstfeld: program_create mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (162.841167ms)
+✔ Dienstfeld: program_create mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (165.046917ms)
+✔ Dienstfeld: breath_create mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (141.91125ms)
+✔ Dienstfeld: breath_create mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (135.174833ms)
+✔ Dienstfeld: breath_create mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (137.041ms)
+✔ Dienstfeld: item_update mit kind in fields -> isError „kind … weglassen“, nichts Neues gespeichert (156.24525ms)
+✔ Dienstfeld: item_update mit itemId in fields -> isError „itemId … weglassen“, nichts Neues gespeichert (156.642ms)
+✔ Dienstfeld: item_update mit revision in fields -> isError „revision … weglassen“, nichts Neues gespeichert (149.36825ms)
+✔ Kontosperre: item_update wartet auf die Sperre des eigenen Kontos, nach COMMIT gelingt der Aufruf (449.043584ms)
+✔ Kontosperre: exercise_define wartet auf die Sperre des eigenen Kontos, nach COMMIT gelingt der Aufruf (399.844375ms)
+✔ Kontosperre: Sperre eines anderen Kontos blockiert nicht (89.750125ms)
+✔ Werkzeugliste: sechs Lieferwerkzeuge sind da und nicht schreibgeschützt markiert, die Lesewerkzeuge bleiben (227.907166ms)
+✔ Ohne Konto: alle sechs Lieferwerkzeuge lehnen mit „kein Konto“ ab und speichern nichts (188.191125ms)
+✔ exercise_define: Antwort mit deliveryId, itemId, Revision 1, waiting; gespeichert als gültiges Lieferformat (180.454542ms)
+✔ program_create: gespeichert als gültiges Lieferformat mit den eingereichten Feldern (199.026416ms)
+✔ breath_create: gespeichert als gültiges Lieferformat mit den eingereichten Feldern (195.014ms)
+✔ Slug: „Rücken Übung ß“ wird zu claude.ruecken-uebung-ss-xxxxxx (194.0745ms)
+✔ Slug: Sonderzeichen und Leerraum werden zu einem einzelnen Bindestrich, Rand-Bindestriche entfallen (180.050417ms)
+✔ Slug: höchstens 40 Zeichen (40 × „ü“ ergibt 20 × „ue“) (385.116625ms)
+✔ Zwei Aufrufe mit demselben Namen (Programm) ergeben verschiedene itemIds und deliveryIds (180.13425ms)
+✔ Paket: Name wird zum Umschlag-Paket {packageId, name} (464.883875ms)
+✔ Paket: gleicher Name in anderer Schreibweise ergibt dieselbe packageId (494.619583ms)
+✔ Ablehnung: workSeconds 601 -> isError mit Pfad /items/0/steps/0/workSeconds und Ausweg, nichts gespeichert (165.762875ms)
+✔ Ablehnung: unbekannte Kategorie -> isError mit Pfad /items/0/category und Ausweg, nichts gespeichert (166.655375ms)
+✔ Ablehnung: Übung ohne Wirkung -> isError mit Pfad /items/0/effect und Ausweg, nichts gespeichert (161.85825ms)
+✔ Ablehnung: unbekannte builtin-Übung im Schritt -> isError mit Pfad /items/0/steps/0/exerciseId und Ausweg, nichts gespeichert (170.024041ms)
+✔ Ablehnung: Name wie eingebaute Übung -> isError mit Pfad /items/0/name und Ausweg, nichts gespeichert (132.410209ms)
+✔ Ablehnung: Atemübung mit 0 Sekunden Einatmen -> isError mit Pfad /items/0/inhaleSeconds und Ausweg, nichts gespeichert (130.781292ms)
+✔ Ablehnung: ungültiger why (zu lang) -> isError mit Pfad /why und Ausweg, nichts gespeichert (159.783541ms)
+✔ Bezug: Programm mit Übung aus einer früheren, noch wartenden exercise_define-Lieferung ist gültig (146.75975ms)
+✔ Bezug: Programm mit own.*-Übung aus der Abschrift ist gültig (150.272833ms)
+✔ Bezug: Programm mit unbekannter own.*-Übung wird abgelehnt, nichts gespeichert (152.866667ms)
+✔ Bezug: ohne Abschrift ist own.* unbekannt und wird abgelehnt (412.452042ms)
+✔ Bezug: Übung aus der Abschrift (Name vergeben) kann nicht erneut als neue Übung definiert werden (399.791959ms)
+✖ Gleichlauf valid/breath-abendatem-kreis.json: wird angenommen (99.974375ms)
+✖ Gleichlauf valid/breath-anhalte-tabelle.json: wird angenommen (140.612666ms)
+✔ Gleichlauf valid/breath-bounds.json: wird angenommen (159.382084ms)
+✖ Gleichlauf valid/breath-kreis-flach.json: wird angenommen (118.306708ms)
+✔ Gleichlauf valid/breath-minimal.json: wird angenommen (89.856042ms)
+✔ Gleichlauf valid/breath-total-1h.json: wird angenommen (101.251541ms)
+✖ Gleichlauf valid/breath-wim-hof-runden.json: wird angenommen (83.960042ms)
+✔ Gleichlauf valid/breath.json: wird angenommen (98.316167ms)
+✔ Gleichlauf valid/created-at-millis.json: wird angenommen (70.611333ms)
+✔ Gleichlauf valid/delivery-id-short.json: wird angenommen (86.778334ms)
+✔ Gleichlauf valid/exercise-minimal.json: wird angenommen (66.92225ms)
+✔ Gleichlauf valid/exercise-with-notes.json: wird angenommen (65.994625ms)
+✔ Gleichlauf valid/number-as-float-integral.json: wird angenommen (64.195583ms)
+✔ Gleichlauf valid/own-exercise-reference.json: wird angenommen (61.408666ms)
+✔ Gleichlauf valid/program-bounds-high.json: wird angenommen (66.13775ms)
+✔ Gleichlauf valid/program-bounds-low.json: wird angenommen (60.743041ms)
+✔ Gleichlauf valid/program-builtin.json: wird angenommen (76.76075ms)
+✔ Gleichlauf valid/program-huefte-oeffnen.json: wird angenommen (63.740042ms)
+✔ Gleichlauf valid/program-kraft-zu-hause.json: wird angenommen (65.892041ms)
+✔ Gleichlauf valid/program-physio-ruecken.json: wird angenommen (68.42225ms)
+✔ Gleichlauf valid/program-rounds-99.json: wird angenommen (48.233667ms)
+✔ Gleichlauf valid/program-steps-40.json: wird angenommen (50.083959ms)
+✔ Gleichlauf valid/program-total-4h.json: wird angenommen (49.022333ms)
+✔ Gleichlauf valid/symbol-16.json: wird angenommen (41.332375ms)
+✔ Gleichlauf valid/symbol-zwj.json: wird angenommen (53.953916ms)
+✔ Gleichlauf valid/text-limits.json: wird angenommen (46.67575ms)
+✔ Gleichlauf valid/update-with-context.json: wird angenommen (61.793125ms)
+✔ Gleichlauf invalid/breath-display-not-circle.json: wird mit erwartetem Pfad abgelehnt (60.507875ms)
+✔ Gleichlauf invalid/breath-exhale-61.json: wird mit erwartetem Pfad abgelehnt (60.769875ms)
+✔ Gleichlauf invalid/breath-exhale-zero.json: wird mit erwartetem Pfad abgelehnt (44.454167ms)
+✔ Gleichlauf invalid/breath-hold-in-61.json: wird mit erwartetem Pfad abgelehnt (41.151125ms)
+✔ Gleichlauf invalid/breath-hold-in-negative.json: wird mit erwartetem Pfad abgelehnt (48.27575ms)
+✔ Gleichlauf invalid/breath-hold-out-61.json: wird mit erwartetem Pfad abgelehnt (49.615042ms)
+✔ Gleichlauf invalid/breath-hold-out-negative.json: wird mit erwartetem Pfad abgelehnt (46.650375ms)
+✔ Gleichlauf invalid/breath-inhale-61.json: wird mit erwartetem Pfad abgelehnt (40.071ms)
+✔ Gleichlauf invalid/breath-inhale-zero.json: wird mit erwartetem Pfad abgelehnt (39.891541ms)
+✔ Gleichlauf invalid/breath-no-breath-section.json: wird mit erwartetem Pfad abgelehnt (34.73875ms)
+✔ Gleichlauf invalid/breath-rounds-100.json: wird mit erwartetem Pfad abgelehnt (27.297166ms)
+✔ Gleichlauf invalid/breath-rounds-zero.json: wird mit erwartetem Pfad abgelehnt (25.104084ms)
+✖ Gleichlauf invalid/breath-section-title.json: wird mit erwartetem Pfad abgelehnt (30.697375ms)
+✔ Gleichlauf invalid/breath-sections-six.json: wird mit erwartetem Pfad abgelehnt (32.223042ms)
+✔ Gleichlauf invalid/breath-symbol-missing.json: wird mit erwartetem Pfad abgelehnt (25.957792ms)
+✔ Gleichlauf invalid/breath-unknown-field.json: wird mit erwartetem Pfad abgelehnt (23.992708ms)
+✔ Gleichlauf invalid/breath-unrolled-31.json: wird mit erwartetem Pfad abgelehnt (43.204875ms)
+✖ Gleichlauf invalid/breath-untiltap-extra-field.json: wird mit erwartetem Pfad abgelehnt (45.895667ms)
+✖ Gleichlauf invalid/breath-untiltap-false.json: wird mit erwartetem Pfad abgelehnt (22.452333ms)
+✔ Gleichlauf invalid/exercise-category-german.json: wird mit erwartetem Pfad abgelehnt (22.52225ms)
+✔ Gleichlauf invalid/exercise-category-unknown.json: wird mit erwartetem Pfad abgelehnt (22.312833ms)
+✔ Gleichlauf invalid/exercise-effect-missing.json: wird mit erwartetem Pfad abgelehnt (24.017042ms)
+✔ Gleichlauf invalid/exercise-effect-too-long.json: wird mit erwartetem Pfad abgelehnt (23.422375ms)
+✔ Gleichlauf invalid/exercise-instructions-blank.json: wird mit erwartetem Pfad abgelehnt (24.735625ms)
+✔ Gleichlauf invalid/exercise-instructions-missing.json: wird mit erwartetem Pfad abgelehnt (23.936625ms)
+✔ Gleichlauf invalid/exercise-instructions-too-long.json: wird mit erwartetem Pfad abgelehnt (24.383084ms)
+✔ Gleichlauf invalid/exercise-name-en-too-long.json: wird mit erwartetem Pfad abgelehnt (34.352958ms)
+✔ Gleichlauf invalid/exercise-name-taken-builtin.json: wird mit erwartetem Pfad abgelehnt (23.784791ms)
+✔ Gleichlauf invalid/exercise-name-taken-context.json: wird mit erwartetem Pfad abgelehnt (22.629208ms)
+✔ Gleichlauf invalid/exercise-notes-tab.json: wird mit erwartetem Pfad abgelehnt (20.524458ms)
+✔ Gleichlauf invalid/exercise-notes-too-long.json: wird mit erwartetem Pfad abgelehnt (21.144417ms)
+✔ Gleichlauf invalid/number-too-large.json: wird mit erwartetem Pfad abgelehnt (20.551416ms)
+✔ Gleichlauf invalid/program-description-too-long.json: wird mit erwartetem Pfad abgelehnt (21.142834ms)
+✔ Gleichlauf invalid/program-name-bidi.json: wird mit erwartetem Pfad abgelehnt (20.584417ms)
+✔ Gleichlauf invalid/program-name-empty.json: wird mit erwartetem Pfad abgelehnt (20.32225ms)
+✔ Gleichlauf invalid/program-name-missing.json: wird mit erwartetem Pfad abgelehnt (22.596333ms)
+✔ Gleichlauf invalid/program-name-nul.json: wird mit erwartetem Pfad abgelehnt (20.189667ms)
+✔ Gleichlauf invalid/program-name-too-long.json: wird mit erwartetem Pfad abgelehnt (19.750166ms)
+✔ Gleichlauf invalid/program-rounds-100.json: wird mit erwartetem Pfad abgelehnt (19.680625ms)
+✔ Gleichlauf invalid/program-rounds-bool.json: wird mit erwartetem Pfad abgelehnt (23.511625ms)
+✔ Gleichlauf invalid/program-rounds-text.json: wird mit erwartetem Pfad abgelehnt (22.019958ms)
+✔ Gleichlauf invalid/program-rounds-zero.json: wird mit erwartetem Pfad abgelehnt (21.475041ms)
+✔ Gleichlauf invalid/program-step-ohne-ende.json: wird mit erwartetem Pfad abgelehnt (26.69525ms)
+✔ Gleichlauf invalid/program-steps-41.json: wird mit erwartetem Pfad abgelehnt (28.822208ms)
+✔ Gleichlauf invalid/program-steps-empty.json: wird mit erwartetem Pfad abgelehnt (40.53575ms)
+✔ Gleichlauf invalid/program-symbol-17.json: wird mit erwartetem Pfad abgelehnt (26.803208ms)
+✔ Gleichlauf invalid/program-symbol-empty.json: wird mit erwartetem Pfad abgelehnt (24.114458ms)
+✔ Gleichlauf invalid/program-symbol-letters.json: wird mit erwartetem Pfad abgelehnt (28.07725ms)
+✔ Gleichlauf invalid/program-symbol-space.json: wird mit erwartetem Pfad abgelehnt (34.954958ms)
+✔ Gleichlauf invalid/step-exercise-builtin-unknown.json: wird mit erwartetem Pfad abgelehnt (22.493667ms)
+✔ Gleichlauf invalid/step-exercise-claude-unknown.json: wird mit erwartetem Pfad abgelehnt (19.992125ms)
+✔ Gleichlauf invalid/step-exercise-id-invalid.json: wird mit erwartetem Pfad abgelehnt (19.924ms)
+✔ Gleichlauf invalid/step-exercise-own-unknown.json: wird mit erwartetem Pfad abgelehnt (21.871083ms)
+✔ Gleichlauf invalid/step-hint-blank.json: wird mit erwartetem Pfad abgelehnt (19.997667ms)
+✔ Gleichlauf invalid/step-hint-newline.json: wird mit erwartetem Pfad abgelehnt (19.922292ms)
+✔ Gleichlauf invalid/step-hint-too-long.json: wird mit erwartetem Pfad abgelehnt (19.868042ms)
+✔ Gleichlauf invalid/step-rest-601.json: wird mit erwartetem Pfad abgelehnt (19.764958ms)
+✔ Gleichlauf invalid/step-rest-missing.json: wird mit erwartetem Pfad abgelehnt (19.734917ms)
+✔ Gleichlauf invalid/step-rest-negative.json: wird mit erwartetem Pfad abgelehnt (19.742333ms)
+✔ Gleichlauf invalid/step-work-601.json: wird mit erwartetem Pfad abgelehnt (19.446625ms)
+✔ Gleichlauf invalid/step-work-fraction.json: wird mit erwartetem Pfad abgelehnt (21.036291ms)
+✔ Gleichlauf invalid/step-work-zero.json: wird mit erwartetem Pfad abgelehnt (19.191416ms)
+✔ Gleichlauf invalid/unknown-field-step.json: wird mit erwartetem Pfad abgelehnt (19.844625ms)
+✔ Gleichlauf: mindestens 30 Dateien werden geprüft (geprüft 90, übersprungen 1) (0.067542ms)
+✔ item_update: mit richtiger basedOnRevision entsteht eine neue Lieferung mit Revision + 1 (24.290916ms)
+✔ item_update: die höchste Fassung darf nur in einer wartenden Lieferung stehen (23.736625ms)
+✔ item_update: falsche basedOnRevision -> isError „neu lesen“, nichts Neues gespeichert (22.456667ms)
+✔ item_update: Baustein aus der Abschrift (active) wird fortgeschrieben, das Paket bleibt erhalten (21.298375ms)
+✔ item_update: Paket einer wartenden Lieferung bleibt erhalten (21.694917ms)
+✔ item_update: von Henning angepasster Baustein (adapted) darf geändert werden; das iPhone entscheidet beim Anwenden (23.095708ms)
+✔ item_update: zurückgenommener Baustein (withdrawn) -> isError (22.475166ms)
+✔ item_update: own.* und builtin.* -> isError „Nur eigene“ (23.533708ms)
+✔ item_update: unbekannte claude.*-Kennung -> isError (22.345708ms)
+✔ item_update: ungültige neue Fassung wird mit Pfad abgelehnt, nichts gespeichert (25.243875ms)
+✔ item_withdraw: Baustein nur wartend -> Lieferung superseded, keine neue Lieferung, Antwort nennt sie (24.2755ms)
+✔ item_withdraw: Baustein in der Abschrift (aktiv) -> neue Rücknahme-Lieferung {kind: withdrawal, itemId} (22.980916ms)
+✔ item_withdraw: Baustein, den ein Gerät schon abgeholt hat (claimed), bekommt eine Rücknahme-Lieferung (23.271208ms)
+✔ item_withdraw: Paket mit Teil in der App -> Rücknahme mit packageId, wartende Teile werden überholt (25.189917ms)
+✔ item_withdraw: Paket, das nur aus wartenden Teilen besteht -> alle überholt, keine neue Lieferung (30.626209ms)
+✔ item_withdraw: beides oder keins von itemId/package -> isError, nichts gespeichert (21.989708ms)
+✔ item_withdraw: own.*, builtin.* und unbekannte claude.* -> isError, nichts gespeichert (23.275833ms)
+✔ item_withdraw: unbekanntes Paket -> isError, nichts gespeichert (23.951333ms)
+✔ item_withdraw: Paket, dessen Teile alle schon zurückgenommen sind -> isError (22.572875ms)
+✔ item_withdraw: schon zurückgenommener Baustein (Abschrift withdrawn) -> isError (22.435916ms)
+✔ wish_report: wird in wishes gespeichert, Antwort {wishId} (21.484958ms)
+✔ wish_report: context ist optional, Grenzen 1000 und 300 sind erlaubt (21.624292ms)
+✔ wish_report: leerer Text, Text über 1000 und context über 300 -> isError, nichts gespeichert (20.602625ms)
+✔ Konten getrennt: Konto B kann Bausteine von A weder ändern noch zurücknehmen noch einbinden (26.333083ms)
+✔ Konten getrennt: Lieferungen und Wünsche landen im Konto des Aufrufers (22.902708ms)
+✔ AC-1: applies migrations in number order and returns their names in that order (179.122333ms)
+✔ AC-2: a second run applies nothing, a new file alone is applied (541.998917ms)
+✔ AC-3: a broken migration rolls back completely and rethrows the Postgres error (168.8255ms)
+✔ AC-4: a gap in the numbers is refused before anything is applied (6.682ms)
+✔ AC-4: a duplicate number is refused before anything is applied (14.265208ms)
+✔ AC-4: a misnamed .sql file is refused before anything is applied, README.md is ignored (8.320084ms)
+✔ AC-4: a README.md beside the migrations does not disturb the run (358.417541ms)
+✔ AC-4: number 000 is refused as invalid, not as a duplicate (6.502ms)
+✔ AC-2: two runs at once apply every migration exactly once (S3) (471.02775ms)
+✔ AC-2: three runs at once apply every migration exactly once (S3) (484.01975ms)
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (5074.741ms)
+✔ AC-3: a failed ROLLBACK keeps the original error, discards the connection and skips the unlock (S3) (0.788542ms)
+✔ AC-4: a gap is refused without ever connecting to the database (S3) (0.928125ms)
+✔ AC-5: without DATABASE_URL the test run fails and names the variable (196.713ms)
+✔ oauth-adapter: upsert und find (481.74325ms)
+✔ oauth-adapter: unbekannt und modelle getrennt (490.561416ms)
+✔ oauth-adapter: find by uid (167.056083ms)
+✔ oauth-adapter: destroy (170.000208ms)
+✔ oauth-adapter: revoke by grant id (162.924917ms)
+✔ oauth-adapter: ids nur als hash (164.3245ms)
+✔ oauth-adapter: abgelaufenes verborgen (149.574291ms)
+✔ oauth-adapter: ohne ablauf bleibt (132.379042ms)
+✔ oauth-adapter: consume einmal (124.190625ms)
+✔ oauth-adapter: zwei gleichzeitige consume (176.998458ms)
+✔ oauth-adapter: replay detection atomar (155.083416ms)
+✔ oauth-adapter: find by user code nicht unterstuetzt (0.233959ms)
+✔ oauth-adapter: aufraeumen hoechstens alle 10 minuten (153.407083ms)
+✔ oauth-adapter: unbekanntes konto wirft (136.139583ms)
+✔ oauth-adapter: nichts im log (146.405584ms)
+✔ protokoll: pruefer laesst nur feste ereignisse durch (0.395625ms)
+2026-12-06T06:21:17.429Z listening
+2026-12-06T06:21:17.547Z migrated
+✔ hinweg: login leitet mit allen parametern zu apple (145.906458ms)
+2026-12-06T06:21:17.569Z listening
+2026-12-06T06:21:17.717Z migrated
+✔ hinweg: zustand gehasht, mit ablauf, einmal einlösbar (163.502958ms)
+2026-12-06T06:21:17.731Z listening
+2026-12-06T06:21:17.872Z migrated
+2026-12-06T06:21:17.879Z oauth interaction refused
+✔ hinweg: ttl folgt der restlaufzeit (154.897541ms)
+2026-12-06T06:21:17.886Z listening
+2026-12-06T06:21:18.026Z migrated
+✔ hinweg: state und nonce je versuch verschieden (152.646ms)
+2026-12-06T06:21:18.039Z listening
+2026-12-06T06:21:18.167Z migrated
+✔ hinweg: consent bleibt feste 501 (143.987875ms)
+2026-12-06T06:21:18.183Z listening
+2026-12-06T06:21:18.309Z migrated
+2026-12-06T06:21:18.316Z listening
+2026-12-06T06:21:18.400Z migrated
+✔ hinweg: ohne apple-konfiguration oder web-id feste 501 (236.852708ms)
+2026-12-06T06:21:18.421Z listening
+2026-12-06T06:21:18.480Z migrated
+2026-12-06T06:21:18.484Z oauth interaction refused
+2026-12-06T06:21:18.484Z oauth interaction refused
+2026-12-06T06:21:18.484Z oauth interaction refused
+✔ hinweg: ohne passendes cookie feste 400 (74.365709ms)
+2026-12-06T06:21:18.495Z listening
+2026-12-06T06:21:18.577Z migrated
+✔ hinweg: ablagefehler ergibt 400 ohne weiterleitung (93.118458ms)
+2026-12-06T06:21:18.588Z listening
+2026-12-06T06:21:18.712Z migrated
+✔ hinweg: protokoll ohne werte (137.148ms)
+2026-12-06T06:21:18.725Z listening
+2026-12-06T06:21:18.797Z migrated
+2026-12-06T06:21:18.827Z oauth error
+2026-12-06T06:21:18.827Z oauth error
+2026-12-06T06:21:18.827Z oauth error
+2026-12-06T06:21:18.827Z oauth error
+2026-12-06T06:21:18.827Z oauth error
+2026-12-06T06:21:18.828Z oauth error
+2026-12-06T06:21:18.828Z oauth error
+2026-12-06T06:21:18.828Z oauth error
+2026-12-06T06:21:18.828Z oauth error
+2026-12-06T06:21:18.828Z oauth error
+2026-12-06T06:21:18.828Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.829Z oauth error
+2026-12-06T06:21:18.830Z oauth error
+2026-12-06T06:21:18.830Z oauth error
+2026-12-06T06:21:18.830Z oauth error
+2026-12-06T06:21:18.830Z oauth error
+2026-12-06T06:21:18.830Z oauth error
+✔ hinweg: fehlerfenster unberuehrt (112.793375ms)
+2026-12-06T06:21:18.837Z listening
+2026-12-06T06:21:18.900Z migrated
+✔ einhaengen: gesetzte interaktion hat vorrang (79.630167ms)
+2026-12-06T06:21:18.917Z listening
+2026-12-06T06:21:19.028Z migrated
+✔ einhaengen: eine jwks-instanz je start (135.467542ms)
+2026-12-06T06:21:17.461Z listening
+2026-12-06T06:21:17.605Z migrated
+✔ oauth-provider: metadaten unter beiden pfaden (163.839708ms)
+✔ oauth-provider: voller durchlauf bis delivery_status (199.576083ms)
+2026-12-06T06:21:17.821Z listening
+2026-12-06T06:21:17.960Z migrated
+✔ oauth-provider: code nur einmal (166.771625ms)
+2026-12-06T06:21:17.986Z listening
+2026-12-06T06:21:18.127Z migrated
+✔ oauth-provider: ohne pkce abgelehnt (152.033791ms)
+2026-12-06T06:21:18.138Z listening
+2026-12-06T06:21:18.269Z migrated
+✔ oauth-provider: cimd und resource streng (155.166958ms)
+2026-12-06T06:21:18.293Z listening
+2026-12-06T06:21:18.387Z migrated
+2026-12-06T06:21:18.416Z oauth server error
+2026-12-06T06:21:18.419Z oauth server error
+2026-12-06T06:21:18.422Z oauth server error
+2026-12-06T06:21:18.424Z oauth server error
+2026-12-06T06:21:18.426Z oauth server error
+2026-12-06T06:21:18.429Z oauth server error
+2026-12-06T06:21:18.430Z oauth server error
+2026-12-06T06:21:18.432Z oauth server error
+2026-12-06T06:21:18.435Z oauth server error
+2026-12-06T06:21:18.438Z oauth server error
+2026-12-06T06:21:18.440Z oauth server error
+2026-12-06T06:21:18.442Z oauth server error
+2026-12-06T06:21:18.445Z oauth server error
+2026-12-06T06:21:18.447Z oauth server error
+2026-12-06T06:21:18.449Z oauth server error
+2026-12-06T06:21:18.451Z oauth server error
+2026-12-06T06:21:18.454Z oauth server error
+2026-12-06T06:21:18.456Z oauth server error
+2026-12-06T06:21:18.458Z oauth server error
+2026-12-06T06:21:18.460Z oauth server error
+✔ oauth-provider: vor bridge und im fehlerfenster (177.013417ms)
+2026-12-06T06:21:18.471Z listening
+2026-12-06T06:21:18.549Z migrated
+✔ oauth-provider: refresh rotiert, altes invalid_grant (113.614083ms)
+2026-12-06T06:21:18.584Z listening
+2026-12-06T06:21:18.699Z migrated
+✔ oauth-provider: verifizierer streng (173.132167ms)
+2026-12-06T06:21:18.757Z listening
+2026-12-06T06:21:18.836Z migrated
+✔ oauth-provider: app-sitzung an mcp weiter 401 (91.580917ms)
+2026-12-06T06:21:18.850Z listening
+2026-12-06T06:21:18.920Z migrated
+✔ oauth-provider: produkt-interaction meldet niemanden an (84.309292ms)
+✔ oauth-provider: dev interactions aus (133.853375ms)
+✔ oauth-provider: schluessel aus der umgebung (14.147208ms)
+2026-12-06T06:21:19.081Z listening
+2026-12-06T06:21:19.223Z migrated
+2026-12-06T06:21:19.236Z listening
+2026-12-06T06:21:19.341Z migrated
+2026-12-06T06:21:19.349Z listening
+✔ oauth-provider: ohne schluessel 503 und mcp bleibt zu (269.442541ms)
+2026-12-06T06:21:19.460Z migrated
+✔ oauth-provider: 503 vor migrate (125.060666ms)
+✔ oauth-provider: nichts im log, auch nicht beim fk fehler (97.677167ms)
+✔ oauth-provider: abhaengigkeit exakt gepinnt (0.200333ms)
+2026-12-06T06:21:17.697Z listening
+2026-12-06T06:21:17.844Z migrated
+✔ oauth-resource: metadaten dokument (160.703041ms)
+2026-12-06T06:21:17.856Z listening
+2026-12-06T06:21:18.001Z migrated
+✔ oauth-resource: metadaten nur get (153.93475ms)
+2026-12-06T06:21:18.008Z listening
+2026-12-06T06:21:18.009Z migrate failed, retrying (1/20)
+2026-12-06T06:21:18.062Z migrate failed, retrying (2/20)
+2026-12-06T06:21:18.115Z migrate failed, retrying (3/20)
+2026-12-06T06:21:18.167Z migrate failed, retrying (4/20)
+2026-12-06T06:21:18.219Z migrate failed, retrying (5/20)
+2026-12-06T06:21:18.271Z migrate failed, retrying (6/20)
+2026-12-06T06:21:18.323Z migrate failed, retrying (7/20)
+2026-12-06T06:21:18.374Z migrate failed, retrying (8/20)
+2026-12-06T06:21:18.427Z migrate failed, retrying (9/20)
+2026-12-06T06:21:18.480Z migrate failed, retrying (10/20)
+2026-12-06T06:21:18.532Z migrate failed, retrying (11/20)
+2026-12-06T06:21:18.584Z migrate failed, retrying (12/20)
+2026-12-06T06:21:18.635Z migrate failed, retrying (13/20)
+2026-12-06T06:21:18.688Z migrate failed, retrying (14/20)
+2026-12-06T06:21:18.741Z migrate failed, retrying (15/20)
+2026-12-06T06:21:18.793Z migrate failed, retrying (16/20)
+2026-12-06T06:21:18.846Z migrate failed, retrying (17/20)
+2026-12-06T06:21:18.899Z migrate failed, retrying (18/20)
+2026-12-06T06:21:18.951Z migrate failed, retrying (19/20)
+2026-12-06T06:21:19.006Z listening
+2026-12-06T06:21:19.130Z migrated
+✔ oauth-resource: metadaten vor migrate (1127.838708ms)
+2026-12-06T06:21:19.138Z listening
+2026-12-06T06:21:19.288Z migrated
+✔ oauth-resource: mcp ohne token 401 (157.714375ms)
+2026-12-06T06:21:19.296Z listening
+2026-12-06T06:21:19.397Z migrated
+✔ oauth-resource: ablehnungstabelle (110.176125ms)
+✔ oauth-resource: verifizierer wirft 500 (104.261625ms)
+2026-12-06T06:21:19.510Z listening
+2026-12-06T06:21:19.600Z migrated
+2026-12-06T06:21:19.606Z listening
+2026-12-06T06:21:19.683Z migrated
+✔ oauth-resource: app-sitzung abgelehnt (184.7465ms)
+2026-12-06T06:21:19.694Z listening
+2026-12-06T06:21:19.782Z migrated
+✔ oauth-resource: konto durchgereicht (129.734167ms)
+2026-12-06T06:21:19.824Z listening
+2026-12-06T06:21:19.889Z migrated
+✔ oauth-resource: konten getrennt (81.539791ms)
+2026-12-06T06:21:19.904Z listening
+2026-12-06T06:21:19.905Z migrate failed, retrying (1/20)
+2026-12-06T06:21:19.959Z migrate failed, retrying (2/20)
+2026-12-06T06:21:20.011Z migrate failed, retrying (3/20)
+2026-12-06T06:21:20.064Z migrate failed, retrying (4/20)
+2026-12-06T06:21:20.115Z migrate failed, retrying (5/20)
+2026-12-06T06:21:20.168Z migrate failed, retrying (6/20)
+2026-12-06T06:21:20.219Z migrate failed, retrying (7/20)
+2026-12-06T06:21:20.271Z migrate failed, retrying (8/20)
+2026-12-06T06:21:20.323Z migrate failed, retrying (9/20)
+2026-12-06T06:21:20.374Z migrate failed, retrying (10/20)
+2026-12-06T06:21:20.426Z migrate failed, retrying (11/20)
+2026-12-06T06:21:20.479Z migrate failed, retrying (12/20)
+2026-12-06T06:21:20.531Z migrate failed, retrying (13/20)
+2026-12-06T06:21:20.584Z migrate failed, retrying (14/20)
+2026-12-06T06:21:20.635Z migrate failed, retrying (15/20)
+2026-12-06T06:21:20.688Z migrate failed, retrying (16/20)
+2026-12-06T06:21:20.741Z migrate failed, retrying (17/20)
+2026-12-06T06:21:20.792Z migrate failed, retrying (18/20)
+2026-12-06T06:21:20.843Z migrate failed, retrying (19/20)
+2026-12-06T06:21:20.897Z listening
+2026-12-06T06:21:20.939Z migrated
+✔ oauth-resource: mcp vor migrate 503 (1039.731625ms)
+2026-12-06T06:21:20.946Z listening
+2026-12-06T06:21:21.000Z migrated
+✔ oauth-resource: ressource folgt public url (63.62375ms)
+✔ oauth-resource: public url aus env (0.438125ms)
+✔ oauth-resource: prozess bricht bei falscher public url ab (627.7875ms)
+2026-12-06T06:21:21.638Z listening
+2026-12-06T06:21:21.666Z migrated
+✔ oauth-resource: nicht ueberschreibbar (37.393417ms)
+✔ oauth-resource: prozess ohne public url, mit oauth schluesseln, endet mit 1 (258.331958ms)
+✔ oauth-resource: grenze (0.160791ms)
+2026-12-06T06:21:17.931Z listening
+2026-12-06T06:21:18.077Z migrated
+✔ rueckweg: erfolg ergibt 303 auf finish mit ticket und legt konto an (176.349334ms)
+2026-12-06T06:21:18.103Z listening
+2026-12-06T06:21:18.230Z migrated
+✔ rueckweg: ticket gehasht, gebunden, 60 sekunden, einmalig (148.23625ms)
+2026-12-06T06:21:18.251Z listening
+2026-12-06T06:21:18.350Z migrated
+2026-12-06T06:21:18.357Z oauth return refused
+✔ rueckweg: replay desselben state wird abgelehnt (113.490417ms)
+2026-12-06T06:21:18.364Z listening
+2026-12-06T06:21:18.449Z migrated
+2026-12-06T06:21:18.458Z oauth return refused
+2026-12-06T06:21:18.458Z oauth return refused
+2026-12-06T06:21:18.461Z oauth return refused
+✔ rueckweg: unbekanntes fremdes oder abgelaufenes state wird abgelehnt (105.394541ms)
+2026-12-06T06:21:18.471Z listening
+2026-12-06T06:21:18.533Z migrated
+2026-12-06T06:21:18.541Z oauth return refused
+✔ rueckweg: uebergroesse wird beim lesen gezaehlt abgelehnt (82.351208ms)
+2026-12-06T06:21:18.553Z listening
+2026-12-06T06:21:18.672Z migrated
+✔ rueckweg: falsche methode und falscher inhaltstyp (134.556666ms)
+2026-12-06T06:21:18.687Z listening
+2026-12-06T06:21:18.759Z migrated
+2026-12-06T06:21:18.763Z oauth return refused
+2026-12-06T06:21:18.763Z oauth return refused
+2026-12-06T06:21:18.763Z oauth return refused
+2026-12-06T06:21:18.764Z oauth return refused
+2026-12-06T06:21:18.764Z oauth return refused
+2026-12-06T06:21:18.764Z oauth return refused
+2026-12-06T06:21:18.764Z oauth return refused
+2026-12-06T06:21:18.764Z oauth return refused
+✔ rueckweg: fehlende und doppelte felder ergeben 400 (87.113791ms)
+2026-12-06T06:21:18.774Z listening
+2026-12-06T06:21:18.850Z migrated
+✔ rueckweg: feld user wird ignoriert (96.118458ms)
+2026-12-06T06:21:18.871Z listening
+2026-12-06T06:21:18.948Z migrated
+✔ rueckweg: apple-fehler ergibt ticket access_denied (92.336292ms)
+2026-12-06T06:21:18.963Z listening
+2026-12-06T06:21:19.083Z migrated
+✔ rueckweg: abgelehnte einloesung ergibt access_denied (145.640041ms)
+2026-12-06T06:21:19.110Z listening
+2026-12-06T06:21:19.237Z migrated
+✔ rueckweg: ungueltiges identity-token ergibt access_denied (167.644709ms)
+2026-12-06T06:21:19.276Z listening
+2026-12-06T06:21:19.373Z migrated
+✔ rueckweg: apple nicht erreichbar ergibt temporarily_unavailable (112.959959ms)
+2026-12-06T06:21:19.389Z listening
+2026-12-06T06:21:19.485Z migrated
+✔ rueckweg: geloeschtes konto ergibt 400 und raeumt tickets mit ab (117.252125ms)
+2026-12-06T06:21:19.506Z listening
+2026-12-06T06:21:19.587Z migrated
+✔ rueckweg: web-token wird verschluesselt mit webClientId abgelegt (95.466625ms)
+2026-12-06T06:21:19.601Z listening
+2026-12-06T06:21:19.671Z migrated
+✔ rueckweg: app-zeile desselben kontos bleibt neben der web-zeile (83.898042ms)
+2026-12-06T06:21:19.686Z listening
+2026-12-06T06:21:19.769Z migrated
+✔ rueckweg: zweite anmeldung ersetzt die web-zeile (100.408375ms)
+2026-12-06T06:21:19.786Z listening
+2026-12-06T06:21:19.852Z migrated
+2026-12-06T06:21:19.860Z account refused
+✔ rueckweg: fremde sub ergibt access_denied ohne konto und ohne token (80.855541ms)
+2026-12-06T06:21:19.867Z listening
+2026-12-06T06:21:19.927Z migrated
+✔ rueckweg: fremde sub auf der liste kommt bis zum ticket mit konto und web-token (80.852667ms)
+2026-12-06T06:21:19.949Z listening
+2026-12-06T06:21:20.006Z migrated
+✔ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (75.324875ms)
+2026-12-06T06:21:20.023Z listening
+2026-12-06T06:21:20.071Z migrated
+✔ rueckweg: datenbankfehler beim ablegen ergibt feste 400 ohne ticket (62.245833ms)
+2026-12-06T06:21:20.086Z listening
+2026-12-06T06:21:20.135Z migrated
+✔ rueckweg: loeschen widerruft das abgelegte web-token mit der web-id (72.283ms)
+2026-12-06T06:21:20.158Z listening
+2026-12-06T06:21:20.198Z migrated
+2026-12-06T06:21:20.203Z listening
+2026-12-06T06:21:20.262Z migrated
+2026-12-06T06:21:20.267Z listening
+2026-12-06T06:21:20.325Z migrated
+2026-12-06T06:21:20.330Z listening
+2026-12-06T06:21:20.400Z migrated
+✔ rueckweg: ohne rueckweg und bei fremden pfaden 404 des ausstellers (263.975417ms)
+2026-12-06T06:21:20.422Z listening
+2026-12-06T06:21:20.465Z migrated
+✔ finish: erfolg legt sitzung des kontos an und endet bei der zustimmung (61.366ms)
+2026-12-06T06:21:20.483Z listening
+2026-12-06T06:21:20.529Z migrated
+✔ zustimmung: die seite nennt den client, sagt was geht und was nicht, und hat die schutzkoepfe (64.214125ms)
+2026-12-06T06:21:20.548Z listening
+2026-12-06T06:21:20.599Z migrated
+✔ zustimmung: nennt den host der client_id, nie den selbst gewaehlten client_name (67.329834ms)
+2026-12-06T06:21:20.615Z listening
+2026-12-06T06:21:20.648Z migrated
+✔ zustimmung: zulassen erteilt das recht und fuehrt mit code zu claude zurueck (52.454625ms)
+2026-12-06T06:21:20.667Z listening
+2026-12-06T06:21:20.697Z migrated
+✔ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (45.764584ms)
+2026-12-06T06:21:20.714Z listening
+2026-12-06T06:21:20.746Z migrated
+2026-12-06T06:21:20.759Z oauth interaction refused
+2026-12-06T06:21:20.759Z oauth interaction refused
+2026-12-06T06:21:20.760Z oauth interaction refused
+2026-12-06T06:21:20.760Z oauth interaction refused
+2026-12-06T06:21:20.760Z oauth interaction refused
+2026-12-06T06:21:20.761Z oauth interaction refused
+2026-12-06T06:21:20.761Z oauth interaction refused
+2026-12-06T06:21:20.762Z oauth interaction refused
+✔ zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts (57.168625ms)
+2026-12-06T06:21:20.770Z listening
+2026-12-06T06:21:20.813Z migrated
+2026-12-06T06:21:20.820Z oauth interaction refused
+2026-12-06T06:21:20.820Z oauth interaction refused
+✔ zustimmung: confirm und abort gelten nur im prompt consent (57.819292ms)
+2026-12-06T06:21:20.828Z listening
+2026-12-06T06:21:20.866Z migrated
+✔ zustimmung: abgeschaltet sind userinfo und die abmeldeseite, jwks und token-weg bleiben (45.492416ms)
+2026-12-06T06:21:20.873Z listening
+2026-12-06T06:21:20.914Z migrated
+✔ finish: fehler-tickets enden als oauth-fehler beim client ohne beschreibung (56.418917ms)
+2026-12-06T06:21:20.930Z listening
+2026-12-06T06:21:20.975Z migrated
+2026-12-06T06:21:20.984Z oauth interaction refused
+2026-12-06T06:21:20.985Z oauth interaction refused
+2026-12-06T06:21:20.985Z oauth interaction refused
+✔ finish: ohne cookie und mit fremdem cookie 400 und ticket bleibt (63.273208ms)
+2026-12-06T06:21:20.993Z listening
+2026-12-06T06:21:21.044Z migrated
+2026-12-06T06:21:21.054Z oauth interaction refused
+2026-12-06T06:21:21.055Z oauth interaction refused
+✔ finish: ticket einer anderen interaktion 400 und ticket bleibt (71.332084ms)
+2026-12-06T06:21:21.065Z listening
+2026-12-06T06:21:21.113Z migrated
+2026-12-06T06:21:21.123Z oauth interaction refused
+2026-12-06T06:21:21.128Z oauth interaction refused
+2026-12-06T06:21:21.133Z oauth interaction refused
+2026-12-06T06:21:21.136Z oauth interaction refused
+✔ finish: replay abgelaufen unbekannt und fremdes modell 400 (80.028375ms)
+2026-12-06T06:21:21.145Z listening
+2026-12-06T06:21:21.185Z migrated
+2026-12-06T06:21:21.193Z oauth interaction refused
+2026-12-06T06:21:21.194Z oauth interaction refused
+2026-12-06T06:21:21.195Z oauth interaction refused
+2026-12-06T06:21:21.196Z oauth interaction refused
+✔ finish: ticket genau einmal und nicht leer (59.837875ms)
+2026-12-06T06:21:21.205Z listening
+2026-12-06T06:21:21.234Z migrated
+2026-12-06T06:21:21.242Z oauth interaction refused
+2026-12-06T06:21:21.244Z oauth interaction refused
+2026-12-06T06:21:21.245Z oauth interaction refused
+2026-12-06T06:21:21.247Z oauth interaction refused
+2026-12-06T06:21:21.248Z oauth interaction refused
+2026-12-06T06:21:21.249Z oauth interaction refused
+✔ finish: ticket in falscher form wird abgelehnt und nicht verbraucht (51.8785ms)
+2026-12-06T06:21:21.258Z listening
+2026-12-06T06:21:21.283Z migrated
+2026-12-06T06:21:21.291Z oauth interaction refused
+2026-12-06T06:21:21.291Z oauth interaction refused
+2026-12-06T06:21:21.292Z oauth interaction refused
+2026-12-06T06:21:21.292Z oauth interaction refused
+2026-12-06T06:21:21.293Z oauth interaction refused
+2026-12-06T06:21:21.293Z oauth interaction refused
+2026-12-06T06:21:21.294Z oauth interaction refused
+2026-12-06T06:21:21.294Z oauth interaction refused
+2026-12-06T06:21:21.298Z oauth interaction refused
+✔ finish: anderer pfadrest falsche methode und anderer prompt 400 (53.6565ms)
+2026-12-06T06:21:21.311Z listening
+2026-12-06T06:21:21.342Z migrated
+2026-12-06T06:21:21.351Z oauth interaction refused
+✔ finish: geloeschtes konto raeumt das ticket ab und ergibt 400 (48.047125ms)
+2026-12-06T06:21:21.359Z listening
+2026-12-06T06:21:21.381Z migrated
+✔ finish: speicherfehler 400 store failed ohne werte (47.95225ms)
+2026-12-06T06:21:21.407Z listening
+2026-12-06T06:21:21.441Z migrated
+2026-12-06T06:21:21.467Z oauth interaction refused
+2026-12-06T06:21:21.467Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.468Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.469Z oauth interaction refused
+2026-12-06T06:21:21.470Z oauth interaction refused
+2026-12-06T06:21:21.470Z oauth interaction refused
+2026-12-06T06:21:21.470Z oauth interaction refused
+2026-12-06T06:21:21.470Z oauth interaction refused
+2026-12-06T06:21:21.470Z oauth interaction refused
+2026-12-06T06:21:21.470Z oauth interaction refused
+2026-12-06T06:21:21.473Z listening
+2026-12-06T06:21:21.498Z migrated
+2026-12-06T06:21:21.498Z oauth error
+2026-12-06T06:21:21.498Z oauth error
+2026-12-06T06:21:21.499Z oauth error
+2026-12-06T06:21:21.499Z oauth error
+2026-12-06T06:21:21.499Z oauth error
+2026-12-06T06:21:21.499Z oauth error
+2026-12-06T06:21:21.499Z oauth error
+2026-12-06T06:21:21.499Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.500Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+2026-12-06T06:21:21.501Z oauth error
+✔ finish: fehlerfenster zaehlt weder 400 noch 303 (107.146125ms)
+2026-12-06T06:21:21.514Z listening
+2026-12-06T06:21:21.532Z migrated
+2026-12-06T06:21:21.580Z oauth return refused
+2026-12-06T06:21:21.580Z oauth return refused
+2026-12-06T06:21:21.580Z oauth return refused
+2026-12-06T06:21:21.580Z oauth return refused
+2026-12-06T06:21:21.581Z oauth return refused
+2026-12-06T06:21:21.584Z listening
+2026-12-06T06:21:21.608Z migrated
+2026-12-06T06:21:21.608Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.609Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.610Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.611Z oauth error
+2026-12-06T06:21:21.612Z oauth error
+✔ rueckweg: fehlerfenster zaehlt 5xx und nicht die 303 (109.6505ms)
+2026-12-06T06:21:21.623Z listening
+2026-12-06T06:21:21.652Z migrated
+✔ rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg (51.488584ms)
+✔ rueckweg: protokoll nur feste ereignisse ohne werte (4.995125ms)
+✔ finish: protokoll nur feste ereignisse ohne werte (1.534625ms)
+✔ v2-Beispiele: es gibt gültige und ungültige Dateien (23.265708ms)
+✔ v2-Beispiele: checkTranscript nimmt genau an, was expected.accepted erlaubt (13.955625ms)
+✔ v1-Beispiele: bleiben wie bisher (gültige angenommen, ungültige abgelehnt) (4.654375ms)
+✔ Ablage v2: wird gespeichert und unverändert zurückgelesen (136.292167ms)
+✔ Ablage: Fassung 2 löst Fassung 1 ab, wenn generatedAt neuer ist (85.482167ms)
+✔ Ablage: Fassung 1 löst Fassung 2 ab, wenn generatedAt neuer ist (78.449958ms)
+✔ Ablage: ältere Fassung 1 ersetzt keine neuere Fassung 2 (stale) (64.681875ms)
+✔ Datenschutz DB: history ist in Fassung 2 erlaubt, in Fassung 1 nicht (87.836ms)
+✔ Datenschutz DB: trackers als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (141.528958ms)
+✔ Datenschutz DB: reminders als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (156.9685ms)
+✔ Datenschutz DB: challenges als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (110.341375ms)
+✔ Kalenderdatum: generatedAt 30. Februar 2026 wird in Fassung 1 und 2 abgelehnt (0.149625ms)
+✔ Kalenderdatum: generatedAt 29. Februar 2027 (kein Schaltjahr) wird in Fassung 1 und 2 abgelehnt (0.035792ms)
+✔ Kalenderdatum: Gegenprobe, 29. Februar 2028 (Schaltjahr) bleibt als generatedAt gültig (0.032917ms)
+✔ Kalenderdatum: startedAt am 31. April wird in Fassung 2 abgelehnt (0.061625ms)
+✔ Kalenderdatum: deliveredAt am 30. Februar an einem Claude-Baustein wird in Fassung 1 abgelehnt (0.501417ms)
+✔ Beispiele: es gibt gueltige und ungueltige Beispieldateien (2.934875ms)
+✔ Beispiele: checkTranscript nimmt an, was expected.accepted erlaubt, und nennt sonst einen Grund (3.656208ms)
+✔ checkTranscript lehnt Nicht-Objekte ab (0.073625ms)
+✔ Groesse: 501 Uebungen sind ungueltig, 500 sind in Ordnung (0.878709ms)
+✔ Ablage: gueltige Abschrift wird gespeichert und unveraendert zurueckgelesen (96.777ms)
+✔ Ablage: ohne Abschrift liefert getTranscript undefined (89.818084ms)
+✔ Ablage: ungueltige Abschrift ergibt invalid und nichts wird gespeichert (86.660209ms)
+✔ Ablage: alle ungueltigen Beispiele ergeben invalid und hinterlassen nichts (139.724541ms)
+✔ Ablage: ungueltige Abschrift ersetzt keine gespeicherte (153.534667ms)
+✔ Ablage: neuere generatedAt ersetzt die gespeicherte (105.740833ms)
+✔ Ablage: aeltere generatedAt ergibt stale, die gespeicherte bleibt (111.674542ms)
+✔ Ablage: gleich alte generatedAt ergibt stale, die gespeicherte bleibt (100.657583ms)
+✔ Ablage: Konten sind getrennt (86.067666ms)
+✔ Datenschutz: direktes INSERT mit Feld ausserhalb der Liste scheitert am CHECK, ein gueltiges geht durch (100.141167ms)
+✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.380167ms)
+✔ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.459167ms)
+✔ Lieferproben: S1 bis S11 je genau einmal (0.109708ms)
+✔ Bereiche: je Bereich mindestens drei Beispiele (0.066375ms)
+✔ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (164.475542ms)
+✔ Ablehnung: s10-zazen-25-erinnerung.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (4.230083ms)
+✔ Ablehnung: s11-wim-hof-sperrbildschirm.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.207584ms)
+✔ Ablehnung: s2-wim-hof-runden.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.694667ms)
+✔ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (3.294291ms)
+✔ Ablehnung: s4-zazen-25.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.134042ms)
+✔ Ablehnung: s5-koerperreise-am-abend.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.576833ms)
+✔ Ablehnung: s6-schlaf-check.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.770625ms)
+✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (2.91225ms)
+✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (2.538125ms)
+✔ Ablehnung: s9-kraft-dreimal-die-woche.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (3.409375ms)
+✔ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (2.640583ms)
+✔ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (2.578958ms)
+✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (2.545375ms)
+✔ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (17.308625ms)
+✔ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.26575ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.476333ms)
+✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.275375ms)
+✔ newFields: jeder Name steht in felder.json (0.093625ms)
+✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.576625ms)
+✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (5.80725ms)
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (0.419125ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (11.687042ms)
+✔ program_create: Kraft zu Hause (Teile, reps, bothSides) wird angenommen und mit /2 gespeichert (151.532291ms)
+✔ program_create: AC-5 gespeicherter Eintrag gleicht program-kraft-zu-hause.json (ohne Kennungen und Zeitstempel) (97.530209ms)
+✔ program_create: Programm im Bestandsformat bleibt hhhaven.delivery/1 (99.754417ms)
+✔ program_create: Hüfte öffnen (bothSides) wird angenommen und mit /2 gespeichert (95.59525ms)
+✔ program_create: Physio (parts, reps, bothSides, hint) wird angenommen und mit /2 gespeichert (95.526541ms)
+✔ Claim AC-4: App mit Header 1 bekommt die Lieferung mit Teilen nicht, sie bleibt waiting; mit 1,2 schon (74.804625ms)
+✔ Ablehnung: Schritt ohne Ende (weder workSeconds noch reps) -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (77.076041ms)
+✔ Ablehnung: Schritt mit workSeconds und reps -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (62.585916ms)
+✔ Ablehnung: parts zusammen mit rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (66.497916ms)
+✔ Ablehnung: weder parts noch rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (62.531667ms)
+✔ Ablehnung: 9 Teile -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (64.211792ms)
+✔ Ablehnung: 121 ausgerollte Schritte -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (62.725917ms)
+✔ Ablehnung: Gesamtzeit über 14 400 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (76.649625ms)
+✔ Ablehnung: reps 0 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (62.103292ms)
+✔ Ablehnung: reps 100 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (63.856416ms)
+✔ Ablehnung: bothSides kein Wahrheitswert -> isError, Pfad /items/0/parts/0/steps/0/bothSides, Ausweg, nichts gespeichert (69.048833ms)
+✔ catalog: Kraft zu Hause zählt 12 Schritte und 560 s über alle Teile (0.514458ms)
+ℹ tests 827
+ℹ suites 0
+ℹ pass 804
+ℹ fail 23
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11612.609833
+
+✖ failing tests:
+
+test at test/atem-abschnitte.test.ts:50:1
+✖ breath_create: Wim-Hof-Runden (sections, untilTap, display, Folgerunden) wird angenommen und mit /2 gespeichert (208.090667ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:54:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:65:1
+✖ breath_create: gespeicherter Eintrag zu s2-wim-hof-runden.json gleicht valid/breath-wim-hof-runden.json (ohne Kennungen und Zeitstempel) (159.086834ms)
+  Error: breath_create lieferte einen Fehler: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at json (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-client.ts:30:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:67:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/atem-abschnitte.test.ts:81:3
+✖ breath_create: Anhalte-Tabelle (5 Abschnitte) wird angenommen und mit /2 gespeichert (196.980125ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:81:3
+✖ breath_create: Abendatem mit Kreis (2 Abschnitte, display) wird angenommen und mit /2 gespeichert (177.816667ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:81:3
+✖ breath_create: flache Atemübung mit display circle wird angenommen und mit /2 gespeichert (192.340125ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:101:1
+✖ Claim AC-4: App mit Header 1 bekommt die Atemübung mit Abschnitten nicht, sie bleibt waiting; mit 1,2 schon (201.167625ms)
+  Error: breath_create lieferte einen Fehler: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at json (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-client.ts:30:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:104:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: sechs Abschnitte -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (191.418625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /6 Abschnitte.*1 bis 5/s. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n' +
+    '/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.',
+    expected: /6 Abschnitte.*1 bis 5/s,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: sections und flache Atemzeiten zugleich -> isError, Pfad /items/0, Ausweg, nichts gespeichert (186.2925ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sections.*Atemzeiten/s. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n' +
+    '/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.',
+    expected: /sections.*Atemzeiten/s,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: Halten bis Tippen mit weiterem Feld -> isError, Pfad /items/0/sections/1, Ausweg, nichts gespeichert (197.834834ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/sections/1 fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:133:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: untilTap false -> isError, Pfad /items/0/sections/1/untilTap, Ausweg, nichts gespeichert (197.339666ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/sections/1/untilTap fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:133:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: kein Atem-Abschnitt -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (198.844959ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /keinen Atem-Abschnitt/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n' +
+    '/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.',
+    expected: /keinen Atem-Abschnitt/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: ausgerollt 32 Abschnitte -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (196.757209ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /32/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n' +
+    '/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.',
+    expected: /32/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: Gesamtzeit über 3600 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (194.309417ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /3720/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n' +
+    '/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.',
+    expected: /3720/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: display nicht circle -> isError, Pfad /items/0/display, Ausweg, nichts gespeichert (173.4425ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /nur „circle“/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n' +
+    '/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n' +
+    '/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.\n/items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.\n/items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.\n/items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.',
+    expected: /nur „circle“/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: title im Abschnitt -> isError, Pfad /items/0/sections/0/title, Ausweg, nichts gespeichert (366.734458ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/sections/0/title fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/atem-abschnitte.test.ts:133:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-abendatem-kreis.json: wird angenommen (99.974375ms)
+  AssertionError [ERR_ASSERTION]: breath-abendatem-kreis.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-anhalte-tabelle.json: wird angenommen (140.612666ms)
+  AssertionError [ERR_ASSERTION]: breath-anhalte-tabelle.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+  /items/0/rounds: Feld „rounds“ fehlt, ist aber Pflicht. Ausweg: Feld „rounds“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-kreis-flach.json: wird angenommen (118.306708ms)
+  AssertionError [ERR_ASSERTION]: breath-kreis-flach.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-wim-hof-runden.json: wird angenommen (83.960042ms)
+  AssertionError [ERR_ASSERTION]: breath-wim-hof-runden.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf invalid/breath-section-title.json: wird mit erwartetem Pfad abgelehnt (30.697375ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/sections/0/title fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:326:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf invalid/breath-untiltap-extra-field.json: wird mit erwartetem Pfad abgelehnt (45.895667ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/sections/1 fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:326:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf invalid/breath-untiltap-false.json: wird mit erwartetem Pfad abgelehnt (22.452333ms)
+  AssertionError [ERR_ASSERTION]: Pfad /items/0/sections/1/untilTap fehlt in: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/display: Feld „display“ ist im Format nicht vorgesehen. Ausweg: Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections: Feld „sections“ ist im Format nicht vorgesehen. Ausweg: Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/inhaleSeconds: Feld „inhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „inhaleSeconds“ ergänzen.
+  /items/0/holdInSeconds: Feld „holdInSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdInSeconds“ ergänzen.
+  /items/0/exhaleSeconds: Feld „exhaleSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „exhaleSeconds“ ergänzen.
+  /items/0/holdOutSeconds: Feld „holdOutSeconds“ fehlt, ist aber Pflicht. Ausweg: Feld „holdOutSeconds“ ergänzen.
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/mcp-write.test.ts:326:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:301:1
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (0.419125ms)
+  AssertionError [ERR_ASSERTION]: breath-abendatem-kreis.json: [{"code":"FIELD_UNKNOWN","path":"/items/0/display","message":"Feld „display“ ist im Format nicht vorgesehen.","hint":"Feld „display“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections","message":"Feld „sections“ ist im Format nicht vorgesehen.","hint":"Feld „sections“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_MISSING","path":"/items/0/inhaleSeconds","message":"Feld „inhaleSeconds“ fehlt, ist aber Pflicht.","hint":"Feld „inhaleSeconds“ ergänzen."},{"code":"FIELD_MISSING","path":"/items/0/holdInSeconds","message":"Feld „holdInSeconds“ fehlt, ist aber Pflicht.","hint":"Feld „holdInSeconds“ ergänzen."},{"code":"FIELD_MISSING","path":"/items/0/exhaleSeconds","message":"Feld „exhaleSeconds“ fehlt, ist aber Pflicht.","hint":"Feld „exhaleSeconds“ ergänzen."},{"code":"FIELD_MISSING","path":"/items/0/holdOutSeconds","message":"Feld „holdOutSeconds“ fehlt, ist aber Pflicht.","hint":"Feld „holdOutSeconds“ ergänzen."},{"code":"FIELD_MISSING","path":"/items/0/rounds","message":"Feld „rounds“ fehlt, ist aber Pflicht.","hint":"Feld „rounds“ ergänzen."}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/server/test/vertrag.test.ts:308:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

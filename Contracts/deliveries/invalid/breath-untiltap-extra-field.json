@@ -1,0 +1,51 @@
+{
+  "description": "Halten bis Tippen mit weiterem Feld inhaleSeconds.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b13",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Atemfolge mit Anhalten bis Tippen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.wim-hof-runden",
+        "revision": 1,
+        "name": "Wim-Hof-Runden",
+        "symbol": "🫁",
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+        "display": "circle",
+        "rounds": 3,
+        "sections": [
+          {
+            "inhaleSeconds": 2,
+            "exhaleSeconds": 2,
+            "rounds": 30
+          },
+          {
+            "untilTap": true,
+            "inhaleSeconds": 4
+          },
+          {
+            "inhaleSeconds": 5,
+            "holdInSeconds": 15,
+            "exhaleSeconds": 1,
+            "rounds": 1
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_UNKNOWN",
+        "path": "/items/0/sections/1"
+      }
+    ],
+    "reason": "Ein Abschnitt mit „untilTap“ darf kein weiteres Feld haben („inhaleSeconds“).",
+    "remedy": "Lass die weiteren Felder weg oder mache daraus einen Atem-Abschnitt.",
+    "schemaRejects": true
+  }
+}

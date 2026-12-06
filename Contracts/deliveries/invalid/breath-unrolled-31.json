@@ -1,0 +1,50 @@
+{
+  "description": "Ausgerollt 32 Abschnitte (4 Abschnitte × 8 Runden der Folge); erlaubt sind 30.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b16",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Atemfolge mit Anhalten bis Tippen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.wim-hof-runden",
+        "revision": 1,
+        "name": "Wim-Hof-Runden",
+        "symbol": "🫁",
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+        "display": "circle",
+        "rounds": 8,
+        "sections": [
+          {
+            "inhaleSeconds": 1,
+            "exhaleSeconds": 1
+          },
+          {
+            "untilTap": true
+          },
+          {
+            "inhaleSeconds": 1,
+            "exhaleSeconds": 1
+          },
+          {
+            "untilTap": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "LIST_SIZE",
+        "path": "/items/0/sections"
+      }
+    ],
+    "reason": "Die Folge hat ausgerollt 32 Abschnitte, erlaubt sind 30.",
+    "remedy": "Weniger Runden der Folge oder weniger Abschnitte.",
+    "schemaRejects": false
+  }
+}
