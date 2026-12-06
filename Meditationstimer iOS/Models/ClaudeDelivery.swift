@@ -31,11 +31,20 @@ struct ClaudeProgram: Equatable {
     var parts: [ClaudeProgramPart]? = nil
 }
 
+/// #180: Abschnitt einer Atemfolge; `untilTap` = Halten bis Tippen (Zeiten 0, eine Runde).
+struct ClaudeBreathSection: Equatable {
+    let inhaleSeconds: Int; let holdInSeconds: Int; let exhaleSeconds: Int; let holdOutSeconds: Int
+    let rounds: Int; var untilTap = false
+}
+
+/// Flach: vier Zeiten und `rounds`. #180: mit `sections` sind die Zeiten nil und `rounds` die Runden der Folge (nil = 1).
 struct ClaudeBreath: Equatable {
     let itemId: String; let revision: Int; let name: String; let symbol: String
     let description: String?
-    let inhaleSeconds: Int; let holdInSeconds: Int; let exhaleSeconds: Int; let holdOutSeconds: Int
-    let rounds: Int
+    let inhaleSeconds: Int?; let holdInSeconds: Int?; let exhaleSeconds: Int?; let holdOutSeconds: Int?
+    let rounds: Int?
+    var sections: [ClaudeBreathSection]? = nil
+    var display: String? = nil
 }
 
 /// Lesemodell einer Erinnerung (#61); `weekdays` sind geprueft (`monday`...`sunday`), Abbildung auf App-Typen in ClaudeApply.
@@ -159,13 +168,7 @@ struct ClaudeDelivery: Equatable {
         case "program":
             return .program(try readProgram(r))
         case "breath":
-            return .breath(ClaudeBreath(
-                itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
-                name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"),
-                description: r["description"] as? String,
-                inhaleSeconds: try Field.int(r, "inhaleSeconds"), holdInSeconds: try Field.int(r, "holdInSeconds"),
-                exhaleSeconds: try Field.int(r, "exhaleSeconds"), holdOutSeconds: try Field.int(r, "holdOutSeconds"),
-                rounds: try Field.int(r, "rounds")))
+            return .breath(try readBreath(r))
         case "withdrawal":
             return .withdrawal(ClaudeWithdrawal(itemId: r["itemId"] as? String, packageId: r["packageId"] as? String))
         case "reminder":
@@ -218,6 +221,62 @@ struct ClaudeDelivery: Equatable {
                 reps: reps, bothSides: o["bothSides"] as? Bool))
         }
         return steps
+    }
+
+    private static let breathTimes = ["inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds"]
+
+    /// #180: entweder flach (vier Zeiten und `rounds`) oder `sections`, nie beides; `display` nur "circle".
+    private static func readBreath(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeBreath {
+        guard r["display"] == nil || r["display"] as? String == "circle" else { throw cannotRead("\"display\" darf nur \"circle\" sein.") }
+        var sections: [ClaudeBreathSection]?
+        if r["sections"] != nil {
+            guard !breathTimes.contains(where: { r[$0] != nil }) else {
+                throw cannotRead("\"sections\" und die flachen Atemzeiten gelten nicht zusammen.")
+            }
+            sections = try readBreathSections(r)
+        }
+        let flat = sections == nil
+        func time(_ key: String) throws(ClaudeDeliveryError) -> Int? { flat ? try Field.int(r, key) : nil }
+        return ClaudeBreath(
+            itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
+            name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"),
+            description: r["description"] as? String,
+            inhaleSeconds: try time("inhaleSeconds"), holdInSeconds: try time("holdInSeconds"),
+            exhaleSeconds: try time("exhaleSeconds"), holdOutSeconds: try time("holdOutSeconds"),
+            rounds: flat || r["rounds"] != nil ? try Field.int(r, "rounds") : nil,
+            sections: sections, display: r["display"] as? String)
+    }
+
+    /// #180: 1 bis 5 Abschnitte, mindestens ein Atem-Abschnitt, Folgerunden 1 bis 10, ausgerollt höchstens 30, höchstens 3600 s.
+    private static func readBreathSections(_ r: [String: Any]) throws(ClaudeDeliveryError) -> [ClaudeBreathSection] {
+        let rounds = r["rounds"] == nil ? 1 : try Field.int(r, "rounds")
+        var list: [ClaudeBreathSection] = []
+        for entry in try Field.array(r, "sections") {
+            let o = try Field.object(entry, "sections")
+            if o["untilTap"] != nil {
+                guard o.count == 1, o["untilTap"] as? Bool == true else { throw cannotRead("Ein Abschnitt mit \"untilTap\" hat nur \"untilTap\": true.") }
+                list.append(ClaudeBreathSection(inhaleSeconds: 0, holdInSeconds: 0, exhaleSeconds: 0, holdOutSeconds: 0, rounds: 1, untilTap: true))
+                continue
+            }
+            func value(_ key: String, _ fallback: Int?) throws(ClaudeDeliveryError) -> Int {
+                if o[key] == nil, let fallback { return fallback }
+                return try Field.int(o, key)
+            }
+            let s = ClaudeBreathSection(inhaleSeconds: try value("inhaleSeconds", nil), holdInSeconds: try value("holdInSeconds", 0),
+                                        exhaleSeconds: try value("exhaleSeconds", nil), holdOutSeconds: try value("holdOutSeconds", 0),
+                                        rounds: try value("rounds", 1))
+            guard Set(o.keys).isSubset(of: breathTimes + ["rounds"]), (1...60).contains(s.inhaleSeconds), (0...60).contains(s.holdInSeconds),
+                  (1...60).contains(s.exhaleSeconds), (0...60).contains(s.holdOutSeconds), (1...99).contains(s.rounds) else {
+                throw cannotRead("Ein Abschnitt der Atemfolge hat unbekannte Felder oder Zeiten außerhalb der Bereiche.")
+            }
+            list.append(s)
+        }
+        let seconds = list.reduce(0) { $0 + ($1.inhaleSeconds + $1.holdInSeconds + $1.exhaleSeconds + $1.holdOutSeconds) * $1.rounds }
+        guard (1...5).contains(list.count), (1...10).contains(rounds), rounds * list.count <= 30,
+              list.contains(where: { !$0.untilTap }), rounds * seconds <= 3600 else {
+            throw cannotRead("Die Atemfolge braucht 1 bis 5 Abschnitte mit mindestens einem Atem-Abschnitt, 1 bis 10 Runden, ausgerollt höchstens 30 Abschnitte und höchstens 3600 s.")
+        }
+        return list
     }
 
     private static let weekdayNames: Set<String> = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]

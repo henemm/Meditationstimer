@@ -142,6 +142,26 @@ export const M = {
       'Nimm entweder „parts“ oder „rounds“ mit „steps“.'),
   rolledOut: (path: string, count: number, max: number) =>
     e('LIST_SIZE', path, `Das Programm hat ausgerollt ${count} Schritte, erlaubt sind ${max}.`, 'Weniger Runden oder weniger Schritte.'),
+  sectionsCount: (path: string, count: number) =>
+    e('LIST_SIZE', path, `Die Folge hat ${count} Abschnitte, erlaubt sind 1 bis 5.`,
+      'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.'),
+  sectionsAndFlat: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path,
+      '„sections“ und die Atemzeiten („inhaleSeconds“, „holdInSeconds“, „exhaleSeconds“, „holdOutSeconds“, „rounds“) gelten nicht zusammen.',
+      'Nimm entweder „sections“ oder die flachen Atemzeiten.'),
+  untilTapExtra: (path: string, fields: string[]) =>
+    e('FIELD_UNKNOWN', path, `Ein Abschnitt mit „untilTap“ darf kein weiteres Feld haben (${fields.map(show).join(', ')}).`,
+      'Lass die weiteren Felder weg oder mache daraus einen Atem-Abschnitt.'),
+  untilTapTrue: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path, '„untilTap“ darf nur „true“ sein.', 'Lass das Feld weg oder setze „true“.'),
+  noBreathSection: (path: string) =>
+    e('FIELD_MISSING', path, 'Die Folge hat keinen Atem-Abschnitt.',
+      'Füge mindestens einen Abschnitt mit „inhaleSeconds“ und „exhaleSeconds“ hinzu.'),
+  sectionsRolledOut: (path: string, count: number, max: number) =>
+    e('LIST_SIZE', path, `Die Folge hat ausgerollt ${count} Abschnitte, erlaubt sind ${max}.`,
+      'Weniger Runden der Folge oder weniger Abschnitte.'),
+  displayCircle: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path, '„display“ darf nur „circle“ sein.', 'Lass das Feld weg (Ringe) oder setze „circle“.'),
   levelsNoSuccess: (path: string) =>
     e('LEVELS_NO_SUCCESS', path, `${label(path)} enthält keine Stufe, die als gelungen zählt.`,
       'Mindestens eine Stufe mit effect „success“ angeben, sonst kann der Tag nie gelingen.'),

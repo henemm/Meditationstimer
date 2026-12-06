@@ -203,10 +203,19 @@ func applyBreath(_ b: ClaudeBreath, from d: ClaudeDelivery, to state: inout Clau
         if isBlockedByIphone(modifiedAt: old.modifiedAt, lastSnapshotAt: lastSnapshotAt) { return changedOnIphone }
     }
     var preset = AtemView.Preset(id: index.map { state.presets[$0].id } ?? UUID(), name: b.name, emoji: b.symbol,
-                                 inhale: b.inhaleSeconds, holdIn: b.holdInSeconds, exhale: b.exhaleSeconds,
-                                 holdOut: b.holdOutSeconds, repetitions: b.rounds, description: b.description)
+                                 inhale: b.inhaleSeconds ?? 0, holdIn: b.holdInSeconds ?? 0, exhale: b.exhaleSeconds ?? 0,
+                                 holdOut: b.holdOutSeconds ?? 0, repetitions: b.rounds ?? 1, description: b.description)
+    if let sections = b.sections {
+        // #180: Folgerunden x Abschnitte ausrollen; ein Atem-Abschnitt bei Folgerunde 1 bleibt flach (withSections)
+        let round = sections.map {
+            AtemView.BreathSection(inhale: $0.inhaleSeconds, holdIn: $0.holdInSeconds, exhale: $0.exhaleSeconds,
+                                   holdOut: $0.holdOutSeconds, rounds: $0.rounds, untilTap: $0.untilTap ? true : nil)
+        }
+        preset = preset.withSections((0..<(b.rounds ?? 1)).flatMap { _ in round })
+    }
     preset.claude = origin(b.itemId, b.revision, d)
-    preset.display = index.map { state.presets[$0].display } ?? nil  // #164: Darstellung bleibt
+    // #180: geliefertes "circle" gilt; fehlt display, bleibt die lokale Darstellung (#164)
+    preset.display = b.display == "circle" ? .circle : index.map { state.presets[$0].display } ?? nil
     if let i = index { state.presets[i] = preset } else { state.presets.append(preset) }
     return .applied
 }

@@ -6,8 +6,11 @@
   "tool": "breath_create",
   "deliverableToday": false,
   "newFields": [
-    "sections",
-    "endGong"
+    "endGong",
+    "type",
+    "title",
+    "seconds",
+    "bell"
   ],
   "input": {
     "name": "Zazen 25",

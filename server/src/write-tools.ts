@@ -106,8 +106,8 @@ const isLive = (entries: Known[]): boolean => {
 };
 const inApp = (e: Known): boolean => (e.source === "transcript" ? e.state !== "withdrawn" : e.source !== "waiting");
 
-// #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; sonst bleibt alles /1.
-const V2_FIELDS = ["parts", "reps", "bothSides"];
+// #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; #180: ebenso Atem-Abschnitte und Darstellung; sonst bleibt alles /1.
+const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display"];
 function usesV2(value: unknown): boolean {
   if (Array.isArray(value)) return value.some(usesV2);
   if (typeof value !== "object" || value === null) return false;

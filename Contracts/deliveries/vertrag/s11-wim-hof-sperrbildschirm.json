@@ -4,7 +4,7 @@
   "step": "S11",
   "area": "meditation",
   "tool": "breath_create",
-  "deliverableToday": false,
+  "deliverableToday": true,
   "newFields": [
     "sections",
     "display"

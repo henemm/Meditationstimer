@@ -197,11 +197,71 @@ const BREATH_TIMES: [string, number, number][] = [
   ['inhaleSeconds', 1, 60], ['holdInSeconds', 0, 60], ['exhaleSeconds', 1, 60], ['holdOutSeconds', 0, 60],
 ];
 
+const MAX_SECTIONS_ROLLED_OUT = 30;
+const BREATH_FLAT = BREATH_TIMES.map((t) => t[0]);
+
+/** Abschnitt Halten bis Tippen: nur `untilTap: true`; gibt false zurück, wenn der Abschnitt fehlerhaft ist. */
+function checkHoldSection(st: State, section: Obj, path: string): boolean {
+  const extra = Object.keys(section).filter((k) => k !== 'untilTap');
+  if (extra.length > 0) st.errors.push(M.untilTapExtra(path, extra));
+  else if (section.untilTap !== true) st.errors.push(M.untilTapTrue(ptr(path, 'untilTap')));
+  else return true;
+  return false;
+}
+
+/** Atem-Abschnitt: Ein- und Ausatmen Pflicht, Halten und Runden optional; gibt die Dauer zurück, sonst undefined. */
+function checkBreathSection(st: State, section: Obj, path: string): number | undefined {
+  noUnknown(st, section, path, [...BREATH_FLAT, 'rounds']);
+  const timesOk = BREATH_TIMES.map(([key, min, max]) => {
+    const required = !key.startsWith('hold');
+    return (!required && !has(section, key)) || field(st, section, key, path, required, int(min, max));
+  });
+  const roundsOk = !has(section, 'rounds') || field(st, section, 'rounds', path, false, int(1, 99));
+  if (!roundsOk || timesOk.includes(false)) return undefined;
+  const cycle = BREATH_FLAT.reduce((sum, key) => sum + ((section[key] as number | undefined) ?? 0), 0);
+  return cycle * ((section.rounds as number | undefined) ?? 1);
+}
+
+/** Abschnitte (1 bis 5) und Runden der Folge (1 bis 10): ausgerollt höchstens 30, zusammen höchstens 3600 s. */
+function checkSections(st: State, item: Obj, base: string): void {
+  const roundsOk = !has(item, 'rounds') || field(st, item, 'rounds', base, false, int(1, 10));
+  const path = ptr(base, 'sections');
+  const sections = item.sections;
+  if (!Array.isArray(sections)) return void st.errors.push(M.type(path, 'eine Liste'));
+  let ok = sections.length >= 1 && sections.length <= 5;
+  if (!ok) st.errors.push(M.sectionsCount(path, sections.length));
+  let total = 0;
+  let breaths = 0;
+  for (const [i, section] of sections.entries()) {
+    const p = ptr(path, i);
+    if (!isObj(section)) {
+      st.errors.push(M.type(p, 'ein Objekt', true));
+      ok = false;
+    } else if (has(section, 'untilTap')) ok = checkHoldSection(st, section, p) && ok;
+    else {
+      const seconds = checkBreathSection(st, section, p);
+      breaths += 1;
+      if (seconds === undefined) ok = false;
+      else total += seconds;
+    }
+  }
+  if (!ok || !roundsOk) return;
+  if (breaths === 0) return void st.errors.push(M.noBreathSection(path));
+  const rounds = (item.rounds as number | undefined) ?? 1;
+  if (rounds * sections.length > MAX_SECTIONS_ROLLED_OUT) st.errors.push(M.sectionsRolledOut(path, rounds * sections.length, MAX_SECTIONS_ROLLED_OUT));
+  else if (rounds * total > 3600) st.errors.push(M.total(base, rounds * total, 3600));
+}
+
 function checkBreath(st: State, item: Obj, base: string): void {
-  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'name', 'symbol', 'description', 'rounds', ...BREATH_TIMES.map((t) => t[0])]);
+  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'name', 'symbol', 'description', 'rounds', 'display', 'sections', ...BREATH_FLAT]);
   field(st, item, 'name', base, true, single(40));
   field(st, item, 'symbol', base, true, checkSymbol);
   field(st, item, 'description', base, false, multi(500));
+  field(st, item, 'display', base, false, (v, p) => (v === 'circle' ? null : M.displayCircle(p)));
+  if (has(item, 'sections')) {
+    if (BREATH_FLAT.some((key) => has(item, key))) return void st.errors.push(M.sectionsAndFlat(base));
+    return checkSections(st, item, base);
+  }
   const timesOk = BREATH_TIMES.map(([key, min, max]) => field(st, item, key, base, true, int(min, max)));
   const roundsOk = field(st, item, 'rounds', base, true, int(1, 99));
   if (!roundsOk || timesOk.includes(false)) return;
