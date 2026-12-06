@@ -4,7 +4,7 @@
   "step": "S6",
   "area": "habits",
   "tool": "challenge_create",
-  "deliverableToday": false,
+  "deliverableToday": true,
   "newFields": [
     "kind"
   ],

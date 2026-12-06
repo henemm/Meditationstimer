@@ -61,6 +61,7 @@ struct ClaudeTracker: Codable, Equatable {
     let itemId: String; let revision: Int; let name: String; let symbol: String
     let type: TrackerType; let mode: TrackingMode; let dailyGoal: Int?
     let levels: [Level]?; let joker: Joker?; let dayStartHour: Int?
+    var card: ClaudeCard? = nil   // #173: mit Antwort bestimmt sie Modus und Stufen (die App erzeugt sie)
 }
 
 /// Lesemodell einer einstufigen Impuls-Challenge (#63-2); `startDate` bleibt der Kalendertag-Text `JJJJ-MM-TT`.
@@ -313,8 +314,10 @@ struct ClaudeDelivery: Equatable {
 
     /// #65: Prueft nur, was zum sicheren Abbilden noetig ist (Festlegung 1); den Rest prueft der Dienst.
     private static func readTracker(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeTracker {
+        let card = try readCard(r)
+        let rawMode = card == nil ? try Field.string(r, "mode") : ""
         guard let type = TrackerType(rawValue: try Field.string(r, "type")),
-              let mode = TrackingMode(rawValue: try Field.string(r, "mode")),
+              let mode = card.map({ $0.answer.type == .scale ? TrackingMode.levels : .yesNo }) ?? TrackingMode(rawValue: rawMode),
               trackerModes[type]?.contains(mode) == true else { throw cannotRead("Typ oder Modus der Gewohnheit ist nicht lesbar.") }
         let goal = r["dailyGoal"] == nil ? nil : try Field.int(r, "dailyGoal")
         let hour = r["dayStartHour"] == nil ? nil : try Field.int(r, "dayStartHour")
@@ -322,7 +325,7 @@ struct ClaudeDelivery: Equatable {
             throw cannotRead("Tagesziel oder Tagesbeginn der Gewohnheit liegt außerhalb der Grenzen.")
         }
         var levels: [ClaudeTracker.Level]?
-        if mode == .levels {
+        if mode == .levels, card == nil {
             var list: [ClaudeTracker.Level] = []
             for entry in try Field.array(r, "levels") {
                 let o = try Field.object(entry, "levels")
@@ -341,7 +344,35 @@ struct ClaudeDelivery: Equatable {
         }
         return ClaudeTracker(itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
                              name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"), type: type, mode: mode,
-                             dailyGoal: goal, levels: levels, joker: joker, dayStartHour: hour)
+                             dailyGoal: goal, levels: levels, joker: joker, dayStartHour: hour, card: card)
+    }
+
+    /// #173: `text`, `answer`, `fulfilled` gehoeren zusammen; mit `answer` bestimmt die Antwort den Modus (Stufen erzeugt die App).
+    private static func readCard(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeCard? {
+        guard let rawAnswer = r["answer"] else {
+            guard r["text"] == nil, r["fulfilled"] == nil else { throw cannotRead("\"text\" und \"fulfilled\" gehören zu \"answer\".") }
+            return nil
+        }
+        guard ["mode", "levels", "dailyGoal", "joker"].allSatisfy({ r[$0] == nil }) else {
+            throw cannotRead("Mit \"answer\" sind \"mode\", \"levels\", \"dailyGoal\" und \"joker\" nicht erlaubt.")
+        }
+        let text = try Field.string(r, "text"), a = try Field.object(rawAnswer, "answer")
+        guard (1...300).contains(text.count), let kind = ClaudeCard.Answer.Kind(rawValue: try Field.string(a, "type")),
+              a["note"] == nil || a["note"] is Bool,
+              kind == .scale || a.keys.allSatisfy({ $0 == "type" }) else { throw cannotRead("Die Antwort der Karte ist nicht lesbar.") }
+        let low = a["min"] == nil ? nil : try Field.int(a, "min"), high = a["max"] == nil ? nil : try Field.int(a, "max")
+        guard low ?? 1 == 1, high ?? 5 == 5 else { throw cannotRead("Die Skala geht genau von 1 bis 5 (answer.min, answer.max).") }
+        var fulfilled: ClaudeCard.Fulfilled?
+        if let raw = r["fulfilled"] {
+            let f = try Field.object(raw, "fulfilled")
+            let value = f["value"] == nil ? nil : try Field.int(f, "value")
+            guard let rule = ClaudeCard.Fulfilled.Rule(rawValue: try Field.string(f, "rule")),
+                  value == nil || (rule != .entered && kind == .scale && (1...5).contains(value!)) else {
+                throw cannotRead("Die Erfüllt-Regel der Karte ist nicht lesbar (fulfilled).")
+            }
+            fulfilled = ClaudeCard.Fulfilled(rule: rule, value: value)
+        }
+        return ClaudeCard(text: text, answer: .init(type: kind, note: a["note"] as? Bool, min: low, max: high), fulfilled: fulfilled)
     }
 
     /// #63-2: Nur eine Stufe mit Impulsen; mehrere Stufen oder ein Ziel sind (noch) nicht unterstuetzt, vor allen Einzelpruefungen.

@@ -162,6 +162,12 @@ export const M = {
       'Weniger Runden der Folge oder weniger Abschnitte.'),
   displayCircle: (path: string) =>
     e('VALUE_NOT_ALLOWED', path, '„display“ darf nur „circle“ sein.', 'Lass das Feld weg (Ringe) oder setze „circle“.'),
+  scaleBound: (path: string, value: number, fixed: number) =>
+    e('OUT_OF_RANGE', path, `${label(path)} ist ${Number.isFinite(value) ? value : 'unendlich'}; die Skala geht genau von 1 bis 5.`,
+      `${label(path)} auf ${fixed} setzen oder min und max weglassen (die Skala ist immer 1 bis 5).`),
+  answerLater: (path: string, type: string) =>
+    e('FIELD_UNKNOWN', path, `${label(path)} ist im Format nicht vorgesehen.`,
+      `Die Antwortart ${show(type)} gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).`),
   levelsNoSuccess: (path: string) =>
     e('LEVELS_NO_SUCCESS', path, `${label(path)} enthält keine Stufe, die als gelungen zählt.`,
       'Mindestens eine Stufe mit effect „success“ angeben, sonst kann der Tag nie gelingen.'),

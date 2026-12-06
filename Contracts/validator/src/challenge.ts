@@ -7,6 +7,7 @@ export const CHALLENGE_MAX_DAYS = 90;
 const START_LEAD = 30;
 const MAX_STAGES = 6;
 const MOMENTS = ['day', 'evening'];
+const KINDS = ['impulse', 'question'];
 const GOAL_TYPES = ['meditation', 'workout', 'tracker'];
 const TRACKER_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang).';
 
@@ -25,11 +26,16 @@ function checkStart(st: ChallengeState, item: Obj, base: string): void {
 
 function checkImpulse(st: ChallengeState, impulse: unknown, path: string): void {
   if (!isObj(impulse)) return void st.errors.push(M.type(path, 'ein Objekt', true));
-  noUnknown(st, impulse, path, ['text', 'moment', 'question']);
+  noUnknown(st, impulse, path, ['text', 'moment', 'question', 'kind']);
   field(st, impulse, 'text', path, true, (v, p) => checkText(v, p, 300, true));
   field(st, impulse, 'moment', path, true, (v, p) =>
     typeof v !== 'string' ? M.type(p, 'ein Text') : MOMENTS.includes(v) ? null : M.notAllowed(p, '„day“ oder „evening“'));
-  field(st, impulse, 'question', path, false, (v, p) => checkText(v, p, 120, false));
+  const kind = has(impulse, 'kind')
+    ? field(st, impulse, 'kind', path, true, (v, p) => (typeof v !== 'string' ? M.type(p, 'ein Text') : KINDS.includes(v) ? null : M.notAllowed(p, '„impulse“ oder „question“')))
+    : false;
+  // Bei kind question steht die Frage in text; das Feld question ist dann verboten.
+  if (kind && impulse.kind === 'question' && has(impulse, 'question')) st.errors.push(M.unknown(ptr(path, 'question')));
+  else field(st, impulse, 'question', path, false, (v, p) => checkText(v, p, 120, false));
 }
 
 /** Impuls-Liste einer Impuls-Stufe; gibt sie zurück (auch bei falscher Größe), sonst undefined. */

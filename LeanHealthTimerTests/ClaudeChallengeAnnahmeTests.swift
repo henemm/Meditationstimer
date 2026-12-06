@@ -254,6 +254,7 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
             "challenge-impulse-extra.json": "APP_CANNOT_READ",
             "challenge-moment-unknown.json": "APP_CANNOT_READ",
             "challenge-no-stage.json": "APP_CANNOT_READ",
+            "challenge-question-with-question-field.json": "APP_CANNOT_READ",
             "challenge-content-tracker.json": "APP_CANNOT_READ",
             "challenge-start-format.json": "APP_CANNOT_READ",
             "challenge-start-invalid-date.json": "APP_CANNOT_READ",

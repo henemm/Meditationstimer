@@ -75,13 +75,13 @@ const NOTES: Record<FormKind, string> = {
     + "lookbackHours 1 bis 24; target: {type: meditation | noalc}, {type: workout, programId?} oder {type: breath, breathId}, Ziele müssen es geben. "
     + "Höchstens sechs Erinnerungen von Claude gleichzeitig.",
   challenge: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. 1 bis 6 Stufen, zusammen höchstens 90 Tage; je Stufe days 1 bis 90 und content: "
-    + "{type: impulses, impulses} (genau so viele Impulse wie Tage, einer je Tag in Tagesreihenfolge: text, moment day oder evening, question optional) oder "
+    + "{type: impulses, impulses} (genau so viele Impulse wie Tage, einer je Tag in Tagesreihenfolge: text, moment day oder evening, question optional; oder kind question: dann ist text die Frage des Tages (eigene Frage je Tag, Antwort als Notiz) und question verboten) oder "
     + "{type: goal, goal}: goal {type: meditation | workout, minutes 1 bis 180} oder {type: tracker, trackerId} (trackerId aus catalog kind tracker, einer eigenen Lieferung, "
     + "oder builtin.noalc für den eingebauten NoAlc-Tracker). Ein Tag gilt als erreicht, wenn die Minuten erreicht sind bzw. der Tag beim Tracker nach dessen Regeln gelungen ist. "
     + "startDate JJJJ-MM-TT, frühestens der Tag vor dem Liefertag, höchstens 30 Tage danach. Ausgelassene Tage sind neutral.",
   tracker: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Wie der Bildschirm „Eigener Tracker“, ohne Kopplung an Apple Health. "
     + "type good: mode counter (dailyGoal 1 bis 100), yesNo oder levels; type saboteur: mode awareness, avoidance oder levels. levels nur bei mode levels (2 bis 5 Stufen, "
-    + "mindestens eine mit effect success), joker und dayStartHour nur bei levels. Vorhandene Tracker änderst du nicht; höchstens zwei neue Gewohnheiten gleichzeitig (overview.building).",
+    + "mindestens eine mit effect success), joker und dayStartHour nur bei levels. Karte mit täglicher Frage: text (Frage, 1 bis 300 Zeichen) und answer {type scale (Skala 1 bis 5, min und max weglassen oder genau 1 und 5, note true oder false für die freiwillige Notiz) oder note (nur Notiz)}, optional fulfilled {rule entered | atLeast | atMost, value 1 bis 5 nur bei atLeast/atMost mit Skala}; mit answer entfallen mode, levels, dailyGoal, joker, dayStartHour, ohne answer sind text und fulfilled verboten. Vorhandene Tracker änderst du nicht; höchstens zwei neue Gewohnheiten gleichzeitig (overview.building).",
   withdrawal: "Genau eines von itemId oder packageId.",
 };
 

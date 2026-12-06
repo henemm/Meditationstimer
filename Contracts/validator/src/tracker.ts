@@ -7,7 +7,11 @@ const TYPES = ['good', 'saboteur'];
 const MODES: Record<string, string[]> = { good: ['counter', 'yesNo', 'levels'], saboteur: ['awareness', 'avoidance', 'levels'] };
 const ALL_MODES = ['counter', 'yesNo', 'levels', 'awareness', 'avoidance'];
 const EFFECTS = ['success', 'needsGrace', 'breaksStreak'];
-const ALLOWED = ['kind', 'itemId', 'revision', 'name', 'symbol', 'type', 'mode', 'dailyGoal', 'levels', 'joker', 'dayStartHour'];
+const ALLOWED = ['kind', 'itemId', 'revision', 'name', 'symbol', 'type', 'mode', 'dailyGoal', 'levels', 'joker', 'dayStartHour', 'text', 'answer', 'fulfilled'];
+const ANSWER_TYPES = ['scale', 'note'];
+const LATER_ANSWERS = ['check', 'count', 'levels', 'auto'];
+const RULES = ['entered', 'atLeast', 'atMost'];
+const MODE_KEYS = ['mode', 'dailyGoal', 'levels', 'joker', 'dayStartHour'];
 
 /** Tracker der Lieferung (auch fehlerhafte) mit musterkonformer Kennung. */
 export function collectTrackerIds(items: unknown[], into: Set<string>): void {
@@ -74,12 +78,69 @@ function checkModeFields(st: Sink, item: Obj, base: string, mode: string): void 
   field(st, item, 'dayStartHour', base, false, (v, p) => checkInt(v, p, 0, 23));
 }
 
+/** Skala genau 1 bis 5: min und max sind freiwillig, wenn angegeben genau 1 und 5. */
+function checkScaleBounds(st: Sink, answer: Obj, path: string): void {
+  for (const [key, fixed] of [['min', 1], ['max', 5]] as const) {
+    field(st, answer, key, path, false, (v, p) => (typeof v !== 'number' ? M.type(p, 'eine ganze Zahl') : v === fixed ? null : M.scaleBound(p, v, fixed)));
+  }
+  if (has(answer, 'note') && typeof answer.note !== 'boolean') st.errors.push(M.type(ptr(path, 'note'), 'wahr oder falsch'));
+}
+
+/** Antwort der Karte; gibt die Antwortart zurück, wenn sie gültig ist, „later“ für eine noch nicht lieferbare Art. */
+function checkAnswer(st: Sink, answer: unknown, path: string): string | undefined {
+  if (!isObj(answer)) return void st.errors.push(M.type(path, 'ein Objekt'));
+  const typePath = ptr(path, 'type');
+  if (!has(answer, 'type')) return void st.errors.push(M.missing(typePath));
+  const type = answer.type;
+  if (typeof type !== 'string') return void st.errors.push(M.type(typePath, 'ein Text'));
+  if (LATER_ANSWERS.includes(type)) {
+    st.errors.push(M.answerLater(path, type));
+    return 'later';
+  }
+  if (!ANSWER_TYPES.includes(type)) return void st.errors.push(M.notAllowed(typePath, '„scale“ (Skala 1 bis 5) oder „note“ (Notiz)'));
+  const scale = type === 'scale';
+  noUnknown(st, answer, path, scale ? ['type', 'note', 'min', 'max'] : ['type']);
+  if (scale) checkScaleBounds(st, answer, path);
+  return type;
+}
+
+/** Erfüllt-Regel: entered, atLeast oder atMost; der Wert (1 bis 5) gehört nur zu atLeast/atMost bei Skala. */
+function checkFulfilled(st: Sink, fulfilled: unknown, path: string, answerType: string | undefined): void {
+  if (!isObj(fulfilled)) return void st.errors.push(M.type(path, 'ein Objekt'));
+  noUnknown(st, fulfilled, path, ['rule', 'value']);
+  const rulePath = ptr(path, 'rule');
+  if (!has(fulfilled, 'rule')) st.errors.push(M.missing(rulePath));
+  else if (typeof fulfilled.rule !== 'string') st.errors.push(M.type(rulePath, 'ein Text'));
+  else if (!RULES.includes(fulfilled.rule)) st.errors.push(M.notAllowed(rulePath, '„entered“, „atLeast“ oder „atMost“'));
+  else if (answerType === 'note' && fulfilled.rule !== 'entered') st.errors.push(M.notAllowed(rulePath, '„entered“ (bei Antwort Notiz)'));
+  const valued = fulfilled.rule === 'atLeast' || fulfilled.rule === 'atMost';
+  if (has(fulfilled, 'value') && typeof fulfilled.rule === 'string' && RULES.includes(fulfilled.rule) && (!valued || answerType === 'note')) st.errors.push(M.unknown(ptr(path, 'value')));
+  else if (valued) field(st, fulfilled, 'value', path, true, (v, p) => checkInt(v, p, 1, 5));
+}
+
+/** Felder der Karte (Frage, Antwort, Erfüllt-Regel); ohne Antwort sind text und fulfilled verboten. */
+function checkCard(st: Sink, item: Obj, base: string, trackerType: string | undefined): void {
+  if (!has(item, 'answer')) {
+    for (const key of ['text', 'fulfilled']) if (has(item, key)) st.errors.push(M.unknown(ptr(base, key)));
+    return;
+  }
+  const type = checkAnswer(st, item.answer, ptr(base, 'answer'));
+  if (type === 'later') return;
+  // Die App liest Notiz als Ja/Nein; „saboteur“ kennt das nicht (Bewusstsein, Vermeiden, Stufen).
+  if (type === 'note' && trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(ptr(base, 'answer'), 'type'), '„scale“ (bei Typ „saboteur“)'));
+  field(st, item, 'text', base, true, (v, p) => checkText(v, p, 300, false));
+  if (has(item, 'fulfilled')) checkFulfilled(st, item.fulfilled, ptr(base, 'fulfilled'), type);
+  for (const key of MODE_KEYS) if (has(item, key)) st.errors.push(M.unknown(ptr(base, key)));
+}
+
 /** Prüft einen Tracker (ohne itemId/revision, die prüft der Aufrufer). */
 export function checkTracker(st: Sink, item: Obj, base: string): void {
   noUnknown(st, item, base, ALLOWED);
   field(st, item, 'name', base, true, (v, p) => checkText(v, p, 40, false));
   field(st, item, 'symbol', base, true, checkSymbol);
   const type = enumField(st, item, 'type', base, TYPES, '„good“ oder „saboteur“');
+  checkCard(st, item, base, type);
+  if (has(item, 'answer')) return;
   const allowed = type === undefined ? ALL_MODES : (MODES[type] as string[]);
   const text = type === undefined ? 'counter, yesNo, levels, awareness oder avoidance' : `${allowed.join(', ')}`
     + ` (passend zum Typ „${type}“)`;

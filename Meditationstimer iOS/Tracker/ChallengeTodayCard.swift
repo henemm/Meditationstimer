@@ -18,6 +18,12 @@ struct ChallengeTodayItem: Equatable, Identifiable {
     let todayNote: String?
     let dots: [Dot]
     let startsOnText: String?
+    /// #173: Antwortart der Karte (keine, Notiz, Skala 1-5); Karten-Gewohnheiten tragen `trackerID`.
+    enum AnswerKind: Equatable { case none, note, scale }
+    var answer: AnswerKind = .none
+    var trackerID: UUID? = nil
+    var scaleValue: Int? = nil
+    var noteAllowed = true
     var id: String { itemId }
 }
 
@@ -39,7 +45,8 @@ enum ChallengeTodayState {
                 return ChallengeTodayItem(itemId: id, title: frame.title, symbol: frame.symbol, startDate: frame.startDate,
                                           description: frame.description, phase: phase, day: p.day,
                                           totalDays: p.totalDays, impulse: impulse, isDone: isDone,
-                                          todayNote: note, dots: dots, startsOnText: startsOn)
+                                          todayNote: note, dots: dots, startsOnText: startsOn,
+                                          answer: impulse?.kind == .question ? .note : .none)
             }
             if p.day == 0 {
                 return make(.upcoming, startsOn: startsOnText(startDay: p.startDay, calendar: calendar, locale: locale))
@@ -51,6 +58,27 @@ enum ChallengeTodayState {
             }
             return calendar.date(byAdding: .day, value: 1, to: p.lastDay) == todayKey ? make(.closing) : nil
         }
+    }
+
+    /// #173: Karten der Gewohnheiten von Claude (Frage `card.text`), nach Anzeige-Reihenfolge; Antwort = spaetester Eintrag des Tages.
+    static func cardItems(trackers: [Tracker], today: Date, calendar: Calendar) -> [ChallengeTodayItem] {
+        trackers.filter { $0.isActive && $0.claudeOrigin?.card != nil }
+            .sorted(by: TrackerDayEntries.isOrderedBefore).compactMap { t in
+                guard let origin = t.claudeOrigin, let card = origin.card else { return nil }
+                let latest = t.logs.filter { calendar.isDate($0.timestamp, inSameDayAs: today) }.max { $0.timestamp < $1.timestamp }
+                let isScale = card.answer.type == .scale
+                return ChallengeTodayItem(
+                    itemId: "card-\(origin.itemId)", title: card.text, symbol: t.icon, startDate: "", description: nil,
+                    phase: .running, day: 0, totalDays: 0, impulse: nil, isDone: latest != nil,
+                    todayNote: ChallengeProgress.normalizedNote(latest?.note), dots: [], startsOnText: nil,
+                    answer: isScale ? .scale : .note, trackerID: t.id, scaleValue: isScale ? latest?.value : nil,
+                    noteAllowed: !isScale || card.answer.note != false)
+            }
+    }
+
+    /// #173: Karten-Gewohnheiten stehen unter "Heute", nicht in der Liste.
+    static func listTrackers(from trackers: [Tracker]) -> [Tracker] {
+        trackers.filter { $0.claudeOrigin?.card == nil }
     }
 
     /// #170: Entscheidung beim Abschliessen aus der Karte: Feld nur bei erfolgreichem Schreiben leeren.
@@ -80,6 +108,60 @@ enum ChallengeTodayState {
     }
 }
 
+/// #173: Schreibt die Antwort einer Karten-Gewohnheit: ein Eintrag je Kalendertag, eine neue Antwort ersetzt die alte.
+@MainActor
+struct CardAnswerWriter {
+    let context: ModelContext
+    let save: (ModelContext) throws -> Void
+
+    init(context: ModelContext, save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
+        self.context = context
+        self.save = save
+    }
+
+    /// Skala: `level` 1...5, sonst (auch nil) `false` und nichts geschrieben.
+    func answer(tracker: Tracker, level: Int?, note: String?, now: Date, calendar: Calendar = .current) -> Bool {
+        guard let level, (1...5).contains(level) else { return false }
+        return write(tracker, value: level, note: note, now: now, calendar: calendar)
+    }
+
+    func answerNote(tracker: Tracker, note: String?, now: Date, calendar: Calendar = .current) -> Bool {
+        write(tracker, value: nil, note: note, now: now, calendar: calendar)
+    }
+
+    private func write(_ tracker: Tracker, value: Int?, note: String?, now: Date, calendar: Calendar) -> Bool {
+        for log in tracker.logs where calendar.isDate(log.timestamp, inSameDayAs: now) { context.delete(log) }
+        _ = TrackerManager.shared.logEntry(for: tracker, value: value, note: ChallengeProgress.normalizedNote(note),
+                                           timestamp: now, in: context)
+        do {
+            try save(context)
+            return true
+        } catch {
+            context.rollback()
+            return false
+        }
+    }
+}
+
+/// #173: Zahlenreihe 1 bis 5; Tippen waehlt nur aus.
+private struct CardScaleRow: View {
+    @Binding var selection: Int?
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(1...5, id: \.self) { n in
+                Button { selection = n } label: {
+                    Text(verbatim: "\(n)").font(.headline).frame(maxWidth: .infinity, minHeight: 44)
+                        .foregroundStyle(selection == n ? Color.white : .primary)
+                        .background(selection == n ? Color.blue : Color.gray.opacity(0.2), in: Capsule())
+                }
+                .buttonStyle(.plain).accessibilityIdentifier("checkinScale_\(n)")
+                .accessibilityAddTraits(selection == n ? .isSelected : [])
+            }
+        }
+    }
+}
+
 /// Ueberschrift "Heute" mit einer Karte je Element; ohne Elemente nichts.
 struct ChallengeTodaySection: View {
     let items: [ChallengeTodayItem]
@@ -103,7 +185,11 @@ struct ChallengeTodayCard: View {
     @State private var inlineNote = ""
     @State private var saved = false
     @State private var confirmEnd = false
+    @State private var confirmDelete = false
+    @State private var editing = false
+    @State private var scaleChoice: Int?
 
+    private var isCard: Bool { item.trackerID != nil }
     private var isQuestion: Bool { item.impulse?.kind == .question }
 
     var body: some View {
@@ -116,7 +202,7 @@ struct ChallengeTodayCard: View {
                     if let text = item.description {
                         Text(text).font(.subheadline).italic().foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
                     }
-                case .running: runningBody
+                case .running: if isCard { cardBody } else { runningBody }
                 case .closing:
                     Text("Die \(item.totalDays) Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.")
                         .foregroundStyle(.secondary).accessibilityIdentifier("challengeClosingText")
@@ -131,10 +217,10 @@ struct ChallengeTodayCard: View {
     private var header: some View {
         HStack(spacing: 10) {
             Text(item.symbol).font(.title2)
-            Text(item.title).font(.headline)
+            Text(verbatim: item.title).font(.headline).accessibilityIdentifier(isCard ? "challengeQuestionText" : "challengeTitle")
             Spacer()
             if item.phase != .closing {
-                Text(item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
+                Text(isCard ? LocalizedStringKey("täglich") : item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
                      : isQuestion ? LocalizedStringKey("Frage · Tag \(item.day) von \(item.totalDays)")
                      : LocalizedStringKey("Tag \(item.day) von \(item.totalDays)"))
                     .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
@@ -146,7 +232,11 @@ struct ChallengeTodayCard: View {
     /// #210: "…" mit genau einem Eintrag; Beenden erst nach der Rueckfrage.
     private var endMenu: some View {
         Menu {
-            Button(role: .destructive) { confirmEnd = true } label: { Label("Challenge beenden", systemImage: "nosign") }
+            if isCard {   // #173 (PO 2026-12-06): Karten-Gewohnheit loeschen, nicht beenden
+                Button(role: .destructive) { confirmDelete = true } label: { Label("Delete", systemImage: "trash") }
+            } else {
+                Button(role: .destructive) { confirmEnd = true } label: { Label("Challenge beenden", systemImage: "nosign") }
+            }
         } label: {
             Image(systemName: "ellipsis").font(.system(size: 20)).foregroundStyle(.secondary)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
@@ -157,6 +247,59 @@ struct ChallengeTodayCard: View {
         } message: {
             Text("Die Karte verschwindet aus „Heute“. Bisherige Tage bleiben im Kalender.")
         }
+        .confirmationDialog("Delete Tracker?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: deleteCard)
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+
+    private func deleteCard() {
+        guard let id = item.trackerID,
+              let tracker = (try? modelContext.fetch(FetchDescriptor<Tracker>(predicate: #Predicate { $0.id == id })))?.first else { return }
+        TrackerManager.shared.deleteTracker(tracker, from: modelContext)
+        try? modelContext.save()
+    }
+
+    /// #173: Karte einer Gewohnheit von Claude; Zustand "erledigt" oder Eingabe (Zahl, Notiz, Abschliessen).
+    @ViewBuilder private var cardBody: some View {
+        if item.isDone && !editing {
+            Button(action: beginEditing) {
+                if item.answer == .scale {
+                    Text("✓ \(item.scaleValue ?? 0) von 5").foregroundStyle(.green)
+                } else {
+                    Label("Erledigt", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                }
+            }
+            .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState")
+            if let note = item.todayNote {
+                Text(verbatim: "„\(note)“").font(.subheadline).italic().foregroundStyle(.secondary)
+                    .accessibilityIdentifier("challengeDoneNote")
+            }
+        } else {
+            if item.answer == .scale { CardScaleRow(selection: $scaleChoice) }
+            if item.noteAllowed { TextField("Notiz …", text: $inlineNote).accessibilityIdentifier("challengeInlineNote") }
+            Button(action: submitCard) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule).controlSize(.small).accessibilityIdentifier("challengeCompleteButton")
+                .disabled(item.answer == .scale && scaleChoice == nil).sensoryFeedback(.success, trigger: saved)
+        }
+    }
+
+    private func beginEditing() {
+        scaleChoice = item.scaleValue
+        inlineNote = item.todayNote ?? ""
+        editing = true
+    }
+
+    private func submitCard() {
+        guard let id = item.trackerID,
+              let tracker = (try? modelContext.fetch(FetchDescriptor<Tracker>(predicate: #Predicate { $0.id == id })))?.first else { return }
+        let writer = CardAnswerWriter(context: modelContext), now = Date()
+        let result = ChallengeTodayState.submitInlineNote(inlineNote) { note in
+            item.answer == .scale ? writer.answer(tracker: tracker, level: scaleChoice, note: note, now: now)
+                : writer.answerNote(tracker: tracker, note: note, now: now)
+        }
+        if result.clearField { inlineNote = ""; scaleChoice = nil; editing = false }
+        if result.done { saved.toggle() }
     }
 
     @ViewBuilder private var runningBody: some View {

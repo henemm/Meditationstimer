@@ -15,6 +15,20 @@ struct ClaudeOrigin: Codable, Hashable {
     var packageId: String?
     var packageName: String?
     var deliveredAt: Date
+    var card: ClaudeCard? = nil   // #173: Karte unter "Heute" (nil = keine Karte; alte Herkunft ohne Feld bleibt lesbar)
+}
+
+/// #173: Kartenangaben einer Gewohnheit von Claude: Frage, Antwortart, Erfuellt-Regel (Regel wird in S6 nur gespeichert).
+struct ClaudeCard: Codable, Hashable {
+    struct Answer: Codable, Hashable {
+        enum Kind: String, Codable { case scale, note }
+        var type: Kind; var note: Bool?; var min: Int?; var max: Int?
+    }
+    struct Fulfilled: Codable, Hashable {
+        enum Rule: String, Codable { case entered, atLeast, atMost }
+        var rule: Rule; var value: Int?
+    }
+    var text: String; var answer: Answer; var fulfilled: Fulfilled?
 }
 
 enum ClaudeApplyResult: Codable, Equatable {
@@ -328,7 +342,9 @@ func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout Cl
     } else {
         state.trackers.append(snapshot)
     }
-    state.trackerOps.append(.upsert(t, origin: origin(t.itemId, t.revision, d)))
+    var stored = origin(t.itemId, t.revision, d)
+    stored.card = t.card
+    state.trackerOps.append(.upsert(t, origin: stored))
     return .applied
 }
 

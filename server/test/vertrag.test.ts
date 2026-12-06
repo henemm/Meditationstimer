@@ -329,14 +329,3 @@ test("Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen", a
     assert.equal(JSON.parse(text).state, "waiting", `${file}: ${text}`);
   }
 });
-
-// 14. S6 Karte (Issue #173): die drei Beispiele sind heute lieferbar
-
-test("S6 Karte: deliverableToday der drei S6-Beispiele ist true", () => {
-  const files = ["s6-schlaf-check.json", "zusatz-s6-abendrueckblick.json", "zusatz-s6-dankbarkeit.json"];
-  for (const file of files) {
-    const ex = EXAMPLES.find((e) => e.file === file);
-    assert.ok(ex?.data, `${file} fehlt unter Contracts/deliveries/vertrag/`);
-    assert.equal(ex.data.deliverableToday, true, `${file}: deliverableToday ist nicht true`);
-  }
-});

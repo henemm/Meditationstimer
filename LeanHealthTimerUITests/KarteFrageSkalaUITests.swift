@@ -382,9 +382,13 @@ final class KarteFrageSkalaUITests: XCTestCase {
         }
         XCTAssertTrue(addButton.waitForExistence(timeout: 5), "addTrackerButton nicht gefunden")
         addButton.tap()
-        XCTAssertTrue(cards(prefix: "addTrackerPreset_").firstMatch.waitForExistence(timeout: 10), "Vorlagenliste fehlt")
-        for _ in 0..<4 { app.swipeUp() }
-        XCTAssertFalse(el("addTrackerPreset_Check-in").exists, "Es darf keine Vorlage Check-in geben")
+        XCTAssertTrue(app.staticTexts["Doomscrolling"].waitForExistence(timeout: 10), "Blatt Tracker hinzufügen fehlt")
+        let checkIn = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Check-in'"))
+        for _ in 0..<4 {
+            XCTAssertEqual(checkIn.count, 0, "Es darf keine Vorlage Check-in geben")
+            app.swipeUp()
+        }
+        XCTAssertEqual(checkIn.count, 0, "Es darf keine Vorlage Check-in geben")
     }
 
     /// Verhalten (AC-8): Menue "…" -> "Löschen" -> Rueckfrage -> "Löschen" entfernt Karte und Ueberschrift "Heute".
@@ -434,8 +438,9 @@ final class KarteFrageSkalaUITests: XCTestCase {
         XCTAssertTrue(waitUntilGone(card()), "Karte muss nach dem Loeschen weg sein")
 
         openCalendarToday()
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'dayDetail.'"))
-            .firstMatch.waitForExistence(timeout: 10), "Tagesblatt nicht offen")
+        // Ohne Eintraege oeffnet der Kalender kein Tagesblatt (CalendarView: nur Tage mit Aktivitaet); offen oder nicht,
+        // die Antwort darf nirgends mehr stehen.
+        _ = app.staticTexts["Zusammenfassung"].firstMatch.waitForExistence(timeout: 5)
         XCTAssertFalse(habitValues("4 von 5").exists, "Antwort '4 von 5' darf nicht mehr im Tagesblatt stehen")
         XCTAssertFalse(app.staticTexts["Schlaf-Check"].exists, "Zeile Schlaf-Check darf nicht mehr im Tagesblatt stehen")
     }

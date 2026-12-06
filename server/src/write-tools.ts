@@ -106,12 +106,15 @@ const isLive = (entries: Known[]): boolean => {
 };
 const inApp = (e: Known): boolean => (e.source === "transcript" ? e.state !== "withdrawn" : e.source !== "waiting");
 
-// #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; #180: ebenso Atem-Abschnitte und Darstellung; sonst bleibt alles /1.
-const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display"];
+// #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; #180: ebenso Atem-Abschnitte und Darstellung;
+// #173: ebenso Antwort/Erfüllt-Regel einer Karte oder ein Impuls mit kind. Sonst bleibt alles /1. `text` und `kind` allein
+// zählen nicht: beide stehen schon in Fassung 1 (Impuls-Text, Art des Bausteins).
+const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display", "answer", "fulfilled"];
 function usesV2(value: unknown): boolean {
   if (Array.isArray(value)) return value.some(usesV2);
   if (typeof value !== "object" || value === null) return false;
-  return Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || usesV2(v));
+  const impulseKind = "moment" in value && "kind" in value;
+  return impulseKind || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || usesV2(v));
 }
 
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
@@ -121,7 +124,9 @@ function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
   };
 }
 
-const errorLine = (e: DeliveryError): string => `${e.path === "" ? "Lieferung" : e.path}: ${e.message} Ausweg: ${e.hint}`;
+// Feldpfad als Zeigerpfad und lesbar (items[0].answer.max), damit Claude das Feld sofort findet.
+const dotted = (path: string): string => path.split("/").slice(1).map((s) => s.replaceAll("~1", "/").replaceAll("~0", "~")).reduce((a, s) => (/^\d+$/.test(s) ? `${a}[${s}]` : a === "" ? s : `${a}.${s}`), "");
+const errorLine = (e: DeliveryError): string => `${e.path === "" ? "Lieferung" : `${e.path} (${dotted(e.path)})`}: ${e.message} Ausweg: ${e.hint}`;
 
 // Der Prüfer aus B0 ist die einzige Instanz für die Form; ohne Fehler wird abgelegt, sonst nichts.
 function check(doc: Doc, snap: Snapshot, keepStartDate?: string): string | undefined {

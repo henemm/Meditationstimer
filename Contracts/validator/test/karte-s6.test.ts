@@ -20,6 +20,18 @@ const rejects = (item: unknown, path: string) => assert.ok(errorPaths(item).incl
 // Tracker mit Antwort: ohne mode, levels, dailyGoal, joker
 const card = (over: Obj = {}) => tracker({ mode: undefined, dailyGoal: undefined, text: 'Wie erholt bist du aufgewacht?', answer: { type: 'scale', note: true }, fulfilled: { rule: 'entered' }, ...over });
 
+// ---------- Typ und Antwort passen zusammen (F001) ----------
+
+/** Verhalten: Eine Gewohnheit vom Typ saboteur mit Antwort Notiz kann die App nicht lesen (Notiz ist Ja/Nein, saboteur kennt das nicht): abgelehnt am Antwort-Typ. */
+test('saboteur mit Antwort note wird abgelehnt', () => rejects(card({ type: 'saboteur', answer: { type: 'note' }, fulfilled: { rule: 'entered' } }), '/items/0/answer/type'));
+
+/** Verhalten: saboteur mit Skala und good mit Skala oder Notiz bleiben gültig. */
+test('saboteur mit Skala sowie good mit Skala oder Notiz sind gültig', () => {
+  ok(card({ type: 'saboteur' }));
+  ok(card({ type: 'good' }));
+  ok(card({ type: 'good', answer: { type: 'note' }, fulfilled: { rule: 'entered' } }));
+});
+
 // ---------- Gültige Formen ----------
 
 /** Verhalten: Skala 1 bis 5 mit Notiz und Erfüllt-Regel „entered“ ist eine gültige Lieferung, mode ist nicht Pflicht. */
@@ -108,12 +120,12 @@ test('answer mit joker wird abgelehnt', () => rejects(card({ joker: { count: 3, 
 
 // ---------- Impuls kind ----------
 
-const withImpulse = (over: Obj) => challenge({ stages: [stage(7, { content: { type: 'impulses', impulses: Array.from({ length: 7 }, (_, i) => (i === 0 ? impulse(1, over) : impulse(i + 1))) } })] });
+const withImpulse = (over: Obj) => challenge({ stages: [stage(7, { content: { type: 'impulses', impulses: Array.from({ length: 7 }, (_, i) => (i === 0 ? clean(impulse(1, over)) : impulse(i + 1))) } })] });
 const question = (over: Obj = {}): Obj => ({ text: 'Was hat dich heute zum Lächeln gebracht?', moment: 'evening', kind: 'question', question: undefined, ...over });
 const clean = (o: Obj): Obj => { for (const k of Object.keys(o)) if (o[k] === undefined) delete o[k]; return o; };
 
 /** Verhalten: Ein Impuls mit kind question und text ist gültig, ohne question-Feld. */
-test('Impuls kind question ohne question-Feld ist gültig', () => ok(withImpulse(clean(question()))));
+test('Impuls kind question ohne question-Feld ist gültig', () => ok(withImpulse(question())));
 test('Impuls kind impulse ist gültig', () => ok(withImpulse({ kind: 'impulse' })));
 test('Impuls ohne kind bleibt gültig (Bestand)', () => ok(challenge()));
 
