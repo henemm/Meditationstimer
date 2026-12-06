@@ -215,6 +215,6 @@ dauerhaftem Tracker — verworfen, weil „dauerhaft“ (Schlaf-Check) dann nach
 und Dienst genutzt.
 
 **Open Questions:**
-- PO: Wortlaut der sichtbaren Texte (AC-5) freigeben — Karte: Frage von Claude, Knöpfe 1–5, „täglich“, Feld „Notiz …“,
+- ~~PO: Wortlaut~~ → freigegeben 2026-12-06, Issue-Kommentar 7452632592 (DE/EN wörtlich dort). Ursprünglich: Wortlaut der sichtbaren Texte (AC-5) freigeben — Karte: Frage von Claude, Knöpfe 1–5, „täglich“, Feld „Notiz …“,
   Knopf „Abschließen“, erledigt „✓ n von 5“; Tagesblatt „n von 5“. Kommt als Issue-Kommentar, Spec stützt sich darauf.
 - Spec: Texte und Fragen von „Abendrückblick“ (14 Fragen) und „Dankbarkeit mit Notiz“ legt Claude als Beispielinhalt fest.
