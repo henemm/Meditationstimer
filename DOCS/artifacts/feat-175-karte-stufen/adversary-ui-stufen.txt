@@ -1,0 +1,61 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeStufenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-06 10:54:03 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-06 10:54:03 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-06 10:54:04 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-06 10:54:05 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' started (Iteration 1 of 3).
+2026-12-06 11:54:37.381 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 11:55:55.080 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' passed (90.001 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' started (Iteration 1 of 3).
+2026-12-06 11:56:06.114 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 11:56:45.881 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' passed (47.587 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' started (Iteration 1 of 3).
+2026-12-06 11:56:53.635 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 11:57:26.055 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' passed (44.733 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' started (Iteration 1 of 3).
+2026-12-06 11:57:38.384 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 11:58:11.165 xcodebuild[60038:120942951] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' passed (43.841 seconds).
+Test Suite 'ChallengeStufenUITests' passed at 2026-12-06 11:58:22.177.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-06 11:58:22.178.
+Test Suite 'Selected tests' passed at 2026-12-06 11:58:22.179.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

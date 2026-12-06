@@ -86,6 +86,8 @@ struct ClaudeChallenge: Equatable {
     }
     let itemId: String; let revision: Int; let title: String; let symbol: String; let description: String?
     let startDate: String; let days: Int; let impulses: [Impulse]
+    /// #175: Dauer je Stufe bei mindestens zwei Stufen (`days` = Summe, `impulses` aneinandergehaengt); sonst nil.
+    var stageDays: [Int]? = nil
 }
 
 struct ClaudeWithdrawal: Equatable { let itemId: String?; let packageId: String? }
@@ -375,44 +377,55 @@ struct ClaudeDelivery: Equatable {
         return ClaudeCard(text: text, answer: .init(type: kind, note: a["note"] as? Bool, min: low, max: high), fulfilled: fulfilled)
     }
 
-    /// #63-2: Nur eine Stufe mit Impulsen; mehrere Stufen oder ein Ziel sind (noch) nicht unterstuetzt, vor allen Einzelpruefungen.
+    /// #63-2/#175: Impuls-Stufen nacheinander; ein Ziel in irgendeiner Stufe ist (noch, S8) nicht unterstuetzt, vor allen Einzelpruefungen.
     private static func readChallenge(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeItem {
-        let stages = try Field.array(r, "stages")
-        if stages.count > 1 { return .unsupported(kind: "challenge") }
-        guard let first = stages.first else { throw cannotRead("Die Challenge hat keine Stufe.") }
-        let stage = try Field.object(first, "stages")
-        guard let rawContent = stage["content"] else { throw cannotRead("Pflichtfeld \"content\" fehlt.") }
-        let content = try Field.object(rawContent, "content")
-        let type = try Field.string(content, "type")
-        if type == "goal" { return .unsupported(kind: "challenge") }
-        guard type == "impulses" else { throw cannotRead("Unbekannter Inhalt \"\(type)\" der Challenge.") }
-        let days = try Field.int(stage, "days")
-        var impulses: [ClaudeChallenge.Impulse] = []
-        for entry in try Field.array(content, "impulses") {
-            let o = try Field.object(entry, "impulses")
-            guard Set(o.keys).isSubset(of: ["text", "moment", "question", "kind"]),
-                  let moment = ClaudeChallenge.Impulse.Moment(rawValue: try Field.string(o, "moment")) else {
-                throw cannotRead("Ein Impuls der Challenge ist nicht lesbar.")
-            }
-            let kind = o["kind"] == nil ? ClaudeChallenge.Impulse.Kind.impulse
-                : ClaudeChallenge.Impulse.Kind(rawValue: try Field.string(o, "kind"))
-            let question = o["question"] == nil ? nil : try Field.string(o, "question")
-            let text = try Field.string(o, "text")
-            guard let kind, kind == .impulse || question == nil else {
-                throw cannotRead("Ein Tag der Challenge hat eine unbekannte Art oder ein unzulässiges Feld \"question\".")
-            }
-            guard kind == .impulse || (1...300).contains(text.count) else {
-                throw cannotRead("Die Frage eines Tages ist leer oder länger als 300 Zeichen.")
-            }
-            impulses.append(ClaudeChallenge.Impulse(text: text, moment: moment, question: question, kind: kind))
+        var contents: [(stage: [String: Any], content: [String: Any])] = []
+        for entry in try Field.array(r, "stages") {
+            let stage = try Field.object(entry, "stages")
+            guard let rawContent = stage["content"] else { throw cannotRead("Pflichtfeld \"content\" fehlt.") }
+            contents.append((stage, try Field.object(rawContent, "content")))
         }
-        guard impulses.count == days else { throw cannotRead("Die Challenge braucht genau einen Impuls je Tag.") }
+        guard !contents.isEmpty else { throw cannotRead("Die Challenge hat keine Stufe.") }
+        for c in contents where try Field.string(c.content, "type") == "goal" { return .unsupported(kind: "challenge") }
+        var stageDays: [Int] = []
+        var impulses: [ClaudeChallenge.Impulse] = []
+        for (stage, content) in contents {
+            let type = try Field.string(content, "type")
+            guard type == "impulses" else { throw cannotRead("Unbekannter Inhalt \"\(type)\" der Challenge.") }
+            let days = try Field.int(stage, "days")
+            var stageImpulses: [ClaudeChallenge.Impulse] = []
+            for entry in try Field.array(content, "impulses") { stageImpulses.append(try readImpulse(entry)) }
+            guard stageImpulses.count == days else { throw cannotRead("Die Challenge braucht genau einen Impuls je Tag.") }
+            stageDays.append(days)
+            impulses += stageImpulses
+        }
         let start = try Field.string(r, "startDate")
         guard isCalendarDay(start) else { throw cannotRead("Das Startdatum der Challenge ist kein Kalendertag.") }
         return .challenge(ClaudeChallenge(
             itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
             title: try Field.string(r, "title"), symbol: try Field.string(r, "symbol"),
-            description: r["description"] as? String, startDate: start, days: days, impulses: impulses))
+            description: r["description"] as? String, startDate: start, days: stageDays.reduce(0, +), impulses: impulses,
+            stageDays: stageDays.count > 1 ? stageDays : nil))
+    }
+
+    /// Ein Tag einer Impuls-Stufe (Impuls oder Frage, #170).
+    private static func readImpulse(_ entry: Any) throws(ClaudeDeliveryError) -> ClaudeChallenge.Impulse {
+        let o = try Field.object(entry, "impulses")
+        guard Set(o.keys).isSubset(of: ["text", "moment", "question", "kind"]),
+              let moment = ClaudeChallenge.Impulse.Moment(rawValue: try Field.string(o, "moment")) else {
+            throw cannotRead("Ein Impuls der Challenge ist nicht lesbar.")
+        }
+        let kind = o["kind"] == nil ? ClaudeChallenge.Impulse.Kind.impulse
+            : ClaudeChallenge.Impulse.Kind(rawValue: try Field.string(o, "kind"))
+        let question = o["question"] == nil ? nil : try Field.string(o, "question")
+        let text = try Field.string(o, "text")
+        guard let kind, kind == .impulse || question == nil else {
+            throw cannotRead("Ein Tag der Challenge hat eine unbekannte Art oder ein unzulässiges Feld \"question\".")
+        }
+        guard kind == .impulse || (1...300).contains(text.count) else {
+            throw cannotRead("Die Frage eines Tages ist leer oder länger als 300 Zeichen.")
+        }
+        return ClaudeChallenge.Impulse(text: text, moment: moment, question: question, kind: kind)
     }
 
     /// `JJJJ-MM-TT` und ein echter Tag im gregorianischen Kalender (zeitzonenfest in UTC geprueft).
