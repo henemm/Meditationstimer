@@ -1,0 +1,99 @@
+<title>Sperrbildschirm bei Meditationen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday
+   IDEA the real iPhone lock screen: banner on wallpaper, same type and sizes as the widget code
+   PICTURE three situations side by side, today vs. draft vs. alternative
+   COLOUR app ground, banner black glass, workout orange #ff9500 as accent
+   TYPE system SF (rounded digits) as on the device
+   LAYOUT one row per situation: Heute | Entwurf | Alternative; stack below 720px */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#0b0b0d);--ink:light-dark(#141417,#efeff3);--muted:light-dark(#5d5d66,#a3a3ad);--line:light-dark(#dcdce3,#2b2b31);--pick:light-dark(#fff1de,#33240f);--acc:light-dark(#b85f00,#ffb143)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:21px;margin:0}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+.lead{display:grid;gap:10px}
+section{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;display:grid;gap:8px;align-content:start}
+figcaption{font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink)}
+.rec{outline:2px solid var(--acc);outline-offset:6px;border-radius:22px}
+.tag{font-size:13px;font-weight:700;color:var(--acc)}
+/* Sperrbildschirm-Ausschnitt */
+.wall{border-radius:22px;padding:22px 12px;background:linear-gradient(160deg,#c9b8a2,#6f5a49 55%,#3a3340)}
+.la{background:rgba(20,20,22,.86);border-radius:20px;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;min-height:76px;font-family:ui-rounded,-apple-system,system-ui,sans-serif}
+.la .big{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.la .small{font-size:24px;font-weight:500;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+.la .stack{display:grid;gap:2px}
+.la .lbl{font-size:15px;font-weight:600;color:#ffb143;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la .hint{font-size:13px;color:rgba(255,255,255,.65)}
+.ico{width:40px;height:40px;border-radius:50%;background:rgba(255,149,0,.28);display:grid;place-items:center;flex:none;font-size:18px}
+.center{flex:1;text-align:center}
+.shot{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.qs{display:grid;gap:8px;background:var(--pick);border-radius:16px;padding:18px 20px}
+.qs ol{margin:0;padding-left:20px;display:grid;gap:6px}
+ul.txt{margin:0;padding-left:20px;display:grid;gap:4px}
+</style>
+
+<style>.ico.g{background:rgba(52,199,89,.28)}.la .hint2{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lead">
+    <h1>Sperrbildschirm: jede Meditation zeigt Abschnitt und Zeit</h1>
+    <p class="muted">Schritt 11 von 11 (#202). Grundlage ist die Anzeige der Workouts von G9: farbige Zeile oben, große Zeit links, kleine Zeit rechts. Die Zeile nimmt den Text, den der Abspieler in der App schon heute über dem Ring zeigt. Kein neuer Text, kein neues Feld in der Beschreibung. Mockups in den Farben der Live Activity; die Dynamic Island zeigt dieselben Angaben untereinander.</p>
+  </div>
+
+  <section>
+    <h2>1 · Atem-Abschnitt (Wim-Hof-Runden, 30 Atemzüge)</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><div class="ico g">↑</div><span class="big">6:15</span></div></div><figcaption><b>Heute:</b> Pfeil der Atemphase und die Restzeit der ganzen Sitzung. Kein Abschnitt; die Zeit stimmt nicht, weil das Anhalten darin mit 0 zählt.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">Abschnitt 1 von 9 · 2-0-2</span><span class="big">1:12</span></div></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> Genau die Anzeige der Workouts: oben der Abschnitt wie in der App, groß die Restzeit des Abschnitts. Die Gesamtzeit fehlt, solange noch ein Anhalten kommt, weil sie dann nicht stimmen kann (wie bei Workouts mit Wiederholungen).</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="ico g">↑</div><div class="stack"><span class="lbl">Abschnitt 1 von 9 · 2-0-2</span><span class="big">1:12</span></div></div></div><figcaption><b>Alternative:</b> Wie der Entwurf, aber der Pfeil der Atemphase bleibt links. Etwas mehr Bau am Sperrbildschirm, dafür siehst du dort weiter Ein- und Ausatmen.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Halten bis Tippen</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><div class="ico g">→</div><span class="big">4:16</span></div></div><figcaption><b>Heute:</b> Die Restzeit läuft weiter ab, obwohl die Sitzung steht, bis du tippst. Danach springt sie.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">Abschnitt 2 von 9 · Luft anhalten</span><span class="big">0:47</span></div></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> Zeile „Luft anhalten“ wie in der App, groß die Zeit seit Beginn des Anhaltens, sie zählt hoch. Das Anzeigeelement wird nicht grau, auch wenn du lange hältst.</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="stack"><span class="lbl">Abschnitt 2 von 9</span><span class="big" style="font-size:28px">Halten bis Tippen</span></div></div></div><figcaption><b>Alternative:</b> Statt einer Zeit groß „Halten bis Tippen“ (Text gibt es in der App schon). Du siehst nicht, wie lange du schon hältst.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>3 · Stille (Zazen 25, Abschnitt „Sitzen“)</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><div class="ico g">↑</div><span class="big">23:10</span></div></div><figcaption><b>Heute:</b> Pfeil „Einatmen“, obwohl Stille ist, und nur die Restzeit der Sitzung.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">Abschnitt 1 von 2 · Sitzen</span><span class="big">21:10</span></div><span class="small">23:10</span></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> Kein Pfeil mehr. Zeile mit Titel, groß die Restzeit des Abschnitts, rechts klein die Restzeit der Sitzung. Die Glocken zählen nicht als eigener Abschnitt.</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="ico g">🧘</div><div class="stack"><span class="lbl">Abschnitt 1 von 2 · Sitzen</span><span class="big">21:10</span></div><span class="small">23:10</span></div></div><figcaption><b>Alternative:</b> Statt des Pfeils das Meditations-Zeichen wie bei der offenen Meditation.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>4 · Satz je Abschnitt (Körperreise am Abend)</h2>
+    <div class="row">
+      <figure><div class="wall"><div class="la"><div class="ico g">↑</div><span class="big">8:35</span></div></div><figcaption><b>Heute:</b> Wie bei Zazen: Pfeil und Restzeit der Sitzung.</figcaption></figure>
+      <figure class="rec"><div class="wall"><div class="la"><div class="stack"><span class="lbl">Abschnitt 3 von 8 · Oberschenkel</span><span class="big">1:05</span></div><span class="small">8:35</span></div></div><figcaption><span class="tag">Empfehlung</span><br><b>Entwurf:</b> Nur Abschnitt und Zeit, ohne den Satz. Der Satz steht weiter in der App unter dem Ring; auf dem Sperrbildschirm wäre er bei längeren Sätzen abgeschnitten.</figcaption></figure>
+      <figure><div class="wall"><div class="la"><div class="stack"><span class="lbl">Abschnitt 3 von 8 · Oberschenkel</span><span class="hint2">Spüre, wie die Oberschenkel aufliegen.</span><span class="big">1:05</span></div><span class="small">8:35</span></div></div><figcaption><b>Alternative:</b> Der Satz als dritte Zeile, einzeilig gekürzt.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was gleich bleibt</h2>
+    <ul class="txt">
+      <li>Workouts zeigen alles wie bisher (G9).</li>
+      <li>Keine neue Einstellung, kein neuer Text in der App; alle Zeilen stammen aus der Anzeige über dem Ring.</li>
+      <li>Beendest du die Sitzung oder ist sie zu Ende, verschwindet die Anzeige wie heute.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
