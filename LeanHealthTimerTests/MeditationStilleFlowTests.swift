@@ -53,11 +53,18 @@ final class MeditationStilleFlowTests: XCTestCase {
 
     /// Ausgerollter Ablauf als "cue seconds" (Stille-Stuecke mit Dauer 0 fallen weg, sie sind kein Ablaufinhalt).
     private func flat(_ spec: FlowSpec) -> [String] {
-        spec.sections.flatMap { section in
-            Array(repeating: section.steps, count: max(section.rounds, 0)).flatMap { $0 }
+        // In Einzelschritten mit festen Typen: als Kette braucht der Typpruefer von Xcode 26 zu lange (CI, #211).
+        var result: [String] = []
+        for section in spec.sections {
+            for _ in 0..<max(section.rounds, 0) {
+                for step in section.steps where !(step.cue == .rest && step.seconds == 0) {
+                    let cue: String = step.cue.rawValue
+                    let seconds: String = String(describing: step.seconds)
+                    result.append(cue + " " + seconds)
+                }
+            }
         }
-        .filter { !($0.cue == .rest && $0.seconds == 0) }
-        .map { "\($0.cue.rawValue) \($0.seconds)" }
+        return result
     }
 
     private func json<T: Encodable>(_ value: T) throws -> Json {
