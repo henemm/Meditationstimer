@@ -8,8 +8,8 @@
 
 Claude liefert eine Challenge auf Zeit mit **einer** Stufe, deren Tagesinhalt eine Folge von Achtsamkeits-Impulsen ist (ein Impuls je
 Tag). Die App zeigt sie im Tracker-Reiter unter „Heute“ und als Leiste über dem Kalender (B5b). Claude liest den Fortschritt und die
-Notizen zu seinen Impulsen und baut im nächsten Gespräch darauf auf (PO-Entscheidung „Impuls-Notizen“). Mehrere Stufen und Tagesziele
-auf Trackern folgen in B6a; das Format ist dafür schon als Liste von Stufen angelegt.
+Notizen zu seinen Impulsen und baut im nächsten Gespräch darauf auf (PO-Entscheidung „Impuls-Notizen“). Seit #175 (S7) liest die App 1–6 Impuls-Stufen nacheinander (Abschnitt 4d); Tagesziele
+auf Trackern (Ziel-Stufen) folgen später; das Format ist dafür schon als Liste von Stufen angelegt.
 
 ## 2. Lieferformat: neue Art `challenge`
 
@@ -22,7 +22,7 @@ Erweiterung von Fassung 1 wie in B4a begründet (noch keine App nimmt Fassung 1 
 | `symbol` | ja | Symbol wie bei Programmen |
 | `description` | nein | mehrzeilig 1–500 |
 | `startDate` | ja | Datum `JJJJ-MM-TT` (Kalendertag des Geräts), echtes Kalenderdatum, sonst `INVALID_DATE`. Frühestens der Tag vor dem UTC-Tag von `createdAt` (Zeitzonen-Spielraum), sonst `START_IN_PAST`; höchstens 30 Tage danach, sonst `OUT_OF_RANGE`. |
-| `stages` | ja | Liste mit genau **einer** Stufe (B5a; sonst `LIST_SIZE`). **Ab B6a 1–6 Stufen und Ziel-Stufen, siehe `claude-gewohnheit-stufenplan.md`.** |
+| `stages` | ja | Liste mit 1–6 Impuls-Stufen, zusammen höchstens 90 Tage (seit #175, Abschnitt 4d; vorher genau eine, B5a). **Ab B6a 1–6 Stufen und Ziel-Stufen, siehe `claude-gewohnheit-stufenplan.md`.** |
 
 Stufe:
 
@@ -125,6 +125,17 @@ Details: `DOCS/specs/features/feature-210-loeschen-beenden.md`.
 - Rücknahme (`withdrawal`) auf eine beendete Challenge ist `.noEffect`. Der Zustand für den Dienst (ClaudeSync) enthält sie nicht mehr.
 - Keine Grabstein-Liste: Liefert Claude dieselbe `itemId` mit neuer `deliveryId` erneut, entsteht der Rahmen wieder (gewollt).
 - Kein neues Feld im Lieferformat, keine Änderung unter `server/`; Beispieldatei `Contracts/deliveries/valid/challenge-handy-essen.json`.
+
+## 4d. App-Seite: Impuls-Stufen nacheinander (#175, Epic #160 S7, 2026-12-06)
+
+Details: `DOCS/specs/features/feature-175-karte-stufen.md`. Code: `Services/ChallengeStages.swift`.
+
+- Die App liest 1–6 Impuls-Stufen (je Stufe eigene `days`, Summe höchstens 90) aus dem Lieferformat (`ClaudeDelivery.readChallenge`,
+  `stageDays`). Ziel-Stufen (Minuten, Tracker) bleiben nicht unterstützt.
+- `ChallengeStages` bestimmt aus dem aktuellen Tag die Position: Stufe X von Y, Tag N von M (M = Tage der laufenden Stufe).
+- Heute-Karte (`ChallengeTodayCard`): Kopfzeile „Stufe X von Y · Tag N von M“ und nur die Punkte der laufenden Stufe; bei einer
+  einzigen Stufe bleibt die bisherige Kopfzeile.
+- Kein neues Feld im Lieferformat; Vertrag `DOCS/vertrag/lieferformat.md` ist fortgeschrieben.
 
 ## 5. Fertig, wenn
 

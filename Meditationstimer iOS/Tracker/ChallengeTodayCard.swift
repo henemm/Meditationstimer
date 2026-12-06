@@ -24,6 +24,8 @@ struct ChallengeTodayItem: Equatable, Identifiable {
     var trackerID: UUID? = nil
     var scaleValue: Int? = nil
     var noteAllowed = true
+    /// #175: Stufe und Tag in der Stufe, nur laufend und bei mindestens zwei Stufen.
+    var stagePosition: ChallengeStages.Position? = nil
     var id: String { itemId }
 }
 
@@ -54,7 +56,10 @@ enum ChallengeTodayState {
             if !p.isFinished {
                 let isDone = [.done, .madeUp].contains(p.dayList.last?.status)
                 let note = notesByItemId[id]?.first { calendar.isDate($0.key, inSameDayAs: todayKey) }?.value
-                return make(.running, isDone: isDone, note: isDone ? note : nil, dots: dots(p))
+                let position = ChallengeStages.position(stageDays: frame.stageDays, total: p.totalDays, day: p.day)
+                var item = make(.running, isDone: isDone, note: isDone ? note : nil, dots: dots(p, stage: position))
+                item.stagePosition = position
+                return item
             }
             return calendar.date(byAdding: .day, value: 1, to: p.lastDay) == todayKey ? make(.closing) : nil
         }
@@ -88,8 +93,10 @@ enum ChallengeTodayState {
     }
 
     /// Je Tag ein Punkt: erledigt gruen, heute offen blau, sonst (ausgelassen oder kuenftig) neutral.
-    private static func dots(_ p: ChallengeProgress) -> [ChallengeTodayItem.Dot] {
-        (0..<p.totalDays).map { i in
+    /// #175: Mit Stufe nur die Tage der laufenden Stufe.
+    private static func dots(_ p: ChallengeProgress, stage: ChallengeStages.Position?) -> [ChallengeTodayItem.Dot] {
+        let first = stage.map { min(p.day, p.totalDays) - $0.dayInStage } ?? 0
+        return (first..<(first + (stage?.stageLength ?? p.totalDays))).map { i in
             guard i < p.dayList.count else { return .neutral }
             let status = p.dayList[i].status
             return status == .open ? .today : status == .skipped ? .neutral : .done
@@ -221,12 +228,20 @@ struct ChallengeTodayCard: View {
             Spacer()
             if item.phase != .closing {
                 Text(isCard ? LocalizedStringKey("täglich") : item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
-                     : isQuestion ? LocalizedStringKey("Frage · Tag \(item.day) von \(item.totalDays)")
-                     : LocalizedStringKey("Tag \(item.day) von \(item.totalDays)"))
+                     : dayLabel)
                     .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
                 endMenu
             }
         }
+    }
+
+    /// "Tag x von y"; #175 mit Stufe "Stufe s von n · Tag d von D" (D = Laenge der laufenden Stufe); an Frage-Tagen mit "Frage · ".
+    private var dayLabel: LocalizedStringKey {
+        guard let s = item.stagePosition else {
+            return isQuestion ? "Frage · Tag \(item.day) von \(item.totalDays)" : "Tag \(item.day) von \(item.totalDays)"
+        }
+        return isQuestion ? "Frage · Stufe \(s.stage) von \(s.count) · Tag \(s.dayInStage) von \(s.stageLength)"
+            : "Stufe \(s.stage) von \(s.count) · Tag \(s.dayInStage) von \(s.stageLength)"
     }
 
     /// #210: "…" mit genau einem Eintrag; Beenden erst nach der Rueckfrage.

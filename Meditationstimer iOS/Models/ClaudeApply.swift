@@ -77,6 +77,7 @@ struct ClaudeStoredChallenge: Codable, Equatable {
     var days: Int
     var impulses: [ClaudeChallenge.Impulse]
     var claude: ClaudeOrigin
+    var stageDays: [Int]? = nil   // #175: Dauer je Stufe (nil bei einer Stufe und in Altdaten)
 }
 
 struct ClaudeApplyState: Codable, Equatable {
@@ -353,7 +354,8 @@ func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout Cl
 /// Neue `itemId` anhaengen, hoehere Revision ersetzt den Rahmen an derselben Stelle, sonst ohne Wirkung.
 func applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
     let stored = ClaudeStoredChallenge(title: c.title, symbol: c.symbol, description: c.description, startDate: c.startDate,
-                                       days: c.days, impulses: c.impulses, claude: origin(c.itemId, c.revision, d))
+                                       days: c.days, impulses: c.impulses, claude: origin(c.itemId, c.revision, d),
+                                       stageDays: c.stageDays)
     if let i = state.challenges.firstIndex(where: { $0.claude.itemId == c.itemId }) {
         if c.revision <= state.challenges[i].claude.revision { return .noEffect }
         state.challenges[i] = stored

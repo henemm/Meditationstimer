@@ -1,0 +1,162 @@
+{
+  "description": "Meditation einüben: drei Stufen mit 7, 7 und 14 Tagen, 28 Impulse.",
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "8b2d4f6a-0e3a-4b79-a1d5-e2f3a4b5c6d7",
+    "source": "claude",
+    "createdAt": "2026-12-06T18:00:00Z",
+    "why": "Meditation in drei Stufen: ankommen, den Atem begleiten, eine eigene Gewohnheit finden.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.meditation-einueben-s7m8q3",
+        "revision": 1,
+        "title": "Meditation einüben",
+        "symbol": "🧘",
+        "description": "Von einer ruhigen Minute zur eigenen Gewohnheit.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Setz dich heute eine Minute hin und spür, wie du sitzt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Spür heute eine Minute, wo dein Körper den Boden oder Stuhl berührt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Hör heute eine Minute einfach zu, was um dich herum zu hören ist.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Schließ heute für eine Minute die Augen und spür, wie du dich fühlst.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Lass heute eine Minute deine Schultern sinken und bleib einfach sitzen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Spür heute eine Minute, wie sich deine Hände anfühlen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Atme heute eine Minute ruhig, ohne etwas zu verändern.",
+                  "moment": "day"
+                }
+              ]
+            }
+          },
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Zähle heute fünf Atemzüge und beginne danach neu, wenn du magst.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Spür heute den Atem an der Nase und begleite ihn eine Minute lang.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Zähle heute beim Ausatmen bis zehn und fang dann gern wieder bei eins an.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Spür heute, wie sich der Bauch beim Atmen hebt und senkt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Wenn deine Gedanken heute abschweifen, bemerke es freundlich und kehre zum Atem zurück.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Begleite heute zwei Minuten lang jeden Atemzug mit einem leisen Wort: ein, aus.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Setz dich heute drei Minuten hin und lass den Atem kommen und gehen.",
+                  "moment": "day"
+                }
+              ]
+            }
+          },
+          {
+            "days": 14,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Probiere heute eine Meditation direkt nach dem Aufstehen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Setz dich heute dorthin, wo du dich wohlfühlst.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Probiere heute eine ruhige Minute vor dem Mittagessen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Setz dich heute nach der Arbeit kurz hin, bevor du weitermachst.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Probiere heute eine Meditation draußen oder am offenen Fenster.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Setz dich heute vor dem Schlafen kurz zu dir.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Such dir heute einen Moment aus, der sich für dich passend anfühlt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Probiere heute, vor dem ersten Blick aufs Handy kurz zu sitzen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Setz dich heute an einen anderen Platz als sonst und spür den Unterschied.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Probiere heute eine Meditation zu der Zeit, die dir bisher am besten gefallen hat.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Nimm dir heute so viele Minuten, wie sich gut anfühlen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Schau heute, welcher Zeitpunkt sich für dich am leichtesten anfühlt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Was hat sich beim Sitzen für dich verändert?",
+                  "moment": "day"
+                },
+                {
+                  "text": "Wann und wo sitzt du am liebsten? Setz dich heute genau dorthin.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

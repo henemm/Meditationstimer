@@ -1,0 +1,161 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeStufenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-06 10:05:14 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-06 10:05:15 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-06 10:05:15 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-06 10:05:16 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' started (Iteration 1 of 3).
+2026-12-06 11:05:53.238 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-4c93c0 fehlt (Lieferung angenommen?)
+2026-12-06 11:06:44.189 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' failed (58.033 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' started (Iteration 2 of 3).
+2026-12-06 11:06:50.691 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-b856f4 fehlt (Lieferung angenommen?)
+2026-12-06 11:07:38.868 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' failed (54.674 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' started (Iteration 3 of 3).
+2026-12-06 11:07:45.368 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-14d362 fehlt (Lieferung angenommen?)
+2026-12-06 11:08:33.806 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' failed (54.652 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' started (Iteration 1 of 3).
+2026-12-06 11:08:40.015 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-1e0ffa fehlt (Lieferung angenommen?)
+2026-12-06 11:09:28.273 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' failed (54.158 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' started (Iteration 2 of 3).
+2026-12-06 11:09:34.173 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-9e2cc6 fehlt (Lieferung angenommen?)
+2026-12-06 11:10:22.524 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' failed (54.263 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' started (Iteration 3 of 3).
+2026-12-06 11:10:28.433 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-b27d61 fehlt (Lieferung angenommen?)
+2026-12-06 11:11:16.890 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' failed (54.879 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' started (Iteration 1 of 3).
+2026-12-06 11:11:23.320 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-0a9725 fehlt (Lieferung angenommen?)
+2026-12-06 11:12:11.501 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' failed (54.176 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' started (Iteration 2 of 3).
+2026-12-06 11:12:17.492 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-447fb9 fehlt (Lieferung angenommen?)
+2026-12-06 11:13:05.664 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' failed (54.169 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' started (Iteration 3 of 3).
+2026-12-06 11:13:11.663 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-0a53ca fehlt (Lieferung angenommen?)
+2026-12-06 11:13:59.975 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' failed (54.596 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' started (Iteration 1 of 3).
+2026-12-06 11:14:06.258 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-124fc6 fehlt (Lieferung angenommen?)
+2026-12-06 11:14:54.731 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' failed (54.462 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' started (Iteration 2 of 3).
+2026-12-06 11:15:00.717 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-5e2f6e fehlt (Lieferung angenommen?)
+2026-12-06 11:15:49.093 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' failed (54.327 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' started (Iteration 3 of 3).
+2026-12-06 11:15:55.050 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-b6a28f fehlt (Lieferung angenommen?)
+2026-12-06 11:16:43.225 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' failed (54.522 seconds).
+Test Suite 'ChallengeStufenUITests' failed at 2026-12-06 11:16:49.555.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 11:16:49.561.
+Test Suite 'Selected tests' failed at 2026-12-06 11:16:49.562.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-06 11:05:53.238 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-4c93c0 fehlt (Lieferung angenommen?)
+2026-12-06 11:06:44.189 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' failed (58.033 seconds).
+2026-12-06 11:06:50.691 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-b856f4 fehlt (Lieferung angenommen?)
+2026-12-06 11:07:38.868 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' failed (54.674 seconds).
+2026-12-06 11:07:45.368 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-14d362 fehlt (Lieferung angenommen?)
+2026-12-06 11:08:33.806 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' failed (54.652 seconds).
+2026-12-06 11:08:40.015 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-1e0ffa fehlt (Lieferung angenommen?)
+2026-12-06 11:09:28.273 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' failed (54.158 seconds).
+2026-12-06 11:09:34.173 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-9e2cc6 fehlt (Lieferung angenommen?)
+2026-12-06 11:10:22.524 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' failed (54.263 seconds).
+2026-12-06 11:10:28.433 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-b27d61 fehlt (Lieferung angenommen?)
+2026-12-06 11:11:16.890 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' failed (54.879 seconds).
+2026-12-06 11:11:23.320 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-0a9725 fehlt (Lieferung angenommen?)
+2026-12-06 11:12:11.501 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' failed (54.176 seconds).
+2026-12-06 11:12:17.492 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-447fb9 fehlt (Lieferung angenommen?)
+2026-12-06 11:13:05.664 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' failed (54.169 seconds).
+2026-12-06 11:13:11.663 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-0a53ca fehlt (Lieferung angenommen?)
+2026-12-06 11:13:59.975 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' failed (54.596 seconds).
+2026-12-06 11:14:06.258 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-124fc6 fehlt (Lieferung angenommen?)
+2026-12-06 11:14:54.731 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' failed (54.462 seconds).
+2026-12-06 11:15:00.717 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-5e2f6e fehlt (Lieferung angenommen?)
+2026-12-06 11:15:49.093 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' failed (54.327 seconds).
+2026-12-06 11:15:55.050 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerUITests/ChallengeStufenUITests.swift:120: error: -[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag] : XCTAssertTrue failed - Karte challengeCard_claude.uitest-stufen-b6a28f fehlt (Lieferung angenommen?)
+2026-12-06 11:16:43.225 xcodebuild[11266:120671618] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' failed (54.522 seconds).
+Test Suite 'ChallengeStufenUITests' failed at 2026-12-06 11:16:49.555.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 11:16:49.561.
+Test Suite 'Selected tests' failed at 2026-12-06 11:16:49.562.
+

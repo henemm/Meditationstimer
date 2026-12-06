@@ -1,0 +1,6 @@
+# RED Unit-Tests #175 — echter xcodebuild-Lauf 2026-12-06T10:19:55Z, Stand d9ea36c, exit 65
+	Testing cancelled because the build failed.
+   |                       `- error: cannot find 'ChallengeStages' in scope
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-175-karte-stufen/LeanHealthTimerTests/ChallengeStagesTests.swift:18:23: error: cannot find 'ChallengeStages' in scope
+Testing failed:

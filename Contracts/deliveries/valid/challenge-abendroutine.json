@@ -1,0 +1,134 @@
+{
+  "description": "Abendroutine aufbauen: drei Stufen mit 5, 7 und 9 Tagen, 21 Impulse am Abend.",
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "9c3e5a7b-1f4b-4c8a-b2e6-f3a4b5c6d7e8",
+    "source": "claude",
+    "createdAt": "2026-12-06T18:00:00Z",
+    "why": "Eine ruhigere Abendroutine in drei Stufen aufbauen.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.abendroutine-s7a5r9",
+        "revision": 1,
+        "title": "Abendroutine aufbauen",
+        "symbol": "🌙",
+        "description": "Der Abend wird Schritt für Schritt ruhiger.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 5,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Lege heute eine halbe Stunde vor dem Schlafen das Handy aus der Hand.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Leg das Handy heute Abend in ein anderes Zimmer, wenn du magst.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Schau heute eine halbe Stunde vor dem Schlafen nicht mehr auf den Bildschirm.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Stell das Handy heute Abend auf lautlos und leg es zur Seite.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Lass das Handy heute Abend im Flur liegen, wenn du ins Bett gehst.",
+                  "moment": "evening"
+                }
+              ]
+            }
+          },
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Dimme heute Abend das Licht, sobald es dunkel wird.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Trink heute Abend einen Tee in Ruhe.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Lüfte heute Abend kurz und genieße die frische Luft.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Zünde heute Abend eine Kerze an, wenn du magst.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Leg dir heute Abend etwas Bequemes zurecht.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Hör heute Abend zehn Minuten leise Musik.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Räum heute Abend nur eine Kleinigkeit weg und lass den Rest liegen.",
+                  "moment": "evening"
+                }
+              ]
+            }
+          },
+          {
+            "days": 9,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Schreibe heute drei Sätze zum Tag auf.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Atme vor dem Einschlafen fünf Mal ruhig aus.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Denk heute vor dem Einschlafen an eine Sache, die gut war.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Dehne dich heute Abend eine Minute sanft im Bett oder davor.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Schreibe heute auf, was du morgen nicht vergessen willst, und leg es zur Seite.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Sag dir heute vor dem Schlafen leise: Der Tag ist gut genug.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Spür heute vor dem Einschlafen, wie dein Körper aufliegt.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Atme heute Abend dreimal tief ein und langsam aus.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Such dir heute aus, welcher Teil der Abendroutine dir am besten gefällt.",
+                  "moment": "evening"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}
