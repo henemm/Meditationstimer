@@ -106,4 +106,18 @@ final class ChallengeTrackerFilterTests: XCTestCase {
         XCTAssertEqual(Set(strip.map(\.name)), Set(expectedStrip.map(\.name)))
         XCTAssertTrue(strip.contains { $0.name == "Wasser von Claude" })
     }
+
+    /// Verhalten (#173 AC-7): Ein Karten-Tracker bleibt im Filter fuer Kalender, Tagesblatt und Auswahl sichtbar;
+    /// nur die Gewohnheiten-Liste im Tracker-Reiter blendet ihn aus (`ChallengeTodayState.listTrackers`).
+    func testChallengeFilterStillIncludesCardTracker() throws {
+        let card = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        make("Eigener")
+        try context.save()
+
+        let visible = try context.fetch(FetchDescriptor<Tracker>(predicate: ChallengeTrackerFilter.visible))
+        XCTAssertTrue(visible.contains { $0.id == card.id }, "Karten-Tracker muss im Filter bleiben")
+        XCTAssertNotNil(card.claudeOrigin?.card)
+        let all = try context.fetch(FetchDescriptor<Tracker>())
+        XCTAssertFalse(ChallengeTodayState.listTrackers(from: all).contains { $0.id == card.id })
+    }
 }

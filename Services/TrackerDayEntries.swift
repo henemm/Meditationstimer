@@ -91,11 +91,14 @@ enum TrackerDayEntries {
         return a.name < b.name
     }
 
+    private static func isScaleCard(_ tracker: Tracker) -> Bool { tracker.claudeOrigin?.card?.answer.type == .scale }
+
     private static func entry(for tracker: Tracker, logs: [TrackerLog]) -> Entry? {
         guard let latest = logs.max(by: { $0.timestamp < $1.timestamp }) else { return nil }
         let value = displayValue(for: tracker, logs: logs, latest: latest)
         // Level-Logs speichern "Icon Label" selbst als Notiz: gleicht sie dem Anzeigewert, ist es keine Notiz
-        let note = latest.note.flatMap { $0.isEmpty || $0 == value ? nil : $0 }
+        var note = latest.note.flatMap { $0.isEmpty || $0 == value ? nil : $0 }
+        if isScaleCard(tracker) { note = note.map { "„\($0)“" } }   // #173: DayDetailSheet bleibt unveraendert
         return Entry(value: value, note: note, time: latest.timestamp)
     }
 
@@ -103,6 +106,7 @@ enum TrackerDayEntries {
         switch tracker.effectiveValueType {
         case .levels(let levels):
             let id = latest.value ?? 0
+            if isScaleCard(tracker) { return String(format: NSLocalizedString("%lld von 5", comment: "Skala-Karte im Tagesblatt"), id) }
             if let level = levels.first(where: { $0.id == id }) {
                 return "\(level.icon) \(level.localizedLabel)"
             }

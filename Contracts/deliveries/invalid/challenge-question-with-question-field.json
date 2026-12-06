@@ -1,0 +1,49 @@
+{
+  "description": "Frage-Tag mit zusätzlichem Feld question.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5e7a9c1b-3d5f-4a7b-9c2e-1f3a5b7c9d1e",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.abendrueckblick-s6k2b3",
+        "revision": 1,
+        "title": "Abendrückblick",
+        "symbol": "🌙",
+        "description": "Vierzehn Abende, jeden Abend eine Frage.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 1,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "kind": "question",
+                  "text": "Was hat dich heute zum Lächeln gebracht?",
+                  "question": "Und weiter?",
+                  "moment": "evening"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_UNKNOWN",
+        "path": "/items/0/stages/0/content/impulses/0/question"
+      }
+    ],
+    "reason": "Bei kind question steht die Frage in text.",
+    "remedy": "question weglassen.",
+    "schemaRejects": true
+  }
+}

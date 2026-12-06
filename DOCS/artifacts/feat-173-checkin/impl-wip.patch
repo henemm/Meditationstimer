@@ -1,0 +1,492 @@
+diff --git a/Meditationstimer iOS/Localizable.xcstrings b/Meditationstimer iOS/Localizable.xcstrings
+index 21ba03f..1ba0309 100644
+--- a/Meditationstimer iOS/Localizable.xcstrings	
++++ b/Meditationstimer iOS/Localizable.xcstrings	
+@@ -46,6 +46,13 @@
+     "Abends" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abends"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Evening"}}}},
+     "Abschließen" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Abschließen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Complete"}}}},
+     "Erledigt" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Erledigt"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Done"}}}},
++    "Check-in" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Check-in"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Check-in"}}}},
++    "Frage" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Frage"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Question"}}}},
++    "täglich" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "täglich"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "daily"}}}},
++    "✓ %lld von 5" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "✓ %lld von 5"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "✓ %lld of 5"}}}},
++    "%lld von 5" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%lld von 5"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%lld of 5"}}}},
++    "Wie geht es dir heute?" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Wie geht es dir heute?"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "How are you today?"}}}},
++    "Eigene Frage, Antwort 1 bis 5" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Eigene Frage, Antwort 1 bis 5"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Your own question, answer 1 to 5"}}}},
+     "Tag %lld" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Tag %lld"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Day %lld"}}}},
+     "Notiz (freiwillig)" : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Notiz (freiwillig)"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Note (optional)"}}}},
+     "Startet am %@." : {"extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Startet am %@."}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Starts on %@."}}}},
+diff --git a/Meditationstimer iOS/Tabs/TrackerTab.swift b/Meditationstimer iOS/Tabs/TrackerTab.swift
+index 0e19a0a..aaeacf5 100644
+--- a/Meditationstimer iOS/Tabs/TrackerTab.swift	
++++ b/Meditationstimer iOS/Tabs/TrackerTab.swift	
+@@ -41,7 +41,8 @@ struct TrackerTab: View {
+             // BUG 1 FIX: Explicit .vertical axis prevents horizontal wobble
+             ScrollView(.vertical, showsIndicators: false) {
+                 VStack(spacing: 20) {
+-                    ChallengeTodaySection(items: challengeItems) { challengeSheetItem = $0 }
++                    ChallengeTodaySection(items: challengeItems, onOpen: { challengeSheetItem = $0 },
++                                          onEdit: { item in trackerToEdit = allTrackers.first { $0.id == item.trackerID } })
+ 
+                     // Unified Trackers Section (NoAlc + Custom Trackers)
+                     trackersSection
+@@ -58,7 +59,7 @@ struct TrackerTab: View {
+             .toolbar {
+                 // FEAT-tracker-drag-drop: EditButton for reordering (only with >1 trackers)
+                 ToolbarItem(placement: .topBarTrailing) {
+-                    if allTrackers.count > 1 {
++                    if listedTrackers.count > 1 {
+                         EditButton()
+                             .environment(\.editMode, $editMode)
+                     }
+@@ -93,9 +94,9 @@ struct TrackerTab: View {
+                 .padding(.horizontal, 4)
+ 
+             // All Trackers (including NoAlc) - sortable via drag & drop
+-            if !allTrackers.isEmpty {
++            if !listedTrackers.isEmpty {
+                 List {
+-                    ForEach(allTrackers) { tracker in
++                    ForEach(listedTrackers) { tracker in
+                         TrackerRow(tracker: tracker) {
+                             trackerToEdit = tracker
+                         }
+@@ -116,6 +117,9 @@ struct TrackerTab: View {
+         }
+     }
+ 
++    /// #173: Gewohnheiten-Liste ohne Check-ins (Liste, Hoehe, Sortieren, Verschieben)
++    private var listedTrackers: [Tracker] { ChallengeTodayState.listTrackers(from: allTrackers) }
++
+     private func reloadChallenges() {
+         challengeFrames = ClaudeStore.loadChallenges(from: .standard)
+         challengeToday = Date()
+@@ -132,6 +136,7 @@ struct TrackerTab: View {
+         }
+         return ChallengeTodayState.items(frames: challengeFrames, entryDaysByItemId: entries, notesByItemId: notes,
+                                          today: challengeToday, calendar: .current, locale: .current)
++            + ChallengeTodayState.checkInItems(trackers: allTrackers, today: challengeToday, calendar: .current)
+     }
+ 
+     // MARK: - List Height Calculation
+@@ -140,7 +145,7 @@ struct TrackerTab: View {
+     /// Level-based trackers need more height (3 rows) than counter trackers (1 row)
+     private func calculateListHeight() -> CGFloat {
+         var totalHeight: CGFloat = 0
+-        for tracker in allTrackers {
++        for tracker in listedTrackers {
+             // Check if tracker is level-based (has levels array)
+             if tracker.levels != nil && !(tracker.levels?.isEmpty ?? true) {
+                 // Level-based: header + buttons + status + GlassCard padding + list row insets
+@@ -157,7 +162,7 @@ struct TrackerTab: View {
+ 
+     private func moveTrackers(from source: IndexSet, to destination: Int) {
+         // Create mutable copy of current order
+-        var trackers = Array(allTrackers)
++        var trackers = listedTrackers
+ 
+         // Perform the move
+         trackers.move(fromOffsets: source, toOffset: destination)
+diff --git a/Meditationstimer iOS/Tracker/AddTrackerSheet.swift b/Meditationstimer iOS/Tracker/AddTrackerSheet.swift
+index 5442853..91afead 100644
+--- a/Meditationstimer iOS/Tracker/AddTrackerSheet.swift	
++++ b/Meditationstimer iOS/Tracker/AddTrackerSheet.swift	
+@@ -73,6 +73,18 @@ struct AddTrackerSheet: View {
+                     Text(NSLocalizedString("Track with intensity levels and joker system.", comment: "Level-based explanation"))
+                 }
+ 
++                // #173: Check-in (eigene Frage, Antwort 1 bis 5)
++                Section {
++                    ForEach(TrackerManager.presets(for: .checkIn)) { preset in
++                        PresetRow(preset: preset) {
++                            createTracker(from: preset)
++                        }
++                        .accessibilityIdentifier("addTrackerPreset_\(preset.name)")
++                    }
++                } header: {
++                    Text("Check-in")
++                }
++
+                 // Custom Tracker Section
+                 Section {
+                     Button(action: { showingCustomTracker = true }) {
+@@ -144,6 +156,9 @@ struct PresetRow: View {
+     }
+ 
+     private var modeDescription: String {
++        if preset.category == .checkIn {
++            return NSLocalizedString("Eigene Frage, Antwort 1 bis 5", comment: "Check-in preset subtitle")
++        }
+         // Level-based tracker takes precedence
+         if preset.levels != nil {
+             return NSLocalizedString("Levels with joker system", comment: "Level-based mode")
+diff --git a/Meditationstimer iOS/Tracker/ChallengeTodayCard.swift b/Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+index 92c78b5..726249d 100644
+--- a/Meditationstimer iOS/Tracker/ChallengeTodayCard.swift	
++++ b/Meditationstimer iOS/Tracker/ChallengeTodayCard.swift	
+@@ -9,6 +9,8 @@ import SwiftData
+ struct ChallengeTodayItem: Equatable, Identifiable {
+     enum Phase: Equatable { case upcoming, running, closing }
+     enum Dot: Equatable { case done, today, neutral }
++    /// #173: Antwortart der Tageskarte (Impuls, Notiz, Skala 1-5 plus Notiz)
++    enum AnswerKind: Equatable { case none, note, scale }
+     let itemId, title, symbol, startDate: String
+     let description: String?
+     let phase: Phase
+@@ -18,6 +20,9 @@ struct ChallengeTodayItem: Equatable, Identifiable {
+     let todayNote: String?
+     let dots: [Dot]
+     let startsOnText: String?
++    var answer: AnswerKind = .none
++    var trackerID: UUID? = nil
++    var scaleValue: Int? = nil
+     var id: String { itemId }
+ }
+ 
+@@ -39,7 +44,8 @@ enum ChallengeTodayState {
+                 return ChallengeTodayItem(itemId: id, title: frame.title, symbol: frame.symbol, startDate: frame.startDate,
+                                           description: frame.description, phase: phase, day: p.day,
+                                           totalDays: p.totalDays, impulse: impulse, isDone: isDone,
+-                                          todayNote: note, dots: dots, startsOnText: startsOn)
++                                          todayNote: note, dots: dots, startsOnText: startsOn,
++                                          answer: impulse?.kind == .question ? .note : .none)
+             }
+             if p.day == 0 {
+                 return make(.upcoming, startsOn: startsOnText(startDay: p.startDay, calendar: calendar, locale: locale))
+@@ -53,6 +59,23 @@ enum ChallengeTodayState {
+         }
+     }
+ 
++    /// #173: Je aktivem Check-in eine Karte (taeglich), nach displayOrder; Antwort = spaetester Log des Kalendertags.
++    static func checkInItems(trackers: [Tracker], today: Date, calendar: Calendar) -> [ChallengeTodayItem] {
++        trackers.filter { $0.isActive && $0.isCheckIn }.sorted(by: TrackerDayEntries.isOrderedBefore).map { t in
++            let log = t.logs.filter { calendar.isDate($0.timestamp, inSameDayAs: today) }
++                .max { $0.timestamp < $1.timestamp }
++            return ChallengeTodayItem(itemId: "checkin-\(t.id.uuidString)", title: "Check-in", symbol: t.icon,
++                                      startDate: "", description: nil, phase: .running, day: 0, totalDays: 0,
++                                      impulse: nil, isDone: log != nil, todayNote: ChallengeProgress.normalizedNote(log?.note),
++                                      dots: [], startsOnText: nil, answer: .scale, trackerID: t.id, scaleValue: log?.value)
++        }
++    }
++
++    /// #173: Gewohnheiten-Liste ohne Check-ins (die stehen als Karte unter "Heute").
++    static func listTrackers(from trackers: [Tracker]) -> [Tracker] {
++        trackers.filter { !$0.isCheckIn }
++    }
++
+     /// #170: Entscheidung beim Abschliessen aus der Karte: Feld nur bei erfolgreichem Schreiben leeren.
+     static func submitInlineNote(_ text: String, write: (String) -> Bool) -> (clearField: Bool, done: Bool) {
+         let ok = write(text)
+@@ -84,13 +107,14 @@ enum ChallengeTodayState {
+ struct ChallengeTodaySection: View {
+     let items: [ChallengeTodayItem]
+     let onOpen: (ChallengeTodayItem) -> Void
++    var onEdit: (ChallengeTodayItem) -> Void = { _ in }
+ 
+     var body: some View {
+         if !items.isEmpty {
+             VStack(alignment: .leading, spacing: 12) {
+                 Text("Heute").font(.title3).foregroundStyle(.secondary).padding(.horizontal, 4)
+                     .accessibilityIdentifier("challengeTodaySection")
+-                ForEach(items) { item in ChallengeTodayCard(item: item) { onOpen(item) } }
++                ForEach(items) { item in ChallengeTodayCard(item: item, onOpen: { onOpen(item) }, onEdit: { onEdit(item) }) }
+             }
+         }
+     }
+@@ -99,6 +123,7 @@ struct ChallengeTodaySection: View {
+ struct ChallengeTodayCard: View {
+     let item: ChallengeTodayItem
+     let onOpen: () -> Void
++    var onEdit: () -> Void = {}
+     @Environment(\.modelContext) private var modelContext
+     @State private var inlineNote = ""
+     @State private var saved = false
+@@ -115,7 +140,8 @@ struct ChallengeTodayCard: View {
+                     if let text = item.description {
+                         Text(text).font(.subheadline).italic().foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
+                     }
+-                case .running: runningBody
++                case .running:
++                    if item.answer == .scale { CheckInBody(item: item) } else { runningBody }
+                 case .closing:
+                     Text("Die \(item.totalDays) Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.")
+                         .foregroundStyle(.secondary).accessibilityIdentifier("challengeClosingText")
+@@ -132,7 +158,11 @@ struct ChallengeTodayCard: View {
+             Text(item.symbol).font(.title2)
+             Text(item.title).font(.headline)
+             Spacer()
+-            if item.phase != .closing {
++            if item.answer == .scale {
++                Text("täglich").font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
++                Button(action: onEdit) { Image(systemName: "ellipsis") }.buttonStyle(.plain)
++                    .accessibilityIdentifier("checkinMenu")
++            } else if item.phase != .closing {
+                 Text(item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
+                      : isQuestion ? LocalizedStringKey("Frage · Tag \(item.day) von \(item.totalDays)")
+                      : LocalizedStringKey("Tag \(item.day) von \(item.totalDays)"))
+@@ -189,3 +219,101 @@ struct ChallengeTodayCard: View {
+         if result.done { saved.toggle() }
+     }
+ }
++
++/// #173: Check-in auf der Tageskarte: Frage, Zahlen 1-5, Notiz, "Abschliessen"; danach "✓ n von 5", Tippen antwortet erneut.
++struct CheckInBody: View {
++    let item: ChallengeTodayItem
++    @Environment(\.modelContext) private var modelContext
++    @State private var selected: Int?
++    @State private var note = ""
++    @State private var reopened = false
++    @State private var saved = false
++
++    private var tracker: Tracker? {
++        guard let id = item.trackerID else { return nil }
++        return try? modelContext.fetch(FetchDescriptor<Tracker>(predicate: #Predicate { $0.id == id })).first
++    }
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 10) {
++            Text(verbatim: tracker?.name ?? "").accessibilityIdentifier("challengeQuestionText")
++            if item.isDone && !reopened { doneState } else { input }
++        }
++        .sensoryFeedback(.success, trigger: saved)
++    }
++
++    @ViewBuilder private var doneState: some View {
++        Button {
++            selected = item.scaleValue
++            note = item.todayNote ?? ""
++            reopened = true
++        } label: {
++            Text("✓ \(item.scaleValue ?? 0) von 5").bold().foregroundStyle(.green)
++        }
++        .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState")
++        if let text = item.todayNote {
++            Text(verbatim: "„\(text)“").font(.subheadline).italic().foregroundStyle(.secondary)
++                .accessibilityIdentifier("challengeDoneNote")
++        }
++    }
++
++    @ViewBuilder private var input: some View {
++        HStack(spacing: 8) {
++            ForEach(1...5, id: \.self) { n in
++                Button { selected = n } label: {
++                    Text(verbatim: "\(n)").bold().frame(maxWidth: .infinity, minHeight: 36)
++                        .foregroundStyle(selected == n ? Color.white : Color.primary)
++                        .background(selected == n ? Color.accentColor : Color.gray.opacity(0.2), in: Capsule())
++                }
++                .buttonStyle(.plain)
++                .accessibilityAddTraits(selected == n ? .isSelected : [])
++                .accessibilityIdentifier("checkinScale_\(n)")
++            }
++        }
++        TextField("Notiz …", text: $note).accessibilityIdentifier("challengeInlineNote")
++        Button(action: submit) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
++            .buttonBorderShape(.capsule).controlSize(.small).disabled(selected == nil)
++            .accessibilityIdentifier("challengeCompleteButton")
++    }
++
++    private func submit() {
++        guard let level = selected, let t = tracker else { return }
++        let result = ChallengeTodayState.submitInlineNote(note) { text in
++            CheckInWriter(context: modelContext).answer(tracker: t, level: level, note: text, now: Date(), calendar: .current)
++        }
++        guard result.done else { return }
++        note = ""
++        selected = nil
++        reopened = false
++        saved.toggle()
++    }
++}
++
++/// #173: Schreibt die Check-in-Antwort; eine neue Antwort ersetzt die des Kalendertags, fruehere Tage bleiben.
++@MainActor
++struct CheckInWriter {
++    let context: ModelContext
++    let save: (ModelContext) throws -> Void
++
++    init(context: ModelContext, save: @escaping (ModelContext) throws -> Void = { try $0.save() }) {
++        self.context = context
++        self.save = save
++    }
++
++    @discardableResult
++    func answer(tracker: Tracker, level: Int, note: String?, now: Date, calendar: Calendar) -> Bool {
++        guard (1...5).contains(level) else { return false }
++        let sameDay = tracker.logs.filter { calendar.isDate($0.timestamp, inSameDayAs: now) }
++        tracker.logs.removeAll { calendar.isDate($0.timestamp, inSameDayAs: now) }
++        sameDay.forEach { context.delete($0) }
++        _ = TrackerManager.shared.logEntry(for: tracker, value: level, note: ChallengeProgress.normalizedNote(note),
++                                           timestamp: now, in: context)
++        do {
++            try save(context)
++            return true
++        } catch {
++            context.rollback()
++            return false
++        }
++    }
++}
+diff --git a/Meditationstimer iOS/Tracker/TrackerEditorSheet.swift b/Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+index 1bb0e3b..582776e 100644
+--- a/Meditationstimer iOS/Tracker/TrackerEditorSheet.swift	
++++ b/Meditationstimer iOS/Tracker/TrackerEditorSheet.swift	
+@@ -103,7 +103,7 @@ struct TrackerEditorSheet: View {
+                 levelEditorSections
+             }
+             Group {
+-                integrationSection  // FEAT-39 D1/D2
++                if !tracker.isCheckIn { integrationSection }  // FEAT-39 D1/D2; #173: nicht fuer Check-ins
+                 reminderSection
+                 infoSection
+                 deleteSection
+@@ -235,12 +235,10 @@ struct TrackerEditorSheet: View {
+ 
+         // Name Section
+         Section {
+-            TextField(
+-                NSLocalizedString("Name", comment: "Tracker name field"),
+-                text: $tracker.name
+-            )
++            TextField(nameTitle, text: $tracker.name)
++                .accessibilityIdentifier("trackerEditor.nameField")
+         } header: {
+-            Text(NSLocalizedString("Name", comment: "Name section header"))
++            Text(nameTitle)
+         }
+ 
+         // Daily Goal Section (only for counter mode)
+@@ -265,11 +263,17 @@ struct TrackerEditorSheet: View {
+         }
+     }
+ 
++    /// #173: Bei Check-ins ist der Name die Frage
++    private var nameTitle: String {
++        tracker.isCheckIn ? NSLocalizedString("Frage", comment: "Check-in question field")
++            : NSLocalizedString("Name", comment: "Tracker name field")
++    }
++
+     // MARK: - Level Editor Sections
+ 
+     @ViewBuilder
+     private var levelEditorSections: some View {
+-        if tracker.trackingMode == .levels {
++        if tracker.trackingMode == .levels && !tracker.isCheckIn {
+             levelsSection
+             jokerSystemSection
+             dayBoundarySection
+@@ -537,7 +541,7 @@ struct TrackerEditorSheet: View {
+     }
+ 
+     private func saveLevelsToTracker() {
+-        guard tracker.trackingMode == .levels else { return }
++        guard tracker.trackingMode == .levels, !tracker.isCheckIn else { return }
+ 
+         // Save levels
+         tracker.levels = editableLevels.enumerated().map { index, editableLevel in
+@@ -552,7 +556,7 @@ struct TrackerEditorSheet: View {
+     }
+ 
+     private func saveJokerConfigToTracker() {
+-        guard tracker.trackingMode == .levels else { return }
++        guard tracker.trackingMode == .levels, !tracker.isCheckIn else { return }
+ 
+         if enableJokerSystem {
+             tracker.rewardConfig = RewardConfig(
+@@ -566,7 +570,7 @@ struct TrackerEditorSheet: View {
+     }
+ 
+     private func saveDayBoundaryToTracker() {
+-        guard tracker.trackingMode == .levels else { return }
++        guard tracker.trackingMode == .levels, !tracker.isCheckIn else { return }
+ 
+         if useCutoffHour {
+             tracker.dayAssignmentRaw = "cutoffHour:\(cutoffHour)"
+diff --git a/Services/TrackerDayEntries.swift b/Services/TrackerDayEntries.swift
+index 2826966..3b5f7d1 100644
+--- a/Services/TrackerDayEntries.swift
++++ b/Services/TrackerDayEntries.swift
+@@ -96,13 +96,17 @@ enum TrackerDayEntries {
+         let value = displayValue(for: tracker, logs: logs, latest: latest)
+         // Level-Logs speichern "Icon Label" selbst als Notiz: gleicht sie dem Anzeigewert, ist es keine Notiz
+         let note = latest.note.flatMap { $0.isEmpty || $0 == value ? nil : $0 }
+-        return Entry(value: value, note: note, time: latest.timestamp)
++        // #173: Check-in-Notiz in Anfuehrungszeichen wie die Antwort auf einen Frage-Tag
++        return Entry(value: value, note: tracker.isCheckIn ? note.map { "„\($0)“" } : note, time: latest.timestamp)
+     }
+ 
+     private static func displayValue(for tracker: Tracker, logs: [TrackerLog], latest: TrackerLog) -> String {
+         switch tracker.effectiveValueType {
+         case .levels(let levels):
+             let id = latest.value ?? 0
++            if tracker.isCheckIn {
++                return String(format: NSLocalizedString("%lld von 5", comment: "Check-in answer"), id)
++            }
+             if let level = levels.first(where: { $0.id == id }) {
+                 return "\(level.icon) \(level.localizedLabel)"
+             }
+diff --git a/Services/TrackerModels.swift b/Services/TrackerModels.swift
+index ecb9f8b..87d02d6 100644
+--- a/Services/TrackerModels.swift
++++ b/Services/TrackerModels.swift
+@@ -180,6 +180,11 @@ extension TrackerLevel {
+         TrackerLevel(id: 3, key: "high", icon: "🔥", labelKey: "High", streakEffect: .success)
+     ]
+ 
++    /// #173: Check-in-Antworten 1 bis 5 (alle zaehlen als Erfolg), erkannt am Key-Praefix "checkin"
++    static let checkInLevels: [TrackerLevel] = (1...5).map {
++        TrackerLevel(id: $0, key: "checkin\($0)", icon: "\($0)", labelKey: "\($0)", streakEffect: .success)
++    }
++
+     /// HealthKit value for this level (maps level.id to HealthKit-specific values)
+     /// For NoAlc: steady=0, easy=4, wild=6 (representing drink counts)
+     /// This mapping exists because TrackerLevel.id (0,1,2) differs from HealthKit values (0,4,6)
+@@ -503,6 +508,7 @@ struct TrackerPreset: Identifiable {
+         case activity    // Wasser
+         case saboteur    // Doomscrolling, etc.
+         case levelBased  // Level-basierte Tracker wie NoAlc
++        case checkIn     // #173: eigene Frage, Antwort 1 bis 5
+     }
+ 
+     // Default initializer for legacy presets (without levels)
+@@ -648,6 +654,19 @@ extension TrackerPreset {
+             levels: TrackerLevel.noAlcLevels,
+             rewardConfig: .noAlcDefault,
+             dayAssignmentRaw: "cutoffHour:18"
++        ),
++
++        // #173: Check-in (Tageskarte ohne Plan, Frage = Name)
++        TrackerPreset(
++            name: "Check-in",
++            localizedName: "Check-in",
++            icon: "🌅",
++            type: .good,
++            trackingMode: .levels,
++            healthKitType: nil,
++            dailyGoal: nil,
++            category: .checkIn,
++            levels: TrackerLevel.checkInLevels
+         )
+     ]
+ 
+@@ -673,11 +692,21 @@ extension TrackerPreset {
+         if let dayAssignmentRaw = dayAssignmentRaw {
+             tracker.dayAssignmentRaw = dayAssignmentRaw
+         }
++        if tracker.isCheckIn {
++            tracker.name = NSLocalizedString("Wie geht es dir heute?", comment: "Check-in default question")
++        }
+ 
+         return tracker
+     }
+ }
+ 
++extension Tracker {
++    /// #173: Check-in = Level-Tracker mit den Stufen `TrackerLevel.checkInLevels` (kein eigenes Feld)
++    var isCheckIn: Bool {
++        trackingMode == .levels && (levels?.first?.key.hasPrefix("checkin") ?? false)
++    }
++}
++
+ // MARK: - Streak Calculator
+ 
+ /// Universal streak calculator for all tracker types.

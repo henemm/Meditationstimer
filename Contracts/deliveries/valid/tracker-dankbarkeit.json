@@ -1,0 +1,30 @@
+{
+  "description": "Dankbarkeit: tägliche Frage, Antwort nur als Notiz.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "6f8b0d2c-4e6a-4b8c-8d3f-2a4c6e8a0b1d",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.dankbarkeit-s6k3c4",
+        "revision": 1,
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "text": "Wofür bist du heute dankbar?",
+        "answer": {
+          "type": "note"
+        },
+        "fulfilled": {
+          "rule": "entered"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

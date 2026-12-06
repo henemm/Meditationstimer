@@ -29,7 +29,7 @@ export const INSTRUCTIONS = [
   "Werkzeuge zum Liefern: `exercise_define`, `program_create`, `breath_create`, `reminder_create`, `challenge_create`, `tracker_create`, `item_update`, `item_withdraw` und `wish_report`.",
   "Höchstens sechs Erinnerungen von Claude gleichzeitig; Erinnerungen laden ein und mahnen nicht.",
   "Eine Challenge (`challenge_create`) hat 1 bis 6 Stufen: Impuls-Stufen mit einem Impuls je Tag oder Ziel-Stufen (Minuten Meditation oder Workout, oder ein Tracker); `history` zeigt Fortschritt, Notizen zu deinen Impulsen und bei Ziel-Stufen die Summe erreichter Tage. Ausgelassene Tage sind neutral; frag nach, statt zu bewerten.",
-  "Eine neue Gewohnheit legst du mit `tracker_create` an (Zähler, Ja/Nein, Stufen, Bewusstsein, Vermeiden; ohne Kopplung an Apple Health); vorhandene Tracker änderst du nie.",
+  "Eine neue Gewohnheit legst du mit `tracker_create` an (Zähler, Ja/Nein, Stufen, Bewusstsein, Vermeiden; ohne Kopplung an Apple Health) oder als Karte mit täglicher Frage (`text`, `answer` Skala 1 bis 5 oder Notiz, `fulfilled`); vorhandene Tracker änderst du nie.",
   "Stoße von dir aus höchstens zwei neue Gewohnheiten oder Stufenpläne gleichzeitig an (overview.building). Wünscht Henning ausdrücklich mehr, weise einmal darauf hin und folge dann seinem Wunsch. Beobachtende Gewohnheiten zählen nicht mit.",
   "Lieferungen erscheinen beim nächsten Öffnen von Healthy Habits.",
   "Trainings sind Vorschläge von Claude und kein medizinischer Rat.",
@@ -175,11 +175,11 @@ function registerWriteTools(server: McpServer, pool: pg.Pool): void {
     inputSchema: loose(REMINDER_FIELDS), annotations: Writes,
   }, create("reminder"));
   server.registerTool("challenge_create", {
-    description: "Neue Challenge auf Zeit liefern: 1 bis 6 Stufen, je Impuls-Stufe ein Achtsamkeits-Impuls je Tag (Impulse laden ein und bewerten nicht) oder Ziel-Stufe mit Tagesziel (Minuten Meditation/Workout oder ein Tracker); vorher forms lesen und Henning bestätigen lassen",
+    description: "Neue Challenge auf Zeit liefern: 1 bis 6 Stufen, je Impuls-Stufe ein Achtsamkeits-Impuls je Tag (Impulse laden ein und bewerten nicht) oder, mit kind question, eine eigene Frage je Tag mit Antwort als Notiz oder Ziel-Stufe mit Tagesziel (Minuten Meditation/Workout oder ein Tracker); vorher forms lesen und Henning bestätigen lassen",
     inputSchema: loose(CHALLENGE_FIELDS), annotations: Writes,
   }, create("challenge"));
   server.registerTool("tracker_create", {
-    description: "Neue Gewohnheit (Tracker) liefern: Zähler, Ja/Nein, Stufen, Bewusstsein oder Vermeiden, ohne Kopplung an Apple Health; höchstens zwei neue Gewohnheiten gleichzeitig anstoßen (overview.building); vorher forms lesen und Henning bestätigen lassen",
+    description: "Neue Gewohnheit (Tracker) liefern: Zähler, Ja/Nein, Stufen, Bewusstsein oder Vermeiden, ohne Kopplung an Apple Health, oder eine Karte mit täglicher Frage (text, answer Skala 1 bis 5 oder Notiz, fulfilled); höchstens zwei neue Gewohnheiten gleichzeitig anstoßen (overview.building); vorher forms lesen und Henning bestätigen lassen",
     inputSchema: loose(TRACKER_FIELDS), annotations: Writes,
   }, create("tracker"));
   server.registerTool("item_update", {

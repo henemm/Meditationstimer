@@ -1,0 +1,26 @@
+{
+  "description": "Gewohnheit mit täglicher Frage, Antwort nur als Notiz, Erfüllt-Regel entered.",
+  "formatVersion": 2,
+  "step": "S6",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": true,
+  "newFields": [
+    "answer",
+    "text",
+    "fulfilled"
+  ],
+  "input": {
+    "name": "Dankbarkeit",
+    "symbol": "🙏",
+    "type": "good",
+    "text": "Wofür bist du heute dankbar?",
+    "answer": {
+      "type": "note"
+    },
+    "fulfilled": {
+      "rule": "entered"
+    },
+    "why": "Tägliche Frage nach der Dankbarkeit, Antwort als kurze Notiz."
+  }
+}

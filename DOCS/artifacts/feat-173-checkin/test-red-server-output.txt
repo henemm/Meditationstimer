@@ -1,0 +1,26 @@
+RED-Nachweis Server/Prüfer/Vertrag, Issue #173 S6 (QA-Writer, 2026-12-06)
+
+1. server/scripts/test-local.sh (typecheck + node --test, temporäres Postgres)
+   tests 813, pass 801, fail 12
+   Neu, scheitern (Grund: Dienst lehnt text/answer/fulfilled/kind heute als „nicht vorgesehen“ ab, mode ist Pflicht):
+   - server/test/karte-s6.test.ts testSchlafCheckWirdAngenommenTrackerCreate: abgelehnt statt angenommen
+   - testAbendrueckblickMitQuestionWirdAngenommenChallengeCreate: kind question abgelehnt
+   - testDankbarkeitWirdAngenommen: abgelehnt
+   - testSchlafCheckNurAnAppsMitFassung2: keine Lieferung gespeichert, Antwort ist Fehlertext
+   - testSkalaMax7WirdAbgelehntMitFeldpfadUndAusweg: Text nennt answer.max nicht (answer insgesamt unbekannt)
+   - testUnbekannteAntwortartWirdAbgelehnt: Text nennt answer.type nicht
+   - testQuestionFeldBeiKindQuestionWirdAbgelehnt: Text nennt question nicht (kind ist unbekannt)
+   - testAnswerMitModeWirdAbgelehnt: Text nennt mode nicht
+   - vertrag.test.ts „S6 Karte: deliverableToday der drei S6-Beispiele ist true“: s6-schlaf-check.json steht auf false
+   Bestehende, durch die neuen Beispieldateien rot (beabsichtigt, erst nach Umsetzung grün):
+   - vertrag.test.ts „Feldnamen: jeder Schlüssel jedes input steht in felder.json“ und „newFields: jeder Name steht in felder.json“ (felder.json kennt kind nicht)
+   - vertrag.test.ts „Nur Ergänzen: jede Datei unter valid/ besteht validateDelivery“ (valid/challenge-abendrueckblick.json u. a. des zweiten Agenten: kind unbekannt)
+   Grün (Absicht): testTextOhneAnswerWirdAbgelehnt, testBestandOhneAnswerBleibtFassung1 (Bestand), vertrag Annahme/Ablehnung der zusatz-s6-Dateien (deliverableToday false lehnt heute korrekt ab).
+
+2. Contracts/validator: npm test (tsc + node --test)
+   tests 686, pass 644, fail 42 (Typecheck grün)
+   Neu karte-s6.test.ts: 30 Fälle scheitern (Gültig-Fälle: answer/text/fulfilled unbekannt; Ablehnfälle: Pfad /items/0/answer/max, .../min, .../type, .../note, fulfilled/rule, fulfilled/value, text, mode, dailyGoal, levels, joker, Impuls kind und question haben heute andere Pfade bzw. fehlen).
+   Zufällig grün (heute schon abgelehnt, weil Feld unbekannt): „answer als Text“, „text leer“, „text ohne answer“, „fulfilled ohne answer“, „Impuls kind unbekannt“ usw.; sie halten die Regel nach der Umsetzung fest.
+   Weitere 12 Fehlschläge in examples.test.ts stammen von den valid/invalid-Dateien des zweiten Agenten (neue Felder noch unbekannt).
+
+3. Scripts/test-vertrag.sh: Exit 0, alle AC ok (Lieferproben S1 bis S11 je genau einmal bleibt grün, weil die neuen Dateien zusatz-s6-* heißen).

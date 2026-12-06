@@ -254,6 +254,7 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
             "challenge-impulse-extra.json": "APP_CANNOT_READ",
             "challenge-moment-unknown.json": "APP_CANNOT_READ",
             "challenge-no-stage.json": "APP_CANNOT_READ",
+            "challenge-question-with-question-field.json": "APP_CANNOT_READ",
             "challenge-content-tracker.json": "APP_CANNOT_READ",
             "challenge-start-format.json": "APP_CANNOT_READ",
             "challenge-start-invalid-date.json": "APP_CANNOT_READ",
@@ -625,6 +626,23 @@ extension ClaudeChallengeAnnahmeTests {
         let i = try firstImpulse(kindChallenge { $0["kind"] = "question"; $0["text"] = exact })
         XCTAssertEqual(i.kind, .question)
         XCTAssertEqual(i.text.count, 300)
+    }
+
+    // MARK: - #173 S6 Abendrueckblick (AC-3)
+
+    /// Verhalten (AC-3): Die Beispieldatei Abendrueckblick hat 14 Fragen-Tage am Abend, die Frage steht in `text`.
+    func testAbendrueckblickBeispieldateiHatVierzehnFragenAlsQuestion() throws {
+        let raw = try sampleRaw("valid", "challenge-abendrueckblick.json")
+        let d = try read(raw)
+        guard case .challenge(let c) = try XCTUnwrap(d.items.first) else { return XCTFail("keine challenge") }
+        XCTAssertEqual(c.title, "Abendrückblick")
+        XCTAssertEqual(c.days, 14)
+        XCTAssertEqual(c.impulses.count, 14)
+        XCTAssertTrue(c.impulses.allSatisfy { $0.kind == .question })
+        XCTAssertTrue(c.impulses.allSatisfy { String(describing: $0.moment) == "evening" })
+        XCTAssertTrue(c.impulses.allSatisfy { $0.question == nil })
+        XCTAssertEqual(c.impulses.first?.text, "Was hat dich heute zum Lächeln gebracht?")
+        XCTAssertEqual(c.impulses.last?.text, "Was aus diesen vierzehn Abenden möchtest du behalten?")
     }
 }
 

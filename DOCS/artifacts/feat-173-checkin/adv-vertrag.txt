@@ -1,0 +1,7 @@
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+FAIL AC-6 server/test/: vorhandene Datei geändert oder gelöscht: M server/test/vertrag.test.ts
+Checks: 5 passed, 1 failed

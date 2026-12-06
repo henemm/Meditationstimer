@@ -50,6 +50,8 @@ struct ClaudeTrackerGateway {
         }
     }
 
+    private struct AnswerTypeChanged: Error {}
+
     private func perform(_ op: ClaudeTrackerOp) throws {
         switch op {
         case .release(let itemId):
@@ -58,6 +60,7 @@ struct ClaudeTrackerGateway {
             guard let t = try claudeTrackers().first(where: { $0.claudeOrigin?.itemId == c.itemId }) else {
                 return TrackerManager.shared.createTracker(Self.makeTracker(c, origin), in: context)
             }
+            guard t.claudeOrigin?.card?.answer.type == c.card?.answer.type else { throw AnswerTypeChanged() }   // #173
             t.name = c.name   // Festlegung 3: nur Name, Symbol, Tagesziel; Typ und Modus bleiben
             t.icon = c.symbol
             if t.trackingMode == .counter, let goal = c.dailyGoal { t.dailyGoal = goal }
@@ -69,7 +72,9 @@ struct ClaudeTrackerGateway {
     private static func makeTracker(_ c: ClaudeTracker, _ origin: ClaudeOrigin) -> Tracker {
         let t = Tracker(name: c.name, icon: c.symbol, type: c.type, trackingMode: c.mode,
                         dailyGoal: c.mode == .counter ? c.dailyGoal : nil)
-        if c.mode == .levels, let levels = c.levels {
+        if c.card?.answer.type == .scale {   // #173: Skala 1 bis 5, die App erzeugt die Stufen
+            t.levels = (1...5).map { TrackerLevel(id: $0, key: "scale\($0)", icon: "\($0)", labelKey: "\($0)", streakEffect: .success) }
+        } else if c.mode == .levels, let levels = c.levels {
             t.levels = levels.enumerated().map { index, level in
                 TrackerLevel(id: index, key: level.name.lowercased().replacingOccurrences(of: " ", with: "_"),
                              icon: level.icon, labelKey: level.name, streakEffect: level.effect)

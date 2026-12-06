@@ -899,8 +899,35 @@
               "pattern": "[^ \\u00A0\\n]"
             }
           ]
+        },
+        "kind": {
+          "enum": [
+            "impulse",
+            "question"
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "question"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "question"
+              ]
+            }
+          }
+        }
+      ]
     },
     "stage": {
       "type": "object",
@@ -1068,8 +1095,7 @@
         "revision",
         "name",
         "symbol",
-        "type",
-        "mode"
+        "type"
       ],
       "properties": {
         "kind": {
@@ -1139,6 +1165,123 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 23
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "allOf": [
+            {
+              "pattern": "^[^\\u0000-\\u0009\\u000B-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+            },
+            {
+              "pattern": "[^ \\u00A0\\n]"
+            }
+          ]
+        },
+        "answer": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "scale",
+                "note"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "type": {
+                "const": "scale"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "note": {
+                "type": "boolean"
+              },
+              "min": {
+                "const": 1
+              },
+              "max": {
+                "const": 5
+              }
+            }
+          },
+          "else": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {}
+            }
+          }
+        },
+        "fulfilled": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rule"
+          ],
+          "properties": {
+            "rule": {
+              "enum": [
+                "entered",
+                "atLeast",
+                "atMost"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "const": "entered"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "enum": [
+                      "atLeast",
+                      "atMost"
+                    ]
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ]
         }
       },
       "allOf": [
@@ -1188,7 +1331,10 @@
               "mode": {
                 "const": "levels"
               }
-            }
+            },
+            "required": [
+              "mode"
+            ]
           },
           "then": {
             "required": [
@@ -1230,13 +1376,106 @@
                   "const": "counter"
                 }
               }
-            }
+            },
+            "required": [
+              "mode"
+            ]
           },
           "then": {
             "not": {
               "required": [
                 "dailyGoal"
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "text"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "mode"
+                  ]
+                },
+                {
+                  "required": [
+                    "dailyGoal"
+                  ]
+                },
+                {
+                  "required": [
+                    "levels"
+                  ]
+                },
+                {
+                  "required": [
+                    "joker"
+                  ]
+                },
+                {
+                  "required": [
+                    "dayStartHour"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "mode"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "fulfilled"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "answer"
+            ],
+            "properties": {
+              "answer": {
+                "properties": {
+                  "type": {
+                    "const": "note"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fulfilled": {
+                "properties": {
+                  "rule": {
+                    "const": "entered"
+                  }
+                }
+              }
             }
           }
         }

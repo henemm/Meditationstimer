@@ -1,0 +1,34 @@
+{
+  "description": "Frage ohne Antwort.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5e7a9c1b-3d5f-4a7b-9c2e-1f3a5b7c9d1e",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.dehnen-b8c1d3",
+        "revision": 1,
+        "name": "Dehnen",
+        "symbol": "💧",
+        "type": "good",
+        "text": "Wie war es?",
+        "mode": "yesNo"
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_UNKNOWN",
+        "path": "/items/0/text"
+      }
+    ],
+    "reason": "text gehört nur zu einer Gewohnheit mit Antwort.",
+    "remedy": "answer ergänzen oder text weglassen.",
+    "schemaRejects": true
+  }
+}

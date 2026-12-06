@@ -1,0 +1,31 @@
+{
+  "description": "Schlaf-Check: tägliche Frage, Skala 1 bis 5 mit freiwilliger Notiz.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5e7a9c1b-3d5f-4a7b-9c2e-1f3a5b7c9d1e",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.schlaf-check-s6k1a2",
+        "revision": 1,
+        "name": "Schlaf-Check",
+        "symbol": "😴",
+        "type": "good",
+        "text": "Wie erholt bist du aufgewacht?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

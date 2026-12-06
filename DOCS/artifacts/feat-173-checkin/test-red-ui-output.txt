@@ -1,0 +1,19 @@
+RED #173 UI (2026-12-06, Neuzuschnitt S6): ./Scripts/run-uitests.sh KarteFrageSkalaUITests/
+Unit-Testdateien, die nicht kompilieren (CardAnswerWriterTests, TrackerDayEntriesTests, ChallengeTrackerFilterTests,
+HabitStripTests, ClaudeTrackerAnnahmeTests, ClaudeChallengeAnnahmeTests), waren fuer den Lauf vorübergehend aus dem
+Target genommen und danach unverändert zurückgelegt (Byte-Vergleich).
+Ergebnis: 14 Tests gestartet, TESTS FEHLGESCHLAGEN (Skript wiederholt jeden Test dreimal; Zeile "Executed N tests" druckt
+das Skript hier nicht, die Zahl stammt aus den Test-Case-Zeilen).
+
+ROT (12), alle mit derselben ersten Fehlerzeile (Karte fehlt, kein Absturz, kein Setup-Fehler):
+  KarteFrageSkalaUITests.swift:110: XCTAssertTrue failed - Karte challengeCard_… fehlt (Lieferung angenommen?)
+  testSchlafCheckErscheintAlsKarteUnterHeute, testAntwortVierOhneNotizUndNotizSpaeter, testAntwortUeberstehtNeustart,
+  testCompleteDisabledWithoutScale, testSelectedScaleHasOnlyOneSelected, testDankbarkeitMitNotizSchliesstAb,
+  testWortlautKarteSkala, testTagesblattZeigtNVonFuenfUndNotiz, testKeineVorlageCheckInUndKeinBearbeitenBlatt,
+  testKarteLoeschenEntferntKarteAusHeute, testKarteLoeschenAbbrechenBehaeltKarte,
+  testGeloeschteKarteHatKeineAntwortImTagesblatt
+
+GRUEN schon heute (2), absichtlich, weil das Verhalten in der App seit #170/#210 existiert:
+  testAbendrueckblickZeigtFrageDesTages  (AC-3 "ohne Codeaenderung": die Challenge mit kind question laeuft schon;
+                                          abgelehnt wird sie nur vom Dienst, siehe Server-Tests)
+  testChallengeKarteMenueBleibtUnveraendert  (Bestandsschutz: "Challenge beenden", kein "Löschen")

@@ -263,4 +263,17 @@ final class HabitStripTests: XCTestCase {
         XCTAssertNotEqual(try lookup("ausgewählt", lang: "de"), "AUSGEWÄHLT")
         XCTAssertNotEqual(try lookup("markiert", lang: "de"), "MARKIERT")
     }
+
+    /// Verhalten (#173 AC-7): Ein Karten-Tracker steht nicht in der Gewohnheitsleiste.
+    @MainActor
+    func testHabitStripExcludesCardTracker() throws {
+        let card = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let other = makeTracker(name: "Dehnen", mode: .yesNo, showInCalendar: true)
+
+        let strip = HabitStrip.trackers(from: [card, other])
+
+        XCTAssertNotNil(card.claudeOrigin?.card)
+        XCTAssertFalse(strip.contains { $0.id == card.id })
+        XCTAssertTrue(strip.contains { $0.id == other.id })
+    }
 }

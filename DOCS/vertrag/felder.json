@@ -23,6 +23,7 @@
     {"name": "fulfilled", "area": "habits", "step": "S6", "status": "neu"},
     {"name": "rule", "area": "habits", "step": "S6", "status": "neu"},
     {"name": "value", "area": "habits", "step": "S6", "status": "neu"},
+    {"name": "kind", "area": "habits", "step": "S6", "status": "neu"},
     {"name": "name", "area": "common", "step": null, "status": "bestand"},
     {"name": "itemId", "area": "common", "step": null, "status": "bestand"},
     {"name": "rounds", "area": "workout", "step": null, "status": "bestand"},

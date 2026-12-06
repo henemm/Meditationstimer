@@ -505,4 +505,90 @@ final class TrackerDayEntriesTests: XCTestCase {
         XCTAssertEqual(dayRows.first { $0.trackerID == challenge.id }?.challengeItemId, "claude.frage-abc123")
         XCTAssertNil(try XCTUnwrap(dayRows.first { $0.trackerID == normal.id }).challengeItemId)
     }
+
+    // MARK: - #173 Karte Skala (AC-5)
+
+    /// Erwarteter Skala-Text in der Sprache des Geraets (CI laeuft englisch); der Wortlaut selbst steht in KarteWortlautTests.
+    private func scaleText(_ n: Int) -> String {
+        String(format: NSLocalizedString("%lld von 5", comment: "Skala-Karte im Tagesblatt"), n)
+    }
+
+    /// Karten-Tracker entsteht aus der Beispieldatei ueber den Annahme-Weg (Spec: card.answer.type == .scale).
+    @discardableResult
+    @MainActor
+    private func makeSkalaCard() throws -> Tracker {
+        let t = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        XCTAssertTrue(t.claudeOrigin?.card?.answer.type == .scale)
+        return t
+    }
+
+    /// Verhalten: Eine Skala-Karte mit 4 steht im Tagesblatt als "4 von 5", der Zeilenname ist der Trackername.
+    @MainActor
+    func testSkalaKarteDisplaysNOfFive() throws {
+        let t = try makeSkalaCard()
+        addLog(t, at: date(17, 8, 0), value: 4, note: "gut")
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        let row = try XCTUnwrap(rows(result, day: 17).first)
+        XCTAssertEqual(row.name, "Schlaf-Check")
+        XCTAssertEqual(row.entry?.value, scaleText(4))
+    }
+
+    /// Verhalten: Die freie Notiz der Skala-Karte erscheint in Anfuehrungszeichen, nicht der Stufentext.
+    @MainActor
+    func testSkalaKarteNoteIsFreeNote() throws {
+        let t = try makeSkalaCard()
+        addLog(t, at: date(17, 8, 0), value: 4, note: "Lange geschlafen.")
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        XCTAssertEqual(rows(result, day: 17).first?.entry?.note, "„Lange geschlafen.“")
+    }
+
+    /// Verhalten: Ohne Notiz (leer oder fehlend) zeigt das Tagesblatt keine Notiz.
+    @MainActor
+    func testSkalaKarteWithoutNoteHasNoNote() throws {
+        let t = try makeSkalaCard()
+        addLog(t, at: date(17, 8, 0), value: 3, note: "")
+        addLog(t, at: date(18, 9, 0), value: 5, note: nil)
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        XCTAssertNil(rows(result, day: 17).first?.entry?.note)
+        XCTAssertEqual(rows(result, day: 17).first?.entry?.value, scaleText(3))
+        XCTAssertNil(rows(result, day: 18).first?.entry?.note)
+    }
+
+    /// Verhalten: Die Stimmung wird weiter als "Icon Label" angezeigt, nicht als "n von 5".
+    @MainActor
+    func testMoodDisplayUnchanged() throws {
+        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Mood" })
+        let mood = preset.createTracker()
+        context.insert(mood)
+        addLog(mood, at: date(17, 8, 0), value: 4)
+        let level = try XCTUnwrap(mood.levels?.first { $0.id == 4 })
+
+        let result = TrackerDayEntries.group(trackers: [mood], calendar: calendar)
+
+        let value = try XCTUnwrap(rows(result, day: 17).first?.entry?.value)
+        XCTAssertTrue(value.contains(level.icon), "Stimmung zeigt das Icon: \(value)")
+        XCTAssertFalse(value.hasSuffix(" von 5") || value.hasSuffix(" of 5"), "Stimmung ist keine Karte: \(value)")
+        // Karten-Tracker muss existieren, sonst beweist der Test nichts ueber die Abgrenzung.
+        _ = try makeSkalaCard()
+    }
+
+    /// Verhalten: Gibt es im Altbestand zwei Antworten an einem Tag, zaehlt die spaeteste.
+    @MainActor
+    func testSkalaKarteLatestLogOfDayWins() throws {
+        let t = try makeSkalaCard()
+        addLog(t, at: date(17, 8, 0), value: 2, note: "frueh")
+        addLog(t, at: date(17, 18, 0), value: 5, note: "spaet")
+
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
+
+        let entry = try XCTUnwrap(rows(result, day: 17).first?.entry)
+        XCTAssertEqual(entry.value, scaleText(5))
+        XCTAssertEqual(entry.note, "„spaet“")
+    }
 }

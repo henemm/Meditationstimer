@@ -1,0 +1,104 @@
+{
+  "description": "Abendrückblick: 14 Tage, je Tag eine eigene Frage (kind question).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "7a9c1e3d-5f7b-4c9d-9e4a-3b5d7f9b1c2e",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.abendrueckblick-s6k2b3",
+        "revision": 1,
+        "title": "Abendrückblick",
+        "symbol": "🌙",
+        "description": "Vierzehn Abende, jeden Abend eine Frage.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 14,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "kind": "question",
+                  "text": "Was hat dich heute zum Lächeln gebracht?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Welcher Moment des Tages war ruhig oder schön?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Wofür bist du heute dankbar, und sei es etwas Kleines?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Wem bist du heute begegnet, und wie hat sich das angefühlt?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was hat dir heute Kraft gegeben?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was hat dich heute beschäftigt, und was darf jetzt losgelassen werden?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was hast du heute gesehen, gehört oder gespürt, das dir aufgefallen ist?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Wo hast du dir heute etwas Gutes getan?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was hat dich heute überrascht?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was ist heute gut gelaufen, und was hat dazu beigetragen?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was möchtest du von diesem Tag mit in die Nacht nehmen?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Welches Gefühl war heute am stärksten da, und wo hast du es gespürt?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was würdest du dir morgen gern gönnen?",
+                  "moment": "evening"
+                },
+                {
+                  "kind": "question",
+                  "text": "Was aus diesen vierzehn Abenden möchtest du behalten?",
+                  "moment": "evening"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

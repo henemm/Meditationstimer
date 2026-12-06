@@ -1,0 +1,21 @@
+RED #173 Unit (2026-12-06, Neuzuschnitt S6): Das Test-Target kompiliert nicht, weil die Spec-Bausteine fehlen.
+
+Befehl: xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer"
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' -parallel-testing-enabled NO
+  -only-testing:LeanHealthTimerTests
+Ergebnis: exit 65, "Testing cancelled because the build failed", 0 Tests ausgefuehrt.
+
+Fehlende Bausteine (Compiler meldet nur die ersten; weitere folgen als Folgefehler):
+  - CardAnswerWriter(context:save:) und .answer(tracker:level:note:now:calendar:)   CardAnswerWriterTests.swift:184 ff. (13 Stellen)
+  - ChallengeTodayItem.answer / .AnswerKind (.none/.note/.scale)                      CardAnswerWriterTests.swift:82, 83, 157, 164
+  - ChallengeTodayItem.trackerID                                                      CardAnswerWriterTests.swift:158, 165
+  - ChallengeTodayState.listTrackers(from:)                                           CardAnswerWriterTests.swift:175
+  - ClaudeOrigin.card (Typ ClaudeCard, answer.type .scale/.note)                      TrackerDayEntriesTests.swift:516
+Vom Compiler noch nicht erreicht (aus Tests ersichtlich): ChallengeTodayItem.scaleValue,
+  ChallengeTodayState.cardItems(trackers:today:calendar:), ClaudeCard.text/.answer.note/.fulfilled,
+  Karten-Annahme im Gateway (Stufen scale1..scale5), Katalogtexte "✓ %lld von 5", "%lld von 5", "täglich",
+  Entfernen der Vorlage "Check-in".
+
+Betroffene Testdateien: CardAnswerWriterTests (neu), CardTestSupport (neu, Hilfe), KarteWortlautTests (neu),
+  TrackerDayEntriesTests, ChallengeTrackerFilterTests, HabitStripTests, ClaudeTrackerAnnahmeTests,
+  ClaudeChallengeAnnahmeTests (jeweils nur ergaenzt/umgestellt). CheckInTests entfernt.

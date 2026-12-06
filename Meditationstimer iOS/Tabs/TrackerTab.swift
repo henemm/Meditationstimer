@@ -41,7 +41,7 @@ struct TrackerTab: View {
             // BUG 1 FIX: Explicit .vertical axis prevents horizontal wobble
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 20) {
-                    ChallengeTodaySection(items: challengeItems) { challengeSheetItem = $0 }
+                    ChallengeTodaySection(items: challengeItems + cardItems) { challengeSheetItem = $0 }
 
                     // Unified Trackers Section (NoAlc + Custom Trackers)
                     trackersSection
@@ -58,7 +58,7 @@ struct TrackerTab: View {
             .toolbar {
                 // FEAT-tracker-drag-drop: EditButton for reordering (only with >1 trackers)
                 ToolbarItem(placement: .topBarTrailing) {
-                    if allTrackers.count > 1 {
+                    if listTrackers.count > 1 {
                         EditButton()
                             .environment(\.editMode, $editMode)
                     }
@@ -93,9 +93,9 @@ struct TrackerTab: View {
                 .padding(.horizontal, 4)
 
             // All Trackers (including NoAlc) - sortable via drag & drop
-            if !allTrackers.isEmpty {
+            if !listTrackers.isEmpty {
                 List {
-                    ForEach(allTrackers) { tracker in
+                    ForEach(listTrackers) { tracker in
                         TrackerRow(tracker: tracker) {
                             trackerToEdit = tracker
                         }
@@ -121,6 +121,12 @@ struct TrackerTab: View {
         challengeToday = Date()
     }
 
+    private var listTrackers: [Tracker] { ChallengeTodayState.listTrackers(from: allTrackers) }
+
+    private var cardItems: [ChallengeTodayItem] {
+        ChallengeTodayState.cardItems(trackers: allTrackers, today: challengeToday, calendar: .current)
+    }
+
     private var challengeItems: [ChallengeTodayItem] {
         var entries = [String: Set<Date>](), notes = [String: [Date: String]]()
         for tracker in challengeTrackers {
@@ -140,7 +146,7 @@ struct TrackerTab: View {
     /// Level-based trackers need more height (3 rows) than counter trackers (1 row)
     private func calculateListHeight() -> CGFloat {
         var totalHeight: CGFloat = 0
-        for tracker in allTrackers {
+        for tracker in listTrackers {
             // Check if tracker is level-based (has levels array)
             if tracker.levels != nil && !(tracker.levels?.isEmpty ?? true) {
                 // Level-based: header + buttons + status + GlassCard padding + list row insets
@@ -157,7 +163,7 @@ struct TrackerTab: View {
 
     private func moveTrackers(from source: IndexSet, to destination: Int) {
         // Create mutable copy of current order
-        var trackers = Array(allTrackers)
+        var trackers = listTrackers
 
         // Perform the move
         trackers.move(fromOffsets: source, toOffset: destination)
