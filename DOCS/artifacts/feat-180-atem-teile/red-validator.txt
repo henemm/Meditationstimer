@@ -1,0 +1,1809 @@
+
+> @hhhaven/delivery-validator@1.0.0 typecheck
+> tsc --noEmit
+
+sh: tsc: command not found
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'ajv' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/app-generated.test.ts
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:378:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.14.0
+✖ test/app-generated.test.ts (110.121625ms)
+✖ Folge mit Abschnitten, untilTap, display circle und Folgerunden ist gültig (2.639292ms)
+✖ Abschnitt nur mit inhaleSeconds und exhaleSeconds ist gültig (0.364459ms)
+✖ flache Atemübung mit display circle ist gültig (0.1955ms)
+✔ flache Atemübung /1 bleibt gültig (0.228209ms)
+✖ 5 Abschnitte gültig (0.282042ms)
+✖ 6 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (0.295125ms)
+✖ 0 Abschnitte ungültig (sections leer) (0.211375ms)
+✖ Folgerunden 1 gültig (0.384709ms)
+✖ Folgerunden 10 gültig (0.149125ms)
+✖ Folgerunden 0 ungültig (0.243125ms)
+✖ Folgerunden 11 ungültig (0.125709ms)
+✖ ausgerollt 30 Abschnitte (3 × 10) gültig (0.120042ms)
+✖ ausgerollt 32 Abschnitte (4 × 8) ungültig, Meldung nennt 32 und 30 (0.159917ms)
+✖ Gesamtzeit 3600 s gültig ((30 + 30) × 30 × 2, Halten zählt 0) (0.096958ms)
+✖ Gesamtzeit 3720 s ungültig ((31 + 31) × 30 × 2), Pfad /items/0, Meldung nennt 3720 (0.093083ms)
+✖ Gesamtzeit zählt Halten und Runden je Abschnitt: (4 + 2 + 6 + 3) × 4 × 10 = 600 s gültig (0.09325ms)
+✖ sections und flache Zeiten zugleich ungültig, Pfad /items/0 (0.256833ms)
+✖ untilTap mit weiterem Feld ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.110417ms)
+✖ untilTap false ungültig (0.091292ms)
+✖ Folge ohne Atem-Abschnitt ungültig (0.091ms)
+✖ display rings ungültig, nur circle erlaubt (0.080791ms)
+✖ title im Abschnitt ist unbekannt (0.07675ms)
+✖ Abschnitt inhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.088ms)
+✖ Abschnitt inhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.067458ms)
+✖ Abschnitt exhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.079166ms)
+✖ Abschnitt exhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.081375ms)
+✖ Abschnitt holdInSeconds -1 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.30075ms)
+✖ Abschnitt holdInSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.083792ms)
+✖ Abschnitt holdOutSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.090834ms)
+✖ Abschnitt rounds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.079375ms)
+✖ Abschnitt rounds 100 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.068416ms)
+✖ Abschnitt ohne exhaleSeconds -> FIELD_MISSING (0.075083ms)
+✖ Abschnitt mit inhaleSeconds als Text -> FIELD_TYPE (0.121334ms)
+✔ ERROR_CODES == Spec-Liste (0.5665ms)
+✔ Beispielsatz ist nicht leer (22.194959ms)
+✔ jede ungültige Datei erwartet genau einen Fehler (2.989125ms)
+✔ gültige Dateien erwarten valid: true (1.15225ms)
+✔ jeder Code ist durch ein Beispiel abgedeckt (3.293ms)
+✖ valid/breath-abendatem-kreis.json (2.075292ms)
+✖ valid/breath-anhalte-tabelle.json (0.210584ms)
+✔ valid/breath-bounds-2.json (0.323084ms)
+✔ valid/breath-bounds.json (0.082208ms)
+✖ valid/breath-kreis-flach.json (0.106292ms)
+✔ valid/breath-minimal.json (0.071083ms)
+✔ valid/breath-total-1h.json (0.068792ms)
+✖ valid/breath-wim-hof-runden.json (0.208625ms)
+✔ valid/breath.json (0.511167ms)
+✔ valid/challenge-goal-noalc.json (0.25575ms)
+✔ valid/challenge-handy-essen.json (0.119292ms)
+✔ valid/challenge-ninety-days.json (0.303542ms)
+✔ valid/challenge-one-day.json (0.053291ms)
+✔ valid/challenge-six-stages.json (0.063541ms)
+✔ valid/challenge-stages-plan.json (0.136125ms)
+✔ valid/challenge-week.json (0.077125ms)
+✔ valid/created-at-millis.json (0.160125ms)
+✔ valid/delivery-id-short.json (0.063625ms)
+✔ valid/exercise-and-program.json (0.098917ms)
+✔ valid/exercise-minimal.json (0.048917ms)
+✔ valid/exercise-update-same-name.json (0.063958ms)
+✔ valid/exercise-with-notes.json (0.155875ms)
+✔ valid/items-20.json (0.109042ms)
+✔ valid/name-greek-sigma.json (0.103417ms)
+✔ valid/number-as-float-integral.json (0.112625ms)
+✔ valid/own-exercise-reference.json (0.092792ms)
+✔ valid/package-mixed.json (0.129042ms)
+✔ valid/package-with-withdrawal.json (0.279291ms)
+✔ valid/program-before-exercise.json (0.114ms)
+✔ valid/program-bounds-high.json (0.101125ms)
+✔ valid/program-bounds-low.json (0.0645ms)
+✔ valid/program-builtin.json (0.051041ms)
+✔ valid/program-huefte-oeffnen.json (0.07025ms)
+✔ valid/program-kraft-zu-hause.json (0.098333ms)
+✔ valid/program-physio-ruecken.json (0.052625ms)
+✔ valid/program-rounds-99.json (0.034958ms)
+✔ valid/program-steps-40.json (0.068792ms)
+✔ valid/program-total-4h.json (0.044ms)
+✔ valid/reminder-breath.json (0.306208ms)
+✔ valid/reminder-meditation.json (0.0845ms)
+✔ valid/reminder-noalc.json (0.096ms)
+✔ valid/reminder-program-in-delivery.json (0.158041ms)
+✔ valid/reminder-six.json (0.119875ms)
+✔ valid/reminder-text-limits.json (0.118792ms)
+✔ valid/reminder-workout-program.json (0.076458ms)
+✔ valid/reminder-workout-without-program.json (0.0495ms)
+✔ valid/symbol-16.json (0.071833ms)
+✔ valid/symbol-zwj.json (0.054167ms)
+✔ valid/text-limits.json (0.0505ms)
+✔ valid/text-max.json (0.313958ms)
+✔ valid/text-min.json (0.094042ms)
+✔ valid/tracker-awareness.json (0.067291ms)
+✔ valid/tracker-counter.json (0.049084ms)
+✔ valid/tracker-goal-bounds.json (0.045791ms)
+✔ valid/tracker-levels-full.json (0.168917ms)
+✔ valid/tracker-yesno.json (0.044875ms)
+✔ valid/update-with-context.json (0.043916ms)
+✔ valid/withdraw-item.json (0.031667ms)
+✔ valid/withdraw-package.json (0.031167ms)
+✖ invalid/breath-display-not-circle.json (0.344333ms)
+✔ invalid/breath-exhale-61.json (0.125083ms)
+✔ invalid/breath-exhale-zero.json (0.044417ms)
+✔ invalid/breath-hold-in-61.json (0.045625ms)
+✔ invalid/breath-hold-in-negative.json (0.048125ms)
+✔ invalid/breath-hold-out-61.json (0.040084ms)
+✔ invalid/breath-hold-out-negative.json (0.039625ms)
+✔ invalid/breath-inhale-61.json (0.039959ms)
+✔ invalid/breath-inhale-zero.json (0.0355ms)
+✖ invalid/breath-no-breath-section.json (0.118375ms)
+✔ invalid/breath-rounds-100.json (0.039041ms)
+✔ invalid/breath-rounds-zero.json (0.039584ms)
+✖ invalid/breath-section-title.json (0.081875ms)
+✖ invalid/breath-sections-and-flat.json (0.082292ms)
+✖ invalid/breath-sections-six.json (0.306208ms)
+✖ invalid/breath-sections-total-too-long.json (0.116084ms)
+✔ invalid/breath-symbol-missing.json (0.046625ms)
+✔ invalid/breath-total-too-long.json (0.058666ms)
+✔ invalid/breath-unknown-field.json (0.050917ms)
+✖ invalid/breath-unrolled-31.json (0.097209ms)
+✖ invalid/breath-untiltap-extra-field.json (0.082375ms)
+✖ invalid/breath-untiltap-false.json (0.073625ms)
+✔ invalid/challenge-content-tracker.json (0.062292ms)
+✔ invalid/challenge-days-91.json (0.213125ms)
+✔ invalid/challenge-days-zero.json (0.040458ms)
+✔ invalid/challenge-goal-minutes-181.json (0.047416ms)
+✔ invalid/challenge-goal-minutes-zero.json (0.040791ms)
+✔ invalid/challenge-goal-tracker-unknown.json (0.060209ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json (0.03925ms)
+✔ invalid/challenge-goal-type-unknown.json (0.036875ms)
+✔ invalid/challenge-goal-with-impulses.json (0.032208ms)
+✔ invalid/challenge-impulse-count.json (0.050084ms)
+✔ invalid/challenge-impulse-extra.json (0.032541ms)
+✔ invalid/challenge-impulse-text-301.json (0.054291ms)
+✔ invalid/challenge-moment-unknown.json (0.031916ms)
+✔ invalid/challenge-no-stage.json (0.043375ms)
+✔ invalid/challenge-question-121.json (0.034709ms)
+✔ invalid/challenge-stages-91.json (0.039416ms)
+✔ invalid/challenge-stages-seven.json (0.035167ms)
+✔ invalid/challenge-start-format.json (0.049375ms)
+✔ invalid/challenge-start-in-past.json (0.050625ms)
+✔ invalid/challenge-start-invalid-date.json (0.119667ms)
+✔ invalid/challenge-start-too-late.json (0.048125ms)
+✔ invalid/challenge-title-missing.json (0.042375ms)
+✔ invalid/created-at-feb-29-non-leap.json (0.042042ms)
+✔ invalid/created-at-feb-30.json (0.032042ms)
+✔ invalid/created-at-format.json (0.032875ms)
+✔ invalid/created-at-hour-24.json (0.030125ms)
+✔ invalid/created-at-no-z.json (0.030125ms)
+✔ invalid/created-at-second-60.json (0.030708ms)
+✔ invalid/delivery-id-65.json (0.038333ms)
+✔ invalid/delivery-id-invalid.json (0.02975ms)
+✔ invalid/delivery-id-missing.json (0.03125ms)
+✔ invalid/duplicate-item-id.json (0.045292ms)
+✔ invalid/duplicate-withdrawal-and-item.json (0.032292ms)
+✔ invalid/exercise-category-german.json (0.041625ms)
+✔ invalid/exercise-category-unknown.json (0.042583ms)
+✔ invalid/exercise-effect-missing.json (0.040792ms)
+✔ invalid/exercise-effect-too-long.json (0.045ms)
+✔ invalid/exercise-instructions-blank.json (0.037167ms)
+✔ invalid/exercise-instructions-missing.json (0.03875ms)
+✔ invalid/exercise-instructions-too-long.json (0.051708ms)
+✔ invalid/exercise-name-en-too-long.json (0.031458ms)
+✔ invalid/exercise-name-taken-builtin.json (0.036458ms)
+✔ invalid/exercise-name-taken-context.json (0.032833ms)
+✔ invalid/exercise-name-taken-delivery.json (0.038583ms)
+✔ invalid/exercise-notes-tab.json (0.041417ms)
+✔ invalid/exercise-notes-too-long.json (0.03975ms)
+✔ invalid/format-missing.json (0.037ms)
+✔ invalid/format-unknown.json (0.038709ms)
+✔ invalid/item-id-invalid.json (0.031708ms)
+✔ invalid/item-id-uppercase.json (0.131291ms)
+✔ invalid/item-not-object.json (0.058459ms)
+✔ invalid/items-21.json (0.070167ms)
+✔ invalid/items-empty.json (0.036792ms)
+✔ invalid/items-not-array.json (0.033ms)
+✔ invalid/kind-missing.json (0.027875ms)
+✔ invalid/kind-unknown.json (0.030166ms)
+✔ invalid/number-too-large.json (0.032583ms)
+✔ invalid/package-id-invalid.json (0.031875ms)
+✔ invalid/package-name-missing.json (0.030375ms)
+✔ invalid/package-name-too-long.json (0.031042ms)
+✔ invalid/program-description-too-long.json (0.036791ms)
+✔ invalid/program-name-bidi.json (0.030209ms)
+✔ invalid/program-name-empty.json (0.029625ms)
+✔ invalid/program-name-missing.json (0.030625ms)
+✔ invalid/program-name-nul.json (0.0395ms)
+✔ invalid/program-name-too-long.json (0.031541ms)
+✔ invalid/program-rounds-100.json (0.029917ms)
+✔ invalid/program-rounds-bool.json (0.031875ms)
+✔ invalid/program-rounds-text.json (0.031208ms)
+✔ invalid/program-rounds-zero.json (0.029458ms)
+✔ invalid/program-step-ohne-ende.json (0.052916ms)
+✔ invalid/program-steps-41.json (0.06575ms)
+✔ invalid/program-steps-empty.json (0.028292ms)
+✔ invalid/program-symbol-17.json (0.037833ms)
+✔ invalid/program-symbol-empty.json (0.035541ms)
+✔ invalid/program-symbol-letters.json (0.037084ms)
+✔ invalid/program-symbol-space.json (0.030958ms)
+✔ invalid/program-total-too-long.json (0.044875ms)
+✔ invalid/reminder-breath-unknown.json (0.048ms)
+✔ invalid/reminder-breath-without-id.json (0.033916ms)
+✔ invalid/reminder-lookback-25.json (0.043292ms)
+✔ invalid/reminder-lookback-zero.json (0.030125ms)
+✔ invalid/reminder-meditation-with-program.json (0.117875ms)
+✔ invalid/reminder-message-201.json (0.041167ms)
+✔ invalid/reminder-message-missing.json (0.032916ms)
+✔ invalid/reminder-program-id-invalid.json (0.030958ms)
+✔ invalid/reminder-program-is-breath.json (0.031958ms)
+✔ invalid/reminder-program-unknown.json (0.03075ms)
+✔ invalid/reminder-seven.json (0.058ms)
+✔ invalid/reminder-target-not-object.json (0.031209ms)
+✔ invalid/reminder-target-type-missing.json (0.032792ms)
+✔ invalid/reminder-target-type-unknown.json (0.029042ms)
+✔ invalid/reminder-time-24.json (0.036375ms)
+✔ invalid/reminder-time-format.json (0.043833ms)
+✔ invalid/reminder-time-minute-60.json (0.03925ms)
+✔ invalid/reminder-title-41.json (0.036667ms)
+✔ invalid/reminder-weekday-duplicate.json (0.04625ms)
+✔ invalid/reminder-weekday-german.json (0.035334ms)
+✔ invalid/reminder-weekdays-empty.json (0.030625ms)
+✔ invalid/revision-missing.json (0.035333ms)
+✔ invalid/revision-too-high.json (0.039208ms)
+✔ invalid/revision-zero.json (0.040375ms)
+✔ invalid/root-array.json (0.023917ms)
+✔ invalid/source-not-claude.json (0.031583ms)
+✔ invalid/step-exercise-builtin-unknown.json (0.03525ms)
+✔ invalid/step-exercise-claude-unknown.json (0.035834ms)
+✔ invalid/step-exercise-id-invalid.json (0.03075ms)
+✔ invalid/step-exercise-is-program.json (0.036417ms)
+✔ invalid/step-exercise-own-unknown.json (0.040958ms)
+✔ invalid/step-hint-blank.json (0.029667ms)
+✔ invalid/step-hint-newline.json (0.028542ms)
+✔ invalid/step-hint-too-long.json (0.029292ms)
+✔ invalid/step-rest-601.json (0.028916ms)
+✔ invalid/step-rest-missing.json (0.031042ms)
+✔ invalid/step-rest-negative.json (0.028958ms)
+✔ invalid/step-work-601.json (0.047709ms)
+✔ invalid/step-work-fraction.json (0.142375ms)
+✔ invalid/step-work-zero.json (0.057209ms)
+✔ invalid/tracker-day-start-24.json (0.052125ms)
+✔ invalid/tracker-goal-101.json (0.035958ms)
+✔ invalid/tracker-goal-yesno.json (0.033375ms)
+✔ invalid/tracker-goal-zero.json (0.030666ms)
+✔ invalid/tracker-healthkit.json (0.030625ms)
+✔ invalid/tracker-joker-31.json (0.042959ms)
+✔ invalid/tracker-joker-max-11.json (0.055583ms)
+✔ invalid/tracker-joker-without-levels.json (0.031542ms)
+✔ invalid/tracker-level-name-21.json (0.032625ms)
+✔ invalid/tracker-levels-duplicate.json (0.031125ms)
+✔ invalid/tracker-levels-missing.json (0.028416ms)
+✔ invalid/tracker-levels-no-success.json (0.041958ms)
+✔ invalid/tracker-levels-one.json (0.030416ms)
+✔ invalid/tracker-levels-six.json (0.035042ms)
+✔ invalid/tracker-mode-mismatch.json (0.0275ms)
+✔ invalid/unknown-field-root.json (0.034542ms)
+✔ invalid/unknown-field-step.json (0.034375ms)
+✔ invalid/why-blank.json (0.030083ms)
+✔ invalid/why-missing.json (0.03025ms)
+✔ invalid/why-newline.json (0.036ms)
+✔ invalid/why-too-long.json (0.047417ms)
+✔ invalid/withdrawal-both.json (0.033583ms)
+✔ invalid/withdrawal-none.json (0.025375ms)
+✔ invalid/withdrawal-revision.json (0.026167ms)
+✔ Basis-Bausteine sind gültig (2.087375ms)
+✔ zwei falsche Zeiten in zwei Schritten ergeben zwei Fehler (0.352625ms)
+✔ Fehler in Umschlag und mehreren Einträgen werden alle gemeldet (0.171958ms)
+✔ rounds als Text: nur FIELD_TYPE (0.121584ms)
+✔ name als Zahl: nur FIELD_TYPE (0.155292ms)
+✔ why als Zahl: nur FIELD_TYPE (0.144333ms)
+✔ steps als Text: nur FIELD_TYPE an der Liste (0.126125ms)
+✔ Schritt als Zahl: nur FIELD_TYPE am Schritt (0.405542ms)
+✔ package ohne Felder: FIELD_MISSING für packageId und name (0.155541ms)
+✔ package mit unbekanntem Feld: FIELD_UNKNOWN am Feld (0.198791ms)
+✔ package als Text: nur FIELD_TYPE (0.114416ms)
+✔ createdAt als Zahl: nur FIELD_TYPE (0.12175ms)
+✔ unbekanntes kind mit Unsinn in den übrigen Feldern: nur KIND_UNKNOWN (0.077083ms)
+✔ kind fehlt mit Unsinn in den übrigen Feldern: nur FIELD_MISSING am kind (0.096833ms)
+✔ kind mit falschem Typ: genau FIELD_TYPE an /items/0/kind (0.058792ms)
+✔ format fehlt: andere Fehler werden trotzdem gemeldet (0.06275ms)
+✔ format unbekannt: andere Fehler werden trotzdem gemeldet (0.06775ms)
+✔ format /3: genau ein FORMAT_UNKNOWN, Text nennt /1 und /2 (0.058917ms)
+✔ format /2: sonst gültige Lieferung ist valid (0.09625ms)
+✔ Wurzel null: nur FIELD_TYPE an "" (0.175292ms)
+✔ Wurzel Zahl: nur FIELD_TYPE an "" (0.047917ms)
+✔ Wurzel Text: nur FIELD_TYPE an "" (0.030166ms)
+✔ Wurzel Liste: nur FIELD_TYPE an "" (0.028834ms)
+✔ Wurzel Wahrheitswert: nur FIELD_TYPE an "" (0.074709ms)
+✔ zwei ungültige itemId: INVALID_ID, kein DUPLICATE_ID (0.075292ms)
+✔ Schritt mit ungültiger exerciseId: nur INVALID_ID, kein EXERCISE_UNKNOWN (0.057ms)
+✔ Schritt verweist auf Übung der Lieferung mit ungültiger itemId: nur INVALID_ID (0.060958ms)
+✔ Verweis auf fehlerhafte, vorhandene Übung ist kein EXERCISE_UNKNOWN (0.055916ms)
+✔ Programm: Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.064667ms)
+✔ Programm: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.054625ms)
+✔ Programm: rounds falscher Typ, Gesamtdauer nicht gemeldet (0.080834ms)
+✔ Programm: zu viele Schritte, Gesamtdauer nicht gemeldet (0.147417ms)
+✔ Atemübung: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.143292ms)
+✔ Atemübung: eine Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.145333ms)
+✔ Gesamtdauer Programm: 14400 gültig, 14401 ungültig (0.22ms)
+✔ Gesamtdauer Atemübung: 3600 gültig, 3601 ungültig (0.165042ms)
+✔ unbekanntes Feld "a/b" an der Wurzel: Pfad /a~1b (0.133167ms)
+✔ unbekanntes Feld "a~b" an der Wurzel: Pfad /a~0b (0.15525ms)
+✔ unbekanntes Feld "~/" im Eintrag: Pfad /items/0/~0~1 (0.119917ms)
+✔ unbekanntes Feld "" (leerer Name) im Schritt: Pfad endet mit / (0.169458ms)
+✔ Name aus 40 Emojis ist gültig, 41 zu lang (0.304208ms)
+✔ Symbol aus 16 Emojis ist gültig, 17 ungültig (0.215667ms)
+✔ Textgrenzen: why 300 gültig, 301 zu lang (0.206459ms)
+✔ Textgrenzen: Übung effect 600/601, instructions 1500/1501 (0.214667ms)
+✔ mehrzeiliges Feld mit " \n " ist TEXT_EMPTY (0.049458ms)
+✔ mehrzeiliges Feld mit NBSP und Zeilenumbruch ist TEXT_EMPTY (0.038833ms)
+✔ leerer einzeiliger Text ist TEXT_EMPTY (0.035458ms)
+✔ einzeiliger Text nur aus NBSP ist TEXT_EMPTY (0.065875ms)
+✔ Zeilenumbruch im mehrzeiligen Feld ist erlaubt (0.047916ms)
+✔ Zeilenumbruch im einzeiligen Feld ist TEXT_FORBIDDEN_CHAR (0.057292ms)
+✔ U+2028 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.039542ms)
+✔ U+2029 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.103958ms)
+✔ U+0000 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.055375ms)
+✔ U+001F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.062042ms)
+✔ U+0009 Tab im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.039709ms)
+✔ U+000D im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.036125ms)
+✔ U+007F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.035667ms)
+✔ U+0085 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.034625ms)
+✔ U+009F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.046667ms)
+✔ U+202A im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.038875ms)
+✔ U+202E im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.053125ms)
+✔ U+2066 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.032958ms)
+✔ U+2069 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.033708ms)
+✔ NBSP mitten im Text ist erlaubt (0.049416ms)
+✔ zu lang UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.055458ms)
+✔ leer (Leerzeichen) UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.045792ms)
+✔ einzeilig zu lang UND mit Zeilenumbruch: nur TEXT_FORBIDDEN_CHAR (0.048416ms)
+✔ Symbol mit ASCII-Buchstabe: INVALID_SYMBOL (0.050833ms)
+✔ Symbol mit ASCII-Ziffer: INVALID_SYMBOL (0.039ms)
+✔ Symbol mit Leerzeichen: INVALID_SYMBOL (0.142375ms)
+✔ Symbol mit NBSP: INVALID_SYMBOL (0.036083ms)
+✔ Symbol mit Zeilenumbruch: INVALID_SYMBOL (0.031417ms)
+✔ Symbol mit leer: INVALID_SYMBOL (0.029625ms)
+✔ createdAt Stunde 24: INVALID_DATE (0.04575ms)
+✔ createdAt Minute 60: INVALID_DATE (0.029583ms)
+✔ createdAt Sekunde 60: INVALID_DATE (0.029042ms)
+✔ createdAt Monat 13: INVALID_DATE (0.027667ms)
+✔ createdAt 31. November: INVALID_DATE (0.029708ms)
+✔ createdAt Tag 00: INVALID_DATE (0.033333ms)
+✔ createdAt 4 Nachkommastellen: INVALID_DATE (0.029542ms)
+✔ createdAt leere Nachkommastellen: INVALID_DATE (0.03275ms)
+✔ createdAt Offset statt Z: INVALID_DATE (0.029333ms)
+✔ createdAt kleines z: INVALID_DATE (0.02975ms)
+✔ createdAt 2024-02-29T00:00:00Z ist gültig (0.070708ms)
+✔ createdAt 2026-11-13T23:59:59Z ist gültig (0.040667ms)
+✔ createdAt 2026-11-13T10:15:00.1Z ist gültig (0.034208ms)
+✔ createdAt 2026-11-13T10:15:00.123Z ist gültig (0.030875ms)
+✔ Name wie Katalogname, andere Schreibung und doppeltes Innen-Leerzeichen: NAME_TAKEN (0.060208ms)
+✔ Name wie Katalogname, nur Großschreibung: NAME_TAKEN (0.037375ms)
+✔ Name wie Kontext-Übung mit anderer Kennung, andere Schreibung: NAME_TAKEN (0.055334ms)
+✔ Name wie Kontext-Übung mit GLEICHER Kennung: keine Dublette (0.037666ms)
+✔ zwei Übungen derselben Lieferung: nur das spätere Vorkommen wird gemeldet (0.047833ms)
+✔ Dubletten-Prüfung nur bei gültigem Namen: zu langer Name ergibt nur TEXT_TOO_LONG (0.049708ms)
+✔ Programm und Atemübung mit Namen einer eingebauten Übung sind keine Dublette (0.042792ms)
+✔ Name mit Rand-Leerzeichen: roh 41 Code Points ist TEXT_TOO_LONG, roh 40 gültig (0.063542ms)
+✔ U+2060 im Namen ist gültig (0.052ms)
+✔ U+2065 im Namen ist gültig (0.064458ms)
+✔ U+200B im Namen ist gültig (0.051208ms)
+✔ U+00A0 im Namen ist gültig (0.050125ms)
+✔ context weggelassen, {} und leere Liste ergeben dasselbe Ergebnis (0.33375ms)
+✔ own.* im Kontext bekannt: Bezug gültig (0.054625ms)
+✔ builtin.* nur über Katalog, nicht über Kontext (0.045875ms)
+✔ Verweis auf Atemübung der Lieferung ist EXERCISE_UNKNOWN (0.048916ms)
+✔ Rücknahme mit beiden Zielen und ungültigen Mustern: INVALID_ID je Feld plus WITHDRAWAL_TARGET am Eintrag (0.050959ms)
+✔ Rücknahme mit ungültiger itemId: INVALID_ID (0.037375ms)
+✔ Rücknahme mit ungültiger packageId: INVALID_ID (0.037625ms)
+✔ Rücknahme eines Pakets ist gültig (0.033875ms)
+✔ Eingabe und Kontext bleiben unverändert (ungültige Lieferung) (0.142875ms)
+✔ Eingabe bleibt unverändert (gültige Lieferung) und Aufruf ist wiederholbar (0.111291ms)
+✔ Name "ΑΣ" gegen Kontextname "ασ": NAME_TAKEN (0.076958ms)
+✔ Name "ΑΣ" gegen Kontextname "ας" (Schluss-Sigma): keine Dublette (0.080209ms)
+✔ Übungen "ΑΣ" und "ας" in einer Lieferung: keine Dublette (0.065ms)
+✔ Übungen "Σ" und "σ" in einer Lieferung: NAME_TAKEN am zweiten (0.052542ms)
+✔ hohes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.04825ms)
+✔ hohes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.041834ms)
+✔ tiefes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.035375ms)
+✔ tiefes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.043708ms)
+✔ hohes Surrogat vor Text im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.034084ms)
+✔ hohes Surrogat vor Text im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.033875ms)
+✔ vertauschtes Paar im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.033083ms)
+✔ vertauschtes Paar im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.033625ms)
+✔ Surrogat am Ende im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.135459ms)
+✔ Surrogat am Ende im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.038291ms)
+✔ gültiges Surrogatpaar (Emoji) bleibt erlaubt (0.039375ms)
+✔ einzelnes Surrogat im Symbol: INVALID_SYMBOL (0.042083ms)
+✔ rounds 1e21: OUT_OF_RANGE (0.0465ms)
+✔ rounds 1e400: OUT_OF_RANGE (0.040833ms)
+✔ rounds -1e400: OUT_OF_RANGE (0.037959ms)
+✔ rounds 1000000001: OUT_OF_RANGE (0.033916ms)
+✔ rounds -1000000001: OUT_OF_RANGE (0.039125ms)
+✔ rounds 1000000000.5: OUT_OF_RANGE (0.040167ms)
+✔ rounds 100: OUT_OF_RANGE (0.034958ms)
+✔ rounds 5e-1: FIELD_TYPE (keine ganze Zahl) (0.039ms)
+✔ rounds 12.5: FIELD_TYPE (0.037209ms)
+✔ rounds 1.2e1 gilt als 12 und ist gültig (0.037416ms)
+✔ rounds -0 gilt als 0: OUT_OF_RANGE (0.03775ms)
+✔ restSeconds -0 gilt als 0: gültig (0.046458ms)
+✔ Atemzeit 1e400: OUT_OF_RANGE (0.048125ms)
+✔ revision 1e21: OUT_OF_RANGE (0.044083ms)
+✔ 1000 Zeichen langer unbekannter Feldname wird nicht vollständig zitiert (0.097875ms)
+✔ Feldname mit Zeilenumbruch und Steuerzeichen: keine verbotenen Zeichen in message/hint (0.096209ms)
+✔ langer unbekannter Feldname im Eintrag und im Schritt: gekürzt (0.092667ms)
+✔ langer falscher Wert (source) wird gekürzt (0.044542ms)
+✔ falscher format-Wert mit Zeilenumbruch: keine verbotenen Zeichen in message/hint (0.194458ms)
+✔ unbekanntes kind mit Steuerzeichen und Länge: gekürzt und bereinigt (0.089125ms)
+✔ ungültige Kennung mit Steuerzeichen: keine verbotenen Zeichen in message/hint (0.130792ms)
+✔ Kategorie mit einzelnem Surrogat: keine verbotenen Zeichen in message/hint (0.058291ms)
+✔ Text mit verbotenem Zeichen im Namen: message/hint enthalten es nicht (0.051875ms)
+✔ message/hint sind auch bei normalen Fehlern frei von verbotenen Zeichen (0.040333ms)
+✔ Basis-Erinnerung ist gültig (0.1485ms)
+✔ 6 Erinnerungen plus 3 Programme sind gültig (0.104209ms)
+✔ 7 Erinnerungen: REMINDER_LIMIT an /items (0.078709ms)
+✔ 6 Erinnerungen plus Rücknahme zählen nicht als 7 (0.055875ms)
+✔ time als Zahl: FIELD_TYPE (0.037666ms)
+✔ weekdays kein Array: FIELD_TYPE (0.038834ms)
+✔ Wochentag als Zahl: FIELD_TYPE am Eintrag (0.046834ms)
+✔ [mo,mo,mo]: DUPLICATE_VALUE an /1 und /2 (0.047208ms)
+✔ Ziel noalc mit Zusatzfeld: FIELD_UNKNOWN (0.042083ms)
+✔ Ziel-Programm der Lieferung mit eigenem Fehler: kein TARGET_UNKNOWN (0.062666ms)
+✔ Ziel-Programm in derselben Lieferung: gültig (0.047375ms)
+✔ Ziel-Atemübung in derselben Lieferung: gültig (0.044167ms)
+✔ breathId zeigt auf Übung der Lieferung: TARGET_UNKNOWN (0.054792ms)
+✔ knownPrograms fehlt: builtin-Programm ist TARGET_UNKNOWN (0.064708ms)
+✔ knownPrograms enthält builtin-Programm: gültig (0.045667ms)
+✔ Kontext nur mit knownExercises: Erinnerung und Übung prüfbar (0.065583ms)
+✔ Basis-Challenge ist gültig (0.203875ms)
+✔ days 0 mit 7 Impulsen: nur OUT_OF_RANGE, kein IMPULSE_COUNT (0.068458ms)
+✔ days als Text: nur FIELD_TYPE, kein IMPULSE_COUNT (0.056959ms)
+✔ startDate 31. November: nur INVALID_DATE (0.060708ms)
+✔ createdAt ungültig: kein START_IN_PAST und kein OUT_OF_RANGE am Start (0.280958ms)
+✔ Start am Vortag von createdAt: gültig (0.152291ms)
+✔ Start zwei Tage vor createdAt: START_IN_PAST (0.077375ms)
+✔ Start heute gültig, +30 gültig, +31 OUT_OF_RANGE (0.151709ms)
+✔ Impuls ohne question ist gültig (0.056541ms)
+✔ content als Text: FIELD_TYPE an content (0.042292ms)
+✔ impulses als Objekt: FIELD_TYPE an impulses (0.041ms)
+✔ Impulse: sechs bei sieben Tagen und acht bei sieben Tagen -> IMPULSE_COUNT (0.11325ms)
+✔ Stufen: sechs gültig, sieben LIST_SIZE (0.139667ms)
+✔ zwei Stufen: gültig, Fehler in Stufe 2 trotzdem gemeldet (0.1135ms)
+✔ zwei Stufen mit ungültigen days: beide OUT_OF_RANGE (0.073125ms)
+✔ Stufen: Summe 91 -> TOTAL_TOO_LONG, Summe 90 gültig (0.372791ms)
+✔ Summe mit ungültigem days in einer Stufe: kein TOTAL_TOO_LONG (0.4825ms)
+✔ Basis-Tracker und Ziel-Stufe sind gültig (0.16725ms)
+✔ mode ungültig: nur VALUE_NOT_ALLOWED am mode, keine Folgefehler (0.11ms)
+✔ type ungültig: nur VALUE_NOT_ALLOWED am type, mode nicht gegen Typ geprüft (0.069458ms)
+✔ levels: Dublette und keine Erfolgsstufe ergeben beide Fehler (0.115459ms)
+✔ Ziel-Tracker in derselben Lieferung: gültig (0.062667ms)
+✔ Ziel-Tracker zeigt auf Übung derselben Lieferung: TARGET_UNKNOWN (0.05225ms)
+✔ knownTrackers fehlt: builtin.noalc ist unbekannt (0.09675ms)
+✔ Ziel-Stufe ohne goal: FIELD_MISSING (0.039334ms)
+✔ keepStartDate: ohne Kontext ist Start 5 Tage vor createdAt START_IN_PAST (0.054708ms)
+✔ keepStartDate gleich startDate: gültig (0.050916ms)
+✔ keepStartDate anderes Datum: weiter START_IN_PAST (0.050209ms)
+✔ keepStartDate gleich startDate bei +31 Tagen: weiter OUT_OF_RANGE (0.050083ms)
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'ajv' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/schema.test.ts
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:378:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v26.14.0
+✖ test/schema.test.ts (105.547875ms)
+ℹ tests 457
+ℹ suites 0
+ℹ pass 410
+ℹ fail 47
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.6865
+
+✖ failing tests:
+
+test at test/app-generated.test.ts:1:1
+✖ test/app-generated.test.ts (110.121625ms)
+  'test failed'
+
+test at test/atem-abschnitte.test.ts:36:1
+✖ Folge mit Abschnitten, untilTap, display circle und Folgerunden ist gültig (2.639292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:37:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:41:1
+✖ Abschnitt nur mit inhaleSeconds und exhaleSeconds ist gültig (0.364459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:42:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:46:1
+✖ flache Atemübung mit display circle ist gültig (0.1955ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/display'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:47:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/display' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:57:1
+✖ 5 Abschnitte gültig (0.282042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:58:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:62:1
+✖ 6 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (0.295125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds'
+  -   'LIST_SIZE @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:64:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/rounds' ],
+    expected: [ 'LIST_SIZE @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:69:1
+✖ 0 Abschnitte ungültig (sections leer) (0.211375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'LIST_SIZE @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:70:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'LIST_SIZE @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:76:3
+✖ Folgerunden 1 gültig (0.384709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:77:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:76:3
+✖ Folgerunden 10 gültig (0.149125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:77:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:81:3
+✖ Folgerunden 0 ungültig (0.243125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+      'OUT_OF_RANGE @ /items/0/rounds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:82:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections', 'OUT_OF_RANGE @ /items/0/rounds' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/rounds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:81:3
+✖ Folgerunden 11 ungültig (0.125709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/rounds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:82:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/rounds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:89:1
+✖ ausgerollt 30 Abschnitte (3 × 10) gültig (0.120042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:90:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:93:1
+✖ ausgerollt 32 Abschnitte (4 × 8) ungültig, Meldung nennt 32 und 30 (0.159917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds'
+  -   'LIST_SIZE @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:95:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds' ],
+    expected: [ 'LIST_SIZE @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:102:1
+✖ Gesamtzeit 3600 s gültig ((30 + 30) × 30 × 2, Halten zählt 0) (0.096958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:103:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:106:1
+✖ Gesamtzeit 3720 s ungültig ((31 + 31) × 30 × 2), Pfad /items/0, Meldung nennt 3720 (0.093083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds'
+  -   'TOTAL_TOO_LONG @ /items/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:108:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds' ],
+    expected: [ 'TOTAL_TOO_LONG @ /items/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:112:1
+✖ Gesamtzeit zählt Halten und Runden je Abschnitt: (4 + 2 + 6 + 3) × 4 × 10 = 600 s gültig (0.09325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:113:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:118:1
+✖ sections und flache Zeiten zugleich ungültig, Pfad /items/0 (0.256833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds'
+  -   'VALUE_NOT_ALLOWED @ /items/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:120:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/rounds' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:125:1
+✖ untilTap mit weiterem Feld ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.110417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds'
+  -   'FIELD_UNKNOWN @ /items/0/sections/1'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:127:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/rounds' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:131:1
+✖ untilTap false ungültig (0.091292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds'
+  -   'VALUE_NOT_ALLOWED @ /items/0/sections/1/untilTap'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:133:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/rounds' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/sections/1/untilTap' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:137:1
+✖ Folge ohne Atem-Abschnitt ungültig (0.091ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds'
+  -   'FIELD_MISSING @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:139:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/rounds' ],
+    expected: [ 'FIELD_MISSING @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:143:1
+✖ display rings ungültig, nur circle erlaubt (0.080791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds'
+  -   'VALUE_NOT_ALLOWED @ /items/0/display'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:145:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/rounds' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/display' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:149:1
+✖ title im Abschnitt ist unbekannt (0.07675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0/title'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:150:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/title' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt inhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.088ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/inhaleSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/inhaleSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt inhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.067458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/inhaleSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/inhaleSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt exhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.079166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/exhaleSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/exhaleSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt exhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.081375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/exhaleSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/exhaleSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt holdInSeconds -1 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.30075ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/holdInSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/holdInSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt holdInSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.083792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/holdInSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/holdInSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt holdOutSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.090834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/holdOutSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/holdOutSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt rounds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.079375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/rounds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/rounds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ Abschnitt rounds 100 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.068416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/rounds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/rounds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:172:1
+✖ Abschnitt ohne exhaleSeconds -> FIELD_MISSING (0.075083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:173:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:176:1
+✖ Abschnitt mit inhaleSeconds als Text -> FIELD_TYPE (0.121334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/rounds',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'FIELD_TYPE @ /items/0/sections/0/inhaleSeconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/atem-abschnitte.test.ts:177:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/rounds', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/inhaleSeconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-abendatem-kreis.json (2.075292ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-anhalte-tabelle.json (0.210584ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-kreis-flach.json (0.106292ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-wim-hof-runden.json (0.208625ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-display-not-circle.json (0.344333ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'VALUE_NOT_ALLOWED @ /items/0/display'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/display' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-no-breath-section.json (0.118375ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'FIELD_MISSING @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'FIELD_MISSING @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-section-title.json (0.081875ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0/title'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/title' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-sections-and-flat.json (0.082292ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'VALUE_NOT_ALLOWED @ /items/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-sections-six.json (0.306208ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'LIST_SIZE @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'LIST_SIZE @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-sections-total-too-long.json (0.116084ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'TOTAL_TOO_LONG @ /items/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'TOTAL_TOO_LONG @ /items/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-unrolled-31.json (0.097209ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'LIST_SIZE @ /items/0/sections'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'LIST_SIZE @ /items/0/sections' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-untiltap-extra-field.json (0.082375ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'FIELD_UNKNOWN @ /items/0/sections/1'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-untiltap-false.json (0.073625ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/holdInSeconds',
+  +   'FIELD_MISSING @ /items/0/holdOutSeconds',
+  +   'FIELD_MISSING @ /items/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/display',
+  +   'FIELD_UNKNOWN @ /items/0/sections'
+  -   'VALUE_NOT_ALLOWED @ /items/0/sections/1/untilTap'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-180-workout-s2/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/holdInSeconds', 'FIELD_MISSING @ /items/0/holdOutSeconds', 'FIELD_MISSING @ /items/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/display', 'FIELD_UNKNOWN @ /items/0/sections' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/sections/1/untilTap' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:1:1
+✖ test/schema.test.ts (105.547875ms)
+  'test failed'

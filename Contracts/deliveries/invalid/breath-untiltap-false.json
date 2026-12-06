@@ -1,0 +1,50 @@
+{
+  "description": "untilTap false.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b14",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Atemfolge mit Anhalten bis Tippen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.wim-hof-runden",
+        "revision": 1,
+        "name": "Wim-Hof-Runden",
+        "symbol": "🫁",
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+        "display": "circle",
+        "rounds": 3,
+        "sections": [
+          {
+            "inhaleSeconds": 2,
+            "exhaleSeconds": 2,
+            "rounds": 30
+          },
+          {
+            "untilTap": false
+          },
+          {
+            "inhaleSeconds": 5,
+            "holdInSeconds": 15,
+            "exhaleSeconds": 1,
+            "rounds": 1
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "VALUE_NOT_ALLOWED",
+        "path": "/items/0/sections/1/untilTap"
+      }
+    ],
+    "reason": "„untilTap“ darf nur „true“ sein.",
+    "remedy": "Lass das Feld weg oder setze „true“.",
+    "schemaRejects": true
+  }
+}

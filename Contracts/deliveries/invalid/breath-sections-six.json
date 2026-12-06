@@ -1,0 +1,72 @@
+{
+  "description": "Sechs Abschnitte; erlaubt sind 1 bis 5.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b11",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Atemfolge mit Anhalten bis Tippen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.wim-hof-runden",
+        "revision": 1,
+        "name": "Wim-Hof-Runden",
+        "symbol": "🫁",
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+        "display": "circle",
+        "rounds": 1,
+        "sections": [
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 0,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 0,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 0,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 0,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 0,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          },
+          {
+            "inhaleSeconds": 4,
+            "holdInSeconds": 0,
+            "exhaleSeconds": 6,
+            "rounds": 2
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "LIST_SIZE",
+        "path": "/items/0/sections"
+      }
+    ],
+    "reason": "Die Folge hat 6 Abschnitte, erlaubt sind 1 bis 5.",
+    "remedy": "Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.",
+    "schemaRejects": true
+  }
+}

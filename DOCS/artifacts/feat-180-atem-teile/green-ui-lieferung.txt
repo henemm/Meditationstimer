@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: AtemLieferungUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-06 06:39:18 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-06 06:39:18 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-06 06:39:18 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-06 06:39:19 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAbendatemKreisUndFlachKreis]' started (Iteration 1 of 3).
+2026-12-06 07:39:33.176 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:39:59.388 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:42:49.254 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:44:31.079 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAbendatemKreisUndFlachKreis]' passed (323.431 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAktualisierungOhneDisplayBehaeltLokaleDarstellung]' started (Iteration 1 of 3).
+2026-12-06 07:44:56.223 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:45:30.322 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:46:08.443 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAktualisierungOhneDisplayBehaeltLokaleDarstellung]' passed (97.496 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAnhalteTabelleLaeuftFuenfAbschnitte]' started (Iteration 1 of 3).
+2026-12-06 07:46:33.724 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:53:46.314 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAnhalteTabelleLaeuftFuenfAbschnitte]' passed (457.938 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts]' started (Iteration 1 of 3).
+2026-12-06 07:54:11.661 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 07:54:56.198 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts]' passed (69.640 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testLieferprobeWimHofLaeuftOhneZutun]' started (Iteration 1 of 3).
+2026-12-06 07:55:21.299 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:03:30.162 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testLieferprobeWimHofLaeuftOhneZutun]' passed (514.353 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testRuecknahmeEntferntAtemuebung]' started (Iteration 1 of 3).
+2026-12-06 08:03:55.656 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:04:30.102 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 08:04:59.241 xcodebuild[44424:38782438] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testRuecknahmeEntferntAtemuebung]' passed (88.739 seconds).
+Test Suite 'AtemLieferungUITests' passed at 2026-12-06 08:05:24.379.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-06 08:05:24.380.
+Test Suite 'Selected tests' passed at 2026-12-06 08:05:24.380.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

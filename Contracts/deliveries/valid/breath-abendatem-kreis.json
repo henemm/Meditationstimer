@@ -1,0 +1,36 @@
+{
+  "description": "Ruhiger Abendatem mit Kreis: zwei Abschnitte, Darstellung Kreis, 132 s (S2, #180).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b03",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Zum Runterkommen am Abend.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.abendatem-kreis",
+        "revision": 1,
+        "name": "Ruhiger Abendatem mit Kreis",
+        "symbol": "🌙",
+        "description": "Langes Ausatmen, ruhig werden für die Nacht.",
+        "display": "circle",
+        "sections": [
+          {
+            "inhaleSeconds": 4,
+            "exhaleSeconds": 6,
+            "rounds": 6
+          },
+          {
+            "inhaleSeconds": 4,
+            "exhaleSeconds": 8,
+            "rounds": 6
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

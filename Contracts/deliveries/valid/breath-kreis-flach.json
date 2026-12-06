@@ -1,0 +1,29 @@
+{
+  "description": "Flache Atemübung (Bestandsfelder) mit Darstellung Kreis, ohne sections, 64 s (S2, #180).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b04",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Box-Atmung mit Kreis.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.kreis-flach",
+        "revision": 1,
+        "name": "Box mit Kreis",
+        "symbol": "🔵",
+        "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+        "inhaleSeconds": 4,
+        "holdInSeconds": 4,
+        "exhaleSeconds": 4,
+        "holdOutSeconds": 4,
+        "rounds": 4,
+        "display": "circle"
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}
