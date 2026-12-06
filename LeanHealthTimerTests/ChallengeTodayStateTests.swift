@@ -38,11 +38,13 @@ final class ChallengeTodayStateTests: XCTestCase {
     }
 
     private func frame(id: String = "c1", title: String = "Testchallenge", start: String = "2026-11-14", days: Int = 7,
-                       description: String? = nil, impulseList: [ClaudeChallenge.Impulse]? = nil) -> ClaudeStoredChallenge {
+                       description: String? = nil, impulseList: [ClaudeChallenge.Impulse]? = nil,
+                       stageDays: [Int]? = nil) -> ClaudeStoredChallenge {
         ClaudeStoredChallenge(title: title, symbol: "🌿", description: description, startDate: start, days: days,
                               impulses: impulseList ?? impulses(days),
                               claude: ClaudeOrigin(itemId: id, revision: 1, why: "", packageId: nil, packageName: nil,
-                                                   deliveredAt: Date()))
+                                                   deliveredAt: Date()),
+                              stageDays: stageDays)
     }
 
     private func run(_ frames: [ClaudeStoredChallenge], entries: [String: Set<Date>] = [:],
@@ -245,6 +247,78 @@ final class ChallengeTodayStateTests: XCTestCase {
             XCTAssertEqual(dayBefore.phase, .upcoming, tz)
             XCTAssertEqual(dayBefore.startsOnText, "Startet am Samstag, 14. November.", tz)
         }
+    }
+
+    // MARK: - #175 S7 Stufen (AC-2, AC-6, AC-9)
+
+    /// Dehnen einfuehren: 3, 4 und 7 Tage, Start 14.11.2026.
+    private func dehnenFrame(kinds: [Int: ClaudeChallenge.Impulse.Kind] = [:]) -> ClaudeStoredChallenge {
+        let list = (1...14).map { n in
+            ClaudeChallenge.Impulse(text: "Impuls \(n)", moment: .day, question: nil, kind: kinds[n] ?? .impulse)
+        }
+        return frame(days: 14, impulseList: list, stageDays: [3, 4, 7])
+    }
+
+    /// Verhalten (AC-2): Am 5. Tag steht die Karte in Stufe 2 von 3, Tag 2 von 4.
+    func testItemInStageTwoHasStagePosition() throws {
+        let item = try XCTUnwrap(run([dehnenFrame()], today: date(2026, 11, 18)).first)
+        XCTAssertEqual(item.phase, .running)
+        XCTAssertEqual(item.day, 5)
+        XCTAssertEqual(item.totalDays, 14)
+        let p = try XCTUnwrap(item.stagePosition)
+        XCTAssertEqual([p.stage, p.count, p.dayInStage, p.stageLength], [2, 3, 2, 4])
+        XCTAssertEqual(item.impulse?.text, "Impuls 5")
+    }
+
+    /// Verhalten (AC-2): Nach dem letzten Tag der dritten Stufe schliesst die Karte wie bei einer Stufe
+    /// (Abschluss am Tag danach, ohne Knopf und Stufe; danach keine Karte mehr).
+    func testCardEndedAfterLastDayOfStageThree() throws {
+        let lastDay = try XCTUnwrap(run([dehnenFrame()], today: date(2026, 11, 27)).first)
+        XCTAssertEqual(lastDay.phase, .running)
+        XCTAssertEqual(try XCTUnwrap(lastDay.stagePosition).stage, 3)
+        let closing = try XCTUnwrap(run([dehnenFrame()], today: date(2026, 11, 28)).first)   // Start vor 14 Tagen
+        XCTAssertEqual(closing.phase, .closing)
+        XCTAssertEqual(closing.totalDays, 14)
+        XCTAssertFalse(hasButton(closing))
+        XCTAssertNil(closing.stagePosition)
+        XCTAssertTrue(run([dehnenFrame()], today: date(2026, 11, 29)).isEmpty)
+    }
+
+    /// Verhalten (Entscheidung 6): Die Punkte zeigen nur die Tage der laufenden Stufe (Stufe 2: vier Punkte, zweiter ist heute).
+    func testItemsDotsOnlyOfRunningStage() throws {
+        let entries = ["c1": Set([date(2026, 11, 14), date(2026, 11, 17)])]   // Tag 1 (Stufe 1), Tag 4 (Stufe 2, Tag 1)
+        let item = try XCTUnwrap(run([dehnenFrame()], entries: entries, today: date(2026, 11, 18)).first)
+        XCTAssertEqual(item.dots, [.done, .today, .neutral, .neutral])
+        let stageThree = try XCTUnwrap(run([dehnenFrame()], today: date(2026, 11, 25)).first)   // Tag 12
+        XCTAssertEqual(stageThree.dots.count, 7)
+    }
+
+    /// Verhalten (Entscheidung 7): Vor dem Start zeigt die Karte die Gesamtdauer (14 Tage), keine Stufe.
+    func testUpcomingShowsTotalDaysOfAllStages() throws {
+        let item = try XCTUnwrap(run([dehnenFrame()], today: date(2026, 11, 13)).first)
+        XCTAssertEqual(item.phase, .upcoming)
+        XCTAssertEqual(item.totalDays, 14)
+        XCTAssertNil(item.stagePosition)
+    }
+
+    /// Verhalten (AC-6): Eine einstufige Challenge hat keine Stufenposition und alle Punkte (Karte wie vorher).
+    func testSingleStageItemHasNoStagePosition() throws {
+        let item = try XCTUnwrap(run([frame()], today: date(2026, 11, 17)).first)
+        XCTAssertNil(item.stagePosition)
+        XCTAssertEqual(item.dots.count, 7)
+    }
+
+    /// Verhalten (AC-9): Ein Frage-Tag in Stufe 2 behaelt Frage, Notiz und Stufenposition.
+    func testQuestionDayInLaterStageKeepsNoteAndStagePosition() throws {
+        let note = "Der Spaziergang ohne Kopfhörer."
+        let f = dehnenFrame(kinds: [5: .question])
+        let today = date(2026, 11, 18)   // Tag 5
+        let item = try XCTUnwrap(run([f], entries: ["c1": [today]], notes: ["c1": [today: note]], today: today).first)
+        XCTAssertEqual(item.impulse?.kind, .question)
+        let p = try XCTUnwrap(item.stagePosition)
+        XCTAssertEqual([p.stage, p.count, p.dayInStage, p.stageLength], [2, 3, 2, 4])
+        XCTAssertTrue(item.isDone)
+        XCTAssertEqual(item.todayNote, note)
     }
 
     // MARK: - AC-10

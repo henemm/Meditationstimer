@@ -1,0 +1,15 @@
+RED #175 Server, Vertrag, Umfang (2026-12-06)
+
+Server (server/scripts/test-local.sh, Postgres temporaer): exit 0, 845 Tests, 845 gruen, davon 5 neu in server/test/karte-s7.test.ts:
+  testDehnenEinfuehrenWirdAngenommen, testMeditationEinuebenWirdAngenommen, testAbendroutineWirdAngenommen,
+  testSiebenStufenWerdenAbgelehntMitFeldpfadUndAusweg, testMehrAlsNeunzigTageWerdenAbgelehntMitFeldpfadUndAusweg.
+  Erwartet gruen (Dienst kann Stufen schon, Spec AC-5); keine Dienst-Luecke. Pfad bei 91 Tagen im Text: "/items/0", Ausweg vorhanden.
+
+Beispieldateien (Contracts/validator test/examples.test.ts): challenge-dehnen-einfuehren, challenge-meditation-einueben,
+  challenge-abendroutine gueltig (expected valid: true). Im Validator-Lauf fehlen schon vor dieser Arbeit zwei Dateien-Loads
+  (app-generated.test.ts, schema.test.ts, ohne node_modules im Worktree); nicht Teil dieses Schritts.
+
+Scripts/test-vertrag.sh: exit 0, "Checks: 9 passed".
+
+Tests/release/test-175-umfang.sh: exit 1 (RED, erwartet): ChallengeStages.swift fehlt, kein App-Code geaendert;
+  Diff-Pruefung der unveraenderten Dateien gruen.

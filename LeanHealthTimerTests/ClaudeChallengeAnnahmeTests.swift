@@ -178,10 +178,10 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         XCTAssertTrue(type(of: c.startDate) == String.self)
     }
 
-    // MARK: - AC-2 Stufenplaene und Ziele
+    // MARK: - AC-2 Ziele (S7 #175: Impuls-Stufen werden angenommen, Ziel-Stufen erst S8)
 
-    /// Verhalten (AC-2): Stufenplaene und Ziele lehnt die App ganz ab, auch neben einem gueltigen Element.
-    func testReadChallengeStagePlansAndGoalsNotSupported() throws {
+    /// Verhalten (S7 AC-4): Stufen mit Ziel lehnt die App weiter ganz ab, auch neben einem gueltigen Element.
+    func testReadChallengeGoalStagesStillNotSupported() throws {
         for name in ["challenge-goal-noalc.json", "challenge-six-stages.json", "challenge-stages-plan.json"] {
             let raw = try sampleRaw("valid", name)
             do {
@@ -197,6 +197,101 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
             mixed["items"] = [exerciseItem("claude.ex-aaaaaa")] + planItems
             XCTAssertEqual(codeOf(mixed), "KIND_NOT_SUPPORTED", "\(name) gemischt")
         }
+    }
+
+    // MARK: - #175 S7 Stufen nacheinander
+
+    private func impulseStage(days: Int, count: Int? = nil, from first: Int = 1) -> Json {
+        let impulses: [Json] = (0..<(count ?? days)).map { ["text": "Tag \(first + $0)", "moment": "day"] }
+        return ["days": days, "content": ["type": "impulses", "impulses": impulses]]
+    }
+
+    private func stagedDelivery(_ stages: [Json]) -> Json {
+        var item = challengeItem()
+        item["stages"] = stages
+        return rawDelivery("stages-\(UUID().uuidString)", items: [item])
+    }
+
+    private func firstChallenge(_ raw: Json) throws -> ClaudeChallenge {
+        try challengeOf(try read(raw))
+    }
+
+    /// Verhalten (S7 AC-1/AC-4): "Dehnen einfuehren" mit drei Impuls-Stufen wird angenommen (heute KIND_NOT_SUPPORTED).
+    func testReadChallengeImpulseStagesAreAccepted() throws {
+        let raw = try sampleRaw("valid", "challenge-dehnen-einfuehren.json")
+        let c: ClaudeChallenge
+        do { c = try firstChallenge(raw) } catch { return XCTFail("nicht lesbar: \(error)") }
+        XCTAssertEqual(c.title, "Dehnen einführen")
+        XCTAssertEqual(c.days, 14)
+        XCTAssertEqual(c.impulses.count, 14)
+        XCTAssertEqual(c.stageDays, [3, 4, 7])
+        XCTAssertTrue(c.impulses[0].text.contains("Waden"))
+        XCTAssertTrue(c.impulses[13].text.contains("Zeit, die dir am besten passt"))
+    }
+
+    /// Verhalten (S7 AC-3): Die Raster-Beispiele Meditation einueben (7/7/14) und Abendroutine (5/7/9) werden angenommen.
+    func testRasterMeditationUndAbendroutineAngenommen() throws {
+        let cases: [(String, [Int], String)] = [("challenge-meditation-einueben.json", [7, 7, 14], "day"),
+                                                ("challenge-abendroutine.json", [5, 7, 9], "evening")]
+        for (name, stages, moment) in cases {
+            let c: ClaudeChallenge
+            do { c = try firstChallenge(try sampleRaw("valid", name)) } catch { return XCTFail("\(name): \(error)") }
+            XCTAssertEqual(c.stageDays, stages, name)
+            XCTAssertEqual(c.days, stages.reduce(0, +), name)
+            XCTAssertEqual(c.impulses.count, c.days, name)
+            XCTAssertTrue(c.impulses.allSatisfy { String(describing: $0.moment) == moment }, name)
+        }
+    }
+
+    /// Verhalten (S7 AC-4): Ein Ziel erst in Stufe 2 lehnt die ganze Challenge ab (nicht halb annehmen).
+    func testGoalStageAfterImpulseStageIsNotSupported() {
+        let goal: Json = ["days": 7, "content": ["type": "goal", "goal": ["type": "meditation", "minutes": 5]]]
+        XCTAssertEqual(codeOf(stagedDelivery([impulseStage(days: 3), goal])), "KIND_NOT_SUPPORTED")
+    }
+
+    /// Verhalten (S7 AC-4): Stimmt in einer Stufe die Impulszahl nicht zu den Tagen, ist die Lieferung nicht lesbar.
+    func testStageWithWrongImpulseCountIsCannotRead() {
+        XCTAssertEqual(codeOf(stagedDelivery([impulseStage(days: 3), impulseStage(days: 4, count: 3, from: 4)])), "APP_CANNOT_READ")
+        XCTAssertEqual(codeOf(stagedDelivery([impulseStage(days: 3, count: 4), impulseStage(days: 4, from: 4)])), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (S7 AC-4): Ein unbekannter Inhaltstyp in einer spaeteren Stufe ist nicht lesbar.
+    func testUnknownStageContentTypeIsCannotRead() {
+        let unknown: Json = ["days": 4, "content": ["type": "tracker_goal"]]
+        XCTAssertEqual(codeOf(stagedDelivery([impulseStage(days: 3), unknown])), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (S7 AC-4): Gespeicherte Altdaten ohne `stageDays` bleiben lesbar (nil); mit Feld bleibt es erhalten.
+    func testStoredChallengeWithoutStageDaysStillDecodes() throws {
+        let impulses = [ClaudeChallenge.Impulse(text: "Tag 1", moment: .day, question: nil)]
+        let origin = ClaudeOrigin(itemId: "claude.alt-aaaaaa", revision: 1, why: "", packageId: nil, packageName: nil,
+                                  deliveredAt: now)
+        let old = ClaudeStoredChallenge(title: "Alt", symbol: "🌿", description: nil, startDate: "2026-11-14", days: 1,
+                                        impulses: impulses, claude: origin)
+        var json = try XCTUnwrap(try JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as? Json)
+        json.removeValue(forKey: "stageDays")
+        let decoded = try JSONDecoder().decode(ClaudeStoredChallenge.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(decoded.stageDays)
+        XCTAssertEqual(decoded.title, "Alt")
+
+        let staged = ClaudeStoredChallenge(title: "Neu", symbol: "🌿", description: nil, startDate: "2026-11-14", days: 14,
+                                           impulses: impulses, claude: origin, stageDays: [3, 4, 7])
+        let back = try JSONDecoder().decode(ClaudeStoredChallenge.self, from: JSONEncoder().encode(staged))
+        XCTAssertEqual(back.stageDays, [3, 4, 7])
+    }
+
+    /// Verhalten (S7): Einstufige Challenges haben kein `stageDays` (Bestand wie vorher).
+    func testSingleStageHasNoStageDays() throws {
+        let c = try firstChallenge(try sampleRaw("valid", "challenge-week.json"))
+        XCTAssertNil(c.stageDays)
+    }
+
+    /// Verhalten (S7): Beim Anwenden einer Stufen-Challenge landet `stageDays` in der gespeicherten Challenge.
+    func testApplyKeepsStageDays() throws {
+        let d = try read(try sampleRaw("valid", "challenge-dehnen-einfuehren.json"))
+        let (state, _) = run(d, empty())
+        XCTAssertEqual(state.challenges.first?.stageDays, [3, 4, 7])
+        XCTAssertEqual(state.challenges.first?.days, 14)
     }
 
     // MARK: - AC-3 kaputte Felder
