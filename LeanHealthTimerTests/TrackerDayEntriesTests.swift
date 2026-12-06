@@ -506,54 +506,57 @@ final class TrackerDayEntriesTests: XCTestCase {
         XCTAssertNil(try XCTUnwrap(dayRows.first { $0.trackerID == normal.id }).challengeItemId)
     }
 
-    // MARK: - #173 Check-in (AC-9)
+    // MARK: - #173 Karte Skala (AC-5)
 
+    /// Karten-Tracker entsteht aus der Beispieldatei ueber den Annahme-Weg (Spec: card.answer.type == .scale).
     @discardableResult
-    private func makeCheckIn(question: String = "Wie erholt bist du aufgewacht?") throws -> Tracker {
-        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Check-in" }, "Vorlage Check-in fehlt")
-        let t = preset.createTracker()
-        t.name = question
-        context.insert(t)
+    @MainActor
+    private func makeSkalaCard() throws -> Tracker {
+        let t = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        XCTAssertTrue(t.claudeOrigin?.card?.answer.type == .scale)
         return t
     }
 
-    /// Verhalten: Ein Check-in mit 4 steht im Tagesblatt als "4 von 5", der Zeilenname ist die Frage.
-    func testCheckInDisplaysNOfFive() throws {
-        let t = try makeCheckIn()
+    /// Verhalten: Eine Skala-Karte mit 4 steht im Tagesblatt als "4 von 5", der Zeilenname ist der Trackername.
+    @MainActor
+    func testSkalaKarteDisplaysNOfFive() throws {
+        let t = try makeSkalaCard()
         addLog(t, at: date(17, 8, 0), value: 4, note: "gut")
 
         let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
 
         let row = try XCTUnwrap(rows(result, day: 17).first)
-        XCTAssertEqual(row.name, "Wie erholt bist du aufgewacht?")
+        XCTAssertEqual(row.name, "Schlaf-Check")
         XCTAssertEqual(row.entry?.value, "4 von 5")
     }
 
-    /// Verhalten: Die Notiz eines Check-ins erscheint in Anfuehrungszeichen.
-    func testCheckInNoteIsQuoted() throws {
-        let t = try makeCheckIn()
-        addLog(t, at: date(17, 8, 0), value: 4, note: "gut")
+    /// Verhalten: Die freie Notiz der Skala-Karte erscheint in Anfuehrungszeichen, nicht der Stufentext.
+    @MainActor
+    func testSkalaKarteNoteIsFreeNote() throws {
+        let t = try makeSkalaCard()
+        addLog(t, at: date(17, 8, 0), value: 4, note: "Lange geschlafen.")
 
         let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
 
-        XCTAssertEqual(rows(result, day: 17).first?.entry?.note, "„gut“")
+        XCTAssertEqual(rows(result, day: 17).first?.entry?.note, "„Lange geschlafen.“")
     }
 
     /// Verhalten: Ohne Notiz (leer oder fehlend) zeigt das Tagesblatt keine Notiz.
-    func testCheckInWithoutNoteHasNoNote() throws {
-        let t = try makeCheckIn()
+    @MainActor
+    func testSkalaKarteWithoutNoteHasNoNote() throws {
+        let t = try makeSkalaCard()
         addLog(t, at: date(17, 8, 0), value: 3, note: "")
-        let u = try makeCheckIn(question: "Zweite Frage")
-        addLog(u, at: date(17, 9, 0), value: 5, note: nil)
+        addLog(t, at: date(18, 9, 0), value: 5, note: nil)
 
-        let result = TrackerDayEntries.group(trackers: [t, u], calendar: calendar)
+        let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
 
-        let dayRows = rows(result, day: 17)
-        XCTAssertEqual(dayRows.count, 2)
-        XCTAssertTrue(dayRows.allSatisfy { $0.entry != nil && $0.entry?.note == nil })
+        XCTAssertNil(rows(result, day: 17).first?.entry?.note)
+        XCTAssertEqual(rows(result, day: 17).first?.entry?.value, "3 von 5")
+        XCTAssertNil(rows(result, day: 18).first?.entry?.note)
     }
 
     /// Verhalten: Die Stimmung wird weiter als "Icon Label" angezeigt, nicht als "n von 5".
+    @MainActor
     func testMoodDisplayUnchanged() throws {
         let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Mood" })
         let mood = preset.createTracker()
@@ -565,14 +568,15 @@ final class TrackerDayEntriesTests: XCTestCase {
 
         let value = try XCTUnwrap(rows(result, day: 17).first?.entry?.value)
         XCTAssertTrue(value.contains(level.icon), "Stimmung zeigt das Icon: \(value)")
-        XCTAssertFalse(value.contains("von 5"), "Stimmung ist kein Check-in: \(value)")
-        // Check-in-Vorlage muss existieren, sonst beweist der Test nichts ueber die Abgrenzung.
-        _ = try makeCheckIn()
+        XCTAssertFalse(value.contains("von 5"), "Stimmung ist keine Karte: \(value)")
+        // Karten-Tracker muss existieren, sonst beweist der Test nichts ueber die Abgrenzung.
+        _ = try makeSkalaCard()
     }
 
     /// Verhalten: Gibt es im Altbestand zwei Antworten an einem Tag, zaehlt die spaeteste.
-    func testCheckInLatestLogOfDayWins() throws {
-        let t = try makeCheckIn()
+    @MainActor
+    func testSkalaKarteLatestLogOfDayWins() throws {
+        let t = try makeSkalaCard()
         addLog(t, at: date(17, 8, 0), value: 2, note: "frueh")
         addLog(t, at: date(17, 18, 0), value: 5, note: "spaet")
 

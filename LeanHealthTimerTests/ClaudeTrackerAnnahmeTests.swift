@@ -654,4 +654,159 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         for line in imports { XCTAssertEqual(line, "import Foundation") }
         XCTAssertFalse(core.contains("ModelContext"), "Kern kennt keinen ModelContext")
     }
+
+    // MARK: - #173 S6 Karte: Frage und Skala (AC-1, AC-4, AC-6, AC-7, AC-8)
+    //
+    // Angenommene API: ClaudeOrigin.card: ClaudeCard? mit text, answer.type (.scale/.note), answer.note, fulfilled?.rule.
+    // Die Beispieldateien tragen Fassung hhhaven.delivery/2.
+
+    private let schlafCheckItemId = "claude.schlaf-check-s6k1a2"
+
+    /// Lieferung aus einer Beispieldatei (valid/) mit eigener deliveryId, optional veraendertem Element.
+    private func cardDelivery(_ file: String, id: String, mutate: (inout Json) -> Void = { _ in }) throws -> ClaudeDelivery {
+        var raw = try CardTestSupport.rawDelivery(file)
+        raw["deliveryId"] = id
+        var items = try XCTUnwrap(raw["items"] as? [Json])
+        mutate(&items[0])
+        raw["items"] = items
+        return try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
+    }
+
+    /// Verhalten (AC-1): Der Schlaf-Check aus der Beispieldatei wird ein Karten-Tracker: Stufen 1 bis 5, Frage in der Herkunft.
+    func testSchlafCheckBeispieldateiWirdZuKartenTracker() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s6-a"), env), .applied)
+        let t = try onlyTracker(env)
+        XCTAssertEqual(t.name, "Schlaf-Check")
+        XCTAssertEqual(t.icon, "😴")
+        XCTAssertEqual(t.trackingMode, .levels)
+        let levels = try XCTUnwrap(t.levels)
+        XCTAssertEqual(levels.map(\.id), [1, 2, 3, 4, 5])
+        XCTAssertEqual(levels.map(\.key), ["scale1", "scale2", "scale3", "scale4", "scale5"])
+        XCTAssertEqual(levels.map(\.labelKey), ["1", "2", "3", "4", "5"])
+        XCTAssertTrue(levels.allSatisfy { $0.streakEffect == .success })
+        let card = try XCTUnwrap(t.claudeOrigin?.card, "Karte fehlt in der Herkunft")
+        XCTAssertEqual(card.text, "Wie erholt bist du aufgewacht?")
+        XCTAssertTrue(card.answer.type == .scale)
+        XCTAssertEqual(card.answer.note, true)
+        XCTAssertEqual(t.claudeOrigin?.itemId, schlafCheckItemId)
+        XCTAssertTrue(t.isActive)
+    }
+
+    /// Verhalten (AC-4): Dankbarkeit mit Notiz wird ein Ja/Nein-Tracker mit Antwortart Notiz.
+    func testDankbarkeitBeispieldateiWirdZuJaNeinTracker() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.dankbarkeit, id: "s6-b"), env), .applied)
+        let t = try onlyTracker(env)
+        XCTAssertEqual(t.name, "Dankbarkeit")
+        XCTAssertEqual(t.trackingMode, .yesNo)
+        let card = try XCTUnwrap(t.claudeOrigin?.card)
+        XCTAssertEqual(card.text, "Wofür bist du heute dankbar?")
+        XCTAssertTrue(card.answer.type == .note)
+    }
+
+    /// Verhalten (AC-6): Alle drei neuen Beispieldateien aus valid/ sind fuer die App lesbar.
+    func testBeispieldateienAusValidLesbar() throws {
+        for file in [CardTestSupport.schlafCheck, CardTestSupport.dankbarkeit, "challenge-abendrueckblick.json"] {
+            let raw = try CardTestSupport.rawDelivery(file)
+            XCTAssertNoThrow(try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw)), file)
+        }
+    }
+
+    /// Verhalten (AC-6): Skala ausserhalb 1 bis 5, unbekannte Antwortart, Text ohne Antwort, Antwort mit Modus
+    /// und Erfuellt-Wert ohne Regel werden von der App abgelehnt (APP_CANNOT_READ).
+    func testInvalidBeispieleWerdenAbgelehnt() throws {
+        for file in ["tracker-scale-max-7.json", "tracker-scale-min-0.json", "tracker-answer-type-unknown.json",
+                     "tracker-text-without-answer.json", "tracker-answer-with-mode.json",
+                     "tracker-fulfilled-value-without-rule.json"] {
+            let raw = try CardTestSupport.rawDelivery(file, dir: "invalid")
+            assertCannotRead(try JSONSerialization.data(withJSONObject: raw), file)
+        }
+    }
+
+    /// Verhalten (AC-7): Eine gespeicherte Herkunft ohne Feld `card` bleibt lesbar und hat keine Karte.
+    func testClaudeOriginWithoutCardStillDecodes() throws {
+        let origin = ClaudeOrigin(itemId: "claude.alt-aaaaaa", revision: 1, why: "alt", packageId: nil,
+                                  packageName: nil, deliveredAt: now)
+        var json = try XCTUnwrap(try JSONSerialization.jsonObject(with: JSONEncoder().encode(origin)) as? Json)
+        json.removeValue(forKey: "card")
+        let decoded = try JSONDecoder().decode(ClaudeOrigin.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertEqual(decoded.itemId, "claude.alt-aaaaaa")
+        XCTAssertNil(decoded.card)
+    }
+
+    /// Verhalten (AC-8, K7): Es gibt keine Vorlage "Check-in" mehr.
+    func testPresetsContainNoCheckIn() {
+        XCTAssertFalse(TrackerPreset.all.isEmpty)
+        XCTAssertFalse(TrackerPreset.all.contains { $0.name == "Check-in" })
+    }
+
+    /// Verhalten (AC-8): Loeschen entfernt den Karten-Tracker samt Eintraegen.
+    func testDeleteCardTrackerRemovesTrackerAndLogs() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s6-c"), env), .applied)
+        let t = try onlyTracker(env)
+        let log = TrackerLog(timestamp: now, value: 4, note: "gut", tracker: t)
+        env.context.insert(log)
+        try env.context.save()
+        XCTAssertEqual(try env.context.fetchCount(FetchDescriptor<TrackerLog>()), 1)
+
+        TrackerManager.shared.deleteTracker(t, from: env.context)
+
+        XCTAssertEqual(try trackers(env).count, 0)
+        XCTAssertEqual(try env.context.fetchCount(FetchDescriptor<TrackerLog>()), 0)
+    }
+
+    /// Verhalten (AC-8): Nach dem Loeschen legt eine erneute Lieferung derselben itemId die Karte neu an, ohne alte Eintraege.
+    func testRedeliverySameItemIdRecreatesCard() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s6-d1"), env), .applied)
+        let old = try onlyTracker(env)
+        env.context.insert(TrackerLog(timestamp: now, value: 4, note: "alt", tracker: old))
+        try env.context.save()
+        TrackerManager.shared.deleteTracker(old, from: env.context)
+
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s6-d2"), env), .applied)
+
+        let fresh = try onlyTracker(env)
+        XCTAssertNotNil(fresh.claudeOrigin?.card)
+        XCTAssertEqual(fresh.claudeOrigin?.itemId, schlafCheckItemId)
+        XCTAssertEqual(fresh.logs.count, 0)
+        XCTAssertEqual(try env.context.fetchCount(FetchDescriptor<TrackerLog>()), 0)
+    }
+
+    /// Verhalten (AC-8): Dieselbe itemId mit anderer Antwortart wird abgelehnt, der vorhandene Tracker bleibt unveraendert.
+    func testChangingAnswerTypeIsRejected() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s6-e1"), env), .applied)
+
+        let changed = try cardDelivery(CardTestSupport.schlafCheck, id: "s6-e2") {
+            $0["revision"] = 2
+            $0["answer"] = ["type": "note"]
+        }
+        let result = run(changed, env)
+
+        XCTAssertNotNil(rejection(result), "Wechsel der Antwortart muss abgelehnt werden, war \(result)")
+        let t = try onlyTracker(env)
+        XCTAssertEqual(t.trackingMode, .levels)
+        XCTAssertEqual(t.claudeOrigin?.revision, 1)
+        XCTAssertTrue(t.claudeOrigin?.card?.answer.type == .scale)
+    }
+
+    /// Verhalten (AC-8): Zieht Claude die Karte zurueck, ist die Herkunft geloest und die Karte weg; Eintraege bleiben.
+    func testWithdrawalReleasesCard() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s6-f1"), env), .applied)
+        let t = try onlyTracker(env)
+        env.context.insert(TrackerLog(timestamp: now, value: 3, tracker: t))
+        try env.context.save()
+
+        let result = run(try delivery("s6-f2", items: [withdrawal(item: schlafCheckItemId)]), env)
+
+        XCTAssertEqual(result, .applied)
+        let after = try onlyTracker(env)
+        XCTAssertNil(after.claudeOrigin)
+        XCTAssertNil(after.claudeOrigin?.card)
+        XCTAssertEqual(after.logs.count, 1)
+    }
 }

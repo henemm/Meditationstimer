@@ -201,6 +201,17 @@ Vorlage „Check-in“ und `PresetCategory.checkIn` (`TrackerModels`, `AddTracke
 | `HabitStripTests` | Bezug auf Karten-Tracker statt Check-in |
 | `CheckInKarteUITests` | wird `KarteFrageSkalaUITests`: Anlegen nur per `uitest-claude-apply`, kein Vorlagen-Weg, kein Bearbeiten |
 
+### Festlegungen aus TDD RED (2026-12-06, verbindlich für die Umsetzung)
+
+Die RED-Tests legen folgende Namen und Details fest, die die Spec offen ließ:
+
+- **Vertrag-Dateien:** Die Beispiele Abendrückblick und Dankbarkeit heißen `Contracts/deliveries/vertrag/zusatz-s6-abendrueckblick.json` und `zusatz-s6-dankbarkeit.json` (nicht `s6-…`), weil `vertrag.test.ts` und `Scripts/test-vertrag.sh` je Schritt genau eine `s<N>-*.json` verlangen. Bei der Umsetzung `deliverableToday` in `s6-schlaf-check.json` und beiden `zusatz-s6-*` auf `true` setzen.
+- **Vertrag-Felder:** `DOCS/vertrag/felder.json` und `lieferformat.md` brauchen zusätzlich `kind` (sowie `min`, `max`, falls die Feldprüfung sie verlangt); Fassung `/2` greift über `V2_FIELDS` in `server/src/write-tools.ts`, dort `answer`, `text`, `fulfilled`, `kind` ergänzen.
+- **Fehlerbeispiele:** Der Prüfer meldet Pfade wie `/items/0/answer/max`; die erwarteten Codes in `Contracts/deliveries/invalid/` (`OUT_OF_RANGE`, `VALUE_NOT_ALLOWED`, `FIELD_UNKNOWN`, `FIELD_MISSING`) sind aus dem bestehenden Satz gewählt und mit dem Prüfer abzustimmen.
+- **App-API:** `ClaudeCard` (`text`, `answer.type` `.scale`/`.note`, `answer.note: Bool?`, `fulfilled?.rule`), `ClaudeOrigin.card: ClaudeCard?` (Init ohne `card` unverändert), `ChallengeTodayItem.AnswerKind` (`.none`, `.note`, `.scale`) mit `answer`, `trackerID`, `scaleValue`, `ChallengeTodayState.cardItems(trackers:today:calendar:)`, `ChallengeTodayState.listTrackers(from:)`, `CardAnswerWriter(context:save:)` mit `answer(tracker:level:note:now:calendar:) -> Bool` (`level == nil` → `false`, nichts geschrieben). Antwortart-Wechsel bei gleicher `itemId`: `ClaudeStore.apply` liefert `.rejected`.
+- **Tagesblatt:** `TrackerDayEntries` liefert bei Skala-Karten die Notiz bereits in Anführungszeichen („Lange geschlafen.“), weil `DayDetailSheet` unverändert bleibt.
+- **Löschen-Rückfrage:** deutscher Wert von `Delete Tracker?` ist „Tracker löschen?“, Bestätigen „Löschen“.
+
 ## Acceptance Criteria
 
 Aus dem Issue (AC-1 bis AC-9), jeweils als automatischer Test belegt (siehe Test Plan).

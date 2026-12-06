@@ -1,16 +1,19 @@
-RED #173 UI (2026-12-05): ./Scripts/run-uitests.sh CheckInKarteUITests/ -> alle 10 Tests FEHLGESCHLAGEN
-(Skript wiederholt jeden Test; je Test mehrere Fehlschlaege, Gesamtergebnis "TESTS FEHLGESCHLAGEN").
+RED #173 UI (2026-12-06, Neuzuschnitt S6): ./Scripts/run-uitests.sh KarteFrageSkalaUITests/
+Unit-Testdateien, die nicht kompilieren (CardAnswerWriterTests, TrackerDayEntriesTests, ChallengeTrackerFilterTests,
+HabitStripTests, ClaudeTrackerAnnahmeTests, ClaudeChallengeAnnahmeTests), waren fuer den Lauf vorübergehend aus dem
+Target genommen und danach unverändert zurückgelegt (Byte-Vergleich).
+Ergebnis: 14 Tests gestartet, TESTS FEHLGESCHLAGEN (Skript wiederholt jeden Test dreimal; Zeile "Executed N tests" druckt
+das Skript hier nicht, die Zahl stammt aus den Test-Case-Zeilen).
 
-Ursache bei allen 10: Die Vorlage addTrackerPreset_Check-in existiert noch nicht.
-Erste Fehlerzeile (identisch je Test):
-  CheckInKarteUITests.swift:82: error: -[LeanHealthTimerUITests.CheckInKarteUITests <test>] : XCTAssertTrue failed - Vorlage Check-in fehlt
+ROT (12), alle mit derselben ersten Fehlerzeile (Karte fehlt, kein Absturz, kein Setup-Fehler):
+  KarteFrageSkalaUITests.swift:110: XCTAssertTrue failed - Karte challengeCard_… fehlt (Lieferung angenommen?)
+  testSchlafCheckErscheintAlsKarteUnterHeute, testAntwortVierOhneNotizUndNotizSpaeter, testAntwortUeberstehtNeustart,
+  testCompleteDisabledWithoutScale, testSelectedScaleHasOnlyOneSelected, testDankbarkeitMitNotizSchliesstAb,
+  testWortlautKarteSkala, testTagesblattZeigtNVonFuenfUndNotiz, testKeineVorlageCheckInUndKeinBearbeitenBlatt,
+  testKarteLoeschenEntferntKarteAusHeute, testKarteLoeschenAbbrechenBehaeltKarte,
+  testGeloeschteKarteHatKeineAntwortImTagesblatt
 
-Tests (alle rot): testPresetCreatesCheckInCardAboveList, testCompleteDisabledWithoutScale,
-testAnswerWithScaleAndNoteShowsDoneState, testAnswerWithoutNoteShowsDoneOnly, testReanswerReplacesAnswerOnCard,
-testMenuOpensEditorWithQuestionFieldAndNoLevels, testEditedQuestionAppearsOnCard, testEditorRoundTripKeepsAnswerAndLevels,
-testDayDetailShowsNOfFiveAndNote, testCheckInAndChallengeQuestionCardsCoexist.
-
-Hinweis zum Lauf: Das Scheme baut Unit- und UI-Tests zusammen. Weil die Unit-Tests wegen der fehlenden Typen nicht
-kompilieren (siehe test-red-output.txt), lagen die vier Unit-Testdateien waehrend dieses UI-Laufs voruebergehend
-ausserhalb des Targets und wurden danach unveraendert wiederhergestellt. Nach der Implementierung entfaellt das.
-Vollstaendiges Skript-Protokoll dieses Laufs: scratchpad ui.txt (nicht im Repo).
+GRUEN schon heute (2), absichtlich, weil das Verhalten in der App seit #170/#210 existiert:
+  testAbendrueckblickZeigtFrageDesTages  (AC-3 "ohne Codeaenderung": die Challenge mit kind question laeuft schon;
+                                          abgelehnt wird sie nur vom Dienst, siehe Server-Tests)
+  testChallengeKarteMenueBleibtUnveraendert  (Bestandsschutz: "Challenge beenden", kein "Löschen")

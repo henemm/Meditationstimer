@@ -264,17 +264,16 @@ final class HabitStripTests: XCTestCase {
         XCTAssertNotEqual(try lookup("markiert", lang: "de"), "MARKIERT")
     }
 
-    /// Verhalten (#173 AC-8): Ein Check-in (showInCalendar aus der Vorlage = false) steht nicht in der Gewohnheitsleiste.
-    func testHabitStripExcludesCheckIn() throws {
-        let preset = try XCTUnwrap(TrackerPreset.all.first { $0.name == "Check-in" }, "Vorlage Check-in fehlt")
-        let checkIn = preset.createTracker()
-        context.insert(checkIn)
+    /// Verhalten (#173 AC-7): Ein Karten-Tracker steht nicht in der Gewohnheitsleiste.
+    @MainActor
+    func testHabitStripExcludesCardTracker() throws {
+        let card = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
         let other = makeTracker(name: "Dehnen", mode: .yesNo, showInCalendar: true)
 
-        let strip = HabitStrip.trackers(from: [checkIn, other])
+        let strip = HabitStrip.trackers(from: [card, other])
 
-        XCTAssertTrue(checkIn.isCheckIn)
-        XCTAssertFalse(strip.contains { $0.id == checkIn.id })
+        XCTAssertNotNil(card.claudeOrigin?.card)
+        XCTAssertFalse(strip.contains { $0.id == card.id })
         XCTAssertTrue(strip.contains { $0.id == other.id })
     }
 }
