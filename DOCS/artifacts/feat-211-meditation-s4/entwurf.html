@@ -1,0 +1,136 @@
+<title>Meditationen mit Stille und Glocken</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday, Entwurfsblatt zur Freigabe, gleiche Machart wie #163/#166
+   IDEA Telefon-Attrappen in den echten App-Farben neben dem Foto von heute
+   PICTURE Liste „Meditationen" mit Zazen 25 und der Abspieler im Abschnitt Sitzen
+   COLOUR App-Grau, App-Blau, Rot für Beenden; Glocken als Punkte auf dem Ring
+   TYPE Systemschrift wie die App
+   LAYOUT je Bildschirm eine Reihe: Heute | Entwurf hell | Entwurf dunkel | Alternative; Telefon: untereinander */
+:root{
+  --page:#f4f3f8;--ink:#17161d;--muted:#5e5b6b;--line:#dcdae4;--accent:#0a63c9;--pick:#e6eefa;
+  --a-bg:#f2f2f7;--a-cell:#f7f7f9;--a-fg:#000;--a-sec:#8a8a8e;--a-track:#dedee3;--a-red:#ff3b30;--a-blue:#0a84ff;--a-cyan:#14b4e6;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121317;--ink:#eef0f4;--muted:#a0a4ae;--line:#2b2d33;--pick:#1b2636;--accent:#6fb0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121317;--ink:#eef0f4;--muted:#a0a4ae;--line:#2b2d33;--pick:#1b2636;--accent:#6fb0ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 4px}
+p{margin:0;max-width:70ch;color:var(--muted)}
+.lead{display:grid;gap:10px}
+.lead p{color:var(--ink)}
+.tag{justify-self:start;font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pick);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:14px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:.82rem;color:var(--muted);text-align:center;max-width:250px}
+.shot{width:240px;max-width:100%;border-radius:28px;border:1px solid var(--line)}
+section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+button.t{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--pick);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;justify-self:start}
+.ph{width:250px;max-width:100%;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:var(--a-bg);color:var(--a-fg);font-size:13px;padding:16px 12px 18px}
+.ph.dark{--a-bg:#000;--a-cell:#1c1c1e;--a-fg:#fff;--a-sec:#8d8d93;--a-track:#3a3a3c;--a-red:#ff453a;--a-blue:#0a84ff;--a-cyan:#2fc5f3}
+.hdr{font-size:19px;font-weight:700;color:var(--a-sec);margin:4px 6px 10px}
+.card{background:var(--a-cell);border-radius:18px;padding:12px 12px 10px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card .top{display:flex;align-items:center;gap:10px}
+.card .em{font-size:26px;line-height:1}
+.card .nm{font-weight:700;font-size:17px;flex:1}
+.play{width:34px;height:34px;border-radius:50%;background:var(--a-blue);display:grid;place-items:center;flex:none}
+.play::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.card .sum{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--a-sec);font-size:12.5px;white-space:nowrap}
+.card .more{font-weight:900;letter-spacing:2px;color:var(--a-fg)}
+.new{outline:2px solid var(--a-blue);outline-offset:2px}
+.scr{display:grid;gap:8px;justify-items:center;position:relative;padding-top:18px}
+.x{position:absolute;right:2px;top:0;width:26px;height:26px;border-radius:50%;background:#8e8e93;color:#fff;display:grid;place-items:center;font-size:13px}
+.ttl{font-weight:600;font-size:15px}
+.sec{color:var(--a-sec);font-size:12px;text-align:center}
+.sec b{font-weight:400}
+.ring{width:190px;height:190px}
+.ring svg{width:100%;height:100%;display:block}
+.below{color:var(--a-sec);font-size:12px;min-height:18px}
+.pill{border:0;border-radius:999px;padding:8px 22px;font-weight:600;font-size:15px;color:#fff;background:var(--a-red);font-family:var(--sans)}
+.texts{display:grid;gap:6px;font-size:15px}
+.texts code{background:var(--pick);color:var(--ink);padding:1px 6px;border-radius:5px;font-family:inherit;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.flow span{background:var(--pick);border-radius:8px;padding:4px 10px;white-space:nowrap}
+</style>
+
+<div class="wrap">
+<div class="lead">
+  <span class="tag">Entwurf zur Freigabe · #211</span>
+  <h1>Meditationen mit Stille und Glocken</h1>
+  <p>Claude kann dir künftig eine ganze Meditation liefern, zum Beispiel „Zazen 25“: 25 Minuten Sitzen in Stille mit einer Glocke alle 5 Minuten, dann 2 Minuten Ausklang mit einer Glocke zu Beginn, am Ende der Gong. Du startest sie mit einem Tipp und stellst nichts ein.</p>
+  <p>Sie steht zusammen mit deinen Atemübungen in einer Liste, die künftig „Meditationen“ heißt. Die offene Meditation oben bleibt unverändert, ebenso alle Atemübungen.</p>
+  <div class="flow"><span>Sitzen · Stille 25 min</span>→<span>Glocke bei 5 · 10 · 15 · 20 min</span>→<span>Ausklang · Glocke · 2 min</span>→<span>Gong</span></div>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</div>
+
+<section>
+  <h2>1 · Die Liste im Reiter Meditation</h2>
+  <p>Die Überschrift „Atemübungen“ wird zu „Meditationen“. Die gelieferte Meditation steht als Karte wie jede Atemübung darin. Statt Atemrhythmus zeigt ihre Zeile die Zahl der Abschnitte und die Dauer. Über „…“ kannst du sie löschen; bearbeiten lässt sie sich nicht, das macht Claude.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-liste-hell.png" data-light="img/heute-liste-hell.png" data-dark="img/heute-liste-dunkel.png" alt="Reiter Meditation heute: offene Meditation, darunter Überschrift Atemübungen"><figcaption>Heute: Überschrift „Atemübungen“</figcaption></figure>
+    <figure data-list="a" data-mode=""></figure>
+    <figure data-list="a" data-mode="dark"></figure>
+    <figure data-list="b" data-mode=""></figure>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Während der Meditation</h2>
+  <p>Der Abspieler ist derselbe wie bei den Atemübungen. Unter dem Namen steht, in welchem Abschnitt du bist, mit dessen Namen. In der Ringmitte steht die Restzeit des Abschnitts, die Glocken sind als Punkte auf dem inneren Ring zu sehen. Die Zeile „Runde“ entfällt bei Stille.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-sitzung-hell.png" data-light="img/heute-sitzung-hell.png" data-dark="img/heute-sitzung-dunkel.png" alt="Atem-Abspieler heute: Name, Abschnitt 2 von 2, zwei Ringe, Pfeil, Runde 1 von 3, Beenden"><figcaption>Heute: Atemübung mit Abschnitten</figcaption></figure>
+    <figure data-ses="time" data-mode=""></figure>
+    <figure data-ses="time" data-mode="dark"></figure>
+    <figure data-ses="calm" data-mode=""></figure>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Neue Texte in der App</h2>
+  <div class="texts">
+    <div><code>Meditationen</code> Überschrift der Liste im Reiter Meditation (statt „Atemübungen“). Die Auswahl bei Erinnerungen behält „Atemübungen“.</div>
+    <div><code>Abschnitt 1 von 2 · Sitzen</code> im Abspieler, mit dem Namen, den Claude dem Abschnitt gibt.</div>
+    <div><code>Abschnitt 1 von 2 · Stille</code> wenn ein Stille-Abschnitt keinen Namen hat (Alternative: nur „Abschnitt 1 von 2“). Atem-Abschnitte ohne Namen zeigen wie heute ihren Rhythmus, z. B. „4-0-4“.</div>
+    <div><code>2 Abschnitte · 27:00 min</code> in der Zeile der Liste.</div>
+  </div>
+  <p>Glocke im Abschnitt: der vorhandene leise Klang der offenen Meditation. Schlussgong: der vorhandene Endgong, bei „Einschlafen ohne Schlussgong“ endet es still.</p>
+</section>
+</div>
+
+<script>
+{
+const card=(em,nm,sum,isNew)=>`<div class="card${isNew?' new':''}"><div class="top"><span class="em">${em}</span><span class="nm">${nm}</span><span class="play"></span></div><div class="sum"><span>${sum}</span><span class="more">···</span></div></div>`;
+const lists={
+ a:{cap:'Entwurf: eine Liste „Meditationen“, Zeile mit Abschnitten und Dauer',sum:'2 Abschnitte · 27:00 min'},
+ b:{cap:'Alternative: Zeile nennt die Abschnitte beim Namen',sum:'Sitzen · Ausklang · 27 min'}
+};
+document.querySelectorAll('[data-list]').forEach(f=>{
+ const L=lists[f.dataset.list],dk=f.dataset.mode==='dark';
+ f.innerHTML=`<div class="ph${dk?' dark':''}"><div class="hdr">Meditationen</div>${card('🪷','Zazen 25',L.sum,true)}${card('🧘','Box Breathing','4-4-4-4 · 10x · ≈ 2:40 min')}${card('🌿','Relaxing Breath','4-7-8-0 · 10x · ≈ 3:10 min')}</div><figcaption>${L.cap}${dk?' (dunkel)':''}</figcaption>`;
+});
+const ring=(mid,bells)=>{
+ const R1=84,R2=66,c=95,C2=2*Math.PI*R2;
+ const arc=(r,frac,col,w)=>`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${2*Math.PI*r*frac} ${2*Math.PI*r}" transform="rotate(-90 ${c} ${c})"/>`;
+ let dots='';
+ if(bells){[5,10,15,20].forEach(m=>{const a=(m/25)*2*Math.PI-Math.PI/2;dots+=`<circle cx="${c+R2*Math.cos(a)}" cy="${c+R2*Math.sin(a)}" r="4" fill="var(--a-fg)" opacity=".75"/>`;});}
+ return `<svg viewBox="0 0 190 190"><circle cx="${c}" cy="${c}" r="${R1}" fill="none" stroke="var(--a-track)" stroke-width="13"/>${arc(R1,.26,'var(--a-blue)',13)}<circle cx="${c}" cy="${c}" r="${R2}" fill="none" stroke="var(--a-track)" stroke-width="8"/>${arc(R2,.28,'var(--a-cyan)',8)}${dots}${mid}</svg>`;
+};
+const ses={
+ time:{cap:'Entwurf: Restzeit in der Mitte, Glocken als Punkte',mid:`<text x="95" y="104" text-anchor="middle" font-size="30" font-weight="600" fill="var(--a-fg)" font-family="-apple-system,system-ui">18:03</text>`,bells:true},
+ calm:{cap:'Alternative: ruhige Mitte ohne Zahlen, nur Glockensymbol',mid:`<text x="95" y="108" text-anchor="middle" font-size="34">🔔</text>`,bells:false}
+};
+document.querySelectorAll('[data-ses]').forEach(f=>{
+ const S=ses[f.dataset.ses],dk=f.dataset.mode==='dark';
+ f.innerHTML=`<div class="ph${dk?' dark':''}"><div class="scr"><span class="x">✕</span><div class="ttl">Zazen 25</div><div class="sec">Abschnitt 1 von 2 · <b>Sitzen</b></div><div class="ring">${ring(S.mid,S.bells)}</div><div class="below"></div><button class="pill">Beenden</button></div></div><figcaption>${S.cap}${dk?' (dunkel)':''}</figcaption>`;
+});
+const root=document.documentElement;
+document.getElementById('tgl').addEventListener('click',()=>{
+ const dark=!(root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches));
+ root.dataset.theme=dark?'dark':'light';
+ document.querySelectorAll('img[data-dark]').forEach(i=>i.src=dark?i.dataset.dark:i.dataset.light);
+});
+}
+</script>
