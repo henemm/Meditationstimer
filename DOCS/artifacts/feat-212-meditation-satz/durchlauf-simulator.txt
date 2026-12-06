@@ -1,0 +1,15 @@
+# Durchlauf im Simulator (#212, /60-validate, 2026-12-06 19:43 CET, Stand 3ca11fb)
+
+## MeditationSatzUITests (ganze Klasse, run-uitests.sh)
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' passed (95.225 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' passed (86.016 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' passed (85.936 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' passed (145.558 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' passed (110.560 seconds).
+
+## Satzwechsel mit Videoaufzeichnung (xcodebuild, Einzeltest)
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' passed (137.744 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 137.744 (137.750) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 137.744 (137.755) seconds
+
+Bilder: img/durchlauf-abschnitt1.png (Abschnitt 1 von 12, Satz 1), img/durchlauf-abschnitt2.png (Abschnitt 2 von 12, Satz 2), img/durchlauf-abschnitt3.png (Abschnitt 3 von 12, Satz 3).
