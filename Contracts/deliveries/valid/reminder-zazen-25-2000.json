@@ -1,0 +1,65 @@
+{
+  "description": "Zazen 25 samt Erinnerung um 20:00 an allen Tagen (AC-4, Testwert). Wie reminder-zazen-25.json, nur Uhrzeit und Wochentage anders.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "3c9e1a7b-5d2f-4b8e-9a1c-6f4d2e8b0a20",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Erinnerung an die Meditation Zazen 25.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.zazen-25",
+        "revision": 1,
+        "name": "Zazen 25",
+        "symbol": "🧘",
+        "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 1500,
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 5
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 120,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.zazen-25-erinnerung",
+        "revision": 1,
+        "title": "Zazen 25",
+        "message": "Zeit für Zazen 25. Ein ruhiger Moment wartet.",
+        "time": "20:00",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.zazen-25"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

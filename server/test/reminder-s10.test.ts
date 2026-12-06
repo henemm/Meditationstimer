@@ -1,0 +1,280 @@
+// S10 Erinnerung an jedem Inhalt (Issue #178), Teil Dienst und Beispiele: TDD RED.
+// Spec: DOCS/specs/features/feature-178-erinnerung.md, Entscheidungen 1, 3, 4, 8; Test Plan AC-5, AC-10, AC-11, AC-13, AC-14.
+// Muster: mcp-reminder.test.ts (reminder_create gegen echtes Postgres), karte-s6.test.ts (Fassung im Abgleich), meditation-satz.test.ts.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type pg from "pg";
+import { migrate } from "../src/migrate.ts";
+import { appRoutes } from "../src/app-routes.ts";
+import { listDeliveries } from "../src/deliveries.ts";
+import { validateDelivery } from "../../Contracts/validator/src/index.ts";
+import { freshPool } from "./db.ts";
+import { call, connect, json, type T } from "./mcp-client.ts";
+import { reminderItem, withStock, type Doc } from "./s10-stock.ts";
+
+const root = join(import.meta.dirname, "..", "..");
+const migrations = join(import.meta.dirname, "..", "migrations");
+const HENNING = "henning";
+const CLAIM = "/app/deliveries/claim";
+
+const read = (...parts: string[]): any => {
+  const path = join(root, "Contracts", "deliveries", ...parts);
+  assert.ok(existsSync(path), `Datei fehlt: Contracts/deliveries/${parts.join("/")}`);
+  return JSON.parse(readFileSync(path, "utf8"));
+};
+const vertrag = (file: string): Doc => read("vertrag", file);
+const valid = (file: string): Doc => read("valid", file);
+const invalid = (file: string): Doc => read("invalid", file);
+
+// Die vier Vertragspaare von S10 und ihre Kopien in valid/ (Spec „Beispielinhalte“)
+const PAIRS: [string, string][] = [
+  ["s10-zazen-25-erinnerung.json", "reminder-zazen-25.json"],
+  ["s10-kraft-zu-hause-erinnerung.json", "reminder-kraft-zu-hause.json"],
+  ["s10-schlaf-check-erinnerung.json", "reminder-schlaf-check.json"],
+  ["s10-wenn-dann-anker.json", "reminder-wenn-dann-anker.json"],
+];
+
+/** Werkzeug-Eingabe reminder_create aus einer Lieferung: Felder der Erinnerung ohne Dienstfelder, why aus dem Umschlag. */
+function inputOf(delivery: Doc): Doc {
+  const { kind, itemId, revision, ...fields } = reminderItem(delivery);
+  return { ...fields, why: delivery.why };
+}
+const withoutId = (item: Doc): Doc => { const { itemId, ...rest } = item; return rest; };
+
+async function migrated(t: T): Promise<pg.Pool> {
+  const pool = await freshPool(t);
+  await migrate(pool, migrations);
+  return pool;
+}
+const count = async (pool: pg.Pool) => (await listDeliveries(pool, HENNING)).length;
+async function stored(pool: pg.Pool, deliveryId: string): Promise<Doc> {
+  const rows = await listDeliveries(pool, HENNING, { deliveryId });
+  assert.equal(rows.length, 1, "Lieferung nicht gespeichert");
+  return rows[0] as unknown as Doc;
+}
+function claimRequest(formats: string): Request {
+  return new Request(`http://localhost${CLAIM}`, {
+    method: "POST", body: "{}",
+    headers: { "X-Test-Account": HENNING, "X-Device": randomUUID(), "Content-Type": "application/json", "X-Delivery-Formats": formats },
+  });
+}
+const routesFor = (pool: pg.Pool) => appRoutes({ pool, appAccount: async (req) => req.headers.get("X-Test-Account") ?? undefined });
+
+/** Prüfkontext des Dienstes für eine Lieferung mit Inhalt (Ziele aus der Lieferung selbst). */
+const contextOf = (delivery: Doc): Doc => {
+  const ids = (kind: string) => (delivery.items as Doc[]).filter((i) => i.kind === kind).map((i) => i.itemId as string);
+  return { knownBreaths: ids("breath"), knownPrograms: ids("program"), knownTrackers: ids("tracker"), knownCards: ids("tracker") };
+};
+
+// 1. AC-5: Annahme von Zazen-25-Ziel und Karte Schlaf-Check
+
+test("accepts zazen target and schlaf-check card", async (t) => {
+  for (const file of ["reminder-zazen-25.json", "reminder-schlaf-check.json"]) {
+    const pool = await migrated(t);
+    const delivery = valid(file).delivery as Doc;
+    await withStock(pool, HENNING, delivery);
+    const input = inputOf(delivery);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+    assert.equal(isError, false, `${file} abgelehnt: ${text}`);
+    const answer = JSON.parse(text);
+    assert.equal(answer.state, "waiting");
+    const doc = (await stored(pool, answer.deliveryId)).delivery as Doc;
+    assert.equal(doc.format, "hhhaven.delivery/2", `${file}: Ziel mit itemId muss als Fassung /2 gespeichert werden`);
+    assert.deepEqual(doc.items[0].target, input.target, `${file}: Ziel nicht unverändert gespeichert`);
+    assert.deepEqual(validateDelivery(doc, contextOf(delivery) as any).errors, [], `${file}: gespeicherte Lieferung besteht den Prüfer nicht`);
+  }
+});
+
+// 2. AC-5: Ziel ohne Inhalt -> isError mit Feldpfad und Ausweg, nichts gespeichert
+
+test("rejects target without stock with path and remedy", async (t) => {
+  for (const file of ["reminder-zazen-25.json", "reminder-schlaf-check.json"]) {
+    const pool = await migrated(t);
+    await withStock(pool, HENNING, undefined);
+    const input = inputOf(valid(file).delivery);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+    assert.equal(isError, true, `${file} ohne Bestand angenommen: ${text}`);
+    assert.ok(text.includes("/items/0/target/itemId"), `${file}: Feldpfad /items/0/target/itemId fehlt in: ${text}`);
+    assert.ok(text.includes(input.target.itemId), `${file}: Kennung ${input.target.itemId} fehlt in: ${text}`);
+    assert.match(text, /zeigt auf/, `${file}: keine Meldung „unbekanntes Ziel“ (TARGET_UNKNOWN): ${text}`);
+    assert.doesNotMatch(text, /ist im Format nicht vorgesehen/, `${file}: itemId wird als unbekanntes Feld abgelehnt, nicht als unbekanntes Ziel`);
+    assert.match(text, /Ausweg:/);
+    assert.equal(await count(pool), 0, "nichts gespeichert");
+  }
+  // Der Prüfer meldet dasselbe für die Beispieldateien in invalid/
+  for (const file of ["reminder-target-without-stock.json", "reminder-card-unknown.json"]) {
+    const ex = invalid(file);
+    const codes = validateDelivery(ex.delivery, ex.context).errors.map((e) => `${e.code} @ ${e.path}`);
+    assert.deepEqual(codes, ["TARGET_UNKNOWN @ /items/0/target/itemId"], `${file}: ${JSON.stringify(codes)}`);
+  }
+});
+
+// 3. AC-5: siebte Erinnerung
+
+test("rejects seventh reminder", async (t) => {
+  const ex = invalid("reminder-seven.json");
+  const codes = validateDelivery(ex.delivery, ex.context).errors.map((e) => `${e.code} @ ${e.path}`);
+  assert.deepEqual(codes, ["REMINDER_LIMIT @ /items"]);
+  // Dienst: sechs aktive Erinnerungen von Claude im Bestand, die siebte mit neuem Ziel wird abgelehnt
+  const pool = await migrated(t);
+  const delivery = valid("reminder-zazen-25.json").delivery as Doc;
+  const active = Array.from({ length: 6 }, (_, n) => ({
+    id: `claude.erinnerung${n + 1}-k3x9p2`, title: `Erinnerung ${n + 1}`, message: "Hallo.", time: "18:00", weekdays: ["monday"],
+    lookbackHours: 12, enabled: true, target: { type: "meditation" }, origin: "claude", revision: 1, state: "active",
+  }));
+  await withStock(pool, HENNING, delivery, active);
+  const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", inputOf(delivery));
+  assert.equal(isError, true, `siebte Erinnerung angenommen: ${text}`);
+  assert.match(text, /sechs/);
+  assert.match(text, /Ausweg:/);
+  assert.equal(await count(pool), 0, "nichts gespeichert");
+});
+
+// 4. Entscheidung 1: Doppelangabe itemId und breathId
+
+test("rejects itemId together with breathId", async (t) => {
+  const ex = invalid("reminder-itemid-and-breathid.json");
+  const codes = validateDelivery(ex.delivery, ex.context).errors.map((e) => `${e.code} @ ${e.path}`);
+  assert.deepEqual(codes, ["VALUE_NOT_ALLOWED @ /items/0/target"], `Prüfer: ${JSON.stringify(codes)}`);
+  const pool = await migrated(t);
+  await withStock(pool, HENNING, undefined);
+  const target = reminderItem(ex.delivery).target as Doc;
+  const input = { ...inputOf(ex.delivery), target };
+  const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+  assert.equal(isError, true, `Doppelangabe angenommen: ${text}`);
+  assert.ok(text.includes("/items/0/target"), text);
+  assert.match(text, /itemId/);
+  assert.match(text, /breathId/);
+  assert.doesNotMatch(text, /ist im Format nicht vorgesehen/, `Doppelangabe wird als unbekanntes Feld gemeldet: ${text}`);
+  assert.match(text, /Ausweg:/);
+  assert.equal(await count(pool), 0);
+});
+
+// 5. AC-10: Wirkungspaare unterscheiden sich nur in einer Angabe
+
+/** Pfade aller Blätter, in denen sich a und b unterscheiden. */
+function diffPaths(a: unknown, b: unknown, path = ""): string[] {
+  const isObj = (v: unknown) => v !== null && typeof v === "object";
+  if (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.some(isObj)) {
+    return a.flatMap((x, i) => diffPaths(x, b[i], `${path}/${i}`));
+  }
+  if (isObj(a) && isObj(b) && !Array.isArray(a) && !Array.isArray(b)) {
+    const keys = new Set([...Object.keys(a as Doc), ...Object.keys(b as Doc)]);
+    return [...keys].flatMap((k) => diffPaths((a as Doc)[k], (b as Doc)[k], `${path}/${k}`));
+  }
+  return JSON.stringify(a) === JSON.stringify(b) ? [] : [path];
+}
+const body = (file: string): Doc => { const { deliveryId, ...rest } = valid(file).delivery; return rest; };
+
+test("wirkung pairs differ only in one field", () => {
+  const pairs: [string, string][] = [["uhrzeit", "time"], ["wochentage", "weekdays"], ["text", "message"]];
+  for (const [name, field] of pairs) {
+    const a = body(`reminder-wirkung-${name}-a.json`);
+    const b = body(`reminder-wirkung-${name}-b.json`);
+    assert.deepEqual(diffPaths(a, b), [`/items/1/${field}`], `Paar ${name}: nur „${field}“ der Erinnerung darf verschieden sein`);
+  }
+  // Die vier Ziel-Dateien: nur das Ziel und dessen Inhalt (items/0) verschieden, die übrigen Angaben gleich
+  const ziele = ["meditation", "atem", "workout", "karte"].map((z) => body(`reminder-wirkung-ziel-${z}.json`));
+  const types = ziele.map((d) => reminderItem(d).target.type);
+  assert.deepEqual(types, ["meditation", "breath", "workout", "card"]);
+  for (let i = 1; i < ziele.length; i++) {
+    const extra = diffPaths(ziele[0], ziele[i]).filter((p) => !p.startsWith("/items/0") && !p.startsWith("/items/1/target"));
+    assert.deepEqual(extra, [], `Ziel-Datei ${i}: weitere Unterschiede außer Ziel und Inhalt`);
+    const own = reminderItem(ziele[i] as Doc).target.itemId;
+    assert.equal((ziele[i] as Doc).items[0].itemId, own, `Ziel-Datei ${i}: Inhalt der Lieferung ist nicht das Ziel`);
+  }
+});
+
+// 6. AC-11: Kette input -> delivery, valid-Kopie == delivery
+
+test("delivery is built from input", async (t) => {
+  for (const [file] of PAIRS) {
+    const pool = await migrated(t);
+    const pair = vertrag(file);
+    assert.ok(pair.delivery, `${file}: delivery fehlt`);
+    await withStock(pool, HENNING, pair.delivery);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", pair.input);
+    assert.equal(isError, false, `${file}: input abgelehnt: ${text}`);
+    const doc = (await stored(pool, JSON.parse(text).deliveryId)).delivery as Doc;
+    // Der Inhalt (Meditation, Programm, Karte) kommt aus dem Bestand; reminder_create erzeugt genau die Erinnerung der delivery.
+    assert.equal(doc.items.length, 1, `${file}: reminder_create liefert nur die Erinnerung`);
+    assert.equal(doc.format, pair.delivery.format, `${file}: Fassung`);
+    assert.equal(doc.source, pair.delivery.source);
+    assert.equal(doc.why, pair.delivery.why, `${file}: why`);
+    assert.deepEqual(withoutId(doc.items[0]), withoutId(reminderItem(pair.delivery)), `${file}: Erinnerung weicht von der delivery ab`);
+  }
+});
+
+test("valid copy equals delivery", () => {
+  for (const [file, copy] of PAIRS) {
+    const pair = vertrag(file);
+    assert.deepEqual(valid(copy).delivery, pair.delivery, `valid/${copy} ist nicht gleich der delivery von vertrag/${file}`);
+    assert.deepEqual(validateDelivery(pair.delivery).errors, [], `vertrag/${file}: delivery besteht den Prüfer nicht`);
+    assert.equal(pair.deliverableToday, true, `vertrag/${file}: deliverableToday`);
+  }
+  assert.equal(reminderItem(vertrag("s10-wenn-dann-anker.json").delivery).message, "Nach dem Zähneputzen eine Minute atmen");
+});
+
+// 7. AC-13: Fassung im Abgleich
+
+async function zazenReminder(t: T, pool: pg.Pool): Promise<string> {
+  const delivery = valid("reminder-zazen-25.json").delivery as Doc;
+  await withStock(pool, HENNING, delivery);
+  return (await json(await connect(t, pool, HENNING), "reminder_create", inputOf(delivery))).deliveryId as string;
+}
+
+test("old app does not get new targets", async (t) => {
+  const pool = await migrated(t);
+  const deliveryId = await zazenReminder(t, pool);
+  const res = await routesFor(pool)[CLAIM](claimRequest("1"));
+  assert.equal(res.status, 204, "App mit Fassung 1 darf die Erinnerung mit itemId nicht bekommen");
+  assert.equal((await stored(pool, deliveryId)).state, "waiting");
+});
+
+test("new app gets it as /2", async (t) => {
+  const pool = await migrated(t);
+  const deliveryId = await zazenReminder(t, pool);
+  const res = await routesFor(pool)[CLAIM](claimRequest("1,2"));
+  assert.equal(res.status, 200);
+  const found = (await res.json()) as Doc;
+  assert.equal(found.deliveryId, deliveryId);
+  assert.equal(found.delivery.format, "hhhaven.delivery/2");
+  assert.deepEqual(found.delivery.items[0].target, { type: "meditation", itemId: "claude.zazen-25" });
+});
+
+test("legacy reminder stays /1", async (t) => {
+  const pool = await migrated(t);
+  await withStock(pool, HENNING, undefined);
+  const client = await connect(t, pool, HENNING);
+  const legacy = { ...inputOf(valid("reminder-zazen-25.json").delivery), target: { type: "meditation" } };
+  const answer = await json(client, "reminder_create", legacy);
+  assert.equal(((await stored(pool, answer.deliveryId)).delivery as Doc).format, "hhhaven.delivery/1");
+  const res = await routesFor(pool)[CLAIM](claimRequest("1"));
+  assert.equal(res.status, 200, "Bestandsziel bleibt für Apps mit Fassung 1 lieferbar");
+  assert.equal(((await res.json()) as Doc).deliveryId, answer.deliveryId);
+});
+
+// 8. AC-14: Ändern und Zurücknehmen
+
+test("item_update and item_withdraw work on reminder", async (t) => {
+  const pool = await migrated(t);
+  const delivery = valid("reminder-zazen-25.json").delivery as Doc;
+  await withStock(pool, HENNING, delivery);
+  const client = await connect(t, pool, HENNING);
+  const { why, ...fields } = inputOf(delivery);
+  const first = await json(client, "reminder_create", { ...fields, why });
+  const updated = await json(client, "item_update", { itemId: first.itemId, basedOnRevision: 1, why: "Später.", fields: { ...fields, time: "07:15" } });
+  assert.equal(updated.revision, 2);
+  const doc = (await stored(pool, updated.deliveryId)).delivery as Doc;
+  assert.equal(doc.format, "hhhaven.delivery/2");
+  assert.equal(doc.items[0].kind, "reminder");
+  assert.equal(doc.items[0].time, "07:15");
+  assert.deepEqual(doc.items[0].target, { type: "meditation", itemId: "claude.zazen-25" });
+  assert.deepEqual(validateDelivery(doc, contextOf(delivery) as any).errors, []);
+  const withdrawn = await json(client, "item_withdraw", { itemId: first.itemId, why: "Nicht mehr nötig." });
+  const wdoc = (await stored(pool, withdrawn.deliveryId)).delivery as Doc;
+  assert.deepEqual(wdoc.items, [{ kind: "withdrawal", itemId: first.itemId }]);
+});

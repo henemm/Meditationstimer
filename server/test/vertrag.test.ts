@@ -11,6 +11,7 @@ import { migrate } from "../src/migrate.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
+import { reminderItem, withStock } from "./s10-stock.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const migrations = join(import.meta.dirname, "..", "migrations");
@@ -140,8 +141,12 @@ function migrated(): Promise<pg.Pool> {
   return shared;
 }
 after(async () => { for (const fn of cleanups.reverse()) await fn(); });
-async function deliver(t: T, tool: string, input: Doc): Promise<{ text: string; isError: boolean }> {
-  return call(await connect(t, await migrated(), `vertrag-${randomUUID()}`), tool, input);
+// stock: Lieferung eines S10-Paars; ihr Inhalt (Meditation, Programm, Karte) liegt dann als App-Bestand vor.
+async function deliver(t: T, tool: string, input: Doc, stock?: Doc): Promise<{ text: string; isError: boolean }> {
+  const pool = await migrated();
+  const account = `vertrag-${randomUUID()}`;
+  if (stock !== undefined) await withStock(pool, account, stock);
+  return call(await connect(t, pool, account), tool, input);
 }
 
 // 0. Mindestzahl (macht einen fehlenden Ordner sichtbar)
@@ -153,7 +158,7 @@ test("Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Da
 
 // 1. Form
 
-test("Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec", () => {
+test("Beispieldateien: genau die acht Schlüssel (Paare zusätzlich delivery), Werte und Formen laut Spec", () => {
   const problems = parsed().flatMap((ex) => formProblems(ex.file, ex.data));
   assert.deepEqual(problems, []);
 });
@@ -185,13 +190,14 @@ test("Paar-Dateien: S9 hat drei Paare (Kraft, Wochenrückblick, Dehnen), Kraft m
 
 // 2. Lieferproben
 
-test("Lieferproben: S1 bis S11 je genau einmal", () => {
+// S10 (#178): mehrere Dateien eines Schritts nur als Paare mit delivery (Spec feature-178 „Beispielinhalte“).
+test("Lieferproben: S1 bis S11 je genau einmal, mehrere Dateien eines Schritts nur als Paare mit delivery", () => {
   const files = parsed().map((ex) => ex.file);
   for (let n = 1; n <= 11; n++) {
     const hits = files.filter((f) => f.startsWith(`s${n}-`));
-    assert.equal(hits.length, 1, `Lieferprobe S${n}: ${hits.length} Dateien s${n}-*.json (erwartet genau eine)`);
-    const ex = EXAMPLES.find((e) => e.file === hits[0]) as Example;
-    assert.equal(ex.data?.step, `S${n}`, `${hits[0]}: step ist nicht S${n}`);
+    const pairs = hits.filter((f) => "delivery" in ((EXAMPLES.find((e) => e.file === f) as Example).data ?? {}));
+    if (hits.length !== 1) assert.ok(hits.length > 1 && pairs.length === hits.length, `Lieferprobe S${n}: ${hits.length} Dateien s${n}-*.json (erwartet genau eine, oder nur Paare mit delivery)`);
+    for (const f of hits) assert.equal((EXAMPLES.find((e) => e.file === f) as Example).data?.step, `S${n}`, `${f}: step ist nicht S${n}`);
   }
 });
 
@@ -211,7 +217,7 @@ for (const ex of EXAMPLES) {
   const d = ex.data;
   if (d?.deliverableToday === true) {
     test(`Annahme: ${ex.file} wird angenommen (deliverableToday true)`, async (t) => {
-      const { text, isError } = await deliver(t, d.tool, withStartDates(d.input, ex.file));
+      const { text, isError } = await deliver(t, d.tool, withStartDates(d.input, ex.file), d.delivery);
       assert.equal(isError, false, `${ex.file} abgelehnt: ${text}`);
       assert.equal(JSON.parse(text).state, "waiting", text);
     });
@@ -382,4 +388,48 @@ test("Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen", a
     assert.equal(isError, false, `${file} (${tool}) abgelehnt: ${text}`);
     assert.equal(JSON.parse(text).state, "waiting", `${file}: ${text}`);
   }
+});
+
+// 14. S10 (#178, AC-11): Paare input/delivery der Erinnerung an jedem Inhalt
+
+const S10_PAIRS: [string, string][] = [
+  ["s10-zazen-25-erinnerung.json", "reminder-zazen-25.json"],
+  ["s10-kraft-zu-hause-erinnerung.json", "reminder-kraft-zu-hause.json"],
+  ["s10-schlaf-check-erinnerung.json", "reminder-schlaf-check.json"],
+  ["s10-wenn-dann-anker.json", "reminder-wenn-dann-anker.json"],
+];
+
+test("s10 pairs", async (t) => {
+  const examples = parsed();
+  for (const [file, copy] of S10_PAIRS) {
+    const ex = examples.find((e) => e.file === file);
+    assert.ok(ex, `Paar fehlt: Contracts/deliveries/vertrag/${file}`);
+    const d = ex.data;
+    assert.equal(d.step, "S10", `${file}: step`);
+    assert.equal(d.tool, "reminder_create", `${file}: tool`);
+    assert.equal(d.deliverableToday, true, `${file}: nach S10 lieferbar`);
+    assert.ok(d.delivery, `${file}: delivery fehlt`);
+    // delivery: Umschlag /2, Inhalt plus genau eine Erinnerung, deren Ziel der Inhalt ist; besteht den Prüfer ohne Kontext
+    assert.equal(d.delivery.format, "hhhaven.delivery/2", `${file}: Fassung`);
+    assert.equal(d.delivery.source, "claude");
+    const reminder = reminderItem(d.delivery);
+    const content = (d.delivery.items as Doc[]).filter((i) => i.kind !== "reminder");
+    assert.ok(content.some((i) => i.itemId === reminder.target.itemId), `${file}: Ziel ${reminder.target.itemId} ist nicht Inhalt der delivery`);
+    assert.deepEqual(validateDelivery(d.delivery).errors, [], `${file}: delivery besteht den Prüfer nicht`);
+    // input -> delivery: gleiche Felder, why im Umschlag
+    const { why, ...fields } = d.input;
+    const { kind, itemId, revision, ...item } = reminder;
+    assert.deepEqual(item, fields, `${file}: Erinnerung der delivery weicht vom input ab`);
+    assert.equal(d.delivery.why, why, `${file}: why`);
+    // valid/-Kopie gleich der delivery
+    const vfile = join(VALID_DIR, copy);
+    assert.ok(existsSync(vfile), `Kopie fehlt: Contracts/deliveries/valid/${copy}`);
+    assert.deepEqual(JSON.parse(readFileSync(vfile, "utf8")).delivery, d.delivery, `valid/${copy} ist nicht gleich der delivery`);
+    // Dienst: reminder_create aus input erzeugt genau diese Erinnerung (Inhalt liegt im Bestand)
+    const { text, isError } = await deliver(t, d.tool, d.input, d.delivery);
+    assert.equal(isError, false, `${file}: input abgelehnt: ${text}`);
+    assert.equal(JSON.parse(text).state, "waiting", text);
+  }
+  const anker = examples.find((e) => e.file === "s10-wenn-dann-anker.json");
+  assert.equal(anker?.data.input.message, "Nach dem Zähneputzen eine Minute atmen");
 });
