@@ -1,0 +1,41 @@
+{
+  "description": "bell in einem Atem-Abschnitt.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b3b",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "inhaleSeconds": 4,
+            "exhaleSeconds": 6,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_UNKNOWN",
+        "path": "/items/0/sections/0/bell"
+      }
+    ],
+    "reason": "„bell“ gilt nur im Stille-Abschnitt.",
+    "remedy": "Setze „type“: „silence“ oder lass „bell“ weg.",
+    "schemaRejects": true
+  }
+}

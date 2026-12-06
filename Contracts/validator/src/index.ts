@@ -209,17 +209,59 @@ function checkHoldSection(st: State, section: Obj, path: string): boolean {
   return false;
 }
 
-/** Atem-Abschnitt: Ein- und Ausatmen Pflicht, Halten und Runden optional; gibt die Dauer zurück, sonst undefined. */
+const SILENCE_ONLY = ['bell', 'seconds'];
+const titleCheck = single(40);
+
+/** Atem-Abschnitt: Ein- und Ausatmen Pflicht, Halten, Runden und Titel (#211) optional; gibt die Dauer zurück, sonst undefined. */
 function checkBreathSection(st: State, section: Obj, path: string): number | undefined {
-  noUnknown(st, section, path, [...BREATH_FLAT, 'rounds']);
+  noUnknown(st, section, path, [...BREATH_FLAT, 'rounds', 'type', 'title', ...SILENCE_ONLY]);
+  for (const key of SILENCE_ONLY) if (has(section, key)) st.errors.push(M.silenceOnly(ptr(path, key), key));
+  const titleOk = !has(section, 'title') || field(st, section, 'title', path, false, titleCheck);
   const timesOk = BREATH_TIMES.map(([key, min, max]) => {
     const required = !key.startsWith('hold');
     return (!required && !has(section, key)) || field(st, section, key, path, required, int(min, max));
   });
   const roundsOk = !has(section, 'rounds') || field(st, section, 'rounds', path, false, int(1, 99));
-  if (!roundsOk || timesOk.includes(false)) return undefined;
+  if (!roundsOk || !titleOk || timesOk.includes(false) || SILENCE_ONLY.some((key) => has(section, key))) return undefined;
   const cycle = BREATH_FLAT.reduce((sum, key) => sum + ((section[key] as number | undefined) ?? 0), 0);
   return cycle * ((section.rounds as number | undefined) ?? 1);
+}
+
+/** #211: Stille-Abschnitt: `seconds` 1 bis 3600 Pflicht, `bell` und `title` optional; keine Atemzeiten. Gibt die Dauer zurück. */
+function checkSilenceSection(st: State, section: Obj, path: string): number | undefined {
+  const breathKey = [...BREATH_FLAT, 'rounds', 'untilTap'].find((key) => has(section, key));
+  if (breathKey !== undefined) st.errors.push(M.silenceBreath(path, breathKey));
+  noUnknown(st, section, path, ['type', 'seconds', 'bell', 'title', ...BREATH_FLAT, 'rounds', 'untilTap']);
+  const secondsOk = field(st, section, 'seconds', path, true, int(1, 3600));
+  const titleOk = !has(section, 'title') || field(st, section, 'title', path, false, titleCheck);
+  let bellOk = true;
+  if (has(section, 'bell')) {
+    const bp = ptr(path, 'bell');
+    const bell = section.bell;
+    if (!isObj(bell)) {
+      st.errors.push(M.type(bp, 'ein Objekt'));
+      bellOk = false;
+    } else {
+      noUnknown(st, bell, bp, ['atStart', 'everyMinutes']);
+      const atStartOk = !has(bell, 'atStart') || field(st, bell, 'atStart', bp, false, boolCheck);
+      const everyOk = !has(bell, 'everyMinutes') || field(st, bell, 'everyMinutes', bp, false, int(1, 60));
+      bellOk = atStartOk && everyOk && Object.keys(bell).every((k) => k === 'atStart' || k === 'everyMinutes');
+    }
+  }
+  const extra = Object.keys(section).some((k) => !['type', 'seconds', 'bell', 'title'].includes(k));
+  if (!secondsOk || !titleOk || !bellOk || extra) return undefined;
+  return section.seconds as number;
+}
+
+/** Ein Abschnitt der Folge; gibt `hold` (Halten bis Tippen), die Dauer (Atem oder Stille) oder undefined (fehlerhaft) zurück. */
+function checkFlowSection(st: State, section: Obj, path: string): number | 'hold' | undefined {
+  if (has(section, 'type') && section.type !== 'breath' && section.type !== 'silence') {
+    st.errors.push(M.sectionType(ptr(path, 'type')));
+    return undefined;
+  }
+  if (section.type === 'silence') return checkSilenceSection(st, section, path);
+  if (has(section, 'untilTap')) return checkHoldSection(st, section, path) ? 'hold' : undefined;
+  return checkBreathSection(st, section, path);
 }
 
 /** Abschnitte (1 bis 5) und Runden der Folge (1 bis 10): ausgerollt höchstens 30, zusammen höchstens 3600 s. */
@@ -237,12 +279,13 @@ function checkSections(st: State, item: Obj, base: string): void {
     if (!isObj(section)) {
       st.errors.push(M.type(p, 'ein Objekt', true));
       ok = false;
-    } else if (has(section, 'untilTap')) ok = checkHoldSection(st, section, p) && ok;
-    else {
-      const seconds = checkBreathSection(st, section, p);
+      continue;
+    }
+    const seconds = checkFlowSection(st, section, p);
+    if (seconds === undefined) ok = false;
+    else if (seconds !== 'hold') {
       breaths += 1;
-      if (seconds === undefined) ok = false;
-      else total += seconds;
+      total += seconds;
     }
   }
   if (!ok || !roundsOk) return;
@@ -253,8 +296,9 @@ function checkSections(st: State, item: Obj, base: string): void {
 }
 
 function checkBreath(st: State, item: Obj, base: string): void {
-  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'name', 'symbol', 'description', 'rounds', 'display', 'sections', ...BREATH_FLAT]);
+  noUnknown(st, item, base, ['kind', 'itemId', 'revision', 'name', 'symbol', 'description', 'rounds', 'display', 'endGong', 'sections', ...BREATH_FLAT]);
   field(st, item, 'name', base, true, single(40));
+  field(st, item, 'endGong', base, false, boolCheck);
   field(st, item, 'symbol', base, true, checkSymbol);
   field(st, item, 'description', base, false, multi(500));
   field(st, item, 'display', base, false, (v, p) => (v === 'circle' ? null : M.displayCircle(p)));

@@ -591,6 +591,9 @@
             "circle"
           ]
         },
+        "endGong": {
+          "type": "boolean"
+        },
         "sections": {
           "type": "array",
           "minItems": 1,
@@ -601,13 +604,30 @@
                 "$ref": "#/$defs/breathSection"
               },
               {
+                "$ref": "#/$defs/silenceSection"
+              },
+              {
                 "$ref": "#/$defs/holdSection"
               }
             ]
           },
           "contains": {
-            "required": [
-              "inhaleSeconds"
+            "anyOf": [
+              {
+                "required": [
+                  "inhaleSeconds"
+                ]
+              },
+              {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "silence"
+                  }
+                }
+              }
             ]
           }
         }
@@ -645,6 +665,47 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 99
+        },
+        "type": {
+          "const": "breath"
+        },
+        "title": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "silenceSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "seconds"
+      ],
+      "properties": {
+        "type": {
+          "const": "silence"
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "bell": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "atStart": {
+              "type": "boolean"
+            },
+            "everyMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          }
+        },
+        "title": {
+          "$ref": "#/$defs/name"
         }
       }
     },

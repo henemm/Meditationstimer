@@ -1,5 +1,5 @@
 {
-  "description": "Folge nur aus Halten bis Tippen, kein Atem-Abschnitt.",
+  "description": "Folge nur aus Halten bis Tippen, kein Abschnitt mit Atem oder Stille.",
   "delivery": {
     "format": "hhhaven.delivery/2",
     "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b15",
@@ -35,8 +35,8 @@
         "path": "/items/0/sections"
       }
     ],
-    "reason": "Die Folge hat keinen Atem-Abschnitt.",
-    "remedy": "Füge mindestens einen Abschnitt mit „inhaleSeconds“ und „exhaleSeconds“ hinzu.",
+    "reason": "Die Folge hat keinen Abschnitt mit Atem oder Stille.",
+    "remedy": "Füge einen Abschnitt mit „inhaleSeconds“ und „exhaleSeconds“ oder mit „type“: „silence“ und „seconds“ hinzu.",
     "schemaRejects": true
   }
 }

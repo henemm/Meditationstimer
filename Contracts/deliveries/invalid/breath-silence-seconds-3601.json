@@ -1,0 +1,39 @@
+{
+  "description": "Stille-Abschnitt mit seconds 3601 (erlaubt 1 bis 3600).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b38",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 3601
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/items/0/sections/0/seconds"
+      }
+    ],
+    "reason": "„seconds“ muss zwischen 1 und 3600 liegen.",
+    "remedy": "Setze „seconds“ auf einen Wert von 1 bis 3600.",
+    "schemaRejects": true
+  }
+}

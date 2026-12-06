@@ -6,6 +6,8 @@
 #   AC-8 CLAUDE.md, AC-9 kein App-Code, AC-10 Gegenproben über ROOT gegen eine Kopie.
 #   AC-9 war die einmalige Zusicherung von #215 (Schritt 0 ohne Code). Ab Schritt 1 (#193) ändern die Umbau-Schritte
 #   App-Code, Schema, Prüfer und valid/ bewusst; AC-9 läuft deshalb nicht mehr im Standardlauf, nur noch per ONLY=AC-9.
+#   AC-6 (server/test nur neue Dateien) war ebenfalls eine Zusicherung von #215; ab #211 ändern Schritte bestehende
+#   Dienst-Tests bewusst (atem-abschnitte.test.ts), AC-6 läuft daher nur noch auf Abruf per ONLY=AC-6.
 #
 # Schalter (Umgebungsvariablen):
 #   ROOT         Wurzel der Dateien (Standard Repo-Wurzel); erlaubt Läufe gegen eine Kopie
@@ -387,10 +389,10 @@ ac_10() {
 if [ -n "$ONLY" ]; then
   LIST="${ONLY#AC-}"
 elif [ "$VERTRAG_INNER" = "1" ]; then
-  LIST="1 2 3 4 5 6 7 8"
+  LIST="1 2 3 4 5 7 8"
 else
-  # AC-9 (nur #215) bewusst nicht im Standardlauf, siehe Kopfkommentar
-  LIST="1 2 3 4 5 6 7 8 10"
+  # AC-6 und AC-9 (nur #215) bewusst nicht im Standardlauf, siehe Kopfkommentar
+  LIST="1 2 3 4 5 7 8 10"
 fi
 
 for n in $LIST; do

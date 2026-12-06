@@ -80,14 +80,15 @@ const PROGRAM_FIELDS = {
   steps: field(`Entweder rounds mit steps oder parts: 1 bis 40 Schritte ${STEP}`),
   parts: field(`Entweder parts oder rounds mit steps: 1 bis 8 Teile {name bis 40, rounds 1-99, steps: 1 bis 40 Schritte}; Schritt ${STEP}; ausgerollt (Runden × Schritte über alle Teile) höchstens 120 Schritte, zusammen höchstens 14400 s`),
 };
-const BREATH_SECTION = "{inhaleSeconds 1-60, exhaleSeconds 1-60, holdInSeconds? 0-60, holdOutSeconds? 0-60, rounds? 1-99} oder Halten bis Tippen {untilTap: true} ohne weitere Felder";
+const BREATH_SECTION = "Atem {type? \"breath\", inhaleSeconds 1-60, exhaleSeconds 1-60, holdInSeconds? 0-60, holdOutSeconds? 0-60, rounds? 1-99, title? 1-40 Zeichen} oder Stille {type: \"silence\", seconds 1-3600, bell? {atStart? true|false, everyMinutes? 1-60}, title? 1-40 Zeichen} oder Halten bis Tippen {untilTap: true} ohne weitere Felder";
 const BREATH_FIELDS = {
   name: NAME, symbol: SYMBOL, description: DESCRIPTION,
   rounds: field("Ohne sections: Pflicht, Runden 1 bis 99. Mit sections: optional, Runden der ganzen Folge 1 bis 10 (fehlt = 1)"),
   inhaleSeconds: field("Ohne sections Pflicht: Einatmen in Sekunden, 1 bis 60"), holdInSeconds: field("Ohne sections Pflicht: Halten nach dem Einatmen, 0 bis 60"),
   exhaleSeconds: field("Ohne sections Pflicht: Ausatmen in Sekunden, 1 bis 60"), holdOutSeconds: field("Ohne sections Pflicht: Halten nach dem Ausatmen, 0 bis 60"),
-  sections: field(`Entweder sections oder die flachen Atemzeiten: 1 bis 5 Abschnitte, je ${BREATH_SECTION}; mindestens ein Atem-Abschnitt; ausgerollt (Runden der Folge × Abschnitte) höchstens 30, zusammen höchstens 3600 s (Halten bis Tippen zählt 0)`),
+  sections: field(`Entweder sections oder die flachen Atemzeiten: 1 bis 5 Abschnitte, je ${BREATH_SECTION}; mindestens ein Abschnitt mit Atem oder Stille; ausgerollt (Runden der Folge × Abschnitte) höchstens 30, zusammen höchstens 3600 s (Stille zählt seconds, Halten bis Tippen 0); Intervallglocke klingt nach everyMinutes, 2 × everyMinutes, … ab Abschnittsbeginn, nicht genau am Abschnittsende`),
   display: field("Optional: Darstellung, nur \"circle\" (Kreis); fehlt es, Ringe bzw. bei einer Aktualisierung die bisherige Darstellung"),
+  endGong: field("Optional: Schlussgong true oder false (fehlt = true); false = endet still"),
 };
 const loose = (shape: z.ZodRawShape) => z.looseObject({ ...shape, why: WHY, package: PACKAGE });
 const Kinds = z.enum(["exercise", "program", "breath", "reminder", "challenge", "tracker"]);
@@ -167,7 +168,7 @@ function registerWriteTools(server: McpServer, pool: pg.Pool): void {
     inputSchema: loose(PROGRAM_FIELDS), annotations: Writes,
   }, create("program"));
   server.registerTool("breath_create", {
-    description: "Neue Atemübung liefern (entweder flach mit Ein-, Halte- und Ausatemzeiten in Sekunden und rounds oder als Folge sections mit bis zu fünf Abschnitten, Halten bis Tippen und Runden der Folge; optional display circle); vorher forms lesen und Henning bestätigen lassen",
+    description: "Neue Atemübung oder Meditation liefern (entweder flach mit Ein-, Halte- und Ausatemzeiten in Sekunden und rounds oder als Folge sections mit bis zu fünf Abschnitten: Atem, Stille mit Dauer und Glocken, Halten bis Tippen, je Abschnitt optional ein Titel, Runden der Folge; optional display circle und endGong für den Schlussgong); vorher forms lesen und Henning bestätigen lassen",
     inputSchema: loose(BREATH_FIELDS), annotations: Writes,
   }, create("breath"));
   server.registerTool("reminder_create", {

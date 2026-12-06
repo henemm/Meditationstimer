@@ -35,6 +35,8 @@ struct ClaudeProgram: Equatable {
 struct ClaudeBreathSection: Equatable {
     let inhaleSeconds: Int; let holdInSeconds: Int; let exhaleSeconds: Int; let holdOutSeconds: Int
     let rounds: Int; var untilTap = false
+    /// #211: Stille (`type: silence`) mit Dauer, Glocke am Anfang, Intervallglocke; Titel bei Atem und Stille.
+    var silenceSeconds: Int? = nil; var bellAtStart = false; var bellEveryMinutes: Int? = nil; var title: String? = nil
 }
 
 /// Flach: vier Zeiten und `rounds`. #180: mit `sections` sind die Zeiten nil und `rounds` die Runden der Folge (nil = 1).
@@ -45,6 +47,8 @@ struct ClaudeBreath: Equatable {
     let rounds: Int?
     var sections: [ClaudeBreathSection]? = nil
     var display: String? = nil
+    /// #211: Schlussgong; nil = ja.
+    var endGong: Bool? = nil
 }
 
 /// Lesemodell einer Erinnerung (#61); `weekdays` sind geprueft (`monday`...`sunday`), Abbildung auf App-Typen in ClaudeApply.
@@ -231,6 +235,7 @@ struct ClaudeDelivery: Equatable {
     /// #180: entweder flach (vier Zeiten und `rounds`) oder `sections`, nie beides; `display` nur "circle".
     private static func readBreath(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeBreath {
         guard r["display"] == nil || r["display"] as? String == "circle" else { throw cannotRead("\"display\" darf nur \"circle\" sein.") }
+        guard r["endGong"] == nil || r["endGong"] is Bool else { throw cannotRead("\"endGong\" ist kein Wahrheitswert.") }
         var sections: [ClaudeBreathSection]?
         if r["sections"] != nil {
             guard !breathTimes.contains(where: { r[$0] != nil }) else {
@@ -247,39 +252,71 @@ struct ClaudeDelivery: Equatable {
             inhaleSeconds: try time("inhaleSeconds"), holdInSeconds: try time("holdInSeconds"),
             exhaleSeconds: try time("exhaleSeconds"), holdOutSeconds: try time("holdOutSeconds"),
             rounds: flat || r["rounds"] != nil ? try Field.int(r, "rounds") : nil,
-            sections: sections, display: r["display"] as? String)
+            sections: sections, display: r["display"] as? String, endGong: r["endGong"] as? Bool)
     }
 
-    /// #180: 1 bis 5 Abschnitte, mindestens ein Atem-Abschnitt, Folgerunden 1 bis 10, ausgerollt höchstens 30, höchstens 3600 s.
+    /// #180: 1 bis 5 Abschnitte, Folgerunden 1 bis 10, ausgerollt höchstens 30, höchstens 3600 s.
+    /// #211: mindestens ein Abschnitt mit Atem oder Stille; Stille zählt `seconds`.
     private static func readBreathSections(_ r: [String: Any]) throws(ClaudeDeliveryError) -> [ClaudeBreathSection] {
         let rounds = r["rounds"] == nil ? 1 : try Field.int(r, "rounds")
         var list: [ClaudeBreathSection] = []
         for entry in try Field.array(r, "sections") {
-            let o = try Field.object(entry, "sections")
-            if o["untilTap"] != nil {
-                guard o.count == 1, o["untilTap"] as? Bool == true else { throw cannotRead("Ein Abschnitt mit \"untilTap\" hat nur \"untilTap\": true.") }
-                list.append(ClaudeBreathSection(inhaleSeconds: 0, holdInSeconds: 0, exhaleSeconds: 0, holdOutSeconds: 0, rounds: 1, untilTap: true))
-                continue
-            }
-            func value(_ key: String, _ fallback: Int?) throws(ClaudeDeliveryError) -> Int {
-                if o[key] == nil, let fallback { return fallback }
-                return try Field.int(o, key)
-            }
-            let s = ClaudeBreathSection(inhaleSeconds: try value("inhaleSeconds", nil), holdInSeconds: try value("holdInSeconds", 0),
-                                        exhaleSeconds: try value("exhaleSeconds", nil), holdOutSeconds: try value("holdOutSeconds", 0),
-                                        rounds: try value("rounds", 1))
-            guard Set(o.keys).isSubset(of: breathTimes + ["rounds"]), (1...60).contains(s.inhaleSeconds), (0...60).contains(s.holdInSeconds),
-                  (1...60).contains(s.exhaleSeconds), (0...60).contains(s.holdOutSeconds), (1...99).contains(s.rounds) else {
-                throw cannotRead("Ein Abschnitt der Atemfolge hat unbekannte Felder oder Zeiten außerhalb der Bereiche.")
-            }
-            list.append(s)
+            list.append(try readBreathSection(try Field.object(entry, "sections")))
         }
-        let seconds = list.reduce(0) { $0 + ($1.inhaleSeconds + $1.holdInSeconds + $1.exhaleSeconds + $1.holdOutSeconds) * $1.rounds }
+        let seconds = list.reduce(0) {
+            $0 + ($1.silenceSeconds ?? ($1.inhaleSeconds + $1.holdInSeconds + $1.exhaleSeconds + $1.holdOutSeconds) * $1.rounds)
+        }
         guard (1...5).contains(list.count), (1...10).contains(rounds), rounds * list.count <= 30,
               list.contains(where: { !$0.untilTap }), rounds * seconds <= 3600 else {
-            throw cannotRead("Die Atemfolge braucht 1 bis 5 Abschnitte mit mindestens einem Atem-Abschnitt, 1 bis 10 Runden, ausgerollt höchstens 30 Abschnitte und höchstens 3600 s.")
+            throw cannotRead("Die Folge braucht 1 bis 5 Abschnitte mit mindestens einem Abschnitt mit Atem oder Stille, 1 bis 10 Runden, ausgerollt höchstens 30 Abschnitte und höchstens 3600 s.")
         }
         return list
+    }
+
+    /// Ein Abschnitt: Halten bis Tippen, Stille (#211) oder Atem (`type` fehlt oder `breath`); `title` 1 bis 40 Zeichen.
+    private static func readBreathSection(_ o: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeBreathSection {
+        if o["untilTap"] != nil {
+            guard o.count == 1, o["untilTap"] as? Bool == true else { throw cannotRead("Ein Abschnitt mit \"untilTap\" hat nur \"untilTap\": true.") }
+            return ClaudeBreathSection(inhaleSeconds: 0, holdInSeconds: 0, exhaleSeconds: 0, holdOutSeconds: 0, rounds: 1, untilTap: true)
+        }
+        let type = o["type"] == nil ? "breath" : try Field.string(o, "type")
+        let title = o["title"] == nil ? nil : try Field.string(o, "title")
+        guard ["breath", "silence"].contains(type), title.map({ (1...40).contains($0.count) }) ?? true else {
+            throw cannotRead("Ein Abschnitt hat eine unbekannte Art oder einen Titel außerhalb von 1 bis 40 Zeichen.")
+        }
+        if type == "silence" { return try readSilenceSection(o, title: title) }
+        func value(_ key: String, _ fallback: Int?) throws(ClaudeDeliveryError) -> Int {
+            if o[key] == nil, let fallback { return fallback }
+            return try Field.int(o, key)
+        }
+        let s = ClaudeBreathSection(inhaleSeconds: try value("inhaleSeconds", nil), holdInSeconds: try value("holdInSeconds", 0),
+                                    exhaleSeconds: try value("exhaleSeconds", nil), holdOutSeconds: try value("holdOutSeconds", 0),
+                                    rounds: try value("rounds", 1), title: title)
+        guard Set(o.keys).isSubset(of: breathTimes + ["rounds", "type", "title"]), (1...60).contains(s.inhaleSeconds), (0...60).contains(s.holdInSeconds),
+              (1...60).contains(s.exhaleSeconds), (0...60).contains(s.holdOutSeconds), (1...99).contains(s.rounds) else {
+            throw cannotRead("Ein Abschnitt der Atemfolge hat unbekannte Felder oder Zeiten außerhalb der Bereiche.")
+        }
+        return s
+    }
+
+    /// #211: Stille mit `seconds` 1 bis 3600 und optionaler `bell` (`atStart`, `everyMinutes` 1 bis 60); sonst nichts.
+    private static func readSilenceSection(_ o: [String: Any], title: String?) throws(ClaudeDeliveryError) -> ClaudeBreathSection {
+        let seconds = try Field.int(o, "seconds")
+        var atStart = false, every: Int?
+        if let raw = o["bell"] {
+            let b = try Field.object(raw, "bell")
+            guard Set(b.keys).isSubset(of: ["atStart", "everyMinutes"]), b["atStart"] == nil || b["atStart"] is Bool else {
+                throw cannotRead("Die Glocke eines Stille-Abschnitts hat unbekannte Felder.")
+            }
+            atStart = b["atStart"] as? Bool ?? false
+            every = b["everyMinutes"] == nil ? nil : try Field.int(b, "everyMinutes")
+        }
+        guard Set(o.keys).isSubset(of: ["type", "seconds", "bell", "title"]), (1...3600).contains(seconds),
+              every.map({ (1...60).contains($0) }) ?? true else {
+            throw cannotRead("Ein Stille-Abschnitt hat unbekannte Felder oder Zeiten außerhalb der Bereiche.")
+        }
+        return ClaudeBreathSection(inhaleSeconds: 0, holdInSeconds: 0, exhaleSeconds: 0, holdOutSeconds: 0, rounds: 1,
+                                   silenceSeconds: seconds, bellAtStart: atStart, bellEveryMinutes: every, title: title)
     }
 
     private static let weekdayNames: Set<String> = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]

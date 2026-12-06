@@ -1,0 +1,38 @@
+{
+  "description": "Stille-Abschnitt ohne seconds.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b37",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_MISSING",
+        "path": "/items/0/sections/0/seconds"
+      }
+    ],
+    "reason": "Pflichtfeld „seconds“ fehlt.",
+    "remedy": "Füge „seconds“ (1 bis 3600) hinzu.",
+    "schemaRejects": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "description": "Meditation ohne Abschnitt (sections leer).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b35",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": []
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "LIST_SIZE",
+        "path": "/items/0/sections"
+      }
+    ],
+    "reason": "Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 5.",
+    "remedy": "Füge mindestens einen Abschnitt mit Stille oder Atem hinzu.",
+    "schemaRejects": true
+  }
+}

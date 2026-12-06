@@ -1,0 +1,43 @@
+{
+  "description": "endGong als Text statt Wahrheitswert.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b3e",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "endGong": "ja",
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_TYPE",
+        "path": "/items/0/endGong"
+      }
+    ],
+    "reason": "„endGong“ muss ein Wahrheitswert sein.",
+    "remedy": "Setze „endGong“ auf true oder false.",
+    "schemaRejects": true
+  }
+}

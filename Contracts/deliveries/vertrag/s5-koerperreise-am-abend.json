@@ -6,12 +6,8 @@
   "tool": "breath_create",
   "deliverableToday": false,
   "newFields": [
-    "endGong",
-    "type",
-    "title",
     "text",
-    "seconds",
-    "bell"
+    "soft"
   ],
   "input": {
     "name": "Körperreise am Abend",

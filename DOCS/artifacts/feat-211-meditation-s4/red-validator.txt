@@ -1,0 +1,2245 @@
+
+> @hhhaven/delivery-validator@1.0.0 test
+> npm run typecheck && node --test test/*.test.ts
+
+
+> @hhhaven/delivery-validator@1.0.0 typecheck
+> tsc --noEmit
+
+✔ Mindestzahl Goldendateien (0.328125ms)
+✔ Goldendateien sind schemagültig: empty.json (1.62275ms)
+✔ Goldendateien sind schemagültig: full.json (1.696708ms)
+✔ Goldendateien sind schemagültig: limits.json (2.384916ms)
+✔ Goldendateien sind schemagültig: Pflichtdateien vorhanden und gültig (1.291042ms)
+✔ Goldendateien sind Fassung 2 mit history (0.492292ms)
+✔ Prüfer lehnt veränderte Goldendatei ab (2.038834ms)
+✔ Kennungen eindeutig, Daten echt (2.198792ms)
+✔ Folge mit Abschnitten, untilTap, display circle und Folgerunden ist gültig (1.904292ms)
+✔ Abschnitt nur mit inhaleSeconds und exhaleSeconds ist gültig (0.287708ms)
+✔ flache Atemübung mit display circle ist gültig (0.184459ms)
+✔ flache Atemübung /1 bleibt gültig (0.121375ms)
+✔ 5 Abschnitte gültig (0.149209ms)
+✔ 6 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (0.239375ms)
+✔ 0 Abschnitte ungültig (sections leer) (0.123542ms)
+✔ Folgerunden 1 gültig (0.110125ms)
+✔ Folgerunden 10 gültig (0.604ms)
+✔ Folgerunden 0 ungültig (0.338917ms)
+✔ Folgerunden 11 ungültig (0.140083ms)
+✔ ausgerollt 30 Abschnitte (3 × 10) gültig (0.116166ms)
+✔ ausgerollt 32 Abschnitte (4 × 8) ungültig, Meldung nennt 32 und 30 (0.190291ms)
+✔ Gesamtzeit 3600 s gültig ((30 + 30) × 30 × 2, Halten zählt 0) (0.1565ms)
+✔ Gesamtzeit 3720 s ungültig ((31 + 31) × 30 × 2), Pfad /items/0, Meldung nennt 3720 (0.160458ms)
+✔ Gesamtzeit zählt Halten und Runden je Abschnitt: (4 + 2 + 6 + 3) × 4 × 10 = 600 s gültig (0.12675ms)
+✔ sections und flache Zeiten zugleich ungültig, Pfad /items/0 (0.144833ms)
+✔ untilTap mit weiterem Feld ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.3315ms)
+✔ untilTap false ungültig (0.13275ms)
+✖ Folge ohne Atem-Abschnitt ungültig (0.630417ms)
+✔ display rings ungültig, nur circle erlaubt (0.096459ms)
+✔ text im Abschnitt ist unbekannt (title seit S4 erlaubt, text folgt mit S5) (0.076084ms)
+✔ Abschnitt inhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.052417ms)
+✔ Abschnitt inhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.044875ms)
+✔ Abschnitt exhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.038375ms)
+✔ Abschnitt exhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.043833ms)
+✔ Abschnitt holdInSeconds -1 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.038ms)
+✔ Abschnitt holdInSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.044167ms)
+✔ Abschnitt holdOutSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.039542ms)
+✔ Abschnitt rounds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.036792ms)
+✔ Abschnitt rounds 100 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.038042ms)
+✔ Abschnitt ohne exhaleSeconds -> FIELD_MISSING (0.283917ms)
+✔ Abschnitt mit inhaleSeconds als Text -> FIELD_TYPE (0.12ms)
+✔ ERROR_CODES == Spec-Liste (0.519958ms)
+✔ Beispielsatz ist nicht leer (9.965ms)
+✔ jede ungültige Datei erwartet genau einen Fehler (3.650333ms)
+✔ gültige Dateien erwarten valid: true (2.274875ms)
+✔ jeder Code ist durch ein Beispiel abgedeckt (4.03275ms)
+✔ valid/breath-abendatem-kreis.json (2.382ms)
+✔ valid/breath-anhalte-tabelle.json (0.244834ms)
+✔ valid/breath-bounds-2.json (0.169667ms)
+✔ valid/breath-bounds.json (0.098375ms)
+✖ valid/breath-einschlafen-still.json (0.591583ms)
+✖ valid/breath-gehmeditation.json (0.197ms)
+✔ valid/breath-kreis-flach.json (0.516667ms)
+✔ valid/breath-minimal.json (0.155125ms)
+✖ valid/breath-sitzen-ausklang.json (0.284042ms)
+✖ valid/breath-stille-kurz.json (0.148875ms)
+✔ valid/breath-total-1h.json (0.063542ms)
+✔ valid/breath-wim-hof-runden.json (0.092917ms)
+✖ valid/breath-zazen-25.json (0.098709ms)
+✔ valid/breath.json (0.053292ms)
+✔ valid/challenge-goal-noalc.json (0.202083ms)
+✔ valid/challenge-handy-essen.json (0.1115ms)
+✔ valid/challenge-ninety-days.json (0.3315ms)
+✔ valid/challenge-one-day.json (0.06575ms)
+✔ valid/challenge-six-stages.json (0.085958ms)
+✔ valid/challenge-stages-plan.json (0.134708ms)
+✔ valid/challenge-week.json (0.226334ms)
+✔ valid/created-at-millis.json (0.228083ms)
+✔ valid/delivery-id-short.json (0.071625ms)
+✔ valid/exercise-and-program.json (0.106625ms)
+✔ valid/exercise-minimal.json (0.060792ms)
+✔ valid/exercise-update-same-name.json (0.352959ms)
+✔ valid/exercise-with-notes.json (0.083583ms)
+✔ valid/items-20.json (0.110541ms)
+✔ valid/name-greek-sigma.json (0.331ms)
+✔ valid/number-as-float-integral.json (0.119833ms)
+✔ valid/own-exercise-reference.json (0.097834ms)
+✔ valid/package-mixed.json (0.130958ms)
+✔ valid/package-with-withdrawal.json (0.048625ms)
+✔ valid/program-before-exercise.json (0.052208ms)
+✔ valid/program-bounds-high.json (0.039917ms)
+✔ valid/program-bounds-low.json (0.036083ms)
+✔ valid/program-builtin.json (0.05625ms)
+✔ valid/program-huefte-oeffnen.json (0.068041ms)
+✔ valid/program-kraft-zu-hause.json (0.117084ms)
+✔ valid/program-physio-ruecken.json (0.077459ms)
+✔ valid/program-rounds-99.json (0.045917ms)
+✔ valid/program-steps-40.json (0.094917ms)
+✔ valid/program-total-4h.json (0.0775ms)
+✔ valid/reminder-breath.json (0.174542ms)
+✔ valid/reminder-meditation.json (0.057791ms)
+✔ valid/reminder-noalc.json (0.057208ms)
+✔ valid/reminder-program-in-delivery.json (0.063875ms)
+✔ valid/reminder-six.json (0.085708ms)
+✔ valid/reminder-text-limits.json (0.287917ms)
+✔ valid/reminder-workout-program.json (0.086041ms)
+✔ valid/reminder-workout-without-program.json (0.073292ms)
+✔ valid/symbol-16.json (0.063208ms)
+✔ valid/symbol-zwj.json (0.055417ms)
+✔ valid/text-limits.json (0.059959ms)
+✔ valid/text-max.json (0.18375ms)
+✔ valid/text-min.json (0.065625ms)
+✔ valid/tracker-awareness.json (0.055208ms)
+✔ valid/tracker-counter.json (0.047875ms)
+✔ valid/tracker-goal-bounds.json (0.052917ms)
+✔ valid/tracker-levels-full.json (0.213625ms)
+✔ valid/tracker-yesno.json (0.056459ms)
+✔ valid/update-with-context.json (0.056959ms)
+✔ valid/withdraw-item.json (0.04675ms)
+✔ valid/withdraw-package.json (0.045667ms)
+✖ invalid/breath-bell-every-61.json (0.419833ms)
+✔ invalid/breath-bell-in-breath-section.json (0.1495ms)
+✖ invalid/breath-bell-soft.json (0.173291ms)
+✔ invalid/breath-display-not-circle.json (0.090417ms)
+✖ invalid/breath-endgong-not-bool.json (0.155542ms)
+✔ invalid/breath-exhale-61.json (0.09175ms)
+✔ invalid/breath-exhale-zero.json (0.156541ms)
+✔ invalid/breath-hold-in-61.json (0.22925ms)
+✔ invalid/breath-hold-in-negative.json (0.077667ms)
+✔ invalid/breath-hold-out-61.json (0.052625ms)
+✔ invalid/breath-hold-out-negative.json (0.049333ms)
+✔ invalid/breath-inhale-61.json (0.038792ms)
+✔ invalid/breath-inhale-zero.json (0.042333ms)
+✔ invalid/breath-no-breath-section.json (0.064959ms)
+✔ invalid/breath-rounds-100.json (0.03925ms)
+✔ invalid/breath-rounds-zero.json (0.036542ms)
+✔ invalid/breath-section-title.json (0.04275ms)
+✔ invalid/breath-sections-and-flat.json (0.044875ms)
+✔ invalid/breath-sections-empty.json (0.042334ms)
+✔ invalid/breath-sections-six.json (0.040417ms)
+✔ invalid/breath-sections-total-too-long.json (0.0595ms)
+✖ invalid/breath-silence-seconds-3601.json (0.131959ms)
+✖ invalid/breath-silence-seconds-missing.json (0.096459ms)
+✖ invalid/breath-silence-with-inhale.json (0.074542ms)
+✔ invalid/breath-symbol-missing.json (0.037291ms)
+✖ invalid/breath-title-41.json (0.067916ms)
+✔ invalid/breath-total-too-long.json (0.033667ms)
+✖ invalid/breath-type-unknown.json (0.141375ms)
+✔ invalid/breath-unknown-field.json (0.059958ms)
+✔ invalid/breath-unrolled-31.json (0.061209ms)
+✔ invalid/breath-untiltap-extra-field.json (0.057875ms)
+✔ invalid/breath-untiltap-false.json (0.042916ms)
+✔ invalid/challenge-content-tracker.json (0.045209ms)
+✔ invalid/challenge-days-91.json (0.412958ms)
+✔ invalid/challenge-days-zero.json (0.045833ms)
+✔ invalid/challenge-goal-minutes-181.json (0.045041ms)
+✔ invalid/challenge-goal-minutes-zero.json (0.0345ms)
+✔ invalid/challenge-goal-tracker-unknown.json (0.046792ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json (0.034083ms)
+✔ invalid/challenge-goal-type-unknown.json (0.037083ms)
+✔ invalid/challenge-goal-with-impulses.json (0.032833ms)
+✔ invalid/challenge-impulse-count.json (0.053583ms)
+✔ invalid/challenge-impulse-extra.json (0.033083ms)
+✔ invalid/challenge-impulse-text-301.json (0.055958ms)
+✔ invalid/challenge-moment-unknown.json (0.033959ms)
+✔ invalid/challenge-no-stage.json (0.122041ms)
+✔ invalid/challenge-question-121.json (0.0845ms)
+✔ invalid/challenge-stages-91.json (0.051583ms)
+✔ invalid/challenge-stages-seven.json (0.041875ms)
+✔ invalid/challenge-start-format.json (0.056042ms)
+✔ invalid/challenge-start-in-past.json (0.05325ms)
+✔ invalid/challenge-start-invalid-date.json (0.045625ms)
+✔ invalid/challenge-start-too-late.json (0.051875ms)
+✔ invalid/challenge-title-missing.json (0.164ms)
+✔ invalid/created-at-feb-29-non-leap.json (0.13775ms)
+✔ invalid/created-at-feb-30.json (0.08175ms)
+✔ invalid/created-at-format.json (0.045917ms)
+✔ invalid/created-at-hour-24.json (0.03875ms)
+✔ invalid/created-at-no-z.json (0.044542ms)
+✔ invalid/created-at-second-60.json (0.035084ms)
+✔ invalid/delivery-id-65.json (0.053084ms)
+✔ invalid/delivery-id-invalid.json (0.05025ms)
+✔ invalid/delivery-id-missing.json (0.30025ms)
+✔ invalid/duplicate-item-id.json (0.135666ms)
+✔ invalid/duplicate-withdrawal-and-item.json (0.052709ms)
+✔ invalid/exercise-category-german.json (0.050375ms)
+✔ invalid/exercise-category-unknown.json (0.036208ms)
+✔ invalid/exercise-effect-missing.json (0.037833ms)
+✔ invalid/exercise-effect-too-long.json (0.051958ms)
+✔ invalid/exercise-instructions-blank.json (0.041458ms)
+✔ invalid/exercise-instructions-missing.json (0.034834ms)
+✔ invalid/exercise-instructions-too-long.json (0.063083ms)
+✔ invalid/exercise-name-en-too-long.json (0.039167ms)
+✔ invalid/exercise-name-taken-builtin.json (0.047209ms)
+✔ invalid/exercise-name-taken-context.json (0.044833ms)
+✔ invalid/exercise-name-taken-delivery.json (0.156542ms)
+✔ invalid/exercise-notes-tab.json (0.057875ms)
+✔ invalid/exercise-notes-too-long.json (0.044625ms)
+✔ invalid/format-missing.json (0.038792ms)
+✔ invalid/format-unknown.json (0.038291ms)
+✔ invalid/item-id-invalid.json (0.033916ms)
+✔ invalid/item-id-uppercase.json (0.03425ms)
+✔ invalid/item-not-object.json (0.044708ms)
+✔ invalid/items-21.json (0.053042ms)
+✔ invalid/items-empty.json (0.0295ms)
+✔ invalid/items-not-array.json (0.027958ms)
+✔ invalid/kind-missing.json (0.029458ms)
+✔ invalid/kind-unknown.json (0.0365ms)
+✔ invalid/number-too-large.json (0.036ms)
+✔ invalid/package-id-invalid.json (0.035083ms)
+✔ invalid/package-name-missing.json (0.033625ms)
+✔ invalid/package-name-too-long.json (0.038875ms)
+✔ invalid/program-description-too-long.json (0.040541ms)
+✔ invalid/program-name-bidi.json (0.312834ms)
+✔ invalid/program-name-empty.json (0.104583ms)
+✔ invalid/program-name-missing.json (0.06575ms)
+✔ invalid/program-name-nul.json (0.053583ms)
+✔ invalid/program-name-too-long.json (0.049833ms)
+✔ invalid/program-rounds-100.json (0.048208ms)
+✔ invalid/program-rounds-bool.json (0.0845ms)
+✔ invalid/program-rounds-text.json (0.091541ms)
+✔ invalid/program-rounds-zero.json (0.068334ms)
+✔ invalid/program-step-ohne-ende.json (0.102875ms)
+✔ invalid/program-steps-41.json (0.097833ms)
+✔ invalid/program-steps-empty.json (0.042625ms)
+✔ invalid/program-symbol-17.json (0.06225ms)
+✔ invalid/program-symbol-empty.json (0.044292ms)
+✔ invalid/program-symbol-letters.json (0.052375ms)
+✔ invalid/program-symbol-space.json (0.0435ms)
+✔ invalid/program-total-too-long.json (0.056ms)
+✔ invalid/reminder-breath-unknown.json (0.103333ms)
+✔ invalid/reminder-breath-without-id.json (0.04575ms)
+✔ invalid/reminder-lookback-25.json (0.046166ms)
+✔ invalid/reminder-lookback-zero.json (0.049667ms)
+✔ invalid/reminder-meditation-with-program.json (0.049125ms)
+✔ invalid/reminder-message-201.json (0.0455ms)
+✔ invalid/reminder-message-missing.json (0.041375ms)
+✔ invalid/reminder-program-id-invalid.json (0.046333ms)
+✔ invalid/reminder-program-is-breath.json (0.050917ms)
+✔ invalid/reminder-program-unknown.json (0.044708ms)
+✔ invalid/reminder-seven.json (0.096375ms)
+✔ invalid/reminder-target-not-object.json (0.041958ms)
+✔ invalid/reminder-target-type-missing.json (0.042541ms)
+✔ invalid/reminder-target-type-unknown.json (0.045417ms)
+✔ invalid/reminder-time-24.json (0.074458ms)
+✔ invalid/reminder-time-format.json (0.0395ms)
+✔ invalid/reminder-time-minute-60.json (0.215291ms)
+✔ invalid/reminder-title-41.json (0.057584ms)
+✔ invalid/reminder-weekday-duplicate.json (0.057125ms)
+✔ invalid/reminder-weekday-german.json (0.036166ms)
+✔ invalid/reminder-weekdays-empty.json (0.034792ms)
+✔ invalid/revision-missing.json (0.043291ms)
+✔ invalid/revision-too-high.json (0.045959ms)
+✔ invalid/revision-zero.json (0.038375ms)
+✔ invalid/root-array.json (0.026166ms)
+✔ invalid/source-not-claude.json (0.033667ms)
+✔ invalid/step-exercise-builtin-unknown.json (0.043875ms)
+✔ invalid/step-exercise-claude-unknown.json (0.032666ms)
+✔ invalid/step-exercise-id-invalid.json (0.032ms)
+✔ invalid/step-exercise-is-program.json (0.036625ms)
+✔ invalid/step-exercise-own-unknown.json (0.033667ms)
+✔ invalid/step-hint-blank.json (0.040459ms)
+✔ invalid/step-hint-newline.json (0.045584ms)
+✔ invalid/step-hint-too-long.json (0.033333ms)
+✔ invalid/step-rest-601.json (0.03225ms)
+✔ invalid/step-rest-missing.json (0.031625ms)
+✔ invalid/step-rest-negative.json (0.030875ms)
+✔ invalid/step-work-601.json (0.031459ms)
+✔ invalid/step-work-fraction.json (0.031334ms)
+✔ invalid/step-work-zero.json (0.076334ms)
+✔ invalid/tracker-day-start-24.json (0.153042ms)
+✔ invalid/tracker-goal-101.json (0.044625ms)
+✔ invalid/tracker-goal-yesno.json (0.036625ms)
+✔ invalid/tracker-goal-zero.json (0.032459ms)
+✔ invalid/tracker-healthkit.json (0.0495ms)
+✔ invalid/tracker-joker-31.json (0.057708ms)
+✔ invalid/tracker-joker-max-11.json (0.042666ms)
+✔ invalid/tracker-joker-without-levels.json (0.031959ms)
+✔ invalid/tracker-level-name-21.json (0.035584ms)
+✔ invalid/tracker-levels-duplicate.json (0.033875ms)
+✔ invalid/tracker-levels-missing.json (0.030459ms)
+✔ invalid/tracker-levels-no-success.json (0.316959ms)
+✔ invalid/tracker-levels-one.json (0.106209ms)
+✔ invalid/tracker-levels-six.json (0.062459ms)
+✔ invalid/tracker-mode-mismatch.json (0.040458ms)
+✔ invalid/unknown-field-root.json (0.0455ms)
+✔ invalid/unknown-field-step.json (0.055792ms)
+✔ invalid/why-blank.json (0.036125ms)
+✔ invalid/why-missing.json (0.147458ms)
+✔ invalid/why-newline.json (0.091833ms)
+✔ invalid/why-too-long.json (0.064375ms)
+✔ invalid/withdrawal-both.json (0.072667ms)
+✔ invalid/withdrawal-none.json (0.037917ms)
+✔ invalid/withdrawal-revision.json (0.040916ms)
+✖ ein Stille-Abschnitt nur mit seconds ist gültig (2.262625ms)
+✖ Stille mit title, bell und endGong ist gültig (0.48575ms)
+✖ leeres bell-Objekt ist gültig (0.312333ms)
+✖ type breath im Atem-Abschnitt ist gültig (0.18925ms)
+✖ Mischfolge aus Atem mit title und Stille ist gültig (0.183ms)
+✖ Halten bis Tippen plus Stille ist gültig (kein Atem nötig) (0.208042ms)
+✖ flache Atemübung mit endGong false in /2 ist gültig (0.373041ms)
+✖ seconds 1 gültig (0.559916ms)
+✖ seconds 3600 gültig (0.218792ms)
+✖ seconds 0 ungültig -> OUT_OF_RANGE mit Pfad (0.30575ms)
+✖ seconds 3601 ungültig -> OUT_OF_RANGE mit Pfad (0.177833ms)
+✖ Stille ohne seconds -> FIELD_MISSING (0.18125ms)
+✖ everyMinutes 1 gültig (0.25575ms)
+✖ everyMinutes 60 gültig (0.139416ms)
+✖ everyMinutes 0 ungültig -> OUT_OF_RANGE mit Pfad (0.226792ms)
+✖ everyMinutes 61 ungültig -> OUT_OF_RANGE mit Pfad (0.209875ms)
+✖ atStart als Text -> FIELD_TYPE (0.471625ms)
+✖ bell.soft ist unbekannt (S5) (0.190417ms)
+✖ title mit 40 Zeichen im Stille-Abschnitt gültig (0.146542ms)
+✖ title mit 40 Zeichen im Atem-Abschnitt gültig (0.133709ms)
+✖ title mit 41 Zeichen ungültig -> TEXT_TOO_LONG (0.111666ms)
+✖ title leer ungültig -> TEXT_EMPTY (0.117416ms)
+✔ title im Abschnitt Halten bis Tippen bleibt ungültig (0.209166ms)
+✖ endGong als Text -> FIELD_TYPE (0.136625ms)
+✖ type unbekannt -> VALUE_NOT_ALLOWED, Meldung nennt breath und silence (0.121667ms)
+✖ Stille mit Atemzeiten ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.106875ms)
+✖ Stille mit rounds ungültig (0.259167ms)
+✔ Stille mit untilTap ungültig (0.101334ms)
+✖ bell im Atem-Abschnitt ungültig, Meldung nennt bell (0.189875ms)
+✖ seconds im Atem-Abschnitt ungültig, Meldung nennt seconds (0.087667ms)
+✖ text im Abschnitt bleibt unbekannt (S5) (0.092916ms)
+✖ sections leer: Meldung „0 Abschnitte“ und Ausweg (0.07725ms)
+✖ Folge nur aus Halten bis Tippen: neue Meldung „Atem oder Stille“ (0.071584ms)
+✖ 5 Stille-Abschnitte gültig, 6 ungültig (0.127292ms)
+✖ Gesamtzeit 3600 s gültig (Stille 1800 + Atem (30 + 30) × 30) (0.072625ms)
+✖ Gesamtzeit 3602 s ungültig (Stille 3600 + Atem 1 + 1), Pfad /items/0, Meldung nennt 3602 (0.072666ms)
+✖ Gesamtzeit 3600 s gültig: Stille 3600 allein (0.064625ms)
+✖ Gesamtzeit mal Runden der Folge: Stille 1800 × 2 = 3600 gültig, × 3 ungültig (0.36325ms)
+✔ Basis-Bausteine sind gültig (2.365666ms)
+✔ zwei falsche Zeiten in zwei Schritten ergeben zwei Fehler (0.388125ms)
+✔ Fehler in Umschlag und mehreren Einträgen werden alle gemeldet (0.258167ms)
+✔ rounds als Text: nur FIELD_TYPE (0.157542ms)
+✔ name als Zahl: nur FIELD_TYPE (0.130375ms)
+✔ why als Zahl: nur FIELD_TYPE (0.10975ms)
+✔ steps als Text: nur FIELD_TYPE an der Liste (0.089291ms)
+✔ Schritt als Zahl: nur FIELD_TYPE am Schritt (0.617166ms)
+✔ package ohne Felder: FIELD_MISSING für packageId und name (0.157542ms)
+✔ package mit unbekanntem Feld: FIELD_UNKNOWN am Feld (0.143042ms)
+✔ package als Text: nur FIELD_TYPE (0.086958ms)
+✔ createdAt als Zahl: nur FIELD_TYPE (0.076584ms)
+✔ unbekanntes kind mit Unsinn in den übrigen Feldern: nur KIND_UNKNOWN (0.070541ms)
+✔ kind fehlt mit Unsinn in den übrigen Feldern: nur FIELD_MISSING am kind (0.0565ms)
+✔ kind mit falschem Typ: genau FIELD_TYPE an /items/0/kind (0.048709ms)
+✔ format fehlt: andere Fehler werden trotzdem gemeldet (0.073125ms)
+✔ format unbekannt: andere Fehler werden trotzdem gemeldet (0.074375ms)
+✔ format /3: genau ein FORMAT_UNKNOWN, Text nennt /1 und /2 (0.061042ms)
+✔ format /2: sonst gültige Lieferung ist valid (0.075375ms)
+✔ Wurzel null: nur FIELD_TYPE an "" (0.30475ms)
+✔ Wurzel Zahl: nur FIELD_TYPE an "" (0.062667ms)
+✔ Wurzel Text: nur FIELD_TYPE an "" (0.044292ms)
+✔ Wurzel Liste: nur FIELD_TYPE an "" (0.036833ms)
+✔ Wurzel Wahrheitswert: nur FIELD_TYPE an "" (0.034125ms)
+✔ zwei ungültige itemId: INVALID_ID, kein DUPLICATE_ID (0.127833ms)
+✔ Schritt mit ungültiger exerciseId: nur INVALID_ID, kein EXERCISE_UNKNOWN (0.08125ms)
+✔ Schritt verweist auf Übung der Lieferung mit ungültiger itemId: nur INVALID_ID (0.154042ms)
+✔ Verweis auf fehlerhafte, vorhandene Übung ist kein EXERCISE_UNKNOWN (0.097166ms)
+✔ Programm: Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.078375ms)
+✔ Programm: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.06425ms)
+✔ Programm: rounds falscher Typ, Gesamtdauer nicht gemeldet (0.049083ms)
+✔ Programm: zu viele Schritte, Gesamtdauer nicht gemeldet (0.111959ms)
+✔ Atemübung: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.066334ms)
+✔ Atemübung: eine Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.0535ms)
+✔ Gesamtdauer Programm: 14400 gültig, 14401 ungültig (0.172584ms)
+✔ Gesamtdauer Atemübung: 3600 gültig, 3601 ungültig (0.133458ms)
+✔ unbekanntes Feld "a/b" an der Wurzel: Pfad /a~1b (0.069084ms)
+✔ unbekanntes Feld "a~b" an der Wurzel: Pfad /a~0b (0.060542ms)
+✔ unbekanntes Feld "~/" im Eintrag: Pfad /items/0/~0~1 (0.0825ms)
+✔ unbekanntes Feld "" (leerer Name) im Schritt: Pfad endet mit / (0.055833ms)
+✔ Name aus 40 Emojis ist gültig, 41 zu lang (0.306833ms)
+✔ Symbol aus 16 Emojis ist gültig, 17 ungültig (0.12675ms)
+✔ Textgrenzen: why 300 gültig, 301 zu lang (0.2805ms)
+✔ Textgrenzen: Übung effect 600/601, instructions 1500/1501 (0.269583ms)
+✔ mehrzeiliges Feld mit " \n " ist TEXT_EMPTY (0.0755ms)
+✔ mehrzeiliges Feld mit NBSP und Zeilenumbruch ist TEXT_EMPTY (0.042583ms)
+✔ leerer einzeiliger Text ist TEXT_EMPTY (0.036959ms)
+✔ einzeiliger Text nur aus NBSP ist TEXT_EMPTY (0.052334ms)
+✔ Zeilenumbruch im mehrzeiligen Feld ist erlaubt (0.040042ms)
+✔ Zeilenumbruch im einzeiligen Feld ist TEXT_FORBIDDEN_CHAR (0.058417ms)
+✔ U+2028 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.060375ms)
+✔ U+2029 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.102625ms)
+✔ U+0000 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.162917ms)
+✔ U+001F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.075208ms)
+✔ U+0009 Tab im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.074458ms)
+✔ U+000D im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.06275ms)
+✔ U+007F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.051458ms)
+✔ U+0085 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.061375ms)
+✔ U+009F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.109083ms)
+✔ U+202A im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.086292ms)
+✔ U+202E im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.050292ms)
+✔ U+2066 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.0495ms)
+✔ U+2069 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.038042ms)
+✔ NBSP mitten im Text ist erlaubt (0.05375ms)
+✔ zu lang UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.070334ms)
+✔ leer (Leerzeichen) UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.043834ms)
+✔ einzeilig zu lang UND mit Zeilenumbruch: nur TEXT_FORBIDDEN_CHAR (0.1835ms)
+✔ Symbol mit ASCII-Buchstabe: INVALID_SYMBOL (0.045792ms)
+✔ Symbol mit ASCII-Ziffer: INVALID_SYMBOL (0.037416ms)
+✔ Symbol mit Leerzeichen: INVALID_SYMBOL (0.031167ms)
+✔ Symbol mit NBSP: INVALID_SYMBOL (0.036542ms)
+✔ Symbol mit Zeilenumbruch: INVALID_SYMBOL (0.028666ms)
+✔ Symbol mit leer: INVALID_SYMBOL (0.184958ms)
+✔ createdAt Stunde 24: INVALID_DATE (0.127541ms)
+✔ createdAt Minute 60: INVALID_DATE (0.055208ms)
+✔ createdAt Sekunde 60: INVALID_DATE (0.046334ms)
+✔ createdAt Monat 13: INVALID_DATE (0.041291ms)
+✔ createdAt 31. November: INVALID_DATE (0.039333ms)
+✔ createdAt Tag 00: INVALID_DATE (0.037584ms)
+✔ createdAt 4 Nachkommastellen: INVALID_DATE (0.040709ms)
+✔ createdAt leere Nachkommastellen: INVALID_DATE (0.036791ms)
+✔ createdAt Offset statt Z: INVALID_DATE (0.0385ms)
+✔ createdAt kleines z: INVALID_DATE (0.043084ms)
+✔ createdAt 2024-02-29T00:00:00Z ist gültig (0.07275ms)
+✔ createdAt 2026-11-13T23:59:59Z ist gültig (0.044ms)
+✔ createdAt 2026-11-13T10:15:00.1Z ist gültig (0.043041ms)
+✔ createdAt 2026-11-13T10:15:00.123Z ist gültig (0.04375ms)
+✔ Name wie Katalogname, andere Schreibung und doppeltes Innen-Leerzeichen: NAME_TAKEN (0.082333ms)
+✔ Name wie Katalogname, nur Großschreibung: NAME_TAKEN (0.049083ms)
+✔ Name wie Kontext-Übung mit anderer Kennung, andere Schreibung: NAME_TAKEN (0.075792ms)
+✔ Name wie Kontext-Übung mit GLEICHER Kennung: keine Dublette (0.115208ms)
+✔ zwei Übungen derselben Lieferung: nur das spätere Vorkommen wird gemeldet (0.133625ms)
+✔ Dubletten-Prüfung nur bei gültigem Namen: zu langer Name ergibt nur TEXT_TOO_LONG (0.130209ms)
+✔ Programm und Atemübung mit Namen einer eingebauten Übung sind keine Dublette (0.065417ms)
+✔ Name mit Rand-Leerzeichen: roh 41 Code Points ist TEXT_TOO_LONG, roh 40 gültig (0.086416ms)
+✔ U+2060 im Namen ist gültig (0.06675ms)
+✔ U+2065 im Namen ist gültig (0.090417ms)
+✔ U+200B im Namen ist gültig (0.061875ms)
+✔ U+00A0 im Namen ist gültig (0.062958ms)
+✔ context weggelassen, {} und leere Liste ergeben dasselbe Ergebnis (0.518209ms)
+✔ own.* im Kontext bekannt: Bezug gültig (0.08975ms)
+✔ builtin.* nur über Katalog, nicht über Kontext (0.066291ms)
+✔ Verweis auf Atemübung der Lieferung ist EXERCISE_UNKNOWN (0.1665ms)
+✔ Rücknahme mit beiden Zielen und ungültigen Mustern: INVALID_ID je Feld plus WITHDRAWAL_TARGET am Eintrag (0.106166ms)
+✔ Rücknahme mit ungültiger itemId: INVALID_ID (0.061333ms)
+✔ Rücknahme mit ungültiger packageId: INVALID_ID (0.0655ms)
+✔ Rücknahme eines Pakets ist gültig (0.058833ms)
+✔ Eingabe und Kontext bleiben unverändert (ungültige Lieferung) (0.270041ms)
+✔ Eingabe bleibt unverändert (gültige Lieferung) und Aufruf ist wiederholbar (0.139083ms)
+✔ Name "ΑΣ" gegen Kontextname "ασ": NAME_TAKEN (0.065667ms)
+✔ Name "ΑΣ" gegen Kontextname "ας" (Schluss-Sigma): keine Dublette (0.053125ms)
+✔ Übungen "ΑΣ" und "ας" in einer Lieferung: keine Dublette (0.053916ms)
+✔ Übungen "Σ" und "σ" in einer Lieferung: NAME_TAKEN am zweiten (0.046666ms)
+✔ hohes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.046041ms)
+✔ hohes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.040583ms)
+✔ tiefes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.034125ms)
+✔ tiefes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.043542ms)
+✔ hohes Surrogat vor Text im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.0345ms)
+✔ hohes Surrogat vor Text im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.033916ms)
+✔ vertauschtes Paar im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.221708ms)
+✔ vertauschtes Paar im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.0355ms)
+✔ Surrogat am Ende im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.034417ms)
+✔ Surrogat am Ende im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.03425ms)
+✔ gültiges Surrogatpaar (Emoji) bleibt erlaubt (0.04325ms)
+✔ einzelnes Surrogat im Symbol: INVALID_SYMBOL (0.047208ms)
+✔ rounds 1e21: OUT_OF_RANGE (0.04825ms)
+✔ rounds 1e400: OUT_OF_RANGE (0.075916ms)
+✔ rounds -1e400: OUT_OF_RANGE (0.041334ms)
+✔ rounds 1000000001: OUT_OF_RANGE (0.051875ms)
+✔ rounds -1000000001: OUT_OF_RANGE (0.041417ms)
+✔ rounds 1000000000.5: OUT_OF_RANGE (0.056667ms)
+✔ rounds 100: OUT_OF_RANGE (0.038041ms)
+✔ rounds 5e-1: FIELD_TYPE (keine ganze Zahl) (0.04875ms)
+✔ rounds 12.5: FIELD_TYPE (0.040084ms)
+✔ rounds 1.2e1 gilt als 12 und ist gültig (0.038792ms)
+✔ rounds -0 gilt als 0: OUT_OF_RANGE (0.038083ms)
+✔ restSeconds -0 gilt als 0: gültig (0.049042ms)
+✔ Atemzeit 1e400: OUT_OF_RANGE (0.177917ms)
+✔ revision 1e21: OUT_OF_RANGE (0.139167ms)
+✔ 1000 Zeichen langer unbekannter Feldname wird nicht vollständig zitiert (0.182292ms)
+✔ Feldname mit Zeilenumbruch und Steuerzeichen: keine verbotenen Zeichen in message/hint (0.15525ms)
+✔ langer unbekannter Feldname im Eintrag und im Schritt: gekürzt (0.165208ms)
+✔ langer falscher Wert (source) wird gekürzt (0.265583ms)
+✔ falscher format-Wert mit Zeilenumbruch: keine verbotenen Zeichen in message/hint (0.149834ms)
+✔ unbekanntes kind mit Steuerzeichen und Länge: gekürzt und bereinigt (0.092167ms)
+✔ ungültige Kennung mit Steuerzeichen: keine verbotenen Zeichen in message/hint (0.113792ms)
+✔ Kategorie mit einzelnem Surrogat: keine verbotenen Zeichen in message/hint (0.10525ms)
+✔ Text mit verbotenem Zeichen im Namen: message/hint enthalten es nicht (0.06225ms)
+✔ message/hint sind auch bei normalen Fehlern frei von verbotenen Zeichen (0.059667ms)
+✔ Basis-Erinnerung ist gültig (0.163416ms)
+✔ 6 Erinnerungen plus 3 Programme sind gültig (0.118208ms)
+✔ 7 Erinnerungen: REMINDER_LIMIT an /items (0.087125ms)
+✔ 6 Erinnerungen plus Rücknahme zählen nicht als 7 (0.0745ms)
+✔ time als Zahl: FIELD_TYPE (0.04225ms)
+✔ weekdays kein Array: FIELD_TYPE (0.038417ms)
+✔ Wochentag als Zahl: FIELD_TYPE am Eintrag (0.0415ms)
+✔ [mo,mo,mo]: DUPLICATE_VALUE an /1 und /2 (0.05575ms)
+✔ Ziel noalc mit Zusatzfeld: FIELD_UNKNOWN (0.05ms)
+✔ Ziel-Programm der Lieferung mit eigenem Fehler: kein TARGET_UNKNOWN (0.066292ms)
+✔ Ziel-Programm in derselben Lieferung: gültig (0.134125ms)
+✔ Ziel-Atemübung in derselben Lieferung: gültig (0.104458ms)
+✔ breathId zeigt auf Übung der Lieferung: TARGET_UNKNOWN (0.089917ms)
+✔ knownPrograms fehlt: builtin-Programm ist TARGET_UNKNOWN (0.106375ms)
+✔ knownPrograms enthält builtin-Programm: gültig (0.068333ms)
+✔ Kontext nur mit knownExercises: Erinnerung und Übung prüfbar (0.092917ms)
+✔ Basis-Challenge ist gültig (0.301791ms)
+✔ days 0 mit 7 Impulsen: nur OUT_OF_RANGE, kein IMPULSE_COUNT (0.094875ms)
+✔ days als Text: nur FIELD_TYPE, kein IMPULSE_COUNT (0.082833ms)
+✔ startDate 31. November: nur INVALID_DATE (0.150667ms)
+✔ createdAt ungültig: kein START_IN_PAST und kein OUT_OF_RANGE am Start (0.66375ms)
+✔ Start am Vortag von createdAt: gültig (0.095458ms)
+✔ Start zwei Tage vor createdAt: START_IN_PAST (0.083125ms)
+✔ Start heute gültig, +30 gültig, +31 OUT_OF_RANGE (0.155042ms)
+✔ Impuls ohne question ist gültig (0.061791ms)
+✔ content als Text: FIELD_TYPE an content (0.045833ms)
+✔ impulses als Objekt: FIELD_TYPE an impulses (0.043542ms)
+✔ Impulse: sechs bei sieben Tagen und acht bei sieben Tagen -> IMPULSE_COUNT (0.120292ms)
+✔ Stufen: sechs gültig, sieben LIST_SIZE (0.143417ms)
+✔ zwei Stufen: gültig, Fehler in Stufe 2 trotzdem gemeldet (0.11925ms)
+✔ zwei Stufen mit ungültigen days: beide OUT_OF_RANGE (0.078959ms)
+✔ Stufen: Summe 91 -> TOTAL_TOO_LONG, Summe 90 gültig (0.392125ms)
+✔ Summe mit ungültigem days in einer Stufe: kein TOTAL_TOO_LONG (0.614584ms)
+✔ Basis-Tracker und Ziel-Stufe sind gültig (0.215958ms)
+✔ mode ungültig: nur VALUE_NOT_ALLOWED am mode, keine Folgefehler (0.121208ms)
+✔ type ungültig: nur VALUE_NOT_ALLOWED am type, mode nicht gegen Typ geprüft (0.074708ms)
+✔ levels: Dublette und keine Erfolgsstufe ergeben beide Fehler (0.130583ms)
+✔ Ziel-Tracker in derselben Lieferung: gültig (0.2655ms)
+✔ Ziel-Tracker zeigt auf Übung derselben Lieferung: TARGET_UNKNOWN (0.087208ms)
+✔ knownTrackers fehlt: builtin.noalc ist unbekannt (0.111875ms)
+✔ Ziel-Stufe ohne goal: FIELD_MISSING (0.092042ms)
+✔ keepStartDate: ohne Kontext ist Start 5 Tage vor createdAt START_IN_PAST (0.066916ms)
+✔ keepStartDate gleich startDate: gültig (0.054458ms)
+✔ keepStartDate anderes Datum: weiter START_IN_PAST (0.055666ms)
+✔ keepStartDate gleich startDate bei +31 Tagen: weiter OUT_OF_RANGE (0.056042ms)
+✔ Schema kompiliert (0.670083ms)
+✔ valid/breath-abendatem-kreis.json besteht das Schema (0.944417ms)
+✔ valid/breath-anhalte-tabelle.json besteht das Schema (0.178333ms)
+✔ valid/breath-bounds-2.json besteht das Schema (0.0445ms)
+✔ valid/breath-bounds.json besteht das Schema (0.058667ms)
+✖ valid/breath-einschlafen-still.json besteht das Schema (0.702334ms)
+✖ valid/breath-gehmeditation.json besteht das Schema (0.127875ms)
+✔ valid/breath-kreis-flach.json besteht das Schema (0.058667ms)
+✔ valid/breath-minimal.json besteht das Schema (0.051125ms)
+✖ valid/breath-sitzen-ausklang.json besteht das Schema (0.104625ms)
+✖ valid/breath-stille-kurz.json besteht das Schema (0.067458ms)
+✔ valid/breath-total-1h.json besteht das Schema (0.031458ms)
+✔ valid/breath-wim-hof-runden.json besteht das Schema (0.037833ms)
+✖ valid/breath-zazen-25.json besteht das Schema (0.051333ms)
+✔ valid/breath.json besteht das Schema (0.019ms)
+✔ valid/challenge-goal-noalc.json besteht das Schema (0.461542ms)
+✔ valid/challenge-handy-essen.json besteht das Schema (0.062041ms)
+✔ valid/challenge-ninety-days.json besteht das Schema (0.106ms)
+✔ valid/challenge-one-day.json besteht das Schema (0.021458ms)
+✔ valid/challenge-six-stages.json besteht das Schema (0.030583ms)
+✔ valid/challenge-stages-plan.json besteht das Schema (0.359708ms)
+✔ valid/challenge-week.json besteht das Schema (0.028667ms)
+✔ valid/created-at-millis.json besteht das Schema (0.390292ms)
+✔ valid/delivery-id-short.json besteht das Schema (0.044333ms)
+✔ valid/exercise-and-program.json besteht das Schema (0.220042ms)
+✔ valid/exercise-minimal.json besteht das Schema (0.024083ms)
+✔ valid/exercise-update-same-name.json besteht das Schema (0.798541ms)
+✔ valid/exercise-with-notes.json besteht das Schema (0.06325ms)
+✔ valid/items-20.json besteht das Schema (0.277375ms)
+✔ valid/name-greek-sigma.json besteht das Schema (0.084625ms)
+✔ valid/number-as-float-integral.json besteht das Schema (0.031458ms)
+✔ valid/own-exercise-reference.json besteht das Schema (0.017875ms)
+✔ valid/package-mixed.json besteht das Schema (0.046042ms)
+✔ valid/package-with-withdrawal.json besteht das Schema (0.024084ms)
+✔ valid/program-before-exercise.json besteht das Schema (0.01725ms)
+✔ valid/program-bounds-high.json besteht das Schema (0.009333ms)
+✔ valid/program-bounds-low.json besteht das Schema (0.030708ms)
+✔ valid/program-builtin.json besteht das Schema (0.009708ms)
+✔ valid/program-huefte-oeffnen.json besteht das Schema (0.012417ms)
+✔ valid/program-kraft-zu-hause.json besteht das Schema (0.14875ms)
+✔ valid/program-physio-ruecken.json besteht das Schema (0.027209ms)
+✔ valid/program-rounds-99.json besteht das Schema (0.010334ms)
+✔ valid/program-steps-40.json besteht das Schema (0.027084ms)
+✔ valid/program-total-4h.json besteht das Schema (0.009417ms)
+✔ valid/reminder-breath.json besteht das Schema (0.334541ms)
+✔ valid/reminder-meditation.json besteht das Schema (0.024625ms)
+✔ valid/reminder-noalc.json besteht das Schema (0.085459ms)
+✔ valid/reminder-program-in-delivery.json besteht das Schema (0.045084ms)
+✔ valid/reminder-six.json besteht das Schema (0.044334ms)
+✔ valid/reminder-text-limits.json besteht das Schema (0.011875ms)
+✔ valid/reminder-workout-program.json besteht das Schema (0.008792ms)
+✔ valid/reminder-workout-without-program.json besteht das Schema (0.009166ms)
+✔ valid/symbol-16.json besteht das Schema (0.013458ms)
+✔ valid/symbol-zwj.json besteht das Schema (0.01025ms)
+✔ valid/text-limits.json besteht das Schema (0.009292ms)
+✔ valid/text-max.json besteht das Schema (0.027375ms)
+✔ valid/text-min.json besteht das Schema (0.01275ms)
+✔ valid/tracker-awareness.json besteht das Schema (0.017792ms)
+✔ valid/tracker-counter.json besteht das Schema (0.011ms)
+✔ valid/tracker-goal-bounds.json besteht das Schema (0.012125ms)
+✔ valid/tracker-levels-full.json besteht das Schema (0.094709ms)
+✔ valid/tracker-yesno.json besteht das Schema (0.016959ms)
+✔ valid/update-with-context.json besteht das Schema (0.017084ms)
+✔ valid/withdraw-item.json besteht das Schema (0.00775ms)
+✔ valid/withdraw-package.json besteht das Schema (0.016292ms)
+✔ invalid/breath-bell-every-61.json: Schema lehnt ab (0.026792ms)
+✔ invalid/breath-bell-in-breath-section.json: Schema lehnt ab (0.011792ms)
+✔ invalid/breath-bell-soft.json: Schema lehnt ab (0.009291ms)
+✔ invalid/breath-display-not-circle.json: Schema lehnt ab (0.065292ms)
+✔ invalid/breath-endgong-not-bool.json: Schema lehnt ab (0.044917ms)
+✔ invalid/breath-exhale-61.json: Schema lehnt ab (0.023583ms)
+✔ invalid/breath-exhale-zero.json: Schema lehnt ab (0.013375ms)
+✔ invalid/breath-hold-in-61.json: Schema lehnt ab (0.010666ms)
+✔ invalid/breath-hold-in-negative.json: Schema lehnt ab (0.014958ms)
+✔ invalid/breath-hold-out-61.json: Schema lehnt ab (0.010042ms)
+✔ invalid/breath-hold-out-negative.json: Schema lehnt ab (0.009083ms)
+✔ invalid/breath-inhale-61.json: Schema lehnt ab (0.012292ms)
+✔ invalid/breath-inhale-zero.json: Schema lehnt ab (0.008833ms)
+✔ invalid/breath-no-breath-section.json: Schema lehnt ab (0.014041ms)
+✔ invalid/breath-rounds-100.json: Schema lehnt ab (0.009458ms)
+✔ invalid/breath-rounds-zero.json: Schema lehnt ab (0.0085ms)
+✔ invalid/breath-section-title.json: Schema lehnt ab (0.012291ms)
+✔ invalid/breath-sections-and-flat.json: Schema lehnt ab (0.012792ms)
+✔ invalid/breath-sections-empty.json: Schema lehnt ab (0.010375ms)
+✔ invalid/breath-sections-six.json: Schema lehnt ab (0.011ms)
+✔ invalid/breath-sections-total-too-long.json: Schema besteht (0.012042ms)
+✔ invalid/breath-silence-seconds-3601.json: Schema lehnt ab (0.009042ms)
+✔ invalid/breath-silence-seconds-missing.json: Schema lehnt ab (0.007917ms)
+✔ invalid/breath-silence-with-inhale.json: Schema lehnt ab (0.0095ms)
+✔ invalid/breath-symbol-missing.json: Schema lehnt ab (0.010125ms)
+✔ invalid/breath-title-41.json: Schema lehnt ab (0.007916ms)
+✔ invalid/breath-total-too-long.json: Schema besteht (0.006959ms)
+✔ invalid/breath-type-unknown.json: Schema lehnt ab (0.007208ms)
+✔ invalid/breath-unknown-field.json: Schema lehnt ab (0.008584ms)
+✔ invalid/breath-unrolled-31.json: Schema besteht (0.009083ms)
+✔ invalid/breath-untiltap-extra-field.json: Schema lehnt ab (0.009083ms)
+✔ invalid/breath-untiltap-false.json: Schema lehnt ab (0.00975ms)
+✔ invalid/challenge-content-tracker.json: Schema lehnt ab (0.019083ms)
+✔ invalid/challenge-days-91.json: Schema lehnt ab (0.042042ms)
+✔ invalid/challenge-days-zero.json: Schema lehnt ab (0.00925ms)
+✔ invalid/challenge-goal-minutes-181.json: Schema lehnt ab (0.013417ms)
+✔ invalid/challenge-goal-minutes-zero.json: Schema lehnt ab (0.009417ms)
+✔ invalid/challenge-goal-tracker-unknown.json: Schema besteht (0.00825ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json: Schema lehnt ab (0.009958ms)
+✔ invalid/challenge-goal-type-unknown.json: Schema lehnt ab (0.009042ms)
+✔ invalid/challenge-goal-with-impulses.json: Schema lehnt ab (0.010333ms)
+✔ invalid/challenge-impulse-count.json: Schema besteht (0.009833ms)
+✔ invalid/challenge-impulse-extra.json: Schema lehnt ab (0.010125ms)
+✔ invalid/challenge-impulse-text-301.json: Schema lehnt ab (0.009166ms)
+✔ invalid/challenge-moment-unknown.json: Schema lehnt ab (0.008334ms)
+✔ invalid/challenge-no-stage.json: Schema lehnt ab (0.007583ms)
+✔ invalid/challenge-question-121.json: Schema lehnt ab (0.008542ms)
+✔ invalid/challenge-stages-91.json: Schema besteht (0.00725ms)
+✔ invalid/challenge-stages-seven.json: Schema lehnt ab (0.009625ms)
+✔ invalid/challenge-start-format.json: Schema lehnt ab (0.010125ms)
+✔ invalid/challenge-start-in-past.json: Schema besteht (0.008417ms)
+✔ invalid/challenge-start-invalid-date.json: Schema besteht (0.008542ms)
+✔ invalid/challenge-start-too-late.json: Schema besteht (0.008625ms)
+✔ invalid/challenge-title-missing.json: Schema lehnt ab (0.012167ms)
+✔ invalid/created-at-feb-29-non-leap.json: Schema besteht (0.01375ms)
+✔ invalid/created-at-feb-30.json: Schema besteht (0.009709ms)
+✔ invalid/created-at-format.json: Schema lehnt ab (0.009875ms)
+✔ invalid/created-at-hour-24.json: Schema lehnt ab (0.00875ms)
+✔ invalid/created-at-no-z.json: Schema lehnt ab (0.008167ms)
+✔ invalid/created-at-second-60.json: Schema lehnt ab (0.008083ms)
+✔ invalid/delivery-id-65.json: Schema lehnt ab (0.009375ms)
+✔ invalid/delivery-id-invalid.json: Schema lehnt ab (0.008667ms)
+✔ invalid/delivery-id-missing.json: Schema lehnt ab (0.011292ms)
+✔ invalid/duplicate-item-id.json: Schema besteht (0.010917ms)
+✔ invalid/duplicate-withdrawal-and-item.json: Schema besteht (0.010083ms)
+✔ invalid/exercise-category-german.json: Schema lehnt ab (0.012875ms)
+✔ invalid/exercise-category-unknown.json: Schema lehnt ab (0.008583ms)
+✔ invalid/exercise-effect-missing.json: Schema lehnt ab (0.009792ms)
+✔ invalid/exercise-effect-too-long.json: Schema lehnt ab (0.009958ms)
+✔ invalid/exercise-instructions-blank.json: Schema lehnt ab (0.007583ms)
+✔ invalid/exercise-instructions-missing.json: Schema lehnt ab (0.009375ms)
+✔ invalid/exercise-instructions-too-long.json: Schema lehnt ab (0.011916ms)
+✔ invalid/exercise-name-en-too-long.json: Schema lehnt ab (0.008584ms)
+✔ invalid/exercise-name-taken-builtin.json: Schema besteht (0.006792ms)
+✔ invalid/exercise-name-taken-context.json: Schema besteht (0.006959ms)
+✔ invalid/exercise-name-taken-delivery.json: Schema besteht (0.007916ms)
+✔ invalid/exercise-notes-tab.json: Schema lehnt ab (0.00825ms)
+✔ invalid/exercise-notes-too-long.json: Schema lehnt ab (0.009167ms)
+✔ invalid/format-missing.json: Schema lehnt ab (0.011333ms)
+✔ invalid/format-unknown.json: Schema lehnt ab (0.010542ms)
+✔ invalid/item-id-invalid.json: Schema lehnt ab (0.010834ms)
+✔ invalid/item-id-uppercase.json: Schema lehnt ab (0.009375ms)
+✔ invalid/item-not-object.json: Schema lehnt ab (0.029916ms)
+✔ invalid/items-21.json: Schema lehnt ab (0.019125ms)
+✔ invalid/items-empty.json: Schema lehnt ab (0.006209ms)
+✔ invalid/items-not-array.json: Schema lehnt ab (0.00625ms)
+✔ invalid/kind-missing.json: Schema lehnt ab (0.077166ms)
+✔ invalid/kind-unknown.json: Schema lehnt ab (0.008666ms)
+✔ invalid/number-too-large.json: Schema lehnt ab (0.010625ms)
+✔ invalid/package-id-invalid.json: Schema lehnt ab (0.010917ms)
+✔ invalid/package-name-missing.json: Schema lehnt ab (0.010042ms)
+✔ invalid/package-name-too-long.json: Schema lehnt ab (0.009334ms)
+✔ invalid/program-description-too-long.json: Schema lehnt ab (0.010416ms)
+✔ invalid/program-name-bidi.json: Schema lehnt ab (0.00975ms)
+✔ invalid/program-name-empty.json: Schema lehnt ab (0.009459ms)
+✔ invalid/program-name-missing.json: Schema lehnt ab (0.010167ms)
+✔ invalid/program-name-nul.json: Schema lehnt ab (0.008583ms)
+✔ invalid/program-name-too-long.json: Schema lehnt ab (0.00875ms)
+✔ invalid/program-rounds-100.json: Schema lehnt ab (0.009125ms)
+✔ invalid/program-rounds-bool.json: Schema lehnt ab (0.0095ms)
+✔ invalid/program-rounds-text.json: Schema lehnt ab (0.008625ms)
+✔ invalid/program-rounds-zero.json: Schema lehnt ab (0.013125ms)
+✔ invalid/program-step-ohne-ende.json: Schema lehnt ab (0.023167ms)
+✔ invalid/program-steps-41.json: Schema lehnt ab (0.028834ms)
+✔ invalid/program-steps-empty.json: Schema lehnt ab (0.007792ms)
+✔ invalid/program-symbol-17.json: Schema lehnt ab (0.0105ms)
+✔ invalid/program-symbol-empty.json: Schema lehnt ab (0.056875ms)
+✔ invalid/program-symbol-letters.json: Schema lehnt ab (0.010292ms)
+✔ invalid/program-symbol-space.json: Schema lehnt ab (0.008375ms)
+✔ invalid/program-total-too-long.json: Schema besteht (0.013583ms)
+✔ invalid/reminder-breath-unknown.json: Schema besteht (0.012959ms)
+✔ invalid/reminder-breath-without-id.json: Schema lehnt ab (0.011167ms)
+✔ invalid/reminder-lookback-25.json: Schema lehnt ab (0.009542ms)
+✔ invalid/reminder-lookback-zero.json: Schema lehnt ab (0.008ms)
+✔ invalid/reminder-meditation-with-program.json: Schema lehnt ab (0.009ms)
+✔ invalid/reminder-message-201.json: Schema lehnt ab (0.008584ms)
+✔ invalid/reminder-message-missing.json: Schema lehnt ab (0.009292ms)
+✔ invalid/reminder-program-id-invalid.json: Schema lehnt ab (0.008542ms)
+✔ invalid/reminder-program-is-breath.json: Schema besteht (0.006417ms)
+✔ invalid/reminder-program-unknown.json: Schema besteht (0.006542ms)
+✔ invalid/reminder-seven.json: Schema besteht (0.0145ms)
+✔ invalid/reminder-target-not-object.json: Schema lehnt ab (0.008417ms)
+✔ invalid/reminder-target-type-missing.json: Schema lehnt ab (0.013792ms)
+✔ invalid/reminder-target-type-unknown.json: Schema lehnt ab (0.010084ms)
+✔ invalid/reminder-time-24.json: Schema lehnt ab (0.009375ms)
+✔ invalid/reminder-time-format.json: Schema lehnt ab (0.007916ms)
+✔ invalid/reminder-time-minute-60.json: Schema lehnt ab (0.105ms)
+✔ invalid/reminder-title-41.json: Schema lehnt ab (0.018917ms)
+✔ invalid/reminder-weekday-duplicate.json: Schema lehnt ab (0.014792ms)
+✔ invalid/reminder-weekday-german.json: Schema lehnt ab (0.012125ms)
+✔ invalid/reminder-weekdays-empty.json: Schema lehnt ab (0.010792ms)
+✔ invalid/revision-missing.json: Schema lehnt ab (0.018792ms)
+✔ invalid/revision-too-high.json: Schema lehnt ab (0.012458ms)
+✔ invalid/revision-zero.json: Schema lehnt ab (0.009958ms)
+✔ invalid/root-array.json: Schema lehnt ab (0.005625ms)
+✔ invalid/source-not-claude.json: Schema lehnt ab (0.010459ms)
+✔ invalid/step-exercise-builtin-unknown.json: Schema besteht (0.009875ms)
+✔ invalid/step-exercise-claude-unknown.json: Schema besteht (0.007625ms)
+✔ invalid/step-exercise-id-invalid.json: Schema lehnt ab (0.01025ms)
+✔ invalid/step-exercise-is-program.json: Schema besteht (0.011458ms)
+✔ invalid/step-exercise-own-unknown.json: Schema besteht (0.016375ms)
+✔ invalid/step-hint-blank.json: Schema lehnt ab (0.008875ms)
+✔ invalid/step-hint-newline.json: Schema lehnt ab (0.034ms)
+✔ invalid/step-hint-too-long.json: Schema lehnt ab (0.009875ms)
+✔ invalid/step-rest-601.json: Schema lehnt ab (0.009375ms)
+✔ invalid/step-rest-missing.json: Schema lehnt ab (0.017417ms)
+✔ invalid/step-rest-negative.json: Schema lehnt ab (0.008875ms)
+✔ invalid/step-work-601.json: Schema lehnt ab (0.00875ms)
+✔ invalid/step-work-fraction.json: Schema lehnt ab (0.008542ms)
+✔ invalid/step-work-zero.json: Schema lehnt ab (0.008333ms)
+✔ invalid/tracker-day-start-24.json: Schema lehnt ab (0.033125ms)
+✔ invalid/tracker-goal-101.json: Schema lehnt ab (0.019584ms)
+✔ invalid/tracker-goal-yesno.json: Schema lehnt ab (0.009917ms)
+✔ invalid/tracker-goal-zero.json: Schema lehnt ab (0.007916ms)
+✔ invalid/tracker-healthkit.json: Schema lehnt ab (0.043208ms)
+✔ invalid/tracker-joker-31.json: Schema lehnt ab (0.03ms)
+✔ invalid/tracker-joker-max-11.json: Schema lehnt ab (0.013875ms)
+✔ invalid/tracker-joker-without-levels.json: Schema lehnt ab (0.012709ms)
+✔ invalid/tracker-level-name-21.json: Schema lehnt ab (0.011667ms)
+✔ invalid/tracker-levels-duplicate.json: Schema besteht (0.0085ms)
+✔ invalid/tracker-levels-missing.json: Schema lehnt ab (0.01025ms)
+✔ invalid/tracker-levels-no-success.json: Schema besteht (0.007666ms)
+✔ invalid/tracker-levels-one.json: Schema lehnt ab (0.008792ms)
+✔ invalid/tracker-levels-six.json: Schema lehnt ab (0.008792ms)
+✔ invalid/tracker-mode-mismatch.json: Schema lehnt ab (0.011917ms)
+✔ invalid/unknown-field-root.json: Schema lehnt ab (0.018625ms)
+✔ invalid/unknown-field-step.json: Schema lehnt ab (0.011584ms)
+✔ invalid/why-blank.json: Schema lehnt ab (0.029833ms)
+✔ invalid/why-missing.json: Schema lehnt ab (0.017833ms)
+✔ invalid/why-newline.json: Schema lehnt ab (0.011417ms)
+✔ invalid/why-too-long.json: Schema lehnt ab (0.010625ms)
+✔ invalid/withdrawal-both.json: Schema lehnt ab (0.011333ms)
+✔ invalid/withdrawal-none.json: Schema lehnt ab (0.008459ms)
+✔ invalid/withdrawal-revision.json: Schema lehnt ab (0.007375ms)
+ℹ tests 755
+ℹ suites 0
+ℹ pass 700
+ℹ fail 55
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.66425
+
+✖ failing tests:
+
+test at test/atem-abschnitte.test.ts:137:1
+✖ Folge ohne Atem-Abschnitt ungültig (0.630417ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /keinen Abschnitt mit Atem oder Stille/. Input:
+  
+  'Die Folge hat keinen Atem-Abschnitt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/atem-abschnitte.test.ts:140:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Folge hat keinen Atem-Abschnitt.',
+    expected: /keinen Abschnitt mit Atem oder Stille/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-einschlafen-still.json (0.591583ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-gehmeditation.json (0.197ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-sitzen-ausklang.json (0.284042ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-stille-kurz.json (0.148875ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-zazen-25.json (0.098709ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-bell-every-61.json (0.419833ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/bell/everyMinutes'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/bell/everyMinutes' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-bell-soft.json (0.173291ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-endgong-not-bool.json (0.155542ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/endGong',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_TYPE @ /items/0/endGong'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/endGong', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_TYPE @ /items/0/endGong' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-silence-seconds-3601.json (0.131959ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/seconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/seconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-silence-seconds-missing.json (0.096459ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_MISSING @ /items/0/sections/0/seconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_MISSING @ /items/0/sections/0/seconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-silence-with-inhale.json (0.074542ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-title-41.json (0.067916ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'TEXT_TOO_LONG @ /items/0/sections/0/title'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'TEXT_TOO_LONG @ /items/0/sections/0/title' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-type-unknown.json (0.141375ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'VALUE_NOT_ALLOWED @ /items/0/sections/0/type'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/sections/0/type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:34:1
+✖ ein Stille-Abschnitt nur mit seconds ist gültig (2.262625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:35:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:39:1
+✖ Stille mit title, bell und endGong ist gültig (0.48575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/endGong',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:41:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/endGong', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type', 'FIELD_UNKNOWN @ /items/0/sections/1/bell', 'FIELD_UNKNOWN @ /items/0/sections/1/seconds', 'FIELD_UNKNOWN @ /items/0/sections/1/title', 'FIELD_UNKNOWN @ /items/0/sections/1/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:45:1
+✖ leeres bell-Objekt ist gültig (0.312333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:46:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:50:1
+✖ type breath im Atem-Abschnitt ist gültig (0.18925ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:51:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:55:1
+✖ Mischfolge aus Atem mit title und Stille ist gültig (0.183ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:56:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/1/bell', 'FIELD_UNKNOWN @ /items/0/sections/1/seconds', 'FIELD_UNKNOWN @ /items/0/sections/1/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:60:1
+✖ Halten bis Tippen plus Stille ist gültig (kein Atem nötig) (0.208042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:61:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/1/seconds', 'FIELD_UNKNOWN @ /items/0/sections/1/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:65:1
+✖ flache Atemübung mit endGong false in /2 ist gültig (0.373041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/endGong'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:66:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/endGong' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:72:3
+✖ seconds 1 gültig (0.559916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:73:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:72:3
+✖ seconds 3600 gültig (0.218792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:73:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:77:3
+✖ seconds 0 ungültig -> OUT_OF_RANGE mit Pfad (0.30575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/seconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/seconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:77:3
+✖ seconds 3601 ungültig -> OUT_OF_RANGE mit Pfad (0.177833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/seconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:78:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/seconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:82:1
+✖ Stille ohne seconds -> FIELD_MISSING (0.18125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_MISSING @ /items/0/sections/0/seconds'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:83:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_MISSING @ /items/0/sections/0/seconds' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:89:3
+✖ everyMinutes 1 gültig (0.25575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:90:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:89:3
+✖ everyMinutes 60 gültig (0.139416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:90:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:94:3
+✖ everyMinutes 0 ungültig -> OUT_OF_RANGE mit Pfad (0.226792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/bell/everyMinutes'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:95:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/bell/everyMinutes' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:94:3
+✖ everyMinutes 61 ungültig -> OUT_OF_RANGE mit Pfad (0.209875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'OUT_OF_RANGE @ /items/0/sections/0/bell/everyMinutes'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:95:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/sections/0/bell/everyMinutes' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:99:1
+✖ atStart als Text -> FIELD_TYPE (0.471625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_TYPE @ /items/0/sections/0/bell/atStart'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:100:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/bell/atStart' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:103:1
+✖ bell.soft ist unbekannt (S5) (0.190417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:105:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/type', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/bell', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:111:1
+✖ title mit 40 Zeichen im Stille-Abschnitt gültig (0.146542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:112:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:114:1
+✖ title mit 40 Zeichen im Atem-Abschnitt gültig (0.133709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:115:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/title' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:117:1
+✖ title mit 41 Zeichen ungültig -> TEXT_TOO_LONG (0.111666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'TEXT_TOO_LONG @ /items/0/sections/0/title'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:118:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'TEXT_TOO_LONG @ /items/0/sections/0/title' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:120:1
+✖ title leer ungültig -> TEXT_EMPTY (0.117416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/title',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'TEXT_EMPTY @ /items/0/sections/0/title'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:121:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/title', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'TEXT_EMPTY @ /items/0/sections/0/title' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:129:1
+✖ endGong als Text -> FIELD_TYPE (0.136625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/endGong',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_TYPE @ /items/0/endGong'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:130:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/endGong', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_TYPE @ /items/0/endGong' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:135:1
+✖ type unbekannt -> VALUE_NOT_ALLOWED, Meldung nennt breath und silence (0.121667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds'
+  -   'VALUE_NOT_ALLOWED @ /items/0/sections/0/type'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:137:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/type', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/sections/0/type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:141:1
+✖ Stille mit Atemzeiten ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.106875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:143:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/type', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:147:1
+✖ Stille mit rounds ungültig (0.259167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  -   'FIELD_UNKNOWN @ /items/0/sections/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:148:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:155:1
+✖ bell im Atem-Abschnitt ungültig, Meldung nennt bell (0.189875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /„bell“ gilt nur im Stille-Abschnitt/. Input:
+  
+  'Feld „bell“ ist im Format nicht vorgesehen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:158:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Feld „bell“ ist im Format nicht vorgesehen.',
+    expected: /„bell“ gilt nur im Stille-Abschnitt/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:161:1
+✖ seconds im Atem-Abschnitt ungültig, Meldung nennt seconds (0.087667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /„seconds“ gilt nur im Stille-Abschnitt/. Input:
+  
+  'Feld „seconds“ ist im Format nicht vorgesehen.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:164:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Feld „seconds“ ist im Format nicht vorgesehen.',
+    expected: /„seconds“ gilt nur im Stille-Abschnitt/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:167:1
+✖ text im Abschnitt bleibt unbekannt (S5) (0.092916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+      'FIELD_UNKNOWN @ /items/0/sections/0/text',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:168:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/text', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:173:1
+✖ sections leer: Meldung „0 Abschnitte“ und Ausweg (0.07725ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Füge mindestens einen Abschnitt mit Stille oder Atem hinzu/. Input:
+  
+  'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:177:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.',
+    expected: /Füge mindestens einen Abschnitt mit Stille oder Atem hinzu/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:180:1
+✖ Folge nur aus Halten bis Tippen: neue Meldung „Atem oder Stille“ (0.071584ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /keinen Abschnitt mit Atem oder Stille/. Input:
+  
+  'Die Folge hat keinen Atem-Abschnitt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:183:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Folge hat keinen Atem-Abschnitt.',
+    expected: /keinen Abschnitt mit Atem oder Stille/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:187:1
+✖ 5 Stille-Abschnitte gültig, 6 ungültig (0.127292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/2/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/2/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/3/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/3/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/4/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/4/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/1/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/2/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/2/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/3/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/3/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/4/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/4/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:188:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/1/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/1/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/2/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/2/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/3/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/3/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/4/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/4/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type', 'FIELD_UNKNOWN @ /items/0/sections/1/seconds', 'FIELD_UNKNOWN @ /items/0/sections/1/type', 'FIELD_UNKNOWN @ /items/0/sections/2/seconds', 'FIELD_UNKNOWN @ /items/0/sections/2/type', 'FIELD_UNKNOWN @ /items/0/sections/3/seconds', 'FIELD_UNKNOWN @ /items/0/sections/3/type', 'FIELD_UNKNOWN @ /items/0/sections/4/seconds', 'FIELD_UNKNOWN @ /items/0/sections/4/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:194:1
+✖ Gesamtzeit 3600 s gültig (Stille 1800 + Atem (30 + 30) × 30) (0.072625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:195:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:198:1
+✖ Gesamtzeit 3602 s ungültig (Stille 3600 + Atem 1 + 1), Pfad /items/0, Meldung nennt 3602 (0.072666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds'
+  -   'TOTAL_TOO_LONG @ /items/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:200:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/type', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds' ],
+    expected: [ 'TOTAL_TOO_LONG @ /items/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:204:1
+✖ Gesamtzeit 3600 s gültig: Stille 3600 allein (0.064625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:205:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:208:1
+✖ Gesamtzeit mal Runden der Folge: Stille 1800 × 2 = 3600 gültig, × 3 ungültig (0.36325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds',
+  +   'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/seconds',
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/meditation-stille.test.ts:209:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_MISSING @ /items/0/sections/0/exhaleSeconds', 'FIELD_MISSING @ /items/0/sections/0/inhaleSeconds', 'FIELD_UNKNOWN @ /items/0/sections/0/seconds', 'FIELD_UNKNOWN @ /items/0/sections/0/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-einschlafen-still.json besteht das Schema (0.702334ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"endGong"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections","schemaPath":"#/properties/sections/contains","keyword":"contains","params":{"minContains":1},"message":"must contain at least 1 valid item(s)"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-gehmeditation.json besteht das Schema (0.127875ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"endGong"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections","schemaPath":"#/properties/sections/contains","keyword":"contains","params":{"minContains":1},"message":"must contain at least 1 valid item(s)"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-sitzen-ausklang.json besteht das Schema (0.104625ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"endGong"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"inhaleSeconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"exhaleSeconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"rounds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-stille-kurz.json besteht das Schema (0.067458ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"endGong"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections","schemaPath":"#/properties/sections/contains","keyword":"contains","params":{"minContains":1},"message":"must contain at least 1 valid item(s)"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-zazen-25.json besteht das Schema (0.051333ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"endGong"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/breathSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/contains/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections","schemaPath":"#/properties/sections/contains","keyword":"contains","params":{"minContains":1},"message":"must contain at least 1 valid item(s)"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-211-meditation-s4/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

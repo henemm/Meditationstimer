@@ -137,7 +137,7 @@ test('untilTap false ungültig', () => {
 test('Folge ohne Atem-Abschnitt ungültig', () => {
   const errs = errors(withSections([HOLD]));
   assert.deepEqual(errs.map(key), only('FIELD_MISSING', '/items/0/sections'));
-  assert.match(errs[0]!.message, /keinen Atem-Abschnitt/);
+  assert.match(errs[0]!.message, /keinen Abschnitt mit Atem oder Stille/);
 });
 
 test('display rings ungültig, nur circle erlaubt', () => {
@@ -146,8 +146,8 @@ test('display rings ungültig, nur circle erlaubt', () => {
   assert.match(errs[0]!.message, /„display“ darf nur „circle“ sein/);
 });
 
-test('title im Abschnitt ist unbekannt', () => {
-  assert.deepEqual(keys(withSections([sec(4, 6, { title: 'Atmen' })])), only('FIELD_UNKNOWN', '/items/0/sections/0/title'));
+test('text im Abschnitt ist unbekannt (title seit S4 erlaubt, text folgt mit S5)', () => {
+  assert.deepEqual(keys(withSections([sec(4, 6, { text: 'Atme ruhig.' })])), only('FIELD_UNKNOWN', '/items/0/sections/0/text'));
 });
 
 // ---------- Bereiche und Pflichtfelder im Abschnitt ----------

@@ -1,0 +1,42 @@
+{
+  "description": "type mit unbekanntem Wert.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b3c",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "walking",
+            "title": "Sitzen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "VALUE_NOT_ALLOWED",
+        "path": "/items/0/sections/0/type"
+      }
+    ],
+    "reason": "„type“ darf nur „breath“ oder „silence“ sein.",
+    "remedy": "Lass das Feld weg (Atem) oder setze „silence“.",
+    "schemaRejects": true
+  }
+}

@@ -107,9 +107,9 @@ const isLive = (entries: Known[]): boolean => {
 const inApp = (e: Known): boolean => (e.source === "transcript" ? e.state !== "withdrawn" : e.source !== "waiting");
 
 // #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; #180: ebenso Atem-Abschnitte und Darstellung;
-// #173: ebenso Antwort/Erfüllt-Regel einer Karte oder ein Impuls mit kind. Sonst bleibt alles /1. `text` und `kind` allein
-// zählen nicht: beide stehen schon in Fassung 1 (Impuls-Text, Art des Bausteins).
-const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display", "answer", "fulfilled"];
+// #173: ebenso Antwort/Erfüllt-Regel einer Karte oder ein Impuls mit kind; #211: Schlussgong. Sonst bleibt alles /1.
+// `text` und `kind` allein zählen nicht: beide stehen schon in Fassung 1 (Impuls-Text, Art des Bausteins).
+const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display", "answer", "fulfilled", "endGong"];
 function usesV2(value: unknown): boolean {
   if (Array.isArray(value)) return value.some(usesV2);
   if (typeof value !== "object" || value === null) return false;
