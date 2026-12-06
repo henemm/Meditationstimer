@@ -1,0 +1,34 @@
+{
+  "description": "Wochenrückblick: einmal pro Woche eine Notiz, an einem frei gewählten Tag.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "b2d4f608-3c5e-4a72-9b4d-6f8103c5e7a9",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Einmal pro Woche ein kurzer Rückblick, an einem Tag deiner Wahl.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.wochenrueckblick-s9k3c4",
+        "revision": 1,
+        "name": "Wochenrückblick",
+        "symbol": "📝",
+        "type": "good",
+        "text": "Was hat diese Woche getragen?",
+        "answer": {
+          "type": "note"
+        },
+        "fulfilled": {
+          "rule": "entered"
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 1
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

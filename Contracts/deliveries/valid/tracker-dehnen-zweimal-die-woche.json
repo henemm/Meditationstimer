@@ -1,0 +1,35 @@
+{
+  "description": "Dehnen zweimal die Woche: Skala 1 bis 5 mit freiwilliger Notiz, ein Eintrag zählt den Tag.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "c3e50719-4d6f-4b83-8c5e-7a9214d6f8b0",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Zweimal pro Woche Dehnen; du hältst fest, wie es sich angefühlt hat.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.dehnen-woche-s9k5e6",
+        "revision": 1,
+        "name": "Dehnen zweimal die Woche",
+        "symbol": "🤸",
+        "type": "good",
+        "text": "Wie hat sich das Dehnen angefühlt?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 2
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

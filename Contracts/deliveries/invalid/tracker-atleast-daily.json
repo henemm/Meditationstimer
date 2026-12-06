@@ -1,0 +1,41 @@
+{
+  "description": "Erfüllt-Regel atLeast an einer täglichen Karte.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d4f6081a-5e70-4c94-8d6f-8b0325e7a9c1",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.karte-s9x1y2",
+        "revision": 1,
+        "name": "Schlaf-Check",
+        "symbol": "😴",
+        "type": "good",
+        "text": "Wie erholt bist du aufgewacht?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "atLeast",
+          "value": 4
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "VALUE_NOT_ALLOWED",
+        "path": "/items/0/fulfilled/rule"
+      }
+    ],
+    "reason": "atLeast und atMost wirken nur bei einem Wochenrhythmus; an einer täglichen Karte hätten sie keine Wirkung.",
+    "remedy": "rhythm mit unit week ergänzen oder rule entered verwenden.",
+    "schemaRejects": false
+  }
+}
