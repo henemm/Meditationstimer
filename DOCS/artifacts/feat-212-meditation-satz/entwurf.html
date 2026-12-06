@@ -1,0 +1,132 @@
+<title>Meditation mit Satz je Abschnitt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday, Entwurfsblatt zur Freigabe, gleiche Machart wie #211
+   IDEA Telefon-Attrappen in den echten App-Farben neben dem Foto von heute
+   PICTURE Abspieler mit „Körperreise am Abend“, Satz unter dem Ring; drei weitere Beispiele
+   COLOUR App-Grau, App-Blau, Rot für Beenden
+   TYPE Systemschrift wie die App
+   LAYOUT je Bildschirm eine Reihe: Heute | Entwurf hell | Entwurf dunkel | Alternative; Telefon: untereinander */
+:root{
+  --page:#f4f3f8;--ink:#17161d;--muted:#5e5b6b;--line:#dcdae4;--accent:#0a63c9;--pick:#e6eefa;
+  --a-bg:#f2f2f7;--a-cell:#f7f7f9;--a-fg:#000;--a-sec:#8a8a8e;--a-track:#dedee3;--a-red:#ff3b30;--a-blue:#0a84ff;--a-cyan:#14b4e6;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121317;--ink:#eef0f4;--muted:#a0a4ae;--line:#2b2d33;--pick:#1b2636;--accent:#6fb0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121317;--ink:#eef0f4;--muted:#a0a4ae;--line:#2b2d33;--pick:#1b2636;--accent:#6fb0ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 4px}
+p{margin:0;max-width:70ch;color:var(--muted)}
+.lead{display:grid;gap:10px}
+.lead p{color:var(--ink)}
+.tag{justify-self:start;font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--pick);color:var(--accent)}
+.ok{justify-self:start;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:14px}
+figure{margin:0;display:grid;gap:6px;justify-items:center}
+figcaption{font-size:.82rem;color:var(--muted);text-align:center;max-width:250px}
+.shot{width:240px;max-width:100%;border-radius:28px;border:1px solid var(--line)}
+section{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:24px}
+button.t{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--pick);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;justify-self:start}
+.ph{width:250px;max-width:100%;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:var(--a-bg);color:var(--a-fg);font-size:13px;padding:16px 12px 18px}
+.ph.dark{--a-bg:#000;--a-cell:#1c1c1e;--a-fg:#fff;--a-sec:#8d8d93;--a-track:#3a3a3c;--a-red:#ff453a;--a-blue:#0a84ff;--a-cyan:#2fc5f3}
+.scr{display:grid;gap:8px;justify-items:center;position:relative;padding-top:18px;min-height:400px;align-content:start}
+.x{position:absolute;right:2px;top:0;width:26px;height:26px;border-radius:50%;background:#8e8e93;color:#fff;display:grid;place-items:center;font-size:13px}
+.ttl{font-weight:600;font-size:15px}
+.sec{color:var(--a-sec);font-size:12px;text-align:center}
+.ring{width:190px;height:190px}
+.ring svg{width:100%;height:100%;display:block}
+.say{font-size:16px;font-style:italic;text-align:center;line-height:1.35;padding:0 8px;min-height:44px;color:var(--a-fg);text-wrap:balance}
+.say.new{outline:2px solid var(--a-blue);outline-offset:4px;border-radius:6px}
+.pill{border:0;border-radius:999px;padding:8px 22px;font-weight:600;font-size:15px;color:#fff;background:var(--a-red);font-family:var(--sans);margin-top:4px}
+.texts{display:grid;gap:6px;font-size:15px}
+.texts code{background:var(--pick);color:var(--ink);padding:1px 6px;border-radius:5px;font-family:inherit;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.flow span{background:var(--pick);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.ex{display:grid;gap:4px;max-width:250px;font-size:14px}
+.ex b{font-size:15px}
+.ex ol{margin:0;padding-left:20px;color:var(--muted);font-size:13px}
+</style>
+
+<div class="wrap">
+<div class="lead">
+  <span class="tag">Entwurf zur Freigabe · #212</span>
+  <span class="ok">Von Claude lieferbar: ja</span>
+  <h1>Meditation mit Satz je Abschnitt</h1>
+  <p>Claude kann dir künftig Meditationen liefern, bei denen jeder Abschnitt einen kurzen Satz trägt, zum Beispiel „Körperreise am Abend“: acht Stationen von den Füßen bis zum ganzen Körper, je 90 Sekunden Stille. Zu Beginn jeder Station klingt eine leise Glocke, und auf dem Bildschirm steht ein Satz wie „Spüre das Gewicht deiner Füße.“ Am Ende kein Gong, damit du einschlafen kannst.</p>
+  <p>Du startest sie mit einem Tipp aus der Liste „Meditationen“ und stellst nichts ein. Meditationen ohne Satz, die offene Meditation und dein Einstiegstext bleiben, wie sie sind. Ein Eingabefeld für Sätze gibt es nicht; die Sätze kommen von Claude.</p>
+  <div class="flow"><span>🔔 leise · Füße · 1:30</span>→<span>🔔 leise · Unterschenkel · 1:30</span>→<span>…</span>→<span>🔔 leise · Ganzer Körper · 1:30</span>→<span>Ende ohne Gong</span></div>
+  <button class="t" id="tgl" type="button">Hell / Dunkel umschalten</button>
+</div>
+
+<section>
+  <h2>1 · Während der Meditation</h2>
+  <p>Der Abspieler bleibt, wie er seit der letzten Änderung ist: oben Name und Abschnitt, in der Ringmitte die Restzeit. Neu ist der Satz unter dem Ring, dort, wo bei Atemübungen „Runde 1 / 10“ steht. Beginnt der nächste Abschnitt, ersetzt sein Satz den vorigen.</p>
+  <div class="row">
+    <figure><img class="shot" src="img/heute-sitzung-hell.png" alt="Abspieler heute: Zazen 25, Abschnitt 1 von 2 · Sitzen, Restzeit in der Ringmitte, Beenden"><figcaption>Heute (Simulator, 6.12.): gelieferte Meditation ohne Satz</figcaption></figure>
+    <figure data-ses="below" data-mode=""></figure>
+    <figure data-ses="below" data-mode="dark"></figure>
+    <figure data-ses="center" data-mode=""></figure>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Drei weitere Beispiele, dieselbe App</h2>
+  <p>Damit es kein Einzelfall bleibt: Dieselbe Fähigkeit trägt ganz verschiedene Meditationen. Claude beschreibt sie, die App spielt sie ohne Änderung ab.</p>
+  <div class="row">
+    <figure data-ex="metta"></figure>
+    <figure data-ex="pmr"></figure>
+    <figure data-ex="leit"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Neue Texte in der App</h2>
+  <div class="texts">
+    <div>Keine festen neuen Texte. Der Satz und der Name des Abschnitts stammen aus der Lieferung von Claude, z. B. <code>Spüre das Gewicht deiner Füße.</code></div>
+    <div>Ein Satz darf bis 300 Zeichen lang sein; lange Sätze laufen über mehrere Zeilen und werden notfalls etwas kleiner geschrieben.</div>
+  </div>
+  <p>Leise Glocke: derselbe Klang wie die Glocke in den Abschnitten, nur leiser. Bei 8 bis 30 Abschnitten pro Meditation (bisher höchstens 5) bleibt die Gesamtdauer wie bisher höchstens eine Stunde.</p>
+</section>
+</div>
+
+<script>
+{
+const ring=(mid,frac,inner)=>{
+ const R1=84,R2=66,c=95;
+ const arc=(r,f,col,w)=>`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${2*Math.PI*r*f} ${2*Math.PI*r}" transform="rotate(-90 ${c} ${c})"/>`;
+ return `<svg viewBox="0 0 190 190"><circle cx="${c}" cy="${c}" r="${R1}" fill="none" stroke="var(--a-track)" stroke-width="13"/>${arc(R1,frac,'var(--a-blue)',13)}<circle cx="${c}" cy="${c}" r="${R2}" fill="none" stroke="var(--a-track)" stroke-width="8"/>${arc(R2,inner,'var(--a-cyan)',8)}${mid}</svg>`;
+};
+const time=t=>`<text x="95" y="104" text-anchor="middle" font-size="32" font-weight="500" fill="var(--a-blue)" font-family="-apple-system,system-ui">${t}</text>`;
+const phone=(dk,name,sec,mid,frac,inner,say,mark)=>`<div class="ph${dk?' dark':''}"><div class="scr"><span class="x">✕</span><div class="ttl">${name}</div><div class="sec">${sec}</div><div class="ring">${ring(mid,frac,inner)}</div><div class="say${mark?' new':''}">${say}</div><button class="pill">Beenden</button></div></div>`;
+const ses={
+ below:{cap:'Entwurf: Satz unter dem Ring, Restzeit bleibt in der Mitte',mid:time('1:12'),say:'Spüre das Gewicht deiner Füße.'},
+ center:{cap:'Alternative: Satz in der Ringmitte statt der Restzeit (passt nur für kurze Sätze)',mid:`<foreignObject x="40" y="62" width="110" height="70"><div xmlns="http://www.w3.org/1999/xhtml" style="font:italic 13px/1.3 -apple-system,system-ui;text-align:center;color:var(--a-fg)">Spüre das Gewicht deiner Füße.</div></foreignObject>`,say:''}
+};
+document.querySelectorAll('[data-ses]').forEach(f=>{
+ const S=ses[f.dataset.ses],dk=f.dataset.mode==='dark';
+ f.innerHTML=phone(dk,'Körperreise am Abend','Abschnitt 1 von 8 · Füße',S.mid,.02,.2,S.say,!!S.say)+`<figcaption>${S.cap}${dk?' (dunkel)':''}</figcaption>`;
+});
+const ex={
+ metta:{name:'Metta',sec:'Abschnitt 2 von 4 · Ein lieber Mensch',t:'2:05',f:.38,i:.3,say:'Mögest du glücklich sein. Mögest du in Frieden sein.',
+  desc:'Vier Abschnitte à 3 Minuten Stille, leise Glocke zu Beginn, Gong am Ende.',list:['Ich selbst','Ein lieber Mensch','Ein neutraler Mensch','Alle Wesen']},
+ pmr:{name:'Muskelentspannung',sec:'Abschnitt 3 von 12 · Arme anspannen',t:'0:03',f:.12,i:.4,say:'Spanne beide Arme fest an.',
+  desc:'Sechs Körperteile, je 5 Sekunden anspannen und 20 Sekunden lösen; 12 Abschnitte, zusammen 5 Minuten.',list:['Hände anspannen · lösen','Arme anspannen · lösen','Schultern · Gesicht · Bauch · Beine']},
+ leit:{name:'Leitsatz für den Tag',sec:'Abschnitt 2 von 3 · Leitsatz',t:'3:40',f:.45,i:.27,say:'Heute begegne ich mir und anderen freundlich.',
+  desc:'Ankommen 1 Minute, Leitsatz 5 Minuten, Ausklang 1 Minute, Gong am Ende.',list:['Ankommen: „Komm an. Spüre, wo du sitzt.“','Leitsatz','Ausklang: „Nimm den Satz mit in den Tag.“']}
+};
+document.querySelectorAll('[data-ex]').forEach(f=>{
+ const E=ex[f.dataset.ex];
+ f.innerHTML=phone(false,E.name,E.sec,time(E.t),E.f,E.i,E.say,false)+`<div class="ex"><b>${E.name}</b><span>${E.desc}</span><ol>${E.list.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+});
+const root=document.documentElement;
+document.getElementById('tgl').addEventListener('click',()=>{
+ const dark=!(root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches));
+ root.dataset.theme=dark?'dark':'light';
+ document.querySelectorAll('img[data-dark]').forEach(i=>i.src=dark?i.dataset.dark:i.dataset.light);
+ document.querySelectorAll('[data-ex] .ph').forEach(p=>p.classList.toggle('dark',dark));
+});
+}
+</script>
