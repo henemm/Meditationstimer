@@ -1,5 +1,5 @@
 {
-  "description": "title im Abschnitt ist in S2 nicht vorgesehen (folgt mit S5).",
+  "description": "text im Abschnitt ist in S4 nicht vorgesehen (folgt mit S5).",
   "delivery": {
     "format": "hhhaven.delivery/2",
     "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b19",
@@ -18,7 +18,7 @@
         "rounds": 3,
         "sections": [
           {
-            "title": "Atmen",
+            "text": "Atme ruhig.",
             "inhaleSeconds": 2,
             "exhaleSeconds": 2,
             "rounds": 30
@@ -41,11 +41,11 @@
     "errors": [
       {
         "code": "FIELD_UNKNOWN",
-        "path": "/items/0/sections/0/title"
+        "path": "/items/0/sections/0/text"
       }
     ],
-    "reason": "Feld „title“ ist im Format nicht vorgesehen.",
-    "remedy": "Feld „title“ entfernen.",
+    "reason": "Feld „text“ ist im Format nicht vorgesehen.",
+    "remedy": "Feld „text“ entfernen.",
     "schemaRejects": true
   }
 }

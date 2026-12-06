@@ -119,11 +119,11 @@ const rejections: [string, Doc, string, RegExp?][] = [
   ["sections und flache Atemzeiten zugleich", wimWith((p) => { p.inhaleSeconds = 4; p.exhaleSeconds = 4; }), "/items/0", /sections.*Atemzeiten/s],
   ["Halten bis Tippen mit weiterem Feld", wimWith((p) => { p.sections[1] = { untilTap: true, inhaleSeconds: 4 }; }), "/items/0/sections/1", /untilTap.*inhaleSeconds/s],
   ["untilTap false", wimWith((p) => { p.sections[1] = { untilTap: false }; }), "/items/0/sections/1/untilTap", /nur „true“/],
-  ["kein Atem-Abschnitt", wimWith((p) => { p.rounds = 1; p.sections = [{ untilTap: true }]; }), "/items/0/sections", /keinen Atem-Abschnitt/],
+  ["kein Atem-Abschnitt", wimWith((p) => { p.rounds = 1; p.sections = [{ untilTap: true }]; }), "/items/0/sections", /keinen Abschnitt mit Atem oder Stille/],
   ["ausgerollt 32 Abschnitte", wimWith((p) => { p.rounds = 8; p.sections = [sec(1, 1), { untilTap: true }, sec(1, 1), { untilTap: true }]; }), "/items/0/sections", /32/],
   ["Gesamtzeit über 3600 s", wimWith((p) => { p.rounds = 2; p.sections = [sec(31, 31, { rounds: 30 }), { untilTap: true }]; }), "/items/0", /3720/],
   ["display nicht circle", wimWith((p) => { p.display = "rings"; }), "/items/0/display", /nur „circle“/],
-  ["title im Abschnitt", wimWith((p) => { p.sections[0].title = "Atmen"; }), "/items/0/sections/0/title", /nicht vorgesehen/],
+  ["text im Abschnitt (S5)", wimWith((p) => { p.sections[0].text = "Atme ruhig."; }), "/items/0/sections/0/text", /nicht vorgesehen/],
 ];
 for (const [label, input, path, extra] of rejections) {
   test(`Ablehnung: ${label} -> isError, Pfad ${path}, Ausweg, nichts gespeichert`, async (t) => {

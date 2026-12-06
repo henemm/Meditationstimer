@@ -1,0 +1,49 @@
+{
+  "description": "20 Minuten sitzen mit Ausklang: Atem 4-0-6 mal 10, Stille 20 min mit Glocke alle zehn Minuten, Ausklang 2 min, 1420 s (S4, #211).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b32",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Ankommen, sitzen, ausklingen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.sitzen-ausklang",
+        "revision": 1,
+        "name": "20 Minuten sitzen mit Ausklang",
+        "symbol": "🪷",
+        "description": "Erst ankommen mit ruhigem Atem, dann sitzen und ausklingen.",
+        "endGong": true,
+        "sections": [
+          {
+            "title": "Ankommen",
+            "inhaleSeconds": 4,
+            "exhaleSeconds": 6,
+            "rounds": 10
+          },
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 1200,
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 10
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 120,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

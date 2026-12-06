@@ -1,0 +1,40 @@
+{
+  "description": "Testvorlage Kurze Stille: Sitzen 70 s mit Glocke jede Minute, Ausklang 10 s, Schlussgong, 80 s; für den Durchlauf im UI-Test (S4, #211).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b34",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Kurze Stille zum Ausprobieren.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-kurz",
+        "revision": 1,
+        "name": "Kurze Stille",
+        "symbol": "🔔",
+        "description": "Kurze Stille zum Ausprobieren.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 70,
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 1
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 10
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "description": "Einschlafen: ein Stille-Abschnitt 15 min ohne Titel, Glocke am Anfang, ohne Schlussgong, 900 s (S4, #211).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b33",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille zum Einschlafen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.einschlafen-still",
+        "revision": 1,
+        "name": "Einschlafen",
+        "symbol": "🌙",
+        "description": "Fünfzehn Minuten Stille zum Einschlafen, ohne Schlussgong.",
+        "endGong": false,
+        "sections": [
+          {
+            "type": "silence",
+            "seconds": 900,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/features/feature-211-meditation-stille-glocken.md
+spec_sha256: d9374b0f1532fcb17cead6c765e2656f7a84ee1bfc58dd5cba21bccc24db8acf
+spec_frozen_sha256: d80de75907a88ab0e7d74ae34f056c9b3b25090b383ceafaaee4e2fb850780c7
+---
+
 # PO-Briefing: feat-211-meditation-s4
 
 - **Spec:** DOCS/specs/features/feature-211-meditation-stille-glocken.md

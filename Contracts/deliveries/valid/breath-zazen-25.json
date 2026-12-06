@@ -1,0 +1,43 @@
+{
+  "description": "Zazen 25: Sitzen 25 min mit Glocke alle fünf Minuten, Ausklang 2 min, Schlussgong, 1620 s (S4, #211). Inhalt gleich dem input von vertrag/s4-zazen-25.json.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b30",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Zazen mit Glocke alle fünf Minuten.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.zazen-25",
+        "revision": 1,
+        "name": "Zazen 25",
+        "symbol": "🧘",
+        "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 1500,
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 5
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 120,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

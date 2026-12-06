@@ -4,7 +4,7 @@
   "step": "S4",
   "area": "meditation",
   "tool": "breath_create",
-  "deliverableToday": false,
+  "deliverableToday": true,
   "newFields": [
     "endGong",
     "type",

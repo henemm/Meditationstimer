@@ -1,0 +1,43 @@
+{
+  "description": "Stille-Abschnitt mit Atemzeiten.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b36",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true
+            },
+            "inhaleSeconds": 4
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_UNKNOWN",
+        "path": "/items/0/sections/0"
+      }
+    ],
+    "reason": "Ein Stille-Abschnitt hat keine Atemzeiten („inhaleSeconds“).",
+    "remedy": "Lass die Atemzeiten weg oder setze „type“: „breath“.",
+    "schemaRejects": true
+  }
+}

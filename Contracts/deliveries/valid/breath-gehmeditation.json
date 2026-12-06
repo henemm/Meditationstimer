@@ -1,0 +1,50 @@
+{
+  "description": "Gehmeditation: dreimal zehn Minuten Stille (sitzen, gehen, sitzen), Glocke zum Wechsel, Schlussgong, 1800 s (S4, #211).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b31",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Wechsel mit Glocke.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.gehmeditation",
+        "revision": 1,
+        "name": "Gehmeditation",
+        "symbol": "🚶",
+        "description": "Sitzen, gehen, sitzen, je zehn Minuten; die Glocke zeigt den Wechsel.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Gehen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

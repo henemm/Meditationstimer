@@ -1,0 +1,42 @@
+{
+  "description": "Intervallglocke alle 61 Minuten (erlaubt 1 bis 60).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b39",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600,
+            "bell": {
+              "everyMinutes": 61
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/items/0/sections/0/bell/everyMinutes"
+      }
+    ],
+    "reason": "„everyMinutes“ muss zwischen 1 und 60 liegen.",
+    "remedy": "Setze „everyMinutes“ auf einen Wert von 1 bis 60.",
+    "schemaRejects": true
+  }
+}
