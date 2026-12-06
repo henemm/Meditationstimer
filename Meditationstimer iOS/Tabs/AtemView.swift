@@ -196,6 +196,21 @@ enum AtemView {
         start.addingTimeInterval(TimeInterval(preset.totalSeconds + held))
     }
 
+    /// #202: Abschnittszeile "Abschnitt x von y · Name" (Abspieler und Sperrbildschirm). Name: Halten, Titel, Stille, Muster (#211).
+    static func sectionLabel(preset: Preset, cursor: FlowCursor, bundle: Bundle = .main) -> String {
+        let sections = preset.resolved, s = sections[cursor.section]
+        let name: String
+        if s.untilTap == true {
+            name = NSLocalizedString("Hold your breath", bundle: bundle, comment: "Atem session: holding until tap")
+        } else if let title = s.title {
+            name = title
+        } else {
+            name = s.silenceSeconds != nil ? NSLocalizedString("Silence", bundle: bundle, comment: "Atem session: silence section") : s.patternString
+        }
+        return String(format: NSLocalizedString("Section %d of %d · %@", bundle: bundle, comment: "Atem session: current section and pattern"),
+                      cursor.section + 1, sections.count, name)
+    }
+
     /// Ganze Sekunden seit Beginn des Haltens, mindestens 0 (#163).
     static func holdElapsedSeconds(phaseStart: Date, now: Date) -> Int {
         max(0, Int(now.timeIntervalSince(phaseStart)))
@@ -549,6 +564,9 @@ enum AtemView {
         @State private var finished = false
         @State private var started = false
         @State private var holds: [Int] = []  // #163: gehaltene Sekunden je Halten
+        #if DEBUG
+        @State private var liveProbe = ""  // #202: zuletzt an die Live Activity gesendete Felder (nur UI-Test)
+        #endif
 
         // GongPlayer instance
         @State private var gong = GongPlayer()
@@ -578,10 +596,10 @@ enum AtemView {
             let timestamp = Date().timeIntervalSince1970
             print("🫁 [AtemView] PHASE CHANGED: \(newPhase.rawValue) → phaseNumber=\(phaseNumber), section=\(cursor.section + 1), round=\(cursor.round + 1), timestamp=\(String(format: "%.3f", timestamp))")
             
+            let live = liveStep()
             Task {
-                let endDate = AtemView.liveActivityEndDate(start: sessionStart, preset: preset, held: holds.reduce(0, +))
                 print("🫁 [AtemView] SENDING Live Activity update: phase=\(phaseNumber), round=\(cursor.round + 1)")
-                await liveActivity.update(phase: phaseNumber, endDate: endDate, isPaused: false)
+                await liveActivity.update(phase: phaseNumber, endDate: live.sessionEnd, phaseEndDate: live.sectionEnd, isPaused: false, step: live.fields)
                 print("🫁 [AtemView] Live Activity update COMPLETED for phase \(phaseNumber)")
             }
         }
@@ -595,6 +613,17 @@ enum AtemView {
             case .holdOut: suffix = "outhold"
             }
             return "\(soundTheme.rawValue)-\(suffix)"
+        }
+
+        /// #202: Felder fuer Sperrbildschirm und Dynamic Island am aktuellen Schritt; merkt sie fuers Pruefelement.
+        private func liveStep() -> LiveStepFields.BreathStep {
+            let live = LiveStepFields.breath(spec: FlowSpec(preset), cursor: cursor,
+                                             label: AtemView.sectionLabel(preset: preset, cursor: cursor), phaseStart: phaseStart ?? Date())
+            #if DEBUG
+            liveProbe = "kind=\(live.fields.stepKind ?? "-")|section=\(cursor.section + 1)/\(preset.resolved.count)"
+                + "|total=\(live.fields.totalOpen == true ? "open" : "closed")|ended=0"
+            #endif
+            return live
         }
 
         /// Startet den ersten Schritt des Ablaufs (#162).
@@ -620,8 +649,9 @@ enum AtemView {
             started = true
             startFirstStep()
             // Live Activity starten
-            let endDate = AtemView.liveActivityEndDate(start: start, preset: preset)
-            let result = liveActivity.requestStart(title: preset.name, phase: 1, endDate: endDate, ownerId: "AtemTab")
+            let live = liveStep()
+            let result = liveActivity.requestStart(title: preset.name, phase: 1, endDate: live.sessionEnd, phaseEndDate: live.sectionEnd,
+                                                   ownerId: "AtemTab", step: live.fields)
             print("🫁 [AtemView] REQUESTING Live Activity start: title='\(preset.name)', ownerId='AtemTab'")
             if case .conflict(let existingOwner, let existingTitle) = result {
                 print("🫁 [AtemView] Live Activity CONFLICT: existingOwner='\(existingOwner)', existingTitle='\(existingTitle)'")
@@ -666,6 +696,14 @@ enum AtemView {
                 }
                 .frame(minWidth: 280, maxWidth: 360)
                 .padding(16)
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("enable-testing") {  // #202: Pruefelement, nur UI-Test
+                    Color.clear.frame(width: 1, height: 1)
+                        .accessibilityElement()
+                        .accessibilityIdentifier("atem.session.liveStep")
+                        .accessibilityValue(liveProbe)
+                }
+                #endif
             }
             .overlay(alignment: .topTrailing) {
                 Button(action: { Task { await endSession(manual: true) } }) {
@@ -748,8 +786,7 @@ enum AtemView {
                     let isHold = cursor.step(in: spec).untilTap == true
                     let isSilence = section.silenceSeconds != nil
                     if spec.sections.count > 1 || preset.hasSilence {
-                        Text(String(format: NSLocalizedString("Section %d of %d · %@", comment: "Atem session: current section and pattern"),
-                                    cursor.section + 1, spec.sections.count, sectionName(isHold: isHold)))
+                        Text(AtemView.sectionLabel(preset: preset, cursor: cursor))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .accessibilityIdentifier("atem.session.sectionLabel")
@@ -810,13 +847,6 @@ enum AtemView {
             }
 
             private var section: BreathSection { preset.resolved[cursor.section] }
-
-            /// #211: Titel des Abschnitts, sonst "Stille", Halten oder das Atemmuster.
-            private func sectionName(isHold: Bool) -> String {
-                if isHold { return NSLocalizedString("Hold your breath", comment: "Atem session: holding until tap") }
-                if let title = section.title { return title }
-                return section.silenceSeconds != nil ? NSLocalizedString("Silence", comment: "Atem session: silence section") : section.patternString
-            }
 
             /// #211: Stille: innerer Ring mit Abschnittsfortschritt, Glockenpunkten und Restzeit in der Mitte.
             private func silenceLayer(now: Date) -> some View {
@@ -1053,6 +1083,9 @@ enum AtemView {
             // 4. Beende Live Activity garantiert
             await liveActivity.end(immediate: true)
             print("[AtemView] liveActivity.end(immediate: true) called")
+            #if DEBUG
+            liveProbe = liveProbe.replacingOccurrences(of: "ended=0", with: "ended=1")
+            #endif
 
             // 5. Schließe die View
             print("[AtemView] close() called")
@@ -1078,8 +1111,9 @@ enum AtemView {
                 message: Text(messageText),
                 primaryButton: .destructive(Text(NSLocalizedString("Stop Timer and Start", comment: "Alert button")), action: {
                     // Force start now
-                    let endDate = AtemView.liveActivityEndDate(start: sessionStart, preset: preset, held: holds.reduce(0, +))
-                    liveActivity.forceStart(title: preset.name, phase: 1, endDate: endDate, ownerId: "AtemTab")
+                    let live = liveStep()
+                    liveActivity.forceStart(title: preset.name, phase: 1, endDate: live.sessionEnd, phaseEndDate: live.sectionEnd,
+                                            ownerId: "AtemTab", step: live.fields)
                 }),
                 secondaryButton: .cancel(Text(NSLocalizedString("Cancel", comment: "Alert button")))
             )

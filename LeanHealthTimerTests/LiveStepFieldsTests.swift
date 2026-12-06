@@ -187,6 +187,18 @@ final class LiveStepFieldsTests: XCTestCase {
         XCTAssertEqual(LiveStepFields.none, LiveStepFields.none)
     }
 
+    // MARK: - #202 AC-2
+
+    /// Halten bis Tippen (Atem, #202): kein Ablaufdatum, sonst graut iOS die Anzeige nach 15 s aus.
+    func testStaleDateNilBeiHold() {
+        var f = LiveStepFields.none
+        f.stepKind = "hold"
+        f.stepStartDate = t0
+        f.totalOpen = true
+        XCTAssertNil(LiveActivityController.staleDate(step: f, isPaused: false, now: t0))
+        XCTAssertNil(LiveActivityController.staleDate(step: f, isPaused: true, now: t0))
+    }
+
     // MARK: - AC-13
 
     /// Rundenwechsel loest ein Update aus: gleiche Phase und Seite, andere Runde = ungleich.

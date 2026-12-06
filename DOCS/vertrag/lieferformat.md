@@ -82,6 +82,13 @@ Schärfung durch S5 (#212), geprüft im Prüfer (`Contracts/validator`), im Sche
 - **Fassung:** `hhhaven.delivery/2` (unverändert; `sections` löst `/2` schon aus).
 - **In der App:** Der Satz steht unter dem Ring, die Restzeit bleibt in der Ringmitte; die leise Glocke ist `takt` mit reduzierter Lautstärke. Abschnitte mit `text` oder `bell.soft` werden immer als Folge gespeichert.
 
+S11 (#202): Sperrbildschirm. Fortschreibung ohne Formatänderung (Regel 6):
+
+- **Keine neuen Felder**, keine neue Formatfassung; `felder.json` bleibt unverändert.
+- **Abgeleitet aus dem Ablauf:** Die Abschnittszeile entsteht aus Abschnittsnummer und Titel, „Stille“, Atemmuster oder „Luft anhalten“ (Halten bis Tippen). Groß steht die Restzeit des Abschnitts über alle seine Runden (Glocken zählen 0 s), klein die Restzeit der Sitzung; sie entfällt, solange noch ein Halten bis Tippen folgt. Beim Halten zählt die Zeit seit Beginn hoch.
+- **Satz je Abschnitt** (S5, `text`) erscheint dort nicht.
+- **Lieferprobe:** `Contracts/deliveries/vertrag/s11-wim-hof-sperrbildschirm.json` bleibt lieferbar (`deliverableToday` unverändert, Felder aus S2).
+
 ## Workout
 
 Werkzeug `program_create` (Bestand: `name`, `symbol`, `description`, `rounds`, `steps`).
