@@ -1,0 +1,52 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: AtemKreisUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-06 15:06:44 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' started (Iteration 1 of 3).
+2026-12-06 16:06:58.953 xcodebuild[14608:41789365] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' passed (76.584 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenUndAusatmen]' started (Iteration 1 of 3).
+2026-12-06 16:08:16.440 xcodebuild[14608:41789365] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenUndAusatmen]' passed (89.153 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' started (Iteration 1 of 3).
+2026-12-06 16:09:45.571 xcodebuild[14608:41789365] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' passed (166.877 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' started (Iteration 1 of 3).
+2026-12-06 16:12:32.463 xcodebuild[14608:41789365] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' passed (50.480 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' started (Iteration 1 of 3).
+2026-12-06 16:13:22.911 xcodebuild[14608:41789365] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' passed (66.323 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' started (Iteration 1 of 3).
+2026-12-06 16:14:29.205 xcodebuild[14608:41789365] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' passed (84.394 seconds).
+Test Suite 'AtemKreisUITests' passed at 2026-12-06 16:15:52.550.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-06 16:15:52.551.
+Test Suite 'Selected tests' passed at 2026-12-06 16:15:52.551.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

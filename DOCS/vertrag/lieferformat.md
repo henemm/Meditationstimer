@@ -21,7 +21,7 @@ Dieser Vertrag legt fest, wie Claude Inhalte in den drei Bereichen der ADR 0002 
 | Seitenwechsel | `bothSides` | Wahrheitswert | erst rechts, dann links |
 | Name | `name` | Text | höchstens 40 Zeichen |
 | Kennung | `itemId` | Text | `claude.` plus Kleinbuchstaben, Ziffern, Bindestrich |
-| Text | `text` | Text | ein Satz oder eine Frage, bis 300 Zeichen |
+| Text | `text` | Text | ein Satz oder eine Frage, bis 300 Zeichen (seit S5 auch im Abschnitt einer Meditation) |
 | Erinnerung | `reminder` | Objekt mit `time`, `weekdays` | Uhrzeit `HH:MM`, englische Wochentage |
 | Rhythmus | `rhythm` | Objekt mit `unit`, `times` | `unit` ist `day` oder `week`; `times` Anzahl je Woche |
 
@@ -37,20 +37,20 @@ Werkzeug `breath_create` (Bestand: `name`, `symbol`, `description`, die vier Ate
 
 | Baustein | Felder | Werkzeug | Schritt | heute lieferbar |
 |---|---|---|---|---|
-| Abschnitt | `sections` (Liste), je Abschnitt optional `rounds` und (seit S4) `title`; an der ganzen Folge `rounds`, `display` (`circle`) | `breath_create` | S2 | ja |
+| Abschnitt | `sections` (Liste, 1 bis 30 Abschnitte seit S5), je Abschnitt optional `rounds` und (seit S4) `title`; an der ganzen Folge `rounds`, `display` (`circle`) | `breath_create` | S2 | ja |
 | Stille | `type` mit `silence` im Abschnitt | `breath_create` | S4 | ja |
 | Atem | Abschnitt ohne `type` oder `type` mit `breath`; `inhaleSeconds`, `holdInSeconds`, `exhaleSeconds`, `holdOutSeconds` | `breath_create` | S2 | ja (auch ohne Abschnitte, Bestand) |
 | Ende nach Zeit | `seconds` im Abschnitt | `breath_create` | S4 | ja |
 | Ende auf Tippen | `untilTap` im Abschnitt | `breath_create` | S2 | ja |
 | Glocken | `bell` mit `atStart`, `everyMinutes` im Abschnitt; `endGong` an der Folge | `breath_create` | S4 | ja |
-| Satz je Abschnitt | `text` im Abschnitt; `soft` in `bell` | `breath_create` | S5 | nein |
+| Satz je Abschnitt | `text` im Abschnitt; `soft` in `bell` | `breath_create` | S5 | ja |
 
 Namen und Begründung: `type` mit `breath` und `silence` benennt die zwei Arten wie die ADR („Stille oder Atem“) und nutzt das Wort `type`, das Ziel und Erinnerungsziel schon tragen. `untilTap` und `display` mit `circle` übernehmen die Namen der App (`BreathSection.untilTap`, `Preset.display`). `bell.everyMinutes` folgt `bellEveryMinutes` der App. `endGong` ist der Schlussgong der ADR. `seconds` und `text` sind Gemeinsame Begriffe. Der Bestandsname `rounds` bleibt. S11 (Sperrbildschirm) ändert nichts am Format und steht deshalb in keiner Zeile; seine Lieferprobe nutzt die Felder von S2.
 
 Schärfung durch S2 (#180), geprüft im Prüfer (`Contracts/validator`) und im App-Leser:
 
 - **Atemübung:** entweder flach (Bestand: die vier Atemzeiten und `rounds` 1 bis 99) oder `sections`; flache Zeitfelder und `sections` zusammen sind ein Fehler.
-- **`sections`:** 1 bis 5 Abschnitte (Mindestinhalt seit S4: siehe unten). `rounds` an der Folge (nur mit `sections`) ist optional, 1 bis 10, fehlt = 1.
+- **`sections`:** 1 bis 5 Abschnitte, seit S5 1 bis 30 (Mindestinhalt seit S4: siehe unten). `rounds` an der Folge (nur mit `sections`) ist optional, 1 bis 10, fehlt = 1.
 - **Atem-Abschnitt:** `inhaleSeconds` 1 bis 60 und `exhaleSeconds` 1 bis 60 (Pflicht), `holdInSeconds` und `holdOutSeconds` 0 bis 60 (optional, fehlt = 0), `rounds` 1 bis 99 (optional, fehlt = 1).
 - **Halten bis Tippen:** ein Abschnitt nur mit `untilTap` (`true`), ohne weitere Felder.
 - **Ausgerollt:** Runden der Folge × Abschnitte höchstens 30.
@@ -64,14 +64,23 @@ Schärfung durch S4 (#211), geprüft im Prüfer (`Contracts/validator`), im Sche
 
 - **Abschnittsart:** `type` optional, `breath` (Standard, wenn das Feld fehlt) oder `silence`; andere Werte sind ein Fehler.
 - **Stille-Abschnitt:** `type` `silence`, `seconds` 1 bis 3600 (Pflicht), `bell` und `title` optional; keine Atemzeiten, kein `rounds`, kein `untilTap`.
-- **`bell`:** Objekt, nur im Stille-Abschnitt; `atStart` Wahrheitswert (fehlt = `false`), `everyMinutes` 1 bis 60 (fehlt = keine Intervallglocke); andere Felder (auch `soft`, S5) sind unbekannt; ein leeres Objekt heißt keine Glocke.
+- **`bell`:** Objekt, nur im Stille-Abschnitt; `atStart` Wahrheitswert (fehlt = `false`), `everyMinutes` 1 bis 60 (fehlt = keine Intervallglocke); `soft` seit S5 (siehe unten), andere Felder sind unbekannt; ein leeres Objekt heißt keine Glocke.
 - **Intervallglocken:** bei `everyMinutes` m klingt die Glocke nach m, 2m, … Minuten ab Abschnittsbeginn, solange die Zeit kleiner als `seconds` ist; genau am Abschnittsende entfällt sie (dort klingt die Glocke des nächsten Abschnitts oder der Schlussgong).
-- **`title`:** optional im Atem- und im Stille-Abschnitt, 1 bis 40 Zeichen; nicht im Abschnitt „Halten bis Tippen“. `text` im Abschnitt bleibt unbekannt (S5).
+- **`title`:** optional im Atem- und im Stille-Abschnitt, 1 bis 40 Zeichen; nicht im Abschnitt „Halten bis Tippen“. `text` im Abschnitt: seit S5 (siehe unten).
 - **`endGong`:** Wahrheitswert an der Meditation, optional, fehlt = `true`; mit und ohne `sections`.
-- **Folge:** 1 bis 5 Abschnitte, mindestens einer mit Atem oder Stille (nur „Halten bis Tippen“ bleibt ein Fehler).
+- **Folge:** 1 bis 30 Abschnitte (Grenze seit S5, siehe unten), mindestens einer mit Atem oder Stille (nur „Halten bis Tippen“ bleibt ein Fehler).
 - **Gesamtzeit:** höchstens 3600 s; Stille zählt `seconds`, Atem wie S2, Halten bis Tippen 0; Summe mal Runden der Folge. Ausgerollt weiter höchstens 30 (Glocken zählen nicht als Abschnitt).
 - **Fassung:** `hhhaven.delivery/2`, sobald `sections`, `display` oder `endGong` vorkommt; eine flache Atemübung mit `endGong` geht nie an eine App, die nur `/1` kennt.
 - **In der App:** Stille wird im Ablauf zu Glocke am Anfang, Stille-Stücken und Glocken-Schritten ausgerollt; die Liste heißt „Meditationen“. Stille-Abschnitte werden immer als Folge gespeichert, auch ein einzelner.
+
+Schärfung durch S5 (#212), geprüft im Prüfer (`Contracts/validator`), im Schema und im App-Leser; die Regeln aus S2 und S4 gelten weiter, soweit hier nichts anderes steht:
+
+- **`text` im Abschnitt:** optional im Atem- und im Stille-Abschnitt, 1 bis 300 Zeichen (leer oder nur Leerzeichen: `TEXT_EMPTY`, länger: `TEXT_TOO_LONG`); nicht im Abschnitt „Halten bis Tippen“ (dort „nicht vorgesehen“).
+- **`bell.soft`:** Wahrheitswert, optional, nur im Stille-Abschnitt innerhalb von `bell`; fehlt = `false` (normale Lautstärke); wirkt auf die Glocke am Anfang und die Intervallglocken des Abschnitts. `bell` im Atem-Abschnitt bleibt ein Fehler.
+- **Folge:** 1 bis 30 Abschnitte (bisher 1 bis 5); mindestens einer mit Atem oder Stille. Bei 31: „Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30.“ Ausweg: Kürze die Folge oder fasse Abschnitte zusammen.
+- **Ausgerollt und Gesamtzeit:** unverändert, Runden der Folge × Abschnitte höchstens 30, höchstens 3600 s.
+- **Fassung:** `hhhaven.delivery/2` (unverändert; `sections` löst `/2` schon aus).
+- **In der App:** Der Satz steht unter dem Ring, die Restzeit bleibt in der Ringmitte; die leise Glocke ist `takt` mit reduzierter Lautstärke. Abschnitte mit `text` oder `bell.soft` werden immer als Folge gespeichert.
 
 ## Workout
 
