@@ -72,12 +72,18 @@ struct ClaudeTracker: Codable, Equatable {
 struct ClaudeChallenge: Equatable {
     struct Impulse: Codable, Equatable {
         enum Moment: String, Codable { case day, evening }
-        /// #170: Art des Tages; weitere Werte spaeter (Aufgabe, Ziel). Unbekannte gespeicherte Werte gelten als Impuls.
-        enum Kind: String, Codable { case impulse, question }
+        /// #170: Art des Tages; #213: `goal` = Ziel-Tag (füllt sich aus der Quelle). Unbekannte gespeicherte Werte gelten als Impuls.
+        enum Kind: String, Codable { case impulse, question, goal }
+        /// #213: Ziel eines Tages: Minuten Meditation/Workout oder Tag gelungen beim Tracker (Name beim Annehmen abgelegt).
+        struct Goal: Codable, Equatable {
+            enum Source: String, Codable { case meditation, workout, tracker }
+            var source: Source; var minutes: Int? = nil; var trackerId: String? = nil; var trackerName: String? = nil
+        }
         let text: String; let moment: Moment; let question: String?; let kind: Kind
+        var goal: Goal? = nil
 
-        init(text: String, moment: Moment, question: String?, kind: Kind = .impulse) {
-            self.text = text; self.moment = moment; self.question = question; self.kind = kind
+        init(text: String, moment: Moment, question: String?, kind: Kind = .impulse, goal: Goal? = nil) {
+            self.text = text; self.moment = moment; self.question = question; self.kind = kind; self.goal = goal
         }
 
         init(from decoder: Decoder) throws {
@@ -86,6 +92,7 @@ struct ClaudeChallenge: Equatable {
             moment = try c.decode(Moment.self, forKey: .moment)
             question = try c.decodeIfPresent(String.self, forKey: .question)
             kind = (try? c.decodeIfPresent(Kind.self, forKey: .kind)) ?? .impulse
+            goal = try? c.decodeIfPresent(Goal.self, forKey: .goal)
         }
     }
     let itemId: String; let revision: Int; let title: String; let symbol: String; let description: String?
@@ -414,7 +421,7 @@ struct ClaudeDelivery: Equatable {
         return ClaudeCard(text: text, answer: .init(type: kind, note: a["note"] as? Bool, min: low, max: high), fulfilled: fulfilled)
     }
 
-    /// #63-2/#175: Impuls-Stufen nacheinander; ein Ziel in irgendeiner Stufe ist (noch, S8) nicht unterstuetzt, vor allen Einzelpruefungen.
+    /// #63-2/#175: Stufen nacheinander; #213: Impuls-Stufen und Ziel-Stufen (je Tag ein Ziel-Eintrag), gemischt erlaubt.
     private static func readChallenge(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeItem {
         var contents: [(stage: [String: Any], content: [String: Any])] = []
         for entry in try Field.array(r, "stages") {
@@ -423,15 +430,22 @@ struct ClaudeDelivery: Equatable {
             contents.append((stage, try Field.object(rawContent, "content")))
         }
         guard !contents.isEmpty else { throw cannotRead("Die Challenge hat keine Stufe.") }
-        for c in contents where try Field.string(c.content, "type") == "goal" { return .unsupported(kind: "challenge") }
         var stageDays: [Int] = []
         var impulses: [ClaudeChallenge.Impulse] = []
         for (stage, content) in contents {
             let type = try Field.string(content, "type")
-            guard type == "impulses" else { throw cannotRead("Unbekannter Inhalt \"\(type)\" der Challenge.") }
             let days = try Field.int(stage, "days")
+            guard (1...90).contains(days), stageDays.reduce(0, +) + days <= 90 else { // wie CHALLENGE_MAX_DAYS im Dienst
+                throw cannotRead("Eine Challenge hat je Stufe mindestens 1 und insgesamt höchstens 90 Tage.")
+            }
             var stageImpulses: [ClaudeChallenge.Impulse] = []
-            for entry in try Field.array(content, "impulses") { stageImpulses.append(try readImpulse(entry)) }
+            if type == "goal" {
+                let goal = try readGoal(content)
+                stageImpulses = Array(repeating: .init(text: "", moment: .day, question: nil, kind: .goal, goal: goal), count: days)
+            } else {
+                guard type == "impulses" else { throw cannotRead("Unbekannter Inhalt \"\(type)\" der Challenge.") }
+                for entry in try Field.array(content, "impulses") { stageImpulses.append(try readImpulse(entry)) }
+            }
             guard stageImpulses.count == days else { throw cannotRead("Die Challenge braucht genau einen Impuls je Tag.") }
             stageDays.append(days)
             impulses += stageImpulses
@@ -445,6 +459,18 @@ struct ClaudeDelivery: Equatable {
             stageDays: stageDays.count > 1 ? stageDays : nil))
     }
 
+    /// #213: Ziel einer Stufe (Vertrag): `meditation`/`workout` mit ganzen Minuten > 0, `tracker` mit `trackerId`.
+    private static func readGoal(_ content: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeChallenge.Impulse.Goal {
+        guard Set(content.keys).isSubset(of: ["type", "goal"]), let g = content["goal"] as? [String: Any],
+              let source = ClaudeChallenge.Impulse.Goal.Source(rawValue: try Field.string(g, "type")) else {
+            throw cannotRead("Das Ziel einer Stufe der Challenge ist nicht lesbar.")
+        }
+        if source == .tracker { return .init(source: .tracker, trackerId: try Field.string(g, "trackerId")) }
+        let minutes = try Field.int(g, "minutes")
+        guard minutes > 0 else { throw cannotRead("Die Minuten des Ziels müssen größer als 0 sein.") }
+        return .init(source: source, minutes: minutes)
+    }
+
     /// Ein Tag einer Impuls-Stufe (Impuls oder Frage, #170).
     private static func readImpulse(_ entry: Any) throws(ClaudeDeliveryError) -> ClaudeChallenge.Impulse {
         let o = try Field.object(entry, "impulses")
@@ -456,7 +482,7 @@ struct ClaudeDelivery: Equatable {
             : ClaudeChallenge.Impulse.Kind(rawValue: try Field.string(o, "kind"))
         let question = o["question"] == nil ? nil : try Field.string(o, "question")
         let text = try Field.string(o, "text")
-        guard let kind, kind == .impulse || question == nil else {
+        guard let kind, kind != .goal, kind == .impulse || question == nil else {
             throw cannotRead("Ein Tag der Challenge hat eine unbekannte Art oder ein unzulässiges Feld \"question\".")
         }
         guard kind == .impulse || (1...300).contains(text.count) else {

@@ -1,6 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "füllt sich von selbst" : {"comment" : "Challenge card goal (#213)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "füllt sich von selbst"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "fills in by itself"}}}},
+    "%lld Minuten Meditation" : {"comment" : "Challenge card goal (#213)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%lld Minuten Meditation"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%lld minutes meditation"}}}},
+    "%lld Minuten Workout" : {"comment" : "Challenge card goal (#213)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%lld Minuten Workout"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%lld minutes workout"}}}},
+    "%@: Tag gelungen" : {"comment" : "Challenge card goal (#213)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%@: Tag gelungen"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%@: day succeeded"}}}},
     "More" : {"comment" : "Atem row: menu button (#211)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Mehr"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "More"}}}},
     "Silence" : {"comment" : "Atem session: silence section (#211)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "Stille"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "Silence"}}}},
     "%lld sections · %@ min" : {"comment" : "Atem row: sections and duration (#211)", "extractionState" : "manual", "localizations" : {"de" : {"stringUnit" : {"state" : "translated", "value" : "%1$lld Abschnitte · %2$@ min"}}, "en" : {"stringUnit" : {"state" : "translated", "value" : "%1$lld sections · %2$@ min"}}}},

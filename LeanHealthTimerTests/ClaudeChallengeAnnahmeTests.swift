@@ -271,7 +271,10 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
     }
 
     private func firstChallenge(_ raw: Json) throws -> ClaudeChallenge {
-        try challengeOf(try read(raw))
+        let d = try read(raw)
+        let index = try XCTUnwrap(d.items.firstIndex { if case .challenge = $0 { return true } else { return false } },
+                                  "Lieferung enthaelt keine Challenge")
+        return try challengeOf(d, at: index)
     }
 
     /// Verhalten (S7 AC-1/AC-4): "Dehnen einfuehren" mit drei Impuls-Stufen wird angenommen (heute KIND_NOT_SUPPORTED).
@@ -318,6 +321,17 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
     func testGoalStageWithZeroMinutesIsCannotRead() {
         let goal: Json = ["days": 2, "content": ["type": "goal", "goal": ["type": "workout", "minutes": 0]]]
         XCTAssertEqual(codeOf(stagedDelivery([goal])), "APP_CANNOT_READ")
+    }
+
+    /// Verhalten (Adversary F002): Tage einer Ziel-Stufe wie beim Dienst begrenzt (CHALLENGE_MAX_DAYS = 90); die Grenze
+    /// wird angenommen, darueber, unter 1 und in der Summe ueber 90 ist die Lieferung nicht lesbar, ohne Absturz.
+    func testGoalStageDaysAreLimitedLikeService() throws {
+        func goal(_ days: Any) -> Json { ["days": days, "content": ["type": "goal", "goal": ["type": "meditation", "minutes": 5]]] }
+        XCTAssertEqual(try firstChallenge(stagedDelivery([goal(90)])).impulses.count, 90)
+        for days: Any in [91, 1_000_000_000_000, Int.max, 0, -1] {
+            XCTAssertEqual(codeOf(stagedDelivery([goal(days)])), "APP_CANNOT_READ", "days \(days)")
+        }
+        XCTAssertEqual(codeOf(stagedDelivery([goal(60), goal(31)])), "APP_CANNOT_READ", "Summe ueber 90")
     }
 
     /// Verhalten (S7 AC-4): Stimmt in einer Stufe die Impulszahl nicht zu den Tagen, ist die Lieferung nicht lesbar.

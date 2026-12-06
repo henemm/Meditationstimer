@@ -170,7 +170,8 @@ enum ClaudeStore {
         let old = loadState(from: defaults, now: now)
         let isNew = !old.log.contains { $0.deliveryId == delivery.deliveryId }
         let input = ClaudeApplyState(sets: sets.list, presets: presets.list, exercises: old.exercises, log: old.log,
-                                   reminders: reminders, trackers: trackers, challenges: challenges)
+                                   reminders: reminders, trackers: trackers, challenges: challenges,
+                                   knownTrackers: (try? trackerGateway?.ownTrackerNames()) ?? [:])
         let (new, result) = applyToState(delivery, input, lastSnapshotAt, now)
 
         let wroteLists = isNew && result == .applied

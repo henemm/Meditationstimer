@@ -47,9 +47,9 @@ struct ChallengeProgress: Equatable {
         return calendar.startOfDay(for: date)
     }
 
-    /// nil bei ungueltigem startDate oder days < 1
+    /// nil bei ungueltigem startDate oder days < 1; #213: `sourceDays` (aus der Quelle erfuellte Ziel-Tage) zaehlen wie Eintraege.
     static func compute(startDate: String, days: Int, impulseCount: Int,
-                        decisions: Decisions = Decisions(), entryDays: Set<Date>,
+                        decisions: Decisions = Decisions(), entryDays: Set<Date>, sourceDays: Set<Date> = [],
                         today: Date, calendar: Calendar) -> ChallengeProgress? {
         guard days >= 1, let start = startDay(from: startDate, calendar: calendar) else { return nil }
         let total = days + max(0, decisions.extendedBy)
@@ -60,7 +60,7 @@ struct ChallengeProgress: Equatable {
         let finished = todayKey > last
         let impulse: Int? = (day >= 1 && day <= days && !finished && day <= impulseCount) ? day - 1 : nil
 
-        let entries = Set(entryDays.map { calendar.startOfDay(for: $0) })
+        let entries = Set(entryDays.union(sourceDays).map { calendar.startOfDay(for: $0) })
         let madeUp = Set(decisions.madeUp.map { calendar.startOfDay(for: $0) })
         let list: [Day] = (0..<day).compactMap { offset in
             guard let date = calendar.date(byAdding: .day, value: offset, to: start) else { return nil }
@@ -77,6 +77,42 @@ struct ChallengeProgress: Equatable {
         let oneLine = note.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).joined(separator: " ")
         let trimmed = oneLine.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : String(trimmed.prefix(300))
+    }
+}
+
+/// #213: Welche Ziel-Tage einer Challenge die Quelle erfuellt (Minuten des Kalendertags oder Tag gelungen beim Tracker).
+enum ChallengeSource {
+    /// Minuten eines Kalendertags aus app-eigenen Sitzungen (Summe aller Sitzungen des Tages).
+    struct DayMinutes: Equatable {
+        var meditation: Int
+        var workout: Int
+        init(meditation: Int = 0, workout: Int = 0) { self.meditation = meditation; self.workout = workout }
+    }
+
+    /// Ganze Minuten aus Health-Minuten: abgerundet, eine Sekunde Toleranz (599,x s zaehlen als 10 Minuten).
+    static func wholeMinutes(_ minutes: Double) -> Int { Int(((minutes * 60 + 1) / 60).rounded(.down)) }
+
+    /// Kalendertage von Start bis einschliesslich `today`, deren Ziel erreicht ist; Impuls-Tage nie.
+    /// `trackerSuccessDays` sind bereits ueber `DayAssignment` des Trackers zugeordnet.
+    static func fulfilledDays(startDate: String, impulses: [ClaudeChallenge.Impulse],
+                              minutes: [Date: DayMinutes], trackerSuccessDays: Set<Date>,
+                              today: Date, calendar: Calendar) -> Set<Date> {
+        guard let start = ChallengeProgress.startDay(from: startDate, calendar: calendar) else { return [] }
+        let todayKey = calendar.startOfDay(for: today)
+        var result = Set<Date>()
+        for (offset, impulse) in impulses.enumerated() {
+            guard impulse.kind == .goal, let goal = impulse.goal,
+                  let day = calendar.date(byAdding: .day, value: offset, to: start), day <= todayKey else { continue }
+            let m = minutes[day] ?? DayMinutes()
+            let reached: Bool
+            switch goal.source {
+            case .meditation: reached = m.meditation >= (goal.minutes ?? .max)
+            case .workout: reached = m.workout >= (goal.minutes ?? .max)
+            case .tracker: reached = trackerSuccessDays.contains(day)
+            }
+            if reached { result.insert(day) }
+        }
+        return result
     }
 }
 

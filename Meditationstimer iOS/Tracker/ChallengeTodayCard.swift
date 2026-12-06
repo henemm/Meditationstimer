@@ -19,8 +19,11 @@ struct ChallengeTodayItem: Equatable, Identifiable {
     let dots: [Dot]
     let startsOnText: String?
     /// #173: Antwortart der Karte (keine, Notiz, Skala 1-5); Karten-Gewohnheiten tragen `trackerID`.
-    enum AnswerKind: Equatable { case none, note, scale }
+    /// #213: `auto` = Ziel-Tag, fuellt sich aus der Quelle (`goal`), ohne Eintragen.
+    enum AnswerKind: Equatable { case none, note, scale, auto }
+    typealias Goal = ClaudeChallenge.Impulse.Goal
     var answer: AnswerKind = .none
+    var goal: Goal? = nil
     var trackerID: UUID? = nil
     var scaleValue: Int? = nil
     var noteAllowed = true
@@ -32,13 +35,14 @@ struct ChallengeTodayItem: Equatable, Identifiable {
 enum ChallengeTodayState {
     /// Je Rahmen hoechstens ein Element (vorbereitet, laufend, ruhiger Abschluss), in gespeicherter Reihenfolge.
     static func items(frames: [ClaudeStoredChallenge], entryDaysByItemId: [String: Set<Date>],
-                      notesByItemId: [String: [Date: String]], today: Date, calendar: Calendar,
-                      locale: Locale) -> [ChallengeTodayItem] {
+                      notesByItemId: [String: [Date: String]], sourceDaysByItemId: [String: Set<Date>] = [:],
+                      today: Date, calendar: Calendar, locale: Locale) -> [ChallengeTodayItem] {
         frames.compactMap { frame in
             let id = frame.claude.itemId
             guard let p = ChallengeProgress.compute(startDate: frame.startDate, days: frame.days,
                                                     impulseCount: frame.impulses.count,
                                                     entryDays: entryDaysByItemId[id] ?? [],
+                                                    sourceDays: sourceDaysByItemId[id] ?? [],
                                                     today: today, calendar: calendar) else { return nil }
             let todayKey = calendar.startOfDay(for: today)
             func make(_ phase: ChallengeTodayItem.Phase, isDone: Bool = false, note: String? = nil,
@@ -48,7 +52,8 @@ enum ChallengeTodayState {
                                           description: frame.description, phase: phase, day: p.day,
                                           totalDays: p.totalDays, impulse: impulse, isDone: isDone,
                                           todayNote: note, dots: dots, startsOnText: startsOn,
-                                          answer: impulse?.kind == .question ? .note : .none)
+                                          answer: impulse?.kind == .question ? .note : impulse?.kind == .goal ? .auto : .none,
+                                          goal: impulse?.kind == .goal ? impulse?.goal : nil)
             }
             if p.day == 0 {
                 return make(.upcoming, startsOn: startsOnText(startDay: p.startDay, calendar: calendar, locale: locale))
@@ -199,6 +204,15 @@ struct ChallengeTodayCard: View {
     private var isCard: Bool { item.trackerID != nil }
     private var isQuestion: Bool { item.impulse?.kind == .question }
 
+    /// #213: Ziel-Zeile aus der Quelle des Ziels.
+    private func goalLine(_ goal: ChallengeTodayItem.Goal) -> LocalizedStringKey {
+        switch goal.source {
+        case .meditation: return "\(goal.minutes ?? 0) Minuten Meditation"
+        case .workout: return "\(goal.minutes ?? 0) Minuten Workout"
+        case .tracker: return "\(goal.trackerName ?? ""): Tag gelungen"
+        }
+    }
+
     var body: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
@@ -325,7 +339,11 @@ struct ChallengeTodayCard: View {
             }
         }
         .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeDots")
-        if let impulse = item.impulse {
+        if let goal = item.goal {
+            Text(goalLine(goal)).accessibilityIdentifier("challengeGoalLine_\(item.itemId)")
+            Text("füllt sich von selbst").font(.subheadline).foregroundStyle(.secondary)
+                .accessibilityIdentifier("challengeAutoLabel_\(item.itemId)")
+        } else if let impulse = item.impulse {
             HStack(spacing: 4) {
                 Text(verbatim: impulse.moment == .day ? "☀︎" : "☾")
                 Text(impulse.moment == .day ? LocalizedStringKey("Tagsüber") : LocalizedStringKey("Abends"))
@@ -335,7 +353,7 @@ struct ChallengeTodayCard: View {
             Text(impulse.text).accessibilityIdentifier(isQuestion ? "challengeQuestionText" : "challengeImpulseText")
         }
         if item.isDone {
-            Button(action: onOpen) {
+            Button(action: item.answer == .auto ? {} : onOpen) {   // #213: Ziel-Tag ohne Eintragen
                 Label("Erledigt", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             }
             .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState")
@@ -343,6 +361,8 @@ struct ChallengeTodayCard: View {
                 Text(verbatim: "„\(note)“").font(.subheadline).italic().foregroundStyle(.secondary)
                     .accessibilityIdentifier("challengeDoneNote")
             }
+        } else if item.answer == .auto {
+            EmptyView()
         } else if isQuestion {
             TextField("Notiz …", text: $inlineNote).accessibilityIdentifier("challengeInlineNote")
             Button(action: submitInline) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)

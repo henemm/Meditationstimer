@@ -99,6 +99,7 @@ struct Meditationstimer_iOSApp: App {
                 #if DEBUG
                 .task { await Self.applyUITestDeliveryDelayed(container: modelContainer) }
                 .task { await Self.applyUITestReminderTapDelayed() }
+                .task { await Self.seedUITestSession() }
                 #endif
                 .task { _ = await claudeSync?.run() }
                 .onChange(of: scenePhase) { _, phase in
@@ -136,6 +137,37 @@ struct Meditationstimer_iOSApp: App {
         try? await Task.sleep(for: .seconds(t.delay))
         _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date(),
                               trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
+    }
+
+    /// DEBUG-only (#213): `uitest-seed-session` writes real sessions of today after Health approval
+    /// (`UITEST_SEED_KIND` meditation|workout, `UITEST_SEED_MINUTES` e.g. "4,5"); `UITEST_SEED_RESET=1` first deletes
+    /// the app's own sessions of today. Afterwards the "Heute" card reloads its sources.
+    private static func seedUITestSession() async {
+        guard CommandLine.arguments.contains("uitest-seed-session") else { return }
+        let env = ProcessInfo.processInfo.environment, hk = HealthKitManager.shared
+        let minutes = (env["UITEST_SEED_MINUTES"] ?? "").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+        do {
+            try await hk.requestAuthorization()
+            if env["UITEST_SEED_RESET"] == "1" {
+                let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                    HKQuery.predicateForSamples(withStart: Calendar.current.startOfDay(for: Date()), end: Date().addingTimeInterval(86_400)),
+                    HKQuery.predicateForObjects(from: HKSource.default())])
+                for type in [HKObjectType.categoryType(forIdentifier: .mindfulSession), HKObjectType.workoutType()].compactMap({ $0 }) {
+                    _ = try? await HKHealthStore().deleteObjects(of: type, predicate: predicate)
+                }
+            }
+            var end = Date().addingTimeInterval(-60)
+            for m in minutes {
+                let start = end.addingTimeInterval(-Double(m) * 60)
+                if env["UITEST_SEED_KIND"] == "workout" { try await hk.logWorkout(start: start, end: end) }
+                else { try await hk.logMindfulness(start: start, end: end) }
+                end = start.addingTimeInterval(-60)
+            }
+        } catch {
+            print("[uitest-seed-session] \(error)")
+            return
+        }
+        await MainActor.run { NotificationCenter.default.post(name: .claudeStoreDidChange, object: nil) }
     }
 
     /// DEBUG-only (#61 Runde 61-2): `uitest-reminder-tap` simuliert den Mitteilungstipp mit `UITEST_REMINDER_TARGET`

@@ -13,6 +13,8 @@ FAILED=0
 APP_FILES=(
   "Meditationstimer iOS/Models/ClaudeDelivery.swift"
   "Meditationstimer iOS/Models/ClaudeApply.swift"
+  "Meditationstimer iOS/Models/ClaudeStore.swift"
+  "Meditationstimer iOS/Models/ClaudeTrackerGateway.swift"
   "Services/ChallengeProgress.swift"
   "Meditationstimer iOS/Tracker/ChallengeTodayCard.swift"
   "Meditationstimer iOS/Tabs/TrackerTab.swift"
@@ -23,7 +25,6 @@ UNCHANGED=(
   "Services/TrackerSchema.swift"
   "Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift"
   "Services/TrackerDayEntries.swift"
-  "Meditationstimer iOS/Models/ClaudeTrackerGateway.swift"
   "Services/ChallengeStages.swift"
 )
 

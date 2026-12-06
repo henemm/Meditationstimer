@@ -17,10 +17,8 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
     private typealias Json = [String: Any]
     private struct Sample { let name: String; let delivery: Json }
 
-    /// #63-2: Nur Stufenplaene und Ziel-Stufen lehnt die App noch ab; einstufige Impuls-Challenges werden gelesen.
-    private static let unsupportedSamples: Set<String> = [
-        "challenge-goal-noalc.json", "challenge-six-stages.json", "challenge-stages-plan.json",
-    ]
+    /// #213 (S8): Stufenplaene und Ziel-Stufen werden angenommen; kein Beispiel wird mehr als nicht unterstuetzt abgelehnt.
+    private static let unsupportedSamples: Set<String> = []
 
     private func testDir(_ file: StaticString = #filePath) -> URL {
         URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
@@ -77,18 +75,52 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         }
     }
 
-    /// Verhalten: Stufenplaene und Ziel-Stufen lehnen die ganze Lieferung ab (genau diese 3 Beispiele; einstufige challenge wird seit #63-2 gelesen).
-    func testNichtUnterstuetzteArtenLehnenGanzeLieferungAb() throws {
-        let bad = try loadSamples().filter { isUnsupported($0) }
-        XCTAssertEqual(bad.count, 3)
-        for s in bad {
-            let data = try bytes(s.delivery)
+    /// Verhalten (S8 AC-4): Stufenplaene und Ziel-Stufen (NoAlc-Ziel, Sechs-Stufen-Plan, Stufenplan) werden angenommen
+    /// und kommen als Challenge an (vorher KIND_NOT_SUPPORTED).
+    func testStufenplaeneUndZielStufenWerdenAngenommen() throws {
+        for name in ["challenge-goal-noalc.json", "challenge-six-stages.json", "challenge-stages-plan.json"] {
+            let s = try sample(name)
+            do {
+                let d = try ClaudeDelivery.read(try bytes(s.delivery))
+                XCTAssertTrue(d.items.contains { if case .challenge = $0 { return true } else { return false } }, name)
+            } catch {
+                XCTFail("\(name) haette angenommen werden muessen: \(error)")
+            }
+        }
+    }
+
+    /// Verhalten: Was weiterhin nicht gelesen wird, lehnt die ganze Lieferung ab: ein Ziel mit unbekannter Quelle,
+    /// Minuten 0 und eine unbekannte Art.
+    func testWeiterhinUnlesbareZieleUndArtenLehnenGanzeLieferungAb() throws {
+        let base = try sample("challenge-six-stages.json").delivery
+        func mutated(_ change: (inout Json) -> Void) throws -> Data {
+            var d = base
+            var itemsList = items(d)
+            let i = try XCTUnwrap(itemsList.firstIndex { $0["kind"] as? String == "challenge" })
+            change(&itemsList[i])
+            d["items"] = itemsList
+            return try bytes(d)
+        }
+        func setGoal(_ item: inout Json, _ change: (inout Json) -> Void) {
+            var stages = item["stages"] as? [Json] ?? []
+            var content = stages[0]["content"] as? Json ?? [:]
+            var goal = content["goal"] as? Json ?? [:]
+            change(&goal)
+            content["goal"] = goal
+            stages[0]["content"] = content
+            item["stages"] = stages
+        }
+        let cases: [(String, Data)] = [
+            ("unbekannte Quelle", try mutated { setGoal(&$0) { $0["type"] = "steps" } }),
+            ("Minuten 0", try mutated { setGoal(&$0) { $0["minutes"] = 0 } }),
+            ("unbekannte Art", try mutated { $0["kind"] = "hologram" }),
+        ]
+        for (ctx, data) in cases {
             do {
                 _ = try ClaudeDelivery.read(data)
-                XCTFail("\(s.name) haette abgelehnt werden muessen")
+                XCTFail("\(ctx) haette abgelehnt werden muessen")
             } catch {
-                XCTAssertEqual(error.code, "KIND_NOT_SUPPORTED", s.name)
-                XCTAssertEqual(error.reason, "Stufenpläne und Ziele kann die App noch nicht annehmen.", s.name)
+                XCTAssertEqual(error.code, "APP_CANNOT_READ", ctx)
             }
         }
     }

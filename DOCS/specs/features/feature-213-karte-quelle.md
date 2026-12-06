@@ -242,3 +242,6 @@ AC-1 bis AC-9 wörtlich aus Issue #213; Präzisierungen in eckigen Klammern.
 ## Changelog
 
 - 2026-12-06: Initial spec created (Issue #213, Epic #160, S8/11, Variante a2, Entwurf E1, UI-Test-Weg c1)
+- 2026-12-06 (GREEN): Abweichung vom freigegebenen Umfang. `own.<uuid>` (Entscheidung 3) braucht zusätzlich `Meditationstimer iOS/Models/ClaudeStore.swift` (3 Zeilen, übergibt `knownTrackers`) und `Meditationstimer iOS/Models/ClaudeTrackerGateway.swift` (6 Zeilen, `ownTrackerNames()`), sonst lehnt die App im Betrieb jedes Ziel an einem eigenen Tracker mit `TARGET_UNKNOWN` ab. Gemessen: 9 statt 7 App-Dateien, 244 von 250 Zeilen (`Tests/release/test-213-umfang.sh`). Der Gateway steht damit nicht mehr in der Unverändert-Liste. Dem PO in der GREEN-Zusammenfassung gemeldet.
+- 2026-12-06 (GREEN): Testfehler aus RED korrigiert: `firstChallenge` nimmt die erste Challenge der Lieferung; Alttests `ClaudeDeliveryDecodingTests` und `ClaudeTrackerAnnahmeTests` auf Annahme von Ziel-Stufen umgestellt; Seed-UI-Tests setzen die Health-Freigabe selbst zurück und erlauben sie in zwei Starts (`allowAllHealthSheets`).
+- 2026-12-06 (Adversary): F001 Abrunden mit 1 s Toleranz, F002 Obergrenze days wie Dienst, F003 Unit-Test successDays

@@ -1,0 +1,8 @@
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' passed (105.728 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' passed (45.477 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' passed (45.172 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' passed (74.176 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' passed (78.506 seconds).
+Test Suite 'ChallengeBeendenUITests' passed at 2026-12-06 18:43:48.254.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-06 18:43:48.258.
+Test Suite 'Selected tests' passed at 2026-12-06 18:43:48.258.

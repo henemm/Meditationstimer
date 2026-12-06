@@ -35,6 +35,7 @@
 //
 
 import XCTest
+import SwiftData
 @testable import Lean_Health_Timer
 
 final class ChallengeSourceTests: XCTestCase {
@@ -161,5 +162,38 @@ final class ChallengeSourceTests: XCTestCase {
         XCTAssertEqual(fulfilled(mixed, minutes: table, today: at(8, 20)), [day(8)])
         XCTAssertTrue(ChallengeSource.fulfilledDays(startDate: "abc", impulses: mixed, minutes: table, trackerSuccessDays: [],
                                                     today: at(8, 20), calendar: calendar).isEmpty)
+    }
+
+    // MARK: - Adversary F001: Sekunden zu ganzen Minuten
+
+    /// Verhalten (Entscheidung 4, AC-2): Abrunden mit einer Sekunde Toleranz; 9 min 30 s sind 9 Minuten, nicht 10.
+    func testWholeMinutesRoundsDownWithOneSecondTolerance() {
+        XCTAssertEqual(ChallengeSource.wholeMinutes(9.5), 9, "9 min 30 s erfuellen kein 10-Minuten-Ziel")
+        XCTAssertEqual(ChallengeSource.wholeMinutes(9 + 59.5 / 60), 10, "599,5 s zaehlen als 10 Minuten")
+        XCTAssertEqual(ChallengeSource.wholeMinutes(10.0), 10)
+        XCTAssertEqual(ChallengeSource.wholeMinutes(0), 0)
+    }
+
+    // MARK: - Adversary F003: Tracker.successDays ueber den Produktionspfad
+
+    /// Verhalten (Entscheidung 6): NoAlc mit Stichtag 18 Uhr; Eintrag um 07:00 zaehlt fuer den Vortag, um 19:00 fuer
+    /// denselben Tag; ein Tag mit nicht gelungenem Ergebnis und ein Tag ohne Eintrag sind nicht dabei.
+    @MainActor
+    func testTrackerSuccessDaysUsesCutoffAndDayRule() throws {
+        let container = try TrackerStore.makeContainer(configuration: ModelConfiguration(isStoredInMemoryOnly: true))
+        let context = ModelContext(container)
+        let tracker = try XCTUnwrap(TrackerPreset.all.first { $0.name == "NoAlc" }).createTracker()
+        context.insert(tracker)
+        // steady = 0 (gelungen), wild = 2 (nicht gelungen)
+        for (stamp, level) in [(at(8, 7), 0), (at(9, 19), 0), (at(10, 19), 2)] {
+            context.insert(TrackerLog(timestamp: stamp, value: level, tracker: tracker))
+        }
+        try context.save()
+        XCTAssertEqual(tracker.effectiveDayAssignment, .cutoffHour(18), "Voraussetzung: Stichtag 18 Uhr")
+        let days = tracker.successDays(from: day(7), to: at(11, 20), calendar: calendar)
+        XCTAssertEqual(days, [day(7), day(9)])
+        XCTAssertFalse(days.contains(day(8)), "07:00 am 8. gehoert zum 7., der 8. bleibt offen")
+        XCTAssertFalse(days.contains(day(10)), "nicht gelungenes Ergebnis zaehlt nicht")
+        XCTAssertFalse(days.contains(day(11)), "Tag ohne Eintrag zaehlt nicht")
     }
 }

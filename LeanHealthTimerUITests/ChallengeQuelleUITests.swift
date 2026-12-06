@@ -26,6 +26,8 @@ import XCTest
 final class ChallengeQuelleUITests: XCTestCase {
     var app: XCUIApplication!
     private var itemIds: [String] = []
+    /// Health wurde in diesem Test schon frisch zurueckgesetzt und erlaubt (zweiter Start im selben Test: kein Blatt mehr).
+    private var healthGrantedInThisTest = false
 
     // Kennungen (Spec: Test Plan; Bestand: ChallengeHeuteKarteUITests, ChallengeStufenUITests)
     private let cardPrefix = "challengeCard_"                 // Bestand
@@ -54,6 +56,12 @@ final class ChallengeQuelleUITests: XCTestCase {
             app.terminate()
         }
         itemIds = []
+        // Seed-Tests haben Health erlaubt; Bestandstests erwarten den Ausgangszustand (frisch, nicht erlaubt).
+        if healthGrantedInThisTest {
+            if app.state != .notRunning { app.terminate() }
+            app.resetAuthorizationStatus(for: .health)
+            healthGrantedInThisTest = false
+        }
         super.tearDown()
     }
 
@@ -130,24 +138,40 @@ final class ChallengeQuelleUITests: XCTestCase {
     }
 
     /// Health-Blatt: mit Seed (oder NoAlc-Eintrag) wird alles erlaubt, sonst abgelehnt (wie die Bestandstests).
-    private func handleHealth(allow: Bool) {
+    private func handleHealth(allow: Bool, required: Bool = false) {
         if allow {
-            _ = app.allowHealthSheetCompletely(timeout: 15) // erscheint nicht, wenn schon erlaubt: Ergebnis egal
+            let allowed = app.allowAllHealthSheets(timeout: 30) // alle Blaetter nacheinander (Ein-Typ-Blatt, dann gross)
+            if required { XCTAssertTrue(allowed, "Health-Blatt nicht erlaubt (Freigabe frisch zurueckgesetzt, Blatt erwartet)") }
         } else {
             app.dismissHealthSheetIfAny()
         }
     }
 
-    private func openTab(_ index: Int, allowHealth: Bool = false) {
+    private func openTab(_ index: Int, allowHealth: Bool = false, requireSheet: Bool = false) {
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
-        handleHealth(allow: allowHealth)
+        handleHealth(allow: allowHealth, required: requireSheet)
         XCTAssertEqual(app.tabBars.buttons.count, 4, "Erwartet 4 Tabs")
         app.tabBars.buttons.element(boundBy: index).tap()
     }
 
     private func start(_ d: Delivery, seed: Seed? = nil, reset: Bool = true) {
+        // Frueher abgelehnte Freigabe uebersteht Starts (HealthKit Code=4): vor dem ersten Seed-Start zuruecksetzen.
+        let fresh = seed != nil && !healthGrantedInThisTest
+        if fresh {
+            if app.state != .notRunning { app.terminate() }
+            app.resetAuthorizationStatus(for: .health)
+            healthGrantedInThisTest = true
+            // Zwei Blaetter gleichzeitig (Start-Blatt "Minuten der Achtsamkeit" und Seed-Anfrage) zeigt der Simulator
+            // nicht beide an (das zweite bleibt unsichtbar haengen, Beleg: Konsole, healthd "Enqueuing" ohne Abschluss).
+            // Deshalb erst ein Start ohne Seed, der nur das Start-Blatt erlaubt; der Seed-Start fragt dann allein.
+            app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+            app.launchEnvironment = [:]
+            app.launch()
+            XCTAssertTrue(app.allowAllHealthSheets(timeout: 30, quiet: 3), "Start-Blatt (Minuten der Achtsamkeit) nicht erlaubt")
+            app.terminate()
+        }
         launch(delivery: d.json, seed: seed, reset: reset)
-        openTab(2, allowHealth: seed != nil)
+        openTab(2, allowHealth: seed != nil, requireSheet: fresh)
     }
 
     /// Hintergrund und zurueck: loest das Neuladen der Quellen aus (Spec Entscheidung 7: Vordergrund).

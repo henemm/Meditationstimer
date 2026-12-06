@@ -38,6 +38,12 @@ struct ClaudeTrackerGateway {
         }
     }
 
+    /// #213: eigene Tracker (ohne Claude-Herkunft) als `own.<uuid-klein>` -> Name, fuer Ziel-Stufen.
+    func ownTrackerNames() throws -> [String: String] {
+        try context.fetch(FetchDescriptor<Tracker>()).filter { $0.claudeOriginData == nil }
+            .reduce(into: [:]) { $0["own.\($1.id.uuidString.lowercased())"] = $1.name }
+    }
+
     /// Wendet alle Operationen an und speichert; bei jedem Fehler `rollback()` und `false` (nichts halb angenommen).
     func perform(_ ops: [ClaudeTrackerOp]) -> Bool {
         do {
