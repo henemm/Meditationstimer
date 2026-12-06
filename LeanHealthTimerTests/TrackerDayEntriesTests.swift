@@ -508,6 +508,11 @@ final class TrackerDayEntriesTests: XCTestCase {
 
     // MARK: - #173 Karte Skala (AC-5)
 
+    /// Erwarteter Skala-Text in der Sprache des Geraets (CI laeuft englisch); der Wortlaut selbst steht in KarteWortlautTests.
+    private func scaleText(_ n: Int) -> String {
+        String(format: NSLocalizedString("%lld von 5", comment: "Skala-Karte im Tagesblatt"), n)
+    }
+
     /// Karten-Tracker entsteht aus der Beispieldatei ueber den Annahme-Weg (Spec: card.answer.type == .scale).
     @discardableResult
     @MainActor
@@ -527,7 +532,7 @@ final class TrackerDayEntriesTests: XCTestCase {
 
         let row = try XCTUnwrap(rows(result, day: 17).first)
         XCTAssertEqual(row.name, "Schlaf-Check")
-        XCTAssertEqual(row.entry?.value, "4 von 5")
+        XCTAssertEqual(row.entry?.value, scaleText(4))
     }
 
     /// Verhalten: Die freie Notiz der Skala-Karte erscheint in Anfuehrungszeichen, nicht der Stufentext.
@@ -551,7 +556,7 @@ final class TrackerDayEntriesTests: XCTestCase {
         let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
 
         XCTAssertNil(rows(result, day: 17).first?.entry?.note)
-        XCTAssertEqual(rows(result, day: 17).first?.entry?.value, "3 von 5")
+        XCTAssertEqual(rows(result, day: 17).first?.entry?.value, scaleText(3))
         XCTAssertNil(rows(result, day: 18).first?.entry?.note)
     }
 
@@ -568,7 +573,7 @@ final class TrackerDayEntriesTests: XCTestCase {
 
         let value = try XCTUnwrap(rows(result, day: 17).first?.entry?.value)
         XCTAssertTrue(value.contains(level.icon), "Stimmung zeigt das Icon: \(value)")
-        XCTAssertFalse(value.contains("von 5"), "Stimmung ist keine Karte: \(value)")
+        XCTAssertFalse(value.hasSuffix(" von 5") || value.hasSuffix(" of 5"), "Stimmung ist keine Karte: \(value)")
         // Karten-Tracker muss existieren, sonst beweist der Test nichts ueber die Abgrenzung.
         _ = try makeSkalaCard()
     }
@@ -583,7 +588,7 @@ final class TrackerDayEntriesTests: XCTestCase {
         let result = TrackerDayEntries.group(trackers: [t], calendar: calendar)
 
         let entry = try XCTUnwrap(rows(result, day: 17).first?.entry)
-        XCTAssertEqual(entry.value, "5 von 5")
+        XCTAssertEqual(entry.value, scaleText(5))
         XCTAssertEqual(entry.note, "„spaet“")
     }
 }
