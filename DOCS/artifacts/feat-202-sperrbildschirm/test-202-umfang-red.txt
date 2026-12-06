@@ -1,0 +1,22 @@
+ok   unverändert: Contracts/deliveries/valid/breath-wim-hof-runden.json
+ok   unverändert: Contracts/deliveries/valid/breath-zazen-25.json
+ok   unverändert: Contracts/deliveries/valid/breath-koerperreise-am-abend.json
+ok   unverändert: Contracts/deliveries/vertrag/s11-wim-hof-sperrbildschirm.json
+ok   unverändert: server/
+ok   unverändert: DOCS/vertrag/felder.json
+ok   unverändert: Meditationstimer iOS/MeditationActivityAttributes.swift
+ok   unverändert: MeditationstimerWidget/MeditationActivityAttributes.swift
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+ok   unverändert: Meditationstimer.xcodeproj/project.pbxproj
+ok   keine neue Datei unter 'Meditationstimer iOS/' oder MeditationstimerWidget/
+ok   keine *Settings*.swift geändert
+ok   kein hinzugefügtes @AppStorage
+ok   App-Code nur in den Scope-Dateien
+     0  Meditationstimer iOS/Models/FlowSpec.swift
+     0  Meditationstimer iOS/Tabs/AtemView.swift
+     0  Meditationstimer iOS/LiveActivityController.swift
+     0  MeditationstimerWidget/MeditationstimerWidgetLiveActivity.swift
+     App-Code gesamt: 0 Zeilen (Grenze 250)
+ok   Umfang höchstens 250 Zeilen
+ok   Scripts/test-vertrag.sh grün
+ALLE PRÜFUNGEN BESTANDEN

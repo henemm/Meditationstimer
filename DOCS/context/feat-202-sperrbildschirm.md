@@ -41,3 +41,37 @@
 - Abschnitt-Restzeit bei Stille mit Glocken: Glocken sind Schritte der Dauer 0, Abschnittsende = Summe der Schritte.
 - Bestand Workout (AC-6) darf sich nicht ändern; Widget-Änderung nur additiv (neuer `stepKind`).
 - Konsolen-Diagnose im Simulator: Live Activities im Simulator laufen, Beleg über `log stream` der App-Zeilen.
+
+## Analysis
+
+### Art
+Feature (Bereich Meditation, Baustein Abspieler-Rahmen → Sperrbildschirm). Von Claude lieferbar: ja — keine Formatänderung, jede Beschreibung (Atem, Stille, Satz) bekommt die Anzeige ohne Feld.
+
+### Befunde (Code geprüft)
+- Atem sendet heute keine `LiveStepFields` (AtemView :584 update, :624 requestStart, :1082 forceStart); Widget zeigt Pfeil (Phase 1–4) + Gesamt-Countdown. Stille mappt per `Phase.init` default auf `.inhale` → Pfeil hoch bei Stille (sichtbar falsch).
+- Gesamt-Endzeit heute `start + totalSeconds + held`: läuft während Halten weiter ab (falsch).
+- AtemView kennt keine Pause → kein Pausen-Zweig.
+- `onPhaseChanged` feuert bei jedem Nicht-Glocken-Schritt aus `advance()`; `endHold()` ruft `advance()` → Update nach dem Tipp kommt. Keine zusätzlichen Updates nötig.
+- `sectionName(isHold:)` ist private in der View; Text „Abschnitt %1$d von %2$d · %3$@“, „Luft anhalten“, „Stille“, Titel oder Muster → wird statisch gehoben und von Abspieler + Live Activity gemeinsam genutzt (keine neuen Texte, AC-5).
+- Wim-Hof rollt auf 9 Abschnitte aus; Abspieler zeigt ebenfalls „von 9“.
+
+### Ansatz (Variante B, Empfehlung Plan-Agent + eigene)
+1. Reine Funktion `LiveStepFields.breath(spec:preset:cursor:phaseStart:)`: stepLabel = Abspieler-Text; stepKind `timed` mit Abschnittsende = phaseStart + Rest der Runde + restliche Runden; bei untilTap neuer stepKind `hold` mit stepStartDate; totalOpen = true, solange ein Halten (inkl. aktuellem) bevorsteht.
+2. `staleDate` nil auch bei `hold`.
+3. AtemView: drei Aufrufe mit `step:` und `phaseEndDate:` versorgen.
+4. Widget additiv: `hold` → groß Aufwärtszähler, klein leer (Sperrbildschirm, Dynamic Island compact/expanded).
+- Dateien: AtemView, LiveActivityController, FlowSpec (oder neue Datei), Widget LiveActivity → 4; ca. 130 Zeilen App-Code. Kein neues ContentState-Feld.
+
+| Variante | Inhalt | Dateien | Zeilen | Risiko |
+|---|---|---|---|---|
+| A | nur Zeile + Abschnittsende | 2 | ~60 | Halten bleibt falsch, AC-1 nicht erfüllt |
+| **B** | A + Halten + Gesamtzeit ausblenden + staleDate | 4 | ~130 | niedrig–mittel |
+| C | B + Pfeil behalten / Satz | 5 | ~230 | nahe Limit, mehr Widget-Bau |
+
+### Entwurf (PO-Regel UI)
+`DOCS/artifacts/feat-202-sperrbildschirm/entwurf.html`, Issue-Kommentar #issuecomment-7464439019, https://claude.ai/artifact/6ZuLbyDYtw8bAh3JCuBiY3. PO hat am 2026-12-06 die Empfehlung freigegeben (ohne Pfeil, Halten = Aufwärtszähler, kein Satz); Festlegung im Issue-Kommentar „Entwurf freigegeben“.
+
+### Risiken
+- Abschnittsende über Runden: Rechnung muss Glocken (0 s) und Startglocke berücksichtigen (Unit-Tests: Atem-Runden, Stille mit Glocken, Halten, letzter Abschnitt).
+- Workout-Bestand (AC-6): Widget-Änderung nur im neuen `hold`-Zweig; `LiveActivityStepUITests` + `LiveStepFieldsTests` bleiben grün.
+- Beleg AC-1/3/7 nur über Konsolen-Diagnose (Widget-Prozess aus XCUITest nicht lesbar).

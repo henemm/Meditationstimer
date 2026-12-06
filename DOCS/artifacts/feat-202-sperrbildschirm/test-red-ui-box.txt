@@ -1,0 +1,68 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: MeditationSperrbildschirmUITests/testBoxBreathingZeigtNeueAngaben
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-06 21:11:17 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-06 21:11:17 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' started (Iteration 1 of 3).
+2026-12-06 22:11:33.664 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 22:12:01.187 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-202-sperrbildschirm/LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift:364: error: -[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben] : failed - Box Breathing: Pruefelement atem.session.liveStep fehlt (Atem meldet keine Schrittfelder an die Live Activity)
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' failed (89.423 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' started (Iteration 2 of 3).
+2026-12-06 22:13:03.935 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-202-sperrbildschirm/LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift:364: error: -[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben] : failed - Box Breathing: Pruefelement atem.session.liveStep fehlt (Atem meldet keine Schrittfelder an die Live Activity)
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' failed (62.243 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' started (Iteration 3 of 3).
+2026-12-06 22:14:06.185 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-202-sperrbildschirm/LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift:364: error: -[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben] : failed - Box Breathing: Pruefelement atem.session.liveStep fehlt (Atem meldet keine Schrittfelder an die Live Activity)
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' failed (61.696 seconds).
+Test Suite 'MeditationSperrbildschirmUITests' failed at 2026-12-06 22:15:06.781.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 22:15:06.781.
+Test Suite 'Selected tests' failed at 2026-12-06 22:15:06.782.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-06 22:11:33.664 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 22:12:01.187 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-202-sperrbildschirm/LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift:364: error: -[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben] : failed - Box Breathing: Pruefelement atem.session.liveStep fehlt (Atem meldet keine Schrittfelder an die Live Activity)
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' failed (89.423 seconds).
+2026-12-06 22:13:03.935 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-202-sperrbildschirm/LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift:364: error: -[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben] : failed - Box Breathing: Pruefelement atem.session.liveStep fehlt (Atem meldet keine Schrittfelder an die Live Activity)
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' failed (62.243 seconds).
+2026-12-06 22:14:06.185 xcodebuild[40339:44077946] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-202-sperrbildschirm/LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift:364: error: -[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben] : failed - Box Breathing: Pruefelement atem.session.liveStep fehlt (Atem meldet keine Schrittfelder an die Live Activity)
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' failed (61.696 seconds).
+Test Suite 'MeditationSperrbildschirmUITests' failed at 2026-12-06 22:15:06.781.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 22:15:06.781.
+Test Suite 'Selected tests' failed at 2026-12-06 22:15:06.782.
+
