@@ -111,3 +111,10 @@ S4 #211 ändert parallel den Vertrag.
 ### Entwurf (Pflicht vor Spec)
 Karte zeigt an Ziel-Tagen neuen Text und keinen Knopf → Vorschau „Heute“ vs. Entwurf + Alternative (mit Fortschritt
 „6 von 10 Min.“) unter `DOCS/artifacts/feat-213-karte-quelle/`, Freigabe durch PO vor `/30-write-spec`.
+
+### PO-Entscheidung (2026-12-06)
+- Entwurf **E1** freigegeben: Ziel-Zeile statt Impuls, darunter „füllt sich von selbst“ (EN „fills in by itself“), kein Knopf, kein
+  Zwischenstand; erreicht → Tagespunkt grün + „Erledigt“. Ziel-Zeilen: „10 Minuten Meditation“, „20 Minuten Workout“,
+  „<Tracker>: Tag gelungen“. E2 (Balken „6 von 10 Min.“) verworfen. Seite: `DOCS/artifacts/feat-213-karte-quelle/index.html`.
+- Umfang: **ein Schritt**, 7 Dateien bei ~190 Zeilen App-Code akzeptiert; kein Schnitt S8a/S8b.
+- Hinweis: main enthält seit 2026-12-06 #211 (Meditation S4, PR #226), das den Vertrag ändert; Spec gegen den neuen Stand schreiben.
