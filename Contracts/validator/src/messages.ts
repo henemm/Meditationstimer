@@ -142,9 +142,9 @@ export const M = {
       'Nimm entweder „parts“ oder „rounds“ mit „steps“.'),
   rolledOut: (path: string, count: number, max: number) =>
     e('LIST_SIZE', path, `Das Programm hat ausgerollt ${count} Schritte, erlaubt sind ${max}.`, 'Weniger Runden oder weniger Schritte.'),
-  sectionsCount: (path: string, count: number) =>
-    e('LIST_SIZE', path, `Die Folge hat ${count} Abschnitte, erlaubt sind 1 bis 5.`,
-      count === 0 ? 'Füge mindestens einen Abschnitt mit Stille oder Atem hinzu.' : 'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.'),
+  sectionsCount: (path: string, count: number, max: number) =>
+    e('LIST_SIZE', path, `Die Folge hat ${count} Abschnitte, erlaubt sind 1 bis ${max}.`,
+      count === 0 ? 'Füge mindestens einen Abschnitt mit Stille oder Atem hinzu.' : 'Kürze die Folge oder fasse Abschnitte zusammen.'),
   sectionsAndFlat: (path: string) =>
     e('VALUE_NOT_ALLOWED', path,
       '„sections“ und die Atemzeiten („inhaleSeconds“, „holdInSeconds“, „exhaleSeconds“, „holdOutSeconds“, „rounds“) gelten nicht zusammen.',

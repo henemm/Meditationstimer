@@ -1,5 +1,5 @@
 {
-  "description": "bell.soft ist in S4 nicht vorgesehen (folgt mit S5).",
+  "description": "Unbekanntes Feld volume in bell (soft ist seit S5 erlaubt, #212).",
   "delivery": {
     "format": "hhhaven.delivery/2",
     "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b3a",
@@ -21,7 +21,8 @@
             "seconds": 600,
             "bell": {
               "atStart": true,
-              "soft": true
+              "soft": true,
+              "volume": 0.3
             }
           }
         ]
@@ -33,11 +34,11 @@
     "errors": [
       {
         "code": "FIELD_UNKNOWN",
-        "path": "/items/0/sections/0/bell/soft"
+        "path": "/items/0/sections/0/bell/volume"
       }
     ],
-    "reason": "Feld „soft“ ist im Format nicht vorgesehen.",
-    "remedy": "Feld „soft“ entfernen.",
+    "reason": "Feld „volume“ ist im Format nicht vorgesehen.",
+    "remedy": "Feld „volume“ entfernen.",
     "schemaRejects": true
   }
 }

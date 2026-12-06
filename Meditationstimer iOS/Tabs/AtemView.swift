@@ -119,7 +119,8 @@ enum AtemView {
             p.exhale = first.exhale
             p.holdOut = first.holdOut
             p.repetitions = first.rounds
-            p.sections = (list.count >= 2 || first.untilTap == true || first.silenceSeconds != nil || first.title != nil) ? list : nil
+            p.sections = (list.count >= 2 || first.untilTap == true || first.silenceSeconds != nil || first.title != nil
+                          || first.text != nil || first.bellSoft == true) ? list : nil  // #212: Satz/leise Glocke als Folge
             return p
         }
 
@@ -174,6 +175,9 @@ enum AtemView {
         var bellAtStart: Bool? = nil
         var bellEveryMinutes: Int? = nil
         var title: String? = nil
+        /// #212: Satz des Abschnitts (unter dem Ring) und leise Glocke; nil = kein Satz bzw. normale Glocke.
+        var text: String? = nil
+        var bellSoft: Bool? = nil
 
         /// "inhale-holdIn-exhale-holdOut", ein abschliessendes Halten von 0 entfaellt.
         var patternString: String {
@@ -307,14 +311,19 @@ enum AtemView {
             try? s.setActive(true, options: [])
         }
 
-        func play(named name: String, completion: (() -> Void)? = nil) {
+        /// #212: Lautstaerke einer Glocke; leise = 0,35 x Testmodus-Faktor.
+        static func volume(soft: Bool, arguments: [String] = ProcessInfo.processInfo.arguments) -> Float {
+            AudioTestMode.volumeFactor(arguments: arguments) * (soft ? 0.35 : 1)
+        }
+
+        func play(named name: String, soft: Bool = false, completion: (() -> Void)? = nil) {
             activateSession()
             // try bundled caf/wav/mp3
             for ext in ["caf","wav","mp3"] {
                 if let url = Bundle.main.url(forResource: name, withExtension: ext),
                    let p = try? AVAudioPlayer(contentsOf: url) {
                     p.delegate = self
-                    p.volume = AudioTestMode.volumeFactor()
+                    p.volume = Self.volume(soft: soft)
                     AudioTestMode.logVolume("AtemGong", p.volume)
                     p.prepareToPlay()
                     p.play()
@@ -594,7 +603,7 @@ enum AtemView {
             cursor = FlowCursor(section: 0, round: 0, step: 0)
             var step = cursor.step(in: spec)
             if step.cue == .bell, let next = cursor.next(in: spec) {  // #211: Glocke am Anfang, dann Stille
-                gong.play(named: "takt")
+                gong.play(named: "takt", soft: step.soft == true)
                 cursor = next
                 step = next.step(in: spec)
             }
@@ -771,6 +780,14 @@ enum AtemView {
                     .padding(.top, 6)
                     .contentShape(Rectangle())
                     .overlay { if isHold { holdTapArea } }
+                    if let text = section.text {  // #212: Satz des Abschnitts unter dem Ring
+                        Text(text)
+                            .font(.title3)
+                            .multilineTextAlignment(.center)
+                            .minimumScaleFactor(0.6)
+                            .padding(.horizontal, 24)
+                            .accessibilityIdentifier("atem.session.sectionText")
+                    }
                     if !isHold && !isSilence {
                         Text(String(format: NSLocalizedString("Round %d / %d", comment: "Round counter"), cursor.round + 1, max(1, spec.sections[cursor.section].rounds)))
                             .font(.footnote)
@@ -979,7 +996,7 @@ enum AtemView {
                 phaseStart = Date()
                 phaseDuration = Double(step.seconds)
                 // #211: Glocke "takt" (Dauer 0, sofort weiter), Stille ohne Ton
-                if step.cue == .bell { gong.play(named: "takt"); advance(); return }
+                if step.cue == .bell { gong.play(named: "takt", soft: step.soft == true); advance(); return }
                 if step.cue != .rest { gong.play(named: soundName(for: Phase(step.cue))) }
                 // Notify about phase change for Live Activity update
                 onPhaseChanged(Phase(step.cue))

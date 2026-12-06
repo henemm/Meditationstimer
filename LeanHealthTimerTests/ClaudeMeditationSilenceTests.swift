@@ -10,6 +10,7 @@
 //  `endGong`). So uebersetzt die Datei gegen den heutigen Code; rot ist sie, weil der Leser heute jede Lieferung mit
 //  Stille-Abschnitt verwirft. Die Ablehnungsfaelle (text, bell.soft, leere Folge, nur Halten) stehen jeweils neben einer
 //  gueltigen Gegenprobe, damit sie nicht schon deshalb gruen sind, weil heute alles mit Stille abgelehnt wird.
+//  #212 (S5): testLeserLehntTextUndSoftAb bewusst umgestellt zu testLeserLiestTextUndSoft (text und bell.soft gueltig).
 //
 
 import XCTest
@@ -133,21 +134,32 @@ final class ClaudeMeditationSilenceTests: XCTestCase {
         XCTAssertEqual(try stored(off)["endGong"] as? Bool, false, "endGong false muss gespeichert werden")
     }
 
-    // MARK: - Ablehnung: text und bell.soft
+    // MARK: - text und bell.soft (S5 #212, bewusst umgestellt)
 
-    /// Verhalten: Ein Stille-Abschnitt mit Glocke wird angenommen; derselbe Abschnitt mit `text` (S5) oder mit
-    /// `bell.soft` (S5) wird abgelehnt.
-    func testLeserLehntTextUndSoftAb() throws {
+    /// Verhalten (umgestellt durch #212, Spec "Bewusst umgestellte Tests"): Ein Stille-Abschnitt mit `text` und mit
+    /// `bell.soft` wird gelesen; abgelehnt werden `text` ueber 300 Zeichen, leerer `text` und 31 Abschnitte.
+    func testLeserLiestTextUndSoft() throws {
         let ok = silence(300, title: "Sitzen", bell: ["atStart": true, "everyMinutes": 1])
         XCTAssertNoThrow(try read(envelope(item([ok]))), "Gegenprobe: Stille mit Glocke und Titel muss gelesen werden")
 
         var withText = ok
         withText["text"] = "Spuere den Atem."
-        XCTAssertThrowsError(try read(envelope(item([withText]))), "text im Abschnitt muss abgelehnt werden (S5)")
+        XCTAssertNoThrow(try read(envelope(item([withText]))), "text im Stille-Abschnitt muss gelesen werden (S5)")
 
         var withSoft = ok
         withSoft["bell"] = ["atStart": true, "soft": true]
-        XCTAssertThrowsError(try read(envelope(item([withSoft]))), "bell.soft muss abgelehnt werden (S5)")
+        XCTAssertNoThrow(try read(envelope(item([withSoft]))), "bell.soft muss gelesen werden (S5)")
+
+        var tooLong = ok
+        tooLong["text"] = String(repeating: "a", count: 301)
+        XCTAssertThrowsError(try read(envelope(item([tooLong]))), "text ueber 300 Zeichen muss abgelehnt werden")
+
+        var empty = ok
+        empty["text"] = ""
+        XCTAssertThrowsError(try read(envelope(item([empty]))), "leerer text muss abgelehnt werden")
+
+        XCTAssertThrowsError(try read(envelope(item(Array(repeating: silence(60), count: 31)))),
+                             "31 Abschnitte muessen abgelehnt werden")
     }
 
     // MARK: - Ablehnung: leere Folge, nur Halten

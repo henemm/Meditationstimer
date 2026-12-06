@@ -1,0 +1,158 @@
+{
+  "description": "31 Abschnitte; erlaubt sind 1 bis 30 (S5, #212).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b11",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          },
+          {
+            "type": "silence",
+            "seconds": 60
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "LIST_SIZE",
+        "path": "/items/0/sections"
+      }
+    ],
+    "reason": "Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30.",
+    "remedy": "Kürze die Folge oder fasse Abschnitte zusammen.",
+    "schemaRejects": true
+  }
+}

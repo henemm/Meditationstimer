@@ -227,7 +227,8 @@ func applyBreath(_ b: ClaudeBreath, from d: ClaudeDelivery, to state: inout Clau
             AtemView.BreathSection(inhale: $0.inhaleSeconds, holdIn: $0.holdInSeconds, exhale: $0.exhaleSeconds,
                                    holdOut: $0.holdOutSeconds, rounds: $0.rounds, untilTap: $0.untilTap ? true : nil,
                                    silenceSeconds: $0.silenceSeconds, bellAtStart: $0.bellAtStart ? true : nil,
-                                   bellEveryMinutes: $0.bellEveryMinutes, title: $0.title)  // #211: Stille, Glocken, Titel
+                                   bellEveryMinutes: $0.bellEveryMinutes, title: $0.title,  // #211: Stille, Glocken, Titel
+                                   text: $0.text, bellSoft: $0.bellSoft ? true : nil)  // #212: Satz, leise Glocke
         }
         preset = preset.withSections((0..<(b.rounds ?? 1)).flatMap { _ in round })
     }

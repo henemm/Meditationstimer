@@ -43,6 +43,8 @@ struct FlowStep: Codable, Equatable {
     var reps: Int? = nil
     /// #166: Seite eines beidseitigen Arbeitsschritts; nil wird nicht kodiert.
     var side: StepSide? = nil
+    /// #212: leise Glocke (nur bei `bell`); nil wird nicht kodiert.
+    var soft: Bool? = nil
 }
 
 /// Ein Muster aus Schritten, das `rounds`-mal laeuft.
@@ -83,12 +85,13 @@ extension FlowSpec {
     }
 
     /// #211: Stille = [Glocke bei `bellAtStart`] + stille `rest`-Stuecke mit `bell`-Schritten (Dauer 0) dazwischen;
-    /// keine Glocke am Abschnittsende (`IntervalBells.offsets`).
+    /// keine Glocke am Abschnittsende (`IntervalBells.offsets`). #212: `bellSoft` macht alle Glocken des Abschnitts leise.
     private static func silence(_ total: Int, _ s: AtemView.BreathSection) -> FlowSection {
-        var steps: [FlowStep] = s.bellAtStart == true ? [FlowStep(cue: .bell, seconds: 0)] : []
+        let bell = FlowStep(cue: .bell, seconds: 0, text: nil, say: nil, soft: s.bellSoft == true ? true : nil)
+        var steps: [FlowStep] = s.bellAtStart == true ? [bell] : []
         var previous = 0
         for o in IntervalBells.offsets(durationSeconds: total, everySeconds: (s.bellEveryMinutes ?? 0) * 60) {
-            steps += [FlowStep(cue: .rest, seconds: o - previous), FlowStep(cue: .bell, seconds: 0)]
+            steps += [FlowStep(cue: .rest, seconds: o - previous), bell]
             previous = o
         }
         steps.append(FlowStep(cue: .rest, seconds: total - previous))

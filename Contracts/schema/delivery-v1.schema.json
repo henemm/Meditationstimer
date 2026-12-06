@@ -597,7 +597,7 @@
         "sections": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 5,
+          "maxItems": 30,
           "items": {
             "oneOf": [
               {
@@ -671,6 +671,9 @@
         },
         "title": {
           "$ref": "#/$defs/name"
+        },
+        "text": {
+          "$ref": "#/$defs/text300"
         }
       }
     },
@@ -701,11 +704,17 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 60
+            },
+            "soft": {
+              "type": "boolean"
             }
           }
         },
         "title": {
           "$ref": "#/$defs/name"
+        },
+        "text": {
+          "$ref": "#/$defs/text300"
         }
       }
     },

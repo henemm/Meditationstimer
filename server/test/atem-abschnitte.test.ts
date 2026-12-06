@@ -115,7 +115,7 @@ const wimWith = (edit: (p: Doc) => void): Doc => { const p = deep(wimHof()); edi
 const sec = (inhale: number, exhale: number, over: Doc = {}): Doc => ({ inhaleSeconds: inhale, exhaleSeconds: exhale, ...over });
 
 const rejections: [string, Doc, string, RegExp?][] = [
-  ["sechs Abschnitte", wimWith((p) => { p.rounds = 1; p.sections = Array.from({ length: 6 }, () => sec(4, 6)); }), "/items/0/sections", /6 Abschnitte.*1 bis 5/s],
+  ["31 Abschnitte (S5, Grenze 30)", wimWith((p) => { p.rounds = 1; p.sections = Array.from({ length: 31 }, () => sec(4, 6)); }), "/items/0/sections", /31 Abschnitte.*1 bis 30/s],
   ["sections und flache Atemzeiten zugleich", wimWith((p) => { p.inhaleSeconds = 4; p.exhaleSeconds = 4; }), "/items/0", /sections.*Atemzeiten/s],
   ["Halten bis Tippen mit weiterem Feld", wimWith((p) => { p.sections[1] = { untilTap: true, inhaleSeconds: 4 }; }), "/items/0/sections/1", /untilTap.*inhaleSeconds/s],
   ["untilTap false", wimWith((p) => { p.sections[1] = { untilTap: false }; }), "/items/0/sections/1/untilTap", /nur „true“/],
@@ -123,7 +123,7 @@ const rejections: [string, Doc, string, RegExp?][] = [
   ["ausgerollt 32 Abschnitte", wimWith((p) => { p.rounds = 8; p.sections = [sec(1, 1), { untilTap: true }, sec(1, 1), { untilTap: true }]; }), "/items/0/sections", /32/],
   ["Gesamtzeit über 3600 s", wimWith((p) => { p.rounds = 2; p.sections = [sec(31, 31, { rounds: 30 }), { untilTap: true }]; }), "/items/0", /3720/],
   ["display nicht circle", wimWith((p) => { p.display = "rings"; }), "/items/0/display", /nur „circle“/],
-  ["text im Abschnitt (S5)", wimWith((p) => { p.sections[0].text = "Atme ruhig."; }), "/items/0/sections/0/text", /nicht vorgesehen/],
+  ["text im Abschnitt über 300 Zeichen (S5)", wimWith((p) => { p.sections[0].text = "A".repeat(301); }), "/items/0/sections/0/text", /länger als 300/],
 ];
 for (const [label, input, path, extra] of rejections) {
   test(`Ablehnung: ${label} -> isError, Pfad ${path}, Ausweg, nichts gespeichert`, async (t) => {
@@ -134,5 +134,21 @@ for (const [label, input, path, extra] of rejections) {
     assert.match(text, /Ausweg:/);
     if (extra !== undefined) assert.match(text, extra);
     assert.deepEqual(await listDeliveries(pool, HENNING), []);
+  });
+}
+
+// 4. Seit S5 (#212) angenommen: sechs Abschnitte und ein Satz im Atem-Abschnitt
+
+for (const [label, input] of [
+  ["sechs Abschnitte", wimWith((p) => { p.rounds = 1; p.sections = Array.from({ length: 6 }, () => sec(4, 6)); })],
+  ["text im Atem-Abschnitt", wimWith((p) => { p.sections[0].text = "Atme ruhig."; })],
+] as const) {
+  test(`S5: ${label} wird angenommen und mit /2 gespeichert`, async (t) => {
+    const pool = await migrated(t);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "breath_create", input);
+    assert.equal(isError, false, text);
+    const doc = (await stored(pool, JSON.parse(text).deliveryId)).delivery as Doc;
+    assert.equal(doc.format, "hhhaven.delivery/2");
+    assert.deepEqual(validateDelivery(doc).errors, []);
   });
 }

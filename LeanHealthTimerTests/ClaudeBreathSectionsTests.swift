@@ -7,6 +7,7 @@
 //  Lieferungen kommen aus Contracts/deliveries/valid/ und invalid/. Geprueft wird nur ueber bestehende Schnittstellen
 //  (ClaudeDelivery.read, apply, AtemView.Preset, FlowSpec(preset)), damit die Datei gegen den heutigen Code uebersetzt.
 //  Bestandsschutz (heute gruen, bleibt gruen): testBestandBoxBleibtUnveraendert.
+//  #212 (S5): Ablehnung von sechs Abschnitten bewusst umgestellt (sechs gueltig, 31 abgelehnt; Faelle inline gebaut).
 //
 
 import XCTest
@@ -123,13 +124,20 @@ final class ClaudeBreathSectionsTests: XCTestCase {
         XCTAssertEqual(preset2.display, .circle, "lokale Darstellung bleibt ohne display")
     }
 
-    // MARK: - AC-9: Leser lehnt ab
+    // MARK: - AC-9: Leser lehnt ab (Grenze 30 seit S5 #212, bewusst umgestellt)
 
-    /// Verhalten: Der Leser nimmt Wim-Hof an und lehnt sechs Abschnitte sowie sections zusammen mit flachen Zeiten ab.
-    func testLeserLehntSechsAbschnitteUndBeidesZugleichAb() throws {
+    /// Verhalten (umgestellt durch #212): Der Leser nimmt Wim-Hof und sechs Abschnitte an, lehnt 31 Abschnitte sowie
+    /// sections zusammen mit flachen Zeiten ab.
+    func testLeserLiestSechsAbschnitteLehntEinunddreissigUndBeidesZugleichAb() throws {
         XCTAssertNoThrow(try ClaudeDelivery.read(try fixtureData("valid", "breath-wim-hof-runden.json")), "Wim-Hof muss lesbar sein")
-        XCTAssertThrowsError(try ClaudeDelivery.read(try fixtureData("invalid", "breath-sections-six.json")),
-                             "sechs Abschnitte muessen abgelehnt werden")
+        let section: Json = ["inhaleSeconds": 4, "exhaleSeconds": 6, "rounds": 1]
+        func sections(_ n: Int) -> Json {
+            ["kind": "breath", "itemId": "claude.abschnitte-212", "revision": 1, "name": "Viele Abschnitte", "symbol": "🌬",
+             "sections": Array(repeating: section, count: n)]
+        }
+        let (_, six) = try applied(try read(envelope(sections(6))))
+        XCTAssertEqual(six.sections?.count, 6, "sechs Abschnitte muessen gelesen werden (Grenze 30)")
+        XCTAssertThrowsError(try read(envelope(sections(31))), "31 Abschnitte muessen abgelehnt werden")
         XCTAssertThrowsError(try ClaudeDelivery.read(try fixtureData("invalid", "breath-sections-and-flat.json")),
                              "sections zusammen mit flachen Atemzeiten muessen abgelehnt werden")
     }

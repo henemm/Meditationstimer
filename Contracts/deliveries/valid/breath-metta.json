@@ -1,0 +1,66 @@
+{
+  "description": "Metta: 4 Stille-Abschnitte à 240 s mit Satz, leise Glocke am Anfang, Schlussgong, 960 s (S5, #212).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5a1e2b3c-4d5e-4f60-8a71-b2c3d4e5f602",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Metta-Meditation mit einem Satz je Kreis.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.metta",
+        "revision": 1,
+        "name": "Metta",
+        "symbol": "💗",
+        "description": "Gute Wünsche in vier Kreisen.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sich selbst",
+            "text": "Möge ich glücklich sein. Möge ich in Frieden sein.",
+            "seconds": 240,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Nahestehende",
+            "text": "Mögest du glücklich sein. Mögest du in Frieden sein.",
+            "seconds": 240,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Fremde",
+            "text": "Mögen auch Menschen, die ich nicht kenne, glücklich sein.",
+            "seconds": 240,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Alle Wesen",
+            "text": "Mögen alle Wesen glücklich und frei sein.",
+            "seconds": 240,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

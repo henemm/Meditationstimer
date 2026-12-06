@@ -1,0 +1,2210 @@
+
+> test:local
+> ./scripts/test-local.sh
+
+Postgres on 127.0.0.1:61442, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.o6yeBHg98y
+
+> typecheck
+> tsc --noEmit
+
+
+> test
+> node --test 'test/*.test.ts'
+
+✔ AC-1: all migrations apply once, and the account tables exist (424.239541ms)
+✔ AC-2: findOrCreate gives one account per apple_sub, also when called at the same time (263.187583ms)
+✔ AC-3: createSession hands out 43-character tokens and stores only their SHA-256 (335.7795ms)
+✔ AC-4/AC-5: resolveSession finds a valid session, refreshes it, and ends only the one session (404.799667ms)
+✔ AC-6: createSession for an unknown account is refused by the foreign key (298.541459ms)
+✔ AC-7/AC-8/AC-10: deleteAccount removes every row of the account and leaves the other one untouched (275.329ms)
+✔ deleteAccount: zwei token-zeilen kommen als sortierte liste, konto ganz weg (233.162958ms)
+✔ deleteAccount: ohne token-zeile und unbekanntes konto (197.798041ms)
+✔ delete: rundweg mit client_id (276.580291ms)
+✔ accounts: delete nimmt oauth zeilen mit (259.219875ms)
+✔ AC-12: the account functions write nothing to the console, and an error names neither token nor apple_sub (322.518917ms)
+✔ tuer: erstes konto schliesst die tuer, vorhandenes bleibt nutzbar (359.216916ms)
+✔ tuer: gleichzeitige erstanmeldungen ergeben genau ein konto (491.67225ms)
+✔ tuer: liste entscheidet, auch ueber vorhandene konten (216.341334ms)
+✔ tuer: allowedSubsFromEnv liest streng und nennt nie den wert (0.483833ms)
+✔ sitzungsablauf: innerhalb der frist gilt (214.603916ms)
+✔ sitzungsablauf: abgelaufen ist null (213.567917ms)
+✔ sitzungsablauf: grenze genau 90 tage (274.951208ms)
+✔ sitzungsablauf: benutzung verlaengert (269.965083ms)
+✔ sitzungsablauf: abgelaufene wird nicht belebt (292.014209ms)
+✔ sitzungsablauf: je sitzung (296.98425ms)
+✔ sitzungsablauf: logout und delete mit abgelaufener sitzung (303.814083ms)
+2026-12-06T13:49:29.642Z listening
+2026-12-06T13:49:29.844Z migrated
+✔ kreuz: gueltige app-sitzung an /mcp -> 401 mit www-authenticate (377.602084ms)
+2026-12-06T13:49:30.012Z listening
+2026-12-06T13:49:30.273Z migrated
+✔ kreuz: claude-access- und refresh-token an den app-tueren -> 401 (365.26575ms)
+2026-12-06T13:49:30.381Z listening
+2026-12-06T13:49:30.782Z migrated
+✔ kreuz: claude-token von A sieht und aendert nur A, app-sitzung von A holt nichts von B (512.939709ms)
+2026-12-06T13:49:29.594Z listening
+2026-12-06T13:49:29.772Z migrated
+✔ mcp revisionen: initialize wird in allen drei Revisionen beantwortet (224.074042ms)
+2026-12-06T13:49:29.811Z listening
+2026-12-06T13:49:30.041Z migrated
+✔ claude code: loopback-ruecksprung mit port wird abgelehnt, ohne weiterleitung (254.255041ms)
+2026-12-06T13:49:30.065Z listening
+2026-12-06T13:49:30.344Z migrated
+✔ proxy: x-forwarded-proto bestimmt das secure-cookie, der aussteller bleibt der konfigurierte origin (296.126833ms)
+2026-12-06T13:49:30.361Z listening
+2026-12-06T13:49:30.757Z migrated
+✔ es256: der aussteller kennt nur ES256 und claudes dokument ohne angabe wird angenommen (414.094542ms)
+2026-12-06T13:49:29.616Z listening
+2026-12-06T13:49:29.820Z migrated
+2026-12-06T13:49:29.827Z account refused
+✔ tuer app: fremdes konto wird abgewiesen, nichts gespeichert (245.962167ms)
+2026-12-06T13:49:29.851Z listening
+2026-12-06T13:49:30.122Z migrated
+2026-12-06T13:49:30.137Z account refused
+✔ tuer web: fremdes konto wird abgewiesen, nichts gespeichert (332.776708ms)
+2026-12-06T13:49:30.183Z listening
+2026-12-06T13:49:30.510Z migrated
+2026-12-06T13:49:30.521Z account refused
+2026-12-06T13:49:30.538Z account refused
+✔ tuer ohne liste: erstes konto, danach nur noch dieses, ueber beide wege (412.663084ms)
+2026-12-06T13:49:30.600Z listening
+2026-12-06T13:49:30.933Z migrated
+✔ ende zu ende: dasselbe konto ueber app und web, claude liefert, app holt ab (453.40375ms)
+2026-12-06T13:49:31.050Z listening
+2026-12-06T13:49:31.269Z migrated
+✔ verbindung trennen: alles des kontos weg, 401 fuer sitzung und claude-token, anderes konto unberuehrt (315.097459ms)
+✔ Goldendateien der App sind vorhanden und Fassung 2 (3.459916ms)
+✔ Dienst nimmt empty.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (6.956208ms)
+✔ Dienst nimmt full.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.998541ms)
+✔ Dienst nimmt limits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.775ms)
+✔ Dienst lehnt veränderte Kopien von full.json je mit Begründung ab (1.629792ms)
+✔ /app/transcript: ungültiges UTF-8 (0xFF) -> 400, nie 500, nichts gespeichert (209.4795ms)
+✔ /app/transcript: \u0000 in einem Wert -> 400, nie 500, nichts gespeichert (191.461375ms)
+✔ /app/transcript: \u0000 in einem Schlüssel -> 400, nie 500, nichts gespeichert (270.75125ms)
+✔ /app/transcript: einzelnes Surrogat \ud800 tief verschachtelt in einem Wert -> 400, nie 500, nichts gespeichert (279.135209ms)
+✔ /app/transcript: einzelnes Surrogat \ud800 in einem Schlüssel -> 400, nie 500, nichts gespeichert (404.0395ms)
+✔ /app/deliveries/result: ungültiges UTF-8 (0xFF) -> 400, nie 500, Lieferung bleibt claimed (344.652917ms)
+✔ /app/deliveries/result: \u0000 in einem Wert -> 400, nie 500, Lieferung bleibt claimed (253.6425ms)
+✔ /app/deliveries/result: \u0000 in einem Schlüssel -> 400, nie 500, Lieferung bleibt claimed (266.262667ms)
+✔ /app/deliveries/result: einzelnes Surrogat \ud800 tief verschachtelt in einem Wert -> 400, nie 500, Lieferung bleibt claimed (191.041417ms)
+✔ /app/deliveries/result: einzelnes Surrogat \ud800 in einem Schlüssel -> 400, nie 500, Lieferung bleibt claimed (300.051459ms)
+✔ /app/deliveries/claim: Körper mit \u0000 oder ungültigem UTF-8 -> 400, nie 500 (202.598458ms)
+✔ Routen: die drei Schluessel sind da (247.843084ms)
+✔ /app/transcript: GET gibt 405 (201.6345ms)
+✔ /app/transcript: ohne Konto 401, vor Geraetepruefung (258.540583ms)
+✔ /app/transcript: 405 kommt vor 401 (309.230084ms)
+✔ /app/deliveries/claim: GET gibt 405 (427.733208ms)
+✔ /app/deliveries/claim: ohne Konto 401, vor Geraetepruefung (292.858333ms)
+✔ /app/deliveries/claim: 405 kommt vor 401 (270.555ms)
+✔ /app/deliveries/result: GET gibt 405 (216.586208ms)
+✔ /app/deliveries/result: ohne Konto 401, vor Geraetepruefung (185.114042ms)
+✔ /app/deliveries/result: 405 kommt vor 401 (303.91125ms)
+✔ /app/deliveries/claim: fehlender X-Device 400 (227.272167ms)
+✔ /app/deliveries/claim: X-Device keine UUID 400 (293.710209ms)
+✔ /app/deliveries/claim: 400 (Geraet) kommt vor 415 (335.408709ms)
+✔ /app/deliveries/result: fehlender X-Device 400 (315.085625ms)
+✔ /app/deliveries/result: X-Device keine UUID 400 (220.839125ms)
+✔ /app/deliveries/result: 400 (Geraet) kommt vor 415 (221.313375ms)
+✔ /app/transcript: kein application/json gibt 415, vor 413 (222.077167ms)
+✔ /app/transcript: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (195.53675ms)
+✔ /app/transcript: kein JSON gibt 400 ohne Inhalt aus dem Koerper (245.826167ms)
+✔ /app/deliveries/claim: kein application/json gibt 415, vor 413 (272.313792ms)
+✔ /app/deliveries/claim: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (299.834167ms)
+✔ /app/deliveries/claim: kein JSON gibt 400 ohne Inhalt aus dem Koerper (276.00275ms)
+✔ /app/deliveries/result: kein application/json gibt 415, vor 413 (320.234625ms)
+✔ /app/deliveries/result: Koerper ueber 256 KiB gibt 413, vor 400 (Form) (244.444542ms)
+✔ /app/deliveries/result: kein JSON gibt 400 ohne Inhalt aus dem Koerper (222.297083ms)
+✔ /app/transcript: gueltig gibt 204 und wird gespeichert (218.6395ms)
+✔ /app/transcript: ungueltige Form gibt 400, nichts gespeichert, Antwort ohne Inhalte (248.729167ms)
+✔ /app/transcript: generatedAt am 30. Februar gibt 400 (nicht 500), nichts gespeichert (268.1625ms)
+✔ /app/transcript: aeltere oder gleich alte gibt 204 ohne Wirkung (278.637875ms)
+✔ /app/transcript: Konto kommt aus appAccount (449.740125ms)
+✔ /app/deliveries/claim: 204 wenn nichts wartet (471.321167ms)
+✔ /app/deliveries/claim: 200 mit deliveryId und delivery, aelteste zuerst (482.585917ms)
+✔ /app/deliveries/claim: fremdes Konto sieht nichts (82.385875ms)
+✔ /app/deliveries/result: accepted gibt 204 und Zustand accepted (85.7745ms)
+✔ /app/deliveries/result: rejected mit errors gibt 204 und speichert sie (85.660583ms)
+✔ /app/deliveries/result: fremdes Geraet gibt 409 (118.445958ms)
+✔ /app/deliveries/result: zweites Ergebnis gibt 409 (75.216292ms)
+✔ /app/deliveries/result: fremdes Konto gibt 409 (63.390708ms)
+✔ /app/deliveries/result: errors an accepted gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (61.287708ms)
+✔ /app/deliveries/result: rejected ohne errors gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (38.296584ms)
+✔ /app/deliveries/result: rejected mit leerer errors-Liste gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (164.396833ms)
+✔ /app/deliveries/result: 101 Fehler gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (82.794958ms)
+✔ /app/deliveries/result: message ueber 300 Zeichen gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (121.884208ms)
+✔ /app/deliveries/result: leere message gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (161.399791ms)
+✔ /app/deliveries/result: fehlendes code gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (140.358333ms)
+✔ /app/deliveries/result: unbekannter outcome gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (102.436042ms)
+✔ /app/deliveries/result: fehlender outcome gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (127.734292ms)
+✔ /app/deliveries/result: fehlende deliveryId gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (140.148833ms)
+✔ /app/deliveries/result: Koerper kein Objekt gibt 400, Lieferung bleibt claimed, ohne Inhalte in der Antwort (116.356958ms)
+✔ /app/deliveries/result: genau 100 Fehler und message mit 300 Zeichen sind erlaubt (142.214458ms)
+✔ Parallele Abholung ueber die Route: jede Lieferung hoechstens einmal (123.188208ms)
+✔ Claim Format AC-1: ohne Header nur v1, danach 204, v2 bleibt waiting (95.114958ms)
+✔ Claim Format AC-2: Header 1,2 liefert beide in Altersreihenfolge, dann 204 (65.894ms)
+✔ Claim Format: Header 2 liefert nur v2 (80.1965ms)
+✔ Claim Format AC-6: Header "leer" gibt nie 400, Auswahl nur v1 (76.245708ms)
+✔ Claim Format AC-6: Header "abc" gibt nie 400, Auswahl nur v1 (76.135125ms)
+✔ Claim Format AC-6: Header "1;2" gibt nie 400, Auswahl nur v1 (76.053083ms)
+✔ Claim Format AC-6: Header "-1" gibt nie 400, Auswahl nur v1 (52.61525ms)
+✔ Claim Format AC-6: Header "3" gibt nie 400, Auswahl nur v1 (75.717125ms)
+✔ Claim Format AC-6: Header "1,,2x" gibt nie 400, Auswahl nur v1 (76.358208ms)
+✔ Claim Format AC-6: Header "2000 Zeichen" gibt nie 400, Auswahl nur v1 (70.274292ms)
+✔ Claim Format AC-6: Header "2, 1" gibt nie 400, Auswahl v1 und v2 (68.089042ms)
+✔ Claim Format AC-6: Header "1,2" gibt nie 400, Auswahl v1 und v2 (54.820125ms)
+✔ Claim Format AC-6: Header "1,1,2" gibt nie 400, Auswahl v1 und v2 (54.714958ms)
+✔ Claim Format AC-7: fremdes Konto, fehlende Konto- und Geraetekennung unveraendert (128.882292ms)
+✔ deliveryFormats AC-6: ohne Header (0.197ms)
+✔ deliveryFormats AC-6: leer (0.051834ms)
+✔ deliveryFormats AC-6: abc (0.026042ms)
+✔ deliveryFormats AC-6: ;; (0.022ms)
+✔ deliveryFormats AC-6: 1;2 (0.022583ms)
+✔ deliveryFormats AC-6: -1 (0.017875ms)
+✔ deliveryFormats AC-6: 3 (0.015084ms)
+✔ deliveryFormats AC-6: 0 (0.015458ms)
+✔ deliveryFormats AC-6: 1,,2x (0.018333ms)
+✔ deliveryFormats AC-6: 1 (0.021041ms)
+✔ deliveryFormats AC-6: 2 (0.021708ms)
+✔ deliveryFormats AC-6: 1,2 (0.015875ms)
+✔ deliveryFormats AC-6: 2, 1 (0.013583ms)
+✔ deliveryFormats AC-6:  1 , 2  (0.022459ms)
+✔ deliveryFormats AC-6: 1,1,2,2 (0.019ms)
+✔ deliveryFormats AC-6: 2000 Zeichen (0.018583ms)
+✔ deliveryFormats AC-6: 2000 Zeichen mit 2 (0.017458ms)
+✔ secret: kopf, nutzlast, signatur (1.829708ms)
+✔ secret: je aufruf neu, manipulation fällt auf (0.33ms)
+✔ fehlbedienung: wirft ohne netz (0.393583ms)
+✔ redeem: anfrage (23.662459ms)
+✔ redeem: erfolg (3.475041ms)
+✔ redeem: apple-fehler und status (Fallliste) (4.587167ms)
+✔ redeem: malformed 200 (Fallliste) (26.419916ms)
+✔ redeem: id_token geprüft (Fallliste) (21.712458ms)
+✔ redeem: unavailable und zeitlimit (Fallliste) (23.828541ms)
+✔ revoke: anfrage (0.785375ms)
+✔ revoke: erfolg (0.356709ms)
+✔ revoke: apple-fehler und status (Fallliste) (1.839167ms)
+✔ revoke: unavailable und zeitlimit (Fallliste) (3.202166ms)
+✔ revoke fehlbedienung: wirft ohne netz (0.536ms)
+✔ reason: feste menge, keine geheimnisse (5.062833ms)
+✔ silence (21.692709ms)
+✔ revoke: silence (3.358542ms)
+✔ redeem: app-formular bytegleich ohne redirect_uri (0.903042ms)
+✔ redeem: redirect_uri nur mit option, leer wirft (1.387834ms)
+✔ redeem: id_token aud gleich web-id (1.565833ms)
+✔ client: web-id zugelassen, fremde id wirft (0.483417ms)
+✔ authorizeUrl: parameter vollständig, ohne scope (0.447917ms)
+✔ authorizeUrl: nonce passt zu verifyIdentityToken (1.122709ms)
+✔ authorizeUrl: wirft ohne web-id und bei leeren feldern (0.11425ms)
+✔ appleReturnUrl: origin plus fester pfad (0.099625ms)
+✔ silence: web-bausteine (1.019ms)
+✔ cache: laden und wiederverwenden (11.191166ms)
+✔ kid: unbekannt lädt einmal nach (0.298792ms)
+✔ sperre: 59 s und 60 s (0.266333ms)
+✔ parallel: ein Abruf (3.628667ms)
+✔ fehlschlag: ohne Cache (1.46125ms)
+✔ fehlschlag: alter Cache bleibt (14.451916ms)
+✔ sperre: auch nach Fehlschlag (1.444ms)
+✔ ttl: nach einer Stunde neuer Stand (1.535208ms)
+✔ ttl: abgelaufen und Abruf misslingt (0.332583ms)
+✔ rotation: entfernter kid (0.11975ms)
+✔ einträge: ungültige übersprungen (0.087708ms)
+✔ fetch: url und signal (0.305041ms)
+✔ zusammenspiel: verifyIdentityToken (6.314042ms)
+✔ silence und feste Werte (3.1525ms)
+✔ roundtrip: blobform (0.854583ms)
+✔ attack: manipuliert, falsch, zu kurz (0.506ms)
+✔ attack: kein Buffer (0.129583ms)
+✔ decrypt: schlüssellänge (0.075ms)
+✔ decrypt: 29 Byte (0.064917ms)
+✔ encrypt: wirft bei Fehleingabe (0.406ms)
+✔ encrypt: iv je blob verschieden (10.653167ms)
+✔ encrypt: kein klartext im blob (0.157083ms)
+✔ store: überschreibt (158.078667ms)
+✔ store: gleiches paar ersetzt blob und created_at (240.182125ms)
+✔ store: anderer client steht daneben und beruehrt die erste zeile nicht (211.187458ms)
+✔ vault fehlbedienung: client_id (269.157625ms)
+✔ store: unbekanntes konto (329.707584ms)
+✔ store: rundweg ueber deleteAccount mit zwei clients (385.433458ms)
+✔ store: blob gehört zum konto (292.206125ms)
+✔ silence (282.988709ms)
+✔ config: gültige Umgebung (2.046792ms)
+✔ config: fehlend und ungültig (1.645584ms)
+✔ verify: aud im erfolg (2.575083ms)
+✔ verify: gültiges Token (2.01225ms)
+✔ attack: malformed (1.327125ms)
+✔ attack: alg none (1.148916ms)
+✔ attack: HS256 mit öffentlichem Schlüssel (0.405375ms)
+✔ attack: ES256 (0.134708ms)
+✔ attack: kid und Schlüsselsuche (1.62625ms)
+✔ attack: JWK mit fremdem alg oder kty (1.180125ms)
+✔ attack: Signatur (2.339833ms)
+✔ attack: iss (2.318833ms)
+✔ attack: aud (3.833458ms)
+✔ attack: abgelaufen (4.067542ms)
+✔ attack: iat (2.741541ms)
+✔ attack: nonce (5.374583ms)
+✔ reasons: feste Liste (0.145416ms)
+✔ verify: fehlerformen (0.047417ms)
+✔ silence (2.411792ms)
+✔ config: web-id leer (0.275084ms)
+✔ config: web-id gültig und nicht in clientIds (0.076166ms)
+✔ config: web-id gleich app-id oder mit komma wirft (0.281792ms)
+✔ verify: web-token ohne audiences abgelehnt (0.607375ms)
+✔ verify: web-token mit audiences angenommen (0.599791ms)
+✔ verify: app-token mit web-audiences abgelehnt, Standard unverändert (1.123ms)
+✔ auth: web-token am app-weg abgelehnt (1.093542ms)
+✔ breath_create: Wim-Hof-Runden (sections, untilTap, display, Folgerunden) wird angenommen und mit /2 gespeichert (263.231208ms)
+✔ breath_create: gespeicherter Eintrag zu s2-wim-hof-runden.json gleicht valid/breath-wim-hof-runden.json (ohne Kennungen und Zeitstempel) (241.546834ms)
+✔ breath_create: Anhalte-Tabelle (5 Abschnitte) wird angenommen und mit /2 gespeichert (284.543333ms)
+✔ breath_create: Abendatem mit Kreis (2 Abschnitte, display) wird angenommen und mit /2 gespeichert (420.563125ms)
+✔ breath_create: flache Atemübung mit display circle wird angenommen und mit /2 gespeichert (340.500625ms)
+✔ breath_create: flache Atemübung ohne sections und display bleibt hhhaven.delivery/1 (Bestand) (215.810125ms)
+✔ Claim AC-4: App mit Header 1 bekommt die Atemübung mit Abschnitten nicht, sie bleibt waiting; mit 1,2 schon (295.051917ms)
+✖ Ablehnung: 31 Abschnitte (S5, Grenze 30) -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (194.957875ms)
+✔ Ablehnung: sections und flache Atemzeiten zugleich -> isError, Pfad /items/0, Ausweg, nichts gespeichert (286.236958ms)
+✔ Ablehnung: Halten bis Tippen mit weiterem Feld -> isError, Pfad /items/0/sections/1, Ausweg, nichts gespeichert (217.251333ms)
+✔ Ablehnung: untilTap false -> isError, Pfad /items/0/sections/1/untilTap, Ausweg, nichts gespeichert (306.432625ms)
+✔ Ablehnung: kein Atem-Abschnitt -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (339.126291ms)
+✔ Ablehnung: ausgerollt 32 Abschnitte -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (323.331792ms)
+✔ Ablehnung: Gesamtzeit über 3600 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (224.8845ms)
+✔ Ablehnung: display nicht circle -> isError, Pfad /items/0/display, Ausweg, nichts gespeichert (218.851417ms)
+✖ Ablehnung: text im Abschnitt über 300 Zeichen (S5) -> isError, Pfad /items/0/sections/0/text, Ausweg, nichts gespeichert (217.01125ms)
+✖ S5: sechs Abschnitte wird angenommen und mit /2 gespeichert (201.445625ms)
+✖ S5: text im Atem-Abschnitt wird angenommen und mit /2 gespeichert (227.80225ms)
+✔ auth: rundweg anmelden (248.260625ms)
+✔ auth: zweite anmeldung ersetzt schluessel nur je client (265.175375ms)
+✔ auth: fremde sub wird abgewiesen, kein konto, keine sitzung, kein token (388.746083ms)
+✔ auth: eingabe abgelehnt, nichts angefasst (324.598708ms)
+✔ auth: identity-token abgelehnt (289.377125ms)
+✔ auth: einloesen scheitert, nichts abgelegt (268.349042ms)
+✔ auth: sub weicht ab (214.161667ms)
+✔ auth: createSession zuletzt (228.30175ms)
+✔ auth: ohne apple-konfiguration (258.781042ms)
+✔ auth: abmelden (274.570583ms)
+✔ auth: bearerToken (0.305167ms)
+✔ auth: stille und einheitliche ablehnung (313.759542ms)
+✔ auth: rundweg loeschen (364.743375ms)
+✔ auth: loeschen widerruft einmal (265.427375ms)
+✔ auth: loeschen beruehrt kein anderes konto (219.107209ms)
+✔ auth: loeschen abgelehnt, nichts angefasst (220.954959ms)
+✔ auth: loeschen rennen (199.724417ms)
+✔ auth: zwei loeschungen gleichzeitig (217.702167ms)
+✔ auth: loeschen widerruft app und web token je mit eigener client_id (282.904292ms)
+✔ auth: ein widerruf scheitert, der andere laeuft, 204 und genau ein failed (292.049917ms)
+✔ auth: web token ohne webClientId wird uebersprungen ohne netz (303.322334ms)
+✔ auth: zwei loeschungen gleichzeitig mit zwei tokens, widerrufe nur einmal (296.692333ms)
+✔ auth: widerruf scheitert, konto weg (5299.922959ms)
+✔ auth: widerruf entfaellt je zeile, keine zeile genau ein skipped (105.476458ms)
+✔ auth: log ohne geheimnisse (123.347833ms)
+✔ auth: stille und einheitliche ablehnung loeschen (78.264084ms)
+2026-12-06T13:49:41.078Z listening
+2026-12-06T13:49:41.137Z migrated
+✔ auth: loeschen datenbankfehler (135.124583ms)
+✔ Abholen: aelteste zuerst, in Reihenfolge des Eingangs, dann leer (268.158708ms)
+✔ Abholen: ohne Lieferungen undefined (219.463458ms)
+✔ Abholen: dieselbe Lieferung nie an zwei Geraete (232.758125ms)
+✔ Rueckholung: nach mehr als 10 min ohne Ergebnis wieder abholbar, davor nicht (243.23275ms)
+✔ Rueckholung: das neue Geraet haelt die Lieferung, das alte bekommt conflict (396.3225ms)
+✔ Parallel: 5 Geraete, 3 Lieferungen, jede hoechstens einmal (333.886916ms)
+✔ Ergebnis: accepted vom haltenden Geraet, Zustand accepted, zweites Ergebnis conflict (273.576084ms)
+✔ Ergebnis: rejected speichert die Fehler (269.245417ms)
+✔ Ergebnis: fremdes Geraet bekommt conflict, Zustand bleibt claimed (215.488542ms)
+✔ Ergebnis: nicht abgeholte oder unbekannte Lieferung gibt conflict (228.752917ms)
+✔ Verlauf: delivery_events enthaelt waiting, claimed, accepted mit Geraet beim Abholen (257.089666ms)
+✔ Ueberholen: aus waiting true, Zustand superseded, nie abholbar (277.025459ms)
+✔ Ueberholen: aus claimed, accepted, rejected und bei unbekannter Kennung false (313.725708ms)
+✔ Ueberholen: zweites Mal false (355.277209ms)
+✔ Liste: Zustand, Zeitpunkte, Dokument; Filter und Limit (266.329625ms)
+✔ Konten getrennt: fremde Lieferung nicht abholbar, meldbar, sichtbar oder ueberholbar (215.406709ms)
+✔ Konten getrennt: Rueckholung gilt nicht fuer fremdes Konto (217.212542ms)
+✔ Format v2 AC-1: ohne Formatmeldung bekommt die App nur v1, v2 bleibt waiting (207.347541ms)
+✔ Format v2 AC-3: aeltere v2 blockiert die juengere v1 nicht, v2 bleibt unveraendert ohne neues Ereignis (221.432667ms)
+✔ Format v2 AC-2: Meldung [v1, v2] holt beide in Altersreihenfolge, dann leer (281.289416ms)
+✔ Format v2 AC-4: Meldung [v2] holt nur die v2-Lieferung, v1 bleibt waiting (267.078917ms)
+✔ Format v2 AC-5: Rueckholung einer v1 nach 10 min mit Meldung v1 (287.198291ms)
+✔ Format v2 AC-5: zurueckholbare v2 geht nicht an Geraet ohne Meldung oder mit v1, wohl mit v2 (289.316416ms)
+✔ Format v2: Konten bleiben mit Formatfilter getrennt (298.873208ms)
+✔ testSchlafCheckWirdAngenommenTrackerCreate: Skala mit Notiz, ohne mode, Umschlag /2, besteht den Prüfer (268.983459ms)
+✔ testAbendrueckblickMitQuestionWirdAngenommenChallengeCreate: 14 Fragen kind question, Umschlag /2 (255.2985ms)
+✔ testDankbarkeitWirdAngenommen: Antwort Notiz, Umschlag /2 (420.3265ms)
+✔ testSchlafCheckNurAnAppsMitFassung2: Header 1 bekommt ihn nicht (bleibt waiting), 1,2 schon (325.462542ms)
+✔ testSkalaMax7WirdAbgelehntMitFeldpfadUndAusweg (250.963417ms)
+✔ testUnbekannteAntwortartWirdAbgelehnt (288.639542ms)
+✔ testTextOhneAnswerWirdAbgelehnt (190.901209ms)
+✔ testQuestionFeldBeiKindQuestionWirdAbgelehnt (239.912208ms)
+✔ testAnswerMitModeWirdAbgelehnt: mit answer ist mode verboten, nichts gespeichert (266.141416ms)
+✔ testBestandOhneAnswerBleibtFassung1: Zähler ohne neue Felder bleibt hhhaven.delivery/1 (288.75625ms)
+✔ testDehnenEinfuehrenWirdAngenommen: drei Stufen 3, 4 und 7 Tage (306.400292ms)
+✔ testMeditationEinuebenWirdAngenommen: drei Stufen 7, 7 und 14 Tage (287.379875ms)
+✔ testAbendroutineWirdAngenommen: drei Stufen 5, 7 und 9 Tage, Moment evening (408.253292ms)
+✔ testSiebenStufenWerdenAbgelehntMitFeldpfadUndAusweg (331.418875ms)
+✔ testMehrAlsNeunzigTageWerdenAbgelehntMitFeldpfadUndAusweg (262.949417ms)
+✔ Türen im Betrieb: Prozess nach Migration -> /mcp (POST, GET) und /app/deliveries/claim ohne Anmeldung 401, GET /app/transcript 405 (668.181333ms)
+2026-12-06T13:49:29.833Z listening
+2026-12-06T13:49:30.103Z migrated
+✔ AC-1 (S1): after ready, /health answers 200 with exactly five keys (296.223583ms)
+2026-12-06T13:49:30.122Z listening
+2026-12-06T13:49:30.126Z migrate failed, retrying (1/20)
+2026-12-06T13:49:30.178Z migrate failed, retrying (2/20)
+2026-12-06T13:49:30.231Z migrate failed, retrying (3/20)
+2026-12-06T13:49:30.283Z migrate failed, retrying (4/20)
+2026-12-06T13:49:30.336Z migrate failed, retrying (5/20)
+2026-12-06T13:49:30.388Z migrate failed, retrying (6/20)
+2026-12-06T13:49:30.444Z migrate failed, retrying (7/20)
+2026-12-06T13:49:30.498Z migrate failed, retrying (8/20)
+2026-12-06T13:49:30.552Z migrate failed, retrying (9/20)
+2026-12-06T13:49:30.605Z migrate failed, retrying (10/20)
+2026-12-06T13:49:30.659Z migrate failed, retrying (11/20)
+2026-12-06T13:49:30.712Z migrate failed, retrying (12/20)
+2026-12-06T13:49:30.765Z migrate failed, retrying (13/20)
+2026-12-06T13:49:30.817Z migrate failed, retrying (14/20)
+2026-12-06T13:49:30.870Z migrate failed, retrying (15/20)
+2026-12-06T13:49:30.922Z migrate failed, retrying (16/20)
+2026-12-06T13:49:30.974Z migrate failed, retrying (17/20)
+2026-12-06T13:49:31.027Z migrate failed, retrying (18/20)
+2026-12-06T13:49:31.085Z migrate failed, retrying (19/20)
+✔ AC-2 (S1): without a database /health and a gated route answer 503, ready is refused, close does not throw (1014.79275ms)
+2026-12-06T13:49:31.140Z listening
+2026-12-06T13:49:31.408Z migrated
+✔ AC-3 (B2a-1): a gated route answers 200 after ready (280.05975ms)
+2026-12-06T13:49:31.420Z listening
+2026-12-06T13:49:31.644Z migrated
+✔ AC-4 (S1): an unknown path answers 404 and counts in the next /health (236.261541ms)
+2026-12-06T13:49:31.656Z listening
+2026-12-06T13:49:31.841Z migrated
+✔ AC-5 (S1): terminated pool connections leave the process alive and /health recovers within 5 s, without error text (200.260209ms)
+2026-12-06T13:49:31.857Z listening
+2026-12-06T13:49:32.134Z migrated
+✔ AC-6 (S1): close ends server and pool, a second close does not throw, keep-alive does not hold it (289.094542ms)
+✔ AC-7 (S1): ErrorWindow trips only above half of at least 20 answers and forgets after five minutes (0.207333ms)
+2026-12-06T13:49:32.145Z listening
+2026-12-06T13:49:32.398Z migrated
+✔ AC-8 (S1): /health turns 503 on a high error rate and recovers when the window passes (273.243458ms)
+✔ AC-9 (S1): a database that never answers gives 503 with db down within a second, no exception (51.406ms)
+✔ AC-10 (S1): no error text, URL or connection data in any answer or log line; every log line starts ISO (526.621583ms)
+✔ process: starts, migrates, answers /health and ends cleanly on SIGTERM with ISO log lines (636.67625ms)
+✔ process: without DATABASE_URL it exits 1 and names only the variable (311.065292ms)
+2026-12-06T13:49:33.945Z listening
+2026-12-06T13:49:34.135Z migrated
+✔ einhaengen: body ueber 1 mib 413 (202.971ms)
+2026-12-06T13:49:34.148Z listening
+2026-12-06T13:49:34.392Z migrated
+✔ einhaengen: luegende content-length (258.920208ms)
+2026-12-06T13:49:34.407Z listening
+2026-12-06T13:49:34.659Z migrated
+✔ einhaengen: 413 kippt health nicht (301.670958ms)
+2026-12-06T13:49:34.709Z listening
+2026-12-06T13:49:34.980Z migrated
+✔ einhaengen: /health is not replaceable by extraRoutes (280.936625ms)
+2026-12-06T13:49:34.990Z listening
+2026-12-06T13:49:35.276Z migrated
+✔ einhaengen: the log never throws (604.137208ms)
+✔ Werkzeugliste: challenge_create ist da und nicht schreibgeschützt (378.418875ms)
+✔ challenge_create ohne Konto: „kein Konto“ (224.856708ms)
+✔ challenge_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (294.547208ms)
+✔ challenge_create: Impuls ohne Nachfrage und Start heute sind gültig (191.5505ms)
+✔ challenge_create: sieben Stufen -> isError mit Pfad /items/0/stages, nichts gespeichert (295.036166ms)
+✔ challenge_create: Impulse zu wenig -> isError mit Pfad /items/0/stages/0/content/impulses, nichts gespeichert (209.00075ms)
+✔ challenge_create: Start zwei Tage in der Vergangenheit -> isError mit Pfad /items/0/startDate, nichts gespeichert (317.92125ms)
+✔ challenge_create: Start 40 Tage in der Zukunft -> isError mit Pfad /items/0/startDate, nichts gespeichert (340.090166ms)
+✔ challenge_create: 31. November -> isError mit Pfad /items/0/startDate, nichts gespeichert (322.180667ms)
+✔ challenge_create: Stufe 91 Tage -> isError mit Pfad /items/0/stages/0/days, nichts gespeichert (226.959167ms)
+✔ challenge_create: Titel leer -> isError mit Pfad /items/0/title, nichts gespeichert (218.759708ms)
+✔ challenge_create: moment unbekannt -> isError mit Pfad /items/0/stages/0/content/impulses/0/moment, nichts gespeichert (220.780084ms)
+✔ challenge_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (196.167416ms)
+✔ challenge_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (242.736084ms)
+✔ challenge_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (273.869583ms)
+✔ catalog kind challenge: Challenge mit id, name und origin (294.958583ms)
+✔ show: zeigt eine Challenge (279.949083ms)
+✔ forms: Art challenge mit Grenzen 90 (Tage), 300 (Impuls), 120 (Nachfrage) (320.402792ms)
+✔ Server-Anweisung: Grundregel 10 wörtlich und Ausgelassene Tage sind neutral (238.609041ms)
+✔ overview: counts.challenge zählt Challenges je Herkunft (198.93275ms)
+✔ overview: aktive Challenge, die in 2 Tagen endet, meldet challenge_ending mit Kennung (222.320042ms)
+✔ overview: endet am letzten Tag heute oder morgen -> challenge_ending (246.48225ms)
+✔ overview: endet erst in 3 Tagen -> keine Meldung challenge_ending (267.69075ms)
+✔ overview: Verlängerung (extendedBy) verschiebt das Ende, dann keine Meldung (277.533208ms)
+✔ overview: zurückgezogene Challenge, die bald endet, meldet nichts (470.493083ms)
+✔ history.challenges: Felder, Zählung, aktueller Tag und Notizen mit Impuls-Text (472.575625ms)
+✔ history.challenges: ohne Notizen ist notes leer, und es erscheinen keine fremden Felder (466.177542ms)
+✔ history.challenges: Notiz steht nur, wenn sie in progress steht (Nachfrage-Text des Impulses ist keine Notiz) (97.326208ms)
+✔ history.challenges: day ist höchstens totalDays + extendedBy (82.827834ms)
+✔ history.challenges: nur Challenges, deren Zeitraum den Abfragezeitraum berührt (Grenzen einschließlich) (87.359125ms)
+✔ history.challenges: ohne Challenges in der Abschrift eine leere Liste (118.049208ms)
+✔ item_update einer wartenden Challenge: neue Fassung Revision 2 als gültige Lieferung (248.224791ms)
+✔ item_update einer Challenge aus der Abschrift: Revision 2 (162.867167ms)
+✔ item_withdraw einer Challenge aus der Abschrift: Rücknahme-Lieferung (88.619042ms)
+✔ item_update einer laufenden Challenge (Start vor 5 Tagen) mit unverändertem startDate: Revision 2 (121.831ms)
+✔ item_update einer laufenden Challenge mit anderem vergangenen startDate: Fehler START_IN_PAST (159.233833ms)
+✔ Werkzeugliste: tracker_create ist da und nicht schreibgeschützt (300.7625ms)
+✔ tracker_create ohne Konto: „kein Konto“ (220.638583ms)
+✔ tracker_create: Zähler mit Tagesziel -> Antwort und gespeicherte Lieferung besteht den Prüfer (180.270959ms)
+✔ tracker_create: Zähler ohne Tagesziel -> Antwort und gespeicherte Lieferung besteht den Prüfer (302.162417ms)
+✔ tracker_create: Ja/Nein -> Antwort und gespeicherte Lieferung besteht den Prüfer (239.259ms)
+✔ tracker_create: Saboteur Bewusstsein -> Antwort und gespeicherte Lieferung besteht den Prüfer (333.976542ms)
+✔ tracker_create: Saboteur Vermeiden -> Antwort und gespeicherte Lieferung besteht den Prüfer (364.574ms)
+✔ tracker_create: Stufen mit Joker und Tagesbeginn -> Antwort und gespeicherte Lieferung besteht den Prüfer (278.794875ms)
+✔ tracker_create: Stufen ohne Joker -> Antwort und gespeicherte Lieferung besteht den Prüfer (206.943875ms)
+✔ tracker_create: Name leer -> isError mit Pfad /items/0/name, nichts gespeichert (222.997292ms)
+✔ tracker_create: Name 41 Zeichen -> isError mit Pfad /items/0/name, nichts gespeichert (222.811625ms)
+✔ tracker_create: type unbekannt -> isError mit Pfad /items/0/type, nichts gespeichert (211.98325ms)
+✔ tracker_create: mode passt nicht zum Typ -> isError mit Pfad /items/0/mode, nichts gespeichert (269.370417ms)
+✔ tracker_create: dailyGoal 0 -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (272.259375ms)
+✔ tracker_create: dailyGoal 101 -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (288.982292ms)
+✔ tracker_create: dailyGoal bei yesNo -> isError mit Pfad /items/0/dailyGoal, nichts gespeichert (302.690959ms)
+✔ tracker_create: levels fehlen bei mode levels -> isError mit Pfad /items/0/levels, nichts gespeichert (300.3735ms)
+✔ tracker_create: levels ohne Erfolgsstufe -> isError mit Pfad /items/0/levels, nichts gespeichert (244.618833ms)
+✔ tracker_create: nur eine Stufe -> isError mit Pfad /items/0/levels, nichts gespeichert (229.30375ms)
+✔ tracker_create: sechs Stufen -> isError mit Pfad /items/0/levels, nichts gespeichert (239.97325ms)
+✔ tracker_create: Stufenname doppelt -> isError mit Pfad /items/0/levels/1/name, nichts gespeichert (264.890833ms)
+✔ tracker_create: joker ohne levels -> isError mit Pfad /items/0/joker, nichts gespeichert (277.412291ms)
+✔ tracker_create: joker earnEveryDays 31 -> isError mit Pfad /items/0/joker/earnEveryDays, nichts gespeichert (275.349084ms)
+✔ tracker_create: joker maxOnHand 11 -> isError mit Pfad /items/0/joker/maxOnHand, nichts gespeichert (702.86275ms)
+✔ tracker_create: dayStartHour 24 -> isError mit Pfad /items/0/dayStartHour, nichts gespeichert (738.265917ms)
+✔ tracker_create: dayStartHour ohne levels -> isError mit Pfad /items/0/dayStartHour, nichts gespeichert (403.061084ms)
+✔ tracker_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (76.404583ms)
+✔ tracker_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (137.167208ms)
+✔ tracker_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (77.9625ms)
+✔ tracker_create mit Feld healthKit (keine Kopplung an Apple Health) -> isError, nichts gespeichert (138.625375ms)
+✔ item_update: Claude-Tracker aus der Abschrift -> Revision 2 als gültige Lieferung (180.593667ms)
+✔ item_update: wartende tracker_create-Lieferung -> Revision 2 als gültige Lieferung (124.912791ms)
+✔ item_update: eigener und eingebauter Tracker -> isError „Nur eigene“, nichts gespeichert (134.309083ms)
+✔ challenge_create: mehrere Stufen mit Impuls- und Ziel-Stufen -> gültige Lieferung (123.335292ms)
+✔ challenge_create: sechs Stufen gültig, sieben abgelehnt mit Pfad /items/0/stages (123.402625ms)
+✔ challenge_create: Ziel-Stufe auf Tracker aus der Abschrift (Claude, eigen, builtin.noalc) (124.420083ms)
+✔ challenge_create: Ziel-Stufe auf Tracker einer wartenden tracker_create-Lieferung (121.310375ms)
+✔ challenge_create: Ziel-Stufe auf unbekannten Tracker -> isError mit Pfad, nichts gespeichert (119.966791ms)
+✔ challenge_create: Summe der Tage 91 -> isError mit Pfad /items/0, nichts gespeichert (82.172625ms)
+✔ challenge_create: Ziel mit 181 Minuten -> isError mit Pfad /items/0/stages/0/content/goal/minutes, nichts gespeichert (64.415208ms)
+✔ challenge_create: Ziel mit 0 Minuten -> isError mit Pfad /items/0/stages/0/content/goal/minutes, nichts gespeichert (81.390542ms)
+✔ challenge_create: Ziel-Art unbekannt -> isError mit Pfad /items/0/stages/0/content/goal/type, nichts gespeichert (75.585792ms)
+✔ challenge_create: Ziel-Stufe mit Impulsliste -> isError mit Pfad /items/0/stages/0/content/impulses, nichts gespeichert (75.530334ms)
+✔ challenge_create: Ziel-Stufe ohne goal -> isError mit Pfad /items/0/stages/0/content/goal, nichts gespeichert (76.80325ms)
+✔ catalog kind tracker: Zeilen {id, name, origin, type, mode} (64.460333ms)
+✔ show: zeigt einen Tracker mit Stufen bzw. Tagesziel (76.407417ms)
+✔ forms: Art tracker mit Grenzen und Werten, Art challenge mit Ziel-Arten (75.761209ms)
+✔ overview: counts.tracker zählt Tracker je Herkunft (69.678583ms)
+✔ overview.building: ohne Gewohnheiten count 0, limit 2, keine Meldung (71.434125ms)
+✔ overview.building: Claude-Tracker mit deliveredAt vor höchstens 66 Tagen zählt, mit Eintrag {id, name, kind, since} (55.870291ms)
+✔ overview.building: Tracker mit deliveredAt vor 67 Tagen zählt nicht (49.8245ms)
+✔ overview.building: zurückgenommener Claude-Tracker zählt nicht (63.157459ms)
+✔ overview.building: eigene und eingebaute Tracker zählen nicht (65.123875ms)
+✔ overview.building: aktive Claude-Challenge mit Ziel-Stufe, nicht beendet, zählt (kind challenge) (37.716334ms)
+✔ overview.building: beendete Challenge mit Ziel-Stufe zählt nicht (37.953959ms)
+✔ overview.building: Challenge nur mit Impuls-Stufen zählt nicht (40.48525ms)
+✔ overview.building: zurückgezogene Challenge mit Ziel-Stufe zählt nicht (41.798125ms)
+✔ overview.building: Tracker und Challenge zählen zusammen (49.011916ms)
+✔ overview: building_limit erst ab zwei, bei einer Gewohnheit keine Meldung (83.9565ms)
+✔ overview: bei drei Gewohnheiten weiterhin eine Meldung building_limit, count 3 (36.330083ms)
+✔ Keine Sperre: bei zwei laufenden Gewohnheiten werden tracker_create und challenge_create trotzdem angenommen (46.266834ms)
+✔ Server-Anweisung: Grundregel zu höchstens zwei neuen Gewohnheiten und tracker_create (36.840083ms)
+✔ history.challenges: goals wie in der Abschrift (Ziel-Stufe, nur Summe) (41.211125ms)
+✔ overview.building: aktiver Claude-Tracker mit mode awareness zählt nicht (42.486833ms)
+✔ overview.building: aktive Claude-Tracker mit avoidance bzw. counter zählen (99.06925ms)
+✔ history: Werkzeug ist da und schreibgeschützt markiert (313.50575ms)
+✔ Server-Anweisung nennt history (189.98575ms)
+✔ history ohne Konto: „kein Konto“ (259.164542ms)
+✔ history ohne Abschrift: Ablehnung „noch keine Abschrift“ (246.108084ms)
+✔ history bei Abschrift Fassung 1: Ablehnung mit Hinweis zu aktualisieren (296.679125ms)
+✔ history: Vorgabe sind die letzten 30 Tage bis generatedAt (326.419709ms)
+✔ history: from und to gelten einschließlich (UTC-Tage) (318.441ms)
+✔ history: ältere Einheiten bis 90 Tage sind mit explizitem from erreichbar (252.877167ms)
+✔ history: Filter kind und programId (219.116459ms)
+✔ history: neueste zuerst, unabhängig von der Reihenfolge in der Abschrift (213.385583ms)
+✔ history: höchstens 200 Einheiten, count nennt alle 250 Treffer (206.584083ms)
+✔ history: Einheit trägt programName aus der Abschrift, Rückmeldung und Dauer (224.412292ms)
+✔ history: fehlt der Baustein in der Abschrift, steht die Einheit ohne programName da (286.9265ms)
+✔ history: summary.byKind zählt Einheiten, beendete und Minuten (eine Nachkommastelle) (270.218875ms)
+✔ history: summary.byProgram nach count absteigend, dann Name, mit Durchschnitt und Rückmeldungen (305.555459ms)
+✔ history: streaks stehen wie in der Abschrift in der Antwort (306.516041ms)
+✔ history: ungültige Eingaben werden mit Ausweg abgelehnt (282.734416ms)
+✔ history: Konten sind getrennt (193.763333ms)
+✔ overview: Fassung 1 meldet history_missing, Fassung 2 nicht (470.726458ms)
+✔ history: zusätzliche Felder in Einheit, Rückmeldung und Serie erscheinen nicht in der Antwort (259.51ms)
+✔ Werkzeugliste: die fünf Lesewerkzeuge sind da und schreibgeschützt markiert (215.89275ms)
+✔ Server-Anweisung: alle elf Grundregeln und die zwei Zusätze stehen drin (278.270416ms)
+✔ Ohne Konto: jedes der fünf Werkzeuge lehnt mit „kein Konto“ ab (266.413625ms)
+✔ overview ohne Abschrift: Meldung no_transcript, eingebaute Übungen aus dem Katalog, sonst 0 (321.826667ms)
+✔ overview mit Abschrift: Zählung je Art und Herkunft wie in full.json, generatedAt, bei Fassung 1 nur history_missing (362.870167ms)
+✔ overview mit Abschrift Fassung 2: keine Meldung history_missing (274.727917ms)
+✔ overview: eine abgelehnte Lieferung erscheint als Meldung rejected mit deliveryId (205.997125ms)
+✔ overview: eine vor über 14 Tagen abgelehnte Lieferung meldet sich nicht mehr (224.6585ms)
+✔ overview: eine über 24 h wartende Lieferung meldet waiting_long, eine frische nicht (212.418042ms)
+✔ overview: Abschrift älter als 7 Tage meldet transcript_old, jünger nicht (499.006416ms)
+✔ overview: Reihenfolge der Meldungen ist abgelehnt, lange wartend, Abschrift (265.145125ms)
+✔ catalog ohne Abschrift: eingebaute Übungen mit Kategorie und Hinweis, Programme leer (301.442666ms)
+✔ catalog mit Abschrift: Filter origin trennt eigene und Claude-Übungen (288.069459ms)
+✔ catalog: Suche ignoriert Groß-/Kleinschreibung und Akzente, alle Wörter müssen vorkommen (308.495458ms)
+✔ catalog: Programme mit Schrittzahl und Dauer = Runden × Σ(Arbeit + Pause) (223.012125ms)
+✔ catalog: Atemübungen mit Herkunft und Dauer (225.4235ms)
+✔ catalog: nach Name sortiert und auf höchstens 100 Einträge begrenzt (512.803042ms)
+✔ show: Programm aus der Abschrift vollständig, mit Stand und Herkunft (269.899916ms)
+✔ show: eingebaute Übung ohne Abschrift kommt aus dem Katalog (281.1155ms)
+✔ show: pending nennt wartende Lieferungen zu diesem Baustein, aber keine fremden oder erledigten (689.826917ms)
+✔ show: unbekannte Kennung wird abgelehnt und verweist auf catalog (483.956875ms)
+✔ forms: alle vier Arten mit Grenzen aus dem Lieferformat (106.904625ms)
+✔ forms: die neun Kategorien mit deutschem Namen (83.518834ms)
+✔ forms: mit kind nur die gewünschte Art (72.304583ms)
+✔ delivery_status: Zustände nach außen, mit Fehlern und Inhalt kurz (137.320709ms)
+✔ delivery_status: neueste zuerst, höchstens 20 (79.555ms)
+✔ delivery_status: einzelne Lieferung per deliveryId, unbekannte wird abgelehnt (57.900292ms)
+✔ delivery_status: ein fremdes Konto sieht nichts, auch nicht per deliveryId (64.210959ms)
+✔ Werkzeugliste: reminder_create ist da und nicht schreibgeschützt (256.87525ms)
+✔ reminder_create ohne Konto: „kein Konto“ (280.023625ms)
+✔ reminder_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (290.081625ms)
+✔ reminder_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (329.155083ms)
+✔ reminder_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (328.034041ms)
+✔ reminder_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (259.029292ms)
+✔ Bezug: eingebautes und Claude-Programm aus der Abschrift sind gültig (223.263042ms)
+✔ Bezug: Programm aus wartender Lieferung (program_create) ist gültig (213.37025ms)
+✔ Bezug: unbekanntes Programm -> isError mit Pfad /items/0/target/programId (205.766208ms)
+✔ Bezug: Atemübung aus Abschrift und aus wartender Lieferung gültig, unbekannte abgelehnt mit Pfad …/breathId (228.668333ms)
+✔ Grenze: bei 5 aktiven in der Abschrift ist die 6. erlaubt, die 7. abgelehnt (Text mit „sechs“ und item_withdraw), nichts gespeichert (281.212959ms)
+✔ Grenze: wartende Lieferungen zählen mit (ohne Abschrift: 6 gehen, die 7. nicht) (276.834625ms)
+✔ Grenze: abgeschaltete und zurückgezogene Erinnerungen in der Abschrift zählen nicht (300.998917ms)
+✔ Grenze: eine Erinnerung mit wartender Rücknahme zählt nicht (300.62475ms)
+✔ Grenze: item_update einer bestehenden Erinnerung bei voller Grenze ist erlaubt (280.463958ms)
+✔ Grenze: eigene Erinnerungen zählen nicht (193.241541ms)
+✔ Grenze: Konten sind getrennt (226.018459ms)
+✔ catalog kind reminder: eigene und Claude-Erinnerungen mit id, name, origin, time, weekdays, target (237.828167ms)
+✔ show: zeigt eine Erinnerung (268.309166ms)
+✔ forms: Art reminder mit lookbackHours 1–24 und den Wochentagen (299.540625ms)
+✔ overview: Erinnerungen je Herkunft und activeClaudeReminders (447.258542ms)
+✔ Server-Anweisung: höchstens sechs Erinnerungen, laden ein und mahnen nicht (486.562458ms)
+✔ item_update einer wartenden Erinnerung: neue Fassung Revision 2 als gültige Lieferung (721.30425ms)
+✔ item_withdraw einer Erinnerung aus der Abschrift: Rücknahme-Lieferung (404.416458ms)
+✔ Ein Schreiber: 6 gleichzeitige item_update mit gleicher basedOnRevision -> genau 1 Erfolg, 5 mal „neu lesen“, eine Lieferung Revision + 1 (350.715458ms)
+✔ Ein Schreiber: 6 gleichzeitige item_withdraw auf einen aktiven Abschrift-Baustein -> genau eine Rücknahme-Lieferung (242.362334ms)
+✔ Ein Schreiber: gleichzeitige Aufrufe zweier Konten blockieren sich nicht, beide gelingen (328.480708ms)
+✔ Doppelte Rücknahme: zweimal nacheinander auf aktiven Abschrift-Baustein -> zweite „schon bereit“, nur eine Lieferung (367.610125ms)
+✔ Doppelte Rücknahme: erste Rücknahme claimed, Abschrift zeigt noch active -> zweite „schon bereit“ (266.13825ms)
+✔ Doppelte Rücknahme: erste Rücknahme accepted, Abschrift zeigt noch active -> zweite „schon bereit“ (216.001834ms)
+✔ Doppelte Rücknahme (Paket): zweimal nacheinander -> zweite „schon bereit“, nur eine Rücknahme (221.061792ms)
+✔ Doppelte Rücknahme (Paket): erste Rücknahme claimed, Abschrift zeigt noch active -> zweite „schon bereit“ (223.194167ms)
+✔ Doppelte Rücknahme (Paket): erste Rücknahme accepted, Abschrift zeigt noch active -> zweite „schon bereit“ (194.343042ms)
+✔ Dienstfeld: exercise_define mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (244.730292ms)
+✔ Dienstfeld: exercise_define mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (274.769833ms)
+✔ Dienstfeld: exercise_define mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (299.018667ms)
+✔ Dienstfeld: program_create mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (299.668917ms)
+✔ Dienstfeld: program_create mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (316.725125ms)
+✔ Dienstfeld: program_create mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (247.277291ms)
+✔ Dienstfeld: breath_create mit kind in der Eingabe -> isError „kind … weglassen“, nichts gespeichert (225.674ms)
+✔ Dienstfeld: breath_create mit itemId in der Eingabe -> isError „itemId … weglassen“, nichts gespeichert (204.642125ms)
+✔ Dienstfeld: breath_create mit revision in der Eingabe -> isError „revision … weglassen“, nichts gespeichert (264.587584ms)
+✔ Dienstfeld: item_update mit kind in fields -> isError „kind … weglassen“, nichts Neues gespeichert (279.509708ms)
+✔ Dienstfeld: item_update mit itemId in fields -> isError „itemId … weglassen“, nichts Neues gespeichert (277.81525ms)
+✔ Dienstfeld: item_update mit revision in fields -> isError „revision … weglassen“, nichts Neues gespeichert (728.317208ms)
+✔ Kontosperre: item_update wartet auf die Sperre des eigenen Kontos, nach COMMIT gelingt der Aufruf (788.773667ms)
+✔ Kontosperre: exercise_define wartet auf die Sperre des eigenen Kontos, nach COMMIT gelingt der Aufruf (404.318583ms)
+✔ Kontosperre: Sperre eines anderen Kontos blockiert nicht (57.992208ms)
+✔ Werkzeugliste: sechs Lieferwerkzeuge sind da und nicht schreibgeschützt markiert, die Lesewerkzeuge bleiben (387.821959ms)
+✔ Ohne Konto: alle sechs Lieferwerkzeuge lehnen mit „kein Konto“ ab und speichern nichts (284.122375ms)
+✔ exercise_define: Antwort mit deliveryId, itemId, Revision 1, waiting; gespeichert als gültiges Lieferformat (205.780875ms)
+✔ program_create: gespeichert als gültiges Lieferformat mit den eingereichten Feldern (221.123041ms)
+✔ breath_create: gespeichert als gültiges Lieferformat mit den eingereichten Feldern (224.262125ms)
+✔ Slug: „Rücken Übung ß“ wird zu claude.ruecken-uebung-ss-xxxxxx (212.473292ms)
+✔ Slug: Sonderzeichen und Leerraum werden zu einem einzelnen Bindestrich, Rand-Bindestriche entfallen (263.711208ms)
+✔ Slug: höchstens 40 Zeichen (40 × „ü“ ergibt 20 × „ue“) (266.976ms)
+✔ Zwei Aufrufe mit demselben Namen (Programm) ergeben verschiedene itemIds und deliveryIds (279.199625ms)
+✔ Paket: Name wird zum Umschlag-Paket {packageId, name} (294.029292ms)
+✔ Paket: gleicher Name in anderer Schreibweise ergibt dieselbe packageId (323.793666ms)
+✔ Ablehnung: workSeconds 601 -> isError mit Pfad /items/0/steps/0/workSeconds und Ausweg, nichts gespeichert (241.673ms)
+✔ Ablehnung: unbekannte Kategorie -> isError mit Pfad /items/0/category und Ausweg, nichts gespeichert (227.449ms)
+✔ Ablehnung: Übung ohne Wirkung -> isError mit Pfad /items/0/effect und Ausweg, nichts gespeichert (246.850125ms)
+✔ Ablehnung: unbekannte builtin-Übung im Schritt -> isError mit Pfad /items/0/steps/0/exerciseId und Ausweg, nichts gespeichert (257.690166ms)
+✔ Ablehnung: Name wie eingebaute Übung -> isError mit Pfad /items/0/name und Ausweg, nichts gespeichert (278.275667ms)
+✔ Ablehnung: Atemübung mit 0 Sekunden Einatmen -> isError mit Pfad /items/0/inhaleSeconds und Ausweg, nichts gespeichert (272.022792ms)
+✔ Ablehnung: ungültiger why (zu lang) -> isError mit Pfad /why und Ausweg, nichts gespeichert (718.163292ms)
+✔ Bezug: Programm mit Übung aus einer früheren, noch wartenden exercise_define-Lieferung ist gültig (756.953ms)
+✔ Bezug: Programm mit own.*-Übung aus der Abschrift ist gültig (400.626958ms)
+✔ Bezug: Programm mit unbekannter own.*-Übung wird abgelehnt, nichts gespeichert (150.313125ms)
+✔ Bezug: ohne Abschrift ist own.* unbekannt und wird abgelehnt (94.847833ms)
+✔ Bezug: Übung aus der Abschrift (Name vergeben) kann nicht erneut als neue Übung definiert werden (120.924ms)
+✔ Gleichlauf valid/breath-abendatem-kreis.json: wird angenommen (148.529083ms)
+✔ Gleichlauf valid/breath-anhalte-tabelle.json: wird angenommen (153.627667ms)
+✔ Gleichlauf valid/breath-bounds.json: wird angenommen (120.770125ms)
+✔ Gleichlauf valid/breath-einschlafen-still.json: wird angenommen (128.582625ms)
+✔ Gleichlauf valid/breath-gehmeditation.json: wird angenommen (139.896792ms)
+✖ Gleichlauf valid/breath-koerperreise-am-abend.json: wird angenommen (116.175875ms)
+✔ Gleichlauf valid/breath-kreis-flach.json: wird angenommen (137.437916ms)
+✖ Gleichlauf valid/breath-leitsatz-tag.json: wird angenommen (120.581208ms)
+✖ Gleichlauf valid/breath-metta.json: wird angenommen (100.729292ms)
+✔ Gleichlauf valid/breath-minimal.json: wird angenommen (66.959292ms)
+✖ Gleichlauf valid/breath-muskelentspannung.json: wird angenommen (77.334417ms)
+✔ Gleichlauf valid/breath-sitzen-ausklang.json: wird angenommen (76.854667ms)
+✔ Gleichlauf valid/breath-stille-kurz.json: wird angenommen (65.110541ms)
+✔ Gleichlauf valid/breath-total-1h.json: wird angenommen (64.288542ms)
+✔ Gleichlauf valid/breath-wim-hof-runden.json: wird angenommen (76.627292ms)
+✔ Gleichlauf valid/breath-zazen-25.json: wird angenommen (76.947167ms)
+✔ Gleichlauf valid/breath.json: wird angenommen (75.864667ms)
+✔ Gleichlauf valid/created-at-millis.json: wird angenommen (66.424292ms)
+✔ Gleichlauf valid/delivery-id-short.json: wird angenommen (70.684333ms)
+✔ Gleichlauf valid/exercise-minimal.json: wird angenommen (55.756958ms)
+✔ Gleichlauf valid/exercise-with-notes.json: wird angenommen (54.826917ms)
+✔ Gleichlauf valid/number-as-float-integral.json: wird angenommen (50.206959ms)
+✔ Gleichlauf valid/own-exercise-reference.json: wird angenommen (64.864834ms)
+✔ Gleichlauf valid/program-bounds-high.json: wird angenommen (61.8395ms)
+✔ Gleichlauf valid/program-bounds-low.json: wird angenommen (37.918ms)
+✔ Gleichlauf valid/program-builtin.json: wird angenommen (39.511458ms)
+✔ Gleichlauf valid/program-huefte-oeffnen.json: wird angenommen (40.996625ms)
+✔ Gleichlauf valid/program-kraft-zu-hause.json: wird angenommen (44.3575ms)
+✔ Gleichlauf valid/program-physio-ruecken.json: wird angenommen (49.344ms)
+✔ Gleichlauf valid/program-rounds-99.json: wird angenommen (37.763458ms)
+✔ Gleichlauf valid/program-steps-40.json: wird angenommen (38.981125ms)
+✔ Gleichlauf valid/program-total-4h.json: wird angenommen (44.399292ms)
+✔ Gleichlauf valid/symbol-16.json: wird angenommen (40.510834ms)
+✔ Gleichlauf valid/symbol-zwj.json: wird angenommen (39.699125ms)
+✔ Gleichlauf valid/text-limits.json: wird angenommen (43.489666ms)
+✔ Gleichlauf valid/update-with-context.json: wird angenommen (39.94375ms)
+✔ Gleichlauf invalid/breath-bell-every-61.json: wird mit erwartetem Pfad abgelehnt (54.67625ms)
+✔ Gleichlauf invalid/breath-bell-in-breath-section.json: wird mit erwartetem Pfad abgelehnt (51.796708ms)
+✔ Gleichlauf invalid/breath-bell-soft.json: wird mit erwartetem Pfad abgelehnt (32.839083ms)
+✔ Gleichlauf invalid/breath-display-not-circle.json: wird mit erwartetem Pfad abgelehnt (25.375958ms)
+✔ Gleichlauf invalid/breath-endgong-not-bool.json: wird mit erwartetem Pfad abgelehnt (27.684125ms)
+✔ Gleichlauf invalid/breath-exhale-61.json: wird mit erwartetem Pfad abgelehnt (31.255333ms)
+✔ Gleichlauf invalid/breath-exhale-zero.json: wird mit erwartetem Pfad abgelehnt (32.534292ms)
+✔ Gleichlauf invalid/breath-hold-in-61.json: wird mit erwartetem Pfad abgelehnt (36.488375ms)
+✔ Gleichlauf invalid/breath-hold-in-negative.json: wird mit erwartetem Pfad abgelehnt (31.112833ms)
+✔ Gleichlauf invalid/breath-hold-out-61.json: wird mit erwartetem Pfad abgelehnt (22.739042ms)
+✔ Gleichlauf invalid/breath-hold-out-negative.json: wird mit erwartetem Pfad abgelehnt (25.364959ms)
+✔ Gleichlauf invalid/breath-inhale-61.json: wird mit erwartetem Pfad abgelehnt (23.070458ms)
+✔ Gleichlauf invalid/breath-inhale-zero.json: wird mit erwartetem Pfad abgelehnt (24.989834ms)
+✔ Gleichlauf invalid/breath-no-breath-section.json: wird mit erwartetem Pfad abgelehnt (29.601708ms)
+✔ Gleichlauf invalid/breath-rounds-100.json: wird mit erwartetem Pfad abgelehnt (25.416292ms)
+✔ Gleichlauf invalid/breath-rounds-zero.json: wird mit erwartetem Pfad abgelehnt (32.504792ms)
+✔ Gleichlauf invalid/breath-section-title.json: wird mit erwartetem Pfad abgelehnt (30.387292ms)
+✔ Gleichlauf invalid/breath-sections-31.json: wird mit erwartetem Pfad abgelehnt (28.140208ms)
+✔ Gleichlauf invalid/breath-sections-empty.json: wird mit erwartetem Pfad abgelehnt (20.793041ms)
+✔ Gleichlauf invalid/breath-silence-seconds-3601.json: wird mit erwartetem Pfad abgelehnt (23.763125ms)
+✔ Gleichlauf invalid/breath-silence-seconds-missing.json: wird mit erwartetem Pfad abgelehnt (22.555958ms)
+✔ Gleichlauf invalid/breath-silence-with-inhale.json: wird mit erwartetem Pfad abgelehnt (19.967583ms)
+✔ Gleichlauf invalid/breath-soft-not-bool.json: wird mit erwartetem Pfad abgelehnt (20.273167ms)
+✔ Gleichlauf invalid/breath-symbol-missing.json: wird mit erwartetem Pfad abgelehnt (21.020459ms)
+✔ Gleichlauf invalid/breath-text-301.json: wird mit erwartetem Pfad abgelehnt (21.59475ms)
+✔ Gleichlauf invalid/breath-text-empty.json: wird mit erwartetem Pfad abgelehnt (21.996709ms)
+✔ Gleichlauf invalid/breath-text-in-untiltap.json: wird mit erwartetem Pfad abgelehnt (21.099208ms)
+✔ Gleichlauf invalid/breath-title-41.json: wird mit erwartetem Pfad abgelehnt (23.983292ms)
+✔ Gleichlauf invalid/breath-type-unknown.json: wird mit erwartetem Pfad abgelehnt (21.780792ms)
+✔ Gleichlauf invalid/breath-unknown-field.json: wird mit erwartetem Pfad abgelehnt (20.865917ms)
+✔ Gleichlauf invalid/breath-unrolled-31.json: wird mit erwartetem Pfad abgelehnt (20.455417ms)
+✔ Gleichlauf invalid/breath-untiltap-extra-field.json: wird mit erwartetem Pfad abgelehnt (21.648583ms)
+✔ Gleichlauf invalid/breath-untiltap-false.json: wird mit erwartetem Pfad abgelehnt (20.987125ms)
+✔ Gleichlauf invalid/exercise-category-german.json: wird mit erwartetem Pfad abgelehnt (22.027291ms)
+✔ Gleichlauf invalid/exercise-category-unknown.json: wird mit erwartetem Pfad abgelehnt (21.647041ms)
+✔ Gleichlauf invalid/exercise-effect-missing.json: wird mit erwartetem Pfad abgelehnt (20.268667ms)
+✔ Gleichlauf invalid/exercise-effect-too-long.json: wird mit erwartetem Pfad abgelehnt (20.100375ms)
+✔ Gleichlauf invalid/exercise-instructions-blank.json: wird mit erwartetem Pfad abgelehnt (19.834792ms)
+✔ Gleichlauf invalid/exercise-instructions-missing.json: wird mit erwartetem Pfad abgelehnt (21.064708ms)
+✔ Gleichlauf invalid/exercise-instructions-too-long.json: wird mit erwartetem Pfad abgelehnt (23.4175ms)
+✔ Gleichlauf invalid/exercise-name-en-too-long.json: wird mit erwartetem Pfad abgelehnt (23.268208ms)
+✔ Gleichlauf invalid/exercise-name-taken-builtin.json: wird mit erwartetem Pfad abgelehnt (25.011125ms)
+✔ Gleichlauf invalid/exercise-name-taken-context.json: wird mit erwartetem Pfad abgelehnt (21.145584ms)
+✔ Gleichlauf invalid/exercise-notes-tab.json: wird mit erwartetem Pfad abgelehnt (21.496375ms)
+✔ Gleichlauf invalid/exercise-notes-too-long.json: wird mit erwartetem Pfad abgelehnt (20.584167ms)
+✔ Gleichlauf invalid/number-too-large.json: wird mit erwartetem Pfad abgelehnt (20.06ms)
+✔ Gleichlauf invalid/program-description-too-long.json: wird mit erwartetem Pfad abgelehnt (20.120333ms)
+✔ Gleichlauf invalid/program-name-bidi.json: wird mit erwartetem Pfad abgelehnt (20.913666ms)
+✔ Gleichlauf invalid/program-name-empty.json: wird mit erwartetem Pfad abgelehnt (20.816709ms)
+✔ Gleichlauf invalid/program-name-missing.json: wird mit erwartetem Pfad abgelehnt (21.275125ms)
+✔ Gleichlauf invalid/program-name-nul.json: wird mit erwartetem Pfad abgelehnt (21.076917ms)
+✔ Gleichlauf invalid/program-name-too-long.json: wird mit erwartetem Pfad abgelehnt (22.065541ms)
+✔ Gleichlauf invalid/program-rounds-100.json: wird mit erwartetem Pfad abgelehnt (22.732666ms)
+✔ Gleichlauf invalid/program-rounds-bool.json: wird mit erwartetem Pfad abgelehnt (23.095333ms)
+✔ Gleichlauf invalid/program-rounds-text.json: wird mit erwartetem Pfad abgelehnt (26.183625ms)
+✔ Gleichlauf invalid/program-rounds-zero.json: wird mit erwartetem Pfad abgelehnt (46.665417ms)
+✔ Gleichlauf invalid/program-step-ohne-ende.json: wird mit erwartetem Pfad abgelehnt (28.540833ms)
+✔ Gleichlauf invalid/program-steps-41.json: wird mit erwartetem Pfad abgelehnt (24.898459ms)
+✔ Gleichlauf invalid/program-steps-empty.json: wird mit erwartetem Pfad abgelehnt (27.037042ms)
+✔ Gleichlauf invalid/program-symbol-17.json: wird mit erwartetem Pfad abgelehnt (21.820625ms)
+✔ Gleichlauf invalid/program-symbol-empty.json: wird mit erwartetem Pfad abgelehnt (68.318083ms)
+✔ Gleichlauf invalid/program-symbol-letters.json: wird mit erwartetem Pfad abgelehnt (57.386083ms)
+✔ Gleichlauf invalid/program-symbol-space.json: wird mit erwartetem Pfad abgelehnt (45.347375ms)
+✔ Gleichlauf invalid/step-exercise-builtin-unknown.json: wird mit erwartetem Pfad abgelehnt (33.705125ms)
+✔ Gleichlauf invalid/step-exercise-claude-unknown.json: wird mit erwartetem Pfad abgelehnt (44.228292ms)
+✔ Gleichlauf invalid/step-exercise-id-invalid.json: wird mit erwartetem Pfad abgelehnt (47.882792ms)
+✔ Gleichlauf invalid/step-exercise-own-unknown.json: wird mit erwartetem Pfad abgelehnt (37.024792ms)
+✔ Gleichlauf invalid/step-hint-blank.json: wird mit erwartetem Pfad abgelehnt (45.2085ms)
+✔ Gleichlauf invalid/step-hint-newline.json: wird mit erwartetem Pfad abgelehnt (48.566458ms)
+✔ Gleichlauf invalid/step-hint-too-long.json: wird mit erwartetem Pfad abgelehnt (49.58625ms)
+✔ Gleichlauf invalid/step-rest-601.json: wird mit erwartetem Pfad abgelehnt (64.084833ms)
+✔ Gleichlauf invalid/step-rest-missing.json: wird mit erwartetem Pfad abgelehnt (68.540333ms)
+✔ Gleichlauf invalid/step-rest-negative.json: wird mit erwartetem Pfad abgelehnt (62.856583ms)
+✔ Gleichlauf invalid/step-work-601.json: wird mit erwartetem Pfad abgelehnt (93.251125ms)
+✔ Gleichlauf invalid/step-work-fraction.json: wird mit erwartetem Pfad abgelehnt (78.450041ms)
+✔ Gleichlauf invalid/step-work-zero.json: wird mit erwartetem Pfad abgelehnt (58.232542ms)
+✔ Gleichlauf invalid/unknown-field-step.json: wird mit erwartetem Pfad abgelehnt (56.15025ms)
+✔ Gleichlauf: mindestens 30 Dateien werden geprüft (geprüft 113, übersprungen 1) (0.093167ms)
+✔ item_update: mit richtiger basedOnRevision entsteht eine neue Lieferung mit Revision + 1 (86.722833ms)
+✔ item_update: die höchste Fassung darf nur in einer wartenden Lieferung stehen (82.920792ms)
+✔ item_update: falsche basedOnRevision -> isError „neu lesen“, nichts Neues gespeichert (86.337583ms)
+✔ item_update: Baustein aus der Abschrift (active) wird fortgeschrieben, das Paket bleibt erhalten (61.773791ms)
+✔ item_update: Paket einer wartenden Lieferung bleibt erhalten (41.687333ms)
+✔ item_update: von Henning angepasster Baustein (adapted) darf geändert werden; das iPhone entscheidet beim Anwenden (70.303209ms)
+✔ item_update: zurückgenommener Baustein (withdrawn) -> isError (119.452875ms)
+✔ item_update: own.* und builtin.* -> isError „Nur eigene“ (59.880417ms)
+✔ item_update: unbekannte claude.*-Kennung -> isError (69.137834ms)
+✔ item_update: ungültige neue Fassung wird mit Pfad abgelehnt, nichts gespeichert (149.860667ms)
+✔ item_withdraw: Baustein nur wartend -> Lieferung superseded, keine neue Lieferung, Antwort nennt sie (102.301667ms)
+✔ item_withdraw: Baustein in der Abschrift (aktiv) -> neue Rücknahme-Lieferung {kind: withdrawal, itemId} (122.089167ms)
+✔ item_withdraw: Baustein, den ein Gerät schon abgeholt hat (claimed), bekommt eine Rücknahme-Lieferung (77.3225ms)
+✔ item_withdraw: Paket mit Teil in der App -> Rücknahme mit packageId, wartende Teile werden überholt (50.085041ms)
+✔ item_withdraw: Paket, das nur aus wartenden Teilen besteht -> alle überholt, keine neue Lieferung (100.50825ms)
+✔ item_withdraw: beides oder keins von itemId/package -> isError, nichts gespeichert (76.41975ms)
+✔ item_withdraw: own.*, builtin.* und unbekannte claude.* -> isError, nichts gespeichert (58.637084ms)
+✔ item_withdraw: unbekanntes Paket -> isError, nichts gespeichert (72.165208ms)
+✔ item_withdraw: Paket, dessen Teile alle schon zurückgenommen sind -> isError (77.78525ms)
+✔ item_withdraw: schon zurückgenommener Baustein (Abschrift withdrawn) -> isError (55.286167ms)
+✔ wish_report: wird in wishes gespeichert, Antwort {wishId} (52.924834ms)
+✔ wish_report: context ist optional, Grenzen 1000 und 300 sind erlaubt (68.857792ms)
+✔ wish_report: leerer Text, Text über 1000 und context über 300 -> isError, nichts gespeichert (64.769875ms)
+✔ Konten getrennt: Konto B kann Bausteine von A weder ändern noch zurücknehmen noch einbinden (65.625334ms)
+✔ Konten getrennt: Lieferungen und Wünsche landen im Konto des Aufrufers (54.9595ms)
+✖ breath_create: Körperreise am Abend (8 Abschnitte, Satz je Abschnitt, leise Glocke) wird angenommen und mit /2 gespeichert (376.965375ms)
+✖ breath_create: gespeicherter Eintrag zu s5-koerperreise-am-abend.json gleicht valid/breath-koerperreise-am-abend.json (ohne Kennungen und Zeitstempel) (220.817625ms)
+✖ breath_create: valid/breath-metta.json wird angenommen und mit /2 gespeichert (218.047ms)
+✖ breath_create: valid/breath-muskelentspannung.json wird angenommen und mit /2 gespeichert (220.321791ms)
+✖ breath_create: valid/breath-leitsatz-tag.json wird angenommen und mit /2 gespeichert (198.794583ms)
+✖ Ablehnung: 31 Abschnitte -> isError, Pfad /items/0/sections, Meldung, Ausweg, Code LIST_SIZE, nichts gespeichert (234.987708ms)
+✖ Ablehnung: Satz über 300 Zeichen -> isError, Pfad /items/0/sections/0/text, Meldung, Ausweg, Code TEXT_TOO_LONG, nichts gespeichert (270.149834ms)
+✖ Ablehnung: Satz nur aus Leerzeichen -> isError, Pfad /items/0/sections/0/text, Meldung, Ausweg, Code TEXT_EMPTY, nichts gespeichert (269.724208ms)
+✖ Ablehnung: Satz leer -> isError, Pfad /items/0/sections/2/text, Meldung, Ausweg, Code TEXT_EMPTY, nichts gespeichert (306.884083ms)
+✖ Werkzeugbeschreibung breath_create: nicht mehr „fünf Abschnitten“, Abschnitte bis 30 mit Satz und leiser Glocke (313.30975ms)
+✔ breath_create: Zazen 25 (Stille, Glocken, Titel, endGong) wird angenommen und mit /2 gespeichert (331.99125ms)
+✔ breath_create: gespeicherter Eintrag zu s4-zazen-25.json gleicht valid/breath-zazen-25.json (ohne Kennungen und Zeitstempel) (303.793166ms)
+✔ breath_create: Gehmeditation (3 Stille-Abschnitte) wird angenommen und mit /2 gespeichert (318.125458ms)
+✔ breath_create: Sitzen mit Ausklang (Atem und Stille gemischt) wird angenommen und mit /2 gespeichert (246.422792ms)
+✔ breath_create: Einschlafen (Stille ohne Titel, endGong false) wird angenommen und mit /2 gespeichert (221.745416ms)
+✔ breath_create: Kurze Stille (Testvorlage) wird angenommen und mit /2 gespeichert (207.924042ms)
+✔ AC-11: flache Atemübung mit endGong false wird mit /2 gespeichert (261.319083ms)
+✔ AC-11: flache Atemübung ohne endGong, sections und display bleibt hhhaven.delivery/1 (270.479333ms)
+✔ Claim: App mit Header 1 bekommt Zazen 25 nicht, sie bleibt waiting; mit 1,2 schon (279.2355ms)
+✔ Claim: flache Atemübung mit endGong false bleibt für eine App mit Header 1 waiting (742.27025ms)
+✔ Ablehnung: Meditation ohne Abschnitt -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (481.644333ms)
+✔ Ablehnung: Folge ohne Atem oder Stille -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (326.60775ms)
+✔ Ablehnung: type unbekannt -> isError, Pfad /items/0/sections/0/type, Ausweg, nichts gespeichert (400.892042ms)
+✔ Ablehnung: Stille mit Atemzeiten -> isError, Pfad /items/0/sections/0, Ausweg, nichts gespeichert (126.711875ms)
+✔ Ablehnung: bell im Atem-Abschnitt -> isError, Pfad /items/0/sections/0/bell, Ausweg, nichts gespeichert (105.659708ms)
+✔ Ablehnung: Stille ohne seconds -> isError, Pfad /items/0/sections/0/seconds, Ausweg, nichts gespeichert (120.291417ms)
+✔ Ablehnung: seconds 3601 -> isError, Pfad /items/0/sections/0/seconds, Ausweg, nichts gespeichert (135.40725ms)
+✔ Ablehnung: everyMinutes 61 -> isError, Pfad /items/0/sections/0/bell/everyMinutes, Ausweg, nichts gespeichert (166.706083ms)
+✔ Ablehnung: bell.volume (unbekannt, S5) -> isError, Pfad /items/0/sections/0/bell/volume, Ausweg, nichts gespeichert (119.458083ms)
+✔ Ablehnung: voice im Abschnitt (unbekannt, S5) -> isError, Pfad /items/0/sections/0/voice, Ausweg, nichts gespeichert (132.531333ms)
+✔ Ablehnung: title mit 41 Zeichen -> isError, Pfad /items/0/sections/0/title, Ausweg, nichts gespeichert (139.900125ms)
+✔ Ablehnung: endGong kein Wahrheitswert -> isError, Pfad /items/0/endGong, Ausweg, nichts gespeichert (116.386834ms)
+✔ Ablehnung: Gesamtzeit über 3600 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (136.256083ms)
+✔ die zehn neuen ungültigen Beispiele liegen vor (0.088334ms)
+✔ Prüfer lehnt invalid/breath-bell-every-61.json mit dem erwarteten Feldpfad ab (0.242167ms)
+✔ Prüfer lehnt invalid/breath-bell-in-breath-section.json mit dem erwarteten Feldpfad ab (0.106375ms)
+✖ Prüfer lehnt invalid/breath-bell-soft.json mit dem erwarteten Feldpfad ab (0.618792ms)
+✔ Prüfer lehnt invalid/breath-endgong-not-bool.json mit dem erwarteten Feldpfad ab (0.094459ms)
+✔ Prüfer lehnt invalid/breath-sections-empty.json mit dem erwarteten Feldpfad ab (0.068292ms)
+✔ Prüfer lehnt invalid/breath-silence-seconds-3601.json mit dem erwarteten Feldpfad ab (0.07275ms)
+✔ Prüfer lehnt invalid/breath-silence-seconds-missing.json mit dem erwarteten Feldpfad ab (0.063625ms)
+✔ Prüfer lehnt invalid/breath-silence-with-inhale.json mit dem erwarteten Feldpfad ab (0.066709ms)
+✔ Prüfer lehnt invalid/breath-title-41.json mit dem erwarteten Feldpfad ab (0.07325ms)
+✔ Prüfer lehnt invalid/breath-type-unknown.json mit dem erwarteten Feldpfad ab (0.066083ms)
+✖ S5: bell.soft wird angenommen und mit /2 gespeichert (119.233125ms)
+✖ S5: text im Stille-Abschnitt wird angenommen und mit /2 gespeichert (102.077958ms)
+✔ AC-1: applies migrations in number order and returns their names in that order (221.034917ms)
+✔ AC-2: a second run applies nothing, a new file alone is applied (621.961959ms)
+✔ AC-3: a broken migration rolls back completely and rethrows the Postgres error (249.470416ms)
+✔ AC-4: a gap in the numbers is refused before anything is applied (7.495167ms)
+✔ AC-4: a duplicate number is refused before anything is applied (11.862125ms)
+✔ AC-4: a misnamed .sql file is refused before anything is applied, README.md is ignored (7.101916ms)
+✔ AC-4: a README.md beside the migrations does not disturb the run (249.208458ms)
+✔ AC-4: number 000 is refused as invalid, not as a duplicate (7.1585ms)
+✔ AC-2: two runs at once apply every migration exactly once (S3) (748.882083ms)
+✔ AC-2: three runs at once apply every migration exactly once (S3) (476.111917ms)
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (4512.979917ms)
+✔ AC-3: a failed ROLLBACK keeps the original error, discards the connection and skips the unlock (S3) (0.483666ms)
+✔ AC-4: a gap is refused without ever connecting to the database (S3) (0.477ms)
+✔ AC-5: without DATABASE_URL the test run fails and names the variable (181.438625ms)
+✔ oauth-adapter: upsert und find (235.621959ms)
+✔ oauth-adapter: unbekannt und modelle getrennt (206.323333ms)
+✔ oauth-adapter: find by uid (247.661125ms)
+✔ oauth-adapter: destroy (273.235542ms)
+✔ oauth-adapter: revoke by grant id (276.672292ms)
+✔ oauth-adapter: ids nur als hash (459.010333ms)
+✔ oauth-adapter: abgelaufenes verborgen (470.797292ms)
+✔ oauth-adapter: ohne ablauf bleibt (478.994666ms)
+✔ oauth-adapter: consume einmal (86.275125ms)
+✔ oauth-adapter: zwei gleichzeitige consume (88.641208ms)
+✔ oauth-adapter: replay detection atomar (86.965458ms)
+✔ oauth-adapter: find by user code nicht unterstuetzt (0.293375ms)
+✔ oauth-adapter: aufraeumen hoechstens alle 10 minuten (115.909125ms)
+✔ oauth-adapter: unbekanntes konto wirft (73.703333ms)
+✔ oauth-adapter: nichts im log (64.7805ms)
+✔ protokoll: pruefer laesst nur feste ereignisse durch (0.505417ms)
+2026-12-06T13:49:36.060Z listening
+2026-12-06T13:49:36.257Z migrated
+✔ hinweg: login leitet mit allen parametern zu apple (230.877792ms)
+2026-12-06T13:49:36.282Z listening
+2026-12-06T13:49:36.519Z migrated
+✔ hinweg: zustand gehasht, mit ablauf, einmal einlösbar (255.69675ms)
+2026-12-06T13:49:36.538Z listening
+2026-12-06T13:49:36.803Z migrated
+2026-12-06T13:49:36.817Z oauth interaction refused
+✔ hinweg: ttl folgt der restlaufzeit (290.521625ms)
+2026-12-06T13:49:36.829Z listening
+2026-12-06T13:49:37.075Z migrated
+✔ hinweg: state und nonce je versuch verschieden (272.343ms)
+2026-12-06T13:49:37.102Z listening
+2026-12-06T13:49:37.813Z migrated
+✔ hinweg: consent bleibt feste 501 (729.538292ms)
+2026-12-06T13:49:37.829Z listening
+2026-12-06T13:49:38.302Z migrated
+2026-12-06T13:49:38.309Z listening
+2026-12-06T13:49:38.430Z migrated
+✔ hinweg: ohne apple-konfiguration oder web-id feste 501 (616.441666ms)
+2026-12-06T13:49:38.447Z listening
+2026-12-06T13:49:38.512Z migrated
+2026-12-06T13:49:38.515Z oauth interaction refused
+2026-12-06T13:49:38.516Z oauth interaction refused
+2026-12-06T13:49:38.516Z oauth interaction refused
+✔ hinweg: ohne passendes cookie feste 400 (79.927292ms)
+2026-12-06T13:49:38.526Z listening
+2026-12-06T13:49:38.587Z migrated
+✔ hinweg: ablagefehler ergibt 400 ohne weiterleitung (72.164042ms)
+2026-12-06T13:49:38.598Z listening
+2026-12-06T13:49:38.724Z migrated
+✔ hinweg: protokoll ohne werte (138.538209ms)
+2026-12-06T13:49:38.736Z listening
+2026-12-06T13:49:38.801Z migrated
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.831Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.832Z oauth error
+2026-12-06T13:49:38.833Z oauth error
+2026-12-06T13:49:38.833Z oauth error
+2026-12-06T13:49:38.833Z oauth error
+2026-12-06T13:49:38.833Z oauth error
+✔ hinweg: fehlerfenster unberuehrt (103.428584ms)
+2026-12-06T13:49:38.840Z listening
+2026-12-06T13:49:38.888Z migrated
+✔ einhaengen: gesetzte interaktion hat vorrang (58.631125ms)
+2026-12-06T13:49:38.898Z listening
+2026-12-06T13:49:38.955Z migrated
+✔ einhaengen: eine jwks-instanz je start (81.926042ms)
+2026-12-06T13:49:36.061Z listening
+2026-12-06T13:49:36.278Z migrated
+✔ oauth-provider: metadaten unter beiden pfaden (242.418041ms)
+✔ oauth-provider: voller durchlauf bis delivery_status (326.696916ms)
+2026-12-06T13:49:36.629Z listening
+2026-12-06T13:49:36.904Z migrated
+✔ oauth-provider: code nur einmal (326.564292ms)
+2026-12-06T13:49:36.951Z listening
+2026-12-06T13:49:37.394Z migrated
+✔ oauth-provider: ohne pkce abgelehnt (465.782167ms)
+2026-12-06T13:49:37.417Z listening
+2026-12-06T13:49:37.878Z migrated
+✔ oauth-provider: cimd und resource streng (489.804583ms)
+2026-12-06T13:49:37.906Z listening
+2026-12-06T13:49:38.376Z migrated
+2026-12-06T13:49:38.397Z oauth server error
+2026-12-06T13:49:38.399Z oauth server error
+2026-12-06T13:49:38.401Z oauth server error
+2026-12-06T13:49:38.403Z oauth server error
+2026-12-06T13:49:38.406Z oauth server error
+2026-12-06T13:49:38.408Z oauth server error
+2026-12-06T13:49:38.410Z oauth server error
+2026-12-06T13:49:38.412Z oauth server error
+2026-12-06T13:49:38.414Z oauth server error
+2026-12-06T13:49:38.415Z oauth server error
+2026-12-06T13:49:38.418Z oauth server error
+2026-12-06T13:49:38.419Z oauth server error
+2026-12-06T13:49:38.421Z oauth server error
+2026-12-06T13:49:38.423Z oauth server error
+2026-12-06T13:49:38.425Z oauth server error
+2026-12-06T13:49:38.427Z oauth server error
+2026-12-06T13:49:38.429Z oauth server error
+2026-12-06T13:49:38.431Z oauth server error
+2026-12-06T13:49:38.433Z oauth server error
+2026-12-06T13:49:38.435Z oauth server error
+✔ oauth-provider: vor bridge und im fehlerfenster (539.373334ms)
+2026-12-06T13:49:38.445Z listening
+2026-12-06T13:49:38.498Z migrated
+✔ oauth-provider: refresh rotiert, altes invalid_grant (92.923166ms)
+2026-12-06T13:49:38.538Z listening
+2026-12-06T13:49:38.615Z migrated
+✔ oauth-provider: verifizierer streng (135.321ms)
+2026-12-06T13:49:38.673Z listening
+2026-12-06T13:49:38.788Z migrated
+✔ oauth-provider: app-sitzung an mcp weiter 401 (126.08625ms)
+2026-12-06T13:49:38.799Z listening
+2026-12-06T13:49:38.861Z migrated
+✔ oauth-provider: produkt-interaction meldet niemanden an (76.71475ms)
+✔ oauth-provider: dev interactions aus (59.805416ms)
+✔ oauth-provider: schluessel aus der umgebung (54.533333ms)
+2026-12-06T13:49:38.992Z listening
+2026-12-06T13:49:39.080Z migrated
+2026-12-06T13:49:39.104Z listening
+2026-12-06T13:49:39.194Z migrated
+2026-12-06T13:49:39.203Z listening
+✔ oauth-provider: ohne schluessel 503 und mcp bleibt zu (214.896916ms)
+2026-12-06T13:49:39.303Z migrated
+✔ oauth-provider: 503 vor migrate (119.1155ms)
+✔ oauth-provider: nichts im log, auch nicht beim fk fehler (135.799375ms)
+✔ oauth-provider: abhaengigkeit exakt gepinnt (0.227792ms)
+2026-12-06T13:49:37.082Z listening
+2026-12-06T13:49:37.799Z migrated
+✔ oauth-resource: metadaten dokument (736.571667ms)
+2026-12-06T13:49:37.811Z listening
+2026-12-06T13:49:38.284Z migrated
+✔ oauth-resource: metadaten nur get (483.87475ms)
+2026-12-06T13:49:38.294Z listening
+2026-12-06T13:49:38.297Z migrate failed, retrying (1/20)
+2026-12-06T13:49:38.348Z migrate failed, retrying (2/20)
+2026-12-06T13:49:38.400Z migrate failed, retrying (3/20)
+2026-12-06T13:49:38.451Z migrate failed, retrying (4/20)
+2026-12-06T13:49:38.502Z migrate failed, retrying (5/20)
+2026-12-06T13:49:38.554Z migrate failed, retrying (6/20)
+2026-12-06T13:49:38.606Z migrate failed, retrying (7/20)
+2026-12-06T13:49:38.657Z migrate failed, retrying (8/20)
+2026-12-06T13:49:38.709Z migrate failed, retrying (9/20)
+2026-12-06T13:49:38.761Z migrate failed, retrying (10/20)
+2026-12-06T13:49:38.812Z migrate failed, retrying (11/20)
+2026-12-06T13:49:38.863Z migrate failed, retrying (12/20)
+2026-12-06T13:49:38.915Z migrate failed, retrying (13/20)
+2026-12-06T13:49:38.965Z migrate failed, retrying (14/20)
+2026-12-06T13:49:39.016Z migrate failed, retrying (15/20)
+2026-12-06T13:49:39.067Z migrate failed, retrying (16/20)
+2026-12-06T13:49:39.119Z migrate failed, retrying (17/20)
+2026-12-06T13:49:39.171Z migrate failed, retrying (18/20)
+2026-12-06T13:49:39.223Z migrate failed, retrying (19/20)
+2026-12-06T13:49:39.278Z listening
+2026-12-06T13:49:39.397Z migrated
+✔ oauth-resource: metadaten vor migrate (1110.06725ms)
+2026-12-06T13:49:39.406Z listening
+2026-12-06T13:49:39.562Z migrated
+✔ oauth-resource: mcp ohne token 401 (165.589542ms)
+2026-12-06T13:49:39.572Z listening
+2026-12-06T13:49:39.699Z migrated
+✔ oauth-resource: ablehnungstabelle (137.197041ms)
+✔ oauth-resource: verifizierer wirft 500 (122.881084ms)
+2026-12-06T13:49:39.831Z listening
+2026-12-06T13:49:39.960Z migrated
+2026-12-06T13:49:39.966Z listening
+2026-12-06T13:49:40.081Z migrated
+✔ oauth-resource: app-sitzung abgelehnt (261.053291ms)
+2026-12-06T13:49:40.092Z listening
+2026-12-06T13:49:40.198Z migrated
+✔ oauth-resource: konto durchgereicht (148.160042ms)
+2026-12-06T13:49:40.241Z listening
+2026-12-06T13:49:40.355Z migrated
+✔ oauth-resource: konten getrennt (135.50025ms)
+2026-12-06T13:49:40.374Z listening
+2026-12-06T13:49:40.375Z migrate failed, retrying (1/20)
+2026-12-06T13:49:40.427Z migrate failed, retrying (2/20)
+2026-12-06T13:49:40.479Z migrate failed, retrying (3/20)
+2026-12-06T13:49:40.530Z migrate failed, retrying (4/20)
+2026-12-06T13:49:40.582Z migrate failed, retrying (5/20)
+2026-12-06T13:49:40.633Z migrate failed, retrying (6/20)
+2026-12-06T13:49:40.685Z migrate failed, retrying (7/20)
+2026-12-06T13:49:40.737Z migrate failed, retrying (8/20)
+2026-12-06T13:49:40.788Z migrate failed, retrying (9/20)
+2026-12-06T13:49:40.839Z migrate failed, retrying (10/20)
+2026-12-06T13:49:40.890Z migrate failed, retrying (11/20)
+2026-12-06T13:49:40.942Z migrate failed, retrying (12/20)
+2026-12-06T13:49:40.994Z migrate failed, retrying (13/20)
+2026-12-06T13:49:41.046Z migrate failed, retrying (14/20)
+2026-12-06T13:49:41.098Z migrate failed, retrying (15/20)
+2026-12-06T13:49:41.149Z migrate failed, retrying (16/20)
+2026-12-06T13:49:41.200Z migrate failed, retrying (17/20)
+2026-12-06T13:49:41.252Z migrate failed, retrying (18/20)
+2026-12-06T13:49:41.303Z migrate failed, retrying (19/20)
+2026-12-06T13:49:41.357Z listening
+2026-12-06T13:49:41.409Z migrated
+✔ oauth-resource: mcp vor migrate 503 (1039.742292ms)
+2026-12-06T13:49:41.416Z listening
+2026-12-06T13:49:41.472Z migrated
+✔ oauth-resource: ressource folgt public url (64.932042ms)
+✔ oauth-resource: public url aus env (0.435125ms)
+✔ oauth-resource: prozess bricht bei falscher public url ab (592.609333ms)
+2026-12-06T13:49:42.074Z listening
+2026-12-06T13:49:42.114Z migrated
+✔ oauth-resource: nicht ueberschreibbar (47.494042ms)
+✔ oauth-resource: prozess ohne public url, mit oauth schluesseln, endet mit 1 (258.867583ms)
+✔ oauth-resource: grenze (0.157208ms)
+2026-12-06T13:49:39.355Z listening
+2026-12-06T13:49:39.486Z migrated
+✔ rueckweg: erfolg ergibt 303 auf finish mit ticket und legt konto an (163.885167ms)
+2026-12-06T13:49:39.513Z listening
+2026-12-06T13:49:39.668Z migrated
+✔ rueckweg: ticket gehasht, gebunden, 60 sekunden, einmalig (179.221583ms)
+2026-12-06T13:49:39.693Z listening
+2026-12-06T13:49:39.800Z migrated
+2026-12-06T13:49:39.810Z oauth return refused
+✔ rueckweg: replay desselben state wird abgelehnt (125.993542ms)
+2026-12-06T13:49:39.821Z listening
+2026-12-06T13:49:39.930Z migrated
+2026-12-06T13:49:39.942Z oauth return refused
+2026-12-06T13:49:39.943Z oauth return refused
+2026-12-06T13:49:39.944Z oauth return refused
+✔ rueckweg: unbekanntes fremdes oder abgelaufenes state wird abgelehnt (136.217042ms)
+2026-12-06T13:49:39.955Z listening
+2026-12-06T13:49:40.067Z migrated
+2026-12-06T13:49:40.073Z oauth return refused
+✔ rueckweg: uebergroesse wird beim lesen gezaehlt abgelehnt (128.728791ms)
+2026-12-06T13:49:40.083Z listening
+2026-12-06T13:49:40.184Z migrated
+✔ rueckweg: falsche methode und falscher inhaltstyp (116.465959ms)
+2026-12-06T13:49:40.201Z listening
+2026-12-06T13:49:40.325Z migrated
+2026-12-06T13:49:40.331Z oauth return refused
+2026-12-06T13:49:40.331Z oauth return refused
+2026-12-06T13:49:40.331Z oauth return refused
+2026-12-06T13:49:40.331Z oauth return refused
+2026-12-06T13:49:40.332Z oauth return refused
+2026-12-06T13:49:40.332Z oauth return refused
+2026-12-06T13:49:40.332Z oauth return refused
+2026-12-06T13:49:40.332Z oauth return refused
+✔ rueckweg: fehlende und doppelte felder ergeben 400 (141.654833ms)
+2026-12-06T13:49:40.343Z listening
+2026-12-06T13:49:40.446Z migrated
+✔ rueckweg: feld user wird ignoriert (129.959958ms)
+2026-12-06T13:49:40.473Z listening
+2026-12-06T13:49:40.558Z migrated
+✔ rueckweg: apple-fehler ergibt ticket access_denied (101.145208ms)
+2026-12-06T13:49:40.573Z listening
+2026-12-06T13:49:40.624Z migrated
+✔ rueckweg: abgelehnte einloesung ergibt access_denied (83.944583ms)
+2026-12-06T13:49:40.658Z listening
+2026-12-06T13:49:40.721Z migrated
+✔ rueckweg: ungueltiges identity-token ergibt access_denied (102.591208ms)
+2026-12-06T13:49:40.759Z listening
+2026-12-06T13:49:40.817Z migrated
+✔ rueckweg: apple nicht erreichbar ergibt temporarily_unavailable (74.225709ms)
+2026-12-06T13:49:40.834Z listening
+2026-12-06T13:49:40.893Z migrated
+✔ rueckweg: geloeschtes konto ergibt 400 und raeumt tickets mit ab (82.590959ms)
+2026-12-06T13:49:40.916Z listening
+2026-12-06T13:49:40.971Z migrated
+✔ rueckweg: web-token wird verschluesselt mit webClientId abgelegt (69.652542ms)
+2026-12-06T13:49:40.986Z listening
+2026-12-06T13:49:41.047Z migrated
+✔ rueckweg: app-zeile desselben kontos bleibt neben der web-zeile (75.144959ms)
+2026-12-06T13:49:41.061Z listening
+2026-12-06T13:49:41.123Z migrated
+✔ rueckweg: zweite anmeldung ersetzt die web-zeile (79.050125ms)
+2026-12-06T13:49:41.140Z listening
+2026-12-06T13:49:41.192Z migrated
+2026-12-06T13:49:41.202Z account refused
+✔ rueckweg: fremde sub ergibt access_denied ohne konto und ohne token (69.192833ms)
+2026-12-06T13:49:41.210Z listening
+2026-12-06T13:49:41.262Z migrated
+✔ rueckweg: fremde sub auf der liste kommt bis zum ticket mit konto und web-token (70.73925ms)
+2026-12-06T13:49:41.281Z listening
+2026-12-06T13:49:41.321Z migrated
+✔ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (58.118583ms)
+2026-12-06T13:49:41.338Z listening
+2026-12-06T13:49:41.371Z migrated
+✔ rueckweg: datenbankfehler beim ablegen ergibt feste 400 ohne ticket (45.931042ms)
+2026-12-06T13:49:41.384Z listening
+2026-12-06T13:49:41.433Z migrated
+✔ rueckweg: loeschen widerruft das abgelegte web-token mit der web-id (71.281833ms)
+2026-12-06T13:49:41.456Z listening
+2026-12-06T13:49:41.498Z migrated
+2026-12-06T13:49:41.504Z listening
+2026-12-06T13:49:41.535Z migrated
+2026-12-06T13:49:41.540Z listening
+2026-12-06T13:49:41.574Z migrated
+2026-12-06T13:49:41.579Z listening
+2026-12-06T13:49:41.613Z migrated
+✔ rueckweg: ohne rueckweg und bei fremden pfaden 404 des ausstellers (178.764833ms)
+2026-12-06T13:49:41.634Z listening
+2026-12-06T13:49:41.655Z migrated
+✔ finish: erfolg legt sitzung des kontos an und endet bei der zustimmung (42.295666ms)
+2026-12-06T13:49:41.678Z listening
+2026-12-06T13:49:41.701Z migrated
+✔ zustimmung: die seite nennt den client, sagt was geht und was nicht, und hat die schutzkoepfe (42.813333ms)
+2026-12-06T13:49:41.720Z listening
+2026-12-06T13:49:41.748Z migrated
+✔ zustimmung: nennt den host der client_id, nie den selbst gewaehlten client_name (43.84675ms)
+2026-12-06T13:49:41.763Z listening
+2026-12-06T13:49:41.785Z migrated
+✔ zustimmung: zulassen erteilt das recht und fuehrt mit code zu claude zurueck (42.824042ms)
+2026-12-06T13:49:41.807Z listening
+2026-12-06T13:49:41.825Z migrated
+✔ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (37.25ms)
+2026-12-06T13:49:41.844Z listening
+2026-12-06T13:49:41.868Z migrated
+2026-12-06T13:49:41.882Z oauth interaction refused
+2026-12-06T13:49:41.882Z oauth interaction refused
+2026-12-06T13:49:41.883Z oauth interaction refused
+2026-12-06T13:49:41.883Z oauth interaction refused
+2026-12-06T13:49:41.883Z oauth interaction refused
+2026-12-06T13:49:41.884Z oauth interaction refused
+2026-12-06T13:49:41.884Z oauth interaction refused
+2026-12-06T13:49:41.884Z oauth interaction refused
+✔ zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts (50.531041ms)
+2026-12-06T13:49:41.895Z listening
+2026-12-06T13:49:41.910Z migrated
+2026-12-06T13:49:41.917Z oauth interaction refused
+2026-12-06T13:49:41.917Z oauth interaction refused
+✔ zustimmung: confirm und abort gelten nur im prompt consent (29.792667ms)
+2026-12-06T13:49:41.924Z listening
+2026-12-06T13:49:41.950Z migrated
+✔ zustimmung: abgeschaltet sind userinfo und die abmeldeseite, jwks und token-weg bleiben (33.299875ms)
+2026-12-06T13:49:41.957Z listening
+2026-12-06T13:49:41.992Z migrated
+✔ finish: fehler-tickets enden als oauth-fehler beim client ohne beschreibung (52.255833ms)
+2026-12-06T13:49:42.010Z listening
+2026-12-06T13:49:42.032Z migrated
+2026-12-06T13:49:42.042Z oauth interaction refused
+2026-12-06T13:49:42.043Z oauth interaction refused
+2026-12-06T13:49:42.043Z oauth interaction refused
+✔ finish: ohne cookie und mit fremdem cookie 400 und ticket bleibt (41.512792ms)
+2026-12-06T13:49:42.051Z listening
+2026-12-06T13:49:42.088Z migrated
+2026-12-06T13:49:42.097Z oauth interaction refused
+2026-12-06T13:49:42.097Z oauth interaction refused
+✔ finish: ticket einer anderen interaktion 400 und ticket bleibt (55.064458ms)
+2026-12-06T13:49:42.106Z listening
+2026-12-06T13:49:42.140Z migrated
+2026-12-06T13:49:42.149Z oauth interaction refused
+2026-12-06T13:49:42.154Z oauth interaction refused
+2026-12-06T13:49:42.158Z oauth interaction refused
+2026-12-06T13:49:42.160Z oauth interaction refused
+✔ finish: replay abgelaufen unbekannt und fremdes modell 400 (62.063917ms)
+2026-12-06T13:49:42.169Z listening
+2026-12-06T13:49:42.198Z migrated
+2026-12-06T13:49:42.206Z oauth interaction refused
+2026-12-06T13:49:42.206Z oauth interaction refused
+2026-12-06T13:49:42.207Z oauth interaction refused
+2026-12-06T13:49:42.207Z oauth interaction refused
+✔ finish: ticket genau einmal und nicht leer (46.982917ms)
+2026-12-06T13:49:42.216Z listening
+2026-12-06T13:49:42.231Z migrated
+2026-12-06T13:49:42.237Z oauth interaction refused
+2026-12-06T13:49:42.238Z oauth interaction refused
+2026-12-06T13:49:42.239Z oauth interaction refused
+2026-12-06T13:49:42.240Z oauth interaction refused
+2026-12-06T13:49:42.241Z oauth interaction refused
+2026-12-06T13:49:42.242Z oauth interaction refused
+✔ finish: ticket in falscher form wird abgelehnt und nicht verbraucht (32.9965ms)
+2026-12-06T13:49:42.249Z listening
+2026-12-06T13:49:42.264Z migrated
+2026-12-06T13:49:42.270Z oauth interaction refused
+2026-12-06T13:49:42.271Z oauth interaction refused
+2026-12-06T13:49:42.271Z oauth interaction refused
+2026-12-06T13:49:42.272Z oauth interaction refused
+2026-12-06T13:49:42.272Z oauth interaction refused
+2026-12-06T13:49:42.272Z oauth interaction refused
+2026-12-06T13:49:42.273Z oauth interaction refused
+2026-12-06T13:49:42.273Z oauth interaction refused
+2026-12-06T13:49:42.276Z oauth interaction refused
+✔ finish: anderer pfadrest falsche methode und anderer prompt 400 (35.824292ms)
+2026-12-06T13:49:42.284Z listening
+2026-12-06T13:49:42.299Z migrated
+2026-12-06T13:49:42.308Z oauth interaction refused
+✔ finish: geloeschtes konto raeumt das ticket ab und ergibt 400 (30.800167ms)
+2026-12-06T13:49:42.315Z listening
+2026-12-06T13:49:42.331Z migrated
+✔ finish: speicherfehler 400 store failed ohne werte (38.420292ms)
+2026-12-06T13:49:42.353Z listening
+2026-12-06T13:49:42.380Z migrated
+2026-12-06T13:49:42.399Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.400Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.401Z oauth interaction refused
+2026-12-06T13:49:42.402Z oauth interaction refused
+2026-12-06T13:49:42.402Z oauth interaction refused
+2026-12-06T13:49:42.402Z oauth interaction refused
+2026-12-06T13:49:42.402Z oauth interaction refused
+2026-12-06T13:49:42.402Z oauth interaction refused
+2026-12-06T13:49:42.402Z oauth interaction refused
+2026-12-06T13:49:42.405Z listening
+2026-12-06T13:49:42.428Z migrated
+2026-12-06T13:49:42.429Z oauth error
+2026-12-06T13:49:42.429Z oauth error
+2026-12-06T13:49:42.429Z oauth error
+2026-12-06T13:49:42.429Z oauth error
+2026-12-06T13:49:42.429Z oauth error
+2026-12-06T13:49:42.429Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.430Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+2026-12-06T13:49:42.431Z oauth error
+✔ finish: fehlerfenster zaehlt weder 400 noch 303 (89.0875ms)
+2026-12-06T13:49:42.443Z listening
+2026-12-06T13:49:42.457Z migrated
+2026-12-06T13:49:42.492Z oauth return refused
+2026-12-06T13:49:42.492Z oauth return refused
+2026-12-06T13:49:42.493Z oauth return refused
+2026-12-06T13:49:42.493Z oauth return refused
+2026-12-06T13:49:42.493Z oauth return refused
+2026-12-06T13:49:42.496Z listening
+2026-12-06T13:49:42.512Z migrated
+2026-12-06T13:49:42.513Z oauth error
+2026-12-06T13:49:42.513Z oauth error
+2026-12-06T13:49:42.513Z oauth error
+2026-12-06T13:49:42.513Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.514Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.515Z oauth error
+2026-12-06T13:49:42.516Z oauth error
+2026-12-06T13:49:42.516Z oauth error
+2026-12-06T13:49:42.516Z oauth error
+✔ rueckweg: fehlerfenster zaehlt 5xx und nicht die 303 (85.137958ms)
+2026-12-06T13:49:42.528Z listening
+2026-12-06T13:49:42.544Z migrated
+✔ rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg (41.065833ms)
+✔ rueckweg: protokoll nur feste ereignisse ohne werte (3.308708ms)
+✔ finish: protokoll nur feste ereignisse ohne werte (1.265833ms)
+✔ v2-Beispiele: es gibt gültige und ungültige Dateien (12.370625ms)
+✔ v2-Beispiele: checkTranscript nimmt genau an, was expected.accepted erlaubt (12.298541ms)
+✔ v1-Beispiele: bleiben wie bisher (gültige angenommen, ungültige abgelehnt) (6.145459ms)
+✔ Ablage v2: wird gespeichert und unverändert zurückgelesen (97.184334ms)
+✔ Ablage: Fassung 2 löst Fassung 1 ab, wenn generatedAt neuer ist (135.17325ms)
+✔ Ablage: Fassung 1 löst Fassung 2 ab, wenn generatedAt neuer ist (181.172417ms)
+✔ Ablage: ältere Fassung 1 ersetzt keine neuere Fassung 2 (stale) (122.161417ms)
+✔ Datenschutz DB: history ist in Fassung 2 erlaubt, in Fassung 1 nicht (135.238166ms)
+✔ Datenschutz DB: trackers als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (122.674083ms)
+✔ Datenschutz DB: reminders als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (120.786792ms)
+✔ Datenschutz DB: challenges als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (126.825666ms)
+✔ Kalenderdatum: generatedAt 30. Februar 2026 wird in Fassung 1 und 2 abgelehnt (0.217708ms)
+✔ Kalenderdatum: generatedAt 29. Februar 2027 (kein Schaltjahr) wird in Fassung 1 und 2 abgelehnt (0.072667ms)
+✔ Kalenderdatum: Gegenprobe, 29. Februar 2028 (Schaltjahr) bleibt als generatedAt gültig (0.0475ms)
+✔ Kalenderdatum: startedAt am 31. April wird in Fassung 2 abgelehnt (0.183792ms)
+✔ Kalenderdatum: deliveredAt am 30. Februar an einem Claude-Baustein wird in Fassung 1 abgelehnt (0.50525ms)
+✔ Beispiele: es gibt gueltige und ungueltige Beispieldateien (3.040125ms)
+✔ Beispiele: checkTranscript nimmt an, was expected.accepted erlaubt, und nennt sonst einen Grund (4.678041ms)
+✔ checkTranscript lehnt Nicht-Objekte ab (0.088708ms)
+✔ Groesse: 501 Uebungen sind ungueltig, 500 sind in Ordnung (0.897291ms)
+✔ Ablage: gueltige Abschrift wird gespeichert und unveraendert zurueckgelesen (114.196167ms)
+✔ Ablage: ohne Abschrift liefert getTranscript undefined (133.084791ms)
+✔ Ablage: ungueltige Abschrift ergibt invalid und nichts wird gespeichert (166.803084ms)
+✔ Ablage: alle ungueltigen Beispiele ergeben invalid und hinterlassen nichts (121.059959ms)
+✔ Ablage: ungueltige Abschrift ersetzt keine gespeicherte (134.181167ms)
+✔ Ablage: neuere generatedAt ersetzt die gespeicherte (137.780666ms)
+✔ Ablage: aeltere generatedAt ergibt stale, die gespeicherte bleibt (118.41875ms)
+✔ Ablage: gleich alte generatedAt ergibt stale, die gespeicherte bleibt (132.133291ms)
+✔ Ablage: Konten sind getrennt (123.827875ms)
+✔ Datenschutz: direktes INSERT mit Feld ausserhalb der Liste scheitert am CHECK, ein gueltiges geht durch (104.400458ms)
+✔ S6 Karte: deliverableToday der drei S6-Beispiele ist true (0.52ms)
+✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.608375ms)
+✔ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.502583ms)
+✔ Lieferproben: S1 bis S11 je genau einmal (0.188708ms)
+✔ Bereiche: je Bereich mindestens drei Beispiele (0.097667ms)
+✔ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (173.19575ms)
+✔ Ablehnung: s10-zazen-25-erinnerung.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (6.027792ms)
+✔ Annahme: s11-wim-hof-sperrbildschirm.json wird angenommen (deliverableToday true) (5.137917ms)
+✔ Annahme: s2-wim-hof-runden.json wird angenommen (deliverableToday true) (3.782167ms)
+✔ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (4.409708ms)
+✔ Annahme: s4-zazen-25.json wird angenommen (deliverableToday true) (3.838084ms)
+✖ Annahme: s5-koerperreise-am-abend.json wird angenommen (deliverableToday true) (5.417875ms)
+✔ Annahme: s6-schlaf-check.json wird angenommen (deliverableToday true) (4.760042ms)
+✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (5.066792ms)
+✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (4.260958ms)
+✔ Ablehnung: s9-kraft-dreimal-die-woche.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (2.742458ms)
+✔ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (3.456708ms)
+✔ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (3.054083ms)
+✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (2.350125ms)
+✔ Annahme: zusatz-s6-abendrueckblick.json wird angenommen (deliverableToday true) (2.65425ms)
+✔ Annahme: zusatz-s6-dankbarkeit.json wird angenommen (deliverableToday true) (2.373916ms)
+✖ S5: s5-koerperreise-am-abend.json ist lieferbar (deliverableToday true) und wird angenommen (4.061083ms)
+✖ S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferprobe und besteht den Prüfer (0.990667ms)
+✔ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (5.685833ms)
+✔ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.269667ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.40975ms)
+✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.204458ms)
+✔ newFields: jeder Name steht in felder.json (0.087667ms)
+✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.34575ms)
+✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (6.944875ms)
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (0.780458ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (10.835041ms)
+✔ program_create: Kraft zu Hause (Teile, reps, bothSides) wird angenommen und mit /2 gespeichert (167.03125ms)
+✔ program_create: AC-5 gespeicherter Eintrag gleicht program-kraft-zu-hause.json (ohne Kennungen und Zeitstempel) (140.6775ms)
+✔ program_create: Programm im Bestandsformat bleibt hhhaven.delivery/1 (117.919333ms)
+✔ program_create: Hüfte öffnen (bothSides) wird angenommen und mit /2 gespeichert (130.480583ms)
+✔ program_create: Physio (parts, reps, bothSides, hint) wird angenommen und mit /2 gespeichert (122.267208ms)
+✔ Claim AC-4: App mit Header 1 bekommt die Lieferung mit Teilen nicht, sie bleibt waiting; mit 1,2 schon (105.623208ms)
+✔ Ablehnung: Schritt ohne Ende (weder workSeconds noch reps) -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (91.906916ms)
+✔ Ablehnung: Schritt mit workSeconds und reps -> isError, Pfad /items/0/parts/1/steps/0, Ausweg, nichts gespeichert (74.784083ms)
+✔ Ablehnung: parts zusammen mit rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (60.326167ms)
+✔ Ablehnung: weder parts noch rounds und steps -> isError, Pfad /items/0, Ausweg, nichts gespeichert (84.103959ms)
+✔ Ablehnung: 9 Teile -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (63.526167ms)
+✔ Ablehnung: 121 ausgerollte Schritte -> isError, Pfad /items/0/parts, Ausweg, nichts gespeichert (77.357083ms)
+✔ Ablehnung: Gesamtzeit über 14 400 s -> isError, Pfad /items/0, Ausweg, nichts gespeichert (76.784917ms)
+✔ Ablehnung: reps 0 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (75.333208ms)
+✔ Ablehnung: reps 100 -> isError, Pfad /items/0/parts/0/steps/0/reps, Ausweg, nichts gespeichert (66.432834ms)
+✔ Ablehnung: bothSides kein Wahrheitswert -> isError, Pfad /items/0/parts/0/steps/0/bothSides, Ausweg, nichts gespeichert (68.521208ms)
+✔ catalog: Kraft zu Hause zählt 12 Schritte und 560 s über alle Teile (0.577166ms)
+ℹ tests 918
+ℹ suites 0
+ℹ pass 893
+ℹ fail 25
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17467.82675
+
+✖ failing tests:
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: 31 Abschnitte (S5, Grenze 30) -> isError, Pfad /items/0/sections, Ausweg, nichts gespeichert (194.957875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /31 Abschnitte.*1 bis 30/s. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/sections (items[0].sections): Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/sections (items[0].sections): Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.',
+    expected: /31 Abschnitte.*1 bis 30/s,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:129:3
+✖ Ablehnung: text im Abschnitt über 300 Zeichen (S5) -> isError, Pfad /items/0/sections/0/text, Ausweg, nichts gespeichert (217.01125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /länger als 300/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/atem-abschnitte.test.ts:135:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+    expected: /länger als 300/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:146:3
+✖ S5: sechs Abschnitte wird angenommen und mit /2 gespeichert (201.445625ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 6 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/atem-abschnitte.test.ts:149:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:146:3
+✖ S5: text im Atem-Abschnitt wird angenommen und mit /2 gespeichert (227.80225ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/atem-abschnitte.test.ts:149:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-koerperreise-am-abend.json: wird angenommen (116.175875ms)
+  AssertionError [ERR_ASSERTION]: breath-koerperreise-am-abend.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-leitsatz-tag.json: wird angenommen (120.581208ms)
+  AssertionError [ERR_ASSERTION]: breath-leitsatz-tag.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-metta.json: wird angenommen (100.729292ms)
+  AssertionError [ERR_ASSERTION]: breath-metta.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-write.test.ts:313:3
+✖ Gleichlauf valid/breath-muskelentspannung.json: wird angenommen (77.334417ms)
+  AssertionError [ERR_ASSERTION]: breath-muskelentspannung.json sollte angenommen werden: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 12 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/8/text (items[0].sections[8].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/8/bell/soft (items[0].sections[8].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/9/text (items[0].sections[9].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/9/bell/soft (items[0].sections[9].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/10/text (items[0].sections[10].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/10/bell/soft (items[0].sections[10].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/11/text (items[0].sections[11].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/11/bell/soft (items[0].sections[11].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/mcp-write.test.ts:322:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:46:1
+✖ breath_create: Körperreise am Abend (8 Abschnitte, Satz je Abschnitt, leise Glocke) wird angenommen und mit /2 gespeichert (376.965375ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:50:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:67:1
+✖ breath_create: gespeicherter Eintrag zu s5-koerperreise-am-abend.json gleicht valid/breath-koerperreise-am-abend.json (ohne Kennungen und Zeitstempel) (220.817625ms)
+  Error: breath_create lieferte einen Fehler: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+      at json (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/mcp-client.ts:30:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:69:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/meditation-satz.test.ts:81:3
+✖ breath_create: valid/breath-metta.json wird angenommen und mit /2 gespeichert (218.047ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:86:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:81:3
+✖ breath_create: valid/breath-muskelentspannung.json wird angenommen und mit /2 gespeichert (220.321791ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 12 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/8/text (items[0].sections[8].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/8/bell/soft (items[0].sections[8].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/9/text (items[0].sections[9].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/9/bell/soft (items[0].sections[9].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/10/text (items[0].sections[10].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/10/bell/soft (items[0].sections[10].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/11/text (items[0].sections[11].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/11/bell/soft (items[0].sections[11].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:86:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:81:3
+✖ breath_create: valid/breath-leitsatz-tag.json wird angenommen und mit /2 gespeichert (198.794583ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:86:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:107:3
+✖ Ablehnung: 31 Abschnitte -> isError, Pfad /items/0/sections, Meldung, Ausweg, Code LIST_SIZE, nichts gespeichert (234.987708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/sections (items[0].sections): Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n' +
+    '/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/8/text (items[0].sections[8].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/9/text (items[0].sections[9].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/10/text (items[0].sections[10].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/11/text (items[0].sections[11].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/12/text (items[0].sections[12].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/13/text (items[0].sections[13].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/14/text (items[0].sections[14].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/15/text (items[0].sections[15].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/16/text (items[0].sections[16].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/17/text (items[0].sections[17].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/18/text (items[0].sections[18].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/19/text (items[0].sections[19].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/20/text (items[0].sections[20].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/21/text (items[0].sections[21].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/22/text (items[0].sections[22].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/23/text (items[0].sections[23].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/24/text (items[0].sections[24].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/25/text (items[0].sections[25].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/26/text (items[0].sections[26].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/27/text (items[0].sections[27].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/28/text (items[0].sections[28].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/29/text (items[0].sections[29].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/30/text (items[0].sections[30].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:112:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/sections (items[0].sections): Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/8/text (items[0].sections[8].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/9/text (items[0].sections[9].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/10/text (items[0].sections[10].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/11/text (items[0].sections[11].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/12/text (items[0].sections[12].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/13/text (items[0].sections[13].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/14/text (items[0].sections[14].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/15/text (items[0].sections[15].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/16/text (items[0].sections[16].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/17/text (items[0].sections[17].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/18/text (items[0].sections[18].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/19/text (items[0].sections[19].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/20/text (items[0].sections[20].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/21/text (items[0].sections[21].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/22/text (items[0].sections[22].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/23/text (items[0].sections[23].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/24/text (items[0].sections[24].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/25/text (items[0].sections[25].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/26/text (items[0].sections[26].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/27/text (items[0].sections[27].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/28/text (items[0].sections[28].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/29/text (items[0].sections[29].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/30/text (items[0].sections[30].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+    expected: /Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:107:3
+✖ Ablehnung: Satz über 300 Zeichen -> isError, Pfad /items/0/sections/0/text, Meldung, Ausweg, Code TEXT_TOO_LONG, nichts gespeichert (270.149834ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /länger als 300/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n' +
+    '/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:112:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+    expected: /länger als 300/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:107:3
+✖ Ablehnung: Satz nur aus Leerzeichen -> isError, Pfad /items/0/sections/0/text, Meldung, Ausweg, Code TEXT_EMPTY, nichts gespeichert (269.724208ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /leer/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n' +
+    '/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:112:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+    expected: /leer/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:107:3
+✖ Ablehnung: Satz leer -> isError, Pfad /items/0/sections/2/text, Meldung, Ausweg, Code TEXT_EMPTY, nichts gespeichert (306.884083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /leer/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n' +
+    '/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:112:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.\n/items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+    expected: /leer/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-satz.test.ts:121:1
+✖ Werkzeugbeschreibung breath_create: nicht mehr „fünf Abschnitten“, Abschnitte bis 30 mit Satz und leiser Glocke (313.30975ms)
+  AssertionError [ERR_ASSERTION]: Werkzeugbeschreibung nennt noch „fünf Abschnitten“
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-satz.test.ts:126:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"description":"Neue Atemübung oder Meditation liefern (entweder flach mit Ein-, Halte- und Ausatemzeiten in Sekunden und rounds oder als Folge sections mit bis zu fünf Abschnitten: Atem, Stille mit Dauer und Glocken, Halten bis Tippen, je Abschnitt optional ein Titel, Runden der Folge; optional display circle und endGong für den Schlussgong); vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"name":{"description":"Pflicht: Name, höchstens 40 Zeichen"},"symbol":{"description":"Pflicht: ein Emoji ohne Buchstaben und Ziffern"},"description":{"description":"Optional: Beschreibung, höchstens 500 Zeichen"},"rounds":{"description":"Ohne sections: Pflicht, Runden 1 bis 99. Mit sections: optional, Runden der ganzen Folge 1 bis 10 (fehlt = 1)"},"inhaleSeconds":{"description":"Ohne sections Pflicht: Einatmen in Sekunden, 1 bis 60"},"holdInSeconds":{"description":"Ohne sections Pflicht: Halten nach dem Einatmen, 0 bis 60"},"exhaleSeconds":{"description":"Ohne sections Pflicht: Ausatmen in Sekunden, 1 bis 60"},"holdOutSeconds":{"description":"Ohne sections Pflicht: Halten nach dem Ausatmen, 0 bis 60"},"sections":{"description":"Entweder sections oder die flachen Atemzeiten: 1 bis 5 Abschnitte, je Atem {type? \\"breath\\", inhaleSeconds 1-60, exhaleSeconds 1-60, holdInSeconds? 0-60, holdOutSeconds? 0-60, rounds? 1-99, title? 1-40 Zeichen} oder Stille {type: \\"silence\\", seconds 1-3600, bell? {atStart? true|false, everyMinutes? 1-60}, title? 1-40 Zeichen} oder Halten bis Tippen {untilTap: true} ohne weitere Felder; mindestens ein Abschnitt mit Atem oder Stille; ausgerollt (Runden der Folge × Abschnitte) höchstens 30, zusammen höchstens 3600 s (Stille zählt seconds, Halten bis Tippen 0); Intervallglocke klingt nach everyMinutes, 2 × everyMinutes, … ab Abschnittsbeginn, nicht genau am Abschnittsende"},"display":{"description":"Optional: Darstellung, nur \\"circle\\" (Kreis); fehlt es, Ringe bzw. bei einer Aktualisierung die bisherige Darstellung"},"endGong":{"description":"Optional: Schlussgong true oder false (fehlt = true); false = endet still"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}}}',
+    expected: /fünf Abschnitten/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:165:3
+✖ Prüfer lehnt invalid/breath-bell-soft.json mit dem erwarteten Feldpfad ab (0.618792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft',
+      'FIELD_UNKNOWN @ /items/0/sections/0/bell/volume'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-stille.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft', 'FIELD_UNKNOWN @ /items/0/sections/0/bell/volume' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/volume' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:178:3
+✖ S5: bell.soft wird angenommen und mit /2 gespeichert (119.233125ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-stille.test.ts:181:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:178:3
+✖ S5: text im Stille-Abschnitt wird angenommen und mit /2 gespeichert (102.077958ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/meditation-stille.test.ts:181:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:185:5
+✖ Annahme: s5-koerperreise-am-abend.json wird angenommen (deliverableToday true) (5.417875ms)
+  AssertionError [ERR_ASSERTION]: s5-koerperreise-am-abend.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/vertrag.test.ts:187:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:204:1
+✖ S5: s5-koerperreise-am-abend.json ist lieferbar (deliverableToday true) und wird angenommen (4.061083ms)
+  AssertionError [ERR_ASSERTION]: Körperreise abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/sections (items[0].sections): Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5. Ausweg: Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.
+  /items/0/sections/0/text (items[0].sections[0].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/0/bell/soft (items[0].sections[0].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/text (items[0].sections[1].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/1/bell/soft (items[0].sections[1].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/text (items[0].sections[2].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/2/bell/soft (items[0].sections[2].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/text (items[0].sections[3].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/3/bell/soft (items[0].sections[3].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/text (items[0].sections[4].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/4/bell/soft (items[0].sections[4].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/text (items[0].sections[5].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/5/bell/soft (items[0].sections[5].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/text (items[0].sections[6].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/6/bell/soft (items[0].sections[6].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/text (items[0].sections[7].text): Feld „text“ ist im Format nicht vorgesehen. Ausweg: Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/sections/7/bell/soft (items[0].sections[7].bell.soft): Feld „soft“ ist im Format nicht vorgesehen. Ausweg: Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/vertrag.test.ts:209:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:213:1
+✖ S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferprobe und besteht den Prüfer (0.990667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     code: 'LIST_SIZE',
+  +     hint: 'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.',
+  +     message: 'Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5.',
+  +     path: '/items/0/sections'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/0/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/0/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/1/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/1/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/2/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/2/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/3/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/3/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/4/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/4/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/5/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/5/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/6/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/6/bell/soft'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „text“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/7/text'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „soft“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/sections/7/bell/soft'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/vertrag.test.ts:225:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { code: 'LIST_SIZE', path: '/items/0/sections', message: 'Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5.', hint: 'Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/0/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/0/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/1/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/1/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/2/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/2/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/3/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/3/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/4/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/4/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/5/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/5/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/6/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/6/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/7/text', message: 'Feld „text“ ist im Format nicht vorgesehen.', hint: 'Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/sections/7/bell/soft', message: 'Feld „soft“ ist im Format nicht vorgesehen.', hint: 'Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:327:1
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (0.780458ms)
+  AssertionError [ERR_ASSERTION]: breath-koerperreise-am-abend.json: [{"code":"LIST_SIZE","path":"/items/0/sections","message":"Die Folge hat 8 Abschnitte, erlaubt sind 1 bis 5.","hint":"Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/0/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/0/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/1/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/1/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/2/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/2/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/3/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/3/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/4/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/4/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/5/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/5/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/6/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/6/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/7/text","message":"Feld „text“ ist im Format nicht vorgesehen.","hint":"Feld „text“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."},{"code":"FIELD_UNKNOWN","path":"/items/0/sections/7/bell/soft","message":"Feld „soft“ ist im Format nicht vorgesehen.","hint":"Feld „soft“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/server/test/vertrag.test.ts:334:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

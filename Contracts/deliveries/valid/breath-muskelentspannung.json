@@ -1,0 +1,146 @@
+{
+  "description": "Muskelentspannung: 12 Stille-Abschnitte, je Körperteil anspannen 5 s und lösen 20 s mit Satz, leise Glocke am Anfang, Schlussgong, 150 s (S5, #212).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5a1e2b3c-4d5e-4f60-8a71-b2c3d4e5f603",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Kurze progressive Muskelentspannung.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.muskelentspannung",
+        "revision": 1,
+        "name": "Muskelentspannung",
+        "symbol": "💪",
+        "description": "Sechs Körperteile anspannen und lösen.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Hände anspannen",
+            "text": "Spanne die Hände zu Fäusten fest an und halte.",
+            "seconds": 5,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Hände lösen",
+            "text": "Lass los und spüre, wie die Spannung aus den Händen weicht.",
+            "seconds": 20,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Arme anspannen",
+            "text": "Spanne die Oberarme fest an und halte.",
+            "seconds": 5,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Arme lösen",
+            "text": "Lass los und spüre, wie die Spannung aus den Armen weicht.",
+            "seconds": 20,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Gesicht anspannen",
+            "text": "Spanne das Gesicht fest an und halte.",
+            "seconds": 5,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Gesicht lösen",
+            "text": "Lass los und spüre, wie die Spannung aus dem Gesicht weicht.",
+            "seconds": 20,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Schultern anspannen",
+            "text": "Spanne die Schultern hoch zu den Ohren fest an und halte.",
+            "seconds": 5,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Schultern lösen",
+            "text": "Lass los und spüre, wie die Spannung aus den Schultern weicht.",
+            "seconds": 20,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Bauch anspannen",
+            "text": "Spanne den Bauch fest an und halte.",
+            "seconds": 5,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Bauch lösen",
+            "text": "Lass los und spüre, wie die Spannung aus dem Bauch weicht.",
+            "seconds": 20,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Beine anspannen",
+            "text": "Spanne die Beine und Füße fest an und halte.",
+            "seconds": 5,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Beine lösen",
+            "text": "Lass los und spüre, wie die Spannung aus den Beinen weicht.",
+            "seconds": 20,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}
