@@ -81,3 +81,50 @@ sitzen mit Ausklang, Einschlafen ohne Schlussgong.
    App-Code knapp; ggf. Schnitt nötig.
 6. UI-Tests mit 25-Minuten-Meditation brauchen Zeitraffer/kurze Beispielvarianten oder Prüfung nur des Starts.
 7. Überschrift umbenennen ohne den Erinnerungs-Schlüssel „Atemübungen“ zu treffen.
+
+## Analysis
+
+**Type:** Feature (Epic #160, S4). Von Claude lieferbar nach diesem Schritt: ja (über `breath_create` mit `sections`).
+
+**Ziel vor Ticket:** Bereich Meditation, Baustein „Folge von Abschnitten mit Stille oder Atem, Glocken, Ende“.
+Vorhanden: Atem-Abschnitte (S2), Intervallglocken nur offene Meditation (G7), Löschen (S3). Echter Unterschied:
+Abschnittsart Stille mit Glocken, Schlussgong wählbar, Titel je Abschnitt, gemeinsame Liste → wird gebaut.
+
+### Varianten
+
+| Variante | App-LoC (Schätzung) | App-Dateien | Bewertung |
+|---|---|---|---|
+| A: `AtemView.Preset`/`BreathSection` um optionale Felder erweitern, Stille im FlowSpec ausrollen | ~120 | 5 | **empfohlen** |
+| A': wie A, `title` nur für Stille | ~115 | 5 | asymmetrisch in Prüfer/Leser |
+| B: eigenes Meditationsmodell + eigener Speicher | ≥350 | ≥8 | sprengt Grenze, Löschen/Erinnerungen neu verdrahten |
+
+### Affected Files (Change Type)
+
+App (zählt):
+- `Meditationstimer iOS/Tabs/AtemView.swift` MODIFY — `BreathSection` + `silenceSeconds/bellAtStart/bellEveryMinutes/title` (optional), `Preset.endGong`, `totalSeconds`, `cardSummary` „%d Abschnitte · …“, Abschnittsanzeige mit Titel/„Stille“ (auch bei 1 Stille-Abschnitt), Klang-Weiche (`.bell` → „takt“, `.rest` → still), Endgong nur bei `endGong != false`, Restzeit in Ringmitte bei Stille, Glockenpunkte, Editor bei Stille nur Löschen (~45–60)
+- `Meditationstimer iOS/Models/FlowSpec.swift` MODIFY — Stille-Abschnitt → [bell?] + rest-Stücke + bell-Schritte über `IntervalBells.offsets`; `endGong` (~16)
+- `Meditationstimer iOS/Models/ClaudeDelivery.swift` MODIFY — Lesemodell `type/seconds/bell/title`, `endGong`, Regel „mindestens ein Abschnitt mit Atem oder Stille“ (~30)
+- `Meditationstimer iOS/Models/ClaudeApply.swift` MODIFY — Übernahme, `withSections` bei einzelnem Stille-Abschnitt (~10)
+- `Meditationstimer iOS/Localizable.xcstrings` MODIFY — „Breathing Exercises“ de → „Meditationen“, neue Schlüssel (kein Swift)
+
+Nicht App (zählt nicht): `Contracts/validator/src/index.ts` + `messages.ts` (Stille-Abschnitt, Regel gelockert, `title` zugelassen, `text`/`soft` weiter abgelehnt),
+`Contracts/deliveries/vertrag/s4-zazen-25.json` (`deliverableToday:true`), neue `valid/breath-*.json` (Zazen 25, Gehmeditation, 20 Minuten sitzen,
+Einschlafen ohne Schlussgong), `invalid/breath-section-title.json` → auf `text` umstellen, neues invalid „Meditation ohne Abschnitt“ (AC-6),
+`DOCS/vertrag/lieferformat.md` + `felder.json` (S4 lieferbar, `title` nach S4), `server/src/mcp.ts` (Feldtexte), `server/test/` (AC-6), Tests.
+`V2_FIELDS` bleibt (sections hebt schon auf /2).
+
+**Scope/Risk:** ~120 App-Zeilen in 4 Swift-Dateien + Strings → unter 250, kein Schnitt nötig. Risiko mittel: Atem-Abspieler und Prüfer werden von Bestand genutzt (AC-7 muss grün bleiben).
+
+### Technical Approach
+
+1. Vertrag + Beispiele zuerst (Lieferprobe Zazen 25 rot), Prüfer + Dienst nehmen an (AC-6).
+2. App liest und speichert als Preset (Codable optional → Altbestand lesbar), FlowSpec rollt Stille + Glocken aus (AC-2/3 Unit).
+3. Abspieler: Anzeige, Glocken, Endgong; Liste: Überschrift + Zeilentext (AC-1/4 UI), Löschen ohne Bearbeiten (AC-8).
+
+### Dependencies
+
+S2 (#180), S3 (#210), G7 (#167) gemergt. S5 übernimmt `text`/`soft`. Sperrbildschirm/Hintergrund für lange Stille: S11, nicht Teil von S4.
+
+### Open Questions (PO, per Entwurf)
+
+- Freigabe Entwurf: Zeilentext, Ringmitte (Restzeit vs. ruhig), Wortlaut ohne Titel (AC-5). Kommentar: #211 issuecomment-7454491820.
