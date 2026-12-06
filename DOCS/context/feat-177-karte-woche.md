@@ -106,12 +106,13 @@ Verworfen: Wochenkarte als Challenge-Rahmen (höchstens 90 Tage, gefordert ist �
 - `uitest-seed-session` schreibt nur heute → AC-2 im UI nur „heute zählt“, AC-4 nur Unit.
 - Bekannter Wackeltest `server/test/migrate.test.ts` AC-3, nicht Teil.
 
-### Open Questions (PO, mit Entwurf `DOCS/artifacts/feat-177-karte-woche/index.html`)
-- [ ] Darstellung E1 (sieben Tagespunkte, empfohlen), E2 (Kreise nach Soll), E3 (nur Text)
-- [ ] Wochenbeginn: wie am iPhone eingestellt (empfohlen) oder fest Montag
-- [ ] „Wochenrückblick am Sonntag“: 1-mal pro Woche, Tag frei (empfohlen) oder fester Wochentag (eigener Schritt)
-- [ ] Soll erreicht: Karte ruhig bis zur nächsten Woche (empfohlen) oder weiter täglich ausfüllbar
-- Geklärt ohne Frage: AC-8 „beenden“ = vorhandenes „Löschen“ der Karten-Gewohnheit (PO 2026-12-06).
+### PO-Entscheidungen (2026-12-06, Entwurf freigegeben, Issue-Kommentar „Entwurf freigegeben“)
+- Darstellung E1: sieben Tagespunkte der Woche + Text; „täglich“ entfällt bei Wochenkarten. E2/E3 verworfen.
+- Wochenbeginn wie am iPhone (Gerätekalender).
+- „Wochenrückblick am Sonntag“ = 1-mal pro Woche, Tag frei; fester Wochentag nicht Teil von #177.
+- Soll erreicht: grün mit Haken, Karte ohne Eingabe bis zum Wochenwechsel, Zählung nicht über das Soll hinaus.
+- AC-8 „beenden“ = vorhandenes „Löschen“ der Karten-Gewohnheit (PO 2026-12-06).
+- Hauptstand enthält #228 (#212) seit 2026-12-06; das Konfliktrisiko ist erledigt.
 
 ### Nachtrag: Gegenprüfung S0–S8 gegen ADR 0002 (PO/Tech Lead, 2026-12-06) – Teil des Umfangs
 1. **Fassung absichern:** `server/src/write-tools.ts` `V2_FIELDS` enthält weder `stages` noch `goal`; Stufenpläne (S7)
