@@ -4,7 +4,7 @@
   "step": "S5",
   "area": "meditation",
   "tool": "breath_create",
-  "deliverableToday": false,
+  "deliverableToday": true,
   "newFields": [
     "text",
     "soft"
@@ -29,43 +29,71 @@
         "type": "silence",
         "title": "Unterschenkel",
         "text": "Lass die Waden schwer und weich werden.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       },
       {
         "type": "silence",
         "title": "Oberschenkel",
         "text": "Spüre, wie die Oberschenkel aufliegen.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       },
       {
         "type": "silence",
         "title": "Becken",
         "text": "Lass das Becken ganz in die Unterlage sinken.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       },
       {
         "type": "silence",
         "title": "Bauch und Brust",
         "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       },
       {
         "type": "silence",
         "title": "Arme und Hände",
         "text": "Spüre die Wärme in Armen und Händen.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       },
       {
         "type": "silence",
         "title": "Schultern und Nacken",
         "text": "Lass Schultern und Nacken los.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       },
       {
         "type": "silence",
         "title": "Ganzer Körper",
         "text": "Nimm den ganzen Körper als Einheit wahr.",
-        "seconds": 90
+        "seconds": 90,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
       }
     ],
     "why": "Ruhige Körperreise zum Einschlafen."

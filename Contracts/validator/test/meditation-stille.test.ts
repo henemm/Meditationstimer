@@ -100,10 +100,35 @@ test('atStart als Text -> FIELD_TYPE', () => {
   assert.deepEqual(keys(med([silence(600, { bell: { atStart: 'ja' } })])), only('FIELD_TYPE', '/items/0/sections/0/bell/atStart'));
 });
 
-test('bell.soft ist unbekannt (S5)', () => {
-  const errs = errors(med([silence(600, { bell: { atStart: true, soft: true } })]));
-  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/0/bell/soft'));
-  assert.match(errs[0]!.message, /Feld „soft“ ist im Format nicht vorgesehen/);
+// ---------- bell.soft (S5, #212): Wahrheitswert, nur im Stille-Abschnitt ----------
+
+for (const soft of [true, false]) {
+  /** Verhalten (S5, #212): Die leise Glocke ist ein Wahrheitswert in bell. */
+  test(`bell.soft ${soft} im Stille-Abschnitt gültig (S5)`, () => {
+    assert.deepEqual(keys(med([silence(600, { bell: { atStart: true, everyMinutes: 5, soft } })])), []);
+  });
+}
+
+test('bell.soft als Text ungültig -> FIELD_TYPE mit Pfad (S5)', () => {
+  assert.deepEqual(keys(med([silence(600, { bell: { atStart: true, soft: 'ja' } })])), only('FIELD_TYPE', '/items/0/sections/0/bell/soft'));
+});
+
+test('bell.soft als Zahl ungültig -> FIELD_TYPE mit Pfad (S5)', () => {
+  assert.deepEqual(keys(med([silence(600, { bell: { atStart: true, soft: 1 } })])), only('FIELD_TYPE', '/items/0/sections/0/bell/soft'));
+});
+
+/** Verhalten (S5, #212): Ein anderes unbekanntes Feld in bell bleibt „nicht vorgesehen“. */
+test('bell.volume bleibt unbekannt', () => {
+  const errs = errors(med([silence(600, { bell: { atStart: true, volume: 0.3 } })]));
+  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/0/bell/volume'));
+  assert.match(errs[0]!.message, /Feld „volume“ ist im Format nicht vorgesehen/);
+});
+
+/** Verhalten (S5, #212): bell mit soft im Atem-Abschnitt bleibt bei der S4-Meldung. */
+test('bell.soft im Atem-Abschnitt ungültig, Meldung nennt bell', () => {
+  const errs = errors(med([sec(4, 6, { bell: { atStart: true, soft: true } })]));
+  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/0/bell'));
+  assert.match(errs[0]!.message, /„bell“ gilt nur im Stille-Abschnitt/);
 });
 
 // ---------- title: 40 gültig, 41 und leer ungültig ----------
@@ -164,8 +189,40 @@ test('seconds im Atem-Abschnitt ungültig, Meldung nennt seconds', () => {
   assert.match(errs[0]!.message, /„seconds“ gilt nur im Stille-Abschnitt/);
 });
 
-test('text im Abschnitt bleibt unbekannt (S5)', () => {
-  assert.deepEqual(keys(med([silence(60, { text: 'Atme ruhig.' })])), only('FIELD_UNKNOWN', '/items/0/sections/0/text'));
+// ---------- text im Stille-Abschnitt (S5, #212): 1 bis 300 Zeichen ----------
+
+/** Verhalten (S5, #212): Ein Stille-Abschnitt darf einen Satz tragen. */
+test('text im Stille-Abschnitt ist gültig (S5)', () => {
+  assert.deepEqual(keys(med([silence(60, { title: 'Füße', text: 'Spüre deine Füße auf dem Boden.' })])), []);
+});
+
+for (const n of [1, 300]) {
+  test(`text mit ${n} Zeichen im Stille-Abschnitt gültig (S5)`, () => {
+    assert.deepEqual(keys(med([silence(60, { text: 'A'.repeat(n) })])), []);
+  });
+}
+
+test('text mit 301 Zeichen im Stille-Abschnitt ungültig -> TEXT_TOO_LONG (S5)', () => {
+  assert.deepEqual(keys(med([silence(60, { text: 'A'.repeat(301) })])), only('TEXT_TOO_LONG', '/items/0/sections/0/text'));
+});
+
+test('text leer im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5)', () => {
+  assert.deepEqual(keys(med([silence(60, { text: '' })])), only('TEXT_EMPTY', '/items/0/sections/0/text'));
+});
+
+test('text nur aus Leerzeichen im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5)', () => {
+  assert.deepEqual(keys(med([silence(60, { text: '   ' })])), only('TEXT_EMPTY', '/items/0/sections/0/text'));
+});
+
+test('text als Zahl im Stille-Abschnitt ungültig -> FIELD_TYPE (S5)', () => {
+  assert.deepEqual(keys(med([silence(60, { text: 42 })])), only('FIELD_TYPE', '/items/0/sections/0/text'));
+});
+
+/** Verhalten (S5, #212): Ein anderes unbekanntes Feld im Stille-Abschnitt bleibt „nicht vorgesehen“. */
+test('voice im Stille-Abschnitt bleibt unbekannt', () => {
+  const errs = errors(med([silence(60, { voice: 'Anna' })]));
+  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/0/voice'));
+  assert.match(errs[0]!.message, /Feld „voice“ ist im Format nicht vorgesehen/);
 });
 
 // ---------- Folge ----------
@@ -173,7 +230,7 @@ test('text im Abschnitt bleibt unbekannt (S5)', () => {
 test('sections leer: Meldung „0 Abschnitte“ und Ausweg', () => {
   const errs = errors(med([]));
   assert.deepEqual(errs.map(key), only('LIST_SIZE', '/items/0/sections'));
-  assert.match(errs[0]!.message, /Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 5\./);
+  assert.match(errs[0]!.message, /Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 30\./);
   assert.match(errs[0]!.hint, /Füge mindestens einen Abschnitt mit Stille oder Atem hinzu/);
 });
 
@@ -184,9 +241,28 @@ test('Folge nur aus Halten bis Tippen: neue Meldung „Atem oder Stille“', () 
   assert.match(errs[0]!.hint, /„type“: „silence“ und „seconds“/);
 });
 
-test('5 Stille-Abschnitte gültig, 6 ungültig', () => {
+/** Verhalten (S5, #212): Die Folge darf bis zu 30 Abschnitte haben. */
+test('5, 6 und 30 Stille-Abschnitte gültig, 31 ungültig (S5)', () => {
   assert.deepEqual(keys(med(Array.from({ length: 5 }, () => silence(60)))), []);
-  assert.deepEqual(keys(med(Array.from({ length: 6 }, () => silence(60)))), only('LIST_SIZE', '/items/0/sections'));
+  assert.deepEqual(keys(med(Array.from({ length: 6 }, () => silence(60)))), []);
+  assert.deepEqual(keys(med(Array.from({ length: 30 }, () => silence(60)))), []);
+  const errs = errors(med(Array.from({ length: 31 }, () => silence(60))));
+  assert.deepEqual(errs.map(key), only('LIST_SIZE', '/items/0/sections'));
+  assert.match(errs[0]!.message, /Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30\./);
+  assert.match(errs[0]!.hint, /Kürze die Folge oder fasse Abschnitte zusammen/);
+});
+
+/** Verhalten (S5, #212): 30 Abschnitte × 120 s = 3600 s ist die volle Stunde und gültig. */
+test('30 Stille-Abschnitte mit zusammen 3600 s gültig (S5)', () => {
+  assert.deepEqual(keys(med(Array.from({ length: 30 }, () => silence(120)))), []);
+});
+
+/** Verhalten (S5, #212): 30 Abschnitte mit zusammen 3601 s überschreiten die Gesamtzeit. */
+test('30 Stille-Abschnitte mit zusammen 3601 s ungültig -> TOTAL_TOO_LONG (S5)', () => {
+  const sections = [...Array.from({ length: 29 }, () => silence(120)), silence(121)];
+  const errs = errors(med(sections));
+  assert.deepEqual(errs.map(key), only('TOTAL_TOO_LONG', '/items/0'));
+  assert.match(errs[0]!.message, /3601/);
 });
 
 // ---------- Gesamtzeit: Stille zählt seconds ----------
@@ -199,6 +275,12 @@ test('Gesamtzeit 3602 s ungültig (Stille 3600 + Atem 1 + 1), Pfad /items/0, Mel
   const errs = errors(med([silence(3600), sec(1, 1)]));
   assert.deepEqual(errs.map(key), only('TOTAL_TOO_LONG', '/items/0'));
   assert.match(errs[0]!.message, /3602/);
+});
+
+test('Gesamtzeit 3601 s ungültig (Stille 3600 + Stille 1), Meldung nennt 3601', () => {
+  const errs = errors(med([silence(3600), silence(1)]));
+  assert.deepEqual(errs.map(key), only('TOTAL_TOO_LONG', '/items/0'));
+  assert.match(errs[0]!.message, /3601/);
 });
 
 test('Gesamtzeit 3600 s gültig: Stille 3600 allein', () => {

@@ -137,8 +137,8 @@ const rejections: [string, Doc, string, RegExp?][] = [
   ["Stille ohne seconds", withZazen((p) => { delete p.sections[0].seconds; }), "/items/0/sections/0/seconds"],
   ["seconds 3601", withZazen((p) => { p.sections[0].seconds = 3601; }), "/items/0/sections/0/seconds"],
   ["everyMinutes 61", withZazen((p) => { p.sections[0].bell.everyMinutes = 61; }), "/items/0/sections/0/bell/everyMinutes"],
-  ["bell.soft (S5)", withZazen((p) => { p.sections[0].bell.soft = true; }), "/items/0/sections/0/bell/soft", /nicht vorgesehen/],
-  ["text im Abschnitt (S5)", withZazen((p) => { p.sections[0].text = "Atme ruhig."; }), "/items/0/sections/0/text", /nicht vorgesehen/],
+  ["bell.volume (unbekannt, S5)", withZazen((p) => { p.sections[0].bell.volume = 0.3; }), "/items/0/sections/0/bell/volume", /nicht vorgesehen/],
+  ["voice im Abschnitt (unbekannt, S5)", withZazen((p) => { p.sections[0].voice = "Anna"; }), "/items/0/sections/0/voice", /nicht vorgesehen/],
   ["title mit 41 Zeichen", withZazen((p) => { p.sections[0].title = "A".repeat(41); }), "/items/0/sections/0/title"],
   ["endGong kein Wahrheitswert", withZazen((p) => { p.endGong = "ja"; }), "/items/0/endGong"],
   ["Gesamtzeit über 3600 s", withZazen((p) => { p.sections = [{ type: "silence", seconds: 3600 }, { inhaleSeconds: 1, exhaleSeconds: 1 }]; }), "/items/0", /3602/],
@@ -166,5 +166,21 @@ for (const f of invalidFiles) {
     const ex = read("Contracts", "deliveries", "invalid", f);
     const errs = validateDelivery(ex.delivery).errors;
     assert.deepEqual(errs.map((e) => `${e.code} @ ${e.path}`).sort(), ex.expected.errors.map((e: Doc) => `${e.code} @ ${e.path}`).sort());
+  });
+}
+
+// 5. Seit S5 (#212) angenommen: leise Glocke und Satz im Stille-Abschnitt
+
+for (const [label, input] of [
+  ["bell.soft", withZazen((p) => { p.sections[0].bell.soft = true; })],
+  ["text im Stille-Abschnitt", withZazen((p) => { p.sections[0].text = "Atme ruhig."; })],
+] as const) {
+  test(`S5: ${label} wird angenommen und mit /2 gespeichert`, async (t) => {
+    const pool = await migrated(t);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "breath_create", input);
+    assert.equal(isError, false, text);
+    const doc = (await stored(pool, JSON.parse(text).deliveryId)).delivery as Doc;
+    assert.equal(doc.format, "hhhaven.delivery/2");
+    assert.deepEqual(validateDelivery(doc).errors, []);
   });
 }

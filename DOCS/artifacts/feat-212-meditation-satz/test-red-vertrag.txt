@@ -1,0 +1,5 @@
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+FAIL AC-4 lieferformat.md: „Satz je Abschnitt“ ist nicht als heute lieferbar („ja“) markiert (S5, #212)
+Checks: 3 passed, 1 failed

@@ -1,0 +1,52 @@
+{
+  "description": "Leitsatz für den Tag: Stille mit Satz, Atem-Abschnitt mit Satz (Beleg text im Atem-Abschnitt), Stille mit Leitsatz, 240 s (S5, #212).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5a1e2b3c-4d5e-4f60-8a71-b2c3d4e5f604",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Kurzer Morgenimpuls mit Leitsatz.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.leitsatz-tag",
+        "revision": 1,
+        "name": "Leitsatz für den Tag",
+        "symbol": "☀️",
+        "description": "Ankommen, atmen, einen Satz mitnehmen.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Ankommen",
+            "text": "Setz dich aufrecht hin und komm hier an.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "title": "Atmen",
+            "text": "Atme ruhig ein und lang aus.",
+            "inhaleSeconds": 4,
+            "exhaleSeconds": 6,
+            "rounds": 6
+          },
+          {
+            "type": "silence",
+            "title": "Leitsatz",
+            "text": "Heute gehe ich freundlich mit mir um.",
+            "seconds": 120,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

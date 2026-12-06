@@ -52,18 +52,28 @@ test('flache Atemübung /1 bleibt gültig', () => {
   assert.deepEqual(keys(delivery([breath()])), []);
 });
 
-// ---------- Anzahl Abschnitte: 5 gültig, 6 ungültig ----------
+// ---------- Anzahl Abschnitte: 30 gültig, 31 ungültig (seit S5, #212; vorher 5/6) ----------
 
 test('5 Abschnitte gültig', () => {
   assert.deepEqual(keys(withSections(Array.from({ length: 5 }, () => sec(4, 6)))), []);
 });
 
-/** Verhalten: Sechs Abschnitte werden mit Pfad sections und der Meldung der Spec abgelehnt. */
-test('6 Abschnitte ungültig, Meldung und Ausweg wie in der Spec', () => {
-  const errs = errors(withSections(Array.from({ length: 6 }, () => sec(4, 6))));
+/** Verhalten (S5, #212): Sechs Abschnitte sind jetzt erlaubt (Grenze 30). */
+test('6 Abschnitte gültig (S5)', () => {
+  assert.deepEqual(keys(withSections(Array.from({ length: 6 }, () => sec(4, 6)))), []);
+});
+
+/** Verhalten (S5, #212): 30 Abschnitte innerhalb der Gesamtzeit sind gültig (30 × 10 s = 300 s). */
+test('30 Abschnitte gültig (S5)', () => {
+  assert.deepEqual(keys(withSections(Array.from({ length: 30 }, () => sec(4, 6)))), []);
+});
+
+/** Verhalten (S5, #212): 31 Abschnitte werden mit Pfad sections und der Meldung der Spec abgelehnt. */
+test('31 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (S5)', () => {
+  const errs = errors(withSections(Array.from({ length: 31 }, () => sec(4, 6))));
   assert.deepEqual(errs.map(key), only('LIST_SIZE', '/items/0/sections'));
-  assert.match(errs[0]!.message, /Die Folge hat 6 Abschnitte, erlaubt sind 1 bis 5\./);
-  assert.match(errs[0]!.hint, /Fasse Abschnitte zusammen oder nutze die Rundenzahl der Folge/);
+  assert.match(errs[0]!.message, /Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30\./);
+  assert.match(errs[0]!.hint, /Kürze die Folge oder fasse Abschnitte zusammen/);
 });
 
 test('0 Abschnitte ungültig (sections leer)', () => {
@@ -84,7 +94,7 @@ for (const rounds of [0, 11]) {
 }
 
 // ---------- ausgerollt: 30 gültig, über 30 ungültig ----------
-// 31 lässt sich aus höchstens 5 Abschnitten und höchstens 10 Folgerunden nicht bilden; kleinster Wert über 30 ist 32 (4 × 8).
+// Abschnitte × Folgerunden höchstens 30 (unverändert durch S5).
 
 test('ausgerollt 30 Abschnitte (3 × 10) gültig', () => {
   assert.deepEqual(keys(withSections([sec(1, 1), HOLD, sec(1, 1)], { rounds: 10 })), []);
@@ -146,8 +156,46 @@ test('display rings ungültig, nur circle erlaubt', () => {
   assert.match(errs[0]!.message, /„display“ darf nur „circle“ sein/);
 });
 
-test('text im Abschnitt ist unbekannt (title seit S4 erlaubt, text folgt mit S5)', () => {
-  assert.deepEqual(keys(withSections([sec(4, 6, { text: 'Atme ruhig.' })])), only('FIELD_UNKNOWN', '/items/0/sections/0/text'));
+// ---------- text im Atem-Abschnitt (S5, #212): 1 bis 300 Zeichen ----------
+
+/** Verhalten (S5, #212): Ein Atem-Abschnitt darf einen Satz tragen. */
+test('text im Atem-Abschnitt ist gültig (S5)', () => {
+  assert.deepEqual(keys(withSections([sec(4, 6, { text: 'Atme ruhig.' })])), []);
+});
+
+for (const n of [1, 300]) {
+  test(`text mit ${n} Zeichen im Atem-Abschnitt gültig (S5)`, () => {
+    assert.deepEqual(keys(withSections([sec(4, 6, { text: 'A'.repeat(n) })])), []);
+  });
+}
+
+/** Verhalten (S5, #212): Ein Satz über 300 Zeichen wird mit TEXT_TOO_LONG und Pfad abgelehnt. */
+test('text mit 301 Zeichen im Atem-Abschnitt ungültig -> TEXT_TOO_LONG (S5)', () => {
+  const errs = errors(withSections([sec(4, 6, { text: 'A'.repeat(301) })]));
+  assert.deepEqual(errs.map(key), only('TEXT_TOO_LONG', '/items/0/sections/0/text'));
+  assert.ok(errs[0]!.message.trim().length > 0 && errs[0]!.hint.trim().length > 0, 'Meldung und Ausweg');
+});
+
+test('text leer im Atem-Abschnitt ungültig -> TEXT_EMPTY (S5)', () => {
+  assert.deepEqual(keys(withSections([sec(4, 6, { text: '' })])), only('TEXT_EMPTY', '/items/0/sections/0/text'));
+});
+
+test('text als Zahl im Atem-Abschnitt ungültig -> FIELD_TYPE (S5)', () => {
+  assert.deepEqual(keys(withSections([sec(4, 6, { text: 42 })])), only('FIELD_TYPE', '/items/0/sections/0/text'));
+});
+
+/** Verhalten (S5, #212): Halten bis Tippen trägt weiterhin nur untilTap, auch keinen Satz. */
+test('text im Abschnitt Halten bis Tippen bleibt ungültig, Meldung nennt text', () => {
+  const errs = errors(withSections([sec(4, 6), { untilTap: true, text: 'Halte die Luft an.' }]));
+  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/1'));
+  assert.match(errs[0]!.message, /„text“/);
+});
+
+/** Verhalten (S5, #212): Ein anderes unbekanntes Feld im Atem-Abschnitt bleibt „nicht vorgesehen“. */
+test('voice im Atem-Abschnitt bleibt unbekannt', () => {
+  const errs = errors(withSections([sec(4, 6, { voice: 'Anna' })]));
+  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/0/voice'));
+  assert.match(errs[0]!.message, /Feld „voice“ ist im Format nicht vorgesehen/);
 });
 
 // ---------- Bereiche und Pflichtfelder im Abschnitt ----------

@@ -1,0 +1,1764 @@
+
+> @hhhaven/delivery-validator@1.0.0 test
+> npm run typecheck && node --test test/*.test.ts
+
+
+> @hhhaven/delivery-validator@1.0.0 typecheck
+> tsc --noEmit
+
+✔ Mindestzahl Goldendateien (0.3365ms)
+✔ Goldendateien sind schemagültig: empty.json (1.804791ms)
+✔ Goldendateien sind schemagültig: full.json (1.712958ms)
+✔ Goldendateien sind schemagültig: limits.json (2.93625ms)
+✔ Goldendateien sind schemagültig: Pflichtdateien vorhanden und gültig (1.255625ms)
+✔ Goldendateien sind Fassung 2 mit history (0.44125ms)
+✔ Prüfer lehnt veränderte Goldendatei ab (1.707084ms)
+✔ Kennungen eindeutig, Daten echt (1.887958ms)
+✔ Folge mit Abschnitten, untilTap, display circle und Folgerunden ist gültig (1.818792ms)
+✔ Abschnitt nur mit inhaleSeconds und exhaleSeconds ist gültig (0.227334ms)
+✔ flache Atemübung mit display circle ist gültig (0.193208ms)
+✔ flache Atemübung /1 bleibt gültig (0.119875ms)
+✔ 5 Abschnitte gültig (0.16525ms)
+✖ 6 Abschnitte gültig (S5) (0.806958ms)
+✖ 30 Abschnitte gültig (S5) (0.371542ms)
+✖ 31 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (S5) (0.478166ms)
+✔ 0 Abschnitte ungültig (sections leer) (0.1745ms)
+✔ Folgerunden 1 gültig (0.16425ms)
+✔ Folgerunden 10 gültig (0.123792ms)
+✔ Folgerunden 0 ungültig (0.334708ms)
+✔ Folgerunden 11 ungültig (0.191583ms)
+✔ ausgerollt 30 Abschnitte (3 × 10) gültig (0.233333ms)
+✔ ausgerollt 32 Abschnitte (4 × 8) ungültig, Meldung nennt 32 und 30 (0.199541ms)
+✔ Gesamtzeit 3600 s gültig ((30 + 30) × 30 × 2, Halten zählt 0) (0.122625ms)
+✔ Gesamtzeit 3720 s ungültig ((31 + 31) × 30 × 2), Pfad /items/0, Meldung nennt 3720 (0.288334ms)
+✔ Gesamtzeit zählt Halten und Runden je Abschnitt: (4 + 2 + 6 + 3) × 4 × 10 = 600 s gültig (0.062041ms)
+✔ sections und flache Zeiten zugleich ungültig, Pfad /items/0 (0.065459ms)
+✔ untilTap mit weiterem Feld ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.141042ms)
+✔ untilTap false ungültig (0.105709ms)
+✔ Folge ohne Atem-Abschnitt ungültig (0.069458ms)
+✔ display rings ungültig, nur circle erlaubt (0.063041ms)
+✖ text im Atem-Abschnitt ist gültig (S5) (0.203625ms)
+✖ text mit 1 Zeichen im Atem-Abschnitt gültig (S5) (0.223208ms)
+✖ text mit 300 Zeichen im Atem-Abschnitt gültig (S5) (0.101333ms)
+✖ text mit 301 Zeichen im Atem-Abschnitt ungültig -> TEXT_TOO_LONG (S5) (0.103917ms)
+✖ text leer im Atem-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.092083ms)
+✖ text als Zahl im Atem-Abschnitt ungültig -> FIELD_TYPE (S5) (0.365792ms)
+✔ text im Abschnitt Halten bis Tippen bleibt ungültig, Meldung nennt text (0.146875ms)
+✔ voice im Atem-Abschnitt bleibt unbekannt (0.090375ms)
+✔ Abschnitt inhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.068417ms)
+✔ Abschnitt inhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.060875ms)
+✔ Abschnitt exhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.056208ms)
+✔ Abschnitt exhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.0475ms)
+✔ Abschnitt holdInSeconds -1 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.047625ms)
+✔ Abschnitt holdInSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.04675ms)
+✔ Abschnitt holdOutSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.0475ms)
+✔ Abschnitt rounds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.049ms)
+✔ Abschnitt rounds 100 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.070208ms)
+✔ Abschnitt ohne exhaleSeconds -> FIELD_MISSING (0.272125ms)
+✔ Abschnitt mit inhaleSeconds als Text -> FIELD_TYPE (0.162709ms)
+✔ ERROR_CODES == Spec-Liste (0.7745ms)
+✔ Beispielsatz ist nicht leer (22.069958ms)
+✔ jede ungültige Datei erwartet genau einen Fehler (3.504167ms)
+✔ gültige Dateien erwarten valid: true (1.818916ms)
+✔ jeder Code ist durch ein Beispiel abgedeckt (3.173167ms)
+✔ valid/breath-abendatem-kreis.json (1.662375ms)
+✔ valid/breath-anhalte-tabelle.json (0.164833ms)
+✔ valid/breath-bounds-2.json (0.133125ms)
+✔ valid/breath-bounds.json (0.074792ms)
+✔ valid/breath-einschlafen-still.json (0.156208ms)
+✔ valid/breath-gehmeditation.json (0.145084ms)
+✖ valid/breath-koerperreise-am-abend.json (0.586917ms)
+✔ valid/breath-kreis-flach.json (0.192292ms)
+✖ valid/breath-leitsatz-tag.json (0.320166ms)
+✖ valid/breath-metta.json (0.230125ms)
+✔ valid/breath-minimal.json (0.101333ms)
+✖ valid/breath-muskelentspannung.json (0.226458ms)
+✔ valid/breath-sitzen-ausklang.json (0.159917ms)
+✔ valid/breath-stille-kurz.json (0.160333ms)
+✔ valid/breath-total-1h.json (0.111541ms)
+✔ valid/breath-wim-hof-runden.json (0.139666ms)
+✔ valid/breath-zazen-25.json (0.079417ms)
+✔ valid/breath.json (0.099167ms)
+✔ valid/challenge-abendroutine.json (0.305542ms)
+✔ valid/challenge-abendrueckblick.json (0.115167ms)
+✔ valid/challenge-dehnen-einfuehren.json (0.084416ms)
+✔ valid/challenge-goal-noalc.json (0.245916ms)
+✔ valid/challenge-handy-essen.json (0.108708ms)
+✔ valid/challenge-meditation-einueben.json (0.133167ms)
+✔ valid/challenge-ninety-days.json (0.51575ms)
+✔ valid/challenge-one-day.json (0.063125ms)
+✔ valid/challenge-six-stages.json (0.066167ms)
+✔ valid/challenge-stages-plan.json (0.16675ms)
+✔ valid/challenge-week.json (0.074209ms)
+✔ valid/created-at-millis.json (0.166958ms)
+✔ valid/delivery-id-short.json (0.042667ms)
+✔ valid/exercise-and-program.json (0.080792ms)
+✔ valid/exercise-minimal.json (0.077333ms)
+✔ valid/exercise-update-same-name.json (0.065666ms)
+✔ valid/exercise-with-notes.json (0.053417ms)
+✔ valid/items-20.json (0.076208ms)
+✔ valid/name-greek-sigma.json (0.098791ms)
+✔ valid/number-as-float-integral.json (0.0805ms)
+✔ valid/own-exercise-reference.json (0.078209ms)
+✔ valid/package-mixed.json (0.133084ms)
+✔ valid/package-with-withdrawal.json (0.059958ms)
+✔ valid/program-before-exercise.json (0.059042ms)
+✔ valid/program-bounds-high.json (0.062209ms)
+✔ valid/program-bounds-low.json (0.044375ms)
+✔ valid/program-builtin.json (0.290042ms)
+✔ valid/program-huefte-oeffnen.json (0.051542ms)
+✔ valid/program-kraft-zu-hause.json (0.09225ms)
+✔ valid/program-physio-ruecken.json (0.057875ms)
+✔ valid/program-rounds-99.json (0.03375ms)
+✔ valid/program-steps-40.json (0.071125ms)
+✔ valid/program-total-4h.json (0.032583ms)
+✔ valid/reminder-breath.json (0.142875ms)
+✔ valid/reminder-meditation.json (0.038417ms)
+✔ valid/reminder-noalc.json (0.037042ms)
+✔ valid/reminder-program-in-delivery.json (0.044917ms)
+✔ valid/reminder-six.json (0.068292ms)
+✔ valid/reminder-text-limits.json (0.039792ms)
+✔ valid/reminder-workout-program.json (0.037167ms)
+✔ valid/reminder-workout-without-program.json (0.036459ms)
+✔ valid/symbol-16.json (0.046291ms)
+✔ valid/symbol-zwj.json (0.044167ms)
+✔ valid/text-limits.json (0.0525ms)
+✔ valid/text-max.json (0.125ms)
+✔ valid/text-min.json (0.049041ms)
+✔ valid/tracker-awareness.json (0.049083ms)
+✔ valid/tracker-counter.json (0.038084ms)
+✔ valid/tracker-dankbarkeit.json (0.397042ms)
+✔ valid/tracker-goal-bounds.json (0.086833ms)
+✔ valid/tracker-levels-full.json (0.152667ms)
+✔ valid/tracker-schlaf-check.json (0.067041ms)
+✔ valid/tracker-yesno.json (0.045083ms)
+✔ valid/update-with-context.json (0.047ms)
+✔ valid/withdraw-item.json (0.047375ms)
+✔ valid/withdraw-package.json (0.033375ms)
+✔ invalid/breath-bell-every-61.json (0.15875ms)
+✔ invalid/breath-bell-in-breath-section.json (0.061375ms)
+✖ invalid/breath-bell-soft.json (0.292584ms)
+✔ invalid/breath-display-not-circle.json (0.057833ms)
+✔ invalid/breath-endgong-not-bool.json (0.05025ms)
+✔ invalid/breath-exhale-61.json (0.043417ms)
+✔ invalid/breath-exhale-zero.json (0.051167ms)
+✔ invalid/breath-hold-in-61.json (0.044208ms)
+✔ invalid/breath-hold-in-negative.json (0.038958ms)
+✔ invalid/breath-hold-out-61.json (0.035917ms)
+✔ invalid/breath-hold-out-negative.json (0.036042ms)
+✔ invalid/breath-inhale-61.json (0.038833ms)
+✔ invalid/breath-inhale-zero.json (0.035583ms)
+✔ invalid/breath-no-breath-section.json (0.042458ms)
+✔ invalid/breath-rounds-100.json (0.036334ms)
+✔ invalid/breath-rounds-zero.json (0.034333ms)
+✖ invalid/breath-section-title.json (0.211417ms)
+✔ invalid/breath-sections-31.json (0.0725ms)
+✔ invalid/breath-sections-and-flat.json (0.040042ms)
+✔ invalid/breath-sections-empty.json (0.0345ms)
+✔ invalid/breath-sections-total-too-long.json (0.044375ms)
+✔ invalid/breath-silence-seconds-3601.json (0.0345ms)
+✔ invalid/breath-silence-seconds-missing.json (0.036917ms)
+✔ invalid/breath-silence-with-inhale.json (0.036375ms)
+✖ invalid/breath-soft-not-bool.json (0.080667ms)
+✔ invalid/breath-symbol-missing.json (0.105292ms)
+✖ invalid/breath-text-301.json (0.113708ms)
+✖ invalid/breath-text-empty.json (0.095583ms)
+✔ invalid/breath-text-in-untiltap.json (0.054458ms)
+✔ invalid/breath-title-41.json (0.053ms)
+✔ invalid/breath-total-too-long.json (0.035625ms)
+✔ invalid/breath-type-unknown.json (0.036ms)
+✔ invalid/breath-unknown-field.json (0.034334ms)
+✔ invalid/breath-unrolled-31.json (0.046833ms)
+✔ invalid/breath-untiltap-extra-field.json (0.0375ms)
+✔ invalid/breath-untiltap-false.json (0.037459ms)
+✔ invalid/challenge-content-tracker.json (0.04175ms)
+✔ invalid/challenge-days-91.json (0.19525ms)
+✔ invalid/challenge-days-zero.json (0.042041ms)
+✔ invalid/challenge-goal-minutes-181.json (0.036458ms)
+✔ invalid/challenge-goal-minutes-zero.json (0.031416ms)
+✔ invalid/challenge-goal-tracker-unknown.json (0.043584ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json (0.033625ms)
+✔ invalid/challenge-goal-type-unknown.json (0.036709ms)
+✔ invalid/challenge-goal-with-impulses.json (0.032333ms)
+✔ invalid/challenge-impulse-count.json (0.18625ms)
+✔ invalid/challenge-impulse-extra.json (0.036208ms)
+✔ invalid/challenge-impulse-text-301.json (0.037084ms)
+✔ invalid/challenge-moment-unknown.json (0.032542ms)
+✔ invalid/challenge-no-stage.json (0.039709ms)
+✔ invalid/challenge-question-121.json (0.039583ms)
+✔ invalid/challenge-question-with-question-field.json (0.042959ms)
+✔ invalid/challenge-stages-91.json (0.038375ms)
+✔ invalid/challenge-stages-seven.json (0.035541ms)
+✔ invalid/challenge-start-format.json (0.05375ms)
+✔ invalid/challenge-start-in-past.json (0.056875ms)
+✔ invalid/challenge-start-invalid-date.json (0.048042ms)
+✔ invalid/challenge-start-too-late.json (0.049291ms)
+✔ invalid/challenge-title-missing.json (0.045625ms)
+✔ invalid/created-at-feb-29-non-leap.json (0.046708ms)
+✔ invalid/created-at-feb-30.json (0.0385ms)
+✔ invalid/created-at-format.json (0.0325ms)
+✔ invalid/created-at-hour-24.json (0.033ms)
+✔ invalid/created-at-no-z.json (0.032458ms)
+✔ invalid/created-at-second-60.json (0.032667ms)
+✔ invalid/delivery-id-65.json (0.045042ms)
+✔ invalid/delivery-id-invalid.json (0.036084ms)
+✔ invalid/delivery-id-missing.json (0.034917ms)
+✔ invalid/duplicate-item-id.json (0.046541ms)
+✔ invalid/duplicate-withdrawal-and-item.json (0.035041ms)
+✔ invalid/exercise-category-german.json (0.052083ms)
+✔ invalid/exercise-category-unknown.json (0.033583ms)
+✔ invalid/exercise-effect-missing.json (0.035875ms)
+✔ invalid/exercise-effect-too-long.json (0.044875ms)
+✔ invalid/exercise-instructions-blank.json (0.045958ms)
+✔ invalid/exercise-instructions-missing.json (0.033417ms)
+✔ invalid/exercise-instructions-too-long.json (0.187833ms)
+✔ invalid/exercise-name-en-too-long.json (0.036917ms)
+✔ invalid/exercise-name-taken-builtin.json (0.048ms)
+✔ invalid/exercise-name-taken-context.json (0.037667ms)
+✔ invalid/exercise-name-taken-delivery.json (0.04625ms)
+✔ invalid/exercise-notes-tab.json (0.045167ms)
+✔ invalid/exercise-notes-too-long.json (0.042375ms)
+✔ invalid/format-missing.json (0.038583ms)
+✔ invalid/format-unknown.json (0.038459ms)
+✔ invalid/item-id-invalid.json (0.031583ms)
+✔ invalid/item-id-uppercase.json (0.031666ms)
+✔ invalid/item-not-object.json (0.028125ms)
+✔ invalid/items-21.json (0.045291ms)
+✔ invalid/items-empty.json (0.031ms)
+✔ invalid/items-not-array.json (0.027ms)
+✔ invalid/kind-missing.json (0.027375ms)
+✔ invalid/kind-unknown.json (0.031333ms)
+✔ invalid/number-too-large.json (0.035834ms)
+✔ invalid/package-id-invalid.json (0.036334ms)
+✔ invalid/package-name-missing.json (0.033708ms)
+✔ invalid/package-name-too-long.json (0.03325ms)
+✔ invalid/program-description-too-long.json (0.047167ms)
+✔ invalid/program-name-bidi.json (0.039334ms)
+✔ invalid/program-name-empty.json (0.036208ms)
+✔ invalid/program-name-missing.json (0.037416ms)
+✔ invalid/program-name-nul.json (0.032125ms)
+✔ invalid/program-name-too-long.json (0.031583ms)
+✔ invalid/program-rounds-100.json (0.034333ms)
+✔ invalid/program-rounds-bool.json (0.033ms)
+✔ invalid/program-rounds-text.json (0.031375ms)
+✔ invalid/program-rounds-zero.json (0.034166ms)
+✔ invalid/program-step-ohne-ende.json (0.05275ms)
+✔ invalid/program-steps-41.json (0.200292ms)
+✔ invalid/program-steps-empty.json (0.05325ms)
+✔ invalid/program-symbol-17.json (0.05925ms)
+✔ invalid/program-symbol-empty.json (0.037083ms)
+✔ invalid/program-symbol-letters.json (0.038083ms)
+✔ invalid/program-symbol-space.json (0.034ms)
+✔ invalid/program-total-too-long.json (0.05525ms)
+✔ invalid/reminder-breath-unknown.json (0.060875ms)
+✔ invalid/reminder-breath-without-id.json (0.0335ms)
+✔ invalid/reminder-lookback-25.json (0.037791ms)
+✔ invalid/reminder-lookback-zero.json (0.034167ms)
+✔ invalid/reminder-meditation-with-program.json (0.035084ms)
+✔ invalid/reminder-message-201.json (0.033958ms)
+✔ invalid/reminder-message-missing.json (0.031291ms)
+✔ invalid/reminder-program-id-invalid.json (0.03ms)
+✔ invalid/reminder-program-is-breath.json (0.032667ms)
+✔ invalid/reminder-program-unknown.json (0.036ms)
+✔ invalid/reminder-seven.json (0.065084ms)
+✔ invalid/reminder-target-not-object.json (0.032ms)
+✔ invalid/reminder-target-type-missing.json (0.030125ms)
+✔ invalid/reminder-target-type-unknown.json (0.029625ms)
+✔ invalid/reminder-time-24.json (0.037625ms)
+✔ invalid/reminder-time-format.json (0.036875ms)
+✔ invalid/reminder-time-minute-60.json (0.037666ms)
+✔ invalid/reminder-title-41.json (0.033292ms)
+✔ invalid/reminder-weekday-duplicate.json (0.042666ms)
+✔ invalid/reminder-weekday-german.json (0.036125ms)
+✔ invalid/reminder-weekdays-empty.json (0.030708ms)
+✔ invalid/revision-missing.json (0.036375ms)
+✔ invalid/revision-too-high.json (0.034209ms)
+✔ invalid/revision-zero.json (0.033166ms)
+✔ invalid/root-array.json (0.027583ms)
+✔ invalid/source-not-claude.json (0.040458ms)
+✔ invalid/step-exercise-builtin-unknown.json (0.140791ms)
+✔ invalid/step-exercise-claude-unknown.json (0.036917ms)
+✔ invalid/step-exercise-id-invalid.json (0.031667ms)
+✔ invalid/step-exercise-is-program.json (0.036667ms)
+✔ invalid/step-exercise-own-unknown.json (0.031958ms)
+✔ invalid/step-hint-blank.json (0.030666ms)
+✔ invalid/step-hint-newline.json (0.031667ms)
+✔ invalid/step-hint-too-long.json (0.031375ms)
+✔ invalid/step-rest-601.json (0.02975ms)
+✔ invalid/step-rest-missing.json (0.029708ms)
+✔ invalid/step-rest-negative.json (0.030625ms)
+✔ invalid/step-work-601.json (0.029542ms)
+✔ invalid/step-work-fraction.json (0.031209ms)
+✔ invalid/step-work-zero.json (0.02975ms)
+✔ invalid/tracker-answer-type-unknown.json (0.037416ms)
+✔ invalid/tracker-answer-with-mode.json (0.0365ms)
+✔ invalid/tracker-day-start-24.json (0.040791ms)
+✔ invalid/tracker-fulfilled-value-without-rule.json (0.032416ms)
+✔ invalid/tracker-goal-101.json (0.030792ms)
+✔ invalid/tracker-goal-yesno.json (0.032459ms)
+✔ invalid/tracker-goal-zero.json (0.029292ms)
+✔ invalid/tracker-healthkit.json (0.029167ms)
+✔ invalid/tracker-joker-31.json (0.037667ms)
+✔ invalid/tracker-joker-max-11.json (0.036458ms)
+✔ invalid/tracker-joker-without-levels.json (0.029334ms)
+✔ invalid/tracker-level-name-21.json (0.034041ms)
+✔ invalid/tracker-levels-duplicate.json (0.032834ms)
+✔ invalid/tracker-levels-missing.json (0.030042ms)
+✔ invalid/tracker-levels-no-success.json (0.039417ms)
+✔ invalid/tracker-levels-one.json (0.033708ms)
+✔ invalid/tracker-levels-six.json (0.040209ms)
+✔ invalid/tracker-mode-mismatch.json (0.033334ms)
+✔ invalid/tracker-scale-max-7.json (0.063ms)
+✔ invalid/tracker-scale-min-0.json (0.037167ms)
+✔ invalid/tracker-text-without-answer.json (0.036375ms)
+✔ invalid/unknown-field-root.json (0.192875ms)
+✔ invalid/unknown-field-step.json (0.06175ms)
+✔ invalid/why-blank.json (0.040375ms)
+✔ invalid/why-missing.json (0.034625ms)
+✔ invalid/why-newline.json (0.037833ms)
+✔ invalid/why-too-long.json (0.047375ms)
+✔ invalid/withdrawal-both.json (0.039417ms)
+✔ invalid/withdrawal-none.json (0.029209ms)
+✔ invalid/withdrawal-revision.json (0.028667ms)
+✔ saboteur mit Antwort note wird abgelehnt (2.238208ms)
+✔ saboteur mit Skala sowie good mit Skala oder Notiz sind gültig (0.744916ms)
+✔ Skala mit Notiz ohne mode ist gültig (0.166958ms)
+✔ Skala min 1 max 5 ist gültig (0.224042ms)
+✔ Antwort note ist gültig (0.264125ms)
+✔ fulfilled atLeast 4 und atMost 2 bei Skala sind gültig (0.889375ms)
+✔ Antwort ohne fulfilled ist gültig (0.197417ms)
+✔ Tracker ohne answer unverändert gültig (0.476041ms)
+✔ answer.max 7 wird abgelehnt (0.275917ms)
+✔ answer.max 4 wird abgelehnt (0.449209ms)
+✔ answer.min 0 wird abgelehnt (0.240875ms)
+✔ answer.min 2 wird abgelehnt (0.155167ms)
+✔ answer.type slider wird abgelehnt (0.114709ms)
+✔ answer ohne type wird abgelehnt (0.10925ms)
+✔ answer als Text wird abgelehnt (0.118292ms)
+✔ answer.note bei Antwort note wird abgelehnt (0.195542ms)
+✔ answer.max bei Antwort note wird abgelehnt (0.242083ms)
+✔ answer.note als Text wird abgelehnt (0.211875ms)
+✔ unbekanntes Feld in answer wird abgelehnt (0.254459ms)
+✔ fulfilled.rule unbekannt wird abgelehnt (0.168125ms)
+✔ fulfilled ohne rule wird abgelehnt (0.255167ms)
+✔ fulfilled.value 0 und 6 werden abgelehnt (0.578208ms)
+✔ fulfilled atLeast ohne value wird abgelehnt (0.172084ms)
+✔ fulfilled entered mit value wird abgelehnt (0.111958ms)
+✔ fulfilled value bei Antwort note wird abgelehnt (0.233666ms)
+✔ answer ohne text wird abgelehnt (0.10575ms)
+✔ text leer wird abgelehnt (0.091916ms)
+✔ text mit 300 Zeichen ist gültig, mit 301 nicht (0.363083ms)
+✔ text ohne answer wird abgelehnt (0.267792ms)
+✔ fulfilled ohne answer wird abgelehnt (0.18525ms)
+✔ answer mit mode wird abgelehnt (0.110666ms)
+✔ answer mit dailyGoal wird abgelehnt (0.13675ms)
+✔ answer mit levels wird abgelehnt (0.10075ms)
+✔ answer mit joker wird abgelehnt (0.304291ms)
+✔ Impuls kind question ohne question-Feld ist gültig (0.886042ms)
+✔ Impuls kind impulse ist gültig (0.267667ms)
+✔ Impuls ohne kind bleibt gültig (Bestand) (0.209333ms)
+✔ Impuls kind question mit question-Feld wird abgelehnt (0.386333ms)
+✔ Impuls kind unbekannt wird abgelehnt (0.627625ms)
+✔ Impuls kind question mit leerem text oder über 300 Zeichen wird abgelehnt (0.7655ms)
+✔ ein Stille-Abschnitt nur mit seconds ist gültig (2.600125ms)
+✔ Stille mit title, bell und endGong ist gültig (0.267417ms)
+✔ leeres bell-Objekt ist gültig (0.175167ms)
+✔ type breath im Atem-Abschnitt ist gültig (0.238625ms)
+✔ Mischfolge aus Atem mit title und Stille ist gültig (0.153042ms)
+✔ Halten bis Tippen plus Stille ist gültig (kein Atem nötig) (0.267083ms)
+✔ flache Atemübung mit endGong false in /2 ist gültig (0.155417ms)
+✔ seconds 1 gültig (0.474292ms)
+✔ seconds 3600 gültig (0.148ms)
+✔ seconds 0 ungültig -> OUT_OF_RANGE mit Pfad (0.323959ms)
+✔ seconds 3601 ungültig -> OUT_OF_RANGE mit Pfad (0.180875ms)
+✔ Stille ohne seconds -> FIELD_MISSING (0.246917ms)
+✔ everyMinutes 1 gültig (0.181ms)
+✔ everyMinutes 60 gültig (0.144375ms)
+✔ everyMinutes 0 ungültig -> OUT_OF_RANGE mit Pfad (0.119ms)
+✔ everyMinutes 61 ungültig -> OUT_OF_RANGE mit Pfad (0.138625ms)
+✔ atStart als Text -> FIELD_TYPE (0.106208ms)
+✖ bell.soft true im Stille-Abschnitt gültig (S5) (0.971625ms)
+✖ bell.soft false im Stille-Abschnitt gültig (S5) (0.232292ms)
+✖ bell.soft als Text ungültig -> FIELD_TYPE mit Pfad (S5) (0.1495ms)
+✖ bell.soft als Zahl ungültig -> FIELD_TYPE mit Pfad (S5) (0.1195ms)
+✔ bell.volume bleibt unbekannt (0.121292ms)
+✔ bell.soft im Atem-Abschnitt ungültig, Meldung nennt bell (0.094166ms)
+✔ title mit 40 Zeichen im Stille-Abschnitt gültig (0.059667ms)
+✔ title mit 40 Zeichen im Atem-Abschnitt gültig (0.05975ms)
+✔ title mit 41 Zeichen ungültig -> TEXT_TOO_LONG (0.075167ms)
+✔ title leer ungültig -> TEXT_EMPTY (0.171417ms)
+✔ title im Abschnitt Halten bis Tippen bleibt ungültig (0.142333ms)
+✔ endGong als Text -> FIELD_TYPE (0.065959ms)
+✔ type unbekannt -> VALUE_NOT_ALLOWED, Meldung nennt breath und silence (0.2635ms)
+✔ Stille mit Atemzeiten ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.105125ms)
+✔ Stille mit rounds ungültig (0.065792ms)
+✔ Stille mit untilTap ungültig (0.059167ms)
+✔ bell im Atem-Abschnitt ungültig, Meldung nennt bell (0.080959ms)
+✔ seconds im Atem-Abschnitt ungültig, Meldung nennt seconds (0.081084ms)
+✖ text im Stille-Abschnitt ist gültig (S5) (0.226542ms)
+✖ text mit 1 Zeichen im Stille-Abschnitt gültig (S5) (0.135584ms)
+✖ text mit 300 Zeichen im Stille-Abschnitt gültig (S5) (0.09125ms)
+✖ text mit 301 Zeichen im Stille-Abschnitt ungültig -> TEXT_TOO_LONG (S5) (0.136541ms)
+✖ text leer im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.263459ms)
+✖ text nur aus Leerzeichen im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.151708ms)
+✖ text als Zahl im Stille-Abschnitt ungültig -> FIELD_TYPE (S5) (0.211667ms)
+✔ voice im Stille-Abschnitt bleibt unbekannt (0.14475ms)
+✖ sections leer: Meldung „0 Abschnitte“ und Ausweg (0.214084ms)
+✔ Folge nur aus Halten bis Tippen: neue Meldung „Atem oder Stille“ (0.156125ms)
+✖ 5, 6 und 30 Stille-Abschnitte gültig, 31 ungültig (S5) (0.284875ms)
+✖ 30 Stille-Abschnitte mit zusammen 3600 s gültig (S5) (0.104458ms)
+✖ 30 Stille-Abschnitte mit zusammen 3601 s ungültig -> TOTAL_TOO_LONG (S5) (0.231708ms)
+✔ Gesamtzeit 3600 s gültig (Stille 1800 + Atem (30 + 30) × 30) (0.141083ms)
+✔ Gesamtzeit 3602 s ungültig (Stille 3600 + Atem 1 + 1), Pfad /items/0, Meldung nennt 3602 (0.19325ms)
+✔ Gesamtzeit 3601 s ungültig (Stille 3600 + Stille 1), Meldung nennt 3601 (0.173667ms)
+✔ Gesamtzeit 3600 s gültig: Stille 3600 allein (0.116375ms)
+✔ Gesamtzeit mal Runden der Folge: Stille 1800 × 2 = 3600 gültig, × 3 ungültig (0.24325ms)
+✔ Basis-Bausteine sind gültig (2.78825ms)
+✔ zwei falsche Zeiten in zwei Schritten ergeben zwei Fehler (0.468416ms)
+✔ Fehler in Umschlag und mehreren Einträgen werden alle gemeldet (0.431708ms)
+✔ rounds als Text: nur FIELD_TYPE (0.172791ms)
+✔ name als Zahl: nur FIELD_TYPE (0.162875ms)
+✔ why als Zahl: nur FIELD_TYPE (0.197667ms)
+✔ steps als Text: nur FIELD_TYPE an der Liste (0.129458ms)
+✔ Schritt als Zahl: nur FIELD_TYPE am Schritt (0.720334ms)
+✔ package ohne Felder: FIELD_MISSING für packageId und name (0.165041ms)
+✔ package mit unbekanntem Feld: FIELD_UNKNOWN am Feld (0.172167ms)
+✔ package als Text: nur FIELD_TYPE (0.097125ms)
+✔ createdAt als Zahl: nur FIELD_TYPE (0.107417ms)
+✔ unbekanntes kind mit Unsinn in den übrigen Feldern: nur KIND_UNKNOWN (0.097ms)
+✔ kind fehlt mit Unsinn in den übrigen Feldern: nur FIELD_MISSING am kind (0.099791ms)
+✔ kind mit falschem Typ: genau FIELD_TYPE an /items/0/kind (0.060875ms)
+✔ format fehlt: andere Fehler werden trotzdem gemeldet (0.066459ms)
+✔ format unbekannt: andere Fehler werden trotzdem gemeldet (0.075458ms)
+✔ format /3: genau ein FORMAT_UNKNOWN, Text nennt /1 und /2 (0.062625ms)
+✔ format /2: sonst gültige Lieferung ist valid (0.28ms)
+✔ Wurzel null: nur FIELD_TYPE an "" (0.104625ms)
+✔ Wurzel Zahl: nur FIELD_TYPE an "" (0.04475ms)
+✔ Wurzel Text: nur FIELD_TYPE an "" (0.039625ms)
+✔ Wurzel Liste: nur FIELD_TYPE an "" (0.035333ms)
+✔ Wurzel Wahrheitswert: nur FIELD_TYPE an "" (0.03325ms)
+✔ zwei ungültige itemId: INVALID_ID, kein DUPLICATE_ID (0.147209ms)
+✔ Schritt mit ungültiger exerciseId: nur INVALID_ID, kein EXERCISE_UNKNOWN (0.128542ms)
+✔ Schritt verweist auf Übung der Lieferung mit ungültiger itemId: nur INVALID_ID (0.173291ms)
+✔ Verweis auf fehlerhafte, vorhandene Übung ist kein EXERCISE_UNKNOWN (0.130167ms)
+✔ Programm: Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.242292ms)
+✔ Programm: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.145917ms)
+✔ Programm: rounds falscher Typ, Gesamtdauer nicht gemeldet (0.092166ms)
+✔ Programm: zu viele Schritte, Gesamtdauer nicht gemeldet (0.169708ms)
+✔ Atemübung: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.112ms)
+✔ Atemübung: eine Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.075916ms)
+✔ Gesamtdauer Programm: 14400 gültig, 14401 ungültig (0.3015ms)
+✔ Gesamtdauer Atemübung: 3600 gültig, 3601 ungültig (0.16275ms)
+✔ unbekanntes Feld "a/b" an der Wurzel: Pfad /a~1b (0.075625ms)
+✔ unbekanntes Feld "a~b" an der Wurzel: Pfad /a~0b (0.054958ms)
+✔ unbekanntes Feld "~/" im Eintrag: Pfad /items/0/~0~1 (0.062916ms)
+✔ unbekanntes Feld "" (leerer Name) im Schritt: Pfad endet mit / (0.065125ms)
+✔ Name aus 40 Emojis ist gültig, 41 zu lang (0.398458ms)
+✔ Symbol aus 16 Emojis ist gültig, 17 ungültig (0.204666ms)
+✔ Textgrenzen: why 300 gültig, 301 zu lang (0.201083ms)
+✔ Textgrenzen: Übung effect 600/601, instructions 1500/1501 (0.354791ms)
+✔ mehrzeiliges Feld mit " \n " ist TEXT_EMPTY (0.057708ms)
+✔ mehrzeiliges Feld mit NBSP und Zeilenumbruch ist TEXT_EMPTY (0.042916ms)
+✔ leerer einzeiliger Text ist TEXT_EMPTY (0.139ms)
+✔ einzeiliger Text nur aus NBSP ist TEXT_EMPTY (0.158625ms)
+✔ Zeilenumbruch im mehrzeiligen Feld ist erlaubt (0.083625ms)
+✔ Zeilenumbruch im einzeiligen Feld ist TEXT_FORBIDDEN_CHAR (0.125708ms)
+✔ U+2028 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.065292ms)
+✔ U+2029 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.115459ms)
+✔ U+0000 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.147458ms)
+✔ U+001F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.088333ms)
+✔ U+0009 Tab im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.058708ms)
+✔ U+000D im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.043583ms)
+✔ U+007F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.045792ms)
+✔ U+0085 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.037167ms)
+✔ U+009F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.048541ms)
+✔ U+202A im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.041041ms)
+✔ U+202E im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.184542ms)
+✔ U+2066 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.06475ms)
+✔ U+2069 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.04825ms)
+✔ NBSP mitten im Text ist erlaubt (0.125625ms)
+✔ zu lang UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.100625ms)
+✔ leer (Leerzeichen) UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.080583ms)
+✔ einzeilig zu lang UND mit Zeilenumbruch: nur TEXT_FORBIDDEN_CHAR (0.067375ms)
+✔ Symbol mit ASCII-Buchstabe: INVALID_SYMBOL (0.150208ms)
+✔ Symbol mit ASCII-Ziffer: INVALID_SYMBOL (0.07775ms)
+✔ Symbol mit Leerzeichen: INVALID_SYMBOL (0.048625ms)
+✔ Symbol mit NBSP: INVALID_SYMBOL (0.033125ms)
+✔ Symbol mit Zeilenumbruch: INVALID_SYMBOL (0.03ms)
+✔ Symbol mit leer: INVALID_SYMBOL (0.02925ms)
+✔ createdAt Stunde 24: INVALID_DATE (0.050166ms)
+✔ createdAt Minute 60: INVALID_DATE (0.029333ms)
+✔ createdAt Sekunde 60: INVALID_DATE (0.029208ms)
+✔ createdAt Monat 13: INVALID_DATE (0.02875ms)
+✔ createdAt 31. November: INVALID_DATE (0.029542ms)
+✔ createdAt Tag 00: INVALID_DATE (0.028541ms)
+✔ createdAt 4 Nachkommastellen: INVALID_DATE (0.188292ms)
+✔ createdAt leere Nachkommastellen: INVALID_DATE (0.054875ms)
+✔ createdAt Offset statt Z: INVALID_DATE (0.045125ms)
+✔ createdAt kleines z: INVALID_DATE (0.044666ms)
+✔ createdAt 2024-02-29T00:00:00Z ist gültig (0.055167ms)
+✔ createdAt 2026-11-13T23:59:59Z ist gültig (0.038292ms)
+✔ createdAt 2026-11-13T10:15:00.1Z ist gültig (0.038958ms)
+✔ createdAt 2026-11-13T10:15:00.123Z ist gültig (0.0395ms)
+✔ Name wie Katalogname, andere Schreibung und doppeltes Innen-Leerzeichen: NAME_TAKEN (0.194167ms)
+✔ Name wie Katalogname, nur Großschreibung: NAME_TAKEN (0.096958ms)
+✔ Name wie Kontext-Übung mit anderer Kennung, andere Schreibung: NAME_TAKEN (0.244417ms)
+✔ Name wie Kontext-Übung mit GLEICHER Kennung: keine Dublette (0.084416ms)
+✔ zwei Übungen derselben Lieferung: nur das spätere Vorkommen wird gemeldet (0.072375ms)
+✔ Dubletten-Prüfung nur bei gültigem Namen: zu langer Name ergibt nur TEXT_TOO_LONG (0.072458ms)
+✔ Programm und Atemübung mit Namen einer eingebauten Übung sind keine Dublette (0.063375ms)
+✔ Name mit Rand-Leerzeichen: roh 41 Code Points ist TEXT_TOO_LONG, roh 40 gültig (0.319834ms)
+✔ U+2060 im Namen ist gültig (0.16675ms)
+✔ U+2065 im Namen ist gültig (0.200084ms)
+✔ U+200B im Namen ist gültig (0.083708ms)
+✔ U+00A0 im Namen ist gültig (0.0805ms)
+✔ context weggelassen, {} und leere Liste ergeben dasselbe Ergebnis (0.545584ms)
+✔ own.* im Kontext bekannt: Bezug gültig (0.101917ms)
+✔ builtin.* nur über Katalog, nicht über Kontext (0.073584ms)
+✔ Verweis auf Atemübung der Lieferung ist EXERCISE_UNKNOWN (0.10975ms)
+✔ Rücknahme mit beiden Zielen und ungültigen Mustern: INVALID_ID je Feld plus WITHDRAWAL_TARGET am Eintrag (0.118958ms)
+✔ Rücknahme mit ungültiger itemId: INVALID_ID (0.0735ms)
+✔ Rücknahme mit ungültiger packageId: INVALID_ID (0.06225ms)
+✔ Rücknahme eines Pakets ist gültig (0.058334ms)
+✔ Eingabe und Kontext bleiben unverändert (ungültige Lieferung) (0.338625ms)
+✔ Eingabe bleibt unverändert (gültige Lieferung) und Aufruf ist wiederholbar (0.194ms)
+✔ Name "ΑΣ" gegen Kontextname "ασ": NAME_TAKEN (0.219542ms)
+✔ Name "ΑΣ" gegen Kontextname "ας" (Schluss-Sigma): keine Dublette (0.065917ms)
+✔ Übungen "ΑΣ" und "ας" in einer Lieferung: keine Dublette (0.078792ms)
+✔ Übungen "Σ" und "σ" in einer Lieferung: NAME_TAKEN am zweiten (0.057709ms)
+✔ hohes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.051625ms)
+✔ hohes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.046375ms)
+✔ tiefes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.036ms)
+✔ tiefes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.140083ms)
+✔ hohes Surrogat vor Text im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.091541ms)
+✔ hohes Surrogat vor Text im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.063416ms)
+✔ vertauschtes Paar im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.275375ms)
+✔ vertauschtes Paar im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.078167ms)
+✔ Surrogat am Ende im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.04975ms)
+✔ Surrogat am Ende im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.047375ms)
+✔ gültiges Surrogatpaar (Emoji) bleibt erlaubt (0.069666ms)
+✔ einzelnes Surrogat im Symbol: INVALID_SYMBOL (0.069417ms)
+✔ rounds 1e21: OUT_OF_RANGE (0.069166ms)
+✔ rounds 1e400: OUT_OF_RANGE (0.063125ms)
+✔ rounds -1e400: OUT_OF_RANGE (0.0895ms)
+✔ rounds 1000000001: OUT_OF_RANGE (0.128083ms)
+✔ rounds -1000000001: OUT_OF_RANGE (0.323416ms)
+✔ rounds 1000000000.5: OUT_OF_RANGE (0.119375ms)
+✔ rounds 100: OUT_OF_RANGE (0.080667ms)
+✔ rounds 5e-1: FIELD_TYPE (keine ganze Zahl) (0.061333ms)
+✔ rounds 12.5: FIELD_TYPE (0.174042ms)
+✔ rounds 1.2e1 gilt als 12 und ist gültig (0.10575ms)
+✔ rounds -0 gilt als 0: OUT_OF_RANGE (0.122916ms)
+✔ restSeconds -0 gilt als 0: gültig (0.249208ms)
+✔ Atemzeit 1e400: OUT_OF_RANGE (0.352833ms)
+✔ revision 1e21: OUT_OF_RANGE (0.206833ms)
+✔ 1000 Zeichen langer unbekannter Feldname wird nicht vollständig zitiert (0.2825ms)
+✔ Feldname mit Zeilenumbruch und Steuerzeichen: keine verbotenen Zeichen in message/hint (0.197167ms)
+✔ langer unbekannter Feldname im Eintrag und im Schritt: gekürzt (0.154917ms)
+✔ langer falscher Wert (source) wird gekürzt (0.075625ms)
+✔ falscher format-Wert mit Zeilenumbruch: keine verbotenen Zeichen in message/hint (0.078542ms)
+✔ unbekanntes kind mit Steuerzeichen und Länge: gekürzt und bereinigt (0.077791ms)
+✔ ungültige Kennung mit Steuerzeichen: keine verbotenen Zeichen in message/hint (0.346459ms)
+✔ Kategorie mit einzelnem Surrogat: keine verbotenen Zeichen in message/hint (0.302333ms)
+✔ Text mit verbotenem Zeichen im Namen: message/hint enthalten es nicht (0.314334ms)
+✔ message/hint sind auch bei normalen Fehlern frei von verbotenen Zeichen (0.118334ms)
+✔ Basis-Erinnerung ist gültig (0.237083ms)
+✔ 6 Erinnerungen plus 3 Programme sind gültig (0.157875ms)
+✔ 7 Erinnerungen: REMINDER_LIMIT an /items (0.116083ms)
+✔ 6 Erinnerungen plus Rücknahme zählen nicht als 7 (0.078959ms)
+✔ time als Zahl: FIELD_TYPE (0.18825ms)
+✔ weekdays kein Array: FIELD_TYPE (0.188958ms)
+✔ Wochentag als Zahl: FIELD_TYPE am Eintrag (0.092959ms)
+✔ [mo,mo,mo]: DUPLICATE_VALUE an /1 und /2 (0.231583ms)
+✔ Ziel noalc mit Zusatzfeld: FIELD_UNKNOWN (0.077459ms)
+✔ Ziel-Programm der Lieferung mit eigenem Fehler: kein TARGET_UNKNOWN (0.119792ms)
+✔ Ziel-Programm in derselben Lieferung: gültig (0.120334ms)
+✔ Ziel-Atemübung in derselben Lieferung: gültig (0.073333ms)
+✔ breathId zeigt auf Übung der Lieferung: TARGET_UNKNOWN (0.110416ms)
+✔ knownPrograms fehlt: builtin-Programm ist TARGET_UNKNOWN (0.121ms)
+✔ knownPrograms enthält builtin-Programm: gültig (0.072917ms)
+✔ Kontext nur mit knownExercises: Erinnerung und Übung prüfbar (0.114417ms)
+✔ Basis-Challenge ist gültig (0.371041ms)
+✔ days 0 mit 7 Impulsen: nur OUT_OF_RANGE, kein IMPULSE_COUNT (0.135208ms)
+✔ days als Text: nur FIELD_TYPE, kein IMPULSE_COUNT (0.08875ms)
+✔ startDate 31. November: nur INVALID_DATE (0.087833ms)
+✔ createdAt ungültig: kein START_IN_PAST und kein OUT_OF_RANGE am Start (0.334625ms)
+✔ Start am Vortag von createdAt: gültig (0.276083ms)
+✔ Start zwei Tage vor createdAt: START_IN_PAST (0.152125ms)
+✔ Start heute gültig, +30 gültig, +31 OUT_OF_RANGE (0.205166ms)
+✔ Impuls ohne question ist gültig (0.063584ms)
+✔ content als Text: FIELD_TYPE an content (0.045875ms)
+✔ impulses als Objekt: FIELD_TYPE an impulses (0.043708ms)
+✔ Impulse: sechs bei sieben Tagen und acht bei sieben Tagen -> IMPULSE_COUNT (0.114541ms)
+✔ Stufen: sechs gültig, sieben LIST_SIZE (0.145291ms)
+✔ zwei Stufen: gültig, Fehler in Stufe 2 trotzdem gemeldet (0.1825ms)
+✔ zwei Stufen mit ungültigen days: beide OUT_OF_RANGE (0.104916ms)
+✔ Stufen: Summe 91 -> TOTAL_TOO_LONG, Summe 90 gültig (0.423167ms)
+✔ Summe mit ungültigem days in einer Stufe: kein TOTAL_TOO_LONG (0.59525ms)
+✔ Basis-Tracker und Ziel-Stufe sind gültig (0.212416ms)
+✔ mode ungültig: nur VALUE_NOT_ALLOWED am mode, keine Folgefehler (0.114083ms)
+✔ type ungültig: nur VALUE_NOT_ALLOWED am type, mode nicht gegen Typ geprüft (0.0725ms)
+✔ levels: Dublette und keine Erfolgsstufe ergeben beide Fehler (0.12525ms)
+✔ Ziel-Tracker in derselben Lieferung: gültig (0.175125ms)
+✔ Ziel-Tracker zeigt auf Übung derselben Lieferung: TARGET_UNKNOWN (0.085291ms)
+✔ knownTrackers fehlt: builtin.noalc ist unbekannt (0.117917ms)
+✔ Ziel-Stufe ohne goal: FIELD_MISSING (0.046875ms)
+✔ keepStartDate: ohne Kontext ist Start 5 Tage vor createdAt START_IN_PAST (0.068208ms)
+✔ keepStartDate gleich startDate: gültig (0.055417ms)
+✔ keepStartDate anderes Datum: weiter START_IN_PAST (0.056625ms)
+✔ keepStartDate gleich startDate bei +31 Tagen: weiter OUT_OF_RANGE (0.057ms)
+✔ Schema kompiliert (1.063209ms)
+✔ valid/breath-abendatem-kreis.json besteht das Schema (1.086083ms)
+✔ valid/breath-anhalte-tabelle.json besteht das Schema (0.216167ms)
+✔ valid/breath-bounds-2.json besteht das Schema (0.055917ms)
+✔ valid/breath-bounds.json besteht das Schema (0.040583ms)
+✔ valid/breath-einschlafen-still.json besteht das Schema (0.065917ms)
+✔ valid/breath-gehmeditation.json besteht das Schema (0.062875ms)
+✖ valid/breath-koerperreise-am-abend.json besteht das Schema (1.178958ms)
+✔ valid/breath-kreis-flach.json besteht das Schema (0.065125ms)
+✖ valid/breath-leitsatz-tag.json besteht das Schema (0.121208ms)
+✖ valid/breath-metta.json besteht das Schema (0.084958ms)
+✔ valid/breath-minimal.json besteht das Schema (0.034542ms)
+✖ valid/breath-muskelentspannung.json besteht das Schema (0.093708ms)
+✔ valid/breath-sitzen-ausklang.json besteht das Schema (0.033708ms)
+✔ valid/breath-stille-kurz.json besteht das Schema (0.023625ms)
+✔ valid/breath-total-1h.json besteht das Schema (0.018875ms)
+✔ valid/breath-wim-hof-runden.json besteht das Schema (0.064875ms)
+✔ valid/breath-zazen-25.json besteht das Schema (0.027667ms)
+✔ valid/breath.json besteht das Schema (0.013792ms)
+✔ valid/challenge-abendroutine.json besteht das Schema (0.4545ms)
+✔ valid/challenge-abendrueckblick.json besteht das Schema (0.052542ms)
+✔ valid/challenge-dehnen-einfuehren.json besteht das Schema (0.019208ms)
+✔ valid/challenge-goal-noalc.json besteht das Schema (0.024333ms)
+✔ valid/challenge-handy-essen.json besteht das Schema (0.011917ms)
+✔ valid/challenge-meditation-einueben.json besteht das Schema (0.022667ms)
+✔ valid/challenge-ninety-days.json besteht das Schema (0.065792ms)
+✔ valid/challenge-one-day.json besteht das Schema (0.017666ms)
+✔ valid/challenge-six-stages.json besteht das Schema (0.013917ms)
+✔ valid/challenge-stages-plan.json besteht das Schema (0.607958ms)
+✔ valid/challenge-week.json besteht das Schema (0.025375ms)
+✔ valid/created-at-millis.json besteht das Schema (0.366833ms)
+✔ valid/delivery-id-short.json besteht das Schema (0.023958ms)
+✔ valid/exercise-and-program.json besteht das Schema (0.17475ms)
+✔ valid/exercise-minimal.json besteht das Schema (0.011125ms)
+✔ valid/exercise-update-same-name.json besteht das Schema (0.008833ms)
+✔ valid/exercise-with-notes.json besteht das Schema (0.008792ms)
+✔ valid/items-20.json besteht das Schema (0.104208ms)
+✔ valid/name-greek-sigma.json besteht das Schema (0.058792ms)
+✔ valid/number-as-float-integral.json besteht das Schema (0.019166ms)
+✔ valid/own-exercise-reference.json besteht das Schema (0.015083ms)
+✔ valid/package-mixed.json besteht das Schema (0.040375ms)
+✔ valid/package-with-withdrawal.json besteht das Schema (0.028125ms)
+✔ valid/program-before-exercise.json besteht das Schema (0.021084ms)
+✔ valid/program-bounds-high.json besteht das Schema (0.010834ms)
+✔ valid/program-bounds-low.json besteht das Schema (0.008625ms)
+✔ valid/program-builtin.json besteht das Schema (0.009334ms)
+✔ valid/program-huefte-oeffnen.json besteht das Schema (0.011875ms)
+✔ valid/program-kraft-zu-hause.json besteht das Schema (0.101125ms)
+✔ valid/program-physio-ruecken.json besteht das Schema (0.03525ms)
+✔ valid/program-rounds-99.json besteht das Schema (0.010334ms)
+✔ valid/program-steps-40.json besteht das Schema (0.026ms)
+✔ valid/program-total-4h.json besteht das Schema (0.007833ms)
+✔ valid/reminder-breath.json besteht das Schema (0.295708ms)
+✔ valid/reminder-meditation.json besteht das Schema (0.02425ms)
+✔ valid/reminder-noalc.json besteht das Schema (0.009333ms)
+✔ valid/reminder-program-in-delivery.json besteht das Schema (0.014458ms)
+✔ valid/reminder-six.json besteht das Schema (0.033542ms)
+✔ valid/reminder-text-limits.json besteht das Schema (0.012458ms)
+✔ valid/reminder-workout-program.json besteht das Schema (0.007542ms)
+✔ valid/reminder-workout-without-program.json besteht das Schema (0.007875ms)
+✔ valid/symbol-16.json besteht das Schema (0.010458ms)
+✔ valid/symbol-zwj.json besteht das Schema (0.008541ms)
+✔ valid/text-limits.json besteht das Schema (0.008458ms)
+✔ valid/text-max.json besteht das Schema (0.02425ms)
+✔ valid/text-min.json besteht das Schema (0.077375ms)
+✔ valid/tracker-awareness.json besteht das Schema (0.032542ms)
+✔ valid/tracker-counter.json besteht das Schema (0.017ms)
+✔ valid/tracker-dankbarkeit.json besteht das Schema (0.023583ms)
+✔ valid/tracker-goal-bounds.json besteht das Schema (0.018416ms)
+✔ valid/tracker-levels-full.json besteht das Schema (0.083166ms)
+✔ valid/tracker-schlaf-check.json besteht das Schema (0.021875ms)
+✔ valid/tracker-yesno.json besteht das Schema (0.018041ms)
+✔ valid/update-with-context.json besteht das Schema (0.019583ms)
+✔ valid/withdraw-item.json besteht das Schema (0.00775ms)
+✔ valid/withdraw-package.json besteht das Schema (0.014125ms)
+✔ invalid/breath-bell-every-61.json: Schema lehnt ab (0.030542ms)
+✔ invalid/breath-bell-in-breath-section.json: Schema lehnt ab (0.014084ms)
+✔ invalid/breath-bell-soft.json: Schema lehnt ab (0.011541ms)
+✔ invalid/breath-display-not-circle.json: Schema lehnt ab (0.01775ms)
+✔ invalid/breath-endgong-not-bool.json: Schema lehnt ab (0.011ms)
+✔ invalid/breath-exhale-61.json: Schema lehnt ab (0.009583ms)
+✔ invalid/breath-exhale-zero.json: Schema lehnt ab (0.008583ms)
+✔ invalid/breath-hold-in-61.json: Schema lehnt ab (0.008125ms)
+✔ invalid/breath-hold-in-negative.json: Schema lehnt ab (0.008584ms)
+✔ invalid/breath-hold-out-61.json: Schema lehnt ab (0.008458ms)
+✔ invalid/breath-hold-out-negative.json: Schema lehnt ab (0.009625ms)
+✔ invalid/breath-inhale-61.json: Schema lehnt ab (0.00825ms)
+✔ invalid/breath-inhale-zero.json: Schema lehnt ab (0.007666ms)
+✔ invalid/breath-no-breath-section.json: Schema lehnt ab (0.011708ms)
+✔ invalid/breath-rounds-100.json: Schema lehnt ab (0.008917ms)
+✔ invalid/breath-rounds-zero.json: Schema lehnt ab (0.007625ms)
+✔ invalid/breath-section-title.json: Schema lehnt ab (0.015375ms)
+✔ invalid/breath-sections-31.json: Schema lehnt ab (0.027334ms)
+✔ invalid/breath-sections-and-flat.json: Schema lehnt ab (0.013667ms)
+✔ invalid/breath-sections-empty.json: Schema lehnt ab (0.010041ms)
+✔ invalid/breath-sections-total-too-long.json: Schema besteht (0.044875ms)
+✔ invalid/breath-silence-seconds-3601.json: Schema lehnt ab (0.025041ms)
+✔ invalid/breath-silence-seconds-missing.json: Schema lehnt ab (0.014583ms)
+✔ invalid/breath-silence-with-inhale.json: Schema lehnt ab (0.013625ms)
+✔ invalid/breath-soft-not-bool.json: Schema lehnt ab (0.01025ms)
+✔ invalid/breath-symbol-missing.json: Schema lehnt ab (0.013459ms)
+✔ invalid/breath-text-301.json: Schema lehnt ab (0.010208ms)
+✔ invalid/breath-text-empty.json: Schema lehnt ab (0.008542ms)
+✔ invalid/breath-text-in-untiltap.json: Schema lehnt ab (0.012167ms)
+✔ invalid/breath-title-41.json: Schema lehnt ab (0.010959ms)
+✔ invalid/breath-total-too-long.json: Schema besteht (0.008208ms)
+✔ invalid/breath-type-unknown.json: Schema lehnt ab (0.011125ms)
+✔ invalid/breath-unknown-field.json: Schema lehnt ab (0.010417ms)
+✔ invalid/breath-unrolled-31.json: Schema besteht (0.011417ms)
+✔ invalid/breath-untiltap-extra-field.json: Schema lehnt ab (0.011042ms)
+✔ invalid/breath-untiltap-false.json: Schema lehnt ab (0.010583ms)
+✔ invalid/challenge-content-tracker.json: Schema lehnt ab (0.016167ms)
+✔ invalid/challenge-days-91.json: Schema lehnt ab (0.046958ms)
+✔ invalid/challenge-days-zero.json: Schema lehnt ab (0.009292ms)
+✔ invalid/challenge-goal-minutes-181.json: Schema lehnt ab (0.011458ms)
+✔ invalid/challenge-goal-minutes-zero.json: Schema lehnt ab (0.009166ms)
+✔ invalid/challenge-goal-tracker-unknown.json: Schema besteht (0.009125ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json: Schema lehnt ab (0.014958ms)
+✔ invalid/challenge-goal-type-unknown.json: Schema lehnt ab (0.008708ms)
+✔ invalid/challenge-goal-with-impulses.json: Schema lehnt ab (0.008792ms)
+✔ invalid/challenge-impulse-count.json: Schema besteht (0.00925ms)
+✔ invalid/challenge-impulse-extra.json: Schema lehnt ab (0.010167ms)
+✔ invalid/challenge-impulse-text-301.json: Schema lehnt ab (0.009084ms)
+✔ invalid/challenge-moment-unknown.json: Schema lehnt ab (0.008334ms)
+✔ invalid/challenge-no-stage.json: Schema lehnt ab (0.007416ms)
+✔ invalid/challenge-question-121.json: Schema lehnt ab (0.009041ms)
+✔ invalid/challenge-question-with-question-field.json: Schema lehnt ab (0.015125ms)
+✔ invalid/challenge-stages-91.json: Schema besteht (0.00825ms)
+✔ invalid/challenge-stages-seven.json: Schema lehnt ab (0.00975ms)
+✔ invalid/challenge-start-format.json: Schema lehnt ab (0.01225ms)
+✔ invalid/challenge-start-in-past.json: Schema besteht (0.00925ms)
+✔ invalid/challenge-start-invalid-date.json: Schema besteht (0.008709ms)
+✔ invalid/challenge-start-too-late.json: Schema besteht (0.008959ms)
+✔ invalid/challenge-title-missing.json: Schema lehnt ab (0.015209ms)
+✔ invalid/created-at-feb-29-non-leap.json: Schema besteht (0.018125ms)
+✔ invalid/created-at-feb-30.json: Schema besteht (0.009833ms)
+✔ invalid/created-at-format.json: Schema lehnt ab (0.010375ms)
+✔ invalid/created-at-hour-24.json: Schema lehnt ab (0.008959ms)
+✔ invalid/created-at-no-z.json: Schema lehnt ab (0.008167ms)
+✔ invalid/created-at-second-60.json: Schema lehnt ab (0.008ms)
+✔ invalid/delivery-id-65.json: Schema lehnt ab (0.009625ms)
+✔ invalid/delivery-id-invalid.json: Schema lehnt ab (0.008334ms)
+✔ invalid/delivery-id-missing.json: Schema lehnt ab (0.010583ms)
+✔ invalid/duplicate-item-id.json: Schema besteht (0.014ms)
+✔ invalid/duplicate-withdrawal-and-item.json: Schema besteht (0.00975ms)
+✔ invalid/exercise-category-german.json: Schema lehnt ab (0.018959ms)
+✔ invalid/exercise-category-unknown.json: Schema lehnt ab (0.00875ms)
+✔ invalid/exercise-effect-missing.json: Schema lehnt ab (0.012334ms)
+✔ invalid/exercise-effect-too-long.json: Schema lehnt ab (0.010292ms)
+✔ invalid/exercise-instructions-blank.json: Schema lehnt ab (0.007583ms)
+✔ invalid/exercise-instructions-missing.json: Schema lehnt ab (0.00925ms)
+✔ invalid/exercise-instructions-too-long.json: Schema lehnt ab (0.010125ms)
+✔ invalid/exercise-name-en-too-long.json: Schema lehnt ab (0.011375ms)
+✔ invalid/exercise-name-taken-builtin.json: Schema besteht (0.00675ms)
+✔ invalid/exercise-name-taken-context.json: Schema besteht (0.006625ms)
+✔ invalid/exercise-name-taken-delivery.json: Schema besteht (0.007833ms)
+✔ invalid/exercise-notes-tab.json: Schema lehnt ab (0.007875ms)
+✔ invalid/exercise-notes-too-long.json: Schema lehnt ab (0.008875ms)
+✔ invalid/format-missing.json: Schema lehnt ab (0.01075ms)
+✔ invalid/format-unknown.json: Schema lehnt ab (0.010083ms)
+✔ invalid/item-id-invalid.json: Schema lehnt ab (0.010083ms)
+✔ invalid/item-id-uppercase.json: Schema lehnt ab (0.009291ms)
+✔ invalid/item-not-object.json: Schema lehnt ab (0.027417ms)
+✔ invalid/items-21.json: Schema lehnt ab (0.019208ms)
+✔ invalid/items-empty.json: Schema lehnt ab (0.006083ms)
+✔ invalid/items-not-array.json: Schema lehnt ab (0.00875ms)
+✔ invalid/kind-missing.json: Schema lehnt ab (0.059792ms)
+✔ invalid/kind-unknown.json: Schema lehnt ab (0.007917ms)
+✔ invalid/number-too-large.json: Schema lehnt ab (0.010958ms)
+✔ invalid/package-id-invalid.json: Schema lehnt ab (0.010708ms)
+✔ invalid/package-name-missing.json: Schema lehnt ab (0.0105ms)
+✔ invalid/package-name-too-long.json: Schema lehnt ab (0.017333ms)
+✔ invalid/program-description-too-long.json: Schema lehnt ab (0.010458ms)
+✔ invalid/program-name-bidi.json: Schema lehnt ab (0.013916ms)
+✔ invalid/program-name-empty.json: Schema lehnt ab (0.00975ms)
+✔ invalid/program-name-missing.json: Schema lehnt ab (0.010333ms)
+✔ invalid/program-name-nul.json: Schema lehnt ab (0.00875ms)
+✔ invalid/program-name-too-long.json: Schema lehnt ab (0.008667ms)
+✔ invalid/program-rounds-100.json: Schema lehnt ab (0.009084ms)
+✔ invalid/program-rounds-bool.json: Schema lehnt ab (0.008625ms)
+✔ invalid/program-rounds-text.json: Schema lehnt ab (0.00825ms)
+✔ invalid/program-rounds-zero.json: Schema lehnt ab (0.008708ms)
+✔ invalid/program-step-ohne-ende.json: Schema lehnt ab (0.022958ms)
+✔ invalid/program-steps-41.json: Schema lehnt ab (0.027583ms)
+✔ invalid/program-steps-empty.json: Schema lehnt ab (0.007625ms)
+✔ invalid/program-symbol-17.json: Schema lehnt ab (0.009625ms)
+✔ invalid/program-symbol-empty.json: Schema lehnt ab (0.037042ms)
+✔ invalid/program-symbol-letters.json: Schema lehnt ab (0.009333ms)
+✔ invalid/program-symbol-space.json: Schema lehnt ab (0.008333ms)
+✔ invalid/program-total-too-long.json: Schema besteht (0.013334ms)
+✔ invalid/reminder-breath-unknown.json: Schema besteht (0.012375ms)
+✔ invalid/reminder-breath-without-id.json: Schema lehnt ab (0.009667ms)
+✔ invalid/reminder-lookback-25.json: Schema lehnt ab (0.014458ms)
+✔ invalid/reminder-lookback-zero.json: Schema lehnt ab (0.008833ms)
+✔ invalid/reminder-meditation-with-program.json: Schema lehnt ab (0.009167ms)
+✔ invalid/reminder-message-201.json: Schema lehnt ab (0.008709ms)
+✔ invalid/reminder-message-missing.json: Schema lehnt ab (0.009791ms)
+✔ invalid/reminder-program-id-invalid.json: Schema lehnt ab (0.008625ms)
+✔ invalid/reminder-program-is-breath.json: Schema besteht (0.006958ms)
+✔ invalid/reminder-program-unknown.json: Schema besteht (0.0065ms)
+✔ invalid/reminder-seven.json: Schema besteht (0.01425ms)
+✔ invalid/reminder-target-not-object.json: Schema lehnt ab (0.008334ms)
+✔ invalid/reminder-target-type-missing.json: Schema lehnt ab (0.012875ms)
+✔ invalid/reminder-target-type-unknown.json: Schema lehnt ab (0.008333ms)
+✔ invalid/reminder-time-24.json: Schema lehnt ab (0.008833ms)
+✔ invalid/reminder-time-format.json: Schema lehnt ab (0.011875ms)
+✔ invalid/reminder-time-minute-60.json: Schema lehnt ab (0.007334ms)
+✔ invalid/reminder-title-41.json: Schema lehnt ab (0.010417ms)
+✔ invalid/reminder-weekday-duplicate.json: Schema lehnt ab (0.014375ms)
+✔ invalid/reminder-weekday-german.json: Schema lehnt ab (0.012958ms)
+✔ invalid/reminder-weekdays-empty.json: Schema lehnt ab (0.008125ms)
+✔ invalid/revision-missing.json: Schema lehnt ab (0.013167ms)
+✔ invalid/revision-too-high.json: Schema lehnt ab (0.012333ms)
+✔ invalid/revision-zero.json: Schema lehnt ab (0.009542ms)
+✔ invalid/root-array.json: Schema lehnt ab (0.005375ms)
+✔ invalid/source-not-claude.json: Schema lehnt ab (0.009292ms)
+✔ invalid/step-exercise-builtin-unknown.json: Schema besteht (0.007459ms)
+✔ invalid/step-exercise-claude-unknown.json: Schema besteht (0.008208ms)
+✔ invalid/step-exercise-id-invalid.json: Schema lehnt ab (0.008709ms)
+✔ invalid/step-exercise-is-program.json: Schema besteht (0.009834ms)
+✔ invalid/step-exercise-own-unknown.json: Schema besteht (0.007083ms)
+✔ invalid/step-hint-blank.json: Schema lehnt ab (0.009542ms)
+✔ invalid/step-hint-newline.json: Schema lehnt ab (0.008917ms)
+✔ invalid/step-hint-too-long.json: Schema lehnt ab (0.0095ms)
+✔ invalid/step-rest-601.json: Schema lehnt ab (0.009708ms)
+✔ invalid/step-rest-missing.json: Schema lehnt ab (0.010084ms)
+✔ invalid/step-rest-negative.json: Schema lehnt ab (0.009167ms)
+✔ invalid/step-work-601.json: Schema lehnt ab (0.0095ms)
+✔ invalid/step-work-fraction.json: Schema lehnt ab (0.008833ms)
+✔ invalid/step-work-zero.json: Schema lehnt ab (0.009125ms)
+✔ invalid/tracker-answer-type-unknown.json: Schema lehnt ab (0.020458ms)
+✔ invalid/tracker-answer-with-mode.json: Schema lehnt ab (0.018667ms)
+✔ invalid/tracker-day-start-24.json: Schema lehnt ab (0.03425ms)
+✔ invalid/tracker-fulfilled-value-without-rule.json: Schema lehnt ab (0.012417ms)
+✔ invalid/tracker-goal-101.json: Schema lehnt ab (0.011542ms)
+✔ invalid/tracker-goal-yesno.json: Schema lehnt ab (0.008792ms)
+✔ invalid/tracker-goal-zero.json: Schema lehnt ab (0.007791ms)
+✔ invalid/tracker-healthkit.json: Schema lehnt ab (0.009125ms)
+✔ invalid/tracker-joker-31.json: Schema lehnt ab (0.014333ms)
+✔ invalid/tracker-joker-max-11.json: Schema lehnt ab (0.009167ms)
+✔ invalid/tracker-joker-without-levels.json: Schema lehnt ab (0.009208ms)
+✔ invalid/tracker-level-name-21.json: Schema lehnt ab (0.01ms)
+✔ invalid/tracker-levels-duplicate.json: Schema besteht (0.008542ms)
+✔ invalid/tracker-levels-missing.json: Schema lehnt ab (0.00875ms)
+✔ invalid/tracker-levels-no-success.json: Schema besteht (0.008375ms)
+✔ invalid/tracker-levels-one.json: Schema lehnt ab (0.009166ms)
+✔ invalid/tracker-levels-six.json: Schema lehnt ab (0.009584ms)
+✔ invalid/tracker-mode-mismatch.json: Schema lehnt ab (0.021792ms)
+✔ invalid/tracker-scale-max-7.json: Schema lehnt ab (0.017375ms)
+✔ invalid/tracker-scale-min-0.json: Schema lehnt ab (0.010333ms)
+✔ invalid/tracker-text-without-answer.json: Schema lehnt ab (0.010417ms)
+✔ invalid/unknown-field-root.json: Schema lehnt ab (0.013459ms)
+✔ invalid/unknown-field-step.json: Schema lehnt ab (0.009958ms)
+✔ invalid/why-blank.json: Schema lehnt ab (0.010125ms)
+✔ invalid/why-missing.json: Schema lehnt ab (0.012542ms)
+✔ invalid/why-newline.json: Schema lehnt ab (0.011375ms)
+✔ invalid/why-too-long.json: Schema lehnt ab (0.014375ms)
+✔ invalid/withdrawal-both.json: Schema lehnt ab (0.011542ms)
+✔ invalid/withdrawal-none.json: Schema lehnt ab (0.008042ms)
+✔ invalid/withdrawal-revision.json: Schema lehnt ab (0.008542ms)
+ℹ tests 861
+ℹ suites 0
+ℹ pass 824
+ℹ fail 37
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.68925
+
+✖ failing tests:
+
+test at test/atem-abschnitte.test.ts:62:1
+✖ 6 Abschnitte gültig (S5) (0.806958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'LIST_SIZE @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:63:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'LIST_SIZE @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:67:1
+✖ 30 Abschnitte gültig (S5) (0.371542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'LIST_SIZE @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:68:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'LIST_SIZE @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:72:1
+✖ 31 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (S5) (0.478166ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30\./. Input:
+  
+  'Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 5.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:75:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 5.',
+    expected: /Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:162:1
+✖ text im Atem-Abschnitt ist gültig (S5) (0.203625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:163:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ text mit 1 Zeichen im Atem-Abschnitt gültig (S5) (0.223208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:167:3
+✖ text mit 300 Zeichen im Atem-Abschnitt gültig (S5) (0.101333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:168:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:173:1
+✖ text mit 301 Zeichen im Atem-Abschnitt ungültig -> TEXT_TOO_LONG (S5) (0.103917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_TOO_LONG @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:175:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_TOO_LONG @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:179:1
+✖ text leer im Atem-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.092083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_EMPTY @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:180:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_EMPTY @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/atem-abschnitte.test.ts:183:1
+✖ text als Zahl im Atem-Abschnitt ungültig -> FIELD_TYPE (S5) (0.365792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'FIELD_TYPE @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/atem-abschnitte.test.ts:184:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-koerperreise-am-abend.json (0.586917ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-leitsatz-tag.json (0.320166ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-metta.json (0.230125ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/breath-muskelentspannung.json (0.226458ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-bell-soft.json (0.292584ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft',
+      'FIELD_UNKNOWN @ /items/0/sections/0/bell/volume'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft', 'FIELD_UNKNOWN @ /items/0/sections/0/bell/volume' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/volume' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-section-title.json (0.211417ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text',
+      'FIELD_UNKNOWN @ /items/0/sections/0/voice'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text', 'FIELD_UNKNOWN @ /items/0/sections/0/voice' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/sections/0/voice' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-soft-not-bool.json (0.080667ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+  -   'FIELD_TYPE @ /items/0/sections/0/bell/soft'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/bell/soft' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-text-301.json (0.113708ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_TOO_LONG @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_TOO_LONG @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/breath-text-empty.json (0.095583ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_EMPTY @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_EMPTY @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:107:3
+✖ bell.soft true im Stille-Abschnitt gültig (S5) (0.971625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:108:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:107:3
+✖ bell.soft false im Stille-Abschnitt gültig (S5) (0.232292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:108:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:112:1
+✖ bell.soft als Text ungültig -> FIELD_TYPE mit Pfad (S5) (0.1495ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+  -   'FIELD_TYPE @ /items/0/sections/0/bell/soft'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:113:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/bell/soft' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:116:1
+✖ bell.soft als Zahl ungültig -> FIELD_TYPE mit Pfad (S5) (0.1195ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft'
+  -   'FIELD_TYPE @ /items/0/sections/0/bell/soft'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:117:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/bell/soft' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/bell/soft' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:195:1
+✖ text im Stille-Abschnitt ist gültig (S5) (0.226542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:196:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:200:3
+✖ text mit 1 Zeichen im Stille-Abschnitt gültig (S5) (0.135584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:201:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:200:3
+✖ text mit 300 Zeichen im Stille-Abschnitt gültig (S5) (0.09125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:201:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:205:1
+✖ text mit 301 Zeichen im Stille-Abschnitt ungültig -> TEXT_TOO_LONG (S5) (0.136541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_TOO_LONG @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:206:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_TOO_LONG @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:209:1
+✖ text leer im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.263459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_EMPTY @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:210:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_EMPTY @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:213:1
+✖ text nur aus Leerzeichen im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.151708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'TEXT_EMPTY @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:214:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'TEXT_EMPTY @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:217:1
+✖ text als Zahl im Stille-Abschnitt ungültig -> FIELD_TYPE (S5) (0.211667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/sections/0/text'
+  -   'FIELD_TYPE @ /items/0/sections/0/text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:218:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/sections/0/text' ],
+    expected: [ 'FIELD_TYPE @ /items/0/sections/0/text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:230:1
+✖ sections leer: Meldung „0 Abschnitte“ und Ausweg (0.214084ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 30\./. Input:
+  
+  'Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 5.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:233:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 5.',
+    expected: /Die Folge hat 0 Abschnitte, erlaubt sind 1 bis 30\./,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:245:1
+✖ 5, 6 und 30 Stille-Abschnitte gültig, 31 ungültig (S5) (0.284875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'LIST_SIZE @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:247:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'LIST_SIZE @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:256:1
+✖ 30 Stille-Abschnitte mit zusammen 3600 s gültig (S5) (0.104458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'LIST_SIZE @ /items/0/sections'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:257:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'LIST_SIZE @ /items/0/sections' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/meditation-stille.test.ts:261:1
+✖ 30 Stille-Abschnitte mit zusammen 3601 s ungültig -> TOTAL_TOO_LONG (S5) (0.231708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'LIST_SIZE @ /items/0/sections'
+  -   'TOTAL_TOO_LONG @ /items/0'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/meditation-stille.test.ts:264:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'LIST_SIZE @ /items/0/sections' ],
+    expected: [ 'TOTAL_TOO_LONG @ /items/0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-koerperreise-am-abend.json besteht das Schema (1.178958ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0/sections","schemaPath":"#/properties/sections/maxItems","keyword":"maxItems","params":{"limit":5},"message":"must NOT have more than 5 items"},{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/3","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/4","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/4","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/5","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/5","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/6","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/6","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/7","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/7","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-leitsatz-tag.json besteht das Schema (0.121208ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"type"},"message":"must have required property 'type'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"seconds"},"message":"must have required property 'seconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"inhaleSeconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"exhaleSeconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"rounds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"inhaleSeconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"exhaleSeconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"rounds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-metta.json besteht das Schema (0.084958ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/3","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/breath-muskelentspannung.json besteht das Schema (0.093708ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0/sections","schemaPath":"#/properties/sections/maxItems","keyword":"maxItems","params":{"limit":5},"message":"must NOT have more than 5 items"},{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/0","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/1","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/1","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/2","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/2","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/3","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/3","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/3","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/4","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/4","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/4","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/4","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/5","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/5","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/5","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/5","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/6","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/6","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/6","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/6","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/7","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/7","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/7","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/7","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/8","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/8","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/8","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/8","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/8","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/8","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/9","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/9","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/9","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/9","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/9","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/9","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/10","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/10","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/10","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/10","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/10","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/10","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0/sections/11","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"inhaleSeconds"},"message":"must have required property 'inhaleSeconds'"},{"instancePath":"/items/0/sections/11","schemaPath":"#/required","keyword":"required","params":{"missingProperty":"exhaleSeconds"},"message":"must have required property 'exhaleSeconds'"},{"instancePath":"/items/0/sections/11","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11/type","schemaPath":"#/properties/type/const","keyword":"const","params":{"allowedValue":"breath"},"message":"must be equal to constant"},{"instancePath":"/items/0/sections/11","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11/bell","schemaPath":"#/properties/bell/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"soft"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/$defs/holdSection/required","keyword":"required","params":{"missingProperty":"untilTap"},"message":"must have required property 'untilTap'"},{"instancePath":"/items/0/sections/11","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"type"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"title"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"text"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"seconds"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/$defs/holdSection/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"bell"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/sections/11","schemaPath":"#/properties/sections/items/oneOf","keyword":"oneOf","params":{"passingSchemas":null},"message":"must match exactly one schema in oneOf"},{"instancePath":"/items/0","schemaPath":"#/allOf/2/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

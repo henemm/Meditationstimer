@@ -199,6 +199,32 @@ for (const ex of EXAMPLES) {
   }
 }
 
+// 5b. S5 (#212): Körperreise am Abend ist lieferbar und hat ihr Beispiel in valid/ mit demselben Inhalt
+
+test("S5: s5-koerperreise-am-abend.json ist lieferbar (deliverableToday true) und wird angenommen", async (t) => {
+  const ex = parsed().find((e) => e.file === "s5-koerperreise-am-abend.json");
+  assert.ok(ex, "Lieferprobe s5-koerperreise-am-abend.json fehlt");
+  assert.equal(ex.data.deliverableToday, true, "Körperreise gilt seit S5 als lieferbar");
+  const { text, isError } = await deliver(t, ex.data.tool, withStartDates(ex.data.input, ex.file));
+  assert.equal(isError, false, `Körperreise abgelehnt: ${text}`);
+  assert.equal(JSON.parse(text).state, "waiting", text);
+});
+
+test("S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferprobe und besteht den Prüfer", () => {
+  const probe = parsed().find((e) => e.file === "s5-koerperreise-am-abend.json");
+  assert.ok(probe, "Lieferprobe s5-koerperreise-am-abend.json fehlt");
+  const file = join(VALID_DIR, "breath-koerperreise-am-abend.json");
+  assert.ok(existsSync(file), "Beispiel fehlt: Contracts/deliveries/valid/breath-koerperreise-am-abend.json");
+  const ex = JSON.parse(readFileSync(file, "utf8"));
+  const { why, ...fields } = probe.data.input;
+  const { kind, itemId, revision, ...item } = ex.delivery.items[0] as Doc;
+  assert.equal(kind, "breath");
+  assert.deepEqual(item, fields);
+  assert.equal(ex.delivery.why, why);
+  assert.equal(ex.delivery.format, "hhhaven.delivery/2");
+  assert.deepEqual(validateDelivery(ex.delivery, ex.context).errors, []);
+});
+
 // 6. Ablehnung nur aus bekannten Gründen
 
 test("Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder", async (t) => {

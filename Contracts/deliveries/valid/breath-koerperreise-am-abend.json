@@ -1,0 +1,106 @@
+{
+  "description": "Körperreise am Abend: 8 Stille-Abschnitte à 90 s mit Satz, leise Glocke am Anfang jedes Abschnitts, ohne Schlussgong, 720 s (S5, #212). Inhalt gleich dem input von vertrag/s5-koerperreise-am-abend.json.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5a1e2b3c-4d5e-4f60-8a71-b2c3d4e5f601",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Ruhige Körperreise zum Einschlafen.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.koerperreise-am-abend",
+        "revision": 1,
+        "name": "Körperreise am Abend",
+        "symbol": "🌙",
+        "description": "Acht Stationen durch den Körper.",
+        "endGong": false,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Füße",
+            "text": "Spüre das Gewicht deiner Füße.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Unterschenkel",
+            "text": "Lass die Waden schwer und weich werden.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Oberschenkel",
+            "text": "Spüre, wie die Oberschenkel aufliegen.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Becken",
+            "text": "Lass das Becken ganz in die Unterlage sinken.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Bauch und Brust",
+            "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Arme und Hände",
+            "text": "Spüre die Wärme in Armen und Händen.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Schultern und Nacken",
+            "text": "Lass Schultern und Nacken los.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ganzer Körper",
+            "text": "Nimm den ganzen Körper als Einheit wahr.",
+            "seconds": 90,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

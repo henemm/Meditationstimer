@@ -1,0 +1,161 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: MeditationSatzUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-06 13:49:44 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-06 13:49:44 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' started (Iteration 1 of 3).
+2026-12-06 14:49:59.353 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 14:50:25.763 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:345: error: -[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:51:23.933 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' failed (110.039 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' started (Iteration 2 of 3).
+2026-12-06 14:51:49.203 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:345: error: -[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:52:46.648 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' failed (82.793 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' started (Iteration 3 of 3).
+2026-12-06 14:53:12.004 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:345: error: -[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:54:09.327 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' failed (82.704 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' started (Iteration 1 of 3).
+2026-12-06 14:54:34.704 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:55:32.004 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' failed (82.528 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' started (Iteration 2 of 3).
+2026-12-06 14:55:57.230 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:56:54.491 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' failed (82.409 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' started (Iteration 3 of 3).
+2026-12-06 14:57:19.642 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:58:17.057 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' failed (82.789 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' started (Iteration 1 of 3).
+2026-12-06 14:58:42.430 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 14:59:46.399 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' passed (89.197 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' started (Iteration 1 of 3).
+2026-12-06 15:00:11.636 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz] : XCTAssertTrue failed - Meditation 'Metta' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:01:09.363 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' failed (82.872 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' started (Iteration 2 of 3).
+2026-12-06 15:01:34.499 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz] : XCTAssertTrue failed - Meditation 'Metta' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:02:31.812 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' failed (82.711 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' started (Iteration 3 of 3).
+2026-12-06 15:02:57.215 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz] : XCTAssertTrue failed - Meditation 'Metta' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:03:54.542 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' failed (82.490 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' started (Iteration 1 of 3).
+2026-12-06 15:04:19.706 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden] : XCTAssertTrue failed - Meditation 'Muskelentspannung' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:05:16.946 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' failed (82.519 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' started (Iteration 2 of 3).
+2026-12-06 15:05:42.225 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden] : XCTAssertTrue failed - Meditation 'Muskelentspannung' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:06:39.467 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' failed (82.433 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' started (Iteration 3 of 3).
+2026-12-06 15:07:04.659 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden] : XCTAssertTrue failed - Meditation 'Muskelentspannung' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:08:01.961 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' failed (82.620 seconds).
+Test Suite 'MeditationSatzUITests' failed at 2026-12-06 15:08:27.260.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 15:08:27.260.
+Test Suite 'Selected tests' failed at 2026-12-06 15:08:27.260.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-06 14:49:59.353 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 14:50:25.763 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:345: error: -[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:51:23.933 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' failed (110.039 seconds).
+2026-12-06 14:51:49.203 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:345: error: -[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:52:46.648 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' failed (82.793 seconds).
+2026-12-06 14:53:12.004 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:345: error: -[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:54:09.327 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' failed (82.704 seconds).
+2026-12-06 14:54:34.704 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:55:32.004 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' failed (82.528 seconds).
+2026-12-06 14:55:57.230 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:56:54.491 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' failed (82.409 seconds).
+2026-12-06 14:57:19.642 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing] : XCTAssertTrue failed - Meditation 'Körperreise am Abend' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 14:58:17.057 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' failed (82.789 seconds).
+2026-12-06 14:58:42.430 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 14:59:46.399 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-06 15:00:11.636 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz] : XCTAssertTrue failed - Meditation 'Metta' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:01:09.363 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' failed (82.872 seconds).
+2026-12-06 15:01:34.499 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz] : XCTAssertTrue failed - Meditation 'Metta' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:02:31.812 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' failed (82.711 seconds).
+2026-12-06 15:02:57.215 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz] : XCTAssertTrue failed - Meditation 'Metta' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:03:54.542 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' failed (82.490 seconds).
+2026-12-06 15:04:19.706 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden] : XCTAssertTrue failed - Meditation 'Muskelentspannung' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:05:16.946 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' failed (82.519 seconds).
+2026-12-06 15:05:42.225 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden] : XCTAssertTrue failed - Meditation 'Muskelentspannung' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:06:39.467 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' failed (82.433 seconds).
+2026-12-06 15:07:04.659 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-212-meditation-satz/LeanHealthTimerUITests/MeditationSatzUITests.swift:184: error: -[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden] : XCTAssertTrue failed - Meditation 'Muskelentspannung' fehlt in der Liste: die Lieferung wurde nicht angenommen
+2026-12-06 15:08:01.961 xcodebuild[43506:41362614] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' failed (82.620 seconds).
+Test Suite 'MeditationSatzUITests' failed at 2026-12-06 15:08:27.260.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 15:08:27.260.
+Test Suite 'Selected tests' failed at 2026-12-06 15:08:27.260.
+

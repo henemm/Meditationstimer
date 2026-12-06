@@ -1,5 +1,5 @@
 {
-  "description": "text im Abschnitt ist in S4 nicht vorgesehen (folgt mit S5).",
+  "description": "Unbekanntes Feld voice im Abschnitt (text ist seit S5 erlaubt, #212).",
   "delivery": {
     "format": "hhhaven.delivery/2",
     "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b19",
@@ -14,11 +14,11 @@
         "name": "Wim-Hof-Runden",
         "symbol": "🫁",
         "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
-        "display": "circle",
-        "rounds": 3,
         "sections": [
           {
+            "title": "Atmen",
             "text": "Atme ruhig.",
+            "voice": "Anna",
             "inhaleSeconds": 2,
             "exhaleSeconds": 2,
             "rounds": 30
@@ -32,7 +32,9 @@
             "exhaleSeconds": 1,
             "rounds": 1
           }
-        ]
+        ],
+        "display": "circle",
+        "rounds": 3
       }
     ]
   },
@@ -41,11 +43,11 @@
     "errors": [
       {
         "code": "FIELD_UNKNOWN",
-        "path": "/items/0/sections/0/text"
+        "path": "/items/0/sections/0/voice"
       }
     ],
-    "reason": "Feld „text“ ist im Format nicht vorgesehen.",
-    "remedy": "Feld „text“ entfernen.",
+    "reason": "Feld „voice“ ist im Format nicht vorgesehen.",
+    "remedy": "Feld „voice“ entfernen.",
     "schemaRejects": true
   }
 }

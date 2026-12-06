@@ -222,7 +222,31 @@ ac_4() {
   [ -z "$out" ] || fail "AC-4 $(printf '%s' "$out" | head -n 1) ($(printf '%s\n' "$out" | grep -c .) Befunde)"
   need_file "$DOC" AC-4
   grep -qF "Contracts/deliveries/vertrag/" "$DOC" || fail "AC-4 lieferformat.md nennt den Ort Contracts/deliveries/vertrag/ nicht"
-  ok "AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei"
+  # S5 (#212): Körperreise ist lieferbar, ihr Beispiel liegt in valid/ mit demselben Inhalt; die Zeile
+  # „Satz je Abschnitt“ der Meditationstabelle steht auf „ja“.
+  out=$(EXDIR="$EXDIR" VALID="$ROOT/Contracts/deliveries/valid" node -e '
+    const fs = require("fs"), path = require("path"), p = [];
+    const probe = path.join(process.env.EXDIR, "s5-koerperreise-am-abend.json");
+    const valid = path.join(process.env.VALID, "breath-koerperreise-am-abend.json");
+    if (!fs.existsSync(probe)) p.push("s5-koerperreise-am-abend.json fehlt");
+    else if (!fs.existsSync(valid)) p.push("valid/breath-koerperreise-am-abend.json fehlt");
+    else {
+      const d = JSON.parse(fs.readFileSync(probe, "utf8")), v = JSON.parse(fs.readFileSync(valid, "utf8"));
+      if (d.deliverableToday !== true) p.push("s5-koerperreise-am-abend.json: deliverableToday ist nicht true");
+      const { why, ...fields } = d.input;
+      const { kind, itemId, revision, ...item } = v.delivery.items[0];
+      if (JSON.stringify(item) !== JSON.stringify(fields)) p.push("valid/breath-koerperreise-am-abend.json: Inhalt weicht vom input der Lieferprobe ab");
+      if (v.delivery.why !== why) p.push("valid/breath-koerperreise-am-abend.json: why weicht vom input ab");
+      if (v.delivery.format !== "hhhaven.delivery/2") p.push("valid/breath-koerperreise-am-abend.json: Fassung ist nicht hhhaven.delivery/2");
+    }
+    console.log(p.join("\n"));
+  ' 2>&1) || fail "AC-4 S5-Prüfung brach ab: $(printf '%s' "$out" | head -n 1)"
+  [ -z "$out" ] || fail "AC-4 $(printf '%s' "$out" | head -n 1)"
+  local satz
+  satz=$(md_h2 "$DOC" "Meditation" | table_rows "Baustein" | grep -E '^\| *Satz je Abschnitt *\|' | head -n 1)
+  [ -n "$satz" ] || fail "AC-4 lieferformat.md: Zeile „Satz je Abschnitt“ in der Meditationstabelle fehlt"
+  cell "$satz" 5 | grep -qE '^ja' || fail "AC-4 lieferformat.md: „Satz je Abschnitt“ ist nicht als heute lieferbar („ja“) markiert (S5, #212)"
+  ok "AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/"
 }
 
 # AC-5 (statischer Teil): Test vorhanden, felder.json, Rückbezug, server.yml
