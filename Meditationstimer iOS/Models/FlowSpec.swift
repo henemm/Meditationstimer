@@ -150,6 +150,37 @@ extension FlowSpec {
     }
 }
 
+/// #202: Schrittfelder des Atem-Abspielers fuer Sperrbildschirm und Dynamic Island, rein aus dem Ablauf.
+extension LiveStepFields {
+    struct BreathStep {
+        var fields: LiveStepFields
+        /// Ende des Abschnitts ueber alle Runden (grosse Zeit).
+        var sectionEnd: Date
+        /// Ende der Sitzung ohne Halten (kleine Zeit, nur bei `totalOpen` false sichtbar).
+        var sessionEnd: Date
+    }
+
+    /// `phaseStart` = Beginn des aktuellen Schritts; Glocken (0 s) und Halten bis Tippen zaehlen 0 s.
+    static func breath(spec: FlowSpec, cursor: FlowCursor, label: String, phaseStart: Date) -> BreathStep {
+        func seconds<S: Sequence>(_ steps: S) -> Int where S.Element == FlowStep {
+            steps.reduce(0) { $0 + ($1.untilTap == true ? 0 : $1.seconds) }
+        }
+        func hasHold<S: Sequence>(_ steps: S) -> Bool where S.Element == FlowStep { steps.contains { $0.untilTap == true } }
+        let section = spec.sections[cursor.section]
+        let laterRounds = max(max(section.rounds, 1) - cursor.round - 1, 0)
+        let later = spec.sections[(cursor.section + 1)...]
+        let sectionRest = seconds(section.steps[cursor.step...]) + laterRounds * seconds(section.steps)
+        let sessionRest = sectionRest + later.reduce(0) { $0 + max($1.rounds, 1) * seconds($1.steps) }
+        let holdAhead = hasHold(section.steps[cursor.step...]) || (laterRounds > 0 && hasHold(section.steps))
+            || later.contains { hasHold($0.steps) }
+        let isHold = cursor.step(in: spec).untilTap == true
+        var fields = LiveStepFields(stepLabel: label, stepKind: isHold ? "hold" : "timed", totalOpen: holdAhead)
+        if isHold { fields.stepStartDate = phaseStart }
+        return BreathStep(fields: fields, sectionEnd: phaseStart.addingTimeInterval(TimeInterval(sectionRest)),
+                          sessionEnd: phaseStart.addingTimeInterval(TimeInterval(sessionRest)))
+    }
+}
+
 private extension FlowStep {
     init(cue: StepCue, seconds: Int) {
         self.init(cue: cue, seconds: seconds, text: nil, say: nil)

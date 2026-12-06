@@ -85,7 +85,7 @@ final class LiveActivityController: ObservableObject {
             var lastError: Error?
             for attempt in 1...2 {
                 do {
-                    print("🚀 [LiveActivity] START attempt \(attempt): owner=\(ownerId ?? "nil"), title='\(title)', phase=\(phase), ends=\(endDate), stepKind=\(step.stepKind ?? "nil")")
+                    print("🚀 [LiveActivity] START attempt \(attempt): owner=\(ownerId ?? "nil"), title='\(title)', phase=\(phase), ends=\(endDate), stepKind=\(step.stepKind ?? "nil"), stepLabel=\(step.stepLabel ?? "nil"), totalOpen=\(step.totalOpen.map { "\($0)" } ?? "nil")")
                     activity = try Activity.request(
                         attributes: attributes,
                         content: ActivityContent(state: state, staleDate: nil)
@@ -166,7 +166,7 @@ final class LiveActivityController: ObservableObject {
             // staleDate tells the system when this content becomes stale and needs updating
             // #169: offene (reps) oder pausierte Schritte haben kein Ende -> nil
             let staleDate = Self.staleDate(step: step, isPaused: isPaused, now: Date())
-            print("🔄 [LiveActivity] UPDATE: phase=\(phase), ends=\(endDate), paused=\(isPaused), owner=\(self.ownerId ?? "nil"), staleDate=\(staleDate.map { "\($0)" } ?? "nil"), stepKind=\(step.stepKind ?? "nil")")
+            print("🔄 [LiveActivity] UPDATE: phase=\(phase), ends=\(endDate), paused=\(isPaused), owner=\(self.ownerId ?? "nil"), staleDate=\(staleDate.map { "\($0)" } ?? "nil"), stepKind=\(step.stepKind ?? "nil"), stepLabel=\(step.stepLabel ?? "nil"), totalOpen=\(step.totalOpen.map { "\($0)" } ?? "nil")")
             await activity?.update(ActivityContent(state: state, staleDate: staleDate))
         }
     }
@@ -215,9 +215,9 @@ final class LiveActivityController: ObservableObject {
         }
     }
 
-    /// #169: staleDate nil bei offenen (reps) oder pausierten Schritten, sonst jetzt + 15 s.
+    /// #169: staleDate nil bei offenen (reps, #202 hold) oder pausierten Schritten, sonst jetzt + 15 s.
     nonisolated static func staleDate(step: LiveStepFields, isPaused: Bool, now: Date) -> Date? {
-        isPaused || step.stepKind == "reps" ? nil : now.addingTimeInterval(15)
+        isPaused || step.stepKind == "reps" || step.stepKind == "hold" ? nil : now.addingTimeInterval(15)
     }
 
     // Watchdog removed — automatic auto-stop disabled

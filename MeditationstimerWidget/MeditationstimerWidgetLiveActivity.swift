@@ -60,9 +60,11 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                                     Circle()
                                         .fill(Color.green.opacity(0.28))
                                         .frame(width: 52, height: 52)
-                                    Image(systemName: iconName)
-                                        .font(.system(size: 16, weight: .semibold))
-                                        .foregroundColor(.white)
+                                    if context.state.stepKind == nil {  // #202: neue Atem-Anzeige ohne Pfeil
+                                        Image(systemName: iconName)
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
                                 }
                             } else if owner == "OffenTab" {
                                 ZStack {
@@ -196,9 +198,11 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                             Circle()
                                 .fill(Color.green.opacity(0.28))
                                 .frame(width: 20, height: 20)
-                            Image(systemName: iconName)
-                                .font(.system(size: 10, weight: .semibold))
-                                .foregroundColor(.white)
+                            if context.state.stepKind == nil {  // #202: neue Atem-Anzeige ohne Pfeil
+                                Image(systemName: iconName)
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .foregroundColor(.white)
+                            }
                         }
                     } else if owner == "OffenTab" {
                         ZStack {
@@ -249,7 +253,7 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                 Text("00:00")
                     .hidden()
                     .overlay(alignment: .leading) {
-                        if context.state.stepKind == "reps" {  // #169: Zeit seit Schrittbeginn
+                        if context.state.stepKind == "reps" || context.state.stepKind == "hold" {  // #169/#202: Zeit seit Schrittbeginn
                             StepElapsedText(state: context.state)
                                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                                 .monospacedDigit()
@@ -280,9 +284,11 @@ struct MeditationstimerWidgetLiveActivity: Widget {
                             Circle()
                                 .fill(Color.green.opacity(0.28))
                                 .frame(width: 18, height: 18)
-                            Image(systemName: iconName)
-                                .font(.system(size: 8, weight: .semibold))
-                                .foregroundColor(.white)
+                            if context.state.stepKind == nil {  // #202: neue Atem-Anzeige ohne Pfeil
+                                Image(systemName: iconName)
+                                    .font(.system(size: 8, weight: .semibold))
+                                    .foregroundColor(.white)
+                            }
                         }
                     } else if owner == "OffenTab" {
                         ZStack {
@@ -381,6 +387,8 @@ private struct WorkoutStepContent: View {
         Group {
             if state.stepKind == "reps" {
                 Text("\(state.stepReps ?? 0)×")
+            } else if state.stepKind == "hold" {  // #202: Halten bis Tippen zaehlt hoch, klein leer (totalOpen)
+                StepElapsedText(state: state)
             } else {
                 countdown(to: state.phaseEndDate ?? state.endDate)
             }

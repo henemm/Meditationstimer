@@ -72,7 +72,7 @@ settings="$(printf '%s\n' "$CHANGED" | grep -E 'Settings[^/]*\.swift$' || true)"
 if [ -n "$settings" ]; then fail "Einstellungs-Datei geändert: $(echo $settings)"; else ok "keine *Settings*.swift geändert"; fi
 
 # --- AC-8: kein hinzugefügtes @AppStorage im App-Code ---
-appstorage="$(git diff "$BASE" -- 'Meditationstimer iOS/' MeditationstimerWidget/ | grep -E '^\+[^+].*@AppStorage' || true)"
+appstorage="$(git diff "$BASE" -- 'Meditationstimer iOS/*.swift' 'MeditationstimerWidget/*.swift' | grep -E '^\+[^+].*@AppStorage' || true)"
 if [ -n "$appstorage" ]; then fail "hinzugefügtes @AppStorage: $appstorage"; else ok "kein hinzugefügtes @AppStorage"; fi
 
 # --- AC-9: App-Code nur in den vier Scope-Dateien ---

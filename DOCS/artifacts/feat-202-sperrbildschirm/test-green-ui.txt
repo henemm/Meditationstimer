@@ -1,0 +1,9 @@
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' passed (114.956 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' passed (58.992 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' passed (215.782 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' passed (112.666 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' passed (91.011 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 593.408 (593.411) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 593.408 (593.412) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 593.408 (593.413) seconds
+** TEST SUCCEEDED **
