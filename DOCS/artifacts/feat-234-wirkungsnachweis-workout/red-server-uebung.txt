@@ -1,0 +1,30 @@
+# RED Dienst, #234 Schnitt 2, Abschnitt 7 (exercise_define): Tests und Paar-Dateien ohne delivery
+# Lauf: 2026-12-07 17:19 CET, Stand a324488 plus Arbeitsstand; gekürzt
+
+## Vorher (Stand a324488, vor der ersten Änderung): npm --prefix server run test:local, Exit 0
+ℹ tests 994
+ℹ pass 993
+ℹ fail 0
+ℹ skipped 1
+Scripts/test-vertrag.sh, Exit 0: Checks: 8 passed
+
+## RED: npm --prefix server run test:local, Exit 1
+ℹ tests 1004
+ℹ pass 993
+ℹ fail 10
+ℹ skipped 1
+
+## rote Tests (10; alle 993 bisher grünen bleiben grün)
+✖ Annahme: zusatz-s1-programm-eigene-uebung.json wird angenommen (deliverableToday true)
+✖ Feldnamen: jeder Schlüssel jedes input steht in felder.json
+✖ testKetteProgrammEigeneUebungInputErzeugtDelivery: program_create nach vorheriger Übungslieferung
+✖ testKetteUebungWandengelInputErzeugtDelivery
+✖ testKetteUpdateUebungErzeugtDelivery: item_update mit gleichem Namen ergibt update.delivery (Revision 2)
+✖ testKetteVariantenProgrammEigeneUebungErzeugenDelivery: je Variante der Übung ein Programm, das auf sie zeigt
+✖ testKetteVariantenUebungErzeugenDelivery: sechs Varianten, je genau ein change
+✖ testKetteWithdrawUebungErzeugtDelivery: item_withdraw einer von der App abgeholten Übung ergibt withdraw.delivery
+✖ testProgrammMitEigenerUebungBleibtFassung1: Kopf 1 bekommt erst die Übung, dann das Programm
+✖ testUebungBleibtFassung1: geht an eine App mit Kopf 1
+
+## Scripts/test-vertrag.sh, Exit 0 (prüft Form und Werkzeugliste, nicht die Feldnamen der Eingaben)
+Checks: 8 passed
