@@ -97,6 +97,18 @@ Sprache erzwungen: `MeditationLieferungUITests:97`, `MeditationSatzUITests:117`,
 `AtemLieferungUITests:89`; dazu feste Texte „Start“, „Beenden“, „Löschen“, „Abschnitt n von m“. Pflicht laut Issue:
 `MeditationSatzUITests`, `MeditationSperrbildschirmUITests`.
 
+## Auftrag und Hinweise für die Nachfolgerin
+
+- Auftrag (PO/Tech Lead): #235 im Auto-Modus ohne Halt bis zur Auslieferung; Maßstab Issue samt „Verbindlicher
+  Maßstab“, #229 AC-9 bis AC-12 und AC-17, D1 bis D14 im Epic #160, im Abschlusskommentar einzeln mit Beleg. Übergabe
+  nach Start-Regel im Epic #160. Dateien von #233 und #234 nicht anfassen; vor Auslieferung Hauptstand einarbeiten. Nur
+  Simulator, Bilder nur per `simctl recordVideo` + ffmpeg. Nach Abschluss keine weitere Sitzung starten; #229 und #230
+  steuert der Tech Lead.
+- Hinweis Tech Lead (2026-12-07): Auf dem MacBook Pro läuft parallel #238 (S10b, Erinnerungen, Worktree
+  `feat-238-s10b`). Simulator geteilt: vor jedem UI-Lauf `/tmp/meditationstimer-uitest.lock` prüfen und warten, nie einen
+  fremden Lauf beenden. `ReminderLieferungUITests` und `ReminderListUITests` gehören #238.
+- Vorgänger-Sitzung (herdr-Arbeitsbereich w10) schließen, sobald die Nachfolgerin arbeitet.
+
 ## Risiken
 
 - UI-Laufzeit: Wirkungstests in Echtzeit nur mit kurzen Varianten (1–5 s je Abschnitt); Klang und Ablauf per Unit-Test
