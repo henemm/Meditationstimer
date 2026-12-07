@@ -157,4 +157,64 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
         XCTAssertEqual(fehlend.marks, entered.marks, "entered und fehlende Regel setzen dieselben Tagespunkte")
         XCTAssertEqual(fehlend.reached, entered.reached)
     }
+
+    // MARK: - type
+
+    /// Verhalten (AC-G17): Der Typ kommt aus der Lieferung. Zwei Lieferungen, die sich nur im `type` unterscheiden
+    /// (Grundfassung `good`, Variante `saboteur`; Modus `levels` ist fuer beide Typen erlaubt), ergeben zwei Tracker mit
+    /// verschiedenem Typ.
+    func testTypWirdAusDerLieferungUebernommen() throws {
+        func levels(_ itemId: String, type: String) throws -> Tracker {
+            try apply("tracker-levels-full.json", itemId: itemId) { item in
+                item.removeValue(forKey: "joker")
+                item.removeValue(forKey: "dayStartHour")
+                item["type"] = type
+            }
+        }
+        let gut = try levels("claude.wirkung-typ-good", type: "good")
+        let saboteur = try levels("claude.wirkung-typ-saboteur", type: "saboteur")
+        XCTAssertEqual(gut.type, .good, "Der gelieferte Typ good kommt nicht am Tracker an")
+        XCTAssertEqual(saboteur.type, .saboteur, "Der gelieferte Typ saboteur kommt nicht am Tracker an")
+        XCTAssertNotEqual(gut.type, saboteur.type, "Zwei Lieferungen, nur der Typ verschieden: die Tracker muessen sich im Typ unterscheiden")
+    }
+
+    // MARK: - package
+
+    /// Verhalten (AC-G17, Tabelle `package`): Tracker und Challenge-Karte mit gleichem Paketnamen werden mit einer
+    /// Ruecknahme per Paket gemeinsam zurueckgenommen: die Karte (Rahmen) ist weg und die Herkunft des Trackers geloest.
+    func testPaketRuecknahmeNimmtKarteUndTrackerZurueck() throws {
+        let suite = "ClaudeTrackerWirkungTests.paket.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
+        let gateway = ClaudeTrackerGateway(context: context)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        func deliver(_ id: String, items: [[String: Any]], package: Bool) throws -> ClaudeApplyResult {
+            var raw: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": id, "source": "claude",
+                                      "createdAt": "2026-11-13T10:15:00Z", "why": "Weil es passt.", "items": items]
+            if package { raw["package"] = ["packageId": "claude.paket-wirkung", "name": "Wirkung-Paket"] }
+            let delivery = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
+            return ClaudeStore.apply(delivery, in: defaults, lastSnapshotAt: nil, now: now, center: NotificationCenter(),
+                                     trackerGateway: gateway)
+        }
+        let challenge: [String: Any] = [
+            "kind": "challenge", "itemId": "claude.paket-karte-aaaaaa", "revision": 1, "title": "Paketkarte", "symbol": "🍎",
+            "startDate": "2026-11-14",
+            "stages": [["days": 2, "content": ["type": "impulses", "impulses": [
+                ["text": "Tag 1", "moment": "day"], ["text": "Tag 2", "moment": "day"]]]]]]
+        let tracker: [String: Any] = [
+            "kind": "tracker", "itemId": "claude.paket-tracker-aaaaaa", "revision": 1, "name": "Wasser", "symbol": "💧",
+            "type": "good", "mode": "counter", "dailyGoal": 6]
+
+        XCTAssertEqual(try deliver("paket-1", items: [challenge, tracker], package: true), .applied)
+        XCTAssertEqual(ClaudeStore.loadChallenges(from: defaults).count, 1, "Die Karte des Pakets liegt vor der Ruecknahme vor")
+        let before = try XCTUnwrap(try context.fetch(FetchDescriptor<Tracker>()).first)
+        XCTAssertEqual(before.claudeOrigin?.packageId, "claude.paket-wirkung")
+
+        let result = try deliver("paket-2", items: [["kind": "withdrawal", "packageId": "claude.paket-wirkung"]], package: false)
+        XCTAssertEqual(result, .applied)
+        XCTAssertTrue(ClaudeStore.loadChallenges(from: defaults).isEmpty, "Die Karte des Pakets ist nach der Ruecknahme weg")
+        let after = try XCTUnwrap(try context.fetch(FetchDescriptor<Tracker>()).first)
+        XCTAssertNil(after.claudeOrigin, "Die Herkunft des Trackers ist nach der Ruecknahme per Paket geloest")
+    }
 }

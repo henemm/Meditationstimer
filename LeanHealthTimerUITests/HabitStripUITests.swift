@@ -2,165 +2,55 @@
 //  HabitStripUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED fuer #50: Gewohnheiten-Leiste ueber dem Kalender.
+//  #50: Gewohnheiten-Leiste ueber dem Kalender.
+//  TDD RED #233 (zweite rote Phase, AC-G-39, AC-G-46): auf die Kette umgebaut. Die Klasse erbt von `KetteUITestCase`; die
+//  Gewohnheiten kommen ueber `ChainDelivery` aus dem Paar `zusatz-s6-bestand-bewusstsein` (Grundfassung und Variante
+//  `name-andere` als zweite Karte), nicht mehr aus dem Vorlagenblatt. Keine Sprache, kein fester Text.
 //  Aufruf: ./Scripts/run-uitests.sh HabitStripUITests/<methode>
 //
-//  Testdaten entstehen ueber die echte Oberflaeche (kein Seeding-Hook):
-//  Presets "Doomscrolling" und "Snacking" (Awareness, ohne HealthKit) anlegen, Eintrag ueber
-//  den Knopf "Hinweis", Schalter "Im Kalender anzeigen" (showInCalendarToggle) im Editor.
-//  Tab-Knoepfe haben keine Kennung: positionsbasiert (3 = Erfolge).
+//  Eintrag heute ueber `trackerQuickLog_awareness` in der Zeile, Schalter `showInCalendarToggle` im Editor, Editor zu ueber
+//  `trackerEditorDone`. "Ausgewaehlt" ist der Auswahlzustand der Karte (`isSelected`, Wert nicht leer), "markiert" ein
+//  nicht leerer Wert der Tageszelle `calendar.day.<yyyy-MM-dd>`. Tab-Knoepfe: positionsbasiert (3 = Kalender).
 //
 
 import XCTest
 
-final class HabitStripUITests: XCTestCase {
-    var app: XCUIApplication!
+final class HabitStripUITests: KetteUITestCase {
 
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        app = XCUIApplication()
-        app.launchArguments = [
-            "enable-testing", "uitest-disk-store", "uitest-reset-store",
-            "-AppleLanguages", "(de)", "-AppleLocale", "de_DE",
-        ]
-        app.launch()
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20), "Tab-Leiste fehlt")
-        app.dismissHealthSheetIfAny()
-    }
+    private let bewusstsein = "zusatz-s6-bestand-bewusstsein.json"
 
     // MARK: - Helfer
 
-    private func tab(_ index: Int) -> XCUIElement {
-        let count = app.tabBars.buttons.count
-        XCTAssertEqual(count, 4, "Erwartet 4 Tabs, gefunden \(count)")
-        return app.tabBars.buttons.element(boundBy: index)
+    /// Liefert die Gewohnheit aus dem Paar (frischer Speicher) und laesst die Tracker-Liste offen.
+    private func deliverFirst() throws -> ChainDelivery.Item {
+        let d = try ChainDelivery(bewusstsein).base()
+        start(d)
+        waitForTrackerRow(d)
+        return d
     }
 
-    private func dayIdentifier(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = Calendar.current.timeZone
-        f.dateFormat = "yyyy-MM-dd"
-        return "calendar.day.\(f.string(from: date))"
-    }
-
-    /// Ein vom heutigen Tag verschiedener Tag im sichtbaren Monat (gestern, am Monatsersten morgen).
-    private var otherDay: Date {
-        let cal = Calendar.current
-        let offset = cal.component(.day, from: Date()) >= 2 ? -1 : 1
-        return cal.date(byAdding: .day, value: offset, to: Date())!
-    }
-
-    private func scrollTo(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        var swipes = 0
-        while !(element.exists && element.isHittable) && swipes < 5 {
-            app.scrollViews.firstMatch.swipeUp()
-            swipes += 1
-        }
-        swipes = 0
-        while !(element.exists && element.isHittable) && swipes < 5 {
-            app.scrollViews.firstMatch.swipeDown()
-            swipes += 1
-        }
-        XCTAssertTrue(element.exists && element.isHittable, "Element nicht erreichbar: \(element)", file: file, line: line)
-    }
-
-    /// Knopf aus `query`, dessen Mitte vertikal am naechsten an `anchor` liegt (gleiche Zeile).
-    private func nearest(_ query: XCUIElementQuery, to anchor: XCUIElement) -> XCUIElement {
-        let y = anchor.frame.midY
-        var best: XCUIElement = query.firstMatch
-        var bestDistance = CGFloat.greatestFiniteMagnitude
-        for element in query.allElementsBoundByIndex {
-            let distance = abs(element.frame.midY - y)
-            if distance < bestDistance {
-                bestDistance = distance
-                best = element
-            }
-        }
-        return best
-    }
-
-    private func addPreset(_ name: String) {
-        tab(2).tap()
-        app.dismissHealthSheetIfAny()
-        let addButton = app.buttons.matching(
-            NSPredicate(format: "identifier == 'addTrackerButton' OR label == 'Add Tracker' OR label == 'Tracker hinzufügen'")
-        ).firstMatch
-        var swipes = 0
-        while !addButton.exists && swipes < 4 {
-            app.scrollViews.firstMatch.swipeUp()
-            swipes += 1
-        }
-        XCTAssertTrue(addButton.waitForExistence(timeout: 5), "addTrackerButton nicht gefunden")
-        addButton.tap()
-        let preset = app.staticTexts[name]
-        XCTAssertTrue(preset.waitForExistence(timeout: 5), "Preset \(name) fehlt")
-        preset.tap()
-        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5), "\(name) muss in der Liste stehen")
-    }
-
-    /// Tracker-Reiter: Eintrag heute ueber den Knopf "Hinweis" in der Zeile des Trackers.
-    private func logToday(_ name: String) {
-        tab(2).tap()
-        let title = app.staticTexts[name]
-        scrollTo(title)
-        let buttons = app.buttons.matching(NSPredicate(format: "label == 'Hinweis' OR label == 'Notice'"))
-        let button = nearest(buttons, to: title)
-        XCTAssertTrue(button.exists, "Knopf Hinweis in der Zeile von \(name) fehlt")
-        button.tap()
-        app.dismissHealthSheetIfAny()
-    }
-
-    /// Tracker-Reiter: Editor des Trackers oeffnen, Schalter "Im Kalender anzeigen" setzen, Editor schliessen.
-    private func setCalendarSwitch(_ name: String, on: Bool) {
-        tab(2).tap()
-        let title = app.staticTexts[name]
-        scrollTo(title)
-        let edits = app.buttons.matching(identifier: "trackerEditButton")
-        let edit = nearest(edits, to: title)
-        XCTAssertTrue(edit.exists, "Bearbeiten-Knopf von \(name) fehlt")
-        edit.tap()
-
-        let toggle = app.descendants(matching: .any)["showInCalendarToggle"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5), "showInCalendarToggle fehlt im Editor")
-        var swipes = 0
-        while !toggle.isHittable && swipes < 5 {
-            app.swipeUp()
-            swipes += 1
-        }
-        let want = on ? "1" : "0"
-        if (toggle.value as? String) != want {
-            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        }
-        XCTAssertEqual(toggle.value as? String, want, "Schalter 'Im Kalender anzeigen' hat nicht den Wert \(want)")
-
-        let done = app.buttons.matching(NSPredicate(format: "label == 'Fertig' OR label == 'Done'")).firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 5), "Fertig-Knopf des Editors fehlt")
-        done.tap()
-        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
+    /// Liefert zusaetzlich die Variante `name-andere` (anderer Name, andere Kennung) in denselben Speicher.
+    private func deliverSecond(after first: ChainDelivery.Item) throws -> ChainDelivery.Item {
+        let d = try ChainDelivery(bewusstsein).variant("name-andere")
+        XCTAssertNotEqual(delivered(d, "name"), delivered(first, "name"), "Die Variante name-andere aendert den Namen nicht")
+        XCTAssertNotEqual(d.itemId, first.itemId, "Die Variante name-andere traegt keine eigene Kennung")
+        app.terminate()
+        start(d, reset: false)
+        waitForTrackerRow(d)
+        waitForTrackerRow(first)
+        return d
     }
 
     private func openAchievements() {
-        tab(3).tap()
-        app.dismissHealthSheetIfAny()
+        openTab(3)
+        handleHealth(allow: false)
     }
 
-    private var strip: XCUIElement { app.descendants(matching: .any)["calendar.habitStrip"] }
+    private var strip: XCUIElement { el(habitStripId) }
 
-    private func card(_ name: String) -> XCUIElement {
-        app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier == 'calendar.habit.card' AND label == %@", name)
-        ).firstMatch
-    }
+    private func isMarked(_ cell: XCUIElement) -> Bool { !valueText(cell).isEmpty }
 
-    private func cell(_ date: Date) -> XCUIElement {
-        app.descendants(matching: .any)[dayIdentifier(date)]
-    }
-
-    private func value(_ element: XCUIElement) -> String {
-        (element.value as? String) ?? ""
-    }
+    private func isChosen(_ card: XCUIElement) -> Bool { card.isSelected && !valueText(card).isEmpty }
 
     private func attach(_ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
@@ -171,117 +61,122 @@ final class HabitStripUITests: XCTestCase {
 
     // MARK: - Tests
 
-    /// Verhalten (AC-1, AC-10): Tracker mit Eintrag heute und Schalter "Im Kalender anzeigen" an:
-    /// im Reiter Erfolge steht die Leiste mit einer Karte, deren Bezeichnung der Trackername ist.
+    /// Verhalten (AC-1, AC-10): Gewohnheit mit Eintrag heute und Schalter "im Kalender anzeigen" an: im Kalender-Reiter
+    /// steht die Leiste mit einer Karte, deren Bezeichnung der gelieferte Name ist; eine zweite gelieferte Gewohnheit
+    /// (Variante `name-andere`) steht als eigene Karte mit ihrem Namen daneben.
     func test_switchOn_cardVisible() throws {
-        addPreset("Doomscrolling")
-        logToday("Doomscrolling")
-        setCalendarSwitch("Doomscrolling", on: true)
+        let a = try deliverFirst()
+        let b = try deliverSecond(after: a)
+        quickLog(a)
+        setCalendarSwitch(a, on: true)
+        setCalendarSwitch(b, on: true)
 
         openAchievements()
 
-        XCTAssertTrue(strip.waitForExistence(timeout: 10), "calendar.habitStrip fehlt bei eingeschaltetem Schalter")
+        XCTAssertTrue(strip.waitForExistence(timeout: 10), "\(habitStripId) fehlt bei eingeschaltetem Schalter")
         XCTAssertTrue(strip.isHittable, "Leiste muss sichtbar sein")
-        let c = card("Doomscrolling")
-        XCTAssertTrue(c.waitForExistence(timeout: 5), "Karte calendar.habit.card mit Label 'Doomscrolling' fehlt")
+        let c = habitCard(a)
+        XCTAssertTrue(c.waitForExistence(timeout: 5), "Karte \(habitCardId) mit dem gelieferten Namen '\(delivered(a, "name"))' fehlt")
         XCTAssertTrue(c.isHittable, "Karte muss sichtbar sein")
-        XCTAssertEqual(value(c), "", "Ohne Auswahl ist der Kartenwert leer")
+        XCTAssertEqual(valueText(c), "", "Ohne Auswahl ist der Kartenwert leer")
+        XCTAssertFalse(c.isSelected, "Ohne Auswahl ist die Karte nicht ausgewaehlt")
+        XCTAssertTrue(habitCard(b).exists, "Karte \(habitCardId) mit dem Namen der Variante '\(delivered(b, "name"))' fehlt")
         attach("Leiste_ohne_Auswahl")
     }
 
-    /// Verhalten (AC-2): Schalter aus (Standard): keine Leiste im Reiter Erfolge.
+    /// Verhalten (AC-2): Schalter aus (Standard): keine Leiste im Kalender-Reiter.
     func test_switchOff_noStrip() throws {
-        addPreset("Doomscrolling")
-        logToday("Doomscrolling")
-        setCalendarSwitch("Doomscrolling", on: false)
+        let a = try deliverFirst()
+        quickLog(a)
+        setCalendarSwitch(a, on: false)
 
         openAchievements()
 
-        XCTAssertTrue(cell(Date()).waitForExistence(timeout: 10), "Kalender muss sichtbar sein")
-        XCTAssertFalse(strip.exists, "Ohne eingeschalteten Schalter darf calendar.habitStrip nicht existieren")
-        XCTAssertFalse(card("Doomscrolling").exists, "Keine Karte ohne eingeschalteten Schalter")
+        XCTAssertTrue(calendarCell(offset: 0).waitForExistence(timeout: 10), "Kalender muss sichtbar sein")
+        XCTAssertFalse(strip.exists, "Ohne eingeschalteten Schalter darf \(habitStripId) nicht existieren")
+        XCTAssertFalse(habitCard(a).exists, "Keine Karte ohne eingeschalteten Schalter")
     }
 
-    /// Verhalten (AC-11): Karte antippen waehlt sie aus; der Tag mit Eintrag (heute) ist "markiert",
+    /// Verhalten (AC-11): Karte antippen waehlt sie aus; der Tag mit Eintrag (heute) ist markiert,
     /// ein anderer Tag ohne Eintrag nicht.
     func test_tapCard_marksDayWithEntry_notOtherDay() throws {
-        addPreset("Doomscrolling")
-        logToday("Doomscrolling")
-        setCalendarSwitch("Doomscrolling", on: true)
+        let a = try deliverFirst()
+        quickLog(a)
+        setCalendarSwitch(a, on: true)
         openAchievements()
 
-        let today = cell(Date())
-        let other = cell(otherDay)
+        let today = calendarCell(offset: 0)
+        let other = calendarCell(offset: otherDayOffset)
         XCTAssertTrue(today.waitForExistence(timeout: 10), "Tageszelle heute fehlt")
         XCTAssertTrue(other.waitForExistence(timeout: 5), "Tageszelle eines anderen Tages fehlt")
-        XCTAssertNotEqual(value(today), "markiert", "Vor dem Antippen darf nichts markiert sein")
+        XCTAssertFalse(isMarked(today), "Vor dem Antippen darf nichts markiert sein")
 
-        let c = card("Doomscrolling")
+        let c = habitCard(a)
         XCTAssertTrue(c.waitForExistence(timeout: 10), "Karte fehlt")
         XCTAssertTrue(c.isHittable, "Karte muss antippbar sein")
         c.tap()
 
-        XCTAssertEqual(value(c), "ausgewählt", "Angetippte Karte muss 'ausgewählt' melden")
-        XCTAssertTrue(c.isSelected, "Angetippte Karte muss den Trait isSelected tragen")
-        XCTAssertEqual(value(today), "markiert", "Tag mit Eintrag muss 'markiert' sein")
-        XCTAssertNotEqual(value(other), "markiert", "Tag ohne Eintrag darf nicht markiert sein")
+        XCTAssertTrue(c.isSelected, "Angetippte Karte muss den Auswahlzustand tragen")
+        XCTAssertFalse(valueText(c).isEmpty, "Angetippte Karte muss ihren Auswahlzustand als Wert melden")
+        XCTAssertTrue(isMarked(today), "Tag mit Eintrag muss markiert sein")
+        XCTAssertFalse(isMarked(other), "Tag ohne Eintrag darf nicht markiert sein")
         attach("Leiste_mit_Auswahl")
     }
 
     /// Verhalten (AC-12): Erneutes Antippen hebt Auswahl und Markierung auf. Wechsel auf eine zweite Karte
     /// (ohne Eintraege): nur diese ist ausgewaehlt, der Tag der ersten ist nicht mehr markiert.
     func test_tapCardAgain_removesMarking() throws {
-        addPreset("Doomscrolling")
-        addPreset("Snacking")
-        logToday("Doomscrolling")
-        setCalendarSwitch("Doomscrolling", on: true)
-        setCalendarSwitch("Snacking", on: true)
+        let first = try deliverFirst()
+        let second = try deliverSecond(after: first)
+        quickLog(first)
+        setCalendarSwitch(first, on: true)
+        setCalendarSwitch(second, on: true)
         openAchievements()
 
-        let today = cell(Date())
+        let today = calendarCell(offset: 0)
         XCTAssertTrue(today.waitForExistence(timeout: 10), "Tageszelle heute fehlt")
-        let a = card("Doomscrolling")
-        let b = card("Snacking")
-        XCTAssertTrue(a.waitForExistence(timeout: 10), "Karte Doomscrolling fehlt")
-        XCTAssertTrue(b.waitForExistence(timeout: 5), "Karte Snacking fehlt")
+        let a = habitCard(first)
+        let b = habitCard(second)
+        XCTAssertTrue(a.waitForExistence(timeout: 10), "Karte der ersten Gewohnheit fehlt")
+        XCTAssertTrue(b.waitForExistence(timeout: 5), "Karte der zweiten Gewohnheit fehlt")
 
         a.tap()
-        XCTAssertEqual(value(a), "ausgewählt")
-        XCTAssertEqual(value(today), "markiert")
+        XCTAssertTrue(isChosen(a), "Angetippte Karte muss ausgewaehlt sein")
+        XCTAssertTrue(isMarked(today), "Tag mit Eintrag muss markiert sein")
 
         a.tap()
-        XCTAssertNotEqual(value(a), "ausgewählt", "Erneutes Antippen muss die Auswahl aufheben")
-        XCTAssertFalse(a.isSelected)
-        XCTAssertNotEqual(value(today), "markiert", "Nach dem Aufheben darf nichts markiert sein")
+        XCTAssertFalse(a.isSelected, "Erneutes Antippen muss die Auswahl aufheben")
+        XCTAssertEqual(valueText(a), "", "Ohne Auswahl ist der Kartenwert leer")
+        XCTAssertFalse(isMarked(today), "Nach dem Aufheben darf nichts markiert sein")
 
         a.tap()
-        XCTAssertEqual(value(today), "markiert")
+        XCTAssertTrue(isMarked(today), "Tag mit Eintrag muss wieder markiert sein")
         b.tap()
-        XCTAssertEqual(value(b), "ausgewählt", "Zweite Karte muss ausgewaehlt sein")
-        XCTAssertNotEqual(value(a), "ausgewählt", "Hoechstens eine Auswahl gleichzeitig")
-        XCTAssertNotEqual(value(today), "markiert",
-                          "Snacking hat keinen Eintrag heute: nur Tage der gewaehlten Karte sind markiert")
+        XCTAssertTrue(isChosen(b), "Zweite Karte muss ausgewaehlt sein")
+        XCTAssertFalse(a.isSelected, "Hoechstens eine Auswahl gleichzeitig")
+        XCTAssertFalse(isMarked(today),
+                       "Die zweite Gewohnheit hat keinen Eintrag heute: nur Tage der gewaehlten Karte sind markiert")
     }
 
     /// Verhalten (AC-13, AC-14): Mit gewaehlter Karte oeffnet das Antippen eines Tages mit Aktivitaet
     /// weiterhin die Tagesansicht mit dem Abschnitt Gewohnheiten.
     func test_dayTap_stillOpensDetailSheet_withSelection() throws {
-        addPreset("Doomscrolling")
-        logToday("Doomscrolling")
-        setCalendarSwitch("Doomscrolling", on: true)
+        let a = try deliverFirst()
+        quickLog(a)
+        setCalendarSwitch(a, on: true)
         openAchievements()
 
-        let c = card("Doomscrolling")
+        let c = habitCard(a)
         XCTAssertTrue(c.waitForExistence(timeout: 10), "Karte fehlt")
         c.tap()
-        XCTAssertEqual(value(c), "ausgewählt")
+        XCTAssertTrue(isChosen(c), "Angetippte Karte muss ausgewaehlt sein")
 
-        let today = cell(Date())
+        let today = calendarCell(offset: 0)
         XCTAssertTrue(today.waitForExistence(timeout: 5), "Tageszelle heute fehlt")
-        XCTAssertEqual(value(today), "markiert")
+        XCTAssertTrue(isMarked(today), "Tag mit Eintrag muss markiert sein")
         today.tap()
 
-        let section = app.descendants(matching: .any)["dayDetail.habitsSection"]
+        let section = el(habitsSectionId)
         XCTAssertTrue(section.waitForExistence(timeout: 10),
                       "Tagesansicht mit Abschnitt Gewohnheiten muss trotz Markierung oeffnen")
         XCTAssertTrue(section.isHittable, "Abschnitt Gewohnheiten muss sichtbar sein")

@@ -2340,150 +2340,104 @@ final class LeanHealthTimerUITests: XCTestCase {
     }
 
     // MARK: - FEAT-39 C2: Editor History Link Tests
+    //
+    // #233 (AC-G-49, O19): Die drei Editor-Tests ueberspringen nicht mehr. Die Gewohnheit kommt ueber `ChainDelivery` aus dem
+    // Paar `zusatz-s6-bestand-zaehler`; ihre Zeile wird ueber den gelieferten Namen gefunden, alles Weitere ueber Kennungen.
 
-    /// FEAT-39 C2: Test that TrackerEditorSheet shows history link
-    func testEditorSheetShowsHistoryLink() throws {
+    private let pairTrackerFile = "zusatz-s6-bestand-zaehler.json"
+
+    private func editorElement(_ id: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)[id].firstMatch
+    }
+
+    /// Wischt im offenen Editor nach oben, bis die Kennung im Baum steht (hoechstens fuenfmal).
+    private func scrollEditor(to id: String, in app: XCUIApplication) -> Bool {
+        let element = editorElement(id, in: app)
+        var swipes = 0
+        while !element.waitForExistence(timeout: 2), swipes < 5 {
+            app.swipeUp()
+            swipes += 1
+        }
+        return element.exists
+    }
+
+    /// Tippt den Bearbeiten-Knopf (`trackerEditButton`) der Zeile und wartet auf den Editor (`showInWidgetToggle`).
+    private func openEditor(ofRow row: XCUIElement, in app: XCUIApplication, _ what: String) {
+        var swipes = 0
+        while !row.waitForExistence(timeout: swipes == 0 ? 20 : 2), swipes < 5 {
+            app.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(row.exists, "\(what): Zeile fehlt in der Tracker-Liste")
+        let edit = row.buttons.matching(identifier: "trackerEditButton").firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5), "\(what): trackerEditButton fehlt in der Zeile")
+        swipes = 0
+        while !edit.isHittable, swipes < 5 {
+            app.swipeUp()
+            swipes += 1
+        }
+        edit.tap()
+        XCTAssertTrue(scrollEditor(to: "showInWidgetToggle", in: app), "\(what): Editor oeffnet nicht (showInWidgetToggle fehlt)")
+    }
+
+    /// Startet mit der Gewohnheit aus dem Paar (Speicher nur im Arbeitsspeicher), oeffnet die Tracker-Liste und den Editor
+    /// dieser Gewohnheit. Fehlt das Paar, scheitert der Test mit klarer Meldung.
+    private func openEditorOfPairTracker() throws -> XCUIApplication {
+        let delivery = try ChainDelivery(pairTrackerFile).base()
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(delivery.json.utf8)) as? [String: Any])
+        let items = try XCTUnwrap(root["items"] as? [[String: Any]])
+        let name = try XCTUnwrap(items.first?["name"] as? String, "Lieferung traegt keinen name")
+
         let app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["enable-testing", "uitest-claude-apply"]
+        app.launchEnvironment = ["UITEST_CLAUDE_DELIVERY": delivery.json]
         app.launch()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
+        app.dismissHealthSheetIfAny()
+        tab(2, in: app).tap()
 
-        // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
-        XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
-        trackerTab.tap()
-        sleep(1)
+        let row = app.cells.containing(NSPredicate(format: "label == %@", name)).firstMatch
+        openEditor(ofRow: row, in: app, "Gewohnheit '\(name)' aus dem Paar")
+        return app
+    }
 
-        // Find first tracker's edit button (ellipsis)
-        let scrollView = app.scrollViews.firstMatch
-        if scrollView.exists {
-            scrollView.swipeUp()
-            sleep(1)
-        }
-
-        // Look for any ellipsis button (edit button)
-        let editButtons = app.buttons.matching(identifier: "trackerEditButton")
-        guard editButtons.count > 0 else {
-            throw XCTSkip("No trackers with edit button found")
-        }
-        editButtons.firstMatch.tap()
-        sleep(2)
-
-        // Scroll down in editor sheet multiple times to find history link (it's at the bottom)
-        let editorScrollView = app.scrollViews.firstMatch
-        for _ in 0..<3 {
-            if editorScrollView.exists {
-                editorScrollView.swipeUp()
-                sleep(1)
-            }
-        }
-
-        // In editor, look for history navigation link (multiple ways - NavigationLink can appear differently)
-        let historyLinkButton = app.buttons.matching(identifier: "trackerHistoryLink").firstMatch
-        let historyText = app.staticTexts["View History"]
-        let historyTextDE = app.staticTexts["Verlauf anzeigen"]
-        // Also check any element with the identifier (not just buttons)
-        let historyLinkAny = app.descendants(matching: .any).matching(identifier: "trackerHistoryLink").firstMatch
-
-        let historyExists = historyLinkButton.waitForExistence(timeout: 3) ||
-                           historyText.exists ||
-                           historyTextDE.exists ||
-                           historyLinkAny.exists
-
-        XCTAssertTrue(historyExists,
-            "FEAT-39 C2: TrackerEditorSheet should have History navigation link")
+    /// FEAT-39 C2: Der Editor einer Gewohnheit zeigt den Verweis auf den Verlauf (`trackerHistoryLink`).
+    func testEditorSheetShowsHistoryLink() throws {
+        let app = try openEditorOfPairTracker()
+        XCTAssertTrue(scrollEditor(to: "trackerHistoryLink", in: app),
+                      "FEAT-39 C2: Der Editor muss den Verweis auf den Verlauf zeigen (trackerHistoryLink)")
     }
 
     // MARK: - FEAT-39 D1/D2: Integration Toggles Tests
 
-    /// FEAT-39 D1/D2: Test that TrackerEditorSheet shows integration section
+    /// FEAT-39 D1/D2: Der Editor einer Gewohnheit zeigt die Schalter fuer Widget und Kalender.
     func testEditorSheetShowsIntegrationToggles() throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
-
-        // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
-        XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
-        trackerTab.tap()
-        sleep(1)
-
-        // Find first tracker's edit button
-        let scrollView = app.scrollViews.firstMatch
-        if scrollView.exists {
-            scrollView.swipeUp()
-            sleep(1)
-        }
-
-        let editButtons = app.buttons.matching(identifier: "trackerEditButton")
-        guard editButtons.count > 0 else {
-            throw XCTSkip("No trackers with edit button found")
-        }
-        editButtons.firstMatch.tap()
-        sleep(2)
-
-        // Scroll down to find integration section
-        let editorScrollView = app.scrollViews.firstMatch
-        if editorScrollView.exists {
-            editorScrollView.swipeUp()
-            sleep(1)
-        }
-
-        // Look for integration toggles (Widget toggle is always visible)
-        let widgetToggle = app.switches.matching(identifier: "showInWidgetToggle").firstMatch
-        let calendarToggle = app.switches.matching(identifier: "showInCalendarToggle").firstMatch
-
-        // At least one integration toggle should be visible
-        let widgetExists = widgetToggle.waitForExistence(timeout: 3)
-        let calendarExists = calendarToggle.waitForExistence(timeout: 2)
-
-        XCTAssertTrue(widgetExists || calendarExists,
-            "FEAT-39 D2: TrackerEditorSheet should show integration toggles (Widget/Calendar)")
+        let app = try openEditorOfPairTracker()
+        XCTAssertTrue(editorElement("showInWidgetToggle", in: app).exists,
+                      "FEAT-39 D2: Der Editor muss den Schalter showInWidgetToggle zeigen")
+        XCTAssertTrue(scrollEditor(to: "showInCalendarToggle", in: app),
+                      "FEAT-39 D2: Der Editor muss den Schalter showInCalendarToggle zeigen")
     }
 
-    /// FEAT-39 D1: Test that HealthKit toggle appears for compatible trackers
+    /// FEAT-39 D1: Der Health-Schalter (`saveToHealthKitToggle`) steht nur bei einer Gewohnheit mit Health-Kopplung:
+    /// die gelieferte Gewohnheit aus dem Paar (ohne Kopplung) zeigt ihn nicht, der eingebaute NoAlc-Tracker zeigt ihn.
     func testEditorSheetShowsHealthKitToggleForCompatibleTracker() throws {
-        let app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launch()
+        let app = try openEditorOfPairTracker()
+        XCTAssertTrue(scrollEditor(to: "showInCalendarToggle", in: app), "Editor der gelieferten Gewohnheit nicht vollstaendig geladen")
+        XCTAssertFalse(editorElement("saveToHealthKitToggle", in: app).exists,
+                       "FEAT-39 D1: Eine Gewohnheit ohne Health-Kopplung darf keinen Schalter saveToHealthKitToggle zeigen")
 
-        // Navigate to Tracker tab
-        let trackerTab = app.tabBars.buttons["Tracker"]
-        XCTAssertTrue(trackerTab.waitForExistence(timeout: 5))
-        trackerTab.tap()
-        sleep(1)
+        let done = editorElement("trackerEditorDone", in: app)
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "trackerEditorDone fehlt im Editor")
+        done.tap()
+        let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: done)
+        XCTAssertEqual(XCTWaiter().wait(for: [closed], timeout: 10), .completed, "Editor schliesst nicht")
 
-        // Scroll to find a tracker that might have HealthKit support
-        let scrollView = app.scrollViews.firstMatch
-        if scrollView.exists {
-            scrollView.swipeUp()
-            sleep(1)
-        }
-
-        let editButtons = app.buttons.matching(identifier: "trackerEditButton")
-        guard editButtons.count > 0 else {
-            throw XCTSkip("No trackers found to test")
-        }
-        editButtons.firstMatch.tap()
-        sleep(2)
-
-        // Scroll to integration section
-        let editorScrollView = app.scrollViews.firstMatch
-        if editorScrollView.exists {
-            editorScrollView.swipeUp()
-            sleep(1)
-        }
-
-        // The HealthKit toggle only appears if tracker.healthKitType != nil
-        // Most built-in trackers don't have HealthKit, but NoAlc does
-        let healthKitToggle = app.switches.matching(identifier: "saveToHealthKitToggle").firstMatch
-
-        // This test documents the feature - it may or may not exist depending on tracker
-        if healthKitToggle.waitForExistence(timeout: 2) {
-            XCTAssertTrue(true, "FEAT-39 D1: HealthKit toggle visible for compatible tracker")
-        } else {
-            // Not a failure - just means this tracker doesn't have HealthKit support
-            XCTAssertTrue(true, "FEAT-39 D1: HealthKit toggle not visible (tracker has no healthKitType)")
-        }
+        // Eingebauter NoAlc-Tracker: die Zeile mit dem Stufen-Knopf `generic_💧` (Health-Typ vorhanden).
+        let noAlcRow = app.cells.containing(.button, identifier: "generic_💧").firstMatch
+        openEditor(ofRow: noAlcRow, in: app, "Eingebauter NoAlc-Tracker")
+        XCTAssertTrue(scrollEditor(to: "saveToHealthKitToggle", in: app),
+                      "FEAT-39 D1: Der Editor eines Trackers mit Health-Kopplung muss saveToHealthKitToggle zeigen")
     }
 
     // MARK: - BUG-FIX: Tracker Tab UI Bugs (tracker-tab-bugs)

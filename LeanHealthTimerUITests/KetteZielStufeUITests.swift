@@ -229,4 +229,131 @@ final class KetteZielStufeUITests: KetteUITestCase {
         openTab(2)
         assertNothingPlanned(d)
     }
+
+    // MARK: - Zweite rote Phase #233 (AC-G-31, AC-G-32, AC-G-34, AC-G-53)
+    //
+    // Neue Paare: zusatz-s6-bestand-ja-nein (tracker_create, Ja/Nein) und zusatz-s8-tracker-claude (Ziel-Stufe auf diesen
+    // Tracker, Variante `quelle-noalc`). Neuer Wert: `challengeGoalLine_<itemId>` traegt als `accessibilityValue`
+    // `meditation:<Min>`, `workout:<Min>` oder `tracker:<Name>` (Spec, Tabelle "Kennungen fuer Tests").
+
+    private let jaNein = "zusatz-s6-bestand-ja-nein.json"
+    private let trackerClaude = "zusatz-s8-tracker-claude.json"
+
+    /// Ziel der ersten Stufe (`stages[0].content.goal`).
+    private func firstGoal(_ d: ChainDelivery.Item) -> [String: Any] {
+        (stages(d).first?["content"] as? [String: Any])?["goal"] as? [String: Any] ?? [:]
+    }
+
+    /// Wert der Ziel-Zeile (`accessibilityValue`), nie ihre Beschriftung.
+    private func goalValue(_ d: ChainDelivery.Item, file: StaticString = #filePath, line: UInt = #line) -> String {
+        let goalLine = inCard(d, goalLineId(d))
+        XCTAssertTrue(goalLine.waitForExistence(timeout: 10), "\(goalLineId(d)) fehlt", file: file, line: line)
+        return goalLine.value as? String ?? ""
+    }
+
+    /// Liefert erst den Tracker (frischer Speicher), dann ohne Zuruecksetzen die Challenge, und wartet auf ihre Karte.
+    private func startTrackerThenChallenge(_ tracker: ChainDelivery.Item, _ challenge: ChainDelivery.Item) {
+        start(tracker, reset: true)
+        if let mode = itemDict(tracker)["mode"] as? String { _ = el("trackerStatus_\(mode)").waitForExistence(timeout: 5) }
+        app.terminate()
+        launch(delivery: challenge, seed: nil, reset: false)
+        openTab(2)
+        waitForCard(challenge)
+    }
+
+    /// Verhalten (zweite Lieferprobe, AC-G-34, AC-G-53): Eine Ziel-Stufe auf eine von Claude gelieferte Gewohnheit laeuft
+    /// ohne Zutun. Erst kommt der Tracker aus `zusatz-s6-bestand-ja-nein`, dann die Challenge aus `zusatz-s8-tracker-claude`:
+    /// Die Karte steht unter "Heute", fuellt sich von selbst (kein Eintragen), und die Ziel-Zeile nennt den gelieferten
+    /// Tracker (Wert `tracker:<Name>`). Die Variante `quelle-noalc` zeigt an derselben Stelle einen anderen Tracker.
+    func testZielStufeAufClaudeTrackerZeigtTrackerName() throws {
+        let tracker = try ChainDelivery(jaNein).base()
+        let pair = try ChainDelivery(trackerClaude, startDaysAgo: 0)
+        let challenge = try pair.base()
+        let variante = try pair.variant("quelle-noalc")
+        let name = try XCTUnwrap(itemDict(tracker)["name"] as? String, "Der gelieferte Tracker traegt keinen name")
+        XCTAssertEqual(firstGoal(challenge)["type"] as? String, "tracker", "Die Stufe des Paares muss ein Tracker-Ziel sein")
+        XCTAssertEqual(firstGoal(challenge)["trackerId"] as? String, tracker.itemId,
+                       "Das Ziel des Paares muss die Kennung des Trackers aus \(jaNein) tragen")
+        XCTAssertEqual(firstGoal(variante)["trackerId"] as? String, "builtin.noalc", "Die Variante quelle-noalc muss auf NoAlc zeigen")
+
+        startTrackerThenChallenge(tracker, challenge)
+        XCTAssertTrue(inCard(challenge, autoLabelId(challenge)).waitForExistence(timeout: 10), "\(autoLabelId(challenge)) fehlt")
+        assertNoManualEntry(challenge)
+        XCTAssertEqual(goalValue(challenge), "tracker:\(name)", "Ziel-Zeile nennt nicht den gelieferten Tracker")
+        app.terminate()
+
+        // Frische Lieferung des Trackers (eigene deliveryId), damit die App sie nicht als schon verarbeitet ueberspringt.
+        startTrackerThenChallenge(try ChainDelivery(jaNein).base(), variante)
+        let other = goalValue(variante)
+        XCTAssertTrue(other.hasPrefix("tracker:") && other.count > "tracker:".count, "Variante: Ziel-Zeile nennt keinen Tracker ('\(other)')")
+        XCTAssertNotEqual(other, "tracker:\(name)", "Variante quelle-noalc: Ziel-Zeile nennt weiter den Claude-Tracker")
+    }
+
+    /// Verhalten (AC-G-31): Eine Ziel-Stufe auf `builtin.noalc` fuellt sich aus dem NoAlc-Eintrag im Tracker-Reiter.
+    /// NoAlc-Stichtag 18 Uhr (O17): ab 18:00 Ortszeit zaehlt der Eintrag fuer heute, die heutige Karte ist erledigt; davor
+    /// zaehlt er fuer gestern, die heutige Karte bleibt offen. Geprueft wird der Zweig, der zur Uhrzeit des Laufs passt.
+    /// Die Ziel-Zeile nennt als Quelle einen Tracker (Wert `tracker:<Name>`).
+    func testNoalcEintragFuelltTagDerZielStufe() throws {
+        let d = try ChainDelivery(noalc, startDaysAgo: 1).base()
+        XCTAssertEqual(firstGoal(d)["trackerId"] as? String, "builtin.noalc", "Die Stufe der Datei muss auf builtin.noalc zeigen")
+        start(d)
+        waitForCard(d)
+        XCTAssertTrue(inCard(d, goalLineId(d)).waitForExistence(timeout: 10), "\(goalLineId(d)) fehlt")
+        XCTAssertFalse(inCard(d, doneStateId).exists, "Vor dem NoAlc-Eintrag darf nichts erledigt sein")
+
+        tapNoAlcSteady()
+        waitForCard(d)
+        if Calendar.current.component(.hour, from: Date()) >= 18 {
+            waitForDone(d)
+        } else {
+            XCTAssertFalse(inCard(d, doneStateId).waitForExistence(timeout: 8),
+                           "Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen")
+        }
+        assertNoManualEntry(d)
+        let value = goalValue(d)
+        XCTAssertTrue(value.hasPrefix("tracker:") && value.count > "tracker:".count, "Ziel-Zeile nennt keinen Tracker als Quelle ('\(value)')")
+    }
+
+    /// Verhalten (AC-G-31, Gegenprobe): Die Variante `quelle-meditation` kehrt die Quelle um: Ein NoAlc-Eintrag fuellt die
+    /// Karte nicht (zu jeder Uhrzeit), denn sie zaehlt Meditations-Minuten. Der Seed-Lauf (1 Minute, unter dem Ziel)
+    /// entfernt vorher die eigenen Sitzungen der Woche, damit keine Meditation eines Vortests die Karte fuellt.
+    /// Die Ziel-Zeile nennt die gelieferten Minuten (Wert `meditation:<Min>`).
+    func testNoalcQuelleMeditationFuelltNichtAusNoalc() throws {
+        let d = try ChainDelivery(noalc, startDaysAgo: 1).variant("quelle-meditation")
+        XCTAssertEqual(firstGoal(d)["type"] as? String, "meditation", "Die Variante quelle-meditation muss Meditation als Quelle tragen")
+        let minutes = try XCTUnwrap(firstGoalMinutes(d), "Variante quelle-meditation: Ziel ohne minutes")
+        XCTAssertGreaterThan(minutes, 1, "Das Ziel der Variante muss ueber der Seed-Sitzung von 1 Minute liegen")
+
+        start(d, seed: KetteSeed(kind: "meditation", minutes: "1"))
+        waitForCard(d)
+        XCTAssertTrue(inCard(d, goalLineId(d)).waitForExistence(timeout: 10), "\(goalLineId(d)) fehlt")
+        tapNoAlcSteady()
+        assertStaysOpen(d)
+        XCTAssertEqual(goalValue(d), "meditation:\(minutes)", "Ziel-Zeile nennt nicht die gelieferte Quelle")
+    }
+
+    /// Verhalten (AC-G-32): Ein Workout von 20 Minuten fuellt "Bewegung am Tag" in der Grundfassung (Ziel 20 Minuten) und
+    /// fuellt die Variante `minutes-andere` (Ziel 30 Minuten) nicht. Die Ziel-Zeile nennt je die gelieferten Minuten
+    /// (Wert `workout:<Min>`).
+    func testBewegungAmTagVarianteMinutesAndereFuelltNichtBei20Minuten() throws {
+        let pair = try ChainDelivery(bewegung, startDaysAgo: 0)
+        let basis = try pair.base()
+        let variante = try pair.variant("minutes-andere")
+        XCTAssertEqual(firstGoalMinutes(basis), 20, "Die Grundfassung muss 20 Minuten verlangen")
+        let mehr = try XCTUnwrap(firstGoalMinutes(variante), "Variante minutes-andere: Ziel ohne minutes")
+        XCTAssertGreaterThan(mehr, 20, "Die Variante minutes-andere muss mehr als 20 Minuten verlangen")
+
+        start(basis, seed: KetteSeed(kind: "workout", minutes: "20"))
+        waitForCard(basis)
+        waitForDone(basis)
+        let wertBasis = goalValue(basis)
+        app.terminate()
+
+        start(variante, seed: KetteSeed(kind: "workout", minutes: "20"), reset: true)
+        assertStaysOpen(variante)
+        let wertVariante = goalValue(variante)
+
+        XCTAssertEqual(wertBasis, "workout:20", "Grundfassung: Ziel-Zeile nennt nicht die gelieferten Minuten")
+        XCTAssertEqual(wertVariante, "workout:\(mehr)", "Variante: Ziel-Zeile nennt nicht die gelieferten Minuten")
+    }
 }

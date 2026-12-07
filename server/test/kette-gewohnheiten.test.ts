@@ -1,5 +1,6 @@
 // S12 Wirkungsnachweis, Schnitt 1 (Issue #233, Teil von #229): Gewohnheiten S3, S6, S7, S8, Teil Dienst, TDD RED.
 // Spec: DOCS/specs/features/feature-233-wirkung-gewohnheiten.md, AC-G1, AC-G6, AC-G7, AC-G19 bis AC-G23.
+// Zweite rote Phase: AC-G1 (sechs neue Paare), AC-G17, AC-G19, AC-G20, AC-G27, AC-G33 bis AC-G35, AC-G41 bis AC-G44, AC-G53, package.
 // Eingaben und erwartete Lieferungen der Ketten stammen aus den Paaren unter Contracts/deliveries/vertrag/ (nie von Hand gebaut).
 // Die Ablehnungen bauen ihre Eingabe aus Beispielen unter Contracts/deliveries/valid/ (kein Paar nötig). Vorbild: karte-s9.test.ts.
 import { test } from "node:test";
@@ -12,7 +13,7 @@ import { appRoutes } from "../src/app-routes.ts";
 import { claimDelivery, listDeliveries } from "../src/deliveries.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
-import { applyChange, challengeInputFrom, chainOf, normalized, pair, trackerInputFrom, withStartDates } from "./kette.ts";
+import { applyChange, challengeInputFrom, chainOf, chainWithTracker, day, normalized, pair, trackerInputFrom, withStartDates } from "./kette.ts";
 
 const migrations = join(import.meta.dirname, "..", "migrations");
 const HENNING = "henning";
@@ -29,6 +30,13 @@ const ABENDROUTINE = "zusatz-s7-abendroutine.json";
 const MEDITATION_S8 = "s8-meditation-einueben.json";
 const BEWEGUNG = "zusatz-s8-bewegung-am-tag.json";
 const NOALC = "zusatz-s8-noalc.json";
+// Paare der zweiten roten Phase (Bestand tracker_create, Ziel-Stufe auf einen von Claude gelieferten Tracker)
+const BESTAND_ZAEHLER = "zusatz-s6-bestand-zaehler.json";
+const BESTAND_JA_NEIN = "zusatz-s6-bestand-ja-nein.json";
+const BESTAND_STUFEN = "zusatz-s6-bestand-stufen.json";
+const BESTAND_BEWUSSTSEIN = "zusatz-s6-bestand-bewusstsein.json";
+const BESTAND_VERMEIDEN = "zusatz-s6-bestand-vermeiden.json";
+const TRACKER_CLAUDE = "zusatz-s8-tracker-claude.json";
 
 async function migrated(t: T): Promise<pg.Pool> {
   const pool = await freshPool(t);
@@ -55,6 +63,13 @@ async function createFrom(t: T, pool: pg.Pool, tool: string, input: Doc, account
   const { text, isError } = await call(await connect(t, pool, account), tool, input);
   assert.equal(isError, false, text);
   return JSON.parse(text);
+}
+/** Eingabe einer benannten Variante eines Paares (Grundeingabe plus `change`), mit echtem Startdatum. */
+function variantInput(file: string, name: string): Doc {
+  const probe = pair(file);
+  const variant = (probe.variants as Doc[] | undefined)?.find((v) => v.name === name);
+  assert.ok(variant, `Variante ${name} fehlt in ${file}`);
+  return withStartDates(applyChange(probe.input, variant.change));
 }
 
 // ---------- 1. Ketten: Eingabe -> Dienst -> Lieferung (AC-G1); die Lieferprobe zuerst ----------
@@ -90,6 +105,30 @@ test("testKetteNoalcInputErzeugtDelivery", async (t) => {
   await chainOf(t, "challenge_create", NOALC); // rot bis E4: builtin.noalc ohne Prüfkontext
 });
 
+// Zweite rote Phase: die sechs neuen Paare. Die zweite Lieferprobe (AC-G53) zuerst: Ziel-Stufe auf einen von Claude gelieferten Tracker.
+test("testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery", async (t) => {
+  // Aufruf 1 tracker_create (Paar Ja/Nein), Aufruf 2 challenge_create mit der zurückgegebenen itemId statt der Datei-Kennung (AC-G34)
+  const { tracker, challenge } = await chainWithTracker(t, BESTAND_JA_NEIN, TRACKER_CLAUDE);
+  assert.equal(tracker.items[0].kind, "tracker");
+  assert.equal(challenge.items[0].kind, "challenge");
+  assert.equal(challenge.items[0].stages[0].content.goal.trackerId, tracker.items[0].itemId, "die Ziel-Stufe zeigt auf den gelieferten Tracker");
+});
+test("testKetteBestandZaehlerInputErzeugtDelivery", async (t) => {
+  await chainOf(t, "tracker_create", BESTAND_ZAEHLER);
+});
+test("testKetteBestandJaNeinInputErzeugtDelivery", async (t) => {
+  await chainOf(t, "tracker_create", BESTAND_JA_NEIN);
+});
+test("testKetteBestandStufenInputErzeugtDelivery", async (t) => {
+  await chainOf(t, "tracker_create", BESTAND_STUFEN);
+});
+test("testKetteBestandBewusstseinInputErzeugtDelivery", async (t) => {
+  await chainOf(t, "tracker_create", BESTAND_BEWUSSTSEIN);
+});
+test("testKetteBestandVermeidenInputErzeugtDelivery", async (t) => {
+  await chainOf(t, "tracker_create", BESTAND_VERMEIDEN);
+});
+
 // ---------- 2. Varianten: jede Variante wird angenommen und ergibt ihr delivery ----------
 
 async function variantsGiveDelivery(t: T, tool: string, file: string, names: string[]): Promise<void> {
@@ -107,10 +146,10 @@ async function variantsGiveDelivery(t: T, tool: string, file: string, names: str
 }
 
 test("testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg", async (t) => {
-  await variantsGiveDelivery(t, "challenge_create", HANDY, ["moment-evening", "symbol"]);
+  await variantsGiveDelivery(t, "challenge_create", HANDY, ["moment-evening", "symbol", "titel-andere", "beschreibung-andere", "impuls-text-andere", "nachfrage"]); // AC-G27, AC-G29
 });
 test("testKetteVariantenErzeugenDeliverySchlafCheck", async (t) => {
-  await variantsGiveDelivery(t, "tracker_create", SCHLAF, ["note-false"]);
+  await variantsGiveDelivery(t, "tracker_create", SCHLAF, ["note-false", "text-andere", "name-andere", "symbol-andere", "art-notiz"]); // AC-G27, AC-G28, AC-G10
 });
 test("testKetteVariantenErzeugenDeliveryDehnenEinfuehren", async (t) => {
   await variantsGiveDelivery(t, "challenge_create", DEHNEN, ["stufen-zwei", "stufen-sechs"]);
@@ -123,6 +162,22 @@ test("testKetteVariantenErzeugenDeliveryBewegungAmTag", async (t) => {
 });
 test("testKetteVariantenErzeugenDeliveryNoalc", async (t) => {
   await variantsGiveDelivery(t, "challenge_create", NOALC, ["quelle-meditation"]);
+});
+// Zweite rote Phase
+test("testKetteVariantenErzeugenDeliveryAbendrueckblick", async (t) => {
+  await variantsGiveDelivery(t, "challenge_create", ABENDRUECKBLICK, ["kind-impulse"]); // AC-G33: Vergleich mit variant.delivery
+});
+test("testKetteVariantenErzeugenDeliveryBestandZaehler", async (t) => {
+  await variantsGiveDelivery(t, "tracker_create", BESTAND_ZAEHLER, ["ziel-andere"]);
+});
+test("testKetteVariantenErzeugenDeliveryBestandStufen", async (t) => {
+  await variantsGiveDelivery(t, "tracker_create", BESTAND_STUFEN, ["stufen-vier", "typ-saboteur", "mit-joker", "tagesstart-vier"]);
+});
+test("testKetteVariantenErzeugenDeliveryBestandBewusstsein", async (t) => {
+  await variantsGiveDelivery(t, "tracker_create", BESTAND_BEWUSSTSEIN, ["name-andere"]);
+});
+test("testKetteVariantenErzeugenDeliveryZielStufeAufClaudeTracker", async (t) => {
+  await variantsGiveDelivery(t, "challenge_create", TRACKER_CLAUDE, ["quelle-noalc"]); // builtin.noalc braucht keinen gelieferten Tracker
 });
 
 // ---------- 3. Ändern (AC-G22): item_update mit update.input ergibt update.delivery, Revision 2 ----------
@@ -152,6 +207,9 @@ test("testUpdateStufenplanDehnen", async (t) => {
 test("testUpdateZielStufeMeditation", async (t) => {
   await updateGivesDelivery(t, "challenge_create", MEDITATION_S8);
 });
+test("testUpdateKarteHandyBeimEssenWeg", async (t) => {
+  await updateGivesDelivery(t, "challenge_create", HANDY); // AC-G41: S3 mit startDate „+1“ in fields, neuer Titel, Revision 2
+});
 
 // ---------- 4. Zurücknehmen (AC-G23): item_withdraw einer abgeholten Lieferung ergibt withdraw.delivery ----------
 
@@ -178,6 +236,9 @@ test("testWithdrawStufenplanDehnen", async (t) => {
 });
 test("testWithdrawZielStufeMeditation", async (t) => {
   await withdrawGivesDelivery(t, "challenge_create", MEDITATION_S8);
+});
+test("testWithdrawKarteHandyBeimEssenWeg", async (t) => {
+  await withdrawGivesDelivery(t, "challenge_create", HANDY); // AC-G41
 });
 
 // ---------- 5. Ablehnungen (AC-G19, AC-G6, AC-G7): Feldpfad, Grund, Ausweg, nichts gespeichert ----------
@@ -275,6 +336,77 @@ test("testImpulsesAnTrackerCreateWirdAbgelehnt", async (t) => {
   await refused(t, "tracker_create", card({ impulses: [{ text: "Tag 1: Trink ein Glas Wasser.", moment: "day" }] }), "/items/0/impulses");
 });
 
+// ----- Zweite rote Phase: weitere Ablehnungen (AC-G19, AC-G34, AC-G35, AC-G42) -----
+
+test("testZielStufeAufUnbekanntenClaudeTrackerWirdAbgelehnt", async (t) => {
+  // Eingabe des Paares unverändert: Die Datei-Kennung des Trackers wurde in diesem Konto nie geliefert.
+  const input = inputOf(TRACKER_CLAUDE);
+  assert.match(String(input.stages[0].content.goal.trackerId), /^claude\./, "das Paar zeigt auf einen Claude-Tracker");
+  await refused(t, "challenge_create", input, "/items/0/stages/0/content/goal/trackerId");
+});
+test("testWhyLeerWirdAbgelehnt", async (t) => {
+  await refused(t, "challenge_create", { ...inputOf(HANDY), why: "   " }, "/why");
+  await refused(t, "tracker_create", { ...inputOf(SCHLAF), why: "   " }, "/why");
+});
+test("testWhyUeberDreihundertZeichenWirdAbgelehnt", async (t) => {
+  await refused(t, "challenge_create", { ...inputOf(HANDY), why: "x".repeat(301) }, "/why");
+  await refused(t, "tracker_create", { ...inputOf(SCHLAF), why: "x".repeat(301) }, "/why");
+});
+test("testStartdatumZuFruehWirdAbgelehnt", async (t) => {
+  await refused(t, "challenge_create", { ...inputOf(DEHNEN), startDate: day(-2) }, "/items/0/startDate"); // Fenster: ab einem Tag vor createdAt
+});
+test("testStartdatumZuSpaetWirdAbgelehnt", async (t) => {
+  await refused(t, "challenge_create", { ...inputOf(DEHNEN), startDate: day(31) }, "/items/0/startDate"); // Fenster: bis 30 Tage nach createdAt
+});
+test("testTypPasstNichtZumModusWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...inputOf(BESTAND_JA_NEIN), type: "saboteur" }, "/items/0/mode"); // nur der Typ geändert
+});
+test("testDailyGoalNullWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...inputOf(BESTAND_ZAEHLER), dailyGoal: 0 }, "/items/0/dailyGoal");
+});
+test("testDailyGoalEinhunderteinsWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...inputOf(BESTAND_ZAEHLER), dailyGoal: 101 }, "/items/0/dailyGoal");
+});
+test("testLevelsEinsWirdAbgelehnt", async (t) => {
+  const input = inputOf(BESTAND_STUFEN);
+  await refused(t, "tracker_create", { ...input, levels: [input.levels[0]] }, "/items/0/levels");
+});
+test("testLevelsSechsWirdAbgelehnt", async (t) => {
+  const input = inputOf(BESTAND_STUFEN);
+  assert.equal(input.levels.length, 3, "das Paar trägt drei Stufen");
+  const more = (input.levels as Doc[]).map((level, i) => ({ ...level, name: `Zusatz ${i + 1}` }));
+  await refused(t, "tracker_create", { ...input, levels: [...input.levels, ...more] }, "/items/0/levels");
+});
+/** Variante `mit-joker` des Stufen-Paares mit einem geänderten Joker-Wert. */
+const withJoker = (over: Doc): Doc => {
+  const input = variantInput(BESTAND_STUFEN, "mit-joker");
+  return { ...input, joker: { ...input.joker, ...over } };
+};
+test("testJokerEarnEveryDaysNullWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", withJoker({ earnEveryDays: 0 }), "/items/0/joker/earnEveryDays");
+});
+test("testJokerEarnEveryDaysEinunddreissigWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", withJoker({ earnEveryDays: 31 }), "/items/0/joker/earnEveryDays");
+});
+test("testJokerMaxOnHandNullWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", withJoker({ maxOnHand: 0 }), "/items/0/joker/maxOnHand");
+});
+test("testJokerMaxOnHandElfWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", withJoker({ maxOnHand: 11 }), "/items/0/joker/maxOnHand");
+});
+test("testDayStartHourMinusEinsWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...variantInput(BESTAND_STUFEN, "tagesstart-vier"), dayStartHour: -1 }, "/items/0/dayStartHour");
+});
+test("testDayStartHourVierundzwanzigWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...variantInput(BESTAND_STUFEN, "tagesstart-vier"), dayStartHour: 24 }, "/items/0/dayStartHour");
+});
+test("testFulfilledOhneAnswerWirdAbgelehnt", async (t) => {
+  // Schlaf-Check ohne Antwort und ohne Frage, als einfache Ja/Nein-Gewohnheit: fulfilled hat dann nichts, woran es wirken könnte.
+  const { answer: _a, text: _t, ...rest } = inputOf(SCHLAF);
+  assert.ok(rest.fulfilled, "das Paar trägt fulfilled");
+  await refused(t, "tracker_create", { ...rest, mode: "yesNo" }, "/items/0/fulfilled");
+});
+
 // ---------- 6. Fassung (AC-G20): /2 je Angabe, ältere App (Header 1) bekommt nichts, was sie nicht liest ----------
 
 test("testFassungNotizIstZwei", async (t) => {
@@ -320,4 +452,84 @@ test("testFassungStufenplanS7IstZweiUndWartetBeiAlterApp", async (t) => {
 });
 test("testFassungZielStufeS8IstZweiUndWartetBeiAlterApp", async (t) => {
   await onlyForVersion2(t, "challenge_create", inputOf(MEDITATION_S8));
+});
+
+// ----- Zweite rote Phase: ältere App je Angabe (AC-G20, AC-G41 bis AC-G44) -----
+
+/** Fassung 1: Die Lieferung ist hhhaven.delivery/1 und eine App mit Header 1 bekommt sie (nicht waiting). */
+async function arrivesAtOldApp(t: T, tool: string, input: Doc): Promise<void> {
+  const pool = await migrated(t);
+  const routes = routesOf(pool);
+  const answer = await createFrom(t, pool, tool, input);
+  assert.equal((await storedDoc(pool, answer.deliveryId)).format, "hhhaven.delivery/1");
+  const res = await routes[CLAIM](claimRequest("1"));
+  assert.equal(res.status, 200, "Header 1 bekommt die /1-Lieferung");
+  assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, answer.deliveryId);
+  assert.notEqual((await stored(pool, answer.deliveryId)).state, "waiting");
+}
+
+test("testFassungAnswerTypeNoteWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "tracker_create", inputOf(DANKBARKEIT)); // answer.type note
+});
+test("testFassungKindQuestionWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", inputOf(ABENDRUECKBLICK)); // Impuls mit moment und kind
+});
+test("testFassungKindImpulseWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", variantInput(ABENDRUECKBLICK, "kind-impulse"));
+});
+test("testFassungAnswerWartetBeiAlterApp", async (t) => {
+  // answer ist der Auslöser, note nicht: Grundfassung (note true, mit fulfilled) und Variante note-false warten beide.
+  await onlyForVersion2(t, "tracker_create", inputOf(SCHLAF));
+  await onlyForVersion2(t, "tracker_create", variantInput(SCHLAF, "note-false"));
+});
+test("testFassungHandyBeimEssenWegIstEinsUndKommtBeiAlterAppAn", async (t) => {
+  // S3: Impulse mit moment ohne kind lösen kein /2 aus (AC-G41); das gilt für die Grundfassung und für jede Variante.
+  await arrivesAtOldApp(t, "challenge_create", inputOf(HANDY));
+  const pool = await migrated(t);
+  let n = 0;
+  for (const name of ["moment-evening", "symbol", "titel-andere", "beschreibung-andere", "impuls-text-andere", "nachfrage"]) {
+    const account = `fassung-${n++}`;
+    const answer = await createFrom(t, pool, "challenge_create", variantInput(HANDY, name), account);
+    assert.equal((await storedDoc(pool, answer.deliveryId, account)).format, "hhhaven.delivery/1", `Variante ${name}`);
+  }
+  await arrivesAtOldApp(t, "challenge_create", variantInput(HANDY, "nachfrage"));
+});
+test("testFassungBestandJaNeinKommtBeiAlterAppAn", async (t) => {
+  await arrivesAtOldApp(t, "tracker_create", inputOf(BESTAND_JA_NEIN)); // Tracker ohne answer bleibt /1 (Gegenprobe zu testFassungAnswerWartetBeiAlterApp)
+});
+test("testFassungMeditationEinuebenS7WartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", inputOf(MEDITATION_S7));
+});
+test("testFassungAbendroutineWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", inputOf(ABENDROUTINE));
+});
+test("testFassungStufenSechsWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", variantInput(DEHNEN, "stufen-sechs"));
+});
+test("testFassungBewegungAmTagWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", inputOf(BEWEGUNG));
+});
+test("testFassungNoalcWartetBeiAlterApp", async (t) => {
+  await onlyForVersion2(t, "challenge_create", inputOf(NOALC));
+});
+
+// ---------- 7. Paket (Tabelle „Angabe → Wirkungstest“, Zeile package) ----------
+
+test("testPackageNimmtTrackerUndChallengeZusammenZurueck", async (t) => {
+  const pool = await migrated(t);
+  const PAKET = "Abendpaket";
+  const tracker = await createFrom(t, pool, "tracker_create", { ...inputOf(SCHLAF), package: PAKET });
+  const challenge = await createFrom(t, pool, "challenge_create", { ...inputOf(HANDY), package: PAKET });
+  for (const answer of [tracker, challenge]) {
+    assert.deepEqual((await storedDoc(pool, answer.deliveryId)).package, { packageId: "claude.abendpaket", name: PAKET }, "beide Lieferungen tragen dasselbe Paket");
+  }
+  const claimed: (string | undefined)[] = [];
+  for (let i = 0; i < 2; i++) claimed.push((await claimDelivery(pool, HENNING, randomUUID(), new Date(), BOTH))?.deliveryId);
+  assert.deepEqual([...claimed].sort(), [tracker.deliveryId, challenge.deliveryId].sort(), "die App holt beide Lieferungen ab");
+  const { text, isError } = await call(await connect(t, pool, HENNING), "item_withdraw", { package: PAKET, why: "Das Abendpaket wird nicht mehr gebraucht." });
+  assert.equal(isError, false, text);
+  const doc = await storedDoc(pool, JSON.parse(text).deliveryId);
+  assert.equal(doc.format, "hhhaven.delivery/1");
+  assert.deepEqual(doc.items, [{ kind: "withdrawal", packageId: "claude.abendpaket" }], "ein Aufruf nimmt Tracker und Challenge gemeinsam zurück");
+  assert.equal(await count(pool), 3, "genau eine Rücknahme-Lieferung für beide");
 });

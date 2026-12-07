@@ -142,4 +142,32 @@ final class KetteStufenplanUITests: KetteUITestCase {
         openTab(2)
         assertNothingPlanned(d)
     }
+
+    // MARK: - Zweite rote Phase #233 (AC-G-30, AC-G-43)
+
+    /// Verhalten (AC-G-30): Die Variante `stufen-sechs` (sechs Stufen, Obergrenze) zeigt am ersten Tag Stufe 1 von 6,
+    /// Tag 1 von der Laenge der ersten Stufe (Wert `1/6 1/<Tage>`; die Tage kommen aus `stages[0].days` der Lieferung).
+    func testVarianteStufenSechsZeigtSechsStufen() throws {
+        let d = try ChainDelivery(dehnen, startDaysAgo: 0).variant("stufen-sechs")
+        let stages = itemDict(d)["stages"] as? [[String: Any]] ?? []
+        XCTAssertEqual(stages.count, 6, "Die Variante stufen-sechs muss sechs Stufen tragen")
+        let days = try XCTUnwrap(stages.first?["days"] as? Int, "Variante stufen-sechs: erste Stufe ohne days")
+        start(d)
+        assertDayLabel(d, "1/6 1/\(days)")
+    }
+
+    /// Verhalten (AC-G-43): Tag 1 des Stufenplans wird ueber das Blatt abgeschlossen; nach einem Neustart ohne Lieferung
+    /// und ohne Reset bleibt der Tag erledigt (`challengeDoneState`), und `challengeDayLabel` zeigt denselben Wert.
+    func testStufenplanTagAbschlussUeberstehtNeustart() throws {
+        let d = try ChainDelivery(dehnen, startDaysAgo: 0).base()
+        start(d)
+        assertDayLabel(d, firstDayValue(d))
+        completeDayViaSheet(d)
+        assertDayLabel(d, firstDayValue(d))
+        restart()
+        waitForCard(d)
+        XCTAssertTrue(inCard(d, doneStateId).waitForExistence(timeout: 10), "\(doneStateId) fehlt nach dem Neustart")
+        XCTAssertFalse(inCard(d, completeButtonId).exists, "\(completeButtonId) darf nach dem Neustart nicht wieder stehen")
+        assertDayLabel(d, firstDayValue(d))
+    }
 }

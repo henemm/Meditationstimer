@@ -271,23 +271,43 @@ test("Bezug: Übung aus der Abschrift (Name vergeben) kann nicht erneut als neue
 // 7. Prüfer-Gleichlauf
 
 type Plan = { dir: "valid" | "invalid"; file: string; data: Doc; skip?: string };
-const KINDS: Record<string, string> = { exercise: "exercise_define", program: "program_create", breath: "breath_create" };
+// #233 (AC-G48, E13): tracker- und challenge-Dateien laufen mit; nichts wird still übergangen.
+const KINDS: Record<string, string> = {
+  exercise: "exercise_define", program: "program_create", breath: "breath_create", tracker: "tracker_create", challenge: "challenge_create",
+};
 const NOT_IN_ITEM = ["/items/0/itemId", "/items/0/revision", "/items/0/kind"];
+const DAY_MS = 24 * 3_600_000;
+
+// Gründe, aus denen der Gleichlauf eine Datei nicht ausführt (Regeln 1 bis 4 der Spec #233, AC-G48).
+const NOT_ONE_ITEM = "delivery.items trägt nicht genau einen Eintrag: ein Werkzeug nimmt einen Eintrag je Aufruf";
+const NO_TOOL: Record<string, string> = {
+  reminder: "Art reminder: das Werkzeug reminder_create gehört zu S10 (#178), nicht zu diesem Gleichlauf",
+  withdrawal: "Art withdrawal: item_withdraw hat eine andere Eingabe (itemId oder package, kein Eintrag)",
+};
+const noTool = (kind: unknown): string => NO_TOOL[String(kind)] ?? "Art ohne Werkzeug: der Aufruf kann sie nicht ausdrücken";
+const OUTSIDE_ITEM = "Fehler außerhalb des Eintrags: Umschlag, itemId, revision und kind setzt der Dienst selbst";
+const SAME_EXERCISE = "Aktualisierung derselben Übung (itemId vergibt der Dienst)";
+
+/** Grund, aus dem die Datei nicht über ein Werkzeug ausführbar ist; undefined = sie wird ausgeführt. */
+function skipReason(dir: "valid" | "invalid", data: Doc): string | undefined {
+  const items = data?.delivery?.items;
+  if (!Array.isArray(items) || items.length !== 1) return NOT_ONE_ITEM;
+  if (!(items[0]?.kind in KINDS)) return noTool(items[0]?.kind);
+  if (dir === "invalid") {
+    const errors: { code: string; path: string }[] = data.expected.errors;
+    if (!errors.every((e) => (e.path === "/items/0" || e.path.startsWith("/items/0/")) && !NOT_IN_ITEM.includes(e.path))) return OUTSIDE_ITEM;
+  } else if (items[0].kind === "exercise" && data.context?.knownExercises?.length) {
+    return SAME_EXERCISE;
+  }
+  return undefined;
+}
 
 function plan(): Plan[] {
   const plans: Plan[] = [];
   for (const dir of ["valid", "invalid"] as const) {
     for (const file of readdirSync(join(root, "Contracts", "deliveries", dir)).sort()) {
       const data = read("Contracts", "deliveries", dir, file);
-      const items = data.delivery?.items;
-      if (!Array.isArray(items) || items.length !== 1 || !(items[0]?.kind in KINDS)) continue; // nicht über ein Werkzeug ausdrückbar
-      let skip: string | undefined;
-      if (dir === "invalid") {
-        const errors: { code: string; path: string }[] = data.expected.errors;
-        if (!errors.every((e) => e.path.startsWith("/items/0/") && !NOT_IN_ITEM.includes(e.path))) continue; // Fehler außerhalb des Eintrags
-      } else if (items[0].kind === "exercise" && data.context?.knownExercises?.length) {
-        skip = "Aktualisierung derselben Übung (itemId vergibt der Dienst)";
-      }
+      const skip = skipReason(dir, data);
       plans.push({ dir, file, data, ...(skip === undefined ? {} : { skip }) });
     }
   }
@@ -298,24 +318,96 @@ const plans = plan();
 const checked = plans.filter((p) => p.skip === undefined);
 const skipped = plans.length - checked.length;
 
-// Kontext der Datei als Abschrift nachbilden (own.* und claude.* aus knownExercises).
-function transcriptFor(known: { id: string; name: string }[]): Doc {
-  const doc = emptyTranscript();
+/**
+ * Feste Liste der Dateien unter valid/ und invalid/, die der Gleichlauf nicht ausführt, je Grund (#233, AC-G48).
+ * Kommt eine Datei hinzu oder fällt eine weg, schlägt testGleichlaufUebersprungeneDateienSindFesteListe fehl und die Liste wird bewusst geändert.
+ */
+const SKIPPED: Record<string, string[]> = {
+  [NOT_ONE_ITEM]: [
+    "invalid/duplicate-item-id.json", "invalid/duplicate-withdrawal-and-item.json", "invalid/exercise-name-taken-delivery.json", "invalid/items-21.json",
+    "invalid/items-empty.json", "invalid/items-not-array.json", "invalid/reminder-seven.json", "invalid/root-array.json", "invalid/step-exercise-is-program.json",
+    "valid/breath-bounds-2.json", "valid/challenge-stages-plan.json", "valid/exercise-and-program.json", "valid/items-20.json", "valid/name-greek-sigma.json",
+    "valid/package-mixed.json", "valid/package-with-withdrawal.json", "valid/program-before-exercise.json", "valid/reminder-kraft-zu-hause.json",
+    "valid/reminder-program-in-delivery.json", "valid/reminder-schlaf-check.json", "valid/reminder-six.json", "valid/reminder-wenn-dann-anker.json",
+    "valid/reminder-wirkung-text-a.json", "valid/reminder-wirkung-text-b.json", "valid/reminder-wirkung-uhrzeit-a.json", "valid/reminder-wirkung-uhrzeit-b.json",
+    "valid/reminder-wirkung-wochentage-a.json", "valid/reminder-wirkung-wochentage-b.json", "valid/reminder-wirkung-ziel-atem.json",
+    "valid/reminder-wirkung-ziel-karte.json", "valid/reminder-wirkung-ziel-meditation.json", "valid/reminder-wirkung-ziel-workout.json",
+    "valid/reminder-zazen-25-2000.json", "valid/reminder-zazen-25.json", "valid/text-max.json", "valid/text-min.json", "valid/tracker-goal-bounds.json",
+  ],
+  [SAME_EXERCISE]: [
+    "valid/exercise-update-same-name.json",
+  ],
+  [NO_TOOL.reminder!]: [
+    "invalid/reminder-breath-unknown.json", "invalid/reminder-breath-without-id.json", "invalid/reminder-card-unknown.json", "invalid/reminder-itemid-and-breathid.json",
+    "invalid/reminder-lookback-25.json", "invalid/reminder-lookback-zero.json", "invalid/reminder-meditation-with-program.json", "invalid/reminder-message-201.json",
+    "invalid/reminder-message-missing.json", "invalid/reminder-program-id-invalid.json", "invalid/reminder-program-is-breath.json",
+    "invalid/reminder-program-unknown.json", "invalid/reminder-target-not-object.json", "invalid/reminder-target-type-missing.json",
+    "invalid/reminder-target-type-unknown.json", "invalid/reminder-target-without-stock.json", "invalid/reminder-time-24.json", "invalid/reminder-time-format.json",
+    "invalid/reminder-time-minute-60.json", "invalid/reminder-title-41.json", "invalid/reminder-weekday-duplicate.json", "invalid/reminder-weekday-german.json",
+    "invalid/reminder-weekdays-empty.json", "valid/reminder-breath.json", "valid/reminder-meditation.json", "valid/reminder-noalc.json",
+    "valid/reminder-text-limits.json", "valid/reminder-workout-program.json", "valid/reminder-workout-without-program.json",
+  ],
+  [NO_TOOL.withdrawal!]: [
+    "invalid/withdrawal-both.json", "invalid/withdrawal-none.json", "invalid/withdrawal-revision.json", "valid/withdraw-item.json", "valid/withdraw-package.json",
+  ],
+  [OUTSIDE_ITEM]: [
+    "invalid/created-at-feb-29-non-leap.json", "invalid/created-at-feb-30.json", "invalid/created-at-format.json", "invalid/created-at-hour-24.json",
+    "invalid/created-at-no-z.json", "invalid/created-at-second-60.json", "invalid/delivery-id-65.json", "invalid/delivery-id-invalid.json",
+    "invalid/delivery-id-missing.json", "invalid/format-missing.json", "invalid/format-unknown.json", "invalid/item-id-invalid.json", "invalid/item-id-uppercase.json",
+    "invalid/package-id-invalid.json", "invalid/package-name-missing.json", "invalid/package-name-too-long.json", "invalid/revision-missing.json",
+    "invalid/revision-too-high.json", "invalid/revision-zero.json", "invalid/source-not-claude.json", "invalid/unknown-field-root.json", "invalid/why-blank.json",
+    "invalid/why-missing.json", "invalid/why-newline.json", "invalid/why-too-long.json",
+  ],
+  [noTool("unbekannt")]: [
+    "invalid/item-not-object.json", "invalid/kind-missing.json", "invalid/kind-unknown.json",
+  ],
+};
+
+const fullV2 = (): Doc => read("Contracts", "transcript", "v2", "valid", "full.json").transcript;
+/** Tracker der Abschrift zu einer Kennung aus knownTrackers (builtin.…, own.…, claude.…). */
+function knownTracker(id: string): Doc {
+  if (id === "builtin.noalc") {
+    const levels = [{ name: "Steady", icon: "💧", effect: "success" }, { name: "Easy", icon: "⚡", effect: "needsGrace" }, { name: "Wild", icon: "💥", effect: "breaksStreak" }];
+    return { id, name: "NoAlc", symbol: "🍷", type: "saboteur", mode: "levels", origin: "builtin", levels };
+  }
+  const base = { id, name: `Tracker ${id.slice(-6)}`, symbol: "🙏", type: "good", mode: "yesNo" };
+  if (id.startsWith("claude.")) return { ...base, origin: "claude", revision: 1, state: "active", deliveredAt: new Date(Date.now() - 3 * DAY_MS).toISOString() };
+  return { ...base, origin: id.startsWith("builtin.") ? "builtin" : "own" };
+}
+
+// Kontext der Datei als Abschrift nachbilden (own.* und claude.* aus knownExercises, Tracker aus knownTrackers).
+function transcriptFor(known: { id: string; name: string }[], knownTrackers: string[] = []): Doc {
+  const doc = knownTrackers.length > 0 ? fullV2() : emptyTranscript();
   const claudeExample = fullTranscript().exercises[2];
   for (const { id, name } of known) {
     if (id.startsWith("own.")) doc.exercises.push({ id, name, category: "warmup", origin: "own" });
     else if (id.startsWith("claude.")) doc.exercises.push({ ...claudeExample, id, name, nameEn: undefined, packageId: undefined, packageName: undefined });
   }
+  if (knownTrackers.length > 0) {
+    doc.trackers = knownTrackers.map(knownTracker);
+    doc.challenges = [];
+  }
   return JSON.parse(JSON.stringify(doc));
+}
+
+/** Startdatum einer Challenge-Datei auf heute bezogen: derselbe Versatz in Tagen wie in der Datei zu ihrem createdAt; kein lesbares Datum bleibt, wie es ist. */
+function shiftedStart(delivery: Doc, startDate: unknown): unknown {
+  if (typeof startDate !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(startDate)) return startDate;
+  const start = Date.parse(startDate);
+  if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== startDate) return startDate;
+  const offset = Math.round((start - Date.parse(String(delivery.createdAt).slice(0, 10))) / DAY_MS);
+  return new Date(Date.now() + offset * DAY_MS).toISOString().slice(0, 10);
 }
 
 for (const p of checked) {
   test(`Gleichlauf ${p.dir}/${p.file}: ${p.dir === "valid" ? "wird angenommen" : "wird mit erwartetem Pfad abgelehnt"}`, async (t) => {
     const pool = await migrated(t);
     const known = p.data.context?.knownExercises ?? [];
-    if (known.length > 0) await withTranscript(pool, HENNING, transcriptFor(known));
+    const knownTrackers: string[] = p.data.context?.knownTrackers ?? [];
+    if (known.length > 0 || knownTrackers.length > 0) await withTranscript(pool, HENNING, transcriptFor(known, knownTrackers));
     const { kind, itemId, revision, ...fields } = p.data.delivery.items[0];
     const args: Doc = { ...fields, why: p.data.delivery.why };
+    if (kind === "challenge" && "startDate" in args) args.startDate = shiftedStart(p.data.delivery, args.startDate);
     if (p.data.delivery.package !== undefined) args.package = p.data.delivery.package.name;
     const { text, isError } = await call(await connect(t, pool, HENNING), KINDS[kind], args);
     if (p.dir === "valid") {
@@ -323,7 +415,7 @@ for (const p of checked) {
       assert.equal((await listDeliveries(pool, HENNING)).length, 1);
     } else {
       assert.equal(isError, true, `${p.file} sollte abgelehnt werden`);
-      for (const e of p.data.expected.errors) assert.ok(text.includes(e.path), `Pfad ${e.path} fehlt in: ${text}`);
+      for (const e of p.data.expected.errors) assert.ok(text.split("\n").some((line) => line.startsWith(`${e.path} (`)), `Pfad ${e.path} fehlt in: ${text}`);
       assert.deepEqual(await listDeliveries(pool, HENNING), []);
     }
   });
@@ -331,6 +423,22 @@ for (const p of checked) {
 
 test(`Gleichlauf: mindestens 30 Dateien werden geprüft (geprüft ${checked.length}, übersprungen ${skipped})`, () => {
   assert.ok(checked.length >= 30, `nur ${checked.length} Dateien geprüft`);
+});
+
+/** Verhalten: Der Gleichlauf übergeht keine Beispieldatei still. Jede Datei unter valid/ und invalid/ wird ausgeführt oder steht mit Grund in SKIPPED; tracker- und challenge-Dateien laufen mit. */
+test("testGleichlaufUebersprungeneDateienSindFesteListe", () => {
+  const actual: Record<string, string[]> = {};
+  for (const p of plans) if (p.skip !== undefined) (actual[p.skip] ??= []).push(`${p.dir}/${p.file}`);
+  const sorted = (lists: Record<string, string[]>) => Object.fromEntries(Object.keys(lists).sort().map((k) => [k, [...lists[k]!].sort()]));
+  assert.deepEqual(sorted(actual), sorted(SKIPPED), "übersprungene Dateien weichen von der festen Liste SKIPPED ab");
+  for (const [reason, files] of Object.entries(SKIPPED)) assert.ok(reason.trim().length > 0 && files.length > 0, "jeder Eintrag in SKIPPED hat Grund und Dateien");
+  const all = (["valid", "invalid"] as const).flatMap((dir) => readdirSync(join(root, "Contracts", "deliveries", dir)).map((f) => `${dir}/${f}`));
+  assert.equal(plans.length, all.length, "jede Datei ist ausgeführt oder mit Grund übersprungen");
+  for (const kind of ["tracker", "challenge"]) {
+    assert.ok(checked.some((p) => p.data.delivery.items[0].kind === kind), `keine ${kind}-Datei wird ausgeführt`);
+    const silent = plans.filter((p) => p.skip !== undefined && Array.isArray(p.data?.delivery?.items) && p.data.delivery.items.length === 1 && p.data.delivery.items[0]?.kind === kind && p.skip !== OUTSIDE_ITEM);
+    assert.deepEqual(silent.map((p) => p.file), [], `${kind}-Dateien mit einem Eintrag werden ausgeführt`);
+  }
 });
 
 // 8. item_update

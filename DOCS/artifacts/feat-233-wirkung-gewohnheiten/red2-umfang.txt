@@ -1,0 +1,158 @@
+     10  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+     4  Meditationstimer iOS/Tracker/TrackerRow.swift
+     App-Code gesamt: 14 Zeilen in 2 Dateien (Grenze 250 Zeilen, 5 Dateien)
+ok   App-Code höchstens 250 Zeilen
+ok   höchstens 5 App-Dateien
+ok   Localizable.xcstrings unverändert
+ok   unverändert: server/test/vertrag.test.ts
+ok   unverändert: Scripts/test-vertrag.sh
+ok   unverändert: server/test/mcp-reminder.test.ts
+ok   unverändert: LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderListUITests.swift
+ok   unverändert: LeanHealthTimerUITests/DeleteConfirmHelper.swift
+ok   unverändert: Contracts/deliveries/vertrag/s10-*.json
+ok   unverändert: Contracts/deliveries/valid
+ok   unverändert: LeanHealthTimerUITests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/SmartReminderEngine*
+     Tabellenzeilen: 59
+ok   Tabelle gefunden (59 Zeilen)
+FAIL Zeile "`name`": Testname "testVarianteNameAendertDenZeilennamenImTagesblatt" kommt in keiner Testdatei vor
+FAIL Zeile "`symbol`": Testname "testVarianteSymbolSchlafCheckAendertDieKarte" kommt in keiner Testdatei vor
+FAIL Zeile "`type` `good`": Testname "testKetteVariantenErzeugenDeliveryBestandStufen" kommt in keiner Testdatei vor
+FAIL Zeile "`type` `good`": Testname "testTypPasstNichtZumModusWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `scale`": Testname "testVarianteArtNotizZeigtKeineSkala" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `note`": Testname "testVarianteArtNotizZeigtKeineSkala" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `note`": Testname "testFassungAnswerTypeNoteWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `note`": Testname "testFassungBestandJaNeinKommtBeiAlterAppAn" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `auto`": Testname "testAutoOhneGoalWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `auto`": Testname "testAutoMitSaboteurWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.type` `auto`": Testname "testGoalAnSkalaWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal.minutes`": Testname "testGoalMinutenNullWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal.minutes`": Testname "testGoalMinutenEinhunderteinundachtzigWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal.trackerId`": Testname "testGoalTrackerOhneIdWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal.trackerId`": Testname "testGoalTrackerUnbekanntWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal.trackerId`": Testname "testGoalGemischtTrackerMitMinutenWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal.trackerId`": Testname "testGoalGemischtWorkoutMitTrackerIdWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal` an Skala oder Notiz": Testname "testGoalAnSkalaWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.goal` an Skala oder Notiz": Testname "testGoalAnNotizWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.note` (Skala)": Testname "testFassungAnswerWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.note`, `answer.min`, `answer.max`, `text` bei `auto`": Testname "testAutoMitNoteWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.note`, `answer.min`, `answer.max`, `text` bei `auto`": Testname "testAutoMitMinWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.note`, `answer.min`, `answer.max`, `text` bei `auto`": Testname "testAutoMitMaxWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`answer.note`, `answer.min`, `answer.max`, `text` bei `auto`": Testname "testAutoMitTextWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`text`": Testname "testVarianteFrageTextAendertDieKarte" kommt in keiner Testdatei vor
+FAIL Zeile "`fulfilled.rule entered`": Testname "testFulfilledOhneAnswerWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`fulfilled.rule entered`": Testname "testFassungAnswerWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`fulfilled.rule` `atLeast`, `atMost`": Testname "testAtLeastAtMostAnNotizWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`fulfilled.rule` `atLeast`, `atMost`": Testname "testAutoMitAtLeastWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`fulfilled.rule` `atLeast`, `atMost`": Testname "testFulfilledAtLeastNurAnAppsMitFassung2" kommt in keiner Testdatei vor
+FAIL Zeile "`fulfilled` ohne `answer`": Testname "testFulfilledOhneAnswerWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`mode` Ja/Nein, Stufen, Bewusstsein, Vermeiden, Zähler": Testname "testKetteBestandJaNeinInputErzeugtDelivery" kommt in keiner Testdatei vor
+FAIL Zeile "`mode` Ja/Nein, Stufen, Bewusstsein, Vermeiden, Zähler": Testname "testKetteBestandStufenInputErzeugtDelivery" kommt in keiner Testdatei vor
+FAIL Zeile "`mode` Ja/Nein, Stufen, Bewusstsein, Vermeiden, Zähler": Testname "testKetteBestandBewusstseinInputErzeugtDelivery" kommt in keiner Testdatei vor
+FAIL Zeile "`mode` Ja/Nein, Stufen, Bewusstsein, Vermeiden, Zähler": Testname "testKetteBestandVermeidenInputErzeugtDelivery" kommt in keiner Testdatei vor
+FAIL Zeile "`mode` Ja/Nein, Stufen, Bewusstsein, Vermeiden, Zähler": Testname "testKetteBestandZaehlerInputErzeugtDelivery" kommt in keiner Testdatei vor
+FAIL Zeile "`levels`": Testname "testKetteVariantenErzeugenDeliveryBestandStufen" kommt in keiner Testdatei vor
+FAIL Zeile "`levels`": Testname "testLevelsEinsWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`levels`": Testname "testLevelsSechsWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`dailyGoal`": Testname "testVarianteDailyGoalAendertZaehlerStand" kommt in keiner Testdatei vor
+FAIL Zeile "`dailyGoal`": Testname "testKetteVariantenErzeugenDeliveryBestandZaehler" kommt in keiner Testdatei vor
+FAIL Zeile "`dailyGoal`": Testname "testDailyGoalNullWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`dailyGoal`": Testname "testDailyGoalEinhunderteinsWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`joker`": Testname "testKetteVariantenErzeugenDeliveryBestandStufen" kommt in keiner Testdatei vor
+FAIL Zeile "`joker`": Testname "testJokerEarnEveryDaysNullWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`joker`": Testname "testJokerEarnEveryDaysEinunddreissigWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`joker`": Testname "testJokerMaxOnHandNullWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`joker`": Testname "testJokerMaxOnHandElfWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`dayStartHour`": Testname "testKetteVariantenErzeugenDeliveryBestandStufen" kommt in keiner Testdatei vor
+FAIL Zeile "`dayStartHour`": Testname "testDayStartHourMinusEinsWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`dayStartHour`": Testname "testDayStartHourVierundzwanzigWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`rhythm.times`": Testname "testRhythmEinsUndSiebenWerdenAngenommen" kommt in keiner Testdatei vor
+FAIL Zeile "`rhythm` an Skala und Notiz, ältere App": Testname "testRhythmAnSkalaNurAnAppsMitFassung2" kommt in keiner Testdatei vor
+FAIL Zeile "`rhythm` an Skala und Notiz, ältere App": Testname "testRhythmAnNotizNurAnAppsMitFassung2" kommt in keiner Testdatei vor
+FAIL Zeile "`why`": Testname "testWhyLeerWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`why`": Testname "testWhyUeberDreihundertZeichenWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`package`": Testname "testPackageNimmtTrackerUndChallengeZusammenZurueck" kommt in keiner Testdatei vor
+FAIL Zeile "`title`": Testname "testVarianteTitelAendertDieKarte" kommt in keiner Testdatei vor
+FAIL Zeile "`title`": Testname "testHandyBeimEssenWegUpdateAendertTitel" kommt in keiner Testdatei vor
+FAIL Zeile "`description`": Testname "testVarianteBeschreibungAendertDenText" kommt in keiner Testdatei vor
+FAIL Zeile "`startDate`": Testname "testStartdatumZuFruehWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`startDate`": Testname "testStartdatumZuSpaetWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`stages[].days`, Stufenzahl": Testname "testVarianteStufenSechsZeigtSechsStufen" kommt in keiner Testdatei vor
+FAIL Zeile "`impulses[].text`": Testname "testVarianteImpulsTextAendertDieAnzeige" kommt in keiner Testdatei vor
+FAIL Zeile "`impulses[].moment` `day` / `evening`": Testname "testFassungHandyBeimEssenWegIstEinsUndKommtBeiAlterAppAn" kommt in keiner Testdatei vor
+FAIL Zeile "`impulses[].question`": Testname "testVarianteNachfrageZeigtUeberschriftImBlatt" kommt in keiner Testdatei vor
+FAIL Zeile "`impulses[].kind` `impulse`": Testname "testKetteVariantenErzeugenDeliveryAbendrueckblick" kommt in keiner Testdatei vor
+FAIL Zeile "`impulses[].kind` `impulse`": Testname "testFassungKindImpulseWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`impulses[].kind` `question`": Testname "testFassungKindQuestionWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.type` `meditation`, `workout`": Testname "testFassungBewegungAmTagWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.type` `meditation`, `workout`": Testname "testFassungMeditationEinuebenS7WartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.type` `meditation`, `workout`": Testname "testFassungAbendroutineWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.type` `meditation`, `workout`": Testname "testFassungStufenSechsWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.minutes`": Testname "testBewegungAmTagVarianteMinutesAndereFuelltNichtBei20Minuten" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `builtin.noalc`": Testname "testNoalcEintragFuelltTagDerZielStufe" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `builtin.noalc`": Testname "testNoalcQuelleMeditationFuelltNichtAusNoalc" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `builtin.noalc`": Testname "testFassungNoalcWartetBeiAlterApp" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `claude.<id>`": Testname "testZielStufeAufClaudeTrackerZeigtTrackerName" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `claude.<id>`": Testname "testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `claude.<id>`": Testname "testKetteVariantenErzeugenDeliveryZielStufeAufClaudeTracker" kommt in keiner Testdatei vor
+FAIL Zeile "`goal.trackerId` `claude.<id>`": Testname "testZielStufeAufUnbekanntenClaudeTrackerWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`why`": Testname "testWhyLeerWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`why`": Testname "testWhyUeberDreihundertZeichenWirdAbgelehnt" kommt in keiner Testdatei vor
+FAIL Zeile "`package`": Testname "testPackageNimmtTrackerUndChallengeZusammenZurueck" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testHandyBeimEssenWegUeberstehtNeustart" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testSchlafCheckAntwortUeberstehtNeustart" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testStufenplanTagAbschlussUeberstehtNeustart" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testHandyBeimEssenWegUpdateAendertTitel" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testHandyBeimEssenWegWithdrawNimmtKarteAusHeute" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testUpdateKarteHandyBeimEssenWeg" kommt in keiner Testdatei vor
+FAIL Zeile "Neustart, Ändern, Zurücknehmen je Schritt": Testname "testWithdrawKarteHandyBeimEssenWeg" kommt in keiner Testdatei vor
+     geprüfte Namen: 213, fehlend: 91
+ok   keine Zeile mit leerer Spalte
+ok   keine Zeile mit "fehlt" in der Wirkung
+FAIL AC-G-40 Literal hhhaven.delivery: 10 Treffer, z. B. LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:86:        return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source"
+FAIL AC-G-40 Literal "kind" im Wörterbuch: 10 Treffer, z. B. LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:78:            var it: [String: Any] = ["kind": "challenge", "itemId": ch.id, "revision": 1, "title": ch.title
+FAIL AC-G-40 Literal Contracts/deliveries/valid: 8 Treffer, z. B. LeanHealthTimerUITests/ChallengeBeendenUITests.swift:8://  Lieferprobe: Die Lieferung stammt aus der Beispieldatei `Contracts/deliveries/valid/challenge-handy-esse
+ok   AC-G-40 Literal Contracts/deliveries/invalid: keine Treffer
+FAIL AC-G-40 Handbau-Helfer (json, withdrawalJSON, withdrawal, makeDelivery, deliveryJSON, trackerDeliveryJSON, bestandDeliveryJSON): 19 Treffer, z. B. LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:47:    private func json(_ object: [String: Any]) -> String {
+ok   AC-G-40 alle 13 Paare (S3, S6 bis S9) tragen delivery
+FAIL AC-G-39 Paar fehlt: Contracts/deliveries/vertrag/zusatz-s6-bestand-zaehler.json
+FAIL AC-G-39 Paar fehlt: Contracts/deliveries/vertrag/zusatz-s6-bestand-ja-nein.json
+FAIL AC-G-39 Paar fehlt: Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json
+FAIL AC-G-39 Paar fehlt: Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json
+FAIL AC-G-39 Paar fehlt: Contracts/deliveries/vertrag/zusatz-s6-bestand-vermeiden.json
+FAIL AC-G-39 Paar fehlt: Contracts/deliveries/vertrag/zusatz-s8-tracker-claude.json
+FAIL AC-G-47 AppleLanguages/AppleLocale: 9 Treffer, z. B. LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:99:        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+FAIL AC-G-47 staticTexts["…"] mit Literal: 13 Treffer, z. B. LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:313:        XCTAssertTrue(app.staticTexts["Tracker"].firstMatch.waitForExistence(timeout: 20), "Ueberschrift T
+FAIL AC-G-47 buttons["…"] mit Literal: 10 Treffer, z. B. LeanHealthTimerUITests/ChallengeBeendenUITests.swift:129:        let entry = app.buttons["Challenge beenden"].firstMatch
+FAIL AC-G-47 label == / label CONTAINS mit Literal: 12 Treffer, z. B. LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:179:        let headings = app.staticTexts.matching(NSPredicate(format: "label == 'Tracker'")).allElementsBoun
+FAIL AC-G-47 Zeichenkette "von Claude" / "from Claude": 5 Treffer, z. B. LeanHealthTimerUITests/ChallengeBeendenUITests.swift:137:    /// Verhalten: Eine von Claude gelieferte Challenge laeuft in "Heute"; Menue "…" -> "Challenge beenden
+FAIL AC-G-49 XCTSkip/t.skip in der Bereichsliste: 1 Treffer, z. B. LeanHealthTimerUITests/DayDetailHabitsUITests.swift:145:            throw XCTSkip("Heute ist der 1.: kein vergangener Tag im sichtbaren Monat ohne Aktivitaet verf
+FAIL AC-G-49 XCTSkip in den drei Editor-Tests von LeanHealthTimerUITests.swift: testEditorSheetShowsHistoryLink: Zeile 2366 testEditorSheetShowsIntegrationToggles: Zeile 2419 testEditorSheetShowsHealthKitToggleForCompatibleTracker: Zeile 2464 
+ok   AC-G-49 in TrackerSchemaMigrationTests.swift nur die erlaubte Zeile
+ok   AC-G-48 XCTSkip in KarteWocheAnnahmeTests/ClaudeChallengeAnnahmeTests (muss XCTFail sein): keine Treffer
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-pruefer.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-pruefer.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-ClaudeGewohnheitUITests.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-ClaudeGewohnheitUITests.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteGeruestUITests.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteGeruestUITests.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteKarteUITests.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteKarteUITests.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteStufenplanUITests.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteStufenplanUITests.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteZielStufeUITests-x3.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteZielStufeUITests-x3.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteZielStufeUITests.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-ui-KetteZielStufeUITests.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-unit.txt ist nicht eingecheckt
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-vertrag.txt: keine Zeile "Executed N tests" mit N >= 1
+FAIL AC-G-51 DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-vertrag.txt ist nicht eingecheckt
+ok   AC-G-25 App-Diff nur Kennungen, Werte und Hilfsvariable
+---
+129 Prüfung(en) fehlgeschlagen

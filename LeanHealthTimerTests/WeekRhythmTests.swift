@@ -261,4 +261,26 @@ final class WeekRhythmTests: XCTestCase {
         XCTAssertTrue(p.reached)
         XCTAssertFalse(progress([7, 8], times: 3, today: 9).reached)
     }
+
+    /// Verhalten (#233 AC-G-38): Randwert "1 pro Woche": ohne erfuellten Tag nicht erreicht, nach einem Tag erreicht (done 1 von 1).
+    func testTimesOneReachedAfterOneDay() {
+        let none = progress([], times: 1, today: 9)
+        let one = progress([8], times: 1, today: 9)
+        XCTAssertFalse(none.reached)
+        XCTAssertEqual(none.times, 1)
+        XCTAssertTrue(one.reached)
+        XCTAssertEqual(one.done, 1)
+        XCTAssertEqual(one.times, 1)
+    }
+
+    /// Verhalten (#233 AC-G-38): Randwert "7 pro Woche": sechs erfuellte Tage reichen nicht, erst alle sieben (Montag bis Sonntag).
+    func testTimesSevenNeedsSevenDays() {
+        let six = progress([7, 8, 9, 10, 11, 12], times: 7, today: 13)
+        let seven = progress([7, 8, 9, 10, 11, 12, 13], times: 7, today: 13)
+        XCTAssertFalse(six.reached)
+        XCTAssertEqual(six.done, 6)
+        XCTAssertEqual(six.times, 7)
+        XCTAssertTrue(seven.reached)
+        XCTAssertEqual(seven.done, 7)
+    }
 }

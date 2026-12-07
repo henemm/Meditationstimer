@@ -43,16 +43,30 @@ export function applyChange(input: Doc, change: Doc): Doc {
   else o[keys[keys.length - 1] as string] = deep(change.value);
   return out;
 }
-/** Platzhalter (TDD RED, #233): ersetzt Platzhalter „+N“ unter `startDate` durch day(N). Echte Logik folgt in der Umsetzung. */
-export function withStartDates(_value: unknown): any {
-  throw new Error("withStartDates: noch nicht umgesetzt");
+/** Ersetzt jeden Platzhalter „+N“ unter dem Schlüssel `startDate` (rekursiv, auch in `update.input.fields`) durch day(N); ein festes Datum ist ein Fehler (#233, E2). */
+export function withStartDates(value: unknown): any {
+  if (Array.isArray(value)) return value.map(withStartDates);
+  if (value === null || typeof value !== "object") return value;
+  const out: Doc = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (k !== "startDate") out[k] = withStartDates(v);
+    else {
+      assert.ok(typeof v === "string" && /^\+[0-9]+$/.test(v), `startDate ist kein Platzhalter „+N“ (ist ${JSON.stringify(v)})`);
+      out[k] = day(Number(v.slice(1)));
+    }
+  }
+  return out;
 }
-/** Ersetzt Kennung, Lieferkennung und Zeitstempel durch feste Werte (der Dienst vergibt sie zufällig). */
+/** Ersetzt Kennung, Lieferkennung und Zeitstempel durch feste Werte (der Dienst vergibt sie zufällig); `startDate` wird zum Versatz „+N“ in Tagen zum UTC-Tag von createdAt (#233, E2). */
 export function normalized(doc: Doc): Doc {
   const out = deep(doc);
+  const created = Date.parse(String(out.createdAt).slice(0, 10));
+  for (const item of out.items as Doc[]) {
+    item.itemId = "ITEM";
+    if (typeof item.startDate === "string") item.startDate = `+${Math.round((Date.parse(item.startDate) - created) / DAY)}`;
+  }
   out.deliveryId = "DELIVERY";
   out.createdAt = "NOW";
-  for (const item of out.items as Doc[]) item.itemId = "ITEM";
   return out;
 }
 
@@ -71,7 +85,19 @@ async function storedDoc(pool: pg.Pool, deliveryId: string): Promise<Doc> {
 export async function chainOf(t: T, tool: string, file: string): Promise<void> {
   const pool = await migrated(t);
   const probe = pair(file);
-  const { text, isError } = await call(await connect(t, pool, HENNING), tool, probe.input);
+  const { text, isError } = await call(await connect(t, pool, HENNING), tool, withStartDates(probe.input));
   assert.equal(isError, false, text);
   assert.deepEqual(normalized(await storedDoc(pool, JSON.parse(text).deliveryId)), normalized(probe.delivery));
+}
+
+/** Die zwei gespeicherten Lieferungen einer Kette über zwei Aufrufe (erst Tracker, dann Challenge), wie der Dienst sie abgelegt hat. */
+export type TrackerChain = { tracker: Doc; challenge: Doc };
+/**
+ * Kette über zwei Aufrufe (#233, AC-G-34, O23): `tracker_create` mit `input` von `trackerFile`, dann `challenge_create` mit `input` von
+ * `challengeFile`, worin die Datei-Kennung des Trackers (`delivery.items[0].itemId` von `trackerFile`) durch die vom Dienst vergebene
+ * `itemId` ersetzt ist. Vergleicht beide gespeicherten Lieferungen mit dem `delivery` ihrer Datei (nach `normalized`) und gibt sie zurück.
+ * STUB der zweiten roten Phase: Die Umsetzung folgt in GREEN.
+ */
+export async function chainWithTracker(_t: T, trackerFile: string, challengeFile: string): Promise<TrackerChain> {
+  throw new Error(`chainWithTracker(${trackerFile}, ${challengeFile}) noch nicht gebaut (#233 GREEN)`);
 }

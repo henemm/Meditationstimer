@@ -7,8 +7,9 @@
 //  `variants[name].delivery`, `update.delivery` bzw. `withdraw.delivery` als JSON-Text fuer
 //  `UITEST_CLAUDE_DELIVERY` weiter. Kein UI-Test baut eine Lieferung von Hand.
 //
-//  Einzige Aenderung gegenueber der Datei: `deliveryId` bekommt je Aufruf eine frische Kennung (wie die vorhandenen
-//  UI-Tests; die App darf eine schon verarbeitete Lieferung nicht als Duplikat ueberspringen). `itemId`, Inhalt und
+//  Einzige Aenderungen gegenueber der Datei: `deliveryId` bekommt je Aufruf eine frische Kennung (wie die vorhandenen
+//  UI-Tests; die App darf eine schon verarbeitete Lieferung nicht als Duplikat ueberspringen) und `startDate` wird in
+//  Geraetezeit gesetzt (#233, E3: `startDaysAgo` oder der Versatz der Datei ab heute). `itemId`, Inhalt und
 //  Revision bleiben, wie der Dienst sie erzeugt. Fehlt etwas, scheitert der Test mit klarer Meldung.
 //
 
@@ -24,6 +25,12 @@ struct ChainDelivery {
     struct Item {
         let json: String
         let itemId: String
+
+        /// #233 (E10, AC-G-39): Ruecknahme dieses Eintrags zum Aufraeumen, als JSON-Text: `withdraw.delivery` des Paares,
+        /// sonst aus `delivery` abgeleitet (Fassung `/1`, `kind: withdrawal`, gleiche `itemId`).
+        /// TDD RED (zweite rote Phase): nur die Signatur, liefert leeren Text. Die Umsetzung ist GREEN-Arbeit
+        /// (Geruesttest `KetteGeruestUITests/testAbgeleiteteRuecknahmeGleichtDemDienst`).
+        var withdrawalJSON: String { "" }
     }
 
     static let kraft = "s9-kraft-dreimal-die-woche.json"
@@ -42,7 +49,7 @@ struct ChainDelivery {
     }
 
     let fileName: String
-    /// #233 Schnitt 1 (E3), Platzhalter der roten Phase: Wert wird nur gemerkt, noch nicht auf `startDate` angewendet.
+    /// #233 Schnitt 1 (E3): Start vor n Tagen (Geraetezeit) in `base`, `variant`, `update`, `withdraw`; `nil` = Versatz der Datei ab heute.
     let startDaysAgo: Int?
     private let root: [String: Any]
 
@@ -100,6 +107,29 @@ struct ChainDelivery {
 
     // MARK: - Aufbau
 
+    /// #233 (E3): Startdatum in Geraetezeit. Mit `daysAgo` heute minus n Tage; ohne Angabe bleibt der Versatz der Datei
+    /// (Tage zwischen dem Tag von `createdAt` und `startDate`) ab heute erhalten. Nicht lesbare Werte bleiben, wie sie sind.
+    private static func movedStart(_ start: String, createdAt: String?, daysAgo: Int?) -> String {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let parse = DateFormatter()
+        parse.calendar = utc
+        parse.timeZone = utc.timeZone
+        parse.locale = Locale(identifier: "en_US_POSIX")
+        parse.dateFormat = "yyyy-MM-dd"
+        var offset = -(daysAgo ?? 0)
+        if daysAgo == nil {
+            guard let created = createdAt.flatMap({ parse.date(from: String($0.prefix(10))) }),
+                  let startDay = parse.date(from: start),
+                  let days = utc.dateComponents([.day], from: created, to: startDay).day else { return start }
+            offset = days
+        }
+        let cal = Calendar.current
+        guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: Date())) else { return start }
+        let c = cal.dateComponents([.year, .month, .day], from: day)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
     private func item(from value: Any?, at path: String) throws -> Item {
         guard var delivery = value as? [String: Any] else {
             throw ChainError("\(fileName): Schluessel \(path) fehlt oder ist kein Objekt")
@@ -109,6 +139,13 @@ struct ChainDelivery {
             throw ChainError("\(fileName): \(path).items[0].itemId fehlt")
         }
         delivery["deliveryId"] = UUID().uuidString.lowercased()
+        let createdAt = delivery["createdAt"] as? String
+        delivery["items"] = items.map { entry -> [String: Any] in
+            guard let start = entry["startDate"] as? String else { return entry }
+            var moved = entry
+            moved["startDate"] = Self.movedStart(start, createdAt: createdAt, daysAgo: startDaysAgo)
+            return moved
+        }
         guard let data = try? JSONSerialization.data(withJSONObject: delivery) else {
             throw ChainError("\(fileName): \(path) laesst sich nicht als JSON schreiben")
         }

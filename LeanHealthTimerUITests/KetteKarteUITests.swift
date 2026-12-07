@@ -258,4 +258,288 @@ final class KetteKarteUITests: KetteUITestCase {
         openTab(2)
         assertNothingPlanned(d)
     }
+
+    // MARK: - Zweite rote Phase #233 (AC-G-10, AC-G-27 bis AC-G-29, AC-G-39, AC-G-41, AC-G-42)
+    //
+    // Neue Varianten: s3-handy-beim-essen-weg `titel-andere`, `beschreibung-andere`, `impuls-text-andere`, `nachfrage`;
+    // s6-schlaf-check `text-andere`, `name-andere`, `symbol-andere`, `art-notiz`. Neu am Paar S3: `update`, `withdraw`.
+    // Neuer Wert: `challengeDoneState` traegt als `accessibilityValue` die Skalenzahl.
+
+    private let titleId = "challengeTitle"
+    private let descriptionId = "challengeDescription"
+    private let stufenplan = "s7-dehnen-einfuehren.json"
+
+    /// Erster Impuls der ersten Stufe (`stages[0].content.impulses[0]`).
+    private func firstImpulse(_ d: ChainDelivery.Item) -> [String: Any] {
+        let stages = itemDict(d)["stages"] as? [[String: Any]] ?? []
+        let content = stages.first?["content"] as? [String: Any]
+        return (content?["impulses"] as? [[String: Any]])?.first ?? [:]
+    }
+
+    private func answerType(_ d: ChainDelivery.Item) -> String? {
+        (itemDict(d)["answer"] as? [String: Any])?["type"] as? String
+    }
+
+    private func doneValue(_ d: ChainDelivery.Item) -> String {
+        let done = inCard(d, doneStateId)
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "\(doneStateId) fehlt in \(cardId(d))")
+        return done.value as? String ?? ""
+    }
+
+    /// Zwei Lieferungen, die sich in einem Anzeige-Text unterscheiden (AC-G-27): Grundfassung und Variante werden
+    /// nacheinander gestartet; die Beschriftung der Kennung `id` muss je dem gelieferten Wert entsprechen (`read` liest ihn
+    /// aus der Lieferung, kein fester Text).
+    private func assertTextFollowsDelivery(_ fileName: String, variant: String, id: String, startDaysAgo: Int?,
+                                           read: (ChainDelivery.Item) -> String?,
+                                           file: StaticString = #filePath, line: UInt = #line) throws {
+        let pair = try ChainDelivery(fileName, startDaysAgo: startDaysAgo)
+        let basis = try pair.base()
+        let variante = try pair.variant(variant)
+        let textBasis = try XCTUnwrap(read(basis), "Grundfassung traegt die Angabe nicht", file: file, line: line)
+        let textVariante = try XCTUnwrap(read(variante), "Variante \(variant) traegt die Angabe nicht", file: file, line: line)
+        XCTAssertNotEqual(textBasis, textVariante, "Die Variante \(variant) aendert den Text nicht", file: file, line: line)
+
+        for (what, d, text) in [("Grundfassung", basis, textBasis), ("Variante \(variant)", variante, textVariante)] {
+            start(d, reset: true)
+            waitForCard(d, file: file, line: line)
+            let shownText = inCard(d, id)
+            XCTAssertTrue(shownText.waitForExistence(timeout: 10), "\(what): \(id) fehlt", file: file, line: line)
+            XCTAssertEqual(shownText.label, text, "\(what): \(id) zeigt nicht den gelieferten Text", file: file, line: line)
+            app.terminate()
+        }
+    }
+
+    // MARK: - AC-G-27 Anzeige-Texte
+
+    /// Verhalten: Der gelieferte Titel steht auf der Karte (`challengeTitle`); die Variante `titel-andere` zeigt ihren Titel.
+    func testVarianteTitelAendertDieKarte() throws {
+        try assertTextFollowsDelivery(handy, variant: "titel-andere", id: titleId, startDaysAgo: 0,
+                                      read: { self.itemDict($0)["title"] as? String })
+    }
+
+    /// Verhalten: Vor dem Starttag steht die gelieferte Beschreibung auf der Karte (`challengeDescription`); die Variante
+    /// `beschreibung-andere` zeigt ihre Beschreibung. Ohne `startDaysAgo` bleibt der Versatz der Datei (Start morgen).
+    func testVarianteBeschreibungAendertDenText() throws {
+        try assertTextFollowsDelivery(handy, variant: "beschreibung-andere", id: descriptionId, startDaysAgo: nil,
+                                      read: { self.itemDict($0)["description"] as? String })
+    }
+
+    /// Verhalten: Am ersten Tag steht der gelieferte Impuls auf der Karte (`challengeImpulseText`); die Variante
+    /// `impuls-text-andere` zeigt ihren Impuls.
+    func testVarianteImpulsTextAendertDieAnzeige() throws {
+        try assertTextFollowsDelivery(handy, variant: "impuls-text-andere", id: impulseId, startDaysAgo: 0,
+                                      read: { self.firstImpulse($0)["text"] as? String })
+    }
+
+    /// Verhalten: Die gelieferte Frage steht auf der Karte des Schlaf-Checks (`challengeQuestionText`); die Variante
+    /// `text-andere` zeigt ihre Frage.
+    func testVarianteFrageTextAendertDieKarte() throws {
+        try assertTextFollowsDelivery(schlaf, variant: "text-andere", id: questionId, startDaysAgo: 0,
+                                      read: { self.itemDict($0)["text"] as? String })
+    }
+
+    /// Verhalten: Nach einer Antwort steht der Schlaf-Check im Kalender-Tagesblatt von heute als Zeile
+    /// (`dayDetail.habitRow.<uuid>`) mit dem gelieferten Namen; die Variante `name-andere` zeigt dort ihren Namen.
+    /// Der Name wird ueber den gelieferten Text in der Zeile gefunden (O15), nicht ueber festen Text.
+    func testVarianteNameAendertDenZeilennamenImTagesblatt() throws {
+        let pair = try ChainDelivery(schlaf, startDaysAgo: 0)
+        let basis = try pair.base()
+        let variante = try pair.variant("name-andere")
+        let nameBasis = try XCTUnwrap(itemDict(basis)["name"] as? String, "Grundfassung traegt keinen name")
+        let nameVariante = try XCTUnwrap(itemDict(variante)["name"] as? String, "Variante name-andere traegt keinen name")
+        XCTAssertNotEqual(nameBasis, nameVariante, "Die Variante name-andere aendert den Namen nicht")
+
+        for (what, d, name) in [("Grundfassung", basis, nameBasis), ("Variante name-andere", variante, nameVariante)] {
+            start(d, reset: true)
+            waitForCard(d)
+            enterScale(d, 4)
+            openCalendarToday()
+            let rows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'dayDetail.habitRow.'"))
+            XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 10), "\(what): keine Zeile dayDetail.habitRow.* im Tagesblatt")
+            let inRow = rows.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
+            let rowItself = rows.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
+            XCTAssertTrue(inRow.waitForExistence(timeout: 5) || rowItself.exists,
+                          "\(what): die Zeile im Tagesblatt traegt nicht den gelieferten Namen '\(name)'")
+            app.terminate()
+        }
+    }
+
+    // MARK: - AC-G-28 Symbol bei tracker_create
+
+    /// Verhalten: Das Symbol der Karte eines Karten-Trackers folgt der Lieferung: Grundfassung und Variante `symbol-andere`
+    /// des Schlaf-Checks zeigen je ihr Symbol (`challengeSymbol`).
+    func testVarianteSymbolSchlafCheckAendertDieKarte() throws {
+        let pair = try ChainDelivery(schlaf, startDaysAgo: 0)
+        let basis = try pair.base()
+        let variante = try pair.variant("symbol-andere")
+        let symbolBasis = try XCTUnwrap(itemDict(basis)["symbol"] as? String, "Grundfassung traegt kein symbol")
+        let symbolVariante = try XCTUnwrap(itemDict(variante)["symbol"] as? String, "Variante symbol-andere traegt kein symbol")
+        XCTAssertNotEqual(symbolBasis, symbolVariante, "Die Variante symbol-andere aendert das Symbol nicht")
+
+        start(basis)
+        waitForCard(basis)
+        XCTAssertEqual(symbolOnCard(basis), symbolBasis, "Grundfassung zeigt nicht ihr Symbol")
+        app.terminate()
+
+        start(variante, reset: true)
+        waitForCard(variante)
+        XCTAssertEqual(symbolOnCard(variante), symbolVariante, "Variante zeigt nicht das andere Symbol")
+    }
+
+    // MARK: - AC-G-29 Nachfrage
+
+    /// Verhalten: Ohne Nachfrage hat das Blatt zum Abschliessen keine Ueberschrift (`challengeSheetQuestion` fehlt); die
+    /// Variante `nachfrage` zeigt dort die gelieferte Nachfrage.
+    func testVarianteNachfrageZeigtUeberschriftImBlatt() throws {
+        let pair = try ChainDelivery(handy, startDaysAgo: 0)
+        let basis = try pair.base()
+        let variante = try pair.variant("nachfrage")
+        XCTAssertNil(firstImpulse(basis)["question"], "Die Grundfassung darf am ersten Impuls keine Nachfrage tragen")
+        let question = try XCTUnwrap(firstImpulse(variante)["question"] as? String, "Variante nachfrage traegt keine question")
+
+        start(basis)
+        waitForCard(basis)
+        openCompleteSheet(basis)
+        XCTAssertFalse(el(sheetQuestionId).exists, "Grundfassung: \(sheetQuestionId) darf ohne Nachfrage nicht stehen")
+        app.terminate()
+
+        start(variante, reset: true)
+        waitForCard(variante)
+        openCompleteSheet(variante)
+        let heading = el(sheetQuestionId)
+        XCTAssertTrue(heading.waitForExistence(timeout: 10), "Variante: \(sheetQuestionId) fehlt im Blatt")
+        XCTAssertEqual(heading.label, question, "Variante: Ueberschrift im Blatt ist nicht die gelieferte Nachfrage")
+    }
+
+    // MARK: - AC-G-41 S3: Aendern, Zuruecknehmen, Neustart
+
+    /// Verhalten: `update.delivery` von S3 in denselben Speicher: genau eine Karte, `challengeTitle` traegt den neuen Titel.
+    func testHandyBeimEssenWegUpdateAendertTitel() throws {
+        let pair = try ChainDelivery(handy, startDaysAgo: 0)
+        let nachher = try pair.update()
+        let vorher = try pair.base()
+        XCTAssertEqual(nachher.itemId, vorher.itemId, "update.delivery gilt derselben itemId")
+        let titelVorher = try XCTUnwrap(itemDict(vorher)["title"] as? String)
+        let titelNachher = try XCTUnwrap(itemDict(nachher)["title"] as? String, "update.delivery traegt keinen title")
+        XCTAssertNotEqual(titelVorher, titelNachher, "Das update der Datei aendert den Titel nicht")
+
+        start(vorher)
+        waitForCard(vorher)
+        XCTAssertTrue(inCard(vorher, titleId).waitForExistence(timeout: 10), "\(titleId) fehlt")
+        XCTAssertEqual(inCard(vorher, titleId).label, titelVorher, "Titel vor dem Update")
+        app.terminate()
+
+        launch(delivery: nachher, seed: nil, reset: false)
+        openTab(2)
+        waitForCard(nachher)
+        let title = inCard(nachher, titleId)
+        XCTAssertTrue(title.waitForExistence(timeout: 10), "\(titleId) fehlt nach dem Update")
+        XCTAssertEqual(title.label, titelNachher, "Titel zeigt nicht die geaenderte Fassung")
+        XCTAssertEqual(allCards().count, 1, "Nach dem Update darf genau eine Karte unter Heute stehen")
+    }
+
+    /// Verhalten: `withdraw.delivery` von S3 in denselben Speicher: die Karte verschwindet aus "Heute", nichts bleibt geplant.
+    func testHandyBeimEssenWegWithdrawNimmtKarteAusHeute() throws {
+        let pair = try ChainDelivery(handy, startDaysAgo: 0)
+        let withdraw = try pair.withdraw()
+        let d = try pair.base()
+        XCTAssertEqual(withdraw.itemId, d.itemId, "withdraw.delivery gilt derselben itemId")
+        start(d)
+        waitForCard(d)
+        app.terminate()
+
+        launch(delivery: withdraw, seed: nil, reset: false)
+        openTab(2)
+        assertNothingPlanned(d)
+    }
+
+    /// Verhalten: Der ueber das Blatt abgeschlossene Tag von S3 uebersteht einen Neustart ohne Lieferung und ohne Reset:
+    /// `challengeDoneState` bleibt, der Knopf zum Abschliessen kommt nicht zurueck.
+    func testHandyBeimEssenWegUeberstehtNeustart() throws {
+        let d = try ChainDelivery(handy, startDaysAgo: 0).base()
+        start(d)
+        waitForCard(d)
+        completeDayViaSheet(d)
+        restart()
+        waitForCard(d)
+        XCTAssertTrue(inCard(d, doneStateId).waitForExistence(timeout: 10), "\(doneStateId) fehlt nach dem Neustart")
+        XCTAssertFalse(inCard(d, completeButtonId).exists, "\(completeButtonId) darf nach dem Neustart nicht wieder stehen")
+    }
+
+    // MARK: - AC-G-42 Antwort uebersteht den Neustart
+
+    /// Verhalten: Die Antwort 4 auf der Skala des Schlaf-Checks steht nach dem Abschliessen an der Karte (`challengeDoneState`
+    /// mit Wert `4`) und uebersteht einen Neustart ohne Lieferung und ohne Reset.
+    func testSchlafCheckAntwortUeberstehtNeustart() throws {
+        let d = try ChainDelivery(schlaf, startDaysAgo: 0).base()
+        start(d)
+        waitForCard(d)
+        enterScale(d, 4)
+        XCTAssertEqual(doneValue(d), "4", "Wert von \(doneStateId) nach der Antwort 4")
+        restart()
+        waitForCard(d)
+        XCTAssertEqual(doneValue(d), "4", "Wert von \(doneStateId) nach dem Neustart")
+    }
+
+    // MARK: - AC-G-10 Antwortart an zwei Lieferungen
+
+    /// Verhalten: Die Grundfassung des Schlaf-Checks (Skala) zeigt die Zahlenreihe; die Variante `art-notiz`
+    /// (`answer.type note`) zeigt die Notiz-Karte: gleiche Frage, Notizfeld, keine Zahlenreihe.
+    func testVarianteArtNotizZeigtKeineSkala() throws {
+        let pair = try ChainDelivery(schlaf, startDaysAgo: 0)
+        let basis = try pair.base()
+        let variante = try pair.variant("art-notiz")
+        XCTAssertEqual(answerType(basis), "scale", "Die Grundfassung muss eine Skala sein")
+        XCTAssertEqual(answerType(variante), "note", "Die Variante art-notiz muss die Antwortart note tragen")
+
+        start(basis)
+        waitForCard(basis)
+        XCTAssertTrue(inCard(basis, "\(checkinScalePrefix)1").waitForExistence(timeout: 10), "Grundfassung: Zahlenreihe fehlt")
+        app.terminate()
+
+        start(variante, reset: true)
+        waitForCard(variante)
+        let q = inCard(variante, questionId)
+        XCTAssertTrue(q.waitForExistence(timeout: 10), "Variante: \(questionId) fehlt")
+        XCTAssertEqual(q.label, itemText(variante), "Variante: Frage weicht von der Lieferung ab")
+        XCTAssertTrue(inCard(variante, noteId).exists, "Variante: \(noteId) fehlt an der Notiz-Karte")
+        let scales = card(variante).descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", checkinScalePrefix))
+        XCTAssertEqual(scales.count, 0, "Variante: die Notiz-Karte darf keine Zahlenreihe haben")
+    }
+
+    // MARK: - AC-G-39 Aufraeumen im Aufbau
+
+    /// Verhalten: Bleibt nach einem abgebrochenen Lauf eine Challenge aus einem Paar liegen (Lieferung ohne Abbau; der
+    /// Challenge-Rahmen uebersteht `uitest-reset-store`), raeumt der Aufbau des naechsten Tests sie ab: Der naechste Start
+    /// ohne Lieferung zeigt die Karte nicht mehr.
+    /// Der abgebrochene Lauf wird nachgestellt, indem die Lieferung am Abbau-Merker der Klasse vorbei gestartet wird.
+    /// Damit ein roter Lauf nichts liegen laesst, nimmt der Test die Challenge am Ende selbst zurueck (`withdraw.delivery`
+    /// des Paares) und wertet erst danach aus.
+    func testAufbauRaeumtLiegengebliebenePaarKennungenAuf() throws {
+        let pair = try ChainDelivery(stufenplan, startDaysAgo: 0)
+        let d = try pair.base()
+        let withdraw = try pair.withdraw()
+
+        // 1. Abgebrochener Lauf: Lieferung kommt an, kein Abbau.
+        app.launchArguments = ["enable-testing", "uitest-disk-store", "uitest-reset-store", "uitest-claude-apply"]
+        app.launchEnvironment = ["UITEST_CLAUDE_DELIVERY": d.json]
+        app.launch()
+        openTab(2)
+        let delivered = card(d).waitForExistence(timeout: 20)
+        app.terminate()
+
+        // 2. Naechster Test: Aufbau, dann Start ohne Lieferung.
+        try setUpWithError()
+        start(nil)
+        let leftOver = card(d).waitForExistence(timeout: 8)
+        app.terminate()
+
+        // 3. Eigenes Aufraeumen (auch im roten Fall), dann auswerten.
+        launch(delivery: withdraw, seed: nil, reset: true)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
+
+        XCTAssertTrue(delivered, "Vorbedingung: Karte \(cardId(d)) fehlt nach der Lieferung")
+        XCTAssertFalse(leftOver, "Der Aufbau raeumt nicht auf: Karte \(cardId(d)) aus dem abgebrochenen Lauf steht noch unter Heute")
+    }
 }
