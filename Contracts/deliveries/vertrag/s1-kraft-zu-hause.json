@@ -64,5 +64,225 @@
       }
     ],
     "why": "Kraftprogramm für zu Hause, wie besprochen."
-  }
+  },
+  "delivery": {
+    "why": "Kraftprogramm für zu Hause, wie besprochen.",
+    "items": [
+      {
+        "kind": "program",
+        "name": "Kraft zu Hause",
+        "parts": [
+          {
+            "name": "Aufwärmen",
+            "steps": [
+              {
+                "exerciseId": "builtin.hampelmaenner",
+                "restSeconds": 10,
+                "workSeconds": 40
+              },
+              {
+                "exerciseId": "builtin.hueftkreisen",
+                "restSeconds": 0,
+                "workSeconds": 30
+              }
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Hauptteil",
+            "steps": [
+              {
+                "reps": 12,
+                "exerciseId": "builtin.liegestuetze",
+                "restSeconds": 45
+              },
+              {
+                "reps": 15,
+                "exerciseId": "builtin.kniebeugen",
+                "restSeconds": 45
+              },
+              {
+                "reps": 10,
+                "bothSides": true,
+                "exerciseId": "builtin.umgekehrtes-rudern",
+                "restSeconds": 45
+              }
+            ],
+            "rounds": 3
+          },
+          {
+            "name": "Ausklang",
+            "steps": [
+              {
+                "exerciseId": "builtin.kindspose",
+                "restSeconds": 0,
+                "workSeconds": 60
+              }
+            ],
+            "rounds": 1
+          }
+        ],
+        "itemId": "claude.kraft-zu-hause-s1k0a0",
+        "symbol": "💪",
+        "revision": 1,
+        "description": "Kraft ohne Geräte in drei Teilen."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5100d"
+  },
+  "variants": [
+    {
+      "name": "teil-name",
+      "change": {
+        "path": "parts.0.name",
+        "value": "Einstimmen"
+      },
+      "delivery": {
+        "why": "Kraftprogramm für zu Hause, wie besprochen.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Kraft zu Hause",
+            "parts": [
+              {
+                "name": "Einstimmen",
+                "steps": [
+                  {
+                    "exerciseId": "builtin.hampelmaenner",
+                    "restSeconds": 10,
+                    "workSeconds": 40
+                  },
+                  {
+                    "exerciseId": "builtin.hueftkreisen",
+                    "restSeconds": 0,
+                    "workSeconds": 30
+                  }
+                ],
+                "rounds": 1
+              },
+              {
+                "name": "Hauptteil",
+                "steps": [
+                  {
+                    "reps": 12,
+                    "exerciseId": "builtin.liegestuetze",
+                    "restSeconds": 45
+                  },
+                  {
+                    "reps": 15,
+                    "exerciseId": "builtin.kniebeugen",
+                    "restSeconds": 45
+                  },
+                  {
+                    "reps": 10,
+                    "bothSides": true,
+                    "exerciseId": "builtin.umgekehrtes-rudern",
+                    "restSeconds": 45
+                  }
+                ],
+                "rounds": 3
+              },
+              {
+                "name": "Ausklang",
+                "steps": [
+                  {
+                    "exerciseId": "builtin.kindspose",
+                    "restSeconds": 0,
+                    "workSeconds": 60
+                  }
+                ],
+                "rounds": 1
+              }
+            ],
+            "itemId": "claude.kraft-zu-hause-s1k0a1",
+            "symbol": "💪",
+            "revision": 1,
+            "description": "Kraft ohne Geräte in drei Teilen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5100e"
+      }
+    },
+    {
+      "name": "teil-runden-2",
+      "change": {
+        "path": "parts.0.rounds",
+        "value": 2
+      },
+      "delivery": {
+        "why": "Kraftprogramm für zu Hause, wie besprochen.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Kraft zu Hause",
+            "parts": [
+              {
+                "name": "Aufwärmen",
+                "steps": [
+                  {
+                    "exerciseId": "builtin.hampelmaenner",
+                    "restSeconds": 10,
+                    "workSeconds": 40
+                  },
+                  {
+                    "exerciseId": "builtin.hueftkreisen",
+                    "restSeconds": 0,
+                    "workSeconds": 30
+                  }
+                ],
+                "rounds": 2
+              },
+              {
+                "name": "Hauptteil",
+                "steps": [
+                  {
+                    "reps": 12,
+                    "exerciseId": "builtin.liegestuetze",
+                    "restSeconds": 45
+                  },
+                  {
+                    "reps": 15,
+                    "exerciseId": "builtin.kniebeugen",
+                    "restSeconds": 45
+                  },
+                  {
+                    "reps": 10,
+                    "bothSides": true,
+                    "exerciseId": "builtin.umgekehrtes-rudern",
+                    "restSeconds": 45
+                  }
+                ],
+                "rounds": 3
+              },
+              {
+                "name": "Ausklang",
+                "steps": [
+                  {
+                    "exerciseId": "builtin.kindspose",
+                    "restSeconds": 0,
+                    "workSeconds": 60
+                  }
+                ],
+                "rounds": 1
+              }
+            ],
+            "itemId": "claude.kraft-zu-hause-s1k0a2",
+            "symbol": "💪",
+            "revision": 1,
+            "description": "Kraft ohne Geräte in drei Teilen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5100f"
+      }
+    }
+  ]
 }

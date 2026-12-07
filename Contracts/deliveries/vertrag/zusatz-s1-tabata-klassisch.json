@@ -24,5 +24,483 @@
       }
     ],
     "why": "Kurzes Intervalltraining."
+  },
+  "delivery": {
+    "why": "Kurzes Intervalltraining.",
+    "items": [
+      {
+        "kind": "program",
+        "name": "Tabata klassisch",
+        "steps": [
+          {
+            "exerciseId": "builtin.burpees",
+            "restSeconds": 10,
+            "workSeconds": 20
+          },
+          {
+            "exerciseId": "builtin.mountain-climbers",
+            "restSeconds": 10,
+            "workSeconds": 20
+          }
+        ],
+        "itemId": "claude.tabata-klassisch-s1t0a0",
+        "rounds": 4,
+        "symbol": "🔥",
+        "revision": 1,
+        "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+      }
+    ],
+    "format": "hhhaven.delivery/1",
+    "source": "claude",
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51000"
+  },
+  "variants": [
+    {
+      "name": "symbol",
+      "change": {
+        "path": "symbol",
+        "value": "⚡"
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a1",
+            "rounds": 4,
+            "symbol": "⚡",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51001"
+      }
+    },
+    {
+      "name": "beschreibung",
+      "change": {
+        "path": "description",
+        "value": "Acht kurze Intervalle mit vollem Einsatz."
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a2",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Acht kurze Intervalle mit vollem Einsatz."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51002"
+      }
+    },
+    {
+      "name": "hinweis",
+      "change": {
+        "path": "steps.0.hint",
+        "value": "Sauber landen, Rücken gerade."
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "hint": "Sauber landen, Rücken gerade.",
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a3",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51003"
+      }
+    },
+    {
+      "name": "uebung",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "builtin.kniebeugen"
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.kniebeugen",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a4",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51004"
+      }
+    },
+    {
+      "name": "arbeit-kurz",
+      "change": {
+        "path": "steps.0.workSeconds",
+        "value": 5
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 5
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a5",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51005"
+      }
+    },
+    {
+      "name": "pause-kurz",
+      "change": {
+        "path": "steps.0.restSeconds",
+        "value": 3
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 3,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a6",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51006"
+      }
+    },
+    {
+      "name": "runden-2",
+      "change": {
+        "path": "rounds",
+        "value": 2
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a7",
+            "rounds": 2,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51007"
+      }
+    },
+    {
+      "name": "seiten-an",
+      "change": {
+        "path": "steps.0.bothSides",
+        "value": true
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "bothSides": true,
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a8",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51008"
+      }
+    },
+    {
+      "name": "seiten-aus",
+      "change": {
+        "path": "steps.0.bothSides",
+        "value": false
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "bothSides": false,
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 10,
+                "workSeconds": 20
+              },
+              {
+                "exerciseId": "builtin.mountain-climbers",
+                "restSeconds": 10,
+                "workSeconds": 20
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0a9",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51009"
+      }
+    },
+    {
+      "name": "kurz",
+      "change": {
+        "path": "steps",
+        "value": [
+          {
+            "exerciseId": "builtin.burpees",
+            "workSeconds": 4,
+            "restSeconds": 2
+          }
+        ]
+      },
+      "delivery": {
+        "why": "Kurzes Intervalltraining.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Tabata klassisch",
+            "steps": [
+              {
+                "exerciseId": "builtin.burpees",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.tabata-klassisch-s1t0b0",
+            "rounds": 4,
+            "symbol": "🔥",
+            "revision": 1,
+            "description": "Vier Runden, 20 Sekunden Arbeit, 10 Sekunden Pause."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5100a"
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Etwas längere Intervalle und eine andere zweite Übung.",
+      "fields": {
+        "name": "Tabata klassisch",
+        "symbol": "🚀",
+        "description": "Vier Runden, 30 Sekunden Arbeit, 15 Sekunden Pause.",
+        "rounds": 4,
+        "steps": [
+          {
+            "exerciseId": "builtin.burpees",
+            "workSeconds": 30,
+            "restSeconds": 15
+          },
+          {
+            "exerciseId": "builtin.kniebeugen",
+            "workSeconds": 30,
+            "restSeconds": 15
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "why": "Etwas längere Intervalle und eine andere zweite Übung.",
+      "items": [
+        {
+          "kind": "program",
+          "name": "Tabata klassisch",
+          "steps": [
+            {
+              "exerciseId": "builtin.burpees",
+              "restSeconds": 15,
+              "workSeconds": 30
+            },
+            {
+              "exerciseId": "builtin.kniebeugen",
+              "restSeconds": 15,
+              "workSeconds": 30
+            }
+          ],
+          "itemId": "claude.tabata-klassisch-s1t0a0",
+          "rounds": 4,
+          "symbol": "🚀",
+          "revision": 2,
+          "description": "Vier Runden, 30 Sekunden Arbeit, 15 Sekunden Pause."
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T12:00:00Z",
+      "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5100b"
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Tabata klassisch nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Tabata klassisch nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.tabata-klassisch-s1t0a0"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T12:00:00Z",
+      "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5100c"
+    }
   }
 }
