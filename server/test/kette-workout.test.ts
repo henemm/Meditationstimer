@@ -1,0 +1,207 @@
+// S12 Schnitt 2, Wirkungsnachweis Workout (Issue #234), Teil Dienst.
+// Spec: DOCS/specs/fast/feat-234-wirkungsnachweis-workout.md, Abschnitt 2 (AC-3/D2 Kette, AC-5/D5 Fassung je Angabe).
+// Eingaben und erwartete Lieferungen stammen aus den Paaren unter Contracts/deliveries/vertrag/ (nie von Hand gebaut).
+// Muster: karte-s9.test.ts. kette.ts bleibt unverändert (Schnitt 1 #233); fehlende Helfer stehen hier lokal.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { join } from "node:path";
+import type pg from "pg";
+import { migrate } from "../src/migrate.ts";
+import { appRoutes } from "../src/app-routes.ts";
+import { claimDelivery, listDeliveries } from "../src/deliveries.ts";
+import { freshPool } from "./db.ts";
+import { call, connect, type Doc, type T } from "./mcp-client.ts";
+import { applyChange, chainOf, deep, normalized, pair } from "./kette.ts";
+
+const migrations = join(import.meta.dirname, "..", "migrations");
+const HENNING = "henning";
+const CLAIM = "/app/deliveries/claim";
+const BOTH = ["hhhaven.delivery/1", "hhhaven.delivery/2"];
+const V1 = "hhhaven.delivery/1";
+const V2 = "hhhaven.delivery/2";
+const TOOL = "program_create";
+
+const TABATA_FILE = "zusatz-s1-tabata-klassisch.json";
+const KRAFT_FILE = "s1-kraft-zu-hause.json";
+const PHYSIO_FILE = "zusatz-s1-physio-ruecken.json";
+const HUEFTE_FILE = "zusatz-s1-huefte-oeffnen.json";
+const tabata = (): Doc => pair(TABATA_FILE);
+
+async function migrated(t: T): Promise<pg.Pool> {
+  const pool = await freshPool(t);
+  await migrate(pool, migrations);
+  return pool;
+}
+async function stored(pool: pg.Pool, deliveryId: string, account = HENNING): Promise<Doc> {
+  const rows = await listDeliveries(pool, account, { deliveryId });
+  assert.equal(rows.length, 1, "Lieferung nicht gespeichert");
+  return rows[0] as unknown as Doc;
+}
+const storedDoc = async (pool: pg.Pool, deliveryId: string, account = HENNING): Promise<Doc> => (await stored(pool, deliveryId, account)).delivery as Doc;
+function claimRequest(formats: string): Request {
+  const headers: Record<string, string> = { "X-Test-Account": HENNING, "X-Device": randomUUID(), "Content-Type": "application/json", "X-Delivery-Formats": formats };
+  return new Request(`http://localhost${CLAIM}`, { method: "POST", headers, body: "{}" });
+}
+const routesOf = (pool: pg.Pool) => appRoutes({ pool, appAccount: async (req) => req.headers.get("X-Test-Account") ?? undefined });
+async function accepted(t: T, pool: pg.Pool, tool: string, input: Doc, account = HENNING): Promise<Doc> {
+  const { text, isError } = await call(await connect(t, pool, account), tool, input);
+  assert.equal(isError, false, text);
+  return JSON.parse(text);
+}
+function variantsOf(file: string): Doc[] {
+  const variants = pair(file).variants as Doc[] | undefined;
+  assert.ok(Array.isArray(variants) && variants.length > 0, `${file}: keine variants`);
+  return variants;
+}
+
+// ---------- 1. Kette: Eingabe -> Dienst -> Lieferung, je Paar (AC-3/D2) ----------
+
+test("testKetteTabataInputErzeugtDelivery", async (t) => {
+  await chainOf(t, TOOL, TABATA_FILE);
+});
+test("testKetteKraftZuHauseInputErzeugtDelivery", async (t) => {
+  await chainOf(t, TOOL, KRAFT_FILE);
+});
+test("testKettePhysioRueckenInputErzeugtDelivery", async (t) => {
+  await chainOf(t, TOOL, PHYSIO_FILE);
+});
+test("testKetteHuefteOeffnenInputErzeugtDelivery", async (t) => {
+  await chainOf(t, TOOL, HUEFTE_FILE);
+});
+
+// ---------- 2. Varianten: jede wird angenommen und ergibt ihr delivery ----------
+
+async function variantsChain(t: T, file: string, names: string[]): Promise<void> {
+  const pool = await migrated(t);
+  const probe = pair(file);
+  const variants = variantsOf(file);
+  assert.deepEqual(variants.map((v) => v.name), names, `${file}: Varianten`);
+  const ids = new Set<string>([probe.delivery?.items?.[0]?.itemId]);
+  for (const [n, v] of variants.entries()) {
+    const account = `variante-${n}`;
+    const answer = await accepted(t, pool, TOOL, applyChange(probe.input, v.change), account);
+    assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId, account)), normalized(v.delivery), `${file} / ${v.name}`);
+    ids.add(v.delivery.items[0].itemId);
+  }
+  assert.equal(ids.size, variants.length + 1, `${file}: jede Variante hat eine eigene itemId`);
+}
+
+test("testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change", async (t) => {
+  await variantsChain(t, TABATA_FILE, ["symbol", "beschreibung", "hinweis", "uebung", "arbeit-kurz", "pause-kurz", "runden-2", "seiten-an", "seiten-aus", "kurz"]);
+});
+test("testKetteVariantenKraftErzeugenDelivery: teil-name und teil-runden-2", async (t) => {
+  await variantsChain(t, KRAFT_FILE, ["teil-name", "teil-runden-2"]);
+});
+test("testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7", async (t) => {
+  await variantsChain(t, PHYSIO_FILE, ["wiederholungen-7"]);
+});
+
+// ---------- 3. Ändern und Zurücknehmen (AC-6) ----------
+
+test("testKetteUpdateTabataErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2)", async (t) => {
+  const pool = await migrated(t);
+  const probe = tabata();
+  assert.ok(probe.update, `${TABATA_FILE}: update fehlt`);
+  const first = await accepted(t, pool, TOOL, probe.input);
+  const answer = await accepted(t, pool, "item_update", { itemId: first.itemId, ...probe.update.input });
+  assert.equal(answer.revision, 2);
+  assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId)), normalized(probe.update.delivery));
+  assert.equal(probe.update.delivery.items[0].itemId, probe.delivery.items[0].itemId, "update trägt die itemId der ersten Lieferung");
+});
+
+test("testKetteWithdrawTabataErzeugtDelivery: item_withdraw eines von der App abgeholten Programms ergibt withdraw.delivery", async (t) => {
+  const pool = await migrated(t);
+  const probe = tabata();
+  assert.ok(probe.withdraw, `${TABATA_FILE}: withdraw fehlt`);
+  const first = await accepted(t, pool, TOOL, probe.input);
+  assert.equal((await claimDelivery(pool, HENNING, randomUUID(), new Date(), BOTH))?.deliveryId, first.deliveryId, "App holt das Programm ab");
+  const answer = await accepted(t, pool, "item_withdraw", { itemId: first.itemId, ...probe.withdraw.input });
+  const doc = await storedDoc(pool, answer.deliveryId);
+  assert.deepEqual(doc.items, [{ kind: "withdrawal", itemId: first.itemId }]);
+  assert.deepEqual(normalized(doc), normalized(probe.withdraw.delivery));
+  assert.equal(probe.withdraw.delivery.items[0].itemId, probe.delivery.items[0].itemId, "withdraw trägt die itemId der ersten Lieferung");
+});
+
+// ---------- 4. Fassung je Angabe: ältere App bekommt nichts, was sie nicht liest (AC-5/D5) ----------
+
+/** Tabata-Eingabe, die nur `parts` zusätzlich trägt: Runden und Schritte wandern unverändert in einen Teil. */
+function onlyParts(): Doc {
+  const { rounds, steps, ...rest } = deep(tabata().input);
+  return { ...rest, parts: [{ name: "Intervalle", rounds, steps }] };
+}
+/** Tabata-Eingabe, die nur `reps` zusätzlich trägt: der erste Schritt endet nach Wiederholungen statt nach Zeit. */
+function onlyReps(): Doc {
+  const input = deep(tabata().input);
+  delete input.steps[0].workSeconds;
+  input.steps[0].reps = 8;
+  return input;
+}
+const onlyBothSides = (value: boolean): Doc => applyChange(tabata().input, { path: "steps.0.bothSides", value });
+
+async function onlyForVersion2(t: T, input: Doc): Promise<void> {
+  const pool = await migrated(t);
+  const routes = routesOf(pool);
+  const answer = await accepted(t, pool, TOOL, input);
+  assert.equal((await storedDoc(pool, answer.deliveryId)).format, V2);
+  assert.equal((await routes[CLAIM](claimRequest("1"))).status, 204, "Kopf 1 darf die /2-Lieferung nicht sehen");
+  assert.equal((await stored(pool, answer.deliveryId)).state, "waiting");
+  const res = await routes[CLAIM](claimRequest("1,2"));
+  assert.equal(res.status, 200);
+  assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, answer.deliveryId);
+}
+
+test("testNurPartsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon", async (t) => {
+  await onlyForVersion2(t, onlyParts());
+});
+test("testNurRepsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon", async (t) => {
+  await onlyForVersion2(t, onlyReps());
+});
+test("testNurBothSidesTrueHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon", async (t) => {
+  await onlyForVersion2(t, onlyBothSides(true));
+});
+test("testNurBothSidesFalseHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon", async (t) => {
+  await onlyForVersion2(t, onlyBothSides(false));
+});
+
+test("testTabataOhneNeueAngabenBleibtFassung1: geht an eine App mit Kopf 1", async (t) => {
+  const pool = await migrated(t);
+  const routes = routesOf(pool);
+  const probe = tabata();
+  assert.equal(probe.delivery?.format, V1, `${TABATA_FILE}: delivery.format`);
+  const answer = await accepted(t, pool, TOOL, probe.input);
+  assert.equal((await storedDoc(pool, answer.deliveryId)).format, V1);
+  const res = await routes[CLAIM](claimRequest("1"));
+  assert.equal(res.status, 200, "Kopf 1 bekommt Tabata ohne neue Angaben");
+  assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, answer.deliveryId);
+});
+
+test("testItemUpdateMitRepsBleibtFuerFassung1Wartend: Revision 2 mit reps geht nicht an Kopf 1", async (t) => {
+  const pool = await migrated(t);
+  const routes = routesOf(pool);
+  const first = await accepted(t, pool, TOOL, tabata().input);
+  assert.equal((await routes[CLAIM](claimRequest("1"))).status, 200, "App mit Kopf 1 holt Revision 1");
+  const { why, ...fields } = onlyReps();
+  const updated = await accepted(t, pool, "item_update", { itemId: first.itemId, basedOnRevision: 1, why, fields });
+  assert.equal(updated.revision, 2);
+  assert.equal((await storedDoc(pool, updated.deliveryId)).format, V2);
+  assert.equal((await routes[CLAIM](claimRequest("1"))).status, 204, "Kopf 1 darf Revision 2 nicht sehen");
+  assert.equal((await stored(pool, updated.deliveryId)).state, "waiting");
+  const res = await routes[CLAIM](claimRequest("1,2"));
+  assert.equal(res.status, 200);
+  assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, updated.deliveryId);
+});
+
+test("testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die Fassung nicht", async (t) => {
+  const pool = await migrated(t);
+  const probe = tabata();
+  const variants = variantsOf(TABATA_FILE);
+  for (const name of ["hinweis", "symbol", "beschreibung"]) {
+    const v = variants.find((x) => x.name === name);
+    assert.ok(v, `Variante ${name} fehlt in ${TABATA_FILE}`);
+    assert.equal(v.delivery.format, V1, `${name}: delivery.format im Paar`);
+    const account = `fassung-${name}`;
+    const answer = await accepted(t, pool, TOOL, applyChange(probe.input, v.change), account);
+    assert.equal((await storedDoc(pool, answer.deliveryId, account)).format, V1, name);
+  }
+});
