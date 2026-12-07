@@ -44,6 +44,7 @@ export function packageOf(name: unknown): Doc | undefined {
 type Known = {
   id: string; kind: Kind; revision: number; name: unknown; pkg?: Doc; at?: number;
   source: "transcript" | "waiting" | "claimed" | "accepted"; state?: string; origin?: string; enabled?: boolean; startDate?: string;
+  answerType?: string; // nur aus Lieferungen (#229): die Abschrift trägt keine Antwortart
 };
 type Snapshot = {
   entries: Known[]; rows: KnownDelivery[]; exercises: { id: string; name: string }[]; programs: string[]; breaths: string[]; trackers: string[];
@@ -66,6 +67,7 @@ function fromDeliveries(rows: KnownDelivery[]): Known[] {
     return (doc.items as Doc[]).filter((i) => i.kind !== "withdrawal").map((i): Known => ({
       id: i.itemId, kind: i.kind, revision: i.revision, name: i.name ?? i.title, source: row.state, at,
       ...(typeof i.startDate === "string" ? { startDate: i.startDate } : {}),
+      ...(typeof i.answer?.type === "string" ? { answerType: i.answer.type } : {}),
       ...(isRecord(doc.package) ? { pkg: doc.package } : {}),
     }));
   });
@@ -214,6 +216,19 @@ function ownEntries(snap: Snapshot, itemId: string): Known[] | string {
   return entries;
 }
 
+// #229 (AC-7d): Die Antwortart einer Gewohnheit bleibt, wie sie geliefert wurde. Vergleich nur gegen eine Lieferung;
+// ist die höchste Fassung nur in der Abschrift bekannt (ohne Antwortart), lehnt erst die App ab.
+function answerTypeChange(latest: Known, fields: Doc): string | undefined {
+  if (latest.kind !== "tracker" || latest.source === "transcript") return undefined;
+  const now = isRecord(fields.answer) && typeof fields.answer.type === "string" ? fields.answer.type : undefined;
+  if (now === latest.answerType) return undefined;
+  const named = (type: string | undefined) => (type === undefined ? "ohne Antwort" : `„${type}“`);
+  const keep = latest.answerType === undefined ? "Lass „answer“ in der Aktualisierung weg" : `Behalte „${latest.answerType}“ in der Aktualisierung`;
+  const message = `Die Antwortart einer Gewohnheit lässt sich nicht ändern (bisher ${named(latest.answerType)}, jetzt ${named(now)}).`;
+  const hint = `${keep}, oder ziehe die Gewohnheit mit item_withdraw zurück und liefere sie mit neuer itemId neu.`;
+  return `Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n${errorLine({ code: "VALUE_NOT_ALLOWED", path: "/items/0/answer/type", message, hint })}`;
+}
+
 export async function updateItem(pool: pg.Pool, owner: string, args: Doc): Promise<Outcome> {
   return locked(pool, owner, (db) => updateLocked(db, owner, args));
 }
@@ -231,6 +246,8 @@ async function updateLocked(db: Db, owner: string, args: Doc): Promise<Outcome> 
   if (!isRecord(fields)) return refuse("fields fehlt oder ist kein Objekt.", "fields = vollständige neue Fassung wie bei der Erstellung, ohne why und package.");
   const reserved = serviceField(fields);
   if (reserved !== undefined) return reserved;
+  const changed = answerTypeChange(latest, fields);
+  if (changed !== undefined) return changed;
   const revision = latest.revision + 1;
   const doc = envelope(why, latest.pkg, [{ ...fields, kind: latest.kind, itemId, revision }]);
   // Laufende Challenge: unverändertes Startdatum der höchsten bekannten Fassung bleibt zulässig.

@@ -234,7 +234,7 @@ function checkBreathSection(st: State, section: Obj, path: string): number | und
 /** #211: Stille-Abschnitt: `seconds` 1 bis 3600 Pflicht, `bell`, `title` und `text` (#212) optional; keine Atemzeiten. Gibt die Dauer zurück. */
 function checkSilenceSection(st: State, section: Obj, path: string): number | undefined {
   const breathKey = [...BREATH_FLAT, 'rounds', 'untilTap'].find((key) => has(section, key));
-  if (breathKey !== undefined) st.errors.push(M.silenceBreath(path, breathKey));
+  if (breathKey !== undefined) st.errors.push(breathKey === 'untilTap' ? M.silenceUntilTap(path) : M.silenceBreath(path, breathKey));
   noUnknown(st, section, path, ['type', 'seconds', 'bell', 'title', 'text', ...BREATH_FLAT, 'rounds', 'untilTap']);
   const secondsOk = field(st, section, 'seconds', path, true, int(1, 3600));
   const titleOk = !has(section, 'title') || field(st, section, 'title', path, false, titleCheck);

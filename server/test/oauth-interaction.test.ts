@@ -255,7 +255,9 @@ test("hinweg: ttl folgt der restlaufzeit", async (t) => {
   assert.equal(answer.status, 303, `${answer.status} ${answer.body.slice(0, 160)}`);
   const interaction = (await running.pool.query("SELECT expires_at FROM oauth_records WHERE model = 'Interaction'")).rows[0];
   const [row] = await appleRows(running.pool);
-  assert.ok(Math.abs(row.expires_at.getTime() - interaction.expires_at.getTime()) <= 1000, "Ablauf ≠ Ablauf der Interaktion");
+  // #229 (AC-7b): nie später als die Interaktion, höchstens zwei Abrundungen (exp und ttl auf Sekunden) früher.
+  const gap = interaction.expires_at.getTime() - row.expires_at.getTime();
+  assert.ok(gap >= 0 && gap < 2000, `Ablauf ≠ Ablauf der Interaktion (Abstand ${gap} ms)`);
   await running.pool.query("DELETE FROM oauth_records WHERE model = 'AppleLogin'");
   c.offset = 0;
   const expired = await begin(running.url);
@@ -267,8 +269,8 @@ test("hinweg: ttl folgt der restlaufzeit", async (t) => {
 // S12 #229 Schnitt 0 (AC-7b, Entscheidung 11): Die Zeile des Dienstes lebt nie länger als die Interaktion, aber um bis zu knapp
 // zwei Sekunden kürzer (exp und ttl werden auf Sekunden abgerundet). Der bestehende Test misst nur einen zufälligen Millisekunden-Anteil.
 // Hier: feste Uhr, Millisekunden-Anteil der Dienst-Uhr über alle Werte verteilt, größter Abstand `interaktion − zeile` wird gemessen.
-// MESSUNG mit der HEUTIGEN Schranke (1000 ms); die endgültige Schranke `0 ≤ Abstand < 2000` setzt erst die Umsetzung.
-const SCHRANKE_MS = 1000;
+// Messung vor der Umsetzung (Schranke 1000 ms): größter Abstand 1866 ms, nie negativ. Schranke seither `0 ≤ Abstand < 2000`.
+const SCHRANKE_MS = 2000;
 test("hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil", async (t) => {
   const c = { fixed: undefined as number | undefined };
   const running = await service(t, { auth: { config: withWeb }, now: () => c.fixed ?? Date.now() });
@@ -289,7 +291,7 @@ test("hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil", asyn
   const max = Math.max(...gaps);
   const min = Math.min(...gaps);
   (t as unknown as { diagnostic: (m: string) => void }).diagnostic(`MESSUNG oauth ttl: Durchläufe=${gaps.length} größter Abstand interaktion−zeile=${max} ms, kleinster=${min} ms, Schranke=${SCHRANKE_MS} ms`);
-  assert.ok(max <= SCHRANKE_MS && min >= -SCHRANKE_MS, `Abstand außerhalb ±${SCHRANKE_MS} ms: größter ${max} ms, kleinster ${min} ms`);
+  assert.ok(min >= 0 && max < SCHRANKE_MS, `Abstand außerhalb 0 ≤ Abstand < ${SCHRANKE_MS} ms: größter ${max} ms, kleinster ${min} ms`);
 });
 
 test("hinweg: state und nonce je versuch verschieden", async (t) => {

@@ -1,0 +1,25 @@
+Lauf 1 (2026-12-07 05:55:17 CET)
+ℹ tests 962
+ℹ pass 962
+ℹ fail 0
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (671.32825ms)
+Lauf 2 (2026-12-07 05:55:55 CET)
+ℹ tests 962
+ℹ pass 962
+ℹ fail 0
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (584.679292ms)
+Lauf 3 (2026-12-07 05:56:24 CET)
+ℹ tests 962
+ℹ pass 962
+ℹ fail 0
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (309.404625ms)
+Lauf 4 (2026-12-07 05:56:46 CET)
+ℹ tests 962
+ℹ pass 962
+ℹ fail 0
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (345.009666ms)
+Lauf 5 (2026-12-07 05:57:06 CET)
+ℹ tests 962
+ℹ pass 962
+ℹ fail 0
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (280.518208ms)

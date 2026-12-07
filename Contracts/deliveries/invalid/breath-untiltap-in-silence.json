@@ -1,0 +1,39 @@
+{
+  "description": "Stille bis Tippen: „untilTap“ im Stille-Abschnitt gibt es nicht (S12, #229).",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "8b2d3c0f-4c8e-4d22-8b1f-6e3a9c5f8b52",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Stille-Probe.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.stille-probe",
+        "revision": 1,
+        "name": "Stille-Probe",
+        "symbol": "🧘",
+        "description": "Probe für Stille mit Glocken.",
+        "sections": [
+          {
+            "type": "silence",
+            "seconds": 600,
+            "untilTap": true
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "FIELD_UNKNOWN",
+        "path": "/items/0/sections/0"
+      }
+    ],
+    "reason": "Stille gibt es nur mit fester Dauer („seconds“); „Stille bis Tippen“ gibt es nicht.",
+    "remedy": "Gib „seconds“ an, oder setze hinter die Stille einen eigenen Abschnitt „untilTap“: true (Halten bis Tippen).",
+    "schemaRejects": true
+  }
+}
