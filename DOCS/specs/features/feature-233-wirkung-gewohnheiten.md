@@ -332,7 +332,7 @@ Je Zeile: Wirkung in der App, Ablehnung mit Grund, oder dokumentierte Grenze. Ke
 | Angabe | Wirkung / Ablehnung / Grenze | Ebene und Test |
 |---|---|---|
 | `title` | Titel der Karte | Bestand UI `testDehnenEinfuehrenZeigtStufeEinsVonDrei`, UI `testStufe1Von3AusDerKette` |
-| `symbol` | Symbol der Karte | UI `testKarteZeigtGeliefertesSymbol` (AC-G11) |
+| `symbol` | Symbol der Karte | UI `testVarianteSymbolAendertDieAnzeige` (Paar `s3-handy-beim-essen-weg`, also `challenge_create`; `challengeSymbol`, AC-G11) |
 | `description` | Text vor dem Starttag | UI `testBeschreibungErscheintVorDemStarttag`, `testBeschreibungVerschwindetAmStarttag` (AC-G13) |
 | `startDate` | Starttag; Fenster am Dienst | UI `testBeschreibungVerschwindetAmStarttag` (`startDaysAgo: 0`), `testStufe2NachDreiTagen`; Dienst `testUpdateOhneStartdatumWirdAbgelehnt`; Bestand Dienst `item_update einer laufenden Challenge mit anderem vergangenen startDate: Fehler START_IN_PAST` |
 | `stages[].days`, Stufenzahl | Anzeige „Stufe x von y · Tag x von y“ (Wert der Kennung) | UI `testStufe1Von3AusDerKette`, `testStufe2NachDreiTagen`, `testLetzterTagDerLetztenStufe`, `testVarianteStufenzahlZwei` (AC-G14) |
