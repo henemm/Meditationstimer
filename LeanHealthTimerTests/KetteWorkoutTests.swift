@@ -171,4 +171,54 @@ final class KetteWorkoutTests: XCTestCase {
         }
         XCTAssertNotEqual(names[0], names[1], "Andere Uebung, gleicher Name")
     }
+
+    // MARK: - Eigene Uebung (exercise_define, Abschnitt 7)
+
+    private let wandengel = "zusatz-s1-uebung-wandengel.json"
+
+    /// Liest die Uebungs-Lieferung des Paars, nimmt sie an und legt den Zustand in eine eigene Ablage (wie `ClaudeStore`).
+    private func storedExercise(_ variant: String?, in defaults: UserDefaults,
+                                path: StaticString = #filePath) throws -> (id: String, name: String, nameEn: String?) {
+        let dir = URL(fileURLWithPath: "\(path)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries/vertrag").standardized
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: dir.appendingPathComponent(wandengel))) as? Json)
+        var source = root
+        if let variant {
+            source = try XCTUnwrap((root["variants"] as? [Json])?.first { $0["name"] as? String == variant }, "Variante \(variant) fehlt")
+        }
+        let json = try XCTUnwrap(source["delivery"] as? Json)
+        let item = try XCTUnwrap((json["items"] as? [Json])?.first)
+        let delivery = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: json))
+        let (state, result) = apply(delivery, to: ClaudeApplyState(sets: [], presets: [], exercises: [], log: []),
+                                    lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(result, .applied)
+        XCTAssertEqual(state.exercises.count, 1, "keine Uebung entstanden")
+        defaults.set(try JSONEncoder().encode(ClaudeStoredState(exercises: state.exercises, log: [])), forKey: ClaudeStore.stateKey)
+        return (try XCTUnwrap(item["itemId"] as? String), try XCTUnwrap(item["name"] as? String), item["nameEn"] as? String)
+    }
+
+    private func langBundle(_ code: String) throws -> Bundle {
+        let path = try XCTUnwrap(Bundle(for: Tracker.self).path(forResource: code, ofType: "lproj"), "\(code).lproj fehlt")
+        return try XCTUnwrap(Bundle(path: path))
+    }
+
+    private func isolatedDefaults() -> UserDefaults {
+        let name = "KetteWorkoutTests.\(UUID().uuidString)"
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: name) }
+        return UserDefaults(suiteName: name)!
+    }
+
+    /// Verhalten: Bei englischer App-Sprache zeigt die Namensaufloesung der gelieferten Uebung `nameEn`, bei deutscher
+    /// `name`; fehlt `nameEn`, gilt auch englisch `name`.
+    func testNameEnWirktBeiEnglischerSprache() throws {
+        let en = try langBundle("en"), de = try langBundle("de")
+        let withEn = isolatedDefaults(), withoutEn = isolatedDefaults()
+        let a = try storedExercise("name-en", in: withEn), b = try storedExercise(nil, in: withoutEn)
+        let nameEn = try XCTUnwrap(a.nameEn, "Paar: Variante name-en ohne nameEn")
+        XCTAssertNotEqual(nameEn, a.name)
+        XCTAssertNil(b.nameEn, "Paar: Basis traegt nameEn")
+        XCTAssertEqual(ExerciseDatabase.displayName(exerciseId: a.id, storedName: a.name, bundle: en, defaults: withEn), nameEn)
+        XCTAssertEqual(ExerciseDatabase.displayName(exerciseId: a.id, storedName: a.name, bundle: de, defaults: withEn), a.name)
+        XCTAssertEqual(ExerciseDatabase.displayName(exerciseId: b.id, storedName: b.name, bundle: en, defaults: withoutEn), b.name)
+    }
 }

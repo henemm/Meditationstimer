@@ -753,7 +753,8 @@ extension ExerciseDatabase {
     }
 
     /// Display name: localized catalog name for builtin.*; stored name for own.*, claude.*, unknown or nil
-    static func displayName(exerciseId: String?, storedName: String, bundle: Bundle = .main) -> String {
+    static func displayName(exerciseId: String?, storedName: String, bundle: Bundle = .main,
+                            defaults: UserDefaults = .standard) -> String {
         guard let id = exerciseId, ExerciseOrigin(exerciseId: id) == .builtin, let info = info(forId: id) else {
             return storedName
         }
