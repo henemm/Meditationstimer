@@ -1,0 +1,514 @@
+=== testEigeneUebungLaeuftImProgramm
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testEigeneUebungLaeuftImProgramm
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:27:03 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:27:04 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:27:04 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:27:05 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testEigeneUebungLaeuftImProgramm]' started.
+2026-12-07 21:27:27.883 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:27:55.607 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:28:21.342 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:29:04.124 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:29:30.172 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:29:56.090 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:30:40.028 xcodebuild[54394:138412199] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testEigeneUebungLaeuftImProgramm]' passed (219.639 seconds).
+Test Suite 'KetteWorkoutUITests' passed at 2026-12-07 21:31:06.950.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-07 21:31:06.950.
+Test Suite 'Selected tests' passed at 2026-12-07 21:31:06.950.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+=== exit testEigeneUebungLaeuftImProgramm 0
+=== testKategorieWirktImUebungsBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testKategorieWirktImUebungsBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:31:17 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:31:17 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:31:18 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 20:31:19 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testKategorieWirktImUebungsBlatt]' started.
+2026-12-07 21:31:44.879 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:32:13.080 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:32:38.829 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testKategorieWirktImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:33:34.944 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testKategorieWirktImUebungsBlatt]' failed (152.682 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:34:17.309.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:34:17.312.
+Test Suite 'Selected tests' failed at 2026-12-07 21:34:17.312.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 21:31:44.879 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:32:13.080 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:32:38.829 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testKategorieWirktImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:33:34.944 xcodebuild[75613:138476588] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testKategorieWirktImUebungsBlatt]' failed (152.682 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:34:17.309.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:34:17.312.
+Test Suite 'Selected tests' failed at 2026-12-07 21:34:17.312.
+
+=== exit testKategorieWirktImUebungsBlatt 1
+=== testWirkungWirktImUebungsBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testWirkungWirktImUebungsBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:34:42 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-07 20:34:43 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:34:43 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:34:44 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 20:34:45 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWirkungWirktImUebungsBlatt]' started.
+2026-12-07 21:35:09.400 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:35:37.112 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:36:02.703 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testWirkungWirktImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:36:57.278 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWirkungWirktImUebungsBlatt]' failed (134.003 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:37:23.030.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:37:23.031.
+Test Suite 'Selected tests' failed at 2026-12-07 21:37:23.031.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 21:35:09.400 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:35:37.112 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:36:02.703 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testWirkungWirktImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:36:57.278 xcodebuild[96467:138538765] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWirkungWirktImUebungsBlatt]' failed (134.003 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:37:23.030.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:37:23.031.
+Test Suite 'Selected tests' failed at 2026-12-07 21:37:23.031.
+
+=== exit testWirkungWirktImUebungsBlatt 1
+=== testAnleitungWirktImUebungsBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testAnleitungWirktImUebungsBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:37:47 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:37:47 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:37:48 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:37:49 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 20:37:50 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-07 20:37:51 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnleitungWirktImUebungsBlatt]' started.
+2026-12-07 21:38:12.733 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:38:40.081 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:39:05.844 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testAnleitungWirktImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:40:00.413 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnleitungWirktImUebungsBlatt]' failed (133.528 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:40:26.017.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:40:26.018.
+Test Suite 'Selected tests' failed at 2026-12-07 21:40:26.019.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 21:38:12.733 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:38:40.081 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:39:05.844 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testAnleitungWirktImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:40:00.413 xcodebuild[6766:138573471] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnleitungWirktImUebungsBlatt]' failed (133.528 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:40:26.017.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:40:26.018.
+Test Suite 'Selected tests' failed at 2026-12-07 21:40:26.019.
+
+=== exit testAnleitungWirktImUebungsBlatt 1
+=== testNotizenWirkenImUebungsBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testNotizenWirkenImUebungsBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:40:50 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:40:50 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:40:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:40:52 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 20:40:53 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testNotizenWirkenImUebungsBlatt]' started.
+2026-12-07 21:41:12.770 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:41:40.081 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:42:05.783 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testNotizenWirkenImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:43:00.143 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testNotizenWirkenImUebungsBlatt]' failed (133.440 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:43:25.909.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:43:25.910.
+Test Suite 'Selected tests' failed at 2026-12-07 21:43:25.911.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 21:41:12.770 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:41:40.081 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:42:05.783 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testNotizenWirkenImUebungsBlatt] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:43:00.143 xcodebuild[15100:138605949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testNotizenWirkenImUebungsBlatt]' failed (133.440 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:43:25.909.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:43:25.910.
+Test Suite 'Selected tests' failed at 2026-12-07 21:43:25.911.
+
+=== exit testNotizenWirkenImUebungsBlatt 1
+=== testProgrammMitEigenerUebungUeberstehtNeustart
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testProgrammMitEigenerUebungUeberstehtNeustart
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:43:50 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:43:51 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:43:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:43:52 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammMitEigenerUebungUeberstehtNeustart]' started.
+2026-12-07 21:44:11.661 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:44:38.590 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:45:04.296 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:188: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammMitEigenerUebungUeberstehtNeustart] : XCTAssertTrue failed - Training startet nicht: Rundenzeile fehlt (Basis)
+2026-12-07 21:47:05.912 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammMitEigenerUebungUeberstehtNeustart]' failed (200.381 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:47:31.790.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:47:31.790.
+Test Suite 'Selected tests' failed at 2026-12-07 21:47:31.791.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 21:44:11.661 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:44:38.590 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:45:04.296 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:188: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammMitEigenerUebungUeberstehtNeustart] : XCTAssertTrue failed - Training startet nicht: Rundenzeile fehlt (Basis)
+2026-12-07 21:47:05.912 xcodebuild[20506:138630550] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammMitEigenerUebungUeberstehtNeustart]' failed (200.381 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:47:31.790.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:47:31.790.
+Test Suite 'Selected tests' failed at 2026-12-07 21:47:31.791.
+
+=== exit testProgrammMitEigenerUebungUeberstehtNeustart 1
+=== testAenderungDerUebungZeigtNeueWirkung
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testAenderungDerUebungZeigtNeueWirkung
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:47:56 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:47:56 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:47:57 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:47:58 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungDerUebungZeigtNeueWirkung]' started.
+2026-12-07 21:48:19.037 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:48:46.086 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:49:11.780 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungDerUebungZeigtNeueWirkung] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:50:06.080 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungDerUebungZeigtNeueWirkung]' failed (133.013 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:50:31.836.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:50:31.836.
+Test Suite 'Selected tests' failed at 2026-12-07 21:50:31.836.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 21:48:19.037 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:48:46.086 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:49:11.780 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/LeanHealthTimerUITests/KetteWorkoutUITests.swift:464: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungDerUebungZeigtNeueWirkung] : XCTAssertTrue failed - Info-Knopf des ersten Schritts fehlt im Info-Blatt (Basis)
+2026-12-07 21:50:06.080 xcodebuild[30492:138671151] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungDerUebungZeigtNeueWirkung]' failed (133.013 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-07 21:50:31.836.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:50:31.836.
+Test Suite 'Selected tests' failed at 2026-12-07 21:50:31.836.
+
+=== exit testAenderungDerUebungZeigtNeueWirkung 1
+=== testRuecknahmeEntferntUebungAusDerAuswahl
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testRuecknahmeEntferntUebungAusDerAuswahl
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:50:56 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:50:56 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:50:57 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:50:58 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testRuecknahmeEntferntUebungAusDerAuswahl]' started.
+2026-12-07 21:51:18.615 xcodebuild[36180:138696820] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:51:45.681 xcodebuild[36180:138696820] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:52:11.230 xcodebuild[36180:138696820] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:53:01.497 xcodebuild[36180:138696820] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 21:57:45.225 xcodebuild[36180:138696820] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testRuecknahmeEntferntUebungAusDerAuswahl]' passed (415.211 seconds).
+Test Suite 'KetteWorkoutUITests' passed at 2026-12-07 21:58:13.576.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-07 21:58:13.577.
+Test Suite 'Selected tests' passed at 2026-12-07 21:58:13.577.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+=== exit testRuecknahmeEntferntUebungAusDerAuswahl 0

@@ -33,6 +33,7 @@ struct ExerciseDetailSheet: View {
                             Text(info.category.emoji)
                                 .font(.title2)
                             Text(info.category.rawValue)
+                                .accessibilityIdentifier("exerciseDetail.category")
                                 .font(.subheadline)
                                 .fontWeight(.semibold)
                                 .foregroundStyle(.secondary)
@@ -83,6 +84,7 @@ struct ExerciseDetailSheet: View {
                                     .foregroundColor(.workoutViolet)
 
                                 Text(notes)
+                                    .accessibilityIdentifier("exerciseDetail.notes")
                                     .font(.body)
                                     .foregroundStyle(.secondary)
                                     .fixedSize(horizontal: false, vertical: true)

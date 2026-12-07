@@ -475,6 +475,24 @@ final class KetteWorkoutUITests: XCTestCase {
         return el.waitForExistence(timeout: 5) ? el.label : nil
     }
 
+    /// Startet das Programm (wenige Sekunden lang) und wartet, bis es laeuft. Die Health-Freigabe beim ersten Start kann
+    /// laenger dauern als das ganze Programm (`handleProgramStartHealthPrompts` wartet nach "Erlauben" ohne `until`); dann
+    /// endet der erste Durchgang ungesehen und das Programm wird ein zweites Mal gestartet, jetzt ohne Freigabe-Dialog.
+    private func startShortProgram(_ name: String, _ ctx: String) {
+        openCard(name, ctx)
+        for attempt in 1...2 {
+            let start = card(name, "start")
+            XCTAssertTrue(start.waitForExistence(timeout: 30), "Karte fehlt vor Start \(attempt) (\(ctx))")
+            scrollUntilHittable(start)
+            start.tap()
+            app.handleProgramStartHealthPrompts()
+            app.dismissHealthSheetIfAny(until: roundLabel)
+            if roundLabel.waitForExistence(timeout: 10) { return }
+            app.acknowledgeWriteFailedAlertIfAny()
+        }
+        XCTFail("Training startet nicht: Rundenzeile fehlt (\(ctx))")
+    }
+
     /// Verhalten: Ein Programm mit eigener Uebung startet, im Training laeuft der gelieferte Name der Uebung; eine Uebung
     /// mit anderem Namen zeigt den anderen.
     func testEigeneUebungLaeuftImProgramm() throws {
@@ -484,7 +502,7 @@ final class KetteWorkoutUITests: XCTestCase {
         XCTAssertNotEqual(baseName, otherName, "Paar: Variante name ohne anderen Namen")
         for (pair, name, ctx) in [(base, baseName, "Basis"), (named, otherName, "Variante name")] {
             deliverExerciseAndProgram(pair)
-            startTraining(try programName(pair.program), ctx)
+            startShortProgram(try programName(pair.program), ctx)
             let shown = waitForLabel(element("workout.training.exerciseName"), timeout: 10) { $0 == name }
             XCTAssertEqual(shown, name, "Name der eigenen Uebung im Training (\(ctx))")
         }
@@ -528,8 +546,10 @@ final class KetteWorkoutUITests: XCTestCase {
         XCTAssertEqual(try shownInExerciseSheet("notizen", "exerciseDetail.notes"), notes)
     }
 
-    /// Verhalten: Given Uebung und Programm geliefert und das Programm bis zum Ende gespielt, When die App ohne
-    /// Lieferung neu startet, Then sind Karte und Uebung noch da (Uebungs-Blatt mit der gelieferten Wirkung).
+    /// Verhalten: Given Uebung und Programm geliefert und das Programm bis zum Ende gespielt (neue, beendete Einheit im
+    /// Tagebuch), When die App ohne Lieferung neu startet, Then sind Karte und Uebung noch da (Uebungs-Blatt mit der
+    /// gelieferten Wirkung). Das Programm dauert nur Sekunden: der Start wartet nicht auf die Rundenzeile, das Tagebuch
+    /// belegt das Spielen.
     func testProgrammMitEigenerUebungUeberstehtNeustart() throws {
         let pair = try ownExercisePair()
         let p = try program(pair.program), name = try programName(pair.program)
@@ -537,17 +557,27 @@ final class KetteWorkoutUITests: XCTestCase {
         let steps = try XCTUnwrap(p["steps"] as? [Json]), rounds = try XCTUnwrap(p["rounds"] as? Int)
         let seconds = rounds * steps.reduce(0) { $0 + (($1["workSeconds"] as? Int) ?? 0) + (($1["restSeconds"] as? Int) ?? 0) }
 
-        deliverExerciseAndProgram(pair)
-        startTraining(name, "Basis")
+        deliverExerciseAndProgram(pair, extraArguments: ["uitest-diary-readout"])
+        openCard(name, "Basis")
+        let before = Int(readout()["count"] ?? "") ?? 0
+        let start = card(name, "start")
+        scrollUntilHittable(start)
+        start.tap()
+        app.handleProgramStartHealthPrompts()
+        app.dismissHealthSheetIfAny(until: roundLabel)
         let end = Date().addingTimeInterval(TimeInterval(seconds) + 45)
         while Date() < end, roundLabel.exists {
             app.acknowledgeWriteFailedAlertIfAny()
             wait(seconds: 1)
         }
-        XCTAssertFalse(roundLabel.exists, "Training endet nicht")
         app.terminate()
 
-        launch()
+        launch(extraArguments: ["uitest-diary-readout"])
+        openCard(name, "nach dem Neustart")
+        let entry = readout()
+        XCTAssertEqual(Int(entry["count"] ?? "") ?? -1, before + 1, "Keine neue Einheit im Tagebuch: Programm nicht gespielt")
+        XCTAssertEqual(entry["programId"], pair.program.itemId, "Tagebuch nennt nicht die Kennung der Lieferung")
+        XCTAssertEqual(entry["completed"], "1", "Einheit zaehlt nicht als beendet")
         openExerciseSheet(name, "nach dem Neustart")
         XCTAssertEqual(element("exerciseDetail.effect").label, effect, "Uebung nach dem Neustart nicht mehr da")
     }
