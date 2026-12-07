@@ -1,0 +1,9 @@
+Aufruf: UITEST_NO_RETRY=1 UITEST_ITERATIONS=3 ./Scripts/run-uitests.sh KarteWocheUITests/testLieferungImOffenenReiterZaehltQuelleSofort (Stand f784e93, Abschlussvalidierung 2026-12-07)
+	 Executed 3 tests, with 0 failures (0 unexpected) in 268.457 (268.462) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 268.457 (268.463) seconds
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (88.165 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (88.586 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (91.707 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' started (Iteration 1 of 3).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' started (Iteration 2 of 3).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' started (Iteration 3 of 3).
