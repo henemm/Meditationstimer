@@ -180,3 +180,28 @@ AppStorage-Schlüssel, keine Audio-Datei, keine Abhängigkeit. Tests: ~25 Dienst
 - Tabu: `kette.ts`, `kette-geruest.test.ts`, `ChainDelivery.swift`, `KetteUITestCase.swift`, S10-Dateien,
   Workout-Dateien. Beim Einarbeiten des Hauptstands mögliche Kollision in `Contracts/deliveries/vertrag/`.
 - Keine Produktfrage offen: kein neuer sichtbarer Text, kein neues Design (Kennungen sind unsichtbar).
+
+## Übergabe RED → GREEN (2026-12-07, Tech Lead)
+
+RED belegt (Artefakte unter `DOCS/artifacts/feat-235-schnitt3-meditation/`): Dienst RED1 48/56 rot, danach Dienst grün
+(1043/1044, 1 bestehendes skip); Unit-Build rot nur an neuen APIs; UI 39 ausgeführt, 10 rot (Kennungen, `bells=`).
+
+Feste API (Tests verwenden genau diese Signaturen):
+- `AtemView.endGongPlays(manual: Bool, endGong: Bool?) -> Bool` (static); Aufruf `AtemView.swift` ~Z. 1067 darüber.
+- `AtemView.bellSound(soft: Bool?) -> String` (static): `takt:soft` / `takt:normal`; Lautstärke bleibt `GongPlayer.volume(soft:)`.
+- Klangprotokoll: `atem.session.liveStep`-Wert bekommt `|bells=<liste>` angehängt (alle gespielten Glocken der Sitzung,
+  kommagetrennt, leer wenn keine); eigenes Protokoll neben `liveProbe`, da `liveStep()` den Wert neu setzt (nur DEBUG).
+- `LiveActivityController.contentState(endDate:phase:ownerId:isPaused:phaseEndDate:step:)` nonisolated static →
+  `MeditationAttributes.ContentState`; `start`/`update` bauen darüber.
+- In `MeditationActivityAttributes.swift`: `MeditationAttributes.TimeLine` (`countdown(until:)`, `countUp(since:)`,
+  `text(String)`), `MeditationAttributes.timeString(_:)` (`%02d:%02d`), `ContentState.bigLine(now:)`,
+  `ContentState.smallLine(now:)` (nil bei `totalOpen`); Widget nutzt sie, `timeString`-Kopien entfallen.
+- Kennungen `atem.row.<name>.symbol` (Label = Symbol) und `atem.row.<name>.infoText` (Label = Beschreibung).
+- `liveActivityEndDate` entfernen (Testzeilen schon entfernt).
+
+Abweichungen der Paar-Dateien von der Spec-Tabelle (Spec-Regel „nächste Variante“): `type-breath` liegt in
+`zusatz-s2-abendatem-kreis` (flach mit `type` lehnt der Dienst ab); `zusatz-s5-muskelentspannung` `bell-soft-false`,
+`zusatz-s5-leitsatz-tag` `endgong-false` (Basis hatte schon true); `untiltap-weg` = Stille 5 s (festes Halten im Format
+nicht ausdrückbar); `zusatz-s4-gehmeditation` ohne Intervallglocke in der Basis. Kein Paar hat Stille 1–5 s: Neustart- und
+Glocken-Ablauftest nutzen `zusatz-s4-stille-kurz` (~80 s). Englischlauf von Satz/Sperrbildschirm steht noch aus (AC-S3-11).
+Umfang-Skript `Tests/release/test-229-3-umfang.sh` ist erwartet rot bis zur Umsetzung.
