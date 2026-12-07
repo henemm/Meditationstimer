@@ -107,6 +107,70 @@ Programme liegen in `UserDefaults` und überstehen jeden Start).
 | Ändern, Zurücknehmen | | Dienst Update/Withdraw, `testAenderungWirktUndRuecknahmeEntfernt` |
 | Neustart nach Training | | `testGespieltesTrainingUeberstehtNeustart` |
 
+## Nachtrag 2026-12-07: Verbindlicher Maßstab aus dem Issue (Tech Lead, Spurprüfung)
+
+Das Issue #234 trägt seit dem 2026-12-07 den Abschnitt „Verbindlicher Maßstab“ und einen Zusatz für diesen Schnitt. Er
+gilt wie ein Akzeptanzkriterium. Die Abschnitte 1 bis 6 sind umgesetzt (Stand a94e48e); gegenüber ihnen kommt dazu:
+
+### 7. `exercise_define` (Übung definieren und im Programm verwenden)
+
+- **Paare (Kette, D2):** zwei neue Dateien unter `Contracts/deliveries/vertrag/`, `delivery` aus dem Dienst erzeugt:
+  - `zusatz-s1-uebung-<name>.json` (`tool: exercise_define`) mit `variants` (je genau ein `change`): `name`, `name-en`,
+    `kategorie`, `wirkung`, `anleitung`, `notizen`; dazu `update` und `withdraw`.
+  - `zusatz-s1-programm-eigene-uebung.json` (`tool: program_create`): ein Programm, dessen Schritt auf die gelieferte
+    Übung zeigt (`exerciseId` `claude.…` der Übungs-Basis).
+  Lässt die Formprüfung des Vertrags (`server/test/vertrag.test.ts`, `Scripts/test-vertrag.sh`; Dateien von S10, nicht
+  ändern) eine solche Datei nicht zu, wird das gemeldet und nicht umgangen.
+- **Dienst-Tests** (in `kette-workout.test.ts`): Kette Übung, jede Variante ergibt ihr `delivery`, Update (Revision 2),
+  Withdraw; Kette Programm nach vorheriger Übungslieferung; Fassung für eine App mit Kopf `1`.
+- **Wirkung je Angabe (D3), zwei Lieferungen mit genau einem Unterschied, benanntes Ergebnis:**
+
+| Angabe | Werte | Ergebnis in der App |
+|---|---|---|
+| `name` | ≤ 40 Zeichen | `workout.training.exerciseName` im laufenden Training des Programms = gelieferter Name (UI) |
+| `nameEn` | fehlt / ≤ 40 | angezeigter Name bei englischer App-Sprache (Unit, über die Namensauflösung; kein UI-Test mit erzwungener Sprache) |
+| `category` | 9 Werte | Kategorie im Übungs-Blatt (UI; fehlt eine Kennung, kommt sie dazu) |
+| `effect` | ≤ 600 | `exerciseDetail.effect` |
+| `instructions` | ≤ 1500 | `exerciseDetail.instructions` |
+| `notes` | fehlt / ≤ 600 | Anzeige im Übungs-Blatt; wird `notes` nirgends angezeigt, ist das ein Befund (beheben, wenn klein, sonst Issue) |
+| `exerciseId` = `claude.*` | | Programm mit eigener Übung startet, Name der Übung läuft im Training (UI) |
+| `why` | Text | Bestand (Info-Blatt) bzw. neuer Test, falls für die Übung keiner besteht |
+| `package` (Übung und Programm) | fehlt / ≤ 40 | Test dort, wo die Angabe wirkt; wirkt sie in der App nicht sichtbar, steht das mit Beleg im Abschlusskommentar |
+| Grenzen (`steps` 1–40, `parts` 1–8, 120 Schritte, 14 400 s, Namensgleichheit, unbekannte Kategorie) | | Ablehnung des Dienstes mit Grund und Ausweg: Bestand `mcp-write.test.ts` (Gleichlauf `invalid/`), in der Abschlusstabelle je Zeile genannt |
+
+- **Echter Weg und Neustart (D4), Ändern und Zurücknehmen (D8)** für die Übung: Programm mit eigener Übung gespielt,
+  Neustart ohne Lieferung, Karte und Übung noch da; nach `update()` der neue Name im Training, nach `withdraw()` kein
+  Eintrag mehr in der Übungsauswahl.
+
+### 8. Sprache (D9): bestehende Workout-UI-Tests bereinigen
+
+- Betroffen: `WorkoutCountdownUITests`, `WorkoutHintUITests`, `WorkoutRepsUITests`, `WorkoutSidesUITests`,
+  `WorkoutSoundUITests`, `WorkoutTeileUITests`, `ClaudeUebungsauswahlUITests` und die Workout-Fälle in
+  `ClaudeSpeichernUITests`, `ClaudeKennzeichenUITests`, `ProgrammFreigabeUITests`.
+- Kein Start mit `-AppleLanguages`/`-AppleLocale`; gefunden wird über Kennungen, Erwartungswerte sind Ziffern oder
+  kommen aus der Lieferung. Was geprüft wird, bleibt gleich (D7), nur der Weg zum Element ändert sich.
+- Fehlende Kennungen kommen im App-Code dazu (zählt zur Grenze, erwartet rund 10 Zeilen): Pause, Weiter, Beenden,
+  Überspringen, Schließen, Countdown-Text, Ring-Text, Abschnitt-Zähler im Training; Zeile „je Seite“ und Fußzeile im
+  Schritt-Editor. Systemdialoge (Health, Mitteilungen) laufen weiter über `HealthSheetHelper`.
+- Ein Test, dessen Gegenstand die Übersetzung selbst ist (z. B. englische Katalognamen), kann nicht ohne Sprache
+  laufen: Er wird auf Unit-Ebene verlegt (Namensauflösung je Sprache) oder bleibt mit Namen und Grund im
+  Abschlusskommentar stehen.
+
+### 9. Kein stilles Überspringen, Nebenbefunde
+
+- `server/test/mcp-write.test.ts` lässt im Gleichlauf `valid/exercise-update-same-name.json` aus (die `itemId` vergibt
+  der Dienst). Der Fall wird durch `update` des neuen Übungs-Paars über die Kette belegt und im Abschlusskommentar mit
+  Namen und Grund genannt.
+- Unbedingte `XCTSkip` in Alt-Tests mit Workout-Bezug (`LeanHealthTimerUITests.swift`) betreffen keine Beispieldatei;
+  sie stehen als Nebenbefund mit Verbleib im Abschlusskommentar.
+- Jede Prüfernotiz, auch Stufe LOW, bekommt im Abschlusskommentar einen Verbleib (behoben, Issue-Nummer, verworfen mit
+  Grund). Schon bekannt: `WorkoutHintUITests/test_infoButton_forPresetPlanke_showsContent` fiel einmal durch (Tipp
+  wartet 60 s auf Ruhe der App, Training geht in die Pause); `dismissHealthSheetIfAny()` ohne `until` braucht nach dem
+  Programmstart teils über 60 s.
+
+Die Aussage unten „bestehende Workout-Tests unverändert“ gilt damit für ihren Inhalt, nicht für Sprache und Suchweg.
+Reihenfolge der Umsetzung: erst Abschnitt 7 (Paare und Dienst rot → grün, dann App), danach Abschnitt 8.
+
 ## Was darf sich nicht ändern
 
 - Dateien von S10 #178: `server/test/vertrag.test.ts`, `Scripts/test-vertrag.sh`, `LoeschenRueckfrageUITests.swift`,
