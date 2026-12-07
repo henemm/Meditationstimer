@@ -1,0 +1,127 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-einschlafen-still.json: Einschlafen: ein Stille-Abschnitt 15 min ohne Titel, Glocke am Anfang, ohne Schlussgong, 900 s (S4, #211).",
+  "formatVersion": 2,
+  "step": "S4",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "seconds",
+    "bell",
+    "atStart",
+    "endGong"
+  ],
+  "input": {
+    "name": "Einschlafen",
+    "symbol": "🌙",
+    "description": "Fünfzehn Minuten Stille zum Einschlafen, ohne Schlussgong.",
+    "endGong": false,
+    "sections": [
+      {
+        "type": "silence",
+        "seconds": 900,
+        "bell": {
+          "atStart": true
+        }
+      }
+    ],
+    "why": "Stille zum Einschlafen."
+  },
+  "delivery": {
+    "why": "Stille zum Einschlafen.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Einschlafen",
+        "itemId": "claude.zusatz-s4-einschlafen-still",
+        "symbol": "🌙",
+        "endGong": false,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "atStart": true
+            },
+            "type": "silence",
+            "seconds": 900
+          }
+        ],
+        "description": "Fünfzehn Minuten Stille zum Einschlafen, ohne Schlussgong."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235009"
+  },
+  "variants": [
+    {
+      "name": "bell-leer",
+      "change": {
+        "path": "sections.0.bell",
+        "value": {}
+      },
+      "delivery": {
+        "why": "Stille zum Einschlafen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Einschlafen",
+            "itemId": "claude.zusatz-s4-einschlafen-still",
+            "symbol": "🌙",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {},
+                "type": "silence",
+                "seconds": 900
+              }
+            ],
+            "description": "Fünfzehn Minuten Stille zum Einschlafen, ohne Schlussgong."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235009"
+      }
+    },
+    {
+      "name": "stille-seconds-anders",
+      "change": {
+        "path": "sections.0.seconds",
+        "value": 600
+      },
+      "delivery": {
+        "why": "Stille zum Einschlafen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Einschlafen",
+            "itemId": "claude.zusatz-s4-einschlafen-still",
+            "symbol": "🌙",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "seconds": 600
+              }
+            ],
+            "description": "Fünfzehn Minuten Stille zum Einschlafen, ohne Schlussgong."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235009"
+      }
+    }
+  ]
+}

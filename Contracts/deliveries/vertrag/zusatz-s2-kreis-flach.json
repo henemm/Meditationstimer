@@ -1,0 +1,198 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-kreis-flach.json: Flache Atemübung (Bestandsfelder) mit Darstellung Kreis, ohne sections, 64 s (S2, #180).",
+  "formatVersion": 2,
+  "step": "S2",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "display"
+  ],
+  "input": {
+    "name": "Box mit Kreis",
+    "symbol": "🔵",
+    "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+    "inhaleSeconds": 4,
+    "holdInSeconds": 4,
+    "exhaleSeconds": 4,
+    "holdOutSeconds": 4,
+    "rounds": 4,
+    "display": "circle",
+    "why": "Box-Atmung mit Kreis."
+  },
+  "delivery": {
+    "why": "Box-Atmung mit Kreis.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Box mit Kreis",
+        "itemId": "claude.zusatz-s2-kreis-flach",
+        "rounds": 4,
+        "symbol": "🔵",
+        "display": "circle",
+        "revision": 1,
+        "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+        "exhaleSeconds": 4,
+        "holdInSeconds": 4,
+        "inhaleSeconds": 4,
+        "holdOutSeconds": 4
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235006"
+  },
+  "variants": [
+    {
+      "name": "symbol-anders",
+      "change": {
+        "path": "symbol",
+        "value": "🟢"
+      },
+      "delivery": {
+        "why": "Box-Atmung mit Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Box mit Kreis",
+            "itemId": "claude.zusatz-s2-kreis-flach",
+            "rounds": 4,
+            "symbol": "🟢",
+            "display": "circle",
+            "revision": 1,
+            "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+            "exhaleSeconds": 4,
+            "holdInSeconds": 4,
+            "inhaleSeconds": 4,
+            "holdOutSeconds": 4
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235006"
+      }
+    },
+    {
+      "name": "description-fehlt",
+      "change": {
+        "path": "description",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Box-Atmung mit Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Box mit Kreis",
+            "itemId": "claude.zusatz-s2-kreis-flach",
+            "rounds": 4,
+            "symbol": "🔵",
+            "display": "circle",
+            "revision": 1,
+            "exhaleSeconds": 4,
+            "holdInSeconds": 4,
+            "inhaleSeconds": 4,
+            "holdOutSeconds": 4
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235006"
+      }
+    },
+    {
+      "name": "zeiten-flach-anders",
+      "change": {
+        "path": "inhaleSeconds",
+        "value": 6
+      },
+      "delivery": {
+        "why": "Box-Atmung mit Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Box mit Kreis",
+            "itemId": "claude.zusatz-s2-kreis-flach",
+            "rounds": 4,
+            "symbol": "🔵",
+            "display": "circle",
+            "revision": 1,
+            "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+            "exhaleSeconds": 4,
+            "holdInSeconds": 4,
+            "inhaleSeconds": 6,
+            "holdOutSeconds": 4
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235006"
+      }
+    },
+    {
+      "name": "rounds-flach-1",
+      "change": {
+        "path": "rounds",
+        "value": 1
+      },
+      "delivery": {
+        "why": "Box-Atmung mit Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Box mit Kreis",
+            "itemId": "claude.zusatz-s2-kreis-flach",
+            "rounds": 1,
+            "symbol": "🔵",
+            "display": "circle",
+            "revision": 1,
+            "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+            "exhaleSeconds": 4,
+            "holdInSeconds": 4,
+            "inhaleSeconds": 4,
+            "holdOutSeconds": 4
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235006"
+      }
+    },
+    {
+      "name": "endgong-false",
+      "change": {
+        "path": "endGong",
+        "value": false
+      },
+      "delivery": {
+        "why": "Box-Atmung mit Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Box mit Kreis",
+            "itemId": "claude.zusatz-s2-kreis-flach",
+            "rounds": 4,
+            "symbol": "🔵",
+            "display": "circle",
+            "endGong": false,
+            "revision": 1,
+            "description": "Box-Atmung 4-4-4-4 mit atmendem Kreis.",
+            "exhaleSeconds": 4,
+            "holdInSeconds": 4,
+            "inhaleSeconds": 4,
+            "holdOutSeconds": 4
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235006"
+      }
+    }
+  ]
+}

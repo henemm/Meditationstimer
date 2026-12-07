@@ -1,0 +1,583 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-muskelentspannung.json: Muskelentspannung: 12 Stille-Abschnitte, je Körperteil anspannen 5 s und lösen 20 s mit Satz, leise Glocke am Anfang, Schlussgong, 150 s (S5, #212).",
+  "formatVersion": 2,
+  "step": "S5",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "title",
+    "text",
+    "seconds",
+    "bell",
+    "atStart",
+    "soft",
+    "endGong"
+  ],
+  "input": {
+    "name": "Muskelentspannung",
+    "symbol": "💪",
+    "description": "Sechs Körperteile anspannen und lösen.",
+    "endGong": true,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Hände anspannen",
+        "text": "Spanne die Hände zu Fäusten fest an und halte.",
+        "seconds": 5,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Hände lösen",
+        "text": "Lass los und spüre, wie die Spannung aus den Händen weicht.",
+        "seconds": 20,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Arme anspannen",
+        "text": "Spanne die Oberarme fest an und halte.",
+        "seconds": 5,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Arme lösen",
+        "text": "Lass los und spüre, wie die Spannung aus den Armen weicht.",
+        "seconds": 20,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Gesicht anspannen",
+        "text": "Spanne das Gesicht fest an und halte.",
+        "seconds": 5,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Gesicht lösen",
+        "text": "Lass los und spüre, wie die Spannung aus dem Gesicht weicht.",
+        "seconds": 20,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Schultern anspannen",
+        "text": "Spanne die Schultern hoch zu den Ohren fest an und halte.",
+        "seconds": 5,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Schultern lösen",
+        "text": "Lass los und spüre, wie die Spannung aus den Schultern weicht.",
+        "seconds": 20,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Bauch anspannen",
+        "text": "Spanne den Bauch fest an und halte.",
+        "seconds": 5,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Bauch lösen",
+        "text": "Lass los und spüre, wie die Spannung aus dem Bauch weicht.",
+        "seconds": 20,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Beine anspannen",
+        "text": "Spanne die Beine und Füße fest an und halte.",
+        "seconds": 5,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Beine lösen",
+        "text": "Lass los und spüre, wie die Spannung aus den Beinen weicht.",
+        "seconds": 20,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      }
+    ],
+    "why": "Kurze progressive Muskelentspannung."
+  },
+  "delivery": {
+    "why": "Kurze progressive Muskelentspannung.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Muskelentspannung",
+        "itemId": "claude.zusatz-s5-muskelentspannung",
+        "symbol": "💪",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spanne die Hände zu Fäusten fest an und halte.",
+            "type": "silence",
+            "title": "Hände anspannen",
+            "seconds": 5
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass los und spüre, wie die Spannung aus den Händen weicht.",
+            "type": "silence",
+            "title": "Hände lösen",
+            "seconds": 20
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spanne die Oberarme fest an und halte.",
+            "type": "silence",
+            "title": "Arme anspannen",
+            "seconds": 5
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass los und spüre, wie die Spannung aus den Armen weicht.",
+            "type": "silence",
+            "title": "Arme lösen",
+            "seconds": 20
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spanne das Gesicht fest an und halte.",
+            "type": "silence",
+            "title": "Gesicht anspannen",
+            "seconds": 5
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass los und spüre, wie die Spannung aus dem Gesicht weicht.",
+            "type": "silence",
+            "title": "Gesicht lösen",
+            "seconds": 20
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spanne die Schultern hoch zu den Ohren fest an und halte.",
+            "type": "silence",
+            "title": "Schultern anspannen",
+            "seconds": 5
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass los und spüre, wie die Spannung aus den Schultern weicht.",
+            "type": "silence",
+            "title": "Schultern lösen",
+            "seconds": 20
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spanne den Bauch fest an und halte.",
+            "type": "silence",
+            "title": "Bauch anspannen",
+            "seconds": 5
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass los und spüre, wie die Spannung aus dem Bauch weicht.",
+            "type": "silence",
+            "title": "Bauch lösen",
+            "seconds": 20
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spanne die Beine und Füße fest an und halte.",
+            "type": "silence",
+            "title": "Beine anspannen",
+            "seconds": 5
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass los und spüre, wie die Spannung aus den Beinen weicht.",
+            "type": "silence",
+            "title": "Beine lösen",
+            "seconds": 20
+          }
+        ],
+        "description": "Sechs Körperteile anspannen und lösen."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235012"
+  },
+  "variants": [
+    {
+      "name": "titel-fehlt",
+      "change": {
+        "path": "sections.0.title",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Kurze progressive Muskelentspannung.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Muskelentspannung",
+            "itemId": "claude.zusatz-s5-muskelentspannung",
+            "symbol": "💪",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Hände zu Fäusten fest an und halte.",
+                "type": "silence",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Händen weicht.",
+                "type": "silence",
+                "title": "Hände lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Oberarme fest an und halte.",
+                "type": "silence",
+                "title": "Arme anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Armen weicht.",
+                "type": "silence",
+                "title": "Arme lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne das Gesicht fest an und halte.",
+                "type": "silence",
+                "title": "Gesicht anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus dem Gesicht weicht.",
+                "type": "silence",
+                "title": "Gesicht lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Schultern hoch zu den Ohren fest an und halte.",
+                "type": "silence",
+                "title": "Schultern anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Schultern weicht.",
+                "type": "silence",
+                "title": "Schultern lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne den Bauch fest an und halte.",
+                "type": "silence",
+                "title": "Bauch anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus dem Bauch weicht.",
+                "type": "silence",
+                "title": "Bauch lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Beine und Füße fest an und halte.",
+                "type": "silence",
+                "title": "Beine anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Beinen weicht.",
+                "type": "silence",
+                "title": "Beine lösen",
+                "seconds": 20
+              }
+            ],
+            "description": "Sechs Körperteile anspannen und lösen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235012"
+      }
+    },
+    {
+      "name": "bell-soft-false",
+      "change": {
+        "path": "sections.0.bell.soft",
+        "value": false
+      },
+      "delivery": {
+        "why": "Kurze progressive Muskelentspannung.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Muskelentspannung",
+            "itemId": "claude.zusatz-s5-muskelentspannung",
+            "symbol": "💪",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": false,
+                  "atStart": true
+                },
+                "text": "Spanne die Hände zu Fäusten fest an und halte.",
+                "type": "silence",
+                "title": "Hände anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Händen weicht.",
+                "type": "silence",
+                "title": "Hände lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Oberarme fest an und halte.",
+                "type": "silence",
+                "title": "Arme anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Armen weicht.",
+                "type": "silence",
+                "title": "Arme lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne das Gesicht fest an und halte.",
+                "type": "silence",
+                "title": "Gesicht anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus dem Gesicht weicht.",
+                "type": "silence",
+                "title": "Gesicht lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Schultern hoch zu den Ohren fest an und halte.",
+                "type": "silence",
+                "title": "Schultern anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Schultern weicht.",
+                "type": "silence",
+                "title": "Schultern lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne den Bauch fest an und halte.",
+                "type": "silence",
+                "title": "Bauch anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus dem Bauch weicht.",
+                "type": "silence",
+                "title": "Bauch lösen",
+                "seconds": 20
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spanne die Beine und Füße fest an und halte.",
+                "type": "silence",
+                "title": "Beine anspannen",
+                "seconds": 5
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass los und spüre, wie die Spannung aus den Beinen weicht.",
+                "type": "silence",
+                "title": "Beine lösen",
+                "seconds": 20
+              }
+            ],
+            "description": "Sechs Körperteile anspannen und lösen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235012"
+      }
+    }
+  ]
+}

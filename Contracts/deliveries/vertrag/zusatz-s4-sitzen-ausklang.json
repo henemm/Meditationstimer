@@ -1,0 +1,195 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-sitzen-ausklang.json: 20 Minuten sitzen mit Ausklang: Atem 4-0-6 mal 10, Stille 20 min mit Glocke alle zehn Minuten, Ausklang 2 min, 1420 s (S4, #211).",
+  "formatVersion": 2,
+  "step": "S4",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "title",
+    "seconds",
+    "bell",
+    "atStart",
+    "everyMinutes",
+    "endGong"
+  ],
+  "input": {
+    "name": "20 Minuten sitzen mit Ausklang",
+    "symbol": "🪷",
+    "description": "Erst ankommen mit ruhigem Atem, dann sitzen und ausklingen.",
+    "endGong": true,
+    "sections": [
+      {
+        "title": "Ankommen",
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "rounds": 10
+      },
+      {
+        "type": "silence",
+        "title": "Sitzen",
+        "seconds": 1200,
+        "bell": {
+          "atStart": true,
+          "everyMinutes": 10
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Ausklang",
+        "seconds": 120,
+        "bell": {
+          "atStart": true
+        }
+      }
+    ],
+    "why": "Ankommen, sitzen, ausklingen."
+  },
+  "delivery": {
+    "why": "Ankommen, sitzen, ausklingen.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "20 Minuten sitzen mit Ausklang",
+        "itemId": "claude.zusatz-s4-sitzen-ausklang",
+        "symbol": "🪷",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "title": "Ankommen",
+            "rounds": 10,
+            "exhaleSeconds": 6,
+            "inhaleSeconds": 4
+          },
+          {
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 10
+            },
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 1200
+          },
+          {
+            "bell": {
+              "atStart": true
+            },
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 120
+          }
+        ],
+        "description": "Erst ankommen mit ruhigem Atem, dann sitzen und ausklingen."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235008"
+  },
+  "variants": [
+    {
+      "name": "endgong-false",
+      "change": {
+        "path": "endGong",
+        "value": false
+      },
+      "delivery": {
+        "why": "Ankommen, sitzen, ausklingen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "20 Minuten sitzen mit Ausklang",
+            "itemId": "claude.zusatz-s4-sitzen-ausklang",
+            "symbol": "🪷",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "title": "Ankommen",
+                "rounds": 10,
+                "exhaleSeconds": 6,
+                "inhaleSeconds": 4
+              },
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 10
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1200
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Erst ankommen mit ruhigem Atem, dann sitzen und ausklingen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235008"
+      }
+    },
+    {
+      "name": "titel-anders",
+      "change": {
+        "path": "sections.1.title",
+        "value": "Still sitzen"
+      },
+      "delivery": {
+        "why": "Ankommen, sitzen, ausklingen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "20 Minuten sitzen mit Ausklang",
+            "itemId": "claude.zusatz-s4-sitzen-ausklang",
+            "symbol": "🪷",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "title": "Ankommen",
+                "rounds": 10,
+                "exhaleSeconds": 6,
+                "inhaleSeconds": 4
+              },
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 10
+                },
+                "type": "silence",
+                "title": "Still sitzen",
+                "seconds": 1200
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Erst ankommen mit ruhigem Atem, dann sitzen und ausklingen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235008"
+      }
+    }
+  ]
+}

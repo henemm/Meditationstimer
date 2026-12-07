@@ -97,5 +97,745 @@
       }
     ],
     "why": "Ruhige Körperreise zum Einschlafen."
+  },
+  "delivery": {
+    "why": "Ruhige Körperreise zum Einschlafen.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Körperreise am Abend",
+        "itemId": "claude.s5-koerperreise-am-abend",
+        "symbol": "🌙",
+        "endGong": false,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spüre das Gewicht deiner Füße.",
+            "type": "silence",
+            "title": "Füße",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass die Waden schwer und weich werden.",
+            "type": "silence",
+            "title": "Unterschenkel",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spüre, wie die Oberschenkel aufliegen.",
+            "type": "silence",
+            "title": "Oberschenkel",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass das Becken ganz in die Unterlage sinken.",
+            "type": "silence",
+            "title": "Becken",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+            "type": "silence",
+            "title": "Bauch und Brust",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Spüre die Wärme in Armen und Händen.",
+            "type": "silence",
+            "title": "Arme und Hände",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Lass Schultern und Nacken los.",
+            "type": "silence",
+            "title": "Schultern und Nacken",
+            "seconds": 90
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Nimm den ganzen Körper als Einheit wahr.",
+            "type": "silence",
+            "title": "Ganzer Körper",
+            "seconds": 90
+          }
+        ],
+        "description": "Acht Stationen durch den Körper."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+  },
+  "variants": [
+    {
+      "name": "text-fehlt",
+      "change": {
+        "path": "sections.0.text",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Ruhige Körperreise zum Einschlafen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Körperreise am Abend",
+            "itemId": "claude.s5-koerperreise-am-abend",
+            "symbol": "🌙",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Füße",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass die Waden schwer und weich werden.",
+                "type": "silence",
+                "title": "Unterschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre, wie die Oberschenkel aufliegen.",
+                "type": "silence",
+                "title": "Oberschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass das Becken ganz in die Unterlage sinken.",
+                "type": "silence",
+                "title": "Becken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+                "type": "silence",
+                "title": "Bauch und Brust",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre die Wärme in Armen und Händen.",
+                "type": "silence",
+                "title": "Arme und Hände",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass Schultern und Nacken los.",
+                "type": "silence",
+                "title": "Schultern und Nacken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Nimm den ganzen Körper als Einheit wahr.",
+                "type": "silence",
+                "title": "Ganzer Körper",
+                "seconds": 90
+              }
+            ],
+            "description": "Acht Stationen durch den Körper."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+      }
+    },
+    {
+      "name": "titel-fehlt",
+      "change": {
+        "path": "sections.0.title",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Ruhige Körperreise zum Einschlafen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Körperreise am Abend",
+            "itemId": "claude.s5-koerperreise-am-abend",
+            "symbol": "🌙",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre das Gewicht deiner Füße.",
+                "type": "silence",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass die Waden schwer und weich werden.",
+                "type": "silence",
+                "title": "Unterschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre, wie die Oberschenkel aufliegen.",
+                "type": "silence",
+                "title": "Oberschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass das Becken ganz in die Unterlage sinken.",
+                "type": "silence",
+                "title": "Becken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+                "type": "silence",
+                "title": "Bauch und Brust",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre die Wärme in Armen und Händen.",
+                "type": "silence",
+                "title": "Arme und Hände",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass Schultern und Nacken los.",
+                "type": "silence",
+                "title": "Schultern und Nacken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Nimm den ganzen Körper als Einheit wahr.",
+                "type": "silence",
+                "title": "Ganzer Körper",
+                "seconds": 90
+              }
+            ],
+            "description": "Acht Stationen durch den Körper."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+      }
+    },
+    {
+      "name": "bell-soft-false",
+      "change": {
+        "path": "sections.0.bell.soft",
+        "value": false
+      },
+      "delivery": {
+        "why": "Ruhige Körperreise zum Einschlafen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Körperreise am Abend",
+            "itemId": "claude.s5-koerperreise-am-abend",
+            "symbol": "🌙",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": false,
+                  "atStart": true
+                },
+                "text": "Spüre das Gewicht deiner Füße.",
+                "type": "silence",
+                "title": "Füße",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass die Waden schwer und weich werden.",
+                "type": "silence",
+                "title": "Unterschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre, wie die Oberschenkel aufliegen.",
+                "type": "silence",
+                "title": "Oberschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass das Becken ganz in die Unterlage sinken.",
+                "type": "silence",
+                "title": "Becken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+                "type": "silence",
+                "title": "Bauch und Brust",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre die Wärme in Armen und Händen.",
+                "type": "silence",
+                "title": "Arme und Hände",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass Schultern und Nacken los.",
+                "type": "silence",
+                "title": "Schultern und Nacken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Nimm den ganzen Körper als Einheit wahr.",
+                "type": "silence",
+                "title": "Ganzer Körper",
+                "seconds": 90
+              }
+            ],
+            "description": "Acht Stationen durch den Körper."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+      }
+    },
+    {
+      "name": "endgong-true",
+      "change": {
+        "path": "endGong",
+        "value": true
+      },
+      "delivery": {
+        "why": "Ruhige Körperreise zum Einschlafen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Körperreise am Abend",
+            "itemId": "claude.s5-koerperreise-am-abend",
+            "symbol": "🌙",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre das Gewicht deiner Füße.",
+                "type": "silence",
+                "title": "Füße",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass die Waden schwer und weich werden.",
+                "type": "silence",
+                "title": "Unterschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre, wie die Oberschenkel aufliegen.",
+                "type": "silence",
+                "title": "Oberschenkel",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass das Becken ganz in die Unterlage sinken.",
+                "type": "silence",
+                "title": "Becken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+                "type": "silence",
+                "title": "Bauch und Brust",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Spüre die Wärme in Armen und Händen.",
+                "type": "silence",
+                "title": "Arme und Hände",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Lass Schultern und Nacken los.",
+                "type": "silence",
+                "title": "Schultern und Nacken",
+                "seconds": 90
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Nimm den ganzen Körper als Einheit wahr.",
+                "type": "silence",
+                "title": "Ganzer Körper",
+                "seconds": 90
+              }
+            ],
+            "description": "Acht Stationen durch den Körper."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Kürzere Stationen zum Einschlafen.",
+      "fields": {
+        "name": "Körperreise kurz",
+        "symbol": "🌙",
+        "description": "Acht Stationen durch den Körper.",
+        "endGong": false,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Füße",
+            "text": "Spüre das Gewicht deiner Füße.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Unterschenkel",
+            "text": "Lass die Waden schwer und weich werden.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Oberschenkel",
+            "text": "Spüre, wie die Oberschenkel aufliegen.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Becken",
+            "text": "Lass das Becken ganz in die Unterlage sinken.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Bauch und Brust",
+            "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Arme und Hände",
+            "text": "Spüre die Wärme in Armen und Händen.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Schultern und Nacken",
+            "text": "Lass Schultern und Nacken los.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ganzer Körper",
+            "text": "Nimm den ganzen Körper als Einheit wahr.",
+            "seconds": 60,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "why": "Kürzere Stationen zum Einschlafen.",
+      "items": [
+        {
+          "kind": "breath",
+          "name": "Körperreise kurz",
+          "itemId": "claude.s5-koerperreise-am-abend",
+          "symbol": "🌙",
+          "endGong": false,
+          "revision": 2,
+          "sections": [
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Spüre das Gewicht deiner Füße.",
+              "type": "silence",
+              "title": "Füße",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Lass die Waden schwer und weich werden.",
+              "type": "silence",
+              "title": "Unterschenkel",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Spüre, wie die Oberschenkel aufliegen.",
+              "type": "silence",
+              "title": "Oberschenkel",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Lass das Becken ganz in die Unterlage sinken.",
+              "type": "silence",
+              "title": "Becken",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Beobachte, wie sich der Atem in Bauch und Brust bewegt.",
+              "type": "silence",
+              "title": "Bauch und Brust",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Spüre die Wärme in Armen und Händen.",
+              "type": "silence",
+              "title": "Arme und Hände",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Lass Schultern und Nacken los.",
+              "type": "silence",
+              "title": "Schultern und Nacken",
+              "seconds": 60
+            },
+            {
+              "bell": {
+                "soft": true,
+                "atStart": true
+              },
+              "text": "Nimm den ganzen Körper als Einheit wahr.",
+              "type": "silence",
+              "title": "Ganzer Körper",
+              "seconds": 60
+            }
+          ],
+          "description": "Acht Stationen durch den Körper."
+        }
+      ],
+      "format": "hhhaven.delivery/2",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Körperreise am Abend nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Körperreise am Abend nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.s5-koerperreise-am-abend"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235002"
+    }
   }
 }
