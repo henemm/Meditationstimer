@@ -153,8 +153,20 @@ gilt wie ein Akzeptanzkriterium. Die Abschnitte 1 bis 6 sind umgesetzt (Stand a9
   Überspringen, Schließen, Countdown-Text, Ring-Text, Abschnitt-Zähler im Training; Zeile „je Seite“ und Fußzeile im
   Schritt-Editor. Systemdialoge (Health, Mitteilungen) laufen weiter über `HealthSheetHelper`.
 - Ein Test, dessen Gegenstand die Übersetzung selbst ist (z. B. englische Katalognamen), kann nicht ohne Sprache
-  laufen: Er wird auf Unit-Ebene verlegt (Namensauflösung je Sprache) oder bleibt mit Namen und Grund im
-  Abschlusskommentar stehen.
+  laufen: Er wird auf Unit-Ebene verlegt (Namensauflösung bzw. Text je Sprache aus der Übersetzungsdatei). Auf
+  UI-Ebene bleibt in diesem Bereich **kein** Test mit erzwungener Sprache oder Textsuche zurück (D9 ohne Ausnahme);
+  der Abschlusskommentar nennt je verlegtem Test den alten und den neuen Namen.
+
+- **Automatischer Nachweis für D9 (Nachtrag 2):** neues Prüfskript `Tests/release/test-234-sprache.sh` (Muster
+  `Tests/release/test-178-umfang.sh`), zuerst rot, am Ende grün. Es schlägt fehl, wenn in den oben genannten zehn
+  Dateien oder in `KetteWorkoutUITests.swift` (a) `-AppleLanguages` oder `-AppleLocale` vorkommt, (b) ein Element über
+  ein Text-Prädikat gesucht wird (`label ==`, `label CONTAINS`, `label BEGINSWITH`, `label MATCHES`) oder (c) ein
+  Element über einen festen Text angesprochen wird (`buttons["…"]`, `staticTexts["…"]`, `textFields["…"]` mit einem
+  Literal, das keine Kennung mit Punkt ist). Erlaubt bleiben Vergleiche mit Werten aus der Lieferung, Ziffern und
+  Kennungen. Für die Atem-Fälle in `ClaudeSpeichernUITests` und `ClaudeKennzeichenUITests` (Bereich Meditation,
+  Schnitt 3 #235) führt das Skript eine namentliche Liste der ausgenommenen Testmethoden; sie steht im
+  Abschlusskommentar. Eigene Hinweisfenster der App (Health-Freigabe vor dem Training) spricht der Test über das
+  Fenster und die Position des Knopfs an, nicht über den Wortlaut.
 
 ### 9. Kein stilles Überspringen, Nebenbefunde
 
@@ -171,18 +183,72 @@ gilt wie ein Akzeptanzkriterium. Die Abschnitte 1 bis 6 sind umgesetzt (Stand a9
 Die Aussage unten „bestehende Workout-Tests unverändert“ gilt damit für ihren Inhalt, nicht für Sprache und Suchweg.
 Reihenfolge der Umsetzung: erst Abschnitt 7 (Paare und Dienst rot → grün, dann App), danach Abschnitt 8.
 
+## Nachtrag 2, 2026-12-07 abends: Formprüfung kennt `exercise_define` nicht (Meldung nach Abschnitt 7)
+
+Gemeldet wie in Abschnitt 7 verlangt, nichts umgangen (Developer-Lauf ohne Schreibschritt angehalten). Befund:
+
+- `server/test/vertrag.test.ts` (Zeile 32/115) und `Scripts/test-vertrag.sh` (Zeile 189/203) führen `exercise_define`
+  nicht in der Liste der Lieferwerkzeuge; ein Übungs-Paar fällt als „kein Lieferwerkzeug“ durch.
+- `vertrag.test.ts` prüft Paare ohne Bestand an gelieferten Übungen (Zeile 176 `validateDelivery` ohne Kontext, Zeile
+  218 Annahme über `withStock` aus `server/test/s10-stock.ts`, das nur Atem, Programm und Tracker kennt); ein Programm
+  mit `exerciseId` `claude.*` fällt als „Übung unbekannt“ durch.
+- `DOCS/vertrag/felder.json` kennt `nameEn`, `category`, `effect`, `instructions`, `notes` nicht.
+
+Entscheidung (Tech Lead dieser Sitzung): Die Prüfung wird **erweitert**, nicht umgangen. Der Grund für das Tabu war die
+parallel laufende Arbeit an S10 #178; sie ist ausgeliefert und eingearbeitet. Mit der Sitzung zu #233 abgestimmt
+(2026-12-07): Sie fasst die vier Dateien nicht an; Bedingung von dort: nur additiv, Prüfung von Dateiname und Schritt
+(um Zeile 123) und `builtin.noalc` ohne Kontext bleiben wie sie sind.
+
+### 10. Erlaubte Änderungen an der Formprüfung (nur additiv)
+
+- `server/test/vertrag.test.ts` und `Scripts/test-vertrag.sh`: `exercise_define` in die Liste der Lieferwerkzeuge.
+- `server/test/vertrag.test.ts`, `server/test/s10-stock.ts`: Übungen aus den Übungs-Paaren unter `vertrag/` zählen als
+  Bestand bzw. Prüfkontext (bekannte Übungen), so wie heute Atem, Programm und Tracker. Keine bestehende Zusicherung
+  wird gelockert oder entfernt; alle bisherigen Fälle bleiben grün (Gegenprobe: Zahl der Tests vorher ≤ nachher).
+- `DOCS/vertrag/felder.json` und `DOCS/vertrag/lieferformat.md` (nur Abschnitt „Workout“): die fünf Feldnamen der Übung
+  mit Rückbezug, dazu der Verweis auf die zwei neuen Paare.
+- Alles andere von S10 bleibt unberührt (`LoeschenRueckfrageUITests.swift`, `ReminderListUITests.swift`, `s10-*.json`,
+  Erinnerungs-Tests, Abschnitt „Erinnerung“). `server/src/**` bleibt unverändert.
+
+### 11. Befunde der Bestandsaufnahme (vor dem ersten Test bekannt, als Erwartung festgehalten)
+
+- **`nameEn` wirkt in der App nicht** (wird gelesen und gespeichert, aber nie angezeigt). Das ist ein echter Fehler im
+  Sinn von Abschnitt 3: Der Unit-Test aus Abschnitt 7 (Name bei englischer App-Sprache) ist zuerst rot; behoben wird in
+  der Namensauflösung der gelieferten Übung (fehlt `nameEn`, gilt `name`). Bleibt in der Grenze (App-Code ≤ 250 Zeilen).
+- **`notes`** wird im Übungs-Blatt angezeigt, hat aber keine Kennung; **Kategorie** ebenso. Beide bekommen eine Kennung
+  (`exerciseDetail.notes`, `exerciseDetail.category`) und je einen benannten UI-Test (`testNotizenWirkenImUebungsBlatt`,
+  `testKategorieWirktImUebungsBlatt`).
+- **`package`** ist in der App nirgends sichtbar (gewollt, „kein Hinweis von Claude“); es wirkt nur intern (Rücknahme
+  je Paket). Beleg im Abschlusskommentar statt Wirkungstest in der Oberfläche; die Abwesenheit prüft der Bestand
+  `ClaudeKennzeichenUITests`.
+- **Abschnitt 8, Umfang:** Es fehlen mehr Kennungen als geschätzt (rund 20 Stellen, je eine Zeile: Trainingskarte,
+  Countdown, Schritt-Editor, Programm-Editor, Info-Blatt, Übungs-Blatt, Health-Hinweise der App, freier Start).
+  Erwartet 25 bis 40 Zeilen App-Code, keine neue Datei, kein sichtbarer Unterschied.
+- **Abschnitt 8, Texte als Gegenstand:** Wo ein Test nur einen **Wechsel** prüfen will (Seite rechts → links, Pause →
+  Weiter, Rundenzeile), prüft er künftig Ziffern, das Vorhandensein der Kennung oder dass sich der Wert ändert, nicht den
+  Wortlaut. Wo der Wortlaut selbst der Gegenstand ist (Beschriftung des Hinweisfelds deutsch/englisch, „keine englischen
+  Katalognamen“, „je Seite“, englische Fassung des Info-Blatts), wandert die Prüfung vollständig auf Unit-Ebene (Text je
+  Sprache aus der Übersetzungsdatei); auf UI-Ebene bleibt keine Ausnahme (D9). Die Abwesenheit eines Hinweises „von
+  Claude“ wird auf UI-Ebene über die Abwesenheit der Kennungen geprüft, der Wortlaut je Sprache auf Unit-Ebene.
+  `WorkoutSoundUITests` erzwingt keine Sprache, sucht aber Text; es wird wie die anderen bereinigt. Systemdialoge von
+  iOS (Health, Mitteilungen) sind keine Oberfläche der App und laufen weiter über `HealthSheetHelper`, der beide
+  Sprachen bedient, ohne eine zu erzwingen.
+
 ## Was darf sich nicht ändern
 
-- Dateien von S10 #178: `server/test/vertrag.test.ts`, `Scripts/test-vertrag.sh`, `LoeschenRueckfrageUITests.swift`,
-  `ReminderListUITests.swift`, `s10-*.json`, Erinnerungs-Tests; Abschnitt „Erinnerung“ im Vertrag.
+- Dateien von S10 #178: `LoeschenRueckfrageUITests.swift`, `ReminderListUITests.swift`, `s10-*.json`,
+  Erinnerungs-Tests; Abschnitt „Erinnerung“ im Vertrag. `server/test/vertrag.test.ts` und `Scripts/test-vertrag.sh` nur
+  additiv nach Abschnitt 10.
 - Dateien von Schnitt 1 #233: `server/test/kette.ts`, `kette-geruest.test.ts`, `ChainDelivery.swift`, Gewohnheiten-Paare,
   `ChallengeTodayCard.swift`, `TrackerRow.swift`, Abschnitt „Gewohnheiten“ im Vertrag.
 - Dateien unter `Contracts/deliveries/valid/` und die bestehenden Workout-Tests (D7): unverändert grün.
-- Verhalten des Dienstes und der App: keine Änderung außer den drei Kennungen.
+- Verhalten des Dienstes und der App: keine Änderung außer Kennungen (Abschnitte 3, 8, 11) und der Anzeige von
+  `nameEn` (Abschnitt 11).
 
 ## Prüfung (alles automatisch)
 
-1. `server/`: `npm run test:local`, Zahl der Tests im Protokoll; `Scripts/test-vertrag.sh` grün (ohne Änderung).
+1. `server/`: `npm run test:local`, Zahl der Tests im Protokoll; `Scripts/test-vertrag.sh` grün (Änderung nur nach
+   Abschnitt 10); `Tests/release/test-234-sprache.sh` grün (D9).
 2. Unit-Suite komplett, `Executed N tests`.
 3. UI: `KetteWorkoutUITests/` und die bestehenden Workout-Klassen (`WorkoutTeileUITests/`, `WorkoutHintUITests/`,
    `WorkoutRepsUITests/`, `WorkoutSidesUITests/`) mit `UITEST_NO_RETRY=1`; vorher Sperrdateien prüfen und warten.
