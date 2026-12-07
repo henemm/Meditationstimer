@@ -1,0 +1,31 @@
+     0  Meditationstimer iOS/Models/ClaudeTrackerGateway.swift
+     0  Meditationstimer iOS/Models/ClaudeStore.swift
+     0  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+     0  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+     0  Meditationstimer iOS/Tabs/TrackerTab.swift
+     App-Code gesamt: 0 Zeilen (Grenze 250)
+FAIL kein App-Code geändert (Nebenbefunde fehlen noch)
+ok   Umfang höchstens 250 Zeilen
+     geänderte App-Dateien: 0 (Grenze 5)
+FAIL keine App-Datei geändert (Nebenbefunde fehlen noch)
+ok   höchstens 5 App-Dateien
+ok   nur Dateien der Scope-Tabelle
+ok   unverändert: server/test/vertrag.test.ts
+ok   unverändert: Scripts/test-vertrag.sh
+ok   unverändert: server/test/mcp-reminder.test.ts
+ok   unverändert: LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderListUITests.swift
+ok   unverändert: LeanHealthTimerUITests/DeleteConfirmHelper.swift
+ok   unverändert: Contracts/deliveries/vertrag/s10-*.json
+ok   unverändert: LeanHealthTimerUITests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/SmartReminderEngine*
+ok   LeanHealthTimerUITests/KarteWocheUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KarteWocheUITests.swift sucht kein "Löschen"
+ok   LeanHealthTimerUITests/KarteWocheUITests.swift nutzt challengeMenuDelete_
+ok   LeanHealthTimerUITests/KarteWocheUITests.swift nutzt challengeDeleteConfirm_
+FAIL server/test/kette.ts fehlt
+FAIL Contracts/deliveries/invalid/breath-untiltap-in-silence.json fehlt
+FAIL CLAUDE.md nennt UITEST_SEED_DAYS_AGO nicht
+ok   run-uitests.sh kennt UITEST_NO_RETRY und UITEST_ITERATIONS
+5 Prüfung(en) fehlgeschlagen

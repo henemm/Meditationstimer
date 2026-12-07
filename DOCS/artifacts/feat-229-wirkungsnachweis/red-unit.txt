@@ -1,0 +1,11 @@
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis/LeanHealthTimerTests/ClaudeMeditationSilenceTests.swift:185: error: -[LeanHealthTimerTests.ClaudeMeditationSilenceTests testReaderRejectsStilleBisTippen] : XCTUnwrap failed: expected non-nil value of type "Data" - Datei invalid/breath-untiltap-in-silence.json fehlt
+Test Case '-[LeanHealthTimerTests.ClaudeMeditationSilenceTests testReaderRejectsStilleBisTippen]' failed (0.508 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.508 (0.509) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift:811: error: -[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejectedWithOwnCode] : XCTAssertEqual failed: ("TRACKER_SAVE_FAILED") is not equal to ("ANSWER_TYPE_CHANGED") - Eigener Code statt TRACKER_SAVE_FAILED
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift:812: error: -[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejectedWithOwnCode] : XCTAssertTrue failed - Text nennt das Feld answer.type: Die Gewohnheit ließ sich nicht speichern; bitte später neu liefern.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis/LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift:813: error: -[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejectedWithOwnCode] : XCTAssertFalse failed - Irrefuehrender Text darf nicht mehr stehen: Die Gewohnheit ließ sich nicht speichern; bitte später neu liefern.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejectedWithOwnCode]' failed (0.084 seconds).
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.084 (0.084) seconds
+	 Executed 2 tests, with 4 failures (0 unexpected) in 0.592 (0.595) seconds
+	 Executed 2 tests, with 4 failures (0 unexpected) in 0.592 (0.597) seconds
+** TEST FAILED **

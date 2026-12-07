@@ -1,0 +1,29 @@
+2026-12-07T04:14:48.830Z listening
+2026-12-07T04:14:48.854Z migrated
+✖ hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil (279.971166ms)
+ℹ MESSUNG oauth ttl: Durchläufe=200 größter Abstand interaktion−zeile=1866 ms, kleinster=71 ms, Schranke=1000 ms
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 684.435041
+
+✖ failing tests:
+
+test at test/oauth-interaction.test.ts:272:1
+✖ hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil (279.971166ms)
+  AssertionError [ERR_ASSERTION]: Abstand außerhalb ±1000 ms: größter 1866 ms, kleinster 71 ms
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis/server/test/oauth-interaction.test.ts:292:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

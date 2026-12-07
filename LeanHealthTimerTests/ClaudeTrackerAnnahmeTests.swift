@@ -792,6 +792,30 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         XCTAssertTrue(t.claudeOrigin?.card?.answer.type == .scale)
     }
 
+    /// Verhalten (#229 S0-8, AC-7d): Der Wechsel der Antwortart meldet einen eigenen Ablehnungsgrund: Code
+    /// `ANSWER_TYPE_CHANGED`, Text nennt das Feld `answer.type` und sagt nicht mehr "bitte spaeter neu liefern"
+    /// (das war der irrefuehrende Speicherfehler-Text). Der vorhandene Tracker bleibt unveraendert.
+    func testChangingAnswerTypeIsRejectedWithOwnCode() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "s0-e1"), env), .applied)
+
+        let changed = try cardDelivery(CardTestSupport.schlafCheck, id: "s0-e2") {
+            $0["revision"] = 2
+            $0["answer"] = ["type": "note"]
+        }
+        let result = run(changed, env)
+
+        guard case .rejected(let code, let reason) = result else {
+            return XCTFail("Wechsel der Antwortart muss abgelehnt werden, war \(result)")
+        }
+        XCTAssertEqual(code, "ANSWER_TYPE_CHANGED", "Eigener Code statt TRACKER_SAVE_FAILED")
+        XCTAssertTrue(reason.contains("answer.type"), "Text nennt das Feld answer.type: \(reason)")
+        XCTAssertFalse(reason.contains("später neu liefern"), "Irrefuehrender Text darf nicht mehr stehen: \(reason)")
+        let t = try onlyTracker(env)
+        XCTAssertEqual(t.claudeOrigin?.revision, 1)
+        XCTAssertTrue(t.claudeOrigin?.card?.answer.type == .scale)
+    }
+
     /// Verhalten (AC-8): Zieht Claude die Karte zurueck, ist die Herkunft geloest und die Karte weg; Eintraege bleiben.
     func testWithdrawalReleasesCard() throws {
         let env = try makeEnv()

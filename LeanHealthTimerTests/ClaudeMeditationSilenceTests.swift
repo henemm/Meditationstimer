@@ -173,4 +173,18 @@ final class ClaudeMeditationSilenceTests: XCTestCase {
         XCTAssertThrowsError(try read(envelope(item([]))), "leere Folge muss abgelehnt werden")
         XCTAssertThrowsError(try read(envelope(item([hold]))), "Folge nur aus Halten bis Tippen muss abgelehnt werden")
     }
+
+    // MARK: - #229 S0-9: Stille bis Tippen gibt es nicht
+
+    /// Verhalten (#229 S0-9, AC-12): "Stille bis Tippen" (untilTap im Stille-Abschnitt) wird auch vom Leser der App
+    /// abgelehnt. Die Datei `Contracts/deliveries/invalid/breath-untiltap-in-silence.json` (Beleg am Dienst) wird
+    /// gelesen; fehlt sie, ist der Test rot.
+    func testReaderRejectsStilleBisTippen() throws {
+        let url = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries/invalid/breath-untiltap-in-silence.json").standardized
+        let data = try XCTUnwrap(try? Data(contentsOf: url), "Datei invalid/breath-untiltap-in-silence.json fehlt")
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? Json, "kein JSON-Objekt")
+        let delivery = try XCTUnwrap(root["delivery"] as? Json, "delivery fehlt")
+        XCTAssertThrowsError(try read(delivery), "Stille bis Tippen muss vom Leser abgelehnt werden")
+    }
 }

@@ -185,21 +185,24 @@ async function within<T>(ms: number, work: Promise<T>): Promise<T> {
 }
 
 // Advisory locks are reentrant per session: a pooled connection that still held the lock would report it free.
-// So the probe opens its own new connection. Other test files migrate at the same time and may hold the lock
-// for a moment, so the probe retries briefly.
+// So the probe opens its own new connection. Other test files migrate at the same time and queue for the same
+// cluster-wide lock. A polling pg_try_advisory_lock never queues and starves behind those waiters (it failed
+// whenever all test files ran in parallel), so the probe waits in line like they do: Postgres serves waiters in
+// order. A lock still held by the failed run is not handed over, and lock_timeout turns that into false. The
+// timeout stays below the pool's idle timeout (10 s), after which pg would close the session and free the lock.
 async function lockIsFree(): Promise<boolean> {
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
   try {
-    for (let attempt = 0; attempt < 50; attempt++) {
-      const result = await client.query("SELECT pg_try_advisory_lock($1) AS got", [MIGRATE_LOCK_ID]);
-      if (result.rows[0].got === true) {
-        await client.query("SELECT pg_advisory_unlock($1)", [MIGRATE_LOCK_ID]);
-        return true;
-      }
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    await client.query("SET lock_timeout = '5s'");
+    try {
+      await client.query("SELECT pg_advisory_lock($1)", [MIGRATE_LOCK_ID]);
+    } catch (error) {
+      if ((error as { code?: string }).code === "55P03") return false;
+      throw error;
     }
-    return false;
+    await client.query("SELECT pg_advisory_unlock($1)", [MIGRATE_LOCK_ID]);
+    return true;
   } finally {
     await client.end();
   }

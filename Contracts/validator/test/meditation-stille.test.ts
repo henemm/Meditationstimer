@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateDelivery } from '../src/index.ts';
-import { breath, delivery, key } from './helpers.ts';
+import { breath, delivery, key, loadExamples } from './helpers.ts';
 
 type Obj = Record<string, unknown>;
 
@@ -173,8 +173,28 @@ test('Stille mit rounds ungültig', () => {
   assert.deepEqual(keys(med([silence(60, { rounds: 2 })])), only('FIELD_UNKNOWN', '/items/0/sections/0'));
 });
 
-test('Stille mit untilTap ungültig', () => {
-  assert.deepEqual(keys(med([silence(60, { untilTap: true })])), only('FIELD_UNKNOWN', '/items/0/sections/0'));
+test('Stille mit untilTap ungültig, Meldung erklärt feste Dauer und nennt den Ausweg', () => {
+  const input = med([silence(60, { untilTap: true })]);
+  assert.deepEqual(keys(input), only('FIELD_UNKNOWN', '/items/0/sections/0'));
+  const [err] = errors(input);
+  assert.match(err!.message, /Stille gibt es nur mit fester Dauer \(„seconds“\)/);
+  assert.match(err!.message, /„Stille bis Tippen“ gibt es nicht/);
+  assert.doesNotMatch(err!.message, /keine Atemzeiten/, 'die irreführende Meldung über Atemzeiten ist weg');
+  assert.match(err!.hint, /Gib „seconds“ an/);
+  assert.match(err!.hint, /„untilTap“: true/);
+  assert.doesNotMatch(err!.hint, /„type“: „breath“/, 'der irreführende Ausweg ist weg');
+});
+
+/** Verhalten: Die Datei unter invalid/ belegt die Abweisung mit Code, Pfad und der neuen Meldung. */
+test('invalid/breath-untiltap-in-silence.json: Datei vorhanden, abgelehnt mit FIELD_UNKNOWN am Abschnitt', () => {
+  const ex = loadExamples('invalid').find((e) => e.file === 'breath-untiltap-in-silence.json');
+  assert.ok(ex, 'Contracts/deliveries/invalid/breath-untiltap-in-silence.json fehlt');
+  assert.deepEqual(ex.expected.errors, [{ code: 'FIELD_UNKNOWN', path: '/items/0/sections/0' }]);
+  assert.equal(typeof ex.expected.schemaRejects, 'boolean', 'schemaRejects muss true oder false sein');
+  const errs = errors(ex.delivery);
+  assert.deepEqual(errs.map(key), only('FIELD_UNKNOWN', '/items/0/sections/0'));
+  assert.match(errs[0]!.message, /Stille gibt es nur mit fester Dauer/);
+  assert.match(ex.expected.reason ?? '', /Stille/);
 });
 
 test('bell im Atem-Abschnitt ungültig, Meldung nennt bell', () => {
