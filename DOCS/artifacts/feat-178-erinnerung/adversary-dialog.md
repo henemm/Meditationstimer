@@ -64,6 +64,8 @@ Eigene Läufe gegen Wegwerf-Postgres (127.0.0.1:55478, danach gestoppt), Zusatzp
 (e) Karte später ergänzt: PROVEN. Probe e1: Tracker ohne Karte, `isError true`; danach Abschrift neu abgelegt und Lieferung mit `text`: `e1 nach Karte isError false`. Umgekehrt (Karte später entfernt, spätere angenommene Revision ohne `text`): Probe e2 gibt `e2 isError … false`, das Kartenziel wird noch angenommen, weil `cardIds` jede Lieferung mit `text` zählt und die höchste Revision nicht bevorzugt. Siehe F008 (LOW). Folge ist kein stilles Planen: die App prüft mit `hasCard` und lehnt mit TARGET_UNKNOWN ab (Unit `ReminderItemIdTests/testCardTargetOnTrackerWithoutCardIsTargetUnknown`).
 (f) Testbestand-Änderung: PROVEN ohne Verfälschung. `withCardDelivery` legt nur bei Trackern mit `text` eine angenommene Lieferung an, sonst nichts (Frühausstieg); die einzigen Aufrufer von `withStock` außerhalb der S10-Tests ist `vertrag.test.ts:148`, dessen Zählungen laufen grün. Volle Suite: `ℹ tests 978 / ℹ pass 977 / ℹ fail 0 / ℹ skipped 1` (übersprungen: „Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder“, besteht schon vorher, vgl. Runde 2); `reminder-s10.test.ts` 12/12; `npx tsc --noEmit` ohne Fehler. Die Zählungen `count(pool) === 0` in den Ablehnungstests laufen grün: `count` zählt alle Lieferungen und ist 0, weil `withStock(…, undefined)` und Tracker ohne Karte keine Zusatzlieferung ablegen; die Fälle, in denen `withStock` eine ablegt (Tracker mit Karte), sind Annahmetests und prüfen keine Null-Zählung.
 
+(g) Vertrag-Doku: PROVEN. Die geänderte Zeile in `DOCS/vertrag/lieferformat.md` (Regel „Bekannt“) stimmt mit dem Verhalten überein: `knownDeliveries` liest die Zustände waiting, claimed, accepted (wartend, abgeholt, angenommen); `cardIds` zählt nur Tracker-Einträge mit `text` und schließt Kennungen aus, die die Abschrift als `withdrawn` führt; die Karte der eigenen Lieferung zählt im Validator (`reminder.ts:23`); das Ergebnis für Tracker ohne Karte oder zurückgenommen ist `TARGET_UNKNOWN` am Pfad `target.itemId` (`messages.ts:109-112`, Ausweg „Kennung prüfen oder zuerst den Tracker mit Karte … liefern“). Nicht dokumentiert ist nur der Randfall F008, der als LOW geführt wird.
+
 Finding:
   ID: F008
   Severity: LOW
@@ -79,6 +81,7 @@ Early-Agreement-Skepsis: Fix und Test wurden nicht nur gelesen; Gegenproben (c),
 Code reference: server/src/write-tools.ts:108 — `cardIds` bildet Kartenwissen aus Lieferungen mit `text` und schließt in der Abschrift zurückgenommene Tracker aus (F005 behoben); F008 (LOW) bleibt für spätere Revision ohne Karte.
 Code reference: server/test/reminder-s10.test.ts:118 — Test „rejects card target on tracker without card“: Pfad `/items/0/target/itemId`, TARGET_UNKNOWN, nichts gespeichert.
 Code reference: server/test/s10-stock.ts:35 — `withCardDelivery` legt Tracker mit Karte als angenommene Lieferung ab, ohne Karten-Tracker nichts.
+Code reference: DOCS/vertrag/lieferformat.md:175 — Regel „Bekannt“ nennt die Kartenregel von `cardIds` (Lieferungen mit `text`, Abschrift withdrawn schließt aus, sonst TARGET_UNKNOWN).
 
 ## Herkunft der Vorbedingungen
 
@@ -270,6 +273,94 @@ Tests: Server 977 bestanden, 0 fehlgeschlagen, 1 übersprungen (bestehend); `rem
 - fp:4245fa16489bbf5215d8e5076919389b91bb4b7fe1d9b0dca31f1e9a37abc16c  Contracts/validator/src/messages.ts
 - fp:0e31c86427d2a4b7ee8b4c56af8fe3b2fb77ee068068cbd9ee9dd800aae2192b  Contracts/validator/src/reminder.ts
 - fp:ba35a711866ef1368745dfa397faac053e315f8ebc4d06ed2eebc9f0969535c2  DOCS/vertrag/lieferformat.md
+- fp:ac9093473f13b61277c7e92da91178f7a0131f9e49c2f8fbdfc81432c7a5a9f0  Meditationstimer iOS/ContentView.swift
+- fp:dbdce824bab158d25fdf14610e062e4d0970595195e38cb9425f7435cc98e610  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+- fp:1b84401a7fdc9995b6c811c87bd586e97e9df7d65ecc2c8cfe0592e46fe23622  Meditationstimer iOS/Models/ClaudeApply.swift
+- fp:3a3135ef9af3cbe1d5acf03e8a5880ee95626338f9effcf5116a1a52a89374b6  Meditationstimer iOS/Models/ClaudeDelivery.swift
+- fp:438d0bdd655f118d5d3f9bf2f7570f85d81846ede5a8f4c96daf28c221df8e43  Meditationstimer iOS/Models/ClaudeTrackerGateway.swift
+- fp:9026c52267abd98dfa7ba5141a6e0e38c2017681f886105a4853dfb88893f640  Meditationstimer iOS/Models/ReminderRoute.swift
+- fp:7cde38b6d16884b30df2f3c83b76624c24b23641d07c13ede509d13c81a18ceb  Meditationstimer iOS/Models/SessionDiary.swift
+- fp:558c13228e32faf0a31cc1e034e63a05ddbfc1127fd15210ceb469ef5f96c34b  Meditationstimer iOS/Models/SmartReminder.swift
+- fp:267a357d637c974b27ea0dcc3fcf47fce3b40d8c9a848fde4412ed867cecd125  Meditationstimer iOS/SmartReminderEngine.swift
+- fp:f211e856835bb288de948004cad7f508fdf07f98abeb77cbda1c2023f0731b55  Meditationstimer iOS/SmartRemindersView.swift
+- fp:f54d78e77e7ab551b6b30b0f31d5e942fe523f1233716f4f589cbd15a25fef80  Meditationstimer iOS/Tabs/MeditationTab.swift
+- fp:f54d78e77e7ab551b6b30b0f31d5e942fe523f1233716f4f589cbd15a25fef80  Meditationstimer iOS/Tabs/WorkoutTab.swift
+- fp:356e1dd780c50e4b24c7e3e6edb96f5b740a85eaf258500324e40c51c5aeafd6  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- fp:c8704a3061fa91ffac9d7a06cc863f5a3bace2f2113a18150e7d09dcf667f886  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- fp:d116272a8c155fefb6e5fff7eb05bc904b6cd8b19d618b2ee1c74c2a0e2bd8a4  Scripts/test-vertrag.sh
+- fp:fd5bad682fc38055bdf84db8c0504d214a918682de6bd8a715c1de37cdfaa595  Tests/release/test-178-umfang.sh
+- fp:c7b9ee7d4384c69bd92e7bc4834d420a24171fbc08281021c3dc5524bda26d19  server/src/forms.ts
+- fp:5d1bcfdaaa5e03480971fa66f3033d3410ec5b34aeb84e1d255db30d1e0ff967  server/src/mcp.ts
+- fp:eab68f1143c47ac3d873b46d3c8f3db222350dc2cf9d6d341fd2b651c42fff4e  server/src/write-tools.ts
+- fp:7228f8f58347804d2fb69a85a2241bec58bebd15eac002360d441a76dc6be293  server/test/reminder-s10.test.ts
+- fp:6e6722fca82907cdb141e525a73ed5e5ea0c7a9320b287c66350fa724dc9e797  server/test/s10-stock.ts
+- fp:0ededb74cf2ba9e622dca3e3ed5418cabd479962ae0b0aaa2b72618850df6273  server/test/vertrag.test.ts
+
+## Geprüfte Dateien
+
+- sha256:882b91a8d9a10f1fb6436f9fa529b008efa18452ed0233b711f5a0d6c79c2ac9  CLAUDE.md
+- sha256:ce4ef12f23e124ed2da47673471e3303ba6b598a0943e55a55d881950beb12cf  Contracts/validator/src/index.ts
+- sha256:a0e75585735f545695ec543bb0c27d5a2a619cfb9848dc847bed821ef358d2c7  Contracts/validator/src/messages.ts
+- sha256:17c618a671657c0ca675fddda935d1fd5c43e1fe999407c25d283c2b30813d41  Contracts/validator/src/reminder.ts
+- sha256:71562dd9e03029c10239667cdfe41072cca188e6b91ee15dccc255c9d266aa47  DOCS/vertrag/lieferformat.md
+- sha256:f54ee7482dc8e1909f13ec51a31bc577e87da7f35e2452423aba9e54c614fe2b  Meditationstimer iOS/ContentView.swift
+- sha256:0c95d40d11997f8cd2b200ffc14de971f6bc36dcfcca84bd79ede0a2d2b55a1f  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+- sha256:016a7f9dd1b86ceac2197906477efbc11b5010bafc94684d3149c2df01d1b535  Meditationstimer iOS/Models/ClaudeApply.swift
+- sha256:93bb47186f12f3c6c4e1432716364cd951b6a07ee8a1cb568d1368de7ecb72cb  Meditationstimer iOS/Models/ClaudeDelivery.swift
+- sha256:c9b6bb86bdcf3f2d8cf152062723b572adff1b2fbc7b842b4ee87fc0d41d7e91  Meditationstimer iOS/Models/ClaudeTrackerGateway.swift
+- sha256:54473535b646589245055851e898061d645d3c587a00254be42f7a078a584281  Meditationstimer iOS/Models/ReminderRoute.swift
+- sha256:106c2e8e1a996307655757fac8040e2d38bb9150736f98acb65e7ba0e02d89ee  Meditationstimer iOS/Models/SessionDiary.swift
+- sha256:5e469ec8eadb55d989a88f01f9cf81f4888db8f59f870abda265a693b96913cc  Meditationstimer iOS/Models/SmartReminder.swift
+- sha256:847c7f98244752b6a32870bf4c5e32a9377e02e3ee3baa68fd573cfc67f343ab  Meditationstimer iOS/SmartReminderEngine.swift
+- sha256:23dfdc4844365129362c88897cb5a7758501feafc796dd0362bf0cca563b33f4  Meditationstimer iOS/SmartRemindersView.swift
+- sha256:a27fe5813c156744bccfdb114364032ef929b49a43281a8ca7e3f1fa56d067b4  Meditationstimer iOS/Tabs/MeditationTab.swift
+- sha256:b1f847d474facbcd672b182609a6c48fa49dc9e4594895ba51002d6aa40c2b9d  Meditationstimer iOS/Tabs/WorkoutTab.swift
+- sha256:a47039cb0cebcb523e95a5a0b7355292d1392308197b33623b62e17dfb333543  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- sha256:ea6e0a0396a3eeb05489794b48c3363a5f918666225a36be12c356519ff4e202  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- sha256:4c36dd1a2f301b56a71dfbb470f791ad010d13a85c4c0ff0cff8e92739d88455  Scripts/test-vertrag.sh
+- sha256:f468e4cd6ca0632b95e3dd82fa946b4ef606039294a0b9e351d1b68c53dfef57  Tests/release/test-178-umfang.sh
+- sha256:485c42c465196a0bf9b7dac3fa1547189260afaa013fce7aa5fa808e900e0030  server/src/forms.ts
+- sha256:e325ec012d78e5b89a14906613b09d1ff0d9b969e766f69daaf0ca3e65429fe3  server/src/mcp.ts
+- sha256:1a4eedbb10a75104a6f5c0e7805f18fe3ca98f586541ef6c58c3e15c0a1c0308  server/src/write-tools.ts
+- sha256:93a84873edee41586882112c9e0b6eabaf1f85f2afefeb726d9d67a5a55bcb83  server/test/reminder-s10.test.ts
+- sha256:22c6b1dde8959c6b2c16c415829817d1b6a981f074d2eeebbed2156b2fa68f33  server/test/s10-stock.ts
+- sha256:97f0a980489e5c8c440d7697741c4437b97f516dd6dd843a9e7e6f6e3feaaa71  server/test/vertrag.test.ts
+
+## Prüfbasis
+
+- base: 791244b4b3b72a406fda5eeb06e3ff16704f8247
+- blob:7659f8406e3399e064f14fa1ac66f4ee98eceb39  CLAUDE.md
+- blob:236c4e0b92435608efad1bdba6dee9cc67205a66  Contracts/validator/src/index.ts
+- blob:0af5eb6fed3189a63e7585470075274cccaf8772  Contracts/validator/src/messages.ts
+- blob:bb1a60015ad143ca62b5ab7bb115ba670b765642  Contracts/validator/src/reminder.ts
+- blob:a1ecab16df1f1bd6a0cb3c79bbdfce10899b182c  DOCS/vertrag/lieferformat.md
+- blob:b880ffd5ed24f5a65e5719d41bb3498fc4b4e826  Meditationstimer iOS/ContentView.swift
+- blob:708b395df9b53bf7de9883cf39c0ebcd83f3abdb  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+- blob:b0c8083f482ea28fdd694ec38d03eac3ad52790e  Meditationstimer iOS/Models/ClaudeApply.swift
+- blob:3eabf070d98ff31cae4d55d5456f0759d1f56078  Meditationstimer iOS/Models/ClaudeDelivery.swift
+- blob:f50e00ea5aadca461b00a990806d520d9aa6fefb  Meditationstimer iOS/Models/ClaudeTrackerGateway.swift
+- blob:e80b94c339829abbd1ea67094e74dcfc93d260e2  Meditationstimer iOS/Models/ReminderRoute.swift
+- blob:56fb2fe13cfeede00cd843a135dbf2eddd07f5c6  Meditationstimer iOS/Models/SessionDiary.swift
+- blob:511ae1fb2663886a6d3732a9c7267ab5df97e0a7  Meditationstimer iOS/Models/SmartReminder.swift
+- blob:f5681b18a9eaa6fe069803bea7fc5bd399acfa40  Meditationstimer iOS/SmartReminderEngine.swift
+- blob:13bae798cef7f25fd4a1774ced7f94852ca13c5b  Meditationstimer iOS/SmartRemindersView.swift
+- blob:a71378a7856f976a33325e0b820a8933b3a030f6  Meditationstimer iOS/Tabs/MeditationTab.swift
+- blob:9a02ebceba6efa552231f907a6c36fbd068d15a3  Meditationstimer iOS/Tabs/WorkoutTab.swift
+- blob:5fb1250ec144db1222a50770de13f6089abef2d1  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- blob:759697bbe282d67c57a1d1ca44637b6d8d6f2f8a  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- blob:6a00eabe46b5b00194e2bd1506a756367f02d128  Scripts/test-vertrag.sh
+- blob:31cd0bb9e4a0fe277675bd7a1124712edc396924  Tests/release/test-178-umfang.sh
+- blob:711e3bc1d765ce9303ac7c31c4356ed4104ebc49  server/src/forms.ts
+- blob:fdba97fc53552b169cab3b36725f64e4b7acec6d  server/src/mcp.ts
+- blob:0753bad160edb3435794688729adeb7a1bb8bc22  server/src/write-tools.ts
+- blob:748c33775e084f3af971ff6f80cd73073a15ae1d  server/test/reminder-s10.test.ts
+- blob:20b21a3dca63894c05d00a0f34209e4876a60d52  server/test/s10-stock.ts
+- blob:8fe2c4f7127f16be4de57ff2ad9bec697653234e  server/test/vertrag.test.ts
+- fp:4e5a12bae261367813511ad73f04dd31e4a8926b086d93704d375863f3613aa6  CLAUDE.md
+- fp:2a0432fe9a37f382fc1d6c7860d6d6bf46cb22be913ee4e44c51a95467c98dbd  Contracts/validator/src/index.ts
+- fp:4245fa16489bbf5215d8e5076919389b91bb4b7fe1d9b0dca31f1e9a37abc16c  Contracts/validator/src/messages.ts
+- fp:0e31c86427d2a4b7ee8b4c56af8fe3b2fb77ee068068cbd9ee9dd800aae2192b  Contracts/validator/src/reminder.ts
+- fp:bac9c01bdbfa19d7ea83bb68f48736daca9d92e78d30f68473674952ed579f2b  DOCS/vertrag/lieferformat.md
 - fp:ac9093473f13b61277c7e92da91178f7a0131f9e49c2f8fbdfc81432c7a5a9f0  Meditationstimer iOS/ContentView.swift
 - fp:dbdce824bab158d25fdf14610e062e4d0970595195e38cb9425f7435cc98e610  Meditationstimer iOS/Meditationstimer_iOSApp.swift
 - fp:1b84401a7fdc9995b6c811c87bd586e97e9df7d65ecc2c8cfe0592e46fe23622  Meditationstimer iOS/Models/ClaudeApply.swift
