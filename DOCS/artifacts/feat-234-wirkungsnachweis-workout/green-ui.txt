@@ -1,0 +1,82 @@
+# GRUEN nach der App-Aenderung (drei Kennungen), 2026-12-07, je Lauf UITEST_NO_RETRY=1 ./Scripts/run-uitests.sh <Filter>
+##### KetteWorkoutUITests/
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungWirktUndRuecknahmeEntfernt]' passed (152.535 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBeschreibungWirktImInfoBlatt]' passed (134.894 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testGespieltesTrainingUeberstehtNeustart]' passed (131.455 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testHinweisWirktImTraining]' passed (160.919 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testKetteTabataErscheintUndStartet]' passed (68.823 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselWirktImTraining]' passed (185.946 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSymbolWirktAufDerKarte]' passed (113.078 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testTeilNameUndRundenWirkenInDerRundenzeile]' passed (224.261 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testUebungsnameWirktImTraining]' passed (165.370 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWiederholungenWirkenImTraining]' passed (155.513 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1492.793 (1492.809) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1492.793 (1492.817) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1492.793 (1492.818) seconds
+** TEST SUCCEEDED **
+##### KetteGeruestUITests/
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' passed (0.305 seconds).
+** TEST SUCCEEDED **
+##### KarteWocheUITests/testLieferungenKommenAusDenPaaren
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungenKommenAusDenPaaren]' passed (8.357 seconds).
+** TEST SUCCEEDED **
+##### WorkoutTeileUITests/
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' passed (152.185 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testHuefteOeffnenLaeuftBisZumEndeMitHinweis]' passed (548.691 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testLieferprobeKraftZuHauseLaeuftOhneZutun]' passed (725.224 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testPhysioLaeuftBisZumEndeMitHinweis]' passed (459.100 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testProgrammOhneTeileZeigtBisherigeRundenzeile]' passed (88.885 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' passed (87.800 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2061.885 (2061.902) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2061.885 (2061.908) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 2061.885 (2061.909) seconds
+** TEST SUCCEEDED **
+##### WorkoutHintUITests/
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogNames_german]' passed (309.580 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (52.233 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' passed (224.880 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' passed (175.400 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_english]' passed (40.027 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_german]' passed (40.093 seconds).
+WorkoutHintUITests.swift:415: error: -[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent] : Failed to tap "workout.training.infoButton" Any: No matches found for first query match sequence: `Descendants matching type Any` -
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' failed (175.921 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' passed (303.621 seconds).
+	 Executed 8 tests, with 1 failure (0 unexpected) in 1321.755 (1321.770) seconds
+	 Executed 8 tests, with 1 failure (0 unexpected) in 1321.755 (1321.771) seconds
+	 Executed 8 tests, with 1 failure (0 unexpected) in 1321.755 (1321.772) seconds
+** TEST FAILED **
+##### WorkoutRepsUITests/
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' passed (182.246 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' passed (174.807 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' passed (219.730 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' passed (121.567 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' passed (149.770 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 848.120 (848.143) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 848.120 (848.150) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 848.120 (848.151) seconds
+** TEST SUCCEEDED **
+##### WorkoutSidesUITests/
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testBeideSeitenAnlegenZeigtJeSeite]' passed (91.966 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testEinseitigeUebungZeigtKeineSeite]' passed (136.735 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testPauseWaehrendWechselzeit]' passed (182.424 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testWiederholungenFertigRechtsWechselFertigLinks]' passed (178.641 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testZeitUebungRechtsWechselLinks]' passed (244.984 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 834.750 (834.755) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 834.750 (834.762) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 834.750 (834.763) seconds
+** TEST SUCCEEDED **
+
+# Wiederholung WorkoutHintUITests/ (erster Lauf: 1 Fehlschlag, siehe oben)
+##### WorkoutHintUITests/
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogNames_german]' passed (309.799 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (54.329 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' passed (189.523 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' passed (174.001 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_english]' passed (40.458 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_localized_german]' passed (39.816 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' passed (56.402 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' passed (297.732 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1162.060 (1162.066) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1162.060 (1162.067) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1162.060 (1162.068) seconds
+** TEST SUCCEEDED **
