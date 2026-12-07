@@ -34,7 +34,7 @@ Freigabe dieser Spec durch den PO. Eine Produktfrage ist nicht offen: kein neues
 
 ## Purpose
 
-Die zehn Paare unter `Contracts/deliveries/vertrag/` zum Bereich Gewohnheiten werden zu geschlossenen Ketten ausgebaut, und für jede lieferbare Angabe von `tracker_create` und `challenge_create` gibt es einen Wirkungstest, eine Ablehnung mit Grund oder eine dokumentierte Grenze. Die Tabelle „Angabe → Wirkungstest“ unten ist das Abnahmekriterium des Issues #233; sie wird maschinell geprüft (AC-G9) und in den Abschlusskommentar von #233 und nach #229 übernommen. Nicht in diesem Schnitt: Workout (#234), Meditation und Sperrbildschirm (#235), Erinnerungen (S10 #178), siehe „Nicht-Ziele“.
+Die zehn Paare unter `Contracts/deliveries/vertrag/` zum Bereich Gewohnheiten werden zu geschlossenen Ketten ausgebaut, und für jede lieferbare Angabe von `tracker_create` und `challenge_create` gibt es einen Wirkungstest, eine Ablehnung mit Grund oder eine dokumentierte Grenze. Die Tabelle „Angabe → Wirkungstest“ unten ist das Abnahmekriterium des Issues #233; sie wird maschinell geprüft (AC-G-9) und in den Abschlusskommentar von #233 und nach #229 übernommen. Nicht in diesem Schnitt: Workout (#234), Meditation und Sperrbildschirm (#235), Erinnerungen (S10 #178), siehe „Nicht-Ziele“.
 
 ## Source
 
@@ -99,7 +99,7 @@ Die zehn Paare unter `Contracts/deliveries/vertrag/` zum Bereich Gewohnheiten we
 6. **Nicht anfassen:** `Scripts/test-vertrag.sh` und `server/test/vertrag.test.ts` (S10). `vertrag.test.ts` läuft unverändert mit den neuen Dateien mit: Es prüft jede `delivery`, jede Variante, `update.delivery` und `withdraw.delivery` mit `validateDelivery` ohne Prüfkontext (Z. 163 bis 173); deshalb ist E4 nötig (sonst fiele `zusatz-s8-noalc` dort durch) und deshalb müssen feste Datumswerte in den `delivery`-Blöcken zu einem festen `createdAt` passen (Fenster `createdTag − 1` bis `createdTag + START_LEAD`, `challenge.ts` Z. 25 bis 26).
 7. **Abschlussprüfung:** `./Scripts/test-vertrag.sh` im Standardlauf mit `Checks: N passed`, Exit 0. `ONLY=AC-9` und `ONLY=AC-6` werden nicht gefahren und im Abschlusskommentar als „bewusst nicht Teil des Standardlaufs (Kopfkommentar Z. 7 bis 10)“ vermerkt.
 
-**Offene Annahme dazu (O2):** Ob ein anderer Test (z. B. eine Zählung aller Dateien unter `invalid/`, wie sie `server/test/meditation-stille.test.ts` Z. 160 bis 162 für `breath-silence-*` kennt) die neue Datei `tracker-saboteur-scale.json` zählt, ist nicht geprüft. Der Dateiname beginnt bewusst mit `tracker-`; der Prüfer-Lauf (`Contracts/validator`) und die Dienst-Suite zeigen es (AC-G5).
+**Offene Annahme dazu (O2):** Ob ein anderer Test (z. B. eine Zählung aller Dateien unter `invalid/`, wie sie `server/test/meditation-stille.test.ts` Z. 160 bis 162 für `breath-silence-*` kennt) die neue Datei `tracker-saboteur-scale.json` zählt, ist nicht geprüft. Der Dateiname beginnt bewusst mit `tracker-`; der Prüfer-Lauf (`Contracts/validator`) und die Dienst-Suite zeigen es (AC-G-5).
 
 ### 2. `item_update` an Challenges: braucht `update.input.fields` ein `startDate`?
 
@@ -120,44 +120,44 @@ Die zehn Paare unter `Contracts/deliveries/vertrag/` zum Bereich Gewohnheiten we
 
 - `normalized` setzt `items[].startDate` auf den Versatz „+N“ zu `createdAt` (E2); das gilt gleich für `delivery`, `variants[].delivery`, `update.delivery`. Beim Vergleich der Kette ist N bei Erstellung wie bei Update derselbe (+1), weil beide Lieferungen am selben Tag entstehen und `update.delivery.createdAt` dem der Datei gleicht. Tracker-Lieferungen ohne `startDate` bleiben unverändert.
 - `kette.ts` bekommt einen Helfer, der in `update.input.fields` den Platzhalter `startDate` durch `day(N)` ersetzt (analog `withStartDates` für `input`), damit der Update-Aufruf ein echtes Datum trägt. Der Helfer für die Kette von Update und Withdraw wird ergänzt, falls `karte-s9.test.ts` sie nur inline führt (Annahme O8).
-- Der Test, der es zeigt: `testUpdateOhneStartdatumWirdAbgelehnt` (Pfad `/items/0/startDate`, AC-G19) und `testUpdateStufenplanDehnen` (Update mit „+1“ wird angenommen, `update.delivery` gleicht der Datei, AC-G22). Ein weiterer Name wird nicht geführt.
+- Der Test, der es zeigt: `testUpdateOhneStartdatumWirdAbgelehnt` (Pfad `/items/0/startDate`, AC-G-19) und `testUpdateStufenplanDehnen` (Update mit „+1“ wird angenommen, `update.delivery` gleicht der Datei, AC-G-22). Ein weiterer Name wird nicht geführt.
 
 **Offene Annahmen dazu:** (a) ob `update.input.fields.startDate` am Tag der Ausführung nach Mitternacht (UTC) im Fenster bleibt, ergibt sich aus `day()` (UTC, `kette.ts` Z. 18) und `createdDay` (UTC-Tag von `createdAt`); beides UTC, kein Befund; (b) ob die App ein geändertes `startDate` an `item_update` ablehnt oder übernimmt, ist nicht Ziel und nicht geprüft; die Kette ändert es nie.
 
-## Akzeptanzkriterien
+## Acceptance Criteria
 
-Eigene Nummern AC-G1 bis AC-G26. „Ebene“: Dienst = `server/test/` (Node, `npm run test:local` in `server/`), Prüfer = `Contracts/validator/test/`, Unit = `LeanHealthTimerTests`, UI = `LeanHealthTimerUITests`, Skript = `Tests/release/`. Testnamen sind die vorgesehenen Namen; die Umsetzung benutzt sie wörtlich, damit das Skript aus AC-G9 sie findet.
+Eigene Nummern AC-G-1 bis AC-G-26 (in Tests, Skripten und Protokollen der roten Phase ohne zweiten Bindestrich geschrieben, „AC-G1“ ist dasselbe Kriterium wie „AC-G-1“). „Ebene“: Dienst = `server/test/` (Node, `npm run test:local` in `server/`), Prüfer = `Contracts/validator/test/`, Unit = `LeanHealthTimerTests`, UI = `LeanHealthTimerUITests`, Skript = `Tests/release/`. Testnamen sind die vorgesehenen Namen; die Umsetzung benutzt sie wörtlich, damit das Skript aus AC-G-9 sie findet.
 
 **Kette (AC-3, D1, D2)**
 
-- **AC-G1 (Lieferprobe, Schritt 1 der roten Tests):** Die zehn Paare der Tabelle „Paare“ tragen `delivery`, und der Dienst erzeugt aus `input` genau diese Lieferung (nach `normalized`). Die Lieferprobe ist das Paar `s7-dehnen-einfuehren.json` auf zwei Ebenen: Dienst `server/test/kette-gewohnheiten.test.ts/testKetteDehnenEinfuehrenInputErzeugtDelivery` (zuerst) **und** UI `KetteStufenplanUITests/testStufe1Von3AusDerKette` (siehe AC-G14); beide rot am selben Grund (Paar ohne `delivery`). Danach ein Dienst-Test je übrigem Paar: `testKetteHandyBeimEssenWegInputErzeugtDelivery`, `testKetteSchlafCheckInputErzeugtDelivery`, `testKetteAbendrueckblickInputErzeugtDelivery`, `testKetteDankbarkeitInputErzeugtDelivery`, `testKetteMeditationEinuebenS7InputErzeugtDelivery`, `testKetteAbendroutineInputErzeugtDelivery`, `testKetteMeditationEinuebenS8InputErzeugtDelivery`, `testKetteBewegungAmTagInputErzeugtDelivery`, `testKetteNoalcInputErzeugtDelivery`.
-- **AC-G2 (Funktionstest von `normalized`):** `normalized` ersetzt `items[].startDate` durch den Versatz „+N“ zu `createdAt`; `kette.ts` hat `withStartDates` für `input` und `update.input.fields`. Dienst, `kette-geruest.test.ts`: `testNormalizedSetztStartdatumAlsVersatz` (an Beispiel-Lieferungen mit festem `createdAt`, `startDate` = Tag von `createdAt` plus 0, 1 und 30: erwartet „+0“, „+1“, „+30“), `testNormalizedLaesstTrackerOhneStartdatumUnveraendert`, `testWithStartDatesErsetztNurPlatzhalter` (festes Datum im `input` ist ein Fehler, wie in `vertrag.test.ts` Z. 95).
-- **AC-G3:** `ChainDelivery(file, startDaysAgo:)` setzt in `base`, `variant`, `update`, `withdraw` das Startdatum auf heute minus n Tage und ändert sonst nur `deliveryId` (E3); ohne Angabe bleibt der Versatz der Datei ab heute erhalten. UI ohne App-Start, `KetteGeruestUITests`: `testStartDaysAgoSetztNurStartdatumUndDeliveryId`, `testOhneStartDaysAgoBleibtVersatzDerDatei`.
-- **AC-G4:** `ChainDelivery.allFiles` enthält genau die Paare mit `delivery`; nach diesem Schnitt gehören dazu die zehn Gewohnheiten-Paare (sechs erweiterte und vier neue). UI ohne App-Start, `KetteGeruestUITests`: `testAllFilesEnthaeltDieZehnGewohnheitenPaare` (zusätzlich zum Test aus Schnitt 0).
-- **AC-G5:** `vertrag.test.ts` (nicht geändert) besteht mit den zehn Paaren: jede `delivery`, `variants[].delivery`, `update.delivery`, `withdraw.delivery` besteht `validateDelivery` ohne Kontext; `sN-` je genau einmal; alle Dateien erfüllen die Form. Dienst, `server/test/vertrag.test.ts`: bestehende Tests grün, `Executed N tests`, N ≥ 1.
+- **AC-G-1 (Lieferprobe, Schritt 1 der roten Tests):** Die zehn Paare der Tabelle „Paare“ tragen `delivery`, und der Dienst erzeugt aus `input` genau diese Lieferung (nach `normalized`). Die Lieferprobe ist das Paar `s7-dehnen-einfuehren.json` auf zwei Ebenen: Dienst `server/test/kette-gewohnheiten.test.ts/testKetteDehnenEinfuehrenInputErzeugtDelivery` (zuerst) **und** UI `KetteStufenplanUITests/testStufe1Von3AusDerKette` (siehe AC-G-14); beide rot am selben Grund (Paar ohne `delivery`). Danach ein Dienst-Test je übrigem Paar: `testKetteHandyBeimEssenWegInputErzeugtDelivery`, `testKetteSchlafCheckInputErzeugtDelivery`, `testKetteAbendrueckblickInputErzeugtDelivery`, `testKetteDankbarkeitInputErzeugtDelivery`, `testKetteMeditationEinuebenS7InputErzeugtDelivery`, `testKetteAbendroutineInputErzeugtDelivery`, `testKetteMeditationEinuebenS8InputErzeugtDelivery`, `testKetteBewegungAmTagInputErzeugtDelivery`, `testKetteNoalcInputErzeugtDelivery`.
+- **AC-G-2 (Funktionstest von `normalized`):** `normalized` ersetzt `items[].startDate` durch den Versatz „+N“ zu `createdAt`; `kette.ts` hat `withStartDates` für `input` und `update.input.fields`. Dienst, `kette-geruest.test.ts`: `testNormalizedSetztStartdatumAlsVersatz` (an Beispiel-Lieferungen mit festem `createdAt`, `startDate` = Tag von `createdAt` plus 0, 1 und 30: erwartet „+0“, „+1“, „+30“), `testNormalizedLaesstTrackerOhneStartdatumUnveraendert`, `testWithStartDatesErsetztNurPlatzhalter` (festes Datum im `input` ist ein Fehler, wie in `vertrag.test.ts` Z. 95).
+- **AC-G-3:** `ChainDelivery(file, startDaysAgo:)` setzt in `base`, `variant`, `update`, `withdraw` das Startdatum auf heute minus n Tage und ändert sonst nur `deliveryId` (E3); ohne Angabe bleibt der Versatz der Datei ab heute erhalten. UI ohne App-Start, `KetteGeruestUITests`: `testStartDaysAgoSetztNurStartdatumUndDeliveryId`, `testOhneStartDaysAgoBleibtVersatzDerDatei`.
+- **AC-G-4:** `ChainDelivery.allFiles` enthält genau die Paare mit `delivery`; nach diesem Schnitt gehören dazu die zehn Gewohnheiten-Paare (sechs erweiterte und vier neue). UI ohne App-Start, `KetteGeruestUITests`: `testAllFilesEnthaeltDieZehnGewohnheitenPaare` (zusätzlich zum Test aus Schnitt 0).
+- **AC-G-5:** `vertrag.test.ts` (nicht geändert) besteht mit den zehn Paaren: jede `delivery`, `variants[].delivery`, `update.delivery`, `withdraw.delivery` besteht `validateDelivery` ohne Kontext; `sN-` je genau einmal; alle Dateien erfüllen die Form. Dienst, `server/test/vertrag.test.ts`: bestehende Tests grün, `Executed N tests`, N ≥ 1.
 
 **Prüfer und Vertrag (D3, D6, D10)**
 
-- **AC-G6 (E1, Pfadregel):** `saboteur` mit `answer.type scale` wird abgelehnt mit Pfad `/items/0/type`, Grund und Ausweg („`good` setzen oder `answer` weglassen“), nichts gespeichert; `saboteur` mit `answer.type note` bleibt abgelehnt bei `/items/0/answer/type` (unverändert). Prüfer, `Contracts/validator/test/karte-s6.test.ts`: `saboteur mit Skala wird abgelehnt` (neu, plus `invalid/tracker-saboteur-scale.json`), `saboteur mit Antwort note wird abgelehnt` (Z. 26, unverändert), `good mit Skala oder Notiz sind gültig` (Rest des umgedrehten Tests); Dienst, `kette-gewohnheiten.test.ts`: `testSaboteurMitSkalaWirdAbgelehnt` (Pfad `/items/0/type`), `testSaboteurMitNotizWirdAbgelehnt` (Pfad `/items/0/answer/type`).
-- **AC-G7 (E4):** `builtin.noalc` als `goal.trackerId` einer Stufe ist ohne Prüfkontext bekannt; die Kette `zusatz-s8-noalc` besteht. Prüfer, `rules.test.ts`: `knownTrackers fehlt: builtin.noalc ist immer bekannt` (umgedreht, vorher `… ist unbekannt`); Dienst: `testKetteNoalcInputErzeugtDelivery` (rot bis E4), `testUnbekannterTrackerBleibtAbgelehnt` (`own.…` ohne Lieferung weiter `/items/0/stages/0/content/goal/trackerId`).
-- **AC-G8 (D10, Geklärte Frage 1):** E1 und E4 stehen im selben Änderungssatz in `DOCS/vertrag/lieferformat.md` (Z. 128 **ersetzt**, Z. 126 Spalte Werkzeug berichtigt: `impulses` nur an `challenge_create`, neue Zeile in „Wirkt oder wird abgelehnt“, Satz zu `builtin.noalc` in den S8-Regeln, Beschreibung der Fassungsregel Z. 140 um `answer`, `fulfilled` und `kind` erweitert) und in `server/src/forms.ts` (ein Satz); `./Scripts/test-vertrag.sh` ist grün ohne Änderung des Skripts (Prüfungen 1, 2, 3, 4, 5, 7, 8, 10 im Standardlauf); AC-9 und AC-6 laufen nicht im Standardlauf (Z. 7 bis 10, 415 bis 422 des Skripts) und werden nicht gefahren; `felder.json` unverändert; die Wurzel-`CLAUDE.md` hat höchstens 2 Zeilen mehr gegen `BASE`. Skript `./Scripts/test-vertrag.sh`: `Checks: N passed`, Exit 0.
+- **AC-G-6 (E1, Pfadregel):** `saboteur` mit `answer.type scale` wird abgelehnt mit Pfad `/items/0/type`, Grund und Ausweg („`good` setzen oder `answer` weglassen“), nichts gespeichert; `saboteur` mit `answer.type note` bleibt abgelehnt bei `/items/0/answer/type` (unverändert). Prüfer, `Contracts/validator/test/karte-s6.test.ts`: `saboteur mit Skala wird abgelehnt` (neu, plus `invalid/tracker-saboteur-scale.json`), `saboteur mit Antwort note wird abgelehnt` (Z. 26, unverändert), `good mit Skala oder Notiz sind gültig` (Rest des umgedrehten Tests); Dienst, `kette-gewohnheiten.test.ts`: `testSaboteurMitSkalaWirdAbgelehnt` (Pfad `/items/0/type`), `testSaboteurMitNotizWirdAbgelehnt` (Pfad `/items/0/answer/type`).
+- **AC-G-7 (E4):** `builtin.noalc` als `goal.trackerId` einer Stufe ist ohne Prüfkontext bekannt; die Kette `zusatz-s8-noalc` besteht. Prüfer, `rules.test.ts`: `knownTrackers fehlt: builtin.noalc ist immer bekannt` (umgedreht, vorher `… ist unbekannt`); Dienst: `testKetteNoalcInputErzeugtDelivery` (rot bis E4), `testUnbekannterTrackerBleibtAbgelehnt` (`own.…` ohne Lieferung weiter `/items/0/stages/0/content/goal/trackerId`).
+- **AC-G-8 (D10, Geklärte Frage 1):** E1 und E4 stehen im selben Änderungssatz in `DOCS/vertrag/lieferformat.md` (Z. 128 **ersetzt**, Z. 126 Spalte Werkzeug berichtigt: `impulses` nur an `challenge_create`, neue Zeile in „Wirkt oder wird abgelehnt“, Satz zu `builtin.noalc` in den S8-Regeln, Beschreibung der Fassungsregel Z. 140 um `answer`, `fulfilled` und `kind` erweitert) und in `server/src/forms.ts` (ein Satz); `./Scripts/test-vertrag.sh` ist grün ohne Änderung des Skripts (Prüfungen 1, 2, 3, 4, 5, 7, 8, 10 im Standardlauf); AC-9 und AC-6 laufen nicht im Standardlauf (Z. 7 bis 10, 415 bis 422 des Skripts) und werden nicht gefahren; `felder.json` unverändert; die Wurzel-`CLAUDE.md` hat höchstens 2 Zeilen mehr gegen `BASE`. Skript `./Scripts/test-vertrag.sh`: `Checks: N passed`, Exit 0.
 
 **Wirkung je Angabe (AC-1, AC-2, D3)**
 
-- **AC-G9 (maschinell prüfbar):** Jede lieferbare Angabe von `tracker_create` und `challenge_create` im Bereich hat in der Tabelle „Angabe → Wirkungstest“ eine Zeile mit Wirkung, Ablehnung oder Grenze. Ebene Skript: `Tests/release/test-233-umfang.sh` prüft die Tabelle in dieser Spec: keine Zeile enthält das Wort „fehlt“ in der Wirkungsspalte, keine Zeile hat eine leere Spalte, und jeder in der Spalte „Ebene und Test“ in Backticks genannte Testname kommt wörtlich in den Testdateien vor (`server/test/`, `Contracts/validator/test/`, `LeanHealthTimerUITests/`, `LeanHealthTimerTests/`). Zusätzlich im Abschlusskommentar von #233 (Gegenlesen gegen `DOCS/vertrag/lieferformat.md`, Abschnitt „Gewohnheiten“).
-- **AC-G10:** Karte S6 und Notiz: Skala mit `note: false` zeigt kein Notizfeld (`challengeInlineNote` fehlt), mit `note: true` (Paar `s6-schlaf-check`) ist es da; `answer.type note` (Paar `zusatz-s6-dankbarkeit`) zeigt die Notiz-Karte. UI, `KetteKarteUITests`: `testSchlafCheckZeigtNotizfeld`, `testVarianteNoteFalseZeigtKeinNotizfeld`, `testDankbarkeitKarteMitNotiz`.
-- **AC-G11:** Das Symbol der Karte hat die Kennung `challengeSymbol` (1 Zeile in `ChallengeTodayCard.swift`) und zeigt das gelieferte Symbol; die Variante `symbol` an `s3-handy-beim-essen-weg` zeigt das andere. UI, `KetteKarteUITests`: `testKarteZeigtGeliefertesSymbol` (Paar `s6-schlaf-check`, Lieferung von `tracker_create`; rot bis zur Kennung), `testVarianteSymbolAendertDieAnzeige` (Paar `s3-handy-beim-essen-weg`, Lieferung von `challenge_create`, Grundfassung gegen Variante); damit ist das Symbol für beide Werkzeuge belegt; verglichen wird der Wert der Kennung (das Symbol selbst), kein deutscher Text.
-- **AC-G12 (festgelegt am Code):** `challengeMoment` steht bei `day` und bei `evening` (Z. 391); es fehlt bei keinem von beiden. Der Wert der Kennung (`accessibilityValue`, siehe „Kennungswerte“) ist `day` bzw. `evening`. UI, `KetteKarteUITests`: `testHandyBeimEssenWegZeigtMomentTag` (Wert `day`), `testAbendrueckblickZeigtMomentAbend` (Wert `evening`), `testVarianteMomentEveningAnS3` (Variante `moment-evening` an `s3-handy-beim-essen-weg`: Wert wechselt von `day` auf `evening`). Fehlen von `challengeMoment` ist nur bei Frage-Tagen im Kartenmodus erwartet (Bestand `testQuestionDayShowsHeaderQuestionNoteField`).
-- **AC-G13:** `description` erscheint vor dem Starttag (Phase `upcoming`, `challengeDescription`); die Paare starten mit „+1“, die unveränderte Kette genügt. UI, `KetteKarteUITests`: `testBeschreibungErscheintVorDemStarttag`; ab dem Starttag (`startDaysAgo: 0`) ist sie weg: `testBeschreibungVerschwindetAmStarttag`.
-- **AC-G14 (Lieferprobe UI):** Stufenzahl und Tagesanzeige: `challengeDayLabel` trägt den Wert `<stage>/<count> <dayInStage>/<stageLength>` (siehe „Kennungswerte“). `s7-dehnen-einfuehren` hat Stufen von 3, 4 und 7 Tagen: am ersten Tag (`startDaysAgo: 0`) `1/3 1/3`, nach `startDaysAgo: 3` `2/3 1/4`, am letzten Tag (`startDaysAgo: 13`) `3/3 7/7`; die Variante `stufen-zwei` (zwei Stufen) zeigt `1/2 1/3`; die zwei neuen S7-Paare zeigen am ersten Tag `1/3 …` (Zähler der Stufen). UI, `KetteStufenplanUITests`: `testStufe1Von3AusDerKette` (erster roter UI-Test, Teil der Lieferprobe), `testStufe2NachDreiTagen`, `testLetzterTagDerLetztenStufe`, `testVarianteStufenzahlZwei`, `testZusatzPaareS7ZeigenStufe1Von3`.
-- **AC-G15 (Zahlen festgelegt):** Ziel-Stufen (S8), Erwartung über Kennungen und ihre Existenz (`challengeDoneState`, `challengeAutoLabel_<itemId>`, `challengeGoalLine_<itemId>`), nie über deutschen Text. Das Paar `s8-meditation-einueben` hat Stufen mit 2, 5 und 10 Minuten Meditation; am ersten Tag (`startDaysAgo: 0`) gilt 2 Minuten. Eine Sitzung von genau 2 Minuten (`uitest-seed-session`, Art `meditation`, `UITEST_SEED_MINUTES=2`) füllt den Tag (`challengeDoneState` da, kein Eintragen-Knopf, `challengeAutoLabel_<itemId>` da); eine Sitzung von 1 Minute füllt ihn nicht (`challengeDoneState` fehlt). Die Variante `minutes-andere` setzt das Stufenziel auf 3 Minuten: 2 Minuten füllen nicht, 3 füllen. `zusatz-s8-bewegung-am-tag` (Workout, 20 Minuten, 14 Tage, Annahme O10) wird von 20 Minuten Workout gefüllt, 19 Minuten Workout füllen nicht, 20 Minuten Meditation zählen nicht. `zusatz-s8-noalc` (Tracker `builtin.noalc`) zeigt `challengeGoalLine_<itemId>` und `challengeAutoLabel_<itemId>` ohne Eintragen-Knopf. Gemischte Stufen (Variante `stufen-gemischt`: Impuls-Stufe, dann Ziel-Stufe) zeigen am Impuls-Tag `challengeImpulseText`, am Ziel-Tag `challengeGoalLine_<itemId>`. UI, `KetteZielStufeUITests`: `testSitzungFuelltTagDerZielStufe` (2 Minuten), `testZuWenigMinutenFuelltNicht` (1 Minute), `testVarianteMinutesAendertSchwelle`, `testGemischteStufenZeigenJeTagDieRichtigeZeile`, `testBewegungAmTagFuelltNachWorkout`, `testBewegungAmTagMeditationZaehltNicht`, `testNoalcKarteIstQuelleTracker`.
-- **AC-G16 (E8):** Bestand `tracker_create` am Bildschirm: die Statusanzeige trägt die Kennung `trackerStatus_<mode>` (ca. 3 Zeilen in `TrackerRow.swift`); je Modus (Ja/Nein, Stufen, Bewusstsein, Vermeiden und die Felder `levels`, `dailyGoal`) zeigt der Bildschirm den gelieferten Wert. UI, `ClaudeGewohnheitUITests`: sechs neue Fälle `testBestandJaNeinZeigtStatus`, `testBestandStufenZeigtStatus`, `testBestandBewusstseinZeigtStatus`, `testBestandVermeidenZeigtStatus`, `testBestandTagesZielZeigtZaehlerStand`, `testBestandStufenZahlZeigtAnzahl` (Auswahl der sechs: Annahme O6). Lesen der Zahlen aus dem Label, kein fester deutscher Text.
-- **AC-G17 (E6):** `joker`, `dayStartHour` und `fulfilled.rule entered` wirken im Verhalten. Unit, `LeanHealthTimerTests/ClaudeTrackerWirkungTests`: `testJokerAendertStreakBeiGleichenEintraegen`, `testDayStartHourVerschiebtDenTag`, `testEnteredGleichFehlendeFulfilledRegel`.
-- **AC-G18 (E5):** Grenze `goal.trackerId` `own.<uuid>` und `claude.<id>` am Bildschirm ist mit den Belegstellen der Entscheidung E5 in der Tabelle und im Abschlusskommentar benannt; Unit `ClaudeTrackerAnnahmeTests` Z. 852, `ClaudeChallengeAnnahmeTests` Z. 484 und Dienst `mcp-habit.test.ts` Z. 236 bis 252 laufen grün (`Executed N tests`, N ≥ 1).
+- **AC-G-9 (maschinell prüfbar):** Jede lieferbare Angabe von `tracker_create` und `challenge_create` im Bereich hat in der Tabelle „Angabe → Wirkungstest“ eine Zeile mit Wirkung, Ablehnung oder Grenze. Ebene Skript: `Tests/release/test-233-umfang.sh` prüft die Tabelle in dieser Spec: keine Zeile enthält das Wort „fehlt“ in der Wirkungsspalte, keine Zeile hat eine leere Spalte, und jeder in der Spalte „Ebene und Test“ in Backticks genannte Testname kommt wörtlich in den Testdateien vor (`server/test/`, `Contracts/validator/test/`, `LeanHealthTimerUITests/`, `LeanHealthTimerTests/`). Zusätzlich im Abschlusskommentar von #233 (Gegenlesen gegen `DOCS/vertrag/lieferformat.md`, Abschnitt „Gewohnheiten“).
+- **AC-G-10:** Karte S6 und Notiz: Skala mit `note: false` zeigt kein Notizfeld (`challengeInlineNote` fehlt), mit `note: true` (Paar `s6-schlaf-check`) ist es da; `answer.type note` (Paar `zusatz-s6-dankbarkeit`) zeigt die Notiz-Karte. UI, `KetteKarteUITests`: `testSchlafCheckZeigtNotizfeld`, `testVarianteNoteFalseZeigtKeinNotizfeld`, `testDankbarkeitKarteMitNotiz`.
+- **AC-G-11:** Das Symbol der Karte hat die Kennung `challengeSymbol` (1 Zeile in `ChallengeTodayCard.swift`) und zeigt das gelieferte Symbol; die Variante `symbol` an `s3-handy-beim-essen-weg` zeigt das andere. UI, `KetteKarteUITests`: `testKarteZeigtGeliefertesSymbol` (Paar `s6-schlaf-check`, Lieferung von `tracker_create`; rot bis zur Kennung), `testVarianteSymbolAendertDieAnzeige` (Paar `s3-handy-beim-essen-weg`, Lieferung von `challenge_create`, Grundfassung gegen Variante); damit ist das Symbol für beide Werkzeuge belegt; verglichen wird der Wert der Kennung (das Symbol selbst), kein deutscher Text.
+- **AC-G-12 (festgelegt am Code):** `challengeMoment` steht bei `day` und bei `evening` (Z. 391); es fehlt bei keinem von beiden. Der Wert der Kennung (`accessibilityValue`, siehe „Kennungswerte“) ist `day` bzw. `evening`. UI, `KetteKarteUITests`: `testHandyBeimEssenWegZeigtMomentTag` (Wert `day`), `testAbendrueckblickZeigtMomentAbend` (Wert `evening`), `testVarianteMomentEveningAnS3` (Variante `moment-evening` an `s3-handy-beim-essen-weg`: Wert wechselt von `day` auf `evening`). Fehlen von `challengeMoment` ist nur bei Frage-Tagen im Kartenmodus erwartet (Bestand `testQuestionDayShowsHeaderQuestionNoteField`).
+- **AC-G-13:** `description` erscheint vor dem Starttag (Phase `upcoming`, `challengeDescription`); die Paare starten mit „+1“, die unveränderte Kette genügt. UI, `KetteKarteUITests`: `testBeschreibungErscheintVorDemStarttag`; ab dem Starttag (`startDaysAgo: 0`) ist sie weg: `testBeschreibungVerschwindetAmStarttag`.
+- **AC-G-14 (Lieferprobe UI):** Stufenzahl und Tagesanzeige: `challengeDayLabel` trägt den Wert `<stage>/<count> <dayInStage>/<stageLength>` (siehe „Kennungswerte“). `s7-dehnen-einfuehren` hat Stufen von 3, 4 und 7 Tagen: am ersten Tag (`startDaysAgo: 0`) `1/3 1/3`, nach `startDaysAgo: 3` `2/3 1/4`, am letzten Tag (`startDaysAgo: 13`) `3/3 7/7`; die Variante `stufen-zwei` (zwei Stufen) zeigt `1/2 1/3`; die zwei neuen S7-Paare zeigen am ersten Tag `1/3 …` (Zähler der Stufen). UI, `KetteStufenplanUITests`: `testStufe1Von3AusDerKette` (erster roter UI-Test, Teil der Lieferprobe), `testStufe2NachDreiTagen`, `testLetzterTagDerLetztenStufe`, `testVarianteStufenzahlZwei`, `testZusatzPaareS7ZeigenStufe1Von3`.
+- **AC-G-15 (Zahlen festgelegt):** Ziel-Stufen (S8), Erwartung über Kennungen und ihre Existenz (`challengeDoneState`, `challengeAutoLabel_<itemId>`, `challengeGoalLine_<itemId>`), nie über deutschen Text. Das Paar `s8-meditation-einueben` hat Stufen mit 2, 5 und 10 Minuten Meditation; am ersten Tag (`startDaysAgo: 0`) gilt 2 Minuten. Eine Sitzung von genau 2 Minuten (`uitest-seed-session`, Art `meditation`, `UITEST_SEED_MINUTES=2`) füllt den Tag (`challengeDoneState` da, kein Eintragen-Knopf, `challengeAutoLabel_<itemId>` da); eine Sitzung von 1 Minute füllt ihn nicht (`challengeDoneState` fehlt). Die Variante `minutes-andere` setzt das Stufenziel auf 3 Minuten: 2 Minuten füllen nicht, 3 füllen. `zusatz-s8-bewegung-am-tag` (Workout, 20 Minuten, 14 Tage, Annahme O10) wird von 20 Minuten Workout gefüllt, 19 Minuten Workout füllen nicht, 20 Minuten Meditation zählen nicht. `zusatz-s8-noalc` (Tracker `builtin.noalc`) zeigt `challengeGoalLine_<itemId>` und `challengeAutoLabel_<itemId>` ohne Eintragen-Knopf. Gemischte Stufen (Variante `stufen-gemischt`: Impuls-Stufe, dann Ziel-Stufe) zeigen am Impuls-Tag `challengeImpulseText`, am Ziel-Tag `challengeGoalLine_<itemId>`. UI, `KetteZielStufeUITests`: `testSitzungFuelltTagDerZielStufe` (2 Minuten), `testZuWenigMinutenFuelltNicht` (1 Minute), `testVarianteMinutesAendertSchwelle`, `testGemischteStufenZeigenJeTagDieRichtigeZeile`, `testBewegungAmTagFuelltNachWorkout`, `testBewegungAmTagMeditationZaehltNicht`, `testNoalcKarteIstQuelleTracker`.
+- **AC-G-16 (E8):** Bestand `tracker_create` am Bildschirm: die Statusanzeige trägt die Kennung `trackerStatus_<mode>` (ca. 3 Zeilen in `TrackerRow.swift`); je Modus (Ja/Nein, Stufen, Bewusstsein, Vermeiden und die Felder `levels`, `dailyGoal`) zeigt der Bildschirm den gelieferten Wert. UI, `ClaudeGewohnheitUITests`: sechs neue Fälle `testBestandJaNeinZeigtStatus`, `testBestandStufenZeigtStatus`, `testBestandBewusstseinZeigtStatus`, `testBestandVermeidenZeigtStatus`, `testBestandTagesZielZeigtZaehlerStand`, `testBestandStufenZahlZeigtAnzahl` (Auswahl der sechs: Annahme O6). Lesen der Zahlen aus dem Label, kein fester deutscher Text.
+- **AC-G-17 (E6):** `joker`, `dayStartHour` und `fulfilled.rule entered` wirken im Verhalten. Unit, `LeanHealthTimerTests/ClaudeTrackerWirkungTests`: `testJokerAendertStreakBeiGleichenEintraegen`, `testDayStartHourVerschiebtDenTag`, `testEnteredGleichFehlendeFulfilledRegel`.
+- **AC-G-18 (E5):** Grenze `goal.trackerId` `own.<uuid>` und `claude.<id>` am Bildschirm ist mit den Belegstellen der Entscheidung E5 in der Tabelle und im Abschlusskommentar benannt; Unit `ClaudeTrackerAnnahmeTests` Z. 852, `ClaudeChallengeAnnahmeTests` Z. 484 und Dienst `mcp-habit.test.ts` Z. 236 bis 252 laufen grün (`Executed N tests`, N ≥ 1).
 
 **Ablehnung am Dienst-Aufruf (D6)**
 
-- **AC-G19:** Der Dienst lehnt ab mit Feldpfad, Grund und Ausweg, nichts wird gespeichert (Anzahl Lieferungen unverändert). Dienst, `kette-gewohnheiten.test.ts`, je Fall ein Test; Pfade aus dem Prüfer (`tracker.ts`, `challenge.ts`):
+- **AC-G-19:** Der Dienst lehnt ab mit Feldpfad, Grund und Ausweg, nichts wird gespeichert (Anzahl Lieferungen unverändert). Dienst, `kette-gewohnheiten.test.ts`, je Fall ein Test; Pfade aus dem Prüfer (`tracker.ts`, `challenge.ts`):
 
 | Test | Fall | Pfad |
 |---|---|---|
@@ -179,48 +179,48 @@ Eigene Nummern AC-G1 bis AC-G26. „Ebene“: Dienst = `server/test/` (Node, `np
 
 **Fassung und ältere App (AC-5, D5)**
 
-- **AC-G20:** Fassung: Der Dienst schreibt `hhhaven.delivery/2` für `answer.type note`, einen Impuls mit `kind: question`, einen Impuls mit `kind: impulse` (`usesV2`: Impuls mit `moment` und `kind`), Stufenplan (Paar S7) und Ziel-Stufe (Paar S8) und liefert es nicht an eine App, die nur `1` meldet (Lieferung bleibt `waiting`). Dienst, `kette-gewohnheiten.test.ts`: `testFassungNotizIstZwei`, `testFassungKindQuestionIstZwei`, `testFassungKindImpulseIstZwei`, `testFassungStufenplanS7IstZweiUndWartetBeiAlterApp`, `testFassungZielStufeS8IstZweiUndWartetBeiAlterApp`. `fulfilled` ist nie allein lieferbar (Prüfer: `fulfilled ohne answer wird abgelehnt`, Bestand), seine Fassung folgt der von `answer`. Die UI-seitige Annahme je Angabe (Skala, Stufenplan, Ziel-Stufe) besteht schon im Bestand; kein neuer App-Test.
+- **AC-G-20:** Fassung: Der Dienst schreibt `hhhaven.delivery/2` für `answer.type note`, einen Impuls mit `kind: question`, einen Impuls mit `kind: impulse` (`usesV2`: Impuls mit `moment` und `kind`), Stufenplan (Paar S7) und Ziel-Stufe (Paar S8) und liefert es nicht an eine App, die nur `1` meldet (Lieferung bleibt `waiting`). Dienst, `kette-gewohnheiten.test.ts`: `testFassungNotizIstZwei`, `testFassungKindQuestionIstZwei`, `testFassungKindImpulseIstZwei`, `testFassungStufenplanS7IstZweiUndWartetBeiAlterApp`, `testFassungZielStufeS8IstZweiUndWartetBeiAlterApp`. `fulfilled` ist nie allein lieferbar (Prüfer: `fulfilled ohne answer wird abgelehnt`, Bestand), seine Fassung folgt der von `answer`. Die UI-seitige Annahme je Angabe (Skala, Stufenplan, Ziel-Stufe) besteht schon im Bestand; kein neuer App-Test.
 
 **Neustart, Ändern, Zurücknehmen (AC-4, AC-6, D4, D8)**
 
-- **AC-G21:** Neustart (AC-4): Karte S6, Stufenplan S7 und Ziel-Stufe S8 aus der Kette überstehen einen Neustart der App (`uitest-disk-store`, `uitest-reset-store` nur im ersten Start). UI: `KetteKarteUITests/testKarteUeberstehtNeustart`, `KetteStufenplanUITests/testStufenplanUeberstehtNeustart`, `KetteZielStufeUITests/testZielStufeUeberstehtNeustart`.
-- **AC-G22:** Ändern (AC-6): `item_update` je S6, S7, S8 erzeugt `update.delivery` (Revision 2) wie in der Datei; Dienst-Test mit Startdatum (Geklärte Frage 2) und UI-Test „geänderte Angabe sichtbar“. Dienst, `kette-gewohnheiten.test.ts`: `testUpdateKarteSchlafCheck`, `testUpdateStufenplanDehnen` (Update mit `startDate` „+1“ wird angenommen und gleicht der Datei), `testUpdateZielStufeMeditation`, je `update.delivery` gleich der Datei und Revision 2; UI: `KetteKarteUITests/testUpdateAendertKarte`, `KetteStufenplanUITests/testUpdateAendertStufenplan`, `KetteZielStufeUITests/testUpdateAendertZielStufe`. Nur diese drei Paare tragen `update` und `withdraw`.
-- **AC-G23:** Zurücknehmen (AC-6): `item_withdraw` je S6, S7, S8 erzeugt `withdraw.delivery` (Fassung `/1`, `kind: withdrawal`); die Karte verschwindet aus „Heute“, nichts bleibt geplant (kein Punkt, keine Karte, keine Stufe), die Gewohnheit bleibt mit ihrem Verlauf. Dienst: `testWithdrawKarteSchlafCheck`, `testWithdrawStufenplanDehnen`, `testWithdrawZielStufeMeditation`; UI: `KetteKarteUITests/testWithdrawNimmtKarteAusHeute`, `KetteStufenplanUITests/testWithdrawNimmtStufenplanAusHeute`, `KetteZielStufeUITests/testWithdrawNimmtZielStufeAusHeute`, jeweils mit Prüfung „nichts bleibt geplant“.
+- **AC-G-21:** Neustart (AC-4): Karte S6, Stufenplan S7 und Ziel-Stufe S8 aus der Kette überstehen einen Neustart der App (`uitest-disk-store`, `uitest-reset-store` nur im ersten Start). UI: `KetteKarteUITests/testKarteUeberstehtNeustart`, `KetteStufenplanUITests/testStufenplanUeberstehtNeustart`, `KetteZielStufeUITests/testZielStufeUeberstehtNeustart`.
+- **AC-G-22:** Ändern (AC-6): `item_update` je S6, S7, S8 erzeugt `update.delivery` (Revision 2) wie in der Datei; Dienst-Test mit Startdatum (Geklärte Frage 2) und UI-Test „geänderte Angabe sichtbar“. Dienst, `kette-gewohnheiten.test.ts`: `testUpdateKarteSchlafCheck`, `testUpdateStufenplanDehnen` (Update mit `startDate` „+1“ wird angenommen und gleicht der Datei), `testUpdateZielStufeMeditation`, je `update.delivery` gleich der Datei und Revision 2; UI: `KetteKarteUITests/testUpdateAendertKarte`, `KetteStufenplanUITests/testUpdateAendertStufenplan`, `KetteZielStufeUITests/testUpdateAendertZielStufe`. Nur diese drei Paare tragen `update` und `withdraw`.
+- **AC-G-23:** Zurücknehmen (AC-6): `item_withdraw` je S6, S7, S8 erzeugt `withdraw.delivery` (Fassung `/1`, `kind: withdrawal`); die Karte verschwindet aus „Heute“, nichts bleibt geplant (kein Punkt, keine Karte, keine Stufe), die Gewohnheit bleibt mit ihrem Verlauf. Dienst: `testWithdrawKarteSchlafCheck`, `testWithdrawStufenplanDehnen`, `testWithdrawZielStufeMeditation`; UI: `KetteKarteUITests/testWithdrawNimmtKarteAusHeute`, `KetteStufenplanUITests/testWithdrawNimmtStufenplanAusHeute`, `KetteZielStufeUITests/testWithdrawNimmtZielStufeAusHeute`, jeweils mit Prüfung „nichts bleibt geplant“.
 
 **Umfang, Oberfläche, Durchlauf (D7, D9, D11, D12)**
 
-- **AC-G24 (Umfang):** App-Code höchstens 250 Zeilen (erwartet rund 10 in zwei Dateien: `ChallengeTodayCard.swift` und `TrackerRow.swift`); keine Funktion über 50 Zeilen; die Dateien aus „Nicht anfassen“ ohne Diff gegen `origin/main`. Skript `Tests/release/test-233-umfang.sh`.
-- **AC-G25 (D9):** Kein neuer sichtbarer Text, kein neues Design, keine neue Oberfläche, kein Hinweis „von Claude“. Ausnahmen, ausdrücklich: (1) die Kennungen `challengeSymbol` und `trackerStatus_<mode>`; (2) die zwei `accessibilityValue` an `challengeMoment` und `challengeDayLabel` (nur für Tests, keine sichtbare Änderung); (3) eine Korrektur an der betreffenden App-Stelle, falls ein Wirkungstest einen echten Fehler zeigt (wie `fulfilled` in S9); dann benennt der Abschlusskommentar den Fehler, die Stelle und die Zeilen. Prüfung: Diff der Swift-Dateien zeigt außer (3) nur `accessibilityIdentifier`-/`accessibilityValue`-Zeilen; `Localizable.xcstrings` unverändert.
-- **AC-G26 (D7, D11, D12):** Bestand und Durchlauf: Unit-Suite, die UI-Klassen `KarteFrageSkalaUITests`, `ChallengeHeuteKarteUITests`, `ChallengeStufenUITests`, `ChallengeQuelleUITests`, `ChallengeBeendenUITests`, `ClaudeGewohnheitUITests`, `KarteWocheUITests`, `KetteGeruestUITests`, die drei neuen Klassen, Dienst-Suite, Prüfer-Suite und `Scripts/test-vertrag.sh` sind grün, jeweils mit `Executed N tests`, N ≥ 1. Durchlauf im Simulator als Nutzer mit dem Stand, der ausgeliefert wird (iPhone 17 Pro, iOS 27.2): Lieferung `s7-dehnen-einfuehren` einspeisen, Karte „Stufe 1 von 3“, späterer Tag, Neustart, Aktualisieren, Zurücknehmen; Bilder über `simctl recordVideo` und `ffmpeg`; nichts auf Hennings Geräten.
+- **AC-G-24 (Umfang):** App-Code höchstens 250 Zeilen (erwartet rund 10 in zwei Dateien: `ChallengeTodayCard.swift` und `TrackerRow.swift`); keine Funktion über 50 Zeilen; die Dateien aus „Nicht anfassen“ ohne Diff gegen `origin/main`. Skript `Tests/release/test-233-umfang.sh`.
+- **AC-G-25 (D9):** Kein neuer sichtbarer Text, kein neues Design, keine neue Oberfläche, kein Hinweis „von Claude“. Ausnahmen, ausdrücklich: (1) die Kennungen `challengeSymbol` und `trackerStatus_<mode>`; (2) die zwei `accessibilityValue` an `challengeMoment` und `challengeDayLabel` (nur für Tests, keine sichtbare Änderung); (3) eine Korrektur an der betreffenden App-Stelle, falls ein Wirkungstest einen echten Fehler zeigt (wie `fulfilled` in S9); dann benennt der Abschlusskommentar den Fehler, die Stelle und die Zeilen. Prüfung: Diff der Swift-Dateien zeigt außer (3) nur `accessibilityIdentifier`-/`accessibilityValue`-Zeilen; `Localizable.xcstrings` unverändert.
+- **AC-G-26 (D7, D11, D12):** Bestand und Durchlauf: Unit-Suite, die UI-Klassen `KarteFrageSkalaUITests`, `ChallengeHeuteKarteUITests`, `ChallengeStufenUITests`, `ChallengeQuelleUITests`, `ChallengeBeendenUITests`, `ClaudeGewohnheitUITests`, `KarteWocheUITests`, `KetteGeruestUITests`, die drei neuen Klassen, Dienst-Suite, Prüfer-Suite und `Scripts/test-vertrag.sh` sind grün, jeweils mit `Executed N tests`, N ≥ 1. Durchlauf im Simulator als Nutzer mit dem Stand, der ausgeliefert wird (iPhone 17 Pro, iOS 27.2): Lieferung `s7-dehnen-einfuehren` einspeisen, Karte „Stufe 1 von 3“, späterer Tag, Neustart, Aktualisieren, Zurücknehmen; Bilder über `simctl recordVideo` und `ffmpeg`; nichts auf Hennings Geräten.
 
 Dieselben Kriterien als Liste (Wortlaut kurz, für die Werkzeuge des Workflows):
 
-- **AC-G1:** Die zehn Paare tragen `delivery`; der Dienst erzeugt aus `input` genau diese Lieferung; Lieferprobe = Paar `s7-dehnen-einfuehren` (Dienst und UI, beide zuerst rot).
-- **AC-G2:** `normalized` ersetzt `items[].startDate` durch „+N“ zu `createdAt` (Funktionstest Versatz 0, 1, 30); `kette.ts` hat `withStartDates` für `input` und `update.input.fields`.
-- **AC-G3:** `ChainDelivery(file, startDaysAgo:)` ändert nur `deliveryId` und `startDate`.
-- **AC-G4:** `ChainDelivery.allFiles` enthält die zehn Gewohnheiten-Paare.
-- **AC-G5:** `vertrag.test.ts` besteht unverändert mit den zehn Paaren.
-- **AC-G6:** `saboteur` mit Skala wird bei `/items/0/type` abgelehnt, mit Notiz weiter bei `/items/0/answer/type` (E1).
-- **AC-G7:** `builtin.noalc` als Stufen-Ziel ist immer bekannt (E4).
-- **AC-G8:** Vertrag im selben Änderungssatz (Z. 128 ersetzt, Z. 140 beschrieben); `Scripts/test-vertrag.sh` ohne Änderung grün im Standardlauf.
-- **AC-G9:** Die Tabelle „Angabe → Wirkungstest“ ist vollständig und maschinell geprüft (Skript).
-- **AC-G10:** Notiz an der Karte wirkt (`note: false`, `note: true`, `answer.type note`).
-- **AC-G11:** Symbol der Karte hat die Kennung `challengeSymbol` und wirkt.
-- **AC-G12:** `challengeMoment` trägt den Wert `day` bzw. `evening` und wirkt.
-- **AC-G13:** `description` erscheint vor dem Starttag (`challengeDescription`).
-- **AC-G14:** Stufenzahl und Tagesanzeige wirken (`challengeDayLabel`, Wert `stage/count day/length`).
-- **AC-G15:** Ziel-Stufen füllen sich aus echter Sitzung (genau Stufenziel füllt, eine Minute weniger nicht), gemischte Stufen, Workout, Tracker.
-- **AC-G16:** Bestand `tracker_create` am Bildschirm über `trackerStatus_<mode>`.
-- **AC-G17:** `joker`, `dayStartHour`, `entered` wirken im Verhalten (Unit).
-- **AC-G18:** Grenze E5 mit Belegstellen benannt.
-- **AC-G19:** Ablehnungen am Dienst-Aufruf mit Pfad, Grund, Ausweg; nichts gespeichert.
-- **AC-G20:** Fassungsregeln `/2` je Angabe belegt.
-- **AC-G21:** Neustart für Karte, Stufenplan, Ziel-Stufe.
-- **AC-G22:** Ändern für Karte, Stufenplan, Ziel-Stufe.
-- **AC-G23:** Zurücknehmen für Karte, Stufenplan, Ziel-Stufe; nichts bleibt geplant.
-- **AC-G24:** App-Code unter 250 Zeilen (erwartet rund 10 in zwei Dateien); „Nicht anfassen“ ohne Diff.
-- **AC-G25:** Kein neuer sichtbarer Text; Ausnahmen: zwei Kennungen, zwei `accessibilityValue`, Korrektur bei echtem Fehler (im Abschlusskommentar benannt).
-- **AC-G26:** Bestand grün mit `Executed N tests`, N ≥ 1; Durchlauf im Simulator.
+- **AC-G-1:** Die zehn Paare tragen `delivery`; der Dienst erzeugt aus `input` genau diese Lieferung; Lieferprobe = Paar `s7-dehnen-einfuehren` (Dienst und UI, beide zuerst rot).
+- **AC-G-2:** `normalized` ersetzt `items[].startDate` durch „+N“ zu `createdAt` (Funktionstest Versatz 0, 1, 30); `kette.ts` hat `withStartDates` für `input` und `update.input.fields`.
+- **AC-G-3:** `ChainDelivery(file, startDaysAgo:)` ändert nur `deliveryId` und `startDate`.
+- **AC-G-4:** `ChainDelivery.allFiles` enthält die zehn Gewohnheiten-Paare.
+- **AC-G-5:** `vertrag.test.ts` besteht unverändert mit den zehn Paaren.
+- **AC-G-6:** `saboteur` mit Skala wird bei `/items/0/type` abgelehnt, mit Notiz weiter bei `/items/0/answer/type` (E1).
+- **AC-G-7:** `builtin.noalc` als Stufen-Ziel ist immer bekannt (E4).
+- **AC-G-8:** Vertrag im selben Änderungssatz (Z. 128 ersetzt, Z. 140 beschrieben); `Scripts/test-vertrag.sh` ohne Änderung grün im Standardlauf.
+- **AC-G-9:** Die Tabelle „Angabe → Wirkungstest“ ist vollständig und maschinell geprüft (Skript).
+- **AC-G-10:** Notiz an der Karte wirkt (`note: false`, `note: true`, `answer.type note`).
+- **AC-G-11:** Symbol der Karte hat die Kennung `challengeSymbol` und wirkt.
+- **AC-G-12:** `challengeMoment` trägt den Wert `day` bzw. `evening` und wirkt.
+- **AC-G-13:** `description` erscheint vor dem Starttag (`challengeDescription`).
+- **AC-G-14:** Stufenzahl und Tagesanzeige wirken (`challengeDayLabel`, Wert `stage/count day/length`).
+- **AC-G-15:** Ziel-Stufen füllen sich aus echter Sitzung (genau Stufenziel füllt, eine Minute weniger nicht), gemischte Stufen, Workout, Tracker.
+- **AC-G-16:** Bestand `tracker_create` am Bildschirm über `trackerStatus_<mode>`.
+- **AC-G-17:** `joker`, `dayStartHour`, `entered` wirken im Verhalten (Unit).
+- **AC-G-18:** Grenze E5 mit Belegstellen benannt.
+- **AC-G-19:** Ablehnungen am Dienst-Aufruf mit Pfad, Grund, Ausweg; nichts gespeichert.
+- **AC-G-20:** Fassungsregeln `/2` je Angabe belegt.
+- **AC-G-21:** Neustart für Karte, Stufenplan, Ziel-Stufe.
+- **AC-G-22:** Ändern für Karte, Stufenplan, Ziel-Stufe.
+- **AC-G-23:** Zurücknehmen für Karte, Stufenplan, Ziel-Stufe; nichts bleibt geplant.
+- **AC-G-24:** App-Code unter 250 Zeilen (erwartet rund 10 in zwei Dateien); „Nicht anfassen“ ohne Diff.
+- **AC-G-25:** Kein neuer sichtbarer Text; Ausnahmen: zwei Kennungen, zwei `accessibilityValue`, Korrektur bei echtem Fehler (im Abschlusskommentar benannt).
+- **AC-G-26:** Bestand grün mit `Executed N tests`, N ≥ 1; Durchlauf im Simulator.
 
 ## Maßstab #229 (AC-1 bis AC-16) und Epic #160 (D1 bis D14)
 
@@ -228,34 +228,34 @@ Der Abschlusskommentar von #233 nennt jedes Kriterium einzeln mit Beleg; diese S
 
 | Kriterium | Gegenstand | Betrifft diesen Schnitt | Beleg |
 |---|---|---|---|
-| AC-1 | Tabelle Angabe → Wirkung (Bestand eingeschlossen) | ja, Bereich Gewohnheiten | AC-G9, Tabelle unten |
-| AC-2 | Wirkung je Angabe | ja | AC-G10 bis AC-G18 |
-| AC-3 | geschlossene Kette | ja, zehn Paare | AC-G1 bis AC-G5 |
-| AC-4 | Neustart | ja, S6, S7, S8 | AC-G21 |
-| AC-5 | ältere App | ja | AC-G20 |
-| AC-6 | Ändern und Zurücknehmen | ja | AC-G22, AC-G23 |
+| AC-1 | Tabelle Angabe → Wirkung (Bestand eingeschlossen) | ja, Bereich Gewohnheiten | AC-G-9, Tabelle unten |
+| AC-2 | Wirkung je Angabe | ja | AC-G-10 bis AC-G-18 |
+| AC-3 | geschlossene Kette | ja, zehn Paare | AC-G-1 bis AC-G-5 |
+| AC-4 | Neustart | ja, S6, S7, S8 | AC-G-21 |
+| AC-5 | ältere App | ja | AC-G-20 |
+| AC-6 | Ändern und Zurücknehmen | ja | AC-G-22, AC-G-23 |
 | AC-7a bis AC-7d | Nebenbefunde | nein (Schnitt 0, erledigt) | Abschlusskommentar #229 |
 | AC-8 | Abschluss, Tabellen für #229 | Zuarbeit: Tabelle und Belege aus diesem Schnitt kommen in den Abschlusskommentar von #233 und nach #229; #229 bleibt offen bis nach Schnitt 3 | Definition of Done |
 | AC-9 bis AC-12 | Live Activity und Sperrbildschirm (Meditation) | nein (#235; die Abweisung „Stille bis Tippen“ kam in Schnitt 0) | – |
 | AC-13 bis AC-16 | Nachträge zu den Wochenkarten | nein (Schnitt 0) | – |
-| D1 | Lieferprobe zuerst | ja | AC-G1 (`s7`, Dienst und UI) |
-| D2 | Kette geschlossen | ja | AC-G1 bis AC-G5 |
-| D3 | Wirkung je Angabe | ja | AC-G6 bis AC-G18 |
-| D4 | echter Weg | ja | AC-G15, AC-G21 |
-| D5 | ältere App | ja | AC-G20 |
-| D6 | Ablehnung | ja | AC-G6, AC-G19 |
-| D7 | Bestand | ja | AC-G26 |
-| D8 | Ändern und Zurücknehmen | ja | AC-G22, AC-G23 |
-| D9 | Oberfläche | ja (nur Kennungen und Werte) | AC-G25 |
-| D10 | Vertrag | ja | AC-G8 |
-| D11 | Tests | ja | AC-G24, AC-G26 |
-| D12 | Durchlauf | ja | AC-G26 |
+| D1 | Lieferprobe zuerst | ja | AC-G-1 (`s7`, Dienst und UI) |
+| D2 | Kette geschlossen | ja | AC-G-1 bis AC-G-5 |
+| D3 | Wirkung je Angabe | ja | AC-G-6 bis AC-G-18 |
+| D4 | echter Weg | ja | AC-G-15, AC-G-21 |
+| D5 | ältere App | ja | AC-G-20 |
+| D6 | Ablehnung | ja | AC-G-6, AC-G-19 |
+| D7 | Bestand | ja | AC-G-26 |
+| D8 | Ändern und Zurücknehmen | ja | AC-G-22, AC-G-23 |
+| D9 | Oberfläche | ja (nur Kennungen und Werte) | AC-G-25 |
+| D10 | Vertrag | ja | AC-G-8 |
+| D11 | Tests | ja | AC-G-24, AC-G-26 |
+| D12 | Durchlauf | ja | AC-G-26 |
 | D13 | Nebenbefunde | nein (Schnitt 0) | – |
 | D14 | Gegenprüfung | nein (nach Auslieferung durch den Tech Lead) | – |
 
 ## Paare unter `Contracts/deliveries/vertrag/`
 
-Zehn Paare. Jedes trägt `input` und `delivery` (festes `createdAt`, festes `startDate` bei Challenges, `itemId` im Muster `claude.<name>-<kennung>`). `variants` trägt ein Paar nur, wenn jede Variante einen eigenen Belegwert hat; `update` (mit `startDate` bei Challenges, Revision 2) und `withdraw` (Fassung `/1`, `kind: withdrawal`) tragen nur die drei Paare, die AC-G22 und AC-G23 belegen. Abweichung vom Auftrag („sechs erweitert um `delivery`, `variants`, `update`, `withdraw`“): Varianten, `update` und `withdraw` ohne Test würden nur mitgeschleppt und entfallen; es bleiben `delivery` für alle zehn. Die Dateien unter `valid/` bleiben unverändert (D7). Bekannte Abweichungen `valid/` gegen Dienst, die dadurch im Bestand stehen bleiben: Fassung `/1` statt `/2` bei Stufenplänen, `challenge-goal-meditation-einueben` mit einer statt drei Stufen, `challenge-handy-essen` mit anderem Text. Kein Paar erhält einen Text „von Claude“.
+Zehn Paare. Jedes trägt `input` und `delivery` (festes `createdAt`, festes `startDate` bei Challenges, `itemId` im Muster `claude.<name>-<kennung>`). `variants` trägt ein Paar nur, wenn jede Variante einen eigenen Belegwert hat; `update` (mit `startDate` bei Challenges, Revision 2) und `withdraw` (Fassung `/1`, `kind: withdrawal`) tragen nur die drei Paare, die AC-G-22 und AC-G-23 belegen. Abweichung vom Auftrag („sechs erweitert um `delivery`, `variants`, `update`, `withdraw`“): Varianten, `update` und `withdraw` ohne Test würden nur mitgeschleppt und entfallen; es bleiben `delivery` für alle zehn. Die Dateien unter `valid/` bleiben unverändert (D7). Bekannte Abweichungen `valid/` gegen Dienst, die dadurch im Bestand stehen bleiben: Fassung `/1` statt `/2` bei Stufenplänen, `challenge-goal-meditation-einueben` mit einer statt drei Stufen, `challenge-handy-essen` mit anderem Text. Kein Paar erhält einen Text „von Claude“.
 
 | Datei | Werkzeug | Inhalt | Stand |
 |---|---|---|---|
@@ -274,29 +274,29 @@ Varianten (Name, geänderte Angabe, Beleg; jede Variante hat mindestens einen Te
 
 | Paar | Variante | Geänderte Angabe | Test |
 |---|---|---|---|
-| `s3-handy-beim-essen-weg` | `moment-evening` | `stages.0.content.impulses.0.moment` → `evening` | UI `testVarianteMomentEveningAnS3` (AC-G12); Dienst `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg` |
-| `s3-handy-beim-essen-weg` | `symbol` | `symbol` → anderes Symbol | UI `testVarianteSymbolAendertDieAnzeige` (AC-G11); Dienst wie oben |
-| `s6-schlaf-check` | `note-false` | `answer.note` → `false` | UI `testVarianteNoteFalseZeigtKeinNotizfeld` (AC-G10); Dienst `testKetteVariantenErzeugenDeliverySchlafCheck` |
-| `zusatz-s6-abendrueckblick` | `kind-impulse` | `stages.0.content.impulses.0.kind` → `impulse` | UI `testVarianteKindImpulseZeigtImpulsText` (`challengeImpulseText` statt `challengeQuestionText`, AC-G10); Dienst `testFassungKindImpulseIstZwei` |
-| `s7-dehnen-einfuehren` | `stufen-zwei` | `stages` auf die ersten zwei Stufen | UI `testVarianteStufenzahlZwei` (AC-G14); Dienst `testKetteVariantenErzeugenDeliveryDehnenEinfuehren` |
+| `s3-handy-beim-essen-weg` | `moment-evening` | `stages.0.content.impulses.0.moment` → `evening` | UI `testVarianteMomentEveningAnS3` (AC-G-12); Dienst `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg` |
+| `s3-handy-beim-essen-weg` | `symbol` | `symbol` → anderes Symbol | UI `testVarianteSymbolAendertDieAnzeige` (AC-G-11); Dienst wie oben |
+| `s6-schlaf-check` | `note-false` | `answer.note` → `false` | UI `testVarianteNoteFalseZeigtKeinNotizfeld` (AC-G-10); Dienst `testKetteVariantenErzeugenDeliverySchlafCheck` |
+| `zusatz-s6-abendrueckblick` | `kind-impulse` | `stages.0.content.impulses.0.kind` → `impulse` | UI `testVarianteKindImpulseZeigtImpulsText` (`challengeImpulseText` statt `challengeQuestionText`, AC-G-10); Dienst `testFassungKindImpulseIstZwei` |
+| `s7-dehnen-einfuehren` | `stufen-zwei` | `stages` auf die ersten zwei Stufen | UI `testVarianteStufenzahlZwei` (AC-G-14); Dienst `testKetteVariantenErzeugenDeliveryDehnenEinfuehren` |
 | `s7-dehnen-einfuehren` | `stufen-sechs` | `stages` auf sechs Stufen (Obergrenze) | nur Dienst `testKetteVariantenErzeugenDeliveryDehnenEinfuehren`; die Anzeige „von N“ ist durch `stufen-zwei` belegt, die Obergrenze ist die Wirkung dieser Variante (Annahme O13: Impuls-Anzahl je Stufe muss `days` entsprechen) |
-| `s8-meditation-einueben` | `minutes-andere` | `stages.0.content.goal.minutes` 2 → 3 | UI `testVarianteMinutesAendertSchwelle` (AC-G15); Dienst `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8` |
-| `s8-meditation-einueben` | `stufen-gemischt` | erste Stufe wird Impuls-Stufe | UI `testGemischteStufenZeigenJeTagDieRichtigeZeile` (AC-G15); Dienst `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8` |
+| `s8-meditation-einueben` | `minutes-andere` | `stages.0.content.goal.minutes` 2 → 3 | UI `testVarianteMinutesAendertSchwelle` (AC-G-15); Dienst `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8` |
+| `s8-meditation-einueben` | `stufen-gemischt` | erste Stufe wird Impuls-Stufe | UI `testGemischteStufenZeigenJeTagDieRichtigeZeile` (AC-G-15); Dienst `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8` |
 | `zusatz-s8-bewegung-am-tag` | `minutes-andere` | `stages.0.content.goal.minutes` 20 → 30 | nur Dienst `testKetteVariantenErzeugenDeliveryBewegungAmTag`; die Anzeige der Schwelle ist durch `minutes-andere` an `s8-meditation-einueben` belegt (gleiche Angabe `goal.minutes`) |
 | `zusatz-s8-noalc` | `quelle-meditation` | `stages.0.content.goal` → Meditation mit Minuten | nur Dienst `testKetteVariantenErzeugenDeliveryNoalc`; die Anzeige der Quelle Meditation ist durch `s8-meditation-einueben` belegt |
 
-Die Dienst-Tests der Varianten heißen je Paar: `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg`, `testKetteVariantenErzeugenDeliverySchlafCheck`, `testKetteVariantenErzeugenDeliveryDehnenEinfuehren`, `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8`, `testKetteVariantenErzeugenDeliveryBewegungAmTag`, `testKetteVariantenErzeugenDeliveryNoalc`; die Abendrückblick-Variante prüft `testFassungKindImpulseIstZwei` (AC-G20). Die Zeile `s6-schlaf-check` verweist auf `testKetteVariantenErzeugenDeliverySchlafCheck`. Die Namen der Varianten sind Dateinamen-Schlüssel in `variants[].name`. Inhalte der vier neuen Paare orientieren sich an `valid/challenge-meditation-einueben.json`, `challenge-abendroutine.json`, `challenge-goal-bewegung-am-tag.json` und `challenge-goal-noalc.json`; sie werden vom Dienst aus der Eingabe erzeugt, nicht von Hand geschrieben (Pflege der Datei von Hand ohne Schalter zum Neuschreiben, wie bei S9). Die genauen Texte legt die Umsetzung mit dem ersten roten Test fest (Annahme O3).
+Die Dienst-Tests der Varianten heißen je Paar: `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg`, `testKetteVariantenErzeugenDeliverySchlafCheck`, `testKetteVariantenErzeugenDeliveryDehnenEinfuehren`, `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8`, `testKetteVariantenErzeugenDeliveryBewegungAmTag`, `testKetteVariantenErzeugenDeliveryNoalc`; die Abendrückblick-Variante prüft `testFassungKindImpulseIstZwei` (AC-G-20). Die Zeile `s6-schlaf-check` verweist auf `testKetteVariantenErzeugenDeliverySchlafCheck`. Die Namen der Varianten sind Dateinamen-Schlüssel in `variants[].name`. Inhalte der vier neuen Paare orientieren sich an `valid/challenge-meditation-einueben.json`, `challenge-abendroutine.json`, `challenge-goal-bewegung-am-tag.json` und `challenge-goal-noalc.json`; sie werden vom Dienst aus der Eingabe erzeugt, nicht von Hand geschrieben (Pflege der Datei von Hand ohne Schalter zum Neuschreiben, wie bei S9). Die genauen Texte legt die Umsetzung mit dem ersten roten Test fest (Annahme O3).
 
 ## Angabe → Wirkungstest (Abnahmekriterium des Issues)
 
-Je Zeile: Wirkung in der App, Ablehnung mit Grund, oder dokumentierte Grenze. Kein Eintrag „fehlt“. „Bestand“ = Test aus dem Kontext (Stand `origin/main` 791244b), bleibt gültig. Testnamen stehen in Backticks und kommen wörtlich in den Testdateien vor (Prüfung durch das Skript, AC-G9); Bestandstests heißen genau wie dort.
+Je Zeile: Wirkung in der App, Ablehnung mit Grund, oder dokumentierte Grenze. Kein Eintrag „fehlt“. „Bestand“ = Test aus dem Kontext (Stand `origin/main` 791244b), bleibt gültig. Testnamen stehen in Backticks und kommen wörtlich in den Testdateien vor (Prüfung durch das Skript, AC-G-9); Bestandstests heißen genau wie dort.
 
 **`tracker_create`**
 
 | Angabe | Wirkung / Ablehnung / Grenze | Ebene und Test |
 |---|---|---|
 | `name` | Titel der Karte bzw. Zeile | UI `testSchlafCheckZeigtNotizfeld` (Karte über den gelieferten Namen gefunden), Bestand `testSchlafCheckErscheintAlsKarteUnterHeute`, Bestand `testGelieferteGewohnheitErscheintOhneKennzeichen` |
-| `symbol` | Symbol der Karte | UI `testKarteZeigtGeliefertesSymbol` (Paar `s6-schlaf-check`, also `tracker_create`); für `challenge_create` `testVarianteSymbolAendertDieAnzeige` an S3 (`challengeSymbol`, AC-G11) |
+| `symbol` | Symbol der Karte | UI `testKarteZeigtGeliefertesSymbol` (Paar `s6-schlaf-check`, also `tracker_create`); für `challenge_create` `testVarianteSymbolAendertDieAnzeige` an S3 (`challengeSymbol`, AC-G-11) |
 | `type` `good` | Wirkung: Gewohnheit wie vorgesehen | UI `testSchlafCheckZeigtNotizfeld`, Bestand `testGelieferteGewohnheitErscheintOhneKennzeichen` |
 | `type` `saboteur` mit `answer` Skala | **Ablehnung** `/items/0/type` (E1) | Prüfer `saboteur mit Skala wird abgelehnt`, Dienst `testSaboteurMitSkalaWirdAbgelehnt` |
 | `type` `saboteur` mit `answer` Notiz | **Ablehnung** `/items/0/answer/type` (unverändert) | Prüfer `saboteur mit Antwort note wird abgelehnt`, Dienst `testSaboteurMitNotizWirdAbgelehnt` |
@@ -304,7 +304,7 @@ Je Zeile: Wirkung in der App, Ablehnung mit Grund, oder dokumentierte Grenze. Ke
 | `answer.type` `scale` | Wirkung: Skala 1 bis 5 an der Karte | UI `testSchlafCheckZeigtNotizfeld`; Bestand `testAntwortVierOhneNotizUndNotizSpaeter` |
 | `answer.type` `note` | Wirkung: Notiz-Karte | UI `testDankbarkeitKarteMitNotiz`; Dienst `testFassungNotizIstZwei`; Bestand `testDankbarkeitMitNotizSchliesstAb` |
 | `answer.type` `check`, `count`, `levels` | **Ablehnung** `/items/0/answer/type` | Dienst `testAnswerTypeCheckWirdAbgelehnt`, `testAnswerTypeCountWirdAbgelehnt`, `testAnswerTypeLevelsWirdAbgelehnt` |
-| `impulses` an `tracker_create` | Ablehnung: Text des Tages je Tag gibt es nur am Stufenplan (`challenge_create`); der Vertrag (`lieferformat.md` Z. 126, Spalte Werkzeug) nennt heute fälschlich beide Werkzeuge und wird im selben Änderungssatz berichtigt | Dienst `testImpulsesAnTrackerCreateWirdAbgelehnt` (AC-G19) |
+| `impulses` an `tracker_create` | Ablehnung: Text des Tages je Tag gibt es nur am Stufenplan (`challenge_create`); der Vertrag (`lieferformat.md` Z. 126, Spalte Werkzeug) nennt heute fälschlich beide Werkzeuge und wird im selben Änderungssatz berichtigt | Dienst `testImpulsesAnTrackerCreateWirdAbgelehnt` (AC-G-19) |
 | `answer.goal` (`type`, `minutes`, `trackerId`) | Wirkung und Ablehnungen seit S9 (nur bei `answer.type` `auto`, Wochenkarte); belegt in S9/Schnitt 0, nicht Gegenstand dieses Schnitts | Bestand Dienst `testKraftWirdAngenommen`, `testKarteQuelleTrackerWirdAngenommen`, `testAutoZielUnbekannterTypWirdAbgelehnt` (`karte-s9.test.ts`); Bestand UI `testQuelleWorkoutGegenMeditation` |
 | `answer.type` `auto` | Wirkung seit S9 (Karte mit Quelle, Wochenstand); belegt in S9/Schnitt 0 | Bestand UI `testKraftDreimalDieWocheZeigtNullVonDrei`, `testQuelleWorkoutGegenMeditation`; Bestand Dienst `testKraftWirdAngenommen` |
 | `answer.note` (Skala) | Notizfeld an/aus | UI `testVarianteNoteFalseZeigtKeinNotizfeld` (`challengeInlineNote`) |
@@ -332,18 +332,18 @@ Je Zeile: Wirkung in der App, Ablehnung mit Grund, oder dokumentierte Grenze. Ke
 | Angabe | Wirkung / Ablehnung / Grenze | Ebene und Test |
 |---|---|---|
 | `title` | Titel der Karte | Bestand UI `testDehnenEinfuehrenZeigtStufeEinsVonDrei`, UI `testStufe1Von3AusDerKette` |
-| `symbol` | Symbol der Karte | UI `testVarianteSymbolAendertDieAnzeige` (Paar `s3-handy-beim-essen-weg`, also `challenge_create`; `challengeSymbol`, AC-G11) |
-| `description` | Text vor dem Starttag | UI `testBeschreibungErscheintVorDemStarttag`, `testBeschreibungVerschwindetAmStarttag` (AC-G13) |
+| `symbol` | Symbol der Karte | UI `testVarianteSymbolAendertDieAnzeige` (Paar `s3-handy-beim-essen-weg`, also `challenge_create`; `challengeSymbol`, AC-G-11) |
+| `description` | Text vor dem Starttag | UI `testBeschreibungErscheintVorDemStarttag`, `testBeschreibungVerschwindetAmStarttag` (AC-G-13) |
 | `startDate` | Starttag; Fenster am Dienst | UI `testBeschreibungVerschwindetAmStarttag` (`startDaysAgo: 0`), `testStufe2NachDreiTagen`; Dienst `testUpdateOhneStartdatumWirdAbgelehnt`; Bestand Dienst `item_update einer laufenden Challenge mit anderem vergangenen startDate: Fehler START_IN_PAST` |
-| `stages[].days`, Stufenzahl | Anzeige „Stufe x von y · Tag x von y“ (Wert der Kennung) | UI `testStufe1Von3AusDerKette`, `testStufe2NachDreiTagen`, `testLetzterTagDerLetztenStufe`, `testVarianteStufenzahlZwei` (AC-G14) |
+| `stages[].days`, Stufenzahl | Anzeige „Stufe x von y · Tag x von y“ (Wert der Kennung) | UI `testStufe1Von3AusDerKette`, `testStufe2NachDreiTagen`, `testLetzterTagDerLetztenStufe`, `testVarianteStufenzahlZwei` (AC-G-14) |
 | 0 oder 7 Stufen | **Ablehnung** `/items/0/stages` | Dienst `testNullStufenWerdenAbgelehnt`; Bestand Dienst `challenge_create: sechs Stufen gültig, sieben abgelehnt mit Pfad /items/0/stages` |
 | Stufe über 90 Tage, Gesamtdauer über 90 Tage | **Ablehnung** `/items/0/stages/0/days` bzw. `/items/0` | Dienst `testStufeUeberNeunzigTageWirdAbgelehnt`, `testGesamtdauerUeberNeunzigTageWirdAbgelehnt` |
 | `content.type impulses`, `impulses[].text` | Impuls des Tages | Bestand UI `testCardShowsDayImpulseAndMoment`; UI `testStufe1Von3AusDerKette` |
-| `impulses[].moment` `day` / `evening` | `challengeMoment` mit Wert `day` bzw. `evening` | UI `testHandyBeimEssenWegZeigtMomentTag`, `testAbendrueckblickZeigtMomentAbend`, `testVarianteMomentEveningAnS3` (AC-G12) |
+| `impulses[].moment` `day` / `evening` | `challengeMoment` mit Wert `day` bzw. `evening` | UI `testHandyBeimEssenWegZeigtMomentTag`, `testAbendrueckblickZeigtMomentAbend`, `testVarianteMomentEveningAnS3` (AC-G-12) |
 | `impulses[].kind` `question` | Frage des Tages (`challengeQuestionText`), Fassung `/2` | UI `testAbendrueckblickZeigtMomentAbend` (Paar mit `kind: question`); Dienst `testFassungKindQuestionIstZwei`; Bestand UI `testQuestionDayShowsHeaderQuestionNoteField` |
 | `impulses[].kind` `impulse` | Impuls des Tages (`challengeImpulseText`), Fassung `/2` | UI `testVarianteKindImpulseZeigtImpulsText`; Dienst `testFassungKindImpulseIstZwei` |
 | `impulses[].question` | Frage zusätzlich zum Impuls | Bestand UI `testSheetShowsQuestionAsHeading` |
-| `content.type goal`, `goal.type` `meditation`, `workout` | füllt sich aus Sitzung | UI `testSitzungFuelltTagDerZielStufe`, `testBewegungAmTagFuelltNachWorkout`, `testBewegungAmTagMeditationZaehltNicht` (AC-G15); Bestand `testMeditationEinuebenFuelltSichVonSelbst` |
+| `content.type goal`, `goal.type` `meditation`, `workout` | füllt sich aus Sitzung | UI `testSitzungFuelltTagDerZielStufe`, `testBewegungAmTagFuelltNachWorkout`, `testBewegungAmTagMeditationZaehltNicht` (AC-G-15); Bestand `testMeditationEinuebenFuelltSichVonSelbst` |
 | `goal.minutes` | Schwelle der Sitzung | UI `testZuWenigMinutenFuelltNicht`, `testVarianteMinutesAendertSchwelle` |
 | `goal.type tracker`, `trackerId` `builtin.noalc` | Tracker NoAlc als Quelle; im Prüfer immer bekannt (E4) | UI `testNoalcKarteIstQuelleTracker`; Dienst `testKetteNoalcInputErzeugtDelivery`; Prüfer `knownTrackers fehlt: builtin.noalc ist immer bekannt` |
 | `goal.trackerId` `own.<uuid>`, `claude.<id>` | **Grenze** (E5): am Bildschirm nicht herstellbar | Unit `ClaudeTrackerAnnahmeTests` Z. 852, `ClaudeChallengeAnnahmeTests` Z. 484, Dienst `mcp-habit.test.ts` Z. 236 bis 252 (Bestand `challenge_create: Ziel-Stufe auf Tracker aus der Abschrift (Claude, eigen, builtin.noalc)`) |
@@ -365,7 +365,7 @@ Grenze: App-Code höchstens 250 Zeilen (erwartet rund 10); Tests, `Contracts/`, 
 | `Meditationstimer iOS/Tracker/ChallengeTodayCard.swift` | MODIFY: Kennung `challengeSymbol` (Z. 252), `accessibilityValue` an `challengeMoment` (Z. 391) und an `challengeDayLabel` (Z. 259, mit kleiner Hilfsvariable) | 6 |
 | `Meditationstimer iOS/Tracker/TrackerRow.swift` | MODIFY: Kennung `trackerStatus_<mode>` an der Statusanzeige (E8) | 3 |
 
-Zusätzlich möglich, nur wenn ein Wirkungstest einen echten Fehler zeigt (wie `fulfilled` in S9): Korrektur an der betreffenden App-Stelle (AC-G25 (3)). Platz bis 250 Zeilen ist da; reißt die Grenze, wird geschnitten, nicht gedehnt.
+Zusätzlich möglich, nur wenn ein Wirkungstest einen echten Fehler zeigt (wie `fulfilled` in S9): Korrektur an der betreffenden App-Stelle (AC-G-25 (3)). Platz bis 250 Zeilen ist da; reißt die Grenze, wird geschnitten, nicht gedehnt.
 
 ### Dienst (zählt nicht)
 
@@ -391,13 +391,13 @@ Zusätzlich möglich, nur wenn ein Wirkungstest einen echten Fehler zeigt (wie `
 | Datei | Änderung |
 |---|---|
 | `LeanHealthTimerUITests/ChainDelivery.swift` | MODIFY: `init(_:startDaysAgo:)`, Startdatum in `base`, `variant`, `update`, `withdraw` |
-| `LeanHealthTimerUITests/KetteGeruestUITests.swift` | MODIFY: 3 Tests (AC-G3, AC-G4) |
+| `LeanHealthTimerUITests/KetteGeruestUITests.swift` | MODIFY: 3 Tests (AC-G-3, AC-G-4) |
 | `LeanHealthTimerUITests/KetteKarteUITests.swift` | CREATE: 14 Tests (S3, S6, Symbol, Notiz, Moment, Beschreibung, Neustart, Ändern, Zurücknehmen) |
 | `LeanHealthTimerUITests/KetteStufenplanUITests.swift` | CREATE: 8 Tests (S7) |
 | `LeanHealthTimerUITests/KetteZielStufeUITests.swift` | CREATE: 10 Tests (S8) |
 | `LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift` | MODIFY: 6 Bestandsfälle |
 | `LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift` | CREATE: 3 Tests (E6) |
-| `Tests/release/test-233-umfang.sh` | CREATE: Umfang, „Nicht anfassen“, Tabellenprüfung (AC-G9) |
+| `Tests/release/test-233-umfang.sh` | CREATE: Umfang, „Nicht anfassen“, Tabellenprüfung (AC-G-9) |
 
 ### Contracts
 
@@ -427,16 +427,16 @@ Ein Lauf zählt nur mit `Executed N tests`, N ≥ 1 (`TEST SUCCEEDED` allein bew
 
 ### Reihenfolge der roten Tests
 
-1. **Lieferprobe, ein Paar (`s7-dehnen-einfuehren.json`) auf zwei Ebenen, gemeinsam Schritt 1:** UI `KetteStufenplanUITests/testStufe1Von3AusDerKette` (speist `delivery` über `ChainDelivery` ein; rot, weil das Paar kein `delivery` trägt) und Dienst `kette-gewohnheiten.test.ts/testKetteDehnenEinfuehrenInputErzeugtDelivery` (erzeugt genau dieses `delivery` aus `input`; rot aus demselben Grund). Grün heißt: Die Lieferung läuft ohne Zutun in der Karte unter „Heute“. Rot-Protokolle sichern (AC-G1, AC-G14).
-2. **Gerüst:** `kette-geruest.test.ts/testNormalizedSetztStartdatumAlsVersatz` und `KetteGeruestUITests/testStartDaysAgoSetztNurStartdatumUndDeliveryId` (AC-G2, AC-G3).
-3. **Dienst:** übrige Ketten und Varianten; `testKetteNoalcInputErzeugtDelivery` (rot bis E4); Ablehnungen (`testSaboteurMitSkalaWirdAbgelehnt` rot bis E1); Ändern und Zurücknehmen; Fassung (AC-G1, AC-G6 bis AC-G8, AC-G19 bis AC-G23).
-4. **UI:** S3/S6 mit Symbol (rot bis zur Kennung) und Moment (rot bis zum Wert), S7 spätere Tage, S8 mit echter Sitzung, Bestand (AC-G10 bis AC-G16, AC-G21 bis AC-G23).
-5. **Unit:** `joker`, `dayStartHour`, `entered` (AC-G17).
+1. **Lieferprobe, ein Paar (`s7-dehnen-einfuehren.json`) auf zwei Ebenen, gemeinsam Schritt 1:** UI `KetteStufenplanUITests/testStufe1Von3AusDerKette` (speist `delivery` über `ChainDelivery` ein; rot, weil das Paar kein `delivery` trägt) und Dienst `kette-gewohnheiten.test.ts/testKetteDehnenEinfuehrenInputErzeugtDelivery` (erzeugt genau dieses `delivery` aus `input`; rot aus demselben Grund). Grün heißt: Die Lieferung läuft ohne Zutun in der Karte unter „Heute“. Rot-Protokolle sichern (AC-G-1, AC-G-14).
+2. **Gerüst:** `kette-geruest.test.ts/testNormalizedSetztStartdatumAlsVersatz` und `KetteGeruestUITests/testStartDaysAgoSetztNurStartdatumUndDeliveryId` (AC-G-2, AC-G-3).
+3. **Dienst:** übrige Ketten und Varianten; `testKetteNoalcInputErzeugtDelivery` (rot bis E4); Ablehnungen (`testSaboteurMitSkalaWirdAbgelehnt` rot bis E1); Ändern und Zurücknehmen; Fassung (AC-G-1, AC-G-6 bis AC-G-8, AC-G-19 bis AC-G-23).
+4. **UI:** S3/S6 mit Symbol (rot bis zur Kennung) und Moment (rot bis zum Wert), S7 spätere Tage, S8 mit echter Sitzung, Bestand (AC-G-10 bis AC-G-16, AC-G-21 bis AC-G-23).
+5. **Unit:** `joker`, `dayStartHour`, `entered` (AC-G-17).
 6. Grün machen in der Reihenfolge: `kette.ts` und `ChainDelivery`; Paar-Dateien; Prüfer (E1, E4) samt Vertrag im selben Änderungssatz; Kennungen und Werte; Skript `test-233-umfang.sh`; Abschlussläufe.
 
 ### Automated Tests (TDD RED)
 
-- [ ] Dienst `server/test/kette-gewohnheiten.test.ts`: zehn Ketten (AC-G1), sechs Varianten-Tests, `testUpdate…`/`testWithdraw…` für S6, S7, S8, die 21 Ablehnungen der Tabelle in AC-G19, fünf Fassungstests (AC-G20)
+- [ ] Dienst `server/test/kette-gewohnheiten.test.ts`: zehn Ketten (AC-G-1), sechs Varianten-Tests, `testUpdate…`/`testWithdraw…` für S6, S7, S8, die 21 Ablehnungen der Tabelle in AC-G-19, fünf Fassungstests (AC-G-20)
 - [ ] Dienst `kette-geruest.test.ts`: `testNormalizedSetztStartdatumAlsVersatz`, `testNormalizedLaesstTrackerOhneStartdatumUnveraendert`, `testWithStartDatesErsetztNurPlatzhalter`
 - [ ] Prüfer: `saboteur mit Skala wird abgelehnt` (mit `invalid/tracker-saboteur-scale.json`), `good mit Skala oder Notiz sind gültig`, `knownTrackers fehlt: builtin.noalc ist immer bekannt`; unverändert: `saboteur mit Antwort note wird abgelehnt`
 - [ ] Dienst: `vertrag.test.ts` unverändert grün
@@ -495,9 +495,9 @@ Keine neue Bibliothek, kein neues Werkzeug.
 
 ## Definition of Done
 
-- [ ] AC-G1 bis AC-G26 einzeln belegt (Testname und Protokollzeile bzw. Bild), im Abschlusskommentar von #233
+- [ ] AC-G-1 bis AC-G-26 einzeln belegt (Testname und Protokollzeile bzw. Bild), im Abschlusskommentar von #233
 - [ ] Die Tabelle „Angabe → Wirkungstest“ vollständig (Skript grün), im Abschlusskommentar von #233 und von dort nach #229 übernommen; AC-1 bis AC-16 und D1 bis D14 einzeln mit Beleg oder „betrifft diesen Schnitt nicht“ (Abschnitt „Maßstab #229“)
-- [ ] Build ohne Fehler; Unit-Suite, die UI-Klassen aus AC-G26, Dienst-Suite, Prüfer-Suite und `Scripts/test-vertrag.sh` grün, jeweils mit `Executed N tests`, N ≥ 1
+- [ ] Build ohne Fehler; Unit-Suite, die UI-Klassen aus AC-G-26, Dienst-Suite, Prüfer-Suite und `Scripts/test-vertrag.sh` grün, jeweils mit `Executed N tests`, N ≥ 1
 - [ ] `Tests/release/test-233-umfang.sh` grün (App-Code ≤ 250 Zeilen, „Nicht anfassen“ ohne Diff, Tabelle geprüft)
 - [ ] Rot-Protokolle vor der Umsetzung gesichert; benannt, welche Tests schon grün starten
 - [ ] `DOCS/vertrag/lieferformat.md` (Z. 128 ersetzt, Z. 140 beschrieben), `server/src/forms.ts` und `Meditationstimer iOS/CLAUDE.md` im selben Änderungssatz fortgeschrieben
@@ -525,4 +525,4 @@ Keine neue Bibliothek, kein neues Werkzeug.
 - 2026-12-07: Initial spec created (Issue #233, Teil von #229, Epic #160, Schnitt 1 von 4: Wirkungsnachweis Gewohnheiten S3, S6, S7, S8)
 - 2026-12-07: Dritte Prüfung eingearbeitet: Zeilen `atMost` mit `rhythm` und `fulfilled.value` 1 bis 5 (Bestand S9), Symbol für `tracker_create` (S6) und `challenge_create` (S3) getrennt belegt.
 - 2026-12-07: Zweite Prüfung eingearbeitet: 21 Ablehnungen (48 Dienst-Tests), Zeilen `impulses` an `tracker_create` (Ablehnung, Vertrag Z. 126 berichtigt) und `answer.goal` (Bestand S9); Dienst-Tests der Varianten in der Variantentabelle.
-- 2026-12-07: Prüfung INVALID eingearbeitet: Scope-Überschrift mit Summenzeile; E1-Test im Prüfer (`Contracts/validator/test/karte-s6.test.ts`) statt im Dienst; Pfadregel E1 (`/items/0/type` bei Skala, `/items/0/answer/type` bei Notiz unverändert); `lieferformat.md` Z. 128 ersetzen und Z. 140 beschreiben; Lieferprobe als Paar Dienst und UI; AC-G9 maschinell prüfbar; Varianten mit Testnamen, Tabelle ohne Platzhalter; `challengeMoment`/`challengeDayLabel` mit Werten; Zahlen in AC-G15; Testzahlen als Abweichung von der Analysis
+- 2026-12-07: Prüfung INVALID eingearbeitet: Scope-Überschrift mit Summenzeile; E1-Test im Prüfer (`Contracts/validator/test/karte-s6.test.ts`) statt im Dienst; Pfadregel E1 (`/items/0/type` bei Skala, `/items/0/answer/type` bei Notiz unverändert); `lieferformat.md` Z. 128 ersetzen und Z. 140 beschreiben; Lieferprobe als Paar Dienst und UI; AC-G-9 maschinell prüfbar; Varianten mit Testnamen, Tabelle ohne Platzhalter; `challengeMoment`/`challengeDayLabel` mit Werten; Zahlen in AC-G-15; Testzahlen als Abweichung von der Analysis
