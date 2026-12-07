@@ -1,0 +1,11 @@
+# Komplette Unit-Suite, 2026-12-07: xcodebuild test ... -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testArbeitszeitWirkt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testPauseWirkt]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testRundenWirken]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testSeitenAusGleichtOhneAngabe]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testTeilRundenRollenAus]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testUebungsnameKommtAusDemKatalog]' passed (0.002 seconds).
+Test Suite 'KetteWorkoutTests' passed at 2026-12-07 16:23:00.225.
+	 Executed 1060 tests, with 1 test skipped and 0 failures (0 unexpected) in 20.686 (20.893) seconds
+	 Executed 1060 tests, with 1 test skipped and 0 failures (0 unexpected) in 20.686 (20.894) seconds
+** TEST SUCCEEDED **
