@@ -109,6 +109,24 @@ Eigene Nummern S0-1 bis S0-15. „Issue-AC“ ist das Kriterium in #229, „D“
 | S0-14 | Bestand und Umfang: Komplette Suiten grün; App-Code höchstens 250 Zeilen in höchstens 5 Dateien; keine Funktion über 50 Zeilen; die „Nicht anfassen“-Dateien ohne Diff gegen `origin/main`. | alle | D7, D11 | Skript `Tests/release/test-229-0-umfang.sh` (Muster `test-177-umfang.sh`); Unit-Suite, `KarteWocheUITests/`, `ClaudeGewohnheitUITests/`, `ChallengeHeuteKarteUITests/`, `AtemSectionsUITests/`, Dienst-Suite, Prüfer-Suite, `Scripts/test-vertrag.sh`; Protokolle mit `Executed N tests`, N ≥ 1 |
 | S0-15 | Vertrag fortgeschrieben: Wechsel der Antwortart (Dienst lehnt ab) und „Stille bis Tippen“ stehen im Vertrag, im selben Änderungssatz. | AC-7d, AC-12 | D10 | `Scripts/test-vertrag.sh` und `server/test/vertrag.test.ts` grün (beide nicht geändert); Prüfpunkt im Abschluss: die zwei Stellen in `lieferformat.md` benannt |
 
+Dieselben Kriterien als Liste (Format für die Werkzeuge des Workflows; Wortlaut wie Spalte „Prüfbares Kriterium“, Belege stehen in der Tabelle):
+
+- **AC-S0-1:** Das Gerüst der Kette liegt in `server/test/kette.ts`; `karte-s9.test.ts` importiert nur noch und besteht unverändert (alle bisherigen Testnamen); `kette.ts` wird nicht als Test geladen.
+- **AC-S0-2:** Lieferprobe über das Gerüst: S9-Kette Kraft (Eingabe → Dienst → `delivery`) läuft durch `chainOf(t, "tracker_create", file)`, und die App speist genau dieses `delivery` ein.
+- **AC-S0-3:** `ChainDelivery.allFiles` liest den Ordner und liefert genau die Paare mit `delivery`; Dateien ohne `delivery` (S1 bis S8, S11, S10) und neue Paare ändern den Satz ohne Codeänderung.
+- **AC-S0-4:** AC-7a: Der wackelnde Test der Datenbank-Sperre besteht bei parallelem Lauf (Stand PR #218).
+- **AC-S0-5:** AC-7b: Der Anmelde-Test wird mit fester Uhr nachgestellt (rot, wenn die Annahme stimmt), die Prüfung gilt danach für jeden Millisekunden-Anteil.
+- **AC-S0-6:** AC-7c: `test_AC16_163_letzterAbschnittOhneEntfernen` besteht ohne Wiederholung, 10 von 10 Durchläufen.
+- **AC-S0-7:** AC-7d (Dienst): `item_update` einer Gewohnheit mit anderer Antwortart wird abgelehnt mit Feldpfad `/items/0/answer/type`, Grund und Ausweg (Wortlaut Entscheidung 3), nichts gespeichert; dasselbe Update mit gleicher Antwortart wird angenommen.
+- **AC-S0-8:** AC-7d (App): Die App meldet für den Wechsel `ANSWER_TYPE_CHANGED` mit Feldpfad `answer.type` und Ausweg; echte Speicherfehler melden weiter `TRACKER_SAVE_FAILED` mit unverändertem Text; der vorhandene Tracker bleibt unverändert.
+- **AC-S0-9:** AC-12 (Abweisung): „Stille bis Tippen“ wird am Dienst mit Feldpfad, Grund und Ausweg abgewiesen; Datei unter `invalid/`; der Leser der App lehnt sie ab.
+- **AC-S0-10:** AC-13: Das „…“-Menü der Wochenkarte ist im dunklen Erscheinungsbild so gut sichtbar wie der Knopf der Tracker-Karte (Angleichen an `TrackerRow`); Beleg Bild hell und dunkel vorher und nachher. Zeigt das Bild vorher keinen Unterschied, wird nichts geändert und das belegt.
+- **AC-S0-11:** AC-14: Eine Sitzung je Tag an drei verschiedenen Tagen derselben Woche (echte Health-Einträge über `uitest-seed-session` mit Tagesangabe) ergibt „3 von 3“ und die Woche als erreicht; bei „zweimal“ nach zwei Tagen „2 von 2“.
+- **AC-S0-12:** AC-15: `KarteWocheUITests` findet Menüeintrag „Löschen“ und Knopf der Rückfrage über Kennungen; die Klasse sucht keinen deutschen Text zum Löschen und erzwingt keine Sprache.
+- **AC-S0-13:** AC-16: Eine Wochenkarte mit Selbstfüllung, die geliefert wird, während „Heute“ offen ist, zählt ihre Quelle sofort (`1/3` bei vorhandener Einheit von heute), ohne Hintergrund und Rückkehr.
+- **AC-S0-14:** Bestand und Umfang: Komplette Suiten grün; App-Code höchstens 250 Zeilen in höchstens 5 Dateien; keine Funktion über 50 Zeilen; die „Nicht anfassen“-Dateien ohne Diff gegen `origin/main`.
+- **AC-S0-15:** Vertrag fortgeschrieben: Wechsel der Antwortart (Dienst lehnt ab) und „Stille bis Tippen“ stehen im Vertrag, im selben Änderungssatz.
+
 **Zuordnung zu D1 bis D14.** D1 Lieferprobe: S0-2, S0-7 (Begründung oben). D2 Kette geschlossen: S0-1 bis S0-3 (für S9; S1 bis S8 und S11 in den Schnitten 1 bis 3). D3 Wirkung je Angabe: nicht neu in diesem Schnitt (keine neue Angabe); S0-10 belegt die Anzeige des Menüs. D4 echter Weg: S0-11, S0-13. D5 ältere App: trifft nicht zu (kein neues Feld, kein neues Format; die Fassungsregeln von S9 gelten unverändert). D6 Ablehnung: S0-7 bis S0-9. D7 Bestand: S0-14. D8 Ändern und Zurücknehmen: S0-7 (Antwortart bei `item_update`). D9 Oberfläche: S0-12 (Kennungen, kein neuer Text, kein neues Bedienelement, kein Hinweis „von Claude“). D10 Vertrag: S0-15. D11 Tests: S0-14. D12 Durchlauf: Abschnitt „Durchlauf“. D13 Nebenbefunde: S0-4 bis S0-6 (AC-7a bis AC-7c) und S0-7/S0-8. D14 Gegenprüfung: folgt nach Auslieferung durch den Tech Lead, nicht Sache dieser Sitzung.
 
 ## Reihenfolge (Lieferprobe zuerst)

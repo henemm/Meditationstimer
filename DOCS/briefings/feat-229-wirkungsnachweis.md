@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-229-0-ketten-geruest-nebenbefunde.md
-spec_sha256: 44bdf80572e60743294c2bdde8359ddf8f43009a70131bb500a2a4e483bb135a
-spec_frozen_sha256: a75d6c2cf5a54880578957250a1f9829146a2a345a5f1bbac016cd08b1eefce7
+spec_sha256: b9b5d41d05f5a1e161568e53f663dac8ceb7b62259480a07a220ac507087dcde
+spec_frozen_sha256: e7b22af6ef0746eabe524ead88bdc14dde5b1d59adec88487be1c53cfd2ff444
 ---
 
 # PO-Briefing: feat-229-wirkungsnachweis
