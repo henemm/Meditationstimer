@@ -112,6 +112,23 @@ test("rejects target without stock with path and remedy", async (t) => {
   }
 });
 
+// 2b. AC-5 (Validierung F005): Kartenziel auf einen Claude-Tracker ohne Heute-Karte -> abgelehnt, nichts gespeichert.
+// Die Abschrift führt den Tracker, aber keine Lieferung trägt ihn mit Karte (`text`).
+
+test("rejects card target on tracker without card", async (t) => {
+  const pool = await migrated(t);
+  const delivery = structuredClone(valid("reminder-schlaf-check.json").delivery) as Doc;
+  for (const item of delivery.items as Doc[]) if (item.kind === "tracker") delete item.text;
+  await withStock(pool, HENNING, delivery);
+  const input = inputOf(delivery);
+  assert.equal(input.target.type, "card");
+  const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+  assert.equal(isError, true, `Kartenziel ohne Karte angenommen: ${text}`);
+  assert.ok(text.includes("/items/0/target/itemId"), `Feldpfad /items/0/target/itemId fehlt in: ${text}`);
+  assert.match(text, /zeigt auf/, `keine Meldung „unbekanntes Ziel“ (TARGET_UNKNOWN): ${text}`);
+  assert.equal(await count(pool), 0, "nichts gespeichert");
+});
+
 // 3. AC-5: siebte Erinnerung
 
 test("rejects seventh reminder", async (t) => {

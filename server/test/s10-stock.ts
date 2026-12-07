@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type pg from "pg";
+import { randomUUID } from "node:crypto";
+import { putDelivery } from "../src/deliveries.ts";
 import { putTranscript } from "../src/transcripts.ts";
 
 export type Doc = Record<string, any>;
@@ -30,7 +32,18 @@ function stockEntries(items: Doc[]): { breaths: Doc[]; programs: Doc[]; trackers
   return { breaths, programs, trackers };
 }
 
-/** Legt die Abschrift des Kontos mit dem Inhalt der Lieferung (und optional weiteren Erinnerungen) ab. */
+/** Wie im Betrieb stammt ein Claude-Tracker mit Heute-Karte aus einer angenommenen Lieferung: die Tracker mit Karte (`text`)
+ *  liegen als eigene Lieferung im Zustand accepted vor (Kartenwissen des Dienstes, F005). Ohne solche Tracker: nichts. */
+async function withCardDelivery(pool: pg.Pool, account: string, delivery: Doc | undefined): Promise<void> {
+  const cards = ((delivery?.items ?? []) as Doc[]).filter((i) => i.kind === "tracker" && typeof i.text === "string");
+  if (cards.length === 0) return;
+  const doc = { format: "hhhaven.delivery/2", deliveryId: randomUUID(), source: "claude", createdAt: new Date().toISOString(), items: cards };
+  await putDelivery(pool, account, doc);
+  await pool.query("UPDATE deliveries SET state = 'accepted', claimed_by = 'stock-device', claimed_at = now(), decided_at = now(), result = '{}'::jsonb WHERE id = $1", [doc.deliveryId]);
+}
+
+/** Legt die Abschrift des Kontos mit dem Inhalt der Lieferung (und optional weiteren Erinnerungen) ab;
+ *  Tracker mit Karte zusätzlich als angenommene Lieferung. */
 export async function withStock(pool: pg.Pool, account: string, delivery: Doc | undefined, reminders: Doc[] = []): Promise<void> {
   const doc = fullV2();
   doc.generatedAt = new Date().toISOString();
@@ -40,6 +53,7 @@ export async function withStock(pool: pg.Pool, account: string, delivery: Doc | 
   doc.trackers = [...(doc.trackers ?? []), ...stock.trackers];
   doc.reminders = reminders;
   assert.equal(await putTranscript(pool, account, doc), "stored", "Abschrift mit Bestand wurde nicht angenommen");
+  await withCardDelivery(pool, account, delivery);
 }
 
 /** Der Erinnerungs-Eintrag einer Lieferung (genau einer). */

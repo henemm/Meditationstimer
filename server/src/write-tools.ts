@@ -102,13 +102,14 @@ async function snapshot(pool: Db, owner: string): Promise<Snapshot> {
   };
 }
 
-// S10 (#178): Kartenziele. Die Abschrift kennt die Karte eines Trackers nicht; jeder Claude-Tracker dort zählt, aus Lieferungen
-// nur Tracker mit Karte (`text`).
+// S10 (#178): Kartenziele. Die Abschrift kennt die Karte eines Trackers nicht; das Kartenwissen kommt allein aus den Lieferungen
+// (wartend, abgeholt, angenommen): ein Tracker zählt nur, wenn eine Lieferung ihn mit Karte (`text`) trägt. Führt die Abschrift
+// ihn als zurückgenommen, zählt er nicht (F005).
 function cardIds(transcript: Doc | undefined, rows: KnownDelivery[]): string[] {
-  const own = ((transcript?.trackers ?? []) as Doc[]).filter((e) => e.origin === "claude").map((e) => e.id as string);
+  const withdrawn = new Set(((transcript?.trackers ?? []) as Doc[]).filter((e) => e.state === "withdrawn").map((e) => e.id as string));
   const delivered = rows.flatMap((row) => ((row.delivery as Doc).items as Doc[])
     .filter((i) => i.kind === "tracker" && typeof i.text === "string").map((i) => i.itemId as string));
-  return [...new Set([...own, ...delivered])];
+  return [...new Set(delivered)].filter((id) => !withdrawn.has(id));
 }
 
 const highest = (entries: Known[]): Known => entries.reduce((a, b) => (b.revision > a.revision ? b : a));
