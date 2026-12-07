@@ -45,18 +45,28 @@ struct ClaudeTrackerGateway {
     }
 
     /// Wendet alle Operationen an und speichert; bei jedem Fehler `rollback()` und `false` (nichts halb angenommen).
-    func perform(_ ops: [ClaudeTrackerOp]) -> Bool {
+    func perform(_ ops: [ClaudeTrackerOp]) -> Bool { performReportingFailure(ops) == nil }
+
+    /// #229: wie `perform`, meldet aber den Grund (nil = gespeichert), damit der Aufrufer ihn an Claude weitergibt.
+    func performReportingFailure(_ ops: [ClaudeTrackerOp]) -> Failure? {
         do {
             for op in ops { try perform(op) }
             try save(context)
-            return true
+            return nil
         } catch {
             context.rollback()
-            return false
+            if let changed = error as? AnswerTypeChanged { return .answerTypeChanged(name: changed.name) }
+            return .saveFailed
         }
     }
 
-    private struct AnswerTypeChanged: Error {}
+    /// #229: Grund, aus dem `perform` scheitert (Wechsel der Antwortart oder echter Speicherfehler).
+    enum Failure: Equatable {
+        case answerTypeChanged(name: String)
+        case saveFailed
+    }
+
+    private struct AnswerTypeChanged: Error { let name: String }
 
     private func perform(_ op: ClaudeTrackerOp) throws {
         switch op {
@@ -66,7 +76,7 @@ struct ClaudeTrackerGateway {
             guard let t = try claudeTrackers().first(where: { $0.claudeOrigin?.itemId == c.itemId }) else {
                 return TrackerManager.shared.createTracker(Self.makeTracker(c, origin), in: context)
             }
-            guard t.claudeOrigin?.card?.answer.type == c.card?.answer.type else { throw AnswerTypeChanged() }   // #173
+            guard t.claudeOrigin?.card?.answer.type == c.card?.answer.type else { throw AnswerTypeChanged(name: t.name) }   // #173
             t.name = c.name   // Festlegung 3: nur Name, Symbol, Tagesziel; Typ und Modus bleiben
             t.icon = c.symbol
             if t.trackingMode == .counter, let goal = c.dailyGoal { t.dailyGoal = goal }

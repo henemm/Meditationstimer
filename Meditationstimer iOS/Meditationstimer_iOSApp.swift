@@ -160,18 +160,30 @@ struct Meditationstimer_iOSApp: App {
                     _ = try? await HKHealthStore().deleteObjects(of: type, predicate: predicate)
                 }
             }
-            var end = Date().addingTimeInterval(-60)
-            for m in minutes {
+            // #229: `UITEST_SEED_DAYS_AGO` parallel zu den Minuten (fehlt = 0 = heute); je Tag eigene Folge.
+            let daysAgo = (env["UITEST_SEED_DAYS_AGO"] ?? "").split(separator: ",").map { Int($0.trimmingCharacters(in: .whitespaces)) ?? 0 }
+            var ends = [Int: Date]()
+            for (i, m) in minutes.enumerated() {
+                let d = i < daysAgo.count ? max(0, daysAgo[i]) : 0
+                let end = ends[d] ?? seedEnd(daysAgo: d)
                 let start = end.addingTimeInterval(-Double(m) * 60)
                 if env["UITEST_SEED_KIND"] == "workout" { try await hk.logWorkout(start: start, end: end) }
                 else { try await hk.logMindfulness(start: start, end: end) }
-                end = start.addingTimeInterval(-60)
+                ends[d] = start.addingTimeInterval(-60)
             }
         } catch {
             print("[uitest-seed-session] \(error)")
             return
         }
         await MainActor.run { NotificationCenter.default.post(name: .claudeStoreDidChange, object: nil) }
+    }
+
+    /// DEBUG-only (#229): Ende der ersten Einheit eines Tages: heute eine Minute vor jetzt, sonst 12:00 Uhr Ortszeit.
+    private static func seedEnd(daysAgo d: Int) -> Date {
+        let cal = Calendar.current, now = Date()
+        guard d > 0, let day = cal.date(byAdding: .day, value: -d, to: cal.startOfDay(for: now)),
+              let noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: day) else { return now.addingTimeInterval(-60) }
+        return noon
     }
 
     /// DEBUG-only (#61 Runde 61-2): `uitest-reminder-tap` simuliert den Mitteilungstipp mit `UITEST_REMINDER_TARGET`

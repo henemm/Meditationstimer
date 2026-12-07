@@ -175,7 +175,15 @@ enum ClaudeStore {
         let (new, result) = applyToState(delivery, input, lastSnapshotAt, now)
 
         let wroteLists = isNew && result == .applied
-        if wroteLists, !new.trackerOps.isEmpty, trackerGateway?.perform(new.trackerOps) != true { return trackerSaveFailed }
+        if wroteLists, !new.trackerOps.isEmpty {
+            guard let trackerGateway else { return trackerSaveFailed }
+            switch trackerGateway.performReportingFailure(new.trackerOps) {
+            case .answerTypeChanged(let name)?:   // #229: eigener Grund statt Speicherfehler
+                return .rejected(code: "ANSWER_TYPE_CHANGED", reason: "Die Antwortart der Gewohnheit „\(name)“ lässt sich nicht ändern (answer.type); liefere sie unter einer neuen itemId neu.")
+            case .saveFailed?: return trackerSaveFailed
+            case nil: break
+            }
+        }
         if wroteLists {
             if let data = try? JSONEncoder().encode(new.sets) { defaults.set(data, forKey: setsKey) }
             if let data = try? JSONEncoder().encode(new.presets) { defaults.set(data, forKey: presetsKey) }

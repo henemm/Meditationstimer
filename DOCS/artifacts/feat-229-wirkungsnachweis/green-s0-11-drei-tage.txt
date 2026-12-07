@@ -1,0 +1,10 @@
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWocheErreichtNachDreiTagenAufEchtemWeg]' passed (81.881 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 81.881 (81.885) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 81.881 (81.885) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 81.881 (81.886) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiMalErreichtNachZweiTagenAufEchtemWeg]' passed (76.697 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 76.697 (76.711) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 76.697 (76.711) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 76.697 (76.712) seconds
+** TEST SUCCEEDED **

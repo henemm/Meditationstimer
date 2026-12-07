@@ -67,12 +67,21 @@ final class KarteWocheUITests: XCTestCase {
         var daysAgo: String? = nil  // #229 AC-14: je Eintrag Tage zurueck, parallel zu minutes ("0,1,2")
     }
 
-    /// #229 AC-14: Wochenbeginn des Simulators so setzen, dass heute der dritte Tag der Woche ist.
-    /// N = ((w - 3 + 7) mod 7) + 1, w = Wochentag von heute (1 = Sonntag).
-    private func thirdDayOfWeekArguments() -> [String] {
-        let w = Calendar.current.component(.weekday, from: Date())
-        return ["-AppleFirstWeekday", "{gregorian = \(((w - 3 + 7) % 7) + 1);}"]
+    /// #229 AC-14, Rueckfall (Spec Entscheidung 7): Das Startargument `-AppleFirstWeekday "{gregorian = N;}"` uebernimmt
+    /// `Calendar.current` nicht (gemessen 2026-12-07: Wochenstand blieb 1/3, auf macOS bleibt `firstWeekday` trotz
+    /// Argument unveraendert). Deshalb zaehlt der Test die in der laufenden Woche herstellbaren Tage:
+    /// `min(wanted, Tage seit Wochenbeginn + 1)`. Am ersten Tag der Woche ist nur heute herstellbar; "Soll erreicht"
+    /// belegen dann die Unit-Tests `testWeekWithThreeFulfilledDaysIsReached` und `testTimesTwoReachedAfterTwoDaysThreeNot`.
+    private func producibleDays(_ wanted: Int) -> Int { min(wanted, todayIndex() + 1) }
+
+    /// Seed mit je einer Workout-Sitzung von 15 Minuten an den letzten `k` Tagen (heute, gestern, ...).
+    private func workoutSeed(days k: Int) -> Seed {
+        Seed(kind: "workout", minutes: Array(repeating: "15", count: k).joined(separator: ","),
+             daysAgo: (0..<k).map(String.init).joined(separator: ","))
     }
+
+    /// Indizes der letzten `k` Tage bis heute in der Kalenderreihenfolge.
+    private func lastDays(_ k: Int) -> Set<Int> { Set((todayIndex() - k + 1)...todayIndex()) }
 
     private func launch(delivery: String?, seed: Seed?, reset: Bool, extraArguments: [String] = [], delay: Int? = nil) {
         app.launchArguments = ["enable-testing", "uitest-disk-store"] + extraArguments
@@ -587,25 +596,26 @@ final class KarteWocheUITests: XCTestCase {
     // MARK: - #229 Schnitt 0: Wochenstand ueber mehrere Tage (AC-14), Lieferung im offenen Reiter (AC-16)
 
     /// Verhalten (S0-11, AC-14): Je eine Workout-Sitzung von 15 Minuten an drei verschiedenen Tagen derselben Woche
-    /// (echte Health-Eintraege ueber `uitest-seed-session` mit Tagesangabe, heute = dritter Tag der Woche per
-    /// `-AppleFirstWeekday`) ergibt "3/3"; die drei ersten Punkte sind erfuellt und die Eingabe ist weg.
+    /// (echte Health-Eintraege ueber `uitest-seed-session` mit Tagesangabe) ergibt "3/3"; die drei Punkte bis heute sind
+    /// erfuellt und die Eingabe ist weg. Rueckfall (Spec Entscheidung 7): sind in der laufenden Woche erst k < 3 Tage
+    /// herstellbar, wird "k/3" mit k erfuellten Punkten erwartet (Soll nur bei 3 erreicht).
     func testWocheErreichtNachDreiTagenAufEchtemWeg() throws {
         let kraft = try ChainDelivery(ChainDelivery.kraft).base()
-        start(kraft, seed: Seed(kind: "workout", minutes: "15,15,15", daysAgo: "0,1,2"),
-              extraArguments: thirdDayOfWeekArguments())
-        expectWeek(kraft, "3/3")
-        let dots = dotsValue(kraft)
-        XCTAssertEqual(dots, "xxx----", "Drei erfuellte Tage am Wochenanfang, heute = dritter Tag")
+        let k = producibleDays(3)
+        start(kraft, seed: workoutSeed(days: k))
+        expectWeek(kraft, "\(k)/3")
+        assertDots(kraft, done: lastDays(k))
         assertNoInput(kraft)
     }
 
     /// Verhalten (S0-11, AC-14): "zweimal" (`update.delivery`) ist nach zwei Tagen (heute und gestern) mit "2/2" erreicht.
+    /// Rueckfall wie oben: am ersten Tag der Woche "1/2".
     func testZweiMalErreichtNachZweiTagenAufEchtemWeg() throws {
         let zwei = try ChainDelivery(ChainDelivery.kraft).update()
-        start(zwei, seed: Seed(kind: "workout", minutes: "15,15", daysAgo: "0,1"),
-              extraArguments: thirdDayOfWeekArguments())
-        expectWeek(zwei, "2/2")
-        XCTAssertEqual(dotsValue(zwei), "-xx----", "Gestern und heute (Index 1 und 2) erfuellt")
+        let k = producibleDays(2)
+        start(zwei, seed: workoutSeed(days: k))
+        expectWeek(zwei, "\(k)/2")
+        assertDots(zwei, done: lastDays(k))
         assertNoInput(zwei)
     }
 

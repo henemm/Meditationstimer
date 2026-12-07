@@ -1,0 +1,5 @@
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (92.771 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 92.771 (92.816) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 92.771 (92.819) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 92.771 (92.819) seconds
+** TEST SUCCEEDED **
