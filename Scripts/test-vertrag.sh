@@ -194,7 +194,9 @@ ac_4() {
       try { d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { p.push(`${f}: kein gültiges JSON`); continue; }
       if (d === null || typeof d !== "object" || Array.isArray(d)) { p.push(`${f}: kein Objekt`); continue; }
       const k = Object.keys(d).sort();
-      if (JSON.stringify(k) !== JSON.stringify(KEYS)) p.push(`${f}: Schlüssel ${k.join(",")} statt genau der acht`);
+      // Seit S9 (#177) darf eine Paar-Datei zusätzlich genau diese vier Schlüssel tragen (wie PAIR_KEYS in server/test/vertrag.test.ts).
+      const base = k.filter((x) => !["delivery", "variants", "update", "withdraw"].includes(x));
+      if (JSON.stringify(base) !== JSON.stringify(KEYS)) p.push(`${f}: Schlüssel ${k.join(",")} statt genau der acht (dazu nur delivery, variants, update, withdraw)`);
       if (d.formatVersion !== 2) p.push(`${f}: formatVersion ist nicht 2`);
       if (typeof d.step !== "string" || !STEP.test(d.step)) p.push(`${f}: step ist nicht S1 bis S11`);
       if (!AREAS.includes(d.area)) p.push(`${f}: area ungültig`); else area[d.area]++;

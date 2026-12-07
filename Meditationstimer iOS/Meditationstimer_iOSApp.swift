@@ -127,6 +127,8 @@ struct Meditationstimer_iOSApp: App {
     @MainActor
     private static func applyUITestDeliveryAtStart(container: ModelContainer) {
         guard let t = uitestDelivery(), t.delay <= 0 else { return }
+        // #177: same order as the real app (default trackers first, then the delivery)
+        try? TrackerMigration.shared.createDefaultTrackersIfNeeded(context: container.mainContext)
         _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date(),
                               trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
@@ -141,7 +143,8 @@ struct Meditationstimer_iOSApp: App {
 
     /// DEBUG-only (#213): `uitest-seed-session` writes real sessions of today after Health approval
     /// (`UITEST_SEED_KIND` meditation|workout, `UITEST_SEED_MINUTES` e.g. "4,5"); `UITEST_SEED_RESET=1` first deletes
-    /// the app's own sessions of today. Afterwards the "Heute" card reloads its sources.
+    /// the app's own sessions since the start of the current week (#177, same week as `WeekRhythm`). Afterwards the
+    /// "Heute" card reloads its sources.
     private static func seedUITestSession() async {
         guard CommandLine.arguments.contains("uitest-seed-session") else { return }
         let env = ProcessInfo.processInfo.environment, hk = HealthKitManager.shared
@@ -149,8 +152,9 @@ struct Meditationstimer_iOSApp: App {
         do {
             try await hk.requestAuthorization()
             if env["UITEST_SEED_RESET"] == "1" {
+                let weekStart = WeekRhythm.weekDays(today: Date(), calendar: .current).first
                 let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
-                    HKQuery.predicateForSamples(withStart: Calendar.current.startOfDay(for: Date()), end: Date().addingTimeInterval(86_400)),
+                    HKQuery.predicateForSamples(withStart: weekStart, end: Date().addingTimeInterval(86_400)),
                     HKQuery.predicateForObjects(from: HKSource.default())])
                 for type in [HKObjectType.categoryType(forIdentifier: .mindfulSession), HKObjectType.workoutType()].compactMap({ $0 }) {
                     _ = try? await HKHealthStore().deleteObjects(of: type, predicate: predicate)

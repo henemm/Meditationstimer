@@ -29,6 +29,8 @@ struct ChallengeTodayItem: Equatable, Identifiable {
     var noteAllowed = true
     /// #175: Stufe und Tag in der Stufe, nur laufend und bei mindestens zwei Stufen.
     var stagePosition: ChallengeStages.Position? = nil
+    /// #177: Wochenstand einer Karte mit Rhythmus; nil = taeglich.
+    var week: WeekRhythm.Progress? = nil
     var id: String { itemId }
 }
 
@@ -71,18 +73,28 @@ enum ChallengeTodayState {
     }
 
     /// #173: Karten der Gewohnheiten von Claude (Frage `card.text`), nach Anzeige-Reihenfolge; Antwort = spaetester Eintrag des Tages.
-    static func cardItems(trackers: [Tracker], today: Date, calendar: Calendar) -> [ChallengeTodayItem] {
+    /// #177: Mit `rhythm` traegt das Element den Wochenstand; `auto`-Karten zaehlen die Tage aus `sourceDays` (je Claude-itemId).
+    static func cardItems(trackers: [Tracker], sourceDays: [String: Set<Date>] = [:], today: Date,
+                          calendar: Calendar) -> [ChallengeTodayItem] {
         trackers.filter { $0.isActive && $0.claudeOrigin?.card != nil }
             .sorted(by: TrackerDayEntries.isOrderedBefore).compactMap { t in
                 guard let origin = t.claudeOrigin, let card = origin.card else { return nil }
                 let latest = t.logs.filter { calendar.isDate($0.timestamp, inSameDayAs: today) }.max { $0.timestamp < $1.timestamp }
-                let isScale = card.answer.type == .scale
-                return ChallengeTodayItem(
+                let isScale = card.answer.type == .scale, isAuto = card.answer.type == .auto
+                var item = ChallengeTodayItem(
                     itemId: "card-\(origin.itemId)", title: card.text, symbol: t.icon, startDate: "", description: nil,
                     phase: .running, day: 0, totalDays: 0, impulse: nil, isDone: latest != nil,
                     todayNote: ChallengeProgress.normalizedNote(latest?.note), dots: [], startsOnText: nil,
-                    answer: isScale ? .scale : .note, trackerID: t.id, scaleValue: isScale ? latest?.value : nil,
+                    answer: isScale ? .scale : isAuto ? .auto : .note, trackerID: t.id, scaleValue: isScale ? latest?.value : nil,
                     noteAllowed: !isScale || card.answer.note != false)
+                if let rhythm = card.rhythm {
+                    let rule = card.fulfilled?.rule ?? .entered, limit = card.fulfilled?.value
+                    let days = isAuto ? sourceDays[origin.itemId] ?? [] : Set(t.logs.filter {
+                        WeekRhythm.isFulfilled(rule: rule, value: limit, entryValue: isScale ? $0.value : nil)
+                    }.map { calendar.startOfDay(for: $0.timestamp) })
+                    item.week = WeekRhythm.progress(fulfilledDays: days, times: rhythm.times, today: today, calendar: calendar)
+                }
+                return item
             }
     }
 
@@ -241,9 +253,11 @@ struct ChallengeTodayCard: View {
             Text(verbatim: item.title).font(.headline).accessibilityIdentifier(isCard ? "challengeQuestionText" : "challengeTitle")
             Spacer()
             if item.phase != .closing {
-                Text(isCard ? LocalizedStringKey("täglich") : item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
-                     : dayLabel)
-                    .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
+                if item.week == nil {   // #177: Wochenkarten ohne "täglich"
+                    Text(isCard ? LocalizedStringKey("täglich") : item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
+                         : dayLabel)
+                        .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
+                }
                 endMenu
             }
         }
@@ -291,7 +305,10 @@ struct ChallengeTodayCard: View {
 
     /// #173: Karte einer Gewohnheit von Claude; Zustand "erledigt" oder Eingabe (Zahl, Notiz, Abschliessen).
     @ViewBuilder private var cardBody: some View {
-        if item.isDone && !editing {
+        if let week = item.week { weekRow(week) }
+        if item.week?.reached == true || item.answer == .auto {
+            EmptyView()   // #177: Soll erreicht oder fuellt sich selbst: keine Eingabe
+        } else if item.isDone && !editing {
             Button(action: beginEditing) {
                 if item.answer == .scale {
                     Text("✓ \(item.scaleValue ?? 0) von 5").foregroundStyle(.green)
@@ -310,6 +327,25 @@ struct ChallengeTodayCard: View {
             Button(action: submitCard) { Text("Abschließen").bold() }.buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule).controlSize(.small).accessibilityIdentifier("challengeCompleteButton")
                 .disabled(item.answer == .scale && scaleChoice == nil).sensoryFeedback(.success, trigger: saved)
+        }
+    }
+
+    /// #177: sieben Tagespunkte der Woche (gruen erfuellt, blau heute offen, grau ohne Wertung) und "x von y diese Woche".
+    private func weekRow(_ week: WeekRhythm.Progress) -> some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 6) {
+                ForEach(Array(week.marks.enumerated()), id: \.offset) { _, mark in
+                    Circle().fill(mark == .fulfilled ? Color.green : mark == .todayOpen ? .blue : .gray.opacity(0.4))
+                        .frame(width: 8, height: 8)
+                }
+            }
+            .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeWeekDots_\(item.itemId)")
+            .accessibilityValue(Text(verbatim: String(week.marks.map { $0 == .fulfilled ? "x" : $0 == .todayOpen ? "o" : "-" })))
+            Text(week.reached ? LocalizedStringKey("✓ \(week.done) von \(week.times) diese Woche")
+                 : LocalizedStringKey("\(week.done) von \(week.times) diese Woche"))
+                .font(.subheadline).foregroundStyle(week.reached ? Color.green : Color.secondary)
+                .accessibilityIdentifier("challengeWeekLine_\(item.itemId)")
+                .accessibilityValue(Text(verbatim: "\(week.done)/\(week.times)"))
         }
     }
 

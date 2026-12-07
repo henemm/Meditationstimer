@@ -1,0 +1,34 @@
+{
+  "description": "Kraft dreimal die Woche: dauerhafte Gewohnheit, die sich nach einem Workout von 15 Minuten selbst füllt, Wochenstand \"x von 3\".",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "a1c3e5f7-2b4d-4f61-8a3c-5e7092b4d6f8",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Drei Einheiten pro Woche; der Tag füllt sich nach einem Workout ab 15 Minuten.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.kraft-woche-s9k1a2",
+        "revision": 1,
+        "name": "Kraft dreimal die Woche",
+        "symbol": "💪",
+        "type": "good",
+        "answer": {
+          "type": "auto",
+          "goal": {
+            "type": "workout",
+            "minutes": 15
+          }
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 3
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

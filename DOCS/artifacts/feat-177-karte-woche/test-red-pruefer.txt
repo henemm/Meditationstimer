@@ -1,0 +1,1861 @@
+✔ Mindestzahl Goldendateien (0.3885ms)
+✔ Goldendateien sind schemagültig: empty.json (1.502833ms)
+✔ Goldendateien sind schemagültig: full.json (1.7235ms)
+✔ Goldendateien sind schemagültig: limits.json (2.407417ms)
+✔ Goldendateien sind schemagültig: Pflichtdateien vorhanden und gültig (1.416083ms)
+✔ Goldendateien sind Fassung 2 mit history (0.476917ms)
+✔ Prüfer lehnt veränderte Goldendatei ab (2.071541ms)
+✔ Kennungen eindeutig, Daten echt (2.207541ms)
+✔ Folge mit Abschnitten, untilTap, display circle und Folgerunden ist gültig (9.424208ms)
+✔ Abschnitt nur mit inhaleSeconds und exhaleSeconds ist gültig (0.215209ms)
+✔ flache Atemübung mit display circle ist gültig (0.167875ms)
+✔ flache Atemübung /1 bleibt gültig (0.120625ms)
+✔ 5 Abschnitte gültig (0.207208ms)
+✔ 6 Abschnitte gültig (S5) (0.148208ms)
+✔ 30 Abschnitte gültig (S5) (0.213292ms)
+✔ 31 Abschnitte ungültig, Meldung und Ausweg wie in der Spec (S5) (4.024083ms)
+✔ 0 Abschnitte ungültig (sections leer) (0.150542ms)
+✔ Folgerunden 1 gültig (0.158083ms)
+✔ Folgerunden 10 gültig (0.088041ms)
+✔ Folgerunden 0 ungültig (0.179833ms)
+✔ Folgerunden 11 ungültig (0.08725ms)
+✔ ausgerollt 30 Abschnitte (3 × 10) gültig (0.079083ms)
+✔ ausgerollt 32 Abschnitte (4 × 8) ungültig, Meldung nennt 32 und 30 (0.107459ms)
+✔ Gesamtzeit 3600 s gültig ((30 + 30) × 30 × 2, Halten zählt 0) (0.112708ms)
+✔ Gesamtzeit 3720 s ungültig ((31 + 31) × 30 × 2), Pfad /items/0, Meldung nennt 3720 (0.093167ms)
+✔ Gesamtzeit zählt Halten und Runden je Abschnitt: (4 + 2 + 6 + 3) × 4 × 10 = 600 s gültig (0.329042ms)
+✔ sections und flache Zeiten zugleich ungültig, Pfad /items/0 (0.083625ms)
+✔ untilTap mit weiterem Feld ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.084167ms)
+✔ untilTap false ungültig (0.072709ms)
+✔ Folge ohne Atem-Abschnitt ungültig (0.07225ms)
+✔ display rings ungültig, nur circle erlaubt (0.068583ms)
+✔ text im Atem-Abschnitt ist gültig (S5) (0.062375ms)
+✔ text mit 1 Zeichen im Atem-Abschnitt gültig (S5) (0.067584ms)
+✔ text mit 300 Zeichen im Atem-Abschnitt gültig (S5) (0.075125ms)
+✔ text mit 301 Zeichen im Atem-Abschnitt ungültig -> TEXT_TOO_LONG (S5) (0.123125ms)
+✔ text leer im Atem-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.074083ms)
+✔ text als Zahl im Atem-Abschnitt ungültig -> FIELD_TYPE (S5) (0.07525ms)
+✔ text im Abschnitt Halten bis Tippen bleibt ungültig, Meldung nennt text (0.0675ms)
+✔ voice im Atem-Abschnitt bleibt unbekannt (0.1665ms)
+✔ Abschnitt inhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.065958ms)
+✔ Abschnitt inhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.056583ms)
+✔ Abschnitt exhaleSeconds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.054833ms)
+✔ Abschnitt exhaleSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.053958ms)
+✔ Abschnitt holdInSeconds -1 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.054625ms)
+✔ Abschnitt holdInSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.058542ms)
+✔ Abschnitt holdOutSeconds 61 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.059458ms)
+✔ Abschnitt rounds 0 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.05475ms)
+✔ Abschnitt rounds 100 -> OUT_OF_RANGE mit Pfad des Abschnitts (0.059875ms)
+✔ Abschnitt ohne exhaleSeconds -> FIELD_MISSING (7.476875ms)
+✔ Abschnitt mit inhaleSeconds als Text -> FIELD_TYPE (0.11375ms)
+✔ ERROR_CODES == Spec-Liste (0.548541ms)
+✔ Beispielsatz ist nicht leer (18.75825ms)
+✔ jede ungültige Datei erwartet genau einen Fehler (9.347625ms)
+✔ gültige Dateien erwarten valid: true (2.562334ms)
+✔ jeder Code ist durch ein Beispiel abgedeckt (7.838625ms)
+✔ valid/breath-abendatem-kreis.json (2.346875ms)
+✔ valid/breath-anhalte-tabelle.json (0.199875ms)
+✔ valid/breath-bounds-2.json (0.147458ms)
+✔ valid/breath-bounds.json (0.114666ms)
+✔ valid/breath-einschlafen-still.json (0.682458ms)
+✔ valid/breath-gehmeditation.json (0.119ms)
+✔ valid/breath-koerperreise-am-abend.json (0.496125ms)
+✔ valid/breath-kreis-flach.json (0.297833ms)
+✔ valid/breath-leitsatz-tag.json (0.265917ms)
+✔ valid/breath-metta.json (0.286416ms)
+✔ valid/breath-minimal.json (0.179916ms)
+✔ valid/breath-muskelentspannung.json (0.274458ms)
+✔ valid/breath-sitzen-ausklang.json (0.216375ms)
+✔ valid/breath-stille-kurz.json (0.176667ms)
+✔ valid/breath-total-1h.json (0.184ms)
+✔ valid/breath-wim-hof-runden.json (3.1965ms)
+✔ valid/breath-zazen-25.json (0.140667ms)
+✔ valid/breath.json (0.077709ms)
+✔ valid/challenge-abendroutine.json (0.306667ms)
+✔ valid/challenge-abendrueckblick.json (0.100875ms)
+✔ valid/challenge-dehnen-einfuehren.json (0.092458ms)
+✔ valid/challenge-goal-bewegung-am-tag.json (0.092167ms)
+✔ valid/challenge-goal-meditation-einueben.json (0.055292ms)
+✔ valid/challenge-goal-noalc.json (0.096291ms)
+✔ valid/challenge-handy-essen.json (0.369334ms)
+✔ valid/challenge-meditation-einueben.json (0.103291ms)
+✔ valid/challenge-ninety-days.json (0.251292ms)
+✔ valid/challenge-one-day.json (0.043292ms)
+✔ valid/challenge-six-stages.json (0.047916ms)
+✔ valid/challenge-stages-plan.json (0.158917ms)
+✔ valid/challenge-week.json (0.069333ms)
+✔ valid/created-at-millis.json (0.180334ms)
+✔ valid/delivery-id-short.json (0.0595ms)
+✔ valid/exercise-and-program.json (0.1325ms)
+✔ valid/exercise-minimal.json (0.061542ms)
+✔ valid/exercise-update-same-name.json (0.063833ms)
+✔ valid/exercise-with-notes.json (0.063125ms)
+✔ valid/items-20.json (0.081291ms)
+✔ valid/name-greek-sigma.json (0.093125ms)
+✔ valid/number-as-float-integral.json (0.099ms)
+✔ valid/own-exercise-reference.json (0.089208ms)
+✔ valid/package-mixed.json (0.121292ms)
+✔ valid/package-with-withdrawal.json (0.083375ms)
+✔ valid/program-before-exercise.json (0.206958ms)
+✔ valid/program-bounds-high.json (0.064375ms)
+✔ valid/program-bounds-low.json (0.071375ms)
+✔ valid/program-builtin.json (0.050334ms)
+✔ valid/program-huefte-oeffnen.json (0.049708ms)
+✔ valid/program-kraft-zu-hause.json (0.097959ms)
+✔ valid/program-physio-ruecken.json (0.05675ms)
+✔ valid/program-rounds-99.json (0.038916ms)
+✔ valid/program-steps-40.json (0.077292ms)
+✔ valid/program-total-4h.json (0.038ms)
+✔ valid/reminder-breath.json (0.155542ms)
+✔ valid/reminder-meditation.json (0.0445ms)
+✔ valid/reminder-noalc.json (0.049125ms)
+✔ valid/reminder-program-in-delivery.json (0.056167ms)
+✔ valid/reminder-six.json (0.077833ms)
+✔ valid/reminder-text-limits.json (0.054375ms)
+✔ valid/reminder-workout-program.json (0.046583ms)
+✔ valid/reminder-workout-without-program.json (0.045042ms)
+✔ valid/symbol-16.json (0.048792ms)
+✔ valid/symbol-zwj.json (0.051209ms)
+✔ valid/text-limits.json (0.052583ms)
+✔ valid/text-max.json (0.148041ms)
+✔ valid/text-min.json (0.0595ms)
+✔ valid/tracker-awareness.json (1.201541ms)
+✔ valid/tracker-counter.json (0.065459ms)
+✔ valid/tracker-dankbarkeit.json (0.129291ms)
+✖ valid/tracker-dehnen-zweimal-die-woche.json (0.524041ms)
+✔ valid/tracker-goal-bounds.json (0.057542ms)
+✖ valid/tracker-kraft-dreimal-die-woche.json (0.111541ms)
+✔ valid/tracker-levels-full.json (0.154042ms)
+✔ valid/tracker-schlaf-check.json (0.048667ms)
+✖ valid/tracker-wochenrueckblick-sonntag.json (0.085375ms)
+✔ valid/tracker-yesno.json (0.043ms)
+✔ valid/update-with-context.json (0.051125ms)
+✔ valid/withdraw-item.json (0.036875ms)
+✔ valid/withdraw-package.json (0.035584ms)
+✔ invalid/breath-bell-every-61.json (0.143083ms)
+✔ invalid/breath-bell-in-breath-section.json (0.059542ms)
+✔ invalid/breath-bell-soft.json (0.049ms)
+✔ invalid/breath-display-not-circle.json (0.064875ms)
+✔ invalid/breath-endgong-not-bool.json (0.057292ms)
+✔ invalid/breath-exhale-61.json (0.048791ms)
+✔ invalid/breath-exhale-zero.json (0.049042ms)
+✔ invalid/breath-hold-in-61.json (0.045625ms)
+✔ invalid/breath-hold-in-negative.json (0.045416ms)
+✔ invalid/breath-hold-out-61.json (0.043042ms)
+✔ invalid/breath-hold-out-negative.json (0.042542ms)
+✔ invalid/breath-inhale-61.json (0.042375ms)
+✔ invalid/breath-inhale-zero.json (0.6545ms)
+✔ invalid/breath-no-breath-section.json (0.055542ms)
+✔ invalid/breath-rounds-100.json (0.045042ms)
+✔ invalid/breath-rounds-zero.json (0.041541ms)
+✔ invalid/breath-section-title.json (0.051833ms)
+✔ invalid/breath-sections-31.json (0.075667ms)
+✔ invalid/breath-sections-and-flat.json (0.04475ms)
+✔ invalid/breath-sections-empty.json (0.0385ms)
+✔ invalid/breath-sections-total-too-long.json (0.054875ms)
+✔ invalid/breath-silence-seconds-3601.json (0.042208ms)
+✔ invalid/breath-silence-seconds-missing.json (0.047833ms)
+✔ invalid/breath-silence-with-inhale.json (0.047667ms)
+✔ invalid/breath-soft-not-bool.json (0.041333ms)
+✔ invalid/breath-symbol-missing.json (0.042542ms)
+✔ invalid/breath-text-301.json (0.059791ms)
+✔ invalid/breath-text-empty.json (0.049375ms)
+✔ invalid/breath-text-in-untiltap.json (0.058541ms)
+✔ invalid/breath-title-41.json (0.042125ms)
+✔ invalid/breath-total-too-long.json (0.053083ms)
+✔ invalid/breath-type-unknown.json (0.053583ms)
+✔ invalid/breath-unknown-field.json (0.047625ms)
+✔ invalid/breath-unrolled-31.json (0.054167ms)
+✔ invalid/breath-untiltap-extra-field.json (0.04825ms)
+✔ invalid/breath-untiltap-false.json (0.050417ms)
+✔ invalid/challenge-content-tracker.json (0.359583ms)
+✔ invalid/challenge-days-91.json (0.257667ms)
+✔ invalid/challenge-days-zero.json (0.048208ms)
+✔ invalid/challenge-goal-minutes-181.json (0.042833ms)
+✔ invalid/challenge-goal-minutes-zero.json (0.04425ms)
+✔ invalid/challenge-goal-tracker-unknown.json (0.052542ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json (0.039917ms)
+✔ invalid/challenge-goal-type-unknown.json (0.041792ms)
+✔ invalid/challenge-goal-with-impulses.json (0.03825ms)
+✔ invalid/challenge-impulse-count.json (0.057583ms)
+✔ invalid/challenge-impulse-extra.json (0.03875ms)
+✔ invalid/challenge-impulse-text-301.json (0.043583ms)
+✔ invalid/challenge-moment-unknown.json (0.03775ms)
+✔ invalid/challenge-no-stage.json (0.047583ms)
+✔ invalid/challenge-question-121.json (0.043584ms)
+✔ invalid/challenge-question-with-question-field.json (0.041292ms)
+✔ invalid/challenge-stages-91.json (0.0485ms)
+✔ invalid/challenge-stages-seven.json (0.042ms)
+✔ invalid/challenge-start-format.json (0.062708ms)
+✔ invalid/challenge-start-in-past.json (0.061208ms)
+✔ invalid/challenge-start-invalid-date.json (0.055ms)
+✔ invalid/challenge-start-too-late.json (0.058917ms)
+✔ invalid/challenge-title-missing.json (0.052167ms)
+✔ invalid/created-at-feb-29-non-leap.json (0.053459ms)
+✔ invalid/created-at-feb-30.json (0.039625ms)
+✔ invalid/created-at-format.json (0.03825ms)
+✔ invalid/created-at-hour-24.json (0.038291ms)
+✔ invalid/created-at-no-z.json (0.151125ms)
+✔ invalid/created-at-second-60.json (0.042875ms)
+✔ invalid/delivery-id-65.json (0.054667ms)
+✔ invalid/delivery-id-invalid.json (0.044458ms)
+✔ invalid/delivery-id-missing.json (0.044875ms)
+✔ invalid/duplicate-item-id.json (0.053375ms)
+✔ invalid/duplicate-withdrawal-and-item.json (0.040708ms)
+✔ invalid/exercise-category-german.json (0.0495ms)
+✔ invalid/exercise-category-unknown.json (0.043625ms)
+✔ invalid/exercise-effect-missing.json (0.04875ms)
+✔ invalid/exercise-effect-too-long.json (0.05025ms)
+✔ invalid/exercise-instructions-blank.json (0.041375ms)
+✔ invalid/exercise-instructions-missing.json (0.045083ms)
+✔ invalid/exercise-instructions-too-long.json (0.06425ms)
+✔ invalid/exercise-name-en-too-long.json (0.040834ms)
+✔ invalid/exercise-name-taken-builtin.json (0.045542ms)
+✔ invalid/exercise-name-taken-context.json (0.043334ms)
+✔ invalid/exercise-name-taken-delivery.json (0.048791ms)
+✔ invalid/exercise-notes-tab.json (0.050875ms)
+✔ invalid/exercise-notes-too-long.json (0.050667ms)
+✔ invalid/format-missing.json (0.041417ms)
+✔ invalid/format-unknown.json (0.0435ms)
+✔ invalid/item-id-invalid.json (0.0385ms)
+✔ invalid/item-id-uppercase.json (0.038041ms)
+✔ invalid/item-not-object.json (0.034167ms)
+✔ invalid/items-21.json (0.057667ms)
+✔ invalid/items-empty.json (0.033875ms)
+✔ invalid/items-not-array.json (0.037667ms)
+✔ invalid/kind-missing.json (0.040542ms)
+✔ invalid/kind-unknown.json (0.041583ms)
+✔ invalid/number-too-large.json (0.0405ms)
+✔ invalid/package-id-invalid.json (0.045084ms)
+✔ invalid/package-name-missing.json (0.169417ms)
+✔ invalid/package-name-too-long.json (0.04125ms)
+✔ invalid/program-description-too-long.json (0.047542ms)
+✔ invalid/program-name-bidi.json (0.039292ms)
+✔ invalid/program-name-empty.json (0.038208ms)
+✔ invalid/program-name-missing.json (0.040167ms)
+✔ invalid/program-name-nul.json (0.037959ms)
+✔ invalid/program-name-too-long.json (0.03875ms)
+✔ invalid/program-rounds-100.json (0.039417ms)
+✔ invalid/program-rounds-bool.json (0.039084ms)
+✔ invalid/program-rounds-text.json (0.038083ms)
+✔ invalid/program-rounds-zero.json (0.038333ms)
+✔ invalid/program-step-ohne-ende.json (0.072416ms)
+✔ invalid/program-steps-41.json (0.076417ms)
+✔ invalid/program-steps-empty.json (0.040709ms)
+✔ invalid/program-symbol-17.json (0.048375ms)
+✔ invalid/program-symbol-empty.json (0.044291ms)
+✔ invalid/program-symbol-letters.json (0.03975ms)
+✔ invalid/program-symbol-space.json (0.042583ms)
+✔ invalid/program-total-too-long.json (0.051958ms)
+✔ invalid/reminder-breath-unknown.json (0.059458ms)
+✔ invalid/reminder-breath-without-id.json (0.037709ms)
+✔ invalid/reminder-lookback-25.json (0.040292ms)
+✔ invalid/reminder-lookback-zero.json (0.03775ms)
+✔ invalid/reminder-meditation-with-program.json (0.0385ms)
+✔ invalid/reminder-message-201.json (0.040042ms)
+✔ invalid/reminder-message-missing.json (0.0385ms)
+✔ invalid/reminder-program-id-invalid.json (0.039334ms)
+✔ invalid/reminder-program-is-breath.json (0.04175ms)
+✔ invalid/reminder-program-unknown.json (0.037834ms)
+✔ invalid/reminder-seven.json (0.072917ms)
+✔ invalid/reminder-target-not-object.json (0.04325ms)
+✔ invalid/reminder-target-type-missing.json (0.035959ms)
+✔ invalid/reminder-target-type-unknown.json (0.205208ms)
+✔ invalid/reminder-time-24.json (0.048291ms)
+✔ invalid/reminder-time-format.json (0.039917ms)
+✔ invalid/reminder-time-minute-60.json (0.038208ms)
+✔ invalid/reminder-title-41.json (0.042333ms)
+✔ invalid/reminder-weekday-duplicate.json (0.042541ms)
+✔ invalid/reminder-weekday-german.json (0.036167ms)
+✔ invalid/reminder-weekdays-empty.json (0.039792ms)
+✔ invalid/revision-missing.json (0.045916ms)
+✔ invalid/revision-too-high.json (0.043667ms)
+✔ invalid/revision-zero.json (0.0385ms)
+✔ invalid/root-array.json (0.033167ms)
+✔ invalid/source-not-claude.json (0.044375ms)
+✔ invalid/step-exercise-builtin-unknown.json (0.049208ms)
+✔ invalid/step-exercise-claude-unknown.json (0.038333ms)
+✔ invalid/step-exercise-id-invalid.json (0.040417ms)
+✔ invalid/step-exercise-is-program.json (0.044458ms)
+✔ invalid/step-exercise-own-unknown.json (0.039458ms)
+✔ invalid/step-hint-blank.json (0.036959ms)
+✔ invalid/step-hint-newline.json (0.037166ms)
+✔ invalid/step-hint-too-long.json (0.037542ms)
+✔ invalid/step-rest-601.json (0.036875ms)
+✔ invalid/step-rest-missing.json (0.036083ms)
+✔ invalid/step-rest-negative.json (0.036708ms)
+✔ invalid/step-work-601.json (0.035958ms)
+✔ invalid/step-work-fraction.json (0.036792ms)
+✔ invalid/step-work-zero.json (0.037833ms)
+✔ invalid/tracker-answer-type-unknown.json (0.043708ms)
+✔ invalid/tracker-answer-with-mode.json (0.042791ms)
+✖ invalid/tracker-atleast-daily.json (0.095875ms)
+✖ invalid/tracker-auto-goal-minutes-0.json (0.251541ms)
+✖ invalid/tracker-auto-goal-type-unknown.json (0.093958ms)
+✖ invalid/tracker-auto-with-fulfilled.json (0.084291ms)
+✖ invalid/tracker-auto-without-goal.json (0.081458ms)
+✖ invalid/tracker-auto-without-rhythm.json (0.584459ms)
+✔ invalid/tracker-day-start-24.json (0.058625ms)
+✔ invalid/tracker-fulfilled-value-without-rule.json (0.04525ms)
+✔ invalid/tracker-goal-101.json (0.038792ms)
+✔ invalid/tracker-goal-yesno.json (0.036458ms)
+✔ invalid/tracker-goal-zero.json (0.035667ms)
+✔ invalid/tracker-healthkit.json (0.037292ms)
+✔ invalid/tracker-joker-31.json (0.045792ms)
+✔ invalid/tracker-joker-max-11.json (0.04375ms)
+✔ invalid/tracker-joker-without-levels.json (0.036416ms)
+✔ invalid/tracker-level-name-21.json (0.041583ms)
+✔ invalid/tracker-levels-duplicate.json (0.043083ms)
+✔ invalid/tracker-levels-missing.json (0.03725ms)
+✔ invalid/tracker-levels-no-success.json (0.05125ms)
+✔ invalid/tracker-levels-one.json (0.046416ms)
+✔ invalid/tracker-levels-six.json (0.051375ms)
+✔ invalid/tracker-mode-mismatch.json (0.042125ms)
+✖ invalid/tracker-rhythm-times-0.json (0.089542ms)
+✖ invalid/tracker-rhythm-times-8.json (0.074791ms)
+✖ invalid/tracker-rhythm-unit-day.json (0.070083ms)
+✔ invalid/tracker-rhythm-without-answer.json (0.046708ms)
+✔ invalid/tracker-scale-max-7.json (0.075083ms)
+✔ invalid/tracker-scale-min-0.json (0.043292ms)
+✔ invalid/tracker-text-without-answer.json (0.042833ms)
+✔ invalid/unknown-field-root.json (0.048541ms)
+✔ invalid/unknown-field-step.json (0.046583ms)
+✔ invalid/why-blank.json (0.044125ms)
+✔ invalid/why-missing.json (0.04325ms)
+✔ invalid/why-newline.json (0.04475ms)
+✔ invalid/why-too-long.json (0.048292ms)
+✔ invalid/withdrawal-both.json (0.042ms)
+✔ invalid/withdrawal-none.json (0.036667ms)
+✔ invalid/withdrawal-revision.json (0.037833ms)
+✔ saboteur mit Antwort note wird abgelehnt (1.580542ms)
+✔ saboteur mit Skala sowie good mit Skala oder Notiz sind gültig (0.517542ms)
+✔ Skala mit Notiz ohne mode ist gültig (0.112458ms)
+✔ Skala min 1 max 5 ist gültig (0.112667ms)
+✔ Antwort note ist gültig (0.101041ms)
+✖ fulfilled atLeast 4 und atMost 2 bei Skala sind gültig (2.791042ms)
+✔ Antwort ohne fulfilled ist gültig (0.123583ms)
+✔ Tracker ohne answer unverändert gültig (0.252292ms)
+✔ answer.max 7 wird abgelehnt (0.258583ms)
+✔ answer.max 4 wird abgelehnt (0.225834ms)
+✔ answer.min 0 wird abgelehnt (0.204916ms)
+✔ answer.min 2 wird abgelehnt (0.6075ms)
+✔ answer.type slider wird abgelehnt (0.104125ms)
+✔ answer ohne type wird abgelehnt (0.085292ms)
+✔ answer als Text wird abgelehnt (0.090542ms)
+✔ answer.note bei Antwort note wird abgelehnt (0.08825ms)
+✔ answer.max bei Antwort note wird abgelehnt (0.086708ms)
+✔ answer.note als Text wird abgelehnt (0.158375ms)
+✔ unbekanntes Feld in answer wird abgelehnt (0.081583ms)
+✔ fulfilled.rule unbekannt wird abgelehnt (0.078167ms)
+✔ fulfilled ohne rule wird abgelehnt (0.076333ms)
+✔ fulfilled.value 0 und 6 werden abgelehnt (0.214875ms)
+✔ fulfilled atLeast ohne value wird abgelehnt (0.081834ms)
+✔ fulfilled entered mit value wird abgelehnt (0.212375ms)
+✔ fulfilled value bei Antwort note wird abgelehnt (0.083458ms)
+✔ answer ohne text wird abgelehnt (0.080834ms)
+✔ text leer wird abgelehnt (0.095708ms)
+✔ text mit 300 Zeichen ist gültig, mit 301 nicht (0.161042ms)
+✔ text ohne answer wird abgelehnt (0.096333ms)
+✔ fulfilled ohne answer wird abgelehnt (0.293417ms)
+✔ answer mit mode wird abgelehnt (0.11475ms)
+✔ answer mit dailyGoal wird abgelehnt (0.123542ms)
+✔ answer mit levels wird abgelehnt (0.125958ms)
+✔ answer mit joker wird abgelehnt (0.111166ms)
+✔ Impuls kind question ohne question-Feld ist gültig (0.378916ms)
+✔ Impuls kind impulse ist gültig (0.08425ms)
+✔ Impuls ohne kind bleibt gültig (Bestand) (0.062334ms)
+✔ Impuls kind question mit question-Feld wird abgelehnt (0.211667ms)
+✔ Impuls kind unbekannt wird abgelehnt (0.118042ms)
+✔ Impuls kind question mit leerem text oder über 300 Zeichen wird abgelehnt (0.244625ms)
+✖ testS9ValidBeispieleSindDaUndGueltig (5.883209ms)
+✖ testS9InvalidBeispieleSindDaUndAbgelehnt (18.051292ms)
+✖ testRhythmUnitDayAndOtherRejected (0.43625ms)
+✖ testRhythmTimesOutOfRangeRejected (0.239042ms)
+✔ testRhythmWithoutAnswerRejected (0.4735ms)
+✔ testRhythmAtChallengeIsNotProvided (0.349042ms)
+✖ testAutoWithoutGoalRejected (0.186875ms)
+✖ testAutoWithoutRhythmRejected (0.161875ms)
+✖ testAutoSaboteurRejected (0.164791ms)
+✖ testAutoGoodWithGoalAndRhythmAccepted (0.180125ms)
+✖ testGoalTypeUnknownRejected (0.149083ms)
+✖ testGoalMinutesOutOfRangeRejected (0.236125ms)
+✖ testGoalTrackerWithoutIdRejected (0.129333ms)
+✖ testGoalTrackerUnknownIdRejected (0.11825ms)
+✖ testGoalMixedFieldsRejected (0.126167ms)
+✔ testGoalAtScaleRejected (0.139209ms)
+✔ testGoalAtNoteRejected (0.115542ms)
+✖ testGoalTrackerBuiltinNoAlcAccepted (0.11025ms)
+✖ testAutoWithNoteMinMaxRejected (0.204125ms)
+✖ testAutoWithTextRejected (0.126208ms)
+✖ testEnteredAcceptedAtDailyAndWeeklyCard (0.194042ms)
+✖ testAutoWithFulfilledRejected (0.129375ms)
+✖ testAtLeastAtMostWithScaleAndRhythmAccepted (0.117125ms)
+✖ testAtLeastAtMostWithoutRhythmRejected (0.11925ms)
+✔ testAtLeastAtMostWithNoteRejected (0.096666ms)
+✖ testAutoWithAtLeastRejected (0.408834ms)
+✖ testAnswerTypeCheckCountLevelsRejectedAndNamesDeliverableTypes (0.156166ms)
+✔ ein Stille-Abschnitt nur mit seconds ist gültig (1.434458ms)
+✔ Stille mit title, bell und endGong ist gültig (0.196167ms)
+✔ leeres bell-Objekt ist gültig (0.152541ms)
+✔ type breath im Atem-Abschnitt ist gültig (0.2365ms)
+✔ Mischfolge aus Atem mit title und Stille ist gültig (0.167541ms)
+✔ Halten bis Tippen plus Stille ist gültig (kein Atem nötig) (0.157584ms)
+✔ flache Atemübung mit endGong false in /2 ist gültig (0.151125ms)
+✔ seconds 1 gültig (0.412542ms)
+✔ seconds 3600 gültig (0.158833ms)
+✔ seconds 0 ungültig -> OUT_OF_RANGE mit Pfad (0.268625ms)
+✔ seconds 3601 ungültig -> OUT_OF_RANGE mit Pfad (0.134417ms)
+✔ Stille ohne seconds -> FIELD_MISSING (0.146625ms)
+✔ everyMinutes 1 gültig (0.124042ms)
+✔ everyMinutes 60 gültig (0.115667ms)
+✔ everyMinutes 0 ungültig -> OUT_OF_RANGE mit Pfad (0.137ms)
+✔ everyMinutes 61 ungültig -> OUT_OF_RANGE mit Pfad (0.120291ms)
+✔ atStart als Text -> FIELD_TYPE (0.139375ms)
+✔ bell.soft true im Stille-Abschnitt gültig (S5) (13.532625ms)
+✔ bell.soft false im Stille-Abschnitt gültig (S5) (0.088125ms)
+✔ bell.soft als Text ungültig -> FIELD_TYPE mit Pfad (S5) (0.13ms)
+✔ bell.soft als Zahl ungültig -> FIELD_TYPE mit Pfad (S5) (0.065541ms)
+✔ bell.volume bleibt unbekannt (0.112458ms)
+✔ bell.soft im Atem-Abschnitt ungültig, Meldung nennt bell (0.08475ms)
+✔ title mit 40 Zeichen im Stille-Abschnitt gültig (0.056625ms)
+✔ title mit 40 Zeichen im Atem-Abschnitt gültig (0.064125ms)
+✔ title mit 41 Zeichen ungültig -> TEXT_TOO_LONG (0.0715ms)
+✔ title leer ungültig -> TEXT_EMPTY (0.062541ms)
+✔ title im Abschnitt Halten bis Tippen bleibt ungültig (0.071667ms)
+✔ endGong als Text -> FIELD_TYPE (0.054917ms)
+✔ type unbekannt -> VALUE_NOT_ALLOWED, Meldung nennt breath und silence (0.061584ms)
+✔ Stille mit Atemzeiten ungültig, Pfad des Abschnitts, Meldung nennt das Feld (0.152917ms)
+✔ Stille mit rounds ungültig (0.047584ms)
+✔ Stille mit untilTap ungültig (0.044333ms)
+✔ bell im Atem-Abschnitt ungültig, Meldung nennt bell (0.054042ms)
+✔ seconds im Atem-Abschnitt ungültig, Meldung nennt seconds (0.05675ms)
+✔ text im Stille-Abschnitt ist gültig (S5) (0.045792ms)
+✔ text mit 1 Zeichen im Stille-Abschnitt gültig (S5) (0.05175ms)
+✔ text mit 300 Zeichen im Stille-Abschnitt gültig (S5) (0.055125ms)
+✔ text mit 301 Zeichen im Stille-Abschnitt ungültig -> TEXT_TOO_LONG (S5) (0.063334ms)
+✔ text leer im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.052125ms)
+✔ text nur aus Leerzeichen im Stille-Abschnitt ungültig -> TEXT_EMPTY (S5) (0.053583ms)
+✔ text als Zahl im Stille-Abschnitt ungültig -> FIELD_TYPE (S5) (0.055458ms)
+✔ voice im Stille-Abschnitt bleibt unbekannt (0.136167ms)
+✔ sections leer: Meldung „0 Abschnitte“ und Ausweg (0.06075ms)
+✔ Folge nur aus Halten bis Tippen: neue Meldung „Atem oder Stille“ (0.05475ms)
+✔ 5, 6 und 30 Stille-Abschnitte gültig, 31 ungültig (S5) (0.2275ms)
+✔ 30 Stille-Abschnitte mit zusammen 3600 s gültig (S5) (0.0715ms)
+✔ 30 Stille-Abschnitte mit zusammen 3601 s ungültig -> TOTAL_TOO_LONG (S5) (0.084417ms)
+✔ Gesamtzeit 3600 s gültig (Stille 1800 + Atem (30 + 30) × 30) (0.054417ms)
+✔ Gesamtzeit 3602 s ungültig (Stille 3600 + Atem 1 + 1), Pfad /items/0, Meldung nennt 3602 (0.051833ms)
+✔ Gesamtzeit 3601 s ungültig (Stille 3600 + Stille 1), Meldung nennt 3601 (0.048125ms)
+✔ Gesamtzeit 3600 s gültig: Stille 3600 allein (0.054459ms)
+✔ Gesamtzeit mal Runden der Folge: Stille 1800 × 2 = 3600 gültig, × 3 ungültig (0.081334ms)
+✔ Basis-Bausteine sind gültig (2.35075ms)
+✔ zwei falsche Zeiten in zwei Schritten ergeben zwei Fehler (0.329333ms)
+✔ Fehler in Umschlag und mehreren Einträgen werden alle gemeldet (0.207875ms)
+✔ rounds als Text: nur FIELD_TYPE (0.157291ms)
+✔ name als Zahl: nur FIELD_TYPE (0.159709ms)
+✔ why als Zahl: nur FIELD_TYPE (0.141875ms)
+✔ steps als Text: nur FIELD_TYPE an der Liste (0.130125ms)
+✔ Schritt als Zahl: nur FIELD_TYPE am Schritt (15.271625ms)
+✔ package ohne Felder: FIELD_MISSING für packageId und name (0.243ms)
+✔ package mit unbekanntem Feld: FIELD_UNKNOWN am Feld (0.205583ms)
+✔ package als Text: nur FIELD_TYPE (0.137208ms)
+✔ createdAt als Zahl: nur FIELD_TYPE (0.097625ms)
+✔ unbekanntes kind mit Unsinn in den übrigen Feldern: nur KIND_UNKNOWN (0.089541ms)
+✔ kind fehlt mit Unsinn in den übrigen Feldern: nur FIELD_MISSING am kind (0.081833ms)
+✔ kind mit falschem Typ: genau FIELD_TYPE an /items/0/kind (0.071792ms)
+✔ format fehlt: andere Fehler werden trotzdem gemeldet (0.132542ms)
+✔ format unbekannt: andere Fehler werden trotzdem gemeldet (0.101625ms)
+✔ format /3: genau ein FORMAT_UNKNOWN, Text nennt /1 und /2 (0.090042ms)
+✔ format /2: sonst gültige Lieferung ist valid (0.120625ms)
+✔ Wurzel null: nur FIELD_TYPE an "" (0.169ms)
+✔ Wurzel Zahl: nur FIELD_TYPE an "" (0.036334ms)
+✔ Wurzel Text: nur FIELD_TYPE an "" (0.031958ms)
+✔ Wurzel Liste: nur FIELD_TYPE an "" (0.030417ms)
+✔ Wurzel Wahrheitswert: nur FIELD_TYPE an "" (0.0295ms)
+✔ zwei ungültige itemId: INVALID_ID, kein DUPLICATE_ID (0.070292ms)
+✔ Schritt mit ungültiger exerciseId: nur INVALID_ID, kein EXERCISE_UNKNOWN (0.059292ms)
+✔ Schritt verweist auf Übung der Lieferung mit ungültiger itemId: nur INVALID_ID (0.073459ms)
+✔ Verweis auf fehlerhafte, vorhandene Übung ist kein EXERCISE_UNKNOWN (0.067416ms)
+✔ Programm: Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.068709ms)
+✔ Programm: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.062417ms)
+✔ Programm: rounds falscher Typ, Gesamtdauer nicht gemeldet (0.056458ms)
+✔ Programm: zu viele Schritte, Gesamtdauer nicht gemeldet (0.133334ms)
+✔ Atemübung: rounds außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.063791ms)
+✔ Atemübung: eine Zeit außerhalb des Bereichs, Gesamtdauer nicht gemeldet (0.069667ms)
+✔ Gesamtdauer Programm: 14400 gültig, 14401 ungültig (0.183ms)
+✔ Gesamtdauer Atemübung: 3600 gültig, 3601 ungültig (0.121584ms)
+✔ unbekanntes Feld "a/b" an der Wurzel: Pfad /a~1b (0.058875ms)
+✔ unbekanntes Feld "a~b" an der Wurzel: Pfad /a~0b (0.062208ms)
+✔ unbekanntes Feld "~/" im Eintrag: Pfad /items/0/~0~1 (0.065917ms)
+✔ unbekanntes Feld "" (leerer Name) im Schritt: Pfad endet mit / (0.060209ms)
+✔ Name aus 40 Emojis ist gültig, 41 zu lang (0.172875ms)
+✔ Symbol aus 16 Emojis ist gültig, 17 ungültig (0.244125ms)
+✔ Textgrenzen: why 300 gültig, 301 zu lang (0.146ms)
+✔ Textgrenzen: Übung effect 600/601, instructions 1500/1501 (0.284583ms)
+✔ mehrzeiliges Feld mit " \n " ist TEXT_EMPTY (0.077667ms)
+✔ mehrzeiliges Feld mit NBSP und Zeilenumbruch ist TEXT_EMPTY (0.072459ms)
+✔ leerer einzeiliger Text ist TEXT_EMPTY (0.069541ms)
+✔ einzeiliger Text nur aus NBSP ist TEXT_EMPTY (0.092583ms)
+✔ Zeilenumbruch im mehrzeiligen Feld ist erlaubt (0.080666ms)
+✔ Zeilenumbruch im einzeiligen Feld ist TEXT_FORBIDDEN_CHAR (0.100791ms)
+✔ U+2028 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.590584ms)
+✔ U+2029 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.124167ms)
+✔ U+0000 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.279292ms)
+✔ U+001F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.204417ms)
+✔ U+0009 Tab im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.177541ms)
+✔ U+000D im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.175416ms)
+✔ U+007F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.128416ms)
+✔ U+0085 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.1525ms)
+✔ U+009F im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.1385ms)
+✔ U+202A im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.156958ms)
+✔ U+202E im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.429042ms)
+✔ U+2066 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.111292ms)
+✔ U+2069 im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.099041ms)
+✔ NBSP mitten im Text ist erlaubt (0.206333ms)
+✔ zu lang UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.176542ms)
+✔ leer (Leerzeichen) UND verbotenes Zeichen: nur TEXT_FORBIDDEN_CHAR (0.125959ms)
+✔ einzeilig zu lang UND mit Zeilenumbruch: nur TEXT_FORBIDDEN_CHAR (0.147125ms)
+✔ Symbol mit ASCII-Buchstabe: INVALID_SYMBOL (0.132958ms)
+✔ Symbol mit ASCII-Ziffer: INVALID_SYMBOL (0.11925ms)
+✔ Symbol mit Leerzeichen: INVALID_SYMBOL (0.101834ms)
+✔ Symbol mit NBSP: INVALID_SYMBOL (0.093708ms)
+✔ Symbol mit Zeilenumbruch: INVALID_SYMBOL (0.097ms)
+✔ Symbol mit leer: INVALID_SYMBOL (0.093625ms)
+✔ createdAt Stunde 24: INVALID_DATE (0.183291ms)
+✔ createdAt Minute 60: INVALID_DATE (0.108666ms)
+✔ createdAt Sekunde 60: INVALID_DATE (0.108083ms)
+✔ createdAt Monat 13: INVALID_DATE (0.109583ms)
+✔ createdAt 31. November: INVALID_DATE (0.109667ms)
+✔ createdAt Tag 00: INVALID_DATE (0.097917ms)
+✔ createdAt 4 Nachkommastellen: INVALID_DATE (0.096375ms)
+✔ createdAt leere Nachkommastellen: INVALID_DATE (0.096708ms)
+✔ createdAt Offset statt Z: INVALID_DATE (0.0925ms)
+✔ createdAt kleines z: INVALID_DATE (0.109458ms)
+✔ createdAt 2024-02-29T00:00:00Z ist gültig (0.145125ms)
+✔ createdAt 2026-11-13T23:59:59Z ist gültig (0.103542ms)
+✔ createdAt 2026-11-13T10:15:00.1Z ist gültig (0.106959ms)
+✔ createdAt 2026-11-13T10:15:00.123Z ist gültig (0.398833ms)
+✔ Name wie Katalogname, andere Schreibung und doppeltes Innen-Leerzeichen: NAME_TAKEN (0.229334ms)
+✔ Name wie Katalogname, nur Großschreibung: NAME_TAKEN (0.129375ms)
+✔ Name wie Kontext-Übung mit anderer Kennung, andere Schreibung: NAME_TAKEN (0.20725ms)
+✔ Name wie Kontext-Übung mit GLEICHER Kennung: keine Dublette (0.131583ms)
+✔ zwei Übungen derselben Lieferung: nur das spätere Vorkommen wird gemeldet (0.151ms)
+✔ Dubletten-Prüfung nur bei gültigem Namen: zu langer Name ergibt nur TEXT_TOO_LONG (0.1765ms)
+✔ Programm und Atemübung mit Namen einer eingebauten Übung sind keine Dublette (0.146333ms)
+✔ Name mit Rand-Leerzeichen: roh 41 Code Points ist TEXT_TOO_LONG, roh 40 gültig (0.22625ms)
+✔ U+2060 im Namen ist gültig (0.130583ms)
+✔ U+2065 im Namen ist gültig (0.118208ms)
+✔ U+200B im Namen ist gültig (0.106875ms)
+✔ U+00A0 im Namen ist gültig (0.105708ms)
+✔ context weggelassen, {} und leere Liste ergeben dasselbe Ergebnis (0.623709ms)
+✔ own.* im Kontext bekannt: Bezug gültig (0.1545ms)
+✔ builtin.* nur über Katalog, nicht über Kontext (0.122ms)
+✔ Verweis auf Atemübung der Lieferung ist EXERCISE_UNKNOWN (0.138791ms)
+✔ Rücknahme mit beiden Zielen und ungültigen Mustern: INVALID_ID je Feld plus WITHDRAWAL_TARGET am Eintrag (0.138416ms)
+✔ Rücknahme mit ungültiger itemId: INVALID_ID (0.140458ms)
+✔ Rücknahme mit ungültiger packageId: INVALID_ID (0.103084ms)
+✔ Rücknahme eines Pakets ist gültig (0.377208ms)
+✔ Eingabe und Kontext bleiben unverändert (ungültige Lieferung) (2.450375ms)
+✔ Eingabe bleibt unverändert (gültige Lieferung) und Aufruf ist wiederholbar (0.155792ms)
+✔ Name "ΑΣ" gegen Kontextname "ασ": NAME_TAKEN (0.081583ms)
+✔ Name "ΑΣ" gegen Kontextname "ας" (Schluss-Sigma): keine Dublette (0.051667ms)
+✔ Übungen "ΑΣ" und "ας" in einer Lieferung: keine Dublette (0.05ms)
+✔ Übungen "Σ" und "σ" in einer Lieferung: NAME_TAKEN am zweiten (0.0495ms)
+✔ hohes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.049166ms)
+✔ hohes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.044291ms)
+✔ tiefes Surrogat allein im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.037125ms)
+✔ tiefes Surrogat allein im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.03775ms)
+✔ hohes Surrogat vor Text im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.036833ms)
+✔ hohes Surrogat vor Text im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.036833ms)
+✔ vertauschtes Paar im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.035416ms)
+✔ vertauschtes Paar im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.036959ms)
+✔ Surrogat am Ende im einzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.03575ms)
+✔ Surrogat am Ende im mehrzeiligen Feld: TEXT_FORBIDDEN_CHAR (0.035958ms)
+✔ gültiges Surrogatpaar (Emoji) bleibt erlaubt (0.053792ms)
+✔ einzelnes Surrogat im Symbol: INVALID_SYMBOL (0.049084ms)
+✔ rounds 1e21: OUT_OF_RANGE (0.052958ms)
+✔ rounds 1e400: OUT_OF_RANGE (0.043917ms)
+✔ rounds -1e400: OUT_OF_RANGE (0.038167ms)
+✔ rounds 1000000001: OUT_OF_RANGE (0.043458ms)
+✔ rounds -1000000001: OUT_OF_RANGE (0.058625ms)
+✔ rounds 1000000000.5: OUT_OF_RANGE (0.05425ms)
+✔ rounds 100: OUT_OF_RANGE (0.050167ms)
+✔ rounds 5e-1: FIELD_TYPE (keine ganze Zahl) (0.060916ms)
+✔ rounds 12.5: FIELD_TYPE (0.054833ms)
+✔ rounds 1.2e1 gilt als 12 und ist gültig (0.054334ms)
+✔ rounds -0 gilt als 0: OUT_OF_RANGE (0.053208ms)
+✔ restSeconds -0 gilt als 0: gültig (0.059167ms)
+✔ Atemzeit 1e400: OUT_OF_RANGE (0.057542ms)
+✔ revision 1e21: OUT_OF_RANGE (0.053625ms)
+✔ 1000 Zeichen langer unbekannter Feldname wird nicht vollständig zitiert (0.114667ms)
+✔ Feldname mit Zeilenumbruch und Steuerzeichen: keine verbotenen Zeichen in message/hint (0.280334ms)
+✔ langer unbekannter Feldname im Eintrag und im Schritt: gekürzt (0.107333ms)
+✔ langer falscher Wert (source) wird gekürzt (0.054209ms)
+✔ falscher format-Wert mit Zeilenumbruch: keine verbotenen Zeichen in message/hint (0.052041ms)
+✔ unbekanntes kind mit Steuerzeichen und Länge: gekürzt und bereinigt (0.065166ms)
+✔ ungültige Kennung mit Steuerzeichen: keine verbotenen Zeichen in message/hint (0.046917ms)
+✔ Kategorie mit einzelnem Surrogat: keine verbotenen Zeichen in message/hint (0.06475ms)
+✔ Text mit verbotenem Zeichen im Namen: message/hint enthalten es nicht (0.049208ms)
+✔ message/hint sind auch bei normalen Fehlern frei von verbotenen Zeichen (0.044834ms)
+✔ Basis-Erinnerung ist gültig (0.166791ms)
+✔ 6 Erinnerungen plus 3 Programme sind gültig (0.126667ms)
+✔ 7 Erinnerungen: REMINDER_LIMIT an /items (0.099167ms)
+✔ 6 Erinnerungen plus Rücknahme zählen nicht als 7 (0.069333ms)
+✔ time als Zahl: FIELD_TYPE (0.047ms)
+✔ weekdays kein Array: FIELD_TYPE (0.047208ms)
+✔ Wochentag als Zahl: FIELD_TYPE am Eintrag (0.046209ms)
+✔ [mo,mo,mo]: DUPLICATE_VALUE an /1 und /2 (0.053209ms)
+✔ Ziel noalc mit Zusatzfeld: FIELD_UNKNOWN (0.052292ms)
+✔ Ziel-Programm der Lieferung mit eigenem Fehler: kein TARGET_UNKNOWN (0.080708ms)
+✔ Ziel-Programm in derselben Lieferung: gültig (0.053459ms)
+✔ Ziel-Atemübung in derselben Lieferung: gültig (0.05725ms)
+✔ breathId zeigt auf Übung der Lieferung: TARGET_UNKNOWN (0.066917ms)
+✔ knownPrograms fehlt: builtin-Programm ist TARGET_UNKNOWN (0.084333ms)
+✔ knownPrograms enthält builtin-Programm: gültig (0.050542ms)
+✔ Kontext nur mit knownExercises: Erinnerung und Übung prüfbar (0.087583ms)
+✔ Basis-Challenge ist gültig (0.2585ms)
+✔ days 0 mit 7 Impulsen: nur OUT_OF_RANGE, kein IMPULSE_COUNT (0.082667ms)
+✔ days als Text: nur FIELD_TYPE, kein IMPULSE_COUNT (0.076167ms)
+✔ startDate 31. November: nur INVALID_DATE (0.078084ms)
+✔ createdAt ungültig: kein START_IN_PAST und kein OUT_OF_RANGE am Start (0.499417ms)
+✔ Start am Vortag von createdAt: gültig (0.061208ms)
+✔ Start zwei Tage vor createdAt: START_IN_PAST (0.074ms)
+✔ Start heute gültig, +30 gültig, +31 OUT_OF_RANGE (0.165041ms)
+✔ Impuls ohne question ist gültig (0.064208ms)
+✔ content als Text: FIELD_TYPE an content (0.063875ms)
+✔ impulses als Objekt: FIELD_TYPE an impulses (0.05025ms)
+✔ Impulse: sechs bei sieben Tagen und acht bei sieben Tagen -> IMPULSE_COUNT (0.133042ms)
+✔ Stufen: sechs gültig, sieben LIST_SIZE (0.178375ms)
+✔ zwei Stufen: gültig, Fehler in Stufe 2 trotzdem gemeldet (0.150083ms)
+✔ zwei Stufen mit ungültigen days: beide OUT_OF_RANGE (0.090833ms)
+✔ Stufen: Summe 91 -> TOTAL_TOO_LONG, Summe 90 gültig (0.557209ms)
+✔ Summe mit ungültigem days in einer Stufe: kein TOTAL_TOO_LONG (0.460375ms)
+✔ Basis-Tracker und Ziel-Stufe sind gültig (0.217ms)
+✔ mode ungültig: nur VALUE_NOT_ALLOWED am mode, keine Folgefehler (0.129042ms)
+✔ type ungültig: nur VALUE_NOT_ALLOWED am type, mode nicht gegen Typ geprüft (0.084125ms)
+✔ levels: Dublette und keine Erfolgsstufe ergeben beide Fehler (0.133958ms)
+✔ Ziel-Tracker in derselben Lieferung: gültig (0.07525ms)
+✔ Ziel-Tracker zeigt auf Übung derselben Lieferung: TARGET_UNKNOWN (0.064458ms)
+✔ knownTrackers fehlt: builtin.noalc ist unbekannt (0.117042ms)
+✔ Ziel-Stufe ohne goal: FIELD_MISSING (0.048833ms)
+✔ keepStartDate: ohne Kontext ist Start 5 Tage vor createdAt START_IN_PAST (0.063334ms)
+✔ keepStartDate gleich startDate: gültig (0.064ms)
+✔ keepStartDate anderes Datum: weiter START_IN_PAST (0.063417ms)
+✔ keepStartDate gleich startDate bei +31 Tagen: weiter OUT_OF_RANGE (0.060208ms)
+✔ Schema kompiliert (1.295084ms)
+✔ valid/breath-abendatem-kreis.json besteht das Schema (1.217833ms)
+✔ valid/breath-anhalte-tabelle.json besteht das Schema (0.232208ms)
+✔ valid/breath-bounds-2.json besteht das Schema (0.937708ms)
+✔ valid/breath-bounds.json besteht das Schema (0.061125ms)
+✔ valid/breath-einschlafen-still.json besteht das Schema (0.062417ms)
+✔ valid/breath-gehmeditation.json besteht das Schema (0.07775ms)
+✔ valid/breath-koerperreise-am-abend.json besteht das Schema (0.165041ms)
+✔ valid/breath-kreis-flach.json besteht das Schema (0.053917ms)
+✔ valid/breath-leitsatz-tag.json besteht das Schema (0.094417ms)
+✔ valid/breath-metta.json besteht das Schema (0.046541ms)
+✔ valid/breath-minimal.json besteht das Schema (0.030208ms)
+✔ valid/breath-muskelentspannung.json besteht das Schema (0.048666ms)
+✔ valid/breath-sitzen-ausklang.json besteht das Schema (0.037375ms)
+✔ valid/breath-stille-kurz.json besteht das Schema (0.0255ms)
+✔ valid/breath-total-1h.json besteht das Schema (0.024083ms)
+✔ valid/breath-wim-hof-runden.json besteht das Schema (0.038208ms)
+✔ valid/breath-zazen-25.json besteht das Schema (0.024166ms)
+✔ valid/breath.json besteht das Schema (0.018333ms)
+✔ valid/challenge-abendroutine.json besteht das Schema (0.735083ms)
+✔ valid/challenge-abendrueckblick.json besteht das Schema (0.077125ms)
+✔ valid/challenge-dehnen-einfuehren.json besteht das Schema (0.05ms)
+✔ valid/challenge-goal-bewegung-am-tag.json besteht das Schema (0.028041ms)
+✔ valid/challenge-goal-meditation-einueben.json besteht das Schema (0.01675ms)
+✔ valid/challenge-goal-noalc.json besteht das Schema (0.189666ms)
+✔ valid/challenge-handy-essen.json besteht das Schema (0.093334ms)
+✔ valid/challenge-meditation-einueben.json besteht das Schema (0.035667ms)
+✔ valid/challenge-ninety-days.json besteht das Schema (0.070666ms)
+✔ valid/challenge-one-day.json besteht das Schema (0.014083ms)
+✔ valid/challenge-six-stages.json besteht das Schema (0.014459ms)
+✔ valid/challenge-stages-plan.json besteht das Schema (0.748209ms)
+✔ valid/challenge-week.json besteht das Schema (0.019625ms)
+✔ valid/created-at-millis.json besteht das Schema (0.946791ms)
+✔ valid/delivery-id-short.json besteht das Schema (0.120458ms)
+✔ valid/exercise-and-program.json besteht das Schema (0.397916ms)
+✔ valid/exercise-minimal.json besteht das Schema (0.021125ms)
+✔ valid/exercise-update-same-name.json besteht das Schema (0.011875ms)
+✔ valid/exercise-with-notes.json besteht das Schema (0.011042ms)
+✔ valid/items-20.json besteht das Schema (0.128042ms)
+✔ valid/name-greek-sigma.json besteht das Schema (0.070333ms)
+✔ valid/number-as-float-integral.json besteht das Schema (0.022334ms)
+✔ valid/own-exercise-reference.json besteht das Schema (0.017375ms)
+✔ valid/package-mixed.json besteht das Schema (0.053584ms)
+✔ valid/package-with-withdrawal.json besteht das Schema (0.074542ms)
+✔ valid/program-before-exercise.json besteht das Schema (0.040125ms)
+✔ valid/program-bounds-high.json besteht das Schema (0.017459ms)
+✔ valid/program-bounds-low.json besteht das Schema (0.013ms)
+✔ valid/program-builtin.json besteht das Schema (0.014125ms)
+✔ valid/program-huefte-oeffnen.json besteht das Schema (0.016042ms)
+✔ valid/program-kraft-zu-hause.json besteht das Schema (0.159917ms)
+✔ valid/program-physio-ruecken.json besteht das Schema (0.031917ms)
+✔ valid/program-rounds-99.json besteht das Schema (0.012959ms)
+✔ valid/program-steps-40.json besteht das Schema (0.032ms)
+✔ valid/program-total-4h.json besteht das Schema (0.009417ms)
+✔ valid/reminder-breath.json besteht das Schema (0.353667ms)
+✔ valid/reminder-meditation.json besteht das Schema (0.032542ms)
+✔ valid/reminder-noalc.json besteht das Schema (0.012666ms)
+✔ valid/reminder-program-in-delivery.json besteht das Schema (0.018959ms)
+✔ valid/reminder-six.json besteht das Schema (0.040542ms)
+✔ valid/reminder-text-limits.json besteht das Schema (0.011166ms)
+✔ valid/reminder-workout-program.json besteht das Schema (0.009542ms)
+✔ valid/reminder-workout-without-program.json besteht das Schema (0.010125ms)
+✔ valid/symbol-16.json besteht das Schema (0.1225ms)
+✔ valid/symbol-zwj.json besteht das Schema (0.028041ms)
+✔ valid/text-limits.json besteht das Schema (0.017917ms)
+✔ valid/text-max.json besteht das Schema (0.037917ms)
+✔ valid/text-min.json besteht das Schema (0.01925ms)
+✔ valid/tracker-awareness.json besteht das Schema (0.026875ms)
+✔ valid/tracker-counter.json besteht das Schema (0.02275ms)
+✔ valid/tracker-dankbarkeit.json besteht das Schema (0.025458ms)
+✖ valid/tracker-dehnen-zweimal-die-woche.json besteht das Schema (0.598292ms)
+✔ valid/tracker-goal-bounds.json besteht das Schema (0.042584ms)
+✖ valid/tracker-kraft-dreimal-die-woche.json besteht das Schema (0.102792ms)
+✔ valid/tracker-levels-full.json besteht das Schema (0.129375ms)
+✔ valid/tracker-schlaf-check.json besteht das Schema (0.027458ms)
+✖ valid/tracker-wochenrueckblick-sonntag.json besteht das Schema (0.0625ms)
+✔ valid/tracker-yesno.json besteht das Schema (0.019709ms)
+✔ valid/update-with-context.json besteht das Schema (0.019042ms)
+✔ valid/withdraw-item.json besteht das Schema (0.009667ms)
+✔ valid/withdraw-package.json besteht das Schema (0.012958ms)
+✔ invalid/breath-bell-every-61.json: Schema lehnt ab (0.042167ms)
+✔ invalid/breath-bell-in-breath-section.json: Schema lehnt ab (0.019959ms)
+✔ invalid/breath-bell-soft.json: Schema lehnt ab (0.015917ms)
+✔ invalid/breath-display-not-circle.json: Schema lehnt ab (0.017959ms)
+✔ invalid/breath-endgong-not-bool.json: Schema lehnt ab (0.012959ms)
+✔ invalid/breath-exhale-61.json: Schema lehnt ab (0.027667ms)
+✔ invalid/breath-exhale-zero.json: Schema lehnt ab (0.010375ms)
+✔ invalid/breath-hold-in-61.json: Schema lehnt ab (0.010042ms)
+✔ invalid/breath-hold-in-negative.json: Schema lehnt ab (0.009875ms)
+✔ invalid/breath-hold-out-61.json: Schema lehnt ab (0.01025ms)
+✔ invalid/breath-hold-out-negative.json: Schema lehnt ab (0.009167ms)
+✔ invalid/breath-inhale-61.json: Schema lehnt ab (0.009417ms)
+✔ invalid/breath-inhale-zero.json: Schema lehnt ab (0.009417ms)
+✔ invalid/breath-no-breath-section.json: Schema lehnt ab (0.013959ms)
+✔ invalid/breath-rounds-100.json: Schema lehnt ab (0.010375ms)
+✔ invalid/breath-rounds-zero.json: Schema lehnt ab (0.009916ms)
+✔ invalid/breath-section-title.json: Schema lehnt ab (0.018792ms)
+✔ invalid/breath-sections-31.json: Schema lehnt ab (0.034417ms)
+✔ invalid/breath-sections-and-flat.json: Schema lehnt ab (0.015834ms)
+✔ invalid/breath-sections-empty.json: Schema lehnt ab (0.011166ms)
+✔ invalid/breath-sections-total-too-long.json: Schema besteht (0.013041ms)
+✔ invalid/breath-silence-seconds-3601.json: Schema lehnt ab (0.013333ms)
+✔ invalid/breath-silence-seconds-missing.json: Schema lehnt ab (0.011333ms)
+✔ invalid/breath-silence-with-inhale.json: Schema lehnt ab (0.014125ms)
+✔ invalid/breath-soft-not-bool.json: Schema lehnt ab (0.012084ms)
+✔ invalid/breath-symbol-missing.json: Schema lehnt ab (0.01275ms)
+✔ invalid/breath-text-301.json: Schema lehnt ab (0.017166ms)
+✔ invalid/breath-text-empty.json: Schema lehnt ab (0.013625ms)
+✔ invalid/breath-text-in-untiltap.json: Schema lehnt ab (0.013458ms)
+✔ invalid/breath-title-41.json: Schema lehnt ab (0.012083ms)
+✔ invalid/breath-total-too-long.json: Schema besteht (0.008208ms)
+✔ invalid/breath-type-unknown.json: Schema lehnt ab (0.011917ms)
+✔ invalid/breath-unknown-field.json: Schema lehnt ab (0.01175ms)
+✔ invalid/breath-unrolled-31.json: Schema besteht (0.013417ms)
+✔ invalid/breath-untiltap-extra-field.json: Schema lehnt ab (0.01275ms)
+✔ invalid/breath-untiltap-false.json: Schema lehnt ab (0.012291ms)
+✔ invalid/challenge-content-tracker.json: Schema lehnt ab (0.020709ms)
+✔ invalid/challenge-days-91.json: Schema lehnt ab (0.059708ms)
+✔ invalid/challenge-days-zero.json: Schema lehnt ab (0.012834ms)
+✔ invalid/challenge-goal-minutes-181.json: Schema lehnt ab (0.016375ms)
+✔ invalid/challenge-goal-minutes-zero.json: Schema lehnt ab (0.011625ms)
+✔ invalid/challenge-goal-tracker-unknown.json: Schema besteht (0.0125ms)
+✔ invalid/challenge-goal-tracker-with-minutes.json: Schema lehnt ab (0.012042ms)
+✔ invalid/challenge-goal-type-unknown.json: Schema lehnt ab (0.049666ms)
+✔ invalid/challenge-goal-with-impulses.json: Schema lehnt ab (0.136917ms)
+✔ invalid/challenge-impulse-count.json: Schema besteht (0.050833ms)
+✔ invalid/challenge-impulse-extra.json: Schema lehnt ab (0.052875ms)
+✔ invalid/challenge-impulse-text-301.json: Schema lehnt ab (0.023875ms)
+✔ invalid/challenge-moment-unknown.json: Schema lehnt ab (0.014708ms)
+✔ invalid/challenge-no-stage.json: Schema lehnt ab (0.011ms)
+✔ invalid/challenge-question-121.json: Schema lehnt ab (0.011541ms)
+✔ invalid/challenge-question-with-question-field.json: Schema lehnt ab (0.014583ms)
+✔ invalid/challenge-stages-91.json: Schema besteht (0.010625ms)
+✔ invalid/challenge-stages-seven.json: Schema lehnt ab (0.012542ms)
+✔ invalid/challenge-start-format.json: Schema lehnt ab (0.020583ms)
+✔ invalid/challenge-start-in-past.json: Schema besteht (0.0135ms)
+✔ invalid/challenge-start-invalid-date.json: Schema besteht (0.0115ms)
+✔ invalid/challenge-start-too-late.json: Schema besteht (0.011417ms)
+✔ invalid/challenge-title-missing.json: Schema lehnt ab (0.015583ms)
+✔ invalid/created-at-feb-29-non-leap.json: Schema besteht (0.017708ms)
+✔ invalid/created-at-feb-30.json: Schema besteht (0.011583ms)
+✔ invalid/created-at-format.json: Schema lehnt ab (0.012083ms)
+✔ invalid/created-at-hour-24.json: Schema lehnt ab (0.010917ms)
+✔ invalid/created-at-no-z.json: Schema lehnt ab (0.010166ms)
+✔ invalid/created-at-second-60.json: Schema lehnt ab (0.00975ms)
+✔ invalid/delivery-id-65.json: Schema lehnt ab (0.01125ms)
+✔ invalid/delivery-id-invalid.json: Schema lehnt ab (0.010125ms)
+✔ invalid/delivery-id-missing.json: Schema lehnt ab (0.013291ms)
+✔ invalid/duplicate-item-id.json: Schema besteht (0.01325ms)
+✔ invalid/duplicate-withdrawal-and-item.json: Schema besteht (0.0125ms)
+✔ invalid/exercise-category-german.json: Schema lehnt ab (0.017667ms)
+✔ invalid/exercise-category-unknown.json: Schema lehnt ab (0.011167ms)
+✔ invalid/exercise-effect-missing.json: Schema lehnt ab (0.012042ms)
+✔ invalid/exercise-effect-too-long.json: Schema lehnt ab (0.012083ms)
+✔ invalid/exercise-instructions-blank.json: Schema lehnt ab (0.009542ms)
+✔ invalid/exercise-instructions-missing.json: Schema lehnt ab (0.011166ms)
+✔ invalid/exercise-instructions-too-long.json: Schema lehnt ab (0.014042ms)
+✔ invalid/exercise-name-en-too-long.json: Schema lehnt ab (0.009708ms)
+✔ invalid/exercise-name-taken-builtin.json: Schema besteht (0.00825ms)
+✔ invalid/exercise-name-taken-context.json: Schema besteht (0.008375ms)
+✔ invalid/exercise-name-taken-delivery.json: Schema besteht (0.01ms)
+✔ invalid/exercise-notes-tab.json: Schema lehnt ab (0.010458ms)
+✔ invalid/exercise-notes-too-long.json: Schema lehnt ab (0.0115ms)
+✔ invalid/format-missing.json: Schema lehnt ab (0.013583ms)
+✔ invalid/format-unknown.json: Schema lehnt ab (0.019375ms)
+✔ invalid/item-id-invalid.json: Schema lehnt ab (0.013667ms)
+✔ invalid/item-id-uppercase.json: Schema lehnt ab (0.01125ms)
+✔ invalid/item-not-object.json: Schema lehnt ab (0.036ms)
+✔ invalid/items-21.json: Schema lehnt ab (0.023292ms)
+✔ invalid/items-empty.json: Schema lehnt ab (0.007583ms)
+✔ invalid/items-not-array.json: Schema lehnt ab (0.014333ms)
+✔ invalid/kind-missing.json: Schema lehnt ab (0.080584ms)
+✔ invalid/kind-unknown.json: Schema lehnt ab (0.0095ms)
+✔ invalid/number-too-large.json: Schema lehnt ab (0.021167ms)
+✔ invalid/package-id-invalid.json: Schema lehnt ab (0.012666ms)
+✔ invalid/package-name-missing.json: Schema lehnt ab (0.011584ms)
+✔ invalid/package-name-too-long.json: Schema lehnt ab (0.011583ms)
+✔ invalid/program-description-too-long.json: Schema lehnt ab (0.012ms)
+✔ invalid/program-name-bidi.json: Schema lehnt ab (0.012083ms)
+✔ invalid/program-name-empty.json: Schema lehnt ab (0.011208ms)
+✔ invalid/program-name-missing.json: Schema lehnt ab (0.01175ms)
+✔ invalid/program-name-nul.json: Schema lehnt ab (0.010375ms)
+✔ invalid/program-name-too-long.json: Schema lehnt ab (0.010666ms)
+✔ invalid/program-rounds-100.json: Schema lehnt ab (0.011167ms)
+✔ invalid/program-rounds-bool.json: Schema lehnt ab (0.010625ms)
+✔ invalid/program-rounds-text.json: Schema lehnt ab (0.009417ms)
+✔ invalid/program-rounds-zero.json: Schema lehnt ab (0.010958ms)
+✔ invalid/program-step-ohne-ende.json: Schema lehnt ab (0.028459ms)
+✔ invalid/program-steps-41.json: Schema lehnt ab (0.0415ms)
+✔ invalid/program-steps-empty.json: Schema lehnt ab (0.009167ms)
+✔ invalid/program-symbol-17.json: Schema lehnt ab (0.011584ms)
+✔ invalid/program-symbol-empty.json: Schema lehnt ab (0.046417ms)
+✔ invalid/program-symbol-letters.json: Schema lehnt ab (0.010708ms)
+✔ invalid/program-symbol-space.json: Schema lehnt ab (0.014709ms)
+✔ invalid/program-total-too-long.json: Schema besteht (0.015958ms)
+✔ invalid/reminder-breath-unknown.json: Schema besteht (0.01625ms)
+✔ invalid/reminder-breath-without-id.json: Schema lehnt ab (0.013166ms)
+✔ invalid/reminder-lookback-25.json: Schema lehnt ab (0.01175ms)
+✔ invalid/reminder-lookback-zero.json: Schema lehnt ab (0.010042ms)
+✔ invalid/reminder-meditation-with-program.json: Schema lehnt ab (0.011083ms)
+✔ invalid/reminder-message-201.json: Schema lehnt ab (0.01ms)
+✔ invalid/reminder-message-missing.json: Schema lehnt ab (0.011583ms)
+✔ invalid/reminder-program-id-invalid.json: Schema lehnt ab (0.010917ms)
+✔ invalid/reminder-program-is-breath.json: Schema besteht (0.008083ms)
+✔ invalid/reminder-program-unknown.json: Schema besteht (0.009041ms)
+✔ invalid/reminder-seven.json: Schema besteht (0.022833ms)
+✔ invalid/reminder-target-not-object.json: Schema lehnt ab (0.00925ms)
+✔ invalid/reminder-target-type-missing.json: Schema lehnt ab (0.015333ms)
+✔ invalid/reminder-target-type-unknown.json: Schema lehnt ab (0.01525ms)
+✔ invalid/reminder-time-24.json: Schema lehnt ab (0.009708ms)
+✔ invalid/reminder-time-format.json: Schema lehnt ab (0.008542ms)
+✔ invalid/reminder-time-minute-60.json: Schema lehnt ab (0.00975ms)
+✔ invalid/reminder-title-41.json: Schema lehnt ab (0.009958ms)
+✔ invalid/reminder-weekday-duplicate.json: Schema lehnt ab (0.012875ms)
+✔ invalid/reminder-weekday-german.json: Schema lehnt ab (0.010292ms)
+✔ invalid/reminder-weekdays-empty.json: Schema lehnt ab (0.0095ms)
+✔ invalid/revision-missing.json: Schema lehnt ab (0.013041ms)
+✔ invalid/revision-too-high.json: Schema lehnt ab (0.01275ms)
+✔ invalid/revision-zero.json: Schema lehnt ab (0.010458ms)
+✔ invalid/root-array.json: Schema lehnt ab (0.0805ms)
+✔ invalid/source-not-claude.json: Schema lehnt ab (0.012666ms)
+✔ invalid/step-exercise-builtin-unknown.json: Schema besteht (0.01ms)
+✔ invalid/step-exercise-claude-unknown.json: Schema besteht (0.010084ms)
+✔ invalid/step-exercise-id-invalid.json: Schema lehnt ab (0.011458ms)
+✔ invalid/step-exercise-is-program.json: Schema besteht (0.013458ms)
+✔ invalid/step-exercise-own-unknown.json: Schema besteht (0.009917ms)
+✔ invalid/step-hint-blank.json: Schema lehnt ab (0.011042ms)
+✔ invalid/step-hint-newline.json: Schema lehnt ab (0.011125ms)
+✔ invalid/step-hint-too-long.json: Schema lehnt ab (0.010916ms)
+✔ invalid/step-rest-601.json: Schema lehnt ab (0.009958ms)
+✔ invalid/step-rest-missing.json: Schema lehnt ab (0.010458ms)
+✔ invalid/step-rest-negative.json: Schema lehnt ab (0.01ms)
+✔ invalid/step-work-601.json: Schema lehnt ab (0.009542ms)
+✔ invalid/step-work-fraction.json: Schema lehnt ab (0.009334ms)
+✔ invalid/step-work-zero.json: Schema lehnt ab (0.0095ms)
+✔ invalid/tracker-answer-type-unknown.json: Schema lehnt ab (0.019541ms)
+✔ invalid/tracker-answer-with-mode.json: Schema lehnt ab (0.016584ms)
+✔ invalid/tracker-atleast-daily.json: Schema besteht (0.011542ms)
+✔ invalid/tracker-auto-goal-minutes-0.json: Schema lehnt ab (0.017791ms)
+✔ invalid/tracker-auto-goal-type-unknown.json: Schema lehnt ab (0.012083ms)
+✖ invalid/tracker-auto-with-fulfilled.json: Schema besteht (0.085083ms)
+✖ invalid/tracker-auto-without-goal.json: Schema besteht (0.044917ms)
+✖ invalid/tracker-auto-without-rhythm.json: Schema besteht (0.036333ms)
+✔ invalid/tracker-day-start-24.json: Schema lehnt ab (0.02025ms)
+✔ invalid/tracker-fulfilled-value-without-rule.json: Schema lehnt ab (0.014125ms)
+✔ invalid/tracker-goal-101.json: Schema lehnt ab (0.012625ms)
+✔ invalid/tracker-goal-yesno.json: Schema lehnt ab (0.0105ms)
+✔ invalid/tracker-goal-zero.json: Schema lehnt ab (0.009417ms)
+✔ invalid/tracker-healthkit.json: Schema lehnt ab (0.01125ms)
+✔ invalid/tracker-joker-31.json: Schema lehnt ab (0.01675ms)
+✔ invalid/tracker-joker-max-11.json: Schema lehnt ab (0.011042ms)
+✔ invalid/tracker-joker-without-levels.json: Schema lehnt ab (0.011416ms)
+✔ invalid/tracker-level-name-21.json: Schema lehnt ab (0.012959ms)
+✔ invalid/tracker-levels-duplicate.json: Schema besteht (0.009958ms)
+✔ invalid/tracker-levels-missing.json: Schema lehnt ab (0.01425ms)
+✔ invalid/tracker-levels-no-success.json: Schema besteht (0.012458ms)
+✔ invalid/tracker-levels-one.json: Schema lehnt ab (0.010375ms)
+✔ invalid/tracker-levels-six.json: Schema lehnt ab (0.013667ms)
+✔ invalid/tracker-mode-mismatch.json: Schema lehnt ab (0.016167ms)
+✔ invalid/tracker-rhythm-times-0.json: Schema lehnt ab (0.012834ms)
+✔ invalid/tracker-rhythm-times-8.json: Schema lehnt ab (0.009542ms)
+✔ invalid/tracker-rhythm-unit-day.json: Schema lehnt ab (0.010292ms)
+✖ invalid/tracker-rhythm-without-answer.json: Schema besteht (0.043125ms)
+✔ invalid/tracker-scale-max-7.json: Schema lehnt ab (0.014834ms)
+✔ invalid/tracker-scale-min-0.json: Schema lehnt ab (0.012125ms)
+✔ invalid/tracker-text-without-answer.json: Schema lehnt ab (0.0125ms)
+✔ invalid/unknown-field-root.json: Schema lehnt ab (0.017ms)
+✔ invalid/unknown-field-step.json: Schema lehnt ab (0.012458ms)
+✔ invalid/why-blank.json: Schema lehnt ab (0.011625ms)
+✔ invalid/why-missing.json: Schema lehnt ab (0.012375ms)
+✔ invalid/why-newline.json: Schema lehnt ab (0.011625ms)
+✔ invalid/why-too-long.json: Schema lehnt ab (0.012167ms)
+✔ invalid/withdrawal-both.json: Schema lehnt ab (0.011667ms)
+✔ invalid/withdrawal-none.json: Schema lehnt ab (0.008667ms)
+✔ invalid/withdrawal-revision.json: Schema lehnt ab (0.007709ms)
+ℹ tests 918
+ℹ suites 0
+ℹ pass 876
+ℹ fail 42
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.463125
+
+✖ failing tests:
+
+test at test/examples.test.ts:9:5
+✖ valid/tracker-dehnen-zweimal-die-woche.json (0.524041ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/tracker-kraft-dreimal-die-woche.json (0.111541ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ valid/tracker-wochenrueckblick-sonntag.json (0.085375ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-atleast-daily.json (0.095875ms)
+  AssertionError [ERR_ASSERTION]: valid
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:12:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-auto-goal-minutes-0.json (0.251541ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'OUT_OF_RANGE @ /items/0/answer/goal/minutes'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/answer/goal/minutes' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-auto-goal-type-unknown.json (0.093958ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'VALUE_NOT_ALLOWED @ /items/0/answer/goal/type'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/answer/goal/type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-auto-with-fulfilled.json (0.084291ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'FIELD_UNKNOWN @ /items/0/fulfilled'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'FIELD_UNKNOWN @ /items/0/fulfilled' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-auto-without-goal.json (0.081458ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'FIELD_MISSING @ /items/0/answer/goal'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'FIELD_MISSING @ /items/0/answer/goal' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-auto-without-rhythm.json (0.584459ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer'
+  -   'FIELD_MISSING @ /items/0/rhythm'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer' ],
+    expected: [ 'FIELD_MISSING @ /items/0/rhythm' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-rhythm-times-0.json (0.089542ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'OUT_OF_RANGE @ /items/0/rhythm/times'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/rhythm/times' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-rhythm-times-8.json (0.074791ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'OUT_OF_RANGE @ /items/0/rhythm/times'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/rhythm/times' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/examples.test.ts:9:5
+✖ invalid/tracker-rhythm-unit-day.json (0.070083ms)
+  AssertionError [ERR_ASSERTION]: Menge der (code, path)
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'VALUE_NOT_ALLOWED @ /items/0/rhythm/unit'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/examples.test.ts:17:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'VALUE_NOT_ALLOWED @ /items/0/rhythm/unit' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s6.test.ts:47:1
+✖ fulfilled atLeast 4 und atMost 2 bei Skala sind gültig (2.791042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/items/0/rhythm'
+  + ]
+  - []
+  
+      at ok (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s6.test.ts:17:38)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s6.test.ts:49:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/items/0/rhythm' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:44:1
+✖ testS9ValidBeispieleSindDaUndGueltig (5.883209ms)
+  AssertionError [ERR_ASSERTION]: tracker-kraft-dreimal-die-woche.json
+  + actual - expected
+  
+  + [
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „rhythm“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/rhythm'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+  +     message: 'Feld „answer“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/answer'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:49:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { code: 'FIELD_UNKNOWN', path: '/items/0/rhythm', message: 'Feld „rhythm“ ist im Format nicht vorgesehen.', hint: 'Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/answer', message: 'Feld „answer“ ist im Format nicht vorgesehen.', hint: 'Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:54:1
+✖ testS9InvalidBeispieleSindDaUndAbgelehnt (18.051292ms)
+  AssertionError [ERR_ASSERTION]: tracker-rhythm-times-0.json
+  + actual - expected
+  
+    [
+  +   'FIELD_UNKNOWN @ /items/0/answer',
+  +   'FIELD_UNKNOWN @ /items/0/rhythm'
+  -   'OUT_OF_RANGE @ /items/0/rhythm/times'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:61:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FIELD_UNKNOWN @ /items/0/answer', 'FIELD_UNKNOWN @ /items/0/rhythm' ],
+    expected: [ 'OUT_OF_RANGE @ /items/0/rhythm/times' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:68:1
+✖ testRhythmUnitDayAndOtherRejected (0.43625ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/rhythm/unit erwartet, gefunden: /items/0/rhythm
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:69:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:74:1
+✖ testRhythmTimesOutOfRangeRejected (0.239042ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/rhythm/times erwartet, gefunden: /items/0/rhythm
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:75:41)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:94:1
+✖ testAutoWithoutGoalRejected (0.186875ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/goal erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:94:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:97:1
+✖ testAutoWithoutRhythmRejected (0.161875ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/rhythm erwartet, gefunden: /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:98:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:104:1
+✖ testAutoSaboteurRejected (0.164791ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/type erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:104:40)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:107:1
+✖ testAutoGoodWithGoalAndRhythmAccepted (0.180125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/items/0/rhythm',
+  +   '/items/0/answer'
+  + ]
+  - []
+  
+      at ok (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:22:49)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:108:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/items/0/rhythm', '/items/0/answer' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:113:1
+✖ testGoalTypeUnknownRejected (0.149083ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/goal/type erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:113:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:116:1
+✖ testGoalMinutesOutOfRangeRejected (0.236125ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/goal/minutes erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:117:40)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:123:1
+✖ testGoalTrackerWithoutIdRejected (0.129333ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/goal/trackerId erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:123:48)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:126:1
+✖ testGoalTrackerUnknownIdRejected (0.11825ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/goal/trackerId erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:127:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:131:1
+✖ testGoalMixedFieldsRejected (0.126167ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/goal/minutes erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:132:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:143:1
+✖ testGoalTrackerBuiltinNoAlcAccepted (0.11025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/items/0/rhythm',
+  +   '/items/0/answer'
+  + ]
+  - []
+  
+      at ok (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:22:49)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:143:51)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/items/0/rhythm', '/items/0/answer' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:146:1
+✖ testAutoWithNoteMinMaxRejected (0.204125ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/note erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:147:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:153:1
+✖ testAutoWithTextRejected (0.126208ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/text erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:153:40)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:158:1
+✖ testEnteredAcceptedAtDailyAndWeeklyCard (0.194042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/items/0/rhythm'
+  + ]
+  - []
+  
+      at ok (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:22:49)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:160:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/items/0/rhythm' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:165:1
+✖ testAutoWithFulfilledRejected (0.129375ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/fulfilled erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:165:45)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:168:1
+✖ testAtLeastAtMostWithScaleAndRhythmAccepted (0.117125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/items/0/rhythm'
+  + ]
+  - []
+  
+      at ok (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:22:49)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:169:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/items/0/rhythm' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:176:1
+✖ testAtLeastAtMostWithoutRhythmRejected (0.11925ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/fulfilled/rule erwartet, gefunden: keiner
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:177:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:188:1
+✖ testAutoWithAtLeastRejected (0.408834ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/fulfilled erwartet, gefunden: /items/0/rhythm, /items/0/answer
+      at rejects (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:23:68)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:188:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:193:1
+✖ testAnswerTypeCheckCountLevelsRejectedAndNamesDeliverableTypes (0.156166ms)
+  AssertionError [ERR_ASSERTION]: Fehler bei /items/0/answer/type erwartet für check
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/karte-s9.test.ts:196:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/tracker-dehnen-zweimal-die-woche.json besteht das Schema (0.598292ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"rhythm"},"message":"must NOT have additional properties"},{"instancePath":"/items/0","schemaPath":"#/allOf/5/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/tracker-kraft-dreimal-die-woche.json besteht das Schema (0.102792ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/allOf/4/then/required","keyword":"required","params":{"missingProperty":"text"},"message":"must have required property 'text'"},{"instancePath":"/items/0","schemaPath":"#/allOf/4/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"},{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"rhythm"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/answer","schemaPath":"#/properties/answer/else/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"goal"},"message":"must NOT have additional properties"},{"instancePath":"/items/0/answer","schemaPath":"#/properties/answer/if","keyword":"if","params":{"failingKeyword":"else"},"message":"must match \"else\" schema"},{"instancePath":"/items/0/answer/type","schemaPath":"#/properties/answer/properties/type/enum","keyword":"enum","params":{"allowedValues":["scale","note"]},"message":"must be equal to one of the allowed values"},{"instancePath":"/items/0","schemaPath":"#/allOf/5/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:18:3
+✖ valid/tracker-wochenrueckblick-sonntag.json besteht das Schema (0.0625ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0","schemaPath":"#/additionalProperties","keyword":"additionalProperties","params":{"additionalProperty":"rhythm"},"message":"must NOT have additional properties"},{"instancePath":"/items/0","schemaPath":"#/allOf/5/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:26:3
+✖ invalid/tracker-auto-with-fulfilled.json: Schema besteht (0.085083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:28:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:26:3
+✖ invalid/tracker-auto-without-goal.json: Schema besteht (0.044917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:28:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:26:3
+✖ invalid/tracker-auto-without-rhythm.json: Schema besteht (0.036333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:28:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/schema.test.ts:26:3
+✖ invalid/tracker-rhythm-without-answer.json: Schema besteht (0.043125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/Contracts/validator/test/schema.test.ts:28:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -13,6 +13,8 @@ const TRACKER_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ g
 
 /** `createdDay`: UTC-Tag von createdAt als Tageszahl, nur wenn createdAt gültig ist; `trackers`: bekannte Tracker-Kennungen. */
 export type ChallengeState = Sink & { createdDay: number | undefined; keepStartDate: string | undefined; trackers: Set<string> };
+/** Was ein Ziel (`goal`) zum Prüfen braucht; auch die Karte eines Trackers nutzt es (S9, #177). */
+export type GoalState = Sink & { trackers: Set<string> };
 
 /** Startdatum: echtes Datum, dann Zeitfenster relativ zum UTC-Tag von createdAt. */
 function checkStart(st: ChallengeState, item: Obj, base: string): void {
@@ -48,7 +50,7 @@ function checkImpulses(st: ChallengeState, content: Obj, path: string): unknown[
 }
 
 /** Bezug auf einen Tracker: Kennungsmuster, dann bekannt (Prüfkontext oder Lieferung)? */
-function trackerRef(st: ChallengeState): Check {
+export function trackerRef(st: GoalState): Check {
   return (v, p) => {
     const err = checkId(v, p, (s) => isScopedId(s, ['builtin', 'own', 'claude']), TRACKER_ID_FORM);
     if (err !== null) return err;
@@ -57,7 +59,7 @@ function trackerRef(st: ChallengeState): Check {
 }
 
 /** Ziel einer Ziel-Stufe: Art, dann die zur Art passenden Felder. */
-function checkGoal(st: ChallengeState, goal: unknown, path: string): void {
+export function checkGoal(st: GoalState, goal: unknown, path: string): void {
   if (!isObj(goal)) return void st.errors.push(M.type(path, 'ein Objekt'));
   const typePath = ptr(path, 'type');
   if (!has(goal, 'type')) return void st.errors.push(M.missing(typePath));

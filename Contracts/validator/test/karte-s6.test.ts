@@ -43,12 +43,15 @@ test('Skala min 1 max 5 ist gültig', () => ok(card({ answer: { type: 'scale', m
 /** Verhalten: Antwort Notiz ist gültig. */
 test('Antwort note ist gültig', () => ok(card({ text: 'Wofür bist du heute dankbar?', answer: { type: 'note' }, fulfilled: { rule: 'entered' } })));
 
-/** Verhalten: Erfüllt-Regel atLeast und atMost mit Wert 1 bis 5 bei Skala ist gültig. */
+/** Verhalten: Erfüllt-Regel atLeast und atMost mit Wert 1 bis 5 bei Skala ist mit Wochenrhythmus gültig (S9: ohne Rhythmus hätten sie keine Wirkung und werden abgelehnt). */
 test('fulfilled atLeast 4 und atMost 2 bei Skala sind gültig', () => {
-  ok(card({ fulfilled: { rule: 'atLeast', value: 4 } }));
-  ok(card({ fulfilled: { rule: 'atMost', value: 2 } }));
-  ok(card({ fulfilled: { rule: 'atLeast', value: 1 } }));
-  ok(card({ fulfilled: { rule: 'atMost', value: 5 } }));
+  const weekly = { rhythm: { unit: 'week', times: 3 } };
+  ok(card({ ...weekly, fulfilled: { rule: 'atLeast', value: 4 } }));
+  ok(card({ ...weekly, fulfilled: { rule: 'atMost', value: 2 } }));
+  ok(card({ ...weekly, fulfilled: { rule: 'atLeast', value: 1 } }));
+  ok(card({ ...weekly, fulfilled: { rule: 'atMost', value: 5 } }));
+  rejects(card({ fulfilled: { rule: 'atLeast', value: 4 } }), '/items/0/fulfilled/rule');
+  rejects(card({ fulfilled: { rule: 'atMost', value: 2 } }), '/items/0/fulfilled/rule');
 });
 
 /** Verhalten: fulfilled ist freiwillig. */

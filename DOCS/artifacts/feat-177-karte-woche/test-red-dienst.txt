@@ -1,0 +1,623 @@
+✖ testKraftWirdAngenommen (118.521042ms)
+✖ testWochenrueckblickWirdAngenommen (41.318417ms)
+✖ testDehnenWirdAngenommen (39.14125ms)
+✖ testKarteQuelleTrackerWirdAngenommen: Variante quelle-tracker (builtin.noalc) wird angenommen (31.236583ms)
+✖ testRhythmNullMalWirdAbgelehntMitFeldpfadUndAusweg (47.232542ms)
+✖ testRhythmAchtMalWirdAbgelehntMitFeldpfadUndAusweg (28.687541ms)
+✖ testRhythmUnitDayWirdAbgelehnt (35.097834ms)
+✖ testRhythmOhneAnswerWirdAbgelehnt (26.451708ms)
+✖ testAutoOhneRhythmWirdAbgelehnt (27.694125ms)
+✖ testAutoMitFulfilledWirdAbgelehnt (28.658292ms)
+✖ testAutoZielUnbekannterTypWirdAbgelehnt (27.735458ms)
+✖ testAtLeastAnTaeglicherKarteWirdAbgelehnt (27.539458ms)
+✖ testKetteKraftInputErzeugtDelivery (25.897166ms)
+✖ testKetteWochenrueckblickInputErzeugtDelivery (40.301166ms)
+✖ testKetteDehnenInputErzeugtDelivery (46.135667ms)
+✖ testKetteVariantenErzeugenDelivery: jede Variante der Paare wird angenommen und ergibt ihr delivery (36.99475ms)
+✖ testKetteUpdateKraftErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (34.499041ms)
+✖ testKetteWithdrawKraftErzeugtDelivery: item_withdraw einer von der App abgeholten Karte ergibt withdraw.delivery (48.7005ms)
+✔ testValidGleichtKettenDelivery: valid/ und das delivery des Paares sind inhaltsgleich (Kennungen und Zeitstempel eingeschlossen) (1.132667ms)
+✖ testRhythmNurAnAppsMitFassung2: Header 1 bekommt Kraft nicht (bleibt waiting), 1,2 schon (34.430292ms)
+✖ testGoalNurAnAppsMitFassung2: Ziel-Stufe (challenge-goal-meditation-einueben.json) nur mit Header 2 (64.181542ms)
+✖ testStufenplanNurAnAppsMitFassung2: Stufenplan mit drei Stufen (challenge-dehnen-einfuehren.json) nur mit Header 2 (28.045958ms)
+✔ testEineImpulsStufeBleibtFassung1: challenge-week.json bleibt hhhaven.delivery/1 und geht an Header 1 (26.780166ms)
+✖ testItemUpdateKraftDreiAufZweiMal: Revision 2, /2, rhythm.times 2, Prüfer ohne Fehler (26.713666ms)
+✖ testItemUpdateKraftMitFassung1BleibtWartend: Revision 2 geht nicht an eine App mit Header 1 (26.32375ms)
+✖ testItemWithdrawKraft: Rücknahme einer angenommenen Karte erzeugt kind withdrawal mit der itemId (34.62175ms)
+✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.437333ms)
+✔ Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec (0.493833ms)
+✖ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (1.466709ms)
+✔ Paar-Dateien: S9 hat drei Paare (Kraft, Wochenrückblick, Dehnen), Kraft mit Varianten, update und withdraw (0.130375ms)
+✔ Lieferproben: S1 bis S11 je genau einmal (0.079666ms)
+✔ Bereiche: je Bereich mindestens drei Beispiele (0.043334ms)
+✔ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (103.562125ms)
+✔ Ablehnung: s10-zazen-25-erinnerung.json wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false) (6.07475ms)
+✔ Annahme: s11-wim-hof-sperrbildschirm.json wird angenommen (deliverableToday true) (7.650375ms)
+✔ Annahme: s2-wim-hof-runden.json wird angenommen (deliverableToday true) (4.258166ms)
+✔ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (5.79575ms)
+✔ Annahme: s4-zazen-25.json wird angenommen (deliverableToday true) (3.557334ms)
+✔ Annahme: s5-koerperreise-am-abend.json wird angenommen (deliverableToday true) (4.579458ms)
+✔ Annahme: s6-schlaf-check.json wird angenommen (deliverableToday true) (4.09025ms)
+✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (3.599291ms)
+✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (6.340792ms)
+✖ Annahme: s9-kraft-dreimal-die-woche.json wird angenommen (deliverableToday true) (2.8675ms)
+✔ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (2.945625ms)
+✔ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (3.272667ms)
+✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (4.127708ms)
+✔ Annahme: zusatz-s6-abendrueckblick.json wird angenommen (deliverableToday true) (4.021042ms)
+✔ Annahme: zusatz-s6-dankbarkeit.json wird angenommen (deliverableToday true) (4.421417ms)
+✖ Annahme: zusatz-s9-dehnen-zweimal-die-woche.json wird angenommen (deliverableToday true) (3.578041ms)
+✖ Annahme: zusatz-s9-wochenrueckblick-sonntag.json wird angenommen (deliverableToday true) (6.46825ms)
+✔ S5: s5-koerperreise-am-abend.json ist lieferbar (deliverableToday true) und wird angenommen (4.345958ms)
+✔ S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferprobe und besteht den Prüfer (1.005666ms)
+✔ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (3.914542ms)
+✔ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.460667ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.660084ms)
+✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.214ms)
+✔ newFields: jeder Name steht in felder.json (0.093916ms)
+✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.43375ms)
+✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (37.380416ms)
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (7.383209ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (24.672208ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 32
+ℹ fail 29
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1278.412375
+
+✖ failing tests:
+
+test at test/karte-s9.test.ts:111:1
+✖ testKraftWirdAngenommen (118.521042ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).
+  
+  true !== false
+  
+      at acceptedExample (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:99:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:112:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:114:1
+✖ testWochenrueckblickWirdAngenommen (41.318417ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at acceptedExample (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:99:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:115:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:117:1
+✖ testDehnenWirdAngenommen (39.14125ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at acceptedExample (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:99:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:118:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:121:1
+✖ testKarteQuelleTrackerWirdAngenommen: Variante quelle-tracker (builtin.noalc) wird angenommen (31.236583ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:126:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:136:1
+✖ testRhythmNullMalWirdAbgelehntMitFeldpfadUndAusweg (47.232542ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /rhythm\.times/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:137:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+    expected: /rhythm\.times/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:139:1
+✖ testRhythmAchtMalWirdAbgelehntMitFeldpfadUndAusweg (28.687541ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /rhythm\.times/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:140:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+    expected: /rhythm\.times/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:142:1
+✖ testRhythmUnitDayWirdAbgelehnt (35.097834ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /rhythm\.unit/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:143:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+    expected: /rhythm\.unit/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:145:1
+✖ testRhythmOhneAnswerWirdAbgelehnt (26.451708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /(?=[\s\S]*rhythm)(?=[\s\S]*answer)/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/mode (items[0].mode): Feld „mode“ fehlt, ist aber Pflicht. Ausweg: Feld „mode“ ergänzen.'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:147:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/mode (items[0].mode): Feld „mode“ fehlt, ist aber Pflicht. Ausweg: Feld „mode“ ergänzen.',
+    expected: /(?=[\s\S]*rhythm)(?=[\s\S]*answer)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:149:1
+✖ testAutoOhneRhythmWirdAbgelehnt (27.694125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /rhythm/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:151:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+    expected: /rhythm/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:153:1
+✖ testAutoMitFulfilledWirdAbgelehnt (28.658292ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /fulfilled/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:154:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+    expected: /fulfilled/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:156:1
+✖ testAutoZielUnbekannterTypWirdAbgelehnt (27.735458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /answer\.goal\.type/. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n' +
+    '/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).'
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:88:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:159:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.\n/items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+    expected: /answer\.goal\.type/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:161:1
+✖ testAtLeastAnTaeglicherKarteWirdAbgelehnt (27.539458ms)
+  AssertionError [ERR_ASSERTION]: {"deliveryId":"a1167062-138e-4081-b734-7f4b1f86d853","itemId":"claude.dehnen-zweimal-die-woche-h25u9n","revision":1,"state":"waiting"}
+  
+  false !== true
+  
+      at refused (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:87:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:166:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:184:1
+✖ testKetteKraftInputErzeugtDelivery (25.897166ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).
+  
+  true !== false
+  
+      at createFrom (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:173:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async chainOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:180:18)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:185:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:187:1
+✖ testKetteWochenrueckblickInputErzeugtDelivery (40.301166ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at createFrom (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:173:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async chainOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:180:18)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:188:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:190:1
+✖ testKetteDehnenInputErzeugtDelivery (46.135667ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at createFrom (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:173:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async chainOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:180:18)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:191:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:194:1
+✖ testKetteVariantenErzeugenDelivery: jede Variante der Paare wird angenommen und ergibt ihr delivery (36.99475ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).
+  
+  true !== false
+  
+      at createFrom (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:173:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:203:22)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:210:1
+✖ testKetteUpdateKraftErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (34.499041ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:214:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/karte-s9.test.ts:222:1
+✖ testKetteWithdrawKraftErzeugtDelivery: item_withdraw einer von der App abgeholten Karte ergibt withdraw.delivery (48.7005ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).
+  
+  true !== false
+  
+      at createFrom (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:173:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:226:17)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:258:1
+✖ testRhythmNurAnAppsMitFassung2: Header 1 bekommt Kraft nicht (bleibt waiting), 1,2 schon (34.430292ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at onlyForVersion2 (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:249:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:259:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/karte-s9.test.ts:261:1
+✖ testGoalNurAnAppsMitFassung2: Ziel-Stufe (challenge-goal-meditation-einueben.json) nur mit Header 2 (64.181542ms)
+  AssertionError [ERR_ASSERTION]: Header 1 darf die /2-Lieferung nicht sehen
+  
+  200 !== 204
+  
+      at onlyForVersion2 (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:251:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:262:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 204,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:264:1
+✖ testStufenplanNurAnAppsMitFassung2: Stufenplan mit drei Stufen (challenge-dehnen-einfuehren.json) nur mit Header 2 (28.045958ms)
+  AssertionError [ERR_ASSERTION]: Header 1 darf die /2-Lieferung nicht sehen
+  
+  200 !== 204
+  
+      at onlyForVersion2 (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:251:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:265:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 204,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/karte-s9.test.ts:281:1
+✖ testItemUpdateKraftDreiAufZweiMal: Revision 2, /2, rhythm.times 2, Prüfer ohne Fehler (26.713666ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:284:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/karte-s9.test.ts:297:1
+✖ testItemUpdateKraftMitFassung1BleibtWartend: Revision 2 geht nicht an eine App mit Header 1 (26.32375ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:301:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/karte-s9.test.ts:312:1
+✖ testItemWithdrawKraft: Rücknahme einer angenommenen Karte erzeugt kind withdrawal mit der itemId (34.62175ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/karte-s9.test.ts:315:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/vertrag.test.ts:163:1
+✖ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (1.466709ms)
+  AssertionError [ERR_ASSERTION]: s9-kraft-dreimal-die-woche.json: delivery
+  + actual - expected
+  
+  + [
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.',
+  +     message: 'Feld „rhythm“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/rhythm'
+  +   },
+  +   {
+  +     code: 'FIELD_UNKNOWN',
+  +     hint: 'Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).',
+  +     message: 'Feld „answer“ ist im Format nicht vorgesehen.',
+  +     path: '/items/0/answer'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/vertrag.test.ts:171:41)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { code: 'FIELD_UNKNOWN', path: '/items/0/rhythm', message: 'Feld „rhythm“ ist im Format nicht vorgesehen.', hint: 'Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.' }, { code: 'FIELD_UNKNOWN', path: '/items/0/answer', message: 'Feld „answer“ ist im Format nicht vorgesehen.', hint: 'Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:213:5
+✖ Annahme: s9-kraft-dreimal-die-woche.json wird angenommen (deliverableToday true) (2.8675ms)
+  AssertionError [ERR_ASSERTION]: s9-kraft-dreimal-die-woche.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  /items/0/answer (items[0].answer): Feld „answer“ ist im Format nicht vorgesehen. Ausweg: Die Antwortart „auto“ gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/vertrag.test.ts:215:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:213:5
+✖ Annahme: zusatz-s9-dehnen-zweimal-die-woche.json wird angenommen (deliverableToday true) (3.578041ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s9-dehnen-zweimal-die-woche.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/vertrag.test.ts:215:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:213:5
+✖ Annahme: zusatz-s9-wochenrueckblick-sonntag.json wird angenommen (deliverableToday true) (6.46825ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s9-wochenrueckblick-sonntag.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/rhythm (items[0].rhythm): Feld „rhythm“ ist im Format nicht vorgesehen. Ausweg: Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/vertrag.test.ts:215:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:355:1
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (7.383209ms)
+  AssertionError [ERR_ASSERTION]: tracker-dehnen-zweimal-die-woche.json: [{"code":"FIELD_UNKNOWN","path":"/items/0/rhythm","message":"Feld „rhythm“ ist im Format nicht vorgesehen.","hint":"Feld „rhythm“ entfernen; es sind nur die im Format beschriebenen Felder erlaubt."}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/server/test/vertrag.test.ts:362:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

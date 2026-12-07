@@ -116,6 +116,59 @@ enum ChallengeSource {
     }
 }
 
+/// #177: Wochenrhythmus einer Karte ("times-mal pro Woche"): erfuellte Tage der laufenden Woche bis heute,
+/// hoechstens bis zum Soll. Kein "verfehlt", keine Serie; ausgelassene und kuenftige Tage sind neutral.
+enum WeekRhythm {
+    enum Mark: Equatable { case fulfilled, todayOpen, neutral }
+
+    struct Progress: Equatable {
+        let done: Int
+        let times: Int
+        let reached: Bool
+        let marks: [Mark]
+    }
+
+    /// Die sieben Kalendertage der laufenden Woche, Wochenbeginn nach `calendar`.
+    static func weekDays(today: Date, calendar: Calendar) -> [Date] {
+        let start = calendar.dateInterval(of: .weekOfYear, for: today)?.start ?? calendar.startOfDay(for: today)
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+    }
+
+    static func progress(fulfilledDays: Set<Date>, times: Int, today: Date, calendar: Calendar) -> Progress {
+        let todayKey = calendar.startOfDay(for: today)
+        let fulfilled = Set(fulfilledDays.map { calendar.startOfDay(for: $0) })
+        let marks: [Mark] = weekDays(today: today, calendar: calendar).map { day in
+            day <= todayKey && fulfilled.contains(day) ? .fulfilled : day == todayKey ? .todayOpen : .neutral
+        }
+        let done = min(marks.filter { $0 == .fulfilled }.count, times)
+        return Progress(done: done, times: times, reached: done >= times, marks: marks)
+    }
+
+    /// Erfuellt-Regel fuer Skala und Notiz: `entryValue` ist der Skalenwert des Eintrags (Notiz: nil).
+    static func isFulfilled(rule: ClaudeCard.Fulfilled.Rule, value: Int?, entryValue: Int?) -> Bool {
+        switch rule {
+        case .entered: return true
+        case .atLeast: return entryValue.map { $0 >= (value ?? .max) } ?? false
+        case .atMost: return entryValue.map { $0 <= (value ?? .min) } ?? false
+        }
+    }
+
+    /// Tage der laufenden Woche bis heute, die die Quelle erfuellt (Minuten der Art bzw. Tag gelungen beim Tracker).
+    static func sourceDays(goal: ClaudeChallenge.Impulse.Goal, minutes: [Date: ChallengeSource.DayMinutes],
+                           trackerSuccessDays: Set<Date>, today: Date, calendar: Calendar) -> Set<Date> {
+        let todayKey = calendar.startOfDay(for: today)
+        return Set(weekDays(today: today, calendar: calendar).filter { day in
+            guard day <= todayKey else { return false }
+            let m = minutes[day] ?? ChallengeSource.DayMinutes()
+            switch goal.source {
+            case .meditation: return m.meditation >= (goal.minutes ?? .max)
+            case .workout: return m.workout >= (goal.minutes ?? .max)
+            case .tracker: return trackerSuccessDays.contains(day)
+            }
+        })
+    }
+}
+
 enum ChallengeTrackerFilter {
     /// Aktive Tracker ohne Challenge; dasselbe Predicate nutzen TrackerTab und SmartRemindersView in @Query.
     static var visible: Predicate<Tracker> {

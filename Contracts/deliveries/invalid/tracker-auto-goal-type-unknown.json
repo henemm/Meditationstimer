@@ -1,0 +1,43 @@
+{
+  "description": "Ziel-Art unbekannt.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d4f6081a-5e70-4c94-8d6f-8b0325e7a9c1",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Drei Einheiten pro Woche; der Tag füllt sich nach einem Workout ab 15 Minuten.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.karte-s9x1y2",
+        "revision": 1,
+        "name": "Kraft dreimal die Woche",
+        "symbol": "💪",
+        "type": "good",
+        "answer": {
+          "type": "auto",
+          "goal": {
+            "type": "steps",
+            "minutes": 15
+          }
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 3
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "VALUE_NOT_ALLOWED",
+        "path": "/items/0/answer/goal/type"
+      }
+    ],
+    "reason": "steps ist kein Ziel.",
+    "remedy": "meditation, workout oder tracker; sonst wish_report.",
+    "schemaRejects": true
+  }
+}

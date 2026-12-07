@@ -25,6 +25,8 @@ const NOW = Date.now();
 const day = (offset: number) => new Date(NOW + offset * DAY).toISOString().slice(0, 10);
 
 const KEYS = ["description", "formatVersion", "step", "area", "tool", "deliverableToday", "newFields", "input"];
+// Seit S9 (#177) darf eine Paar-Datei zusätzlich die Lieferung selbst und ihre Spielarten tragen (Spec „Kette“).
+const PAIR_KEYS = ["delivery", "variants", "update", "withdraw"];
 const AREAS = ["meditation", "workout", "habits"];
 const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
 const STEP = /^S([1-9]|1[01])$/;
@@ -103,7 +105,8 @@ function withStartDates(value: unknown, file: string): any {
 function formProblems(file: string, d: Doc): string[] {
   const p: string[] = [];
   const keys = Object.keys(d).sort();
-  if (JSON.stringify(keys) !== JSON.stringify([...KEYS].sort())) p.push(`${file}: Schlüssel ${keys.join(",")} statt genau ${KEYS.join(",")}`);
+  const base = keys.filter((k) => !PAIR_KEYS.includes(k));
+  if (JSON.stringify(base) !== JSON.stringify([...KEYS].sort())) p.push(`${file}: Schlüssel ${keys.join(",")} statt genau ${KEYS.join(",")} (dazu nur ${PAIR_KEYS.join(", ")})`);
   if (typeof d.description !== "string" || d.description.trim() === "") p.push(`${file}: description ist kein Text`);
   if (d.formatVersion !== 2) p.push(`${file}: formatVersion ist nicht die Zahl 2`);
   if (typeof d.step !== "string" || !STEP.test(d.step)) p.push(`${file}: step ist nicht S1 bis S11`);
@@ -153,6 +156,31 @@ test("Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Da
 test("Beispieldateien: genau die acht Schlüssel, Werte und Formen laut Spec", () => {
   const problems = parsed().flatMap((ex) => formProblems(ex.file, ex.data));
   assert.deepEqual(problems, []);
+});
+
+// 1b. Paar-Dateien (S9, #177): jede Datei mit delivery trägt eine Lieferung, die der Prüfer ohne Fehler annimmt
+
+test("Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery", () => {
+  const withDelivery = parsed().filter((ex) => "delivery" in ex.data);
+  assert.ok(withDelivery.length >= 3, `nur ${withDelivery.length} Dateien mit delivery, erwartet mindestens die drei von S9`);
+  for (const ex of withDelivery) {
+    const all: [string, unknown][] = [["delivery", ex.data.delivery]];
+    for (const v of (ex.data.variants ?? []) as Doc[]) all.push([`variants[${v.name}]`, v.delivery]);
+    if (ex.data.update) all.push(["update", (ex.data.update as Doc).delivery]);
+    if (ex.data.withdraw) all.push(["withdraw", (ex.data.withdraw as Doc).delivery]);
+    for (const [name, d] of all) assert.deepEqual(validateDelivery(d).errors, [], `${ex.file}: ${name}`);
+  }
+});
+
+test("Paar-Dateien: S9 hat drei Paare (Kraft, Wochenrückblick, Dehnen), Kraft mit Varianten, update und withdraw", () => {
+  const files = parsed().map((ex) => ex.file);
+  for (const f of ["s9-kraft-dreimal-die-woche.json", "zusatz-s9-wochenrueckblick-sonntag.json", "zusatz-s9-dehnen-zweimal-die-woche.json"]) {
+    assert.ok(files.includes(f), `Datei fehlt: ${f}`);
+    assert.ok("delivery" in (parsed().find((e) => e.file === f) as { data: Doc }).data, `${f}: kein delivery`);
+  }
+  const k = (parsed().find((e) => e.file === "s9-kraft-dreimal-die-woche.json") as { data: Doc }).data;
+  assert.deepEqual((k.variants as Doc[]).map((v) => v.name), ["quelle-meditation", "minuten-20", "quelle-tracker"]);
+  assert.ok(k.update && k.withdraw, "Kraft: update oder withdraw fehlt");
 });
 
 // 2. Lieferproben

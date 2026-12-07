@@ -1,4 +1,6 @@
 // Prüfregeln für Gewohnheiten/Tracker (Spec: openspec/specs/integrations/claude-gewohnheit-stufenplan.md, Abschnitt 1).
+import { checkGoal } from './challenge.ts';
+import type { GoalState } from './challenge.ts';
 import { M } from './messages.ts';
 import { checkInt, checkSymbol, checkText, field, has, isObj, isScopedId, list, noUnknown, normalizeName, ptr } from './rules.ts';
 import type { Obj, Sink } from './rules.ts';
@@ -7,9 +9,9 @@ const TYPES = ['good', 'saboteur'];
 const MODES: Record<string, string[]> = { good: ['counter', 'yesNo', 'levels'], saboteur: ['awareness', 'avoidance', 'levels'] };
 const ALL_MODES = ['counter', 'yesNo', 'levels', 'awareness', 'avoidance'];
 const EFFECTS = ['success', 'needsGrace', 'breaksStreak'];
-const ALLOWED = ['kind', 'itemId', 'revision', 'name', 'symbol', 'type', 'mode', 'dailyGoal', 'levels', 'joker', 'dayStartHour', 'text', 'answer', 'fulfilled'];
-const ANSWER_TYPES = ['scale', 'note'];
-const LATER_ANSWERS = ['check', 'count', 'levels', 'auto'];
+const ALLOWED = ['kind', 'itemId', 'revision', 'name', 'symbol', 'type', 'mode', 'dailyGoal', 'levels', 'joker', 'dayStartHour', 'text', 'answer', 'fulfilled', 'rhythm'];
+const ANSWER_TYPES = ['scale', 'note', 'auto'];
+const LATER_ANSWERS = ['check', 'count', 'levels'];
 const RULES = ['entered', 'atLeast', 'atMost'];
 const MODE_KEYS = ['mode', 'dailyGoal', 'levels', 'joker', 'dayStartHour'];
 
@@ -87,25 +89,31 @@ function checkScaleBounds(st: Sink, answer: Obj, path: string): void {
 }
 
 /** Antwort der Karte; gibt die Antwortart zurück, wenn sie gültig ist, „later“ für eine noch nicht lieferbare Art. */
-function checkAnswer(st: Sink, answer: unknown, path: string): string | undefined {
+function checkAnswer(st: GoalState, answer: unknown, path: string): string | undefined {
   if (!isObj(answer)) return void st.errors.push(M.type(path, 'ein Objekt'));
   const typePath = ptr(path, 'type');
   if (!has(answer, 'type')) return void st.errors.push(M.missing(typePath));
   const type = answer.type;
   if (typeof type !== 'string') return void st.errors.push(M.type(typePath, 'ein Text'));
   if (LATER_ANSWERS.includes(type)) {
-    st.errors.push(M.answerLater(path, type));
+    st.errors.push(M.answerLater(typePath, type));
     return 'later';
   }
-  if (!ANSWER_TYPES.includes(type)) return void st.errors.push(M.notAllowed(typePath, '„scale“ (Skala 1 bis 5) oder „note“ (Notiz)'));
+  if (!ANSWER_TYPES.includes(type)) return void st.errors.push(M.notAllowed(typePath, '„scale“ (Skala 1 bis 5), „note“ (Notiz) oder „auto“ (füllt sich selbst)'));
   const scale = type === 'scale';
-  noUnknown(st, answer, path, scale ? ['type', 'note', 'min', 'max'] : ['type']);
+  noUnknown(st, answer, path, scale ? ['type', 'goal', 'note', 'min', 'max'] : ['type', 'goal']);
+  const goalPath = ptr(path, 'goal');
+  if (type === 'auto') {
+    // Der eingebaute NoAlc-Tracker ist in jeder App vorhanden; als Quelle der Karte gilt er auch ohne Prüfkontext als bekannt.
+    if (has(answer, 'goal')) checkGoal({ errors: st.errors, trackers: new Set([...st.trackers, 'builtin.noalc']) }, answer.goal, goalPath);
+    else st.errors.push(M.missing(goalPath));
+  } else if (has(answer, 'goal')) st.errors.push(M.goalNotAuto(goalPath));
   if (scale) checkScaleBounds(st, answer, path);
   return type;
 }
 
 /** Erfüllt-Regel: entered, atLeast oder atMost; der Wert (1 bis 5) gehört nur zu atLeast/atMost bei Skala. */
-function checkFulfilled(st: Sink, fulfilled: unknown, path: string, answerType: string | undefined): void {
+function checkFulfilled(st: Sink, fulfilled: unknown, path: string, answerType: string | undefined, weekly: boolean): void {
   if (!isObj(fulfilled)) return void st.errors.push(M.type(path, 'ein Objekt'));
   noUnknown(st, fulfilled, path, ['rule', 'value']);
   const rulePath = ptr(path, 'rule');
@@ -114,27 +122,50 @@ function checkFulfilled(st: Sink, fulfilled: unknown, path: string, answerType: 
   else if (!RULES.includes(fulfilled.rule)) st.errors.push(M.notAllowed(rulePath, '„entered“, „atLeast“ oder „atMost“'));
   else if (answerType === 'note' && fulfilled.rule !== 'entered') st.errors.push(M.notAllowed(rulePath, '„entered“ (bei Antwort Notiz)'));
   const valued = fulfilled.rule === 'atLeast' || fulfilled.rule === 'atMost';
+  // S9: atLeast/atMost wirken nur beim Wochenrhythmus (bei Notiz lehnt schon die Regel darüber ab).
+  if (valued && answerType !== 'note' && !weekly) st.errors.push(M.ruleNeedsRhythm(rulePath));
   if (has(fulfilled, 'value') && typeof fulfilled.rule === 'string' && RULES.includes(fulfilled.rule) && (!valued || answerType === 'note')) st.errors.push(M.unknown(ptr(path, 'value')));
   else if (valued) field(st, fulfilled, 'value', path, true, (v, p) => checkInt(v, p, 1, 5));
 }
 
-/** Felder der Karte (Frage, Antwort, Erfüllt-Regel); ohne Antwort sind text und fulfilled verboten. */
-function checkCard(st: Sink, item: Obj, base: string, trackerType: string | undefined): void {
+/** Rhythmus der Karte: nur „week“ mit times 1 bis 7 (täglich = Feld weglassen). */
+function checkRhythm(st: Sink, rhythm: unknown, path: string): void {
+  if (!isObj(rhythm)) return void st.errors.push(M.type(path, 'ein Objekt'));
+  noUnknown(st, rhythm, path, ['unit', 'times']);
+  field(st, rhythm, 'unit', path, true, (v, p) => (typeof v !== 'string' ? M.type(p, 'ein Text') : v === 'week' ? null : M.rhythmUnit(p)));
+  field(st, rhythm, 'times', path, true, (v, p) => checkInt(v, p, 1, 7));
+}
+
+/** Karte, die sich selbst füllt: nur „good“, mit Rhythmus, ohne Frage und Erfüllt-Regel (das Ziel bestimmt den Tag). */
+function checkAutoCard(st: Sink, item: Obj, base: string, trackerType: string | undefined): void {
+  if (trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(base, 'type'), '„good“ (bei Antwort „auto“)'));
+  if (has(item, 'text')) st.errors.push(M.autoExtra(ptr(base, 'text'), 'die Karte trägt den Namen'));
+  if (has(item, 'fulfilled')) st.errors.push(M.autoExtra(ptr(base, 'fulfilled'), 'das Ziel bestimmt den Tag'));
+  if (!has(item, 'rhythm')) st.errors.push(M.autoNoRhythm(ptr(base, 'rhythm')));
+}
+
+/** Felder der Karte (Frage, Antwort, Erfüllt-Regel, Rhythmus); ohne Antwort sind text, fulfilled und rhythm verboten. */
+function checkCard(st: GoalState, item: Obj, base: string, trackerType: string | undefined): void {
   if (!has(item, 'answer')) {
     for (const key of ['text', 'fulfilled']) if (has(item, key)) st.errors.push(M.unknown(ptr(base, key)));
+    if (has(item, 'rhythm')) st.errors.push(M.rhythmNoAnswer(ptr(base, 'rhythm')));
     return;
   }
   const type = checkAnswer(st, item.answer, ptr(base, 'answer'));
   if (type === 'later') return;
-  // Die App liest Notiz als Ja/Nein; „saboteur“ kennt das nicht (Bewusstsein, Vermeiden, Stufen).
-  if (type === 'note' && trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(ptr(base, 'answer'), 'type'), '„scale“ (bei Typ „saboteur“)'));
-  field(st, item, 'text', base, true, (v, p) => checkText(v, p, 300, false));
-  if (has(item, 'fulfilled')) checkFulfilled(st, item.fulfilled, ptr(base, 'fulfilled'), type);
+  if (type === 'auto') checkAutoCard(st, item, base, trackerType);
+  else {
+    // Die App liest Notiz als Ja/Nein; „saboteur“ kennt das nicht (Bewusstsein, Vermeiden, Stufen).
+    if (type === 'note' && trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(ptr(base, 'answer'), 'type'), '„scale“ (bei Typ „saboteur“)'));
+    field(st, item, 'text', base, true, (v, p) => checkText(v, p, 300, false));
+    if (has(item, 'fulfilled')) checkFulfilled(st, item.fulfilled, ptr(base, 'fulfilled'), type, has(item, 'rhythm'));
+  }
+  if (has(item, 'rhythm')) checkRhythm(st, item.rhythm, ptr(base, 'rhythm'));
   for (const key of MODE_KEYS) if (has(item, key)) st.errors.push(M.unknown(ptr(base, key)));
 }
 
 /** Prüft einen Tracker (ohne itemId/revision, die prüft der Aufrufer). */
-export function checkTracker(st: Sink, item: Obj, base: string): void {
+export function checkTracker(st: GoalState, item: Obj, base: string): void {
   noUnknown(st, item, base, ALLOWED);
   field(st, item, 'name', base, true, (v, p) => checkText(v, p, 40, false));
   field(st, item, 'symbol', base, true, checkSymbol);

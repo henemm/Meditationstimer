@@ -1,0 +1,175 @@
+{
+  "description": "Dehnen zweimal die Woche mit Skala und Notiz; ein Eintrag zählt den Tag.",
+  "formatVersion": 2,
+  "step": "S9",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": true,
+  "newFields": [
+    "answer",
+    "text",
+    "fulfilled",
+    "rhythm"
+  ],
+  "input": {
+    "name": "Dehnen zweimal die Woche",
+    "symbol": "🤸",
+    "type": "good",
+    "text": "Wie hat sich das Dehnen angefühlt?",
+    "answer": {
+      "type": "scale",
+      "note": true
+    },
+    "fulfilled": {
+      "rule": "entered"
+    },
+    "rhythm": {
+      "unit": "week",
+      "times": 2
+    },
+    "why": "Zweimal pro Woche Dehnen; du hältst fest, wie es sich angefühlt hat."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "c3e50719-4d6f-4b83-8c5e-7a9214d6f8b0",
+    "source": "claude",
+    "createdAt": "2026-12-06T16:00:00Z",
+    "why": "Zweimal pro Woche Dehnen; du hältst fest, wie es sich angefühlt hat.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.dehnen-woche-s9k5e6",
+        "revision": 1,
+        "name": "Dehnen zweimal die Woche",
+        "symbol": "🤸",
+        "type": "good",
+        "text": "Wie hat sich das Dehnen angefühlt?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 2
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "ohne-rhythmus",
+      "change": {
+        "path": "rhythm",
+        "remove": true
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "c3e50719-4d6f-4b83-8c5e-7a9214d6f8b0",
+        "source": "claude",
+        "createdAt": "2026-12-06T16:00:00Z",
+        "why": "Zweimal pro Woche Dehnen; du hältst fest, wie es sich angefühlt hat.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.dehnen-woche-s9k5e6",
+            "revision": 1,
+            "name": "Dehnen zweimal die Woche",
+            "symbol": "🤸",
+            "type": "good",
+            "text": "Wie hat sich das Dehnen angefühlt?",
+            "answer": {
+              "type": "scale",
+              "note": true
+            },
+            "fulfilled": {
+              "rule": "entered"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "erfuellt-atleast-4",
+      "change": {
+        "path": "fulfilled",
+        "value": {
+          "rule": "atLeast",
+          "value": 4
+        }
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "c3e50719-4d6f-4b83-8c5e-7a9214d6f8b0",
+        "source": "claude",
+        "createdAt": "2026-12-06T16:00:00Z",
+        "why": "Zweimal pro Woche Dehnen; du hältst fest, wie es sich angefühlt hat.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.dehnen-woche-s9k5e6",
+            "revision": 1,
+            "name": "Dehnen zweimal die Woche",
+            "symbol": "🤸",
+            "type": "good",
+            "text": "Wie hat sich das Dehnen angefühlt?",
+            "answer": {
+              "type": "scale",
+              "note": true
+            },
+            "fulfilled": {
+              "rule": "atLeast",
+              "value": 4
+            },
+            "rhythm": {
+              "unit": "week",
+              "times": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "erfuellt-atmost-2",
+      "change": {
+        "path": "fulfilled",
+        "value": {
+          "rule": "atMost",
+          "value": 2
+        }
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "c3e50719-4d6f-4b83-8c5e-7a9214d6f8b0",
+        "source": "claude",
+        "createdAt": "2026-12-06T16:00:00Z",
+        "why": "Zweimal pro Woche Dehnen; du hältst fest, wie es sich angefühlt hat.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.dehnen-woche-s9k5e6",
+            "revision": 1,
+            "name": "Dehnen zweimal die Woche",
+            "symbol": "🤸",
+            "type": "good",
+            "text": "Wie hat sich das Dehnen angefühlt?",
+            "answer": {
+              "type": "scale",
+              "note": true
+            },
+            "fulfilled": {
+              "rule": "atMost",
+              "value": 2
+            },
+            "rhythm": {
+              "unit": "week",
+              "times": 2
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

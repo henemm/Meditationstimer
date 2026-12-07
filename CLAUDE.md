@@ -140,7 +140,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 - `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).
 - `uitest-claude-apply` (nur DEBUG): speist eine Claude-Lieferung ein, ohne Verbindung zu Claude. `UITEST_CLAUDE_DELIVERY` = JSON der Lieferung (z. B. Art `tracker`, Gewohnheit von Claude, #65).
 - `uitest-reminders-list` (nur DEBUG): zeigt die Erinnerungsliste auch ohne Mitteilungsrechte.
-- `uitest-seed-session` (nur DEBUG, #213): schreibt nach der Health-Freigabe echte Einheiten von heute. `UITEST_SEED_KIND` = `meditation` oder `workout`, `UITEST_SEED_MINUTES` = Minuten je Einheit, durch Komma getrennt (z. B. `4,5`), `UITEST_SEED_RESET=1` löscht vorher die eigenen heutigen Einheiten der App (Simulator-Health übersteht Starts).
+- `uitest-seed-session` (nur DEBUG, #213): schreibt nach der Health-Freigabe echte Einheiten von heute. `UITEST_SEED_KIND` = `meditation` oder `workout`, `UITEST_SEED_MINUTES` = Minuten je Einheit, durch Komma getrennt (z. B. `4,5`), `UITEST_SEED_RESET=1` löscht vorher die eigenen Einheiten der App ab Wochenbeginn (laufende Woche wie `WeekRhythm`, #177; Simulator-Health übersteht Starts).
 
 ### Health-Fenster in UI-Tests
 

@@ -1,0 +1,83 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KarteWocheUITests/testKraftDreimalDieWocheZeigtNullVonDrei
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-06 21:18:20 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-06 21:18:20 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-06 21:18:20 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-06 21:18:21 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-06 21:18:22 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' started (Iteration 1 of 3).
+2026-12-06 22:18:47.641 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/LeanHealthTimerUITests/KarteWocheUITests.swift:151: error: -[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-06 22:19:38.575 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' failed (57.617 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' started (Iteration 2 of 3).
+2026-12-06 22:19:44.690 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/LeanHealthTimerUITests/KarteWocheUITests.swift:151: error: -[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-06 22:20:32.974 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' failed (54.386 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' started (Iteration 3 of 3).
+2026-12-06 22:20:39.070 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/LeanHealthTimerUITests/KarteWocheUITests.swift:151: error: -[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-06 22:21:27.344 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' failed (54.326 seconds).
+Test Suite 'KarteWocheUITests' failed at 2026-12-06 22:21:33.378.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 22:21:33.378.
+Test Suite 'Selected tests' failed at 2026-12-06 22:21:33.379.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-06 22:18:47.641 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/LeanHealthTimerUITests/KarteWocheUITests.swift:151: error: -[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-06 22:19:38.575 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' failed (57.617 seconds).
+2026-12-06 22:19:44.690 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/LeanHealthTimerUITests/KarteWocheUITests.swift:151: error: -[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-06 22:20:32.974 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' failed (54.386 seconds).
+2026-12-06 22:20:39.070 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/inherited-seeking-cascade/LeanHealthTimerUITests/KarteWocheUITests.swift:151: error: -[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-06 22:21:27.344 xcodebuild[14176:126713650] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' failed (54.326 seconds).
+Test Suite 'KarteWocheUITests' failed at 2026-12-06 22:21:33.378.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-06 22:21:33.378.
+Test Suite 'Selected tests' failed at 2026-12-06 22:21:33.379.
+

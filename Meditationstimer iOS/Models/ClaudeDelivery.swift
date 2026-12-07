@@ -77,7 +77,7 @@ struct ClaudeChallenge: Equatable {
         /// #170: Art des Tages; #213: `goal` = Ziel-Tag (füllt sich aus der Quelle). Unbekannte gespeicherte Werte gelten als Impuls.
         enum Kind: String, Codable { case impulse, question, goal }
         /// #213: Ziel eines Tages: Minuten Meditation/Workout oder Tag gelungen beim Tracker (Name beim Annehmen abgelegt).
-        struct Goal: Codable, Equatable {
+        struct Goal: Codable, Hashable {
             enum Source: String, Codable { case meditation, workout, tracker }
             var source: Source; var minutes: Int? = nil; var trackerId: String? = nil; var trackerName: String? = nil
         }
@@ -412,15 +412,24 @@ struct ClaudeDelivery: Equatable {
     /// #173: `text`, `answer`, `fulfilled` gehoeren zusammen; mit `answer` bestimmt die Antwort den Modus (Stufen erzeugt die App).
     private static func readCard(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeCard? {
         guard let rawAnswer = r["answer"] else {
-            guard r["text"] == nil, r["fulfilled"] == nil else { throw cannotRead("\"text\" und \"fulfilled\" gehören zu \"answer\".") }
+            guard r["text"] == nil, r["fulfilled"] == nil, r["rhythm"] == nil else {
+                throw cannotRead("\"text\", \"fulfilled\" und \"rhythm\" gehören zu \"answer\".")
+            }
             return nil
         }
         guard ["mode", "levels", "dailyGoal", "joker"].allSatisfy({ r[$0] == nil }) else {
             throw cannotRead("Mit \"answer\" sind \"mode\", \"levels\", \"dailyGoal\" und \"joker\" nicht erlaubt.")
         }
-        let text = try Field.string(r, "text"), a = try Field.object(rawAnswer, "answer")
+        let a = try Field.object(rawAnswer, "answer"), rhythm = try readRhythm(r)
+        if a["type"] as? String == "auto" {   // #177: fuellt sich selbst; die Karte traegt den Namen
+            guard let rhythm, r["text"] == nil, r["fulfilled"] == nil else {
+                throw cannotRead("Antwort \"auto\" braucht \"rhythm\" und hat weder \"text\" noch \"fulfilled\".")
+            }
+            return ClaudeCard(text: try Field.string(r, "name"), answer: .init(type: .auto, goal: try readGoal(a)), rhythm: rhythm)
+        }
+        let text = try Field.string(r, "text")
         guard (1...300).contains(text.count), let kind = ClaudeCard.Answer.Kind(rawValue: try Field.string(a, "type")),
-              a["note"] == nil || a["note"] is Bool,
+              a["note"] == nil || a["note"] is Bool, a["goal"] == nil,
               kind == .scale || a.keys.allSatisfy({ $0 == "type" }) else { throw cannotRead("Die Antwort der Karte ist nicht lesbar.") }
         let low = a["min"] == nil ? nil : try Field.int(a, "min"), high = a["max"] == nil ? nil : try Field.int(a, "max")
         guard low ?? 1 == 1, high ?? 5 == 5 else { throw cannotRead("Die Skala geht genau von 1 bis 5 (answer.min, answer.max).") }
@@ -429,12 +438,24 @@ struct ClaudeDelivery: Equatable {
             let f = try Field.object(raw, "fulfilled")
             let value = f["value"] == nil ? nil : try Field.int(f, "value")
             guard let rule = ClaudeCard.Fulfilled.Rule(rawValue: try Field.string(f, "rule")),
-                  value == nil || (rule != .entered && kind == .scale && (1...5).contains(value!)) else {
+                  value == nil || (rule != .entered && kind == .scale && (1...5).contains(value!)),
+                  rule == .entered || (kind == .scale && rhythm != nil) else {   // #177: atLeast/atMost nur mit Skala und Rhythmus
                 throw cannotRead("Die Erfüllt-Regel der Karte ist nicht lesbar (fulfilled).")
             }
             fulfilled = ClaudeCard.Fulfilled(rule: rule, value: value)
         }
-        return ClaudeCard(text: text, answer: .init(type: kind, note: a["note"] as? Bool, min: low, max: high), fulfilled: fulfilled)
+        return ClaudeCard(text: text, answer: .init(type: kind, note: a["note"] as? Bool, min: low, max: high),
+                          fulfilled: fulfilled, rhythm: rhythm)
+    }
+
+    /// #177: `rhythm` nur als `week` mit ganzer Zahl 1 bis 7; fehlt das Feld, ist die Karte taeglich.
+    private static func readRhythm(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeCard.Rhythm? {
+        guard let raw = r["rhythm"] else { return nil }
+        let o = try Field.object(raw, "rhythm"), unit = try Field.string(o, "unit"), times = try Field.int(o, "times")
+        guard unit == "week", (1...7).contains(times) else {
+            throw cannotRead("Der Rhythmus der Karte ist nicht lesbar (rhythm: week, 1 bis 7).")
+        }
+        return ClaudeCard.Rhythm(unit: unit, times: times)
     }
 
     /// #63-2/#175: Stufen nacheinander; #213: Impuls-Stufen und Ziel-Stufen (je Tag ein Ziel-Eintrag), gemischt erlaubt.
