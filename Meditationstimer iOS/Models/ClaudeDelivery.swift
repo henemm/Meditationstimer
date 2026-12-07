@@ -356,19 +356,27 @@ struct ClaudeDelivery: Equatable {
         }
         guard !days.isEmpty else { throw cannotRead("Die Erinnerung hat keine Wochentage.") }
         guard let rawTarget = r["target"] else { throw cannotRead("Pflichtfeld \"target\" fehlt.") }
-        let t = try Field.object(rawTarget, "target")
-        let type = try Field.string(t, "type")
-        let id: String?
-        switch type {
-        case "meditation", "noalc": id = nil
-        case "workout": id = t["programId"] == nil ? nil : try Field.string(t, "programId")
-        case "breath": id = try Field.string(t, "breathId")
-        default: throw cannotRead("Unbekanntes Ziel \"\(type)\" der Erinnerung.")
-        }
         return ClaudeReminder(itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
                               title: try Field.string(r, "title"), message: try Field.string(r, "message"),
                               lookbackHours: hours, hour: h, minute: m, weekdays: days,
-                              target: ClaudeReminder.Target(type: type, targetId: id))
+                              target: try readReminderTarget(try Field.object(rawTarget, "target")))
+    }
+
+    /// #178: `itemId` zeigt auf genau einen Inhalt: meditation/breath -> Atem-Preset, workout -> Programm, card -> Karte.
+    /// Zusammen mit `breathId`/`programId` (Doppelangabe) nicht lesbar.
+    private static func readReminderTarget(_ t: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeReminder.Target {
+        let type = try Field.string(t, "type")
+        if t["itemId"] != nil, ["meditation", "breath", "workout", "card"].contains(type) {
+            guard t["breathId"] == nil, t["programId"] == nil else { throw cannotRead("Das Ziel der Erinnerung ist doppelt angegeben.") }
+            let id = try Field.string(t, "itemId")
+            return ClaudeReminder.Target(type: type == "meditation" ? "breath" : type, targetId: id)
+        }
+        switch type {
+        case "meditation", "noalc": return ClaudeReminder.Target(type: type, targetId: nil)
+        case "workout": return ClaudeReminder.Target(type: type, targetId: t["programId"] == nil ? nil : try Field.string(t, "programId"))
+        case "breath": return ClaudeReminder.Target(type: type, targetId: try Field.string(t, "breathId"))
+        default: throw cannotRead("Unbekanntes Ziel \"\(type)\" der Erinnerung.")
+        }
     }
 
     private static let trackerModes: [TrackerType: Set<TrackingMode>] = [

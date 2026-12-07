@@ -23,6 +23,13 @@
 //  danach in beliebiger Reihenfolge: "target=<type>:<id>" (Ziel wie userInfo["target"], z. B. target=breath:claude.zazen-25,
 //  card:claude.schlaf-check; ohne Kennung nur target=<type>; Spec AC-15 "nennt Zeitpunkt, Text und Ziel") und
 //  "cancelledToday", wenn die Mitteilung des heutigen Tages entfaellt.
+//  Adversary-Nachtrag (Entscheidung 11, AC-15): Die Diagnose gibt die TATSAECHLICH beim System angemeldeten Anfragen wieder
+//  (`UNUserNotificationCenter.current().pendingNotificationRequests()`), keine Neuberechnung aus Erinnerungsliste oder
+//  Bestand. Was die App nicht oder nicht mehr beim System angemeldet hat, steht nicht in der Diagnose; was sie dort
+//  angemeldet hat, steht mit Kennung der Erinnerung, Wochentag, Uhrzeit, Text und Ziel (aus userInfo) darin.
+//  Erst dadurch beweist z. B. `testDeletingZazenInAppRemovesPlannedRequestWithoutRestart` (AC-14), dass das Loeschen in
+//  der App wirklich neu plant, und nicht nur, dass eine Neuberechnung die Erinnerung nicht mehr findet.
+//
 //  Tipp-Tests (AC-1, AC-2, AC-10 Ziel) pruefen zuerst ueber die Diagnose, dass die gelieferte Erinnerung angenommen und
 //  geplant ist, und nehmen das Tipp-Ziel aus dem, was die App plant (Feld target=), nicht aus einer Testkonstante.
 //
@@ -209,7 +216,7 @@ final class ReminderLieferungUITests: XCTestCase {
     /// angenommen und geplant sein, ihr geplantes Ziel muss genau der gelieferte Inhalt sein. Gibt das geplante Ziel
     /// als JSON wie userInfo["target"] zurueck (Eingabe fuer `uitest-reminder-tap`).
     private func deliverAndPlannedTapTarget(_ delivery: Json, _ r: ReminderInfo, _ what: String) throws -> String {
-        let planned = try deliverAndReadDiag(delivery, "\(what): gelieferte Erinnerung \(r.itemId) angenommen und geplant")
+        let planned = try deliverAndReadDiag(delivery, "\(what): gelieferte Erinnerung \(r.itemId) angenommen und geplant", persistStore: true)
         let target = try XCTUnwrap(planned.compactMap(\.target).first, "\(what): Diagnose nennt kein Ziel (target=)")
         XCTAssertTrue(planned.allSatisfy { $0.target == target }, "\(what): uneinheitliches Ziel \(planned)")
         let parts = target.split(separator: ":", maxSplits: 1).map(String.init)
@@ -227,7 +234,7 @@ final class ReminderLieferungUITests: XCTestCase {
         let r = try info(delivery)
         let target = try targetRow(delivery, r)
         let planned = try deliverAndPlannedTapTarget(delivery, r, what)
-        launch(target: planned)
+        launch(target: planned, diskStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         assertSelectedTab(target.tab, "\(what): falscher Tab")
         assertOnlyHighlighted(target.rowId, row: target.row, what)
@@ -287,10 +294,10 @@ final class ReminderLieferungUITests: XCTestCase {
     }
 
     /// Liefert die Datei, oeffnet die Diagnose und gibt die Zeilen der Erinnerung zurueck (mindestens eine).
-    private func deliverAndReadDiag(_ delivery: Json, _ what: String) throws -> [DiagLine] {
+    private func deliverAndReadDiag(_ delivery: Json, _ what: String, persistStore: Bool = false) throws -> [DiagLine] {
         let r = try info(delivery)
         if app.state != .notRunning { app.terminate() }
-        launch(delivery: deliveryString(delivery), diag: true)
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: persistStore, resetStore: persistStore)
         openSmartRemindersDiag()
         let all = waitForDiag(what) { !$0.filter { $0.itemId == r.itemId }.isEmpty }
         return all.filter { $0.itemId == r.itemId }
@@ -320,7 +327,7 @@ final class ReminderLieferungUITests: XCTestCase {
         let planned = try deliverAndPlannedTapTarget(delivery, r, "Zazen 25")
 
         // Kaltstart: Tipp vor der Oberflaeche
-        launch(target: planned)
+        launch(target: planned, diskStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         assertSelectedTab(0, "Kaltstart: Tab Meditation erwartet")
         assertOnlyHighlighted(target.rowId, row: target.row, "Kaltstart Zazen 25")
@@ -329,7 +336,7 @@ final class ReminderLieferungUITests: XCTestCase {
         // Laufende App: erst Tab Workout, dann kommt der Tipp an. Start samt Health-/Mitteilungs-Blaettern dauert bis
         // ~30 s; 60 s Verzoegerung lassen genug Abstand fuer den Tabwechsel davor.
         let delay = 60
-        launch(target: planned, delay: delay)
+        launch(target: planned, delay: delay, diskStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         app.tabBars.buttons.element(boundBy: 1).tap()
         assertSelectedTab(1, "Aufbau: vor dem Tipp Tab Workout", timeout: 5)
@@ -393,6 +400,57 @@ final class ReminderLieferungUITests: XCTestCase {
                                "items": [["kind": "withdrawal", "itemId": r.targetItemId]]]), diag: true)
         openSmartRemindersDiag()
         waitForDiag("Nach dem Entfernen von Zazen 25 darf fuer \(r.itemId) nichts geplant sein") {
+            $0.allSatisfy { $0.itemId != r.itemId }
+        }
+    }
+
+    /// Verhalten (Adversary, AC-14, Entscheidung 8): Zazen 25 samt Erinnerung ist geliefert und geplant; wird das Preset in
+    /// der App geloescht (Meditation-Reiter, Bearbeiten, Loeschen, Rueckfrage bestaetigen), zeigt die Diagnose OHNE
+    /// Neustart keine Zeile mit der Erinnerungs-itemId mehr (die angemeldeten Anfragen sind abgeraeumt).
+    func testDeletingZazenInAppRemovesPlannedRequestWithoutRestart() throws {
+        let delivery = try file(zazen)
+        let r = try info(delivery)
+        let content = try XCTUnwrap(items(delivery).first { $0["itemId"] as? String == r.targetItemId })
+        let name = try XCTUnwrap(content["name"] as? String)
+        XCTAssertFalse(try deliverAndReadDiag(delivery, "Vorher geplant", persistStore: true).isEmpty)
+
+        // Zurueck zu den Reitern (ohne Neustart)
+        let tabs = app.tabBars.firstMatch
+        for _ in 0..<4 where !tabs.isHittable {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            if back.exists && back.isHittable { back.tap() } else { app.swipeDown() }
+            _ = tabs.waitForExistence(timeout: 2)
+        }
+        XCTAssertTrue(tabs.isHittable, "Reiter-Leiste nicht erreichbar")
+        app.tabBars.buttons.element(boundBy: 0).tap()
+
+        // Preset in der App loeschen
+        let title = app.staticTexts[name].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 20), "Zazen 25 fehlt im Meditation-Reiter")
+        for _ in 0..<10 where !title.isHittable { app.swipeUp() }
+        if !title.isHittable { for _ in 0..<10 where !title.isHittable { app.swipeDown() } }
+        XCTAssertTrue(title.isHittable, "Zazen 25 nicht sichtbar/antippbar")
+        let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
+            .filter { $0.isHittable && $0.frame.midY > title.frame.midY && $0.frame.midY - title.frame.midY < 150 }
+            .min { $0.frame.midY < $1.frame.midY }
+        XCTAssertNotNil(edit, "Bearbeiten-Knopf unter \(name) fehlt")
+        edit?.tap()
+        // Sprache Englisch: Editor erkennt man am Knopf "Cancel", Loeschen heisst "Delete" (Rueckfrage `Delete “<Name>”?`)
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
+        let delete = app.buttons["Delete"].firstMatch
+        for _ in 0..<8 where !(delete.exists && delete.isHittable) { app.swipeUp() }
+        XCTAssertTrue(delete.exists && delete.isHittable, "Delete fehlt im Editor")
+        let formFrame = delete.frame
+        delete.tap()
+        let question = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Delete “'")).firstMatch
+        XCTAssertTrue(question.waitForExistence(timeout: 10), "Rueckfrage 'Delete “\(name)”?' fehlt")
+        app.questionButton("Delete", excluding: formFrame)?.tap()
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.staticTexts[name].firstMatch)
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 15), .completed, "Preset nach dem Loeschen noch da")
+
+        // Diagnose ohne Neustart erneut lesen
+        openSmartRemindersDiag()
+        waitForDiag("Nach dem Loeschen in der App darf fuer \(r.itemId) nichts mehr angemeldet sein (ohne Neustart)") {
             $0.allSatisfy { $0.itemId != r.itemId }
         }
     }

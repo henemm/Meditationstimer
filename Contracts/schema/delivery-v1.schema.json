@@ -852,7 +852,8 @@
             "meditation",
             "workout",
             "breath",
-            "noalc"
+            "noalc",
+            "card"
           ]
         }
       },
@@ -868,7 +869,11 @@
           "then": {
             "additionalProperties": false,
             "properties": {
-              "type": {}
+              "type": {},
+              "itemId": {
+                "type": "string",
+                "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
+              }
             }
           }
         },
@@ -902,7 +907,17 @@
               "programId": {
                 "type": "string",
                 "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
+              },
+              "itemId": {
+                "type": "string",
+                "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
               }
+            },
+            "not": {
+              "required": [
+                "programId",
+                "itemId"
+              ]
             }
           }
         },
@@ -916,16 +931,51 @@
           },
           "then": {
             "additionalProperties": false,
-            "required": [
-              "breathId"
-            ],
             "properties": {
               "type": {},
               "breathId": {
                 "type": "string",
                 "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
+              },
+              "itemId": {
+                "type": "string",
+                "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "breathId"
+                ]
+              },
+              {
+                "required": [
+                  "itemId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "card"
               }
             }
+          },
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "type": {},
+              "itemId": {
+                "type": "string",
+                "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
+              }
+            },
+            "required": [
+              "itemId"
+            ]
           }
         }
       ]

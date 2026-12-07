@@ -60,6 +60,26 @@ struct SessionDiary {
         return entry.id
     }
 
+    /// #178: Sitzung mit dieser Kennung im Zeitraum (Beginn eingeschlossen, Ende ausgeschlossen)?
+    func hasSession(programId: String, in interval: DateInterval) -> Bool {
+        Self.contains(entries(), programId: programId, in: interval)
+    }
+
+    static func contains(_ list: [SessionDiaryEntry], programId: String, in interval: DateInterval) -> Bool {
+        list.contains { $0.programId == programId && $0.startedAt >= interval.start && $0.startedAt < interval.end }
+    }
+
+    /// #178 Seed `UITEST_SEED_ITEM`: Sitzung des Inhalts `itemId` ueber denselben Schreibweg wie AtemView/WorkoutProgramsView;
+    /// unbekannter Inhalt schreibt nichts.
+    @discardableResult
+    func recordSeed(itemId: String, presets: [AtemView.Preset], sets: [WorkoutSet], now: Date) -> SessionDiaryEntry? {
+        let isBreath = presets.contains { Self.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == itemId }
+        guard isBreath || sets.contains(where: { Self.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == itemId })
+        else { return nil }
+        let id = record(kind: isBreath ? .breath : .workout, programId: itemId, startedAt: now, durationSeconds: 60, completed: true)
+        return entries().first { $0.id == id }
+    }
+
     /// Bewertung und Notiz setzen; nur fuer Workouts, unbekannte `id` bleibt wirkungslos.
     func setFeedback(id: UUID, rating: SessionDiaryEntry.Rating?, note: String?) {
         var list = entries()

@@ -18,9 +18,9 @@ extension ReminderTarget {
         case "meditation": self = .meditation
         case "noalc": self = .noalc
         case "workout": self = .workout(programId: id)
-        case "breath":
+        case "breath", "card":
             guard let id else { return nil }
-            self = .breath(breathId: id)
+            self = type == "card" ? .card(itemId: id) : .breath(breathId: id)
         default: return nil
         }
     }
@@ -45,9 +45,11 @@ enum ReminderRouting {
 
     /// Entscheidung (R2, R5): laufende Einheit → nichts; sonst Tab, Rahmen nur fuer vorhandene Zeilen.
     static func plan(for target: ReminderTarget, sessionRunning: Bool,
-                     programIds: Set<String>, breathIds: Set<String>) -> ReminderPlan {
+                     programIds: Set<String>, breathIds: Set<String>, cardIds: Set<String> = []) -> ReminderPlan {
         if sessionRunning { return .ignore }
         switch target {
+        case .card(let id):   // #178: Tab "Heute" (Tracker), Rahmen an der Karte `card-<itemId>`
+            return .open(tab: .tracker, highlight: cardIds.contains(id) ? ReminderHighlight(tab: .tracker, rowId: "card-\(id)") : nil)
         case .meditation: return .open(tab: .meditation, highlight: nil)
         case .noalc: return .open(tab: .tracker, highlight: nil)
         case .workout(let id):
@@ -56,6 +58,14 @@ enum ReminderRouting {
         case .breath(let id):
             let known = breathIds.contains(id) ? id : nil
             return .open(tab: .meditation, highlight: known.map { ReminderHighlight(tab: .meditation, rowId: $0) })
+        }
+    }
+
+    /// #178: wie `plan(for:)`, direkt aus `userInfo["target"]`; unlesbar ergibt nil.
+    static func plan(userInfo: [AnyHashable: Any], sessionRunning: Bool, programIds: Set<String>,
+                     breathIds: Set<String>, cardIds: Set<String>) -> ReminderPlan? {
+        ReminderTarget(userInfo: userInfo).map {
+            plan(for: $0, sessionRunning: sessionRunning, programIds: programIds, breathIds: breathIds, cardIds: cardIds)
         }
     }
 

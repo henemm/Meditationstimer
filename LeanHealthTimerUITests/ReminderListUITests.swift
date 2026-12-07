@@ -122,7 +122,9 @@ final class ReminderListUITests: XCTestCase {
     }
 
     private func scrollUntilHittable(_ el: XCUIElement, _ what: String) {
-        XCTAssertTrue(el.waitForExistence(timeout: 15), "\(what) fehlt")
+        // Zeilen ausserhalb des Bildschirms stehen in der faulen Liste nicht im Baum: erst blaettern, bis sie existieren.
+        for _ in 0..<10 where !el.exists { app.swipeUp() }
+        XCTAssertTrue(el.waitForExistence(timeout: 5), "\(what) fehlt")
         for _ in 0..<8 where !el.isHittable { app.swipeUp() }
         if !el.isHittable { for _ in 0..<8 where !el.isHittable { app.swipeDown() } }
         XCTAssertTrue(el.isHittable, "\(what) nicht sichtbar/antippbar")
@@ -197,6 +199,18 @@ final class ReminderListUITests: XCTestCase {
     /// Verhalten: Uhrzeit und Wochentage einer Erinnerung lassen sich weiter bearbeiten; die geplante Mitteilung folgt.
     func testEditTimeAndDaysStillWorks() throws {
         let names = makeNames()
+        // Die bearbeitete Erinnerung gilt als vom Nutzer geaendert; die Ruecknahme im tearDown wird deshalb abgelehnt
+        // (Ueberschreibschutz). Darum raeumt der Test sie selbst weg, auch nach einem Fehlschlag.
+        var removed = false
+        addTeardownBlock { [self] in
+            guard !removed else { return }
+            if app.state != .notRunning { app.terminate() }
+            launch(english: true)
+            openSmartReminders()
+            let leftover = app.staticTexts[names.reminderTitle].firstMatch
+            if leftover.waitForExistence(timeout: 3) { _ = deleteReminderViaUI(leftover) }
+            app.terminate()
+        }
         launch(delivery: reminderDelivery(names), english: true, diag: true)
         openSmartReminders()
         waitForDiag(names.reminderId, "Vorher: Mo und Do um 18:00") { lines in
@@ -220,7 +234,11 @@ final class ReminderListUITests: XCTestCase {
         // Wochentag Mittwoch einschalten
         let wednesday = app.switches["Wednesday"].firstMatch
         scrollUntilHittable(wednesday, "Schalter Wednesday")
-        if (wednesday.value as? String) != "1" { wednesday.tap() }
+        // Der Schalter kann halb unter der Unterkante stehen (Mitte ausserhalb des Bildschirms): erst in die Mitte holen.
+        for _ in 0..<4 where wednesday.frame.midY > app.frame.height * 0.8 { app.swipeUp() }
+        if (wednesday.value as? String) != "1" {
+            wednesday.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()   // Schalter rechts, nicht die Beschriftung
+        }
         XCTAssertEqual(wednesday.value as? String, "1", "Mittwoch nicht eingeschaltet")
 
         let save = app.buttons["Save"]
@@ -240,6 +258,29 @@ final class ReminderListUITests: XCTestCase {
             Set(lines.map { $0.count > 1 ? $0[1] : "" }) == ["monday", "wednesday", "thursday"]
                 && lines.allSatisfy { $0.count > 2 && $0[2] == "18:45" }
         }
+
+        // Aufraeumen ueber die Oberflaeche: Wischen -> Delete -> Bestaetigung in der Rueckfrage
+        let editedRow = app.staticTexts[names.reminderTitle].firstMatch
+        scrollUntilHittable(editedRow, "Bearbeitete Erinnerung zum Aufraeumen")
+        XCTAssertTrue(deleteReminderViaUI(editedRow), "Aufraeumen: Erinnerung liess sich nicht loeschen")
+        removed = true
+    }
+
+    /// Loescht eine Zeile per Wischen und Bestaetigung der Rueckfrage; liefert, ob die Zeile danach weg ist.
+    private func deleteReminderViaUI(_ row: XCUIElement) -> Bool {
+        row.swipeLeft()
+        let swipeDelete = app.buttons["Delete"].firstMatch
+        guard swipeDelete.waitForExistence(timeout: 5) else { return false }
+        let formFrame = swipeDelete.frame
+        swipeDelete.tap()
+        var confirm: XCUIElement?
+        let deadline = Date().addingTimeInterval(10)
+        while confirm == nil, Date() < deadline {
+            if let b = app.questionButton("Delete", excluding: formFrame), b.exists, b.frame != formFrame { confirm = b } else { pause(0.5) }
+        }
+        guard let confirm else { return false }
+        confirm.tap()
+        return waitGone(row, timeout: 15)
     }
 
     /// Verhalten: Eine Erinnerung laesst sich weiter per Wischen loeschen (mit Rueckfrage); danach ist sie weg und

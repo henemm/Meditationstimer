@@ -4,7 +4,7 @@ Dieser Vertrag legt fest, wie Claude Inhalte in den drei Bereichen der ADR 0002 
 
 ## Regeln
 
-1. Neue Felder gehören zur Formatfassung 2 (`hhhaven.delivery/2`). Der Dienst schreibt `/2`, sobald eine Lieferung neue Felder enthält, die er annimmt (seit S1: `parts`, `reps`, `bothSides`; seit S2: `sections`, `display`; seit S4: `endGong`), sonst `/1`; der Prüfer behandelt `/1` und `/2` gleich. Der Vertrag sagt offen: Was hier „neu“ heißt, nimmt der Dienst heute nicht an (siehe Spalte „heute lieferbar“).
+1. Neue Felder gehören zur Formatfassung 2 (`hhhaven.delivery/2`). Der Dienst schreibt `/2`, sobald eine Lieferung neue Felder enthält, die er annimmt (seit S1: `parts`, `reps`, `bothSides`; seit S2: `sections`, `display`; seit S4: `endGong`; seit S10: `itemId` im `target` einer Erinnerung), sonst `/1`; der Prüfer behandelt `/1` und `/2` gleich. Der Vertrag sagt offen: Was hier „neu“ heißt, nimmt der Dienst heute nicht an (siehe Spalte „heute lieferbar“).
 2. **Nur Ergänzen:** Bestandsnamen und Bestandsfelder bleiben gültig und unverändert; keine Umbenennung, kein Entfernen.
 3. Der Vertrag legt Namen und Bausteine fest. Grenzen, Wertebereiche und Einzelheiten schärft der jeweilige Schritt (S1 bis S11) in seiner Spec und schreibt sie hier fort.
 4. Claude liefert eine Beschreibung (die Werkzeug-Eingabe), nie einen Umschlag. Dienst und Prüfer bauen den Umschlag.
@@ -29,7 +29,7 @@ Dieser Vertrag legt fest, wie Claude Inhalte in den drei Bereichen der ADR 0002 
 
 Weiter gültige Altnamen: `workSeconds`, `restSeconds`, `exerciseId`, `hint`, `inhaleSeconds`, `holdInSeconds`, `exhaleSeconds`, `holdOutSeconds`, `rounds`, `steps`, `symbol`, `description`, `title`, `message`, `time`, `weekdays`, `lookbackHours`, `target`, `type`, `breathId`, `programId`, `startDate`, `stages`, `days`, `content`, `impulses`, `moment`, `question`, `goal`, `minutes`, `trackerId`, `mode`, `levels`, `dailyGoal`, `why`, `package`.
 
-Zusatz: `reminder` gilt als Name für die Erinnerung, die mit einem Inhalt zusammen geliefert wird; S10 legt fest, an welchen Werkzeugen. Bis dahin gilt für Erinnerungen an einen bestehenden Inhalt `reminder_create` mit `target`.
+Zusatz: `reminder` gilt als Name für die Erinnerung, die mit einem Inhalt zusammen geliefert wird. Seit S10 gilt: Erinnerungen liefert `reminder_create` mit `target` (`type` und `itemId` des Inhalts); in einer Lieferung kann die Erinnerung neben ihrem Inhalt stehen.
 
 ## Meditation
 
@@ -162,7 +162,22 @@ Beispiele: `Contracts/deliveries/valid/tracker-kraft-dreimal-die-woche.json` (Li
 
 ## Erinnerung
 
-Werkzeug `reminder_create` (Bestand: `title`, `message`, `time`, `weekdays`, `lookbackHours`, `target`). Neu ist, dass `target` mit `type` `meditation` und `itemId` genau diesen Inhalt öffnet (S10, Beispiel `s10-zazen-25-erinnerung.json`); die Auswahlliste in der App entfällt. Höchstens sechs Erinnerungen von Claude gleichzeitig (Bestand, unverändert). Der Name `reminder` für die mitgelieferte Erinnerung steht in „Gemeinsame Begriffe“.
+Werkzeug `reminder_create` (Bestand: `title`, `message`, `time`, `weekdays`, `lookbackHours`, `target`). Eine Erinnerung ist eine Angabe an einem Inhalt: Uhrzeit, Wochentage, optional ein Satz. Die Auswahlliste in der App entfällt (S10); Henning wählt kein Ziel mehr aus.
+
+| Baustein | Felder | Werkzeug | Schritt | heute lieferbar |
+|---|---|---|---|---|
+| Ziel an einem Inhalt | `target` mit `type` (`meditation`, `breath`, `workout`, `card`) und `itemId` | `reminder_create` | S10 | ja |
+| Wenn-dann-Anker | `message` (1 bis 200 Zeichen) als Satz, `time`, `weekdays` | `reminder_create` | S10 | ja |
+
+S10-Regeln (#178), geprüft im Prüfer (`Contracts/validator`), im Dienst und im App-Leser:
+
+- **Ziel:** `type` `meditation` oder `breath` mit `itemId` zeigt auf eine Meditation oder Atemübung, `workout` mit `itemId` auf ein Programm, `card` mit `itemId` auf einen Tracker mit Karte unter „Heute“ (`card` braucht `itemId`). Bestandsformen bleiben gültig: `meditation` ohne `itemId`, `noalc`, `workout` mit `programId` oder ohne, `breath` mit `breathId`. `itemId` zusammen mit `breathId` oder `programId` ist ein Fehler (Doppelangabe); `noalc` hat kein `itemId`.
+- **Bekannt:** Das Ziel muss es geben, im Bestand oder in derselben Lieferung; sonst `TARGET_UNKNOWN` am Pfad `target.itemId` mit Ausweg („Kennung prüfen oder zuerst den Inhalt liefern“).
+- **Fassung:** Mit `itemId` im `target` schreibt der Dienst `hhhaven.delivery/2` und liefert nur an Apps, die `2` melden; eine ältere App bekommt die Erinnerung nicht (sie bleibt `waiting`). Bestandsziele bleiben `/1`.
+- **In der App:** Antippen öffnet genau den Inhalt (Tab und Rahmen an der Zeile bzw. Karte). Ist der Inhalt am Tag schon erledigt (Sitzung mit derselben Kennung im Rückblick `lookbackHours`, bei Karten ein Eintrag am Tag), entfällt die Mitteilung des Tages; morgen gilt sie wieder. Ist der Inhalt gelöscht, wird nichts mehr geplant. `item_update` ersetzt Uhrzeit, Tage und Ziel, `item_withdraw` zieht die Erinnerung zurück.
+- **Grenze:** Höchstens sechs Erinnerungen von Claude gleichzeitig (Bestand, unverändert).
+
+Beispiele: `s10-zazen-25-erinnerung.json` (Lieferprobe), `s10-kraft-zu-hause-erinnerung.json`, `s10-schlaf-check-erinnerung.json`, `s10-wenn-dann-anker.json` (je Paar `input` und `delivery`, Kopie unter `Contracts/deliveries/valid/`). Der Name `reminder` für die mitgelieferte Erinnerung steht in „Gemeinsame Begriffe“.
 
 ## Löschen und Beenden
 

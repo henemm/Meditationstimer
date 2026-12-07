@@ -72,7 +72,9 @@ const NOTES: Record<FormKind, string> = {
   program: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Schritte verweisen auf Übungen per Kennung (exerciseId).",
   breath: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst.",
   reminder: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Uhrzeit hh:mm in Ortszeit des Geräts; weekdays aus monday bis sunday, ohne Doppelte; "
-    + "lookbackHours 1 bis 24; target: {type: meditation | noalc}, {type: workout, programId?} oder {type: breath, breathId}, Ziele müssen es geben. "
+    + "lookbackHours 1 bis 24; message gern als Wenn-dann-Satz; target: {type: meditation | breath | workout | card, itemId} öffnet genau diesen Inhalt "
+    + "(card = Karte eines Trackers unter „Heute“; ist er am Tag schon erledigt, entfällt die Erinnerung), sonst Bestand {type: meditation | noalc}, "
+    + "{type: workout, programId?} oder {type: breath, breathId}; itemId nie zusammen mit programId oder breathId; Ziele müssen es geben. "
     + "Höchstens sechs Erinnerungen von Claude gleichzeitig.",
   challenge: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. 1 bis 6 Stufen, zusammen höchstens 90 Tage; je Stufe days 1 bis 90 und content: "
     + "{type: impulses, impulses} (genau so viele Impulse wie Tage, einer je Tag in Tagesreihenfolge: text, moment day oder evening, question optional; oder kind question: dann ist text die Frage des Tages (eigene Frage je Tag, Antwort als Notiz) und question verboten) oder "

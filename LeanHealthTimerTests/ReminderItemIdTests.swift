@@ -85,6 +85,36 @@ final class ReminderItemIdTests: XCTestCase {
         }
     }
 
+    /// Verhalten (Adversary, AC-5, Entscheidung 1/3): Eine Karte gibt es nur fuer Tracker mit Karte (`text`). Eine Erinnerung
+    /// mit Ziel card auf einen Claude-Tracker OHNE Karte wird wie ein unbekanntes Ziel abgelehnt, ob der Tracker im Bestand
+    /// steht oder in derselben Lieferung kommt; nichts wird angelegt.
+    func testCardTargetOnTrackerWithoutCardIsTargetUnknown() throws {
+        let counter = try XCTUnwrap((try S10.deliveryJSON("valid/tracker-counter.json")["items"] as? [S10.Json])?.first)
+        XCTAssertNil(counter["text"], "Voraussetzung: dieser Tracker hat keine Karte")
+        let trackerId = try XCTUnwrap(counter["itemId"] as? String)
+        var reminder = try S10.reminderItemJSON("valid/reminder-schlaf-check.json")
+        reminder["target"] = ["type": "card", "itemId": trackerId]
+
+        func envelope(_ id: String, _ items: [S10.Json]) throws -> ClaudeDelivery {
+            let json: S10.Json = ["format": "hhhaven.delivery/2", "deliveryId": id, "source": "claude",
+                                  "createdAt": "2026-12-06T10:15:00Z", "why": "Test", "items": items]
+            return try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: json))
+        }
+
+        // (a) Tracker ohne Karte steht im Bestand
+        let stock = try S10.applied("valid/tracker-counter.json", now: now)
+        XCTAssertFalse(stock.trackers.isEmpty, "Voraussetzung: Tracker im Bestand")
+        let (afterA, resultA) = apply(try envelope("card-a", [reminder]), to: stock, lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(rejection(resultA), "TARGET_UNKNOWN", "(a) Bestand: \(resultA)")
+        XCTAssertTrue(afterA.reminders.isEmpty, "(a) keine Erinnerung anlegen")
+
+        // (b) Tracker ohne Karte kommt in derselben Lieferung
+        let (afterB, resultB) = apply(try envelope("card-b", [counter, reminder]), to: S10.empty(), lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(rejection(resultB), "TARGET_UNKNOWN", "(b) Lieferung: \(resultB)")
+        XCTAssertTrue(afterB.reminders.isEmpty, "(b) keine Erinnerung anlegen")
+        XCTAssertTrue(afterB.trackers.isEmpty, "(b) ganz oder gar nicht: auch der Tracker bleibt weg")
+    }
+
     /// Verhalten: itemId zusammen mit breathId (Doppelangabe) wird nicht angenommen.
     func testItemIdTogetherWithBreathIdIsRejected() throws {
         let raw = try S10.deliveryJSON("invalid/reminder-itemid-and-breathid.json")

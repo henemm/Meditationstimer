@@ -19,7 +19,6 @@ struct SmartRemindersView: View {
     @AppStorage("smartRemindersEnabled") private var smartRemindersEnabled: Bool = false
 
     @State private var reminders: [SmartReminder] = []
-    @State private var showingAddReminder = false
     @State private var editingReminder: SmartReminder?
     @State private var pendingDelete: SmartReminder?
 
@@ -148,12 +147,6 @@ struct SmartRemindersView: View {
                             }
                         }
                     }
-
-                    Button(action: {
-                        showingAddReminder = true
-                    }) {
-                        Label("Add New Reminder", systemImage: "plus")
-                    }
                 }
 
                 Section(header: Text("Info")) {
@@ -163,6 +156,12 @@ struct SmartRemindersView: View {
                 }
             }
         }
+        #if DEBUG
+        // Als Overlay statt Listenzeile: die faule List erzeugt Zeilen unterhalb des Sichtbaren nicht (#178).
+        .overlay(alignment: .top) {
+            if ProcessInfo.processInfo.arguments.contains("uitest-notifications-diag") { ReminderDiagnosis() }
+        }
+        #endif
         .navigationTitle("Smart Reminders")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -180,12 +179,6 @@ struct SmartRemindersView: View {
             // User kommt aus Settings zurück → Permissions neu prüfen
             if newPhase == .active {
                 checkAllPermissions()
-            }
-        }
-        .sheet(isPresented: $showingAddReminder) {
-            ReminderEditorView { newReminder in
-                addReminder(newReminder)
-                showingAddReminder = false
             }
         }
         .sheet(item: $editingReminder) { reminder in
@@ -210,11 +203,6 @@ struct SmartRemindersView: View {
                 reminders = engine.getReminders()
             }
         }
-    }
-
-    private func addReminder(_ reminder: SmartReminder) {
-        engine.addReminder(reminder)
-        loadReminders()
     }
 
     private func updateReminder(_ updatedReminder: SmartReminder) {
@@ -419,7 +407,7 @@ struct ReminderEditorView: View {
 
     // Tracker selection
     @State private var selectedSource: ReminderSource = .activity(.mindfulness)
-    // Ziel beim Antippen der Mitteilung (#61, 61-3); nil = kein Ziel
+    // Ziel beim Antippen bleibt, wie gespeichert (#178: keine Zielwahl in der App)
     @State private var target: ReminderTarget?
 
     let reminder: SmartReminder?
@@ -491,11 +479,6 @@ struct ReminderEditorView: View {
                                 }
                             }
                         }
-                    }
-                    .onChange(of: selectedSource) { _, _ in target = nil }
-
-                    if case .activity(let type) = selectedSource, type != .noalc {
-                        ReminderTargetPicker(target: $target, activity: type)
                     }
 
                     DatePicker("Time", selection: $triggerTime, displayedComponents: .hourAndMinute)
@@ -587,6 +570,47 @@ struct ReminderEditorView: View {
         dismiss()
     }
 }
+
+#if DEBUG
+/// #178 (nur DEBUG, `uitest-notifications-diag`): beim System angemeldete Mitteilungen als Accessibility-Wert, je Anfrage
+/// eine Zeile `<itemId> | <wochentag> | <HH:mm> | <Text> | target=<type>:<id>`; dazu je heute entfallener (darum nicht
+/// angemeldeter) Mitteilung eine Zeile mit `| cancelledToday`. Nichts Sichtbares.
+private struct ReminderDiagnosis: View {
+    @State private var value: String?   // nil bis zur ersten Abfrage: Element fehlt, statt leer zu melden
+
+    var body: some View {
+        Color.clear.frame(height: 1).allowsHitTesting(false)
+            .overlay { if let value { Color.clear.accessibilityElement(children: .ignore)
+                .accessibilityIdentifier("reminder.diag.pending").accessibilityValue(value) } }
+            .task { while !Task.isCancelled { value = await Self.text(); try? await Task.sleep(for: .seconds(1)) } }
+    }
+
+    static func text() async -> String {
+        let reminders = SmartReminderEngine.shared.getReminders()
+        let pending = await UNUserNotificationCenter.current().pendingNotificationRequests()
+            .filter { $0.identifier.hasPrefix("activity-reminder-") }.sorted { $0.identifier < $1.identifier }
+        let registered: [String] = pending.compactMap { p in
+            let parts = p.identifier.dropFirst("activity-reminder-".count).split(separator: "-")
+            guard let day = parts.last, let id = UUID(uuidString: parts.dropLast().joined(separator: "-")),
+                  let when = (p.trigger as? UNCalendarNotificationTrigger)?.dateComponents else { return nil }
+            let itemId = reminders.first { $0.id == id }?.claude?.itemId
+            return line(itemId, String(day), when.hour ?? 0, when.minute ?? 0, p.content.body,
+                        p.content.userInfo["target"] as? [String: String], cancelled: false)
+        }
+        let cancelled = SmartReminderEngine.plannedRequests(reminders, context: SmartReminderEngine.liveContext(),
+                                                            now: Date(), calendar: .current).filter(\.cancelledToday)
+            .map { line($0.reminderItemId, $0.weekday.rawValue, $0.hour, $0.minute, $0.body, $0.target, cancelled: true) }
+        return (registered + cancelled).joined(separator: "\n")
+    }
+
+    private static func line(_ itemId: String?, _ day: String, _ h: Int, _ m: Int, _ body: String,
+                             _ target: [String: String]?, cancelled: Bool) -> String {
+        let t = target.map { "target=" + ($0["type"] ?? "") + ($0["id"].map { ":" + $0 } ?? "") }
+        return ([itemId ?? "-", day, String(format: "%02d:%02d", h, m), body, t] + [cancelled ? "cancelledToday" : nil])
+            .compactMap { $0 }.joined(separator: " | ")
+    }
+}
+#endif
 
 #Preview {
     NavigationView {

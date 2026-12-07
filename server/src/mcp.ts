@@ -93,11 +93,12 @@ const BREATH_FIELDS = {
 const loose = (shape: z.ZodRawShape) => z.looseObject({ ...shape, why: WHY, package: PACKAGE });
 const Kinds = z.enum(["exercise", "program", "breath", "reminder", "challenge", "tracker"]);
 const REMINDER_FIELDS = {
-  title: field("Pflicht: Titel, höchstens 40 Zeichen"), message: field("Pflicht: Text der Mitteilung, 1 bis 200 Zeichen"),
+  title: field("Pflicht: Titel, höchstens 40 Zeichen"),
   time: field("Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"),
   weekdays: field("Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"),
   lookbackHours: field("Pflicht: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24"),
-  target: field("Pflicht: Ziel {type: meditation | noalc | workout (programId?) | breath (breathId)}; programId bzw. breathId aus catalog oder einer eigenen Lieferung"),
+  message: field("Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"),
+  target: field("Pflicht: Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"),
 };
 
 const CHALLENGE_FIELDS = {

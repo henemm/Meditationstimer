@@ -34,7 +34,8 @@ struct ClaudeTrackerGateway {
 
     func snapshots() throws -> [ClaudeTrackerSnapshot] {
         try claudeTrackers().compactMap { t in
-            t.claudeOrigin.map { ClaudeTrackerSnapshot(itemId: $0.itemId, revision: $0.revision, packageId: $0.packageId) }
+            t.claudeOrigin.map { ClaudeTrackerSnapshot(itemId: $0.itemId, revision: $0.revision, packageId: $0.packageId,
+                                                     hasCard: $0.card != nil) }
         }
     }
 

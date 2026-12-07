@@ -274,6 +274,11 @@ test("item_update and item_withdraw work on reminder", async (t) => {
   assert.equal(doc.items[0].time, "07:15");
   assert.deepEqual(doc.items[0].target, { type: "meditation", itemId: "claude.zazen-25" });
   assert.deepEqual(validateDelivery(doc, contextOf(delivery) as any).errors, []);
+  // Rücknahme eines nur wartenden Bausteins wäre „superseded“ ohne neue Lieferung; die App führt die Erinnerung hier als aktiv.
+  // Die Abschrift führt das Ziel in der Form des App-Bestands (meditation + itemId wird zu breath + breathId).
+  const active = { ...fields, id: first.itemId, revision: 2, origin: "claude", state: "active", enabled: true, time: "07:15",
+    target: { type: "breath", breathId: (fields.target as Doc).itemId } };
+  await withStock(pool, HENNING, delivery, [active]);
   const withdrawn = await json(client, "item_withdraw", { itemId: first.itemId, why: "Nicht mehr nötig." });
   const wdoc = (await stored(pool, withdrawn.deliveryId)).delivery as Doc;
   assert.deepEqual(wdoc.items, [{ kind: "withdrawal", itemId: first.itemId }]);
