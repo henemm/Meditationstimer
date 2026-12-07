@@ -25,6 +25,8 @@ final class KetteWorkoutUITests: XCTestCase {
     private static let tabata = "zusatz-s1-tabata-klassisch.json"
     private static let kraft = "s1-kraft-zu-hause.json"
     private static let physio = "zusatz-s1-physio-ruecken.json"
+    private static let wandengel = "zusatz-s1-uebung-wandengel.json"
+    private static let schultern = "zusatz-s1-programm-eigene-uebung.json"
 
     /// Gleichnamige Programme der Klasse WorkoutTeileUITests (Reste eines abgebrochenen Laufs wuerden die Karte doppeln).
     private static let foreignSameName = ["claude.kraft-zu-hause", "claude.physio-ruecken", "claude.tabata-klassisch-193"]
@@ -33,7 +35,7 @@ final class KetteWorkoutUITests: XCTestCase {
     /// Alle Kennungen, die diese Klasse liefern kann (Basis und jede Variante der drei Paare).
     private static func allItemIds() -> [String] {
         var ids = foreignSameName
-        for file in [tabata, kraft, physio] {
+        for file in [tabata, kraft, physio, wandengel, schultern] {
             guard let pair = try? ChainDelivery(file) else { continue }
             if let base = try? pair.base() { ids.append(base.itemId) }
             for name in pair.variantNames { if let item = try? pair.variant(name) { ids.append(item.itemId) } }
@@ -422,5 +424,218 @@ final class KetteWorkoutUITests: XCTestCase {
         XCTAssertEqual(entry["kind"], "workout")
         XCTAssertEqual(entry["programId"], short.itemId, "Tagebuch nennt nicht die Kennung der Lieferung")
         XCTAssertEqual(entry["completed"], "1", "Einheit zaehlt nicht als beendet")
+    }
+
+    // MARK: - Eigene Uebung (exercise_define, Abschnitt 7)
+
+    /// Uebung und Programm mit dieser Uebung aus den beiden Paaren: Basis bzw. Variante `x` und `uebung-x`.
+    private func ownExercisePair(_ variant: String? = nil) throws -> (exercise: ChainDelivery.Item, program: ChainDelivery.Item) {
+        let ex = try ChainDelivery(Self.wandengel), prog = try ChainDelivery(Self.schultern)
+        guard let variant else { return (try ex.base(), try prog.base()) }
+        return (try ex.variant(variant), try prog.variant("uebung-\(variant)"))
+    }
+
+    /// Der Uebungs-Eintrag der Lieferung (`items[0]`).
+    private func exercise(_ item: ChainDelivery.Item) throws -> Json { try program(item) }
+
+    /// Speist erst die Uebung, dann das Programm ein (zwei Starts); die App laeuft danach mit dem Programm.
+    private func deliverExerciseAndProgram(_ pair: (exercise: ChainDelivery.Item, program: ChainDelivery.Item),
+                                           extraArguments: [String] = []) {
+        if !delivered.isEmpty {
+            withdrawAndTerminate(delivered)
+            delivered = []
+        } else if app.state != .notRunning {
+            app.terminate()
+        }
+        delivered += [pair.program.itemId, pair.exercise.itemId]
+        launch(delivery: pair.exercise.json)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "App startet nicht mit der Uebung")
+        app.terminate()
+        launch(delivery: pair.program.json, extraArguments: extraArguments)
+    }
+
+    /// Oeffnet ueber das Info-Blatt des Programms das Uebungs-Blatt des ersten Schritts.
+    private func openExerciseSheet(_ programName: String, _ ctx: String) {
+        openCard(programName, ctx)
+        let info = card(programName, "info")
+        scrollUntilHittable(info)
+        info.tap()
+        let step = element("workout.programInfo.exerciseInfo.0")
+        XCTAssertTrue(step.waitForExistence(timeout: 15), "Info-Knopf des ersten Schritts fehlt im Info-Blatt (\(ctx))")
+        step.tap()
+        XCTAssertTrue(element("exerciseDetail.effect").waitForExistence(timeout: 15), "Uebungs-Blatt oeffnet nicht (\(ctx))")
+    }
+
+    /// Liefert Uebung und Programm und liest den Text der Kennung im Uebungs-Blatt (nil = Element fehlt).
+    private func shownInExerciseSheet(_ variant: String?, _ id: String) throws -> String? {
+        let pair = try ownExercisePair(variant)
+        deliverExerciseAndProgram(pair)
+        openExerciseSheet(try programName(pair.program), variant ?? "Basis")
+        let el = element(id)
+        return el.waitForExistence(timeout: 5) ? el.label : nil
+    }
+
+    /// Verhalten: Ein Programm mit eigener Uebung startet, im Training laeuft der gelieferte Name der Uebung; eine Uebung
+    /// mit anderem Namen zeigt den anderen.
+    func testEigeneUebungLaeuftImProgramm() throws {
+        let base = try ownExercisePair(), named = try ownExercisePair("name")
+        let baseName = try XCTUnwrap(try exercise(base.exercise)["name"] as? String)
+        let otherName = try XCTUnwrap(try exercise(named.exercise)["name"] as? String)
+        XCTAssertNotEqual(baseName, otherName, "Paar: Variante name ohne anderen Namen")
+        for (pair, name, ctx) in [(base, baseName, "Basis"), (named, otherName, "Variante name")] {
+            deliverExerciseAndProgram(pair)
+            startTraining(try programName(pair.program), ctx)
+            let shown = waitForLabel(element("workout.training.exerciseName"), timeout: 10) { $0 == name }
+            XCTAssertEqual(shown, name, "Name der eigenen Uebung im Training (\(ctx))")
+        }
+    }
+
+    /// Verhalten: Die gelieferte Kategorie steht im Uebungs-Blatt; eine andere Kategorie zeigt einen anderen Text.
+    func testKategorieWirktImUebungsBlatt() throws {
+        let pair = try ChainDelivery(Self.wandengel)
+        XCTAssertNotEqual(try exercise(try pair.base())["category"] as? String,
+                          try exercise(try pair.variant("kategorie"))["category"] as? String, "Paar: kategorie ohne andere Kategorie")
+        let base = try XCTUnwrap(try shownInExerciseSheet(nil, "exerciseDetail.category"), "Kennung der Kategorie fehlt (Basis)")
+        let other = try XCTUnwrap(try shownInExerciseSheet("kategorie", "exerciseDetail.category"), "Kennung der Kategorie fehlt (Variante)")
+        XCTAssertFalse(base.isEmpty, "Kategorie leer")
+        XCTAssertNotEqual(base, other, "Andere Kategorie, gleiche Anzeige")
+    }
+
+    /// Verhalten: Die gelieferte Wirkung steht im Uebungs-Blatt; eine andere Wirkung zeigt den anderen Text.
+    func testWirkungWirktImUebungsBlatt() throws {
+        let pair = try ChainDelivery(Self.wandengel)
+        for (variant, item) in [(nil, try pair.base()), ("wirkung", try pair.variant("wirkung"))] as [(String?, ChainDelivery.Item)] {
+            let expected = try XCTUnwrap(try exercise(item)["effect"] as? String)
+            XCTAssertEqual(try shownInExerciseSheet(variant, "exerciseDetail.effect"), expected, "Wirkung (\(variant ?? "Basis"))")
+        }
+    }
+
+    /// Verhalten: Die gelieferte Anleitung steht im Uebungs-Blatt; eine andere Anleitung zeigt den anderen Text.
+    func testAnleitungWirktImUebungsBlatt() throws {
+        let pair = try ChainDelivery(Self.wandengel)
+        for (variant, item) in [(nil, try pair.base()), ("anleitung", try pair.variant("anleitung"))] as [(String?, ChainDelivery.Item)] {
+            let expected = try XCTUnwrap(try exercise(item)["instructions"] as? String)
+            XCTAssertEqual(try shownInExerciseSheet(variant, "exerciseDetail.instructions"), expected, "Anleitung (\(variant ?? "Basis"))")
+        }
+    }
+
+    /// Verhalten: Ohne Notizen zeigt das Uebungs-Blatt keine Notizen; mit gelieferten Notizen deren Text.
+    func testNotizenWirkenImUebungsBlatt() throws {
+        let pair = try ChainDelivery(Self.wandengel)
+        XCTAssertNil(try exercise(try pair.base())["notes"], "Paar: Basis traegt Notizen")
+        let notes = try XCTUnwrap(try exercise(try pair.variant("notizen"))["notes"] as? String, "Paar: notizen ohne Notizen")
+        XCTAssertNil(try shownInExerciseSheet(nil, "exerciseDetail.notes"), "Notizen ohne gelieferte Notizen")
+        XCTAssertEqual(try shownInExerciseSheet("notizen", "exerciseDetail.notes"), notes)
+    }
+
+    /// Verhalten: Given Uebung und Programm geliefert und das Programm bis zum Ende gespielt, When die App ohne
+    /// Lieferung neu startet, Then sind Karte und Uebung noch da (Uebungs-Blatt mit der gelieferten Wirkung).
+    func testProgrammMitEigenerUebungUeberstehtNeustart() throws {
+        let pair = try ownExercisePair()
+        let p = try program(pair.program), name = try programName(pair.program)
+        let effect = try XCTUnwrap(try exercise(pair.exercise)["effect"] as? String)
+        let steps = try XCTUnwrap(p["steps"] as? [Json]), rounds = try XCTUnwrap(p["rounds"] as? Int)
+        let seconds = rounds * steps.reduce(0) { $0 + (($1["workSeconds"] as? Int) ?? 0) + (($1["restSeconds"] as? Int) ?? 0) }
+
+        deliverExerciseAndProgram(pair)
+        startTraining(name, "Basis")
+        let end = Date().addingTimeInterval(TimeInterval(seconds) + 45)
+        while Date() < end, roundLabel.exists {
+            app.acknowledgeWriteFailedAlertIfAny()
+            wait(seconds: 1)
+        }
+        XCTAssertFalse(roundLabel.exists, "Training endet nicht")
+        app.terminate()
+
+        launch()
+        openExerciseSheet(name, "nach dem Neustart")
+        XCTAssertEqual(element("exerciseDetail.effect").label, effect, "Uebung nach dem Neustart nicht mehr da")
+    }
+
+    /// Verhalten: Nach `update()` (gleicher Name, so gewollt) zeigt das Uebungs-Blatt die neue Wirkung.
+    func testAenderungDerUebungZeigtNeueWirkung() throws {
+        let pair = try ownExercisePair(), update = try ChainDelivery(Self.wandengel).update()
+        XCTAssertEqual(update.itemId, pair.exercise.itemId, "Paar: update gilt einer anderen Kennung")
+        let old = try XCTUnwrap(try exercise(pair.exercise)["effect"] as? String)
+        let new = try XCTUnwrap(try exercise(update)["effect"] as? String)
+        XCTAssertNotEqual(old, new, "Paar: update ohne andere Wirkung")
+        let name = try programName(pair.program)
+
+        deliverExerciseAndProgram(pair)
+        openExerciseSheet(name, "Basis")
+        XCTAssertEqual(element("exerciseDetail.effect").label, old)
+        app.terminate()
+
+        launch(delivery: update.json)
+        openExerciseSheet(name, "nach der Aenderung")
+        let shown = waitForLabel(element("exerciseDetail.effect"), timeout: 10) { $0 == new }
+        XCTAssertEqual(shown, new, "Uebungs-Blatt zeigt nach der Aenderung nicht die neue Wirkung")
+    }
+
+    // MARK: Uebungsauswahl
+
+    /// Oeffnet die Uebungsauswahl des ersten Schritts im Editor des Programms.
+    private func openExercisePicker(_ programName: String, _ ctx: String) {
+        openCard(programName, ctx)
+        let edit = card(programName, "edit")
+        scrollUntilHittable(edit)
+        edit.tap()
+        let row = element("workout.setEditor.phaseRow.0")
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "Programm-Editor oeffnet nicht (\(ctx))")
+        row.tap()
+        let picker = element("workout.phaseEditor.exercisePicker")
+        XCTAssertTrue(picker.waitForExistence(timeout: 10), "Uebungsauswahl fehlt im Schrittdialog (\(ctx))")
+        picker.tap()
+        XCTAssertTrue(options.firstMatch.waitForExistence(timeout: 10), "Uebungsauswahl oeffnet nicht (\(ctx))")
+    }
+
+    private var options: XCUIElementQuery {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'workout.exercisePicker.option.'"))
+    }
+
+    /// Scrollt das offene Menue in beide Richtungen und meldet, ob die Option vorkommt (Muster ClaudeUebungsauswahlUITests).
+    private func pickerContains(_ id: String) -> Bool {
+        var seen = Set<String>()
+        for up in [true, false] {
+            var idle = 0
+            for _ in 0..<60 where idle < (up ? 3 : 6) {
+                let before = seen.count
+                options.allElementsBoundByIndex.forEach { seen.insert($0.identifier) }
+                if seen.contains(id) { return true }
+                idle = seen.count == before ? idle + 1 : 0
+                dragMenu(up: up)
+            }
+        }
+        options.allElementsBoundByIndex.forEach { seen.insert($0.identifier) }
+        return seen.contains(id)
+    }
+
+    private func dragMenu(up: Bool) {
+        if up {
+            let win = app.windows.firstMatch
+            win.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                .press(forDuration: 0.05, thenDragTo: win.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
+        } else {
+            let visible = options.allElementsBoundByIndex.filter { $0.isHittable }
+            guard !visible.isEmpty else { return }
+            let from = visible[visible.count / 2].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 150)))
+        }
+    }
+
+    /// Verhalten: Die gelieferte Uebung steht in der Uebungsauswahl; nach `withdraw()` steht sie dort nicht mehr.
+    func testRuecknahmeEntferntUebungAusDerAuswahl() throws {
+        let pair = try ownExercisePair(), withdraw = try ChainDelivery(Self.wandengel).withdraw()
+        XCTAssertEqual(withdraw.itemId, pair.exercise.itemId, "Paar: withdraw gilt einer anderen Kennung")
+        let name = try programName(pair.program), optionId = "workout.exercisePicker.option.\(pair.exercise.itemId)"
+
+        deliverExerciseAndProgram(pair)
+        openExercisePicker(name, "Basis")
+        XCTAssertTrue(pickerContains(optionId), "Gelieferte Uebung fehlt in der Uebungsauswahl")
+        app.terminate()
+
+        launch(delivery: withdraw.json)
+        openExercisePicker(name, "nach der Ruecknahme")
+        XCTAssertFalse(pickerContains(optionId), "Uebung nach der Ruecknahme noch in der Uebungsauswahl")
     }
 }
