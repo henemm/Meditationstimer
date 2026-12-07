@@ -144,7 +144,9 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 
 ### Health-Fenster in UI-Tests
 
-`LeanHealthTimerUITests/HealthSheetHelper.swift` bündelt die Helfer für Health-Blätter (`dismissHealthSheetIfAny(until:)`, `dismissStartHealthSheetIfAny`, `handleProgramStartHealthPrompts`); UI-Tests nutzen sie, statt eigene Taps auf das Health-Fenster zu bauen.
+`LeanHealthTimerUITests/HealthSheetHelper.swift` bündelt die Helfer für Health-Blätter (`dismissHealthSheetIfAny(until:)`, `dismissStartHealthSheetIfAny`, `handleProgramStartHealthPrompts`); UI-Tests nutzen sie, statt eigene Taps auf das Health-Fenster zu bauen. Der Helfer bedient das Fenster in deutscher und englischer Simulatorsprache (#229).
+
+`Scripts/run-uitests.sh` wiederholt fehlgeschlagene Tests standardmäßig; `UITEST_NO_RETRY=1` schaltet das ab (Wiederholungen verdecken wackliges Grün), `UITEST_ITERATIONS=<n>` (nur zusammen mit `UITEST_NO_RETRY=1`) fährt n Durchläufe, jeder zählt (#229).
 
 ### Simulator
 
