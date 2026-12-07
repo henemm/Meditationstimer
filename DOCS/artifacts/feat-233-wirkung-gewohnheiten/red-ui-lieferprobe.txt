@@ -1,0 +1,59 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteStufenplanUITests/testStufe1Von3AusDerKette
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 12:09:46 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-07 12:09:47 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:09:47 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:09:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.KetteStufenplanUITests testStufe1Von3AusDerKette]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteStufenplanUITests testStufe1Von3AusDerKette] : failed: caught error: "ChainDelivery: s7-dehnen-einfuehren.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:10:37.284 xcodebuild[96360:134130988] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteStufenplanUITests testStufe1Von3AusDerKette]' failed (9.580 seconds).
+Test Suite 'KetteStufenplanUITests' failed at 2026-12-07 13:10:46.003.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:10:46.004.
+Test Suite 'Selected tests' failed at 2026-12-07 13:10:46.005.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteStufenplanUITests testStufe1Von3AusDerKette] : failed: caught error: "ChainDelivery: s7-dehnen-einfuehren.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:10:37.284 xcodebuild[96360:134130988] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteStufenplanUITests testStufe1Von3AusDerKette]' failed (9.580 seconds).
+Test Suite 'KetteStufenplanUITests' failed at 2026-12-07 13:10:46.003.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:10:46.004.
+Test Suite 'Selected tests' failed at 2026-12-07 13:10:46.005.
+
+EXIT=1

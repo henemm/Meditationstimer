@@ -121,4 +121,105 @@ final class ClaudeGewohnheitUITests: XCTestCase {
         openTrackerTab()
         assertHabitVisible(names.name, "nach Ruecknahme")
     }
+
+    // MARK: - #233 Schnitt 1, Bestand `tracker_create` am Bildschirm (AC-G16, E8)
+    //
+    // Die Statusanzeige jeder Gewohnheit traegt die Kennung `trackerStatus_<mode>` (`<mode>` = Rohwert des Modus aus der
+    // Lieferung: counter, yesNo, levels, awareness, avoidance). Die Zeile wird ueber den gelieferten Namen gefunden; die
+    // Statusanzeige ist die Kennung, die in der Hoehe am naechsten zum Namen steht. Zahlen werden aus Beschriftung und Wert
+    // gelesen, nie ein fester deutscher Text (CI laeuft englisch).
+
+    private func bestandDeliveryJSON(_ names: Names, extra: [String: Any]) -> String {
+        var item: [String: Any] = ["kind": "tracker", "itemId": names.itemId, "revision": 1, "name": names.name, "symbol": "💧"]
+        item.merge(extra) { _, new in new }
+        return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+                     "createdAt": "2026-12-07T10:15:00Z", "why": "UI-Test Bestand", "items": [item]])
+    }
+
+    /// Statusanzeige der Zeile mit dem Namen: Kennung und Text (Beschriftung und Wert), `nil` samt Meldung, wenn keine steht.
+    private func statusOfRow(named name: String, mode: String) -> (identifier: String, text: String)? {
+        let nameText = app.staticTexts[name]
+        let all = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'trackerStatus_'"))
+        guard all.count > 0 else {
+            XCTFail("Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_\(mode) neben \(name)")
+            return nil
+        }
+        let row = nameText.frame.midY
+        var best: XCUIElement?
+        var bestDistance = CGFloat.greatestFiniteMagnitude
+        for i in 0..<all.count {
+            let candidate = all.element(boundBy: i)
+            let distance = abs(candidate.frame.midY - row)
+            if distance < bestDistance { best = candidate; bestDistance = distance }
+        }
+        guard let status = best, bestDistance < 80 else {
+            XCTFail("Keine Statusanzeige in der Zeile von \(name) (naechste \(bestDistance) Punkte entfernt)")
+            return nil
+        }
+        let value = status.value as? String ?? ""
+        return (status.identifier, status.label + " " + value)
+    }
+
+    private func numbers(in text: String) -> [Int] { text.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) } }
+
+    /// Liefert die Gewohnheit, oeffnet die Tracker-Liste und gibt die Statusanzeige ihrer Zeile zurueck.
+    private func deliverAndReadStatus(mode: String, extra: [String: Any]) -> (identifier: String, text: String)? {
+        let names = makeNames()
+        launch(delivery: bestandDeliveryJSON(names, extra: extra), resetStore: true)
+        openTrackerTab()
+        assertHabitVisible(names.name, "nach Lieferung (Modus \(mode))")
+        return statusOfRow(named: names.name, mode: mode)
+    }
+
+    /// Verhalten: Eine Ja/Nein-Gewohnheit zeigt ihre Statusanzeige mit der Kennung `trackerStatus_yesNo`.
+    func testBestandJaNeinZeigtStatus() throws {
+        let status = try XCTUnwrap(deliverAndReadStatus(mode: "yesNo", extra: ["type": "good", "mode": "yesNo"]))
+        XCTAssertEqual(status.identifier, "trackerStatus_yesNo", "Kennung der Statusanzeige")
+        XCTAssertFalse(status.text.trimmingCharacters(in: .whitespaces).isEmpty, "Statusanzeige ist leer")
+    }
+
+    /// Verhalten: Eine Gewohnheit mit Stufen zeigt ihre Statusanzeige mit der Kennung `trackerStatus_levels`.
+    func testBestandStufenZeigtStatus() throws {
+        let levels: [[String: Any]] = [["name": "Ruhig", "icon": "✅", "effect": "success"],
+                                       ["name": "Unruhig", "icon": "⚠️", "effect": "needsGrace"],
+                                       ["name": "Schwer", "icon": "🔥", "effect": "breaksStreak"]]
+        let status = try XCTUnwrap(deliverAndReadStatus(mode: "levels", extra: ["type": "good", "mode": "levels", "levels": levels]))
+        XCTAssertEqual(status.identifier, "trackerStatus_levels", "Kennung der Statusanzeige")
+    }
+
+    /// Verhalten: Eine Bewusstseins-Gewohnheit (Saboteur) zeigt ihre Statusanzeige mit `trackerStatus_awareness`
+    /// und ohne Eintrag den Zaehler 0.
+    func testBestandBewusstseinZeigtStatus() throws {
+        let status = try XCTUnwrap(deliverAndReadStatus(mode: "awareness", extra: ["type": "saboteur", "mode": "awareness"]))
+        XCTAssertEqual(status.identifier, "trackerStatus_awareness", "Kennung der Statusanzeige")
+        XCTAssertTrue(numbers(in: status.text).contains(0), "Ohne Eintrag erwartet 0 bemerkt, Anzeige: '\(status.text)'")
+    }
+
+    /// Verhalten: Eine Vermeiden-Gewohnheit (Saboteur) zeigt ihre Statusanzeige mit `trackerStatus_avoidance`
+    /// und ohne Eintrag die Serie 0.
+    func testBestandVermeidenZeigtStatus() throws {
+        let status = try XCTUnwrap(deliverAndReadStatus(mode: "avoidance", extra: ["type": "saboteur", "mode": "avoidance"]))
+        XCTAssertEqual(status.identifier, "trackerStatus_avoidance", "Kennung der Statusanzeige")
+        XCTAssertTrue(numbers(in: status.text).contains(0), "Ohne Eintrag erwartet 0 Tage, Anzeige: '\(status.text)'")
+    }
+
+    /// Verhalten: Ein Zaehler mit `dailyGoal` 6 zeigt Stand 0 und Tagesziel 6 in der Statusanzeige (`trackerStatus_counter`).
+    func testBestandTagesZielZeigtZaehlerStand() throws {
+        let status = try XCTUnwrap(deliverAndReadStatus(mode: "counter", extra: ["type": "good", "mode": "counter", "dailyGoal": 6]))
+        XCTAssertEqual(status.identifier, "trackerStatus_counter", "Kennung der Statusanzeige")
+        let found = numbers(in: status.text)
+        XCTAssertTrue(found.contains(6), "Tagesziel 6 fehlt in der Statusanzeige: '\(status.text)'")
+        XCTAssertTrue(found.contains(0), "Zaehlerstand 0 fehlt in der Statusanzeige: '\(status.text)'")
+    }
+
+    /// Verhalten: Vier gelieferte Stufen erscheinen als Zahl 4 in der Statusanzeige (`trackerStatus_levels`).
+    func testBestandStufenZahlZeigtAnzahl() throws {
+        let levels: [[String: Any]] = [["name": "Eins", "icon": "1️⃣", "effect": "success"],
+                                       ["name": "Zwei", "icon": "2️⃣", "effect": "success"],
+                                       ["name": "Drei", "icon": "3️⃣", "effect": "needsGrace"],
+                                       ["name": "Vier", "icon": "4️⃣", "effect": "breaksStreak"]]
+        let status = try XCTUnwrap(deliverAndReadStatus(mode: "levels", extra: ["type": "good", "mode": "levels", "levels": levels]))
+        XCTAssertEqual(status.identifier, "trackerStatus_levels", "Kennung der Statusanzeige")
+        XCTAssertTrue(numbers(in: status.text).contains(4), "Die Zahl der Stufen (4) fehlt in der Statusanzeige: '\(status.text)'")
+    }
 }

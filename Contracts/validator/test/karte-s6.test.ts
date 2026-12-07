@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateDelivery } from '../src/index.ts';
-import { challenge, delivery, impulse, stage, tracker } from './helpers.ts';
+import { challenge, delivery, impulse, loadExamples, stage, tracker } from './helpers.ts';
 
 type Obj = Record<string, unknown>;
 
@@ -25,9 +25,18 @@ const card = (over: Obj = {}) => tracker({ mode: undefined, dailyGoal: undefined
 /** Verhalten: Eine Gewohnheit vom Typ saboteur mit Antwort Notiz kann die App nicht lesen (Notiz ist Ja/Nein, saboteur kennt das nicht): abgelehnt am Antwort-Typ. */
 test('saboteur mit Antwort note wird abgelehnt', () => rejects(card({ type: 'saboteur', answer: { type: 'note' }, fulfilled: { rule: 'entered' } }), '/items/0/answer/type'));
 
-/** Verhalten: saboteur mit Skala und good mit Skala oder Notiz bleiben gültig. */
-test('saboteur mit Skala sowie good mit Skala oder Notiz sind gültig', () => {
-  ok(card({ type: 'saboteur' }));
+/** Verhalten: Eine Gewohnheit vom Typ saboteur mit Skala wird abgelehnt (E1, #233): die App zeigt für saboteur keine Skala-Karte. Pfad ist der Typ, der Ausweg: good setzen oder answer weglassen. Die Datei unter invalid/ belegt es. */
+test('saboteur mit Skala wird abgelehnt', () => {
+  rejects(card({ type: 'saboteur' }), '/items/0/type');
+  const ex = loadExamples('invalid').find((e) => e.file === 'tracker-saboteur-scale.json');
+  assert.ok(ex, 'Contracts/deliveries/invalid/tracker-saboteur-scale.json fehlt');
+  const got = validateDelivery(ex.delivery, ex.context).errors.map((e) => e.path);
+  assert.ok(got.includes('/items/0/type'), `Fehler bei /items/0/type erwartet, gefunden: ${got.join(', ') || 'keiner'}`);
+  assert.ok(validateDelivery(ex.delivery, ex.context).errors.some((e) => /good/.test(e.hint) && /answer/.test(e.hint)), 'Ausweg nennt good und answer');
+});
+
+/** Verhalten: good mit Skala oder Notiz bleiben gültig. */
+test('good mit Skala oder Notiz sind gültig', () => {
   ok(card({ type: 'good' }));
   ok(card({ type: 'good', answer: { type: 'note' }, fulfilled: { rule: 'entered' } }));
 });

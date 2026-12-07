@@ -59,4 +59,113 @@ final class KetteGeruestUITests: XCTestCase {
         XCTAssertFalse(ChainDelivery.allFiles.contains(withoutDelivery), "Datei ohne delivery darf nicht im Satz stehen")
         XCTAssertEqual(ChainDelivery.allFiles, ChainDelivery.allFiles.sorted(), "Satz ist sortiert")
     }
+
+    // MARK: - #233 Schnitt 1 (AC-G3, AC-G4)
+
+    private let zehnGewohnheitenPaare = [
+        "s3-handy-beim-essen-weg.json", "s6-schlaf-check.json", "zusatz-s6-abendrueckblick.json", "zusatz-s6-dankbarkeit.json",
+        "s7-dehnen-einfuehren.json", "s8-meditation-einueben.json", "zusatz-s7-meditation-einueben.json",
+        "zusatz-s7-abendroutine.json", "zusatz-s8-bewegung-am-tag.json", "zusatz-s8-noalc.json",
+    ]
+
+    /// Tag als `yyyy-MM-dd` in Ortszeit, `offset` Tage ab heute.
+    private func dayString(offset: Int) -> String {
+        let cal = Calendar.current
+        let d = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: Date()))!
+        let c = cal.dateComponents([.year, .month, .day], from: d)
+        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+    }
+
+    private func challengeDelivery(id: String, revision: Int, startDate: String) -> [String: Any] {
+        ["format": "hhhaven.delivery/2", "deliveryId": "00000000-0000-4000-8000-000000000001", "source": "claude",
+         "createdAt": "2026-12-01T10:00:00Z", "why": "Geruest-Probe",
+         "items": [["kind": "challenge", "itemId": id, "revision": revision, "title": "Probe", "symbol": "T",
+                    "startDate": startDate, "marker": "unveraendert"]]]
+    }
+
+    /// Wegwerf-Paar mit festem `createdAt` (2026-12-01) und `startDate` = createdAt + `offset` Tage; Inhalt beliebig.
+    private func writeTempPair(offset: Int) throws -> (name: String, url: URL) {
+        let unique = UUID().uuidString.lowercased().prefix(8)
+        let id = "claude.zz-geruest-\(unique)"
+        let start = "2026-12-0\(1 + offset)"
+        let withdraw: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": "00000000-0000-4000-8000-000000000002",
+                                       "source": "claude", "createdAt": "2026-12-01T10:00:00Z", "why": "Geruest-Probe",
+                                       "items": [["kind": "withdrawal", "itemId": id]]]
+        let root: [String: Any] = [
+            "input": [:], "delivery": challengeDelivery(id: id, revision: 1, startDate: start),
+            "variants": [["name": "andere", "delivery": challengeDelivery(id: id, revision: 1, startDate: start)]],
+            "update": ["delivery": challengeDelivery(id: id, revision: 2, startDate: start)],
+            "withdraw": ["delivery": withdraw],
+        ]
+        let name = "zz-test-geruest-\(unique)-start.json"
+        let url = ChainDelivery.directory().appendingPathComponent(name)
+        try JSONSerialization.data(withJSONObject: root).write(to: url)
+        return (name, url)
+    }
+
+    private func parsed(_ item: ChainDelivery.Item) throws -> [String: Any] {
+        try XCTUnwrap(JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? [String: Any], "Lieferung nicht lesbar")
+    }
+
+    private func firstItem(_ delivery: [String: Any]) throws -> [String: Any] {
+        try XCTUnwrap((delivery["items"] as? [[String: Any]])?.first, "items[0] fehlt")
+    }
+
+    /// Verhalten (AC-G3, E3): `ChainDelivery(file, startDaysAgo: n)` setzt in `base`, `variant`, `update`, `withdraw` das
+    /// Startdatum auf heute minus n Tage und aendert sonst nur `deliveryId` (alles andere bleibt wie in der Datei).
+    /// Ein Wegwerf-Paar (festes `createdAt`) macht den Test unabhaengig vom Inhalt der echten Paare; es wird danach entfernt.
+    func testStartDaysAgoSetztNurStartdatumUndDeliveryId() throws {
+        let temp = try writeTempPair(offset: 1)
+        defer { try? FileManager.default.removeItem(at: temp.url) }
+        let original = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: temp.url)) as? [String: Any])
+
+        for n in [0, 3, 13] {
+            let pair = try ChainDelivery(temp.name, startDaysAgo: n)
+            let cases: [(String, ChainDelivery.Item, [String: Any])] = [
+                ("base", try pair.base(), try XCTUnwrap(original["delivery"] as? [String: Any])),
+                ("variant", try pair.variant("andere"),
+                 try XCTUnwrap((original["variants"] as? [[String: Any]])?.first?["delivery"] as? [String: Any])),
+                ("update", try pair.update(), try XCTUnwrap((original["update"] as? [String: Any])?["delivery"] as? [String: Any])),
+                ("withdraw", try pair.withdraw(), try XCTUnwrap((original["withdraw"] as? [String: Any])?["delivery"] as? [String: Any])),
+            ]
+            for (what, item, source) in cases {
+                let delivery = try parsed(item)
+                XCTAssertNotEqual(delivery["deliveryId"] as? String, source["deliveryId"] as? String, "\(what) n=\(n): deliveryId muss frisch sein")
+                var got = delivery
+                var want = source
+                got["deliveryId"] = "-"
+                want["deliveryId"] = "-"
+                var gotItem = try firstItem(got)
+                var wantItem = try firstItem(want)
+                if what != "withdraw" {
+                    XCTAssertEqual(gotItem["startDate"] as? String, dayString(offset: -n), "\(what) n=\(n): startDate")
+                    gotItem["startDate"] = "-"
+                    wantItem["startDate"] = "-"
+                }
+                got["items"] = [gotItem]
+                want["items"] = [wantItem]
+                XCTAssertEqual(got as NSDictionary, want as NSDictionary, "\(what) n=\(n): ausser deliveryId und startDate darf nichts abweichen")
+            }
+        }
+    }
+
+    /// Verhalten (AC-G3, E3): Ohne `startDaysAgo` bleibt der Versatz der Datei ab heute erhalten: Die Datei startet drei Tage
+    /// nach `createdAt`, also liefert `ChainDelivery` in `base`, `variant`, `update` den Start heute plus drei Tage.
+    func testOhneStartDaysAgoBleibtVersatzDerDatei() throws {
+        let temp = try writeTempPair(offset: 3)
+        defer { try? FileManager.default.removeItem(at: temp.url) }
+        let pair = try ChainDelivery(temp.name)
+        for (what, item) in [("base", try pair.base()), ("variant", try pair.variant("andere")), ("update", try pair.update())] {
+            let start = try firstItem(try parsed(item))["startDate"] as? String
+            XCTAssertEqual(start, dayString(offset: 3), "\(what): Versatz +3 der Datei muss ab heute erhalten bleiben")
+        }
+    }
+
+    /// Verhalten (AC-G4): `ChainDelivery.allFiles` enthaelt die zehn Paare der Gewohnheiten (sechs erweiterte, vier neue),
+    /// also alle, die jetzt ein `delivery` tragen.
+    func testAllFilesEnthaeltDieZehnGewohnheitenPaare() throws {
+        for name in zehnGewohnheitenPaare {
+            XCTAssertTrue(ChainDelivery.allFiles.contains(name), "\(name) fehlt im Satz (kein delivery oder Datei fehlt)")
+        }
+    }
 }

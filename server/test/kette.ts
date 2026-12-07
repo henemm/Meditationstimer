@@ -43,6 +43,10 @@ export function applyChange(input: Doc, change: Doc): Doc {
   else o[keys[keys.length - 1] as string] = deep(change.value);
   return out;
 }
+/** Platzhalter (TDD RED, #233): ersetzt Platzhalter „+N“ unter `startDate` durch day(N). Echte Logik folgt in der Umsetzung. */
+export function withStartDates(_value: unknown): any {
+  throw new Error("withStartDates: noch nicht umgesetzt");
+}
 /** Ersetzt Kennung, Lieferkennung und Zeitstempel durch feste Werte (der Dienst vergibt sie zufällig). */
 export function normalized(doc: Doc): Doc {
   const out = deep(doc);

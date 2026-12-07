@@ -879,12 +879,14 @@ test('Ziel-Tracker zeigt auf Übung derselben Lieferung: TARGET_UNKNOWN', () => 
   assert.deepEqual(run(delivery(items)), only('TARGET_UNKNOWN', `/items/1/stages/0/content/goal/trackerId`));
 });
 
-/** Verhalten: Ohne knownTrackers ist builtin.noalc unbekannt, mit Kontext bekannt. */
-test('knownTrackers fehlt: builtin.noalc ist unbekannt', () => {
+/** Verhalten: builtin.noalc ist als Ziel einer Stufe immer bekannt (E4, #233), mit und ohne Kontext; ein anderer unbekannter Tracker bleibt TARGET_UNKNOWN. */
+test('knownTrackers fehlt: builtin.noalc ist immer bekannt', () => {
   const ch = challenge({ stages: [goalStage(7, { type: 'tracker', trackerId: 'builtin.noalc' })] });
-  assert.deepEqual(run(delivery([ch])), only('TARGET_UNKNOWN', `${GS}/trackerId`));
-  assert.deepEqual(run(delivery([ch]), {}), only('TARGET_UNKNOWN', `${GS}/trackerId`));
+  assert.deepEqual(run(delivery([ch])), []);
+  assert.deepEqual(run(delivery([ch]), {}), []);
   assert.deepEqual(run(delivery([ch]), { knownTrackers: ['builtin.noalc'] } as unknown as Ctx), []);
+  const other = challenge({ stages: [goalStage(7, { type: 'tracker', trackerId: 'own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d' })] });
+  assert.deepEqual(run(delivery([other])), only('TARGET_UNKNOWN', `${GS}/trackerId`));
 });
 
 /** Verhalten: Ziel-Stufe ohne goal -> FIELD_MISSING am goal. */

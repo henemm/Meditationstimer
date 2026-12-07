@@ -1,0 +1,160 @@
+//
+//  ClaudeTrackerWirkungTests.swift
+//  LeanHealthTimerTests
+//
+//  TDD RED #233 (S12 Schnitt 1, Epic #160), AC-G17 / Entscheidung E6: `joker`, `dayStartHour` und `fulfilled.rule entered`
+//  wirken im VERHALTEN (nicht nur im Annehmen). Spec: DOCS/specs/features/feature-233-wirkung-gewohnheiten.md.
+//
+//  Kein App-Code noetig: Die Lieferung geht ueber den echten Annahme-Weg (ClaudeDelivery.read -> ClaudeStore.apply ->
+//  ClaudeTrackerGateway), danach rechnet der Streak-/Tageskern der App. Diese Tests koennen schon gruen starten; das ist
+//  dann der Befund ("Wirkung belegt, kein Fehler"), nichts ist kuenstlich rot gemacht.
+//
+//  Feste Daten (Dezember 2026, Europe/Berlin), keine Uhr, ausser beim Streak: `StreakCalculator` rechnet ab `Date()`,
+//  deshalb haengen dort die Eintraege an den letzten Tagen (jeweils 12 Uhr).
+//
+
+import XCTest
+import SwiftData
+@testable import Lean_Health_Timer
+
+@MainActor
+final class ClaudeTrackerWirkungTests: XCTestCase {
+
+    private var container: ModelContainer!
+    private var context: ModelContext!
+
+    override func setUp() async throws {
+        try await super.setUp()
+        container = try CardTestSupport.makeContainer()
+        context = ModelContext(container)
+    }
+
+    override func tearDown() async throws {
+        context = nil
+        container = nil
+        try await super.tearDown()
+    }
+
+    // MARK: - Annahme ueber den echten Weg
+
+    /// Nimmt eine Lieferung (Beispieldatei mit Aenderungen am ersten Eintrag) ueber den echten Weg an, liefert den Tracker.
+    private func apply(_ file: String, itemId: String, edit: (inout [String: Any]) -> Void) throws -> Tracker {
+        var raw = try CardTestSupport.rawDelivery(file)
+        raw["deliveryId"] = UUID().uuidString.lowercased()
+        var items = try XCTUnwrap(raw["items"] as? [[String: Any]])
+        items[0]["itemId"] = itemId
+        edit(&items[0])
+        raw["items"] = items
+        let delivery = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
+        let suite = "ClaudeTrackerWirkungTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
+        let result = ClaudeStore.apply(delivery, in: defaults, lastSnapshotAt: nil, now: Date(timeIntervalSince1970: 1_800_000_000),
+                                       center: NotificationCenter(), trackerGateway: ClaudeTrackerGateway(context: context))
+        XCTAssertEqual(result, .applied, "\(file) muss angenommen werden")
+        let all = try context.fetch(FetchDescriptor<Tracker>())
+        return try XCTUnwrap(all.first { $0.claudeOrigin?.itemId == itemId }, "Tracker \(itemId) fehlt")
+    }
+
+    /// Stufen-Gewohnheit (`tracker-levels-full.json`): Stufe 0 = Erfolg ("Ruhig"), Stufe 1 = Gnade ("Unruhig").
+    private func levelsTracker(itemId: String, joker: [String: Int]?, dayStartHour: Int?) throws -> Tracker {
+        try apply("tracker-levels-full.json", itemId: itemId) { item in
+            item.removeValue(forKey: "joker")
+            item.removeValue(forKey: "dayStartHour")
+            if let joker { item["joker"] = joker }
+            if let dayStartHour { item["dayStartHour"] = dayStartHour }
+        }
+    }
+
+    // MARK: - joker
+
+    /// Verhalten (AC-G17): Gleiche Eintraege, anderer Streak. Vor drei Tagen und vorgestern Erfolg, gestern "Gnade", heute Erfolg:
+    /// Ohne `joker` reisst die Serie an der Gnade-Stufe (Streak 1 heute). Mit `joker` (alle 2 Tage einen verdient, hoechstens 3)
+    /// heilt ein verdienter Joker die Gnade-Stufe (Streak 4). Der gelieferte `joker` kommt am Tracker an.
+    func testJokerAendertStreakBeiGleichenEintraegen() throws {
+        let ohne = try levelsTracker(itemId: "claude.wirkung-ohne-joker", joker: nil, dayStartHour: nil)
+        let mit = try levelsTracker(itemId: "claude.wirkung-mit-joker", joker: ["earnEveryDays": 2, "maxOnHand": 3], dayStartHour: nil)
+        XCTAssertNil(ohne.rewardConfig, "Ohne gelieferten joker darf der Tracker keinen haben")
+        let config = try XCTUnwrap(mit.rewardConfig, "Der gelieferte joker kommt nicht am Tracker an")
+        XCTAssertEqual(config.earnEveryDays, 2)
+        XCTAssertEqual(config.maxOnHand, 3)
+
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        func noon(_ daysAgo: Int) -> Date {
+            let day = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
+            return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day)!
+        }
+        let entries: [(daysAgo: Int, level: Int)] = [(3, 0), (2, 0), (1, 1), (0, 0)]   // 0 = Erfolg, 1 = Gnade
+        func streak(_ t: Tracker) -> Int {
+            let logs = entries.map { TrackerLog(timestamp: noon($0.daysAgo), value: $0.level, tracker: t) }
+            return StreakCalculator(calendar: calendar).calculate(
+                logs: logs, valueType: t.effectiveValueType, successCondition: t.effectiveSuccessCondition,
+                dayAssignment: t.effectiveDayAssignment, rewardConfig: t.rewardConfig).currentStreak
+        }
+        XCTAssertEqual(streak(ohne), 1, "Ohne joker reisst die Serie an der Gnade-Stufe")
+        XCTAssertEqual(streak(mit), 4, "Mit joker heilt ein verdienter Joker die Gnade-Stufe")
+    }
+
+    // MARK: - dayStartHour
+
+    /// Verhalten (AC-G17): Derselbe Zeitstempel (3. Dezember 2026, 22:30) gehoert mit `dayStartHour` 23 noch zum Vortag (2.),
+    /// ohne `dayStartHour` zum 3.; ein Eintrag um 23:30 gehoert in beiden Faellen zum 3.
+    func testDayStartHourVerschiebtDenTag() throws {
+        let ohne = try levelsTracker(itemId: "claude.wirkung-ohne-tagesgrenze", joker: nil, dayStartHour: nil)
+        let mit = try levelsTracker(itemId: "claude.wirkung-mit-tagesgrenze", joker: nil, dayStartHour: 23)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        func at(_ day: Int, _ hour: Int, _ minute: Int) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+        }
+        let second = calendar.startOfDay(for: at(2, 12, 0)), third = calendar.startOfDay(for: at(3, 12, 0))
+
+        XCTAssertEqual(ohne.effectiveDayAssignment.assignedDay(for: at(3, 22, 30), calendar: calendar), third,
+                       "Ohne dayStartHour zaehlt 22:30 zum selben Kalendertag")
+        XCTAssertEqual(mit.effectiveDayAssignment.assignedDay(for: at(3, 22, 30), calendar: calendar), second,
+                       "Mit dayStartHour 23 gehoert 22:30 noch zum Vortag")
+        XCTAssertEqual(mit.effectiveDayAssignment.assignedDay(for: at(3, 23, 30), calendar: calendar), third,
+                       "Mit dayStartHour 23 beginnt der neue Tag um 23 Uhr")
+    }
+
+    // MARK: - fulfilled.rule entered
+
+    /// Verhalten (AC-G17): Die Erfuellt-Regel `entered` wirkt wie eine fehlende Regel (Vorgabe: jeder Eintrag zaehlt). Gleiche
+    /// Eintraege (Skalenwert 1 an zwei Tagen, Wochenrhythmus 3) ergeben mit `entered` und ohne `fulfilled` dieselbe Woche.
+    func testEnteredGleichFehlendeFulfilledRegel() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        calendar.firstWeekday = 2
+        func at(_ day: Int, _ hour: Int = 10) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+        }
+        let t = try CardTestSupport.applyExample("tracker-dehnen-zweimal-die-woche.json", context: context)
+        for d in [7, 8] { context.insert(TrackerLog(timestamp: at(d), value: 1, note: nil, tracker: t)) }
+        try context.save()
+
+        func setFulfilled(_ fulfilled: [String: Any]?) throws {
+            let origin = try XCTUnwrap(t.claudeOrigin)
+            var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(origin)) as? [String: Any])
+            var card = try XCTUnwrap(json["card"] as? [String: Any])
+            card["rhythm"] = ["unit": "week", "times": 3]
+            if let fulfilled { card["fulfilled"] = fulfilled } else { card.removeValue(forKey: "fulfilled") }
+            json["card"] = card
+            t.claudeOrigin = try JSONDecoder().decode(ClaudeOrigin.self, from: JSONSerialization.data(withJSONObject: json))
+        }
+        func week() throws -> WeekRhythm.Progress {
+            let item = try XCTUnwrap(ChallengeTodayState.cardItems(trackers: [t], today: at(9, 20), calendar: calendar).first)
+            return try XCTUnwrap(item.week)
+        }
+
+        try setFulfilled(["rule": "entered"])
+        let entered = try week()
+        try setFulfilled(nil)
+        let fehlend = try week()
+        XCTAssertEqual(entered.done, 2, "Zwei Eintraege mit Skalenwert 1 zaehlen mit entered")
+        XCTAssertEqual(fehlend.done, entered.done, "entered und fehlende Regel zaehlen gleich viele Tage")
+        XCTAssertEqual(fehlend.marks, entered.marks, "entered und fehlende Regel setzen dieselben Tagespunkte")
+        XCTAssertEqual(fehlend.reached, entered.reached)
+    }
+}

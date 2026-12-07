@@ -42,6 +42,8 @@ struct ChainDelivery {
     }
 
     let fileName: String
+    /// #233 Schnitt 1 (E3), Platzhalter der roten Phase: Wert wird nur gemerkt, noch nicht auf `startDate` angewendet.
+    let startDaysAgo: Int?
     private let root: [String: Any]
 
     static func directory(file: StaticString = #filePath) -> URL {
@@ -49,8 +51,9 @@ struct ChainDelivery {
             .appendingPathComponent("../Contracts/deliveries/vertrag").standardized
     }
 
-    init(_ fileName: String, file: StaticString = #filePath) throws {
+    init(_ fileName: String, startDaysAgo: Int? = nil, file: StaticString = #filePath) throws {
         self.fileName = fileName
+        self.startDaysAgo = startDaysAgo
         let url = ChainDelivery.directory(file: file).appendingPathComponent(fileName)
         guard let data = try? Data(contentsOf: url) else {
             throw ChainError("\(fileName): Datei fehlt unter \(url.path)")

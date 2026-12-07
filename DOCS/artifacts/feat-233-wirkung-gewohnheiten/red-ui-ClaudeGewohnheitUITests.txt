@@ -1,0 +1,123 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ClaudeGewohnheitUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 12:18:46 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 12:18:46 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:18:46 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:18:47 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 12:18:48 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus]' started.
+2026-12-07 13:19:10.881 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_awareness neben UITest Gewohnheit f86534
+2026-12-07 13:19:50.298 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus]' failed (46.064 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus]' started.
+2026-12-07 13:19:56.475 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_yesNo neben UITest Gewohnheit ba7fa1
+2026-12-07 13:20:21.900 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus]' failed (31.522 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl]' started.
+2026-12-07 13:20:27.993 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_levels neben UITest Gewohnheit 8ffee0
+2026-12-07 13:20:53.401 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl]' failed (31.415 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus]' started.
+2026-12-07 13:20:59.411 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_levels neben UITest Gewohnheit aa0efa
+2026-12-07 13:21:24.685 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus]' failed (31.368 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand]' started.
+2026-12-07 13:21:30.780 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_counter neben UITest Gewohnheit c4e334
+2026-12-07 13:21:56.098 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand]' failed (31.431 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus]' started.
+2026-12-07 13:22:02.218 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_avoidance neben UITest Gewohnheit 7e1773
+2026-12-07 13:22:27.668 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus]' failed (31.358 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGelieferteGewohnheitErscheintOhneKennzeichen]' started.
+2026-12-07 13:22:33.563 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:22:58.934 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGelieferteGewohnheitErscheintOhneKennzeichen]' passed (31.596 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGewohnheitBleibtNachRuecknahmeSichtbar]' started.
+2026-12-07 13:23:05.162 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:23:30.709 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:23:56.204 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGewohnheitBleibtNachRuecknahmeSichtbar]' passed (57.126 seconds).
+Test Suite 'ClaudeGewohnheitUITests' failed at 2026-12-07 13:24:02.275.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:24:02.279.
+Test Suite 'Selected tests' failed at 2026-12-07 13:24:02.279.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 13:19:10.881 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_awareness neben UITest Gewohnheit f86534
+2026-12-07 13:19:50.298 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus]' failed (46.064 seconds).
+2026-12-07 13:19:56.475 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_yesNo neben UITest Gewohnheit ba7fa1
+2026-12-07 13:20:21.900 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus]' failed (31.522 seconds).
+2026-12-07 13:20:27.993 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_levels neben UITest Gewohnheit 8ffee0
+2026-12-07 13:20:53.401 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl]' failed (31.415 seconds).
+2026-12-07 13:20:59.411 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_levels neben UITest Gewohnheit aa0efa
+2026-12-07 13:21:24.685 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus]' failed (31.368 seconds).
+2026-12-07 13:21:30.780 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_counter neben UITest Gewohnheit c4e334
+2026-12-07 13:21:56.098 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand]' failed (31.431 seconds).
+2026-12-07 13:22:02.218 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ClaudeGewohnheitUITests.swift:144: error: -[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus] : failed - Keine Statusanzeige (trackerStatus_*) im Reiter; erwartet trackerStatus_avoidance neben UITest Gewohnheit 7e1773
+2026-12-07 13:22:27.668 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus]' failed (31.358 seconds).
+2026-12-07 13:22:33.563 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:22:58.934 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:23:05.162 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:23:30.709 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 13:23:56.204 xcodebuild[7360:134204870] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'ClaudeGewohnheitUITests' failed at 2026-12-07 13:24:02.275.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:24:02.279.
+Test Suite 'Selected tests' failed at 2026-12-07 13:24:02.279.
+
+EXIT=1

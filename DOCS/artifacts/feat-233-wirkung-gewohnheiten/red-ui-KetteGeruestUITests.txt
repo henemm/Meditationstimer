@@ -1,0 +1,107 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteGeruestUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 12:11:33 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 12:11:33 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 12:11:34 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:11:35 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s3-handy-beim-essen-weg.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s6-schlaf-check.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s6-abendrueckblick.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s6-dankbarkeit.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s7-dehnen-einfuehren.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s8-meditation-einueben.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s7-meditation-einueben.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s7-abendroutine.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s8-bewegung-am-tag.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s8-noalc.json fehlt im Satz (kein delivery oder Datei fehlt)
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare]' failed (0.508 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' started.
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' passed (0.045 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:160: error: -[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei] : XCTAssertEqual failed: ("Optional("2026-12-04")") is not equal to ("Optional("2026-12-10")") - base: Versatz +3 der Datei muss ab heute erhalten bleiben
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:160: error: -[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei] : XCTAssertEqual failed: ("Optional("2026-12-04")") is not equal to ("Optional("2026-12-10")") - variant: Versatz +3 der Datei muss ab heute erhalten bleiben
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:160: error: -[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei] : XCTAssertEqual failed: ("Optional("2026-12-04")") is not equal to ("Optional("2026-12-10")") - update: Versatz +3 der Datei muss ab heute erhalten bleiben
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei]' failed (0.038 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-07")") - base n=0: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-07")") - variant n=0: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-07")") - update n=0: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-04")") - base n=3: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-04")") - variant n=3: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-04")") - update n=3: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-11-24")") - base n=13: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-11-24")") - variant n=13: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-11-24")") - update n=13: startDate
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId]' failed (0.038 seconds).
+Test Suite 'KetteGeruestUITests' failed at 2026-12-07 13:11:57.138.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:11:57.139.
+Test Suite 'Selected tests' failed at 2026-12-07 13:11:57.139.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s3-handy-beim-essen-weg.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s6-schlaf-check.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s6-abendrueckblick.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s6-dankbarkeit.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s7-dehnen-einfuehren.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - s8-meditation-einueben.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s7-meditation-einueben.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s7-abendroutine.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s8-bewegung-am-tag.json fehlt im Satz (kein delivery oder Datei fehlt)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:168: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare] : XCTAssertTrue failed - zusatz-s8-noalc.json fehlt im Satz (kein delivery oder Datei fehlt)
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieZehnGewohnheitenPaare]' failed (0.508 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:160: error: -[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei] : XCTAssertEqual failed: ("Optional("2026-12-04")") is not equal to ("Optional("2026-12-10")") - base: Versatz +3 der Datei muss ab heute erhalten bleiben
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:160: error: -[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei] : XCTAssertEqual failed: ("Optional("2026-12-04")") is not equal to ("Optional("2026-12-10")") - variant: Versatz +3 der Datei muss ab heute erhalten bleiben
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:160: error: -[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei] : XCTAssertEqual failed: ("Optional("2026-12-04")") is not equal to ("Optional("2026-12-10")") - update: Versatz +3 der Datei muss ab heute erhalten bleiben
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei]' failed (0.038 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-07")") - base n=0: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-07")") - variant n=0: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-07")") - update n=0: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-04")") - base n=3: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-04")") - variant n=3: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-12-04")") - update n=3: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-11-24")") - base n=13: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-11-24")") - variant n=13: startDate
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:141: error: -[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId] : XCTAssertEqual failed: ("Optional("2026-12-02")") is not equal to ("Optional("2026-11-24")") - update n=13: startDate
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId]' failed (0.038 seconds).
+Test Suite 'KetteGeruestUITests' failed at 2026-12-07 13:11:57.138.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:11:57.139.
+Test Suite 'Selected tests' failed at 2026-12-07 13:11:57.139.
+
+EXIT=1
