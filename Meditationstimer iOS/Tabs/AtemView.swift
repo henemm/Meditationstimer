@@ -190,10 +190,14 @@ enum AtemView {
         }
     }
 
-    /// Ende der Live Activity: Start plus Gesamtdauer aller Abschnitte.
-    /// `held`: gehaltene Sekunden bisheriger "Halten bis Tippen" (#163).
-    static func liveActivityEndDate(start: Date, preset: Preset, held: Int = 0) -> Date {
-        start.addingTimeInterval(TimeInterval(preset.totalSeconds + held))
+    /// #235: Schlussgong nur bei natuerlichem Ende; `endGong` false = endet still, fehlt = Gong.
+    static func endGongPlays(manual: Bool, endGong: Bool?) -> Bool {
+        !manual && endGong != false
+    }
+
+    /// #235: Klang einer Glocke fuers Klangprotokoll: `takt:soft` (leise) oder `takt:normal`.
+    static func bellSound(soft: Bool?) -> String {
+        soft == true ? "takt:soft" : "takt:normal"
     }
 
     /// #202: Abschnittszeile "Abschnitt x von y · Name" (Abspieler und Sperrbildschirm). Name: Halten, Titel, Stille, Muster (#211).
@@ -376,6 +380,8 @@ enum AtemView {
                     HStack(alignment: .center, spacing: 14) {
                         Text(preset.emoji)
                             .font(.system(size: 42))
+                            .accessibilityLabel(preset.emoji)  // #235: Kennung fuer Tests, Label = Symbol
+                            .accessibilityIdentifier("atem.row.\(preset.name).symbol")
                         VStack(alignment: .leading, spacing: 4) {
                             Text(preset.name)
                                 .font(.system(size: 22, weight: .bold))
@@ -514,6 +520,8 @@ enum AtemView {
                                     .foregroundStyle(.secondary)
                                 Text(description)
                                     .font(.body)
+                                    .accessibilityLabel(description)  // #235: Kennung fuer Tests
+                                    .accessibilityIdentifier("atem.row.\(preset.name).infoText")
                             }
                         }
 
@@ -566,6 +574,7 @@ enum AtemView {
         @State private var holds: [Int] = []  // #163: gehaltene Sekunden je Halten
         #if DEBUG
         @State private var liveProbe = ""  // #202: zuletzt an die Live Activity gesendete Felder (nur UI-Test)
+        @State private var bellProbe: [String] = []  // #235: Klangprotokoll, alle gespielten Glocken der Sitzung
         #endif
 
         // GongPlayer instance
@@ -626,13 +635,21 @@ enum AtemView {
             return live
         }
 
+        /// Spielt eine Glocke "takt" und vermerkt sie im Klangprotokoll (#211, #235).
+        private func playBell(soft: Bool?) {
+            gong.play(named: "takt", soft: soft == true)
+            #if DEBUG
+            bellProbe.append(AtemView.bellSound(soft: soft))
+            #endif
+        }
+
         /// Startet den ersten Schritt des Ablaufs (#162).
         func startFirstStep() {
             let spec = FlowSpec(preset)
             cursor = FlowCursor(section: 0, round: 0, step: 0)
             var step = cursor.step(in: spec)
             if step.cue == .bell, let next = cursor.next(in: spec) {  // #211: Glocke am Anfang, dann Stille
-                gong.play(named: "takt", soft: step.soft == true)
+                playBell(soft: step.soft)
                 cursor = next
                 step = next.step(in: spec)
             }
@@ -669,7 +686,7 @@ enum AtemView {
                 VStack(spacing: 12) {
                     if !finished {
                         Text(preset.name).font(.headline)
-                        PhaseProgressView(preset: preset, cursor: $cursor, phaseEndFired: $phaseEndFired, finished: $finished, holds: $holds, phaseStart: $phaseStart, phaseDuration: $phaseDuration, gong: gong, soundTheme: soundTheme, sessionStart: sessionStart, sessionTotal: sessionTotal, onPhaseChanged: onPhaseChanged)
+                        PhaseProgressView(preset: preset, cursor: $cursor, phaseEndFired: $phaseEndFired, finished: $finished, holds: $holds, phaseStart: $phaseStart, phaseDuration: $phaseDuration, gong: gong, soundTheme: soundTheme, sessionStart: sessionStart, sessionTotal: sessionTotal, onPhaseChanged: onPhaseChanged, playBell: playBell)
                     } else {
                         VStack {
                             Image(systemName: "checkmark.circle.fill").font(.system(size: 40))
@@ -701,7 +718,7 @@ enum AtemView {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
                         .accessibilityIdentifier("atem.session.liveStep")
-                        .accessibilityValue(liveProbe)
+                        .accessibilityValue(liveProbe + "|bells=" + bellProbe.joined(separator: ","))
                 }
                 #endif
             }
@@ -772,6 +789,7 @@ enum AtemView {
             let sessionStart: Date
             let sessionTotal: TimeInterval
             let onPhaseChanged: (Phase) -> Void
+            let playBell: (Bool?) -> Void  // #235: Glocke samt Klangprotokoll
 
             @State private var currentTime: Date = Date()
             @State private var timer: Timer?
@@ -1026,7 +1044,7 @@ enum AtemView {
                 phaseStart = Date()
                 phaseDuration = Double(step.seconds)
                 // #211: Glocke "takt" (Dauer 0, sofort weiter), Stille ohne Ton
-                if step.cue == .bell { gong.play(named: "takt", soft: step.soft == true); advance(); return }
+                if step.cue == .bell { playBell(step.soft); advance(); return }
                 if step.cue != .rest { gong.play(named: soundName(for: Phase(step.cue))) }
                 // Notify about phase change for Live Activity update
                 onPhaseChanged(Phase(step.cue))
@@ -1064,7 +1082,7 @@ enum AtemView {
 
             // 3. End-Gong nur bei natürlichem Ende (nicht beim manuellen Abbrechen)
             // IMPORTANT: Use completion handler + delayed audio stop (exactly like OffenView)
-            if !manual, preset.endGong != false {  // #211: endGong false = endet still
+            if AtemView.endGongPlays(manual: manual, endGong: preset.endGong) {  // #211: endGong false = endet still
                 gong.play(named: "gong-ende") {
                     // Completion handler: called after gong finishes playing
                     self.pendingEndStop?.cancel()

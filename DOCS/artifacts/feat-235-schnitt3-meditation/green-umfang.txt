@@ -1,0 +1,55 @@
+     36  Meditationstimer iOS/Tabs/AtemView.swift
+     17  Meditationstimer iOS/LiveActivityController.swift
+     49  Meditationstimer iOS/MeditationActivityAttributes.swift
+     56  MeditationstimerWidget/MeditationstimerWidgetLiveActivity.swift
+     App-Code gesamt: 158 Zeilen (Grenze 250)
+ok   App-Code geändert
+ok   Umfang höchstens 250 Zeilen
+     geänderte App-Dateien: 4 (Grenze 5)
+ok   höchstens 5 App-Dateien
+ok   nur Dateien der Scope-Tabelle
+ok   unverändert: server/test/kette.ts
+ok   unverändert: server/test/kette-geruest.test.ts
+ok   unverändert: LeanHealthTimerUITests/ChainDelivery.swift
+ok   unverändert: LeanHealthTimerUITests/KetteUITestCase.swift
+ok   unverändert: Meditationstimer iOS/Tabs/WorkoutProgramsView.swift
+ok   unverändert: server/test/vertrag.test.ts
+ok   unverändert: Scripts/test-vertrag.sh
+ok   unverändert: LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderListUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderLieferungUITests.swift
+ok   unverändert: LeanHealthTimerUITests/DeleteConfirmHelper.swift
+ok   unverändert: LeanHealthTimerUITests/HealthSheetHelper.swift
+ok   unverändert: server/src
+ok   unverändert: Contracts/deliveries/vertrag/s1-*.json
+ok   unverändert: Contracts/deliveries/vertrag/zusatz-s1-*.json
+ok   unverändert: Contracts/deliveries/vertrag/s10-*.json
+ok   unverändert: Contracts/deliveries/valid/*
+ok   unverändert: Contracts/deliveries/invalid/*
+ok   unverändert: LeanHealthTimerUITests/Reminder*
+ok   unverändert: LeanHealthTimerTests/Reminder*
+ok   unverändert: LeanHealthTimerTests/ClaudeReminder*
+ok   unverändert: LeanHealthTimerTests/SmartReminderEngine*
+ok   unverändert: Meditationstimer-iOS-Info.plist
+ok   unverändert: MeditationstimerWidget/Info.plist
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+ok   keine neue oder geänderte Audio-Datei
+ok   keine neue Abhängigkeit
+ok   liveActivityEndDate in App-Code und Tests: 0 Funde
+ok   LeanHealthTimerUITests/MeditationSatzUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/MeditationSatzUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   LeanHealthTimerUITests/KetteMeditationAnzeigeUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KetteMeditationAnzeigeUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   LeanHealthTimerUITests/KetteMeditationAblaufUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KetteMeditationAblaufUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   LeanHealthTimerUITests/KetteMeditationKlangUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KetteMeditationKlangUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   LeanHealthTimerUITests/KetteMeditationNeustartUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KetteMeditationNeustartUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   LeanHealthTimerUITests/KetteMeditationAendernUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KetteMeditationAendernUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+ok   server/test/kette-meditation.test.ts vorhanden
+ok   14 Meditations-Paare unter Contracts/deliveries/vertrag/
+ALLE PRÜFUNGEN BESTANDEN
