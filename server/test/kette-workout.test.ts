@@ -72,7 +72,7 @@ test("testKetteHuefteOeffnenInputErzeugtDelivery", async (t) => {
 
 // ---------- 2. Varianten: jede wird angenommen und ergibt ihr delivery ----------
 
-async function variantsChain(t: T, file: string, names: string[]): Promise<void> {
+async function variantsChain(t: T, file: string, names: string[], tool = TOOL): Promise<void> {
   const pool = await migrated(t);
   const probe = pair(file);
   const variants = variantsOf(file);
@@ -80,7 +80,7 @@ async function variantsChain(t: T, file: string, names: string[]): Promise<void>
   const ids = new Set<string>([probe.delivery?.items?.[0]?.itemId]);
   for (const [n, v] of variants.entries()) {
     const account = `variante-${n}`;
-    const answer = await accepted(t, pool, TOOL, applyChange(probe.input, v.change), account);
+    const answer = await accepted(t, pool, tool, applyChange(probe.input, v.change), account);
     assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId, account)), normalized(v.delivery), `${file} / ${v.name}`);
     ids.add(v.delivery.items[0].itemId);
   }
@@ -204,4 +204,125 @@ test("testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die
     const answer = await accepted(t, pool, TOOL, applyChange(probe.input, v.change), account);
     assert.equal((await storedDoc(pool, answer.deliveryId, account)).format, V1, name);
   }
+});
+
+// ---------- 5. Eigene Übung (exercise_define) und Programm, das sie verwendet (Spec Abschnitt 7) ----------
+
+const EX_TOOL = "exercise_define";
+const UEBUNG_FILE = "zusatz-s1-uebung-wandengel.json";
+const PROGRAMM_FILE = "zusatz-s1-programm-eigene-uebung.json";
+const uebung = (): Doc => pair(UEBUNG_FILE);
+const STEP_EXERCISE = "steps.0.exerciseId";
+
+test("testKetteUebungWandengelInputErzeugtDelivery", async (t) => {
+  await chainOf(t, EX_TOOL, UEBUNG_FILE);
+});
+
+test("testKetteVariantenUebungErzeugenDelivery: sechs Varianten, je genau ein change", async (t) => {
+  await variantsChain(t, UEBUNG_FILE, ["name", "name-en", "kategorie", "wirkung", "anleitung", "notizen"], EX_TOOL);
+  const probe = uebung();
+  assert.ok(!("nameEn" in probe.input) && !("notes" in probe.input), "Basis trägt weder nameEn noch notes (fehlt / gesetzt)");
+});
+
+test("testKetteUpdateUebungErzeugtDelivery: item_update mit gleichem Namen ergibt update.delivery (Revision 2)", async (t) => {
+  const pool = await migrated(t);
+  const probe = uebung();
+  assert.ok(probe.update, `${UEBUNG_FILE}: update fehlt`);
+  assert.equal(probe.update.input.fields.name, probe.input.name, "update behält den Namen (keine Dublette, vgl. valid/exercise-update-same-name.json)");
+  const first = await accepted(t, pool, EX_TOOL, probe.input);
+  const answer = await accepted(t, pool, "item_update", { itemId: first.itemId, ...probe.update.input });
+  assert.equal(answer.revision, 2);
+  assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId)), normalized(probe.update.delivery));
+  assert.equal(probe.update.delivery.items[0].itemId, probe.delivery.items[0].itemId, "update trägt die itemId der ersten Lieferung");
+});
+
+test("testKetteWithdrawUebungErzeugtDelivery: item_withdraw einer von der App abgeholten Übung ergibt withdraw.delivery", async (t) => {
+  const pool = await migrated(t);
+  const probe = uebung();
+  assert.ok(probe.withdraw, `${UEBUNG_FILE}: withdraw fehlt`);
+  const first = await accepted(t, pool, EX_TOOL, probe.input);
+  assert.equal((await claimDelivery(pool, HENNING, randomUUID(), new Date(), BOTH))?.deliveryId, first.deliveryId, "App holt die Übung ab");
+  const answer = await accepted(t, pool, "item_withdraw", { itemId: first.itemId, ...probe.withdraw.input });
+  const doc = await storedDoc(pool, answer.deliveryId);
+  assert.deepEqual(doc.items, [{ kind: "withdrawal", itemId: first.itemId }]);
+  assert.deepEqual(normalized(doc), normalized(probe.withdraw.delivery));
+  assert.equal(probe.withdraw.delivery.items[0].itemId, probe.delivery.items[0].itemId, "withdraw trägt die itemId der ersten Lieferung");
+});
+
+/** Eingabe der Übung je fester Kennung des Übungs-Paars (Basis und jede Variante). */
+function exerciseInputs(): Map<string, Doc> {
+  const probe = uebung();
+  assert.ok(probe.delivery, `${UEBUNG_FILE}: delivery fehlt`);
+  const out = new Map<string, Doc>([[probe.delivery.items[0].itemId, probe.input]]);
+  for (const v of variantsOf(UEBUNG_FILE)) {
+    assert.ok(v.delivery, `${UEBUNG_FILE} / ${v.name}: delivery fehlt`);
+    out.set(v.delivery.items[0].itemId, applyChange(probe.input, v.change));
+  }
+  return out;
+}
+/** Liefert erst die Übung, auf die der erste Schritt zeigt, dann das Programm. Der Dienst vergibt die Kennung der Übung
+ *  zufällig: im Aufruf steht die echte, im Rückgabewert `doc` wieder die feste Kennung des Paars (wie `normalized`). */
+async function programAfterExercise(t: T, pool: pg.Pool, input: Doc, account = HENNING): Promise<{ exercise: Doc; program: Doc; doc: Doc }> {
+  const pairId = input.steps[0].exerciseId as string;
+  const exerciseInput = exerciseInputs().get(pairId);
+  assert.ok(exerciseInput, `${PROGRAMM_FILE}: ${pairId} ist keine Kennung aus ${UEBUNG_FILE}`);
+  const exercise = await accepted(t, pool, EX_TOOL, exerciseInput, account);
+  const program = await accepted(t, pool, TOOL, applyChange(input, { path: STEP_EXERCISE, value: exercise.itemId }), account);
+  const doc = await storedDoc(pool, program.deliveryId, account);
+  assert.equal(doc.items[0].steps[0].exerciseId, exercise.itemId, "Schritt zeigt auf die gelieferte Übung");
+  doc.items[0].steps[0].exerciseId = pairId;
+  return { exercise, program, doc };
+}
+
+test("testKetteProgrammEigeneUebungInputErzeugtDelivery: program_create nach vorheriger Übungslieferung", async (t) => {
+  const pool = await migrated(t);
+  const probe = pair(PROGRAMM_FILE);
+  assert.equal(probe.input.steps[0].exerciseId, uebung().delivery?.items?.[0]?.itemId, "Schritt zeigt auf die Basis des Übungs-Paars");
+  const { doc } = await programAfterExercise(t, pool, probe.input);
+  assert.equal(doc.items.length, 1, "die Lieferung trägt nur das Programm");
+  assert.deepEqual(normalized(doc), normalized(probe.delivery));
+});
+
+test("testKetteVariantenProgrammEigeneUebungErzeugenDelivery: je Variante der Übung ein Programm, das auf sie zeigt", async (t) => {
+  const pool = await migrated(t);
+  const probe = pair(PROGRAMM_FILE);
+  const variants = variantsOf(PROGRAMM_FILE);
+  const exercises = variantsOf(UEBUNG_FILE);
+  assert.deepEqual(variants.map((v) => v.name), exercises.map((v) => `uebung-${v.name}`), `${PROGRAMM_FILE}: Varianten`);
+  const ids = new Set<string>([probe.delivery?.items?.[0]?.itemId]);
+  for (const [n, v] of variants.entries()) {
+    assert.deepEqual(v.change, { path: STEP_EXERCISE, value: exercises[n]!.delivery?.items?.[0]?.itemId }, `${v.name}: zeigt auf die Variante der Übung`);
+    const { doc } = await programAfterExercise(t, pool, applyChange(probe.input, v.change), `programm-variante-${n}`);
+    assert.deepEqual(normalized(doc), normalized(v.delivery), `${PROGRAMM_FILE} / ${v.name}`);
+    ids.add(v.delivery.items[0].itemId);
+  }
+  assert.equal(ids.size, variants.length + 1, `${PROGRAMM_FILE}: jede Variante hat eine eigene itemId`);
+});
+
+// Fassung: weder die Übung noch ein Programm mit eigener Übung tragen eine Angabe der Fassung 2.
+async function claimWith(routes: ReturnType<typeof routesOf>, formats: string): Promise<string | undefined> {
+  const res = await routes[CLAIM](claimRequest(formats));
+  return res.status === 200 ? ((await res.json()) as { deliveryId: string }).deliveryId : undefined;
+}
+
+test("testUebungBleibtFassung1: geht an eine App mit Kopf 1", async (t) => {
+  const pool = await migrated(t);
+  const routes = routesOf(pool);
+  const probe = uebung();
+  assert.equal(probe.delivery?.format, V1, `${UEBUNG_FILE}: delivery.format`);
+  const answer = await accepted(t, pool, EX_TOOL, probe.input);
+  assert.equal((await storedDoc(pool, answer.deliveryId)).format, V1);
+  assert.equal(await claimWith(routes, "1"), answer.deliveryId, "Kopf 1 bekommt die Übung");
+});
+
+test("testProgrammMitEigenerUebungBleibtFassung1: Kopf 1 bekommt erst die Übung, dann das Programm", async (t) => {
+  const pool = await migrated(t);
+  const routes = routesOf(pool);
+  const probe = pair(PROGRAMM_FILE);
+  assert.equal(probe.delivery?.format, V1, `${PROGRAMM_FILE}: delivery.format`);
+  const { exercise, program } = await programAfterExercise(t, pool, probe.input);
+  assert.equal((await storedDoc(pool, program.deliveryId)).format, V1);
+  assert.equal(await claimWith(routes, "1"), exercise.deliveryId, "Kopf 1 bekommt zuerst die Übung");
+  assert.equal(await claimWith(routes, "1"), program.deliveryId, "Kopf 1 bekommt danach das Programm");
+  assert.equal(await claimWith(routes, "1"), undefined, "danach wartet nichts mehr");
 });

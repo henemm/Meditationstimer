@@ -2,7 +2,7 @@
 // Der Inhalt einer Vertrags-delivery (Zazen 25, Kraft zu Hause, Schlaf-Check, Eine Minute atmen) liegt als App-Abschrift
 // vor, damit reminder_create mit target.itemId ein bekanntes Ziel findet (Spec feature-178-erinnerung.md, Entscheidung 4).
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type pg from "pg";
 import { randomUUID } from "node:crypto";
@@ -14,6 +14,40 @@ const root = join(import.meta.dirname, "..", "..");
 
 const fullV2 = (): Doc => JSON.parse(readFileSync(join(root, "Contracts", "transcript", "v2", "valid", "full.json"), "utf8")).transcript;
 const claude = { origin: "claude", revision: 1, state: "active" };
+
+/** #234 (Spec Abschnitt 10): Übungen der Übungs-Paare unter vertrag/ (tool exercise_define), Basis und Varianten, je Kennung. */
+function pairExercises(): Map<string, Doc> {
+  const dir = join(root, "Contracts", "deliveries", "vertrag");
+  const out = new Map<string, Doc>();
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
+    const d: Doc = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    if (d.tool !== "exercise_define") continue;
+    for (const delivery of [d.delivery, ...((d.variants ?? []) as Doc[]).map((v) => v.delivery)]) {
+      for (const i of ((delivery?.items ?? []) as Doc[]).filter((x) => x.kind === "exercise")) out.set(i.itemId, i);
+    }
+  }
+  return out;
+}
+function exerciseIds(value: unknown, out: Set<string> = new Set()): Set<string> {
+  if (Array.isArray(value)) for (const v of value) exerciseIds(v, out);
+  else if (value !== null && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) { if (k === "exerciseId" && typeof v === "string") out.add(v); else exerciseIds(v, out); }
+  }
+  return out;
+}
+/** Übungen der Übungs-Paare, auf die ein Schritt dieser Lieferung zeigt. Ohne solchen Bezug: leer. */
+function referencedPairExercises(delivery: Doc | undefined): Doc[] {
+  const refs = exerciseIds(delivery?.items);
+  if (refs.size === 0) return [];
+  const known = pairExercises();
+  return [...refs].filter((id) => known.has(id)).map((id) => known.get(id) as Doc);
+}
+/** Prüfkontext (bekannte Übungen) für eine Paar-Lieferung, deren Schritt auf eine Übung der Übungs-Paare zeigt; sonst undefined
+ *  (dann prüft der Prüfer wie bisher ohne Kontext). */
+export function pairExerciseContext(delivery: Doc | undefined): { knownExercises: { id: string; name: string }[] } | undefined {
+  const found = referencedPairExercises(delivery);
+  return found.length === 0 ? undefined : { knownExercises: found.map((e) => ({ id: e.itemId, name: e.name })) };
+}
 
 /** Abschrift-Einträge (Schema transcript v2) mit den Kennungen der Inhalte einer Lieferung; Erinnerungen bleiben außen vor. */
 function stockEntries(items: Doc[]): { breaths: Doc[]; programs: Doc[]; trackers: Doc[] } {
@@ -51,6 +85,7 @@ export async function withStock(pool: pg.Pool, account: string, delivery: Doc | 
   doc.breaths = [...(doc.breaths ?? []), ...stock.breaths];
   doc.programs = [...(doc.programs ?? []), ...stock.programs];
   doc.trackers = [...(doc.trackers ?? []), ...stock.trackers];
+  doc.exercises = [...(doc.exercises ?? []), ...referencedPairExercises(delivery).map((e) => ({ id: e.itemId, name: e.name, category: e.category, effect: e.effect, instructions: e.instructions, ...claude }))];
   doc.reminders = reminders;
   assert.equal(await putTranscript(pool, account, doc), "stored", "Abschrift mit Bestand wurde nicht angenommen");
   await withCardDelivery(pool, account, delivery);

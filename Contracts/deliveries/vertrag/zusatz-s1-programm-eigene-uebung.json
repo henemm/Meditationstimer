@@ -1,0 +1,242 @@
+{
+  "description": "Kurzes Programm mit einer eigenen Übung von Claude (Schritt zeigt auf die gelieferte Übung).",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "program_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Schultern kurz",
+    "symbol": "🧍",
+    "description": "Eine Runde Wandengel, vier Sekunden.",
+    "rounds": 1,
+    "steps": [
+      {
+        "exerciseId": "claude.wandengel-s1u0a0",
+        "workSeconds": 4,
+        "restSeconds": 2
+      }
+    ],
+    "why": "Kurzer Ausgleich mit der neuen Übung."
+  },
+  "delivery": {
+    "why": "Kurzer Ausgleich mit der neuen Übung.",
+    "items": [
+      {
+        "kind": "program",
+        "name": "Schultern kurz",
+        "steps": [
+          {
+            "exerciseId": "claude.wandengel-s1u0a0",
+            "restSeconds": 2,
+            "workSeconds": 4
+          }
+        ],
+        "itemId": "claude.schultern-kurz-s1e0a0",
+        "rounds": 1,
+        "symbol": "🧍",
+        "revision": 1,
+        "description": "Eine Runde Wandengel, vier Sekunden."
+      }
+    ],
+    "format": "hhhaven.delivery/1",
+    "source": "claude",
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56000"
+  },
+  "variants": [
+    {
+      "name": "uebung-name",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "claude.wandengel-langsam-s1u0a1"
+      },
+      "delivery": {
+        "why": "Kurzer Ausgleich mit der neuen Übung.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Schultern kurz",
+            "steps": [
+              {
+                "exerciseId": "claude.wandengel-langsam-s1u0a1",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.schultern-kurz-s1e0a1",
+            "rounds": 1,
+            "symbol": "🧍",
+            "revision": 1,
+            "description": "Eine Runde Wandengel, vier Sekunden."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56001"
+      }
+    },
+    {
+      "name": "uebung-name-en",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "claude.wandengel-s1u0a2"
+      },
+      "delivery": {
+        "why": "Kurzer Ausgleich mit der neuen Übung.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Schultern kurz",
+            "steps": [
+              {
+                "exerciseId": "claude.wandengel-s1u0a2",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.schultern-kurz-s1e0a2",
+            "rounds": 1,
+            "symbol": "🧍",
+            "revision": 1,
+            "description": "Eine Runde Wandengel, vier Sekunden."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56002"
+      }
+    },
+    {
+      "name": "uebung-kategorie",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "claude.wandengel-s1u0a3"
+      },
+      "delivery": {
+        "why": "Kurzer Ausgleich mit der neuen Übung.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Schultern kurz",
+            "steps": [
+              {
+                "exerciseId": "claude.wandengel-s1u0a3",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.schultern-kurz-s1e0a3",
+            "rounds": 1,
+            "symbol": "🧍",
+            "revision": 1,
+            "description": "Eine Runde Wandengel, vier Sekunden."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56003"
+      }
+    },
+    {
+      "name": "uebung-wirkung",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "claude.wandengel-s1u0a4"
+      },
+      "delivery": {
+        "why": "Kurzer Ausgleich mit der neuen Übung.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Schultern kurz",
+            "steps": [
+              {
+                "exerciseId": "claude.wandengel-s1u0a4",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.schultern-kurz-s1e0a4",
+            "rounds": 1,
+            "symbol": "🧍",
+            "revision": 1,
+            "description": "Eine Runde Wandengel, vier Sekunden."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56004"
+      }
+    },
+    {
+      "name": "uebung-anleitung",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "claude.wandengel-s1u0a5"
+      },
+      "delivery": {
+        "why": "Kurzer Ausgleich mit der neuen Übung.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Schultern kurz",
+            "steps": [
+              {
+                "exerciseId": "claude.wandengel-s1u0a5",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.schultern-kurz-s1e0a5",
+            "rounds": 1,
+            "symbol": "🧍",
+            "revision": 1,
+            "description": "Eine Runde Wandengel, vier Sekunden."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56005"
+      }
+    },
+    {
+      "name": "uebung-notizen",
+      "change": {
+        "path": "steps.0.exerciseId",
+        "value": "claude.wandengel-s1u0a6"
+      },
+      "delivery": {
+        "why": "Kurzer Ausgleich mit der neuen Übung.",
+        "items": [
+          {
+            "kind": "program",
+            "name": "Schultern kurz",
+            "steps": [
+              {
+                "exerciseId": "claude.wandengel-s1u0a6",
+                "restSeconds": 2,
+                "workSeconds": 4
+              }
+            ],
+            "itemId": "claude.schultern-kurz-s1e0a6",
+            "rounds": 1,
+            "symbol": "🧍",
+            "revision": 1,
+            "description": "Eine Runde Wandengel, vier Sekunden."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c56006"
+      }
+    }
+  ]
+}
