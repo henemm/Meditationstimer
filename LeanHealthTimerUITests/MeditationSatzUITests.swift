@@ -114,7 +114,7 @@ final class MeditationSatzUITests: XCTestCase {
     // MARK: - Start und Suche
 
     private func launch(delivery: String? = nil) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]  // #235 (AC-S3-11): keine erzwungene Sprache
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -180,24 +180,12 @@ final class MeditationSatzUITests: XCTestCase {
 
     /// Startet die Meditation `name` ohne etwas einzustellen. Health-Rueckfragen werden wie in HealthSheetHelper
     /// behandelt; das Health-Blatt wird nur so lange abgewartet, bis der Abspieler steht (kurze Abschnitte von 5 s).
+    /// #235 (AC-S3-11): Start-Knopf ohne Kennung, gefunden ueber die Lage (KetteMeditationHilfe), nicht ueber Text.
     private func start(_ name: String) throws {
-        let rowY = rowTitle(name).frame.midY
-        let button = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(button, "Start-Knopf neben '\(name)' fehlt").tap()
-        let allow = app.alerts.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
-        let startAnyway = app.alerts.buttons.matching(NSPredicate(format: "label == 'Start Anyway' OR label == 'Trotzdem starten'")).firstMatch
-        let deadline = Date().addingTimeInterval(2)
-        while Date() < deadline {
-            if sectionLabel.exists { return }
-            if startAnyway.exists { startAnyway.tap(); return }
-            if allow.exists {
-                allow.tap()
-                app.dismissHealthSheetIfAny(until: sectionLabel)
-                return
-            }
-            _ = allow.waitForExistence(timeout: 0.25)
-        }
+        let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: rowTitle(name)), "Start-Knopf neben '\(name)' fehlt")
+        app.meditationTap(frame)
+        app.handleProgramStartHealthPrompts()
+        app.dismissHealthSheetIfAny(until: sectionLabel)
     }
 
     /// Abschnittszeile zeigt Abschnitt `n` von `total` mit Titel `title` (Zahlen und Titel, ohne festen Text).
@@ -229,13 +217,12 @@ final class MeditationSatzUITests: XCTestCase {
         return parts.count == 2 ? parts[0] * 60 + parts[1] : nil
     }
 
-    /// Beendet die laufende Sitzung per "Beenden"; danach ist die Liste wieder sichtbar.
+    /// Beendet die laufende Sitzung per "Beenden" (Knopf ohne Kennung, ueber die Lage, #235); danach ist die Liste
+    /// wieder sichtbar.
     private func endSession(backTo name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let end = app.buttons["Beenden"].firstMatch
-        XCTAssertTrue(end.waitForExistence(timeout: 10), "Knopf 'Beenden' fehlt", file: file, line: line)
-        let endFrame = end.frame
-        end.tap()
-        if let confirm = app.questionButton("Beenden"), confirm.exists, confirm.isHittable, confirm.frame != endFrame { confirm.tap() }
+        let endFrame = app.waitForMeditationEndFrame(timeout: 10)
+        XCTAssertNotNil(endFrame, "Knopf 'Beenden' fehlt", file: file, line: line)
+        if let endFrame { app.meditationTap(endFrame) }
         app.dismissHealthSheetIfAny()
         XCTAssertTrue(waitUntilGone(sectionLabel, timeout: 15), "Abspieler bleibt nach 'Beenden' offen", file: file, line: line)
         XCTAssertTrue(app.staticTexts[name].firstMatch.waitForExistence(timeout: 15), "Liste nach 'Beenden' nicht sichtbar",
@@ -244,10 +231,23 @@ final class MeditationSatzUITests: XCTestCase {
 
     /// Knopf "…" der Zeile (bestehend: Kennung "Bearbeiten" unter dem Titel, wie MeditationLieferungUITests).
     private func rowMenuButton(belowTitleAt rowY: CGFloat) -> XCUIElement? {
-        app.buttons.matching(NSPredicate(format: "identifier == 'Bearbeiten' OR label == '…' OR label == 'Mehr'"))
+        app.buttons.matching(identifier: "Bearbeiten")
             .allElementsBoundByIndex
             .filter { $0.isHittable && $0.frame.midY > rowY - 30 && $0.frame.midY - rowY < 150 }
             .min { abs($0.frame.midY - rowY) < abs($1.frame.midY - rowY) }
+    }
+
+    /// Bestaetigungsknopf der Rueckfrage (Popover, Blatt oder Alert), nicht der Ausgangsknopf.
+    private func confirmButton(excluding frame: CGRect, timeout: TimeInterval) -> XCUIElement? {
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            for container in [app.popovers, app.sheets, app.alerts] {
+                let candidates = container.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame != frame && $0.identifier != "PopoverDismissRegion" }
+                if let first = candidates.first { return first }
+            }
+            wait(seconds: 0.25)
+        } while Date() < end
+        return nil
     }
 
     // MARK: - Test 1: Lieferprobe (AC-1, erster roter Test)
@@ -336,7 +336,7 @@ final class MeditationSatzUITests: XCTestCase {
 
     // MARK: - Test 9b: Loeschen (AC-10)
 
-    /// Verhalten (AC-10): Die gelieferte "Körperreise am Abend" laesst sich ueber das Menue "…" der Zeile mit "Löschen"
+    /// Verhalten (AC-10): Die gelieferte "Körperreise am Abend" laesst sich ueber das Menue "…" der Zeile mit dem Loeschen-Knopf
     /// entfernen und ist danach aus der Liste "Meditationen" verschwunden.
     func testKoerperreiseLaesstSichLoeschen() throws {
         let file = "breath-koerperreise-am-abend.json"
@@ -346,10 +346,21 @@ final class MeditationSatzUITests: XCTestCase {
         let menu = try XCTUnwrap(rowMenuButton(belowTitleAt: row.frame.midY), "Knopf '…' der Zeile '\(meditation)' fehlt")
         menu.tap()
 
-        let delete = app.buttons["Löschen"].firstMatch
-        for _ in 0..<8 where !(delete.exists && delete.isHittable) { app.swipeUp() }
+        // #235 (AC-S3-11): Der Loeschen-Knopf hat keine Kennung. Bei Stille-Inhalten ist es der einzige Knopf im Formular des
+        // Blatts; die Rueckfrage (Apple-Sprechblase) hat nur den roten Bestaetigungsknopf.
+        let delete = app.collectionViews.buttons.firstMatch
         XCTAssertTrue(delete.waitForExistence(timeout: 10), "'Löschen' fehlt im Menue von '\(meditation)'")
-        XCTAssertTrue(app.tapDeleteConfirmingIfAsked(delete, wait: 5), "Rueckfrage beim Loeschen fehlt")
+        let deleteFrame = delete.frame
+        delete.tap()
+        XCTAssertTrue(confirmButton(excluding: deleteFrame, timeout: 5)?.tapIfExists() == true, "Rueckfrage beim Loeschen fehlt")
         XCTAssertTrue(waitUntilGone(app.staticTexts[meditation].firstMatch, timeout: 15), "'\(meditation)' nach Bestaetigung noch in der Liste")
+    }
+}
+
+private extension XCUIElement {
+    func tapIfExists() -> Bool {
+        guard exists else { return false }
+        tap()
+        return true
     }
 }
