@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-233-wirkung-gewohnheiten.md
-spec_sha256: 354f9c9414cf0442eaa766b8e577152a7e30eb077543d7aeda090f1a44ce41c2
-spec_frozen_sha256: 278ce8b7c51eee9be3901071ddb9d62ebe0437ae45b9b53c1099c28d8770f92f
+spec_sha256: 85796c6cf902a0a6692e9a1fa787ce5a7b4973149d02f5c4897184e53caa008a
+spec_frozen_sha256: d6e82e871c06c89fcfd9d098750305c6fffe277c5973dd7224ea7049af98a512
 ---
 
 # PO-Briefing: feat-233-wirkung-gewohnheiten
@@ -12,21 +12,21 @@ spec_frozen_sha256: 278ce8b7c51eee9be3901071ddb9d62ebe0437ae45b9b53c1099c28d8770
 
 ## Was gebaut wird
 
-Von Claude lieferbar: ja – jede Gewohnheits-Angabe wirkt nachweislich in der App oder wird mit Grund abgelehnt.
+Von Claude lieferbar: ja. Jede Gewohnheits-Angabe von Claude wirkt nachweislich in der App oder wird begründet abgelehnt.
 
 ## Definition of Done
 
-Alle Tests und ein Simulator-Durchlauf zeigen: zehn Beispiel-Gewohnheiten laufen von Claude bis auf den Heute-Bildschirm, überstehen Neustart, Ändern und Zurücknehmen.
+Sichtbar ändert sich nichts; fertig ist es, wenn alle Tests laufen und jede Angabe in der Tabelle einen benannten Wirkungstest hat.
 
 ## Wie geprüft wird
 
-Automatische Tests prüfen jede Angabe einzeln; nur Begründungstext und Ziele auf eigene Tracker sind als Grenze dokumentiert, nicht am Bildschirm getestet.
+Tests spielen echte Lieferungen ein, vergleichen je zwei Varianten, prüfen Neustart, ältere App und Rücknahme; nicht geprüft: echtes Gerät.
 
 ## Kritische Anmerkungen
 
-- Verengung: „Saboteur“-Gewohnheiten mit Skala-Antwort lehnt der Dienst künftig ab; bisher wurden sie angenommen.
-- NoAlc gilt künftig immer als gültiges Stufen-Ziel; fällt das aus, entfällt das zugehörige Beispiel.
-- App-Code rund 10 statt höchstens 5 Zeilen, nur unsichtbare Test-Kennungen; kein neuer Text.
+- Neue Vorschrift: Claude darf "Saboteur"-Gewohnheiten nicht mehr mit Skala liefern; bisher gültige Lieferung wird abgelehnt.
+- Umfang deutlich über der Ticket-Schätzung (53 Kriterien, 16 Beispielpaare); Risiko für Verzug, keine Entscheidung nötig.
+- NoAlc gilt künftig immer als Stufenziel; alle sechs Maßstab-Punkte und Zusatz (S9, Neustart, Sprache, kein Überspringen) sind gedeckt.
 
 ## Freigabe-Frage
 
