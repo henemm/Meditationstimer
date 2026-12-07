@@ -1697,6 +1697,7 @@ enum WorkoutProgramsView {
                         .font(.body)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("workout.programInfo.exerciseInfo.\(index)")
                 Text(phase.workLabel)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
