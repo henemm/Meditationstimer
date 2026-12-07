@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import Lean_Health_Timer
 
 final class SmartReminderEngineTests: XCTestCase {
@@ -724,6 +725,208 @@ final class SmartReminderEngineTests: XCTestCase {
         case 6: return .friday
         case 7: return .saturday
         default: return .monday
+        }
+    }
+}
+
+// MARK: - #238 (S10b): Auslöser, idempotentes Neuplanen, Tageswechsel ohne Neustart, Alt-Pfad (AC-2)
+//
+// Spec: DOCS/specs/features/feature-238-s10b-erinnerung.md, Entscheidungen 3 bis 5, Test Plan AC-2.
+// Schnittstelle (Kopf von ReminderFolgewocheTests.swift): Test-Init
+//   SmartReminderEngine(nowProvider:defaults:notificationCenter:contextProvider:), lesbar `lastPlannedRequests` und
+//   `planRunCount`, statisch `identifiersToRemove(pending:planned:)` und `notificationIdentifier(reminderId:weekday:)`.
+// Jede Engine hier hat eigene UserDefaults und ein eigenes NotificationCenter (kein Einfluss auf `shared`).
+
+/// Verstellbare Uhr fuer die Engine.
+private final class TestClock {
+    var now: Date
+    init(_ now: Date) { self.now = now }
+}
+
+extension SmartReminderEngineTests {
+
+    private var cal238: Calendar { Calendar.current }
+
+    private func at238(_ y: Int, _ m: Int, _ d: Int, _ h: Int, _ min: Int = 0) -> Date {
+        cal238.date(from: DateComponents(year: y, month: m, day: d, hour: h, minute: min))!
+    }
+
+    /// Taegliche Claude-Erinnerung um 20:00 an den Atem-Inhalt `claude.s10b-atem`.
+    private func dailyReminder238(activity: ActivityType = .mindfulness, withTarget: Bool = true) -> SmartReminder {
+        let trigger = cal238.date(bySettingHour: 20, minute: 0, second: 0, of: at238(2026, 12, 1, 12))!
+        var r = SmartReminder(id: UUID(), title: "Zazen 25", message: "Zeit.", hoursInactive: 12, triggerTime: trigger,
+                              isEnabled: true, selectedDays: Set(Weekday.allCases), activityType: activity)
+        if withTarget {
+            r.target = .breath(breathId: "claude.s10b-atem")
+            r.claude = ClaudeOrigin(itemId: "claude.s10b-erinnerung", revision: 1, why: "Test", packageId: nil,
+                                    packageName: nil, deliveredAt: at238(2026, 12, 1, 12))
+        }
+        return r
+    }
+
+    /// Engine mit eigener Ablage (Erinnerungen vorab gespeichert), eigener Mitteilungszentrale und Uhr.
+    private func makeEngine238(_ reminders: [SmartReminder], clock: TestClock, center: NotificationCenter,
+                               context: @escaping () -> ReminderPlanContext = { ReminderPlanContext() }) throws -> SmartReminderEngine {
+        let defaults = S10.isolatedDefaults("engine-238-\(UUID().uuidString)")
+        defaults.set(try JSONEncoder().encode(reminders), forKey: "smartReminders")
+        return SmartReminderEngine(nowProvider: { clock.now }, defaults: defaults, notificationCenter: center,
+                                   contextProvider: context)
+    }
+
+    private func onlyOne238(_ requests: [PlannedReminderRequest], _ day: Weekday,
+                            file: StaticString = #filePath, line: UInt = #line) throws -> PlannedReminderRequest {
+        let hits = requests.filter { $0.weekday == day }
+        XCTAssertEqual(hits.count, 1, "je Wochentag genau eine Anfrage (\(day)): \(hits)", file: file, line: line)
+        return try XCTUnwrap(hits.first, file: file, line: line)
+    }
+
+    /// Naechste Ausloesung einer wiederholenden Anfrage ab `now` (als Datum).
+    private func nextFire238(_ r: PlannedReminderRequest, after now: Date) -> Date? {
+        cal238.nextDate(after: now, matching: DateComponents(hour: r.hour, minute: r.minute, weekday: r.weekday.calendarWeekday),
+                        matchingPolicy: .nextTime)
+    }
+
+    private func weekday238(_ date: Date) -> Weekday {
+        let n = cal238.component(.weekday, from: date)
+        return Weekday.allCases.first { $0.calendarWeekday == n }!
+    }
+
+    private func assertReplans238(on name: Notification.Name, file: StaticString = #filePath, line: UInt = #line) throws {
+        let center = NotificationCenter()
+        let engine = try makeEngine238([dailyReminder238()], clock: TestClock(at238(2026, 12, 7, 18)), center: center)
+        let before = engine.planRunCount
+        center.post(name: name, object: nil)
+        XCTAssertEqual(engine.planRunCount, before + 1, "\(name.rawValue) muss genau einmal neu planen", file: file, line: line)
+        XCTAssertEqual(engine.lastPlannedRequests.count, 7, "je Wochentag eine Anfrage", file: file, line: line)
+    }
+
+    /// Verhalten: Beim Start plant die Engine einmal (alle Wochentage der gespeicherten Erinnerung).
+    func testStartPlans() throws {
+        let r = dailyReminder238()
+        let engine = try makeEngine238([r], clock: TestClock(at238(2026, 12, 7, 18)), center: NotificationCenter())
+        XCTAssertEqual(engine.planRunCount, 1, "Init plant genau einmal")
+        XCTAssertEqual(Set(engine.lastPlannedRequests.filter { $0.reminderId == r.id }.map(\.weekday)), Set(Weekday.allCases))
+    }
+
+    /// Verhalten: Kommt die App in den Vordergrund, plant die Engine neu.
+    func testDidBecomeActiveTriggersReplan() throws {
+        try assertReplans238(on: UIApplication.didBecomeActiveNotification)
+    }
+
+    /// Verhalten: Aendert sich die Uhrzeit des Systems (Zeitzone, Uhr gestellt), plant die Engine neu.
+    func testSignificantTimeChangeTriggersReplan() throws {
+        try assertReplans238(on: UIApplication.significantTimeChangeNotification)
+    }
+
+    /// Verhalten: Beim Kalendertag-Wechsel plant die Engine neu.
+    func testCalendarDayChangedTriggersReplan() throws {
+        try assertReplans238(on: .NSCalendarDayChanged)
+    }
+
+    /// Verhalten: Neuplanen entfernt nur Kennungen, die nicht neu geplant werden (keine Luecke durch "alles entfernen");
+    /// zwei Laeufe hintereinander ergeben denselben Satz.
+    func testReplanIsIdempotentKeepsIdentifiers() throws {
+        let clock = TestClock(at238(2026, 12, 7, 18))
+        let r = dailyReminder238()
+        let engine = try makeEngine238([r], clock: clock, center: NotificationCenter())
+        engine.scheduleNotifications()
+        let first = engine.lastPlannedRequests
+        engine.scheduleNotifications()
+        XCTAssertEqual(engine.lastPlannedRequests, first, "zweiter Lauf ergibt denselben Satz")
+
+        let planned = first.map { SmartReminderEngine.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday) }
+        XCTAssertEqual(planned.count, 7)
+        let stale = "activity-reminder-\(UUID().uuidString)-monday"
+        let foreign = "noalc-daily-reminder"
+        let remove = SmartReminderEngine.identifiersToRemove(pending: planned + [stale, foreign], planned: planned)
+        XCTAssertEqual(remove, [stale], "nur die nicht mehr geplante activity-reminder-Kennung wird entfernt")
+        XCTAssertTrue(SmartReminderEngine.identifiersToRemove(pending: planned, planned: planned).isEmpty,
+                      "kein remove fuer Kennungen, die neu geplant werden")
+    }
+
+    /// Verhalten: Tag 1 erledigt (Einmal-Anfrage +7); ohne Neustart wechselt der Tag (Uhr Tag 2 08:00, NSCalendarDayChanged):
+    /// Tag 2 ist wiederholend mit Ausloesung heute 20:00, Tag 1 ist wieder wiederholend mit Ausloesung Tag 1 + 7 um 20:00.
+    func testDayChangeWithoutRestartPlansNewDay() throws {
+        let clock = TestClock(at238(2026, 12, 7, 18))
+        let center = NotificationCenter()
+        let diary = [S10.diaryEntry("claude.s10b-atem", at: at238(2026, 12, 7, 17))]
+        let r = dailyReminder238()
+        let engine = try makeEngine238([r], clock: clock, center: center, context: { ReminderPlanContext(diary: diary) })
+        let day1 = weekday238(clock.now)
+        let shot = try XCTUnwrap(try onlyOne238(engine.lastPlannedRequests, day1).oneShotDate, "Tag 1 erledigt: Einmal-Anfrage")
+        XCTAssertEqual(shot, at238(2026, 12, 14, 20))
+
+        clock.now = at238(2026, 12, 8, 8)
+        center.post(name: .NSCalendarDayChanged, object: nil)
+        let after = engine.lastPlannedRequests.filter { $0.reminderId == r.id }
+        XCTAssertEqual(after.count, 7, "je Wochentag genau eine Anfrage: \(after)")
+        let day2 = try onlyOne238(after, weekday238(clock.now))
+        XCTAssertNil(day2.oneShotDate, "Tag 2: wiederholend")
+        XCTAssertEqual(nextFire238(day2, after: clock.now), at238(2026, 12, 8, 20), "Mitteilung des neuen Tages geplant")
+        let back = try onlyOne238(after, day1)
+        XCTAssertNil(back.oneShotDate, "Tag 1: wieder wiederholend")
+        XCTAssertEqual(nextFire238(back, after: clock.now), at238(2026, 12, 14, 20), "Tag 1 faellt auf Tag 1 + 7, 20:00")
+    }
+
+    /// Verhalten: Eine neue Sitzung im Tagebuch (SessionDiary.didChange) plant mit der aktuellen Uhr neu.
+    func testDiaryChangeTriggersReplan() throws {
+        let clock = TestClock(at238(2026, 12, 7, 10))
+        let center = NotificationCenter()
+        var diary: [SessionDiaryEntry] = []
+        let r = dailyReminder238()
+        let engine = try makeEngine238([r], clock: clock, center: center, context: { ReminderPlanContext(diary: diary) })
+        XCTAssertNil(try onlyOne238(engine.lastPlannedRequests, .monday).oneShotDate, "vorher nicht erledigt")
+
+        clock.now = at238(2026, 12, 7, 18)
+        diary = [S10.diaryEntry("claude.s10b-atem", at: at238(2026, 12, 7, 17, 30))]
+        let before = engine.planRunCount
+        center.post(name: SessionDiary.didChange, object: nil)
+        XCTAssertEqual(engine.planRunCount, before + 1)
+        XCTAssertEqual(try onlyOne238(engine.lastPlannedRequests, .monday).oneShotDate, at238(2026, 12, 14, 20),
+                       "nach der Sitzung: Folgewoche geplant (mit aktueller Uhr)")
+    }
+
+    /// Verhalten: Der Alt-Pfad (cancelMatchingReminders / cancelMatchingTrackerReminders) laesst die Folgewoche geplant:
+    /// statt Luecke eine Einmal-Anfrage am selben Wochentag in 7 Tagen.
+    func testCancelMatchingKeepsNextWeek() throws {
+        let clock = TestClock(at238(2026, 12, 7, 18))
+        let completed = at238(2026, 12, 7, 17)
+
+        // Typ-Abgleich (Ziel ohne Kennung)
+        let typeReminder = dailyReminder238(activity: .mindfulness, withTarget: false)
+        let e1 = try makeEngine238([typeReminder], clock: clock, center: NotificationCenter())
+        e1.cancelMatchingReminders(for: .mindfulness, completedAt: completed)
+        let t1 = e1.lastPlannedRequests.filter { $0.reminderId == typeReminder.id }
+        XCTAssertEqual(t1.count, 7, "kein Wochentag fehlt: \(t1)")
+        XCTAssertEqual(try onlyOne238(t1, .monday).oneShotDate, at238(2026, 12, 14, 20), "Folgewoche statt Luecke")
+
+        // Tracker-Erinnerung
+        var trackerReminder = dailyReminder238(activity: .mindfulness, withTarget: false)
+        let trackerID = UUID()
+        trackerReminder.trackerID = trackerID
+        trackerReminder.trackerName = "Wasser"
+        let e2 = try makeEngine238([trackerReminder], clock: clock, center: NotificationCenter())
+        e2.cancelMatchingTrackerReminders(for: trackerID, completedAt: completed)
+        let t2 = e2.lastPlannedRequests.filter { $0.reminderId == trackerReminder.id }
+        XCTAssertEqual(t2.count, 7, "kein Wochentag fehlt: \(t2)")
+        XCTAssertEqual(try onlyOne238(t2, .monday).oneShotDate, at238(2026, 12, 14, 20), "Folgewoche statt Luecke")
+    }
+
+    /// Verhalten (Regressionsschutz Altverhalten): Ein Storno gilt fuer die naechste Ausloesung im 24-Stunden-Fenster,
+    /// auch wenn sie morgen liegt: Dienstag 07:00 feuert nicht, stattdessen Einmal-Anfrage Dienstag der Folgewoche.
+    func testCancelMatchingTomorrowInWindowSkipsTomorrow() throws {
+        let clock = TestClock(at238(2027, 1, 11, 23)) // Montag
+        var r = dailyReminder238(activity: .mindfulness, withTarget: false)
+        r.triggerTime = cal238.date(bySettingHour: 7, minute: 0, second: 0, of: at238(2027, 1, 11, 12))!
+        r.hoursInactive = 9 // lookbackHours: Fenster Mo 22:00 bis Di 07:00, damit 22:30 hineinfaellt
+        let engine = try makeEngine238([r], clock: clock, center: NotificationCenter())
+        engine.cancelMatchingReminders(for: .mindfulness, completedAt: at238(2027, 1, 11, 22, 30))
+        let reqs = engine.lastPlannedRequests.filter { $0.reminderId == r.id }
+        XCTAssertEqual(reqs.count, 7, "kein Wochentag fehlt: \(reqs)")
+        let tue = try onlyOne238(reqs, .tuesday)
+        XCTAssertEqual(tue.oneShotDate, at238(2027, 1, 19, 7), "Dienstag morgen entfaellt, Einmal-Anfrage auf Folgewoche")
+        for day in Weekday.allCases where day != .tuesday {
+            XCTAssertNil(try onlyOne238(reqs, day).oneShotDate, "\(day) bleibt wiederholend")
         }
     }
 }

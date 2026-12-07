@@ -1,0 +1,25 @@
+# Server RED #238 (2026-12-07 14:59 CET) — npm --prefix server run test:local
+> test:local
+> ./scripts/test-local.sh
+> typecheck
+> tsc --noEmit
+> test
+ℹ tests 998
+ℹ pass 996
+ℹ fail 1
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-238-s10b/server/test/reminder-s10.test.ts:384:10)
+✔ Annahme: s10b-kraft-zu-hause-folgewoche.json wird angenommen (deliverableToday true) (3.977083ms)
+✔ Annahme: s10b-schlaf-check-taeglich.json wird angenommen (deliverableToday true) (4.811ms)
+✔ Annahme: s10b-zazen-25-2000.json wird angenommen (deliverableToday true) (4.395583ms)
+✖ card target uses only highest revision (59.390792ms)
+✔ rejects card target on tracker without card (181.909208ms)
+✔ reminder with card in highest revision still accepted (47.314375ms)
+✔ s10b pairs (67.132ms)
+✔ s10b pairs: delivery is built from input (1190.023875ms)
+✔ s10b pairs: update of the Lieferprobe is built by item_update (57.733542ms)
+✔ s10b: reminder-wirkung pairs equal their valid/ copy (0.809417ms)
+✔ s10b: reminder-wirkung pairs equal valid copy (0.734042ms)
+  AssertionError [ERR_ASSERTION]: Kartenziel angenommen, obwohl die höchste Revision keine Karte trägt: {"deliveryId":"56201dcd-3012-4a4b-b8d4-ccf8507899bd","itemId":"claude.schlaf-check-gyn1e3","revision":1,"state":"waiting"}
+  
+  false !== true
+  

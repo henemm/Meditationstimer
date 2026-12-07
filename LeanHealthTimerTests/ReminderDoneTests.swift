@@ -334,10 +334,10 @@ final class ReminderDoneTests: XCTestCase {
 
     /// Verhalten: Zwei Lieferungen, die sich nur in der Uhrzeit unterscheiden, ergeben verschiedene Ausloesezeiten.
     func testTimeDifferenceChangesPlannedTrigger() throws {
-        let a = try plannedFor("valid/reminder-wirkung-uhrzeit-a.json")
-        let b = try plannedFor("valid/reminder-wirkung-uhrzeit-b.json")
-        let ta = S10.parseTime(try XCTUnwrap(try S10.reminderItemJSON("valid/reminder-wirkung-uhrzeit-a.json")["time"] as? String))
-        let tb = S10.parseTime(try XCTUnwrap(try S10.reminderItemJSON("valid/reminder-wirkung-uhrzeit-b.json")["time"] as? String))
+        let a = try plannedFor("vertrag/reminder-wirkung-uhrzeit-a.json")
+        let b = try plannedFor("vertrag/reminder-wirkung-uhrzeit-b.json")
+        let ta = S10.parseTime(try XCTUnwrap(try S10.reminderItemJSON("vertrag/reminder-wirkung-uhrzeit-a.json")["time"] as? String))
+        let tb = S10.parseTime(try XCTUnwrap(try S10.reminderItemJSON("vertrag/reminder-wirkung-uhrzeit-b.json")["time"] as? String))
         XCTAssertFalse(ta == tb, "Aufbau: Uhrzeiten der Paare muessen verschieden sein")
         XCTAssertFalse(a.isEmpty)
         XCTAssertTrue(a.allSatisfy { $0.hour == ta.0 && $0.minute == ta.1 })
@@ -348,7 +348,7 @@ final class ReminderDoneTests: XCTestCase {
 
     /// Verhalten: Zwei Lieferungen, die sich nur in den Wochentagen unterscheiden, ergeben verschiedene Anfragen.
     func testWeekdaysDifferenceChangesPlannedRequests() throws {
-        let fa = "valid/reminder-wirkung-wochentage-a.json", fb = "valid/reminder-wirkung-wochentage-b.json"
+        let fa = "vertrag/reminder-wirkung-wochentage-a.json", fb = "vertrag/reminder-wirkung-wochentage-b.json"
         let a = try plannedFor(fa), b = try plannedFor(fb)
         let da = S10.weekdays(try S10.reminderItemJSON(fa)["weekdays"])
         let db = S10.weekdays(try S10.reminderItemJSON(fb)["weekdays"])
@@ -361,7 +361,7 @@ final class ReminderDoneTests: XCTestCase {
 
     /// Verhalten: Zwei Lieferungen, die sich nur im Text unterscheiden, ergeben verschiedene Mitteilungstexte.
     func testTextDifferenceChangesRequestBody() throws {
-        let fa = "valid/reminder-wirkung-text-a.json", fb = "valid/reminder-wirkung-text-b.json"
+        let fa = "vertrag/reminder-wirkung-text-a.json", fb = "vertrag/reminder-wirkung-text-b.json"
         let a = try plannedFor(fa), b = try plannedFor(fb)
         let ma = try XCTUnwrap(try S10.reminderItemJSON(fa)["message"] as? String)
         let mb = try XCTUnwrap(try S10.reminderItemJSON(fb)["message"] as? String)

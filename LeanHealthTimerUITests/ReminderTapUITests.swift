@@ -6,17 +6,23 @@
 //  Spec: docs/specs/features/feature-61-2-erinnerung-antippen.md (AC-8 bis AC-15).
 //  Aufruf: ./Scripts/run-uitests.sh ReminderTapUITests/<Methode>
 //
-//  Lieferung ueber den DEBUG-Testeinstieg (`uitest-claude-apply`, `UITEST_CLAUDE_DELIVERY`), eigene Umschlaege
-//  nach Muster ClaudeKennzeichenUITests. Der Mitteilungstipp wird ueber `uitest-reminder-tap` simuliert:
-//  `UITEST_REMINDER_TARGET` (JSON wie userInfo["target"]), optional `UITEST_REMINDER_DELAY` (Sekunden, Warmstart).
-//  Der Rahmen ist als Element `reminder.highlight.<rowId>` nachweisbar.
+//  #238 (S10b, Spec DOCS/specs/features/feature-238-s10b-erinnerung.md, AC-4 und AC-8): Lieferungen nur noch aus den
+//  Paaren `Contracts/deliveries/vertrag/reminder-wirkung-ziel-meditation.json` (Zazen 25), `-ziel-workout.json`
+//  (Kraft zu Hause) und `-ziel-karte.json` (Schlaf-Check), Feld `delivery`; Ruecknahmen nehmen den Umschlag aus dem Paar.
+//  Keine erzwungene Sprache; Suche ueber Kennungen. Wo die App keine Kennung hat (Countdown-Text, Abbrechen), stehen
+//  beide Sprachen. Der Mitteilungstipp wird ueber `uitest-reminder-tap` simuliert: `UITEST_REMINDER_TARGET` (JSON wie
+//  userInfo["target"]), optional `UITEST_REMINDER_DELAY` (Sekunden, Warmstart). Rahmen: `reminder.highlight.<rowId>`.
 //
 
 import XCTest
 
 final class ReminderTapUITests: XCTestCase {
     var app: XCUIApplication!
-    private var withdrawals: [String] = []
+    private var withdrawIds: [String] = []
+
+    private let meditationPair = "vertrag/reminder-wirkung-ziel-meditation.json"
+    private let workoutPair = "vertrag/reminder-wirkung-ziel-workout.json"
+    private let cardPair = "vertrag/reminder-wirkung-ziel-karte.json"
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -24,66 +30,65 @@ final class ReminderTapUITests: XCTestCase {
     }
 
     override func tearDown() {
-        for withdrawal in withdrawals {
+        if !withdrawIds.isEmpty {
             if app.state != .notRunning { app.terminate() }
-            launch(delivery: withdrawal)
+            launch(delivery: withdrawalString(withdrawIds))
             _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             app.terminate()
+            withdrawIds = []
         }
-        withdrawals = []
         super.tearDown()
     }
 
-    // MARK: - Lieferungen
+    // MARK: - Lieferungen aus den Paaren
 
-    private struct Names {
-        let suffix: String
-        var program: String { "UITest RT Prog \(suffix)" }
-        var programId: String { "claude.uitest-rt-prog-\(suffix)" }
-        var program2: String { "UITest RT Prog2 \(suffix)" }
-        var programId2: String { "claude.uitest-rt-prog2-\(suffix)" }
-        var breath: String { "UITest RT Atem \(suffix)" }
-        var breathId: String { "claude.uitest-rt-atem-\(suffix)" }
-        var package: String { "claude.uitest-rt-\(suffix)" }
-    }
+    private typealias Json = [String: Any]
 
-    private func makeNames() -> Names { Names(suffix: String(UUID().uuidString.prefix(6)).lowercased()) }
-
-    private func json(_ object: [String: Any]) -> String {
+    private func json(_ object: Any) -> String {
         String(decoding: try! JSONSerialization.data(withJSONObject: object), as: UTF8.self)
     }
 
-    private func envelope(_ items: [[String: Any]], package: [String: Any]?) -> String {
-        var object: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(),
-                                     "source": "claude", "createdAt": "2026-11-13T10:15:00Z", "why": "UI-Test Erinnerung",
-                                     "items": items]
-        if let package { object["package"] = package }
-        return json(object)
+    private func file(_ relativePath: String, file: StaticString = #filePath) throws -> Json {
+        let url = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries").standardized.appendingPathComponent(relativePath)
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: try Data(contentsOf: url)) as? Json)
+        return try XCTUnwrap(root["delivery"] as? Json, "\(relativePath): delivery fehlt")
     }
 
-    private func withdrawalJSON(packageId: String) -> String {
-        json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-              "createdAt": "2026-11-14T10:15:00Z", "why": "UI-Test Ruecknahme",
-              "items": [["kind": "withdrawal", "packageId": packageId]]])
+    /// Der Inhalt (nicht die Erinnerung) des Paars: Kennung und Name.
+    private struct Content { let itemId: String; let name: String }
+
+    private func content(_ path: String) throws -> Content {
+        let items = (try file(path)["items"] as? [Json]) ?? []
+        let c = try XCTUnwrap(items.first { $0["kind"] as? String != "reminder" }, "\(path): kein Inhalt")
+        return Content(itemId: try XCTUnwrap(c["itemId"] as? String), name: try XCTUnwrap(c["name"] as? String))
     }
 
-    private func programItem(id: String, name: String) -> [String: Any] {
-        ["kind": "program", "itemId": id, "revision": 1, "name": name, "symbol": "💪", "rounds": 2,
-         "steps": [["exerciseId": "builtin.planke", "workSeconds": 30, "restSeconds": 10]]]
+    /// Die `delivery` des Paars mit frischer deliveryId; alle Kennungen kommen in die Ruecknahme.
+    private func delivery(_ path: String) throws -> String {
+        var d = try file(path)
+        d["deliveryId"] = UUID().uuidString.lowercased()
+        for item in (d["items"] as? [Json]) ?? [] {
+            if let id = item["itemId"] as? String, !withdrawIds.contains(id) { withdrawIds.append(id) }
+        }
+        return json(d)
     }
 
-    private func breathItem(id: String, name: String) -> [String: Any] {
-        ["kind": "breath", "itemId": id, "revision": 1, "name": name, "symbol": "🌙", "inhaleSeconds": 4,
-         "holdInSeconds": 2, "exhaleSeconds": 6, "holdOutSeconds": 0, "rounds": 10]
+    /// Ruecknahme; Umschlag (Fassung, Quelle) aus dem Paar, kein handgeschriebenes Format.
+    private func withdrawalString(_ ids: [String]) -> String {
+        var d = (try? file(meditationPair)) ?? [:]
+        d["deliveryId"] = UUID().uuidString.lowercased()
+        d["why"] = "UI-Test Ruecknahme"
+        d["items"] = ids.map { ["kind": "withdrawal", "itemId": $0] }
+        return json(d)
     }
 
-    /// Paket mit zwei Programmen und einer Atemuebung; Ruecknahme im tearDown.
-    private func delivery(_ names: Names) -> String {
-        withdrawals.append(withdrawalJSON(packageId: names.package))
-        return envelope([programItem(id: names.programId, name: names.program),
-                         programItem(id: names.programId2, name: names.program2),
-                         breathItem(id: names.breathId, name: names.breath)],
-                        package: ["packageId": names.package, "name": "UITest Paket \(names.suffix)"])
+    /// Liefert ein Paar vorab (eigener Start), damit beim naechsten Start mehrere Inhalte vorhanden sind.
+    private func predeliver(_ path: String, diskStore: Bool = false) throws {
+        if app.state != .notRunning { app.terminate() }
+        launch(delivery: try delivery(path), diskStore: diskStore)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        app.terminate()
     }
 
     private func targetJSON(_ type: String, id: String? = nil) -> String {
@@ -107,7 +112,7 @@ final class ReminderTapUITests: XCTestCase {
 
     private func launch(delivery: String? = nil, target: String? = nil, delay: Int = 0, countdown: Int? = nil,
                         diskStore: Bool = false, resetStore: Bool = false) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]
         if diskStore { app.launchArguments.append("uitest-disk-store") }
         if resetStore { app.launchArguments.append("uitest-reset-store") }
         if let countdown { app.launchArguments += ["-countdownBeforeStart", "<integer>\(countdown)</integer>"] }
@@ -185,9 +190,9 @@ final class ReminderTapUITests: XCTestCase {
         XCTAssertEqual(selectedTab(), index, what)
     }
 
-    /// Countdown-Text (App laeuft hier auf Deutsch, Bestandstests auf Englisch): beide Sprachen.
+    /// Countdown-Text ohne Kennung: beide Sprachen.
     private var countdownText: XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label == 'Get ready...' OR label == 'Bereit machen...'")).firstMatch
+        app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Get ready...", "Bereit machen..."])).firstMatch
     }
 
     /// Nichts laeuft: kein Countdown, Tab-Leiste da.
@@ -208,13 +213,13 @@ final class ReminderTapUITests: XCTestCase {
     /// Verhalten: Die App laeuft im Tab Meditation, ein Mitteilungstipp mit Programm-Ziel trifft ein: Tab Workout,
     /// Zeile ins Bild gescrollt, blauer Rahmen, nichts gestartet.
     func testProgrammZielWarmstart() throws {
-        let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("workout", id: names.programId), delay: 45)
+        let program = try content(workoutPair)
+        launch(delivery: try delivery(workoutPair), target: targetJSON("workout", id: program.itemId), delay: 45)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         XCTAssertLessThan(secondsUntilTapArrival(), 40, "Testaufbau: Vorher-Pruefung kommt zu spaet, Tipp schon da")
         assertSelectedTab(0, "Vor dem Tipp steht der Tab Meditation")
         assertSelectedTab(1, "Nach dem Tipp muss Tab Workout gewaehlt sein", timeout: secondsUntilTapArrival(extra: 30))
-        assertHighlighted(names.programId, rowElement: element("workout.programRow.\(names.program).start"), "Programm")
+        assertHighlighted(program.itemId, rowElement: element("workout.programRow.\(program.name).start"), "Programm")
         assertNothingRuns()
     }
 
@@ -222,11 +227,21 @@ final class ReminderTapUITests: XCTestCase {
 
     /// Verhalten: Kaltstart (Tipp kommt vor der Oberflaeche) mit Atemuebungs-Ziel: Tab Meditation, Zeile sichtbar, Rahmen.
     func testAtemuebungsZielKaltstart() throws {
-        let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("breath", id: names.breathId))
+        let breath = try content(meditationPair)
+        launch(delivery: try delivery(meditationPair), target: targetJSON("breath", id: breath.itemId))
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         assertSelectedTab(0, "Tab Meditation erwartet")
-        assertHighlighted(names.breathId, rowElement: element("atem.row.\(names.breath).info"), "Atemuebung")
+        assertHighlighted(breath.itemId, rowElement: element("atem.row.\(breath.name).info"), "Meditation")
+        assertNothingRuns()
+    }
+
+    /// Verhalten (#238, Paar ziel-karte): Kaltstart mit Karten-Ziel: Tab "Heute", die Karte ist gerahmt.
+    func testKartenZielKaltstart() throws {
+        let card = try content(cardPair)
+        launch(delivery: try delivery(cardPair), target: targetJSON("card", id: card.itemId), diskStore: true, resetStore: true)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        assertSelectedTab(2, "Tab Heute erwartet")
+        assertHighlighted("card-\(card.itemId)", rowElement: element("challengeCard_card-\(card.itemId)"), "Karte")
         assertNothingRuns()
     }
 
@@ -258,19 +273,20 @@ final class ReminderTapUITests: XCTestCase {
 
     /// Verhalten: Ein unbekanntes oder zurueckgenommenes Ziel oeffnet nur den richtigen Tab, ohne Rahmen und ohne Absturz.
     func testUnbekanntesZielNurTab() throws {
-        let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("workout", id: "claude.uitest-rt-gibtesnicht-\(names.suffix)"),
+        let program = try content(workoutPair)
+        let suffix = String(UUID().uuidString.prefix(6)).lowercased()
+        launch(delivery: try delivery(workoutPair), target: targetJSON("workout", id: "claude.uitest-rt-gibtesnicht-\(suffix)"),
                diskStore: true, resetStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         // Aufbau-Check: Das Programm ist wirklich geliefert (Voraussetzung fuer den Ruecknahme-Teil unten).
-        XCTAssertTrue(element("workout.programRow.\(names.program).start").waitForExistence(timeout: 15),
+        XCTAssertTrue(element("workout.programRow.\(program.name).start").waitForExistence(timeout: 15),
                       "Aufbau falsch: Programm wurde nicht geliefert")
         assertSelectedTab(1, "Unbekanntes Programm oeffnet trotzdem Workout")
         XCTAssertFalse(anyHighlight().waitForExistence(timeout: 3), "Kein Rahmen fuer unbekanntes Programm")
         XCTAssertEqual(app.state, .runningForeground, "App ist abgestuerzt")
         app.terminate()
 
-        launch(target: targetJSON("breath", id: "claude.uitest-rt-gibtesnicht-\(names.suffix)"))
+        launch(target: targetJSON("breath", id: "claude.uitest-rt-gibtesnicht-\(suffix)"))
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         assertSelectedTab(0, "Unbekannte Atemuebung oeffnet trotzdem Meditation")
         XCTAssertFalse(anyHighlight().waitForExistence(timeout: 3), "Kein Rahmen fuer unbekannte Atemuebung")
@@ -278,11 +294,10 @@ final class ReminderTapUITests: XCTestCase {
         app.terminate()
 
         // Programm nach der Lieferung per Ruecknahme entfernt, Erinnerung verweist noch darauf.
-        launch(delivery: withdrawalJSON(packageId: names.package), target: targetJSON("workout", id: names.programId),
-               diskStore: true)
+        launch(delivery: withdrawalString([program.itemId]), target: targetJSON("workout", id: program.itemId), diskStore: true)
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         assertSelectedTab(1, "Zurueckgenommenes Programm oeffnet trotzdem Workout")
-        XCTAssertFalse(element("workout.programRow.\(names.program).start").exists, "Programm ist nicht zurueckgenommen")
+        XCTAssertFalse(element("workout.programRow.\(program.name).start").exists, "Programm ist nicht zurueckgenommen")
         XCTAssertFalse(anyHighlight().waitForExistence(timeout: 3), "Kein Rahmen fuer zurueckgenommenes Programm")
         XCTAssertEqual(app.state, .runningForeground, "App ist abgestuerzt")
     }
@@ -292,14 +307,14 @@ final class ReminderTapUITests: XCTestCase {
     /// Verhalten: Der Rahmen bleibt stehen, auch nach 5 Sekunden ohne Tipp, und faengt keine Tipps ab
     /// (der Start-Knopf darunter bleibt antippbar).
     func testRahmenBleibtStehen() throws {
-        let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("workout", id: names.programId), delay: 8)
+        let program = try content(workoutPair)
+        launch(delivery: try delivery(workoutPair), target: targetJSON("workout", id: program.itemId), delay: 8)
         assertSelectedTab(1, "Tab Workout erwartet", timeout: 40)
-        assertHighlighted(names.programId, rowElement: element("workout.programRow.\(names.program).start"), "Programm")
-        let frame = element("reminder.highlight.\(names.programId)")
+        assertHighlighted(program.itemId, rowElement: element("workout.programRow.\(program.name).start"), "Programm")
+        let frame = element("reminder.highlight.\(program.itemId)")
         XCTAssertFalse(frame.waitForNonExistence(timeout: 5), "Rahmen verschwindet von selbst, er soll stehen bleiben")
         XCTAssertTrue(frame.exists)
-        XCTAssertTrue(element("workout.programRow.\(names.program).start").isHittable, "Start-Knopf unter dem Rahmen nicht antippbar")
+        XCTAssertTrue(element("workout.programRow.\(program.name).start").isHittable, "Start-Knopf unter dem Rahmen nicht antippbar")
     }
 
     // MARK: - AC-13
@@ -307,27 +322,28 @@ final class ReminderTapUITests: XCTestCase {
     /// Verhalten: Der Rahmen verschwindet beim naechsten Tipp irgendwo und beim Tabwechsel; ein neuer Tipp-Eingang
     /// rahmt nur die neu gemeinte Zeile.
     func testRahmenVerschwindetBeimNaechstenTipp() throws {
-        let names = makeNames()
-        let deliveryJSON = delivery(names)
-        launch(delivery: deliveryJSON, target: targetJSON("workout", id: names.programId), delay: 8)
+        let program = try content(workoutPair)
+        let breath = try content(meditationPair)
+        try predeliver(meditationPair)
+        launch(delivery: try delivery(workoutPair), target: targetJSON("workout", id: program.itemId), delay: 8)
         assertSelectedTab(1, "Tab Workout erwartet", timeout: 40)
-        assertHighlighted(names.programId, rowElement: element("workout.programRow.\(names.program).start"), "Programm")
+        assertHighlighted(program.itemId, rowElement: element("workout.programRow.\(program.name).start"), "Programm")
 
         // Tipp auf eine leere Stelle (Kopfbereich der Liste)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
         XCTAssertTrue(waitUntilGone(anyHighlight()), "Rahmen bleibt nach Tipp stehen")
 
-        // Neuer Tipp-Eingang meint die andere Zeile: nur diese traegt den Rahmen.
+        // Neuer Tipp-Eingang meint eine andere Zeile (Meditation): nur diese traegt den Rahmen.
         app.terminate()
-        launch(target: targetJSON("workout", id: names.programId2))
-        assertSelectedTab(1, "Tab Workout erwartet", timeout: 30)
-        assertHighlighted(names.programId2, rowElement: element("workout.programRow.\(names.program2).start"), "Zweites Programm")
-        XCTAssertFalse(element("reminder.highlight.\(names.programId)").exists, "Vorige Hervorhebung steht noch")
+        launch(target: targetJSON("breath", id: breath.itemId))
+        assertSelectedTab(0, "Tab Meditation erwartet", timeout: 30)
+        assertHighlighted(breath.itemId, rowElement: element("atem.row.\(breath.name).info"), "Meditation")
+        XCTAssertFalse(element("reminder.highlight.\(program.itemId)").exists, "Vorige Hervorhebung steht noch")
 
         // Tabwechsel per Tab-Leiste beendet den Rahmen.
-        app.tabBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitUntilGone(anyHighlight()), "Rahmen bleibt nach Tabwechsel stehen")
         app.tabBars.buttons.element(boundBy: 1).tap()
+        XCTAssertTrue(waitUntilGone(anyHighlight()), "Rahmen bleibt nach Tabwechsel stehen")
+        app.tabBars.buttons.element(boundBy: 0).tap()
         XCTAssertFalse(anyHighlight().waitForExistence(timeout: 2), "Rahmen kehrt nach Tabwechsel zurueck")
     }
 
@@ -336,10 +352,12 @@ final class ReminderTapUITests: XCTestCase {
     /// Verhalten: Laeuft gerade ein Programm (Countdown), bewirkt der Mitteilungstipp nichts: Lauf-Bildschirm bleibt,
     /// kein Tabwechsel, kein Rahmen, und auch nach dem Beenden kein Rahmen.
     func testLaufendeEinheitWirdNichtUnterbrochen() throws {
-        let names = makeNames()
-        launch(delivery: delivery(names), target: targetJSON("breath", id: names.breathId), delay: 150, countdown: 300)
+        let program = try content(workoutPair)
+        let breath = try content(meditationPair)
+        try predeliver(meditationPair)
+        launch(delivery: try delivery(workoutPair), target: targetJSON("breath", id: breath.itemId), delay: 150, countdown: 300)
         openTab(1)
-        let start = element("workout.programRow.\(names.program).start")
+        let start = element("workout.programRow.\(program.name).start")
         XCTAssertTrue(start.waitForExistence(timeout: 30), "Start-Knopf des gelieferten Programms fehlt")
         for _ in 0..<10 where !start.isHittable { app.swipeUp() }
         let countdown = countdownText
@@ -360,7 +378,7 @@ final class ReminderTapUITests: XCTestCase {
         XCTAssertTrue(countdown.exists, "Lauf-Bildschirm wurde unterbrochen")
         XCTAssertEqual(app.state, .runningForeground)
 
-        let cancel = app.buttons.matching(NSPredicate(format: "label == 'Cancel' OR label == 'Abbrechen'")).firstMatch
+        let cancel = app.buttons.matching(NSPredicate(format: "label IN %@", ["Cancel", "Abbrechen"])).firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 5), "Abbrechen im Countdown fehlt")
         cancel.tap()
         XCTAssertTrue(start.waitForExistence(timeout: 10), "Liste nach Abbruch nicht da")

@@ -1,0 +1,20 @@
+# RED UI #238 Mo.  7 Dez. 2026 17:53:39 CET – Stand Arbeitsordner ohne die drei Unit-Dateien mit neuer Schnittstelle (die kompilieren erst nach dem Bau); UI-Testdateien identisch
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' started.
+2026-12-07 17:51:55.292 xcodebuild[78388:53279697] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-238-s10b/3b4e937c-c6e6-420b-afbc-45a3242c5f72/scratchpad/redcopy/LeanHealthTimerUITests/ReminderLieferungUITests.swift:327: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek] : XCTAssertTrue failed - Vorher: je Wochentag eine Anfrage mit next= naechste Ausloesu
+2026-12-07 17:53:01.010 xcodebuild[78388:53279697] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' failed (94.443 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-07 17:53:29.485.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 17:53:29.485.
+Test Suite 'Selected tests' failed at 2026-12-07 17:53:29.485.
+  ❌ TESTS FEHLGESCHLAGEN
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-07 17:51:55.292 xcodebuild[78388:53279697] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-238-s10b/3b4e937c-c6e6-420b-afbc-45a3242c5f72/scratchpad/redcopy/LeanHealthTimerUITests/ReminderLieferungUITests.swift:327: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek] : XCTAssertTrue failed - Vorher: je Wochentag eine Anfrage mit next= naechste Ausloesu
+2026-12-07 17:53:01.010 xcodebuild[78388:53279697] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' failed (94.443 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-07 17:53:29.485.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 17:53:29.485.
+Test Suite 'Selected tests' failed at 2026-12-07 17:53:29.485.
+Ergebnis: 1 Test ausgeführt (Test Case ... failed), Assertion Z. 327: Diagnose ohne next= → Folgewoche fehlt
