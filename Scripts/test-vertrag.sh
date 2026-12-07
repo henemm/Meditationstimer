@@ -186,7 +186,7 @@ ac_4() {
     if (files.length < 9) p.push(`nur ${files.length} .json-Dateien (erwartet mindestens neun)`);
     const KEYS = ["area", "deliverableToday", "description", "formatVersion", "input", "newFields", "step", "tool"];
     const AREAS = ["meditation", "workout", "habits"];
-    const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
+    const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define"];
     const STEP = /^S([1-9]|1[01]|10[bc])$/;   // S10b (#238), S10c (#243): Nachholschritte von S10
     const area = { meditation: 0, workout: 0, habits: 0 }, probe = {};
     for (const f of files) {

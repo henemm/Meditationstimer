@@ -1,0 +1,50 @@
+# GREEN Dienst, #234 Schnitt 2, Abschnitt 7 (exercise_define): zwei neue Paare mit delivery aus dem Dienst
+# Lauf: 2026-12-07 17:21 CET, Stand a324488 plus Arbeitsstand; gekürzt
+
+## Gegenprobe Zahl der Tests: vorher (a324488)
+ℹ tests 994
+ℹ pass 993
+ℹ fail 0
+ℹ skipped 1
+
+## nachher: npm --prefix server run test:local (typecheck + node --test 'test/*.test.ts' gegen Wegwerf-Postgres), Exit 0
+ℹ tests 1004
+ℹ pass 1003
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+
+## neu in server/test/kette-workout.test.ts
+✔ testKetteUebungWandengelInputErzeugtDelivery (121.27825ms)
+✔ testKetteVariantenUebungErzeugenDelivery: sechs Varianten, je genau ein change (115.380334ms)
+✔ testKetteUpdateUebungErzeugtDelivery: item_update mit gleichem Namen ergibt update.delivery (Revision 2) (97.011334ms)
+✔ testKetteWithdrawUebungErzeugtDelivery: item_withdraw einer von der App abgeholten Übung ergibt withdraw.delivery (162.376417ms)
+✔ testKetteProgrammEigeneUebungInputErzeugtDelivery: program_create nach vorheriger Übungslieferung (287.872333ms)
+✔ testKetteVariantenProgrammEigeneUebungErzeugenDelivery: je Variante der Übung ein Programm, das auf sie zeigt (216.4905ms)
+✔ testUebungBleibtFassung1: geht an eine App mit Kopf 1 (204.531916ms)
+✔ testProgrammMitEigenerUebungBleibtFassung1: Kopf 1 bekommt erst die Übung, dann das Programm (188.5075ms)
+
+## neu in server/test/vertrag.test.ts (je Beispieldatei ein Fall)
+✔ Annahme: zusatz-s1-programm-eigene-uebung.json wird angenommen (deliverableToday true) (4.44125ms)
+✔ Annahme: zusatz-s1-uebung-wandengel.json wird angenommen (deliverableToday true) (4.266625ms)
+
+## übergreifende Formprüfungen, jetzt mit den zwei neuen Dateien
+✔ Beispieldateien: genau die acht Schlüssel (Paare zusätzlich delivery), Werte und Formen laut Spec (0.670292ms)
+✔ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (34.057375ms)
+✔ Feldnamen: jeder Schlüssel jedes input steht in felder.json (0.270917ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.600667ms)
+
+## übersprungen (Bestand, unverändert)
+﹣ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (0.763ms) # alle Beispieldateien sind lieferbar (deliverableToday true); nichts abzulehnen, Endzustand des Vertrags
+
+## Scripts/test-vertrag.sh, Exit 0
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
