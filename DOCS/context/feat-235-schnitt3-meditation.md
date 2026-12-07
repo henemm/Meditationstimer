@@ -113,7 +113,7 @@ Sprache erzwungen: `MeditationLieferungUITests:97`, `MeditationSatzUITests:117`,
 
 - UI-Laufzeit: Wirkungstests in Echtzeit nur mit kurzen Varianten (1–5 s je Abschnitt); Klang und Ablauf per Unit-Test
   „im Verhalten“ über eine Naht am Klangaufruf.
-- App-Code 60–85 Zeilen geschätzt (Kennungen, reine Zeitfunktion, `contentState`, Klang-Naht); Grenze 250.
+- App-Code 95–125 Zeilen geschätzt (siehe „Umfang“ in Analysis; Kennungen, reine Zeitfunktion, `contentState`, Klang-Naht); Grenze 250.
 - Hauptstand vor Auslieferung einarbeiten (#233 ändert Gerüst-Dateien).
 
 ## Analysis
