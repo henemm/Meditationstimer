@@ -1,22 +1,22 @@
 ---
 spec_file: DOCS/specs/features/feature-177-karte-woche.md
-spec_sha256: 039608862936c0e615d35338eaf3b73176a31649340e60802760a52b30ee92a1
-spec_frozen_sha256: 487b986d91fc869e13f67e8818f812b9ed8a8cb552a41ae93d0d08a8ac9ae91d
+spec_sha256: 1c474ae0f6c527bc8cce93d1a283e7b149d929b1e09030fe7b9f7c0ef7d277c6
+spec_frozen_sha256: e08436a94021b78e72e27b77dd83dd7e834e2afabb3f9515c2a46232d26c79f9
 ---
 
 # PO-Briefing: feat-177-karte-woche
 
 - **Spec:** DOCS/specs/features/feature-177-karte-woche.md
 - **Issue:** #177
-- **Erstellt:** 2026-12-06
+- **Erstellt:** 2026-12-07
 
 ## Was gebaut wird
 
-Von Claude lieferbar: heute nein, nach diesem Schritt ja. Die Karte zeigt „x von y diese Woche“.
+Von Claude lieferbar: ja – die Gewohnheitskarte zeigt „x von y diese Woche“ und füllt sich nach einem Workout selbst.
 
 ## Definition of Done
 
-Die Lieferung „Kraft dreimal die Woche“ zeigt „0 von 3 diese Woche“ und zählt nach 15 Minuten Workout hoch, nach 14 nicht.
+Die Lieferung „Kraft dreimal die Woche“ zeigt „0 von 3 diese Woche“, zählt nach 15 Minuten Workout hoch, nach 14 nicht.
 
 ## Wie geprüft wird
 
@@ -24,8 +24,9 @@ Automatische Tests in Dienst, App und Simulator belegen jede Angabe; der Wochenw
 
 ## Kritische Anmerkungen
 
-- „Täglich“ als Rhythmus-Angabe und selbstfüllende Karten ohne Wochenrhythmus lehnt der Dienst ab; täglich heißt: Angabe weglassen.
-- „Wochenrückblick am Sonntag“ gilt an jedem beliebigen Wochentag (PO-Entscheidung); ein fester Wochentag ist nicht enthalten.
+- Nachträge betreffen nur den Testzugang, kein sichtbares Verhalten; die Spec nennt die Dateizahl widersprüchlich (fünf, sechs).
+- „Wochenrückblick am Sonntag“ gilt an jedem Wochentag (PO-Entscheidung); ein fester Wochentag ist nicht enthalten.
+- „Täglich“ als Rhythmus und selbstfüllende Karten ohne Wochenrhythmus lehnt der Dienst ab; täglich heißt: Angabe weglassen.
 
 ## Freigabe-Frage
 

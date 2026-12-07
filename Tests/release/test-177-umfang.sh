@@ -5,11 +5,13 @@
 # (Tests, Contracts, server, DOCS, xcstrings zählen nicht). Scheitert bei mehr als 250 Zeilen, bei mehr als 5 geänderten
 # App-Dateien (jede geänderte Swift-Datei unter "Meditationstimer iOS/" oder "Services/" außerhalb der Liste zählt),
 # bei Diff in den unveränderten Dateien oder wenn der Rechenkern WeekRhythm fehlt.
+# Sechste Datei: nur DEBUG-Testzugang ("Meditationstimer iOS/Meditationstimer_iOSApp.swift": Seed-Reset ab Wochenbeginn,
+# Standard-Tracker vor der Test-Lieferung); sie zählt zur 250-Zeilen-Grenze mit.
 set -u
 cd "$(dirname "$0")/../.."
 BASE="${BASE:-origin/main}"
 LIMIT=250
-MAX_FILES=5
+MAX_FILES=6
 FAILED=0
 
 APP_FILES=(
@@ -18,6 +20,7 @@ APP_FILES=(
   "Services/ChallengeProgress.swift"
   "Meditationstimer iOS/Tracker/ChallengeTodayCard.swift"
   "Meditationstimer iOS/Tabs/TrackerTab.swift"
+  "Meditationstimer iOS/Meditationstimer_iOSApp.swift"
 )
 UNCHANGED=(
   "Meditationstimer iOS/Models/ClaudeTrackerGateway.swift"

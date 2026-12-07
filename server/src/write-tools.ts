@@ -109,12 +109,14 @@ const inApp = (e: Known): boolean => (e.source === "transcript" ? e.state !== "w
 // #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; #180: ebenso Atem-Abschnitte und Darstellung;
 // #173: ebenso Antwort/Erfüllt-Regel einer Karte oder ein Impuls mit kind; #211: Schlussgong. Sonst bleibt alles /1.
 // `text` und `kind` allein zählen nicht: beide stehen schon in Fassung 1 (Impuls-Text, Art des Bausteins).
-const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display", "answer", "fulfilled", "endGong"];
+// #177: ebenso Rhythmus, Ziel (`goal`, Ziel-Stufe oder Karte) und ein Stufenplan (`stages` mit mehr als einer Stufe; eine Stufe bleibt /1).
+const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display", "answer", "fulfilled", "endGong", "goal", "rhythm"];
+const isStagePlan = (key: string, v: unknown): boolean => key === "stages" && Array.isArray(v) && v.length > 1;
 function usesV2(value: unknown): boolean {
   if (Array.isArray(value)) return value.some(usesV2);
   if (typeof value !== "object" || value === null) return false;
   const impulseKind = "moment" in value && "kind" in value;
-  return impulseKind || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || usesV2(v));
+  return impulseKind || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || isStagePlan(key, v) || usesV2(v));
 }
 
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {

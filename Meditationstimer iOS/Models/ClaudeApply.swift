@@ -21,14 +21,18 @@ struct ClaudeOrigin: Codable, Hashable {
 /// #173: Kartenangaben einer Gewohnheit von Claude: Frage, Antwortart, Erfuellt-Regel (Regel wird in S6 nur gespeichert).
 struct ClaudeCard: Codable, Hashable {
     struct Answer: Codable, Hashable {
-        enum Kind: String, Codable { case scale, note }
+        enum Kind: String, Codable { case scale, note, auto }   // #177: auto = fuellt sich aus der Quelle (`goal`)
         var type: Kind; var note: Bool?; var min: Int?; var max: Int?
+        var goal: ClaudeChallenge.Impulse.Goal? = nil
     }
+    /// #177: Wochenrhythmus "times-mal pro Woche" (`unit` nur "week"); nil = taeglich.
+    struct Rhythm: Codable, Hashable { var unit: String; var times: Int }
     struct Fulfilled: Codable, Hashable {
         enum Rule: String, Codable { case entered, atLeast, atMost }
         var rule: Rule; var value: Int?
     }
     var text: String; var answer: Answer; var fulfilled: Fulfilled?
+    var rhythm: Rhythm? = nil
 }
 
 enum ClaudeApplyResult: Codable, Equatable {
@@ -341,6 +345,10 @@ private func reminderLimitResult(_ d: ClaudeDelivery, _ work: ClaudeApplyState) 
 
 /// Festlegung 3: Treffer ueber den Snapshot; gleiche oder aeltere Revision ohne Wirkung. Tracker haben kein `modifiedAt`.
 func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout ClaudeApplyState) -> ClaudeApplyResult {
+    if let goal = t.card?.answer.goal, goal.source == .tracker,   // #177: Quelle Tracker muss bekannt sein
+       challengeTrackerName(goal.trackerId ?? "", d, state) == nil {
+        return .rejected(code: "TARGET_UNKNOWN", reason: "Den Tracker der Gewohnheit „\(t.name)“ gibt es in der App nicht.")
+    }
     let snapshot = ClaudeTrackerSnapshot(itemId: t.itemId, revision: t.revision, packageId: d.package?.packageId)
     if let i = state.trackers.firstIndex(where: { $0.itemId == t.itemId }) {
         if t.revision <= state.trackers[i].revision { return .noEffect }

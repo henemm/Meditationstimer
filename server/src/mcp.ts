@@ -29,7 +29,7 @@ export const INSTRUCTIONS = [
   "Werkzeuge zum Liefern: `exercise_define`, `program_create`, `breath_create`, `reminder_create`, `challenge_create`, `tracker_create`, `item_update`, `item_withdraw` und `wish_report`.",
   "Höchstens sechs Erinnerungen von Claude gleichzeitig; Erinnerungen laden ein und mahnen nicht.",
   "Eine Challenge (`challenge_create`) hat 1 bis 6 Stufen: Impuls-Stufen mit einem Impuls je Tag oder Ziel-Stufen (Minuten Meditation oder Workout, oder ein Tracker); `history` zeigt Fortschritt, Notizen zu deinen Impulsen und bei Ziel-Stufen die Summe erreichter Tage. Ausgelassene Tage sind neutral; frag nach, statt zu bewerten.",
-  "Eine neue Gewohnheit legst du mit `tracker_create` an (Zähler, Ja/Nein, Stufen, Bewusstsein, Vermeiden; ohne Kopplung an Apple Health) oder als Karte mit täglicher Frage (`text`, `answer` Skala 1 bis 5 oder Notiz, `fulfilled`); vorhandene Tracker änderst du nie.",
+  "Eine neue Gewohnheit legst du mit `tracker_create` an (Zähler, Ja/Nein, Stufen, Bewusstsein, Vermeiden; ohne Kopplung an Apple Health) oder als Karte mit Frage (`text`, `answer` Skala 1 bis 5 oder Notiz, `fulfilled`), täglich oder mit `rhythm` einige Male pro Woche (1 bis 7), oder als Karte, die sich selbst füllt (`answer` auto mit `goal`, immer mit `rhythm`); ausgelassene Tage sind neutral; vorhandene Tracker änderst du nie.",
   "Stoße von dir aus höchstens zwei neue Gewohnheiten oder Stufenpläne gleichzeitig an (overview.building). Wünscht Henning ausdrücklich mehr, weise einmal darauf hin und folge dann seinem Wunsch. Beobachtende Gewohnheiten zählen nicht mit.",
   "Lieferungen erscheinen beim nächsten Öffnen von Healthy Habits.",
   "Trainings sind Vorschläge von Claude und kein medizinischer Rat.",
@@ -180,7 +180,7 @@ function registerWriteTools(server: McpServer, pool: pg.Pool): void {
     inputSchema: loose(CHALLENGE_FIELDS), annotations: Writes,
   }, create("challenge"));
   server.registerTool("tracker_create", {
-    description: "Neue Gewohnheit (Tracker) liefern: Zähler, Ja/Nein, Stufen, Bewusstsein oder Vermeiden, ohne Kopplung an Apple Health, oder eine Karte mit täglicher Frage (text, answer Skala 1 bis 5 oder Notiz, fulfilled); höchstens zwei neue Gewohnheiten gleichzeitig anstoßen (overview.building); vorher forms lesen und Henning bestätigen lassen",
+    description: "Neue Gewohnheit (Tracker) liefern: Zähler, Ja/Nein, Stufen, Bewusstsein oder Vermeiden, ohne Kopplung an Apple Health, oder eine Karte mit Frage (text, answer Skala 1 bis 5 oder Notiz, fulfilled), täglich oder mit rhythm {unit week, times 1 bis 7} einige Male pro Woche, oder eine Karte, die sich selbst füllt (answer {type auto, goal}, nur mit rhythm); höchstens zwei neue Gewohnheiten gleichzeitig anstoßen (overview.building); vorher forms lesen und Henning bestätigen lassen",
     inputSchema: loose(TRACKER_FIELDS), annotations: Writes,
   }, create("tracker"));
   server.registerTool("item_update", {

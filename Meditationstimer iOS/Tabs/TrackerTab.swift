@@ -39,6 +39,7 @@ struct TrackerTab: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var sourceDays: [String: Set<Date>] = [:]
     @State private var sourceReload = 0
+    @State private var weekSourceDays: [String: Set<Date>] = [:]   // #177: erfuellte Tage der auto-Wochenkarten je itemId
 
     var body: some View {
         NavigationStack {
@@ -84,7 +85,7 @@ struct TrackerTab: View {
             .onReceive(NotificationCenter.default.publisher(for: .claudeStoreDidChange)) { _ in reloadChallenges() }
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in reloadChallenges() }
             .onChange(of: scenePhase) { _, phase in if phase == .active { reloadChallenges() } }
-            .task(id: sourceReload) { await reloadSources() }
+            .task(id: sourceReload) { await reloadSources(); await reloadWeekSources() }
         }
     }
 
@@ -156,6 +157,31 @@ struct TrackerTab: View {
         sourceDays = result
     }
 
+    /// #177: Wochenkarten mit `auto`: Minuten ab Wochenbeginn bis heute bzw. gelungene Tage des Ziel-Trackers;
+    /// Lesefehler oder unbekannter Tracker = Tag bleibt offen.
+    private func reloadWeekSources() async {
+        let cal = Calendar.current, today = challengeToday
+        let cards = allTrackers.compactMap { t -> (id: String, goal: ChallengeTodayItem.Goal)? in
+            guard let origin = t.claudeOrigin, origin.card?.rhythm != nil, let goal = origin.card?.answer.goal else { return nil }
+            return (origin.itemId, goal)
+        }
+        guard !cards.isEmpty, let from = cal.dateInterval(of: .weekOfYear, for: today)?.start,
+              let end = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: today)) else { weekSourceDays = [:]; return }
+        var minutes = [Date: ChallengeSource.DayMinutes]()
+        if let raw = try? await HealthKitManager.shared.fetchDailyMinutesFiltered(from: from, to: end) {
+            minutes = raw.mapValues { .init(meditation: ChallengeSource.wholeMinutes($0.mindfulnessMinutes),
+                                            workout: ChallengeSource.wholeMinutes($0.workoutMinutes)) }
+        }
+        guard !Task.isCancelled else { return }
+        var result = [String: Set<Date>]()
+        for card in cards {
+            let success = card.goal.trackerId.flatMap(goalTracker)?.successDays(from: from, to: today, calendar: cal) ?? []
+            result[card.id] = WeekRhythm.sourceDays(goal: card.goal, minutes: minutes, trackerSuccessDays: success,
+                                                    today: today, calendar: cal)
+        }
+        weekSourceDays = result
+    }
+
     /// #213: Ziel-Tracker zur Kennung der Lieferung (`builtin.noalc`, `own.<uuid>`, `claude.<id>`).
     private func goalTracker(_ id: String) -> Tracker? {
         allTrackers.first { t in
@@ -167,7 +193,7 @@ struct TrackerTab: View {
     private var listTrackers: [Tracker] { ChallengeTodayState.listTrackers(from: allTrackers) }
 
     private var cardItems: [ChallengeTodayItem] {
-        ChallengeTodayState.cardItems(trackers: allTrackers, today: challengeToday, calendar: .current)
+        ChallengeTodayState.cardItems(trackers: allTrackers, sourceDays: weekSourceDays, today: challengeToday, calendar: .current)
     }
 
     private var challengeItems: [ChallengeTodayItem] {

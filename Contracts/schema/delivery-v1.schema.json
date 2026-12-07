@@ -1258,7 +1258,8 @@
             "type": {
               "enum": [
                 "scale",
-                "note"
+                "note",
+                "auto"
               ]
             }
           },
@@ -1285,9 +1286,27 @@
             }
           },
           "else": {
-            "additionalProperties": false,
-            "properties": {
-              "type": {}
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "auto"
+                }
+              }
+            },
+            "then": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {},
+                "goal": {
+                  "$ref": "#/$defs/goal"
+                }
+              }
+            },
+            "else": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {}
+              }
             }
           }
         },
@@ -1352,6 +1371,24 @@
               }
             }
           ]
+        },
+        "rhythm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "times"
+          ],
+          "properties": {
+            "unit": {
+              "const": "week"
+            },
+            "times": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            }
+          }
         }
       },
       "allOf": [
@@ -1466,9 +1503,25 @@
             ]
           },
           "then": {
-            "required": [
-              "text"
-            ],
+            "if": {
+              "properties": {
+                "answer": {
+                  "properties": {
+                    "type": {
+                      "const": "auto"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "required": [
+                "text"
+              ]
+            },
             "not": {
               "anyOf": [
                 {

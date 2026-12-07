@@ -471,8 +471,9 @@ final class KarteWocheUITests: XCTestCase {
         expectWeekStays(meditation, "0/3")
         app.terminate()
 
-        start(meditation, seed: Seed(kind: "meditation", minutes: "15"), reset: true)
-        expectWeek(meditation, "1/3")
+        let meditationFrisch = try pair.variant("quelle-meditation")
+        start(meditationFrisch, seed: Seed(kind: "meditation", minutes: "15"), reset: true)
+        expectWeek(meditationFrisch, "1/3")
     }
 
     /// Verhalten (AC-10, Quelle Tracker): Mit Quelle Workout bleibt die Karte nach einem NoAlc-Eintrag 0/3; mit Quelle

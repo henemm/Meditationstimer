@@ -172,8 +172,24 @@ export const M = {
     e('OUT_OF_RANGE', path, `${label(path)} ist ${Number.isFinite(value) ? value : 'unendlich'}; die Skala geht genau von 1 bis 5.`,
       `${label(path)} auf ${fixed} setzen oder min und max weglassen (die Skala ist immer 1 bis 5).`),
   answerLater: (path: string, type: string) =>
-    e('FIELD_UNKNOWN', path, `${label(path)} ist im Format nicht vorgesehen.`,
-      `Die Antwortart ${show(type)} gibt es noch nicht; heute lieferbar sind „scale“ (Skala 1 bis 5) und „note“ (Notiz).`),
+    e('FIELD_UNKNOWN', path, `Die Antwortart ${show(type)} gibt es noch nicht.`,
+      'Heute lieferbar sind „scale“ (Skala 1 bis 5), „note“ (Notiz) und „auto“ (füllt sich selbst, mit goal und rhythm).'),
+  rhythmNoAnswer: (path: string) =>
+    e('FIELD_UNKNOWN', path, `${label(path)} gilt nur an einer Karte (Gewohnheit mit answer).`,
+      'answer ergänzen (der Rhythmus gehört nur zur Karte) oder rhythm weglassen.'),
+  rhythmUnit: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path, `${label(path)} hat einen nicht erlaubten Wert.`,
+      'Erlaubt ist nur „week“; für täglich rhythm weglassen (täglich ist die Vorgabe).'),
+  autoNoRhythm: (path: string) =>
+    e('FIELD_MISSING', path, `${label(path)} fehlt: eine Karte, die sich selbst füllt (answer.type „auto“), braucht einen Wochenrhythmus.`,
+      'rhythm mit unit „week“ und times 1 bis 7 ergänzen (für „jeden Tag“ 7) oder eine Challenge für bis zu 90 Tage liefern.'),
+  autoExtra: (path: string, way: string) =>
+    e('FIELD_UNKNOWN', path, `${label(path)} hat bei answer.type „auto“ keine Wirkung.`, `${label(path)} entfernen; ${way}.`),
+  goalNotAuto: (path: string) =>
+    e('FIELD_UNKNOWN', path, `${label(path)} gilt nur bei answer.type „auto“.`, 'goal entfernen oder answer.type „auto“ verwenden.'),
+  ruleNeedsRhythm: (path: string) =>
+    e('VALUE_NOT_ALLOWED', path, `${label(path)} „atLeast“ oder „atMost“ hat an einer täglichen Karte keine Wirkung.`,
+      'rhythm mit unit „week“ ergänzen oder „entered“ verwenden.'),
   levelsNoSuccess: (path: string) =>
     e('LEVELS_NO_SUCCESS', path, `${label(path)} enthält keine Stufe, die als gelungen zählt.`,
       'Mindestens eine Stufe mit effect „success“ angeben, sonst kann der Tag nie gelingen.'),
