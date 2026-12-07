@@ -1218,6 +1218,7 @@ enum WorkoutProgramsView {
                     .font(.headline)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
+                    .accessibilityIdentifier("workout.training.exerciseName")
 
                 Button {
                     selectedExerciseName = phase.name
@@ -1483,6 +1484,7 @@ enum WorkoutProgramsView {
                     HStack(alignment: .center, spacing: 14) {
                         Text(set.emoji)
                             .font(.system(size: 42))
+                            .accessibilityIdentifier("workout.programRow.\(set.name).symbol")
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedStringKey(set.name))
                                 .font(.system(size: 22, weight: .bold))
@@ -1645,6 +1647,7 @@ enum WorkoutProgramsView {
                                     .foregroundStyle(.secondary)
                                 Text(LocalizedStringKey(description))
                                     .font(.body)
+                                    .accessibilityIdentifier("workout.programInfo.description")
                             }
                         }
 
