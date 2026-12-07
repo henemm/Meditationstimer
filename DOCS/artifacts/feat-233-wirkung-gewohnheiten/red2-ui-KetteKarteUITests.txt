@@ -1,0 +1,256 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteKarteUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 18:52:55 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 18:52:56 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 18:52:56 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 18:52:57 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-07 18:52:58 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' started.
+2026-12-07 19:53:23.505 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:54:05.177 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' passed (48.173 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf]' started.
+2026-12-07 19:54:11.210 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:54:36.557 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:55:01.567 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteKarteUITests.swift:543: error: -[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf] : XCTAssertFalse failed - Der Aufbau raeumt nicht auf: Karte challengeCard_claude.dehnen-einfuehren-s7d6r8 aus dem abgebrochenen Lauf steht noch unter Heute
+2026-12-07 19:55:07.923 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf]' failed (62.661 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' started.
+2026-12-07 19:55:13.875 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:55:40.173 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' passed (32.382 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' started.
+2026-12-07 19:55:46.249 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:56:12.637 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' passed (32.549 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' started.
+2026-12-07 19:56:18.806 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:56:45.152 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' passed (32.596 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUeberstehtNeustart]' started.
+2026-12-07 19:56:51.405 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:57:23.374 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:57:49.668 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUeberstehtNeustart]' passed (64.346 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:93: error: -[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel update fehlt"
+2026-12-07 19:57:55.762 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel]' failed (5.961 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:99: error: -[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel withdraw fehlt"
+2026-12-07 19:58:01.710 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute]' failed (6.030 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' started.
+2026-12-07 19:58:07.739 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:58:34.108 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' passed (32.389 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' started.
+2026-12-07 19:58:40.125 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:59:05.582 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:59:32.173 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' passed (59.884 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' started.
+2026-12-07 19:59:40.044 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:00:06.306 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' passed (32.372 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart]' started.
+2026-12-07 20:00:12.381 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteKarteUITests.swift:478: error: -[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart] : XCTAssertEqual failed: ("") is not equal to ("4") - Wert von challengeDoneState nach der Antwort 4
+2026-12-07 20:00:42.973 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart]' failed (36.649 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' started.
+2026-12-07 20:00:49.038 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:01:15.369 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' passed (32.426 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' started.
+2026-12-07 20:01:21.463 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:01:46.753 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:02:13.267 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' passed (58.161 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante art-notiz fehlt (vorhanden: note-false)"
+2026-12-07 20:02:19.635 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala]' failed (6.080 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante beschreibung-andere fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:02:25.730 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText]' failed (6.365 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante text-andere fehlt (vorhanden: note-false)"
+2026-12-07 20:02:32.073 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte]' failed (5.985 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante impuls-text-andere fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:02:38.068 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige]' failed (6.129 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' started.
+2026-12-07 20:02:44.187 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:10.588 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:16.676 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:43.005 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' passed (65.065 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' started.
+2026-12-07 20:03:49.248 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:04:15.621 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:04:22.193 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:04:48.675 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' passed (89.165 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante nachfrage fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:05:18.464 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt]' failed (6.893 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante name-andere fehlt (vorhanden: note-false)"
+2026-12-07 20:05:25.308 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt]' failed (6.031 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' started.
+2026-12-07 20:05:31.342 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:05:57.758 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' passed (32.607 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' started.
+2026-12-07 20:06:03.949 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:06:30.404 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:06:36.374 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:07:02.655 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' passed (64.806 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante symbol-andere fehlt (vorhanden: note-false)"
+2026-12-07 20:07:08.755 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte]' failed (6.037 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante titel-andere fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:07:14.804 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte]' failed (5.975 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' started.
+2026-12-07 20:07:20.766 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:07:46.045 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:08:11.802 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' passed (57.221 seconds).
+Test Suite 'KetteKarteUITests' failed at 2026-12-07 20:08:17.974.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 20:08:17.979.
+Test Suite 'Selected tests' failed at 2026-12-07 20:08:17.980.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 19:53:23.505 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:54:05.177 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:54:11.210 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:54:36.557 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:55:01.567 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteKarteUITests.swift:543: error: -[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf] : XCTAssertFalse failed - Der Aufbau raeumt nicht auf: Karte challengeCard_claude.dehnen-einfuehren-s7d6r8 aus dem abgebrochenen Lauf steht noch unter Heute
+2026-12-07 19:55:07.923 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf]' failed (62.661 seconds).
+2026-12-07 19:55:13.875 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:55:40.173 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:55:46.249 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:56:12.637 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:56:18.806 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:56:45.152 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:56:51.405 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:57:23.374 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:57:49.668 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:93: error: -[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel update fehlt"
+2026-12-07 19:57:55.762 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel]' failed (5.961 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:99: error: -[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel withdraw fehlt"
+2026-12-07 19:58:01.710 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute]' failed (6.030 seconds).
+2026-12-07 19:58:07.739 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:58:34.108 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:58:40.125 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:59:05.582 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:59:32.173 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:59:40.044 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:00:06.306 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:00:12.381 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteKarteUITests.swift:478: error: -[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart] : XCTAssertEqual failed: ("") is not equal to ("4") - Wert von challengeDoneState nach der Antwort 4
+2026-12-07 20:00:42.973 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart]' failed (36.649 seconds).
+2026-12-07 20:00:49.038 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:01:15.369 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:01:21.463 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:01:46.753 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:02:13.267 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante art-notiz fehlt (vorhanden: note-false)"
+2026-12-07 20:02:19.635 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala]' failed (6.080 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante beschreibung-andere fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:02:25.730 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText]' failed (6.365 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante text-andere fehlt (vorhanden: note-false)"
+2026-12-07 20:02:32.073 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte]' failed (5.985 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante impuls-text-andere fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:02:38.068 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige]' failed (6.129 seconds).
+2026-12-07 20:02:44.187 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:10.588 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:16.676 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:43.005 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:03:49.248 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:04:15.621 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:04:22.193 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:04:48.675 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante nachfrage fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:05:18.464 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt]' failed (6.893 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante name-andere fehlt (vorhanden: note-false)"
+2026-12-07 20:05:25.308 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt]' failed (6.031 seconds).
+2026-12-07 20:05:31.342 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:05:57.758 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:06:03.949 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:06:30.404 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:06:36.374 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:07:02.655 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Variante symbol-andere fehlt (vorhanden: note-false)"
+2026-12-07 20:07:08.755 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte]' failed (6.037 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:86: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Variante titel-andere fehlt (vorhanden: moment-evening, symbol)"
+2026-12-07 20:07:14.804 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte]' failed (5.975 seconds).
+2026-12-07 20:07:20.766 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:07:46.045 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:08:11.802 xcodebuild[21897:137438414] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'KetteKarteUITests' failed at 2026-12-07 20:08:17.974.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 20:08:17.979.
+Test Suite 'Selected tests' failed at 2026-12-07 20:08:17.980.
+

@@ -1,0 +1,96 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeBeendenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 19:18:51 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 19:18:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 19:18:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 19:18:52 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' started.
+2026-12-07 20:19:14.321 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:29: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:19:57.881 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' failed (50.374 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' started.
+2026-12-07 20:20:04.122 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:109: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:20:46.402 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' failed (48.599 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' started.
+2026-12-07 20:20:52.727 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:73: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("2026-12-10")") - Vorbedingung: Wert von challengeStartsOn ist das gelieferte Startdatum
+2026-12-07 20:21:23.504 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' failed (65.435 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' started.
+2026-12-07 20:21:58.209 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:54: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:22:41.737 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' failed (49.908 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' started.
+2026-12-07 20:22:48.061 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:92: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:23:41.780 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' failed (67.724 seconds).
+Test Suite 'ChallengeBeendenUITests' failed at 2026-12-07 20:23:55.774.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 20:23:55.776.
+Test Suite 'Selected tests' failed at 2026-12-07 20:23:55.777.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 20:19:14.321 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:29: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:19:57.881 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' failed (50.374 seconds).
+2026-12-07 20:20:04.122 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:109: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:20:46.402 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' failed (48.599 seconds).
+2026-12-07 20:20:52.727 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:73: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("2026-12-10")") - Vorbedingung: Wert von challengeStartsOn ist das gelieferte Startdatum
+2026-12-07 20:21:23.504 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' failed (65.435 seconds).
+2026-12-07 20:21:58.209 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:54: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:22:41.737 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' failed (49.908 seconds).
+2026-12-07 20:22:48.061 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeBeendenUITests.swift:92: error: -[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.handy-beim-essen-weg-s3h4p6 fehlt
+2026-12-07 20:23:41.780 xcodebuild[51534:137605495] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' failed (67.724 seconds).
+Test Suite 'ChallengeBeendenUITests' failed at 2026-12-07 20:23:55.774.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 20:23:55.776.
+Test Suite 'Selected tests' failed at 2026-12-07 20:23:55.777.
+

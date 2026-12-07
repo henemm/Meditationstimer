@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LeanHealthTimerUITests/testEditorSheetShowsHistoryLink
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:19:13 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:19:13 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:19:13 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:19:14 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-zaehler.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-zaehler.json"
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink]' failed (0.449 seconds).
+Test Suite 'LeanHealthTimerUITests' failed at 2026-12-07 21:19:35.182.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:19:35.183.
+Test Suite 'Selected tests' failed at 2026-12-07 21:19:35.183.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-zaehler.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-zaehler.json"
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink]' failed (0.449 seconds).
+Test Suite 'LeanHealthTimerUITests' failed at 2026-12-07 21:19:35.182.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:19:35.183.
+Test Suite 'Selected tests' failed at 2026-12-07 21:19:35.183.
+

@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: DayDetailHabitsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:18:01 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:18:01 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 20:18:02 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:18:03 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-07 20:18:04 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json"
+2026-12-07 21:18:24.844 xcodebuild[16120:138270612] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' failed (8.492 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json"
+2026-12-07 21:18:32.704 xcodebuild[16120:138270612] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' failed (6.608 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json"
+2026-12-07 21:18:39.311 xcodebuild[16120:138270612] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' failed (6.849 seconds).
+Test Suite 'DayDetailHabitsUITests' failed at 2026-12-07 21:18:46.139.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:18:46.139.
+Test Suite 'Selected tests' failed at 2026-12-07 21:18:46.140.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json"
+2026-12-07 21:18:24.844 xcodebuild[16120:138270612] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' failed (8.492 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json"
+2026-12-07 21:18:32.704 xcodebuild[16120:138270612] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' failed (6.608 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json"
+2026-12-07 21:18:39.311 xcodebuild[16120:138270612] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' failed (6.849 seconds).
+Test Suite 'DayDetailHabitsUITests' failed at 2026-12-07 21:18:46.139.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:18:46.139.
+Test Suite 'Selected tests' failed at 2026-12-07 21:18:46.140.
+
