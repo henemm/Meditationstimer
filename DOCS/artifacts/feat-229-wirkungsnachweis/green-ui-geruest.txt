@@ -1,0 +1,5 @@
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' passed (1.301 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.301 (1.303) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.301 (1.305) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.301 (1.306) seconds
+** TEST SUCCEEDED **

@@ -75,12 +75,20 @@ run_tests() {
     # Tests mit Retry ausführen
     # -parallel-testing-enabled NO: Runner startet unter Xcode 27.0 sonst auf einem
     # Simulator-Klon nicht (Issue #23)
+    # UITEST_NO_RETRY=1: ohne Wiederholung (#229 S0-6, Wiederholungen verdecken wackliges Gruen).
+    # UITEST_ITERATIONS=<n>: n Durchlaeufe (nur mit UITEST_NO_RETRY=1; ohne Wiederholung, jeder Durchlauf zaehlt).
+    local retry_args=(-retry-tests-on-failure -test-iterations 3)
+    if [ "${UITEST_NO_RETRY:-0}" = "1" ]; then
+        retry_args=()  # genau ein Lauf; xcodebuild lehnt -test-iterations 1 ab
+        if [ "${UITEST_ITERATIONS:-1}" -gt 1 ]; then
+            retry_args=(-test-iterations "$UITEST_ITERATIONS")  # feste Zahl Durchlaeufe, keine Wiederholung
+        fi
+    fi
     xcodebuild test \
       -project "$PROJECT" \
       -scheme "$SCHEME" \
       -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
-      -retry-tests-on-failure \
-      -test-iterations 3 \
+      "${retry_args[@]}" \
       -parallel-testing-enabled NO \
       $test_filter \
       2>&1 | tee /tmp/xcuitest_output.log | grep -E "(Test Case|passed|failed|error:|TEST SUCCEEDED|TEST FAILED|Code=64)"

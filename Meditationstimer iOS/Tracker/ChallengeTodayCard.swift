@@ -277,6 +277,7 @@ struct ChallengeTodayCard: View {
         Menu {
             if isCard {   // #173 (PO 2026-12-06): Karten-Gewohnheit loeschen, nicht beenden
                 Button(role: .destructive) { confirmDelete = true } label: { Label("Delete", systemImage: "trash") }
+                    .accessibilityIdentifier("challengeMenuDelete_\(item.itemId)")   // #229: Kennung statt Text
             } else {
                 Button(role: .destructive) { confirmEnd = true } label: { Label("Challenge beenden", systemImage: "nosign") }
             }
@@ -284,6 +285,7 @@ struct ChallengeTodayCard: View {
             Image(systemName: "ellipsis").font(.system(size: 20)).foregroundStyle(.secondary)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
+        .buttonStyle(.plain)   // #229 AC-13: grau wie der Knopf in TrackerRow, nicht in Akzentfarbe
         .accessibilityIdentifier("challengeMenu_\(item.itemId)")
         .confirmationDialog(Text("„\(item.title)“ beenden?"), isPresented: $confirmEnd, titleVisibility: .visible) {
             Button("End", role: .destructive) { ClaudeStore.endChallenge(itemId: item.itemId) }
@@ -292,6 +294,7 @@ struct ChallengeTodayCard: View {
         }
         .confirmationDialog("Delete Tracker?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive, action: deleteCard)
+                .accessibilityIdentifier("challengeDeleteConfirm_\(item.itemId)")
             Button("Cancel", role: .cancel) {}
         }
     }

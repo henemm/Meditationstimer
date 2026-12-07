@@ -1,0 +1,14 @@
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (95.136 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (86.788 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (86.636 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (86.863 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (87.391 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (87.105 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (86.939 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (87.248 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (87.128 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (88.086 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 879.320 (879.337) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 879.320 (879.353) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 879.320 (879.354) seconds
+** TEST SUCCEEDED **

@@ -1,0 +1,39 @@
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+    [G1] FAIL AC-4 Lieferprobe S5: 0 Dateien s5-*.json (erwartet genau eine) (1 Befunde)
+    [G1] Checks: 0 passed, 1 failed
+    Gegenprobe 1 (Lieferprobe s5 entfernt): AC-4 FAIL wie erwartet
+    [G2] FAIL AC-2 Tabelle hat 7 Zeilen (erwartet genau 8)
+    [G2] Checks: 0 passed, 1 failed
+    Gegenprobe 2 (Zeile rhythm in Gemeinsame Begriffe entfernt): AC-2 FAIL wie erwartet
+    [G3] FAIL AC-3 Workout: 6 Bausteinzeilen (erwartet genau 5)
+    [G3] Checks: 0 passed, 1 failed
+    Gegenprobe 3 (Baustein Stille zusätzlich in Workout): AC-3 FAIL wie erwartet
+    [G4] FAIL AC-7 ADR 0002: Überschrift „## Nachtrag 2026-12: Lieferformat und Werkzeuge“ fehlt
+    [G4] Checks: 0 passed, 1 failed
+    Gegenprobe 4 (ADR-Nachtrag entfernt): AC-7 FAIL wie erwartet
+    [G5] FAIL AC-5 Name „description“ aus felder.json steht nicht als Backtick-Wort in lieferformat.md
+    [G5] Checks: 0 passed, 1 failed
+    Gegenprobe 5 (Name description fehlt im Dokument): AC-5 FAIL wie erwartet
+    [G6] FAIL AC-6 Vergleichsstand BASE=gibt-es-nicht nicht vorhanden (kein Git-Stand in /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis oder Ref fehlt; vorher git fetch origin main)
+    [G6] Checks: 0 passed, 1 failed
+    Gegenprobe 6 (BASE=gibt-es-nicht): AC-6 FAIL wie erwartet
+    [G6] FAIL AC-9 Vergleichsstand BASE=gibt-es-nicht nicht vorhanden (kein Git-Stand in /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-wirkungsnachweis oder Ref fehlt; vorher git fetch origin main)
+    [G6] Checks: 0 passed, 1 failed
+    Gegenprobe 6 (BASE=gibt-es-nicht): AC-9 FAIL wie erwartet
+    [G7] ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+    [G7] ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+    [G7] ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+    [G7] ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+    [G7] ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+    [G7] ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+    [G7] ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+    [G7] Checks: 7 passed
+    Gegenprobe 7 (unveränderter Baum): Exit 0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed

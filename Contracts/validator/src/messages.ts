@@ -161,6 +161,9 @@ export const M = {
     e('VALUE_NOT_ALLOWED', path, '„type“ darf nur „breath“ oder „silence“ sein.', 'Lass das Feld weg (Atem) oder setze „silence“.'),
   silenceBreath: (path: string, field: string) =>
     e('FIELD_UNKNOWN', path, `Ein Stille-Abschnitt hat keine Atemzeiten (${show(field)}).`, 'Lass die Atemzeiten weg oder setze „type“: „breath“.'),
+  silenceUntilTap: (path: string) =>
+    e('FIELD_UNKNOWN', path, 'Stille gibt es nur mit fester Dauer („seconds“); „Stille bis Tippen“ gibt es nicht.',
+      'Gib „seconds“ an, oder setze hinter die Stille einen eigenen Abschnitt „untilTap“: true (Halten bis Tippen).'),
   silenceOnly: (path: string, field: string) =>
     e('FIELD_UNKNOWN', path, `${show(field)} gilt nur im Stille-Abschnitt.`, `Setze „type“: „silence“ oder lass ${show(field)} weg.`),
   sectionsRolledOut: (path: string, count: number, max: number) =>

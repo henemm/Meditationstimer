@@ -16,8 +16,8 @@
 //    challengeCard_card-<itemId>, challengeWeekLine_card-<itemId> (Wert "<done>/<times>"),
 //    challengeWeekDots_card-<itemId> (Wert: sieben Zeichen aus x, o, -), challengeDayLabel,
 //    challengeMenu_card-<itemId>, checkinScale_*, challengeInlineNote, challengeCompleteButton.
-//  Ausnahme (wie KarteFrageSkalaUITests, ebenfalls mit Sprache de gestartet): das Menue-Element und die Rueckfrage
-//  beim Loeschen werden ueber ihren deutschen Text gefunden, weil sie keine Kennung tragen.
+//  #229 Schnitt 0 (AC-15): Menueeintrag und Rueckfrage beim Loeschen haben Kennungen
+//    (challengeMenuDelete_card-<itemId>, challengeDeleteConfirm_card-<itemId>); die Klasse erzwingt keine Sprache mehr.
 //  Tab-Knoepfe haben keine Kennung: positionsbasiert (2 = Tracker, 3 = Kalender).
 //
 
@@ -36,6 +36,8 @@ final class KarteWocheUITests: XCTestCase {
     private let completeButtonId = "challengeCompleteButton"
     private let inlineNoteId = "challengeInlineNote"
     private let doneStateId = "challengeDoneState"
+    private let menuDeletePrefix = "challengeMenuDelete_card-"
+    private let deleteConfirmPrefix = "challengeDeleteConfirm_card-"
     private let checkinScalePrefix = "checkinScale_"
     private let noAlcSteadyButtonId = "generic_💧"
 
@@ -62,11 +64,29 @@ final class KarteWocheUITests: XCTestCase {
     private struct Seed {
         let kind: String     // meditation | workout
         let minutes: String  // "15"
+        var daysAgo: String? = nil  // #229 AC-14: je Eintrag Tage zurueck, parallel zu minutes ("0,1,2")
     }
 
-    private func launch(delivery: String?, seed: Seed?, reset: Bool) {
-        app.launchArguments = ["enable-testing", "uitest-disk-store", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+    /// #229 AC-14, Rueckfall (Spec Entscheidung 7): Das Startargument `-AppleFirstWeekday "{gregorian = N;}"` uebernimmt
+    /// `Calendar.current` nicht (gemessen 2026-12-07: Wochenstand blieb 1/3, auf macOS bleibt `firstWeekday` trotz
+    /// Argument unveraendert). Deshalb zaehlt der Test die in der laufenden Woche herstellbaren Tage:
+    /// `min(wanted, Tage seit Wochenbeginn + 1)`. Am ersten Tag der Woche ist nur heute herstellbar; "Soll erreicht"
+    /// belegen dann die Unit-Tests `testWeekWithThreeFulfilledDaysIsReached` und `testTimesTwoReachedAfterTwoDaysThreeNot`.
+    private func producibleDays(_ wanted: Int) -> Int { min(wanted, todayIndex() + 1) }
+
+    /// Seed mit je einer Workout-Sitzung von 15 Minuten an den letzten `k` Tagen (heute, gestern, ...).
+    private func workoutSeed(days k: Int) -> Seed {
+        Seed(kind: "workout", minutes: Array(repeating: "15", count: k).joined(separator: ","),
+             daysAgo: (0..<k).map(String.init).joined(separator: ","))
+    }
+
+    /// Indizes der letzten `k` Tage bis heute in der Kalenderreihenfolge.
+    private func lastDays(_ k: Int) -> Set<Int> { Set((todayIndex() - k + 1)...todayIndex()) }
+
+    private func launch(delivery: String?, seed: Seed?, reset: Bool, extraArguments: [String] = [], delay: Int? = nil) {
+        app.launchArguments = ["enable-testing", "uitest-disk-store"] + extraArguments
         app.launchEnvironment = [:]
+        if let delay { app.launchEnvironment["UITEST_CLAUDE_DELAY"] = String(delay) }
         if reset { app.launchArguments.append("uitest-reset-store") }
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -76,6 +96,7 @@ final class KarteWocheUITests: XCTestCase {
             app.launchArguments.append("uitest-seed-session")
             app.launchEnvironment["UITEST_SEED_KIND"] = seed.kind
             app.launchEnvironment["UITEST_SEED_MINUTES"] = seed.minutes
+            if let daysAgo = seed.daysAgo { app.launchEnvironment["UITEST_SEED_DAYS_AGO"] = daysAgo }
             app.launchEnvironment["UITEST_SEED_RESET"] = "1" // alte eigene Sitzungen von heute vorher loeschen
         }
         app.launch()
@@ -100,19 +121,20 @@ final class KarteWocheUITests: XCTestCase {
     /// Startet die App (optional mit Lieferung und Sitzung) und oeffnet den Tracker-Reiter ("Heute").
     /// Mit Seed wird die Health-Freigabe vor dem ersten Seed-Start einmal frisch zurueckgesetzt (Muster wie in
     /// ChallengeQuelleUITests: erst ein Start ohne Seed fuer das Start-Blatt, dann der Seed-Start).
-    private func start(_ delivery: ChainDelivery.Item?, seed: Seed? = nil, reset: Bool = true) {
+    private func start(_ delivery: ChainDelivery.Item?, seed: Seed? = nil, reset: Bool = true,
+                       extraArguments: [String] = [], delay: Int? = nil) {
         let fresh = seed != nil && !healthGrantedInThisTest
         if fresh {
             if app.state != .notRunning { app.terminate() }
             app.resetAuthorizationStatus(for: .health)
             healthGrantedInThisTest = true
-            app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+            app.launchArguments = ["enable-testing"]
             app.launchEnvironment = [:]
             app.launch()
             XCTAssertTrue(app.allowAllHealthSheets(timeout: 30, quiet: 3), "Start-Blatt (Minuten der Achtsamkeit) nicht erlaubt")
             app.terminate()
         }
-        launch(delivery: delivery?.json, seed: seed, reset: reset)
+        launch(delivery: delivery?.json, seed: seed, reset: reset, extraArguments: extraArguments, delay: delay)
         openTab(2, allowHealth: seed != nil, requireSheet: fresh)
     }
 
@@ -375,8 +397,22 @@ final class KarteWocheUITests: XCTestCase {
         menu.tap()
     }
 
+    /// Knopf der Loesch-Rueckfrage ueber die Kennung `challengeDeleteConfirm_card-<itemId>`. Steht sie nicht am Knopf
+    /// (Apple-Sprechblase ab iOS 26), aber am Titel der Rueckfrage, ist der Knopf der rote Knopf im Popover/Sheet/Alert
+    /// (nicht der Menueeintrag `excluding`). Kein deutscher Text.
+    private func confirmButton(_ d: ChainDelivery.Item, excluding menuFrame: CGRect, timeout: TimeInterval = 10) -> XCUIElement? {
+        let marker = el(deleteConfirmPrefix + d.itemId)
+        guard marker.waitForExistence(timeout: timeout) else { return nil }
+        if marker.elementType == .button { return marker }
+        for container in [app.popovers, app.sheets, app.alerts] {
+            let buttons = container.buttons.allElementsBoundByIndex.filter { $0.exists && $0.frame != menuFrame }
+            if let b = buttons.first(where: { $0.identifier == marker.identifier }) ?? buttons.first { return b }
+        }
+        return nil
+    }
+
     /// Verhalten (AC-8): Die Karte hat keine Oberflaeche zum Einstellen von Rhythmus oder Ziel: das Menue enthaelt genau
-    /// einen Eintrag ("Löschen"), kein Eingabefeld, kein Auswahlfeld, kein Bearbeiten-Blatt.
+    /// einen Eintrag (Kennung challengeMenuDelete_card-<itemId>), kein Eingabefeld, kein Auswahlfeld, kein Bearbeiten-Blatt.
     func testKarteHatKeinenRhythmusEditor() throws {
         let kraft = try ChainDelivery(ChainDelivery.kraft).base()
         start(kraft)
@@ -388,10 +424,10 @@ final class KarteWocheUITests: XCTestCase {
                        + card(kraft).segmentedControls.count, 0, "Karte hat ein Auswahlfeld fuer Rhythmus oder Ziel")
 
         openMenu(kraft)
-        let entry = app.buttons["Löschen"].firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout: 10), "Menueeintrag 'Löschen' fehlt")
+        let entry = el(menuDeletePrefix + kraft.itemId)
+        XCTAssertTrue(entry.waitForExistence(timeout: 10), "\(menuDeletePrefix)\(kraft.itemId) fehlt im Menue")
         // iOS 27: geoeffnetes Menue als Menu oder als CollectionView mit Cells (wie ChallengeQuelleUITests)
-        let asCollection = app.collectionViews.containing(NSPredicate(format: "label == 'Löschen'")).firstMatch
+        let asCollection = app.collectionViews.containing(NSPredicate(format: "identifier == %@", menuDeletePrefix + kraft.itemId)).firstMatch
         let asMenu = app.menus.firstMatch
         XCTAssertTrue(asMenu.waitForExistence(timeout: 3) || asCollection.waitForExistence(timeout: 5),
                       "Geoeffnetes Menue weder als menu noch als Liste im Baum")
@@ -402,19 +438,18 @@ final class KarteWocheUITests: XCTestCase {
         app.dismissQuestionBubble()
     }
 
-    /// Verhalten (AC-8): Menue -> Löschen -> Rueckfrage bestaetigen: die Karte ist aus "Heute" verschwunden.
+    /// Verhalten (AC-8): Menue -> Loeschen -> Rueckfrage bestaetigen: die Karte ist aus "Heute" verschwunden.
     func testKarteLaesstSichLoeschenUndVerschwindet() throws {
         let kraft = try ChainDelivery(ChainDelivery.kraft).base()
         start(kraft)
         waitForCard(kraft)
         openMenu(kraft)
-        let entry = app.buttons["Löschen"].firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout: 10), "Menueeintrag 'Löschen' fehlt")
+        let entry = el(menuDeletePrefix + kraft.itemId)
+        XCTAssertTrue(entry.waitForExistence(timeout: 10), "\(menuDeletePrefix)\(kraft.itemId) fehlt im Menue")
         let frame = entry.frame
         entry.tap()
-        XCTAssertTrue(app.waitForDeleteQuestion(timeout: 10), "Rueckfrage zum Loeschen fehlt")
-        let confirm = app.questionButton("Löschen", excluding: frame)
-        XCTAssertNotNil(confirm, "Roter Knopf 'Löschen' fehlt in der Rueckfrage")
+        let confirm = confirmButton(kraft, excluding: frame)
+        XCTAssertNotNil(confirm, "\(deleteConfirmPrefix)\(kraft.itemId) fehlt in der Rueckfrage (Knopf nicht ueber Kennung oder Titel-Kennung gefunden)")
         confirm?.tap()
         XCTAssertTrue(waitUntilGone(card(kraft)), "Karte muss nach dem Loeschen weg sein")
         XCTAssertEqual(allCards().count, 0, "Es darf keine Karte mehr unter Heute stehen")
@@ -556,6 +591,53 @@ final class KarteWocheUITests: XCTestCase {
         try dehnenWeek(variant: nil, scaleValue: 2, expected: "1/2")
         try dehnenWeek(variant: "erfuellt-atleast-4", scaleValue: 2, expected: "0/2")
         try dehnenWeek(variant: "erfuellt-atmost-2", scaleValue: 2, expected: "1/2")
+    }
+
+    // MARK: - #229 Schnitt 0: Wochenstand ueber mehrere Tage (AC-14), Lieferung im offenen Reiter (AC-16)
+
+    /// Verhalten (S0-11, AC-14): Je eine Workout-Sitzung von 15 Minuten an drei verschiedenen Tagen derselben Woche
+    /// (echte Health-Eintraege ueber `uitest-seed-session` mit Tagesangabe) ergibt "3/3"; die drei Punkte bis heute sind
+    /// erfuellt und die Eingabe ist weg. Rueckfall (Spec Entscheidung 7): sind in der laufenden Woche erst k < 3 Tage
+    /// herstellbar, wird "k/3" mit k erfuellten Punkten erwartet (Soll nur bei 3 erreicht).
+    func testWocheErreichtNachDreiTagenAufEchtemWeg() throws {
+        let kraft = try ChainDelivery(ChainDelivery.kraft).base()
+        let k = producibleDays(3)
+        start(kraft, seed: workoutSeed(days: k))
+        expectWeek(kraft, "\(k)/3")
+        assertDots(kraft, done: lastDays(k))
+        assertNoInput(kraft)
+    }
+
+    /// Verhalten (S0-11, AC-14): "zweimal" (`update.delivery`) ist nach zwei Tagen (heute und gestern) mit "2/2" erreicht.
+    /// Rueckfall wie oben: am ersten Tag der Woche "1/2".
+    func testZweiMalErreichtNachZweiTagenAufEchtemWeg() throws {
+        let zwei = try ChainDelivery(ChainDelivery.kraft).update()
+        let k = producibleDays(2)
+        start(zwei, seed: workoutSeed(days: k))
+        expectWeek(zwei, "\(k)/2")
+        assertDots(zwei, done: lastDays(k))
+        assertNoInput(zwei)
+    }
+
+    /// Verhalten (S0-13, AC-16): Eine Wochenkarte mit Selbstfuellung, die geliefert wird, waehrend "Heute" offen ist,
+    /// zaehlt ihre Quelle sofort: Lauf 1 schreibt nur die Einheit von heute, Lauf 2 liefert 12 Sekunden nach dem Start
+    /// (6 Sekunden reichten nicht: Start, Tab-Leiste und Health-Blatt dauern laenger, die Karte stand schon vor der Pruefung)
+    /// (`UITEST_CLAUDE_DELAY`) bei offenem Reiter; vor der Lieferung steht keine Karte, danach "1/3" ohne
+    /// Hintergrund und Rueckkehr.
+    func testLieferungImOffenenReiterZaehltQuelleSofort() throws {
+        let kraft = try ChainDelivery(ChainDelivery.kraft).base()
+        start(nil, seed: Seed(kind: "workout", minutes: "15"))
+        XCTAssertEqual(allCards().count, 0, "Lauf 1 hat nur die Sitzung, keine Karte")
+        app.terminate()
+
+        launch(delivery: kraft.json, seed: nil, reset: false, delay: 12)
+        // Ohne handleHealth: das Warten auf ein Health-Blatt wuerde die Wartezeit bis zur Lieferung aufbrauchen.
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        XCTAssertEqual(allCards().count, 0, "Vor der Lieferung darf keine Karte stehen")
+        waitForCard(kraft)
+        XCTAssertTrue(waitForWeekValue(kraft, "1/3", timeout: 15),
+                      "Quelle zaehlt nicht sofort nach der Lieferung (ist: \(weekValue(kraft) ?? "nil")), ohne Hintergrund und Rueckkehr")
     }
 
     // MARK: - AC-11 Kette

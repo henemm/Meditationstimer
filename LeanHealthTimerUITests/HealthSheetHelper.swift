@@ -50,7 +50,11 @@ extension XCUIApplication {
             if handled { continue }
             // Langes Blatt (10 Themen): "Nicht erlauben" liegt unterhalb des sichtbaren Bereichs und
             // ist erst nach dem Scrollen als Knopf im Baum. Blatt erkennt man an der Titelleiste.
-            let sheetBar = navigationBars["Health-Zugriff"]
+            // Englisch heisst die Leiste "Health Access"; im Baum traegt sie die Kennung des System-Blatts.
+            let sheetBar = navigationBars.matching(NSPredicate(format: """
+                identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' OR identifier == 'Health Access' \
+                OR label == 'Health Access' OR identifier == 'HKHealthPrivacyHostAuthorizationView'
+                """)).firstMatch
             if sheetBar.exists, tables.firstMatch.exists {
                 tables.firstMatch.swipeUp()
                 continue
@@ -239,7 +243,10 @@ extension XCUIApplication {
     /// Erscheint die Seite nicht (nur Schreibtypen), kehrt die Funktion nach kurzer Wartezeit zurueck.
     private func confirmTimeBoundedPageIfAny() {
         let bar = NSPredicate(format: "identifier == 'HealthUI.HKAuthorizationTimeBoundedView'")
-        let allEntries = NSPredicate(format: "label BEGINSWITH 'Alle Dateneintr' OR label BEGINSWITH 'All data'")
+        let allEntries = NSPredicate(format: """
+            label BEGINSWITH 'Alle Dateneintr' OR label BEGINSWITH 'All data' \
+            OR label BEGINSWITH 'All Recorded Data'
+            """)
         let allowPredicate = NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")
         for host in healthSheetHosts {
             guard host.navigationBars.matching(bar).firstMatch.waitForExistence(timeout: 4) else { continue }

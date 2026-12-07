@@ -29,7 +29,17 @@ struct ChainDelivery {
     static let kraft = "s9-kraft-dreimal-die-woche.json"
     static let rueckblick = "zusatz-s9-wochenrueckblick-sonntag.json"
     static let dehnen = "zusatz-s9-dehnen-zweimal-die-woche.json"
-    static let allFiles = [kraft, rueckblick, dehnen]
+    /// #229 Schnitt 0 (S0-3): alle Paar-Dateien des Ordners, die auf oberster Ebene ein Objekt `delivery` tragen,
+    /// sortiert; liest bei jedem Zugriff neu (neue Paare kommen ohne Codeaenderung dazu).
+    static var allFiles: [String] {
+        let dir = directory()
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
+        return names.filter { name in
+            guard name.hasSuffix(".json"), let data = try? Data(contentsOf: dir.appendingPathComponent(name)),
+                  let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+            return object["delivery"] is [String: Any]
+        }.sorted()
+    }
 
     let fileName: String
     private let root: [String: Any]

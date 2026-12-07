@@ -4,7 +4,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type pg from "pg";
 import { migrate } from "../src/migrate.ts";
@@ -13,53 +12,17 @@ import { claimDelivery, listDeliveries } from "../src/deliveries.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
+import { applyChange, challengeInputFrom, chainOf, deep, normalized, pair, read, trackerInputFrom } from "./kette.ts";
 
-const root = join(import.meta.dirname, "..", "..");
 const migrations = join(import.meta.dirname, "..", "migrations");
 const HENNING = "henning";
 const CLAIM = "/app/deliveries/claim";
 const BOTH = ["hhhaven.delivery/1", "hhhaven.delivery/2"];
-const DAY = 24 * 3_600_000;
-const day = (offset: number) => new Date(Date.now() + offset * DAY).toISOString().slice(0, 10);
 
-const read = (...parts: string[]): Doc => JSON.parse(readFileSync(join(root, "Contracts", "deliveries", ...parts), "utf8"));
-const pair = (file: string): Doc => read("vertrag", file);
 const KRAFT_FILE = "s9-kraft-dreimal-die-woche.json";
 const RUECKBLICK_FILE = "zusatz-s9-wochenrueckblick-sonntag.json";
 const DEHNEN_FILE = "zusatz-s9-dehnen-zweimal-die-woche.json";
 const kraft = (): Doc => pair(KRAFT_FILE);
-const deep = <V,>(v: V): V => JSON.parse(JSON.stringify(v));
-
-/** Eingabe für tracker_create aus einer valid/-Datei: Felder des ersten Elements ohne Umschlagfelder, why aus der Lieferung. */
-function trackerInputFrom(file: string): Doc {
-  const sample = read("valid", file).delivery;
-  const { kind: _k, itemId: _i, revision: _r, ...input } = sample.items[0];
-  return { ...input, why: sample.why };
-}
-/** Eingabe für challenge_create aus einer valid/-Datei. */
-function challengeInputFrom(file: string): Doc {
-  const sample = read("valid", file).delivery;
-  const { kind: _k, itemId: _i, revision: _r, ...input } = sample.items[0];
-  return { ...input, startDate: day(1), why: sample.why };
-}
-/** Wendet ein `change` ({ path, value } oder { path, remove }) auf eine Kopie der Eingabe an; path ist durch Punkte getrennt. */
-function applyChange(input: Doc, change: Doc): Doc {
-  const out = deep(input);
-  const keys = (change.path as string).split(".");
-  let o: Doc = out;
-  for (const k of keys.slice(0, -1)) o = o[k];
-  if (change.remove === true) delete o[keys[keys.length - 1] as string];
-  else o[keys[keys.length - 1] as string] = deep(change.value);
-  return out;
-}
-/** Ersetzt Kennung, Lieferkennung und Zeitstempel durch feste Werte (der Dienst vergibt sie zufällig). */
-function normalized(doc: Doc): Doc {
-  const out = deep(doc);
-  out.deliveryId = "DELIVERY";
-  out.createdAt = "NOW";
-  for (const item of out.items as Doc[]) item.itemId = "ITEM";
-  return out;
-}
 
 async function migrated(t: T): Promise<pg.Pool> {
   const pool = await freshPool(t);
@@ -174,21 +137,14 @@ async function createFrom(t: T, pool: pg.Pool, input: Doc, account: string): Pro
   return JSON.parse(text);
 }
 
-async function chainOf(t: T, file: string): Promise<void> {
-  const pool = await migrated(t);
-  const probe = pair(file);
-  const answer = await createFrom(t, pool, probe.input, HENNING);
-  assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId)), normalized(probe.delivery));
-}
-
 test("testKetteKraftInputErzeugtDelivery", async (t) => {
-  await chainOf(t, KRAFT_FILE);
+  await chainOf(t, "tracker_create", KRAFT_FILE);
 });
 test("testKetteWochenrueckblickInputErzeugtDelivery", async (t) => {
-  await chainOf(t, RUECKBLICK_FILE);
+  await chainOf(t, "tracker_create", RUECKBLICK_FILE);
 });
 test("testKetteDehnenInputErzeugtDelivery", async (t) => {
-  await chainOf(t, DEHNEN_FILE);
+  await chainOf(t, "tracker_create", DEHNEN_FILE);
 });
 
 test("testKetteVariantenErzeugenDelivery: jede Variante der Paare wird angenommen und ergibt ihr delivery", async (t) => {

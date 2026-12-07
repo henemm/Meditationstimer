@@ -255,13 +255,43 @@ test("hinweg: ttl folgt der restlaufzeit", async (t) => {
   assert.equal(answer.status, 303, `${answer.status} ${answer.body.slice(0, 160)}`);
   const interaction = (await running.pool.query("SELECT expires_at FROM oauth_records WHERE model = 'Interaction'")).rows[0];
   const [row] = await appleRows(running.pool);
-  assert.ok(Math.abs(row.expires_at.getTime() - interaction.expires_at.getTime()) <= 1000, "Ablauf ≠ Ablauf der Interaktion");
+  // #229 (AC-7b): nie später als die Interaktion, höchstens zwei Abrundungen (exp und ttl auf Sekunden) früher.
+  const gap = interaction.expires_at.getTime() - row.expires_at.getTime();
+  assert.ok(gap >= 0 && gap < 2000, `Ablauf ≠ Ablauf der Interaktion (Abstand ${gap} ms)`);
   await running.pool.query("DELETE FROM oauth_records WHERE model = 'AppleLogin'");
   c.offset = 0;
   const expired = await begin(running.url);
   c.offset = 601_000;
   assertFixed(await visit(running.url, expired), 400, "bad request", "abgelaufen");
   assert.equal((await appleRows(running.pool)).length, 0, "Zeile trotz Ablauf");
+});
+
+// S12 #229 Schnitt 0 (AC-7b, Entscheidung 11): Die Zeile des Dienstes lebt nie länger als die Interaktion, aber um bis zu knapp
+// zwei Sekunden kürzer (exp und ttl werden auf Sekunden abgerundet). Der bestehende Test misst nur einen zufälligen Millisekunden-Anteil.
+// Hier: feste Uhr, Millisekunden-Anteil der Dienst-Uhr über alle Werte verteilt, größter Abstand `interaktion − zeile` wird gemessen.
+// Messung vor der Umsetzung (Schranke 1000 ms): größter Abstand 1866 ms, nie negativ. Schranke seither `0 ≤ Abstand < 2000`.
+const SCHRANKE_MS = 2000;
+test("hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil", async (t) => {
+  const c = { fixed: undefined as number | undefined };
+  const running = await service(t, { auth: { config: withWeb }, now: () => c.fixed ?? Date.now() });
+  const gaps: number[] = [];
+  for (let i = 0; i < 200; i++) {
+    c.fixed = undefined;
+    const at = await begin(running.url);
+    const interaction = (await running.pool.query("SELECT expires_at FROM oauth_records WHERE model = 'Interaction'")).rows[0];
+    // Dienst-Uhr fest: 60 s vor Ablauf der Interaktion, Millisekunden-Anteil = i * 5 (0, 5, ..., 995), also jeder Wert des Rasters.
+    c.fixed = Math.floor((interaction.expires_at.getTime() - 60_000) / 1000) * 1000 + i * 5;
+    const answer = await visit(running.url, at);
+    remember(answer, at);
+    assert.equal(answer.status, 303, `Durchlauf ${i}: ${answer.status} ${answer.body.slice(0, 160)}`);
+    const [row] = await appleRows(running.pool);
+    gaps.push(interaction.expires_at.getTime() - row.expires_at.getTime());
+    await running.pool.query("DELETE FROM oauth_records WHERE model IN ('AppleLogin', 'Interaction')");
+  }
+  const max = Math.max(...gaps);
+  const min = Math.min(...gaps);
+  (t as unknown as { diagnostic: (m: string) => void }).diagnostic(`MESSUNG oauth ttl: Durchläufe=${gaps.length} größter Abstand interaktion−zeile=${max} ms, kleinster=${min} ms, Schranke=${SCHRANKE_MS} ms`);
+  assert.ok(min >= 0 && max < SCHRANKE_MS, `Abstand außerhalb 0 ≤ Abstand < ${SCHRANKE_MS} ms: größter ${max} ms, kleinster ${min} ms`);
 });
 
 test("hinweg: state und nonce je versuch verschieden", async (t) => {

@@ -169,6 +169,22 @@ for (const f of invalidFiles) {
   });
 }
 
+// 4b. „Stille bis Tippen“ gibt es nicht (S12 #229, Schnitt 0, AC-12 Abweisung). Beleg-Test: die Abweisung besteht schon
+// (FIELD_UNKNOWN am Abschnittspfad), neu ist die Meldung, die statt auf „type: breath“ auf feste Dauer oder einen eigenen Abschnitt verweist.
+
+test("testStilleBisTippenWirdAmDienstAbgelehnt: Pfad, Grund, Ausweg, nichts gespeichert", async (t) => {
+  const pool = await migrated(t);
+  const input = withZazen((p) => { p.sections = [{ type: "silence", seconds: 600, untilTap: true }]; });
+  const { text, isError } = await call(await connect(t, pool, HENNING), "breath_create", input);
+  assert.equal(isError, true, `wurde angenommen: ${text}`);
+  assert.ok(text.includes("/items/0/sections/0"), `Pfad fehlt in: ${text}`);
+  assert.ok(text.includes("items[0].sections[0]"), `Pfad in Punktschreibweise fehlt in: ${text}`);
+  assert.ok(text.includes("Stille gibt es nur mit fester Dauer"), `Grund fehlt in: ${text}`);
+  assert.match(text, /Ausweg:/);
+  assert.ok(text.includes("untilTap"), `Ausweg nennt untilTap nicht: ${text}`);
+  assert.deepEqual(await listDeliveries(pool, HENNING), []);
+});
+
 // 5. Seit S5 (#212) angenommen: leise Glocke und Satz im Stille-Abschnitt
 
 for (const [label, input] of [
