@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/fast/feat-234-wirkungsnachweis-workout.md
-spec_sha256: 8f7cbb8b33975cdc22e7f39ce37166ff8f4297e4135975b68e0f60d40008f3f2
-spec_frozen_sha256: 809d27a95380da5459a57b2788bb817b547802165704bde7edf76046dec9c47e
+spec_sha256: b2402a57a0f6df76e846aec00dd1c83feac57c74f1f7d5ee0f41561f16cdf228
+spec_frozen_sha256: a8aed467337c6ced9623f651a13ea4d3b10bce221e9a44a4f5d2a00d879713a4
 ---
 
 # PO-Briefing: feat-234-wirkungsnachweis-workout
@@ -12,20 +12,21 @@ spec_frozen_sha256: 809d27a95380da5459a57b2788bb817b547802165704bde7edf76046dec9
 
 ## Was gebaut wird
 
-Von Claude gelieferte Workout-Programme werden Angabe für Angabe nachweislich in der App wirksam, ohne neue Funktion.
+Es wird belegt, dass jede Workout-Angabe von Claude in der App wirkt oder mit Grund abgelehnt wird, einschließlich eigener Übungen.
 
 ## Definition of Done
 
-Jede Workout-Angabe hat einen grünen Wirkungstest, die Tabelle „Angabe → Wirkungstest“ enthält keine Zeile „fehlt“, alle Testsuiten sind grün.
+Jede lieferbare Workout-Angabe hat einen Test mit zwei Lieferungen und sichtbar verschiedenem Ergebnis, kein Workout-Test hängt an einer Sprache, D1 bis D14 sind belegt.
 
 ## Wie geprüft wird
 
-Automatische Tests vergleichen je Angabe zwei Lieferungen, prüfen Neustart, ältere App, Ändern und Zurücknehmen; ein Durchlauf im Simulator ergänzt sie.
+Automatische Dienst-, Unit- und UI-Tests mit Lieferungen aus den Beispieldateien; nicht geprüft werden Hennings Geräte, nur Simulator.
 
 ## Kritische Anmerkungen
 
-- Name und Begründung (why) werden nur durch bestehende Tests belegt, nicht durch neue; deren Tauglichkeit prüft diese Spec nicht.
-- Zusätzlich zum Ticket: ein Satz im Lieferformat-Vertrag zu „beide Seiten: aus“; verändert kein Verhalten.
+- Sprach-Bereinigung: Tests, deren Gegenstand die Übersetzung ist, dürfen ausgenommen bleiben, statt wie verlangt bereinigt zu werden.
+- Für die eigene Übung sind Kategorie, Notizen und Paket ohne benannten Testnamen; Notizen und Paket könnten unsichtbar sein.
+- Der Nachtrag erweitert den Umfang; die Grenze von 250 App-Zeilen ist offen, Überschreitung hieße eigenes Issue.
 
 ## Freigabe-Frage
 
