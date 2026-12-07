@@ -177,3 +177,94 @@ Alles Übrige sind Tests, Paar-Dateien unter `Contracts/` und Dienst-Tests (zäh
 Issue #229 (Text vom 2026-12-07 mit AC-14 bis AC-16), Epic #160 (D1 bis D14, Befunde der Gegenprüfung),
 `DOCS/vertrag/lieferformat.md`, `DOCS/adr/0002-inhaltsmodell-drei-bereiche.md`, Spec `feature-177-karte-woche.md`
 (Abschnitt „Kette“), PR #218.
+
+## Analysis
+
+Stand 2026-12-07. Art: Feature (Nachweis, überwiegend Tests). Die Bestandsaufnahme oben gilt; hier stehen nur die
+Korrekturen aus den Stichproben, der Schnitt und der Ansatz.
+
+### Korrekturen an der Bestandsaufnahme
+
+- **`symbol` wird angezeigt**, nur ohne Kennung: Workout `WorkoutProgramsView.swift:1484` (Karte) und `:1608`
+  (Info-Blatt), Meditation `AtemView.swift:377` und `:489`, Gewohnheit `ChallengeTodayCard.swift:252`, Erinnerungsziel
+  `ReminderTargetPicker.swift:76/79`. Die Lücke ist der fehlende Test, nicht die fehlende Wirkung. Weg: je eine Kennung,
+  Test mit zwei Lieferungen, die sich nur im Symbol unterscheiden. Kein neues Design, keine PO-Freigabe nötig.
+- **`description`** steht im Info-Blatt ohne Kennung (`WorkoutProgramsView.swift:1641`, `AtemView.swift:510`): Kennung
+  plus Test über den vorhandenen Info-Knopf.
+- **AC-9 braucht keine Projektdatei-Änderung:** `Meditationstimer iOS/MeditationActivityAttributes.swift` gehört schon
+  App und Widget (`project.pbxproj:142/150`). Die Zeit-Texte kommen als reine Funktion dorthin; Widget und Unit-Test
+  rufen dieselbe Funktion. Das doppelte `timeString` im Widget (`…WidgetLiveActivity.swift:13–19/550–556`) fällt weg.
+- **AC-10:** `nonisolated static func contentState(…)` in `LiveActivityController` nach dem Muster `staleDate` (Z. 219);
+  `update` (Z. 152–172) baut den Zustand nur noch über diese Funktion.
+- **`endGong` an flacher Atemübung:** einziger Abspielpfad `AtemView.swift:1067` (`!manual, preset.endGong != false`);
+  ob er für flache Übungen gilt, klärt der rote Test im Schnitt Meditation. Wirkt er nicht, lehnt der Dienst ab und der
+  Vertrag sagt es (D3).
+- **`moment: evening`** wird nur bei Impuls-Challenges gezeigt (`ChallengeTodayCard.swift:383–388`, Kennung
+  `challengeMoment`); Test mit/ohne im Schnitt Gewohnheiten.
+- **S10 ändert auch** `server/test/vertrag.test.ts` (Z. 150–180), `Scripts/test-vertrag.sh`, `LoeschenRueckfrageUITests.swift`,
+  `ReminderListUITests.swift` (Branch `origin/worktree-feat-178-erinnerung`, 41 Dateien). Diese vier Dateien fasst #229
+  nicht an.
+- **Bestand `tracker_create`** (Ja/Nein, Stufen, Bewusstsein, Vermeiden, `levels`, `joker`, `dayStartHour`) gehört in die
+  Tabelle AC-1, aber nicht unter AC-5 (nicht „seit S1 neu“).
+
+### Gerüst der Kette
+
+- **Dienst:** neue Hilfsdatei `server/test/kette.ts` (kein `.test.`) mit `pair`, `applyChange`, `normalized`,
+  `trackerInputFrom`, `challengeInputFrom`, `chainOf(tool, …)` aus `karte-s9.test.ts:25–60/177`; `karte-s9.test.ts`
+  importiert nur noch. Die Paar-Pflicht für S1 bis S8 und S11 (jede `sN-…` und `zusatz-sN-…` hat `input` und `delivery`,
+  der Dienst erzeugt `delivery` aus `input`) steht in neuen Dateien `server/test/kette-<bereich>.test.ts`, nicht in
+  `vertrag.test.ts`. `vertrag.test.ts:149` prüft neue `delivery` ohne Änderung mit. Weitere Rasterbeispiele heißen
+  `zusatz-sN-…` (`vertrag.test.ts:188` verlangt `sN-` je genau einmal).
+- **App:** `ChainDelivery` bekommt keinen festen Dateisatz mehr (`allFiles` aus dem Ordner gelesen), sonst unverändert.
+- **Bestandstests:** Die Dateien unter `valid/` bleiben, wie sie sind (K6/D7, Prüfer-Bestand). Die UI-Tests der
+  Lieferproben werden auf `ChainDelivery("…").base()` umgehängt; wo ein Test an einer Eigenheit der `valid/`-Datei hängt,
+  bleibt er stehen und die Kette kommt als eigener Test dazu.
+- **Wirkung:** sichtbare Angaben per UI-Test (Kennung, kein Text einer Sprache); Klang, ausgerollte Folge, Zähl- und
+  Zeitlogik per Unit-Test „im Verhalten“. Echtzeit-Tests mit Varianten von 1 bis 3 Sekunden je Abschnitt; je Bereich
+  genau ein langer Neustart-Test (AC-4).
+
+### Schnitt-Varianten
+
+| Variante | Schnitte | größter Schnitt (UI-Tests / App-Zeilen) | Bewertung |
+|---|---|---|---|
+| A (Vorschlag Tech Lead) | 3: Nebenbefunde + Gewohnheiten, Workout, Meditation | ca. 25 / 60–85 | Schnitt 1 mischt Gerüst, Nebenbefunde und den schwersten UI-Block |
+| **B (gewählt)** | 4: Gerüst + Nebenbefunde, Gewohnheiten, Workout, Meditation | ca. 20 / 60–85 | Gerüst an S9 bewiesen, bevor rund 29 Paare daran hängen; jeder Schnitt für sich grün |
+| C (nach Schicht) | 2: alle Paare + Dienst, dann alle App-Tests | ca. 45 / 35–50 | kein Bereich vor dem Ende fertig; verworfen |
+
+App-Code gesamt geschätzt 95–170 Zeilen, in keinem Schnitt über 250; die Abspaltung „je Bereich ein eigenes Issue“ aus
+dem Issue-Text greift wegen der Rundengröße, nicht wegen des App-Codes.
+
+### Schnitte (je eine Workflow-Runde, Regel „Runde je Schnitt“)
+
+| Schnitt | Inhalt | AC | Paare | Dienst-Tests | Unit | UI | App-Zeilen |
+|---|---|---|---|---|---|---|---|
+| **0 Gerüst und Nebenbefunde** (diese Runde, #229) | `kette.ts`, `ChainDelivery` offen, S9 umgestellt; PR #218 übernehmen; Anmelde-Test; `test_AC16_163`; Antwortart-Wechsel (Dienst + App); „Stille bis Tippen“ am Dienst + `invalid/`; Menüfarbe und Kennungen; Tagesangabe für `uitest-seed-session`; Lieferung im offenen Reiter | 7a–d, 12 (Abweisung), 13, 14, 15, 16 | 0 | ca. 8 | 2 | ca. 6 | 30–40 |
+| 1 Gewohnheiten (S3, S6, S7, S8) | Paare, Wirkung je Angabe, ältere App, Ändern/Zurücknehmen, Neustart | 1–6 | 5 erweitert, 4 neu | ca. 32 | 4 | ca. 20 | 0–5 |
+| 2 Workout (S1) | wie oben | 1–6 | 4 erweitert | ca. 14 | 6 | ca. 10 | 3–6 |
+| 3 Meditation (S2, S4, S5, S11) | wie oben, dazu Zeit-Texte, Übergabe, toter Rest, Vermerk zum Satz | 1–6, 9, 10, 11, 12 (Vermerk) | 6 erweitert, 10 neu | ca. 25 | ca. 20 | ca. 15 | 60–85 |
+
+AC-8 (Abschluss mit allen Tabellen) schließt #229 nach Schnitt 3. Reißt Schnitt 3 die Runde, wird AC-9/10/11 als
+eigener Schnitt abgetrennt.
+
+### Reihenfolge in Schnitt 0
+
+1. PR #218 auf den Stand setzen (Nebenbefund a).
+2. Rote Tests: Antwortart-Wechsel am Dienst (Feldpfad, Grund, Ausweg) und in der App (eigener Grund statt
+   `TRACKER_SAVE_FAILED`); „Stille bis Tippen“ am Dienst; Woche auf echtem Weg mit Tagesangabe (AC-14);
+   `KarteWocheUITests` über Kennungen (AC-15); Lieferung im offenen Reiter mit `UITEST_CLAUDE_DELAY` (AC-16);
+   Anmelde-Test mit fester Uhr nachstellen (b); `test_AC16_163` ohne Wiederholung (c).
+3. AC-13: Bild hell und dunkel vor der Änderung (per `simctl recordVideo` + ffmpeg), dann `.buttonStyle(.plain)` am
+   Menü, Bild danach.
+4. AC-14 am Wochenbeginn: Tagesangabe relativ zum Wochenbeginn der laufenden Woche; liegt der Tag in der Zukunft, ist
+   der Test an diesem Wochentag nicht herstellbar → Lösung in der Spec (Tage rückwärts ab heute innerhalb der Woche,
+   sonst Grenze nach D4 mit nächstbestem Beleg).
+
+### Risiken
+
+- **Mittel.** Viele neue Tests verlängern die UI-Suite um geschätzt 12 Minuten; ein Komplettlauf je Schnitt, Messwert in
+  den Abschluss.
+- S10 landet zwischendurch auf `main`: vor jeder Auslieferung Hauptstand einarbeiten; die vier S10-Dateien bleiben
+  unberührt.
+- Wirkungstests können echte Fehler zeigen (wie `fulfilled` in S9); dann wächst der App-Code des Schnitts. Grenze je
+  Runde 250 Zeilen, sonst weiterer Schnitt.
+- Keine offene Produktfrage: kein neuer sichtbarer Text, kein neues Design (AC-13 gleicht nur an das Vorhandene an).
