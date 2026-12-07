@@ -1,0 +1,76 @@
+{
+  "description": "Erinnerung an die Karte Schlaf-Check täglich um 21:30, auch über den Jahreswechsel.",
+  "formatVersion": 2,
+  "step": "S10b",
+  "area": "habits",
+  "tool": "reminder_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Schlaf-Check",
+    "message": "Wie erholt bist du heute aufgewacht? Kurz eintragen.",
+    "time": "21:30",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "lookbackHours": 12,
+    "target": {
+      "type": "card",
+      "itemId": "claude.schlaf-check"
+    },
+    "why": "Erinnerung an die Karte Schlaf-Check."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "5b1d0e2a-8c3f-4a7e-9b2d-238000000004",
+    "source": "claude",
+    "createdAt": "2026-12-07T09:00:00Z",
+    "why": "Erinnerung an die Karte Schlaf-Check.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.schlaf-check",
+        "revision": 1,
+        "name": "Schlaf-Check",
+        "symbol": "😴",
+        "type": "good",
+        "text": "Wie erholt bist du aufgewacht?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        }
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.schlaf-check-taeglich",
+        "revision": 1,
+        "title": "Schlaf-Check",
+        "message": "Wie erholt bist du heute aufgewacht? Kurz eintragen.",
+        "time": "21:30",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "card",
+          "itemId": "claude.schlaf-check"
+        }
+      }
+    ]
+  }
+}

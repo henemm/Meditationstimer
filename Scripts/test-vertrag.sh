@@ -187,7 +187,7 @@ ac_4() {
     const KEYS = ["area", "deliverableToday", "description", "formatVersion", "input", "newFields", "step", "tool"];
     const AREAS = ["meditation", "workout", "habits"];
     const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
-    const STEP = /^S([1-9]|1[01])$/;
+    const STEP = /^S([1-9]|1[01]|10b)$/;   // S10b (#238): Nachholschritt von S10
     const area = { meditation: 0, workout: 0, habits: 0 }, probe = {};
     for (const f of files) {
       let d;
@@ -198,7 +198,7 @@ ac_4() {
       const base = k.filter((x) => !["delivery", "variants", "update", "withdraw"].includes(x));
       if (JSON.stringify(base) !== JSON.stringify(KEYS)) p.push(`${f}: Schlüssel ${k.join(",")} statt genau der acht (dazu nur delivery, variants, update, withdraw)`);
       if (d.formatVersion !== 2) p.push(`${f}: formatVersion ist nicht 2`);
-      if (typeof d.step !== "string" || !STEP.test(d.step)) p.push(`${f}: step ist nicht S1 bis S11`);
+      if (typeof d.step !== "string" || !STEP.test(d.step)) p.push(`${f}: step ist nicht S1 bis S11 (oder S10b)`);
       if (!AREAS.includes(d.area)) p.push(`${f}: area ungültig`); else area[d.area]++;
       if (!TOOLS.includes(d.tool)) p.push(`${f}: tool ungültig`);
       if (typeof d.deliverableToday !== "boolean") p.push(`${f}: deliverableToday kein Wahrheitswert`);
@@ -210,12 +210,14 @@ ac_4() {
         for (const x of ["kind", "revision", "itemId"]) if (x in i) p.push(`${f}: input hat ${x} auf oberster Ebene`);
         if (typeof i.why !== "string" || i.why.length < 1 || i.why.length > 300) p.push(`${f}: input.why fehlt oder nicht 1 bis 300 Zeichen`);
       }
-      const m = /^(zusatz-)?s([0-9]+)-.+\.json$/.exec(f);
-      if (!m) p.push(`${f}: Dateiname weder s<N>-<name>.json noch zusatz-s<N>-<name>.json`);
+      const m = /^(zusatz-)?s([0-9]+b?)-.+\.json$/.exec(f);
+      // S10b (#238): Angabe-Paare reminder-wirkung-<name>.json heißen wie ihre valid/-Kopie, nur als Paar mit step S10b
+      if (/^reminder-wirkung-.+\.json$/.test(f)) { if (d.step !== "S10b" || !("delivery" in d)) p.push(`${f}: Angabe-Paar ohne step S10b oder ohne delivery`); }
+      else if (!m) p.push(`${f}: Dateiname weder s<N>-<name>.json noch zusatz-s<N>-<name>.json`);
       else {
         if (d.step !== `S${m[2]}`) p.push(`${f}: step ${d.step} passt nicht zum Dateinamen`);
         // S10 (#178): mehrere Lieferproben nur als Paare mit delivery; sie zählen gemeinsam als eine.
-        if (!m[1]) { if (m[2] === "10" && "delivery" in d) probe.s10pairs = true; else probe[m[2]] = (probe[m[2]] || 0) + 1; }
+        if (!m[1]) { if ((m[2] === "10" || m[2] === "10b") && "delivery" in d) probe.s10pairs = true; else probe[m[2]] = (probe[m[2]] || 0) + 1; }
       }
     }
     if (probe.s10pairs && !probe[10]) probe[10] = 1;

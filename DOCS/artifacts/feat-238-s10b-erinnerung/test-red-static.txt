@@ -1,0 +1,30 @@
+# Statisch RED #238 (2026-12-07 15:07 CET)
+## Tests/release/test-238-umfang.sh
+     0  Meditationstimer iOS/SmartReminderEngine.swift
+     0  Meditationstimer iOS/SmartRemindersView.swift
+     App-Code gesamt: 0 hinzugefügte Zeilen (Grenze 250)
+FAIL kein App-Code geändert (Feature fehlt noch)
+ok   Umfang höchstens 250 Zeilen
+ok   unverändert: Services/TrackerSchema.swift
+ok   unverändert: Meditationstimer-iOS-Info.plist
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+ok   kein XCTSkip in ReminderLieferungUITests.swift
+ok   ReminderLieferungUITests.swift: lädt Paare aus vertrag/
+ok   ReminderListUITests.swift: lädt Paare aus vertrag/
+ok   ReminderTapUITests.swift: lädt Paare aus vertrag/
+ok   13 Paare unter Contracts/deliveries/vertrag/ geprüft
+ok   lieferformat.md: Folgewoche-Absatz
+1 Prüfung(en) fehlgeschlagen
+exit=1
+
+## Scripts/test-vertrag.sh
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
+exit=0 (Checks: 8 passed)

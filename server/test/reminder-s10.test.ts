@@ -9,7 +9,7 @@ import { join } from "node:path";
 import type pg from "pg";
 import { migrate } from "../src/migrate.ts";
 import { appRoutes } from "../src/app-routes.ts";
-import { listDeliveries } from "../src/deliveries.ts";
+import { listDeliveries, putDelivery } from "../src/deliveries.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, json, type T } from "./mcp-client.ts";
@@ -299,4 +299,97 @@ test("item_update and item_withdraw work on reminder", async (t) => {
   const withdrawn = await json(client, "item_withdraw", { itemId: first.itemId, why: "Nicht mehr nötig." });
   const wdoc = (await stored(pool, withdrawn.deliveryId)).delivery as Doc;
   assert.deepEqual(wdoc.items, [{ kind: "withdrawal", itemId: first.itemId }]);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// S10b (#238, Epic #160): Kette input -> delivery für die 13 neuen Paare (AC-4) und F008 (Kartenziel nur aus der höchsten
+// Revision). Spec: DOCS/specs/features/feature-238-s10b-erinnerung.md, Entscheidungen 8 und 9, Test Plan AC-4 und F008.
+
+const S10B_PAIRS: string[] = [
+  "s10b-zazen-25-2000.json", "s10b-kraft-zu-hause-folgewoche.json", "s10b-schlaf-check-taeglich.json",
+  ...["uhrzeit-a", "uhrzeit-b", "wochentage-a", "wochentage-b", "text-a", "text-b", "ziel-meditation", "ziel-atem", "ziel-workout", "ziel-karte"]
+    .map((n) => `reminder-wirkung-${n}.json`),
+];
+
+test("s10b pairs: delivery is built from input", async (t) => {
+  for (const file of S10B_PAIRS) {
+    const pool = await migrated(t);
+    const pair = vertrag(file);
+    assert.ok(pair.delivery, `${file}: delivery fehlt`);
+    await withStock(pool, HENNING, pair.delivery);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", pair.input);
+    assert.equal(isError, false, `${file}: input abgelehnt: ${text}`);
+    const doc = (await stored(pool, JSON.parse(text).deliveryId)).delivery as Doc;
+    assert.equal(doc.items.length, 1, `${file}: reminder_create liefert nur die Erinnerung`);
+    assert.equal(doc.format, pair.delivery.format, `${file}: Fassung`);
+    assert.equal(doc.source, pair.delivery.source);
+    assert.equal(doc.why, pair.delivery.why, `${file}: why`);
+    assert.deepEqual(withoutId(doc.items[0]), withoutId(reminderItem(pair.delivery)), `${file}: Erinnerung weicht von der delivery ab`);
+  }
+});
+
+test("s10b pairs: update of the Lieferprobe is built by item_update", async (t) => {
+  const pool = await migrated(t);
+  const pair = vertrag("s10b-zazen-25-2000.json");
+  assert.ok(pair.update?.input && pair.update?.delivery, "s10b-zazen-25-2000.json: update fehlt");
+  await withStock(pool, HENNING, pair.delivery);
+  const client = await connect(t, pool, HENNING);
+  const first = await json(client, "reminder_create", pair.input);
+  const updated = await json(client, "item_update", { itemId: first.itemId, ...pair.update.input });
+  assert.equal(updated.revision, 2);
+  const doc = (await stored(pool, updated.deliveryId)).delivery as Doc;
+  assert.equal(doc.format, pair.update.delivery.format);
+  assert.equal(doc.why, pair.update.delivery.why);
+  assert.deepEqual(withoutId(doc.items[0]), withoutId(reminderItem(pair.update.delivery)), "update: Erinnerung weicht ab");
+});
+
+test("s10b: reminder-wirkung pairs equal valid copy", () => {
+  for (const file of S10B_PAIRS.filter((f) => f.startsWith("reminder-wirkung-"))) {
+    const pair = vertrag(file);
+    assert.deepEqual(valid(file).delivery, pair.delivery, `valid/${file} ist nicht gleich der delivery von vertrag/${file}`);
+    assert.equal(pair.step, "S10b", `vertrag/${file}: step`);
+    assert.deepEqual(pair.input, inputOf(pair.delivery), `vertrag/${file}: input ist nicht die Werkzeug-Eingabe der delivery`);
+  }
+});
+
+// F008: Kartenwissen nur aus der höchsten Revision je Kennung
+
+/** Karte Schlaf-Check als angenommene Lieferung in der gegebenen Revision, mit oder ohne Karte (`text`). */
+async function cardRevision(pool: pg.Pool, tracker: Doc, revision: number, withCard: boolean): Promise<void> {
+  const item: Doc = { ...structuredClone(tracker), revision };
+  if (!withCard) { delete item.text; delete item.answer; delete item.fulfilled; }
+  const doc = { format: "hhhaven.delivery/2", deliveryId: randomUUID(), source: "claude", createdAt: new Date().toISOString(), items: [item] };
+  await putDelivery(pool, HENNING, doc);
+  await pool.query("UPDATE deliveries SET state = 'accepted', claimed_by = 'f008-device', claimed_at = now(), decided_at = now(), result = '{}'::jsonb WHERE id = $1", [doc.deliveryId]);
+}
+
+/** Abschrift mit dem Tracker (ohne Karten-Lieferung), dazu die Revisionen in dieser Reihenfolge. */
+async function cardStock(t: T, revisions: [number, boolean][]): Promise<{ pool: pg.Pool; input: Doc }> {
+  const pool = await migrated(t);
+  const delivery = structuredClone(valid("reminder-schlaf-check.json").delivery) as Doc;
+  const tracker = (delivery.items as Doc[]).find((i) => i.kind === "tracker") as Doc;
+  assert.equal(typeof tracker.text, "string", "Aufbau: Schlaf-Check trägt eine Karte");
+  const bare = structuredClone(delivery);
+  for (const item of bare.items as Doc[]) if (item.kind === "tracker") delete item.text;
+  await withStock(pool, HENNING, bare);   // Abschrift kennt den Tracker, keine Kartenlieferung
+  for (const [revision, withCard] of revisions) await cardRevision(pool, tracker, revision, withCard);
+  return { pool, input: inputOf(delivery) };
+}
+
+test("card target uses only highest revision", async (t) => {
+  const { pool, input } = await cardStock(t, [[1, true], [2, false]]);
+  assert.equal(input.target.type, "card");
+  const before = await count(pool);
+  const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+  assert.equal(isError, true, `Kartenziel angenommen, obwohl die höchste Revision keine Karte trägt: ${text}`);
+  assert.ok(text.includes("/items/0/target/itemId"), `Feldpfad target.itemId fehlt in: ${text}`);
+  assert.match(text, /zeigt auf/, `keine Meldung „unbekanntes Ziel“ (TARGET_UNKNOWN): ${text}`);
+  assert.equal(await count(pool), before, "nichts gespeichert");
+});
+
+test("reminder with card in highest revision still accepted", async (t) => {
+  const { pool, input } = await cardStock(t, [[1, false], [2, true]]);
+  const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+  assert.equal(isError, false, `Kartenziel mit Karte in der höchsten Revision abgelehnt: ${text}`);
+  assert.equal(JSON.parse(text).state, "waiting");
 });
