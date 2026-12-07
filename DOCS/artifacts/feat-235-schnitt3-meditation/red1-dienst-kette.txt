@@ -1,0 +1,875 @@
+# RED 1 (Lieferprobe zuerst), #235: server/test/kette-meditation.test.ts gegen die 14 Paare nur mit input und variants (ohne delivery)
+# Lauf: 2026-12-07 14:55 CET, Befehl: node --test test/kette-meditation.test.ts gegen Wegwerf-Postgres (wie scripts/test-local.sh)
+# Grün von Anfang an (Dienst schon korrekt, nur Beleg): testAeltereAppJeAngabe_* (7) und testFlacheUebungOhneNeueAngabeIstFassung1
+
+▶ testKetteJedesPaarInputErzeugtDelivery: alle 14 Meditations-Paare ergeben ihr delivery
+  ✖ s2-wim-hof-runden.json (0.512791ms)
+  ✖ s4-zazen-25.json (0.073875ms)
+  ✖ s5-koerperreise-am-abend.json (0.058792ms)
+  ✖ s11-wim-hof-sperrbildschirm.json (0.075625ms)
+  ✖ zusatz-s2-anhalte-tabelle.json (0.095041ms)
+  ✖ zusatz-s2-abendatem-kreis.json (0.062875ms)
+  ✖ zusatz-s2-kreis-flach.json (0.056834ms)
+  ✖ zusatz-s4-gehmeditation.json (0.058041ms)
+  ✖ zusatz-s4-sitzen-ausklang.json (0.075ms)
+  ✖ zusatz-s4-einschlafen-still.json (0.074167ms)
+  ✖ zusatz-s4-stille-kurz.json (0.0495ms)
+  ✖ zusatz-s5-metta.json (0.043333ms)
+  ✖ zusatz-s5-muskelentspannung.json (0.043542ms)
+  ✖ zusatz-s5-leitsatz-tag.json (0.03975ms)
+✖ testKetteJedesPaarInputErzeugtDelivery: alle 14 Meditations-Paare ergeben ihr delivery (5.459166ms)
+✖ testKetteJedesPaarHatEigeneItemId: s11 und s2 kollidieren nicht (0.283666ms)
+▶ testVariantenErgebenAndereLieferung: je Variante gespeicherte Lieferung gleich variants[i].delivery und verschieden von der Basis
+  ✖ s2-wim-hof-runden.json (0.086834ms)
+  ✖ s4-zazen-25.json (0.048792ms)
+  ✖ s5-koerperreise-am-abend.json (0.042125ms)
+  ✖ s11-wim-hof-sperrbildschirm.json (0.038666ms)
+  ✖ zusatz-s2-anhalte-tabelle.json (0.036083ms)
+  ✖ zusatz-s2-abendatem-kreis.json (0.039875ms)
+  ✖ zusatz-s2-kreis-flach.json (0.036833ms)
+  ✖ zusatz-s4-gehmeditation.json (0.039208ms)
+  ✖ zusatz-s4-sitzen-ausklang.json (0.0415ms)
+  ✖ zusatz-s4-einschlafen-still.json (0.036625ms)
+  ✖ zusatz-s4-stille-kurz.json (0.036833ms)
+  ✖ zusatz-s5-metta.json (0.038083ms)
+  ✖ zusatz-s5-muskelentspannung.json (0.052583ms)
+  ✖ zusatz-s5-leitsatz-tag.json (0.03525ms)
+✖ testVariantenErgebenAndereLieferung: je Variante gespeicherte Lieferung gleich variants[i].delivery und verschieden von der Basis (0.817167ms)
+▶ testUpdateRevision2JeSchritt: item_update mit update.input ergibt update.delivery (Revision 2) für S2, S4, S5, S11
+  ✖ s2-wim-hof-runden.json (31.416125ms)
+  ✖ s4-zazen-25.json (19.398625ms)
+  ✖ s5-koerperreise-am-abend.json (18.266209ms)
+  ✖ s11-wim-hof-sperrbildschirm.json (17.86525ms)
+✖ testUpdateRevision2JeSchritt: item_update mit update.input ergibt update.delivery (Revision 2) für S2, S4, S5, S11 (87.260583ms)
+▶ testWithdrawJeSchritt: item_withdraw einer abgeholten Meditation ergibt withdraw.delivery für S2, S4, S5, S11
+  ✖ s2-wim-hof-runden.json (18.218834ms)
+  ✖ s4-zazen-25.json (18.310125ms)
+  ✖ s5-koerperreise-am-abend.json (19.451417ms)
+  ✖ s11-wim-hof-sperrbildschirm.json (17.649709ms)
+✖ testWithdrawJeSchritt: item_withdraw einer abgeholten Meditation ergibt withdraw.delivery für S2, S4, S5, S11 (74.007667ms)
+▶ testUpdateUndWithdrawJeSchritt: Revision 2 abholen, dann zurücknehmen; beides gleich den Paar-Lieferungen
+  ✖ s2-wim-hof-runden.json (17.666209ms)
+  ✖ s4-zazen-25.json (18.48275ms)
+  ✖ s5-koerperreise-am-abend.json (17.325708ms)
+  ✖ s11-wim-hof-sperrbildschirm.json (17.659667ms)
+✖ testUpdateUndWithdrawJeSchritt: Revision 2 abholen, dann zurücknehmen; beides gleich den Paar-Lieferungen (71.50425ms)
+✔ testAeltereAppJeAngabe_text: Satz in Stille (s5) nur für Fassung 2 (55.687375ms)
+✔ testAeltereAppJeAngabe_bellSoft: leise Glocke (zusatz-s4-stille-kurz / bell-soft-true) nur für Fassung 2 (33.033208ms)
+✔ testAeltereAppJeAngabe_displayFlach: flache Übung mit display circle (zusatz-s2-kreis-flach) nur für Fassung 2 (25.087208ms)
+✔ testAeltereAppJeAngabe_endGongFlach: flache Übung nur mit endGong (ohne display) nur für Fassung 2 (25.792083ms)
+✔ testAeltereAppJeAngabe_sections: Abschnitte ohne weitere neue Angabe (zusatz-s2-anhalte-tabelle) nur für Fassung 2 (24.415708ms)
+✔ testAeltereAppJeAngabe_stille: Stille-Abschnitt (zusatz-s4-einschlafen-still) nur für Fassung 2 (24.964708ms)
+✔ testAeltereAppJeAngabe_bell: Glocken mit Intervall (s4) nur für Fassung 2 (23.848833ms)
+✔ testFlacheUebungOhneNeueAngabeIstFassung1: zusatz-s2-kreis-flach ohne display wird /1 und geht an Header 1 (22.267042ms)
+✖ testEndGongFlachNurFuerFassung2: endGong macht die flache Übung zu /2, die Variante endgong-false trägt endGong false (0.224625ms)
+✖ testTypeBreathAusdruecklichGleichOhneType: type breath wird angenommen und ändert sonst nichts an der Lieferung (0.089042ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 8
+ℹ fail 48
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 724.363125
+
+✖ failing tests:
+
+test at test/kette-meditation.test.ts:93:13
+✖ s2-wim-hof-runden.json (0.512791ms)
+  AssertionError [ERR_ASSERTION]: s2-wim-hof-runden.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ s4-zazen-25.json (0.073875ms)
+  AssertionError [ERR_ASSERTION]: s4-zazen-25.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ s5-koerperreise-am-abend.json (0.058792ms)
+  AssertionError [ERR_ASSERTION]: s5-koerperreise-am-abend.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ s11-wim-hof-sperrbildschirm.json (0.075625ms)
+  AssertionError [ERR_ASSERTION]: s11-wim-hof-sperrbildschirm.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s2-anhalte-tabelle.json (0.095041ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-anhalte-tabelle.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s2-abendatem-kreis.json (0.062875ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-abendatem-kreis.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s2-kreis-flach.json (0.056834ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-kreis-flach.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s4-gehmeditation.json (0.058041ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-gehmeditation.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s4-sitzen-ausklang.json (0.075ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-sitzen-ausklang.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s4-einschlafen-still.json (0.074167ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-einschlafen-still.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s4-stille-kurz.json (0.0495ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-stille-kurz.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s5-metta.json (0.043333ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s5-metta.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s5-muskelentspannung.json (0.043542ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s5-muskelentspannung.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:93:13
+✖ zusatz-s5-leitsatz-tag.json (0.03975ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s5-leitsatz-tag.json: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:95:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:93:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:104:1
+✖ testKetteJedesPaarHatEigeneItemId: s11 und s2 kollidieren nicht (0.283666ms)
+  AssertionError [ERR_ASSERTION]: s2-wim-hof-runden.json: keine feste itemId
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:106:47)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ s2-wim-hof-runden.json (0.086834ms)
+  AssertionError [ERR_ASSERTION]: s2-wim-hof-runden.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ s4-zazen-25.json (0.048792ms)
+  AssertionError [ERR_ASSERTION]: s4-zazen-25.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ s5-koerperreise-am-abend.json (0.042125ms)
+  AssertionError [ERR_ASSERTION]: s5-koerperreise-am-abend.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ s11-wim-hof-sperrbildschirm.json (0.038666ms)
+  AssertionError [ERR_ASSERTION]: s11-wim-hof-sperrbildschirm.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s2-anhalte-tabelle.json (0.036083ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-anhalte-tabelle.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s2-abendatem-kreis.json (0.039875ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-abendatem-kreis.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s2-kreis-flach.json (0.036833ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-kreis-flach.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s4-gehmeditation.json (0.039208ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-gehmeditation.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s4-sitzen-ausklang.json (0.0415ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-sitzen-ausklang.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s4-einschlafen-still.json (0.036625ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-einschlafen-still.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s4-stille-kurz.json (0.036833ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s4-stille-kurz.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s5-metta.json (0.038083ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s5-metta.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s5-muskelentspannung.json (0.052583ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s5-muskelentspannung.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:114:13
+✖ zusatz-s5-leitsatz-tag.json (0.03525ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s5-leitsatz-tag.json: Basis-delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:118:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at TestContext.test (node:internal/test_runner/test:410:20)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:114:13)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:155:13
+✖ s2-wim-hof-runden.json (31.416125ms)
+  AssertionError [ERR_ASSERTION]: s2-wim-hof-runden.json: update.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:158:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:155:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:155:13
+✖ s4-zazen-25.json (19.398625ms)
+  AssertionError [ERR_ASSERTION]: s4-zazen-25.json: update.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:158:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:155:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:155:13
+✖ s5-koerperreise-am-abend.json (18.266209ms)
+  AssertionError [ERR_ASSERTION]: s5-koerperreise-am-abend.json: update.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:158:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:155:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:155:13
+✖ s11-wim-hof-sperrbildschirm.json (17.86525ms)
+  AssertionError [ERR_ASSERTION]: s11-wim-hof-sperrbildschirm.json: update.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:158:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:155:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:174:13
+✖ s2-wim-hof-runden.json (18.218834ms)
+  AssertionError [ERR_ASSERTION]: s2-wim-hof-runden.json: withdraw.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:177:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:174:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:174:13
+✖ s4-zazen-25.json (18.310125ms)
+  AssertionError [ERR_ASSERTION]: s4-zazen-25.json: withdraw.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:177:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:174:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:174:13
+✖ s5-koerperreise-am-abend.json (19.451417ms)
+  AssertionError [ERR_ASSERTION]: s5-koerperreise-am-abend.json: withdraw.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:177:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:174:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:174:13
+✖ s11-wim-hof-sperrbildschirm.json (17.649709ms)
+  AssertionError [ERR_ASSERTION]: s11-wim-hof-sperrbildschirm.json: withdraw.delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:177:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:174:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:191:13
+✖ s2-wim-hof-runden.json (17.666209ms)
+  AssertionError [ERR_ASSERTION]: s2-wim-hof-runden.json: update.input fehlt
+      at updated (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:137:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:194:39)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:191:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:191:13
+✖ s4-zazen-25.json (18.48275ms)
+  AssertionError [ERR_ASSERTION]: s4-zazen-25.json: update.input fehlt
+      at updated (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:137:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:194:39)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:191:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:191:13
+✖ s5-koerperreise-am-abend.json (17.325708ms)
+  AssertionError [ERR_ASSERTION]: s5-koerperreise-am-abend.json: update.input fehlt
+      at updated (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:137:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:194:39)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:191:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:191:13
+✖ s11-wim-hof-sperrbildschirm.json (17.659667ms)
+  AssertionError [ERR_ASSERTION]: s11-wim-hof-sperrbildschirm.json: update.input fehlt
+      at updated (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:137:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:194:39)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:191:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:253:1
+✖ testEndGongFlachNurFuerFassung2: endGong macht die flache Übung zu /2, die Variante endgong-false trägt endGong false (0.224625ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-kreis-flach / endgong-false: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:255:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-meditation.test.ts:269:1
+✖ testTypeBreathAusdruecklichGleichOhneType: type breath wird angenommen und ändert sonst nichts an der Lieferung (0.089042ms)
+  AssertionError [ERR_ASSERTION]: zusatz-s2-kreis-flach / type-breath: delivery fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/server/test/kette-meditation.test.ts:271:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

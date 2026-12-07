@@ -1,0 +1,160 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-stille-kurz.json: Testvorlage Kurze Stille: Sitzen 70 s mit Glocke jede Minute, Ausklang 10 s, Schlussgong, 80 s; für den Durchlauf im UI-Test (S4, #211).",
+  "formatVersion": 2,
+  "step": "S4",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "title",
+    "seconds",
+    "bell",
+    "atStart",
+    "everyMinutes",
+    "endGong"
+  ],
+  "input": {
+    "name": "Kurze Stille",
+    "symbol": "🔔",
+    "description": "Kurze Stille zum Ausprobieren.",
+    "endGong": true,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Sitzen",
+        "seconds": 70,
+        "bell": {
+          "atStart": true,
+          "everyMinutes": 1
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Ausklang",
+        "seconds": 10
+      }
+    ],
+    "why": "Kurze Stille zum Ausprobieren."
+  },
+  "delivery": {
+    "why": "Kurze Stille zum Ausprobieren.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Kurze Stille",
+        "itemId": "claude.zusatz-s4-stille-kurz",
+        "symbol": "🔔",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 1
+            },
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 70
+          },
+          {
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 10
+          }
+        ],
+        "description": "Kurze Stille zum Ausprobieren."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235010"
+  },
+  "variants": [
+    {
+      "name": "bell-soft-true",
+      "change": {
+        "path": "sections.0.bell.soft",
+        "value": true
+      },
+      "delivery": {
+        "why": "Kurze Stille zum Ausprobieren.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Kurze Stille",
+            "itemId": "claude.zusatz-s4-stille-kurz",
+            "symbol": "🔔",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true,
+                  "everyMinutes": 1
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 70
+              },
+              {
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 10
+              }
+            ],
+            "description": "Kurze Stille zum Ausprobieren."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235010"
+      }
+    },
+    {
+      "name": "endgong-false",
+      "change": {
+        "path": "endGong",
+        "value": false
+      },
+      "delivery": {
+        "why": "Kurze Stille zum Ausprobieren.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Kurze Stille",
+            "itemId": "claude.zusatz-s4-stille-kurz",
+            "symbol": "🔔",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 1
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 70
+              },
+              {
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 10
+              }
+            ],
+            "description": "Kurze Stille zum Ausprobieren."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235010"
+      }
+    }
+  ]
+}

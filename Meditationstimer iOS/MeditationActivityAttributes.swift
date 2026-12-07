@@ -36,3 +36,52 @@ struct MeditationAttributes: ActivityAttributes {
     /// Titel oder Bezeichnung der Aktivität
     var title: String
 }
+
+// MARK: - #235: Zeit-Texte der Live Activity (App und Widget teilen sie)
+
+extension MeditationAttributes {
+    /// Was eine Zeitzeile zeigt: Countdown bis Datum, hochzaehlend ab Datum oder fester Text.
+    enum TimeLine: Equatable {
+        case countdown(until: Date)
+        case countUp(since: Date)
+        case text(String)
+    }
+
+    /// Sekunden als "mm:ss".
+    static func timeString(_ seconds: Int) -> String {
+        String(format: "%02d:%02d", seconds / 60, seconds % 60)
+    }
+
+    /// Restzeit bis `date` als fester Text, nie negativ.
+    static func remainingText(until date: Date, now: Date) -> String {
+        timeString(max(Int(date.timeIntervalSince(now)), 0))
+    }
+}
+
+extension MeditationAttributes.ContentState {
+    /// Grosse Zeile: Wiederholungen "N×", Halten zaehlt hoch, sonst Countdown bis Abschnitts- bzw. Sitzungsende.
+    func bigLine(now: Date) -> MeditationAttributes.TimeLine {
+        switch stepKind {
+        case "reps": return .text("\(stepReps ?? 0)×")
+        case "hold": return stepElapsedLine
+        default: return countdown(until: phaseEndDate ?? endDate, now: now)
+        }
+    }
+
+    /// Kleine Zeile: bei Wiederholungen Zeit seit Schrittbeginn, sonst Sitzungsende; nil, solange die Sitzungszeit offen ist.
+    func smallLine(now: Date) -> MeditationAttributes.TimeLine? {
+        if stepKind == "reps" { return stepElapsedLine }
+        return totalOpen == true ? nil : countdown(until: endDate, now: now)
+    }
+
+    /// Zeit seit Schrittbeginn: laeuft hoch, pausiert (oder ohne Start) fester Text "m:ss".
+    var stepElapsedLine: MeditationAttributes.TimeLine {
+        if !isPaused, let start = stepStartDate { return .countUp(since: start) }
+        let seconds = stepElapsed ?? 0
+        return .text(String(format: "%d:%02d", seconds / 60, seconds % 60))
+    }
+
+    private func countdown(until date: Date, now: Date) -> MeditationAttributes.TimeLine {
+        isPaused ? .text(MeditationAttributes.remainingText(until: date, now: now)) : .countdown(until: date)
+    }
+}

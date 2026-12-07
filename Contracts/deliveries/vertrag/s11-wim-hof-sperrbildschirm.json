@@ -32,5 +32,212 @@
       }
     ],
     "why": "Probe für den Sperrbildschirm."
+  },
+  "delivery": {
+    "why": "Probe für den Sperrbildschirm.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Wim-Hof-Runden",
+        "itemId": "claude.s11-wim-hof-sperrbildschirm",
+        "rounds": 3,
+        "symbol": "🫁",
+        "display": "circle",
+        "revision": 1,
+        "sections": [
+          {
+            "rounds": 30,
+            "exhaleSeconds": 2,
+            "inhaleSeconds": 2
+          },
+          {
+            "untilTap": true
+          },
+          {
+            "rounds": 1,
+            "exhaleSeconds": 1,
+            "holdInSeconds": 15,
+            "inhaleSeconds": 5
+          }
+        ],
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235003"
+  },
+  "variants": [
+    {
+      "name": "untiltap-weg",
+      "change": {
+        "path": "sections.1",
+        "value": {
+          "type": "silence",
+          "seconds": 5
+        }
+      },
+      "delivery": {
+        "why": "Probe für den Sperrbildschirm.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s11-wim-hof-sperrbildschirm",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 30,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "type": "silence",
+                "seconds": 5
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235003"
+      }
+    },
+    {
+      "name": "abschnitts-rounds-1",
+      "change": {
+        "path": "sections.0.rounds",
+        "value": 1
+      },
+      "delivery": {
+        "why": "Probe für den Sperrbildschirm.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s11-wim-hof-sperrbildschirm",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 1,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235003"
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Zwei Runden für den Sperrbildschirm.",
+      "fields": {
+        "name": "Wim-Hof zwei Runden",
+        "symbol": "🫁",
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+        "display": "circle",
+        "rounds": 2,
+        "sections": [
+          {
+            "inhaleSeconds": 2,
+            "exhaleSeconds": 2,
+            "rounds": 30
+          },
+          {
+            "untilTap": true
+          },
+          {
+            "inhaleSeconds": 5,
+            "holdInSeconds": 15,
+            "exhaleSeconds": 1,
+            "rounds": 1
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "why": "Zwei Runden für den Sperrbildschirm.",
+      "items": [
+        {
+          "kind": "breath",
+          "name": "Wim-Hof zwei Runden",
+          "itemId": "claude.s11-wim-hof-sperrbildschirm",
+          "rounds": 2,
+          "symbol": "🫁",
+          "display": "circle",
+          "revision": 2,
+          "sections": [
+            {
+              "rounds": 30,
+              "exhaleSeconds": 2,
+              "inhaleSeconds": 2
+            },
+            {
+              "untilTap": true
+            },
+            {
+              "rounds": 1,
+              "exhaleSeconds": 1,
+              "holdInSeconds": 15,
+              "inhaleSeconds": 5
+            }
+          ],
+          "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+        }
+      ],
+      "format": "hhhaven.delivery/2",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235003"
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Wim-Hof-Runden nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Wim-Hof-Runden nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.s11-wim-hof-sperrbildschirm"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235003"
+    }
   }
 }

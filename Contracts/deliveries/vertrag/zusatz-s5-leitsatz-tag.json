@@ -1,0 +1,208 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-leitsatz-tag.json: Leitsatz für den Tag: Stille mit Satz, Atem-Abschnitt mit Satz (Beleg text im Atem-Abschnitt), Stille mit Leitsatz, 240 s (S5, #212).",
+  "formatVersion": 2,
+  "step": "S5",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "title",
+    "text",
+    "seconds",
+    "bell",
+    "atStart",
+    "soft",
+    "endGong"
+  ],
+  "input": {
+    "name": "Leitsatz für den Tag",
+    "symbol": "☀️",
+    "description": "Ankommen, atmen, einen Satz mitnehmen.",
+    "endGong": true,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Ankommen",
+        "text": "Setz dich aufrecht hin und komm hier an.",
+        "seconds": 60,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "title": "Atmen",
+        "text": "Atme ruhig ein und lang aus.",
+        "inhaleSeconds": 4,
+        "exhaleSeconds": 6,
+        "rounds": 6
+      },
+      {
+        "type": "silence",
+        "title": "Leitsatz",
+        "text": "Heute gehe ich freundlich mit mir um.",
+        "seconds": 120,
+        "bell": {
+          "atStart": true
+        }
+      }
+    ],
+    "why": "Kurzer Morgenimpuls mit Leitsatz."
+  },
+  "delivery": {
+    "why": "Kurzer Morgenimpuls mit Leitsatz.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Leitsatz für den Tag",
+        "itemId": "claude.zusatz-s5-leitsatz-tag",
+        "symbol": "☀️",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Setz dich aufrecht hin und komm hier an.",
+            "type": "silence",
+            "title": "Ankommen",
+            "seconds": 60
+          },
+          {
+            "text": "Atme ruhig ein und lang aus.",
+            "title": "Atmen",
+            "rounds": 6,
+            "exhaleSeconds": 6,
+            "inhaleSeconds": 4
+          },
+          {
+            "bell": {
+              "atStart": true
+            },
+            "text": "Heute gehe ich freundlich mit mir um.",
+            "type": "silence",
+            "title": "Leitsatz",
+            "seconds": 120
+          }
+        ],
+        "description": "Ankommen, atmen, einen Satz mitnehmen."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235013"
+  },
+  "variants": [
+    {
+      "name": "text-anders",
+      "change": {
+        "path": "sections.0.text",
+        "value": "Komm an und lass den Morgen beginnen."
+      },
+      "delivery": {
+        "why": "Kurzer Morgenimpuls mit Leitsatz.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Leitsatz für den Tag",
+            "itemId": "claude.zusatz-s5-leitsatz-tag",
+            "symbol": "☀️",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Komm an und lass den Morgen beginnen.",
+                "type": "silence",
+                "title": "Ankommen",
+                "seconds": 60
+              },
+              {
+                "text": "Atme ruhig ein und lang aus.",
+                "title": "Atmen",
+                "rounds": 6,
+                "exhaleSeconds": 6,
+                "inhaleSeconds": 4
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "text": "Heute gehe ich freundlich mit mir um.",
+                "type": "silence",
+                "title": "Leitsatz",
+                "seconds": 120
+              }
+            ],
+            "description": "Ankommen, atmen, einen Satz mitnehmen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235013"
+      }
+    },
+    {
+      "name": "endgong-false",
+      "change": {
+        "path": "endGong",
+        "value": false
+      },
+      "delivery": {
+        "why": "Kurzer Morgenimpuls mit Leitsatz.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Leitsatz für den Tag",
+            "itemId": "claude.zusatz-s5-leitsatz-tag",
+            "symbol": "☀️",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Setz dich aufrecht hin und komm hier an.",
+                "type": "silence",
+                "title": "Ankommen",
+                "seconds": 60
+              },
+              {
+                "text": "Atme ruhig ein und lang aus.",
+                "title": "Atmen",
+                "rounds": 6,
+                "exhaleSeconds": 6,
+                "inhaleSeconds": 4
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "text": "Heute gehe ich freundlich mit mir um.",
+                "type": "silence",
+                "title": "Leitsatz",
+                "seconds": 120
+              }
+            ],
+            "description": "Ankommen, atmen, einen Satz mitnehmen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235013"
+      }
+    }
+  ]
+}

@@ -149,7 +149,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
     // MARK: - Start und Suche
 
     private func launch(delivery: String? = nil) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]  // #235 (AC-S3-11): keine erzwungene Sprache
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -196,11 +196,10 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         return title
     }
 
+    /// #235 (AC-S3-11): Start-Knopf ohne Kennung, gefunden ueber die Lage (KetteMeditationHilfe), nicht ueber Text.
     private func start(_ name: String) throws {
-        let rowY = rowTitle(name).frame.midY
-        let button = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(button, "Start-Knopf neben '\(name)' fehlt").tap()
+        let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: rowTitle(name)), "Start-Knopf neben '\(name)' fehlt")
+        app.meditationTap(frame)
         app.handleProgramStartHealthPrompts()
     }
 
@@ -248,13 +247,12 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         XCTFail("\(what): erwartet \(expected.sorted { $0.key < $1.key }), ist: \(liveRaw())", file: file, line: line)
     }
 
-    /// Beendet die laufende Sitzung per "Beenden"; danach ist der Abspieler verschwunden.
+    /// Beendet die laufende Sitzung per "Beenden" (Knopf ohne Kennung, ueber die Lage, #235); danach ist der
+    /// Abspieler verschwunden.
     private func endSession(file: StaticString = #filePath, line: UInt = #line) {
-        let end = app.buttons["Beenden"].firstMatch
-        XCTAssertTrue(end.waitForExistence(timeout: 10), "Knopf 'Beenden' fehlt", file: file, line: line)
-        let endFrame = end.frame
-        end.tap()
-        if let confirm = app.questionButton("Beenden"), confirm.exists, confirm.isHittable, confirm.frame != endFrame { confirm.tap() }
+        let endFrame = app.waitForMeditationEndFrame(timeout: 10)
+        XCTAssertNotNil(endFrame, "Knopf 'Beenden' fehlt", file: file, line: line)
+        if let endFrame { app.meditationTap(endFrame) }
         app.dismissHealthSheetIfAny()
         XCTAssertTrue(waitUntilGone(sectionLabel, timeout: 15), "Abspieler bleibt nach 'Beenden' offen", file: file, line: line)
     }
@@ -306,7 +304,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         expectLive(["kind": "timed", "section": "1/\(total)", "ended": "0"], within: 30, "Laufende Sitzung vor Beenden")
         XCTAssertEqual(liveFields()?["ended"], "0", "Unmittelbar vor Beenden: Live Activity laeuft (ended=0)")
         endSession()
-        XCTAssertTrue(waitUntilGone(app.buttons["Beenden"].firstMatch, timeout: 15), "Sitzungskarte bleibt nach 'Beenden' offen")
+        XCTAssertTrue(waitUntilGone(liveStep, timeout: 15), "Sitzungskarte bleibt nach 'Beenden' offen")
     }
 
     // MARK: - Test 3: Raster UI (AC-3)
@@ -347,7 +345,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         expectLive(["kind": "timed", "section": "2/2", "total": "closed", "ended": "0"], within: 5,
                    "Nach Ende von Abschnitt 1 im Hintergrund")
 
-        if app.buttons["Beenden"].firstMatch.exists { endSession() }
+        if liveStep.exists { endSession() }
     }
 
     // MARK: - Test 5: Bestand Atem (AC-13)
@@ -366,12 +364,10 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         expectLive(["kind": "timed", "section": "1/1", "total": "closed", "ended": "0"], within: 10,
                    "Box Breathing nach Hintergrund")
 
-        let end = app.buttons["Beenden"].firstMatch
-        XCTAssertTrue(end.waitForExistence(timeout: 10), "Knopf 'Beenden' fehlt")
-        let endFrame = end.frame
-        end.tap()
-        if let confirm = app.questionButton("Beenden"), confirm.exists, confirm.isHittable, confirm.frame != endFrame { confirm.tap() }
+        let endFrame = app.waitForMeditationEndFrame(timeout: 10)
+        XCTAssertNotNil(endFrame, "Knopf 'Beenden' fehlt")
+        if let endFrame { app.meditationTap(endFrame) }
         app.dismissHealthSheetIfAny()
-        XCTAssertTrue(waitUntilGone(app.buttons["Beenden"].firstMatch, timeout: 15), "Abspieler bleibt nach 'Beenden' offen")
+        XCTAssertTrue(waitUntilGone(liveStep, timeout: 15), "Abspieler bleibt nach 'Beenden' offen")
     }
 }

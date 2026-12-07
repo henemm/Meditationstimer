@@ -1,0 +1,199 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-gehmeditation.json: Gehmeditation: dreimal zehn Minuten Stille (sitzen, gehen, sitzen), Glocke zum Wechsel, Schlussgong, 1800 s (S4, #211).",
+  "formatVersion": 2,
+  "step": "S4",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "title",
+    "seconds",
+    "bell",
+    "atStart",
+    "endGong"
+  ],
+  "input": {
+    "name": "Gehmeditation",
+    "symbol": "🚶",
+    "description": "Sitzen, gehen, sitzen, je zehn Minuten; die Glocke zeigt den Wechsel.",
+    "endGong": true,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Sitzen",
+        "seconds": 600,
+        "bell": {
+          "atStart": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Gehen",
+        "seconds": 600,
+        "bell": {
+          "atStart": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Sitzen",
+        "seconds": 600,
+        "bell": {
+          "atStart": true
+        }
+      }
+    ],
+    "why": "Wechsel mit Glocke."
+  },
+  "delivery": {
+    "why": "Wechsel mit Glocke.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Gehmeditation",
+        "itemId": "claude.zusatz-s4-gehmeditation",
+        "symbol": "🚶",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "atStart": true
+            },
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600
+          },
+          {
+            "bell": {
+              "atStart": true
+            },
+            "type": "silence",
+            "title": "Gehen",
+            "seconds": 600
+          },
+          {
+            "bell": {
+              "atStart": true
+            },
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 600
+          }
+        ],
+        "description": "Sitzen, gehen, sitzen, je zehn Minuten; die Glocke zeigt den Wechsel."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235007"
+  },
+  "variants": [
+    {
+      "name": "bell-everyminutes-anders",
+      "change": {
+        "path": "sections.0.bell.everyMinutes",
+        "value": 2
+      },
+      "delivery": {
+        "why": "Wechsel mit Glocke.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Gehmeditation",
+            "itemId": "claude.zusatz-s4-gehmeditation",
+            "symbol": "🚶",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 2
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 600
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Gehen",
+                "seconds": 600
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 600
+              }
+            ],
+            "description": "Sitzen, gehen, sitzen, je zehn Minuten; die Glocke zeigt den Wechsel."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235007"
+      }
+    },
+    {
+      "name": "bell-atstart-false",
+      "change": {
+        "path": "sections.0.bell.atStart",
+        "value": false
+      },
+      "delivery": {
+        "why": "Wechsel mit Glocke.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Gehmeditation",
+            "itemId": "claude.zusatz-s4-gehmeditation",
+            "symbol": "🚶",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": false
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 600
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Gehen",
+                "seconds": 600
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 600
+              }
+            ],
+            "description": "Sitzen, gehen, sitzen, je zehn Minuten; die Glocke zeigt den Wechsel."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235007"
+      }
+    }
+  ]
+}

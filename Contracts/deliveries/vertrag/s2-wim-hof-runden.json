@@ -32,5 +32,427 @@
       }
     ],
     "why": "Atemfolge mit Anhalten bis Tippen."
+  },
+  "delivery": {
+    "why": "Atemfolge mit Anhalten bis Tippen.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Wim-Hof-Runden",
+        "itemId": "claude.s2-wim-hof-runden",
+        "rounds": 3,
+        "symbol": "🫁",
+        "display": "circle",
+        "revision": 1,
+        "sections": [
+          {
+            "rounds": 30,
+            "exhaleSeconds": 2,
+            "inhaleSeconds": 2
+          },
+          {
+            "untilTap": true
+          },
+          {
+            "rounds": 1,
+            "exhaleSeconds": 1,
+            "holdInSeconds": 15,
+            "inhaleSeconds": 5
+          }
+        ],
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+  },
+  "variants": [
+    {
+      "name": "display-fehlt",
+      "change": {
+        "path": "display",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 3,
+            "symbol": "🫁",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 30,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    },
+    {
+      "name": "abschnitts-rounds-1",
+      "change": {
+        "path": "sections.0.rounds",
+        "value": 1
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 1,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    },
+    {
+      "name": "atemzeiten-3-3",
+      "change": {
+        "path": "sections.0",
+        "value": {
+          "inhaleSeconds": 3,
+          "exhaleSeconds": 3,
+          "rounds": 30
+        }
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 30,
+                "exhaleSeconds": 3,
+                "inhaleSeconds": 3
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    },
+    {
+      "name": "titel-gesetzt",
+      "change": {
+        "path": "sections.0.title",
+        "value": "Dreißig Atemzüge"
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "title": "Dreißig Atemzüge",
+                "rounds": 30,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    },
+    {
+      "name": "untiltap-weg",
+      "change": {
+        "path": "sections.1",
+        "value": {
+          "type": "silence",
+          "seconds": 5
+        }
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 30,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "type": "silence",
+                "seconds": 5
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    },
+    {
+      "name": "folge-rounds-1",
+      "change": {
+        "path": "rounds",
+        "value": 1
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 1,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 30,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    },
+    {
+      "name": "text-gesetzt",
+      "change": {
+        "path": "sections.0.text",
+        "value": "Atme tief ein und lass locker aus."
+      },
+      "delivery": {
+        "why": "Atemfolge mit Anhalten bis Tippen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Wim-Hof-Runden",
+            "itemId": "claude.s2-wim-hof-runden",
+            "rounds": 3,
+            "symbol": "🫁",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "text": "Atme tief ein und lass locker aus.",
+                "rounds": 30,
+                "exhaleSeconds": 2,
+                "inhaleSeconds": 2
+              },
+              {
+                "untilTap": true
+              },
+              {
+                "rounds": 1,
+                "exhaleSeconds": 1,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 5
+              }
+            ],
+            "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Zwei Runden reichen vorerst.",
+      "fields": {
+        "name": "Wim-Hof-Runden kurz",
+        "symbol": "🫁",
+        "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten.",
+        "display": "circle",
+        "rounds": 2,
+        "sections": [
+          {
+            "inhaleSeconds": 2,
+            "exhaleSeconds": 2,
+            "rounds": 30
+          },
+          {
+            "untilTap": true
+          },
+          {
+            "inhaleSeconds": 5,
+            "holdInSeconds": 15,
+            "exhaleSeconds": 1,
+            "rounds": 1
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "why": "Zwei Runden reichen vorerst.",
+      "items": [
+        {
+          "kind": "breath",
+          "name": "Wim-Hof-Runden kurz",
+          "itemId": "claude.s2-wim-hof-runden",
+          "rounds": 2,
+          "symbol": "🫁",
+          "display": "circle",
+          "revision": 2,
+          "sections": [
+            {
+              "rounds": 30,
+              "exhaleSeconds": 2,
+              "inhaleSeconds": 2
+            },
+            {
+              "untilTap": true
+            },
+            {
+              "rounds": 1,
+              "exhaleSeconds": 1,
+              "holdInSeconds": 15,
+              "inhaleSeconds": 5
+            }
+          ],
+          "description": "Dreißig Atemzüge, Luft anhalten, einatmen und halten."
+        }
+      ],
+      "format": "hhhaven.delivery/2",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Wim-Hof-Runden nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Wim-Hof-Runden nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.s2-wim-hof-runden"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235000"
+    }
   }
 }

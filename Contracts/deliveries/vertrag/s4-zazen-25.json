@@ -37,5 +37,480 @@
       }
     ],
     "why": "Zazen mit Glocke alle fünf Minuten."
+  },
+  "delivery": {
+    "why": "Zazen mit Glocke alle fünf Minuten.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Zazen 25",
+        "itemId": "claude.s4-zazen-25",
+        "symbol": "🧘",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 5
+            },
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 1500
+          },
+          {
+            "bell": {
+              "atStart": true
+            },
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 120
+          }
+        ],
+        "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+  },
+  "variants": [
+    {
+      "name": "stille-seconds-60",
+      "change": {
+        "path": "sections.0.seconds",
+        "value": 60
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 60
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "titel-anders",
+      "change": {
+        "path": "sections.0.title",
+        "value": "Still sitzen"
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                },
+                "type": "silence",
+                "title": "Still sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "bell-soft-true",
+      "change": {
+        "path": "sections.0.bell.soft",
+        "value": true
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true,
+                  "everyMinutes": 5
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "bell-atstart-false",
+      "change": {
+        "path": "sections.0.bell.atStart",
+        "value": false
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": false,
+                  "everyMinutes": 5
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "bell-everyminutes-fehlt",
+      "change": {
+        "path": "sections.0.bell.everyMinutes",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "bell-leer",
+      "change": {
+        "path": "sections.0.bell",
+        "value": {}
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {},
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "endgong-false",
+      "change": {
+        "path": "endGong",
+        "value": false
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": false,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                },
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    },
+    {
+      "name": "text-gesetzt",
+      "change": {
+        "path": "sections.0.text",
+        "value": "Sitze still und lass die Gedanken ziehen."
+      },
+      "delivery": {
+        "why": "Zazen mit Glocke alle fünf Minuten.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Zazen 25",
+            "itemId": "claude.s4-zazen-25",
+            "symbol": "🧘",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                },
+                "text": "Sitze still und lass die Gedanken ziehen.",
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500
+              },
+              {
+                "bell": {
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120
+              }
+            ],
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Zwanzig Minuten passen besser.",
+      "fields": {
+        "name": "Zazen 20",
+        "symbol": "🧘",
+        "description": "Zwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "seconds": 1200,
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 5
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Ausklang",
+            "seconds": 120,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "why": "Zwanzig Minuten passen besser.",
+      "items": [
+        {
+          "kind": "breath",
+          "name": "Zazen 20",
+          "itemId": "claude.s4-zazen-25",
+          "symbol": "🧘",
+          "endGong": true,
+          "revision": 2,
+          "sections": [
+            {
+              "bell": {
+                "atStart": true,
+                "everyMinutes": 5
+              },
+              "type": "silence",
+              "title": "Sitzen",
+              "seconds": 1200
+            },
+            {
+              "bell": {
+                "atStart": true
+              },
+              "type": "silence",
+              "title": "Ausklang",
+              "seconds": 120
+            }
+          ],
+          "description": "Zwanzig Minuten sitzen, danach zwei Minuten Ausklang."
+        }
+      ],
+      "format": "hhhaven.delivery/2",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Zazen 25 nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Zazen 25 nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.s4-zazen-25"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235001"
+    }
   }
 }
