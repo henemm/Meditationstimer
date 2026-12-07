@@ -16,17 +16,19 @@ import XCTest
 
 final class KetteMeditationAblaufUITests: KetteMeditationBasis {
 
-    /// Startet `item` und misst, wie lange die erste Atemrunde dauert (Rundenzeile wechselt von 1 auf 2).
+    /// Startet `item` und misst die Dauer einer vollen Atemrunde: vom Wechsel auf Runde 2 bis zum Wechsel auf Runde 3
+    /// (der Start der Sitzung liegt vor der ersten Abfrage, Runde 1 waere zu kurz gemessen).
     private func firstRoundDuration(_ item: ChainDelivery.Item, timeout: TimeInterval,
                                     file: StaticString = #filePath, line: UInt = #line) throws -> TimeInterval? {
         deliverFresh(item, file: file, line: line)
         try start(try itemName(item), file: file, line: line)
-        XCTAssertNotNil(measure(timeout: 10) { roundNumber() == 1 }, "Rundenzeile zeigt nicht Runde 1", file: file, line: line)
-        return measure(timeout: timeout) { (roundNumber() ?? 0) >= 2 }
+        XCTAssertNotNil(measure(timeout: timeout) { (roundNumber() ?? 0) >= 2 }, "Rundenzeile erreicht Runde 2 nicht",
+                        file: file, line: line)
+        return measure(timeout: timeout) { (roundNumber() ?? 0) >= 3 }
     }
 
     /// Verhalten (flache Zeiten): `zusatz-s2-kreis-flach` und `zeiten-flach-anders`: die erste Runde dauert so lange
-    /// wie die gelieferten Phasenzeiten (Basis 4-4-4-4 = 16 s), die Variante anders lang.
+    /// wie die gelieferten Phasenzeiten (Basis 4-4-4-4 = 16 s), die Variante anders lang (gemessen: Runde 2 bis 3).
     func testFlacheZeitenAendernPhasenzeit() throws {
         let pair = try ChainDelivery("zusatz-s2-kreis-flach.json")
         let base = try pair.base(), variant = try pair.variant("zeiten-flach-anders")
@@ -35,8 +37,8 @@ final class KetteMeditationAblaufUITests: KetteMeditationBasis {
 
         for (item, expected) in [(base, expectedBase), (variant, expectedVariant)] {
             let measured = try XCTUnwrap(try firstRoundDuration(item, timeout: TimeInterval(expected + 10)),
-                                         "Runde 2 beginnt nicht innerhalb von \(expected + 10) s")
-            XCTAssertEqual(measured, TimeInterval(expected), accuracy: 2.0, "Erste Runde soll \(expected) s dauern")
+                                         "Runde 3 beginnt nicht \(expected + 10) s nach Runde 2")
+            XCTAssertEqual(measured, TimeInterval(expected), accuracy: 2.0, "Eine Runde soll \(expected) s dauern")
         }
         app.terminate()
     }
@@ -58,8 +60,8 @@ final class KetteMeditationAblaufUITests: KetteMeditationBasis {
         XCTAssertTrue(scrollTo(rowInfo(name)), "Nach dem Ende ist die Zeile '\(name)' nicht wieder erreichbar")
 
         _ = try firstRoundDuration(base, timeout: TimeInterval(roundSeconds(try content(base)) + 10))
-        XCTAssertTrue(liveStep.exists, "Basis (mehrere Runden): Sitzung darf nach der ersten Runde nicht enden")
-        XCTAssertGreaterThanOrEqual(roundNumber() ?? 0, 2, "Basis: Runde 2 soll laufen")
+        XCTAssertTrue(liveStep.exists, "Basis (mehrere Runden): Sitzung darf nach der ersten Runde nicht enden (laeuft bis Runde 3)")
+        XCTAssertGreaterThanOrEqual(roundNumber() ?? 0, 3, "Basis: Runde 3 soll laufen")
         app.terminate()
     }
 
@@ -81,7 +83,7 @@ final class KetteMeditationAblaufUITests: KetteMeditationBasis {
         app.terminate()
     }
 
-    /// Verhalten (Atemzeiten): s2 Basis (Ein/Aus 2/2) und `atemzeiten-3-3`: der erste Atemzug dauert 4 s bzw. 6 s.
+    /// Verhalten (Atemzeiten): s2 Basis (Ein/Aus 2/2) und `atemzeiten-3-3`: ein Atemzug des ersten Abschnitts dauert 4 s bzw. 6 s (gemessen: Atemzug 2 bis 3).
     func testAtemzeitenAendernDieAbschnittsrestzeit() throws {
         let pair = try ChainDelivery("s2-wim-hof-runden.json")
         let base = try pair.base(), variant = try pair.variant("atemzeiten-3-3")
@@ -91,8 +93,8 @@ final class KetteMeditationAblaufUITests: KetteMeditationBasis {
 
         for (item, expected) in [(base, expectedBase), (variant, expectedVariant)] {
             let measured = try XCTUnwrap(try firstRoundDuration(item, timeout: TimeInterval(expected + 10)),
-                                         "Zweiter Atemzug beginnt nicht innerhalb von \(expected + 10) s")
-            XCTAssertEqual(measured, TimeInterval(expected), accuracy: 2.0, "Erster Atemzug soll \(expected) s dauern")
+                                         "Dritter Atemzug beginnt nicht \(expected + 10) s nach dem zweiten")
+            XCTAssertEqual(measured, TimeInterval(expected), accuracy: 2.0, "Ein Atemzug soll \(expected) s dauern")
         }
         app.terminate()
     }

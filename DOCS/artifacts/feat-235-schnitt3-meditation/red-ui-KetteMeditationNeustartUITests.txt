@@ -1,0 +1,58 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationNeustartUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-07 15:44:41 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 15:44:41 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' started.
+2026-12-07 16:44:56.458 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 16:45:04.108 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 16:45:10.214 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/LeanHealthTimerUITests/KetteMeditationNeustartUITests.swift:36: error: -[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart] : XCTAssertTrue failed - Symbol atem.row.Kurze Stille.symbol fehlt vor dem Spielen
+2026-12-07 16:45:56.369 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' failed (65.687 seconds).
+Test Suite 'KetteMeditationNeustartUITests' failed at 2026-12-07 16:46:01.953.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 16:46:01.953.
+Test Suite 'Selected tests' failed at 2026-12-07 16:46:01.953.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 16:44:56.458 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 16:45:04.108 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 16:45:10.214 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-235-schnitt3/LeanHealthTimerUITests/KetteMeditationNeustartUITests.swift:36: error: -[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart] : XCTAssertTrue failed - Symbol atem.row.Kurze Stille.symbol fehlt vor dem Spielen
+2026-12-07 16:45:56.369 xcodebuild[96055:52631526] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' failed (65.687 seconds).
+Test Suite 'KetteMeditationNeustartUITests' failed at 2026-12-07 16:46:01.953.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 16:46:01.953.
+Test Suite 'Selected tests' failed at 2026-12-07 16:46:01.953.
+

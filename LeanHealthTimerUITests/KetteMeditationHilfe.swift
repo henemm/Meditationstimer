@@ -41,14 +41,22 @@ extension XCUIApplication {
         coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
     }
 
-    /// Start-Knopf einer Zeile "Meditationen": hat keine Kennung. Kleiner runder Knopf ohne Kennung rechts neben dem
-    /// Titel derselben Zeile (Titel = gelieferter Name aus der Paar-Datei).
+    /// Start-Knopf einer Zeile "Meditationen": hat keine eigene Kennung; XCUITest meldet als Kennung den Symbolnamen
+    /// `play.fill` (oder leer). Kleiner runder Knopf rechts neben dem Titel derselben Zeile (Titel = gelieferter Name).
     func meditationStartFrame(rowTitle title: XCUIElement) -> CGRect? {
         let t = title.frame
         return meditationSnapshots()
-            .filter { $0.elementType == .button && $0.identifier.isEmpty && abs($0.frame.midY - t.midY) < 40
-                && $0.frame.minX >= t.maxX && $0.frame.width <= 64 && $0.frame.width > 0 }
+            .filter { $0.elementType == .button && ($0.identifier.isEmpty || $0.identifier == "play.fill")
+                && abs($0.frame.midY - t.midY) < 40 && $0.frame.minX >= t.maxX && $0.frame.width <= 80 && $0.frame.width > 0 }
             .max { $0.frame.minX < $1.frame.minX }?.frame
+    }
+
+    /// Diagnose: Knoepfe in Hoehe einer Zeile (Kennung, Rahmen), fuer Fehlermeldungen.
+    func meditationButtonsNear(_ title: XCUIElement) -> String {
+        let t = title.frame
+        return meditationSnapshots().filter { $0.elementType == .button && abs($0.frame.midY - t.midY) < 80 }
+            .map { "[\($0.identifier)|\(Int($0.frame.minX)),\(Int($0.frame.minY)) \(Int($0.frame.width))x\(Int($0.frame.height))]" }
+            .joined(separator: " ") + " Titel \(t)"
     }
 
     /// Knopf "Beenden" der laufenden Sitzung: hat keine Kennung. Breiter Knopf ohne Kennung unmittelbar unter dem Ring
@@ -304,7 +312,7 @@ class KetteMeditationBasis: XCTestCase {
     /// Startet die Meditation `name` (Start-Knopf ueber die Lage) und wartet auf die laufende Sitzung.
     func start(_ name: String, file: StaticString = #filePath, line: UInt = #line) throws {
         let title = rowTitle(name, file: file, line: line)
-        let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: title), "Start-Knopf neben '\(name)' fehlt",
+        let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: title), "Start-Knopf neben '\(name)' fehlt: \(app.meditationButtonsNear(title))",
                                   file: file, line: line)
         app.meditationTap(frame)
         app.handleProgramStartHealthPrompts()
