@@ -159,6 +159,7 @@ struct CardAnswerWriter {
                                            timestamp: now, in: context)
         do {
             try save(context)
+            SmartReminderEngine.shared.scheduleNotifications()   // #178: Karte heute erledigt -> heutige Erinnerung entfaellt
             return true
         } catch {
             context.rollback()
@@ -243,6 +244,7 @@ struct ChallengeTodayCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .reminderHighlight(rowId: item.itemId, tab: .tracker)   // #178: Erinnerung an diese Karte rahmt sie
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("challengeCard_\(item.itemId)")
     }
@@ -304,6 +306,7 @@ struct ChallengeTodayCard: View {
               let tracker = (try? modelContext.fetch(FetchDescriptor<Tracker>(predicate: #Predicate { $0.id == id })))?.first else { return }
         TrackerManager.shared.deleteTracker(tracker, from: modelContext)
         try? modelContext.save()
+        SmartReminderEngine.shared.scheduleNotifications()   // #178: Karte weg -> neu planen
     }
 
     /// #173: Karte einer Gewohnheit von Claude; Zustand "erledigt" oder Eingabe (Zahl, Notiz, Abschliessen).

@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 import UserNotifications
 import os
+import SwiftData
 #if os(iOS)
 import UIKit
 #endif
@@ -30,11 +31,14 @@ public final class SmartReminderEngine {
         loadReminders()
         loadCancelled()
         // #61: Lieferungen von Claude (ClaudeStore) neu laden; synchron im Thread des Senders (queue: nil)
-        NotificationCenter.default.addObserver(forName: .claudeStoreDidChange, object: nil, queue: nil) { [weak self] _ in
-            self?.loadReminders()
-            #if os(iOS)
-            self?.scheduleNotifications()
-            #endif
+        // #178: auch nach jeder Sitzung im Tagebuch neu planen (erledigt je Inhalt)
+        for name in [Notification.Name.claudeStoreDidChange, SessionDiary.didChange] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { [weak self] _ in
+                self?.loadReminders()
+                #if os(iOS)
+                self?.scheduleNotifications()
+                #endif
+            }
         }
         logger.info("📊 State after load: \(self.reminders.count) reminders, \(self.cancelled.count) cancelled, isPaused: \(self.isPaused)")
         #if os(iOS)
@@ -249,7 +253,8 @@ public final class SmartReminderEngine {
         logger.info("  → now: \(now)")
         logger.info("  → lookAheadEnd: \(lookAheadEnd)")
 
-        let matchingReminders = reminders.filter { $0.isEnabled && $0.activityType == activityType }
+        // #178: Erinnerungen an einen bestimmten Inhalt entfallen nur ueber diesen Inhalt (plannedRequests), nicht nach Art
+        let matchingReminders = reminders.filter { $0.isEnabled && $0.activityType == activityType && Self.targetItemId($0) == nil }
         logger.info("  → Enabled reminders for type '\(activityType.rawValue)': \(matchingReminders.count)")
 
         var cancelledCount = 0
@@ -368,6 +373,7 @@ public final class SmartReminderEngine {
         // 1. Clean up expired cancellations
         cleanupExpiredCancellations()
 
+        let context = Self.liveContext()   // #178: Tagebuch, Karten-Eintraege, vorhandene Inhalte; im Thread des Aufrufers
         // 2. Cancel all existing activity reminder notifications
         UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
             let reminderIdentifiers = requests
@@ -379,89 +385,118 @@ public final class SmartReminderEngine {
                 self.logger.info("🗑️ Removed \(reminderIdentifiers.count) pending activity reminder(s)")
             }
 
-            // 3. Schedule notifications for each enabled reminder (respecting cancelled list)
-            let enabledReminders = Self.remindersToSchedule(
-                self.reminders, smartRemindersEnabled: UserDefaults.standard.bool(forKey: "smartRemindersEnabled"))
-            self.logger.info("🔄 Scheduling \(enabledReminders.count) enabled reminder(s)...")
-
-            for reminder in enabledReminders {
-                self.logger.info("  → Processing '\(reminder.title)' (type: \(reminder.activityType.rawValue), days: \(reminder.selectedDays.count))")
-                self.scheduleNotification(for: reminder)
+            // 3. #178: je geplanter Anfrage (Ziel geloescht: keine; heute erledigt: heute keine), Liste "cancelled" beachten
+            let requests = Self.plannedRequests(self.reminders, context: context, now: Date(), calendar: .current)
+            self.logger.info("🔄 Scheduling \(requests.count) planned request(s)...")
+            for request in requests where !request.cancelledToday && !self.isCancelled(request.reminderId, request.weekday) {
+                guard let reminder = self.reminders.first(where: { $0.id == request.reminderId }) else { continue }
+                self.schedule(request, for: reminder)
             }
-
             self.logger.info("✅ Smart reminder scheduling complete")
         }
     }
 
-    /// Schedules a single UNNotificationRequest for a reminder.
-    /// Skips weekdays that are currently cancelled.
-    private func scheduleNotification(for reminder: SmartReminder) {
-        let calendar = Calendar.current
-        let now = Date()
-        let hour = calendar.component(.hour, from: reminder.triggerTime)
-        let minute = calendar.component(.minute, from: reminder.triggerTime)
-
-        let currentWeekday = calendar.component(.weekday, from: now)
-        let currentHour = calendar.component(.hour, from: now)
-        let currentMinute = calendar.component(.minute, from: now)
-
-        // Schedule one notification PER selected weekday (unless cancelled)
-        for weekday in reminder.selectedDays {
-            // CHECK: Is this reminder+weekday cancelled?
-            if isCancelled(reminder.id, weekday) {
-                logger.info("⏭️ Skipping '\(reminder.title)' for \(weekday.displayName) (cancelled)")
-                continue
-            }
-
-            // Determine if we should trigger TODAY or let iOS find the next occurrence
-            // If it's the same weekday and the time hasn't passed yet, iOS will trigger today
-            // If the time has passed, iOS will wait until next week
-            // This is correct behavior - we just need to accept it
-
-            var dateComponents = DateComponents()
-            dateComponents.hour = hour
-            dateComponents.minute = minute
-            dateComponents.weekday = weekday.calendarWeekday  // 1=Sunday, 2=Monday, etc.
-
-            let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
-
-            // Log whether this will trigger today or next week (for debugging)
-            let willTriggerToday = (weekday.calendarWeekday == currentWeekday) &&
-                                   (hour > currentHour || (hour == currentHour && minute > currentMinute))
-            let triggerInfo = willTriggerToday ? "today" : "next week"
-
-            // Create notification content
-            let content = UNMutableNotificationContent()
-            content.title = reminder.title
-            content.body = reminder.message
-            content.sound = .default
-
-            // NoAlc: Add notification actions for direct logging
-            if reminder.activityType == .noalc {
-                content.categoryIdentifier = "NOALC_LOG_CATEGORY"
-            }
-
-            // Generic Tracker: Include trackerID for dual-logging in action handler
-            content.userInfo = Self.notificationUserInfo(for: reminder)
-
-            // Unique identifier per weekday
-            let identifier = "activity-reminder-\(reminder.id.uuidString)-\(weekday.rawValue)"
-            let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
-
-            if let t = request.content.userInfo["target"] as? [String: String] {
-                let shown = t["id"].map { "\(t["type"] ?? "")/\($0)" } ?? (t["type"] ?? "")
-                logger.notice("Scheduled reminder '\(reminder.title, privacy: .public)' target=\(shown, privacy: .public)")
-            }
-
-            // Schedule notification
-            UNUserNotificationCenter.current().add(request) { error in
-                if let error = error {
-                    self.logger.error("❌ Failed to schedule '\(reminder.title)' for \(weekday.displayName): \(error.localizedDescription)")
-                } else {
-                    self.logger.info("✅ Scheduled '\(reminder.title)' for \(weekday.displayName) at \(String(format: "%02d:%02d", hour, minute)) (\(triggerInfo))")
-                }
-            }
+    /// Eine wiederholende Mitteilung je Erinnerung und Wochentag (Kennung `activity-reminder-<uuid>-<weekday>`).
+    private func schedule(_ planned: PlannedReminderRequest, for reminder: SmartReminder) {
+        let content = UNMutableNotificationContent()
+        content.title = planned.title
+        content.body = planned.body
+        content.sound = .default
+        if reminder.activityType == .noalc { content.categoryIdentifier = "NOALC_LOG_CATEGORY" }
+        content.userInfo = Self.notificationUserInfo(for: reminder)
+        let when = DateComponents(hour: planned.hour, minute: planned.minute, weekday: planned.weekday.calendarWeekday)
+        let identifier = "activity-reminder-\(reminder.id.uuidString)-\(planned.weekday.rawValue)"
+        let request = UNNotificationRequest(identifier: identifier, content: content,
+                                            trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true))
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error { self.logger.error("❌ Failed to schedule '\(reminder.title)': \(error.localizedDescription)") }
         }
     }
     #endif
+}
+
+// MARK: - #178 Planung je Inhalt (rein, ohne Seiteneffekte)
+
+/// Was fuer die Planung bekannt ist: Tagebuch, Karten-Eintraege (Karten-itemId -> Zeitpunkte), vorhandene Inhalte (nil = nicht pruefen).
+struct ReminderPlanContext {
+    var diary: [SessionDiaryEntry] = []
+    var cardEntries: [String: [Date]] = [:]
+    var knownItemIds: Set<String>? = nil
+    var smartRemindersEnabled: Bool = true
+}
+
+/// Eine geplante Mitteilungsanfrage, je Erinnerung und Wochentag eine.
+struct PlannedReminderRequest: Equatable {
+    let reminderId: UUID
+    let reminderItemId: String?
+    let weekday: Weekday
+    let hour: Int
+    let minute: Int
+    let title: String
+    let body: String
+    let target: [String: String]?
+    let cancelledToday: Bool
+}
+
+extension SmartReminderEngine {
+    /// Kennung des Inhalts, auf den die Erinnerung zeigt (Preset, Programm, Karte); nil bei Zielen ohne Kennung.
+    static func targetItemId(_ reminder: SmartReminder) -> String? {
+        switch reminder.target {
+        case .breath(let id), .card(let id): return id
+        case .workout(let id): return id
+        default: return nil
+        }
+    }
+
+    /// Je aktive Erinnerung und Wochentag eine Anfrage; Ziel geloescht -> keine; heute erledigt -> `cancelledToday`.
+    static func plannedRequests(_ reminders: [SmartReminder], context: ReminderPlanContext,
+                                now: Date, calendar: Calendar) -> [PlannedReminderRequest] {
+        let today = calendar.component(.weekday, from: now)
+        return remindersToSchedule(reminders, smartRemindersEnabled: context.smartRemindersEnabled).flatMap { r in
+            if let id = targetItemId(r), let known = context.knownItemIds, !known.contains(id) { return [PlannedReminderRequest]() }
+            let done = isDoneToday(r, context: context, now: now, calendar: calendar)
+            let time = calendar.dateComponents([.hour, .minute], from: r.triggerTime)
+            let target = notificationUserInfo(for: r)["target"] as? [String: String]
+            return Weekday.allCases.filter { r.selectedDays.contains($0) }.map { day in
+                PlannedReminderRequest(reminderId: r.id, reminderItemId: r.claude?.itemId, weekday: day, hour: time.hour ?? 0,
+                                       minute: time.minute ?? 0, title: r.title, body: r.message, target: target,
+                                       cancelledToday: done && day.calendarWeekday == today)
+            }
+        }
+    }
+
+    /// Preset/Programm: Sitzung mit derselben Kennung in [Ausloesezeit heute - lookbackHours, Ausloesezeit heute);
+    /// Karte: Eintrag am Kalendertag von `now`; Ziele ohne Kennung: false (dort gilt der Typ-Abgleich).
+    static func isDoneToday(_ reminder: SmartReminder, context: ReminderPlanContext, now: Date, calendar: Calendar) -> Bool {
+        guard let id = targetItemId(reminder) else { return false }
+        if case .card = reminder.target {
+            return (context.cardEntries[id] ?? []).contains { calendar.isDate($0, inSameDayAs: now) }
+        }
+        let time = calendar.dateComponents([.hour, .minute], from: reminder.triggerTime)
+        guard let trigger = calendar.date(bySettingHour: time.hour ?? 0, minute: time.minute ?? 0, second: 0, of: now)
+        else { return false }
+        let window = DateInterval(start: trigger.addingTimeInterval(-Double(reminder.lookbackHours) * 3600), end: trigger)
+        return SessionDiary.contains(context.diary, programId: id, in: window)
+    }
+
+    /// Stand fuer die Planung aus Ablage (Tagebuch, Listen) und Gewohnheiten (Karten von Claude).
+    static func liveContext(defaults: UserDefaults = .standard) -> ReminderPlanContext {
+        let ids = ReminderRouting.ids(sets: ClaudeStore.loadSets(from: defaults).list,
+                                      presets: ClaudeStore.loadPresets(from: defaults).list)
+        let cards = cardEntries()
+        return ReminderPlanContext(diary: SessionDiary(defaults: defaults).entries(), cardEntries: cards,
+                                   knownItemIds: Set(ids.programIds + ids.breathIds + cards.keys),
+                                   smartRemindersEnabled: defaults.bool(forKey: "smartRemindersEnabled"))
+    }
+
+    /// Karten-Gewohnheiten von Claude: itemId -> Zeitpunkte ihrer Eintraege (eigener Kontext, jeder Thread).
+    static func cardEntries() -> [String: [Date]] {
+        guard let container = Meditationstimer_iOSApp.sharedModelContainer,
+              let trackers = try? ModelContext(container).fetch(FetchDescriptor<Tracker>()) else { return [:] }
+        var out: [String: [Date]] = [:]
+        for t in trackers where t.isActive {
+            if let origin = t.claudeOrigin, origin.card != nil { out[origin.itemId] = t.logs.map(\.timestamp) }
+        }
+        return out
+    }
 }

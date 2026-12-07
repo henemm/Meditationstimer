@@ -6,20 +6,21 @@ import type { Check, Obj, Sink } from './rules.ts';
 
 export const REMINDER_MAX = 6;
 const WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-const TARGET_TYPES = ['meditation', 'workout', 'breath', 'noalc'];
+const TARGET_TYPES = ['meditation', 'workout', 'breath', 'noalc', 'card'];
 const TARGET_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang).';
 const isTargetId = (s: string): boolean => isScopedId(s, ['builtin', 'own', 'claude']);
 
 /** Kennungen, auf die Erinnerungen zeigen dürfen: bekannte (Prüfkontext) und solche aus der Lieferung. */
-export type TargetIds = { programs: Set<string>; breaths: Set<string> };
+export type TargetIds = { programs: Set<string>; breaths: Set<string>; cards: Set<string> };
 export type ReminderState = Sink & { targets: TargetIds };
 
-/** Programme und Atemübungen der Lieferung (auch fehlerhafte) mit musterkonformer Kennung. */
+/** Programme, Atemübungen und Tracker mit Karte (`text`) der Lieferung (auch fehlerhafte) mit musterkonformer Kennung. */
 export function collectTargetIds(items: unknown[], into: TargetIds): void {
   for (const it of items) {
     if (!isObj(it) || typeof it.itemId !== 'string' || !isScopedId(it.itemId, ['claude'])) continue;
     if (it.kind === 'program') into.programs.add(it.itemId);
     if (it.kind === 'breath') into.breaths.add(it.itemId);
+    if (it.kind === 'tracker' && has(it, 'text')) into.cards.add(it.itemId);
   }
 }
 
@@ -59,7 +60,14 @@ function targetRef(known: (id: string) => boolean, what: string): Check {
   };
 }
 
-function checkTarget(st: ReminderState, item: Obj, base: string, known: { programs: Set<string>; breaths: Set<string> }): void {
+/** S10 (#178): `itemId` zeigt je Zieltyp auf Atemübung (meditation/breath), Programm (workout) oder Karte (card). */
+function itemIdKnown(type: string, known: TargetIds): (id: string) => boolean {
+  if (type === 'workout') return (id) => known.programs.has(id);
+  if (type === 'card') return (id) => known.cards.has(id);
+  return (id) => known.breaths.has(id);
+}
+
+function checkTarget(st: ReminderState, item: Obj, base: string, known: TargetIds): void {
   const path = ptr(base, 'target');
   if (!has(item, 'target')) return void st.errors.push(M.missing(path));
   const t = item.target;
@@ -67,11 +75,26 @@ function checkTarget(st: ReminderState, item: Obj, base: string, known: { progra
   const typePath = ptr(path, 'type');
   if (!has(t, 'type')) return void st.errors.push(M.missing(typePath));
   if (typeof t.type !== 'string') return void st.errors.push(M.type(typePath, 'ein Text'));
-  if (!TARGET_TYPES.includes(t.type)) return void st.errors.push(M.notAllowed(typePath, 'meditation, workout, breath oder noalc'));
+  if (!TARGET_TYPES.includes(t.type)) return void st.errors.push(M.notAllowed(typePath, 'meditation, workout, breath, noalc oder card'));
   const extra = t.type === 'workout' ? 'programId' : t.type === 'breath' ? 'breathId' : undefined;
-  noUnknown(st, t, path, extra === undefined ? ['type'] : ['type', extra]);
+  const allowed = t.type === 'noalc' ? ['type'] : extra === undefined ? ['type', 'itemId'] : ['type', 'itemId', extra];
+  noUnknown(st, t, path, allowed);
+  if (extra !== undefined && has(t, 'itemId') && has(t, extra)) return void st.errors.push(M.doubleTarget(path, extra));
+  if (t.type !== 'noalc' && (has(t, 'itemId') || t.type === 'card')) {
+    field(st, t, 'itemId', path, true, itemRef(itemIdKnown(t.type, known), t.type));
+    return;
+  }
   if (t.type === 'workout') field(st, t, 'programId', path, false, targetRef((id) => known.programs.has(id), 'Programm'));
   if (t.type === 'breath') field(st, t, 'breathId', path, true, targetRef((id) => known.breaths.has(id), 'Atemübung'));
+}
+
+/** `target.itemId`: Kennungsmuster, dann bekannt (Bestand oder Lieferung)? */
+function itemRef(known: (id: string) => boolean, type: string): Check {
+  return (v, p) => {
+    const err = checkId(v, p, isTargetId, TARGET_ID_FORM);
+    if (err !== null) return err;
+    return known(v as string) ? null : M.itemTargetUnknown(p, v as string, type);
+  };
 }
 
 /** Prüft eine Erinnerung (ohne itemId/revision, die prüft der Aufrufer). */

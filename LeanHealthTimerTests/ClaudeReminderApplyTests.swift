@@ -59,8 +59,8 @@ final class ClaudeReminderApplyTests: XCTestCase {
     }
 
     private func delivery(_ id: String, items: [Json], why: String = "Weil es passt.",
-                          package: (String, String)? = nil) throws -> ClaudeDelivery {
-        var json: Json = ["format": "hhhaven.delivery/1", "deliveryId": id, "source": "claude",
+                          package: (String, String)? = nil, format: String = "hhhaven.delivery/1") throws -> ClaudeDelivery {
+        var json: Json = ["format": format, "deliveryId": id, "source": "claude",
                           "createdAt": "2026-11-13T10:15:00Z", "why": why, "items": items]
         if let package { json["package"] = ["packageId": package.0, "name": package.1] }
         return try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: json))
@@ -82,8 +82,8 @@ final class ClaudeReminderApplyTests: XCTestCase {
 
     /// Wendet eine Vorbereitungs-Lieferung an und prueft, dass sie wirkt.
     private func applied(_ items: [Json], to state: ClaudeApplyState, id: String,
-                         package: (String, String)? = nil) throws -> ClaudeApplyState {
-        let d = try delivery(id, items: items, package: package)
+                         package: (String, String)? = nil, format: String = "hhhaven.delivery/1") throws -> ClaudeApplyState {
+        let d = try delivery(id, items: items, package: package, format: format)
         let (next, result) = apply(d, to: state, lastSnapshotAt: nil, now: t(100))
         XCTAssertEqual(result, .applied, "Vorbereitung \(id)")
         return next
@@ -442,5 +442,48 @@ final class ClaudeReminderApplyTests: XCTestCase {
                                    to: state, lastSnapshotAt: t(2000), now: now)
         XCTAssertEqual(okResult, .applied)
         XCTAssertTrue(ok.reminders.isEmpty)
+    }
+
+    // MARK: - #178 (S10) AC-14 Aendern und Zuruecknehmen wirken auf die geplante Mitteilung
+    //
+    // Nutzt `SmartReminderEngine.plannedRequests(_:context:now:calendar:)` und `ReminderPlanContext`
+    // (Vertrag im Kopf von ReminderDoneTests.swift).
+
+    private func planned(_ state: ClaudeApplyState, _ itemId: String) -> [PlannedReminderRequest] {
+        SmartReminderEngine.plannedRequests(state.reminders, context: ReminderPlanContext(), now: now, calendar: .current)
+            .filter { $0.reminderItemId == itemId }
+    }
+
+    /// Verhalten: `item_update` (hoehere revision) mit neuer Uhrzeit aendert die geplante Mitteilung; alte Uhrzeit nicht mehr geplant.
+    func testItemUpdateTimeChangesPlannedRequest() throws {
+        let first = try applied([breathItem(breathA),
+                                 reminderItem("claude.s10-rem", time: "18:00", target: ["type": "meditation", "itemId": breathA])],
+                                to: empty(), id: "s10-upd-1", format: "hhhaven.delivery/2")
+        let before = planned(first, "claude.s10-rem")
+        XCTAssertEqual(before.count, 2)
+        XCTAssertTrue(before.allSatisfy { $0.hour == 18 && $0.minute == 0 })
+
+        let d = try delivery("s10-upd-2", items: [reminderItem("claude.s10-rem", rev: 2, time: "07:30",
+                                                              target: ["type": "meditation", "itemId": breathA])],
+                             format: "hhhaven.delivery/2")
+        let (after, result) = apply(d, to: first, lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(result, .applied)
+        let changed = planned(after, "claude.s10-rem")
+        XCTAssertEqual(changed.count, 2, "je Wochentag weiter genau eine Anfrage")
+        XCTAssertTrue(changed.allSatisfy { $0.hour == 7 && $0.minute == 30 }, "neue Uhrzeit geplant")
+        XCTAssertEqual(Set(changed.map(\.reminderId)), Set(before.map(\.reminderId)), "dieselbe Erinnerung, ersetzt")
+    }
+
+    /// Verhalten: `item_withdraw` der Erinnerung entfernt jede geplante Mitteilung dafuer.
+    func testWithdrawRemovesPlannedRequest() throws {
+        let state = try applied([breathItem(breathA),
+                                 reminderItem("claude.s10-rem", target: ["type": "meditation", "itemId": breathA])],
+                                to: empty(), id: "s10-wd-1", format: "hhhaven.delivery/2")
+        XCTAssertFalse(planned(state, "claude.s10-rem").isEmpty, "Gegenprobe: vorher geplant")
+        let (after, result) = apply(try delivery("s10-wd-2", items: [withdrawal(item: "claude.s10-rem")]),
+                                    to: state, lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(result, .applied)
+        XCTAssertTrue(planned(after, "claude.s10-rem").isEmpty, "nach Ruecknahme nichts mehr geplant")
+        XCTAssertEqual(after.presets.count, 1, "der Inhalt selbst bleibt")
     }
 }

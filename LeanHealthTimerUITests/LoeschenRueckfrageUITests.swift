@@ -18,6 +18,8 @@ import XCTest
 final class LoeschenRueckfrageUITests: XCTestCase {
     var app: XCUIApplication!
     private var packageIds: [String] = []
+    /// #178: einzeln per itemId zurueckzunehmende Kennungen (Lieferungen aus Vertragsdateien ohne Paket).
+    private var itemIds: [String] = []
 
     private let message = "Das lässt sich nicht rückgängig machen."
 
@@ -34,6 +36,15 @@ final class LoeschenRueckfrageUITests: XCTestCase {
             app.terminate()
         }
         packageIds = []
+        if !itemIds.isEmpty {
+            if app.state != .notRunning { app.terminate() }
+            launch(delivery: json(["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(),
+                                   "source": "claude", "createdAt": "2026-12-06T10:00:00Z", "why": "UI-Test Ruecknahme",
+                                   "items": itemIds.map { ["kind": "withdrawal", "itemId": $0] }]))
+            _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+            app.terminate()
+            itemIds = []
+        }
         super.tearDown()
     }
 
@@ -120,8 +131,9 @@ final class LoeschenRueckfrageUITests: XCTestCase {
 
     // MARK: - Start und Navigation
 
-    private func launch(delivery: String? = nil) {
+    private func launch(delivery: String? = nil, diag: Bool = false) {
         app.launchArguments = ["enable-testing", "uitest-reminders-list", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        if diag { app.launchArguments += ["uitest-notifications-diag", "-smartRemindersEnabled", "YES"] }
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -197,7 +209,8 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         for _ in 0..<10 where !link.exists { app.swipeUp() }
         scrollUntilHittable(link, "Zeile Smart Reminders")
         link.tap()
-        XCTAssertTrue(app.buttons["Neue Erinnerung hinzufügen"].waitForExistence(timeout: 15), "Smart-Reminders-Seite oeffnet nicht")
+        // #178: Der Knopf "Neue Erinnerung hinzufügen" entfaellt; die Seite erkennt man am Hauptschalter.
+        XCTAssertTrue(app.switches.firstMatch.waitForExistence(timeout: 15), "Smart-Reminders-Seite oeffnet nicht")
     }
 
     private func swipeToDelete(_ title: String) -> XCUIElement {
@@ -389,5 +402,61 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         openBreathEditor(delivered, "Box Breathing (geliefert)")
         let delete = deleteButton()
         XCTAssertTrue(delete.exists && delete.isHittable, "Gelieferte 'Box Breathing' (andere id) muss 'Löschen' behalten")
+    }
+
+    // MARK: - #178 (S10) AC-8: gelieferte Zazen-Erinnerung loeschen
+
+    /// Verhalten: Die mit Zazen 25 gelieferte Erinnerung wird ueber den Weg aus S3 geloescht (Wischen, Rueckfrage):
+    /// danach ist sie aus der Liste weg, fuer sie ist keine Mitteilung mehr geplant (`reminder.diag.pending`), und
+    /// "Zazen 25" steht weiter in der Liste der Meditationen.
+    func testDeleteDeliveredZazenReminderRemovesItAndNotification() throws {
+        let path = "valid/reminder-zazen-25.json"
+        let url = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries").standardized.appendingPathComponent(path)
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: try Data(contentsOf: url)) as? [String: Any])
+        var d = try XCTUnwrap(root["delivery"] as? [String: Any], "delivery fehlt")
+        d["deliveryId"] = UUID().uuidString.lowercased()
+        let list = (d["items"] as? [[String: Any]]) ?? []
+        let reminder = try XCTUnwrap(list.first { $0["kind"] as? String == "reminder" })
+        let reminderId = try XCTUnwrap(reminder["itemId"] as? String)
+        let title = try XCTUnwrap(reminder["title"] as? String)
+        let target = try XCTUnwrap(reminder["target"] as? [String: Any])
+        let contentId = try XCTUnwrap(target["itemId"] as? String)
+        let content = try XCTUnwrap(list.first { $0["itemId"] as? String == contentId }, "Zazen 25 fehlt in der Lieferung")
+        let meditation = try XCTUnwrap(content["name"] as? String)
+        itemIds += [reminderId, contentId]
+
+        launch(delivery: json(d), diag: true)
+        openSmartReminders()
+        let diag = element("reminder.diag.pending")
+        XCTAssertTrue(diag.waitForExistence(timeout: 15), "Diagnose reminder.diag.pending fehlt")
+        func planned() -> Bool {
+            ((diag.value as? String) ?? "").split(separator: "\n").contains { $0.hasPrefix("\(reminderId) | ") }
+        }
+        let scheduled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in planned() }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [scheduled], timeout: 20), .completed, "Vorher: Mitteilung fuer \(reminderId) geplant")
+
+        // Titel der Erinnerung: nur die sichtbare (antippbare) Zeile, nicht die verdeckte Meditationsliste.
+        let row = try XCTUnwrap(app.staticTexts.matching(NSPredicate(format: "label == %@", title)).allElementsBoundByIndex
+            .last { $0.isHittable }, "Erinnerung \(title) fehlt in der Liste")
+        row.swipeLeft()
+        let swipe = app.buttons["Löschen"].firstMatch
+        XCTAssertTrue(swipe.waitForExistence(timeout: 5), "Wisch-Aktion 'Löschen' fehlt")
+        let formFrame = swipe.frame
+        swipe.tap()
+        XCTAssertTrue(app.deleteQuestionTitle(title).waitForExistence(timeout: 10), "Rueckfrage fehlt")
+        app.questionButton("Löschen", excluding: formFrame)?.tap()
+
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            !self.app.staticTexts.matching(NSPredicate(format: "label == %@", title)).allElementsBoundByIndex.contains { $0.isHittable }
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 15), .completed, "Erinnerung muss nach Bestaetigung weg sein")
+        let unplanned = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in !planned() }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [unplanned], timeout: 20), .completed, "Nachher: keine Mitteilung fuer \(reminderId)")
+
+        app.terminate()
+        launch()
+        openTab(0)
+        XCTAssertTrue(app.staticTexts[meditation].firstMatch.waitForExistence(timeout: 20), "\(meditation) muss bleiben")
     }
 }

@@ -48,6 +48,7 @@ type Known = {
 };
 type Snapshot = {
   entries: Known[]; rows: KnownDelivery[]; exercises: { id: string; name: string }[]; programs: string[]; breaths: string[]; trackers: string[];
+  cards: string[];
 };
 
 const LISTS: [string, Kind][] = [["exercises", "exercise"], ["programs", "program"], ["breaths", "breath"], ["reminders", "reminder"], ["challenges", "challenge"], ["trackers", "tracker"]];
@@ -97,7 +98,18 @@ async function snapshot(pool: Db, owner: string): Promise<Snapshot> {
   return {
     entries, rows, exercises: knownExercises(entries, new Set(own.map((e) => e.id))),
     programs: idsOf(entries, "program"), breaths: idsOf(entries, "breath"), trackers: idsOf(entries, "tracker"),
+    cards: cardIds(transcript, rows),
   };
+}
+
+// S10 (#178): Kartenziele. Die Abschrift kennt die Karte eines Trackers nicht; das Kartenwissen kommt allein aus den Lieferungen
+// (wartend, abgeholt, angenommen): ein Tracker zählt nur, wenn eine Lieferung ihn mit Karte (`text`) trägt. Führt die Abschrift
+// ihn als zurückgenommen, zählt er nicht (F005).
+function cardIds(transcript: Doc | undefined, rows: KnownDelivery[]): string[] {
+  const withdrawn = new Set(((transcript?.trackers ?? []) as Doc[]).filter((e) => e.state === "withdrawn").map((e) => e.id as string));
+  const delivered = rows.flatMap((row) => ((row.delivery as Doc).items as Doc[])
+    .filter((i) => i.kind === "tracker" && typeof i.text === "string").map((i) => i.itemId as string));
+  return [...new Set(delivered)].filter((id) => !withdrawn.has(id));
 }
 
 const highest = (entries: Known[]): Known => entries.reduce((a, b) => (b.revision > a.revision ? b : a));
@@ -109,7 +121,8 @@ const isLive = (entries: Known[]): boolean => {
 const inApp = (e: Known): boolean => (e.source === "transcript" ? e.state !== "withdrawn" : e.source !== "waiting");
 
 // #193: Fassung 2, sobald Teile, Wiederholungen oder Seiten vorkommen; #180: ebenso Atem-Abschnitte und Darstellung;
-// #173: ebenso Antwort/Erfüllt-Regel einer Karte oder ein Impuls mit kind; #211: Schlussgong. Sonst bleibt alles /1.
+// #173: ebenso Antwort/Erfüllt-Regel einer Karte oder ein Impuls mit kind; #211: Schlussgong; #178: Ziel einer Erinnerung
+// mit itemId (Objekt mit type und itemId, ohne kind). Sonst bleibt alles /1.
 // `text` und `kind` allein zählen nicht: beide stehen schon in Fassung 1 (Impuls-Text, Art des Bausteins).
 // #177: ebenso Rhythmus, Ziel (`goal`, Ziel-Stufe oder Karte) und ein Stufenplan (`stages` mit mehr als einer Stufe; eine Stufe bleibt /1).
 const V2_FIELDS = ["parts", "reps", "bothSides", "sections", "display", "answer", "fulfilled", "endGong", "goal", "rhythm"];
@@ -118,7 +131,8 @@ function usesV2(value: unknown): boolean {
   if (Array.isArray(value)) return value.some(usesV2);
   if (typeof value !== "object" || value === null) return false;
   const impulseKind = "moment" in value && "kind" in value;
-  return impulseKind || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || isStagePlan(key, v) || usesV2(v));
+  const itemTarget = "type" in value && "itemId" in value && !("kind" in value);
+  return impulseKind || itemTarget || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || isStagePlan(key, v) || usesV2(v));
 }
 
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
@@ -136,7 +150,7 @@ const errorLine = (e: DeliveryError): string => `${e.path === "" ? "Lieferung" :
 function check(doc: Doc, snap: Snapshot, keepStartDate?: string): string | undefined {
   const { errors } = validateDelivery(doc, {
     knownExercises: snap.exercises, knownPrograms: snap.programs, knownBreaths: snap.breaths, knownTrackers: snap.trackers,
-    ...(keepStartDate === undefined ? {} : { keepStartDate }),
+    knownCards: snap.cards, ...(keepStartDate === undefined ? {} : { keepStartDate }),
   });
   return errors.length === 0 ? undefined : `Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n${errors.map(errorLine).join("\n")}`;
 }

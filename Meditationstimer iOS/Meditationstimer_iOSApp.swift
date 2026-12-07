@@ -100,6 +100,7 @@ struct Meditationstimer_iOSApp: App {
                 .task { await Self.applyUITestDeliveryDelayed(container: modelContainer) }
                 .task { await Self.applyUITestReminderTapDelayed() }
                 .task { await Self.seedUITestSession() }
+                .task { await Self.requestUITestNotifications() }
                 #endif
                 .task { _ = await claudeSync?.run() }
                 .onChange(of: scenePhase) { _, phase in
@@ -114,6 +115,13 @@ struct Meditationstimer_iOSApp: App {
     }
 
     #if DEBUG
+    /// DEBUG-only (#178): `uitest-notifications-diag` holt das Mitteilungsrecht und plant neu (Diagnose liest das System).
+    private static func requestUITestNotifications() async {
+        guard CommandLine.arguments.contains("uitest-notifications-diag"),
+              (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) == true else { return }
+        await MainActor.run { SmartReminderEngine.shared.scheduleNotifications() }
+    }
+
     /// DEBUG-only test entry (until #57): `uitest-claude-apply` applies the delivery in `UITEST_CLAUDE_DELIVERY`;
     /// delay 0 (default) at app start before the first frame, otherwise after `UITEST_CLAUDE_DELAY` seconds.
     /// Unreadable input is ignored.
@@ -145,9 +153,18 @@ struct Meditationstimer_iOSApp: App {
     /// (`UITEST_SEED_KIND` meditation|workout, `UITEST_SEED_MINUTES` e.g. "4,5"); `UITEST_SEED_RESET=1` first deletes
     /// the app's own sessions since the start of the current week (#177, same week as `WeekRhythm`). Afterwards the
     /// "Heute" card reloads its sources.
+    /// #178: with `UITEST_SEED_ITEM` (e.g. `claude.zazen-25`) it instead records a diary session of that content (same
+    /// write path as AtemView), which re-plans the reminders; no Health units then.
     private static func seedUITestSession() async {
         guard CommandLine.arguments.contains("uitest-seed-session") else { return }
         let env = ProcessInfo.processInfo.environment, hk = HealthKitManager.shared
+        if let item = env["UITEST_SEED_ITEM"] {
+            await MainActor.run {
+                _ = SessionDiary().recordSeed(itemId: item, presets: ClaudeStore.loadPresets(from: .standard).list,
+                                              sets: ClaudeStore.loadSets(from: .standard).list, now: Date())
+            }
+            return
+        }
         let minutes = (env["UITEST_SEED_MINUTES"] ?? "").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
         do {
             try await hk.requestAuthorization()

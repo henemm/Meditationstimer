@@ -214,9 +214,11 @@ ac_4() {
       if (!m) p.push(`${f}: Dateiname weder s<N>-<name>.json noch zusatz-s<N>-<name>.json`);
       else {
         if (d.step !== `S${m[2]}`) p.push(`${f}: step ${d.step} passt nicht zum Dateinamen`);
-        if (!m[1]) probe[m[2]] = (probe[m[2]] || 0) + 1;
+        // S10 (#178): mehrere Lieferproben nur als Paare mit delivery; sie zählen gemeinsam als eine.
+        if (!m[1]) { if (m[2] === "10" && "delivery" in d) probe.s10pairs = true; else probe[m[2]] = (probe[m[2]] || 0) + 1; }
       }
     }
+    if (probe.s10pairs && !probe[10]) probe[10] = 1;
     for (let n = 1; n <= 11; n++) if (probe[n] !== 1) p.push(`Lieferprobe S${n}: ${probe[n] || 0} Dateien s${n}-*.json (erwartet genau eine)`);
     for (const a of AREAS) if (area[a] < 3) p.push(`Bereich ${a}: nur ${area[a]} Beispiele (erwartet mindestens drei)`);
     console.log(p.join("\n"));

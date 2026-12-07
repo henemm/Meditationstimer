@@ -494,6 +494,8 @@ struct TrackerEditorSheet: View {
 
     private func deleteTracker() {
         TrackerManager.shared.deleteTracker(tracker, from: modelContext)
+        try? modelContext.save()
+        SmartReminderEngine.shared.scheduleNotifications()   // #178: Karte weg -> neu planen
         dismiss()
     }
 

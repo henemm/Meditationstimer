@@ -141,6 +141,58 @@ final class ReminderRouteTests: XCTestCase {
         XCTAssertTrue(ids.breathIds.contains("own." + ownPreset.id.uuidString.lowercased()))
     }
 
+    // MARK: - #178 (S10) Ziel mit itemId und Karte
+    //
+    // Vorausgesetzte neue App-Schnittstelle (Vertrag fuer den Developer):
+    //   extension ReminderRouting {
+    //       /// Liest `userInfo["target"]` (Bestandsziele wie `ReminderTarget(userInfo:)`, dazu
+    //       /// `["type": "card", "id": <Karten-itemId>]`) und plant: laufende Einheit -> .ignore; Karte -> Tab .tracker,
+    //       /// Rahmen `card-<itemId>`, wenn die Karte in `cardIds` steht. Unlesbar -> nil.
+    //       static func plan(userInfo: [AnyHashable: Any], sessionRunning: Bool, programIds: Set<String>,
+    //                        breathIds: Set<String>, cardIds: Set<String>) -> ReminderPlan?
+    //   }
+    // Rahmen der Karte als Element `reminder.highlight.card-<itemId>`.
+
+    /// Verhalten: Eine gelieferte Erinnerung an "Kraft zu Hause" (workout + itemId) oeffnet Workout und rahmt genau die
+    /// Programmzeile; die an "Zazen 25" (meditation + itemId) oeffnet Meditation und rahmt Zazen 25.
+    func testItemIdWorkoutPlansRowHighlight() throws {
+        let cases: [(file: String, tab: AppTab, rowId: String)] = [
+            ("valid/reminder-kraft-zu-hause.json", .workout, "claude.kraft-zu-hause"),
+            ("valid/reminder-zazen-25.json", .meditation, "claude.zazen-25")]
+        for c in cases {
+            let (state, reminder) = try S10.appliedReminder(c.file, now: S10.monday)
+            let info = SmartReminderEngine.notificationUserInfo(for: reminder)
+            let ids = ReminderRouting.ids(sets: state.sets, presets: state.presets)
+            let target = try XCTUnwrap(ReminderTarget(userInfo: info), c.file)
+            XCTAssertEqual(ReminderRouting.plan(for: target, sessionRunning: false, programIds: Set(ids.programIds),
+                                                breathIds: Set(ids.breathIds)),
+                           .open(tab: c.tab, highlight: highlight(c.tab, c.rowId)), c.file)
+            XCTAssertEqual(ReminderRouting.plan(userInfo: info, sessionRunning: false, programIds: Set(ids.programIds),
+                                                breathIds: Set(ids.breathIds), cardIds: []),
+                           .open(tab: c.tab, highlight: highlight(c.tab, c.rowId)), "\(c.file) ueber plan(userInfo:)")
+        }
+    }
+
+    /// Verhalten: Eine Erinnerung an die Karte "Schlaf-Check" oeffnet den Tab Tracker ("Heute") und rahmt die Karte
+    /// `card-claude.schlaf-check`; unbekannte Karte nur Tab, laufende Einheit nichts.
+    func testCardTargetPlansTrackerTabAndCardHighlight() throws {
+        let (_, reminder) = try S10.appliedReminder("valid/reminder-schlaf-check.json", now: S10.monday)
+        let info = SmartReminderEngine.notificationUserInfo(for: reminder)
+        XCTAssertEqual(info["target"] as? [String: String], ["type": "card", "id": "claude.schlaf-check"])
+
+        func planCard(_ info: [AnyHashable: Any], running: Bool = false, cards: Set<String>) -> ReminderPlan? {
+            ReminderRouting.plan(userInfo: info, sessionRunning: running, programIds: [], breathIds: [], cardIds: cards)
+        }
+        XCTAssertEqual(planCard(info, cards: ["claude.schlaf-check"]),
+                       .open(tab: .tracker, highlight: highlight(.tracker, "card-claude.schlaf-check")))
+        XCTAssertEqual(planCard(info, cards: []), .open(tab: .tracker, highlight: nil), "Karte weg: nur Tab")
+        XCTAssertEqual(planCard(info, running: true, cards: ["claude.schlaf-check"]), .ignore)
+        XCTAssertNil(planCard(["target": ["type": "card"]], cards: ["claude.schlaf-check"]), "Karte ohne Kennung unlesbar")
+        // Bestand ueber denselben Weg unveraendert
+        XCTAssertEqual(planCard(["target": ["type": "noalc"]], cards: []), .open(tab: .tracker, highlight: nil))
+        XCTAssertNil(planCard([:], cards: []))
+    }
+
     // MARK: - AC-16
 
     /// Verhalten: Nur der Standard-Tipp auf die Mitteilung routet; die NoAlc-Aktionsknoepfe nicht.

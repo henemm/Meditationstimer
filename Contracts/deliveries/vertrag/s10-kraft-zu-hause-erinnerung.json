@@ -1,0 +1,113 @@
+{
+  "description": "Erinnerung am Abend, die genau das Workout-Programm Kraft zu Hause öffnet.",
+  "formatVersion": 2,
+  "step": "S10",
+  "area": "workout",
+  "tool": "reminder_create",
+  "deliverableToday": true,
+  "newFields": [
+    "itemId"
+  ],
+  "input": {
+    "title": "Kraft zu Hause",
+    "message": "Zeit für Kraft zu Hause, falls heute noch kein Training war.",
+    "time": "18:30",
+    "weekdays": [
+      "monday",
+      "wednesday",
+      "friday"
+    ],
+    "lookbackHours": 12,
+    "target": {
+      "type": "workout",
+      "itemId": "claude.kraft-zu-hause"
+    },
+    "why": "Erinnerung an das Programm Kraft zu Hause."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "3c9e1a7b-5d2f-4b8e-9a1c-6f4d2e8b0a11",
+    "source": "claude",
+    "createdAt": "2026-12-06T10:15:00Z",
+    "why": "Erinnerung an das Programm Kraft zu Hause.",
+    "items": [
+      {
+        "kind": "program",
+        "itemId": "claude.kraft-zu-hause",
+        "revision": 1,
+        "name": "Kraft zu Hause",
+        "symbol": "💪",
+        "description": "Kraft ohne Geräte in drei Teilen.",
+        "parts": [
+          {
+            "name": "Aufwärmen",
+            "rounds": 1,
+            "steps": [
+              {
+                "exerciseId": "builtin.hampelmaenner",
+                "workSeconds": 40,
+                "restSeconds": 10
+              },
+              {
+                "exerciseId": "builtin.hueftkreisen",
+                "workSeconds": 30,
+                "restSeconds": 0
+              }
+            ]
+          },
+          {
+            "name": "Hauptteil",
+            "rounds": 3,
+            "steps": [
+              {
+                "exerciseId": "builtin.liegestuetze",
+                "reps": 12,
+                "restSeconds": 45
+              },
+              {
+                "exerciseId": "builtin.kniebeugen",
+                "reps": 15,
+                "restSeconds": 45
+              },
+              {
+                "exerciseId": "builtin.umgekehrtes-rudern",
+                "reps": 10,
+                "bothSides": true,
+                "restSeconds": 45
+              }
+            ]
+          },
+          {
+            "name": "Ausklang",
+            "rounds": 1,
+            "steps": [
+              {
+                "exerciseId": "builtin.kindspose",
+                "workSeconds": 60,
+                "restSeconds": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.kraft-zu-hause-erinnerung",
+        "revision": 1,
+        "title": "Kraft zu Hause",
+        "message": "Zeit für Kraft zu Hause, falls heute noch kein Training war.",
+        "time": "18:30",
+        "weekdays": [
+          "monday",
+          "wednesday",
+          "friday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "workout",
+          "itemId": "claude.kraft-zu-hause"
+        }
+      }
+    ]
+  }
+}
