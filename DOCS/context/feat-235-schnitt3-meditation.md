@@ -115,3 +115,68 @@ Sprache erzwungen: `MeditationLieferungUITests:97`, `MeditationSatzUITests:117`,
   „im Verhalten“ über eine Naht am Klangaufruf.
 - App-Code 60–85 Zeilen geschätzt (Kennungen, reine Zeitfunktion, `contentState`, Klang-Naht); Grenze 250.
 - Hauptstand vor Auslieferung einarbeiten (#233 ändert Gerüst-Dateien).
+
+## Analysis
+
+Art: Feature (Nachweis, kein neuer Baustein). Erkundung 3× Explore, Bewertung Plan/Sonnet, Stichproben im Code (2026-12-07).
+
+### Befunde, die den Plan bestimmen
+
+- Dienst: `item_update`/`item_withdraw` sind generisch (`server/src/write-tools.ts:246`, `:312`) und gelten für
+  Atemübungen, aber kein Test belegt das. Fassung entsteht am Inhalt (`V2_FIELDS` `write-tools.ts:128`, enthält
+  `endGong`, `sections`, `display`): flache Atemübung /1, flach mit `endGong` /2 → ältere App bekommt sie nicht (204).
+- App: `endGong` wirkt auch an flacher Übung (`AtemView.swift:1067` `if !manual, preset.endGong != false`). Damit ist
+  „wirkt oder wird abgelehnt“ entschieden: **wirkt**; Beleg über Entscheidungsfunktion (unten), ältere App per Header.
+- Klang: `GongPlayer` (verschachtelte Klasse, `@State` Z. 572) ohne Naht; Aufrufe Z. 634, 1029, 1067. Der Schlussgong
+  fällt direkt vor `close()`; das Prüfelement `atem.session.liveStep` verschwindet mit der Ansicht, `ended=1` liest
+  heute kein UI-Test.
+- Anzeige ohne Kennung: `emoji` (Z. 377, 489), `description` (Z. 510–515). `text` hat `atem.session.sectionText`.
+- `liveActivityEndDate` (Z. 195) toter Code, nur `BreathSectionsTests` (Z. 222–349) → AC-11 entfernen samt Testzeilen.
+- `LiveActivityController.start` (Z. 65) / `update` (Z. 152) bauen `ContentState` inline; Muster `staleDate` (Z. 219).
+
+### Varianten Klang-Nachweis
+
+| | App-Zeilen | Aussage | Haken |
+|---|---|---|---|
+| A Protokoll-Naht + Unit-Test | 25–35, faktisch ~60 | hoch | Ablauf hängt an der View, Unit-Test kann ihn nicht treiben ohne Umbau |
+| B Klangprotokoll im Prüfelement + UI-Test | 12–18 | hoch für Glocken | Schlussgong nicht lesbar (Ansicht schließt) |
+| C reine Entscheidungsfunktion + Unit-Test | 15–20 | mittel–hoch | Aufrufstelle selbst nicht belegt |
+| **C + B nur für Glocken (gewählt)** | 25–30 | Glocken auf echtem Weg, Schlussgong über Funktion | Grenze offen im Abschluss (D4) |
+
+Regel-Nulllinie: alles deterministisch (Funktionen, Kennungen), kein Modell beteiligt.
+Alternative: A, falls ein späterer Umbau den Ablauf aus `AtemView` in ein eigenes Modell zieht (kippt keine ADR,
+nur die Rundengrenze dieses Schnitts).
+
+### Entscheidungen (Tech Lead)
+
+1. **Paar-Dateien:** `delivery` für s2, s4, s5, s11 plus 10 `zusatz-…`-Paare aus den `valid/breath-*`-Beispielen
+   (wie im Issue; Daten kosten keinen App-Code, und die Kette ist so für jedes Rasterbeispiel geschlossen).
+   Varianten konzentriert: s2 (`display`, Abschnitts-`rounds`, Atemzeiten, `title`, `untilTap`, `text`),
+   Kreis flach (`symbol`, `description`, flache Zeiten, flache `rounds`, `type: breath`, `endGong` flach),
+   s4 (Stille `seconds`, `bell.soft`, `bell.atStart:false`, `bell.everyMinutes`, `bell: {}`, `endGong` false),
+   s5 (`text`/`title` an Stille). `update`/`withdraw` je Schritt (S2, S4, S5, S11) einmal.
+2. **Dienst-Test** `server/test/kette-meditation.test.ts` nach `karte-s9.test.ts`: Kette je Paar, Varianten,
+   `item_update` Revision 2, `item_withdraw`, ältere App (`X-Delivery-Formats: 1` → 204) je /2-Angabe einzeln.
+3. **App-Unit:** Klang-Entscheidung (C), `contentState(…)` (AC-10), Zeit-Textfunktion (AC-9),
+   Varianten gegen `Preset`/`FlowSpec` aus `ChainDelivery`-Lieferungen.
+4. **App-UI:** neue Klassen `KetteMeditation…UITests` (Anzeige-Unterschiede, kurze Abläufe 1–5 s, ein Neustart-Test
+   nach gespielter Meditation, Ändern/Zurücknehmen), Sprache bereinigt in `MeditationSatzUITests` und
+   `MeditationSperrbildschirmUITests` (Kennungen statt „Beenden“/„Löschen“, kein `-AppleLanguages`).
+5. **AC-9 bis AC-11 bleiben im Schnitt.** Abtrennung nur, falls die Zeit-Textfunktion über ~50 Zeilen wächst; dann
+   vorher eigenes Issue im Epic #160 (Pflicht laut Issue).
+
+### Umfang
+
+App-Code ca. 95–125 Zeilen (Kennungen 4, Klang 25–30, AC-11 −8, AC-10 30–40 verschoben, AC-9 40–55) in 4–5 Dateien:
+`Tabs/AtemView.swift`, `LiveActivityController.swift`, `MeditationActivityAttributes.swift`,
+`MeditationstimerWidget/MeditationstimerWidgetLiveActivity.swift`. Unter 250. Keine neue Berechtigung, kein
+AppStorage-Schlüssel, keine Audio-Datei, keine Abhängigkeit. Tests: ~25 Dienst, ~20 Unit, ~15 UI.
+
+### Risiken
+
+- **Mittel.** UI-Suite +5–10 min; nur kurze Varianten, ein Neustart-Test. Sperrdatei vor jedem Lauf prüfen (#238 auf
+  diesem Rechner, #233/#234 iMac).
+- Wirkungstests können echte Fehler zeigen (`bell: {}` am Anfangsklang, flaches `display`); dann wächst der App-Code.
+- Tabu: `kette.ts`, `kette-geruest.test.ts`, `ChainDelivery.swift`, `KetteUITestCase.swift`, S10-Dateien,
+  Workout-Dateien. Beim Einarbeiten des Hauptstands mögliche Kollision in `Contracts/deliveries/vertrag/`.
+- Keine Produktfrage offen: kein neuer sichtbarer Text, kein neues Design (Kennungen sind unsichtbar).
