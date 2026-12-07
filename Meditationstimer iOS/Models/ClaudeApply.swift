@@ -64,6 +64,7 @@ struct ClaudeTrackerSnapshot: Codable, Equatable {
     var itemId: String
     var revision: Int
     var packageId: String?
+    var hasCard: Bool? = nil   // #178: Karte unter "Heute" (nil/false = keine Karte, Ziel `card` unbekannt)
 }
 
 /// #65: Auftrag an den Gateway (Ausgang des Kerns): anlegen/anpassen oder Herkunft loesen. Nie loeschen.
@@ -278,7 +279,7 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
 
 private let reminderWeekdays = Dictionary(uniqueKeysWithValues: Weekday.allCases.map { ($0.rawValue, $0) })
 
-/// R5: Kennung des Ziels muss auf Programm bzw. Atemuebung (Zustand oder Lieferung) zeigen; `nil` = unbekannt.
+/// R5: Kennung des Ziels muss auf Programm, Atemuebung bzw. Karte (Zustand oder Lieferung) zeigen; `nil` = unbekannt.
 private func resolveReminderTarget(_ t: ClaudeReminder.Target, delivery d: ClaudeDelivery,
                                    state: ClaudeApplyState) -> ReminderTarget? {
     switch t.type {
@@ -289,6 +290,11 @@ private func resolveReminderTarget(_ t: ClaudeReminder.Target, delivery d: Claud
         let known = state.sets.contains { SessionDiary.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == id }
             || d.items.contains { if case .program(let p) = $0 { return p.itemId == id } else { return false } }
         return known ? .workout(programId: id) : nil
+    case "card":   // #178: Tracker mit Karte aus dieser Lieferung oder Claude-Gewohnheit im Bestand
+        guard let id = t.targetId else { return nil }
+        let known = state.trackers.contains { $0.itemId == id && $0.hasCard == true }
+            || d.items.contains { if case .tracker(let c) = $0 { return c.itemId == id && c.card != nil } else { return false } }
+        return known ? .card(itemId: id) : nil
     default:
         guard let id = t.targetId else { return nil }
         let known = state.presets.contains { SessionDiary.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == id }
@@ -320,7 +326,7 @@ func applyReminder(_ r: ClaudeReminder, from d: ClaudeDelivery, to state: inout 
     switch target {
     case .workout: type = .workout
     case .noalc: type = .noalc
-    case .meditation, .breath: type = .mindfulness
+    case .meditation, .breath, .card: type = .mindfulness
     }
     var reminder = SmartReminder(id: index.map { state.reminders[$0].id } ?? UUID(), title: r.title, message: r.message,
                                  hoursInactive: r.lookbackHours,
@@ -349,7 +355,8 @@ func applyTracker(_ t: ClaudeTracker, from d: ClaudeDelivery, to state: inout Cl
        challengeTrackerName(goal.trackerId ?? "", d, state) == nil {
         return .rejected(code: "TARGET_UNKNOWN", reason: "Den Tracker der Gewohnheit „\(t.name)“ gibt es in der App nicht.")
     }
-    let snapshot = ClaudeTrackerSnapshot(itemId: t.itemId, revision: t.revision, packageId: d.package?.packageId)
+    let snapshot = ClaudeTrackerSnapshot(itemId: t.itemId, revision: t.revision, packageId: d.package?.packageId,
+                                         hasCard: t.card != nil)
     if let i = state.trackers.firstIndex(where: { $0.itemId == t.itemId }) {
         if t.revision <= state.trackers[i].revision { return .noEffect }
         state.trackers[i] = snapshot

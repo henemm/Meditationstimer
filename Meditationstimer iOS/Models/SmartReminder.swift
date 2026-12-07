@@ -41,6 +41,7 @@ enum ReminderTarget: Codable, Equatable {
     case workout(programId: String?)
     case breath(breathId: String)
     case noalc
+    case card(itemId: String)   // #178: Karte unter "Heute" (Claude-itemId des Trackers)
 
     /// Darstellung fuer `userInfo["target"]` der Mitteilung (R9).
     var userInfo: [String: String] {
@@ -49,6 +50,7 @@ enum ReminderTarget: Codable, Equatable {
         case .workout(let id): return id.map { ["type": "workout", "id": $0] } ?? ["type": "workout"]
         case .breath(let id): return ["type": "breath", "id": id]
         case .noalc: return ["type": "noalc"]
+        case .card(let id): return ["type": "card", "id": id]
         }
     }
 }

@@ -177,6 +177,7 @@ struct WorkoutTab: View {
                                 sets.remove(at: i)
                             }
                             saveSets()
+                            SmartReminderEngine.shared.scheduleNotifications()   // #178: Ziel weg -> neu planen
                         }
                     )
                 }

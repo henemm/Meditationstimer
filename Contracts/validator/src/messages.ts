@@ -105,6 +105,14 @@ export const M = {
   targetUnknown: (path: string, id: string, what: string) =>
     e('TARGET_UNKNOWN', path, `${label(path)} zeigt auf ${show(id)}, das ist ${what === 'Programm' ? 'kein bekanntes Programm' : 'keine bekannte Atemübung'} und nicht Teil dieser Lieferung.`,
       `Die Kennung eines vorhandenen ${what}s verwenden oder das ${what} (kind „${what === 'Programm' ? 'program' : 'breath'}“) in derselben Lieferung mitliefern; Übungen, Programme und Atemübungen sind verschiedene Dinge.`),
+  itemTargetUnknown: (path: string, id: string, type: string) =>
+    e('TARGET_UNKNOWN', path, type === 'card'
+      ? `${label(path)} zeigt auf ${show(id)}, das ist keine bekannte Karte und nicht Teil dieser Lieferung.`
+      : `${label(path)} zeigt auf ${show(id)}, das ist ${type === 'workout' ? 'kein bekanntes Programm' : 'keine bekannte Meditation oder Atemübung'} und nicht Teil dieser Lieferung.`,
+      type === 'card' ? 'Kennung prüfen oder zuerst den Tracker mit Karte (kind „tracker“ mit „text“) liefern.'
+        : 'Kennung prüfen oder zuerst den Inhalt liefern (in derselben Lieferung oder vorher).'),
+  doubleTarget: (path: string, other: string) =>
+    e('VALUE_NOT_ALLOWED', path, `${label(path)} nennt „itemId“ und „${other}“ zugleich.`, `Nimm entweder „itemId“ oder „${other}“.`),
   trackerUnknown: (path: string, id: string) =>
     e('TARGET_UNKNOWN', path, `${label(path)} zeigt auf ${show(id)}, das ist kein bekannter Tracker und nicht Teil dieser Lieferung.`,
       'Die Kennung eines vorhandenen Trackers (z. B. builtin.noalc) verwenden oder den Tracker (kind „tracker“) in derselben Lieferung mitliefern.'),

@@ -16,7 +16,7 @@ export { ERROR_CODES } from './messages.ts';
 export type { DeliveryError, ErrorCode, ValidationResult } from './messages.ts';
 
 export type KnownExercise = { id: string; name: string };
-export type ValidationContext = { knownExercises?: KnownExercise[]; knownPrograms?: string[]; knownBreaths?: string[]; knownTrackers?: string[]; keepStartDate?: string };
+export type ValidationContext = { knownExercises?: KnownExercise[]; knownPrograms?: string[]; knownBreaths?: string[]; knownTrackers?: string[]; knownCards?: string[]; keepStartDate?: string };
 
 const FORMATS = ['hhhaven.delivery/1', 'hhhaven.delivery/2'];
 const CATEGORIES = ['strength', 'stretching', 'core', 'cardio', 'legs', 'upperBody', 'fullBody', 'warmup', 'cooldown'];
@@ -378,7 +378,7 @@ function newState(context: ValidationContext | undefined, createdAt: unknown): S
     deliveryExerciseIds: new Set(),
     seenItemIds: new Set(),
     seenNames: new Set(),
-    targets: { programs: idSet(context?.knownPrograms), breaths: idSet(context?.knownBreaths) },
+    targets: { programs: idSet(context?.knownPrograms), breaths: idSet(context?.knownBreaths), cards: idSet(context?.knownCards) },
     trackers: idSet(context?.knownTrackers),
     keepStartDate: typeof context?.keepStartDate === 'string' ? context.keepStartDate : undefined,
     createdDay: checkDate(createdAt, '') === null ? parseDay((createdAt as string).slice(0, 10)) : undefined,

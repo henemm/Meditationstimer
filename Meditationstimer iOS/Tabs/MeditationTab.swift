@@ -211,6 +211,7 @@ struct MeditationTab: View {
                                 presets.remove(at: i)
                             }
                             savePresets()
+                            SmartReminderEngine.shared.scheduleNotifications()   // #178: Ziel weg -> neu planen
                         }
                     )
                 }

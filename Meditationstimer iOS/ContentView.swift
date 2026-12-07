@@ -165,7 +165,8 @@ struct ContentView: View {
         let ids = ReminderRouting.ids(sets: ClaudeStore.loadSets(from: .standard).list,
                                       presets: ClaudeStore.loadPresets(from: .standard).list)
         let plan = ReminderRouting.plan(for: target, sessionRunning: router.sessionRunning,
-                                        programIds: Set(ids.programIds), breathIds: Set(ids.breathIds))
+                                        programIds: Set(ids.programIds), breathIds: Set(ids.breathIds),
+                                        cardIds: Set(SmartReminderEngine.cardEntries().keys))   // #178: Karten unter "Heute"
         guard case let .open(tab, highlight) = plan else { return }
         selectedTab = tab
         router.highlight = highlight
