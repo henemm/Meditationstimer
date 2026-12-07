@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-238-s10b-erinnerung.md
-spec_sha256: 643c022544081a495f1f9cb3f0a73164081548ea2f4cb93bf0d39b9b072bb56b
-spec_frozen_sha256: b72033d0486f0055996db811e1eaee3215d8d211248cecd1241b5f0ec11efd78
+spec_sha256: f2afd14716f08fde9dd9daea01813c78cd6a8349a60fe820fd3ef6e8e21faee8
+spec_frozen_sha256: 4452d467482adbc521bd9735a7b2b11f85ac051e159db2ed171019accec43e93
 ---
 
 # PO-Briefing: feat-238-s10b-erinnerung

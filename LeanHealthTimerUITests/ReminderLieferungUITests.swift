@@ -636,9 +636,10 @@ final class ReminderLieferungUITests: XCTestCase {
         if !title.isHittable { for _ in 0..<10 where !title.isHittable { app.swipeDown() } }
         XCTAssertTrue(title.isHittable, "Zazen 25 nicht sichtbar/antippbar")
         let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
-            .filter { $0.isHittable && $0.frame.midY > title.frame.midY && $0.frame.midY - title.frame.midY < 150 }
-            .min { $0.frame.midY < $1.frame.midY }
-        XCTAssertNotNil(edit, "Bearbeiten-Knopf unter \(name) fehlt")
+            // Info- und Bearbeiten-Knopf stehen in derselben Zeile (AtemView-HStack): gleiche Höhe, nicht darunter.
+            .filter { $0.isHittable && abs($0.frame.midY - title.frame.midY) < 30 }
+            .min { abs($0.frame.midY - title.frame.midY) < abs($1.frame.midY - title.frame.midY) }
+        XCTAssertNotNil(edit, "Bearbeiten-Knopf in der Zeile von \(name) fehlt")
         edit?.tap()
         // Keine Kennung fuer Loeschen: beide Sprachen ("Delete"/"Löschen"); Rueckfrage ueber den zweiten Knopf dieses Namens.
         let deleteLabels = ["Delete", "Löschen"]

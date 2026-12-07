@@ -911,4 +911,22 @@ extension SmartReminderEngineTests {
         XCTAssertEqual(t2.count, 7, "kein Wochentag fehlt: \(t2)")
         XCTAssertEqual(try onlyOne238(t2, .monday).oneShotDate, at238(2026, 12, 14, 20), "Folgewoche statt Luecke")
     }
+
+    /// Verhalten (Regressionsschutz Altverhalten): Ein Storno gilt fuer die naechste Ausloesung im 24-Stunden-Fenster,
+    /// auch wenn sie morgen liegt: Dienstag 07:00 feuert nicht, stattdessen Einmal-Anfrage Dienstag der Folgewoche.
+    func testCancelMatchingTomorrowInWindowSkipsTomorrow() throws {
+        let clock = TestClock(at238(2027, 1, 11, 23)) // Montag
+        var r = dailyReminder238(activity: .mindfulness, withTarget: false)
+        r.triggerTime = cal238.date(bySettingHour: 7, minute: 0, second: 0, of: at238(2027, 1, 11, 12))!
+        r.hoursInactive = 9 // lookbackHours: Fenster Mo 22:00 bis Di 07:00, damit 22:30 hineinfaellt
+        let engine = try makeEngine238([r], clock: clock, center: NotificationCenter())
+        engine.cancelMatchingReminders(for: .mindfulness, completedAt: at238(2027, 1, 11, 22, 30))
+        let reqs = engine.lastPlannedRequests.filter { $0.reminderId == r.id }
+        XCTAssertEqual(reqs.count, 7, "kein Wochentag fehlt: \(reqs)")
+        let tue = try onlyOne238(reqs, .tuesday)
+        XCTAssertEqual(tue.oneShotDate, at238(2027, 1, 19, 7), "Dienstag morgen entfaellt, Einmal-Anfrage auf Folgewoche")
+        for day in Weekday.allCases where day != .tuesday {
+            XCTAssertNil(try onlyOne238(reqs, day).oneShotDate, "\(day) bleibt wiederholend")
+        }
+    }
 }

@@ -105,6 +105,7 @@ App-Code ca. **55 Zeilen** in 2 Dateien (Grenze 250; Tests, `Contracts/`, `serve
 |---|---|---|
 | `Meditationstimer iOS/SmartReminderEngine.swift` | MODIFY: `plannedRequests` Regel mit `oneShotDate`, `schedule(_:for:)` Einmal-Trigger, idempotentes Neuplanen, drei Auslöser, `cancelMatching*` über `scheduleNotifications()` | 40 |
 | `Meditationstimer iOS/SmartRemindersView.swift` | MODIFY: Diagnose `next=<ISO>` (nil abgefangen), `saveReminder` setzt Ziel bei Artwechsel zurück | 15 |
+| `Meditationstimer iOS/Meditationstimer_iOSApp.swift` | MODIFY (nur DEBUG): `seedUITestSession` beachtet `UITEST_SEED_DAYS_AGO` auch für `UITEST_SEED_ITEM` (Testaufbau für AC-1, Tech-Lead-Entscheidung beim RED-Bau) | 3 |
 | `server/src/write-tools.ts` | MODIFY: `cardIds` höchste Revision je Kennung (F008) | zählt nicht |
 | `Contracts/deliveries/vertrag/*.json` (13 Paare) | CREATE (zählt nicht) | – |
 | `DOCS/vertrag/lieferformat.md`, `DOCS/specs/features/feature-178-erinnerung.md` (Entscheidung 5, Changelog) | MODIFY (zählt nicht) | – |
@@ -167,15 +168,15 @@ Diese Tests bestehen aus S10; sie laufen unverändert, nur mit Eingabe aus den P
 
 AC-1 bis AC-8 wie im Issue #238 (Nummer und Inhalt); Tests je AC siehe Test Plan.
 
-- [ ] **AC-1 (Folgewoche, Lieferprobe):** Ist die Erinnerung an einem Wochentag erledigt oder storniert und die Auslösung heute noch bevorstehend, ist derselbe Wochentag der Folgewoche geplant (Einmal-Anfrage, gleiche Kennung, `next=` plus 7 Tage); ist die Auslösung heute schon vorbei, bleibt die wiederholende Anfrage. Nachweis am echten Speicher über die Diagnose.
-- [ ] **AC-2 (Auslöser):** Die App plant bei Vordergrund, Zeitänderung und Tageswechsel neu, idempotent; `cancelMatching*` lässt die Folgewoche geplant.
-- [ ] **AC-3 (Ändern wirkt):** `item_update` ändert die angemeldete Mitteilung am echten Speicher (Diagnose).
-- [ ] **AC-4 (Kette, D2):** Je Beispiel ein Paar `input`/`delivery`; Dienst erzeugt `delivery` aus `input`; die UI-Tests speisen nur diese `delivery` ein, kein handgeschriebenes JSON.
-- [ ] **AC-5 (Editor):** Beim Artwechsel wird das Ziel zurückgesetzt, nicht still behalten.
-- [ ] **AC-6 (Mitternacht):** Kein `XCTSkip` nahe Mitternacht; die Tests laufen zu jeder Tageszeit.
-- [ ] **AC-7 (Abschluss, D1 bis D14):** Abschlusskommentar im Issue mit D1 bis D14 einzeln und Beleg, Tabelle Angabe zu Wirkungstest, Bilder des Durchlaufs (Walk-Test im Simulator, hell und dunkel), Prüfgrenze und Verbleib von F008.
-- [ ] **AC-8 (Sprache und Suche):** UI-Tests erzwingen keine Sprache; Suche über Kennungen, nicht über Text.
-- [ ] **F008:** `cardIds` wertet je Kennung nur die höchste Revision (Test im Dienst).
+- **AC-1 (Folgewoche, Lieferprobe):** Ist die Erinnerung an einem Wochentag erledigt oder storniert und die Auslösung heute noch bevorstehend, ist derselbe Wochentag der Folgewoche geplant (Einmal-Anfrage, gleiche Kennung, `next=` plus 7 Tage); ist die Auslösung heute schon vorbei, bleibt die wiederholende Anfrage. Nachweis am echten Speicher über die Diagnose.
+- **AC-2 (Auslöser):** Die App plant bei Vordergrund, Zeitänderung und Tageswechsel neu, idempotent; `cancelMatching*` lässt die Folgewoche geplant.
+- **AC-3 (Ändern wirkt):** `item_update` ändert die angemeldete Mitteilung am echten Speicher (Diagnose).
+- **AC-4 (Kette, D2):** Je Beispiel ein Paar `input`/`delivery`; Dienst erzeugt `delivery` aus `input`; die UI-Tests speisen nur diese `delivery` ein, kein handgeschriebenes JSON.
+- **AC-5 (Editor):** Beim Artwechsel wird das Ziel zurückgesetzt, nicht still behalten.
+- **AC-6 (Mitternacht):** Kein `XCTSkip` nahe Mitternacht; die Tests laufen zu jeder Tageszeit.
+- **AC-7 (nachgelagert) (Abschluss, D1 bis D14):** Abschlusskommentar im Issue mit D1 bis D14 einzeln und Beleg, Tabelle Angabe zu Wirkungstest, Bilder des Durchlaufs (Walk-Test im Simulator, hell und dunkel), Prüfgrenze und Verbleib von F008.
+- **AC-8 (Sprache und Suche):** UI-Tests erzwingen keine Sprache; Suche über Kennungen, nicht über Text.
+- **F008:** `cardIds` wertet je Kennung nur die höchste Revision (Test im Dienst).
 
 ## Definition of Done des Epics (D1 bis D14, Wortlaut Epic #160)
 
@@ -233,6 +234,10 @@ D1 Lieferprobe · D2 Kette geschlossen · D3 Wirkung je Angabe (Tabelle Angabe �
 - [ ] Abschlusskommentar im Issue mit D1 bis D14 einzeln und Beleg, Tabelle Angabe zu Wirkungstest, Bildern, Prüfgrenze, Verbleib F008
 
 ## Changelog
+
+- 2026-12-07: AC-7 als „(nachgelagert)“ gekennzeichnet: Abschlusskommentar entsteht erst in der Validierung (Phase 7), Inhalt unverändert
+
+- 2026-12-07: Formkorrektur ohne Inhaltsänderung: AC-Zeilen ohne Kästchen `[ ]`, damit die Prüfung sie erkennt; dritte App-Datei (`Meditationstimer_iOSApp.swift`, 3 DEBUG-Zeilen, Testaufbau AC-1) in Affected Files nachgetragen
 
 - 2026-12-07: Zweite Validierung: Paarliste fest, Datumsprüfung Tageswechsel, Uhr für isDoneToday/cancelledToday, Restlücke und Umfang vereinheitlicht
 - 2026-12-07: Validator-Befunde eingearbeitet (AC-2 Tageswechsel-Test mit `nowProvider`, D1–D14-Liste, 13 Paare, AC-5/AC-6 eindeutig, Restlücke präzisiert)

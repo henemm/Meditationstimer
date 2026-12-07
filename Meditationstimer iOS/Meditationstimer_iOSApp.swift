@@ -159,9 +159,12 @@ struct Meditationstimer_iOSApp: App {
         guard CommandLine.arguments.contains("uitest-seed-session") else { return }
         let env = ProcessInfo.processInfo.environment, hk = HealthKitManager.shared
         if let item = env["UITEST_SEED_ITEM"] {
+            // #238: `UITEST_SEED_DAYS_AGO` gilt auch hier (erster Wert; > 0 = 12:00 Uhr Ortszeit jenes Tages)
+            let d = max(0, Int(env["UITEST_SEED_DAYS_AGO"]?.split(separator: ",").first ?? "") ?? 0)
             await MainActor.run {
                 _ = SessionDiary().recordSeed(itemId: item, presets: ClaudeStore.loadPresets(from: .standard).list,
-                                              sets: ClaudeStore.loadSets(from: .standard).list, now: Date())
+                                              sets: ClaudeStore.loadSets(from: .standard).list,
+                                              now: d > 0 ? seedEnd(daysAgo: d) : Date())
             }
             return
         }

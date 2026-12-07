@@ -365,6 +365,8 @@ struct ReminderRow: View {
         .onTapGesture {
             onEdit()
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("reminder.row.\(reminder.claude?.itemId ?? reminder.id.uuidString)")   // #238
     }
 }
 
@@ -407,8 +409,6 @@ struct ReminderEditorView: View {
 
     // Tracker selection
     @State private var selectedSource: ReminderSource = .activity(.mindfulness)
-    // Ziel beim Antippen bleibt, wie gespeichert (#178: keine Zielwahl in der App)
-    @State private var target: ReminderTarget?
 
     let reminder: SmartReminder?
     let onSave: (SmartReminder) -> Void
@@ -425,7 +425,6 @@ struct ReminderEditorView: View {
             _isEnabled = State(initialValue: reminder.isEnabled)
             _selectedDays = State(initialValue: reminder.selectedDays)
             _activityType = State(initialValue: reminder.activityType)
-            _target = State(initialValue: reminder.target)
 
             // Determine source from existing reminder
             if let trackerID = reminder.trackerID, let trackerName = reminder.trackerName {
@@ -480,6 +479,7 @@ struct ReminderEditorView: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("reminder.editor.activity")
 
                     DatePicker("Time", selection: $triggerTime, displayedComponents: .hourAndMinute)
 
@@ -510,6 +510,7 @@ struct ReminderEditorView: View {
                                 }
                             }
                         ))
+                        .accessibilityIdentifier("reminder.editor.weekday.\(day.rawValue)")
                     }
                 }
             }
@@ -528,6 +529,7 @@ struct ReminderEditorView: View {
                         saveReminder()
                     }
                     .disabled(title.isEmpty || message.isEmpty || selectedDays.isEmpty)
+                    .accessibilityIdentifier("reminder.editor.save")
                 }
             }
         }
@@ -565,16 +567,28 @@ struct ReminderEditorView: View {
         r.activityType = effectiveActivityType
         r.trackerID = trackerID
         r.trackerName = trackerName
-        r.target = target
+        r.target = SmartReminder.targetAfterEdit(original: reminder, selectedSource: selectedSource)   // #238 AC-5
         onSave(r)
         dismiss()
     }
 }
 
+extension SmartReminder {
+    /// #238 (AC-5): Ziel nach dem Speichern im Editor; Art/Quelle gewechselt oder neu -> nil, sonst das bisherige Ziel.
+    static func targetAfterEdit(original: SmartReminder?, selectedSource: ReminderSource) -> ReminderTarget? {
+        guard let original else { return nil }
+        let own: ReminderSource
+        if let id = original.trackerID, let name = original.trackerName { own = .tracker(id, name) }
+        else { own = .activity(original.activityType) }
+        return own == selectedSource ? original.target : nil
+    }
+}
+
 #if DEBUG
 /// #178 (nur DEBUG, `uitest-notifications-diag`): beim System angemeldete Mitteilungen als Accessibility-Wert, je Anfrage
-/// eine Zeile `<itemId> | <wochentag> | <HH:mm> | <Text> | target=<type>:<id>`; dazu je heute entfallener (darum nicht
-/// angemeldeter) Mitteilung eine Zeile mit `| cancelledToday`. Nichts Sichtbares.
+/// eine Zeile `<itemId> | <wochentag> | <HH:mm> | <Text> | target=<type>:<id>[ | cancelledToday] | next=<ISO>`;
+/// `cancelledToday` bei Einmal-Anfrage (heute erledigt, Folgewoche, #238), `next=-` ohne naechste Ausloesung.
+/// Nichts Sichtbares.
 private struct ReminderDiagnosis: View {
     @State private var value: String?   // nil bis zur ersten Abfrage: Element fehlt, statt leer zu melden
 
@@ -592,21 +606,21 @@ private struct ReminderDiagnosis: View {
         let registered: [String] = pending.compactMap { p in
             let parts = p.identifier.dropFirst("activity-reminder-".count).split(separator: "-")
             guard let day = parts.last, let id = UUID(uuidString: parts.dropLast().joined(separator: "-")),
-                  let when = (p.trigger as? UNCalendarNotificationTrigger)?.dateComponents else { return nil }
+                  let trigger = p.trigger as? UNCalendarNotificationTrigger else { return nil }
             let itemId = reminders.first { $0.id == id }?.claude?.itemId
-            return line(itemId, String(day), when.hour ?? 0, when.minute ?? 0, p.content.body,
-                        p.content.userInfo["target"] as? [String: String], cancelled: false)
+            let next = trigger.nextTriggerDate().map { ISO8601DateFormatter().string(from: $0) } ?? "-"
+            return line(itemId, String(day), trigger.dateComponents.hour ?? 0, trigger.dateComponents.minute ?? 0,
+                        p.content.body, p.content.userInfo["target"] as? [String: String],
+                        cancelled: !trigger.repeats, next: next)
         }
-        let cancelled = SmartReminderEngine.plannedRequests(reminders, context: SmartReminderEngine.liveContext(),
-                                                            now: Date(), calendar: .current).filter(\.cancelledToday)
-            .map { line($0.reminderItemId, $0.weekday.rawValue, $0.hour, $0.minute, $0.body, $0.target, cancelled: true) }
-        return (registered + cancelled).joined(separator: "\n")
+        return registered.joined(separator: "\n")
     }
 
     private static func line(_ itemId: String?, _ day: String, _ h: Int, _ m: Int, _ body: String,
-                             _ target: [String: String]?, cancelled: Bool) -> String {
+                             _ target: [String: String]?, cancelled: Bool, next: String) -> String {
         let t = target.map { "target=" + ($0["type"] ?? "") + ($0["id"].map { ":" + $0 } ?? "") }
-        return ([itemId ?? "-", day, String(format: "%02d:%02d", h, m), body, t] + [cancelled ? "cancelledToday" : nil])
+        return ([itemId ?? "-", day, String(format: "%02d:%02d", h, m), body, t]
+                + [cancelled ? "cancelledToday" : nil, "next=" + next])
             .compactMap { $0 }.joined(separator: " | ")
     }
 }
