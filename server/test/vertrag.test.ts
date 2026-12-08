@@ -11,7 +11,7 @@ import { migrate } from "../src/migrate.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
-import { reminderItem, withStock } from "./s10-stock.ts";
+import { pairExerciseContext, reminderItem, withStock } from "./s10-stock.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const migrations = join(import.meta.dirname, "..", "migrations");
@@ -29,7 +29,7 @@ const KEYS = ["description", "formatVersion", "step", "area", "tool", "deliverab
 // Seit S9 (#177) darf eine Paar-Datei zusätzlich die Lieferung selbst und ihre Spielarten tragen (Spec „Kette“).
 const PAIR_KEYS = ["delivery", "variants", "update", "withdraw"];
 const AREAS = ["meditation", "workout", "habits"];
-const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
+const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define"];
 const STEP = /^S([1-9]|1[01])$/;
 // S10b (#238): Nachholschritt von S10; Beispiele s10b-<name>.json und die Angabe-Paare reminder-wirkung-<name>.json.
 // S10c (#243): Leiter nach "erledigt"; Beispiele s10c-<name>.json (Paare).
@@ -183,7 +183,12 @@ test("Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.
     // S10b (#238): update baut auf der delivery auf; ihr Inhalt ist dann Bestand (Prüfkontext wie im Dienst)
     const ids = (kind: string) => ((ex.data.delivery.items ?? []) as Doc[]).filter((i) => i.kind === kind).map((i) => i.itemId as string);
     const after = { knownBreaths: ids("breath"), knownPrograms: ids("program"), knownTrackers: ids("tracker"), knownCards: ids("tracker") };
-    for (const [name, d] of all) assert.deepEqual(validateDelivery(d, name === "update" ? (after as any) : undefined).errors, [], `${ex.file}: ${name}`);
+    // #234: zeigt ein Schritt auf eine Übung der Übungs-Paare, gilt sie als bekannt; sonst wie bisher ohne Kontext (undefined).
+    const context = (name: string, d: Doc) => {
+      const ex2 = pairExerciseContext(d);
+      return name === "update" ? ({ ...after, ...(ex2 ?? {}) } as any) : ex2;
+    };
+    for (const [name, d] of all) assert.deepEqual(validateDelivery(d, context(name, d as Doc)).errors, [], `${ex.file}: ${name}`);
   }
 });
 

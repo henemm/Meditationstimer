@@ -1,0 +1,238 @@
+{
+  "description": "Eigene Übung von Claude, heute schon lieferbar; ein Programm kann sie über ihre Kennung verwenden.",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "exercise_define",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Wandengel",
+    "category": "upperBody",
+    "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+    "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand.",
+    "why": "Ausgleich für langes Sitzen, wie besprochen."
+  },
+  "delivery": {
+    "why": "Ausgleich für langes Sitzen, wie besprochen.",
+    "items": [
+      {
+        "kind": "exercise",
+        "name": "Wandengel",
+        "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+        "itemId": "claude.wandengel-s1u0a0",
+        "category": "upperBody",
+        "revision": 1,
+        "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+      }
+    ],
+    "format": "hhhaven.delivery/1",
+    "source": "claude",
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55000"
+  },
+  "variants": [
+    {
+      "name": "name",
+      "change": {
+        "path": "name",
+        "value": "Wandengel langsam"
+      },
+      "delivery": {
+        "why": "Ausgleich für langes Sitzen, wie besprochen.",
+        "items": [
+          {
+            "kind": "exercise",
+            "name": "Wandengel langsam",
+            "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+            "itemId": "claude.wandengel-langsam-s1u0a1",
+            "category": "upperBody",
+            "revision": 1,
+            "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55001"
+      }
+    },
+    {
+      "name": "name-en",
+      "change": {
+        "path": "nameEn",
+        "value": "Wall Angel"
+      },
+      "delivery": {
+        "why": "Ausgleich für langes Sitzen, wie besprochen.",
+        "items": [
+          {
+            "kind": "exercise",
+            "name": "Wandengel",
+            "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+            "itemId": "claude.wandengel-s1u0a2",
+            "nameEn": "Wall Angel",
+            "category": "upperBody",
+            "revision": 1,
+            "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55002"
+      }
+    },
+    {
+      "name": "kategorie",
+      "change": {
+        "path": "category",
+        "value": "stretching"
+      },
+      "delivery": {
+        "why": "Ausgleich für langes Sitzen, wie besprochen.",
+        "items": [
+          {
+            "kind": "exercise",
+            "name": "Wandengel",
+            "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+            "itemId": "claude.wandengel-s1u0a3",
+            "category": "stretching",
+            "revision": 1,
+            "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55003"
+      }
+    },
+    {
+      "name": "wirkung",
+      "change": {
+        "path": "effect",
+        "value": "Macht die Schultern beweglich und löst Verspannungen im Nacken."
+      },
+      "delivery": {
+        "why": "Ausgleich für langes Sitzen, wie besprochen.",
+        "items": [
+          {
+            "kind": "exercise",
+            "name": "Wandengel",
+            "effect": "Macht die Schultern beweglich und löst Verspannungen im Nacken.",
+            "itemId": "claude.wandengel-s1u0a4",
+            "category": "upperBody",
+            "revision": 1,
+            "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55004"
+      }
+    },
+    {
+      "name": "anleitung",
+      "change": {
+        "path": "instructions",
+        "value": "1) Im Schneidersitz mit dem Rücken an die Wand setzen\n2) Arme gestreckt an der Wand nach oben führen\n3) Ellbogen langsam bis auf Schulterhöhe senken und wieder strecken."
+      },
+      "delivery": {
+        "why": "Ausgleich für langes Sitzen, wie besprochen.",
+        "items": [
+          {
+            "kind": "exercise",
+            "name": "Wandengel",
+            "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+            "itemId": "claude.wandengel-s1u0a5",
+            "category": "upperBody",
+            "revision": 1,
+            "instructions": "1) Im Schneidersitz mit dem Rücken an die Wand setzen\n2) Arme gestreckt an der Wand nach oben führen\n3) Ellbogen langsam bis auf Schulterhöhe senken und wieder strecken."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55005"
+      }
+    },
+    {
+      "name": "notizen",
+      "change": {
+        "path": "notes",
+        "value": "Leichter: im Liegen auf dem Boden.\nSchwerer: oben drei Sekunden halten."
+      },
+      "delivery": {
+        "why": "Ausgleich für langes Sitzen, wie besprochen.",
+        "items": [
+          {
+            "kind": "exercise",
+            "name": "Wandengel",
+            "notes": "Leichter: im Liegen auf dem Boden.\nSchwerer: oben drei Sekunden halten.",
+            "effect": "Öffnet die Brust, kräftigt die Muskeln zwischen den Schulterblättern und richtet die Haltung auf.",
+            "itemId": "claude.wandengel-s1u0a6",
+            "category": "upperBody",
+            "revision": 1,
+            "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T12:00:00Z",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c55006"
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Wirkung genauer beschrieben, Hinweis ergänzt.",
+      "fields": {
+        "name": "Wandengel",
+        "category": "upperBody",
+        "effect": "Kräftigt den oberen Rücken und macht die Schultern beweglich.",
+        "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand.",
+        "notes": "Langsam bewegen, nicht ins Hohlkreuz gehen."
+      }
+    },
+    "delivery": {
+      "why": "Wirkung genauer beschrieben, Hinweis ergänzt.",
+      "items": [
+        {
+          "kind": "exercise",
+          "name": "Wandengel",
+          "notes": "Langsam bewegen, nicht ins Hohlkreuz gehen.",
+          "effect": "Kräftigt den oberen Rücken und macht die Schultern beweglich.",
+          "itemId": "claude.wandengel-s1u0a0",
+          "category": "upperBody",
+          "revision": 2,
+          "instructions": "1) Mit dem Rücken an die Wand stellen, Füße eine Fußlänge vor der Wand\n2) Arme im rechten Winkel an die Wand legen, Handrücken berühren die Wand\n3) Arme langsam nach oben schieben und wieder senken. Der untere Rücken bleibt an der Wand."
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T12:00:00Z",
+      "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5500b"
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Wandengel nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Wandengel nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.wandengel-s1u0a0"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T12:00:00Z",
+      "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c5500c"
+    }
+  }
+}

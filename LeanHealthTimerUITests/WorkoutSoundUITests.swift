@@ -5,6 +5,9 @@
 //  UI Test um zu prüfen, ob der Workout-Flow korrekt startet
 //  und die Sound-Initialisierung erfolgt.
 //
+//  #234 (D9): Suche nur ueber Kennungen; Tabs haben keine Kennung, daher positionsbasiert (1 = Workout).
+//  Start und Schliessen des freien Workouts: `workout.free.start`, `workout.free.close`.
+//
 
 import XCTest
 
@@ -28,7 +31,7 @@ final class WorkoutSoundUITests: XCTestCase {
         sleep(2)
 
         // Navigiere zum Frei-Tab (Workout)
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = app.tabBars.buttons.element(boundBy: 1)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5), "Workout-Tab sollte existieren")
         workoutTab.tap()
 
@@ -37,7 +40,7 @@ final class WorkoutSoundUITests: XCTestCase {
 
         // Finde den Start-Button
         // Der Button hat ein "play.fill" Icon
-        let startButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Start' OR label CONTAINS 'play'")).firstMatch
+        let startButton = app.descendants(matching: .any).matching(identifier: "workout.free.start").firstMatch
 
         if startButton.waitForExistence(timeout: 5) {
             startButton.tap()
@@ -45,27 +48,18 @@ final class WorkoutSoundUITests: XCTestCase {
             // Warte auf WorkoutRunnerView
             sleep(3)
 
-            // Prüfe ob der Runner angezeigt wird
-            // Der Runner sollte einen Timer oder eine Phasen-Anzeige haben
-            let workoutActive = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Work' OR label CONTAINS 'Rest'")).firstMatch
-
-            // Wenn HealthKit-Alert erscheint, bestätigen
+            // Wenn das Hinweisfenster "Health Access" erscheint: "Allow" (Position 1; Position 0 = Cancel startet nichts),
+            // danach das System-Blatt ueber den gemeinsamen Helfer.
+            let stopButton = app.descendants(matching: .any).matching(identifier: "workout.free.close").firstMatch
             let healthKitAlert = app.alerts.firstMatch
             if healthKitAlert.waitForExistence(timeout: 2) {
-                healthKitAlert.buttons.firstMatch.tap()
-                sleep(1)
+                healthKitAlert.buttons.element(boundBy: 1).tap()
+                app.dismissHealthSheetIfAny(until: stopButton)
             }
 
-            // Warte und prüfe nochmal
-            sleep(2)
-
-            // Beende das Workout (falls möglich)
-            let stopButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Stop' OR label CONTAINS 'Beenden' OR label CONTAINS 'xmark'")).firstMatch
-            if stopButton.waitForExistence(timeout: 2) {
-                stopButton.tap()
-            }
-
-            XCTAssertTrue(true, "Workout-Flow wurde durchlaufen")
+            // #234: Der Runner ist nach dem Start (und einem ggf. eingestellten Countdown) sichtbar: Schliessen-Knopf.
+            XCTAssertTrue(stopButton.waitForExistence(timeout: 40), "Workout-Runner erscheint nach dem Start nicht")
+            stopButton.tap()
         } else {
             XCTFail("Start-Button nicht gefunden")
         }
@@ -82,13 +76,13 @@ final class WorkoutSoundUITests: XCTestCase {
         sleep(2)
 
         // Zum Workout-Tab
-        let workoutTab = app.tabBars.buttons["Workout"]
+        let workoutTab = app.tabBars.buttons.element(boundBy: 1)
         XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
         workoutTab.tap()
         sleep(1)
 
         // Start drücken
-        let startButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Start' OR label CONTAINS 'play'")).firstMatch
+        let startButton = app.descendants(matching: .any).matching(identifier: "workout.free.start").firstMatch
 
         if startButton.waitForExistence(timeout: 5) {
             let startTime = Date()
@@ -104,7 +98,7 @@ final class WorkoutSoundUITests: XCTestCase {
             print("[UITest] Elapsed time since start: \(elapsed) seconds")
 
             // Beende
-            let stopButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Stop' OR label CONTAINS 'Beenden' OR label CONTAINS 'xmark'")).firstMatch
+            let stopButton = app.descendants(matching: .any).matching(identifier: "workout.free.close").firstMatch
             if stopButton.waitForExistence(timeout: 2) {
                 stopButton.tap()
             }

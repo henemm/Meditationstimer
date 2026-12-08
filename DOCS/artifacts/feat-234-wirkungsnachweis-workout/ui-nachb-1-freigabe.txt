@@ -1,0 +1,60 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ProgrammFreigabeUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-08 05:10:47 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 05:10:48 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-08 05:10:48 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-08 05:10:49 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' started.
+2026-12-08 06:11:12.112 xcodebuild[7473:141713511] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' passed (70.002 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' started.
+2026-12-08 06:12:22.701 xcodebuild[7473:141713511] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' passed (61.678 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' started.
+2026-12-08 06:13:24.374 xcodebuild[7473:141713511] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' passed (50.192 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' started.
+2026-12-08 06:14:14.556 xcodebuild[7473:141713511] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' passed (133.695 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' started.
+2026-12-08 06:16:28.265 xcodebuild[7473:141713511] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' passed (122.602 seconds).
+Test Suite 'ProgrammFreigabeUITests' passed at 2026-12-08 06:18:29.750.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-08 06:18:29.757.
+Test Suite 'Selected tests' passed at 2026-12-08 06:18:29.757.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

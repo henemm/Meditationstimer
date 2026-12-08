@@ -13,6 +13,10 @@
 //
 //  Abweichung zur Spec (AC-11): Verzoegerung 8 statt 3 Sekunden, damit der Tab sicher sichtbar ist, bevor die Lieferung eintrifft.
 //
+//  #234 (D9): Workout-Faelle ohne erzwungene Sprache, Suche nur ueber Kennungen (Atem-Zeilen ueber `atem.row.<Name>.info`).
+//  Die drei Atem-Faelle (Bereich Meditation, Schnitt 3 #235) starten weiter deutsch; sie stehen in der Ausnahmeliste von
+//  Tests/release/test-234-sprache.sh.
+//
 
 import XCTest
 
@@ -37,7 +41,7 @@ final class ClaudeSpeichernUITests: XCTestCase {
                 guard edit.waitForExistence(timeout: 8) else { continue }
                 for _ in 0..<10 where !edit.isHittable { app.swipeUp() }
                 edit.tap()
-                let delete = app.buttons["Löschen"]
+                let delete = element("workout.setEditor.delete")
                 // Loeschen liegt am Formularende (Lazy-Liste): erst hinscrollen, sonst bleibt das Programm stehen und
                 // die Ruecknahme des Pakets scheitert (CHANGED_ON_IPHONE); die gelieferte Uebung bliebe in der Auswahl (#141).
                 for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
@@ -104,9 +108,9 @@ final class ClaudeSpeichernUITests: XCTestCase {
 
     // MARK: - Start und Tabs
 
-    /// Startet die App; ohne `delivery` ohne Testeinstieg (normaler Start).
-    private func launch(delivery: String? = nil, delay: Double = 0) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+    /// Startet die App; ohne `delivery` ohne Testeinstieg (normaler Start). `extraArguments`: nur fuer die Atem-Faelle.
+    private func launch(delivery: String? = nil, delay: Double = 0, extraArguments: [String] = []) {
+        app.launchArguments = ["enable-testing"] + extraArguments
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -180,18 +184,24 @@ final class ClaudeSpeichernUITests: XCTestCase {
             .replacingOccurrences(of: ".edit", with: "") }.sorted()
     }
 
-    /// Sichtbare Namen/Texte des Meditation-Tabs, sortiert (die Atemuebungen stehen darunter).
-    private func breathTexts() -> [String] {
+    /// Info-Knoepfe der Atem-Zeilen (`atem.row.<Name>.info`), je Atemuebung einer.
+    private var breathRowInfos: XCUIElementQuery {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'atem.row.' AND identifier ENDSWITH '.info'"))
+    }
+
+    /// Namen der Atemuebungen im Meditation-Tab (aus den Kennungen der Info-Knoepfe), sortiert.
+    private func breathNames() -> [String] {
         openTab(0)
-        XCTAssertTrue(app.buttons["Bearbeiten"].firstMatch.waitForExistence(timeout: 20),
-                      "Keine Atemuebung mit Bearbeiten-Knopf sichtbar")
-        return app.staticTexts.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }.sorted()
+        XCTAssertTrue(breathRowInfos.firstMatch.waitForExistence(timeout: 20), "Keine Atemuebung mit Info-Knopf sichtbar")
+        return breathRowInfos.allElementsBoundByIndex.map(\.identifier).map {
+            String($0.dropFirst("atem.row.".count).dropLast(".info".count))
+        }.sorted()
     }
 
     private func breathEditCount() -> Int {
         openTab(0)
-        XCTAssertTrue(app.buttons["Bearbeiten"].firstMatch.waitForExistence(timeout: 20))
-        return app.buttons.matching(identifier: "Bearbeiten").count
+        XCTAssertTrue(breathRowInfos.firstMatch.waitForExistence(timeout: 20))
+        return breathRowInfos.count
     }
 
     /// Wartet, bis die Programmzeile existiert, scrollt sie ins Bild und prueft, dass sie antippbar (sichtbar) ist.
@@ -239,7 +249,7 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// und die Verzoegerung ablaeuft, Then erscheint die gelieferte Atemuebung in der Liste, und Vorgaben bleiben sichtbar.
     func testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab() throws {
         let names = makeNames()
-        launch(delivery: deliveryJSON(names), delay: 8)
+        launch(delivery: deliveryJSON(names), delay: 8, extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
         openTab(0)
         let editButtons = app.buttons["Bearbeiten"].firstMatch
         XCTAssertTrue(editButtons.waitForExistence(timeout: 20), "Keine Atemuebung sichtbar")
@@ -281,7 +291,7 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// Verhalten (AC-12, Atem): Gleiches fuer die gelieferte Atemuebung im Meditation-Tab.
     func testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags() throws {
         let names = makeNames()
-        launch(delivery: deliveryJSON(names), delay: 3)
+        launch(delivery: deliveryJSON(names), delay: 3, extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
         openTab(2)
         wait(seconds: 6)
         openTab(0)
@@ -336,13 +346,13 @@ final class ClaudeSpeichernUITests: XCTestCase {
         launch(delivery: withdrawalJSON(packageId: names.package))
         XCTAssertEqual(workoutNames(), workoutBaseline, "Programm nach Ruecknahme noch da oder Vorgaben veraendert")
         XCTAssertEqual(breathEditCount(), breathCountBaseline)
-        XCTAssertFalse(breathTexts().contains(names.breath), "Atemuebung nach Ruecknahme noch da")
+        XCTAssertFalse(breathNames().contains(names.breath), "Atemuebung nach Ruecknahme noch da")
 
         app.terminate()
         launch()
         XCTAssertEqual(workoutNames(), workoutBaseline, "Programm nach Neustart wieder da")
         XCTAssertEqual(breathEditCount(), breathCountBaseline)
-        XCTAssertFalse(breathTexts().contains(names.breath))
+        XCTAssertFalse(breathNames().contains(names.breath))
     }
 
     // MARK: - AC-15
@@ -414,9 +424,9 @@ final class ClaudeSpeichernUITests: XCTestCase {
         return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
     }
 
-    /// Aendert im geoeffneten Programm-Editor den Namen (Feld traegt die Kennung seines Titels "Name": keine eigene Kennung vorhanden).
+    /// Aendert im geoeffneten Programm-Editor den Namen (Feld `workout.setEditor.nameField`).
     private func renameInOpenProgramEditor(to newName: String) {
-        let field = app.textFields["Name"].firstMatch
+        let field = element("workout.setEditor.nameField")
         XCTAssertTrue(field.waitForExistence(timeout: 10), "Namensfeld im Programm-Editor fehlt")
         field.tap()
         let current = (field.value as? String) ?? ""
@@ -527,7 +537,7 @@ final class ClaudeSpeichernUITests: XCTestCase {
 
     /// Verhalten (AC-14): Neu-Karte im Atem-Tab, sofort Speichern ohne Aenderung: die neue Atemuebung steht in der Liste.
     func testNeueAtemuebungOhneAenderungWirdAngelegt() throws {
-        launch()
+        launch(extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
         openTab(0)
         let add = app.buttons["Neues Preset hinzufügen"]
         scrollUntilHittable(add)

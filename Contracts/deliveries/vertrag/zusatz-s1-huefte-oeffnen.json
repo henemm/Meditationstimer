@@ -51,5 +51,60 @@
       }
     ],
     "why": "Hüfte lockern, je Seite."
+  },
+  "delivery": {
+    "why": "Hüfte lockern, je Seite.",
+    "items": [
+      {
+        "kind": "program",
+        "name": "Hüfte öffnen",
+        "steps": [
+          {
+            "hint": "Hüfte nach vorn sinken lassen.",
+            "bothSides": true,
+            "exerciseId": "builtin.ausfallschritte",
+            "restSeconds": 0,
+            "workSeconds": 45
+          },
+          {
+            "hint": "Knie sanft sinken lassen.",
+            "bothSides": true,
+            "exerciseId": "builtin.schmetterlings-dehnung",
+            "restSeconds": 0,
+            "workSeconds": 45
+          },
+          {
+            "hint": "Große, langsame Kreise.",
+            "bothSides": true,
+            "exerciseId": "builtin.hueftkreisen",
+            "restSeconds": 0,
+            "workSeconds": 45
+          },
+          {
+            "hint": "Locker aus der Hüfte schwingen.",
+            "bothSides": true,
+            "exerciseId": "builtin.beinpendel",
+            "restSeconds": 0,
+            "workSeconds": 45
+          },
+          {
+            "hint": "Ruhig ausatmen.",
+            "bothSides": true,
+            "exerciseId": "builtin.kindspose",
+            "restSeconds": 0,
+            "workSeconds": 45
+          }
+        ],
+        "itemId": "claude.huefte-oeffnen-s1h0a0",
+        "rounds": 1,
+        "symbol": "🤸",
+        "revision": 1,
+        "description": "Fünf Dehnungen, je Seite 45 Sekunden."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c51012"
   }
 }

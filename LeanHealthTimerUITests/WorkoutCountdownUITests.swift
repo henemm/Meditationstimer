@@ -9,7 +9,9 @@
 //  Testdaten: "Tabata Classic" (erste Uebung 20 s Arbeit, dann 10 s Pause) mit 20 s Countdown. Laeuft die
 //  Uhr (wie heute) schon waehrend des Countdowns, ist die erste Arbeitsphase beim Countdown-Ende
 //  vorbei und die Karte steht in der Pause; zeigt sie erst nach dem Countdown bei null, steht sie
-//  in der Arbeitsphase (Ringtext "Exercise").
+//  in der Arbeitsphase (Ringtext `workout.training.workLabel`).
+//
+//  #234 (D9): ohne erzwungene Sprache; gesucht wird nur ueber Kennungen, Sollwerte sind Ziffern.
 //
 //  Der Countdown wird per Launch-Argument `-countdownBeforeStart <integer>20</integer>` gesetzt (AppStorage-Schluessel
 //  `countdownBeforeStart`, Argument-Domain ueberschreibt den gespeicherten Wert, keine App-Aenderung).
@@ -24,8 +26,7 @@ final class WorkoutCountdownUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
-                               "-countdownBeforeStart", "<integer>20</integer>"]
+        app.launchArguments = ["enable-testing", "-countdownBeforeStart", "<integer>20</integer>"]
         app.launch()
         app.dismissStartHealthSheetIfAny()
         dismissSystemAlertsIfAny()
@@ -77,29 +78,20 @@ final class WorkoutCountdownUITests: XCTestCase {
         app.handleProgramStartHealthPrompts()
     }
 
-    private var countdownText: XCUIElement { app.staticTexts["Get ready..."] }
+    private var countdownText: XCUIElement { element("countdown.text") }
 
-    private var roundLabel: XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Round 1 /'")).firstMatch
-    }
+    /// Rundenzeile "Runde 1 / N" (Kennung, Ziffern im Text).
+    private var roundLabel: XCUIElement { element("workout.training.roundLabel") }
 
     /// Ringtext der Arbeitsphase (in der Pause nicht vorhanden).
-    private var workRingText: XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label == 'Exercise'")).firstMatch
-    }
+    private var workRingText: XCUIElement { element("workout.training.workLabel") }
 
-    private var exerciseLabel: XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Exercise 1 /'")).firstMatch
-    }
+    /// Uebungszaehler "Uebung 1 / N" (Kennung, Ziffern im Text).
+    private var exerciseLabel: XCUIElement { element("workout.training.exerciseCounter") }
 
     private func endTrainingIfRunning() {
-        for label in ["End", "Stop", "Beenden"] {
-            let b = app.buttons[label]
-            if b.exists && b.isHittable {
-                b.tap()
-                break
-            }
-        }
+        let close = element("workout.training.close")
+        if close.exists && close.isHittable { close.tap() }
         dismissSystemAlertsIfAny()
     }
 
@@ -115,7 +107,7 @@ final class WorkoutCountdownUITests: XCTestCase {
         // Teil 1: Abbruch im Countdown schliesst die Karte ohne Abschluss-Sheet.
         startPreset()
         XCTAssertTrue(countdownText.waitForExistence(timeout: 10), "Countdown erscheint nicht")
-        let cancel = app.buttons["Cancel"]
+        let cancel = element("countdown.cancel")
         XCTAssertTrue(cancel.waitForExistence(timeout: 5), "Abbrechen im Countdown fehlt")
         cancel.tap()
         XCTAssertTrue(element("workout.programRow.\(presetName).start").waitForExistence(timeout: 10),
@@ -136,7 +128,9 @@ final class WorkoutCountdownUITests: XCTestCase {
 
         // Sofort nach dem Countdown: Uebung 1, Runde 1 und die erste Arbeitsphase bei null.
         XCTAssertTrue(roundLabel.waitForExistence(timeout: 3), "Nach dem Countdown fehlt 'Round 1 / N'")
+        XCTAssertTrue(roundLabel.label.contains(" 1 / "), "Rundenzeile zeigt nicht Runde 1: \(roundLabel.label)")
         XCTAssertTrue(exerciseLabel.waitForExistence(timeout: 3), "Nach dem Countdown fehlt 'Exercise 1 / N'")
+        XCTAssertTrue(exerciseLabel.label.contains(" 1 / "), "Uebungszaehler zeigt nicht Uebung 1: \(exerciseLabel.label)")
         XCTAssertTrue(workRingText.waitForExistence(timeout: 3),
                       "Nach dem Countdown muss die erste Arbeitsphase bei null stehen (Ringtext 'Exercise'); "
                       + "die Uhr lief schon waehrend des Countdowns, die Karte steht in der Pause")

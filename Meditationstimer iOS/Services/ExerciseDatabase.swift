@@ -753,7 +753,16 @@ extension ExerciseDatabase {
     }
 
     /// Display name: localized catalog name for builtin.*; stored name for own.*, claude.*, unknown or nil
-    static func displayName(exerciseId: String?, storedName: String, bundle: Bundle = .main) -> String {
+    /// #234: claude.* -> `nameEn` bei englischer Sprache von `bundle` (Sprach-Bundle `xx.lproj` oder App-Sprache), sonst Name.
+    static func displayName(exerciseId: String?, storedName: String, bundle: Bundle = .main,
+                            defaults: UserDefaults = .standard) -> String {
+        if let id = exerciseId, id.hasPrefix("claude.") {
+            let url = bundle.bundleURL
+            let language = url.pathExtension == "lproj" ? url.deletingPathExtension().lastPathComponent : bundle.preferredLocalizations.first
+            guard language?.hasPrefix("en") == true else { return storedName }
+            let nameEn = ClaudeStore.readState(from: defaults).state.exercises.first { $0.claude.itemId == id }?.nameEn
+            return nameEn?.isEmpty == false ? nameEn! : storedName
+        }
         guard let id = exerciseId, ExerciseOrigin(exerciseId: id) == .builtin, let info = info(forId: id) else {
             return storedName
         }

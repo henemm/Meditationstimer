@@ -1,0 +1,31 @@
+# ROT vor der App-Aenderung (ohne die drei Kennungen), 2026-12-07
+## UI: ./Scripts/run-uitests.sh KetteWorkoutUITests/ (UITEST_NO_RETRY=1)
+KetteWorkoutUITests.swift:369: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungWirktUndRuecknahmeEntfernt] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("🚀")") - Karte zeigt nach der Aenderung nicht das neue Symbol
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAenderungWirktUndRuecknahmeEntfernt]' failed (128.744 seconds).
+KetteWorkoutUITests.swift:244: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testBeschreibungWirktImInfoBlatt] : XCTAssertTrue failed - Kennung der Beschreibung fehlt im Info-Blatt (Basis)
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBeschreibungWirktImInfoBlatt]' failed (81.870 seconds).
+KetteWorkoutUITests.swift:184: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testGespieltesTrainingUeberstehtNeustart] : XCTAssertTrue failed - Training startet nicht: Rundenzeile fehlt (Variante kurz)
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testGespieltesTrainingUeberstehtNeustart]' failed (214.325 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testHinweisWirktImTraining]' passed (162.551 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testKetteTabataErscheintUndStartet]' passed (76.251 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselWirktImTraining]' passed (168.819 seconds).
+KetteWorkoutUITests.swift:220: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testSymbolWirktAufDerKarte] : XCTAssertTrue failed - Kennung des Symbols fehlt auf der Karte (Basis)
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSymbolWirktAufDerKarte]' failed (59.840 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testTeilNameUndRundenWirkenInDerRundenzeile]' passed (231.300 seconds).
+KetteWorkoutUITests.swift:279: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testUebungsnameWirktImTraining] : XCTAssertTrue failed - Kennung des Uebungsnamens fehlt im Training (Basis)
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testUebungsnameWirktImTraining]' failed (114.499 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWiederholungenWirkenImTraining]' passed (159.684 seconds).
+	 Executed 10 tests, with 5 failures (0 unexpected) in 1397.883 (1397.916) seconds
+	 Executed 10 tests, with 5 failures (0 unexpected) in 1397.883 (1397.917) seconds
+
+Hinweis: testGespieltesTrainingUeberstehtNeustart war rot aus einem Testgrund (Health-Helfer wartete laenger, als das 24-s-Programm dauert), nicht wegen fehlender Kennung; im Test behoben (dismissHealthSheetIfAny(until:)).
+
+## Unit: -only-testing:LeanHealthTimerTests/KetteWorkoutTests (schon gruen, reine Wirkungsnachweise fuer Vorhandenes)
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testArbeitszeitWirkt]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testPauseWirkt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testRundenWirken]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testSeitenAusGleichtOhneAngabe]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testTeilRundenRollenAus]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testUebungsnameKommtAusDemKatalog]' passed (0.002 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.030 (0.032) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.030 (0.034) seconds

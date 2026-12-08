@@ -582,6 +582,7 @@ enum WorkoutProgramsView {
                             .buttonStyle(.borderedProminent)
                             .tint(.red)
                             .controlSize(.large)
+                            .accessibilityIdentifier("workout.training.pauseButton")
                             if currentPhase.isRepsWork(in: set, part: sidePart) { doneButton }
                         }
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -616,6 +617,7 @@ enum WorkoutProgramsView {
                 .buttonStyle(.borderedProminent)
                 .tint(.secondary)
                 .clipShape(Circle())
+                .accessibilityIdentifier("workout.training.close")
                 .padding(8)
             }
             .task {
@@ -752,6 +754,7 @@ enum WorkoutProgramsView {
                     showEffortSheet = false
                     close()
                 }
+                .accessibilityIdentifier("workout.effort.skip")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 16)
@@ -1102,6 +1105,7 @@ enum WorkoutProgramsView {
                                     Text("Exercise")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
+                                        .accessibilityIdentifier("workout.training.workLabel")
                                 }
                             } else {
                                 // REST phase: show pause icon + ONLY next exercise
@@ -1135,6 +1139,7 @@ enum WorkoutProgramsView {
                     Text(String(format: NSLocalizedString("Exercise %lld / %lld", comment: ""), currentPhase.phaseIndex + 1, set.phases.count))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("workout.training.exerciseCounter")
                     Text(roundText)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -1218,6 +1223,7 @@ enum WorkoutProgramsView {
                     .font(.headline)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
+                    .accessibilityIdentifier("workout.training.exerciseName")
 
                 Button {
                     selectedExerciseName = phase.name
@@ -1483,6 +1489,7 @@ enum WorkoutProgramsView {
                     HStack(alignment: .center, spacing: 14) {
                         Text(set.emoji)
                             .font(.system(size: 42))
+                            .accessibilityIdentifier("workout.programRow.\(set.name).symbol")
                         VStack(alignment: .leading, spacing: 4) {
                             Text(LocalizedStringKey(set.name))
                                 .font(.system(size: 22, weight: .bold))
@@ -1645,6 +1652,7 @@ enum WorkoutProgramsView {
                                     .foregroundStyle(.secondary)
                                 Text(LocalizedStringKey(description))
                                     .font(.body)
+                                    .accessibilityIdentifier("workout.programInfo.description")
                             }
                         }
 
@@ -1653,8 +1661,10 @@ enum WorkoutProgramsView {
                             Text(NSLocalizedString("Recommended Application", comment: ""))
                                 .font(.headline)
                                 .foregroundStyle(.secondary)
+                                .accessibilityIdentifier("workout.programInfo.recommendedHeading")
                             Text(verbatim: ClaudeStore.infoText(why: set.claude?.why, standard: recommendedUsage))
                                 .font(.body)
+                                .accessibilityIdentifier("workout.programInfo.recommendedText")
                         }
                     }
                     .padding()
@@ -1683,8 +1693,9 @@ enum WorkoutProgramsView {
                 Text("\(index + 1).")
                     .foregroundStyle(.tertiary)
                     .frame(width: 24, alignment: .trailing)
-                Text(LocalizedStringKey(phase.name))
+                Text(verbatim: ExerciseDatabase.displayName(exerciseId: phase.exerciseId, storedName: phase.name))
                     .font(.body)
+                    .accessibilityIdentifier("workout.programInfo.exerciseName.\(index)")
                 Spacer()
                 Button {
                     exerciseSheet = ExerciseSheetWrapper(name: phase.name, exerciseId: phase.exerciseId)
@@ -1694,6 +1705,7 @@ enum WorkoutProgramsView {
                         .font(.body)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("workout.programInfo.exerciseInfo.\(index)")
                 Text(phase.workLabel)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -1766,6 +1778,7 @@ enum WorkoutProgramsView {
                     Section(NSLocalizedString("Name", comment: "Section header")) {
                         TextField(NSLocalizedString("Name", comment: "TextField placeholder"), text: $draft.name)
                             .textInputAutocapitalization(.words)
+                            .accessibilityIdentifier("workout.setEditor.nameField")
                     }
                     Section(NSLocalizedString("Rounds", comment: "Section header")) {
                         WorkoutWheelPicker(NSLocalizedString("Repetitions", comment: "Picker label"), selection: $draft.repetitions, range: 1...99)
@@ -1812,6 +1825,7 @@ enum WorkoutProgramsView {
                                 Text(NSLocalizedString("Add Exercise", comment: "Button"))
                             }
                         }
+                        .accessibilityIdentifier("workout.setEditor.addExercise")
                     }
                     Section {
                         HStack {
@@ -1825,6 +1839,7 @@ enum WorkoutProgramsView {
                             Button(role: .destructive) {
                                 confirmDelete = true
                             } label: { Text(NSLocalizedString("Delete", comment: "Button")) }
+                            .accessibilityIdentifier("workout.setEditor.delete")
                             .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
                                                 titleVisibility: .visible) {
                                 Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
@@ -1990,7 +2005,8 @@ enum WorkoutProgramsView {
                             .accessibilityIdentifier("workout.phaseEditor.hintField")
                     }
                     Section(header: Text(NSLocalizedString("Work", comment: "Section header")),
-                            footer: Text(NSLocalizedString("Right first, then left.", comment: "Both sides footer"))) {
+                            footer: Text(NSLocalizedString("Right first, then left.", comment: "Both sides footer"))
+                                .accessibilityIdentifier("workout.phaseEditor.sidesFooter")) {
                         Picker("", selection: repsMode) {
                             Text(NSLocalizedString("Timed", comment: "Work mode: seconds")).tag(false)
                             Text(NSLocalizedString("Repetitions", comment: "Work mode: repetitions")).tag(true)
@@ -2031,6 +2047,7 @@ enum WorkoutProgramsView {
                             Text(NSLocalizedString("Total Duration", comment: "Label"))
                             Spacer()
                             Text(totalString).monospacedDigit().foregroundStyle(.secondary)
+                                .accessibilityIdentifier("workout.phaseEditor.totalDuration")
                         }
                     }
                     if !isNew, let onDelete {

@@ -8,6 +8,9 @@
 //  Testdaten: Vorgabe "Core Circuit" (erster Schritt "Planke"). UserDefaults bleiben zwischen
 //  Laeufen erhalten; Tests nehmen ihre Aenderungen im Teardown ueber die Oberflaeche zurueck.
 //
+//  #234 (D9): ohne erzwungene Sprache, Suche nur ueber Kennungen. Der Wortlaut (Hinweisfeld deutsch/englisch,
+//  keine englischen Katalognamen) wird auf Unit-Ebene geprueft: LeanHealthTimerTests/WorkoutSpracheTests.swift.
+//
 
 import XCTest
 
@@ -23,8 +26,8 @@ final class WorkoutHintUITests: XCTestCase {
 
     // MARK: - Helfer
 
-    private func launch(language: String = "de", locale: String = "de_DE") {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+    private func launch() {
+        app.launchArguments = ["enable-testing"]
         app.launch()
         dismissSystemAlertsIfAny()
     }
@@ -118,21 +121,16 @@ final class WorkoutHintUITests: XCTestCase {
         dismissSystemAlertsIfAny()
     }
 
-    /// Wartet auf Countdown-Ende: Ring zeigt "Uebung"/"Exercise".
+    /// Wartet auf Countdown-Ende: Ring zeigt den Text der Arbeitsphase (`workout.training.workLabel`).
     private func waitForTrainingRing() -> XCUIElement {
-        let ring = app.staticTexts.matching(NSPredicate(format: "label == 'Übung' OR label == 'Exercise'")).firstMatch
+        let ring = element("workout.training.workLabel")
         XCTAssertTrue(ring.waitForExistence(timeout: 60), "Trainingsring mit Text 'Übung' erscheint nicht")
         return ring
     }
 
     private func endTrainingIfRunning() {
-        for label in ["Beenden", "End", "Stop", "Stopp"] {
-            let b = app.buttons[label]
-            if b.exists && b.isHittable {
-                b.tap()
-                break
-            }
-        }
+        let close = element("workout.training.close")
+        if close.exists && close.isHittable { close.tap() }
         dismissSystemAlertsIfAny()
     }
 
@@ -146,14 +144,18 @@ final class WorkoutHintUITests: XCTestCase {
         saveStepAndProgram()
     }
 
-    /// Oeffnet die Uebungsauswahl und tippt die Option mit der Kennung `id`.
-    private func pickExercise(_ id: String) {
+    /// Oeffnet die Uebungsauswahl und tippt die Option mit der Kennung `id`. Gibt die Beschriftung der Option zurueck
+    /// (Sollwert fuer die angezeigte Auswahl, in jeder Sprache).
+    @discardableResult
+    private func pickExercise(_ id: String) -> String {
         let picker = element("workout.phaseEditor.exercisePicker")
         XCTAssertTrue(picker.waitForExistence(timeout: 10), "Uebungsauswahl fehlt im Schrittdialog")
         picker.tap()
         let option = revealOption(id)
         XCTAssertTrue(option.exists && option.isHittable, "Option \(id) nicht erreichbar")
+        let label = option.label
         option.tap()
+        return label
     }
 
     /// Scrollt das offene Auswahlmenue um ein Stueck. `up == true` zeigt Eintraege weiter unten in der
@@ -229,23 +231,18 @@ final class WorkoutHintUITests: XCTestCase {
                       "Hinweistext stimmt nicht: \(hint.label)")
         XCTAssertGreaterThan(hint.frame.minY, ring.frame.minY, "Hinweis muss unter dem Ringtext stehen")
 
-        let pause = app.buttons["Pause"]
+        // Pause und Weiter sind ein Knopf (`workout.training.pauseButton`); nach dem Anhalten wechselt seine Beschriftung.
+        let pause = element("workout.training.pauseButton")
         if pause.waitForExistence(timeout: 10) {
+            let pauseLabel = pause.label
             pause.tap()
             XCTAssertTrue(element("workout.training.hint").waitForExistence(timeout: 5),
                           "Hinweis muss beim Anhalten sichtbar bleiben")
-            // Programmzeilen haben ebenfalls "Start"-Knoepfe: diese ueber die Kennung ausschliessen.
-            let resumeQuery = app.buttons.matching(NSPredicate(
-                format: "(label == 'Weiter' OR label == 'Fortsetzen' OR label == 'Start' OR label == 'Resume' OR label == 'Continue') AND NOT identifier BEGINSWITH 'workout.programRow'"
-            ))
-            _ = resumeQuery.firstMatch.waitForExistence(timeout: 5)
-            let resume = resumeQuery.allElementsBoundByIndex.first { $0.isHittable } ?? resumeQuery.firstMatch
-            if resume.exists {
-                resume.tap()
+            let resumed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", pauseLabel), object: pause)
+            if XCTWaiter().wait(for: [resumed], timeout: 5) == .completed, pause.isHittable {
+                pause.tap()
             } else {
-                let shown = app.buttons.allElementsBoundByIndex.filter { $0.isHittable }
-                    .map { "\($0.identifier)|\($0.label)" }.joined(separator: "; ")
-                XCTFail("Kein Fortsetzen-Knopf gefunden; antippbare Knoepfe: \(shown)")
+                XCTFail("Kein Fortsetzen-Knopf gefunden: Knopf zeigt weiter '\(pause.label)'")
             }
         }
 
@@ -275,10 +272,12 @@ final class WorkoutHintUITests: XCTestCase {
         let option = revealOption("workout.exercisePicker.option.builtin.liegestuetze")
         XCTAssertTrue(option.exists, "Option per Kennung nicht auffindbar")
         XCTAssertTrue(option.isHittable, "Option per Kennung nicht antippbar")
+        let tapped = option.label
         option.tap()
         XCTAssertFalse(element("workout.exercisePicker.option.builtin.liegestuetze").waitForExistence(timeout: 2),
                        "Menue schliesst nach dem Tippen nicht")
-        XCTAssertEqual(shownSelection(), "Liegestütze", "Auswahl uebernimmt die getippte Option nicht")
+        XCTAssertFalse(tapped.isEmpty, "Option ohne Beschriftung")
+        XCTAssertEqual(shownSelection(), tapped, "Auswahl uebernimmt die getippte Option nicht")
         // Nichts speichern: der Neustart im naechsten Test verwirft den offenen Dialog.
     }
 
@@ -298,14 +297,14 @@ final class WorkoutHintUITests: XCTestCase {
         clearAndType(ownName, "Mein Lauf")
         element("workout.phaseEditor.save").tap()
         openPhaseEditor(row: 2)
-        pickExercise("workout.exercisePicker.option.builtin.planke")
+        let planke = pickExercise("workout.exercisePicker.option.builtin.planke")
         saveStepAndProgram()
 
         app.terminate()
         launch()
         openPresetEditor()
         openPhaseEditor(row: 2)
-        XCTAssertEqual(shownSelection(), "Planke", "Auswahl am dritten Schritt steht nach Neustart nicht auf Planke")
+        XCTAssertEqual(shownSelection(), planke, "Auswahl am dritten Schritt steht nach Neustart nicht auf Planke")
         XCTAssertFalse(element("workout.phaseEditor.ownNameField").exists, "Katalogwahl darf kein Namensfeld zeigen")
         element("workout.phaseEditor.save").tap()
         openPhaseEditor(row: 1)
@@ -359,10 +358,10 @@ final class WorkoutHintUITests: XCTestCase {
                        "Ohne Hinweis darf keine Hinweiszeile stehen")
     }
 
-    /// Verhalten (AC-22): Given Deutsch und offener Schrittdialog, When die Uebungsauswahl geoeffnet
-    /// wird, Then gibt es Katalognamen ("Planke") und "Eigene Uebung...", aber keine englischen
-    /// Vorschlagsnamen wie "Plank" oder "Push-ups".
-    func test_exercisePicker_showsOnlyCatalogNames_german() throws {
+    /// Verhalten (AC-22): Given offener Schrittdialog, When die Uebungsauswahl geoeffnet wird, Then gibt es genau die
+    /// 67 Katalogoptionen (Kennungen) und "Eigene Uebung...". Dass die Namen deutsch sind und keine englischen
+    /// Vorschlagsnamen wie "Plank" oder "Push-ups" enthalten: WorkoutSpracheTests.testUebungsauswahlDeutschOhneEnglischeNamen.
+    func test_exercisePicker_showsOnlyCatalogOptions() throws {
         launch()
         openPresetEditor()
         openPhaseEditor(row: 0)
@@ -375,15 +374,12 @@ final class WorkoutHintUITests: XCTestCase {
         // Das Menue legt nur einen Ausschnitt an: in beide Richtungen bis zu den Enden scrollen, sammeln.
         var ids = Set<String>()
         var sawOwn = false
-        var sawEnglish = false
         var trace = ""
         func collect() -> Int {
             let before = ids.count + (sawOwn ? 1 : 0)
             let opts = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'workout.exercisePicker.option.'"))
             for b in opts.allElementsBoundByIndex { ids.insert(b.identifier) }
             if app.buttons["workout.exercisePicker.own"].exists { sawOwn = true }
-            if app.staticTexts["Plank"].exists || app.buttons["Plank"].exists
-                || app.staticTexts["Push-ups"].exists || app.buttons["Push-ups"].exists { sawEnglish = true }
             return ids.count + (sawOwn ? 1 : 0) - before
         }
         for direction in [true, false] {
@@ -400,7 +396,6 @@ final class WorkoutHintUITests: XCTestCase {
         _ = collect()
         XCTAssertTrue(sawOwn, "'Eigene Übung…' fehlt")
         XCTAssertEqual(ids.count, 67, "Auswahl muss genau die 67 Katalogübungen zeigen (gefunden: \(ids.count)) \(trace)")
-        XCTAssertFalse(sawEnglish, "Englischer Vorschlagsname ('Plank'/'Push-ups') in der Auswahl")
     }
 
     /// Verhalten (AC-28): Given Vorgabe "Core Circuit" im Training, When der Info-Knopf getippt wird,
@@ -419,32 +414,5 @@ final class WorkoutHintUITests: XCTestCase {
         XCTAssertTrue(instructions.waitForExistence(timeout: 10), "Anleitungstext fehlt")
         XCTAssertFalse(effect.label.isEmpty, "Wirkung leer")
         XCTAssertFalse(instructions.label.isEmpty, "Anleitung leer")
-    }
-
-    /// Verhalten (AC-25, Deutsch): Given Deutsch, When der Schrittdialog erscheint, Then lauten
-    /// Beschriftung und Platzhalter "Hinweis (optional)" / "z. B. 12 Wiederholungen, langsam",
-    /// nicht in Grossbuchstaben.
-    func test_hintField_localized_german() throws {
-        launch(language: "de", locale: "de_DE")
-        assertHintFieldTexts(label: "Hinweis (optional)", placeholder: "z. B. 12 Wiederholungen, langsam")
-    }
-
-    /// Verhalten (AC-25, Englisch): Given Englisch, When der Schrittdialog erscheint, Then lauten
-    /// Beschriftung und Platzhalter "Hint (optional)" / "e.g. 12 reps, slow", nicht in Grossbuchstaben.
-    func test_hintField_localized_english() throws {
-        launch(language: "en", locale: "en_US")
-        assertHintFieldTexts(label: "Hint (optional)", placeholder: "e.g. 12 reps, slow")
-    }
-
-    private func assertHintFieldTexts(label: String, placeholder: String) {
-        openPresetEditor()
-        openPhaseEditor(row: 0)
-        let field = hintField()
-        let texts = [field.label, field.placeholderValue ?? "", field.value as? String ?? ""]
-        let labelShown = texts.contains(label) || app.staticTexts[label].exists
-        XCTAssertTrue(labelShown, "Beschriftung '\(label)' fehlt; gefunden: \(texts)")
-        XCTAssertTrue(texts.contains(placeholder), "Platzhalter '\(placeholder)' fehlt; gefunden: \(texts)")
-        XCTAssertFalse(texts.contains(label.uppercased()) || app.staticTexts[label.uppercased()].exists,
-                       "Beschriftung darf nicht in Grossbuchstaben stehen")
     }
 }
