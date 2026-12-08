@@ -18,6 +18,10 @@
 //  Abweichung zur Spec, Test 7: Die Rundenzeile wird dort ueber den Text ("Runde x / y") gesucht, nicht ueber die Kennung
 //  `workout.training.roundLabel`, die es erst mit der Umsetzung gibt; sonst waere der Bestandsschutz-Test heute nicht gruen.
 //
+//  #234 (D9): ohne erzwungene Sprache. Die Rundenzeile wird ueber ihre Kennung gelesen und mit Lieferwerten (Teilname)
+//  und Ziffern ("1 / 3") verglichen, nicht mit dem Wort "Runde"; die Seiten ueber den Wechsel der Beschriftung
+//  (rechts -> andere Beschriftung), nicht ueber "Rechte Seite"/"Linke Seite". Wortlaut: WorkoutSpracheTests.
+//
 
 import XCTest
 
@@ -98,7 +102,7 @@ final class WorkoutTeileUITests: XCTestCase {
     // MARK: - Start und Suche
 
     private func launch(delivery: String? = nil) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -161,6 +165,46 @@ final class WorkoutTeileUITests: XCTestCase {
         return false
     }
 
+    /// Rundenzeile in jeder Sprache: `<Teil> · <Wort> r / n` bzw. ohne Teil `<Wort> r / n`. Verglichen werden der Teilname
+    /// (Lieferwert) am Anfang und die Ziffern am Ende.
+    private struct Round: CustomStringConvertible {
+        let part: String?
+        let round: Int
+        let of: Int
+        func matches(_ label: String) -> Bool {
+            guard label.hasSuffix(" \(round) / \(of)") else { return false }
+            if let part { return label.hasPrefix(part + " · ") }
+            return !label.contains("·")
+        }
+        var description: String { "\(part.map { $0 + " · " } ?? "")Runde \(round) / \(of)" }
+    }
+
+    private func waitForRound(_ round: Round, timeout: TimeInterval) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            if let current = currentLabel(roundLabel), round.matches(current) { return true }
+            wait(seconds: 0.5)
+        } while Date() < end
+        return false
+    }
+
+    /// Wartet, bis die Seitenzeile existiert und eine andere Beschriftung als `label` traegt (Seitenwechsel).
+    private func waitForOtherSide(than label: String, timeout: TimeInterval) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            if let current = currentLabel(element("workout.training.sideLabel")), current != label { return true }
+            wait(seconds: 0.5)
+        } while Date() < end
+        return false
+    }
+
+    /// Beschriftung der rechten Seite (erste Seite eines beidseitigen Schritts), sobald die Seitenzeile erscheint.
+    private func rightSideLabel(timeout: TimeInterval) -> String? {
+        let side = element("workout.training.sideLabel")
+        guard side.waitForExistence(timeout: timeout) else { return nil }
+        return currentLabel(side)
+    }
+
     /// Blaettert im Programm-Editor, indem auf einer sichtbaren Schrittzeile gezogen wird, nie ueber dem Rad
     /// "Wiederholungen" (ein Wischen darueber dreht das Rad und veraendert das Programm). `up` = weiter nach unten blaettern.
     /// Gezogen wird nur auf einer Zeile im mittleren Band des Fensters: am unteren Rand loest das Ziehen die Home-Geste aus
@@ -195,9 +239,9 @@ final class WorkoutTeileUITests: XCTestCase {
 
     // MARK: - Ablauf eines Programms
 
-    /// Ein Schritt des erwarteten Ablaufs. `round` ist der Text der Rundenzeile, `reps` nil = Zeitschritt.
+    /// Ein Schritt des erwarteten Ablaufs. `round` ist die erwartete Rundenzeile, `reps` nil = Zeitschritt.
     private struct Step {
-        let round: String
+        let round: Round
         let work: Int
         let rest: Int
         var reps: Int? = nil
@@ -246,36 +290,40 @@ final class WorkoutTeileUITests: XCTestCase {
                 XCTAssertTrue(waitForLabel(element("workout.training.hint"), contains: true, hint, timeout: deadline),
                               "Hinweis erscheint nicht (\(ctx))")
             } else {
-                XCTAssertTrue(waitForLabel(roundLabel, step.round, timeout: deadline),
+                XCTAssertTrue(waitForRound(step.round, timeout: deadline),
                               "Rundenzeile zeigt nicht '\(step.round)' (\(ctx)): \(roundLabelText)")
             }
             let shown = Date()
-            XCTAssertTrue(waitForLabel(roundLabel, step.round, timeout: 10), "Rundenzeile zeigt nicht '\(step.round)' (\(ctx)): \(roundLabelText)")
+            XCTAssertTrue(waitForRound(step.round, timeout: 10), "Rundenzeile zeigt nicht '\(step.round)' (\(ctx)): \(roundLabelText)")
             checkHint(step.hint, ctx)
             var doneAt: Date? = nil
             if step.reps != nil {
+                var right: String? = nil
                 if step.both {
-                    XCTAssertTrue(waitForLabel(element("workout.training.sideLabel"), "Rechte Seite", timeout: 10), "'Rechte Seite' fehlt (\(ctx))")
+                    right = rightSideLabel(timeout: 10)
+                    XCTAssertNotNil(right, "'Rechte Seite' fehlt (\(ctx))")
                 }
                 wait(seconds: 5)   // bleibt stehen, bis "Fertig" getippt wird
                 XCTAssertTrue(element("workout.training.repsCount").exists, "Wiederholungsschritt sprang von selbst weiter (\(ctx))")
                 tapDone(ctx)
                 if step.both {
                     XCTAssertTrue(element("workout.training.switchLabel").waitForExistence(timeout: 10), "Seitenwechsel fehlt (\(ctx))")
-                    XCTAssertTrue(waitForLabel(element("workout.training.sideLabel"), "Linke Seite", timeout: 25), "'Linke Seite' fehlt (\(ctx))")
+                    XCTAssertTrue(waitForOtherSide(than: right ?? "", timeout: 25), "'Linke Seite' fehlt (\(ctx))")
                     checkHint(step.hint, ctx + " links")
                     wait(seconds: 3)
                     tapDone(ctx + " links")
                 }
                 doneAt = Date()
             } else if step.both {
-                XCTAssertTrue(waitForLabel(element("workout.training.sideLabel"), "Rechte Seite", timeout: 10), "'Rechte Seite' fehlt (\(ctx))")
+                let right = rightSideLabel(timeout: 10)
+                XCTAssertNotNil(right, "'Rechte Seite' fehlt (\(ctx))")
                 XCTAssertTrue(element("workout.training.switchLabel").waitForExistence(timeout: Double(step.work) + 20), "Seitenwechsel fehlt (\(ctx))")
-                XCTAssertTrue(waitForLabel(element("workout.training.sideLabel"), "Linke Seite", timeout: 25), "'Linke Seite' fehlt (\(ctx))")
+                XCTAssertTrue(waitForOtherSide(than: right ?? "", timeout: 25), "'Linke Seite' fehlt (\(ctx))")
+                let left = currentLabel(element("workout.training.sideLabel")) ?? ""
                 checkHint(step.hint, ctx + " links")
                 // Ende der linken Seite: die Seitenzeile verschwindet oder zeigt schon die rechte Seite des naechsten
                 // beidseitigen Schritts (Pause 0, gewolltes Verhalten).
-                XCTAssertTrue(waitWhileLabel(element("workout.training.sideLabel"), "Linke Seite", timeout: Double(step.work) + 20),
+                XCTAssertTrue(waitWhileLabel(element("workout.training.sideLabel"), left, timeout: Double(step.work) + 20),
                               "Linke Seite endet nicht (\(ctx))")
             }
             log.append((shown, doneAt))
@@ -284,7 +332,7 @@ final class WorkoutTeileUITests: XCTestCase {
             } else {
                 // Beginn sicher erkannt, wenn ein eigener Hinweis oder eine neue Rundenzeile ihn markiert; sonst kann der
                 // Schritt schon waehrend des vorigen erkannt sein, dessen Restzeit dann dazukommt.
-                let startSeen = step.hint != nil || (i > 0 && steps[i - 1].round != step.round)
+                let startSeen = step.hint != nil || (i > 0 && steps[i - 1].round.description != step.round.description)
                 pending = (startSeen ? 0 : pending) + Double(step.work + step.rest)
             }
         }
@@ -312,15 +360,15 @@ final class WorkoutTeileUITests: XCTestCase {
     func testLieferprobeKraftZuHauseLaeuftOhneZutun() throws {
         launch(delivery: try validDelivery("program-kraft-zu-hause.json"))
         XCTAssertTrue(startProgram("Kraft zu Hause"), "Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen")
-        var steps = [Step(round: "Aufwärmen · Runde 1 / 1", work: 40, rest: 10),
-                     Step(round: "Aufwärmen · Runde 1 / 1", work: 30, rest: 0)]
+        var steps = [Step(round: Round(part: "Aufwärmen", round: 1, of: 1), work: 40, rest: 10),
+                     Step(round: Round(part: "Aufwärmen", round: 1, of: 1), work: 30, rest: 0)]
         for r in 1...3 {
-            let round = "Hauptteil · Runde \(r) / 3"
+            let round = Round(part: "Hauptteil", round: r, of: 3)
             steps += [Step(round: round, work: 30, rest: 45, reps: 12),
                       Step(round: round, work: 30, rest: 45, reps: 15),
                       Step(round: round, work: 30, rest: 45, reps: 10, both: true)]
         }
-        steps.append(Step(round: "Ausklang · Runde 1 / 1", work: 60, rest: 0))
+        steps.append(Step(round: Round(part: "Ausklang", round: 1, of: 1), work: 60, rest: 0))
         let log = play(steps)
         // AC-2: nach "Fertig" bei den Liegestuetzen laeuft die Pause von 45 s (naechster Schritt fruehestens nach 40 s)
         let firstDone = try XCTUnwrap(log[2].done, "'Fertig' bei den Liegestuetzen nicht getippt")
@@ -337,7 +385,7 @@ final class WorkoutTeileUITests: XCTestCase {
         XCTAssertTrue(startProgram("Hüfte öffnen"), "Programmzeile 'Hüfte öffnen' fehlt: die Lieferung wurde nicht angenommen")
         let hints = ["Hüfte nach vorn sinken lassen.", "Knie sanft sinken lassen.", "Große, langsame Kreise.",
                      "Locker aus der Hüfte schwingen.", "Ruhig ausatmen."]
-        play(hints.map { Step(round: "Runde 1 / 1", work: 45, rest: 0, both: true, hint: $0) })
+        play(hints.map { Step(round: Round(part: nil, round: 1, of: 1), work: 45, rest: 0, both: true, hint: $0) })
         assertSessionEnds(within: 60)
     }
 
@@ -346,15 +394,15 @@ final class WorkoutTeileUITests: XCTestCase {
     func testPhysioLaeuftBisZumEndeMitHinweis() throws {
         launch(delivery: try validDelivery("program-physio-ruecken.json"))
         XCTAssertTrue(startProgram("Rücken stabilisieren"), "Programmzeile 'Rücken stabilisieren' fehlt: die Lieferung wurde nicht angenommen")
-        var steps = [Step(round: "Mobilisieren · Runde 1 / 1", work: 30, rest: 10, reps: 10, hint: "Langsam mit dem Atem bewegen."),
-                     Step(round: "Mobilisieren · Runde 1 / 1", work: 30, rest: 15, hint: "Schultern weg von den Ohren, nur so weit wie angenehm.")]
+        var steps = [Step(round: Round(part: "Mobilisieren", round: 1, of: 1), work: 30, rest: 10, reps: 10, hint: "Langsam mit dem Atem bewegen."),
+                     Step(round: Round(part: "Mobilisieren", round: 1, of: 1), work: 30, rest: 15, hint: "Schultern weg von den Ohren, nur so weit wie angenehm.")]
         for r in 1...2 {
-            let round = "Kräftigen · Runde \(r) / 2"
+            let round = Round(part: "Kräftigen", round: r, of: 2)
             steps += [Step(round: round, work: 30, rest: 30, reps: 12, hint: "Becken anheben, ohne ins Hohlkreuz zu gehen."),
                       Step(round: round, work: 30, rest: 30, reps: 8, both: true, hint: "Unteren Rücken am Boden halten.")]
         }
-        steps += [Step(round: "Dehnen · Runde 1 / 1", work: 45, rest: 10, hint: "Rücken lang, Atem fließen lassen."),
-                  Step(round: "Dehnen · Runde 1 / 1", work: 60, rest: 0, hint: "Stirn ablegen, ruhig ausatmen.")]
+        steps += [Step(round: Round(part: "Dehnen", round: 1, of: 1), work: 45, rest: 10, hint: "Rücken lang, Atem fließen lassen."),
+                  Step(round: Round(part: "Dehnen", round: 1, of: 1), work: 60, rest: 0, hint: "Stirn ablegen, ruhig ausatmen.")]
         play(steps)
         assertSessionEnds(within: 60)
     }
@@ -366,9 +414,9 @@ final class WorkoutTeileUITests: XCTestCase {
     func testProgrammOhneTeileZeigtBisherigeRundenzeile() throws {
         launch(delivery: try tabataDelivery())
         XCTAssertTrue(startProgram("Tabata klassisch"), "Programmzeile 'Tabata klassisch' fehlt")
-        let round = app.staticTexts.matching(NSPredicate(format: "label MATCHES 'Runde [0-9]+ / [0-9]+'")).firstMatch
+        let round = roundLabel
         XCTAssertTrue(round.waitForExistence(timeout: 60), "Rundenzeile erscheint nicht")
-        XCTAssertEqual(round.label, "Runde 1 / 4")
+        XCTAssertTrue(Round(part: nil, round: 1, of: 4).matches(round.label), "Rundenzeile zeigt nicht 'Runde 1 / 4': \(round.label)")
         XCTAssertFalse(round.label.contains("·"), "Teilanzeige ohne Teile")
     }
 
@@ -392,9 +440,9 @@ final class WorkoutTeileUITests: XCTestCase {
         }
         XCTAssertTrue(last.exists, "Schritt 12 fehlt im Editor")
         XCTAssertFalse(element("workout.setEditor.phaseRow.12").exists, "Mehr als 12 Schritte im Editor")
-        for part in ["Aufwärmen", "Hauptteil", "Ausklang"] {
-            XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch.exists,
-                           "Teilname '\(part)' im Editor sichtbar")
+        let editorTexts = app.staticTexts.allElementsBoundByIndex.map(\.label)
+        for part in ["Aufwärmen", "Hauptteil", "Ausklang"] {  // Teilnamen aus der Lieferung
+            XCTAssertFalse(editorTexts.contains { $0.contains(part) }, "Teilname '\(part)' im Editor sichtbar")
         }
         for _ in 0..<8 where !(save.exists && save.isHittable) {
             XCTAssertTrue(dragEditorList(up: false), "Keine sichtbare Schrittzeile zum Blaettern im Editor")
@@ -402,7 +450,7 @@ final class WorkoutTeileUITests: XCTestCase {
         save.tap()
         XCTAssertTrue(waitUntilGone(save, timeout: 10), "Programm-Editor schliesst nicht")
         XCTAssertTrue(startProgram("Kraft zu Hause"))
-        XCTAssertTrue(waitForLabel(roundLabel, "Aufwärmen · Runde 1 / 1", timeout: 60), "Teile nach dem Editor verloren: \(roundLabelText)")
+        XCTAssertTrue(waitForRound(Round(part: "Aufwärmen", round: 1, of: 1), timeout: 60), "Teile nach dem Editor verloren: \(roundLabelText)")
     }
 
     // MARK: - Test 9: Ruecknahme (AC-8)

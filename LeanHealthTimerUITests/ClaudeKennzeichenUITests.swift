@@ -10,6 +10,13 @@
 //  ClaudeSpeichernUITests. Alle Bausteine tragen eindeutige ASCII-Namen; der Teardown nimmt sie zurueck
 //  (Paket bzw. itemId) und loescht von Henning geaenderte Programme im Editor.
 //
+//  #234 (D9): Workout-Faelle ohne erzwungene Sprache, Suche nur ueber Kennungen. Die Abwesenheit eines Herkunftshinweises
+//  prueft die Oberflaeche ueber die Abwesenheit der Kennungen (`claudeOrigin.*`, `.claudeBadge`); den Wortlaut je Sprache
+//  ("von Claude"/"from Claude", "Empfohlene Anwendung"/"Recommended Application") prueft
+//  LeanHealthTimerTests/WorkoutSpracheTests.swift (dorthin verlegt: testNoClaudeHintInEnglish). Die zwei Atem-Faelle
+//  (Bereich Meditation, Schnitt 3 #235) starten weiter deutsch; sie stehen in der Ausnahmeliste von
+//  Tests/release/test-234-sprache.sh.
+//
 
 import XCTest
 
@@ -33,7 +40,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
                 guard edit.waitForExistence(timeout: 8) else { continue }
                 for _ in 0..<10 where !edit.isHittable { app.swipeUp() }
                 edit.tap()
-                let delete = app.buttons["Löschen"]
+                let delete = element("workout.setEditor.delete")
                 // Loeschen liegt am Formularende (Lazy-Liste): erst hinscrollen, sonst bleibt das Programm stehen und
                 // die Ruecknahme des Pakets scheitert (CHANGED_ON_IPHONE); die gelieferte Uebung bliebe in der Auswahl (#141).
                 for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
@@ -123,8 +130,9 @@ final class ClaudeKennzeichenUITests: XCTestCase {
 
     // MARK: - Start und Tabs
 
-    private func launch(delivery: String? = nil, language: String = "de", locale: String = "de_DE") {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+    /// `extraArguments`: nur fuer die Atem-Faelle.
+    private func launch(delivery: String? = nil, extraArguments: [String] = []) {
+        app.launchArguments = ["enable-testing"] + extraArguments
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -187,36 +195,49 @@ final class ClaudeKennzeichenUITests: XCTestCase {
 
     // MARK: - Pruefungen (#149: kein Herkunftshinweis)
 
-    /// Zaehlt Elemente im ganzen Baum, deren Beschriftung einen Herkunftshinweis traegt (DE oder EN, ohne Ausnahme).
+    /// Zaehlt Elemente im ganzen Baum mit einer Herkunfts-Kennung (`claudeOrigin.*`, `*.claudeOrigin`, `*.claudeBadge`).
+    /// Der Wortlaut "von Claude"/"from Claude" je Sprache: WorkoutSpracheTests.testKeinHerkunftshinweisImWortlaut.
     private func claudeHintCount() -> Int {
         app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS[c] 'von Claude' OR label CONTAINS[c] 'from Claude'")).count
+            format: "identifier BEGINSWITH 'claudeOrigin.' OR identifier CONTAINS '.claudeOrigin' OR identifier ENDSWITH '.claudeBadge'")).count
+    }
+
+    /// Alle Beschriftungen im Baum (ein Schnappschuss), fuer Abwesenheitspruefungen mit Lieferwerten.
+    private func allLabels() -> [String] {
+        func walk(_ e: XCUIElementSnapshot) -> [String] { [e.label] + e.children.flatMap(walk) }
+        return (try? app.snapshot()).map(walk) ?? []
     }
 
     private func assertNoClaudeHint(_ context: String) {
         XCTAssertEqual(claudeHintCount(), 0, "\(context): kein Hinweis 'von Claude'/'from Claude' erwartet")
     }
 
-    /// Info-Blatt ohne Herkunft: Ueberschrift "Empfohlene Anwendung", optional der Warum-Text von Claude;
-    /// kein Abschnitt "Von Claude", keine Ueberschrift "Warum", kein Paketname, kein Lieferdatum.
-    private func assertInfoSheet(heading: String = "Empfohlene Anwendung", why: String?, package: String? = nil,
-                                 hiddenHeadings: [String] = ["Von Claude", "Warum"]) {
-        scrollUntilHittable(app.staticTexts[heading], "Ueberschrift \(heading)")
-        if let why {
-            let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", why)).firstMatch
-            scrollUntilHittable(text, "Warum-Text von Claude unter \(heading)")
+    /// Info-Blatt ohne Herkunft: Ueberschrift "Empfohlene Anwendung" (`heading`), optional der Warum-Text von Claude
+    /// (`whyElement`, dessen Beschriftung `whyText` enthaelt); kein Abschnitt "Von Claude", keine Ueberschrift "Warum"
+    /// (`hidden`), kein Paketname, kein Lieferdatum.
+    private func assertInfoSheet(heading: XCUIElement, whyElement: XCUIElement?, whyText: String? = nil, package: String? = nil,
+                                 hidden: [XCUIElement] = []) {
+        scrollUntilHittable(heading, "Ueberschrift 'Empfohlene Anwendung'")
+        if let whyElement {
+            scrollUntilHittable(whyElement, "Warum-Text von Claude unter 'Empfohlene Anwendung'")
+            if let whyText { XCTAssertTrue(whyElement.label.contains(whyText), "Warum-Text falsch: \(whyElement.label)") }
         }
-        for hidden in hiddenHeadings {
-            XCTAssertFalse(app.staticTexts[hidden].exists, "Ueberschrift '\(hidden)' darf es nicht mehr geben")
+        for el in hidden {
+            XCTAssertFalse(el.exists, "Ueberschrift '\(el.label)' darf es nicht mehr geben")
         }
         XCTAssertFalse(element("claudeOrigin.deliveredAt").exists, "Zeile 'Geliefert am' darf es nicht mehr geben")
         XCTAssertFalse(element("claudeOrigin.package").exists, "Paketzeile darf es nicht mehr geben")
         XCTAssertFalse(element("claudeOrigin.why").exists, "Abschnitt 'Von Claude' mit Warum darf es nicht mehr geben")
         if let package {
-            XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(
-                format: "label CONTAINS %@", package)).count, 0, "Paketname darf nirgends stehen")
+            XCTAssertFalse(allLabels().contains { $0.contains(package) }, "Paketname darf nirgends stehen")
         }
         assertNoClaudeHint("Info-Blatt")
+    }
+
+    /// Info-Blatt eines Programms: Ueberschrift und Text "Empfohlene Anwendung" ueber ihre Kennungen.
+    private func assertProgramInfoSheet(why: String, package: String) {
+        assertInfoSheet(heading: element("workout.programInfo.recommendedHeading"),
+                        whyElement: element("workout.programInfo.recommendedText"), whyText: why, package: package)
     }
 
     // MARK: - AC-2 und AC-5
@@ -233,7 +254,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Programmzeile traegt noch eine Kapsel")
         assertNoClaudeHint("Programm-Liste")
         info.tap()
-        assertInfoSheet(why: names.why, package: names.packageName)
+        assertProgramInfoSheet(why: names.why, package: names.packageName)
     }
 
     /// Verhalten: Eingebaute Programme tragen keine Kapsel, das gelieferte daneben ebenfalls nicht.
@@ -256,7 +277,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// ihre Info zeigt Claudes Begruendung unter "Empfohlene Anwendung".
     func testBreathRowHasNoBadgeAndInfoShowsWhy() throws {
         let names = makeNames()
-        launch(delivery: mixedDelivery(names))
+        launch(delivery: mixedDelivery(names), extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
         openTab(0)
         assertDelivered(names.breath)
         let info = element("atem.row.\(names.breath).info")
@@ -267,7 +288,9 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         XCTAssertEqual(angepasst.count, 0, "Atem-Zeile darf kein 'angepasst' tragen")
         assertNoClaudeHint("Atem-Liste")
         info.tap()
-        assertInfoSheet(why: names.why, package: names.packageName)
+        assertInfoSheet(heading: app.staticTexts["Empfohlene Anwendung"],
+                        whyElement: app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", names.why)).firstMatch,
+                        package: names.packageName, hidden: [app.staticTexts["Von Claude"], app.staticTexts["Warum"]])
     }
 
     // MARK: - AC-6
@@ -277,13 +300,15 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// aber keinen Abschnitt "Von Claude" und kein "Warum".
     func testBreathMinimalDeliveryStillHasInfoButton() throws {
         let names = makeNames()
-        launch(delivery: minimalBreathDelivery(names))
+        launch(delivery: minimalBreathDelivery(names), extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
         openTab(0)
         assertDelivered(names.breath)
         let info = element("atem.row.\(names.breath).info")
         scrollUntilHittable(info, "Info-Knopf der Atem-Zeile ohne Beschreibung")
         info.tap()
-        assertInfoSheet(why: "Regelmäßiges Üben für beste Ergebnisse.")
+        assertInfoSheet(heading: app.staticTexts["Empfohlene Anwendung"],
+                        whyElement: app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Regelmäßiges Üben für beste Ergebnisse.")).firstMatch,
+                        hidden: [app.staticTexts["Von Claude"], app.staticTexts["Warum"]])
     }
 
     // MARK: - AC-10
@@ -298,9 +323,9 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         let info = element("workout.programRow.\(names.program).info")
         scrollUntilHittable(info, "Info-Knopf der Programmzeile")
         info.tap()
-        let stepInfo = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS %@", names.exercise)).firstMatch
+        let stepInfo = element("workout.programInfo.exerciseName.0")
         scrollUntilHittable(stepInfo, "Schritt-Zeile mit der gelieferten Uebung im Programm-Info")
+        XCTAssertTrue(stepInfo.label.contains(names.exercise), "Schritt-Zeile zeigt nicht die gelieferte Uebung: \(stepInfo.label)")
         stepInfo.tap()
         let effect = element("exerciseDetail.effect")
         XCTAssertTrue(effect.waitForExistence(timeout: 10), "Wirkungstext fehlt beim ersten Tippen")
@@ -308,10 +333,11 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         let instructions = element("exerciseDetail.instructions")
         XCTAssertTrue(instructions.waitForExistence(timeout: 10), "Ausfuehrungstext fehlt")
         XCTAssertTrue(instructions.label.contains(names.instructionsText), "Ausfuehrung falsch: \(instructions.label)")
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'core'")).firstMatch.exists, "Kategorie fehlt")
+        let category = element("exerciseDetail.category")
+        XCTAssertTrue(category.exists && category.label.lowercased().contains("core"), "Kategorie fehlt")  // Lieferwert "core"
         XCTAssertFalse(element("exerciseDetail.claudeOrigin").exists, "Zeile 'Von Claude geliefert am' darf es nicht mehr geben")
         assertNoClaudeHint("Uebungsdetail")
-        XCTAssertFalse(app.staticTexts["Übungsinformationen nicht verfügbar"].exists, "Fallback 'nicht verfuegbar' darf nicht erscheinen")
+        // Fallback "Übungsinformationen nicht verfügbar" ersetzt Wirkung und Ausfuehrung; beide stehen oben (Kennungen).
     }
 
     // MARK: - AC-3
@@ -329,7 +355,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         scrollUntilHittable(edit, "Bearbeiten-Knopf")
         assertNoClaudeHint("Vor dem Bearbeiten")
         edit.tap()
-        let field = app.textFields["Name"].firstMatch
+        let field = element("workout.setEditor.nameField")
         XCTAssertTrue(field.waitForExistence(timeout: 10), "Namensfeld im Programm-Editor fehlt")
         field.tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: ((field.value as? String) ?? "").count))
@@ -340,30 +366,17 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         XCTAssertTrue(waitUntilGone(save), "Programm-Editor schliesst nicht")
         scrollUntilHittable(element("workout.programRow.\(henning).edit"), "Programmzeile nach dem Bearbeiten")
         XCTAssertFalse(element("workout.programRow.\(henning).claudeBadge").exists, "Kapsel nach dem Bearbeiten")
-        let angepasst = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS[c] 'angepasst' AND identifier BEGINSWITH 'workout.programRow.'"))
-        XCTAssertEqual(angepasst.count, 0, "Programmzeile darf kein 'angepasst' tragen")
+        // Kein Zusatz "angepasst": die Zeile traegt nur ihre vier Bausteine (Symbol, Start, Info, Bearbeiten).
+        let rowParts = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "workout.programRow.\(henning).")).allElementsBoundByIndex.map(\.identifier)
+        let extra = Set(rowParts).subtracting(["symbol", "start", "info", "edit"].map { "workout.programRow.\(henning).\($0)" })
+        XCTAssertTrue(extra.isEmpty, "Programmzeile darf kein 'angepasst' tragen: \(extra)")
         assertNoClaudeHint("Nach dem Bearbeiten")
     }
 
     // MARK: - AC-1, AC-2, AC-13
 
-    /// Verhalten: Mit englischer Geraetesprache steht in Atem- und Workout-Liste nirgends "from Claude" (oder
-    /// "von Claude"); die Info zeigt "Recommended Application" mit Claudes Text, ohne "From Claude".
-    func testNoClaudeHintInEnglish() throws {
-        let names = makeNames()
-        launch(delivery: mixedDelivery(names), language: "en", locale: "en_US")
-        openTab(0)
-        assertDelivered(names.breath)
-        assertNoClaudeHint("Atem-Liste (EN)")
-        openTab(1)
-        assertDelivered(names.program)
-        let info = element("workout.programRow.\(names.program).info")
-        scrollUntilHittable(info, "Info-Knopf")
-        XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Kapsel in englischer App")
-        assertNoClaudeHint("Workout-Liste (EN)")
-        info.tap()
-        assertInfoSheet(heading: "Recommended Application", why: names.why, package: names.packageName,
-                        hiddenHeadings: ["From Claude", "Von Claude", "FROM CLAUDE"])
-    }
+    // testNoClaudeHintInEnglish (englische Geraetesprache, kein "from Claude", "Recommended Application") liegt seit #234
+    // auf Unit-Ebene: WorkoutSpracheTests.testKeinHerkunftshinweisImWortlaut und
+    // WorkoutSpracheTests.testEmpfohleneAnwendungJeSprache. Die Listen ohne Kapsel prueft diese Klasse oben.
 }
