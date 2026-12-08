@@ -757,8 +757,9 @@ final class ReminderLieferungUITests: XCTestCase {
         // 1. Lieferung plus Altbestand: alles geplant
         launch(delivery: deliveryString(delivery), diag: true, diskStore: true, resetStore: true, ownReminders: own)
         openSmartRemindersDiag()
-        waitForDiag("Vorher: sechs Claude-Erinnerungen an allen Tagen angemeldet") { lines in
-            claudeIds.allSatisfy { id in lines.filter { $0.itemId == id && $0.week == 1 }.count == 7 }
+        waitForDiag("Vorher: jede der sechs Claude-Erinnerungen angemeldet, hoechstens 60 Anfragen (Systemgrenze)") { lines in
+            lines.count <= 60
+                && claudeIds.allSatisfy { id in lines.contains { $0.itemId == id && $0.week == 1 } }
         }
         app.terminate()
 
