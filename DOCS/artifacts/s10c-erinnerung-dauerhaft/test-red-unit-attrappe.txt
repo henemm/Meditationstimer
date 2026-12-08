@@ -1,0 +1,40 @@
+# Kompilierprobe #243 (2026-12-08 01:14 CET): ReminderLeiterTests gegen eine voruebergehende Test-Attrappe (week=1, expandedRequests = Eingabe), sofort wieder entfernt.
+# Zweck: belegt, dass die Tests ausser den fehlenden Namen kompilieren und ohne Leiter aus dem richtigen Grund scheitern (12/12 rot).
+testDstMarchKeepsLocalTime() Failed
+    XCTAssertGreaterThanOrEqual failed: ("1") is less than ("8") - Leiter zu kurz: 1
+    XCTAssertEqual failed: ("[]") is not equal to ("[Optional(2027), Optional(4), Optional(4), Optional(20), Optional(0)]")
+testDstOctoberKeepsLocalTime() Failed
+    XCTAssertGreaterThanOrEqual failed: ("1") is less than ("8") - Leiter zu kurz: 1
+    Crash: Lean Health Timer at partial apply for implicit closure #2 in XCTAssertEqual<A>(_:_:accuracy:_:file:line:)
+testEngineSchedulesLadderButPlannedStaysOnePerWeekday() Failed
+    XCTAssertGreaterThan failed: ("1") is not greater than ("1") - Leiter fehlt in der Anmeldung
+testIdentifiersToRemoveDropsOrphanLadderIdentifiers() Failed
+    XCTAssertTrue failed - Aufbau: Leiter mit w2
+    XCTAssertLessThan failed: ("1") is not less than ("1") - Aufbau: K schrumpft (1 -> 1)
+    Crash: Lean Health Timer at +[XCTFailableInvocation invokeErrorConventionInvocation:completion:]
+testKFormula() Failed
+    XCTAssertEqual failed: ("1") is not equal to ("52") - R=0, n=1 -> 52
+    XCTAssertEqual failed: ("1") is not equal to ("52")
+    XCTAssertTrue failed - R=0, n=7 -> 8: [1, 1, 1, 1, 1, 1, 1]
+    XCTAssertEqual failed: ("7") is not equal to ("56")
+    XCTAssertEqual failed: ("1") is not equal to ("10")
+    XCTAssertEqual failed: ("1") is not equal to ("5")
+testLadderOrderIsStable() Failed
+    XCTAssertFalse failed - Leiter fehlt
+testMondayDoneYieldsMondaysInOneTwoThreeAndEightWeeks() Failed
+    XCTAssertGreaterThan failed: ("1") is not greater than ("1") - Leiter fehlt: nur 1 Montag-Anfrage(n)
+    XCTAssertTrue failed - Montag [2026, 12, 21, 20, 0] fehlt in der Leiter: [[Optional(2026), Optional(12), Optional(14), Optional(20), Optional(0)]]
+    XCTAssertTrue failed - Montag [2026, 12, 28, 20, 0] fehlt in der Leiter: [[Optional(2026), Optional(12), Optional(14), Optional(20), Optional(0)]]
+    XCTAssertTrue failed - Montag [2027, 2, 1, 20, 0] fehlt in der Leiter: [[Optional(2026), Optional(12), Optional(14), Optional(20), Optional(0)]]
+testNoDuplicateFireDatePerReminderAndDay() Failed
+    XCTAssertGreaterThan failed: ("10") is not greater than ("10") - Leiter fehlt
+testNoDuplicateIdentifiers() Failed
+    XCTAssertTrue failed - Leiter fehlt
+testSixClaudePlusOwnDailyAllDoneStaysWithinBudget() Failed
+    XCTAssertEqual failed: ("49") is not equal to ("56") - R=42, n=7: K=2
+    XCTAssertEqual failed: ("1") is not equal to ("2") - K der ersten Erinnerung
+testTodayStaysCancelledInLadder() Failed
+    XCTAssertGreaterThan failed: ("1") is not greater than ("1") - Leiter fehlt
+testYearEndKeepsLocalTime() Failed
+    XCTAssertGreaterThanOrEqual failed: ("1") is less than ("8") - Leiter zu kurz: 1
+    XCTAssertEqual failed: ("[[Optional(2027), Optional(1), Optional(3), Optional(20), Optional(0)]]") is not equal to ("[[Optional(2027), Optional(1), Optional(3), Optional(20), Optional(0)], [Optional(2

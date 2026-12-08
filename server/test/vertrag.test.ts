@@ -32,7 +32,8 @@ const AREAS = ["meditation", "workout", "habits"];
 const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
 const STEP = /^S([1-9]|1[01])$/;
 // S10b (#238): Nachholschritt von S10; Beispiele s10b-<name>.json und die Angabe-Paare reminder-wirkung-<name>.json.
-const EXAMPLE_STEP = /^S([1-9]|1[01]|10b)$/;
+// S10c (#243): Leiter nach "erledigt"; Beispiele s10c-<name>.json (Paare).
+const EXAMPLE_STEP = /^S([1-9]|1[01]|10[bc])$/;
 const PLACEHOLDER = /^\+[0-9]{1,2}$/;
 // Pflichtfelder der heutigen Form, die eine neue Form ersetzt (Spec „Beispieldatei: genaue Form“)
 const REPLACED_REQUIRED = new Set(["rounds", "steps", "inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds", "mode"]);
@@ -112,7 +113,7 @@ function formProblems(file: string, d: Doc): string[] {
   if (JSON.stringify(base) !== JSON.stringify([...KEYS].sort())) p.push(`${file}: Schlüssel ${keys.join(",")} statt genau ${KEYS.join(",")} (dazu nur ${PAIR_KEYS.join(", ")})`);
   if (typeof d.description !== "string" || d.description.trim() === "") p.push(`${file}: description ist kein Text`);
   if (d.formatVersion !== 2) p.push(`${file}: formatVersion ist nicht die Zahl 2`);
-  if (typeof d.step !== "string" || !EXAMPLE_STEP.test(d.step)) p.push(`${file}: step ist nicht S1 bis S11 (oder S10b)`);
+  if (typeof d.step !== "string" || !EXAMPLE_STEP.test(d.step)) p.push(`${file}: step ist nicht S1 bis S11 (oder S10b, S10c)`);
   if (!AREAS.includes(d.area)) p.push(`${file}: area ist nicht meditation, workout oder habits`);
   if (!TOOLS.includes(d.tool)) p.push(`${file}: tool ist kein Lieferwerkzeug`);
   if (typeof d.deliverableToday !== "boolean") p.push(`${file}: deliverableToday ist kein Wahrheitswert`);
@@ -123,7 +124,7 @@ function formProblems(file: string, d: Doc): string[] {
     for (const k of ["kind", "revision", "itemId"]) if (k in input) p.push(`${file}: input hat „${k}“ auf oberster Ebene`);
     if (typeof input.why !== "string" || input.why.length < 1 || input.why.length > 300) p.push(`${file}: input.why fehlt oder ist nicht 1 bis 300 Zeichen`);
   }
-  const m = /^(zusatz-)?s([0-9]+b?)-[^/]+\.json$/.exec(file);
+  const m = /^(zusatz-)?s([0-9]+[bc]?)-[^/]+\.json$/.exec(file);
   if (/^reminder-wirkung-[^/]+\.json$/.test(file)) {
     // S10b (#238): Angabe-Paare tragen den Namen ihrer valid/-Kopie, nur als Paar mit delivery
     if (d.step !== "S10b") p.push(`${file}: Angabe-Paar mit step ${d.step} statt S10b`);

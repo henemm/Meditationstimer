@@ -1,0 +1,17 @@
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+    Gegenprobe 1 (Lieferprobe s5 entfernt): AC-4 FAIL wie erwartet
+    Gegenprobe 2 (Zeile rhythm in Gemeinsame Begriffe entfernt): AC-2 FAIL wie erwartet
+    Gegenprobe 3 (Baustein Stille zusätzlich in Workout): AC-3 FAIL wie erwartet
+    Gegenprobe 4 (ADR-Nachtrag entfernt): AC-7 FAIL wie erwartet
+    Gegenprobe 5 (Name description fehlt im Dokument): AC-5 FAIL wie erwartet
+    Gegenprobe 6 (BASE=gibt-es-nicht): AC-6 FAIL wie erwartet
+    Gegenprobe 6 (BASE=gibt-es-nicht): AC-9 FAIL wie erwartet
+    Gegenprobe 7 (unveränderter Baum): Exit 0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed

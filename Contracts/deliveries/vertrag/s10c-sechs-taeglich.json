@@ -1,0 +1,208 @@
+{
+  "description": "Sechs tägliche Erinnerungen von Claude (Grenze): Ist eine davon heute erledigt, bekommt nur sie eine Leiter, und die Planung bleibt im Budget von 60 Mitteilungen (S10c, AC-3).",
+  "formatVersion": 2,
+  "step": "S10c",
+  "area": "meditation",
+  "tool": "reminder_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Abendruhe 6",
+    "message": "Zeit für Abendruhe 6.",
+    "time": "21:15",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "lookbackHours": 12,
+    "target": {
+      "type": "meditation",
+      "itemId": "claude.abendruhe-6"
+    },
+    "why": "Sechs tägliche Erinnerungen, eine davon an Abendruhe 6 am Abend."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "7c2e4a10-3b5d-4f6e-8a9b-243000000003",
+    "source": "claude",
+    "createdAt": "2026-12-08T09:10:00Z",
+    "why": "Sechs tägliche Erinnerungen, eine davon an Abendruhe 6 am Abend.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.abendruhe-6",
+        "revision": 1,
+        "name": "Abendruhe 6",
+        "symbol": "🌙",
+        "description": "Sechs Minuten still sitzen am Abend.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Still sitzen",
+            "seconds": 360,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      },
+      {
+        "kind": "breath",
+        "itemId": "claude.tagesmitte-8",
+        "revision": 1,
+        "name": "Tagesmitte 8",
+        "symbol": "☀️",
+        "description": "Acht Minuten still sitzen zur Mitte des Tages.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Still sitzen",
+            "seconds": 480,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.abendruhe-6-taeglich",
+        "revision": 1,
+        "title": "Abendruhe 6",
+        "message": "Zeit für Abendruhe 6.",
+        "time": "21:15",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.abendruhe-6"
+        }
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.tagesmitte-8-taeglich-1",
+        "revision": 1,
+        "title": "Tagesmitte 8",
+        "message": "Zeit für Tagesmitte 8.",
+        "time": "07:00",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.tagesmitte-8"
+        }
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.tagesmitte-8-taeglich-2",
+        "revision": 1,
+        "title": "Tagesmitte 8",
+        "message": "Zeit für Tagesmitte 8.",
+        "time": "09:30",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.tagesmitte-8"
+        }
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.tagesmitte-8-taeglich-3",
+        "revision": 1,
+        "title": "Tagesmitte 8",
+        "message": "Zeit für Tagesmitte 8.",
+        "time": "12:30",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.tagesmitte-8"
+        }
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.tagesmitte-8-taeglich-4",
+        "revision": 1,
+        "title": "Tagesmitte 8",
+        "message": "Zeit für Tagesmitte 8.",
+        "time": "15:00",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.tagesmitte-8"
+        }
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.tagesmitte-8-taeglich-5",
+        "revision": 1,
+        "title": "Tagesmitte 8",
+        "message": "Zeit für Tagesmitte 8.",
+        "time": "18:00",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.tagesmitte-8"
+        }
+      }
+    ]
+  }
+}

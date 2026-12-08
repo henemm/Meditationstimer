@@ -1,0 +1,31 @@
+# TDD RED #243 Unit (2026-12-08 01:14 CET): Kompilierfehler wegen fehlender Schnittstelle (gueltiges RED)
+# Aufruf: xcodebuild test ... -only-testing:LeanHealthTimerTests/ReminderLeiterTests
+LeanHealthTimerTests/ReminderLeiterTests.swift:105:29: error: type 'SmartReminderEngine' has no member 'expandedRequests'
+LeanHealthTimerTests/ReminderLeiterTests.swift:109:106: error: extra argument 'week' in call
+LeanHealthTimerTests/ReminderLeiterTests.swift:109:106: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:114:73: error: instance method 'sorted(using:)' requires the types 'PlannedReminderRequest' and '((_, _) -> Bool).Compared' be equivalent
+LeanHealthTimerTests/ReminderLeiterTests.swift:114:73: error: type '(_, _) -> Bool' cannot conform to 'SortComparator' [#ProtocolTypeNonConformance]
+LeanHealthTimerTests/ReminderLeiterTests.swift:114:80: error: cannot infer type of closure parameter '$0' without a type annotation
+LeanHealthTimerTests/ReminderLeiterTests.swift:114:80: error: cannot infer type of closure parameter '$1' without a type annotation
+LeanHealthTimerTests/ReminderLeiterTests.swift:125:42: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:148:36: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:155:107: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:155:78: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:162:40: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:193:43: error: type 'SmartReminderEngine' has no member 'expandedRequests'
+LeanHealthTimerTests/ReminderLeiterTests.swift:223:41: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:233:41: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:256:29: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:261:32: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:296:27: error: instance method 'contains' requires the types 'PlannedReminderRequest' and '((_) -> Bool).Element' be equivalent
+LeanHealthTimerTests/ReminderLeiterTests.swift:296:27: error: type '(_) -> Bool' cannot conform to 'Collection' [#ProtocolTypeNonConformance]
+LeanHealthTimerTests/ReminderLeiterTests.swift:296:36: error: cannot infer type of closure parameter '$0' without a type annotation
+LeanHealthTimerTests/ReminderLeiterTests.swift:393:51: error: value of type 'PlannedReminderRequest' has no member 'week'
+LeanHealthTimerTests/ReminderLeiterTests.swift:395:32: error: value of type 'SmartReminderEngine' has no member 'lastScheduledRequests'
+LeanHealthTimerTests/ReminderLeiterTests.swift:396:55: error: type 'SmartReminderEngine' has no member 'expandedRequests'
+# Fehlende Namen (Zusammenfassung):
+   1 extra argument 'week'
+   3 has no member 'expandedRequests'
+   1 has no member 'lastScheduledRequests'
+  11 has no member 'week'
+** TEST FAILED **

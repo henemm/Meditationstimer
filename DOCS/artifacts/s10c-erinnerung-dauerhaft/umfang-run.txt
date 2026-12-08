@@ -1,0 +1,17 @@
+     36  Meditationstimer iOS/SmartReminderEngine.swift
+     7  Meditationstimer iOS/SmartRemindersView.swift
+     App-Code gesamt: 43 hinzugefügte Zeilen (Grenze 250)
+ok   App-Code geändert
+ok   Umfang höchstens 250 Zeilen
+ok   keine weitere App-Datei geändert
+ok   unverändert: Services/TrackerSchema.swift
+ok   unverändert: Services/TrackerModels.swift
+ok   unverändert: Meditationstimer-iOS-Info.plist
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+ok   unverändert: DOCS/vertrag/felder.json
+ok   Paar vorhanden: Contracts/deliveries/vertrag/s10c-abendruhe-taeglich.json
+ok   Paar vorhanden: Contracts/deliveries/vertrag/s10c-sechs-taeglich.json
+ok   ReminderLeiterTests.swift vorhanden
+ok   ReminderLieferungUITests.swift: Lieferprobe aus vertrag/s10c
+ok   lieferformat.md: Leiter-Absatz
+ALLE PRÜFUNGEN BESTANDEN

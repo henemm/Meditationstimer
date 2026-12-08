@@ -604,12 +604,16 @@ private struct ReminderDiagnosis: View {
         let pending = await UNUserNotificationCenter.current().pendingNotificationRequests()
             .filter { $0.identifier.hasPrefix("activity-reminder-") }.sorted { $0.identifier < $1.identifier }
         let registered: [String] = pending.compactMap { p in
-            let parts = p.identifier.dropFirst("activity-reminder-".count).split(separator: "-")
-            guard let day = parts.last, let id = UUID(uuidString: parts.dropLast().joined(separator: "-")),
+            var parts = p.identifier.dropFirst("activity-reminder-".count).split(separator: "-")
+            // #243: Leiterstufe "-w<k>" abtrennen; Wochentag-Feld dann "<wochentag>+w<k>"
+            let week = parts.last.flatMap { $0.hasPrefix("w") ? Int($0.dropFirst()) : nil }
+            if week != nil { parts.removeLast() }
+            guard let last = parts.last, let id = UUID(uuidString: parts.dropLast().joined(separator: "-")),
                   let trigger = p.trigger as? UNCalendarNotificationTrigger else { return nil }
             let itemId = reminders.first { $0.id == id }?.claude?.itemId
             let next = trigger.nextTriggerDate().map { ISO8601DateFormatter().string(from: $0) } ?? "-"
-            return line(itemId, String(day), trigger.dateComponents.hour ?? 0, trigger.dateComponents.minute ?? 0,
+            let day = String(last) + (week.map { "+w\($0)" } ?? "")
+            return line(itemId, day, trigger.dateComponents.hour ?? 0, trigger.dateComponents.minute ?? 0,
                         p.content.body, p.content.userInfo["target"] as? [String: String],
                         cancelled: !trigger.repeats, next: next)
         }

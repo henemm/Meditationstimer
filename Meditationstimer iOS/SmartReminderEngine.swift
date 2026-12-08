@@ -30,6 +30,8 @@ public final class SmartReminderEngine {
     private let contextProvider: (() -> ReminderPlanContext)?
     /// Zuletzt geplante Anfragen (synchron in `scheduleNotifications()` gesetzt) und Zahl der Planungsläufe.
     private(set) var lastPlannedRequests: [PlannedReminderRequest] = []
+    /// #243: tatsaechlich angemeldete Anfragen (Woche 1 plus Leiter aus `expandedRequests`), synchron gesetzt.
+    private(set) var lastScheduledRequests: [PlannedReminderRequest] = []
     private(set) var planRunCount = 0
 
     init(nowProvider: @escaping () -> Date = Date.init, defaults: UserDefaults = .standard,
@@ -386,10 +388,13 @@ public final class SmartReminderEngine {
         // 2. #178/#238: Planung synchron (Ziel geloescht: keine; heute erledigt/storniert vor der Ausloesung: Folgewoche)
         var context = contextProvider?() ?? Self.liveContext(defaults: defaults)
         context.cancelled = cancelled
-        let requests = Self.plannedRequests(reminders, context: context, now: nowProvider(), calendar: .current)
-        lastPlannedRequests = requests
+        let now = nowProvider()
+        lastPlannedRequests = Self.plannedRequests(reminders, context: context, now: now, calendar: .current)
+        // #243: Einmal-Anfragen werden zur Leiter der Folgewochen (Budget 60)
+        let requests = Self.expandedRequests(lastPlannedRequests, now: now, calendar: .current)
+        lastScheduledRequests = requests
         let snapshot = reminders
-        let planned = requests.map { Self.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday) }
+        let planned = requests.map { Self.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday, week: $0.week) }
         logger.info("🔄 Scheduling \(requests.count) planned request(s)...")
 
         // 3. Idempotent: nur nicht mehr geplante Kennungen entfernen, der Rest wird per `add` (gleiche Kennung) ersetzt
@@ -416,7 +421,7 @@ public final class SmartReminderEngine {
         content.userInfo = Self.notificationUserInfo(for: reminder)
         let when = planned.oneShotDate.map { Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: $0) }
             ?? DateComponents(hour: planned.hour, minute: planned.minute, weekday: planned.weekday.calendarWeekday)
-        let identifier = Self.notificationIdentifier(reminderId: reminder.id, weekday: planned.weekday)
+        let identifier = Self.notificationIdentifier(reminderId: reminder.id, weekday: planned.weekday, week: planned.week)
         let request = UNNotificationRequest(identifier: identifier, content: content,
                                             trigger: UNCalendarNotificationTrigger(dateMatching: when,
                                                                                    repeats: planned.oneShotDate == nil))
@@ -452,6 +457,8 @@ struct PlannedReminderRequest: Equatable {
     let cancelledToday: Bool
     /// #238: nil = wiederholend; sonst Datum der Einmal-Anfrage (naechste Ausloesung + 7 Tage).
     var oneShotDate: Date? = nil
+    /// #243: 1 = Anfrage aus `plannedRequests`, k >= 2 = Leiterstufe (Woche k derselben Einmal-Anfrage).
+    var week: Int = 1
 }
 
 extension SmartReminderEngine {
@@ -491,9 +498,31 @@ extension SmartReminderEngine {
         }
     }
 
-    /// Kennung der Mitteilung, fuer wiederholende und Einmal-Anfrage gleich (#238).
-    static func notificationIdentifier(reminderId: UUID, weekday: Weekday) -> String {
-        "activity-reminder-\(reminderId.uuidString)-\(weekday.rawValue)"
+    /// Kennung der Mitteilung, fuer wiederholende und Einmal-Anfrage gleich (#238); Leiterstufe k >= 2 mit `-w<k>` (#243).
+    static func notificationIdentifier(reminderId: UUID, weekday: Weekday, week: Int = 1) -> String {
+        "activity-reminder-\(reminderId.uuidString)-\(weekday.rawValue)" + (week >= 2 ? "-w\(week)" : "")
+    }
+
+    /// #243 (rein): Leiter der Einmal-Anfragen. R = wiederholende, n = Einmal-Anfragen; K = clamp((budget - R) / n, 1, maxWeeks).
+    /// Ausgabe: `planned` unveraendert (Woche 1), dann Woche 2, 3, ... bis K, je in der Reihenfolge der Einmal-Anfragen.
+    static func expandedRequests(_ planned: [PlannedReminderRequest], now: Date, calendar: Calendar,
+                                 budget: Int = 60, maxWeeks: Int = 52) -> [PlannedReminderRequest] {
+        let shots = planned.filter { $0.oneShotDate != nil }
+        guard !shots.isEmpty else { return planned }
+        let repeating = planned.count - shots.count
+        let k = max(1, min((budget - repeating) / shots.count, maxWeeks))
+        guard k >= 2 else { return planned }
+        let ladder = (2...k).flatMap { week in
+            shots.compactMap { shot -> PlannedReminderRequest? in
+                guard let base = shot.oneShotDate,
+                      let date = calendar.date(byAdding: .weekOfYear, value: week - 1, to: base) else { return nil }
+                var copy = shot
+                copy.oneShotDate = date
+                copy.week = week
+                return copy
+            }
+        }
+        return planned + ladder
     }
 
     /// Idempotentes Neuplanen (#238): nur `activity-reminder-*`-Kennungen, die nicht neu geplant werden.
