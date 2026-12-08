@@ -13,6 +13,10 @@
 //  Zugaenglichkeitsbaum an. Programme/Uebungen bleiben im Simulator; der Teardown nimmt Pakete zurueck und loescht
 //  von Henning geaenderte Programme.
 //
+//  #234 (D9): ohne erzwungene Sprache, Suche nur ueber Kennungen. Die Abwesenheit eines Herkunftshinweises prueft die
+//  Oberflaeche ueber die Abwesenheit der Kennungen (`claudeOrigin.*`, `.claudeBadge`); den Wortlaut je Sprache
+//  ("von Claude"/"from Claude", englische Fassung des Eintrags) prueft LeanHealthTimerTests/WorkoutSpracheTests.swift.
+//
 
 import XCTest
 
@@ -36,7 +40,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
                 guard edit.waitForExistence(timeout: 8) else { continue }
                 for _ in 0..<10 where !edit.isHittable { app.swipeUp() }
                 edit.tap()
-                let delete = app.buttons["Löschen"]
+                let delete = element("workout.setEditor.delete")
                 // Loeschen liegt am Formularende (Lazy-Liste): erst hinscrollen, sonst bleibt das Programm stehen und
                 // die Ruecknahme des Pakets scheitert (CHANGED_ON_IPHONE); die gelieferte Uebung bliebe in der Auswahl (#141).
                 for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
@@ -110,8 +114,8 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - Start, Navigation, Helfer
 
-    private func launch(delivery: String? = nil, language: String = "de", locale: String = "de_DE") {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+    private func launch(delivery: String? = nil) {
+        app.launchArguments = ["enable-testing"]
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -176,11 +180,11 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         XCTAssertTrue(element("workout.setEditor.save").waitForExistence(timeout: 15), "Programm-Editor oeffnet nicht")
     }
 
-    /// Oeffnet im Programm-Editor einen neuen Schritt (Knopf "Uebung hinzufuegen" / "Add Exercise").
-    private func openNewStepEditor(add: String = "Übung hinzufügen") {
-        let button = app.buttons[add]
+    /// Oeffnet im Programm-Editor einen neuen Schritt (Knopf "Uebung hinzufuegen", `workout.setEditor.addExercise`).
+    private func openNewStepEditor() {
+        let button = element("workout.setEditor.addExercise")
         for _ in 0..<10 where !(button.exists && button.isHittable) { app.swipeUp() }
-        XCTAssertTrue(button.waitForExistence(timeout: 10), "Knopf '\(add)' fehlt")
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "Knopf 'Übung hinzufügen' fehlt")
         button.tap()
         XCTAssertTrue(element("workout.phaseEditor.save").waitForExistence(timeout: 10), "Schrittdialog oeffnet nicht")
     }
@@ -250,15 +254,16 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         return (ids, sawOwn)
     }
 
-    /// Kein Element im ganzen Baum traegt einen Herkunftshinweis (DE oder EN), ohne Ausnahme (#149).
+    /// Kein Element im ganzen Baum traegt eine Herkunfts-Kennung (#149): `claudeOrigin.*` oder `*.claudeBadge`.
+    /// Der Wortlaut "von Claude"/"from Claude" je Sprache: WorkoutSpracheTests.testKeinHerkunftshinweisImWortlaut.
     private func assertNoClaudeHint(_ context: String) {
         let hints = app.descendants(matching: .any).matching(NSPredicate(
-            format: "label CONTAINS[c] 'von Claude' OR label CONTAINS[c] 'from Claude'"))
+            format: "identifier BEGINSWITH 'claudeOrigin.' OR identifier CONTAINS '.claudeOrigin' OR identifier ENDSWITH '.claudeBadge'"))
         XCTAssertEqual(hints.count, 0, "\(context): kein Hinweis 'von Claude'/'from Claude' erwartet")
     }
 
     private func renameInOpenProgramEditor(to newName: String) {
-        let field = app.textFields["Name"].firstMatch
+        let field = element("workout.setEditor.nameField")
         XCTAssertTrue(field.waitForExistence(timeout: 10), "Namensfeld im Programm-Editor fehlt")
         field.tap()
         let current = (field.value as? String) ?? ""
@@ -266,11 +271,10 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         field.typeText(newName)
     }
 
-    private func openMenuWithNewStep(delivery: String?, language: String = "de", locale: String = "de_DE",
-                                     add: String = "Übung hinzufügen", program: String) {
-        launch(delivery: delivery, language: language, locale: locale)
+    private func openMenuWithNewStep(delivery: String?, program: String) {
+        launch(delivery: delivery)
         openProgramEditor(program)
-        openNewStepEditor(add: add)
+        openNewStepEditor()
         openPicker()
     }
 
@@ -306,7 +310,6 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
         let shown = shownSelection()
         XCTAssertTrue(shown.contains(names.exercise), "Feld 'Name' zeigt nicht die gelieferte Uebung: \(shown)")
-        XCTAssertFalse(shown.contains("von Claude"), "Feld 'Name' zeigt einen Herkunftshinweis: \(shown)")
         assertNoClaudeHint("Schrittdialog nach der Wahl")
         XCTAssertFalse(element("workout.phaseEditor.ownNameField").exists, "Namensfeld darf bei Auswahl nicht erscheinen")
 
@@ -330,7 +333,6 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         openStepEditor(row: 0)
         let shown = shownSelection()
         XCTAssertTrue(shown.contains(names.exercise), "Picker-Wert zeigt nicht den Namen der Uebung: \(shown)")
-        XCTAssertFalse(shown.contains("von Claude"), "Picker-Wert zeigt einen Herkunftshinweis: \(shown)")
         assertNoClaudeHint("Schrittdialog mit bestehendem Schritt")
         XCTAssertFalse(element("workout.phaseEditor.ownNameField").exists, "Namensfeld darf nicht erscheinen")
     }
@@ -378,7 +380,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         XCTAssertEqual(ownName.value as? String, names.exercise, "Name der zurueckgezogenen Uebung nicht erhalten")
         let shown = shownSelection()
         XCTAssertFalse(shown.isEmpty, "Picker ist leer")
-        XCTAssertFalse(shown.contains("von Claude"), "Picker zeigt noch den Claude-Eintrag: \(shown)")
+        XCTAssertFalse(shown.contains(names.exercise), "Picker zeigt noch den Claude-Eintrag: \(shown)")
 
         let phaseSave = element("workout.phaseEditor.save")
         phaseSave.tap()
@@ -390,17 +392,8 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - AC-12
 
-    /// Verhalten (#149): Auch auf Englisch steht der Eintrag nur mit dem Namen da, ohne "from Claude".
-    func testEintragIstEnglischLokalisiert() throws {
-        let names = makeNames()
-        openMenuWithNewStep(delivery: delivery(names, program: true), language: "en", locale: "en_US",
-                            add: "Add Exercise", program: names.program)
-        let option = element(names.optionId)
-        XCTAssertTrue(option.waitForExistence(timeout: 10), "Option \(names.optionId) fehlt im Menue")
-        XCTAssertEqual(option.label, names.exercise)
-        XCTAssertFalse(option.label.contains("from Claude"), "Englischer Zusatz im Menue")
-        assertNoClaudeHint("Uebungsauswahl (EN)")
-    }
+    // testEintragIstEnglischLokalisiert (englische Fassung ohne "from Claude") liegt seit #234 auf Unit-Ebene:
+    // WorkoutSpracheTests.testGelieferteUebungEnglischOhneZusatz.
 
     // MARK: - AC-13
 

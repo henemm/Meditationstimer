@@ -1,0 +1,213 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-anhalte-tabelle.json: Anhalte-Tabelle: fünf Abschnitte mit eigenem Muster und eigener Rundenzahl, 395 s (S2, #180).",
+  "formatVersion": 2,
+  "step": "S2",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections"
+  ],
+  "input": {
+    "name": "Anhalte-Tabelle",
+    "symbol": "⏱️",
+    "description": "Fünf Abschnitte, das Halten nach dem Einatmen wird länger.",
+    "sections": [
+      {
+        "inhaleSeconds": 4,
+        "holdInSeconds": 10,
+        "exhaleSeconds": 6,
+        "rounds": 4
+      },
+      {
+        "inhaleSeconds": 4,
+        "holdInSeconds": 15,
+        "exhaleSeconds": 6,
+        "rounds": 3
+      },
+      {
+        "inhaleSeconds": 4,
+        "holdInSeconds": 20,
+        "exhaleSeconds": 6,
+        "rounds": 3
+      },
+      {
+        "inhaleSeconds": 4,
+        "holdInSeconds": 25,
+        "exhaleSeconds": 6,
+        "rounds": 2
+      },
+      {
+        "inhaleSeconds": 4,
+        "holdInSeconds": 30,
+        "exhaleSeconds": 6,
+        "rounds": 2
+      }
+    ],
+    "why": "Anhalte-Training in Stufen, wie besprochen."
+  },
+  "delivery": {
+    "why": "Anhalte-Training in Stufen, wie besprochen.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Anhalte-Tabelle",
+        "itemId": "claude.zusatz-s2-anhalte-tabelle",
+        "symbol": "⏱️",
+        "revision": 1,
+        "sections": [
+          {
+            "rounds": 4,
+            "exhaleSeconds": 6,
+            "holdInSeconds": 10,
+            "inhaleSeconds": 4
+          },
+          {
+            "rounds": 3,
+            "exhaleSeconds": 6,
+            "holdInSeconds": 15,
+            "inhaleSeconds": 4
+          },
+          {
+            "rounds": 3,
+            "exhaleSeconds": 6,
+            "holdInSeconds": 20,
+            "inhaleSeconds": 4
+          },
+          {
+            "rounds": 2,
+            "exhaleSeconds": 6,
+            "holdInSeconds": 25,
+            "inhaleSeconds": 4
+          },
+          {
+            "rounds": 2,
+            "exhaleSeconds": 6,
+            "holdInSeconds": 30,
+            "inhaleSeconds": 4
+          }
+        ],
+        "description": "Fünf Abschnitte, das Halten nach dem Einatmen wird länger."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235004"
+  },
+  "variants": [
+    {
+      "name": "rounds-1",
+      "change": {
+        "path": "sections.0.rounds",
+        "value": 1
+      },
+      "delivery": {
+        "why": "Anhalte-Training in Stufen, wie besprochen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Anhalte-Tabelle",
+            "itemId": "claude.zusatz-s2-anhalte-tabelle",
+            "symbol": "⏱️",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 1,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 10,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 3,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 3,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 20,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 2,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 25,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 2,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 30,
+                "inhaleSeconds": 4
+              }
+            ],
+            "description": "Fünf Abschnitte, das Halten nach dem Einatmen wird länger."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235004"
+      }
+    },
+    {
+      "name": "display-circle",
+      "change": {
+        "path": "display",
+        "value": "circle"
+      },
+      "delivery": {
+        "why": "Anhalte-Training in Stufen, wie besprochen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Anhalte-Tabelle",
+            "itemId": "claude.zusatz-s2-anhalte-tabelle",
+            "symbol": "⏱️",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 4,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 10,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 3,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 3,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 20,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 2,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 25,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 2,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 30,
+                "inhaleSeconds": 4
+              }
+            ],
+            "description": "Fünf Abschnitte, das Halten nach dem Einatmen wird länger."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235004"
+      }
+    }
+  ]
+}

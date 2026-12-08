@@ -231,5 +231,99 @@ final class LiveActivityContentStateTests: XCTestCase {
             XCTAssertTrue(names.contains(name), "Feld \(name) fehlt in den Kopien: \(names)")
         }
     }
+
+    // MARK: - #235 AC-S3-8: Uebergabe an ActivityKit ueber eine reine Funktion
+    //
+    //  Neue API (baut der Developer): `LiveActivityController.contentState(endDate:phase:ownerId:isPaused:phaseEndDate:step:)`
+    //  (`nonisolated static`) -> `MeditationAttributes.ContentState`; `start` und `update` bauen nur noch darueber.
+    //  Schrittfelder fuer Atem kommen aus dem bestehenden `LiveStepFields.breath(spec:cursor:label:phaseStart:)`.
+
+    private let atemStart = Date(timeIntervalSince1970: 1_800_000_000)
+
+    /// Atemfolge: 2 Runden 4-0-4-0, danach Halten bis Tippen, danach 1 Runde 4-0-4-0.
+    private func atemSpec() -> FlowSpec {
+        let breath = AtemView.BreathSection(inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, rounds: 2)
+        let hold = AtemView.BreathSection(inhale: 0, holdIn: 0, exhale: 0, holdOut: 0, rounds: 1, untilTap: true)
+        let last = AtemView.BreathSection(inhale: 4, holdIn: 0, exhale: 4, holdOut: 0, rounds: 1)
+        let preset = AtemView.Preset(name: "Probe 235", emoji: "🫁", inhale: 4, holdIn: 0, exhale: 4, holdOut: 0,
+                                     repetitions: 2, sections: [breath, hold, last])
+        return FlowSpec(preset)
+    }
+
+    private func assertStepFields(_ state: MeditationAttributes.ContentState, _ fields: LiveStepFields,
+                                  file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(state.stepLabel, fields.stepLabel, "stepLabel", file: file, line: line)
+        XCTAssertEqual(state.stepKind, fields.stepKind, "stepKind", file: file, line: line)
+        XCTAssertEqual(state.stepReps, fields.stepReps, "stepReps", file: file, line: line)
+        XCTAssertEqual(state.stepStartDate, fields.stepStartDate, "stepStartDate", file: file, line: line)
+        XCTAssertEqual(state.stepElapsed, fields.stepElapsed, "stepElapsed", file: file, line: line)
+        XCTAssertEqual(state.totalOpen, fields.totalOpen, "totalOpen", file: file, line: line)
+    }
+
+    /// Verhalten: Ein zaehlender Atem-Schritt kommt mit Sitzungsende, Abschnittsende und allen Schrittfeldern an.
+    func testContentStateZaehlenderAtemSchritt() {
+        let step = LiveStepFields.breath(spec: atemSpec(), cursor: FlowCursor(section: 0, round: 0, step: 0),
+                                         label: "Abschnitt 1", phaseStart: atemStart)
+        XCTAssertEqual(step.fields.stepKind, "timed")
+        let state = LiveActivityController.contentState(endDate: step.sessionEnd, phase: 1, ownerId: "AtemTab",
+                                                        isPaused: false, phaseEndDate: step.sectionEnd, step: step.fields)
+        XCTAssertEqual(state.endDate, step.sessionEnd)
+        XCTAssertEqual(state.phase, 1)
+        XCTAssertEqual(state.ownerId, "AtemTab")
+        XCTAssertFalse(state.isPaused)
+        XCTAssertEqual(state.phaseEndDate, step.sectionEnd)
+        assertStepFields(state, step.fields)
+        XCTAssertEqual(state.stepLabel, "Abschnitt 1")
+        XCTAssertEqual(state.totalOpen, true, "danach folgt noch ein Halten bis Tippen")
+    }
+
+    /// Verhalten: Halten bis Tippen kommt als `hold` mit Startzeit an (zaehlt hoch), `totalOpen` gesetzt.
+    func testContentStateHaltenBisTippen() {
+        let phaseStart = atemStart.addingTimeInterval(16)
+        let step = LiveStepFields.breath(spec: atemSpec(), cursor: FlowCursor(section: 1, round: 0, step: 0),
+                                         label: "Halten", phaseStart: phaseStart)
+        let state = LiveActivityController.contentState(endDate: step.sessionEnd, phase: 1, ownerId: "AtemTab",
+                                                        isPaused: false, phaseEndDate: step.sectionEnd, step: step.fields)
+        assertStepFields(state, step.fields)
+        XCTAssertEqual(state.stepKind, "hold")
+        XCTAssertEqual(state.stepStartDate, phaseStart)
+        XCTAssertEqual(state.totalOpen, true)
+        XCTAssertNil(state.stepReps)
+        XCTAssertFalse(state.isPaused)
+    }
+
+    /// Verhalten: Pausiert kommt `isPaused` an, Schrittfelder (samt eingefrorener Zeit) bleiben erhalten.
+    func testContentStatePausiert() {
+        let step = LiveStepFields.breath(spec: atemSpec(), cursor: FlowCursor(section: 1, round: 0, step: 0),
+                                         label: "Halten", phaseStart: atemStart)
+        var fields = step.fields
+        fields.stepElapsed = 42
+        let paused = LiveActivityController.contentState(endDate: step.sessionEnd, phase: 2, ownerId: nil,
+                                                         isPaused: true, phaseEndDate: nil, step: fields)
+        XCTAssertTrue(paused.isPaused)
+        XCTAssertEqual(paused.phase, 2)
+        XCTAssertNil(paused.ownerId)
+        XCTAssertNil(paused.phaseEndDate)
+        XCTAssertEqual(paused.stepElapsed, 42)
+        assertStepFields(paused, fields)
+    }
+
+    /// Verhalten: Gleiche Eingabe ergibt denselben Zustand (Start und Aktualisierung bauen ueber dieselbe Funktion);
+    /// ohne Schrittfelder entsteht der heutige Zustand ohne Schrittangaben.
+    func testStartUndUpdateNutzenDieselbeFunktion() {
+        let step = LiveStepFields.breath(spec: atemSpec(), cursor: FlowCursor(section: 2, round: 0, step: 1),
+                                         label: "Abschnitt 3", phaseStart: atemStart)
+        let first = LiveActivityController.contentState(endDate: step.sessionEnd, phase: 1, ownerId: "AtemTab",
+                                                        isPaused: false, phaseEndDate: step.sectionEnd, step: step.fields)
+        let second = LiveActivityController.contentState(endDate: step.sessionEnd, phase: 1, ownerId: "AtemTab",
+                                                         isPaused: false, phaseEndDate: step.sectionEnd, step: step.fields)
+        XCTAssertEqual(first, second)
+        XCTAssertEqual(first.totalOpen, false, "nach dem letzten Halten ist die Sitzungszeit wieder bekannt")
+
+        let plain = LiveActivityController.contentState(endDate: atemStart, phase: 1, ownerId: "OffenTab",
+                                                        isPaused: false, phaseEndDate: nil, step: .none)
+        XCTAssertEqual(plain, MeditationAttributes.ContentState(endDate: atemStart, phase: 1, ownerId: "OffenTab",
+                                                                isPaused: false, phaseEndDate: nil))
+    }
 }
 #endif

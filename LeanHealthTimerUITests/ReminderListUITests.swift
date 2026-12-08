@@ -3,26 +3,31 @@
 //  LeanHealthTimerUITests
 //
 //  Erinnerungsliste (Einstellungen -> Smart Reminders).
-//  Urspruenglich TDD RED #61 Runde 61-3 (Zielwahl "Beim Antippen öffnen"). Mit #178 (S10/11, Epic #160) entfallen
-//  Auswahlliste, Knopf "Add New Reminder" und Zielwahl im Editor (Spec DOCS/specs/features/feature-178-erinnerung.md,
-//  Entscheidung 7, AC-7). Entfallen sind deshalb 7 von 8 Tests: testZielwahlWorkoutBietetProgramme,
-//  testZielwahlMeditationBietetAtemuebungen, testZielwahlUnsichtbarBeiNoAlc, testAktivitaetWechselSetztZielZurueck,
-//  testUnbekanntesZielBleibtBisZurNeuwahl, testNeueErinnerungOhneZiel, testGewaehltesZielWirdGespeichert.
-//  Bleibt: testListeTrotzFehlenderRechteSichtbar (ohne Bezug auf den Anlege-Knopf). Neu (AC-7):
-//  testListHasNoAddButtonAndNoTargetPicker, testEditTimeAndDaysStillWorks, testDeleteOwnReminderStillWorks.
+//  Urspruenglich TDD RED #61 Runde 61-3; mit #178 (S10/11) entfielen Anlegen und Zielwahl (Spec feature-178, AC-7).
+//  #238 (S10b, Spec DOCS/specs/features/feature-238-s10b-erinnerung.md): Lieferungen nur noch aus den Paaren
+//  `Contracts/deliveries/vertrag/s10b-zazen-25-2000.json` und `vertrag/s10b-schlaf-check-taeglich.json` (Feld `delivery`,
+//  AC-4), keine erzwungene Sprache und Suche ueber Kennungen (AC-8), neu `testChangeKindInEditorDropsOldTarget` (AC-5).
 //  Aufruf: ./Scripts/run-uitests.sh ReminderListUITests/<Methode>
 //
-//  Start mit `enable-testing` und `uitest-reminders-list` (Liste trotz fehlender Rechte sichtbar). Die neuen Tests laufen
-//  englisch (CI englisch) und pruefen ueber gelieferte Titel, Zustand und die Diagnose `reminder.diag.pending`
-//  (`uitest-notifications-diag`, Zeilenformat siehe ReminderLieferungUITests). Neue Erinnerungen lassen sich in der App
-//  nicht mehr anlegen; die Erinnerung fuer Bearbeiten/Loeschen kommt daher ueber den Lieferweg.
+//  Vorgegebene Kennungen (#238, der Developer setzt sie in SmartRemindersView.swift; keine sichtbare Aenderung):
+//    reminder.row.<id>                Zeile einer Erinnerung in der Liste; <id> = `claude.itemId`, bei eigenen die UUID
+//    reminder.editor.activity         Picker "Activity" im Editor
+//    reminder.editor.weekday.<tag>    Schalter je Wochentag (Weekday.rawValue, z. B. wednesday)
+//    reminder.editor.save             Knopf "Save"
+//  Bestehend: reminder.diag.pending (Format siehe ReminderLieferungUITests, Feld target=<type>:<id>).
+//  Ohne Kennung bleiben Systemabfragen, die Wisch-Aktion Loeschen samt Rueckfrage und die Zeile "Smart Reminders" in den
+//  Einstellungen (Beschriftung in beiden Sprachen gleich); dort stehen beide Sprachen.
 //
 
 import XCTest
 
 final class ReminderListUITests: XCTestCase {
     var app: XCUIApplication!
-    private var withdrawals: [String] = []
+    private var withdrawIds: [String] = []
+
+    private let zazen2000 = "vertrag/s10b-zazen-25-2000.json"
+    private let schlafCheck = "vertrag/s10b-schlaf-check-taeglich.json"
+    private let deleteLabels = ["Delete", "Löschen"]
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -30,58 +35,59 @@ final class ReminderListUITests: XCTestCase {
     }
 
     override func tearDown() {
-        for withdrawal in withdrawals {
+        if !withdrawIds.isEmpty {
             if app.state != .notRunning { app.terminate() }
-            launch(delivery: withdrawal)
+            launch(delivery: withdrawalString(withdrawIds))
             _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             app.terminate()
+            withdrawIds = []
         }
-        withdrawals = []
         super.tearDown()
     }
 
-    // MARK: - Lieferungen
+    // MARK: - Lieferungen aus den Paaren
 
-    private struct Names {
-        let suffix: String
-        var breath: String { "UITest RL Atem \(suffix)" }
-        var breathId: String { "claude.uitest-rl-atem-\(suffix)" }
-        var reminderId: String { "claude.uitest-rl-erinnerung-\(suffix)" }
-        var reminderTitle: String { "UITest RL Erinnerung \(suffix)" }
-    }
+    private typealias Json = [String: Any]
 
-    private func makeNames() -> Names { Names(suffix: String(UUID().uuidString.prefix(6)).lowercased()) }
-
-    private func json(_ object: [String: Any]) -> String {
+    private func json(_ object: Any) -> String {
         String(decoding: try! JSONSerialization.data(withJSONObject: object), as: UTF8.self)
     }
 
-    private func withdrawalJSON(_ itemId: String) -> String {
-        json(["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-              "createdAt": "2026-12-06T10:15:00Z", "why": "UI-Test Ruecknahme",
-              "items": [["kind": "withdrawal", "itemId": itemId]]])
+    private func file(_ relativePath: String, file: StaticString = #filePath) throws -> Json {
+        let url = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/deliveries").standardized.appendingPathComponent(relativePath)
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: try Data(contentsOf: url)) as? Json)
+        return try XCTUnwrap(root["delivery"] as? Json, "\(relativePath): delivery fehlt")
     }
 
-    /// Atemuebung samt Erinnerung (18:00, Mo und Do) mit Ziel auf diese Atemuebung (Form `itemId`, S10).
-    private func reminderDelivery(_ names: Names) -> String {
-        withdrawals.append(withdrawalJSON(names.reminderId))
-        withdrawals.append(withdrawalJSON(names.breathId))
-        return json(["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-                     "createdAt": "2026-12-06T10:15:00Z", "why": "UI-Test Liste",
-                     "items": [
-                        ["kind": "breath", "itemId": names.breathId, "revision": 1, "name": names.breath, "symbol": "🌙",
-                         "inhaleSeconds": 4, "holdInSeconds": 2, "exhaleSeconds": 6, "holdOutSeconds": 0, "rounds": 10],
-                        ["kind": "reminder", "itemId": names.reminderId, "revision": 1, "title": names.reminderTitle,
-                         "message": "Nachricht", "time": "18:00", "weekdays": ["monday", "thursday"], "lookbackHours": 12,
-                         "target": ["type": "breath", "itemId": names.breathId]]]])
+    private func reminderItem(_ delivery: Json) throws -> Json {
+        try XCTUnwrap(((delivery["items"] as? [Json]) ?? []).first { $0["kind"] as? String == "reminder" })
+    }
+
+    /// Die `delivery` des Paars mit frischer deliveryId; alle Kennungen kommen in die Ruecknahme.
+    private func deliveryString(_ path: String) throws -> (String, Json) {
+        var d = try file(path)
+        d["deliveryId"] = UUID().uuidString.lowercased()
+        for item in (d["items"] as? [Json]) ?? [] {
+            if let id = item["itemId"] as? String, !withdrawIds.contains(id) { withdrawIds.append(id) }
+        }
+        return (json(d), try reminderItem(d))
+    }
+
+    /// Ruecknahme; Umschlag (Fassung, Quelle) aus dem Paar, kein handgeschriebenes Format.
+    private func withdrawalString(_ ids: [String]) -> String {
+        var d = (try? file(zazen2000)) ?? [:]
+        d["deliveryId"] = UUID().uuidString.lowercased()
+        d["why"] = "UI-Test Ruecknahme"
+        d["items"] = ids.map { ["kind": "withdrawal", "itemId": $0] }
+        return json(d)
     }
 
     // MARK: - Start und Hilfen
 
-    private func launch(delivery: String? = nil, english: Bool = false, diag: Bool = false) {
+    private func launch(delivery: String? = nil, diag: Bool = false, forceEnabled: Bool = true) {
         app.launchArguments = ["enable-testing", "uitest-reminders-list"]
-        app.launchArguments += english ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB", "-smartRemindersEnabled", "YES"]
-                                       : ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        if forceEnabled { app.launchArguments += ["-smartRemindersEnabled", "YES"] }
         if diag { app.launchArguments.append("uitest-notifications-diag") }
         app.launchEnvironment = [:]
         if let delivery {
@@ -94,35 +100,21 @@ final class ReminderListUITests: XCTestCase {
 
     private func dismissSystemAlertsIfAny(allowNotifications: Bool = false) {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        if allowNotifications {
-            let allow = springboard.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
-            if allow.waitForExistence(timeout: 3) { allow.tap() }
+        let alert = springboard.alerts.firstMatch
+        if alert.waitForExistence(timeout: 3), alert.buttons.count == 2 {
+            // Mitteilungs-Abfrage: zweiter Knopf erlaubt, erster lehnt ab (in jeder Sprache)
+            alert.buttons.element(boundBy: allowNotifications ? 1 : 0).tap()
         }
-        let hosts: [XCUIApplication] = [app!, XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService"), springboard]
-        let labels = ["OK", "Nicht erlauben", "Don’t Allow", "Don't Allow"]
-        for _ in 0..<6 {
-            var handled = false
-            for host in hosts {
-                for label in labels {
-                    let b = host.buttons[label]
-                    if b.waitForExistence(timeout: host === app ? 1 : 0.5), b.isHittable {
-                        b.tap()
-                        handled = true
-                        break
-                    }
-                }
-                if handled { break }
-            }
-            if !handled { return }
-        }
+        app.dismissHealthSheetIfAny()
     }
 
     private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
+    private func row(_ itemId: String) -> XCUIElement { element("reminder.row.\(itemId)") }
+
     private func scrollUntilHittable(_ el: XCUIElement, _ what: String) {
-        // Zeilen ausserhalb des Bildschirms stehen in der faulen Liste nicht im Baum: erst blaettern, bis sie existieren.
         for _ in 0..<10 where !el.exists { app.swipeUp() }
         XCTAssertTrue(el.waitForExistence(timeout: 5), "\(what) fehlt")
         for _ in 0..<8 where !el.isHittable { app.swipeUp() }
@@ -136,24 +128,48 @@ final class ReminderListUITests: XCTestCase {
         _ = XCTWaiter().wait(for: [never], timeout: seconds)
     }
 
-    /// Einstellungen (Zahnrad) -> "Smart Reminders"; die Seite erkennt man am Schalter des Hauptschalters.
+    private func waitGone(_ el: XCUIElement, timeout: TimeInterval = 10) -> Bool {
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: el)
+        return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
+    }
+
+    /// Einstellungen (Zahnrad) -> "Smart Reminders" (Beschriftung in beiden Sprachen gleich); Seite am Hauptschalter erkannt.
     private func openSmartReminders() {
         let gear = app.buttons["gearshape"]
         XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt")
         gear.tap()
         let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
-        // Zeilen ausserhalb des Bildschirms stehen in der Liste nicht im Baum: erst blaettern, dann pruefen.
         for _ in 0..<10 where !link.exists { app.swipeUp() }
         scrollUntilHittable(link, "Zeile Smart Reminders")
         link.tap()
         XCTAssertTrue(app.switches.firstMatch.waitForExistence(timeout: 15), "Smart-Reminders-Seite oeffnet nicht")
     }
 
-    // MARK: Diagnose (Format: <itemId> | <wochentag> | <HH:mm> | <Text>[ | cancelledToday])
+    private func openEditor(_ itemId: String) {
+        let r = row(itemId)
+        scrollUntilHittable(r, "Zeile reminder.row.\(itemId)")
+        r.tap()
+        XCTAssertTrue(element("reminder.editor.save").waitForExistence(timeout: 10), "Editor oeffnet nicht (reminder.editor.save)")
+    }
 
+    private func save() {
+        let save = element("reminder.editor.save")
+        for _ in 0..<4 where !save.isHittable { app.swipeDown() }
+        save.tap()
+        XCTAssertTrue(waitGone(save), "Editor schliesst nicht")
+    }
+
+    // MARK: Diagnose (Format: <itemId> | <wochentag> | <HH:mm> | <Text> | target=… [| cancelledToday] | next=…)
+
+    /// Nur Woche-1-Zeilen: Leiterstufen (#243, Wochentag-Feld `<wochentag>+w<k>`) zaehlen hier nicht mit.
     private func diagLines(_ itemId: String) -> [[String]] {
         let value = (element("reminder.diag.pending").value as? String) ?? ""
-        return value.split(separator: "\n").map { $0.components(separatedBy: " | ") }.filter { $0.first == itemId }
+        return value.split(separator: "\n").map { $0.components(separatedBy: " | ") }
+            .filter { $0.first == itemId && !($0.count > 1 && $0[1].contains("+w")) }
+    }
+
+    private func target(_ line: [String]) -> String? {
+        line.dropFirst(4).first { $0.hasPrefix("target=") }.map { String($0.dropFirst("target=".count)) }
     }
 
     @discardableResult
@@ -172,55 +188,79 @@ final class ReminderListUITests: XCTestCase {
         return lines
     }
 
+    /// Loescht eine Zeile per Wischen und Bestaetigung der Rueckfrage; liefert, ob die Zeile danach weg ist.
+    private func deleteReminderViaUI(_ itemId: String) -> Bool {
+        let r = row(itemId)
+        guard r.waitForExistence(timeout: 5) else { return false }
+        r.swipeLeft()
+        let swipeDelete = app.buttons.matching(NSPredicate(format: "label IN %@", deleteLabels)).firstMatch
+        guard swipeDelete.waitForExistence(timeout: 5) else { return false }
+        let formFrame = swipeDelete.frame
+        swipeDelete.tap()
+        var confirm: XCUIElement?
+        let deadline = Date().addingTimeInterval(10)
+        while confirm == nil, Date() < deadline {
+            confirm = deleteLabels.lazy.compactMap { self.app.questionButton($0, excluding: formFrame) }
+                .first { $0.exists && $0.frame != formFrame }
+            if confirm == nil { pause(0.5) }
+        }
+        guard let confirm else { return false }
+        confirm.tap()
+        return waitGone(r, timeout: 15)
+    }
+
+    /// Die bearbeitete Erinnerung gilt als vom Nutzer geaendert (Ueberschreibschutz): der Test raeumt sie selbst weg.
+    private func cleanUpEdited(_ itemId: String, removed: @escaping () -> Bool) {
+        addTeardownBlock { [self] in
+            guard !removed() else { return }
+            if app.state != .notRunning { app.terminate() }
+            launch()
+            openSmartReminders()
+            if row(itemId).waitForExistence(timeout: 3) { _ = deleteReminderViaUI(itemId) }
+            app.terminate()
+        }
+    }
+
     // MARK: - AC-7 (#178): keine Auswahlliste, kein Anlegen, keine Zielwahl
 
-    /// Verhalten: Die Erinnerungsliste hat keinen Knopf zum Anlegen; der Editor einer Erinnerung hat keine Zielwahl
-    /// ("Open on tap") und keine Auswahlliste der Ziele.
+    /// Verhalten: Die Erinnerungsliste zeigt die gelieferte Erinnerung, hat aber keinen Knopf zum Anlegen; der Editor hat
+    /// keine Zielwahl, die Uhrzeit bleibt bearbeitbar.
     func testListHasNoAddButtonAndNoTargetPicker() throws {
-        let names = makeNames()
-        launch(delivery: reminderDelivery(names), english: true)
+        let (delivery, reminder) = try deliveryString(schlafCheck)
+        let itemId = try XCTUnwrap(reminder["itemId"] as? String)
+        launch(delivery: delivery)
         openSmartReminders()
-        let row = app.staticTexts[names.reminderTitle].firstMatch
-        scrollUntilHittable(row, "Gelieferte Erinnerung")
-        XCTAssertFalse(app.buttons["Add New Reminder"].exists, "Knopf zum Anlegen muss entfallen")
-        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'Add New Reminder'")).firstMatch.exists)
+        scrollUntilHittable(row(itemId), "Gelieferte Erinnerung")
+        let rows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'reminder.row.'"))
+        // Kein Anlege-Knopf: frueher "Add New Reminder" / "Neue Erinnerung hinzufügen" (beide Sprachen)
+        let add = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Add New Reminder' OR label CONTAINS[c] 'Neue Erinnerung'"))
+        XCTAssertEqual(add.count, 0, "Knopf zum Anlegen muss entfallen")
+        XCTAssertGreaterThanOrEqual(rows.count, 1)
 
-        row.tap()
-        XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 10), "Editor oeffnet nicht")
+        openEditor(itemId)
         for _ in 0..<4 { app.swipeUp() }
         let targetPicker = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label BEGINSWITH 'Open on tap' OR label BEGINSWITH 'Beim Antippen öffnen'")).firstMatch
         XCTAssertFalse(targetPicker.exists, "Zielwahl im Editor muss entfallen")
-        let targetChoices = app.buttons.matching(NSPredicate(format: "label CONTAINS 'No target' OR label CONTAINS 'Kein Ziel'")).firstMatch
-        XCTAssertFalse(targetChoices.exists, "Auswahlliste der Ziele muss entfallen")
         XCTAssertTrue(app.datePickers.firstMatch.exists, "Uhrzeit bleibt bearbeitbar")
     }
 
-    /// Verhalten: Uhrzeit und Wochentage einer Erinnerung lassen sich weiter bearbeiten; die geplante Mitteilung folgt.
+    /// Verhalten: Uhrzeit und Wochentage einer Erinnerung lassen sich weiter bearbeiten; die geplante Mitteilung folgt und
+    /// ueberdauert einen Neustart.
     func testEditTimeAndDaysStillWorks() throws {
-        let names = makeNames()
-        // Die bearbeitete Erinnerung gilt als vom Nutzer geaendert; die Ruecknahme im tearDown wird deshalb abgelehnt
-        // (Ueberschreibschutz). Darum raeumt der Test sie selbst weg, auch nach einem Fehlschlag.
+        let (delivery, reminder) = try deliveryString(zazen2000)
+        let itemId = try XCTUnwrap(reminder["itemId"] as? String)
+        let time = try XCTUnwrap(reminder["time"] as? String)
+        let hour = String(time.prefix(2))
         var removed = false
-        addTeardownBlock { [self] in
-            guard !removed else { return }
-            if app.state != .notRunning { app.terminate() }
-            launch(english: true)
-            openSmartReminders()
-            let leftover = app.staticTexts[names.reminderTitle].firstMatch
-            if leftover.waitForExistence(timeout: 3) { _ = deleteReminderViaUI(leftover) }
-            app.terminate()
-        }
-        launch(delivery: reminderDelivery(names), english: true, diag: true)
-        openSmartReminders()
-        waitForDiag(names.reminderId, "Vorher: Mo und Do um 18:00") { lines in
-            Set(lines.map { $0.count > 1 ? $0[1] : "" }) == ["monday", "thursday"] && lines.allSatisfy { $0.count > 2 && $0[2] == "18:00" }
-        }
+        cleanUpEdited(itemId) { removed }
 
-        let row = app.staticTexts[names.reminderTitle].firstMatch
-        scrollUntilHittable(row, "Gelieferte Erinnerung")
-        row.tap()
-        XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 10), "Editor oeffnet nicht")
+        launch(delivery: delivery, diag: true)
+        openSmartReminders()
+        waitForDiag(itemId, "Vorher: alle Tage um \(time)") { lines in
+            lines.count == 7 && lines.allSatisfy { $0.count > 2 && $0[2] == time }
+        }
+        openEditor(itemId)
 
         // Uhrzeit: Minute auf 45 stellen
         let picker = app.datePickers.firstMatch
@@ -231,104 +271,93 @@ final class ReminderListUITests: XCTestCase {
         wheels.element(boundBy: 1).adjust(toPickerWheelValue: "45")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()   // Auswahl schliessen
 
-        // Wochentag Mittwoch einschalten
-        let wednesday = app.switches["Wednesday"].firstMatch
-        scrollUntilHittable(wednesday, "Schalter Wednesday")
-        // Der Schalter kann halb unter der Unterkante stehen (Mitte ausserhalb des Bildschirms): erst in die Mitte holen.
+        // Wochentag Mittwoch ausschalten
+        let wednesday = element("reminder.editor.weekday.wednesday")
+        scrollUntilHittable(wednesday, "Schalter reminder.editor.weekday.wednesday")
         for _ in 0..<4 where wednesday.frame.midY > app.frame.height * 0.8 { app.swipeUp() }
-        if (wednesday.value as? String) != "1" {
-            wednesday.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()   // Schalter rechts, nicht die Beschriftung
+        if (wednesday.value as? String) == "1" {
+            wednesday.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         }
-        XCTAssertEqual(wednesday.value as? String, "1", "Mittwoch nicht eingeschaltet")
+        XCTAssertEqual(wednesday.value as? String, "0", "Mittwoch nicht ausgeschaltet")
+        save()
 
-        let save = app.buttons["Save"]
-        for _ in 0..<4 where !save.isHittable { app.swipeDown() }
-        save.tap()
-        XCTAssertTrue(waitGone(save), "Editor schliesst nicht")
-
-        waitForDiag(names.reminderId, "Nachher: Mo, Mi, Do um 18:45") { lines in
-            Set(lines.map { $0.count > 1 ? $0[1] : "" }) == ["monday", "wednesday", "thursday"]
-                && lines.allSatisfy { $0.count > 2 && $0[2] == "18:45" }
+        let expected = "\(hour):45"
+        let sixDays: Set<String> = ["monday", "tuesday", "thursday", "friday", "saturday", "sunday"]
+        waitForDiag(itemId, "Nachher: ohne Mittwoch um \(expected)") { lines in
+            Set(lines.map { $0.count > 1 ? $0[1] : "" }) == sixDays && lines.allSatisfy { $0.count > 2 && $0[2] == expected }
         }
-        // Ueberdauert einen Neustart
         app.terminate()
-        launch(english: true, diag: true)
+        launch(diag: true)
         openSmartReminders()
-        waitForDiag(names.reminderId, "Nach Neustart: Aenderung bleibt") { lines in
-            Set(lines.map { $0.count > 1 ? $0[1] : "" }) == ["monday", "wednesday", "thursday"]
-                && lines.allSatisfy { $0.count > 2 && $0[2] == "18:45" }
+        waitForDiag(itemId, "Nach Neustart: Aenderung bleibt") { lines in
+            Set(lines.map { $0.count > 1 ? $0[1] : "" }) == sixDays && lines.allSatisfy { $0.count > 2 && $0[2] == expected }
         }
-
-        // Aufraeumen ueber die Oberflaeche: Wischen -> Delete -> Bestaetigung in der Rueckfrage
-        let editedRow = app.staticTexts[names.reminderTitle].firstMatch
-        scrollUntilHittable(editedRow, "Bearbeitete Erinnerung zum Aufraeumen")
-        XCTAssertTrue(deleteReminderViaUI(editedRow), "Aufraeumen: Erinnerung liess sich nicht loeschen")
+        XCTAssertTrue(deleteReminderViaUI(itemId), "Aufraeumen: Erinnerung liess sich nicht loeschen")
         removed = true
     }
 
-    /// Loescht eine Zeile per Wischen und Bestaetigung der Rueckfrage; liefert, ob die Zeile danach weg ist.
-    private func deleteReminderViaUI(_ row: XCUIElement) -> Bool {
-        row.swipeLeft()
-        let swipeDelete = app.buttons["Delete"].firstMatch
-        guard swipeDelete.waitForExistence(timeout: 5) else { return false }
-        let formFrame = swipeDelete.frame
-        swipeDelete.tap()
-        var confirm: XCUIElement?
-        let deadline = Date().addingTimeInterval(10)
-        while confirm == nil, Date() < deadline {
-            if let b = app.questionButton("Delete", excluding: formFrame), b.exists, b.frame != formFrame { confirm = b } else { pause(0.5) }
-        }
-        guard let confirm else { return false }
-        confirm.tap()
-        return waitGone(row, timeout: 15)
-    }
-
-    /// Verhalten: Eine Erinnerung laesst sich weiter per Wischen loeschen (mit Rueckfrage); danach ist sie weg und
-    /// nichts mehr dafuer geplant.
+    /// Verhalten: Eine Erinnerung laesst sich weiter per Wischen loeschen (mit Rueckfrage); danach ist sie weg und nichts
+    /// mehr dafuer geplant, auch nach einem Neustart.
     func testDeleteOwnReminderStillWorks() throws {
-        let names = makeNames()
-        launch(delivery: reminderDelivery(names), english: true, diag: true)
+        let (delivery, reminder) = try deliveryString(zazen2000)
+        let itemId = try XCTUnwrap(reminder["itemId"] as? String)
+        launch(delivery: delivery, diag: true)
         openSmartReminders()
-        waitForDiag(names.reminderId, "Vorher geplant") { !$0.isEmpty }
+        waitForDiag(itemId, "Vorher geplant") { !$0.isEmpty }
 
-        let row = app.staticTexts[names.reminderTitle].firstMatch
-        scrollUntilHittable(row, "Gelieferte Erinnerung")
-        row.swipeLeft()
-        let swipeDelete = app.buttons["Delete"].firstMatch
-        XCTAssertTrue(swipeDelete.waitForExistence(timeout: 5), "Wisch-Aktion Delete fehlt")
-        let formFrame = swipeDelete.frame
-        swipeDelete.tap()
-        var confirm: XCUIElement?
-        let deadline = Date().addingTimeInterval(10)
-        while confirm == nil, Date() < deadline {
-            if let b = app.questionButton("Delete", excluding: formFrame), b.exists, b.frame != formFrame { confirm = b } else { pause(0.5) }
-        }
-        try XCTUnwrap(confirm, "Rueckfrage mit Delete erscheint nicht").tap()
-
-        XCTAssertTrue(waitGone(row, timeout: 15), "Erinnerung muss nach Bestaetigung weg sein")
-        waitForDiag(names.reminderId, "Nach dem Loeschen nichts mehr geplant") { $0.isEmpty }
+        scrollUntilHittable(row(itemId), "Gelieferte Erinnerung")
+        XCTAssertTrue(deleteReminderViaUI(itemId), "Erinnerung muss nach Bestaetigung weg sein")
+        waitForDiag(itemId, "Nach dem Loeschen nichts mehr geplant") { $0.isEmpty }
         app.terminate()
-        launch(english: true)
+        launch()
         openSmartReminders()
-        XCTAssertFalse(app.staticTexts[names.reminderTitle].firstMatch.waitForExistence(timeout: 3),
-                       "Erinnerung darf nach Neustart nicht zurueckkommen")
+        XCTAssertFalse(row(itemId).waitForExistence(timeout: 3), "Erinnerung darf nach Neustart nicht zurueckkommen")
     }
 
-    private func waitGone(_ el: XCUIElement, timeout: TimeInterval = 10) -> Bool {
-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: el)
-        return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
+    // MARK: - AC-5 (#238): Artwechsel im Editor
+
+    /// Verhalten: Eine gelieferte Erinnerung an Zazen 25 (Art Meditation) wird im Editor auf Workout umgestellt und
+    /// gespeichert; die geplante Mitteilung zeigt danach nicht mehr auf Zazen 25 (Diagnose target=).
+    func testChangeKindInEditorDropsOldTarget() throws {
+        let (delivery, reminder) = try deliveryString(zazen2000)
+        let itemId = try XCTUnwrap(reminder["itemId"] as? String)
+        let oldTarget = try XCTUnwrap((reminder["target"] as? Json)?["itemId"] as? String)
+        var removed = false
+        cleanUpEdited(itemId) { removed }
+
+        launch(delivery: delivery, diag: true)
+        openSmartReminders()
+        waitForDiag(itemId, "Vorher: Ziel \(oldTarget)") { lines in
+            !lines.isEmpty && lines.allSatisfy { (self.target($0) ?? "").hasSuffix(":\(oldTarget)") }
+        }
+        openEditor(itemId)
+        let activity = element("reminder.editor.activity")
+        scrollUntilHittable(activity, "Picker reminder.editor.activity")
+        activity.tap()
+        // Auswahl "Workout" (Beschriftung in beiden Sprachen gleich)
+        let workout = app.buttons.matching(NSPredicate(format: "label IN %@", ["Workout"])).firstMatch
+        XCTAssertTrue(workout.waitForExistence(timeout: 5), "Auswahl Workout fehlt")
+        workout.tap()
+        save()
+
+        waitForDiag(itemId, "Nach dem Artwechsel: kein Ziel \(oldTarget) mehr") { lines in
+            !lines.isEmpty && lines.allSatisfy { !(self.target($0) ?? "").contains(oldTarget) }
+        }
+        XCTAssertTrue(deleteReminderViaUI(itemId), "Aufraeumen: Erinnerung liess sich nicht loeschen")
+        removed = true
     }
 
     // MARK: - AC-12 (#61-3, bleibt)
 
     /// Verhalten: Mit `uitest-reminders-list` ist die Liste trotz fehlender Rechte sichtbar und der Schalter bleibt an.
     func testListeTrotzFehlenderRechteSichtbar() throws {
-        launch()
+        let (delivery, reminder) = try deliveryString(schlafCheck)
+        let itemId = try XCTUnwrap(reminder["itemId"] as? String)
+        launch(delivery: delivery, forceEnabled: false)
         openSmartReminders()
-        let toggle = app.switches["Smart Reminders aktivieren"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "Schalter Smart Reminders aktivieren fehlt")
+        let toggle = app.switches.firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "Hauptschalter fehlt")
         XCTAssertEqual(toggle.value as? String, "1", "Schalter muss eingeschaltet bleiben")
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == 'Erinnerungen' OR label == 'ERINNERUNGEN' OR label == 'Reminders' OR label == 'REMINDERS'"))
-                        .firstMatch.waitForExistence(timeout: 10), "Liste (Abschnitt Erinnerungen) nicht sichtbar")
+        XCTAssertTrue(row(itemId).waitForExistence(timeout: 10), "Liste (Zeile reminder.row.\(itemId)) nicht sichtbar")
     }
 }

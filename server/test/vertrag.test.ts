@@ -11,7 +11,7 @@ import { migrate } from "../src/migrate.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
-import { reminderItem, withStock } from "./s10-stock.ts";
+import { pairExerciseContext, reminderItem, withStock } from "./s10-stock.ts";
 
 const root = join(import.meta.dirname, "..", "..");
 const migrations = join(import.meta.dirname, "..", "migrations");
@@ -29,8 +29,11 @@ const KEYS = ["description", "formatVersion", "step", "area", "tool", "deliverab
 // Seit S9 (#177) darf eine Paar-Datei zusätzlich die Lieferung selbst und ihre Spielarten tragen (Spec „Kette“).
 const PAIR_KEYS = ["delivery", "variants", "update", "withdraw"];
 const AREAS = ["meditation", "workout", "habits"];
-const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create"];
+const TOOLS = ["program_create", "breath_create", "challenge_create", "tracker_create", "reminder_create", "exercise_define"];
 const STEP = /^S([1-9]|1[01])$/;
+// S10b (#238): Nachholschritt von S10; Beispiele s10b-<name>.json und die Angabe-Paare reminder-wirkung-<name>.json.
+// S10c (#243): Leiter nach "erledigt"; Beispiele s10c-<name>.json (Paare).
+const EXAMPLE_STEP = /^S([1-9]|1[01]|10[bc])$/;
 const PLACEHOLDER = /^\+[0-9]{1,2}$/;
 // Pflichtfelder der heutigen Form, die eine neue Form ersetzt (Spec „Beispieldatei: genaue Form“)
 const REPLACED_REQUIRED = new Set(["rounds", "steps", "inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds", "mode"]);
@@ -110,7 +113,7 @@ function formProblems(file: string, d: Doc): string[] {
   if (JSON.stringify(base) !== JSON.stringify([...KEYS].sort())) p.push(`${file}: Schlüssel ${keys.join(",")} statt genau ${KEYS.join(",")} (dazu nur ${PAIR_KEYS.join(", ")})`);
   if (typeof d.description !== "string" || d.description.trim() === "") p.push(`${file}: description ist kein Text`);
   if (d.formatVersion !== 2) p.push(`${file}: formatVersion ist nicht die Zahl 2`);
-  if (typeof d.step !== "string" || !STEP.test(d.step)) p.push(`${file}: step ist nicht S1 bis S11`);
+  if (typeof d.step !== "string" || !EXAMPLE_STEP.test(d.step)) p.push(`${file}: step ist nicht S1 bis S11 (oder S10b, S10c)`);
   if (!AREAS.includes(d.area)) p.push(`${file}: area ist nicht meditation, workout oder habits`);
   if (!TOOLS.includes(d.tool)) p.push(`${file}: tool ist kein Lieferwerkzeug`);
   if (typeof d.deliverableToday !== "boolean") p.push(`${file}: deliverableToday ist kein Wahrheitswert`);
@@ -121,8 +124,12 @@ function formProblems(file: string, d: Doc): string[] {
     for (const k of ["kind", "revision", "itemId"]) if (k in input) p.push(`${file}: input hat „${k}“ auf oberster Ebene`);
     if (typeof input.why !== "string" || input.why.length < 1 || input.why.length > 300) p.push(`${file}: input.why fehlt oder ist nicht 1 bis 300 Zeichen`);
   }
-  const m = /^(zusatz-)?s([0-9]+)-[^/]+\.json$/.exec(file);
-  if (!m) p.push(`${file}: Dateiname ist weder s<N>-<name>.json noch zusatz-s<N>-<name>.json`);
+  const m = /^(zusatz-)?s([0-9]+[bc]?)-[^/]+\.json$/.exec(file);
+  if (/^reminder-wirkung-[^/]+\.json$/.test(file)) {
+    // S10b (#238): Angabe-Paare tragen den Namen ihrer valid/-Kopie, nur als Paar mit delivery
+    if (d.step !== "S10b") p.push(`${file}: Angabe-Paar mit step ${d.step} statt S10b`);
+    if (!("delivery" in d)) p.push(`${file}: Angabe-Paar ohne delivery`);
+  } else if (!m) p.push(`${file}: Dateiname ist weder s<N>-<name>.json noch zusatz-s<N>-<name>.json`);
   else if (d.step !== `S${m[2]}`) p.push(`${file}: step ${d.step} passt nicht zum Dateinamen (S${m[2]})`);
   return p;
 }
@@ -173,7 +180,15 @@ test("Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.
     for (const v of (ex.data.variants ?? []) as Doc[]) all.push([`variants[${v.name}]`, v.delivery]);
     if (ex.data.update) all.push(["update", (ex.data.update as Doc).delivery]);
     if (ex.data.withdraw) all.push(["withdraw", (ex.data.withdraw as Doc).delivery]);
-    for (const [name, d] of all) assert.deepEqual(validateDelivery(d).errors, [], `${ex.file}: ${name}`);
+    // S10b (#238): update baut auf der delivery auf; ihr Inhalt ist dann Bestand (Prüfkontext wie im Dienst)
+    const ids = (kind: string) => ((ex.data.delivery.items ?? []) as Doc[]).filter((i) => i.kind === kind).map((i) => i.itemId as string);
+    const after = { knownBreaths: ids("breath"), knownPrograms: ids("program"), knownTrackers: ids("tracker"), knownCards: ids("tracker") };
+    // #234: zeigt ein Schritt auf eine Übung der Übungs-Paare, gilt sie als bekannt; sonst wie bisher ohne Kontext (undefined).
+    const context = (name: string, d: Doc) => {
+      const ex2 = pairExerciseContext(d);
+      return name === "update" ? ({ ...after, ...(ex2 ?? {}) } as any) : ex2;
+    };
+    for (const [name, d] of all) assert.deepEqual(validateDelivery(d, context(name, d as Doc)).errors, [], `${ex.file}: ${name}`);
   }
 });
 
@@ -351,7 +366,13 @@ test("Ort: keine Beispieldatei liegt in valid/ oder invalid/", () => {
   const files = parsed().map((ex) => ex.file);
   for (const dir of [VALID_DIR, INVALID_DIR]) {
     const there = readdirSync(dir).filter((f) => f.endsWith(".json"));
-    assert.deepEqual(files.filter((f) => there.includes(f)), [], `gleiche Dateinamen in ${dir}`);
+    // S10b (#238): ein Angabe-Paar darf wie seine valid/-Kopie heißen, wenn deren delivery gleich ist
+    const same = files.filter((f) => there.includes(f)).filter((f) => {
+      const pair = (EXAMPLES.find((e) => e.file === f) as Example).data as Doc;
+      const copy = JSON.parse(readFileSync(join(dir, f), "utf8"));
+      return !(dir === VALID_DIR && f.startsWith("reminder-wirkung-") && JSON.stringify(copy.delivery) === JSON.stringify(pair.delivery));
+    });
+    assert.deepEqual(same, [], `gleiche Dateinamen in ${dir}`);
     for (const f of there) {
       const d = JSON.parse(readFileSync(join(dir, f), "utf8"));
       assert.ok(!("newFields" in d) && !("deliverableToday" in d), `${f} in ${dir} hat die Form einer Vertrags-Beispieldatei`);
@@ -435,4 +456,58 @@ test("s10 pairs", async (t) => {
   }
   const anker = examples.find((e) => e.file === "s10-wenn-dann-anker.json");
   assert.equal(anker?.data.input.message, "Nach dem Zähneputzen eine Minute atmen");
+});
+
+// 15. S10b (#238, AC-4 Kette): 13 Paare input/delivery; reminder_create aus input erzeugt genau die Erinnerung der delivery
+
+const S10B_PAIRS = [
+  "s10b-zazen-25-2000.json", "s10b-kraft-zu-hause-folgewoche.json", "s10b-schlaf-check-taeglich.json",
+  ...["uhrzeit-a", "uhrzeit-b", "wochentage-a", "wochentage-b", "text-a", "text-b", "ziel-meditation", "ziel-atem", "ziel-workout", "ziel-karte"]
+    .map((n) => `reminder-wirkung-${n}.json`),
+];
+
+test("s10b pairs", async (t) => {
+  const examples = parsed();
+  for (const file of S10B_PAIRS) {
+    const ex = examples.find((e) => e.file === file);
+    assert.ok(ex, `Paar fehlt: Contracts/deliveries/vertrag/${file}`);
+    const d = ex.data;
+    assert.equal(d.step, "S10b", `${file}: step`);
+    assert.equal(d.tool, "reminder_create", `${file}: tool`);
+    assert.equal(d.deliverableToday, true, `${file}: lieferbar`);
+    assert.deepEqual(d.newFields, [], `${file}: S10b ändert das Format nicht`);
+    assert.equal(d.delivery?.format, "hhhaven.delivery/2", `${file}: Fassung`);
+    assert.equal(d.delivery.source, "claude");
+    const reminder = reminderItem(d.delivery);
+    const content = (d.delivery.items as Doc[]).filter((i) => i.kind !== "reminder");
+    assert.ok(content.some((i) => i.itemId === reminder.target.itemId), `${file}: Ziel ${reminder.target.itemId} ist nicht Inhalt der delivery`);
+    assert.deepEqual(validateDelivery(d.delivery).errors, [], `${file}: delivery besteht den Prüfer nicht`);
+    const { why, ...fields } = d.input;
+    const { kind, itemId, revision, ...item } = reminder;
+    assert.deepEqual(item, fields, `${file}: Erinnerung der delivery weicht vom input ab`);
+    assert.equal(d.delivery.why, why, `${file}: why`);
+    const { text, isError } = await deliver(t, d.tool, d.input, d.delivery);
+    assert.equal(isError, false, `${file}: input abgelehnt: ${text}`);
+    assert.equal(JSON.parse(text).state, "waiting", text);
+  }
+  // Lieferprobe: täglich um 20:00, update ändert nur die Uhrzeit
+  const z = (examples.find((e) => e.file === "s10b-zazen-25-2000.json") as { data: Doc }).data;
+  assert.equal(z.input.time, "20:00");
+  assert.equal(z.input.weekdays.length, 7);
+  const upd = reminderItem(z.update.delivery);
+  assert.equal(upd.itemId, reminderItem(z.delivery).itemId, "update: gleiche itemId");
+  assert.equal(upd.revision, 2, "update: höhere Revision");
+  assert.notEqual(upd.time, z.input.time, "update: andere Uhrzeit");
+  const { time: _a, ...restUpd } = upd; const { time: _b, ...restOrig } = reminderItem(z.delivery);
+  assert.deepEqual({ ...restUpd, revision: 1 }, restOrig, "update: nur die Uhrzeit verschieden");
+});
+
+test("s10b: reminder-wirkung pairs equal their valid/ copy", () => {
+  for (const file of S10B_PAIRS.filter((f) => f.startsWith("reminder-wirkung-"))) {
+    const pair = (parsed().find((e) => e.file === file) as { data: Doc } | undefined)?.data;
+    assert.ok(pair, `Paar fehlt: vertrag/${file}`);
+    const vfile = join(VALID_DIR, file);
+    assert.ok(existsSync(vfile), `Kopie fehlt: valid/${file}`);
+    assert.deepEqual(JSON.parse(readFileSync(vfile, "utf8")).delivery, pair.delivery, `valid/${file} ist nicht gleich der delivery von vertrag/${file}`);
+  }
 });

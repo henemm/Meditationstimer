@@ -11,11 +11,19 @@ import SwiftUI
 // MARK: - Timer Helper
 
 private func timeString(from endDate: Date) -> String {
-    let now = Date()
-    let interval = max(Int(endDate.timeIntervalSince(now)), 0)
-    let minutes = interval / 60
-    let seconds = interval % 60
-    return String(format: "%02d:%02d", minutes, seconds)
+    MeditationAttributes.remainingText(until: endDate, now: Date())
+}
+
+/// #235: Zeitzeile aus `MeditationAttributes.TimeLine` (Countdown, hochzaehlend oder fester Text).
+private struct TimeLineText: View {
+    let line: MeditationAttributes.TimeLine
+
+    var body: some View {
+        switch line {
+        case .countdown(let date), .countUp(let date): Text(date, style: .timer)
+        case .text(let text): Text(text)
+        }
+    }
 }
 
 // Uses MeditationAttributes from the main app target
@@ -344,14 +352,7 @@ struct MeditationstimerWidgetLiveActivity: Widget {
 private struct StepElapsedText: View {
     let state: MeditationAttributes.ContentState
 
-    var body: some View {
-        if !state.isPaused, let start = state.stepStartDate {
-            Text(start, style: .timer)
-        } else {
-            let seconds = state.stepElapsed ?? 0
-            Text(String(format: "%d:%02d", seconds / 60, seconds % 60))
-        }
-    }
+    var body: some View { TimeLineText(line: state.stepElapsedLine) }
 }
 
 /// Farbige Zeile, grosser Wert (Schrittzeit oder "12×"), kleine Zeit (Programm-Restzeit oder Zeit seit Beginn).
@@ -384,15 +385,7 @@ private struct WorkoutStepContent: View {
     }
 
     private var big: some View {
-        Group {
-            if state.stepKind == "reps" {
-                Text("\(state.stepReps ?? 0)×")
-            } else if state.stepKind == "hold" {  // #202: Halten bis Tippen zaehlt hoch, klein leer (totalOpen)
-                StepElapsedText(state: state)
-            } else {
-                countdown(to: state.phaseEndDate ?? state.endDate)
-            }
-        }
+        TimeLineText(line: state.bigLine(now: Date()))  // #235: reps "N×", hold zaehlt hoch, sonst Countdown
         .font(.system(size: bigSize, weight: .semibold, design: .rounded))
         .monospacedDigit()
         .foregroundStyle(.white)
@@ -400,19 +393,11 @@ private struct WorkoutStepContent: View {
 
     private var small: some View {
         Group {
-            if state.stepKind == "reps" {
-                StepElapsedText(state: state)
-            } else if state.totalOpen != true {
-                countdown(to: state.endDate)
-            }
+            if let line = state.smallLine(now: Date()) { TimeLineText(line: line) }  // #235: nil bei totalOpen
         }
         .font(.system(size: smallSize, weight: .medium, design: .rounded))
         .monospacedDigit()
         .foregroundStyle(.white.opacity(0.6))
-    }
-
-    private func countdown(to date: Date) -> Text {
-        state.isPaused ? Text(timeString(from: date)) : Text(date, style: .timer)
     }
 }
 
@@ -545,15 +530,6 @@ private struct LockScreenView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
     }
-// MARK: - Timer Helper
-
-private func timeString(from endDate: Date) -> String {
-    let now = Date()
-    let interval = max(Int(endDate.timeIntervalSince(now)), 0)
-    let minutes = interval / 60
-    let seconds = interval % 60
-    return String(format: "%02d:%02d", minutes, seconds)
-}
 }
 
 // MARK: - Helpers

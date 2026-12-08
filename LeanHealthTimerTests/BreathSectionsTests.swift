@@ -22,7 +22,6 @@
 //     `FlowCursor.next(in spec: FlowSpec) -> FlowCursor?`: naechster Schritt, sonst naechste Runde
 //     (`rounds` auf mindestens 1 geklemmt), sonst naechster Abschnitt (Runde 0, Schritt 0), sonst nil (fertig).
 //     Das Ueberspringen eines Haltens von 0 s besorgt die Bruecke `FlowSpec(preset)` (Schritt fehlt dort).
-//   - `AtemView.liveActivityEndDate(start: Date, preset: Preset) -> Date` == start + preset.totalSeconds.
 //
 
 import XCTest
@@ -218,10 +217,6 @@ final class BreathSectionsTests: XCTestCase {
     func testAC12a_EndeLiveActivityIstSummeAllerAbschnitte() {
         let p = preset(sections: [sec(4, 0, 4, 0, 3), sec(4, 7, 8, 0, 0), sec(1, 1, 1, 1, 2)])
         XCTAssertEqual(p.totalSeconds, 51)
-        let start = Date(timeIntervalSince1970: 1_800_000_000)
-        XCTAssertEqual(AtemView.liveActivityEndDate(start: start, preset: p), start.addingTimeInterval(51))
-        // Nicht nur die Dauer von Abschnitt 1 (24 s):
-        XCTAssertNotEqual(AtemView.liveActivityEndDate(start: start, preset: p), start.addingTimeInterval(24))
     }
 
     // MARK: - #163 (G3): Halten bis Tippen
@@ -232,7 +227,6 @@ final class BreathSectionsTests: XCTestCase {
     //   - `AtemView.holdTapAccepted(phaseStart: Date, now: Date) -> Bool`: false in der ersten Sekunde (< 1,0 s), danach true.
     //   - `AtemView.stepIsFinished(_ step: FlowStep, phaseStart: Date, now: Date) -> Bool`:
     //        Tipp-Schritt (`untilTap == true`) nie, sonst `now - phaseStart >= step.seconds`.
-    //   - `AtemView.liveActivityEndDate(start:preset:held:)`, `held: Int = 0`.
 
     private func hold() -> Section {
         Section(inhale: 0, holdIn: 0, exhale: 0, holdOut: 0, rounds: 1, untilTap: true)
@@ -342,11 +336,7 @@ final class BreathSectionsTests: XCTestCase {
     /// Verhalten (AC-13): Ohne `held` (Standard 0) gleicher Zeitpunkt wie heute; mit `held` um die gehaltene Zeit verschoben.
     func testAC13_163_LiveActivityEndeMitGehaltenerZeit() {
         let p = preset(sections: [sec(4, 0, 4, 0, 3), hold(), sec(1, 1, 1, 1, 2)])
-        let start = Date(timeIntervalSince1970: 1_800_000_000)
         XCTAssertEqual(p.totalSeconds, 32)
-        XCTAssertEqual(AtemView.liveActivityEndDate(start: start, preset: p), start.addingTimeInterval(32))
-        XCTAssertEqual(AtemView.liveActivityEndDate(start: start, preset: p, held: 0), start.addingTimeInterval(32))
-        XCTAssertEqual(AtemView.liveActivityEndDate(start: start, preset: p, held: 45), start.addingTimeInterval(77))
     }
 
     // MARK: - AC-16 / AC-17 (Nachtrag Adversary-Runde 1, #163)

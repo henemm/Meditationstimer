@@ -1,0 +1,24 @@
+# TDD RED #243 UI (UITEST_NO_RETRY=1, Simulator iPhone 17 Pro iOS 27.2, 2026-12-08 01:12 CET)
+# Aufruf: ./Scripts/run-uitests.sh ReminderLieferungUITests/testDoneTodayBuildsLadderOfFollowingWeeks (erster roter Test, Lieferprobe vertrag/s10c-abendruhe-taeglich.json)
+** TEST FAILED **
+LeanHealthTimerUITests/ReminderLieferungUITests.swift:644: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks] : XCTAssertTrue failed - Nach der Sitzung: Leiter fuer tuesday ab 2026-12-08 00:33:00 +0000: tuesday: keine Zeile tuesday+w2 (Leiter fehlt, nur 1 Zeile(n)); Lage(gesamt 7, Woche 1 7, R 7, n 0, K 1); Zeilen von claude.abendruhe-12-taeglich-108be9: friday+w1 next=2026-12-11T00:33:00Z, monday+w1 next=2026-12-14T00:33:00Z, saturday+w1 next=2026-12-12T00:33:00Z, sunday+w1 next=2026-12-13T00:33:00Z, thursday+w1 next=2026-12-10T00:33:00Z, tuesday+w1 next=2026-12-15T00:33:00Z, wednesday+w1 next=2026-12-09T00:33:00Z
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks]' failed (136.243 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks]' started.
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-08 01:05:38.401.
+
+# Aufruf: ./Scripts/run-uitests.sh ReminderLieferungUITests/testSixDailyClaudeRemindersStayWithinBudget
+** TEST FAILED **
+LeanHealthTimerUITests/ReminderLieferungUITests.swift:644: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget] : XCTAssertTrue failed - Sechs taegliche, eine erledigt: Leiter nach Budget: tuesday: keine Zeile tuesday+w2 (Leiter fehlt, nur 1 Zeile(n)); Lage(gesamt 42, Woche 1 42, R 42, n 0, K 1); Zeilen von claude.abendruhe-6-taeglich-3d8d5c: friday+w1 next=2026-12-11T00:36:00Z, monday+w1 next=2026-12-14T00:36:00Z, saturday+w1 next=2026-12-12T00:36:00Z, sunday+w1 next=2026-12-13T00:36:00Z, thursday+w1 next=2026-12-10T00:36:00Z, tuesday+w1 next=2026-12-15T00:36:00Z, wednesday+w1 next=2026-12-09T00:36:00Z
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget]' failed (135.472 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget]' started.
+
+# Aufruf: ./Scripts/run-uitests.sh ReminderLieferungUITests/testLadderFollowsUpdateWithdrawAndDelete
+** TEST FAILED **
+LeanHealthTimerUITests/ReminderLieferungUITests.swift:644: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete] : XCTAssertTrue failed - Vorher: Leiter steht: tuesday: keine Zeile tuesday+w2 (Leiter fehlt, nur 1 Zeile(n)); Lage(gesamt 7, Woche 1 7, R 7, n 0, K 1); Zeilen von claude.abendruhe-12-taeglich-9a593a: friday+w1 next=2026-12-11T00:39:00Z, monday+w1 next=2026-12-14T00:39:00Z, saturday+w1 next=2026-12-12T00:39:00Z, sunday+w1 next=2026-12-13T00:39:00Z, thursday+w1 next=2026-12-10T00:39:00Z, tuesday+w1 next=2026-12-15T00:39:00Z, wednesday+w1 next=2026-12-09T00:39:00Z
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' failed (135.436 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' started.
+
+# Aufruf: ./Scripts/run-uitests.sh ReminderLieferungUITests/testDoneTodayKeepsSameWeekdayNextWeek
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' passed (114.921 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' started.

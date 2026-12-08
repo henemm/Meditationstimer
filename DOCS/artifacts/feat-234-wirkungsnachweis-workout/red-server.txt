@@ -1,0 +1,59 @@
+# RED Dienst, #234 Schnitt 2: server/test/kette-workout.test.ts vor dem Ergänzen der Paare (kein delivery/variants/update/withdraw)
+# Lauf: 2026-12-07 13:44 CET, node --test test/kette-workout.test.ts gegen Wegwerf-Postgres, Stand 4e8bfc6
+# Gekürzt auf Testnamen und Fehlergrund. Die fünf grünen Tests prüfen Verhalten, das der Dienst schon hat (Fassung je Angabe).
+
+✖ testKetteTabataInputErzeugtDelivery (167.625292ms)
+✖ testKetteKraftZuHauseInputErzeugtDelivery (56.239416ms)
+✖ testKettePhysioRueckenInputErzeugtDelivery (70.473291ms)
+✖ testKetteHuefteOeffnenInputErzeugtDelivery (70.478166ms)
+✖ testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change (55.981ms)
+✖ testKetteVariantenKraftErzeugenDelivery: teil-name und teil-runden-2 (64.417ms)
+✖ testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7 (66.405959ms)
+✖ testKetteUpdateTabataErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (63.70025ms)
+✖ testKetteWithdrawTabataErzeugtDelivery: item_withdraw eines von der App abgeholten Programms ergibt withdraw.delivery (55.143208ms)
+✔ testNurPartsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (69.610833ms)
+✔ testNurRepsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (51.827875ms)
+✔ testNurBothSidesTrueHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (61.159167ms)
+✔ testNurBothSidesFalseHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (67.873875ms)
+✖ testTabataOhneNeueAngabenBleibtFassung1: geht an eine App mit Kopf 1 (31.602334ms)
+✔ testItemUpdateMitRepsBleibtFuerFassung1Wartend: Revision 2 mit reps geht nicht an Kopf 1 (44.81525ms)
+✖ testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die Fassung nicht (57.681416ms)
+
+ℹ tests 16
+ℹ pass 5
+ℹ fail 11
+
+## Fehlergrund je Test
+✖ testKetteTabataInputErzeugtDelivery (167.625292ms)
+      SyntaxError [Error]: "undefined" is not valid JSON
+          at JSON.parse (<anonymous>)
+✖ testKetteKraftZuHauseInputErzeugtDelivery (56.239416ms)
+      SyntaxError [Error]: "undefined" is not valid JSON
+          at JSON.parse (<anonymous>)
+✖ testKettePhysioRueckenInputErzeugtDelivery (70.473291ms)
+      SyntaxError [Error]: "undefined" is not valid JSON
+          at JSON.parse (<anonymous>)
+✖ testKetteHuefteOeffnenInputErzeugtDelivery (70.478166ms)
+      SyntaxError [Error]: "undefined" is not valid JSON
+          at JSON.parse (<anonymous>)
+✖ testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change (55.981ms)
+      AssertionError [ERR_ASSERTION]: zusatz-s1-tabata-klassisch.json: keine variants
+          at variantsOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/server/test/kette-workout.test.ts:54:10)
+✖ testKetteVariantenKraftErzeugenDelivery: teil-name und teil-runden-2 (64.417ms)
+      AssertionError [ERR_ASSERTION]: s1-kraft-zu-hause.json: keine variants
+          at variantsOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/server/test/kette-workout.test.ts:54:10)
+✖ testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7 (66.405959ms)
+      AssertionError [ERR_ASSERTION]: zusatz-s1-physio-ruecken.json: keine variants
+          at variantsOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/server/test/kette-workout.test.ts:54:10)
+✖ testKetteUpdateTabataErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (63.70025ms)
+      AssertionError [ERR_ASSERTION]: zusatz-s1-tabata-klassisch.json: update fehlt
+          at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/server/test/kette-workout.test.ts:105:10)
+✖ testKetteWithdrawTabataErzeugtDelivery: item_withdraw eines von der App abgeholten Programms ergibt withdraw.delivery (55.143208ms)
+      AssertionError [ERR_ASSERTION]: zusatz-s1-tabata-klassisch.json: withdraw fehlt
+          at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/server/test/kette-workout.test.ts:116:10)
+✖ testTabataOhneNeueAngabenBleibtFassung1: geht an eine App mit Kopf 1 (31.602334ms)
+      AssertionError [ERR_ASSERTION]: zusatz-s1-tabata-klassisch.json: delivery.format
+      + actual - expected
+✖ testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die Fassung nicht (57.681416ms)
+      AssertionError [ERR_ASSERTION]: zusatz-s1-tabata-klassisch.json: keine variants
+          at variantsOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-234-schnitt2/server/test/kette-workout.test.ts:54:10)

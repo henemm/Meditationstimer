@@ -79,8 +79,8 @@ final class LiveActivityController: ObservableObject {
         }
         if #available(iOS 16.1, *), ActivityAuthorizationInfo().areActivitiesEnabled {
             let attributes = MeditationAttributes(title: title)
-            let state = MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: ownerId, isPaused: false, phaseEndDate: phaseEndDate,
-                stepLabel: step.stepLabel, stepKind: step.stepKind, stepReps: step.stepReps, stepStartDate: step.stepStartDate, stepElapsed: step.stepElapsed, totalOpen: step.totalOpen)
+            let state = Self.contentState(endDate: endDate, phase: phase, ownerId: ownerId, isPaused: false,
+                                          phaseEndDate: phaseEndDate, step: step)
             // Small retry loop for transient visibility/entitlement errors when requesting an Activity.
             var lastError: Error?
             for attempt in 1...2 {
@@ -160,8 +160,8 @@ final class LiveActivityController: ObservableObject {
                 print("⚠️ [LiveActivity] UPDATE called but NO ACTIVE ACTIVITY (ignored)")
                 return
             }
-            let state = MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: self.ownerId, isPaused: isPaused, phaseEndDate: phaseEndDate,
-                stepLabel: step.stepLabel, stepKind: step.stepKind, stepReps: step.stepReps, stepStartDate: step.stepStartDate, stepElapsed: step.stepElapsed, totalOpen: step.totalOpen)
+            let state = Self.contentState(endDate: endDate, phase: phase, ownerId: self.ownerId, isPaused: isPaused,
+                                          phaseEndDate: phaseEndDate, step: step)
             // For background updates, set staleDate to ensure the update is processed
             // staleDate tells the system when this content becomes stale and needs updating
             // #169: offene (reps) oder pausierte Schritte haben kein Ende -> nil
@@ -213,6 +213,15 @@ final class LiveActivityController: ObservableObject {
         for activity in stale {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
+    }
+
+    /// #235: Zustand fuer ActivityKit; `start` und `update` bauen nur hierueber.
+    nonisolated static func contentState(endDate: Date, phase: Int, ownerId: String?, isPaused: Bool,
+                                         phaseEndDate: Date?, step: LiveStepFields) -> MeditationAttributes.ContentState {
+        MeditationAttributes.ContentState(endDate: endDate, phase: phase, ownerId: ownerId, isPaused: isPaused,
+                                          phaseEndDate: phaseEndDate, stepLabel: step.stepLabel, stepKind: step.stepKind,
+                                          stepReps: step.stepReps, stepStartDate: step.stepStartDate,
+                                          stepElapsed: step.stepElapsed, totalOpen: step.totalOpen)
     }
 
     /// #169: staleDate nil bei offenen (reps, #202 hold) oder pausierten Schritten, sonst jetzt + 15 s.

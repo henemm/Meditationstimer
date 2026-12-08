@@ -1,0 +1,54 @@
+# Umfang-Skript #235, RED (Funde erwartet): Tests/release/test-229-3-umfang.sh gegen origin/main (6b8106c)
+# Lauf: 2026-12-07 14:58 CET
+
+     0  Meditationstimer iOS/Tabs/AtemView.swift
+     0  Meditationstimer iOS/LiveActivityController.swift
+     0  Meditationstimer iOS/MeditationActivityAttributes.swift
+     0  MeditationstimerWidget/MeditationstimerWidgetLiveActivity.swift
+     App-Code gesamt: 0 Zeilen (Grenze 250)
+FAIL kein App-Code geändert (Kennungen, Klang, contentState, Zeit-Text fehlen noch)
+ok   Umfang höchstens 250 Zeilen
+     geänderte App-Dateien: 0 (Grenze 5)
+ok   höchstens 5 App-Dateien
+ok   nur Dateien der Scope-Tabelle
+ok   unverändert: server/test/kette.ts
+ok   unverändert: server/test/kette-geruest.test.ts
+ok   unverändert: LeanHealthTimerUITests/ChainDelivery.swift
+ok   unverändert: LeanHealthTimerUITests/KetteUITestCase.swift
+ok   unverändert: Meditationstimer iOS/Tabs/WorkoutProgramsView.swift
+ok   unverändert: server/test/vertrag.test.ts
+ok   unverändert: Scripts/test-vertrag.sh
+ok   unverändert: LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderListUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderLieferungUITests.swift
+ok   unverändert: LeanHealthTimerUITests/DeleteConfirmHelper.swift
+ok   unverändert: LeanHealthTimerUITests/HealthSheetHelper.swift
+ok   unverändert: server/src
+ok   unverändert: Contracts/deliveries/vertrag/s1-*.json
+ok   unverändert: Contracts/deliveries/vertrag/zusatz-s1-*.json
+ok   unverändert: Contracts/deliveries/vertrag/s10-*.json
+ok   unverändert: Contracts/deliveries/valid/*
+ok   unverändert: Contracts/deliveries/invalid/*
+ok   unverändert: LeanHealthTimerUITests/Reminder*
+ok   unverändert: LeanHealthTimerTests/Reminder*
+ok   unverändert: LeanHealthTimerTests/ClaudeReminder*
+ok   unverändert: LeanHealthTimerTests/SmartReminderEngine*
+ok   unverändert: Meditationstimer-iOS-Info.plist
+ok   unverändert: MeditationstimerWidget/Info.plist
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+ok   keine neue oder geänderte Audio-Datei
+ok   keine neue Abhängigkeit
+FAIL liveActivityEndDate noch vorhanden in: Meditationstimer iOS/Tabs/AtemView.swift 
+FAIL LeanHealthTimerUITests/MeditationSatzUITests.swift erzwingt die Sprache (AppleLanguages/AppleLocale)
+FAIL LeanHealthTimerUITests/MeditationSatzUITests.swift sucht feste deutsche Texte: 234:        let end = app.buttons["Beenden"].firstMatch 238:        if let confirm = app.questionButton("Beenden"), confirm.exists, confirm.isHittable, confirm.frame != endFrame { confirm.tap() } 349:        let delete = app.buttons["Löschen"].firstMatch 
+FAIL LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift erzwingt die Sprache (AppleLanguages/AppleLocale)
+FAIL LeanHealthTimerUITests/MeditationSperrbildschirmUITests.swift sucht feste deutsche Texte: 253:        let end = app.buttons["Beenden"].firstMatch 257:        if let confirm = app.questionButton("Beenden"), confirm.exists, confirm.isHittable, confirm.frame != endFrame { confirm.tap() } 309:        XCTAssertTrue(waitUntilGone(app.buttons["Beenden"].firstMatch, timeout: 15), "Sitzungskarte bleibt nach 'Beenden' offen") 350:        if app.buttons["Beenden"].firstMatch.exists { endSession() } 369:        let end = app.buttons["Beenden"].firstMatch 
+ok   LeanHealthTimerUITests/KetteMeditationAnzeigeUITests.swift erzwingt keine Sprache
+ok   LeanHealthTimerUITests/KetteMeditationAnzeigeUITests.swift ohne feste Texte Start/Beenden/Löschen/Abschnitt
+FAIL LeanHealthTimerUITests/KetteMeditationAblaufUITests.swift fehlt
+FAIL LeanHealthTimerUITests/KetteMeditationKlangUITests.swift fehlt
+FAIL LeanHealthTimerUITests/KetteMeditationNeustartUITests.swift fehlt
+FAIL LeanHealthTimerUITests/KetteMeditationAendernUITests.swift fehlt
+ok   server/test/kette-meditation.test.ts vorhanden
+ok   14 Meditations-Paare unter Contracts/deliveries/vertrag/
+10 Prüfung(en) fehlgeschlagen

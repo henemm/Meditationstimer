@@ -1,0 +1,97 @@
+# test-234-sprache.sh ROT vor der Bereinigung, 2026-12-08T01:01:00Z, Commit 9c48866
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testNeueAtemuebungOhneAenderungWirdAngelegt
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathRowHasNoBadgeAndInfoShowsWhy
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathMinimalDeliveryStillHasInfoButton
+FAIL WorkoutCountdownUITests.swift: 6 Stelle(n) mit Sprache/Textsuche
+       WorkoutCountdownUITests.swift:27: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+       WorkoutCountdownUITests.swift:80: (c) fester Text "Get ready...":     private var countdownText: XCUIElement { app.staticTexts["Get ready..."] }
+       WorkoutCountdownUITests.swift:83: (b) Text-Praedikat:         app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Round 1 /'")).firstMatch
+       WorkoutCountdownUITests.swift:88: (b) Text-Praedikat:         app.staticTexts.matching(NSPredicate(format: "label == 'Exercise'")).firstMatch
+       WorkoutCountdownUITests.swift:92: (b) Text-Praedikat:         app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Exercise 1 /'")).firstMatch
+       WorkoutCountdownUITests.swift:118: (c) fester Text "Cancel":         let cancel = app.buttons["Cancel"]
+FAIL WorkoutHintUITests.swift: 8 Stelle(n) mit Sprache/Textsuche
+       WorkoutHintUITests.swift:27: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+       WorkoutHintUITests.swift:123: (b) Text-Praedikat:         let ring = app.staticTexts.matching(NSPredicate(format: "label == 'Übung' OR label == 'Exercise'")).firstMatch
+       WorkoutHintUITests.swift:232: (c) fester Text "Pause":         let pause = app.buttons["Pause"]
+       WorkoutHintUITests.swift:239: (b) Text-Praedikat:                 format: "(label == 'Weiter' OR label == 'Fortsetzen' OR label == 'Start' OR label == 'Resume' OR label == 'Continue') AND NOT identifier BEGINSWITH 'workout.programRow'"
+       WorkoutHintUITests.swift:385: (c) fester Text "Plank":             if app.staticTexts["Plank"].exists || app.buttons["Plank"].exists
+       WorkoutHintUITests.swift:385: (c) fester Text "Plank":             if app.staticTexts["Plank"].exists || app.buttons["Plank"].exists
+       WorkoutHintUITests.swift:386: (c) fester Text "Push-ups":                 || app.staticTexts["Push-ups"].exists || app.buttons["Push-ups"].exists { sawEnglish = true }
+       WorkoutHintUITests.swift:386: (c) fester Text "Push-ups":                 || app.staticTexts["Push-ups"].exists || app.buttons["Push-ups"].exists { sawEnglish = true }
+FAIL WorkoutRepsUITests.swift: 11 Stelle(n) mit Sprache/Textsuche
+       WorkoutRepsUITests.swift:22: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       WorkoutRepsUITests.swift:84: (c) fester Text "Wiederholungen":         let repsButton = picker.buttons["Wiederholungen"]
+       WorkoutRepsUITests.swift:110: (b) Text-Praedikat:         let round = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Runde ' OR label BEGINSWITH 'Round '"))
+       WorkoutRepsUITests.swift:113: (c) fester Text "xmark":         let close = app.buttons["xmark"].firstMatch
+       WorkoutRepsUITests.swift:116: (c) fester Text "xmark":             if !round.exists, !app.buttons["xmark"].firstMatch.exists { break }
+       WorkoutRepsUITests.swift:149: (c) fester Text "Zeit":             let timeButton = element("workout.phaseEditor.modePicker").buttons["Zeit"]
+       WorkoutRepsUITests.swift:217: (c) fester Text "Pause":         let pause = app.buttons["Pause"].firstMatch
+       WorkoutRepsUITests.swift:221: (c) fester Text "Weiter":         let resume = app.buttons["Weiter"].firstMatch
+       WorkoutRepsUITests.swift:240: (c) fester Text "Pause":         let pause = app.buttons["Pause"].firstMatch
+       WorkoutRepsUITests.swift:243: (c) fester Text "Weiter":         let resume = app.buttons["Weiter"].firstMatch
+       WorkoutRepsUITests.swift:266: (b) Text-Praedikat:         let ring = app.staticTexts.matching(NSPredicate(format: "label == 'Übung' OR label == 'Exercise'")).firstMatch
+FAIL WorkoutSidesUITests.swift: 12 Stelle(n) mit Sprache/Textsuche
+       WorkoutSidesUITests.swift:23: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       WorkoutSidesUITests.swift:73: (c) fester Text "Wiederholungen":         picker.buttons["Wiederholungen"].tap()
+       WorkoutSidesUITests.swift:104: (b) Text-Praedikat:         let round = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Runde ' OR label BEGINSWITH 'Round '"))
+       WorkoutSidesUITests.swift:107: (c) fester Text "xmark":         let close = app.buttons["xmark"].firstMatch
+       WorkoutSidesUITests.swift:110: (c) fester Text "xmark":             if !round.exists, !app.buttons["xmark"].firstMatch.exists { break }
+       WorkoutSidesUITests.swift:126: (b) Text-Praedikat:         let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: element)
+       WorkoutSidesUITests.swift:146: (c) fester Text "Zeit":         let timeButton = element("workout.phaseEditor.modePicker").buttons["Zeit"]
+       WorkoutSidesUITests.swift:170: (b) Text-Praedikat:         let perSide = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'je Seite'")).firstMatch
+       WorkoutSidesUITests.swift:172: (c) fester Text "Erst rechts, dann links.":         XCTAssertTrue(app.staticTexts["Erst rechts, dann links."].waitForExistence(timeout: 5), "Fusszeile fehlt")
+       WorkoutSidesUITests.swift:244: (c) fester Text "Pause":         let pause = app.buttons["Pause"].firstMatch
+       WorkoutSidesUITests.swift:247: (c) fester Text "Weiter":         let resume = app.buttons["Weiter"].firstMatch
+       WorkoutSidesUITests.swift:267: (b) Text-Praedikat:         let ring = app.staticTexts.matching(NSPredicate(format: "label == 'Übung' OR label == 'Exercise'")).firstMatch
+FAIL WorkoutSoundUITests.swift: 7 Stelle(n) mit Sprache/Textsuche
+       WorkoutSoundUITests.swift:31: (c) fester Text "Workout":         let workoutTab = app.tabBars.buttons["Workout"]
+       WorkoutSoundUITests.swift:40: (b) Text-Praedikat:         let startButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Start' OR label CONTAINS 'play'")).firstMatch
+       WorkoutSoundUITests.swift:50: (b) Text-Praedikat:             let workoutActive = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Work' OR label CONTAINS 'Rest'")).firstMatch
+       WorkoutSoundUITests.swift:63: (b) Text-Praedikat:             let stopButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Stop' OR label CONTAINS 'Beenden' OR label CONTAINS 'xmark'")).firstMatch
+       WorkoutSoundUITests.swift:85: (c) fester Text "Workout":         let workoutTab = app.tabBars.buttons["Workout"]
+       WorkoutSoundUITests.swift:91: (b) Text-Praedikat:         let startButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Start' OR label CONTAINS 'play'")).firstMatch
+       WorkoutSoundUITests.swift:107: (b) Text-Praedikat:             let stopButton = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Stop' OR label CONTAINS 'Beenden' OR label CONTAINS 'xmark'")).firstMatch
+FAIL WorkoutTeileUITests.swift: 3 Stelle(n) mit Sprache/Textsuche
+       WorkoutTeileUITests.swift:101: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       WorkoutTeileUITests.swift:369: (b) Text-Praedikat:         let round = app.staticTexts.matching(NSPredicate(format: "label MATCHES 'Runde [0-9]+ / [0-9]+'")).firstMatch
+       WorkoutTeileUITests.swift:396: (b) Text-Praedikat:             XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch.exists,
+FAIL ClaudeUebungsauswahlUITests.swift: 4 Stelle(n) mit Sprache/Textsuche
+       ClaudeUebungsauswahlUITests.swift:39: (c) fester Text "Löschen":                 let delete = app.buttons["Löschen"]
+       ClaudeUebungsauswahlUITests.swift:114: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+       ClaudeUebungsauswahlUITests.swift:256: (b) Text-Praedikat:             format: "label CONTAINS[c] 'von Claude' OR label CONTAINS[c] 'from Claude'"))
+       ClaudeUebungsauswahlUITests.swift:261: (c) fester Text "Name":         let field = app.textFields["Name"].firstMatch
+FAIL ClaudeSpeichernUITests.swift: 5 Stelle(n) mit Sprache/Textsuche
+       ClaudeSpeichernUITests.swift:40: (c) fester Text "Löschen":                 let delete = app.buttons["Löschen"]
+       ClaudeSpeichernUITests.swift:109: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       ClaudeSpeichernUITests.swift:186: (c) fester Text "Bearbeiten":         XCTAssertTrue(app.buttons["Bearbeiten"].firstMatch.waitForExistence(timeout: 20),
+       ClaudeSpeichernUITests.swift:193: (c) fester Text "Bearbeiten":         XCTAssertTrue(app.buttons["Bearbeiten"].firstMatch.waitForExistence(timeout: 20))
+       ClaudeSpeichernUITests.swift:419: (c) fester Text "Name":         let field = app.textFields["Name"].firstMatch
+FAIL ClaudeKennzeichenUITests.swift: 10 Stelle(n) mit Sprache/Textsuche
+       ClaudeKennzeichenUITests.swift:36: (c) fester Text "Löschen":                 let delete = app.buttons["Löschen"]
+       ClaudeKennzeichenUITests.swift:127: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+       ClaudeKennzeichenUITests.swift:193: (b) Text-Praedikat:             format: "label CONTAINS[c] 'von Claude' OR label CONTAINS[c] 'from Claude'")).count
+       ClaudeKennzeichenUITests.swift:206: (b) Text-Praedikat:             let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", why)).firstMatch
+       ClaudeKennzeichenUITests.swift:217: (b) Text-Praedikat:                 format: "label CONTAINS %@", package)).count, 0, "Paketname darf nirgends stehen")
+       ClaudeKennzeichenUITests.swift:302: (b) Text-Praedikat:             format: "label CONTAINS %@", names.exercise)).firstMatch
+       ClaudeKennzeichenUITests.swift:311: (b) Text-Praedikat:         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'core'")).firstMatch.exists, "Kategorie fehlt")
+       ClaudeKennzeichenUITests.swift:314: (c) fester Text "Übungsinformationen nicht verfügbar":         XCTAssertFalse(app.staticTexts["Übungsinformationen nicht verfügbar"].exists, "Fallback 'nicht verfuegbar' darf nicht erscheinen")
+       ClaudeKennzeichenUITests.swift:332: (c) fester Text "Name":         let field = app.textFields["Name"].firstMatch
+       ClaudeKennzeichenUITests.swift:344: (b) Text-Praedikat:             format: "label CONTAINS[c] 'angepasst' AND identifier BEGINSWITH 'workout.programRow.'"))
+FAIL ProgrammFreigabeUITests.swift: 12 Stelle(n) mit Sprache/Textsuche
+       ProgrammFreigabeUITests.swift:26: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+       ProgrammFreigabeUITests.swift:35: (c) fester Text "Erfolge":         if app.descendants(matching: .any)["Erfolge"].exists {
+       ProgrammFreigabeUITests.swift:51: (c) fester Text "Get ready...":     private var countdownText: XCUIElement { app.staticTexts["Get ready..."] }
+       ProgrammFreigabeUITests.swift:54: (b) Text-Praedikat:         app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Round 1 /'")).firstMatch
+       ProgrammFreigabeUITests.swift:82: (c) fester Text "Cancel":         let cancel = app.buttons["Cancel"]
+       ProgrammFreigabeUITests.swift:92: (b) Text-Praedikat:         app.healthAccessAlert.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch.tap()
+       ProgrammFreigabeUITests.swift:107: (c) fester Text "Allow":         alert.buttons["Allow"].tap()
+       ProgrammFreigabeUITests.swift:117: (c) fester Text "Cancel":         alert.buttons["Cancel"].tap()
+       ProgrammFreigabeUITests.swift:130: (c) fester Text "Settings":         XCTAssertTrue(app.workoutNotSavedAlert.buttons["Settings"].exists, "Knopf 'Settings' fehlt")
+       ProgrammFreigabeUITests.swift:131: (c) fester Text "Start Anyway":         app.workoutNotSavedAlert.buttons["Start Anyway"].tap()
+       ProgrammFreigabeUITests.swift:141: (c) fester Text "Settings":         app.workoutNotSavedAlert.buttons["Settings"].tap()
+       ProgrammFreigabeUITests.swift:154: (c) fester Text "Allow":         app.healthAccessAlert.buttons["Allow"].tap()
+ok   KetteWorkoutUITests.swift sprachfrei
+10 Prüfung(en) fehlgeschlagen
+exit=1

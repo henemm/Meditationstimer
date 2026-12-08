@@ -386,6 +386,7 @@ struct WorkoutTab: View {
                         .foregroundStyle(.tint)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("workout.free.start")
             }
         }
     }
@@ -586,6 +587,7 @@ private struct WorkoutRunnerView: View {
             .buttonStyle(.borderedProminent)
             .tint(.secondary)
             .clipShape(Circle())
+            .accessibilityIdentifier("workout.free.close")
             .padding(8)
         }
         .task {

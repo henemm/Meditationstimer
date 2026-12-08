@@ -1,0 +1,20 @@
+Validierung #238, 2026-12-07 23:45 CET, Commit 44d7371 + Doku
+
+Unit (qa_gate --run): Executed 1134 tests, 1 skipped, 0 failures
+== umfang
+ok   13 Paare unter Contracts/deliveries/vertrag/ geprüft
+ok   lieferformat.md: Folgewoche-Absatz
+ALLE PRÜFUNGEN BESTANDEN
+rc=0
+== vertrag
+    Gegenprobe 7 (unveränderter Baum): Exit 0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
+== build Meditationstimer Watch App: ** BUILD SUCCEEDED ** 
+== build MeditationstimerWidgetExtension: ** BUILD SUCCEEDED ** 
+== build Lean Health Timer: ** BUILD SUCCEEDED ** 
+UI ReminderLieferungUITests (UITEST_NO_RETRY=1): 20 passed, 0 failed (je Test Case-Zeile gezählt)
+UI ReminderListUITests (UITEST_NO_RETRY=1): 5 passed, 0 failed (je Test Case-Zeile gezählt)
+UI ReminderTapUITests (UITEST_NO_RETRY=1): 9 passed, 0 failed (je Test Case-Zeile gezählt)
+UI LoeschenRueckfrageUITests (UITEST_NO_RETRY=1): 9 passed, 0 failed (je Test Case-Zeile gezählt)
+Server (npm test, Postgres 18.7 lokal): tests 1064, pass 1063, fail 0, skipped 1 (vertrag.test.ts datengetrieben seit #215)

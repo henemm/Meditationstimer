@@ -104,12 +104,16 @@ async function snapshot(pool: Db, owner: string): Promise<Snapshot> {
 
 // S10 (#178): Kartenziele. Die Abschrift kennt die Karte eines Trackers nicht; das Kartenwissen kommt allein aus den Lieferungen
 // (wartend, abgeholt, angenommen): ein Tracker zählt nur, wenn eine Lieferung ihn mit Karte (`text`) trägt. Führt die Abschrift
-// ihn als zurückgenommen, zählt er nicht (F005).
+// ihn als zurückgenommen, zählt er nicht (F005). F008 (#238): je Kennung zählt nur die höchste Revision (bei gleicher Revision
+// gewinnt die Lieferung mit Karte); trägt sie keine Karte, ist das Kartenziel unbekannt.
 function cardIds(transcript: Doc | undefined, rows: KnownDelivery[]): string[] {
   const withdrawn = new Set(((transcript?.trackers ?? []) as Doc[]).filter((e) => e.state === "withdrawn").map((e) => e.id as string));
-  const delivered = rows.flatMap((row) => ((row.delivery as Doc).items as Doc[])
-    .filter((i) => i.kind === "tracker" && typeof i.text === "string").map((i) => i.itemId as string));
-  return [...new Set(delivered)].filter((id) => !withdrawn.has(id));
+  const latest = new Map<string, { revision: number; card: boolean }>();
+  for (const i of rows.flatMap((row) => ((row.delivery as Doc).items as Doc[]).filter((x) => x.kind === "tracker"))) {
+    const revision = Number(i.revision ?? 1), card = typeof i.text === "string", prev = latest.get(i.itemId as string);
+    if (!prev || revision > prev.revision || (revision === prev.revision && card)) latest.set(i.itemId as string, { revision, card });
+  }
+  return [...latest].filter(([id, v]) => v.card && !withdrawn.has(id)).map(([id]) => id);
 }
 
 const highest = (entries: Known[]): Known => entries.reduce((a, b) => (b.revision > a.revision ? b : a));

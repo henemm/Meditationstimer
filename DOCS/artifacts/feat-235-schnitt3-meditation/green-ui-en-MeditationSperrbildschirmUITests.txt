@@ -1,0 +1,59 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: MeditationSperrbildschirmUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-07 18:35:48 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 18:35:48 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' started (Iteration 1 of 3).
+2026-12-07 19:36:02.148 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:36:29.392 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:37:30.945 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' passed (114.270 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' started (Iteration 1 of 3).
+2026-12-07 19:37:56.254 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' passed (57.309 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' started (Iteration 1 of 3).
+2026-12-07 19:38:54.604 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:42:02.388 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' passed (214.041 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' started (Iteration 1 of 3).
+2026-12-07 19:42:27.610 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:43:53.681 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' passed (111.357 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' started (Iteration 1 of 3).
+2026-12-07 19:44:18.966 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 19:45:22.782 xcodebuild[2830:54206269] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' passed (89.068 seconds).
+Test Suite 'MeditationSperrbildschirmUITests' passed at 2026-12-07 19:45:48.019.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-07 19:45:48.020.
+Test Suite 'Selected tests' passed at 2026-12-07 19:45:48.021.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

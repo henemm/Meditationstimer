@@ -1,0 +1,46 @@
+# GREEN Dienst, #234 Schnitt 2: nach dem Ergänzen der vier Workout-Paare (delivery, variants, update, withdraw)
+# Lauf: 2026-12-07 13:46 CET, Stand 4e8bfc6 plus Arbeitsstand; gekürzt
+
+## npm --prefix server run test:local (typecheck + node --test 'test/*.test.ts' gegen Wegwerf-Postgres), Exit 0
+> test:local
+> ./scripts/test-local.sh
+> typecheck
+> tsc --noEmit
+> test
+> node --test 'test/*.test.ts'
+ℹ tests 978
+ℹ suites 0
+ℹ pass 978
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+## davon server/test/kette-workout.test.ts
+✔ testKetteTabataInputErzeugtDelivery (213.467667ms)
+✔ testKetteKraftZuHauseInputErzeugtDelivery (570.456875ms)
+✔ testKettePhysioRueckenInputErzeugtDelivery (418.428959ms)
+✔ testKetteHuefteOeffnenInputErzeugtDelivery (246.375167ms)
+✔ testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change (201.18975ms)
+✔ testKetteVariantenKraftErzeugenDelivery: teil-name und teil-runden-2 (174.895709ms)
+✔ testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7 (175.651583ms)
+✔ testKetteUpdateTabataErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (576.137584ms)
+✔ testKetteWithdrawTabataErzeugtDelivery: item_withdraw eines von der App abgeholten Programms ergibt withdraw.delivery (166.741708ms)
+✔ testNurPartsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (140.164375ms)
+✔ testNurRepsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (129.939625ms)
+✔ testNurBothSidesTrueHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (126.256667ms)
+✔ testNurBothSidesFalseHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (118.977833ms)
+✔ testTabataOhneNeueAngabenBleibtFassung1: geht an eine App mit Kopf 1 (134.858584ms)
+✔ testItemUpdateMitRepsBleibtFuerFassung1Wartend: Revision 2 mit reps geht nicht an Kopf 1 (132.625125ms)
+✔ testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die Fassung nicht (116.554083ms)
+
+## Scripts/test-vertrag.sh, Exit 0
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed

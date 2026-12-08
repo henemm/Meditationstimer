@@ -1,0 +1,144 @@
+{
+  "description": "Abendruhe 12 samt Erinnerung um 21:15 an allen Tagen: Ist der Tag erledigt, bleibt derselbe Wochentag in den folgenden Wochen als Leiter geplant, ohne App-Start (Lieferprobe S10c).",
+  "formatVersion": 2,
+  "step": "S10c",
+  "area": "meditation",
+  "tool": "reminder_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Abendruhe 12",
+    "message": "Zeit für Abendruhe 12. Zehn Minuten nur für dich.",
+    "time": "21:15",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "lookbackHours": 12,
+    "target": {
+      "type": "meditation",
+      "itemId": "claude.abendruhe-12"
+    },
+    "why": "Erinnerung an die Meditation Abendruhe 12, jeden Abend."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "7c2e4a10-3b5d-4f6e-8a9b-243000000001",
+    "source": "claude",
+    "createdAt": "2026-12-08T09:00:00Z",
+    "why": "Erinnerung an die Meditation Abendruhe 12, jeden Abend.",
+    "items": [
+      {
+        "kind": "breath",
+        "itemId": "claude.abendruhe-12",
+        "revision": 1,
+        "name": "Abendruhe 12",
+        "symbol": "🌙",
+        "description": "Zehn Minuten still sitzen, danach zwei Minuten nachspüren.",
+        "endGong": true,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Still sitzen",
+            "seconds": 600,
+            "bell": {
+              "atStart": true,
+              "everyMinutes": 5
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Nachspüren",
+            "seconds": 120,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ]
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.abendruhe-12-taeglich",
+        "revision": 1,
+        "title": "Abendruhe 12",
+        "message": "Zeit für Abendruhe 12. Zehn Minuten nur für dich.",
+        "time": "21:15",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.abendruhe-12"
+        }
+      }
+    ]
+  },
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Etwas später am Abend.",
+      "fields": {
+        "title": "Abendruhe 12",
+        "message": "Zeit für Abendruhe 12. Zehn Minuten nur für dich.",
+        "time": "21:40",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "meditation",
+          "itemId": "claude.abendruhe-12"
+        }
+      }
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/2",
+      "deliveryId": "7c2e4a10-3b5d-4f6e-8a9b-243000000002",
+      "source": "claude",
+      "createdAt": "2026-12-08T09:05:00Z",
+      "why": "Etwas später am Abend.",
+      "items": [
+        {
+          "kind": "reminder",
+          "itemId": "claude.abendruhe-12-taeglich",
+          "revision": 2,
+          "title": "Abendruhe 12",
+          "message": "Zeit für Abendruhe 12. Zehn Minuten nur für dich.",
+          "time": "21:40",
+          "weekdays": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "lookbackHours": 12,
+          "target": {
+            "type": "meditation",
+            "itemId": "claude.abendruhe-12"
+          }
+        }
+      ]
+    }
+  }
+}

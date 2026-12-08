@@ -1,0 +1,263 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-metta.json: Metta: 4 Stille-Abschnitte à 240 s mit Satz, leise Glocke am Anfang, Schlussgong, 960 s (S5, #212).",
+  "formatVersion": 2,
+  "step": "S5",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [
+    "sections",
+    "type",
+    "title",
+    "text",
+    "seconds",
+    "bell",
+    "atStart",
+    "soft",
+    "endGong"
+  ],
+  "input": {
+    "name": "Metta",
+    "symbol": "💗",
+    "description": "Gute Wünsche in vier Kreisen.",
+    "endGong": true,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Sich selbst",
+        "text": "Möge ich glücklich sein. Möge ich in Frieden sein.",
+        "seconds": 240,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Nahestehende",
+        "text": "Mögest du glücklich sein. Mögest du in Frieden sein.",
+        "seconds": 240,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Fremde",
+        "text": "Mögen auch Menschen, die ich nicht kenne, glücklich sein.",
+        "seconds": 240,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Alle Wesen",
+        "text": "Mögen alle Wesen glücklich und frei sein.",
+        "seconds": 240,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      }
+    ],
+    "why": "Metta-Meditation mit einem Satz je Kreis."
+  },
+  "delivery": {
+    "why": "Metta-Meditation mit einem Satz je Kreis.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Metta",
+        "itemId": "claude.zusatz-s5-metta",
+        "symbol": "💗",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Möge ich glücklich sein. Möge ich in Frieden sein.",
+            "type": "silence",
+            "title": "Sich selbst",
+            "seconds": 240
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Mögest du glücklich sein. Mögest du in Frieden sein.",
+            "type": "silence",
+            "title": "Nahestehende",
+            "seconds": 240
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Mögen auch Menschen, die ich nicht kenne, glücklich sein.",
+            "type": "silence",
+            "title": "Fremde",
+            "seconds": 240
+          },
+          {
+            "bell": {
+              "soft": true,
+              "atStart": true
+            },
+            "text": "Mögen alle Wesen glücklich und frei sein.",
+            "type": "silence",
+            "title": "Alle Wesen",
+            "seconds": 240
+          }
+        ],
+        "description": "Gute Wünsche in vier Kreisen."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235011"
+  },
+  "variants": [
+    {
+      "name": "text-fehlt",
+      "change": {
+        "path": "sections.0.text",
+        "remove": true
+      },
+      "delivery": {
+        "why": "Metta-Meditation mit einem Satz je Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Metta",
+            "itemId": "claude.zusatz-s5-metta",
+            "symbol": "💗",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "type": "silence",
+                "title": "Sich selbst",
+                "seconds": 240
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Mögest du glücklich sein. Mögest du in Frieden sein.",
+                "type": "silence",
+                "title": "Nahestehende",
+                "seconds": 240
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Mögen auch Menschen, die ich nicht kenne, glücklich sein.",
+                "type": "silence",
+                "title": "Fremde",
+                "seconds": 240
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Mögen alle Wesen glücklich und frei sein.",
+                "type": "silence",
+                "title": "Alle Wesen",
+                "seconds": 240
+              }
+            ],
+            "description": "Gute Wünsche in vier Kreisen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235011"
+      }
+    },
+    {
+      "name": "bell-soft-false",
+      "change": {
+        "path": "sections.0.bell.soft",
+        "value": false
+      },
+      "delivery": {
+        "why": "Metta-Meditation mit einem Satz je Kreis.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Metta",
+            "itemId": "claude.zusatz-s5-metta",
+            "symbol": "💗",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "bell": {
+                  "soft": false,
+                  "atStart": true
+                },
+                "text": "Möge ich glücklich sein. Möge ich in Frieden sein.",
+                "type": "silence",
+                "title": "Sich selbst",
+                "seconds": 240
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Mögest du glücklich sein. Mögest du in Frieden sein.",
+                "type": "silence",
+                "title": "Nahestehende",
+                "seconds": 240
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Mögen auch Menschen, die ich nicht kenne, glücklich sein.",
+                "type": "silence",
+                "title": "Fremde",
+                "seconds": 240
+              },
+              {
+                "bell": {
+                  "soft": true,
+                  "atStart": true
+                },
+                "text": "Mögen alle Wesen glücklich und frei sein.",
+                "type": "silence",
+                "title": "Alle Wesen",
+                "seconds": 240
+              }
+            ],
+            "description": "Gute Wünsche in vier Kreisen."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235011"
+      }
+    }
+  ]
+}

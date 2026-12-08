@@ -60,6 +60,7 @@ struct CountdownOverlayView: View {
                 Text(NSLocalizedString("Get ready...", comment: "Countdown overlay info text"))
                     .font(.headline)
                     .foregroundStyle(.white.opacity(0.8))
+                    .accessibilityIdentifier("countdown.text")
 
                 // Cancel button
                 Button {
@@ -74,6 +75,7 @@ struct CountdownOverlayView: View {
                     .foregroundStyle(.white.opacity(0.6))
                 }
                 .padding(.top, 20)
+                .accessibilityIdentifier("countdown.cancel")
             }
         }
         .onAppear {

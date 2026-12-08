@@ -10,6 +10,10 @@
 //  Setup und Teardown stellen Schritt 0 ueber die Oberflaeche auf "Zeit" und "Beide Seiten" aus.
 //  Die Arbeitszeit bleibt bei 45 s (kein Weg, 4 s ohne geratene Kennungen einzustellen); Wartezeiten sind danach bemessen.
 //
+//  #234 (D9): ohne erzwungene Sprache, Suche nur ueber Kennungen. Geprueft wird der Wechsel (rechte Seite -> andere
+//  Beschriftung = linke Seite), nicht der Wortlaut; den Wortlaut je Sprache ("Rechte Seite", "je Seite", "Erst rechts,
+//  dann links.") prueft LeanHealthTimerTests/WorkoutSpracheTests.swift.
+//
 
 import XCTest
 
@@ -20,7 +24,7 @@ final class WorkoutSidesUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]
         app.launch()
         app.dismissHealthSheetIfAny()
         if let problem = restoreStepZero() { XCTFail("Setup: Ausgangslage nicht hergestellt: \(problem)") }
@@ -70,7 +74,7 @@ final class WorkoutSidesUITests: XCTestCase {
     private func setTwelveReps() {
         let picker = element("workout.phaseEditor.modePicker")
         XCTAssertTrue(picker.waitForExistence(timeout: 10), "Umschalter Zeit | Wiederholungen fehlt")
-        picker.buttons["Wiederholungen"].tap()
+        picker.buttons.element(boundBy: 1).tap()  // Segment "Wiederholungen"
         let wheel = element("workout.phaseEditor.repsPicker")
         XCTAssertTrue(wheel.waitForExistence(timeout: 10), "Rad 'Anzahl' fehlt")
         let inner = wheel.pickerWheels.firstMatch
@@ -100,18 +104,18 @@ final class WorkoutSidesUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
     }
 
+    /// Belastungsblatt: "Überspringen" (`workout.effort.skip`); eigenes Hinweisfenster der App: einziger Knopf (Position 0).
     private func endTrainingIfRunning() {
-        let round = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Runde ' OR label BEGINSWITH 'Round '"))
-            .firstMatch
+        let round = element("workout.training.roundLabel")
         guard round.exists else { return }
-        let close = app.buttons["xmark"].firstMatch
+        let close = element("workout.training.close")
         if close.exists, close.isHittable { close.tap() }
         for _ in 0..<10 {
-            if !round.exists, !app.buttons["xmark"].firstMatch.exists { break }
-            for label in ["Überspringen", "Skip", "OK"] {
-                let b = app.buttons[label].firstMatch
-                if b.exists, b.isHittable { b.tap() }
-            }
+            if !round.exists, !close.exists { break }
+            let skip = element("workout.effort.skip")
+            if skip.exists, skip.isHittable { skip.tap() }
+            let ok = app.alerts.firstMatch.buttons.element(boundBy: 0)
+            if ok.exists, ok.isHittable { ok.tap() }
             _ = XCTWaiter().wait(for: [XCTestExpectation(description: "Takt")], timeout: 1)
         }
         app.dismissHealthSheetIfAny()
@@ -122,9 +126,21 @@ final class WorkoutSidesUITests: XCTestCase {
         return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
     }
 
-    private func waitForLabel(_ element: XCUIElement, _ label: String, timeout: TimeInterval) -> Bool {
-        let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: element)
+    /// Wartet, bis das Element existiert und eine andere Beschriftung als `label` traegt (Seitenwechsel).
+    private func waitForOtherLabel(_ element: XCUIElement, than label: String, timeout: TimeInterval) -> Bool {
+        let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND label != %@", label), object: element)
         return XCTWaiter().wait(for: [exp], timeout: timeout) == .completed
+    }
+
+    /// Tippt "Pause" und wartet, bis derselbe Knopf "Weiter" zeigt (Beschriftung wechselt); gibt ihn zurueck.
+    private func tapPauseExpectingResume() -> XCUIElement {
+        let pause = element("workout.training.pauseButton")
+        XCTAssertTrue(pause.waitForExistence(timeout: 5), "Knopf 'Pause' fehlt")
+        let pauseLabel = pause.label
+        pause.tap()
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", pauseLabel), object: pause)
+        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 5), .completed, "Knopf 'Weiter' fehlt")
+        return pause
     }
 
     /// Schritt 0 von "Core Circuit": Modus "Zeit", "Beide Seiten" aus. Liefert nil bei Erfolg, sonst die Fehlerstelle.
@@ -143,7 +159,7 @@ final class WorkoutSidesUITests: XCTestCase {
         let row = element("workout.setEditor.phaseRow.0")
         guard row.waitForExistence(timeout: 10) else { return "Schrittzeile 0 fehlt" }
         row.tap()
-        let timeButton = element("workout.phaseEditor.modePicker").buttons["Zeit"]
+        let timeButton = element("workout.phaseEditor.modePicker").buttons.element(boundBy: 0)  // Segment "Zeit"
         guard timeButton.waitForExistence(timeout: 10) else { return "Segment 'Zeit' fehlt" }
         timeButton.tap()
         let toggle = element("workout.phaseEditor.bothSidesToggle")
@@ -165,16 +181,27 @@ final class WorkoutSidesUITests: XCTestCase {
     /// "Erst rechts, dann links."; nach dem Speichern zeigt die Schrittzeile "45s je Seite".
     func testBeideSeitenAnlegenZeigtJeSeite() throws {
         openSetEditor()
-        openPhaseEditor(0)
-        setBothSides(true)
-        let perSide = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'je Seite'")).firstMatch
-        XCTAssertTrue(perSide.waitForExistence(timeout: 5), "Gesamtdauer-Zeile mit 'je Seite' fehlt")
-        XCTAssertTrue(app.staticTexts["Erst rechts, dann links."].waitForExistence(timeout: 5), "Fusszeile fehlt")
-        element("workout.phaseEditor.save").tap()
         let row = element("workout.setEditor.phaseRow.0")
         XCTAssertTrue(row.waitForExistence(timeout: 10))
-        let texts = ([row.label] + row.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: "|")
-        XCTAssertTrue(texts.contains("45s je Seite"), "Zeile zeigt '45s je Seite' nicht: \(texts)")
+        let rowBefore = ([row.label] + row.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: "|")
+        openPhaseEditor(0)
+        let total = element("workout.phaseEditor.totalDuration")
+        XCTAssertTrue(total.waitForExistence(timeout: 5), "Gesamtdauer-Zeile fehlt")
+        let totalBefore = total.label
+        setBothSides(true)
+        // "je Seite": die Gesamtdauer-Zeile wechselt von "45s + 15s"-Summe auf "45s je Seite + 15s" (Wortlaut: Unit-Ebene).
+        XCTAssertTrue(waitForOtherLabel(total, than: totalBefore, timeout: 5), "Gesamtdauer-Zeile mit 'je Seite' fehlt")
+        XCTAssertTrue(total.label.hasPrefix("45s "), "Gesamtdauer-Zeile zeigt nicht '45s je Seite': \(total.label)")
+        XCTAssertTrue(element("workout.phaseEditor.sidesFooter").waitForExistence(timeout: 5), "Fusszeile fehlt")
+        element("workout.phaseEditor.save").tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        var texts = rowBefore
+        for _ in 0..<5 where texts == rowBefore {  // Zeile aktualisiert sich nach dem Schliessen des Dialogs
+            texts = ([row.label] + row.staticTexts.allElementsBoundByIndex.map(\.label)).joined(separator: "|")
+            if texts == rowBefore { Thread.sleep(forTimeInterval: 1) }
+        }
+        XCTAssertTrue(texts.contains("45s "), "Zeile zeigt '45s je Seite' nicht: \(texts)")
+        XCTAssertNotEqual(texts, rowBefore, "Zeile zeigt '45s je Seite' nicht (unveraendert): \(texts)")
     }
 
     // MARK: - AC-15
@@ -185,15 +212,16 @@ final class WorkoutSidesUITests: XCTestCase {
         startPreset()
         let side = element("workout.training.sideLabel")
         XCTAssertTrue(side.waitForExistence(timeout: 60), "Seitenzeile erscheint nicht")
-        XCTAssertEqual(side.label, "Rechte Seite")
+        let right = side.label  // "Rechte Seite"
+        XCTAssertFalse(right.isEmpty, "Seitenzeile ohne Text")
         let switchLabel = element("workout.training.switchLabel")
         XCTAssertTrue(switchLabel.waitForExistence(timeout: 70), "'Seite wechseln' erscheint nicht nach der rechten Seite")
-        XCTAssertEqual(switchLabel.label, "Seite wechseln")
-        XCTAssertEqual(element("workout.training.switchNext").label, "als Nächstes: Linke Seite")
+        XCTAssertFalse(switchLabel.label.isEmpty, "Wechselanzeige ohne Text")
+        XCTAssertTrue(element("workout.training.switchNext").exists, "Zeile 'als Nächstes: Linke Seite' fehlt")
         XCTAssertTrue(element("workout.training.switchCountdown").exists, "Restsekunden fehlen")
         XCTAssertFalse(side.exists, "Seitenzeile steht noch waehrend der Wechselzeit")
         XCTAssertTrue(side.waitForExistence(timeout: 10), "Seitenzeile kommt nach der Wechselzeit nicht zurueck")
-        XCTAssertTrue(waitForLabel(side, "Linke Seite", timeout: 5), "Nach dem Wechsel steht nicht 'Linke Seite'")
+        XCTAssertTrue(waitForOtherLabel(side, than: right, timeout: 5), "Nach dem Wechsel steht nicht 'Linke Seite'")
         XCTAssertTrue(waitUntilGone(side, timeout: 70), "Seitenzeile bleibt nach der linken Seite stehen")
         XCTAssertFalse(switchLabel.exists, "Wechselanzeige nach der linken Seite")
         let again = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true"), object: side)
@@ -211,7 +239,8 @@ final class WorkoutSidesUITests: XCTestCase {
         XCTAssertEqual(count.label, "12×")
         let side = element("workout.training.sideLabel")
         XCTAssertTrue(side.waitForExistence(timeout: 5))
-        XCTAssertEqual(side.label, "Rechte Seite")
+        let right = side.label  // "Rechte Seite"
+        XCTAssertFalse(right.isEmpty, "Seitenzeile ohne Text")
         XCTAssertFalse(element("workout.training.repsLabel").exists, "Zeile 'Wiederholungen' bei beidseitiger Uebung")
         let done = element("workout.training.doneButton")
         XCTAssertTrue(done.waitForExistence(timeout: 5), "'Fertig' fehlt")
@@ -223,7 +252,7 @@ final class WorkoutSidesUITests: XCTestCase {
         let switchLabel = element("workout.training.switchLabel")
         XCTAssertTrue(switchLabel.waitForExistence(timeout: 5), "Wechselanzeige nach 'Fertig' fehlt")
         XCTAssertTrue(!done.exists || !done.isEnabled, "'Fertig' ist in der Wechselzeit antippbar")
-        XCTAssertTrue(waitForLabel(side, "Linke Seite", timeout: 10), "Nach der Wechselzeit steht nicht 'Linke Seite'")
+        XCTAssertTrue(waitForOtherLabel(side, than: right, timeout: 10), "Nach der Wechselzeit steht nicht 'Linke Seite'")
         XCTAssertEqual(count.label, "12×")
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         let stay = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: count)
@@ -239,23 +268,21 @@ final class WorkoutSidesUITests: XCTestCase {
     func testPauseWaehrendWechselzeit() throws {
         configureStepZero(reps: false)
         startPreset()
+        let side = element("workout.training.sideLabel")
+        XCTAssertTrue(side.waitForExistence(timeout: 60), "Seitenzeile erscheint nicht")
+        let right = side.label  // "Rechte Seite"
         let switchLabel = element("workout.training.switchLabel")
         XCTAssertTrue(switchLabel.waitForExistence(timeout: 90), "Wechselanzeige erscheint nicht")
-        let pause = app.buttons["Pause"].firstMatch
-        XCTAssertTrue(pause.waitForExistence(timeout: 5), "Knopf 'Pause' fehlt")
-        pause.tap()
-        let resume = app.buttons["Weiter"].firstMatch
-        XCTAssertTrue(resume.waitForExistence(timeout: 5), "Knopf 'Weiter' fehlt")
+        let resume = tapPauseExpectingResume()
         let countdown = element("workout.training.switchCountdown")
         XCTAssertTrue(countdown.exists, "Restsekunden fehlen in der Pause")
         let frozen = countdown.label
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", frozen), object: countdown)
         XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 3), .timedOut, "Restsekunden laufen in der Pause weiter")
         XCTAssertTrue(switchLabel.exists, "Wechselanzeige verschwindet in der Pause")
-        XCTAssertFalse(element("workout.training.sideLabel").exists, "Seite sprang waehrend der Pause")
+        XCTAssertFalse(side.exists, "Seite sprang waehrend der Pause")
         resume.tap()
-        XCTAssertTrue(waitForLabel(element("workout.training.sideLabel"), "Linke Seite", timeout: 10),
-                      "Nach 'Weiter' kommt nicht 'Linke Seite'")
+        XCTAssertTrue(waitForOtherLabel(side, than: right, timeout: 10), "Nach 'Weiter' kommt nicht 'Linke Seite'")
     }
 
     // MARK: - AC-18
@@ -264,7 +291,7 @@ final class WorkoutSidesUITests: XCTestCase {
     func testEinseitigeUebungZeigtKeineSeite() throws {
         openWorkoutTab()
         startPreset()
-        let ring = app.staticTexts.matching(NSPredicate(format: "label == 'Übung' OR label == 'Exercise'")).firstMatch
+        let ring = element("workout.training.workLabel")
         XCTAssertTrue(ring.waitForExistence(timeout: 60), "Trainingsring erscheint nicht")
         XCTAssertFalse(element("workout.training.sideLabel").exists)
         XCTAssertFalse(element("workout.training.switchLabel").exists)

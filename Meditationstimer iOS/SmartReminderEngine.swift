@@ -21,19 +21,36 @@ public final class SmartReminderEngine {
     private let logger = Logger(subsystem: "com.henemm.Meditationstimer", category: "SmartReminderEngine")
 
     @AppStorage("smartRemindersPaused") var isPaused: Bool = false
-    @AppStorage("cancelledNotifications") private var cancelledData: Data = Data()
-
     private var reminders: [SmartReminder] = []
     private var cancelled: [CancelledNotification] = []
 
-    private init() {
+    // #238: Uhr, Ablage, Auslöser-Zentrale und Planungsstand injizierbar (Tests); `shared` nutzt die Standardwerte.
+    private let nowProvider: () -> Date
+    private let defaults: UserDefaults
+    private let contextProvider: (() -> ReminderPlanContext)?
+    /// Zuletzt geplante Anfragen (synchron in `scheduleNotifications()` gesetzt) und Zahl der Planungsläufe.
+    private(set) var lastPlannedRequests: [PlannedReminderRequest] = []
+    /// #243: tatsaechlich angemeldete Anfragen (Woche 1 plus Leiter aus `expandedRequests`), synchron gesetzt.
+    private(set) var lastScheduledRequests: [PlannedReminderRequest] = []
+    private(set) var planRunCount = 0
+
+    init(nowProvider: @escaping () -> Date = Date.init, defaults: UserDefaults = .standard,
+         notificationCenter: NotificationCenter = .default, contextProvider: (() -> ReminderPlanContext)? = nil) {
+        self.nowProvider = nowProvider
+        self.defaults = defaults
+        self.contextProvider = contextProvider
         logger.info("🚀 SmartReminderEngine initializing...")
         loadReminders()
         loadCancelled()
         // #61: Lieferungen von Claude (ClaudeStore) neu laden; synchron im Thread des Senders (queue: nil)
         // #178: auch nach jeder Sitzung im Tagebuch neu planen (erledigt je Inhalt)
-        for name in [Notification.Name.claudeStoreDidChange, SessionDiary.didChange] {
-            NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { [weak self] _ in
+        // #238: auch bei Vordergrund, Zeitänderung und Tageswechsel
+        var names: [Notification.Name] = [.claudeStoreDidChange, SessionDiary.didChange, .NSCalendarDayChanged]
+        #if os(iOS)
+        names += [UIApplication.didBecomeActiveNotification, UIApplication.significantTimeChangeNotification]
+        #endif
+        for name in names {
+            notificationCenter.addObserver(forName: name, object: nil, queue: nil) { [weak self] _ in
                 self?.loadReminders()
                 #if os(iOS)
                 self?.scheduleNotifications()
@@ -52,7 +69,7 @@ public final class SmartReminderEngine {
 
     /// Lädt Reminders aus AppStorage.
     func loadReminders() {
-        guard let data = UserDefaults.standard.data(forKey: "smartReminders"), !data.isEmpty else {
+        guard let data = defaults.data(forKey: "smartReminders"), !data.isEmpty else {
             reminders = []
             return
         }
@@ -70,7 +87,7 @@ public final class SmartReminderEngine {
     func saveReminders() {
         do {
             let encoded = try JSONEncoder().encode(reminders)
-            UserDefaults.standard.set(encoded, forKey: "smartReminders")
+            defaults.set(encoded, forKey: "smartReminders")
             logger.info("Saved \(self.reminders.count) smart reminders")
         } catch {
             logger.error("Failed to save reminders: \(error.localizedDescription)")
@@ -79,7 +96,7 @@ public final class SmartReminderEngine {
 
     /// Lädt cancelled notifications aus AppStorage.
     private func loadCancelled() {
-        guard !cancelledData.isEmpty else {
+        guard let cancelledData = defaults.data(forKey: "cancelledNotifications"), !cancelledData.isEmpty else {
             cancelled = []
             return
         }
@@ -97,7 +114,7 @@ public final class SmartReminderEngine {
     private func saveCancelled() {
         do {
             let encoded = try JSONEncoder().encode(cancelled)
-            cancelledData = encoded
+            defaults.set(encoded, forKey: "cancelledNotifications")
             logger.info("Saved \(self.cancelled.count) cancelled notifications")
         } catch {
             logger.error("Failed to save cancelled notifications: \(error.localizedDescription)")
@@ -177,7 +194,7 @@ public final class SmartReminderEngine {
     ///   - trackerID: UUID of the tracker that was logged
     ///   - completedAt: Date when the log was created
     public func cancelMatchingTrackerReminders(for trackerID: UUID, completedAt: Date) {
-        let now = Date()
+        let now = nowProvider()
         let lookAheadEnd = now.addingTimeInterval(24 * 3600)  // 24h window
         let calendar = Calendar.current
 
@@ -217,13 +234,7 @@ public final class SmartReminderEngine {
 
                     if !cancelled.contains(cancelledNotification) {
                         cancelled.append(cancelledNotification)
-
-                        #if os(iOS)
-                        let identifier = "activity-reminder-\(reminder.id.uuidString)-\(weekday.rawValue)"
-                        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
                         logger.info("    ✅ CANCELLED tracker reminder '\(reminder.title)' for \(weekday.displayName)")
-                        #endif
-
                         cancelledCount += 1
                     }
                 }
@@ -233,6 +244,9 @@ public final class SmartReminderEngine {
         if cancelledCount > 0 {
             saveCancelled()
             logger.info("🎯 Cancelled \(cancelledCount) tracker reminder(s)")
+            #if os(iOS)
+            scheduleNotifications()   // #238: Folgewoche statt Lücke (Einmal-Anfrage)
+            #endif
         }
     }
 
@@ -243,7 +257,7 @@ public final class SmartReminderEngine {
     ///   - activityType: Type of activity that was completed (mindfulness, workout, noalc)
     ///   - completedAt: Date when activity was completed
     public func cancelMatchingReminders(for activityType: ActivityType, completedAt: Date) {
-        let now = Date()
+        let now = nowProvider()
         let lookAheadEnd = now.addingTimeInterval(24 * 3600)  // 24h window
         let calendar = Calendar.current
 
@@ -297,14 +311,8 @@ public final class SmartReminderEngine {
                     if !cancelled.contains(cancelledNotification) {
                         cancelled.append(cancelledNotification)
 
-                        // Bug 33 Fix: Remove the pending notification from iOS immediately
-                        #if os(iOS)
-                        let identifier = "activity-reminder-\(reminder.id.uuidString)-\(weekday.rawValue)"
-                        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
-                        logger.info("    ✅ CANCELLED reminder '\(reminder.title)' for \(weekday.displayName) (notification removed)")
-                        #else
+                        // #238: nicht mehr direkt entfernen; die Neuplanung macht daraus die Folgewoche
                         logger.info("    ✅ CANCELLED reminder '\(reminder.title)' for \(weekday.displayName)")
-                        #endif
 
                         cancelledCount += 1
                     } else {
@@ -320,6 +328,9 @@ public final class SmartReminderEngine {
             logger.info("💾 Saving \(cancelledCount) new cancellation(s), total cancelled: \(self.cancelled.count)")
             saveCancelled()
             logger.info("🎯 Cancelled \(cancelledCount) reminder(s) based on activity completion")
+            #if os(iOS)
+            scheduleNotifications()   // #238: Folgewoche statt Lücke (Einmal-Anfrage)
+            #endif
         } else {
             logger.info("ℹ️ No matching reminders found to cancel")
         }
@@ -347,7 +358,7 @@ public final class SmartReminderEngine {
 
     /// Removes expired cancellations (where cancelledUntil < now).
     private func cleanupExpiredCancellations() {
-        let now = Date()
+        let now = nowProvider()
         let beforeCount = cancelled.count
         cancelled = cancelled.filter { $0.cancelledUntil > now }
 
@@ -370,33 +381,37 @@ public final class SmartReminderEngine {
             logger.warning("⏸️ WARNING: Smart reminders are PAUSED globally (isPaused = true)")
         }
 
+        planRunCount += 1
         // 1. Clean up expired cancellations
         cleanupExpiredCancellations()
 
-        let context = Self.liveContext()   // #178: Tagebuch, Karten-Eintraege, vorhandene Inhalte; im Thread des Aufrufers
-        // 2. Cancel all existing activity reminder notifications
-        UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
-            let reminderIdentifiers = requests
-                .filter { $0.identifier.hasPrefix("activity-reminder-") }
-                .map { $0.identifier }
+        // 2. #178/#238: Planung synchron (Ziel geloescht: keine; heute erledigt/storniert vor der Ausloesung: Folgewoche)
+        var context = contextProvider?() ?? Self.liveContext(defaults: defaults)
+        context.cancelled = cancelled
+        let now = nowProvider()
+        lastPlannedRequests = Self.plannedRequests(reminders, context: context, now: now, calendar: .current)
+        // #243: Einmal-Anfragen werden zur Leiter der Folgewochen (Budget 60)
+        let requests = Self.expandedRequests(lastPlannedRequests, now: now, calendar: .current)
+        lastScheduledRequests = requests
+        let snapshot = reminders
+        let planned = requests.map { Self.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday, week: $0.week) }
+        logger.info("🔄 Scheduling \(requests.count) planned request(s)...")
 
-            if !reminderIdentifiers.isEmpty {
-                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: reminderIdentifiers)
-                self.logger.info("🗑️ Removed \(reminderIdentifiers.count) pending activity reminder(s)")
-            }
-
-            // 3. #178: je geplanter Anfrage (Ziel geloescht: keine; heute erledigt: heute keine), Liste "cancelled" beachten
-            let requests = Self.plannedRequests(self.reminders, context: context, now: Date(), calendar: .current)
-            self.logger.info("🔄 Scheduling \(requests.count) planned request(s)...")
-            for request in requests where !request.cancelledToday && !self.isCancelled(request.reminderId, request.weekday) {
-                guard let reminder = self.reminders.first(where: { $0.id == request.reminderId }) else { continue }
+        // 3. Idempotent: nur nicht mehr geplante Kennungen entfernen, der Rest wird per `add` (gleiche Kennung) ersetzt
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { pending in
+            let stale = Self.identifiersToRemove(pending: pending.map(\.identifier), planned: planned)
+            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+            for request in requests {
+                guard let reminder = snapshot.first(where: { $0.id == request.reminderId }) else { continue }
                 self.schedule(request, for: reminder)
             }
             self.logger.info("✅ Smart reminder scheduling complete")
         }
     }
 
-    /// Eine wiederholende Mitteilung je Erinnerung und Wochentag (Kennung `activity-reminder-<uuid>-<weekday>`).
+    /// Eine Mitteilung je Erinnerung und Wochentag (Kennung `activity-reminder-<uuid>-<weekday>`): wiederholend, oder
+    /// mit `oneShotDate` einmalig am selben Wochentag der Folgewoche (#238).
     private func schedule(_ planned: PlannedReminderRequest, for reminder: SmartReminder) {
         let content = UNMutableNotificationContent()
         content.title = planned.title
@@ -404,10 +419,12 @@ public final class SmartReminderEngine {
         content.sound = .default
         if reminder.activityType == .noalc { content.categoryIdentifier = "NOALC_LOG_CATEGORY" }
         content.userInfo = Self.notificationUserInfo(for: reminder)
-        let when = DateComponents(hour: planned.hour, minute: planned.minute, weekday: planned.weekday.calendarWeekday)
-        let identifier = "activity-reminder-\(reminder.id.uuidString)-\(planned.weekday.rawValue)"
+        let when = planned.oneShotDate.map { Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: $0) }
+            ?? DateComponents(hour: planned.hour, minute: planned.minute, weekday: planned.weekday.calendarWeekday)
+        let identifier = Self.notificationIdentifier(reminderId: reminder.id, weekday: planned.weekday, week: planned.week)
         let request = UNNotificationRequest(identifier: identifier, content: content,
-                                            trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true))
+                                            trigger: UNCalendarNotificationTrigger(dateMatching: when,
+                                                                                   repeats: planned.oneShotDate == nil))
         UNUserNotificationCenter.current().add(request) { error in
             if let error { self.logger.error("❌ Failed to schedule '\(reminder.title)': \(error.localizedDescription)") }
         }
@@ -423,6 +440,8 @@ struct ReminderPlanContext {
     var cardEntries: [String: [Date]] = [:]
     var knownItemIds: Set<String>? = nil
     var smartRemindersEnabled: Bool = true
+    /// #238: Stornos des Alt-Pfads (`cancelMatching*`); `cancelledUntil > now` gilt wie erledigt.
+    var cancelled: [CancelledNotification] = []
 }
 
 /// Eine geplante Mitteilungsanfrage, je Erinnerung und Wochentag eine.
@@ -436,6 +455,10 @@ struct PlannedReminderRequest: Equatable {
     let body: String
     let target: [String: String]?
     let cancelledToday: Bool
+    /// #238: nil = wiederholend; sonst Datum der Einmal-Anfrage (naechste Ausloesung + 7 Tage).
+    var oneShotDate: Date? = nil
+    /// #243: 1 = Anfrage aus `plannedRequests`, k >= 2 = Leiterstufe (Woche k derselben Einmal-Anfrage).
+    var week: Int = 1
 }
 
 extension SmartReminderEngine {
@@ -449,20 +472,63 @@ extension SmartReminderEngine {
     }
 
     /// Je aktive Erinnerung und Wochentag eine Anfrage; Ziel geloescht -> keine; heute erledigt -> `cancelledToday`.
+    /// #238: Liegt die naechste Ausloesung heute und ist der Tag erledigt, oder deckt ein Storno sie ab (Ausloesung bis
+    /// `cancelledUntil`, auch morgen), ersetzt eine Einmal-Anfrage (`oneShotDate` = Ausloesung + 7 Tage) die wiederholende.
     static func plannedRequests(_ reminders: [SmartReminder], context: ReminderPlanContext,
                                 now: Date, calendar: Calendar) -> [PlannedReminderRequest] {
         let today = calendar.component(.weekday, from: now)
         return remindersToSchedule(reminders, smartRemindersEnabled: context.smartRemindersEnabled).flatMap { r in
             if let id = targetItemId(r), let known = context.knownItemIds, !known.contains(id) { return [PlannedReminderRequest]() }
             let done = isDoneToday(r, context: context, now: now, calendar: calendar)
+            let stopped = Dictionary(context.cancelled.filter { $0.reminderID == r.id && $0.cancelledUntil > now }
+                .map { ($0.weekday, $0.cancelledUntil) }, uniquingKeysWith: max)
             let time = calendar.dateComponents([.hour, .minute], from: r.triggerTime)
             let target = notificationUserInfo(for: r)["target"] as? [String: String]
             return Weekday.allCases.filter { r.selectedDays.contains($0) }.map { day in
-                PlannedReminderRequest(reminderId: r.id, reminderItemId: r.claude?.itemId, weekday: day, hour: time.hour ?? 0,
-                                       minute: time.minute ?? 0, title: r.title, body: r.message, target: target,
-                                       cancelledToday: done && day.calendarWeekday == today)
+                let occ = calendar.nextDate(after: now, matching: DateComponents(hour: time.hour ?? 0, minute: time.minute ?? 0,
+                                                                                 weekday: day.calendarWeekday),
+                                            matchingPolicy: .nextTime)
+                let shot = occ.flatMap { o in (done && calendar.isDate(o, inSameDayAs: now)) || o <= (stopped[day] ?? .distantPast)
+                    ? calendar.date(byAdding: .day, value: 7, to: o) : nil }
+                return PlannedReminderRequest(reminderId: r.id, reminderItemId: r.claude?.itemId, weekday: day,
+                                              hour: time.hour ?? 0, minute: time.minute ?? 0, title: r.title, body: r.message,
+                                              target: target, cancelledToday: done && day.calendarWeekday == today,
+                                              oneShotDate: shot)
             }
         }
+    }
+
+    /// Kennung der Mitteilung, fuer wiederholende und Einmal-Anfrage gleich (#238); Leiterstufe k >= 2 mit `-w<k>` (#243).
+    static func notificationIdentifier(reminderId: UUID, weekday: Weekday, week: Int = 1) -> String {
+        "activity-reminder-\(reminderId.uuidString)-\(weekday.rawValue)" + (week >= 2 ? "-w\(week)" : "")
+    }
+
+    /// #243 (rein): Leiter der Einmal-Anfragen. R = wiederholende, n = Einmal-Anfragen; K = clamp((budget - R) / n, 1, maxWeeks).
+    /// Ausgabe: `planned` unveraendert (Woche 1), dann Woche 2, 3, ... bis K, je in der Reihenfolge der Einmal-Anfragen.
+    static func expandedRequests(_ planned: [PlannedReminderRequest], now: Date, calendar: Calendar,
+                                 budget: Int = 60, maxWeeks: Int = 52) -> [PlannedReminderRequest] {
+        let shots = planned.filter { $0.oneShotDate != nil }
+        guard !shots.isEmpty else { return planned }
+        let repeating = planned.count - shots.count
+        let k = max(1, min((budget - repeating) / shots.count, maxWeeks))
+        guard k >= 2 else { return planned }
+        let ladder = (2...k).flatMap { week in
+            shots.compactMap { shot -> PlannedReminderRequest? in
+                guard let base = shot.oneShotDate,
+                      let date = calendar.date(byAdding: .weekOfYear, value: week - 1, to: base) else { return nil }
+                var copy = shot
+                copy.oneShotDate = date
+                copy.week = week
+                return copy
+            }
+        }
+        return planned + ladder
+    }
+
+    /// Idempotentes Neuplanen (#238): nur `activity-reminder-*`-Kennungen, die nicht neu geplant werden.
+    static func identifiersToRemove(pending: [String], planned: [String]) -> [String] {
+        let keep = Set(planned)
+        return pending.filter { $0.hasPrefix("activity-reminder-") && !keep.contains($0) }
     }
 
     /// Preset/Programm: Sitzung mit derselben Kennung in [Ausloesezeit heute - lookbackHours, Ausloesezeit heute);
