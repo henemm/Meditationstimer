@@ -673,4 +673,105 @@ final class KetteWorkoutUITests: XCTestCase {
         openExercisePicker(name, "nach der Ruecknahme")
         XCTAssertFalse(pickerContains(optionId), "Uebung nach der Ruecknahme noch in der Uebungsauswahl")
     }
+
+    // MARK: - #247 AC-8: Reihenfolge, Programmname und Begruendung (je zwei Lieferungen aus einem Paar)
+
+    /// Alle Schritte der Lieferung in Abspielfolge (Teile nacheinander, je Teil die Schritte einmal).
+    private func flatSteps(_ item: ChainDelivery.Item) throws -> [Json] {
+        let p = try program(item)
+        if let steps = p["steps"] as? [Json] { return steps }
+        let parts = try XCTUnwrap(p["parts"] as? [Json], "weder steps noch parts")
+        return parts.flatMap { ($0["steps"] as? [Json]) ?? [] }
+    }
+
+    /// Oeffnet das Info-Blatt des gelieferten Programms (Lieferung als einzige im Bestand).
+    private func openInfo(_ item: ChainDelivery.Item, _ ctx: String) throws {
+        deliver(item)
+        let name = try programName(item)
+        openCard(name, ctx)
+        let info = card(name, "info")
+        XCTAssertTrue(info.waitForExistence(timeout: 10), "Info-Knopf der Karte fehlt (\(ctx))")
+        scrollUntilHittable(info)
+        info.tap()
+    }
+
+    /// Text eines Elements im Info-Blatt (wartet auf die Kennung).
+    private func infoLabel(_ id: String, _ ctx: String) -> String {
+        let field = element(id)
+        XCTAssertTrue(field.waitForExistence(timeout: 15), "Kennung \(id) fehlt im Info-Blatt (\(ctx))")
+        return field.label
+    }
+
+    /// Die ersten `count` Uebungsnamen der Schrittliste im Info-Blatt.
+    private func shownExerciseNames(_ item: ChainDelivery.Item, count: Int, _ ctx: String) throws -> [String] {
+        try openInfo(item, ctx)
+        return (0..<count).map { infoLabel("workout.programInfo.exerciseName.\($0)", ctx) }
+    }
+
+    /// Verhalten (Lieferprobe, D1): Vertauscht Claude die Teile, beginnt die Schrittliste mit dem ersten Schritt des
+    /// frueheren zweiten Teils. Erwartung nur aus dem Paar: Name an Position 0 der Variante = Name an der Position, an der
+    /// in der Basis der erste Schritt des zweiten Teils steht.
+    func testReihenfolgeDerTeileWirktImInfoBlatt() throws {
+        let pair = try ChainDelivery(Self.kraft)
+        let base = try pair.base(), swapped = try pair.variant("reihenfolge-teile")
+        let baseParts = try XCTUnwrap(try program(base)["parts"] as? [Json])
+        let swappedParts = try XCTUnwrap(try program(swapped)["parts"] as? [Json])
+        XCTAssertEqual(baseParts.count, swappedParts.count, "Paar: reihenfolge-teile aendert die Zahl der Teile")
+        XCTAssertEqual(baseParts[1]["name"] as? String, swappedParts[0]["name"] as? String, "Paar: Teil 1 steht nicht vorn")
+        let secondPartStart = try XCTUnwrap(baseParts[0]["steps"] as? [Json]).count
+        XCTAssertEqual(try flatSteps(swapped)[0]["exerciseId"] as? String, try flatSteps(base)[secondPartStart]["exerciseId"] as? String)
+
+        let baseNames = try shownExerciseNames(base, count: secondPartStart + 1, "Basis")
+        let swappedNames = try shownExerciseNames(swapped, count: 1, "Variante reihenfolge-teile")
+        XCTAssertFalse(swappedNames[0].isEmpty, "Uebungsname leer (Variante reihenfolge-teile)")
+        XCTAssertNotEqual(baseNames[0], swappedNames[0], "Andere Reihenfolge der Teile, gleicher erster Schritt")
+        XCTAssertEqual(swappedNames[0], baseNames[secondPartStart], "Erster Schritt ist nicht der des frueheren zweiten Teils")
+    }
+
+    /// Verhalten: Vertauscht Claude die Schritte innerhalb eines Teils, folgt die Schrittliste der gelieferten Folge.
+    func testReihenfolgeDerSchritteWirktImInfoBlatt() throws {
+        let pair = try ChainDelivery(Self.kraft)
+        let base = try pair.base(), swapped = try pair.variant("reihenfolge-schritte")
+        let b = try flatSteps(base).map { $0["exerciseId"] as? String }, v = try flatSteps(swapped).map { $0["exerciseId"] as? String }
+        XCTAssertEqual(b.count, v.count, "Paar: reihenfolge-schritte aendert die Zahl der Schritte")
+        XCTAssertEqual(v[0], b[1], "Paar: Schritt 1 steht nicht vorn")
+        XCTAssertEqual(v[1], b[0], "Paar: Schritt 0 steht nicht an zweiter Stelle")
+
+        let baseNames = try shownExerciseNames(base, count: 2, "Basis")
+        let swappedNames = try shownExerciseNames(swapped, count: 2, "Variante reihenfolge-schritte")
+        XCTAssertNotEqual(baseNames[0], baseNames[1], "Basis: zwei Schritte mit gleichem Namen, Reihenfolge nicht pruefbar")
+        XCTAssertEqual(swappedNames, [baseNames[1], baseNames[0]], "Schrittliste folgt nicht der gelieferten Reihenfolge")
+    }
+
+    /// Verhalten: Ein anderer gelieferter Programmname steht auf der Karte; die Karte unter dem alten Namen fehlt.
+    func testProgrammnameWirktAufDerKarte() throws {
+        let pair = try ChainDelivery(Self.kraft)
+        let base = try pair.base(), renamed = try pair.variant("programm-name")
+        let baseName = try programName(base), newName = try programName(renamed)
+        XCTAssertNotEqual(baseName, newName, "Paar: programm-name traegt denselben Namen")
+
+        deliver(base)
+        openCard(baseName, "Basis")
+        deliver(renamed)
+        openCard(newName, "Variante programm-name")
+        XCTAssertFalse(card(baseName, "start").exists, "Karte unter dem alten Namen steht noch da")
+    }
+
+    /// Verhalten: Die gelieferte Begruendung (`why`) steht im Info-Blatt unter der empfohlenen Anwendung; eine Lieferung mit
+    /// anderer Begruendung zeigt die andere.
+    func testBegruendungWirktImInfoBlatt() throws {
+        let pair = try ChainDelivery(Self.kraft)
+        let base = try pair.base(), variant = try pair.variant("why")
+        func why(_ item: ChainDelivery.Item) throws -> String {
+            let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? Json)
+            return try XCTUnwrap(root["why"] as? String, "why fehlt")
+        }
+        let baseWhy = try why(base), variantWhy = try why(variant)
+        XCTAssertNotEqual(baseWhy, variantWhy, "Paar: Variante why traegt dieselbe Begruendung")
+
+        try openInfo(base, "Basis")
+        XCTAssertEqual(infoLabel("workout.programInfo.recommendedText", "Basis"), baseWhy)
+        try openInfo(variant, "Variante why")
+        XCTAssertEqual(infoLabel("workout.programInfo.recommendedText", "Variante why"), variantWhy)
+    }
 }

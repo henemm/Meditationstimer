@@ -90,8 +90,31 @@ async function variantsChain(t: T, file: string, names: string[], tool = TOOL): 
 test("testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change", async (t) => {
   await variantsChain(t, TABATA_FILE, ["symbol", "beschreibung", "hinweis", "uebung", "arbeit-kurz", "pause-kurz", "runden-2", "seiten-an", "seiten-aus", "kurz"]);
 });
-test("testKetteVariantenKraftErzeugenDelivery: teil-name und teil-runden-2", async (t) => {
-  await variantsChain(t, KRAFT_FILE, ["teil-name", "teil-runden-2"]);
+test("testKetteVariantenKraftErzeugenDelivery: teil-name, teil-runden-2 und die Varianten aus #247 (AC-8)", async (t) => {
+  await variantsChain(t, KRAFT_FILE, ["teil-name", "teil-runden-2", "reihenfolge-teile", "reihenfolge-schritte", "programm-name", "why"]);
+});
+
+// #247 AC-8 (Lieferprobe D1): reihenfolge-teile vertauscht die ersten beiden Teile, sonst nichts.
+test("testKetteReihenfolgeTeileVertauschtTeile: Variante traegt Teil 1 vorn, Teil 0 an zweiter Stelle", () => {
+  const probe = pair(KRAFT_FILE);
+  const v = variantsOf(KRAFT_FILE).find((x) => x.name === "reihenfolge-teile");
+  assert.ok(v, `${KRAFT_FILE}: Variante reihenfolge-teile fehlt`);
+  const parts = deep(probe.input.parts) as Doc[];
+  [parts[0], parts[1]] = [parts[1], parts[0]];
+  assert.deepEqual(applyChange(probe.input, v.change).parts, parts, "change vertauscht nicht genau Teil 0 und 1");
+  assert.deepEqual(v.delivery.items[0].parts, parts, "delivery traegt nicht die vertauschten Teile");
+});
+
+// #247 AC-8: reihenfolge-schritte vertauscht die ersten beiden Schritte des ersten Teils, sonst nichts.
+test("testKetteReihenfolgeSchritteVertauschtSchritte: Teil 0 mit vertauschten Schritten", () => {
+  const probe = pair(KRAFT_FILE);
+  const v = variantsOf(KRAFT_FILE).find((x) => x.name === "reihenfolge-schritte");
+  assert.ok(v, `${KRAFT_FILE}: Variante reihenfolge-schritte fehlt`);
+  const parts = deep(probe.input.parts) as Doc[];
+  const steps = parts[0].steps as Doc[];
+  [steps[0], steps[1]] = [steps[1], steps[0]];
+  assert.deepEqual(applyChange(probe.input, v.change).parts, parts, "change vertauscht nicht genau Schritt 0 und 1 von Teil 0");
+  assert.deepEqual(v.delivery.items[0].parts, parts, "delivery traegt nicht die vertauschten Schritte");
 });
 test("testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7", async (t) => {
   await variantsChain(t, PHYSIO_FILE, ["wiederholungen-7"]);

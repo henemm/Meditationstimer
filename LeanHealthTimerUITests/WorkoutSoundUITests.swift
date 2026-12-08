@@ -65,43 +65,29 @@ final class WorkoutSoundUITests: XCTestCase {
         }
     }
 
-    /// Testet, ob der Auftakt-Sound beim Start abgespielt wird
-    /// HINWEIS: Dieser Test kann nur prüfen, ob die UI reagiert,
-    /// nicht ob tatsächlich Sound abgespielt wird
+    /// Verhalten (#247 AC-5, Befund aus #234: der Test pruefte nichts): Given der Workout-Tab, When "Start" getippt wird,
+    /// Then erscheint der Runner (Schliessen-Knopf). Fehlt der Startknopf oder erscheint der Runner nicht, ist der Test rot.
+    /// Ob der Auftakt hoerbar spielt, prueft kein UI-Test (Klang), nur dass der Start nach dem Auftakt weiterlaeuft.
     func testWorkoutStartsWithAuftakt() throws {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing"]
         app.launch()
 
-        sleep(2)
-
-        // Zum Workout-Tab
         let workoutTab = app.tabBars.buttons.element(boundBy: 1)
-        XCTAssertTrue(workoutTab.waitForExistence(timeout: 5))
+        XCTAssertTrue(workoutTab.waitForExistence(timeout: 30), "Workout-Tab fehlt")
         workoutTab.tap()
-        sleep(1)
 
-        // Start drücken
         let startButton = app.descendants(matching: .any).matching(identifier: "workout.free.start").firstMatch
+        XCTAssertTrue(startButton.waitForExistence(timeout: 15), "Startknopf workout.free.start fehlt")
+        startButton.tap()
 
-        if startButton.waitForExistence(timeout: 5) {
-            let startTime = Date()
-            startButton.tap()
-
-            // Der Auftakt-Sound dauert ca. 1-2 Sekunden
-            // Danach sollte das Workout starten
-            sleep(4)
-
-            let elapsed = Date().timeIntervalSince(startTime)
-
-            // Prüfe ob etwas passiert ist (Timer sollte laufen)
-            print("[UITest] Elapsed time since start: \(elapsed) seconds")
-
-            // Beende
-            let stopButton = app.descendants(matching: .any).matching(identifier: "workout.free.close").firstMatch
-            if stopButton.waitForExistence(timeout: 2) {
-                stopButton.tap()
-            }
+        let stopButton = app.descendants(matching: .any).matching(identifier: "workout.free.close").firstMatch
+        let healthKitAlert = app.alerts.firstMatch
+        if healthKitAlert.waitForExistence(timeout: 3) {
+            healthKitAlert.buttons.element(boundBy: 1).tap()
         }
+        app.dismissHealthSheetIfAny(until: stopButton)
+        XCTAssertTrue(stopButton.waitForExistence(timeout: 40), "Runner erscheint nach Start und Auftakt nicht")
+        stopButton.tap()
     }
 }
