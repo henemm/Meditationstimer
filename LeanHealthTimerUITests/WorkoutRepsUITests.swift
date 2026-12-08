@@ -9,6 +9,9 @@
 //  ueber die Oberflaeche auf 12 Wiederholungen gestellt; UserDefaults bleiben zwischen Laeufen erhalten,
 //  daher stellen Setup und Teardown Schritte 0 und 1 ueber die Oberflaeche auf "Zeit" (F101).
 //
+//  #234 (D9): ohne erzwungene Sprache, Suche nur ueber Kennungen. Segmente des Umschalters per Position
+//  (0 = Zeit, 1 = Wiederholungen); Pause/Weiter ist ein Knopf, geprueft wird der Wechsel seiner Beschriftung.
+//
 
 import XCTest
 
@@ -19,7 +22,7 @@ final class WorkoutRepsUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]
         app.launch()
         app.dismissHealthSheetIfAny()
         // F101: Ausgangslage herstellen statt hoffen (UserDefaults ueberleben Laeufe und Testklassen).
@@ -81,7 +84,7 @@ final class WorkoutRepsUITests: XCTestCase {
     private func setOpenPhaseToTwelveReps() {
         let picker = element("workout.phaseEditor.modePicker")
         XCTAssertTrue(picker.waitForExistence(timeout: 10), "Umschalter Zeit | Wiederholungen fehlt")
-        let repsButton = picker.buttons["Wiederholungen"]
+        let repsButton = picker.buttons.element(boundBy: 1)  // Segment "Wiederholungen"
         XCTAssertTrue(repsButton.waitForExistence(timeout: 5), "Segment 'Wiederholungen' fehlt")
         repsButton.tap()
         let wheel = element("workout.phaseEditor.repsPicker")
@@ -105,22 +108,31 @@ final class WorkoutRepsUITests: XCTestCase {
     }
 
     /// Laufendes Training ueber das Kreuz ("Schließen") oben rechts beenden und danach erscheinende
-    /// Blaetter (Belastung, "Nicht in Health gesichert", Health-Rechte) schliessen.
+    /// Blaetter (Belastung, "Nicht in Health gesichert", Health-Rechte) schliessen. Belastungsblatt: "Überspringen"
+    /// (`workout.effort.skip`); eigenes Hinweisfenster der App: einziger Knopf (Position 0).
     private func endTrainingIfRunning() {
-        let round = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Runde ' OR label BEGINSWITH 'Round '"))
-            .firstMatch
+        let round = element("workout.training.roundLabel")
         guard round.exists else { return }
-        let close = app.buttons["xmark"].firstMatch
+        let close = element("workout.training.close")
         if close.exists, close.isHittable { close.tap() }
         for _ in 0..<10 {
-            if !round.exists, !app.buttons["xmark"].firstMatch.exists { break }
-            for label in ["Überspringen", "Skip", "OK"] {
-                let b = app.buttons[label].firstMatch
-                if b.exists, b.isHittable { b.tap() }
-            }
+            if !round.exists, !close.exists { break }
+            let skip = element("workout.effort.skip")
+            if skip.exists, skip.isHittable { skip.tap() }
+            let ok = app.alerts.firstMatch.buttons.element(boundBy: 0)
+            if ok.exists, ok.isHittable { ok.tap() }
             Thread.sleep(forTimeInterval: 1)
         }
         app.dismissHealthSheetIfAny()
+    }
+
+    /// Tippt "Pause" und wartet, bis derselbe Knopf "Weiter" zeigt (Beschriftung wechselt); gibt ihn zurueck.
+    private func tapPauseExpectingResume(_ pause: XCUIElement) -> XCUIElement {
+        let pauseLabel = pause.label
+        pause.tap()
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", pauseLabel), object: pause)
+        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 5), .completed, "Knopf 'Weiter' fehlt nach Pause")
+        return pause
     }
 
     private func waitUntilGone(_ element: XCUIElement, timeout: TimeInterval = 10) -> Bool {
@@ -146,7 +158,7 @@ final class WorkoutRepsUITests: XCTestCase {
             let row = element("workout.setEditor.phaseRow.\(index)")
             guard row.waitForExistence(timeout: 10) else { return "Schrittzeile \(index) fehlt" }
             row.tap()
-            let timeButton = element("workout.phaseEditor.modePicker").buttons["Zeit"]
+            let timeButton = element("workout.phaseEditor.modePicker").buttons.element(boundBy: 0)  // Segment "Zeit"
             guard timeButton.waitForExistence(timeout: 10) else { return "Segment 'Zeit' fehlt (Schritt \(index))" }
             timeButton.tap()
             let phaseSave = element("workout.phaseEditor.save")
@@ -214,12 +226,10 @@ final class WorkoutRepsUITests: XCTestCase {
         startPreset()
         let done = element("workout.training.doneButton")
         XCTAssertTrue(done.waitForExistence(timeout: 60), "Knopf 'Fertig' fehlt")
-        let pause = app.buttons["Pause"].firstMatch
+        let pause = element("workout.training.pauseButton")
         XCTAssertTrue(pause.waitForExistence(timeout: 5), "Knopf 'Pause' fehlt")
         XCTAssertTrue(pause.isHittable)
-        pause.tap()
-        let resume = app.buttons["Weiter"].firstMatch
-        XCTAssertTrue(resume.waitForExistence(timeout: 5), "Knopf 'Weiter' fehlt nach Pause")
+        let resume = tapPauseExpectingResume(pause)
         XCTAssertFalse(done.isEnabled, "'Fertig' ist waehrend der Pause aktiv")
         resume.tap()
         let enabled = NSPredicate(format: "isEnabled == true")
@@ -237,11 +247,9 @@ final class WorkoutRepsUITests: XCTestCase {
         startPreset()
         let done = element("workout.training.doneButton")
         XCTAssertTrue(done.waitForExistence(timeout: 60), "Knopf 'Fertig' fehlt")
-        let pause = app.buttons["Pause"].firstMatch
+        let pause = element("workout.training.pauseButton")
         XCTAssertTrue(pause.waitForExistence(timeout: 5), "Knopf 'Pause' fehlt")
-        pause.tap()
-        let resume = app.buttons["Weiter"].firstMatch
-        XCTAssertTrue(resume.waitForExistence(timeout: 5), "Knopf 'Weiter' fehlt nach Pause")
+        let resume = tapPauseExpectingResume(pause)
         Thread.sleep(forTimeInterval: 10)
         resume.tap()
         let enabled = NSPredicate(format: "isEnabled == true")
@@ -263,7 +271,7 @@ final class WorkoutRepsUITests: XCTestCase {
     func testZeitUebungZeigtKeinFertig() throws {
         openWorkoutTab()
         startPreset()
-        let ring = app.staticTexts.matching(NSPredicate(format: "label == 'Übung' OR label == 'Exercise'")).firstMatch
+        let ring = element("workout.training.workLabel")
         XCTAssertTrue(ring.waitForExistence(timeout: 60), "Trainingsring erscheint nicht")
         XCTAssertFalse(element("workout.training.repsCount").exists, "Wiederholungszahl bei Zeitübung")
         XCTAssertFalse(element("workout.training.doneButton").exists, "'Fertig' bei Zeitübung")
