@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md
-spec_sha256: be14bbc84fc3accf87be6ca4cb39db19d0b1a7b8a1207afd7eb1649f0d0fcc15
-spec_frozen_sha256: 511a6dea5a44c0c2eb6d8911af9407514ebfcfaf186581f0d04853e4f124bab8
+spec_sha256: 6148ccf453046d9b24edaa8867635ca2a5dfa4736757cd5e25167ae6c4e03ecb
+spec_frozen_sha256: 923ce72fdf15fb91215ea0b3975c7cbcb046b7266c7f5e5b604509f8bc35df28
 ---
 
 # PO-Briefing: s12d-erinnerung-systemgrenze
@@ -12,20 +12,21 @@ spec_frozen_sha256: 511a6dea5a44c0c2eb6d8911af9407514ebfcfaf186581f0d04853e4f124
 
 ## Was gebaut wird
 
-Von Claude lieferbar: ja – die App meldet iOS nie mehr als 60 Mitteilungen, egal wie viele Erinnerungen existieren.
+Von Claude lieferbar: ja – die App übergibt iOS nie mehr als 60 Erinnerungs-Mitteilungen, egal wie viele Erinnerungen existieren.
 
 ## Definition of Done
 
-Sechs Claude- plus vier oder zehn eigene tägliche, erledigte Erinnerungen ergeben höchstens 60 statt 70 bzw. 112 geplante Mitteilungen.
+Sechs Claude- und vier eigene tägliche, erledigte Erinnerungen ergeben in der Testanzeige höchstens 60 statt 70 anstehende Mitteilungen.
 
 ## Wie geprüft wird
 
-Unit-Tests und ein Simulator-Test zählen die tatsächlich geplanten Mitteilungen; wie iOS bei über 64 reagiert, wird erst am Gerät geprüft.
+Ein Oberflächentest und Rechentests belegen die Grenze im Simulator; Verhalten von iOS selbst und auf dem Gerät bleibt ungeprüft.
 
 ## Kritische Anmerkungen
 
-- Bei Platzmangel fehlt die heutige Einmal-Mitteilung bis zum nächsten App-Öffnen, ohne Hinweis (laut Anfrage so gewollt).
-- Die Grenze liegt bei 60 statt 64, als Sicherheitsabstand; das Ticket nennt nur „nie über 64“.
+- Zehn eigene Erinnerungen prüft nur ein Rechentest, nicht die echte Planung; das Ticket verlangte beides.
+- Bei Kappung fehlen für heute erledigte Wochentage Mitteilungen bis zum nächsten App-Öffnen, ohne Hinweis; dokumentiert.
+- Gerätenachweis folgt erst später (#241).
 
 ## Freigabe-Frage
 
