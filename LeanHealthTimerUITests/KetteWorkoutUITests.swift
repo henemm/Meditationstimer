@@ -273,7 +273,12 @@ final class KetteWorkoutUITests: XCTestCase {
         assertAbsentWhileTraining("workout.training.hint", "Hinweiszeile ohne gelieferten Hinweis")
 
         try deliverAndStart(variant, "Variante hinweis")
-        let shown = waitForLabel(element("workout.training.hint"), timeout: 10) { $0.contains(hint) }
+        // Reihenfolgeunabhaengig (#234): Der Start kann je nach Health-Zustand (z. B. "verweigert" nach
+        // ProgrammFreigabeUITests) so lange dauern, dass die erste Arbeitsphase vorbei ist. Der Hinweis gehoert zum ersten
+        // Schritt und kehrt in jeder Runde wieder: gewartet wird eine ganze Runde (Summe aus Arbeit und Pause) plus 15 s.
+        let steps = try XCTUnwrap(try program(variant)["steps"] as? [Json], "Paar: Variante hinweis ohne steps")
+        let roundSeconds = steps.reduce(0) { $0 + (($1["workSeconds"] as? Int) ?? 0) + (($1["restSeconds"] as? Int) ?? 0) }
+        let shown = waitForLabel(element("workout.training.hint"), timeout: TimeInterval(roundSeconds + 15)) { $0.contains(hint) }
         XCTAssertTrue(shown?.contains(hint) == true, "Hinweis zeigt nicht den gelieferten Text: \(shown ?? "(fehlt)")")
     }
 

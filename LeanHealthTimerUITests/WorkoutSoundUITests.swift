@@ -48,23 +48,18 @@ final class WorkoutSoundUITests: XCTestCase {
             // Warte auf WorkoutRunnerView
             sleep(3)
 
-            // Wenn HealthKit-Alert erscheint, bestätigen
+            // Wenn das Hinweisfenster "Health Access" erscheint: "Allow" (Position 1; Position 0 = Cancel startet nichts),
+            // danach das System-Blatt ueber den gemeinsamen Helfer.
+            let stopButton = app.descendants(matching: .any).matching(identifier: "workout.free.close").firstMatch
             let healthKitAlert = app.alerts.firstMatch
             if healthKitAlert.waitForExistence(timeout: 2) {
-                healthKitAlert.buttons.firstMatch.tap()
-                sleep(1)
+                healthKitAlert.buttons.element(boundBy: 1).tap()
+                app.dismissHealthSheetIfAny(until: stopButton)
             }
 
-            // Warte und prüfe nochmal
-            sleep(2)
-
-            // Beende das Workout (falls möglich)
-            let stopButton = app.descendants(matching: .any).matching(identifier: "workout.free.close").firstMatch
-            if stopButton.waitForExistence(timeout: 2) {
-                stopButton.tap()
-            }
-
-            XCTAssertTrue(true, "Workout-Flow wurde durchlaufen")
+            // #234: Der Runner ist nach dem Start (und einem ggf. eingestellten Countdown) sichtbar: Schliessen-Knopf.
+            XCTAssertTrue(stopButton.waitForExistence(timeout: 40), "Workout-Runner erscheint nach dem Start nicht")
+            stopButton.tap()
         } else {
             XCTFail("Start-Button nicht gefunden")
         }
