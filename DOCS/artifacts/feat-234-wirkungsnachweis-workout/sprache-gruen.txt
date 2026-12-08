@@ -1,0 +1,19 @@
+# test-234-sprache.sh GRUEN, 2026-12-08T05:01:58Z, Commit 6451954
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testNeueAtemuebungOhneAenderungWirdAngelegt
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathRowHasNoBadgeAndInfoShowsWhy
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathMinimalDeliveryStillHasInfoButton
+ok   WorkoutCountdownUITests.swift sprachfrei
+ok   WorkoutHintUITests.swift sprachfrei
+ok   WorkoutRepsUITests.swift sprachfrei
+ok   WorkoutSidesUITests.swift sprachfrei
+ok   WorkoutSoundUITests.swift sprachfrei
+ok   WorkoutTeileUITests.swift sprachfrei
+ok   ClaudeUebungsauswahlUITests.swift sprachfrei
+ok   ClaudeSpeichernUITests.swift sprachfrei
+ok   ClaudeKennzeichenUITests.swift sprachfrei
+ok   ProgrammFreigabeUITests.swift sprachfrei
+ok   KetteWorkoutUITests.swift sprachfrei
+ALLE PRÜFUNGEN BESTANDEN
+exit=0
