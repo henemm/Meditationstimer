@@ -1,4 +1,4 @@
-# test-234-sprache.sh GRUEN, 2026-12-08T05:01:58Z, Commit 6451954
+# test-234-sprache.sh GRUEN nach Nachbesserung, 2026-12-08T05:29:31Z
 ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
 ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags
 ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testNeueAtemuebungOhneAenderungWirdAngelegt
