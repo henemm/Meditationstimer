@@ -1,0 +1,52 @@
+{
+  "description": "Challenge mit drei Impuls-Stufen am Abend (je 2 Tage): Handy weglegen, zur Ruhe kommen, den Tag abschließen.",
+  "formatVersion": 2,
+  "step": "S7",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Abendroutine aufbauen",
+    "symbol": "🌙",
+    "description": "Der Abend wird Schritt für Schritt ruhiger.",
+    "startDate": "+1",
+    "stages": [
+      { "days": 2, "content": { "type": "impulses", "impulses": [
+        { "text": "Lege heute eine halbe Stunde vor dem Schlafen das Handy aus der Hand.", "moment": "evening" },
+        { "text": "Leg das Handy heute Abend in ein anderes Zimmer, wenn du magst.", "moment": "evening" }
+      ] } },
+      { "days": 2, "content": { "type": "impulses", "impulses": [
+        { "text": "Dimme heute Abend das Licht, sobald es dunkel wird.", "moment": "evening" },
+        { "text": "Trink heute Abend einen Tee in Ruhe.", "moment": "evening" }
+      ] } },
+      { "days": 2, "content": { "type": "impulses", "impulses": [
+        { "text": "Schreibe heute drei Sätze zum Tag auf.", "moment": "evening" },
+        { "text": "Atme vor dem Einschlafen fünf Mal ruhig aus.", "moment": "evening" }
+      ] } }
+    ],
+    "why": "Eine ruhigere Abendroutine in drei Stufen aufbauen."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2", "deliveryId": "c9e1a3b5-0d2f-4be9-8cb4-3a5870d2f4b6", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Eine ruhigere Abendroutine in drei Stufen aufbauen.",
+    "items": [
+      { "kind": "challenge", "itemId": "claude.abendroutine-aufbauen-s7a9v2", "revision": 1, "title": "Abendroutine aufbauen", "symbol": "🌙",
+        "description": "Der Abend wird Schritt für Schritt ruhiger.", "startDate": "2026-12-08",
+        "stages": [
+          { "days": 2, "content": { "type": "impulses", "impulses": [
+            { "text": "Lege heute eine halbe Stunde vor dem Schlafen das Handy aus der Hand.", "moment": "evening" },
+            { "text": "Leg das Handy heute Abend in ein anderes Zimmer, wenn du magst.", "moment": "evening" }
+          ] } },
+          { "days": 2, "content": { "type": "impulses", "impulses": [
+            { "text": "Dimme heute Abend das Licht, sobald es dunkel wird.", "moment": "evening" },
+            { "text": "Trink heute Abend einen Tee in Ruhe.", "moment": "evening" }
+          ] } },
+          { "days": 2, "content": { "type": "impulses", "impulses": [
+            { "text": "Schreibe heute drei Sätze zum Tag auf.", "moment": "evening" },
+            { "text": "Atme vor dem Einschlafen fünf Mal ruhig aus.", "moment": "evening" }
+          ] } }
+        ] }
+    ]
+  }
+}

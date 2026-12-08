@@ -50,5 +50,566 @@
       }
     ],
     "why": "Eine Woche bewusst essen."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Eine Woche bewusst essen.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+        "revision": 1,
+        "title": "Handy beim Essen weg",
+        "symbol": "📵",
+        "description": "Sieben Tage ohne Handy am Tisch.",
+        "startDate": "2026-12-08",
+        "stages": [
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "moment-evening",
+      "change": {
+        "path": "stages.0.content.impulses.0.moment",
+        "value": "evening"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Eine Woche bewusst essen.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+            "revision": 1,
+            "title": "Handy beim Essen weg",
+            "symbol": "📵",
+            "description": "Sieben Tage ohne Handy am Tisch.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 7,
+                "content": {
+                  "type": "impulses",
+                  "impulses": [
+                    {
+                      "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                      "moment": "evening"
+                    },
+                    {
+                      "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                      "moment": "day"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "symbol",
+      "change": {
+        "path": "symbol",
+        "value": "🥗"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Eine Woche bewusst essen.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+            "revision": 1,
+            "title": "Handy beim Essen weg",
+            "symbol": "🥗",
+            "description": "Sieben Tage ohne Handy am Tisch.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 7,
+                "content": {
+                  "type": "impulses",
+                  "impulses": [
+                    {
+                      "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                      "moment": "day"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "titel-andere",
+      "change": {
+        "path": "title",
+        "value": "Essen ohne Bildschirm"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Eine Woche bewusst essen.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.essen-ohne-bildschirm-s3h4p7",
+            "revision": 1,
+            "title": "Essen ohne Bildschirm",
+            "symbol": "📵",
+            "description": "Sieben Tage ohne Handy am Tisch.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 7,
+                "content": {
+                  "type": "impulses",
+                  "impulses": [
+                    {
+                      "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                      "moment": "day"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "beschreibung-andere",
+      "change": {
+        "path": "description",
+        "value": "Eine Woche lang bleibt das Handy beim Essen in der Tasche."
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Eine Woche bewusst essen.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+            "revision": 1,
+            "title": "Handy beim Essen weg",
+            "symbol": "📵",
+            "description": "Eine Woche lang bleibt das Handy beim Essen in der Tasche.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 7,
+                "content": {
+                  "type": "impulses",
+                  "impulses": [
+                    {
+                      "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                      "moment": "day"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "impuls-text-andere",
+      "change": {
+        "path": "stages.0.content.impulses.0.text",
+        "value": "Tag 1: Leg das Handy beim Frühstück in einen anderen Raum."
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Eine Woche bewusst essen.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+            "revision": 1,
+            "title": "Handy beim Essen weg",
+            "symbol": "📵",
+            "description": "Sieben Tage ohne Handy am Tisch.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 7,
+                "content": {
+                  "type": "impulses",
+                  "impulses": [
+                    {
+                      "text": "Tag 1: Leg das Handy beim Frühstück in einen anderen Raum.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                      "moment": "day"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "nachfrage",
+      "change": {
+        "path": "stages.0.content.impulses.0.question",
+        "value": "Wie war das Frühstück ohne Handy?"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Eine Woche bewusst essen.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+            "revision": 1,
+            "title": "Handy beim Essen weg",
+            "symbol": "📵",
+            "description": "Sieben Tage ohne Handy am Tisch.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 7,
+                "content": {
+                  "type": "impulses",
+                  "impulses": [
+                    {
+                      "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                      "moment": "day",
+                      "question": "Wie war das Frühstück ohne Handy?"
+                    },
+                    {
+                      "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                      "moment": "day"
+                    },
+                    {
+                      "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                      "moment": "day"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Der Titel klingt freundlicher.",
+      "fields": {
+        "title": "Handy beim Essen beiseite",
+        "symbol": "📵",
+        "description": "Sieben Tage ohne Handy am Tisch.",
+        "startDate": "+1",
+        "stages": [
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/1",
+      "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "why": "Der Titel klingt freundlicher.",
+      "items": [
+        {
+          "kind": "challenge",
+          "itemId": "claude.handy-beim-essen-weg-s3h4p6",
+          "revision": 2,
+          "title": "Handy beim Essen beiseite",
+          "symbol": "📵",
+          "description": "Sieben Tage ohne Handy am Tisch.",
+          "startDate": "2026-12-08",
+          "stages": [
+            {
+              "days": 7,
+              "content": {
+                "type": "impulses",
+                "impulses": [
+                  {
+                    "text": "Tag 1: Leg das Handy beim Frühstück außer Reichweite.",
+                    "moment": "day"
+                  },
+                  {
+                    "text": "Tag 2: Leg das Handy beim Mittagessen außer Reichweite.",
+                    "moment": "day"
+                  },
+                  {
+                    "text": "Tag 3: Leg das Handy beim Abendessen außer Reichweite.",
+                    "moment": "day"
+                  },
+                  {
+                    "text": "Tag 4: Leg das Handy beim Kaffee außer Reichweite.",
+                    "moment": "day"
+                  },
+                  {
+                    "text": "Tag 5: Leg das Handy beim Snack außer Reichweite.",
+                    "moment": "day"
+                  },
+                  {
+                    "text": "Tag 6: Leg das Handy beim Essen mit anderen außer Reichweite.",
+                    "moment": "day"
+                  },
+                  {
+                    "text": "Tag 7: Leg das Handy bei jeder Mahlzeit außer Reichweite.",
+                    "moment": "day"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Die Woche ohne Handy beim Essen ist vorbei."
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/1",
+      "deliveryId": "d4f6b8c0-5e7a-4c94-9d6f-8b0325e7a9c1",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "why": "Die Woche ohne Handy beim Essen ist vorbei.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.handy-beim-essen-weg-s3h4p6"
+        }
+      ]
+    }
   }
 }

@@ -40,8 +40,8 @@ final class KetteGeruestUITests: XCTestCase {
         for name in [ChainDelivery.kraft, ChainDelivery.rueckblick, ChainDelivery.dehnen] {
             XCTAssertTrue(ChainDelivery.allFiles.contains(name), "\(name) fehlt im Satz")
         }
-        XCTAssertFalse(ChainDelivery.allFiles.contains { $0.hasPrefix("s10-") },
-                       "Dateien ohne delivery (s10-) duerfen nicht im Satz stehen")
+        // Seit #178 (s10-) und #234 (s1-) tragen alle sN-Paare ein delivery; die Gleichheit oben
+        // (Satz == Ordnerdateien mit delivery) deckt den Ausschluss von Dateien ohne delivery ab.
 
         // 2. Der Satz waechst und schrumpft mit dem Ordner (nicht fest verdrahtet).
         let unique = UUID().uuidString.lowercased().prefix(8)

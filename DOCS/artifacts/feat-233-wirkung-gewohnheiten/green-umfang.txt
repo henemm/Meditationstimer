@@ -1,0 +1,52 @@
+     29  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+     2  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+     8  Meditationstimer iOS/Tracker/TrackerRow.swift
+     4  Meditationstimer iOS/Views/DayDetailSheet.swift
+     App-Code gesamt: 43 Zeilen in 4 Dateien (Grenze 250 Zeilen, 5 Dateien)
+ok   App-Code höchstens 250 Zeilen
+ok   höchstens 5 App-Dateien
+ok   Localizable.xcstrings unverändert
+ok   unverändert: server/test/vertrag.test.ts
+ok   unverändert: Scripts/test-vertrag.sh
+ok   unverändert: server/test/mcp-reminder.test.ts
+ok   unverändert: LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderListUITests.swift
+ok   unverändert: LeanHealthTimerUITests/DeleteConfirmHelper.swift
+ok   unverändert: Contracts/deliveries/vertrag/s10-*.json
+ok   unverändert: Contracts/deliveries/valid
+ok   unverändert: LeanHealthTimerUITests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/SmartReminderEngine*
+     Tabellenzeilen: 59
+ok   Tabelle gefunden (59 Zeilen)
+     geprüfte Namen: 213, fehlend: 0
+ok   keine Zeile mit leerer Spalte
+ok   keine Zeile mit "fehlt" in der Wirkung
+ok   jeder genannte Testname kommt in den Testdateien vor
+ok   AC-G-40 Literal hhhaven.delivery: keine Treffer
+ok   AC-G-40 Literal "kind" im Wörterbuch: keine Treffer
+ok   AC-G-40 Literal Contracts/deliveries/valid: keine Treffer
+ok   AC-G-40 Literal Contracts/deliveries/invalid: keine Treffer
+ok   AC-G-40 Handbau-Helfer (json, withdrawalJSON, withdrawal, makeDelivery, deliveryJSON, trackerDeliveryJSON, bestandDeliveryJSON): keine Treffer
+ok   AC-G-40 alle 19 Paare (S3, S6 bis S9) tragen delivery
+ok   Paar vorhanden mit delivery: zusatz-s6-bestand-zaehler
+ok   Paar vorhanden mit delivery: zusatz-s6-bestand-ja-nein
+ok   Paar vorhanden mit delivery: zusatz-s6-bestand-stufen
+ok   Paar vorhanden mit delivery: zusatz-s6-bestand-bewusstsein
+ok   Paar vorhanden mit delivery: zusatz-s6-bestand-vermeiden
+ok   Paar vorhanden mit delivery: zusatz-s8-tracker-claude
+ok   AC-G-47 AppleLanguages/AppleLocale: keine Treffer
+ok   AC-G-47 staticTexts["…"] mit Literal: keine Treffer
+ok   AC-G-47 buttons["…"] mit Literal: keine Treffer
+ok   AC-G-47 label == / label CONTAINS mit Literal: keine Treffer
+ok   AC-G-47 Zeichenkette "von Claude" / "from Claude": keine Treffer
+ok   AC-G-49 XCTSkip/t.skip in der Bereichsliste: keine Treffer
+ok   AC-G-49 kein XCTSkip in den drei Editor-Tests von LeanHealthTimerUITests.swift
+ok   AC-G-49 in TrackerSchemaMigrationTests.swift nur die erlaubte Zeile
+ok   AC-G-48 XCTSkip in KarteWocheAnnahmeTests/ClaudeChallengeAnnahmeTests (muss XCTFail sein): keine Treffer
+ok   AC-G-51 alle 22 Beleg-Logs tragen Executed N (N >= 1) und sind eingecheckt
+ok   AC-G-26 alle 13 UI-Klassen haben ein Beleg-Log
+ok   AC-G-25 App-Diff nur Kennungen, Werte und Hilfsvariable
+---
+ALLE PRÜFUNGEN BESTANDEN
+Executed 42 tests, with 0 failures — gemeint sind 42 Prüfungen des Skripts (ok/FAIL), keine Testfälle: 42 ok, 0 FAIL (BASE Standard = merge-base mit origin/main c5148fb, Exit 0)

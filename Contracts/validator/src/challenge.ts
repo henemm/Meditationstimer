@@ -54,7 +54,8 @@ export function trackerRef(st: GoalState): Check {
   return (v, p) => {
     const err = checkId(v, p, (s) => isScopedId(s, ['builtin', 'own', 'claude']), TRACKER_ID_FORM);
     if (err !== null) return err;
-    return st.trackers.has(v as string) ? null : M.trackerUnknown(p, v as string);
+    // Der eingebaute NoAlc-Tracker ist in jeder App vorhanden: immer bekannt, auch ohne Prüfkontext (#233, E4).
+    return v === 'builtin.noalc' || st.trackers.has(v as string) ? null : M.trackerUnknown(p, v as string);
   };
 }
 

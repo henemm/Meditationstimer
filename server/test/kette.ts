@@ -57,13 +57,17 @@ export function withStartDates(value: unknown): any {
   }
   return out;
 }
-/** Ersetzt Kennung, Lieferkennung und Zeitstempel durch feste Werte (der Dienst vergibt sie zufällig); `startDate` wird zum Versatz „+N“ in Tagen zum UTC-Tag von createdAt (#233, E2). */
+/** Ersetzt Kennung, Lieferkennung und Zeitstempel durch feste Werte (der Dienst vergibt sie zufällig); `startDate` wird zum Versatz „+N“ in Tagen zum UTC-Tag von createdAt (#233, E2); `claude.…` in `goal.trackerId` einer Stufe wird zu TRACKER (#233, O23). */
 export function normalized(doc: Doc): Doc {
   const out = deep(doc);
   const created = Date.parse(String(out.createdAt).slice(0, 10));
   for (const item of out.items as Doc[]) {
     item.itemId = "ITEM";
     if (typeof item.startDate === "string") item.startDate = `+${Math.round((Date.parse(item.startDate) - created) / DAY)}`;
+    for (const stage of (Array.isArray(item.stages) ? item.stages : []) as Doc[]) {
+      const goal = stage?.content?.goal;
+      if (goal && typeof goal.trackerId === "string" && goal.trackerId.startsWith("claude.")) goal.trackerId = "TRACKER";
+    }
   }
   out.deliveryId = "DELIVERY";
   out.createdAt = "NOW";
@@ -95,9 +99,27 @@ export type TrackerChain = { tracker: Doc; challenge: Doc };
 /**
  * Kette über zwei Aufrufe (#233, AC-G-34, O23): `tracker_create` mit `input` von `trackerFile`, dann `challenge_create` mit `input` von
  * `challengeFile`, worin die Datei-Kennung des Trackers (`delivery.items[0].itemId` von `trackerFile`) durch die vom Dienst vergebene
- * `itemId` ersetzt ist. Vergleicht beide gespeicherten Lieferungen mit dem `delivery` ihrer Datei (nach `normalized`) und gibt sie zurück.
- * STUB der zweiten roten Phase: Die Umsetzung folgt in GREEN.
+ * `itemId` ersetzt ist. Vergleicht beide gespeicherten Lieferungen mit dem `delivery` ihrer Datei (nach `normalized`; bei der Challenge-Datei nur
+ * deren Eintrag `kind: challenge`, Rückfall O23) und gibt sie zurück.
  */
-export async function chainWithTracker(_t: T, trackerFile: string, challengeFile: string): Promise<TrackerChain> {
-  throw new Error(`chainWithTracker(${trackerFile}, ${challengeFile}) noch nicht gebaut (#233 GREEN)`);
+export async function chainWithTracker(t: T, trackerFile: string, challengeFile: string): Promise<TrackerChain> {
+  const pool = await migrated(t);
+  const client = await connect(t, pool, HENNING);
+  const trackerPair = pair(trackerFile);
+  const challengePair = pair(challengeFile);
+  const first = await call(client, "tracker_create", withStartDates(trackerPair.input));
+  assert.equal(first.isError, false, first.text);
+  const given = JSON.parse(first.text) as Doc;
+  const fileId = trackerPair.delivery.items[0].itemId as string;
+  const input = JSON.parse(JSON.stringify(withStartDates(challengePair.input)).split(JSON.stringify(fileId)).join(JSON.stringify(given.itemId)));
+  const second = await call(client, "challenge_create", input);
+  assert.equal(second.isError, false, second.text);
+  const tracker = await storedDoc(pool, given.deliveryId);
+  const challenge = await storedDoc(pool, JSON.parse(second.text).deliveryId);
+  assert.deepEqual(normalized(tracker), normalized(trackerPair.delivery), trackerFile);
+  // Rückfall O23 (#233): Die Datei trägt den Tracker als weiteren Eintrag mit (gültig ohne Prüfkontext); der Dienst liefert
+  // die Challenge allein, verglichen wird mit ihrem Eintrag.
+  const expected = { ...challengePair.delivery, items: (challengePair.delivery.items as Doc[]).filter((i) => i.kind === "challenge") };
+  assert.deepEqual(normalized(challenge), normalized(expected), challengeFile);
+  return { tracker, challenge };
 }

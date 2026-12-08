@@ -61,6 +61,32 @@ final class KetteZielStufeUITests: KetteUITestCase {
                        "\(doneStateId) darf nicht erscheinen: die Sitzung erfuellt das Ziel nicht", file: file, line: line)
     }
 
+    /// Wert von `challengeDots` (je Tag `x`, `o` oder `-`).
+    private func dotsValue(_ d: ChainDelivery.Item) -> String {
+        let dots = inCard(d, "challengeDots")
+        XCTAssertTrue(dots.waitForExistence(timeout: 10), "challengeDots fehlt in \(cardId(d))")
+        return dots.value as? String ?? ""
+    }
+
+    private func dot(_ value: String, _ index: Int) -> String {
+        index < value.count ? String(value[value.index(value.startIndex, offsetBy: index)]) : ""
+    }
+
+    /// Wartet bis zu 15 s, dass der Tag `index` in `challengeDots` erfuellt ist; holt bei Bedarf ein Neuladen nach.
+    private func waitForDot(_ d: ChainDelivery.Item, index: Int) -> String {
+        let deadline = Date().addingTimeInterval(15)
+        var reloaded = false
+        while Date() < deadline {
+            let value = dotsValue(d)
+            if dot(value, index) == "x" { return value }
+            if !reloaded, Date().addingTimeInterval(8) > deadline {
+                backgroundAndReturn(); openTab(2); waitForCard(d); reloaded = true
+            }
+            Thread.sleep(forTimeInterval: 1)
+        }
+        return dotsValue(d)
+    }
+
     private func assertNoManualEntry(_ d: ChainDelivery.Item, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertFalse(inCard(d, completeButtonId).exists, "Knopf \(completeButtonId) darf an einer Ziel-Karte nicht stehen", file: file, line: line)
         XCTAssertEqual(card(d).textFields.count + card(d).textViews.count, 0, "Ziel-Karte hat ein Eingabefeld", file: file, line: line)
@@ -291,8 +317,9 @@ final class KetteZielStufeUITests: KetteUITestCase {
 
     /// Verhalten (AC-G-31): Eine Ziel-Stufe auf `builtin.noalc` fuellt sich aus dem NoAlc-Eintrag im Tracker-Reiter.
     /// NoAlc-Stichtag 18 Uhr (O17): ab 18:00 Ortszeit zaehlt der Eintrag fuer heute, die heutige Karte ist erledigt; davor
-    /// zaehlt er fuer gestern, die heutige Karte bleibt offen. Geprueft wird der Zweig, der zur Uhrzeit des Laufs passt.
-    /// Die Ziel-Zeile nennt als Quelle einen Tracker (Wert `tracker:<Name>`).
+    /// zaehlt er fuer gestern (Tag 1 der Karte, `startDaysAgo` 1), die heutige Karte bleibt offen. In beiden Zweigen wird
+    /// die Fuellung belegt: Wert von `challengeDots` (je Tag `x` erfuellt, `o` heute offen, `-` sonst) zeigt am Tag, dem
+    /// der Eintrag zaehlt, vorher kein `x` und danach `x`. Die Ziel-Zeile nennt als Quelle einen Tracker (Wert `tracker:<Name>`).
     func testNoalcEintragFuelltTagDerZielStufe() throws {
         let d = try ChainDelivery(noalc, startDaysAgo: 1).base()
         XCTAssertEqual(firstGoal(d)["trackerId"] as? String, "builtin.noalc", "Die Stufe der Datei muss auf builtin.noalc zeigen")
@@ -300,15 +327,24 @@ final class KetteZielStufeUITests: KetteUITestCase {
         waitForCard(d)
         XCTAssertTrue(inCard(d, goalLineId(d)).waitForExistence(timeout: 10), "\(goalLineId(d)) fehlt")
         XCTAssertFalse(inCard(d, doneStateId).exists, "Vor dem NoAlc-Eintrag darf nichts erledigt sein")
+        let abend = Calendar.current.component(.hour, from: Date()) >= 18
+        let index = abend ? 1 : 0   // Tag der Karte, dem der Eintrag zaehlt: heute (Tag 2) oder gestern (Tag 1)
+        let vorher = dotsValue(d)
+        XCTAssertEqual(vorher.count, 30, "challengeDots muss je Tag der Karte ein Zeichen tragen ('\(vorher)')")
+        XCTAssertEqual(dot(vorher, index), abend ? "o" : "-", "Vor dem NoAlc-Eintrag ist der Tag nicht erfuellt ('\(vorher)')")
 
         tapNoAlcSteady()
         waitForCard(d)
-        if Calendar.current.component(.hour, from: Date()) >= 18 {
+        if abend {
             waitForDone(d)
         } else {
             XCTAssertFalse(inCard(d, doneStateId).waitForExistence(timeout: 8),
                            "Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen")
         }
+        let nachher = waitForDot(d, index: index)
+        XCTAssertEqual(dot(nachher, index), "x",
+                       "Der NoAlc-Eintrag fuellt den Tag \(index + 1) der Ziel-Stufe nicht ('\(vorher)' -> '\(nachher)')")
+        print("F003-BELEG noalc abend=\(abend) tag=\(index + 1) challengeDots vorher=\(vorher) nachher=\(nachher)")
         assertNoManualEntry(d)
         let value = goalValue(d)
         XCTAssertTrue(value.hasPrefix("tracker:") && value.count > "tracker:".count, "Ziel-Zeile nennt keinen Tracker als Quelle ('\(value)')")

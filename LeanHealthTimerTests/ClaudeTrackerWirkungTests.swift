@@ -37,13 +37,31 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
 
     // MARK: - Annahme ueber den echten Weg
 
-    /// Nimmt eine Lieferung (Beispieldatei mit Aenderungen am ersten Eintrag) ueber den echten Weg an, liefert den Tracker.
-    private func apply(_ file: String, itemId: String, edit: (inout [String: Any]) -> Void) throws -> Tracker {
-        var raw = try CardTestSupport.rawDelivery(file)
+    /// Paar aus dem Vertrag (Dienst-Eingabe und -Lieferung): `delivery` ist die Grundfassung, `variants[].delivery` die
+    /// Lieferungen, die der Dienst fuer die einzelnen Angaben erzeugt (AC-G-17). Gelesen wie in `ReminderItemIdTests`.
+    private static let pair = "vertrag/zusatz-s6-bestand-stufen.json"
+
+    /// `delivery` (variant nil) oder `variants[name].delivery` des Paares.
+    private func pairDelivery(variant: String?) throws -> [String: Any] {
+        let root = try S10.root(Self.pair)
+        guard let variant else { return try S10.deliveryJSON(Self.pair) }
+        let variants = try XCTUnwrap(root["variants"] as? [[String: Any]], "\(Self.pair): variants fehlt")
+        let v = try XCTUnwrap(variants.first { $0["name"] as? String == variant }, "\(Self.pair): Variante \(variant) fehlt")
+        return try XCTUnwrap(v["delivery"] as? [String: Any], "\(Self.pair): \(variant).delivery fehlt")
+    }
+
+    /// Erster Eintrag der Lieferung (Rohform), um erwartete Werte aus der Datei selbst zu lesen.
+    private func pairItem(variant: String?) throws -> [String: Any] {
+        try XCTUnwrap((try pairDelivery(variant: variant)["items"] as? [[String: Any]])?.first)
+    }
+
+    /// Nimmt die Lieferung des Paares (Grundfassung oder Variante) ueber den echten Weg an; je Aufruf neue deliveryId und
+    /// itemId, sonst unveraendert. Liefert den Tracker.
+    private func pairTracker(variant: String?, itemId: String) throws -> Tracker {
+        var raw = try pairDelivery(variant: variant)
         raw["deliveryId"] = UUID().uuidString.lowercased()
         var items = try XCTUnwrap(raw["items"] as? [[String: Any]])
         items[0]["itemId"] = itemId
-        edit(&items[0])
         raw["items"] = items
         let delivery = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
         let suite = "ClaudeTrackerWirkungTests.\(UUID().uuidString)"
@@ -52,33 +70,26 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
         addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
         let result = ClaudeStore.apply(delivery, in: defaults, lastSnapshotAt: nil, now: Date(timeIntervalSince1970: 1_800_000_000),
                                        center: NotificationCenter(), trackerGateway: ClaudeTrackerGateway(context: context))
-        XCTAssertEqual(result, .applied, "\(file) muss angenommen werden")
+        XCTAssertEqual(result, .applied, "\(Self.pair) (\(variant ?? "delivery")) muss angenommen werden")
         let all = try context.fetch(FetchDescriptor<Tracker>())
         return try XCTUnwrap(all.first { $0.claudeOrigin?.itemId == itemId }, "Tracker \(itemId) fehlt")
     }
 
-    /// Stufen-Gewohnheit (`tracker-levels-full.json`): Stufe 0 = Erfolg ("Ruhig"), Stufe 1 = Gnade ("Unruhig").
-    private func levelsTracker(itemId: String, joker: [String: Int]?, dayStartHour: Int?) throws -> Tracker {
-        try apply("tracker-levels-full.json", itemId: itemId) { item in
-            item.removeValue(forKey: "joker")
-            item.removeValue(forKey: "dayStartHour")
-            if let joker { item["joker"] = joker }
-            if let dayStartHour { item["dayStartHour"] = dayStartHour }
-        }
-    }
-
     // MARK: - joker
 
-    /// Verhalten (AC-G17): Gleiche Eintraege, anderer Streak. Vor drei Tagen und vorgestern Erfolg, gestern "Gnade", heute Erfolg:
-    /// Ohne `joker` reisst die Serie an der Gnade-Stufe (Streak 1 heute). Mit `joker` (alle 2 Tage einen verdient, hoechstens 3)
-    /// heilt ein verdienter Joker die Gnade-Stufe (Streak 4). Der gelieferte `joker` kommt am Tracker an.
+    /// Verhalten (AC-G17): Gleiche Eintraege, anderer Streak. Lieferungen: Grundfassung und Variante `mit-joker` des Paares
+    /// `zusatz-s6-bestand-stufen` (Joker alle 7 Tage, hoechstens 3). Sieben Tage Erfolg, gestern "Gnade" (Unruhig), heute Erfolg:
+    /// Ohne `joker` reisst die Serie an der Gnade-Stufe (Streak 1 heute). Mit `joker` heilt der nach sieben Erfolgstagen
+    /// verdiente Joker die Gnade-Stufe (Streak 9). Der gelieferte `joker` kommt am Tracker an.
     func testJokerAendertStreakBeiGleichenEintraegen() throws {
-        let ohne = try levelsTracker(itemId: "claude.wirkung-ohne-joker", joker: nil, dayStartHour: nil)
-        let mit = try levelsTracker(itemId: "claude.wirkung-mit-joker", joker: ["earnEveryDays": 2, "maxOnHand": 3], dayStartHour: nil)
+        let ohne = try pairTracker(variant: nil, itemId: "claude.wirkung-ohne-joker")
+        let mit = try pairTracker(variant: "mit-joker", itemId: "claude.wirkung-mit-joker")
+        let joker = try XCTUnwrap(try pairItem(variant: "mit-joker")["joker"] as? [String: Int], "Variante mit-joker ohne joker")
         XCTAssertNil(ohne.rewardConfig, "Ohne gelieferten joker darf der Tracker keinen haben")
         let config = try XCTUnwrap(mit.rewardConfig, "Der gelieferte joker kommt nicht am Tracker an")
-        XCTAssertEqual(config.earnEveryDays, 2)
-        XCTAssertEqual(config.maxOnHand, 3)
+        XCTAssertEqual(config.earnEveryDays, joker["earnEveryDays"])
+        XCTAssertEqual(config.maxOnHand, joker["maxOnHand"])
+        XCTAssertEqual(config.earnEveryDays, 7, "Die Eintraege unten sind auf sieben Tage je Joker gebaut")
 
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
@@ -86,7 +97,7 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
             let day = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
             return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day)!
         }
-        let entries: [(daysAgo: Int, level: Int)] = [(3, 0), (2, 0), (1, 1), (0, 0)]   // 0 = Erfolg, 1 = Gnade
+        let entries: [(daysAgo: Int, level: Int)] = (2...8).map { ($0, 0) } + [(1, 1), (0, 0)]   // 0 = Erfolg, 1 = Gnade
         func streak(_ t: Tracker) -> Int {
             let logs = entries.map { TrackerLog(timestamp: noon($0.daysAgo), value: $0.level, tracker: t) }
             return StreakCalculator(calendar: calendar).calculate(
@@ -94,16 +105,20 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
                 dayAssignment: t.effectiveDayAssignment, rewardConfig: t.rewardConfig).currentStreak
         }
         XCTAssertEqual(streak(ohne), 1, "Ohne joker reisst die Serie an der Gnade-Stufe")
-        XCTAssertEqual(streak(mit), 4, "Mit joker heilt ein verdienter Joker die Gnade-Stufe")
+        XCTAssertEqual(streak(mit), 9, "Mit joker heilt ein verdienter Joker die Gnade-Stufe")
     }
 
     // MARK: - dayStartHour
 
-    /// Verhalten (AC-G17): Derselbe Zeitstempel (3. Dezember 2026, 22:30) gehoert mit `dayStartHour` 23 noch zum Vortag (2.),
-    /// ohne `dayStartHour` zum 3.; ein Eintrag um 23:30 gehoert in beiden Faellen zum 3.
+    /// Verhalten (AC-G17): Lieferungen: Grundfassung und Variante `tagesstart-vier` des Paares `zusatz-s6-bestand-stufen`.
+    /// Derselbe Zeitstempel (3. Dezember 2026, 03:30) gehoert mit `dayStartHour` 4 noch zum Vortag (2.), ohne `dayStartHour`
+    /// zum 3.; ein Eintrag um 04:30 gehoert mit `dayStartHour` 4 zum 3.
     func testDayStartHourVerschiebtDenTag() throws {
-        let ohne = try levelsTracker(itemId: "claude.wirkung-ohne-tagesgrenze", joker: nil, dayStartHour: nil)
-        let mit = try levelsTracker(itemId: "claude.wirkung-mit-tagesgrenze", joker: nil, dayStartHour: 23)
+        let ohne = try pairTracker(variant: nil, itemId: "claude.wirkung-ohne-tagesgrenze")
+        let mit = try pairTracker(variant: "tagesstart-vier", itemId: "claude.wirkung-mit-tagesgrenze")
+        let hour = try XCTUnwrap(try pairItem(variant: "tagesstart-vier")["dayStartHour"] as? Int, "Variante ohne dayStartHour")
+        XCTAssertEqual(hour, 4, "Die Zeitpunkte unten sind auf dayStartHour 4 gebaut")
+        XCTAssertNil(try pairItem(variant: nil)["dayStartHour"], "Die Grundfassung hat keinen dayStartHour")
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
         func at(_ day: Int, _ hour: Int, _ minute: Int) -> Date {
@@ -111,12 +126,12 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
         }
         let second = calendar.startOfDay(for: at(2, 12, 0)), third = calendar.startOfDay(for: at(3, 12, 0))
 
-        XCTAssertEqual(ohne.effectiveDayAssignment.assignedDay(for: at(3, 22, 30), calendar: calendar), third,
-                       "Ohne dayStartHour zaehlt 22:30 zum selben Kalendertag")
-        XCTAssertEqual(mit.effectiveDayAssignment.assignedDay(for: at(3, 22, 30), calendar: calendar), second,
-                       "Mit dayStartHour 23 gehoert 22:30 noch zum Vortag")
-        XCTAssertEqual(mit.effectiveDayAssignment.assignedDay(for: at(3, 23, 30), calendar: calendar), third,
-                       "Mit dayStartHour 23 beginnt der neue Tag um 23 Uhr")
+        XCTAssertEqual(ohne.effectiveDayAssignment.assignedDay(for: at(3, 3, 30), calendar: calendar), third,
+                       "Ohne dayStartHour zaehlt 03:30 zum selben Kalendertag")
+        XCTAssertEqual(mit.effectiveDayAssignment.assignedDay(for: at(3, 3, 30), calendar: calendar), second,
+                       "Mit dayStartHour 4 gehoert 03:30 noch zum Vortag")
+        XCTAssertEqual(mit.effectiveDayAssignment.assignedDay(for: at(3, 4, 30), calendar: calendar), third,
+                       "Mit dayStartHour 4 beginnt der neue Tag um 4 Uhr")
     }
 
     // MARK: - fulfilled.rule entered
@@ -161,18 +176,13 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
     // MARK: - type
 
     /// Verhalten (AC-G17): Der Typ kommt aus der Lieferung. Zwei Lieferungen, die sich nur im `type` unterscheiden
-    /// (Grundfassung `good`, Variante `saboteur`; Modus `levels` ist fuer beide Typen erlaubt), ergeben zwei Tracker mit
-    /// verschiedenem Typ.
+    /// (Grundfassung `good` und Variante `typ-saboteur` des Paares `zusatz-s6-bestand-stufen`; Modus `levels` ist fuer beide
+    /// Typen erlaubt), ergeben zwei Tracker mit verschiedenem Typ.
     func testTypWirdAusDerLieferungUebernommen() throws {
-        func levels(_ itemId: String, type: String) throws -> Tracker {
-            try apply("tracker-levels-full.json", itemId: itemId) { item in
-                item.removeValue(forKey: "joker")
-                item.removeValue(forKey: "dayStartHour")
-                item["type"] = type
-            }
-        }
-        let gut = try levels("claude.wirkung-typ-good", type: "good")
-        let saboteur = try levels("claude.wirkung-typ-saboteur", type: "saboteur")
+        XCTAssertEqual(try pairItem(variant: nil)["type"] as? String, "good", "Grundfassung des Paares")
+        XCTAssertEqual(try pairItem(variant: "typ-saboteur")["type"] as? String, "saboteur", "Variante typ-saboteur")
+        let gut = try pairTracker(variant: nil, itemId: "claude.wirkung-typ-good")
+        let saboteur = try pairTracker(variant: "typ-saboteur", itemId: "claude.wirkung-typ-saboteur")
         XCTAssertEqual(gut.type, .good, "Der gelieferte Typ good kommt nicht am Tracker an")
         XCTAssertEqual(saboteur.type, .saboteur, "Der gelieferte Typ saboteur kommt nicht am Tracker an")
         XCTAssertNotEqual(gut.type, saboteur.type, "Zwei Lieferungen, nur der Typ verschieden: die Tracker muessen sich im Typ unterscheiden")

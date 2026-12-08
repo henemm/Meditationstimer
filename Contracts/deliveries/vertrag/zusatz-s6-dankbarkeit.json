@@ -22,5 +22,13 @@
       "rule": "entered"
     },
     "why": "Tägliche Frage nach der Dankbarkeit, Antwort als kurze Notiz."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2", "deliveryId": "c3e5a7b9-4d6f-4b83-8c5e-7a9214d6f8b0", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Tägliche Frage nach der Dankbarkeit, Antwort als kurze Notiz.",
+    "items": [
+      { "kind": "tracker", "itemId": "claude.dankbarkeit-s6d3n5", "revision": 1, "name": "Dankbarkeit", "symbol": "🙏", "type": "good",
+        "text": "Wofür bist du heute dankbar?", "answer": { "type": "note" }, "fulfilled": { "rule": "entered" } }
+    ]
   }
 }

@@ -1,0 +1,47 @@
+{
+  "description": "Challenge mit einer Ziel-Stufe auf den eingebauten NoAlc-Tracker: dreißig Tage, die Karte füllt sich aus dem Tracker.",
+  "formatVersion": 2,
+  "step": "S8",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Dreißig Tage ohne Alkohol",
+    "symbol": "🚰",
+    "description": "Dreißig Tage, an denen der NoAlc-Tracker den Tag füllt.",
+    "startDate": "+1",
+    "stages": [
+      { "days": 30, "content": { "type": "goal", "goal": { "type": "tracker", "trackerId": "builtin.noalc" } } }
+    ],
+    "why": "Ein Zeitraum ohne Alkohol, ohne zusätzliches Eintragen."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2", "deliveryId": "e1a3c5d7-2f4b-4da1-8ed6-5c7092f4b6d8", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Ein Zeitraum ohne Alkohol, ohne zusätzliches Eintragen.",
+    "items": [
+      { "kind": "challenge", "itemId": "claude.dreissig-tage-ohne-alkohol-s8n2x4", "revision": 1, "title": "Dreißig Tage ohne Alkohol", "symbol": "🚰",
+        "description": "Dreißig Tage, an denen der NoAlc-Tracker den Tag füllt.", "startDate": "2026-12-08",
+        "stages": [
+          { "days": 30, "content": { "type": "goal", "goal": { "type": "tracker", "trackerId": "builtin.noalc" } } }
+        ] }
+    ]
+  },
+  "variants": [
+    {
+      "name": "quelle-meditation",
+      "change": { "path": "stages.0.content.goal", "value": { "type": "meditation", "minutes": 10 } },
+      "delivery": {
+        "format": "hhhaven.delivery/2", "deliveryId": "e1a3c5d7-2f4b-4da1-8ed6-5c7092f4b6d8", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Ein Zeitraum ohne Alkohol, ohne zusätzliches Eintragen.",
+        "items": [
+          { "kind": "challenge", "itemId": "claude.dreissig-tage-ohne-alkohol-s8n2x4", "revision": 1, "title": "Dreißig Tage ohne Alkohol", "symbol": "🚰",
+            "description": "Dreißig Tage, an denen der NoAlc-Tracker den Tag füllt.", "startDate": "2026-12-08",
+            "stages": [
+              { "days": 30, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 10 } } }
+            ] }
+        ]
+      }
+    }
+  ]
+}

@@ -22,31 +22,27 @@ struct KetteSeed {
     var daysAgo: String? = nil
 
     /// #233 (F003, AC-G-51): `minutes` und `daysAgo` sind parallele Listen (gleich viele Eintraege; ohne `daysAgo` immer
-    /// parallel). Ungleich lange Listen weist der Helfer ab.
-    /// TDD RED (zweite rote Phase): nur die Signatur, liefert immer `false`. Die Umsetzung ist GREEN-Arbeit
-    /// (Geruesttest `KetteGeruestUITests/testSeedListenSindParallel`).
-    var listsAreParallel: Bool { false }
+    /// parallel). Ungleich lange Listen weist der Helfer ab (Geruesttest `KetteGeruestUITests/testSeedListenSindParallel`).
+    var listsAreParallel: Bool {
+        guard let daysAgo else { return true }
+        let days = daysAgo.split(separator: ",", omittingEmptySubsequences: false)
+        let mins = minutes.split(separator: ",", omittingEmptySubsequences: false)
+        return days.count == mins.count && days.allSatisfy { Int($0.trimmingCharacters(in: .whitespaces)) != nil }
+    }
 }
 
 class KetteUITestCase: XCTestCase {
     var app: XCUIApplication!
     /// Health wurde in diesem Test schon frisch zurueckgesetzt und erlaubt (Muster wie ChallengeQuelleUITests).
     var healthGrantedInThisTest = false
-    /// itemIds der in diesem Test gelieferten Challenges (fuer die Ruecknahme im Abbau).
-    private var deliveredChallengeIds: Set<String> = []
-
-    private func withdrawal(_ itemId: String) -> ChainDelivery.Item {
-        let delivery: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-                                       "createdAt": "2026-12-07T10:00:00Z", "why": "UI-Test Ruecknahme",
-                                       "items": [["kind": "withdrawal", "itemId": itemId]]]
-        let data = (try? JSONSerialization.data(withJSONObject: delivery)) ?? Data()
-        return ChainDelivery.Item(json: String(decoding: data, as: UTF8.self), itemId: itemId)
-    }
+    /// Ruecknahmen (`Item.withdrawalJSON`) der in diesem Test gelieferten Challenges, je itemId (fuer den Abbau).
+    private var deliveredChallenges: [String: String] = [:]
 
     /// Leert den Wegwerf-Speicher und nimmt dabei jede bisher gelieferte Challenge zurueck; `always`: auch ohne Challenge ein Leer-Start.
     private func withdrawDelivered(always: Bool) {
-        let items: [ChainDelivery.Item?] = deliveredChallengeIds.sorted().map { withdrawal($0) }
-        deliveredChallengeIds = []
+        let items: [ChainDelivery.Item?] = deliveredChallenges.sorted { $0.key < $1.key }
+            .map { ChainDelivery.Item(json: $0.value, itemId: $0.key) }
+        deliveredChallenges = [:]
         guard always || !items.isEmpty else { return }
         if app.state != .notRunning { app.terminate() }
         for item in items.isEmpty ? [nil] : items {
@@ -54,6 +50,16 @@ class KetteUITestCase: XCTestCase {
             _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             app.terminate()
         }
+    }
+
+    /// #233 (AC-G-39): Aufbau raeumt alle Paar-Kennungen auf (eine Ruecknahme aus den Paaren, frischer Speicher), damit ein
+    /// abgebrochener Lauf den naechsten nicht rot faerbt (Challenge-Rahmen ueberstehen `uitest-reset-store`).
+    private func withdrawAllPairs() {
+        let json = ChainDelivery.withdrawalOfAllPairsJSON()
+        guard !json.isEmpty else { return XCTFail("Ruecknahme aller Paare laesst sich nicht bauen") }
+        launch(delivery: ChainDelivery.Item(json: json, itemId: "-"), seed: nil, reset: true)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
     }
 
     let cardPrefix = "challengeCard_"
@@ -65,6 +71,8 @@ class KetteUITestCase: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        deliveredChallenges = [:]
+        withdrawAllPairs()
     }
 
     override func tearDown() {
@@ -116,7 +124,7 @@ class KetteUITestCase: XCTestCase {
         app.launchEnvironment = [:]
         if reset { app.launchArguments.append("uitest-reset-store") }
         if let delivery {
-            if itemDict(delivery)["kind"] as? String == "challenge" { deliveredChallengeIds.insert(delivery.itemId) }
+            if itemDict(delivery)["kind"] as? String == "challenge" { deliveredChallenges[delivery.itemId] = delivery.withdrawalJSON }
             app.launchArguments.append("uitest-claude-apply")
             app.launchEnvironment["UITEST_CLAUDE_DELIVERY"] = delivery.json
         }
@@ -124,6 +132,7 @@ class KetteUITestCase: XCTestCase {
             app.launchArguments.append("uitest-seed-session")
             app.launchEnvironment["UITEST_SEED_KIND"] = seed.kind
             app.launchEnvironment["UITEST_SEED_MINUTES"] = seed.minutes
+            if let days = seed.daysAgo { app.launchEnvironment["UITEST_SEED_DAYS_AGO"] = days }
             app.launchEnvironment["UITEST_SEED_RESET"] = "1" // alte eigene Sitzungen von heute vorher loeschen
         }
         app.launch()

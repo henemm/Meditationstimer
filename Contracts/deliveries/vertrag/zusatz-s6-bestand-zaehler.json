@@ -1,0 +1,64 @@
+{
+  "description": "Bestand tracker_create, Modus Zähler mit Tagesziel: Obst und Gemüse, sechs Portionen am Tag.",
+  "formatVersion": 2,
+  "step": "S6",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Obst und Gemüse",
+    "symbol": "🍎",
+    "type": "good",
+    "mode": "counter",
+    "dailyGoal": 6,
+    "why": "Sechs Portionen Obst und Gemüse am Tag zählen."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c01",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Sechs Portionen Obst und Gemüse am Tag zählen.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.obst-und-gemuese-s6z1c3",
+        "revision": 1,
+        "name": "Obst und Gemüse",
+        "symbol": "🍎",
+        "type": "good",
+        "mode": "counter",
+        "dailyGoal": 6
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "ziel-andere",
+      "change": {
+        "path": "dailyGoal",
+        "value": 10
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c01",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Sechs Portionen Obst und Gemüse am Tag zählen.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.obst-und-gemuese-s6z1c3",
+            "revision": 1,
+            "name": "Obst und Gemüse",
+            "symbol": "🍎",
+            "type": "good",
+            "mode": "counter",
+            "dailyGoal": 10
+          }
+        ]
+      }
+    }
+  ]
+}

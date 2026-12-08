@@ -1,0 +1,40 @@
+{
+  "description": "Gewohnheit vom Typ saboteur mit Antwort Skala.",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "e5a7192b-6f81-4da5-9e70-9c1436f8b0d2",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Tägliche Frage als Karte unter Heute.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.karte-s12a1b",
+        "revision": 1,
+        "name": "Schlaf-Check",
+        "symbol": "😴",
+        "type": "saboteur",
+        "text": "Wie erholt bist du aufgewacht?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "VALUE_NOT_ALLOWED",
+        "path": "/items/0/type"
+      }
+    ],
+    "reason": "Für den Typ saboteur zeigt die App keine Karte mit Skala; die Angabe hätte keine Wirkung.",
+    "remedy": "type good setzen oder answer weglassen.",
+    "schemaRejects": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "description": "Challenge mit drei Impuls-Stufen (2, 2 und 3 Tage): ankommen, den Atem begleiten, die eigene Zeit finden.",
+  "formatVersion": 2,
+  "step": "S7",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Meditation einüben",
+    "symbol": "🧘",
+    "description": "Von einer ruhigen Minute zur eigenen Gewohnheit.",
+    "startDate": "+1",
+    "stages": [
+      { "days": 2, "content": { "type": "impulses", "impulses": [
+        { "text": "Setz dich heute eine Minute hin und spür, wie du sitzt.", "moment": "day" },
+        { "text": "Atme heute eine Minute ruhig, ohne etwas zu verändern.", "moment": "day" }
+      ] } },
+      { "days": 2, "content": { "type": "impulses", "impulses": [
+        { "text": "Zähle heute fünf Atemzüge und beginne danach neu, wenn du magst.", "moment": "day" },
+        { "text": "Spür heute, wie sich der Bauch beim Atmen hebt und senkt.", "moment": "day" }
+      ] } },
+      { "days": 3, "content": { "type": "impulses", "impulses": [
+        { "text": "Probiere heute eine Meditation direkt nach dem Aufstehen.", "moment": "day" },
+        { "text": "Setz dich heute vor dem Schlafen kurz zu dir.", "moment": "day" },
+        { "text": "Such dir heute einen Moment aus, der sich für dich passend anfühlt.", "moment": "day" }
+      ] } }
+    ],
+    "why": "Meditation in drei Stufen: ankommen, den Atem begleiten, eine eigene Gewohnheit finden."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2", "deliveryId": "b8d0f2a4-9c1e-4ad8-9ba3-2f4769c1e3a5", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Meditation in drei Stufen: ankommen, den Atem begleiten, eine eigene Gewohnheit finden.",
+    "items": [
+      { "kind": "challenge", "itemId": "claude.meditation-einueben-s7m8u1", "revision": 1, "title": "Meditation einüben", "symbol": "🧘",
+        "description": "Von einer ruhigen Minute zur eigenen Gewohnheit.", "startDate": "2026-12-08",
+        "stages": [
+          { "days": 2, "content": { "type": "impulses", "impulses": [
+            { "text": "Setz dich heute eine Minute hin und spür, wie du sitzt.", "moment": "day" },
+            { "text": "Atme heute eine Minute ruhig, ohne etwas zu verändern.", "moment": "day" }
+          ] } },
+          { "days": 2, "content": { "type": "impulses", "impulses": [
+            { "text": "Zähle heute fünf Atemzüge und beginne danach neu, wenn du magst.", "moment": "day" },
+            { "text": "Spür heute, wie sich der Bauch beim Atmen hebt und senkt.", "moment": "day" }
+          ] } },
+          { "days": 3, "content": { "type": "impulses", "impulses": [
+            { "text": "Probiere heute eine Meditation direkt nach dem Aufstehen.", "moment": "day" },
+            { "text": "Setz dich heute vor dem Schlafen kurz zu dir.", "moment": "day" },
+            { "text": "Such dir heute einen Moment aus, der sich für dich passend anfühlt.", "moment": "day" }
+          ] } }
+        ] }
+    ]
+  }
+}

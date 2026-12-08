@@ -1,0 +1,106 @@
+{
+  "description": "Challenge mit einer Ziel-Stufe auf eine von Claude gelieferte Gewohnheit (Paar zusatz-s6-bestand-ja-nein): vierzehn Tage, die Karte füllt sich aus dem Tracker. Die Lieferung trägt die Gewohnheit als zweiten Eintrag mit, damit sie ohne Prüfkontext gültig ist (Rückfall O23); der Dienst liefert beide nacheinander.",
+  "formatVersion": 2,
+  "step": "S8",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Gemüse jeden Abend",
+    "symbol": "🥦",
+    "description": "Vierzehn Tage, die Karte füllt sich aus dem Abhaken.",
+    "startDate": "+1",
+    "stages": [
+      {
+        "days": 14,
+        "content": {
+          "type": "goal",
+          "goal": {
+            "type": "tracker",
+            "trackerId": "claude.gemuese-zum-abendessen-s6j2n4"
+          }
+        }
+      }
+    ],
+    "why": "Zwei Wochen lang jeden Abend Gemüse, gezählt aus der Gewohnheit."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c06",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Zwei Wochen lang jeden Abend Gemüse, gezählt aus der Gewohnheit.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.gemuese-jeden-abend-s8t6c9",
+        "revision": 1,
+        "title": "Gemüse jeden Abend",
+        "symbol": "🥦",
+        "description": "Vierzehn Tage, die Karte füllt sich aus dem Abhaken.",
+        "startDate": "2026-12-08",
+        "stages": [
+          {
+            "days": 14,
+            "content": {
+              "type": "goal",
+              "goal": {
+                "type": "tracker",
+                "trackerId": "claude.gemuese-zum-abendessen-s6j2n4"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "tracker",
+        "itemId": "claude.gemuese-zum-abendessen-s6j2n4",
+        "revision": 1,
+        "name": "Gemüse zum Abendessen",
+        "symbol": "🥦",
+        "type": "good",
+        "mode": "yesNo"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "quelle-noalc",
+      "change": {
+        "path": "stages.0.content.goal.trackerId",
+        "value": "builtin.noalc"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c06",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Zwei Wochen lang jeden Abend Gemüse, gezählt aus der Gewohnheit.",
+        "items": [
+          {
+            "kind": "challenge",
+            "itemId": "claude.gemuese-jeden-abend-s8t6c9",
+            "revision": 1,
+            "title": "Gemüse jeden Abend",
+            "symbol": "🥦",
+            "description": "Vierzehn Tage, die Karte füllt sich aus dem Abhaken.",
+            "startDate": "2026-12-08",
+            "stages": [
+              {
+                "days": 14,
+                "content": {
+                  "type": "goal",
+                  "goal": {
+                    "type": "tracker",
+                    "trackerId": "builtin.noalc"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

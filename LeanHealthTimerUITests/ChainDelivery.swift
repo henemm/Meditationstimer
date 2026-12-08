@@ -28,9 +28,8 @@ struct ChainDelivery {
 
         /// #233 (E10, AC-G-39): Ruecknahme dieses Eintrags zum Aufraeumen, als JSON-Text: `withdraw.delivery` des Paares,
         /// sonst aus `delivery` abgeleitet (Fassung `/1`, `kind: withdrawal`, gleiche `itemId`).
-        /// TDD RED (zweite rote Phase): nur die Signatur, liefert leeren Text. Die Umsetzung ist GREEN-Arbeit
-        /// (Geruesttest `KetteGeruestUITests/testAbgeleiteteRuecknahmeGleichtDemDienst`).
-        var withdrawalJSON: String { "" }
+        /// Geprueft von `KetteGeruestUITests/testAbgeleiteteRuecknahmeGleichtDemDienst`.
+        var withdrawalJSON: String = ""
     }
 
     static let kraft = "s9-kraft-dreimal-die-woche.json"
@@ -149,6 +148,44 @@ struct ChainDelivery {
         guard let data = try? JSONSerialization.data(withJSONObject: delivery) else {
             throw ChainError("\(fileName): \(path) laesst sich nicht als JSON schreiben")
         }
-        return Item(json: String(decoding: data, as: UTF8.self), itemId: itemId)
+        return Item(json: String(decoding: data, as: UTF8.self), itemId: itemId,
+                    withdrawalJSON: withdrawal(itemId: itemId, from: delivery))
+    }
+
+    /// #233 (E10): Ruecknahme zu `itemId` mit frischer `deliveryId`: `withdraw.delivery` des Paares, wenn sie dieser `itemId`
+    /// gilt; sonst aus `delivery` abgeleitet (Fassung `/1`, `kind: withdrawal`, `source` und `createdAt` der Lieferung).
+    private func withdrawal(itemId: String, from delivery: [String: Any]) -> String {
+        var result: [String: Any]
+        if let own = (root["withdraw"] as? [String: Any])?["delivery"] as? [String: Any],
+           let first = (own["items"] as? [[String: Any]])?.first, first["itemId"] as? String == itemId {
+            result = own
+        } else {
+            result = ["format": "hhhaven.delivery/1", "source": delivery["source"] ?? "claude",
+                      "createdAt": delivery["createdAt"] ?? "", "why": "Aufraeumen nach dem UI-Test.",
+                      "items": [["kind": "withdrawal", "itemId": itemId]]]
+        }
+        result["deliveryId"] = UUID().uuidString.lowercased()
+        guard let data = try? JSONSerialization.data(withJSONObject: result) else { return "" }
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    /// #233 (AC-G-39): eine Ruecknahme aller `itemId` aller Paare mit `delivery` (Aufraeumen im Aufbau der UI-Tests): Umschlag
+    /// wie `Item.withdrawalJSON` (Fassung `/1`, frische `deliveryId`), je `itemId` ein Eintrag `kind: withdrawal`.
+    static func withdrawalOfAllPairsJSON() -> String {
+        let ids = Array(Set(allFiles.compactMap { try? ChainDelivery($0) }.flatMap(\.allItemIds))).sorted()
+        let delivery: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(),
+                                       "source": "claude", "createdAt": "2026-12-07T10:00:00Z", "why": "Aufraeumen vor dem UI-Test.",
+                                       "items": ids.map { ["kind": "withdrawal", "itemId": $0] }]
+        guard let data = try? JSONSerialization.data(withJSONObject: delivery) else { return "" }
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    /// #233 (AC-G-39): alle `itemId` eines Paares (Grundfassung, Varianten, Aktualisierung), z. B. zum Aufraeumen.
+    var allItemIds: [String] {
+        var deliveries: [Any?] = [root["delivery"], (root["update"] as? [String: Any])?["delivery"]]
+        deliveries += ((root["variants"] as? [[String: Any]]) ?? []).map { $0["delivery"] }
+        let ids = deliveries.compactMap { ($0 as? [String: Any])?["items"] as? [[String: Any]] }
+            .flatMap { $0 }.compactMap { $0["itemId"] as? String }
+        return Array(Set(ids)).sorted()
     }
 }

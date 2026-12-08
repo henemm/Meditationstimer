@@ -15,7 +15,7 @@
 #  4. (zweite rote Phase) AC-G-40 Kette: keine Lieferungs-Literale und keine Handbau-Helfer in den Dateien der Bereichsliste; jedes
 #     Paar von S3, S6, S7, S8, S9 mit tracker_create/challenge_create trägt "delivery"; die sechs Paare der zweiten Phase sind da.
 #  5. AC-G-47 keine Sprache, keine Textsuche, kein "von Claude"; AC-G-49/AC-G-48 kein XCTSkip; AC-G-51 Beleg-Logs "Executed N tests"
-#     und eingecheckt; AC-G-52 kein "Grenze" ohne Testnamen in der Tabelle; AC-G-25 Oberfläche (nur Kennungen und Werte im App-Diff).
+#     und eingecheckt; AC-G-26 je genannter UI-Klasse ein Log green-ui-<Klasse>.txt (F002); AC-G-52 kein "Grenze" ohne Testnamen in der Tabelle; AC-G-25 Oberfläche (nur Kennungen und Werte im App-Diff).
 set -u
 cd "$(dirname "$0")/../.."
 BASE="${BASE:-origin/main}"
@@ -212,6 +212,18 @@ done
 if [ "$nlogs" -eq 0 ]; then fail "AC-G-51 keine Datei $ART/green-*.txt"
 elif [ "$badlog" -eq 0 ]; then ok "AC-G-51 alle $nlogs Beleg-Logs tragen Executed N (N >= 1) und sind eingecheckt"; fi
 
+# AC-G-26 (F002): jede dort genannte UI-Klasse hat ein Beleg-Log green-ui-<Klasse>.txt, das die Klasse nennt.
+AC_G_26_UI=(KarteFrageSkalaUITests ChallengeHeuteKarteUITests ChallengeStufenUITests ChallengeQuelleUITests ChallengeBeendenUITests
+  ClaudeGewohnheitUITests HabitStripUITests DayDetailHabitsUITests KarteWocheUITests KetteGeruestUITests
+  KetteKarteUITests KetteStufenplanUITests KetteZielStufeUITests)
+nomiss=0
+for c in "${AC_G_26_UI[@]}"; do
+  f="$ART/green-ui-$c.txt"
+  if [ ! -f "$f" ]; then fail "AC-G-26 Beleg fehlt für UI-Klasse $c ($f)"; nomiss=$((nomiss + 1))
+  elif ! grep -qF -- "$c" "$f"; then fail "AC-G-26 $f nennt die Klasse $c nicht"; nomiss=$((nomiss + 1)); fi
+done
+[ "$nomiss" -eq 0 ] && ok "AC-G-26 alle ${#AC_G_26_UI[@]} UI-Klassen haben ein Beleg-Log"
+
 # --- 7. Oberfläche (AC-G-25) ------------------------------------------------------------------------------------------
 # Der App-Diff zeigt nur accessibilityIdentifier-/accessibilityValue-Zeilen, die kleine Hilfsvariable (dayValue, goalValue) und
 # .accessibilityElement(children: .combine). Korrektur bei echtem Fehler (AC-G-25 (3)): OBERFLAECHE_KORREKTUR="<Datei>,<Datei>" nimmt
@@ -220,7 +232,7 @@ surf="$(CHANGED="$changed" python3 - "$BASE" "${OBERFLAECHE_KORREKTUR:-}" <<'PY'
 import os, re, subprocess, sys, collections
 base, excused = sys.argv[1], set(sys.argv[2].split(','))
 files = [f for f in os.environ.get('CHANGED', '').splitlines() if f]
-acc = re.compile(r'\.accessibility(Identifier|Value)\(.*\)\s*$')
+acc = re.compile(r'\.accessibility(Identifier|Value)\(.*\)(\s*\})?\s*$')  # auch vor einer schliessenden Klammer derselben Zeile
 elem = re.compile(r'^\.accessibilityElement\(children:\s*\.combine\)$')
 helper = re.compile(r'\bvar\s+(goalValue|dayValue)\b')
 def norm(line):
