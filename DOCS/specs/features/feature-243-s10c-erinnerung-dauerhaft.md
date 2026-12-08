@@ -68,8 +68,7 @@ Wer eine Erinnerung an einem Wochentag erledigt hat, bekommt sie an diesem Woche
 6. **Planen.** `scheduleNotifications` und `schedule(_:for:)` arbeiten auf der erweiterten Liste (Kennung aus `notificationIdentifier(..., week:)`, Trigger je Anfrage mit `oneShotDate` und `repeats: false`). `identifiersToRemove(pending:planned:)` bleibt wie es ist, bekommt aber die Kennungen der erweiterten Liste; deshalb verwaisen keine `-w<k>`-Anfragen, wenn K schrumpft, die Erinnerung geändert, zurückgenommen (`item_withdraw`) oder gelöscht wird (idempotentes Neuplanen, #238 Entscheidung 3).
 7. **Diagnose (nur DEBUG, `ReminderDiagnosis`).** Zerlegung der Kennung: ist das letzte Teilstück `w<Zahl>`, wird es als Woche abgetrennt und das vorletzte ist der Wochentag; sonst wie bisher. **Format der Zeile (eindeutig):** das Wochentag-Feld bleibt für Woche 1 unverändert (`<wochentag>`), für Woche k >= 2 lautet es `<wochentag>+w<k>`; alle übrigen Felder, ihre Reihenfolge und `next=<ISO>` am Ende bleiben gleich: `<itemId> | <wochentag>[+w<k>] | <HH:mm> | <Text> | target=<type>:<id>[ | cancelledToday] | next=<ISO>`. So bleiben bestehende UI-Tests, die das Feld exakt vergleichen, gültig (je Wochentag genau eine Zeile mit reinem Wochentag-Feld), und die Leiter ist an `+w<k>` und an `next=` sichtbar. `CLAUDE.md` (Startargumente, Zeile `uitest-notifications-diag`) wird ergänzt.
 8. **Vertrag.** `DOCS/vertrag/lieferformat.md`, Abschnitt Folgewoche: im selben Änderungssatz Leiter (K Wochen), Budget (60 von 64 mit 4 Reserve), Formel für K, Obergrenze 52 Wochen, Altgrenze bei sehr vielen wiederholenden Anfragen und "App füllt die Leiter bei jedem Öffnen wieder auf". Das Lieferformat selbst ändert sich nicht (`felder.json`, Fassung unverändert). `Scripts/test-vertrag.sh` bleibt grün.
-9. **Engine-Seam (RED-Bau, 2026-12-08):** `lastPlannedRequests` bleibt die Woche-1-Liste aus `plannedRequests` (Tests #238 gültig). Neu `lastScheduledRequests: [PlannedReminderRequest]`, synchron in `scheduleNotifications()` gesetzt: genau die erweiterte Liste aus `expandedRequests`, die per `add` angemeldet wird.
-10. **Keine neue Oberfläche**, keine neuen sichtbaren Texte, keine neue Berechtigung (`Info.plist` unverändert), kein neuer AppStorage-Schlüssel, keine Schemaänderung.
+9. **Keine neue Oberfläche**, keine neuen sichtbaren Texte, keine neue Berechtigung (`Info.plist` unverändert), kein neuer AppStorage-Schlüssel, keine Schemaänderung.
 
 ## Neue sichtbare Texte
 
@@ -99,8 +98,6 @@ Keine. Die Änderung wirkt nur auf angemeldete Mitteilungen; `Localizable.xcstri
 | `LeanHealthTimerTests/ReminderLeiterTests.swift` | CREATE (Unit, AC-1, AC-3, AC-4) | zählt nicht |
 | `LeanHealthTimerUITests/ReminderLieferungUITests.swift` | MODIFY (AC-1 am echten Speicher, AC-5) | zählt nicht |
 | `CLAUDE.md`, `Meditationstimer iOS/CLAUDE.md` | MODIFY: Diagnose-Zeile `+w<k>`, Abschnitt Erinnerung: Leiter | zählt nicht |
-| `Scripts/test-vertrag.sh`, `server/test/vertrag.test.ts` | MODIFY: Schritt S10c und Dateinamen `s10c-*.json` zulassen | zählt nicht |
-| `LeanHealthTimerUITests/ReminderListUITests.swift` | MODIFY: Diagnose wertet nur Woche-1-Zeilen aus | zählt nicht |
 | `Tests/release/test-243-umfang.sh` | CREATE (Muster `test-238-umfang.sh`): zählt App-Zeilen der zwei App-Dateien, scheitert über 250 | zählt nicht |
 
 ### Estimated Changes
@@ -201,6 +198,4 @@ AC-1 bis AC-7 wie im Issue #243 (Nummer und Inhalt, siehe Hinweis oben); Tests j
 
 ## Changelog
 
-- 2026-12-08: RED-Bau: Beispielpaare `s10c-abendruhe-taeglich.json` (Lieferprobe, mit `update`) und `s10c-sechs-taeglich.json` (AC-3). AC-3-UI rechnet K aus der tatsächlich geplanten Lage (im Simulator ohne eigene tägliche Erinnerung: R=41, n=1, K=19 statt Beispiel K=12).
-- 2026-12-08: RED-Bau: Entscheidung 9 (Engine-Seam `lastScheduledRequests`); bestehender UI-Helfer `matchesDone` (#238) wertet nur Zeilen ohne `+w<k>` aus; `Scripts/test-vertrag.sh` kennt Schritt S10c.
 - 2026-12-08: Initial spec created (Issue #243, Epic #160, S10c/11, Variante B laut freigegebener Analyse)

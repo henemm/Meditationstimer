@@ -72,3 +72,11 @@ Dabei ist R die Zahl der wiederholenden Anfragen und n die Zahl der übersprunge
 - Die Systemgrenze verhält sich auf dem Gerät womöglich anders als dokumentiert. Das wird in S14 (#241) belegt (AC-7).
 - Die Diagnosezeile muss Zusatzkennungen lesen, sonst sieht der UI-Test sie nicht.
 - Bei vielen täglichen Erinnerungen bleibt die Leiter kurz. Das ist gewollt und steht im Vertrag.
+
+## RED-Bau (2026-12-08, Umsetzungsdetails ohne Änderung an ACs und Freigabe)
+
+- **Engine-Seam (RED-Bau, 2026-12-08):** `lastPlannedRequests` bleibt die Woche-1-Liste aus `plannedRequests` (Tests #238 gültig). Neu `lastScheduledRequests: [PlannedReminderRequest]`, synchron in `scheduleNotifications()` gesetzt: genau die erweiterte Liste aus `expandedRequests`, die per `add` angemeldet wird.
+- | `Scripts/test-vertrag.sh`, `server/test/vertrag.test.ts` | MODIFY: Schritt S10c und Dateinamen `s10c-*.json` zulassen | zählt nicht |
+- | `LeanHealthTimerUITests/ReminderListUITests.swift` | MODIFY: Diagnose wertet nur Woche-1-Zeilen aus | zählt nicht |
+- 2026-12-08: RED-Bau: Beispielpaare `s10c-abendruhe-taeglich.json` (Lieferprobe, mit `update`) und `s10c-sechs-taeglich.json` (AC-3). AC-3-UI rechnet K aus der tatsächlich geplanten Lage (im Simulator ohne eigene tägliche Erinnerung: R=41, n=1, K=19 statt Beispiel K=12).
+- 2026-12-08: RED-Bau: Entscheidung 9 (Engine-Seam `lastScheduledRequests`); bestehender UI-Helfer `matchesDone` (#238) wertet nur Zeilen ohne `+w<k>` aus; `Scripts/test-vertrag.sh` kennt Schritt S10c.
