@@ -1,0 +1,13 @@
+testCapKeepsAllRepeatingBeforeAnyLadderStep()
+    XCTAssertLessThanOrEqual failed: ("63") is greater than ("60") - hoechstens 60 an iOS, ist 63
+testCapKeepsNearerFireDatesFirst()
+    XCTAssertLessThanOrEqual failed: ("63") is greater than ("60") - hoechstens 60 an iOS, ist 63
+    XCTAssertFalse failed - es muss etwas gekappt sein
+testIdentifiersToRemoveDropsCappedIdentifiers()
+    XCTAssertFalse failed - es wurde nichts gekappt: 70 geplant, 70 angemeldet
+testKFormula()
+    XCTAssertEqual failed: ("66") is not equal to ("60") - R=59, n=7 -> K=1, nach der Kappung 60 statt 66
+testSixClaudePlusFourOwnDailyAllDoneCappedTo60()
+    XCTAssertLessThanOrEqual failed: ("70") is greater than ("60") - sechs Claude + vier eigene taegliche: hoechstens 60 an iOS, ist 70
+testSixClaudePlusTenOwnDailyAllDoneCappedTo60()
+    XCTAssertLessThanOrEqual failed: ("112") is greater than ("60") - sechs Claude + zehn eigene taegliche: hoechstens 60 an iOS, ist 112
