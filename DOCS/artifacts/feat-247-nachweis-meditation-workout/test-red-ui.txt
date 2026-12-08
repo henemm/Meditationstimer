@@ -1,0 +1,267 @@
+===== KetteWorkoutUITests/testReihenfolgeDerTeileWirktImInfoBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testReihenfolgeDerTeileWirktImInfoBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-08 08:44:46 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 08:44:46 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerTeileWirktImInfoBlatt]' started.
+2026-12-08 09:45:02.788 xcodebuild[83791:59891210] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerTeileWirktImInfoBlatt] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante reihenfolge-teile fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerTeileWirktImInfoBlatt]' failed (28.382 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:45:30.705.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:45:30.706.
+Test Suite 'Selected tests' failed at 2026-12-08 09:45:30.706.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-08 09:45:02.788 xcodebuild[83791:59891210] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerTeileWirktImInfoBlatt] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante reihenfolge-teile fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerTeileWirktImInfoBlatt]' failed (28.382 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:45:30.705.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:45:30.706.
+Test Suite 'Selected tests' failed at 2026-12-08 09:45:30.706.
+
+===== KetteWorkoutUITests/testReihenfolgeDerSchritteWirktImInfoBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testReihenfolgeDerSchritteWirktImInfoBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-08 08:45:47 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 08:45:48 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerSchritteWirktImInfoBlatt]' started.
+2026-12-08 09:46:01.493 xcodebuild[85299:59904857] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerSchritteWirktImInfoBlatt] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante reihenfolge-schritte fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerSchritteWirktImInfoBlatt]' failed (26.989 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:46:28.336.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:46:28.336.
+Test Suite 'Selected tests' failed at 2026-12-08 09:46:28.336.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-08 09:46:01.493 xcodebuild[85299:59904857] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerSchritteWirktImInfoBlatt] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante reihenfolge-schritte fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testReihenfolgeDerSchritteWirktImInfoBlatt]' failed (26.989 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:46:28.336.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:46:28.336.
+Test Suite 'Selected tests' failed at 2026-12-08 09:46:28.336.
+
+===== KetteWorkoutUITests/testProgrammnameWirktAufDerKarte
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testProgrammnameWirktAufDerKarte
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-08 08:46:46 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 08:46:46 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammnameWirktAufDerKarte]' started.
+2026-12-08 09:47:00.625 xcodebuild[86796:59918076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammnameWirktAufDerKarte] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante programm-name fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammnameWirktAufDerKarte]' failed (28.101 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:47:28.583.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:47:28.583.
+Test Suite 'Selected tests' failed at 2026-12-08 09:47:28.583.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-08 09:47:00.625 xcodebuild[86796:59918076] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammnameWirktAufDerKarte] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante programm-name fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testProgrammnameWirktAufDerKarte]' failed (28.101 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:47:28.583.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:47:28.583.
+Test Suite 'Selected tests' failed at 2026-12-08 09:47:28.583.
+
+===== KetteWorkoutUITests/testBegruendungWirktImInfoBlatt
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteWorkoutUITests/testBegruendungWirktImInfoBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-08 08:47:45 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 08:47:46 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBegruendungWirktImInfoBlatt]' started.
+2026-12-08 09:48:00.326 xcodebuild[88421:59931808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testBegruendungWirktImInfoBlatt] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante why fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBegruendungWirktImInfoBlatt]' failed (27.872 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:48:28.051.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:48:28.052.
+Test Suite 'Selected tests' failed at 2026-12-08 09:48:28.052.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-08 09:48:00.326 xcodebuild[88421:59931808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/ChainDelivery.swift:76: error: -[LeanHealthTimerUITests.KetteWorkoutUITests testBegruendungWirktImInfoBlatt] : failed: caught error: "ChainDelivery: s1-kraft-zu-hause.json: Variante why fehlt (vorhanden: teil-name, teil-runden-2)"
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBegruendungWirktImInfoBlatt]' failed (27.872 seconds).
+Test Suite 'KetteWorkoutUITests' failed at 2026-12-08 09:48:28.051.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:48:28.052.
+Test Suite 'Selected tests' failed at 2026-12-08 09:48:28.052.
+
+===== LiveActivityHeldUITests/testActivityKitHaeltStartUndSchrittwechsel
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LiveActivityHeldUITests/testActivityKitHaeltStartUndSchrittwechsel
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-08 08:48:45 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 08:48:45 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' started.
+2026-12-08 09:48:58.971 xcodebuild[89892:59945116] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/LiveActivityHeldUITests.swift:106: error: -[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel] : XCTAssertTrue failed - Pruefelement liveactivity.held fehlt
+2026-12-08 09:49:57.060 xcodebuild[89892:59945116] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' failed (82.501 seconds).
+Test Suite 'LiveActivityHeldUITests' failed at 2026-12-08 09:50:21.331.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:50:21.332.
+Test Suite 'Selected tests' failed at 2026-12-08 09:50:21.332.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-08 09:48:58.971 xcodebuild[89892:59945116] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/LeanHealthTimerUITests/LiveActivityHeldUITests.swift:106: error: -[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel] : XCTAssertTrue failed - Pruefelement liveactivity.held fehlt
+2026-12-08 09:49:57.060 xcodebuild[89892:59945116] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' failed (82.501 seconds).
+Test Suite 'LiveActivityHeldUITests' failed at 2026-12-08 09:50:21.331.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-08 09:50:21.332.
+Test Suite 'Selected tests' failed at 2026-12-08 09:50:21.332.
+
