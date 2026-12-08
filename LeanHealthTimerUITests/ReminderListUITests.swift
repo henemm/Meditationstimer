@@ -161,9 +161,11 @@ final class ReminderListUITests: XCTestCase {
 
     // MARK: Diagnose (Format: <itemId> | <wochentag> | <HH:mm> | <Text> | target=… [| cancelledToday] | next=…)
 
+    /// Nur Woche-1-Zeilen: Leiterstufen (#243, Wochentag-Feld `<wochentag>+w<k>`) zaehlen hier nicht mit.
     private func diagLines(_ itemId: String) -> [[String]] {
         let value = (element("reminder.diag.pending").value as? String) ?? ""
-        return value.split(separator: "\n").map { $0.components(separatedBy: " | ") }.filter { $0.first == itemId }
+        return value.split(separator: "\n").map { $0.components(separatedBy: " | ") }
+            .filter { $0.first == itemId && !($0.count > 1 && $0[1].contains("+w")) }
     }
 
     private func target(_ line: [String]) -> String? {

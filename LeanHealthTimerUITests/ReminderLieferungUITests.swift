@@ -45,6 +45,12 @@
 //  `testYesterdayDoneDoesNotSuppressToday` setzt voraus, dass `UITEST_SEED_DAYS_AGO` auch fuer `UITEST_SEED_ITEM` gilt
 //  (Sitzung N Tage zurueck, 12:00 Ortszeit, wie bei den Health-Einheiten #229).
 //
+//  #243 (S10c, Epic #160, Spec DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md): Leiter nach "erledigt"
+//  (AC-1 Lieferprobe `vertrag/s10c-abendruhe-taeglich.json`, AC-3 `vertrag/s10c-sechs-taeglich.json`, AC-5 update/withdraw/
+//  Loeschen). Diagnose-Zeile seit #243 (Entscheidung 7): Wochentag-Feld `<wochentag>` fuer Woche 1, `<wochentag>+w<k>` fuer
+//  Leiterstufe k; `DiagLine.weekday` ist immer der reine Wochentag, `DiagLine.week` die Stufe. Helfer, die je Wochentag genau
+//  eine Zeile erwarten (`matchesDone`, Zaehlvergleiche), werten nur Woche 1 aus.
+//
 //  Sprache: keine erzwungen (CI englisch, lokal evtl. deutsch); gesucht wird ueber Kennungen, gelieferte Namen und
 //  Zustaende. Wo die App keine Kennung hat (Systemabfrage, Loeschen-Knopf, Start-Knopf), stehen beide Sprachen.
 //  Hauptschalter `smartRemindersEnabled` per Startargument an (Claude-Erinnerungen nur dann geplant).
@@ -64,6 +70,8 @@ final class ReminderLieferungUITests: XCTestCase {
     private let kraft = "vertrag/s10-kraft-zu-hause-erinnerung.json"
     private let schlafCheck = "vertrag/s10-schlaf-check-erinnerung.json"
     private let wennDann = "vertrag/s10-wenn-dann-anker.json"
+    private let abendruhe = "vertrag/s10c-abendruhe-taeglich.json"
+    private let sechsTaeglich = "vertrag/s10c-sechs-taeglich.json"
     private let cal = Calendar.current
 
     override func setUpWithError() throws {
@@ -269,7 +277,8 @@ final class ReminderLieferungUITests: XCTestCase {
     // MARK: - Diagnose der geplanten Mitteilungen
 
     private struct DiagLine: Equatable {
-        let itemId: String, weekday: String, time: String, text: String, cancelledToday: Bool, target: String?
+        /// `weekday`: reiner Wochentag (englisch klein); `week`: 1 ohne Zusatz, k bei Feld `<wochentag>+w<k>` (#243).
+        let itemId: String, weekday: String, week: Int, time: String, text: String, cancelledToday: Bool, target: String?
         /// Feld `next=` (#238): Rohwert, nil = Feld fehlt; "-" = Trigger ohne naechste Ausloesung.
         let nextRaw: String?
         var next: Date? { nextRaw.flatMap(ReminderLieferungUITests.parseISO) }
@@ -292,7 +301,13 @@ final class ReminderLieferungUITests: XCTestCase {
             let extra = f.dropFirst(4)
             let target = extra.first { $0.hasPrefix("target=") }.map { String($0.dropFirst("target=".count)) }
             let next = extra.first { $0.hasPrefix("next=") }.map { String($0.dropFirst("next=".count)) }
-            return DiagLine(itemId: f[0], weekday: f[1], time: f[2], text: f[3],
+            // #243 Entscheidung 7: Wochentag-Feld `<wochentag>` (Woche 1) oder `<wochentag>+w<k>` (Leiterstufe k)
+            var day = f[1], week = 1
+            if let plus = f[1].range(of: "+w") {
+                day = String(f[1][..<plus.lowerBound])
+                week = Int(f[1][plus.upperBound...]) ?? 0
+            }
+            return DiagLine(itemId: f[0], weekday: day, week: week, time: f[2], text: f[3],
                             cancelledToday: extra.contains("cancelledToday"), target: target, nextRaw: next)
         }
     }
@@ -427,8 +442,9 @@ final class ReminderLieferungUITests: XCTestCase {
 
     /// Erwartete Zeilen nach "erledigt" jetzt: je Wochentag genau eine; der Wochentag von `occ` mit next = occ + 7 Tage,
     /// falls `occ` heute liegt, sonst occ; alle anderen Wochentage wiederholend (next = naechste Ausloesung).
+    /// Seit #243 nur Woche-1-Zeilen (ohne `+w<k>`); die Leiter der folgenden Wochen pruefen die #243-Tests.
     private func matchesDone(_ lines: [DiagLine], _ p: Probe, doneNow: Bool) -> Bool {
-        let mine = lines.filter { $0.itemId == p.info.itemId }
+        let mine = lines.filter { $0.itemId == p.info.itemId && $0.week == 1 }
         guard mine.count == 7, Set(mine.map(\.weekday)).count == 7 else { return false }
         let occDay = dayName(p.occ)
         return mine.allSatisfy { line in
@@ -515,9 +531,260 @@ final class ReminderLieferungUITests: XCTestCase {
         openSmartRemindersDiag()
         let after = waitForDiag("Nach item_update: nur noch \(newTime), je Wochentag eine Anfrage") { lines in
             let mine = lines.filter { $0.itemId == r1.itemId }
-            return mine.count == r1.weekdays.count && mine.allSatisfy { $0.time == newTime }
+            return mine.filter { $0.week == 1 }.count == r1.weekdays.count && mine.allSatisfy { $0.time == newTime }
         }
         XCTAssertFalse(after.contains { $0.itemId == r1.itemId && $0.time == r1.time }, "alte Uhrzeit noch angemeldet")
+    }
+
+    // MARK: - #243 Leiter nach "erledigt" (Spec feature-243, AC-1, AC-3, AC-5)
+
+    /// Uhrzeit, die heute noch ansteht und deren Rueckblick eine Sitzung von jetzt enthaelt: die Uhrzeit des Paars, sonst
+    /// jetzt + 30 min (wie `probe`, #238 Entscheidung 10; nach 23:29 faellt sie auf morgen, erwartet wird dann, was dieselbe
+    /// Rechnung ergibt: keine Leiter).
+    private struct Slot {
+        let hour: Int, minute: Int
+        let occ: Date
+        var time: String { String(format: "%02d:%02d", hour, minute) }
+        var occIsToday: Bool { Calendar.current.isDateInToday(occ) }
+    }
+
+    private func slot(_ pairTime: String, lookbackHours: Int) throws -> Slot {
+        let parts = pairTime.split(separator: ":").compactMap { Int($0) }
+        let now = Date()
+        let lookback = TimeInterval(lookbackHours * 3600)
+        var hm = (parts.first ?? 20, parts.count > 1 ? parts[1] : 0)
+        let pairOcc = cal.nextDate(after: now, matching: DateComponents(hour: hm.0, minute: hm.1), matchingPolicy: .nextTime)
+        if let pairOcc, cal.isDateInToday(pairOcc), pairOcc.timeIntervalSince(now) > 300,
+           pairOcc.timeIntervalSince(now) < lookback - 300 {
+            // Uhrzeit des Paars bleibt
+        } else {
+            let c = cal.dateComponents([.hour, .minute], from: now.addingTimeInterval(30 * 60))
+            hm = (c.hour ?? 0, c.minute ?? 0)
+        }
+        let occ = try XCTUnwrap(cal.nextDate(after: now, matching: DateComponents(hour: hm.0, minute: hm.1), matchingPolicy: .nextTime))
+        return Slot(hour: hm.0, minute: hm.1, occ: occ)
+    }
+
+    /// Die Lieferung mit Suffix an allen Kennungen (Inhalte, Erinnerungen, Ziele) und am Namen der Inhalte, weil das
+    /// Tagebuch Starts ueberdauert. `retime(<itemId der Erinnerung im Paar>)` setzt die Uhrzeit (nil = Uhrzeit des Paars).
+    private func suffixed(_ delivery: Json, _ suffix: String, retime: (String) -> String? = { _ in nil }) -> Json {
+        var d = delivery
+        d["items"] = items(delivery).map { item -> Json in
+            var i = item
+            let id = (item["itemId"] as? String) ?? ""
+            i["itemId"] = "\(id)-\(suffix)"
+            if item["kind"] as? String == "reminder" {
+                if let t = retime(id) { i["time"] = t }
+                var target = (item["target"] as? Json) ?? [:]
+                if let tid = target["itemId"] as? String { target["itemId"] = "\(tid)-\(suffix)" }
+                i["target"] = target
+            } else if let name = item["name"] as? String {
+                i["name"] = "\(name) \(suffix)"
+            }
+            return i
+        }
+        return d
+    }
+
+    private func lookbackHours(_ delivery: Json) throws -> Int { (try reminderItem(delivery)["lookbackHours"] as? Int) ?? 12 }
+
+    /// Planungslage aus der Diagnose (nur Zeilen mit gueltigem Wochentag = Erinnerungs-Anfragen): w1 = Woche-1-Zeilen,
+    /// n = Erinnerung/Wochentag-Paare mit Leiter (`+w<k>`), r = w1 - n wiederholende; k = clamp(floor((60 - r) / n), 1, 52).
+    private struct Lage: CustomStringConvertible {
+        let total: Int, w1: Int, n: Int
+        var r: Int { w1 - n }
+        var k: Int { n == 0 ? 1 : max(1, min((60 - r) / n, 52)) }
+        var description: String { "Lage(gesamt \(total), Woche 1 \(w1), R \(r), n \(n), K \(k))" }
+    }
+
+    private func lage(_ lines: [DiagLine]) -> Lage {
+        let mine = lines.filter { Self.dayNames.contains($0.weekday) }
+        let ladders = Set(mine.filter { $0.week >= 2 }.map { "\($0.itemId)|\($0.weekday)" })
+        return Lage(total: mine.count, w1: mine.filter { $0.week == 1 }.count, n: ladders.count)
+    }
+
+    /// Leiter einer Erinnerung am Wochentag von `occ` (heute erledigt): Woche 1 genau eine Zeile mit next = occ + 7 Tage,
+    /// Wochen 2...K lueckenlos mit next = occ + 7k Tage, K >= 2 und K nach Budget aus der Lage; die anderen Wochentage je
+    /// genau eine Zeile ohne Leiter; alles zusammen hoechstens 60 Anfragen.
+    private func ladderProblems(_ lines: [DiagLine], itemId: String, occ: Date, time: String? = nil) -> [String] {
+        var p: [String] = []
+        let day = dayName(occ)
+        let mine = lines.filter { $0.itemId == itemId }
+        let today = mine.filter { $0.weekday == day }.sorted { $0.week < $1.week }
+        let weeks = today.map(\.week)
+        let k = weeks.max() ?? 0
+        let l = lage(lines)
+        if today.filter({ $0.week == 1 }).count != 1 { p.append("\(day): nicht genau eine Zeile ohne +w (Woche 1)") }
+        if k < 2 { p.append("\(day): keine Zeile \(day)+w2 (Leiter fehlt, nur \(weeks.count) Zeile(n))") }
+        if weeks != Array(1...max(k, 1)) { p.append("\(day): Wochen nicht lueckenlos 1...\(k): \(weeks)") }
+        for line in today {
+            let expected = cal.date(byAdding: .day, value: 7 * line.week, to: occ)
+            if !same(line.next, expected) { p.append("\(day) Woche \(line.week): next=\(line.nextRaw ?? "fehlt") statt \(String(describing: expected))") }
+        }
+        if k >= 2, k != l.k { p.append("\(day): K=\(k) statt K nach Budget \(l)") }
+        for other in Self.dayNames where other != day {
+            let hits = mine.filter { $0.weekday == other }
+            if !hits.isEmpty, hits.count != 1 || hits[0].week != 1 { p.append("\(other): \(hits.count) Zeilen statt einer ohne +w") }
+        }
+        if l.total > 60 { p.append("ueber dem Budget: \(l)") }
+        if let time, !mine.allSatisfy({ $0.time == time }) { p.append("nicht alle Zeilen um \(time): \(Set(mine.map(\.time)))") }
+        return p
+    }
+
+    /// Wartet auf die Leiter; scheitert mit den Befunden (nicht mit der ganzen Diagnose vorneweg).
+    @discardableResult
+    private func waitForLadder(_ what: String, itemId: String, occ: Date, time: String? = nil) -> [DiagLine] {
+        let deadline = Date().addingTimeInterval(20)
+        var current = diagLines()
+        while !ladderProblems(current, itemId: itemId, occ: occ, time: time).isEmpty, Date() < deadline {
+            pause(0.5)
+            current = diagLines()
+        }
+        let problems = ladderProblems(current, itemId: itemId, occ: occ, time: time)
+        XCTAssertTrue(problems.isEmpty, "\(what): \(problems.joined(separator: "; ")); \(lage(current)); Zeilen von \(itemId): "
+                      + current.filter { $0.itemId == itemId }.map { "\($0.weekday)+w\($0.week) next=\($0.nextRaw ?? "-")" }.joined(separator: ", "))
+        return current
+    }
+
+    /// Liefert das Paar s10c (Suffix, Uhrzeit heute bevorstehend), markiert den Inhalt als heute erledigt (Seed-Sitzung)
+    /// und liest die Diagnose. Gibt Kennungen und Slot zurueck.
+    private func deliverAbendruheAndMarkDone(_ suffix: String) throws -> (r: ReminderInfo, slot: Slot) {
+        let pair = try file(abendruhe)
+        let s = try slot(try info(pair).time, lookbackHours: try lookbackHours(pair))
+        let delivery = suffixed(pair, suffix) { _ in s.time }
+        let r = try info(delivery)
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: true, resetStore: true)
+        openSmartRemindersDiag()
+        waitForDiag("Vorher: \(r.itemId) je Wochentag geplant") { lines in
+            lines.filter { $0.itemId == r.itemId && $0.week == 1 }.count == r.weekdays.count
+        }
+        app.terminate()
+        launch(diag: true, diskStore: true, seedItem: r.targetItemId)
+        openSmartRemindersDiag()
+        return (r, s)
+    }
+
+    /// Verhalten (AC-1, Lieferprobe, ERSTER roter Test #243): "Abendruhe 12" samt taeglicher Erinnerung (Paar s10c, gab es
+    /// vorher nie) ist geliefert, heute steht die Ausloesung noch an, die Meditation ist heute erledigt. Dann ist fuer den
+    /// heutigen Wochentag nicht nur die Folgewoche geplant, sondern eine Leiter: Woche 1 (next in 7 Tagen, Wochentag-Feld
+    /// ohne Zusatz), Woche 2 als `<wochentag>+w2` (next in 14 Tagen) und so weiter bis K nach Budget.
+    func testDoneTodayBuildsLadderOfFollowingWeeks() throws {
+        let (r, s) = try deliverAbendruheAndMarkDone(String(UUID().uuidString.prefix(6)).lowercased())
+        guard s.occIsToday else {
+            // Nach 23:29: die Ausloesung liegt morgen, "erledigt" betrifft sie nicht (Entscheidung 10 aus #238)
+            waitForDiag("Ausloesung morgen: keine Leiter") { $0.filter { $0.itemId == r.itemId }.allSatisfy { $0.week == 1 } }
+            return
+        }
+        waitForLadder("Nach der Sitzung: Leiter fuer \(dayName(s.occ)) ab \(s.occ)", itemId: r.itemId, occ: s.occ)
+    }
+
+    /// Verhalten (AC-3, an der echten Planung): Sechs taegliche Erinnerungen von Claude (Paar s10c-sechs-taeglich, Grenze 6)
+    /// sind geliefert; eine davon ("Abendruhe 6") ist heute erledigt. Die Diagnose zeigt hoechstens 60 Anfragen, und die
+    /// Leiter der erledigten Erinnerung hat genau K = clamp(floor((60 - R) / n), 1, 52) Wochen, mit R und n aus der
+    /// tatsaechlich geplanten Lage (sechs Claude-Erinnerungen plus ggf. eigene taegliche, z. B. R = 48, n = 1 -> K = 12).
+    func testSixDailyClaudeRemindersStayWithinBudget() throws {
+        let pair = try file(sechsTaeglich)
+        let reminders = items(pair).filter { $0["kind"] as? String == "reminder" }
+        XCTAssertEqual(reminders.count, 6, "Aufbau: sechs Erinnerungen im Paar")
+        let done = try reminderItem(pair)   // die erste: an Abendruhe 6, wird erledigt
+        let doneId = try XCTUnwrap(done["itemId"] as? String)
+        let s = try slot(try XCTUnwrap(done["time"] as? String), lookbackHours: try lookbackHours(pair))
+        let suffix = String(UUID().uuidString.prefix(6)).lowercased()
+        let delivery = suffixed(pair, suffix) { $0 == doneId ? s.time : nil }
+        let r = try info(delivery)
+        let ids = items(delivery).filter { $0["kind"] as? String == "reminder" }.compactMap { $0["itemId"] as? String }
+
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: true, resetStore: true)
+        openSmartRemindersDiag()
+        waitForDiag("Vorher: alle sechs Erinnerungen an allen Tagen geplant") { lines in
+            ids.allSatisfy { id in lines.filter { $0.itemId == id && $0.week == 1 }.count == 7 }
+        }
+        app.terminate()
+
+        launch(diag: true, diskStore: true, seedItem: r.targetItemId)
+        openSmartRemindersDiag()
+        guard s.occIsToday else {
+            waitForDiag("Ausloesung morgen: keine Leiter") { $0.allSatisfy { $0.week == 1 } }
+            return
+        }
+        let lines = waitForLadder("Sechs taegliche, eine erledigt: Leiter nach Budget", itemId: r.itemId, occ: s.occ)
+        let l = lage(lines)
+        XCTAssertLessThanOrEqual(l.total, 60, "hoechstens 60 Anfragen: \(l)")
+        XCTAssertLessThanOrEqual(l.total + 4, 64, "mit Reserve hoechstens 64: \(l)")
+        XCTAssertGreaterThanOrEqual(l.w1, 42, "sechs taegliche = mindestens 42 Woche-1-Anfragen: \(l)")
+        XCTAssertEqual(l.total, l.w1 + l.n * (l.k - 1), "Leiterstufen = n x (K - 1): \(l)")
+        for id in ids where id != r.itemId {
+            XCTAssertFalse(lines.contains { $0.itemId == id && $0.week >= 2 }, "\(id) ist nicht erledigt, darf keine Leiter haben")
+        }
+    }
+
+    /// Verhalten (AC-5): Die Leiter folgt Aenderung, Ruecknahme und Loeschen ohne verwaiste `+w<k>`-Anfragen:
+    /// nach `item_update` (andere Uhrzeit, Revision 2) zeigen alle Zeilen samt Leiter die neue Uhrzeit, keine die alte;
+    /// nach `item_withdraw` und nach dem Loeschen in der App steht fuer die Erinnerung keine Zeile mehr in der Diagnose.
+    func testLadderFollowsUpdateWithdrawAndDelete() throws {
+        // 1. Leiter steht
+        let (r, s) = try deliverAbendruheAndMarkDone(String(UUID().uuidString.prefix(6)).lowercased())
+        XCTAssertTrue(s.occIsToday, "Aufbau: Ausloesung heute noetig (nach 23:29 nicht pruefbar)")
+        waitForLadder("Vorher: Leiter steht", itemId: r.itemId, occ: s.occ)
+        app.terminate()
+
+        // 2. item_update: andere Uhrzeit (2 min spaeter, bleibt heute und im Rueckblick der Sitzung)
+        let pair = try root(abendruhe)
+        let update = try XCTUnwrap((pair["update"] as? Json)?["delivery"] as? Json, "\(abendruhe): update.delivery fehlt")
+        XCTAssertEqual(try reminderItem(update)["revision"] as? Int, 2, "Aufbau: update mit Revision 2")
+        let newOcc = s.occ.addingTimeInterval(120)
+        let c = cal.dateComponents([.hour, .minute], from: newOcc)
+        let newTime = String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+        let suffix = String(r.itemId.split(separator: "-").last ?? "")
+        launch(delivery: deliveryString(suffixed(update, suffix) { _ in newTime }), diag: true, diskStore: true)
+        openSmartRemindersDiag()
+        waitForLadder("Nach item_update: Leiter um \(newTime), keine Zeile um \(r.time)", itemId: r.itemId, occ: newOcc, time: newTime)
+        app.terminate()
+
+        // 3. item_withdraw: keine Zeile mehr, auch keine Leiterstufe
+        launch(delivery: withdrawalString([r.itemId]), diag: true, diskStore: true)
+        openSmartRemindersDiag()
+        waitForDiag("Nach item_withdraw: keine Zeile fuer \(r.itemId), auch kein +w<k>") { $0.allSatisfy { $0.itemId != r.itemId } }
+        app.terminate()
+
+        // 4. Loeschen in der App (Wischen, Rueckfrage): neue Erinnerung mit Leiter, dann loeschen
+        let (r2, s2) = try deliverAbendruheAndMarkDone(String(UUID().uuidString.prefix(6)).lowercased())
+        waitForLadder("Vor dem Loeschen: Leiter steht", itemId: r2.itemId, occ: s2.occ)
+        XCTAssertTrue(deleteReminderViaUI(r2.itemId), "Erinnerung \(r2.itemId) laesst sich nicht loeschen")
+        openSmartRemindersDiagIfNeeded()
+        waitForDiag("Nach dem Loeschen: keine Zeile fuer \(r2.itemId), auch kein +w<k>") { $0.allSatisfy { $0.itemId != r2.itemId } }
+    }
+
+    private func openSmartRemindersDiagIfNeeded() {
+        let diag = element("reminder.diag.pending")
+        for _ in 0..<6 where !diag.waitForExistence(timeout: 3) { app.swipeUp() }
+        if !diag.exists { openSmartRemindersDiag() }
+    }
+
+    /// Loescht die Erinnerungszeile `reminder.row.<itemId>` per Wischen und bestaetigt die Rueckfrage (Muster
+    /// ReminderListUITests); liefert, ob die Zeile danach weg ist.
+    private func deleteReminderViaUI(_ itemId: String) -> Bool {
+        let row = element("reminder.row.\(itemId)")
+        for _ in 0..<10 where !row.exists { app.swipeDown() }
+        guard row.waitForExistence(timeout: 5) else { return false }
+        for _ in 0..<8 where !row.isHittable { app.swipeDown() }
+        row.swipeLeft()
+        let deleteLabels = ["Delete", "Löschen"]
+        let swipeDelete = app.buttons.matching(NSPredicate(format: "label IN %@", deleteLabels)).firstMatch
+        guard swipeDelete.waitForExistence(timeout: 5) else { return false }
+        let formFrame = swipeDelete.frame
+        swipeDelete.tap()
+        var confirm: XCUIElement?
+        let deadline = Date().addingTimeInterval(10)
+        while confirm == nil, Date() < deadline {
+            confirm = deleteLabels.lazy.compactMap { self.app.questionButton($0, excluding: formFrame) }
+                .first { $0.exists && $0.frame != formFrame }
+            if confirm == nil { pause(0.5) }
+        }
+        guard let confirm else { return false }
+        confirm.tap()
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: row)
+        return XCTWaiter().wait(for: [gone], timeout: 15) == .completed
     }
 
     // MARK: - AC-1 (#178) Tipp oeffnet den Inhalt
@@ -579,7 +846,7 @@ final class ReminderLieferungUITests: XCTestCase {
         XCTAssertEqual(r.message, "Nach dem Zähneputzen eine Minute atmen")
         let planned = try deliverAndReadDiag(delivery, "Wenn-dann-Anker geplant")
         XCTAssertEqual(Set(planned.map(\.weekday)), Set(r.weekdays), "Wochentage")
-        XCTAssertEqual(planned.count, r.weekdays.count, "je Wochentag genau eine Anfrage")
+        XCTAssertEqual(planned.filter { $0.week == 1 }.count, r.weekdays.count, "je Wochentag genau eine Anfrage (Woche 1)")
         XCTAssertTrue(planned.allSatisfy { $0.time == r.time && $0.text == r.message }, "Uhrzeit/Text: \(planned)")
     }
 
