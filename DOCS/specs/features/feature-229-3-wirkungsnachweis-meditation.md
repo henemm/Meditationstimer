@@ -226,7 +226,7 @@ Keine neue Bibliothek.
 - [ ] Build ohne Fehler; Unit-Suite, Meditation-UI-Klassen, Dienst-Suite, Prüfer-Suite, `Scripts/test-vertrag.sh` grün mit `Executed N tests`, N ≥ 1
 - [ ] Tabelle „Angabe → Wirkungstest“ im Abschlusskommentar, ohne „fehlt“
 - [ ] Rot-Protokolle vor der Umsetzung gesichert; benannt, was grün startete
-- [ ] Vermerk AC-12 (Satz nicht auf dem Sperrbildschirm; „Stille bis Tippen“ abgewiesen) mit Beleg-Testnamen; Grenze D4 (Schlussgong) vermerkt
+- [x] Vermerk AC-12 (Satz nicht auf dem Sperrbildschirm; „Stille bis Tippen“ abgewiesen) mit Beleg-Testnamen; Grenze D4 (Schlussgong) vermerkt
 - [ ] `Tests/release/test-229-3-umfang.sh` grün (App-Code ≤ 250 Zeilen, ≤ 5 Dateien, Tabu ohne Diff)
 - [ ] Durchlauf im Simulator mit dem ausgelieferten Stand, Belege im Issue (D12)
 - [ ] Hauptstand eingearbeitet; PR-Text „Teil von #229“ (nicht „Closes #229“); #229 bleibt offen bis nach Schnitt 3 (AC-8)
