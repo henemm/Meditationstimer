@@ -1,0 +1,86 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: HabitStripUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 20:16:38 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 20:16:39 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:16:39 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 20:16:40 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:02.976 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' failed (7.839 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:10.294 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' failed (6.494 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:16.778 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' failed (6.556 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:23.340 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' failed (6.538 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:29.874 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' failed (6.088 seconds).
+Test Suite 'HabitStripUITests' failed at 2026-12-07 21:17:35.944.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:17:35.944.
+Test Suite 'Selected tests' failed at 2026-12-07 21:17:35.944.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:02.976 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' failed (7.839 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:10.294 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' failed (6.494 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:16.778 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' failed (6.556 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:23.340 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' failed (6.538 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:66: error: -[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-bewusstsein.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s6-bestand-bewusstsein.json"
+2026-12-07 21:17:29.874 xcodebuild[13291:138255781] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' failed (6.088 seconds).
+Test Suite 'HabitStripUITests' failed at 2026-12-07 21:17:35.944.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 21:17:35.944.
+Test Suite 'Selected tests' failed at 2026-12-07 21:17:35.944.
+

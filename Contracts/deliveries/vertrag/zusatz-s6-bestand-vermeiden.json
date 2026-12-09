@@ -1,0 +1,34 @@
+{
+  "description": "Bestand tracker_create, Modus Vermeiden: Snacking, Rückfälle festhalten.",
+  "formatVersion": 2,
+  "step": "S6",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Snacking",
+    "symbol": "🍫",
+    "type": "saboteur",
+    "mode": "avoidance",
+    "why": "Tage ohne Naschen zwischen den Mahlzeiten zählen."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c05",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Tage ohne Naschen zwischen den Mahlzeiten zählen.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.snacking-s6v5m8",
+        "revision": 1,
+        "name": "Snacking",
+        "symbol": "🍫",
+        "type": "saboteur",
+        "mode": "avoidance"
+      }
+    ]
+  }
+}

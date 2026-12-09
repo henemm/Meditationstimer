@@ -829,7 +829,9 @@ extension ClaudeChallengeAnnahmeTests {
 
     private func firstImpulse(_ raw: J) throws -> ClaudeChallenge.Impulse {
         let d = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
-        guard case .challenge(let c) = try XCTUnwrap(d.items.first) else { throw XCTSkip("keine challenge") }
+        guard case .challenge(let c) = try XCTUnwrap(d.items.first) else {
+            XCTFail("keine challenge"); throw ClaudeDeliveryError(code: "TEST", reason: "keine challenge")
+        }
         return try XCTUnwrap(c.impulses.first)
     }
 

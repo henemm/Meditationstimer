@@ -232,7 +232,7 @@ struct ChallengeTodayCard: View {
                 header
                 switch item.phase {
                 case .upcoming:
-                    if let text = item.startsOnText { Text(text).accessibilityIdentifier("challengeStartsOn") }
+                    if let text = item.startsOnText { Text(text).accessibilityIdentifier("challengeStartsOn").accessibilityValue(item.startDate) }
                     if let text = item.description {
                         Text(text).font(.subheadline).italic().foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
                     }
@@ -251,7 +251,7 @@ struct ChallengeTodayCard: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Text(item.symbol).font(.title2)
+            Text(item.symbol).font(.title2).accessibilityIdentifier("challengeSymbol")
             Text(verbatim: item.title).font(.headline).accessibilityIdentifier(isCard ? "challengeQuestionText" : "challengeTitle")
             Spacer()
             if item.phase != .closing {
@@ -259,6 +259,7 @@ struct ChallengeTodayCard: View {
                     Text(isCard ? LocalizedStringKey("täglich") : item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
                          : dayLabel)
                         .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
+                        .accessibilityValue(dayValue)
                 }
                 endMenu
             }
@@ -274,6 +275,18 @@ struct ChallengeTodayCard: View {
             : "Stufe \(s.stage) von \(s.count) · Tag \(s.dayInStage) von \(s.stageLength)"
     }
 
+    /// #233: Zahlen von `dayLabel` als Wert der Kennung (nur fuer Tests): "stage/count dayInStage/stageLength", sonst "day/totalDays".
+    private var dayValue: String {
+        guard let s = item.stagePosition else { return "\(item.day)/\(item.totalDays)" }
+        return "\(s.stage)/\(s.count) \(s.dayInStage)/\(s.stageLength)"
+    }
+
+    /// #233: Quelle des Ziels als Wert der Ziel-Zeile (nur fuer Tests): "meditation:<Min>", "workout:<Min>", "tracker:<Name>".
+    private var goalValue: String {
+        guard let g = item.goal else { return "" }
+        return g.source == .tracker ? "tracker:\(g.trackerName ?? "")" : "\(g.source.rawValue):\(g.minutes ?? 0)"
+    }
+
     /// #210: "…" mit genau einem Eintrag; Beenden erst nach der Rueckfrage.
     private var endMenu: some View {
         Menu {
@@ -281,7 +294,7 @@ struct ChallengeTodayCard: View {
                 Button(role: .destructive) { confirmDelete = true } label: { Label("Delete", systemImage: "trash") }
                     .accessibilityIdentifier("challengeMenuDelete_\(item.itemId)")   // #229: Kennung statt Text
             } else {
-                Button(role: .destructive) { confirmEnd = true } label: { Label("Challenge beenden", systemImage: "nosign") }
+                Button(role: .destructive) { confirmEnd = true } label: { Label("Challenge beenden", systemImage: "nosign") }.accessibilityIdentifier("challengeMenuEnd_\(item.itemId)")
             }
         } label: {
             Image(systemName: "ellipsis").font(.system(size: 20)).foregroundStyle(.secondary)
@@ -290,7 +303,7 @@ struct ChallengeTodayCard: View {
         .buttonStyle(.plain)   // #229 AC-13: grau wie der Knopf in TrackerRow, nicht in Akzentfarbe
         .accessibilityIdentifier("challengeMenu_\(item.itemId)")
         .confirmationDialog(Text("„\(item.title)“ beenden?"), isPresented: $confirmEnd, titleVisibility: .visible) {
-            Button("End", role: .destructive) { ClaudeStore.endChallenge(itemId: item.itemId) }
+            Button("End", role: .destructive) { ClaudeStore.endChallenge(itemId: item.itemId) }.accessibilityIdentifier("challengeEndConfirm_\(item.itemId)")
         } message: {
             Text("Die Karte verschwindet aus „Heute“. Bisherige Tage bleiben im Kalender.")
         }
@@ -322,7 +335,7 @@ struct ChallengeTodayCard: View {
                     Label("Erledigt", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                 }
             }
-            .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState")
+            .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState").accessibilityValue(item.answer == .scale ? "\(item.scaleValue ?? 0)" : "")
             if let note = item.todayNote {
                 Text(verbatim: "„\(note)“").font(.subheadline).italic().foregroundStyle(.secondary)
                     .accessibilityIdentifier("challengeDoneNote")
@@ -380,9 +393,10 @@ struct ChallengeTodayCard: View {
                     .frame(width: 8, height: 8)
             }
         }
-        .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeDots")
+        .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeDots")   // #233: Wert je Tag x/o/-
+        .accessibilityValue(Text(verbatim: String(item.dots.map { $0 == .done ? "x" : $0 == .today ? "o" : "-" })))
         if let goal = item.goal {
-            Text(goalLine(goal)).accessibilityIdentifier("challengeGoalLine_\(item.itemId)")
+            Text(goalLine(goal)).accessibilityIdentifier("challengeGoalLine_\(item.itemId)").accessibilityValue(goalValue)
             Text("füllt sich von selbst").font(.subheadline).foregroundStyle(.secondary)
                 .accessibilityIdentifier("challengeAutoLabel_\(item.itemId)")
         } else if let impulse = item.impulse {
@@ -392,6 +406,7 @@ struct ChallengeTodayCard: View {
             }
             .font(.caption).foregroundStyle(.secondary)
             .accessibilityElement(children: .combine).accessibilityIdentifier("challengeMoment")
+            .accessibilityValue(impulse.moment == .day ? "day" : "evening")
             Text(impulse.text).accessibilityIdentifier(isQuestion ? "challengeQuestionText" : "challengeImpulseText")
         }
         if item.isDone {

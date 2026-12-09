@@ -1,0 +1,118 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeQuelleUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 19:28:51 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 19:28:51 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 19:28:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 19:28:52 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' started.
+2026-12-07 20:29:13.719 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:29:50.109 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:197: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.meditation-einueben-s8m7t9 fehlt
+2026-12-07 20:30:35.357 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (88.205 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' started.
+2026-12-07 20:30:41.442 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:31:15.276 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:31:57.046 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:32:04.582 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:33:21.940 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' passed (203.934 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' started.
+2026-12-07 20:34:05.461 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:180: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.meditation-einueben-s8m7t9 fehlt
+2026-12-07 20:34:59.088 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (60.081 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' started.
+2026-12-07 20:35:05.463 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:93: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("meditation:10")") - Ziel-Zeile nennt nicht die gelieferten 10 Minuten Meditation
+2026-12-07 20:35:32.893 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (33.549 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' started.
+2026-12-07 20:35:39.021 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:36:13.181 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:36:46.116 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' passed (73.501 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' started.
+2026-12-07 20:36:52.521 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:37:26.698 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:38:28.148 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:38:34.243 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:39:17.346 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' passed (151.638 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' started.
+2026-12-07 20:39:24.151 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:42:03.690 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleFuelltKarteAusNoAlcEintrag]' passed (166.819 seconds).
+Test Suite 'ChallengeQuelleUITests' failed at 2026-12-07 20:42:10.958.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 20:42:10.960.
+Test Suite 'Selected tests' failed at 2026-12-07 20:42:10.960.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-07 20:29:13.719 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:29:50.109 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:197: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.meditation-einueben-s8m7t9 fehlt
+2026-12-07 20:30:35.357 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' failed (88.205 seconds).
+2026-12-07 20:30:41.442 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:31:15.276 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:31:57.046 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:32:04.582 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:33:21.940 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:34:05.461 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:180: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl] : XCTAssertTrue failed - Menueeintrag challengeMenuEnd_claude.meditation-einueben-s8m7t9 fehlt
+2026-12-07 20:34:59.088 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' failed (60.081 seconds).
+2026-12-07 20:35:05.463 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:93: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst] : XCTAssertEqual failed: ("Optional("")") is not equal to ("Optional("meditation:10")") - Ziel-Zeile nennt nicht die gelieferten 10 Minuten Meditation
+2026-12-07 20:35:32.893 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' failed (33.549 seconds).
+2026-12-07 20:35:39.021 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:36:13.181 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:36:46.116 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:36:52.521 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:37:26.698 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:38:28.148 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:38:34.243 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:39:17.346 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:39:24.151 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-07 20:42:03.690 xcodebuild[69733:137700829] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'ChallengeQuelleUITests' failed at 2026-12-07 20:42:10.958.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 20:42:10.960.
+Test Suite 'Selected tests' failed at 2026-12-07 20:42:10.960.
+

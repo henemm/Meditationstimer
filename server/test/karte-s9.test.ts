@@ -129,6 +129,89 @@ test("testAtLeastAnTaeglicherKarteWirdAbgelehnt", async (t) => {
   await refused(t, "tracker_create", input, /fulfilled\.rule/);
 });
 
+// ----- #233, zweite rote Phase (AC-G37): jede Ablehnung, die bisher nur der Prüfer zeigt, am Dienst-Aufruf -----
+// Eingaben aus den drei S9-Paaren (auto: Kraft, Skala: Dehnen, Notiz: Wochenrückblick); geprüft wird der genaue Feldpfad am Zeilenanfang.
+
+const at = (path: string): RegExp => new RegExp(`^${path.replace(/[/.]/g, "\\$&")} \\(`, "m");
+const GOAL: Doc = { type: "workout", minutes: 15 };
+const OWN_UNKNOWN = "own.11111111-2222-4333-8444-555555555555";
+/** Karte, die sich selbst füllt (Kraft), mit geändertem `answer`. */
+const autoCard = (answer: Doc, over: Doc = {}): Doc => ({ ...kraft().input, answer, ...over });
+const autoGoal = (goal: Doc): Doc => autoCard({ type: "auto", goal });
+/** Wochenkarte mit Skala (Dehnen) bzw. mit Notiz (Wochenrückblick). */
+const scaleCard = (over: Doc = {}): Doc => ({ ...pair(DEHNEN_FILE).input, ...over });
+const noteCard = (over: Doc = {}): Doc => ({ ...pair(RUECKBLICK_FILE).input, ...over });
+
+test("testAutoOhneGoalWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoCard({ type: "auto" }), at("/items/0/answer/goal"));
+});
+test("testAutoMitSaboteurWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...kraft().input, type: "saboteur" }, at("/items/0/type"));
+});
+test("testGoalMinutenNullWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoGoal({ type: "workout", minutes: 0 }), at("/items/0/answer/goal/minutes"));
+});
+test("testGoalMinutenEinhunderteinundachtzigWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoGoal({ type: "workout", minutes: 181 }), at("/items/0/answer/goal/minutes"));
+});
+test("testGoalTrackerOhneIdWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoGoal({ type: "tracker" }), at("/items/0/answer/goal/trackerId"));
+});
+test("testGoalTrackerUnbekanntWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoGoal({ type: "tracker", trackerId: OWN_UNKNOWN }), at("/items/0/answer/goal/trackerId"));
+});
+test("testGoalGemischtTrackerMitMinutenWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoGoal({ type: "tracker", trackerId: "builtin.noalc", minutes: 15 }), at("/items/0/answer/goal/minutes"));
+});
+test("testGoalGemischtWorkoutMitTrackerIdWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoGoal({ type: "workout", minutes: 15, trackerId: "builtin.noalc" }), at("/items/0/answer/goal/trackerId"));
+});
+test("testGoalAnSkalaWirdAbgelehnt", async (t) => {
+  const input = scaleCard();
+  assert.equal(input.answer.type, "scale", "das Paar Dehnen ist eine Skala");
+  await refused(t, "tracker_create", { ...input, answer: { ...input.answer, goal: GOAL } }, at("/items/0/answer/goal"));
+});
+test("testGoalAnNotizWirdAbgelehnt", async (t) => {
+  const input = noteCard();
+  assert.equal(input.answer.type, "note", "das Paar Wochenrückblick ist eine Notiz");
+  await refused(t, "tracker_create", { ...input, answer: { ...input.answer, goal: GOAL } }, at("/items/0/answer/goal"));
+});
+test("testAutoMitNoteWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoCard({ type: "auto", goal: GOAL, note: true }), at("/items/0/answer/note"));
+});
+test("testAutoMitMinWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoCard({ type: "auto", goal: GOAL, min: 1 }), at("/items/0/answer/min"));
+});
+test("testAutoMitMaxWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", autoCard({ type: "auto", goal: GOAL, max: 5 }), at("/items/0/answer/max"));
+});
+test("testAutoMitTextWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...kraft().input, text: "Hast du trainiert?" }, at("/items/0/text"));
+});
+test("testAtLeastAtMostAnNotizWirdAbgelehnt", async (t) => {
+  const pathPattern = /^\/items\/0\/fulfilled(\/rule|\/value)? \(/m; // einer der drei Pfade, wie im Prüfer-Test
+  await refused(t, "tracker_create", noteCard({ fulfilled: { rule: "atLeast", value: 3 } }), pathPattern);
+  await refused(t, "tracker_create", noteCard({ fulfilled: { rule: "atMost", value: 3 } }), pathPattern);
+});
+test("testAutoMitAtLeastWirdAbgelehnt", async (t) => {
+  await refused(t, "tracker_create", { ...kraft().input, fulfilled: { rule: "atLeast", value: 3 } }, at("/items/0/fulfilled"));
+});
+
+// ----- #233, zweite rote Phase (AC-G38): Randwerte von rhythm.times -----
+
+test("testRhythmEinsUndSiebenWerdenAngenommen", async (t) => {
+  const pool = await migrated(t);
+  const client = await connect(t, pool, HENNING);
+  for (const times of [1, 7]) {
+    const { text, isError } = await call(client, "tracker_create", withRhythm({ unit: "week", times }));
+    assert.equal(isError, false, `times ${times}: ${text}`);
+    const doc = await storedDoc(pool, JSON.parse(text).deliveryId);
+    assert.deepEqual(doc.items[0].rhythm, { unit: "week", times });
+    assert.deepEqual(validateDelivery(doc).errors, []);
+  }
+  assert.equal(await count(pool), 2);
+});
+
 // ---------- 3. Kette: Eingabe -> Dienst -> Lieferung (AC-11) ----------
 
 async function createFrom(t: T, pool: pg.Pool, input: Doc, account: string): Promise<Doc> {
@@ -228,6 +311,27 @@ test("testEineImpulsStufeBleibtFassung1: challenge-week.json bleibt hhhaven.deli
   const res = await routes[CLAIM](claimRequest("1"));
   assert.equal(res.status, 200, "Header 1 bekommt die Challenge mit einer Impuls-Stufe");
   assert.equal(((await res.json()) as { deliveryId: string }).deliveryId, answer.deliveryId);
+});
+
+// ----- #233, zweite rote Phase (AC-G45): jede Angabe der Wochenkarte einzeln gegen die ältere App -----
+
+const WEEKLY: Doc = { unit: "week", times: 3 };
+test("testRhythmAnSkalaNurAnAppsMitFassung2", async (t) => {
+  const input = { ...pair("s6-schlaf-check.json").input, rhythm: WEEKLY };
+  assert.equal(input.answer.type, "scale");
+  await onlyForVersion2(t, "tracker_create", input);
+});
+test("testRhythmAnNotizNurAnAppsMitFassung2", async (t) => {
+  const input = { ...pair("zusatz-s6-dankbarkeit.json").input, rhythm: WEEKLY };
+  assert.equal(input.answer.type, "note");
+  await onlyForVersion2(t, "tracker_create", input);
+});
+test("testFulfilledAtLeastNurAnAppsMitFassung2", async (t) => {
+  const variant = (pair(DEHNEN_FILE).variants as Doc[]).find((v) => v.name === "erfuellt-atleast-4");
+  assert.ok(variant, "Variante erfuellt-atleast-4 fehlt in " + DEHNEN_FILE);
+  const input = applyChange(pair(DEHNEN_FILE).input, variant.change);
+  assert.deepEqual(input.fulfilled, { rule: "atLeast", value: 4 });
+  await onlyForVersion2(t, "tracker_create", input);
 });
 
 // ---------- 5. Ändern und Zurücknehmen (AC-14) ----------

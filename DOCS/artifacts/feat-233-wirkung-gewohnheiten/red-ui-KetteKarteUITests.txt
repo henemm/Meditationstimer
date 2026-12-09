@@ -1,0 +1,150 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteKarteUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 12:14:07 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 12:14:08 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 12:14:08 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:14:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend] : failed: caught error: "ChainDelivery: zusatz-s6-abendrueckblick.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:28.939 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' failed (9.248 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:37.477 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' failed (7.164 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:44.634 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' failed (6.987 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz] : failed: caught error: "ChainDelivery: zusatz-s6-dankbarkeit.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:51.619 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' failed (6.945 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:58.573 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' failed (6.830 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:05.399 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' failed (6.939 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:12.338 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' failed (7.112 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:19.461 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' failed (7.213 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:26.670 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' failed (6.861 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText] : failed: caught error: "ChainDelivery: zusatz-s6-abendrueckblick.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:33.537 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' failed (7.011 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:40.538 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' failed (6.916 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:75: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel variants fehlt"
+2026-12-07 13:15:47.465 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' failed (6.924 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:54.385 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' failed (6.921 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:16:01.301 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' failed (6.905 seconds).
+Test Suite 'KetteKarteUITests' failed at 2026-12-07 13:16:08.190.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:16:08.191.
+Test Suite 'Selected tests' failed at 2026-12-07 13:16:08.191.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend] : failed: caught error: "ChainDelivery: zusatz-s6-abendrueckblick.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:28.939 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' failed (9.248 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:37.477 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' failed (7.164 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:44.634 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' failed (6.987 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz] : failed: caught error: "ChainDelivery: zusatz-s6-dankbarkeit.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:51.619 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' failed (6.945 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:14:58.573 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' failed (6.830 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:05.399 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' failed (6.939 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:12.338 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' failed (7.112 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:19.461 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' failed (7.213 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:26.670 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' failed (6.861 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText] : failed: caught error: "ChainDelivery: zusatz-s6-abendrueckblick.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:33.537 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' failed (7.011 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:40.538 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' failed (6.916 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:75: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel variants fehlt"
+2026-12-07 13:15:47.465 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' failed (6.924 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige] : failed: caught error: "ChainDelivery: s3-handy-beim-essen-weg.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:15:54.385 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' failed (6.921 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute] : failed: caught error: "ChainDelivery: s6-schlaf-check.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:16:01.301 xcodebuild[2159:134169268] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' failed (6.905 seconds).
+Test Suite 'KetteKarteUITests' failed at 2026-12-07 13:16:08.190.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:16:08.191.
+Test Suite 'Selected tests' failed at 2026-12-07 13:16:08.191.
+
+EXIT=1

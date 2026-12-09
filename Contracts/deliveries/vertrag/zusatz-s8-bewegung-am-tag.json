@@ -1,0 +1,47 @@
+{
+  "description": "Challenge mit einer Ziel-Stufe: vierzehn Tage, jeden Tag 20 Minuten Workout; die Karte füllt sich von selbst.",
+  "formatVersion": 2,
+  "step": "S8",
+  "area": "habits",
+  "tool": "challenge_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Bewegung am Tag",
+    "symbol": "🏃",
+    "description": "Zwanzig Minuten Bewegung am Tag, wann es dir passt. Die App merkt sich, wenn du trainiert hast.",
+    "startDate": "+1",
+    "stages": [
+      { "days": 14, "content": { "type": "goal", "goal": { "type": "workout", "minutes": 20 } } }
+    ],
+    "why": "Ein freundlicher Rahmen für regelmäßige Bewegung ohne Druck."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2", "deliveryId": "d0f2b4c6-1e3a-4cf0-9dc5-4b6981e3a5c7", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Ein freundlicher Rahmen für regelmäßige Bewegung ohne Druck.",
+    "items": [
+      { "kind": "challenge", "itemId": "claude.bewegung-am-tag-s8b1w3", "revision": 1, "title": "Bewegung am Tag", "symbol": "🏃",
+        "description": "Zwanzig Minuten Bewegung am Tag, wann es dir passt. Die App merkt sich, wenn du trainiert hast.", "startDate": "2026-12-08",
+        "stages": [
+          { "days": 14, "content": { "type": "goal", "goal": { "type": "workout", "minutes": 20 } } }
+        ] }
+    ]
+  },
+  "variants": [
+    {
+      "name": "minutes-andere",
+      "change": { "path": "stages.0.content.goal.minutes", "value": 30 },
+      "delivery": {
+        "format": "hhhaven.delivery/2", "deliveryId": "d0f2b4c6-1e3a-4cf0-9dc5-4b6981e3a5c7", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Ein freundlicher Rahmen für regelmäßige Bewegung ohne Druck.",
+        "items": [
+          { "kind": "challenge", "itemId": "claude.bewegung-am-tag-s8b1w3", "revision": 1, "title": "Bewegung am Tag", "symbol": "🏃",
+            "description": "Zwanzig Minuten Bewegung am Tag, wann es dir passt. Die App merkt sich, wenn du trainiert hast.", "startDate": "2026-12-08",
+            "stages": [
+              { "days": 14, "content": { "type": "goal", "goal": { "type": "workout", "minutes": 30 } } }
+            ] }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: DayDetailHabitsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-08 00:25:02 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 00:25:03 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-08 00:25:03 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-08 00:25:04 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' started.
+2026-12-08 01:25:25.767 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:25:33.350 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:26:03.116 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:27:47.076 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' passed (148.000 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' started.
+2026-12-08 01:27:53.259 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:27:59.116 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:28:28.198 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:30:07.520 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' passed (140.262 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' started.
+2026-12-08 01:30:13.515 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:30:19.556 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:30:48.620 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:32:32.716 xcodebuild[10963:140096619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' passed (145.215 seconds).
+Test Suite 'DayDetailHabitsUITests' passed at 2026-12-08 01:32:38.710.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-08 01:32:38.710.
+Test Suite 'Selected tests' passed at 2026-12-08 01:32:38.711.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Auszug aus dem vollstaendigen xcodebuild-Protokoll:
+	 Executed 3 tests, with 0 failures (0 unexpected) in 433.477 (433.503) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 433.477 (433.504) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 433.477 (433.505) seconds

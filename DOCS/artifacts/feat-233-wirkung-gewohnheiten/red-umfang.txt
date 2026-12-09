@@ -1,0 +1,23 @@
+     App-Code gesamt: 0 Zeilen in 0 Dateien (Grenze 250 Zeilen, 5 Dateien)
+ok   App-Code höchstens 250 Zeilen
+ok   höchstens 5 App-Dateien
+ok   Localizable.xcstrings unverändert
+ok   unverändert: server/test/vertrag.test.ts
+ok   unverändert: Scripts/test-vertrag.sh
+ok   unverändert: server/test/mcp-reminder.test.ts
+ok   unverändert: LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift
+ok   unverändert: LeanHealthTimerUITests/ReminderListUITests.swift
+ok   unverändert: LeanHealthTimerUITests/DeleteConfirmHelper.swift
+ok   unverändert: Contracts/deliveries/vertrag/s10-*.json
+ok   unverändert: Contracts/deliveries/valid
+ok   unverändert: LeanHealthTimerUITests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/ReminderTap*
+ok   unverändert: LeanHealthTimerTests/SmartReminderEngine*
+     Tabellenzeilen: 51
+ok   Tabelle gefunden (51 Zeilen)
+     geprüfte Namen: 127, fehlend: 0
+ok   keine Zeile mit leerer Spalte
+ok   keine Zeile mit "fehlt" in der Wirkung
+ok   jeder genannte Testname kommt in den Testdateien vor
+---
+ALLE PRÜFUNGEN BESTANDEN

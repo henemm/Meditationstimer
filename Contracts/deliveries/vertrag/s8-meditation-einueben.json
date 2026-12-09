@@ -44,5 +44,93 @@
       }
     ],
     "why": "Meditation schrittweise aufbauen."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2", "deliveryId": "a7c9e1f3-8b0d-4fc7-8a92-1e3658b0d2f4", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Meditation schrittweise aufbauen.",
+    "items": [
+      { "kind": "challenge", "itemId": "claude.meditation-einueben-s8m7t9", "revision": 1, "title": "Meditation einüben", "symbol": "🌱",
+        "description": "Von zwei auf zehn Minuten.", "startDate": "2026-12-08",
+        "stages": [
+          { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 2 } } },
+          { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 5 } } },
+          { "days": 14, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 10 } } }
+        ] }
+    ]
+  },
+  "variants": [
+    {
+      "name": "minutes-andere",
+      "change": { "path": "stages.0.content.goal.minutes", "value": 3 },
+      "delivery": {
+        "format": "hhhaven.delivery/2", "deliveryId": "a7c9e1f3-8b0d-4fc7-8a92-1e3658b0d2f4", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Meditation schrittweise aufbauen.",
+        "items": [
+          { "kind": "challenge", "itemId": "claude.meditation-einueben-s8m7t9", "revision": 1, "title": "Meditation einüben", "symbol": "🌱",
+            "description": "Von zwei auf zehn Minuten.", "startDate": "2026-12-08",
+            "stages": [
+              { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 3 } } },
+              { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 5 } } },
+              { "days": 14, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 10 } } }
+            ] }
+        ]
+      }
+    },
+    {
+      "name": "stufen-gemischt",
+      "change": { "path": "stages.0", "value": { "days": 2, "content": { "type": "impulses", "impulses": [
+        { "text": "Such dir heute einen ruhigen Platz zum Sitzen aus.", "moment": "day" },
+        { "text": "Setz dich heute eine Minute an deinen Platz und spür, wie du sitzt.", "moment": "day" }
+      ] } } },
+      "delivery": {
+        "format": "hhhaven.delivery/2", "deliveryId": "a7c9e1f3-8b0d-4fc7-8a92-1e3658b0d2f4", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Meditation schrittweise aufbauen.",
+        "items": [
+          { "kind": "challenge", "itemId": "claude.meditation-einueben-s8m7t9", "revision": 1, "title": "Meditation einüben", "symbol": "🌱",
+            "description": "Von zwei auf zehn Minuten.", "startDate": "2026-12-08",
+            "stages": [
+              { "days": 2, "content": { "type": "impulses", "impulses": [
+                { "text": "Such dir heute einen ruhigen Platz zum Sitzen aus.", "moment": "day" },
+                { "text": "Setz dich heute eine Minute an deinen Platz und spür, wie du sitzt.", "moment": "day" }
+              ] } },
+              { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 5 } } },
+              { "days": 14, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 10 } } }
+            ] }
+        ]
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Der Einstieg beginnt mit vier Minuten.",
+      "fields": { "title": "Meditation einüben", "symbol": "🌱", "description": "Von vier auf zehn Minuten.", "startDate": "+1",
+        "stages": [
+          { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 4 } } },
+          { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 5 } } },
+          { "days": 14, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 10 } } }
+        ] }
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/2", "deliveryId": "a7c9e1f3-8b0d-4fc7-8a92-1e3658b0d2f4", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+      "why": "Der Einstieg beginnt mit vier Minuten.",
+      "items": [
+        { "kind": "challenge", "itemId": "claude.meditation-einueben-s8m7t9", "revision": 2, "title": "Meditation einüben", "symbol": "🌱",
+          "description": "Von vier auf zehn Minuten.", "startDate": "2026-12-08",
+          "stages": [
+            { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 4 } } },
+            { "days": 7, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 5 } } },
+            { "days": 14, "content": { "type": "goal", "goal": { "type": "meditation", "minutes": 10 } } }
+          ] }
+      ]
+    }
+  },
+  "withdraw": {
+    "input": { "why": "Meditation einüben wird nicht mehr gebraucht." },
+    "delivery": {
+      "format": "hhhaven.delivery/1", "deliveryId": "a7c9e1f3-8b0d-4fc7-8a92-1e3658b0d2f4", "source": "claude", "createdAt": "2026-12-07T10:00:00Z",
+      "why": "Meditation einüben wird nicht mehr gebraucht.",
+      "items": [{ "kind": "withdrawal", "itemId": "claude.meditation-einueben-s8m7t9" }]
+    }
   }
 }

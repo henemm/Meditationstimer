@@ -23,5 +23,255 @@
       "rule": "entered"
     },
     "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.schlaf-check-s6k2m4",
+        "revision": 1,
+        "name": "Schlaf-Check",
+        "symbol": "😴",
+        "type": "good",
+        "text": "Wie erholt bist du aufgewacht?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "note-false",
+      "change": {
+        "path": "answer.note",
+        "value": false
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.schlaf-check-s6k2m4",
+            "revision": 1,
+            "name": "Schlaf-Check",
+            "symbol": "😴",
+            "type": "good",
+            "text": "Wie erholt bist du aufgewacht?",
+            "answer": {
+              "type": "scale",
+              "note": false
+            },
+            "fulfilled": {
+              "rule": "entered"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "text-andere",
+      "change": {
+        "path": "text",
+        "value": "Wie gut hast du geschlafen?"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.schlaf-check-s6k2m4",
+            "revision": 1,
+            "name": "Schlaf-Check",
+            "symbol": "😴",
+            "type": "good",
+            "text": "Wie gut hast du geschlafen?",
+            "answer": {
+              "type": "scale",
+              "note": true
+            },
+            "fulfilled": {
+              "rule": "entered"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "name-andere",
+      "change": {
+        "path": "name",
+        "value": "Morgen-Check"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.morgen-check-s6k2m5",
+            "revision": 1,
+            "name": "Morgen-Check",
+            "symbol": "😴",
+            "type": "good",
+            "text": "Wie erholt bist du aufgewacht?",
+            "answer": {
+              "type": "scale",
+              "note": true
+            },
+            "fulfilled": {
+              "rule": "entered"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "symbol-andere",
+      "change": {
+        "path": "symbol",
+        "value": "🛌"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.schlaf-check-s6k2m4",
+            "revision": 1,
+            "name": "Schlaf-Check",
+            "symbol": "🛌",
+            "type": "good",
+            "text": "Wie erholt bist du aufgewacht?",
+            "answer": {
+              "type": "scale",
+              "note": true
+            },
+            "fulfilled": {
+              "rule": "entered"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "art-notiz",
+      "change": {
+        "path": "answer",
+        "value": {
+          "type": "note"
+        }
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Tägliche Frage nach dem Aufwachen, Skala 1 bis 5 mit freiwilliger Notiz.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.schlaf-check-s6k2m4",
+            "revision": 1,
+            "name": "Schlaf-Check",
+            "symbol": "😴",
+            "type": "good",
+            "text": "Wie erholt bist du aufgewacht?",
+            "answer": {
+              "type": "note"
+            },
+            "fulfilled": {
+              "rule": "entered"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "update": {
+    "input": {
+      "basedOnRevision": 1,
+      "why": "Die Frage passt besser zum Morgen.",
+      "fields": {
+        "name": "Schlaf-Check",
+        "symbol": "😴",
+        "type": "good",
+        "text": "Wie ausgeruht fühlst du dich heute Morgen?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "entered"
+        }
+      }
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/2",
+      "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "why": "Die Frage passt besser zum Morgen.",
+      "items": [
+        {
+          "kind": "tracker",
+          "itemId": "claude.schlaf-check-s6k2m4",
+          "revision": 2,
+          "name": "Schlaf-Check",
+          "symbol": "😴",
+          "type": "good",
+          "text": "Wie ausgeruht fühlst du dich heute Morgen?",
+          "answer": {
+            "type": "scale",
+            "note": true
+          },
+          "fulfilled": {
+            "rule": "entered"
+          }
+        }
+      ]
+    }
+  },
+  "withdraw": {
+    "input": {
+      "why": "Der Schlaf-Check wird nicht mehr gebraucht."
+    },
+    "delivery": {
+      "format": "hhhaven.delivery/1",
+      "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f8103c5e7a9",
+      "source": "claude",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "why": "Der Schlaf-Check wird nicht mehr gebraucht.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.schlaf-check-s6k2m4"
+        }
+      ]
+    }
   }
 }

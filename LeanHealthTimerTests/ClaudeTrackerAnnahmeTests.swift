@@ -816,6 +816,22 @@ final class ClaudeTrackerAnnahmeTests: XCTestCase {
         XCTAssertTrue(t.claudeOrigin?.card?.answer.type == .scale)
     }
 
+    /// Verhalten (#233 AC-G-50): Der Ablehnungstext beim Wechsel der Antwortart nennt den Ausweg: die Gewohnheit unter einer
+    /// neuen itemId neu liefern. Der Test haelt den Wortlaut "neuen itemId" fest (App-Meldung in ClaudeStore).
+    func testChangingAnswerTypeRejectionNamesWayOut() throws {
+        let env = try makeEnv()
+        XCTAssertEqual(run(try cardDelivery(CardTestSupport.schlafCheck, id: "g50-e1"), env), .applied)
+
+        let changed = try cardDelivery(CardTestSupport.schlafCheck, id: "g50-e2") {
+            $0["revision"] = 2
+            $0["answer"] = ["type": "note"]
+        }
+        guard case .rejected(_, let reason) = run(changed, env) else {
+            return XCTFail("Wechsel der Antwortart muss abgelehnt werden")
+        }
+        XCTAssertTrue(reason.contains("neuen itemId"), "Der Text nennt den Ausweg (neue itemId) nicht: \(reason)")
+    }
+
     /// Verhalten (AC-8): Zieht Claude die Karte zurueck, ist die Herkunft geloest und die Karte weg; Eintraege bleiben.
     func testWithdrawalReleasesCard() throws {
         let env = try makeEnv()

@@ -2,127 +2,60 @@
 //  DayDetailHabitsUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED fuer #47: Tagesansicht zeigt alle Gewohnheiten.
+//  #47: Tagesansicht zeigt alle Gewohnheiten.
+//  TDD RED #233 (zweite rote Phase, AC-G-39, AC-G-46, AC-G-49): auf die Kette umgebaut. Die Klasse erbt von
+//  `KetteUITestCase`; die Gewohnheiten kommen ueber `ChainDelivery` aus den Paaren `zusatz-s6-bestand-stufen` (bekommt heute
+//  einen Eintrag ueber ihren ersten Stufen-Knopf `generic_<icon>`) und `zusatz-s6-bestand-bewusstsein` (bleibt leer),
+//  nicht mehr aus dem Vorlagenblatt. Keine Sprache, kein fester Text, kein Ueberspringen.
 //  Aufruf: ./Scripts/run-uitests.sh DayDetailHabitsUITests/<methode>
 //
-//  Testdaten entstehen ueber die echte Oberflaeche (kein Seeding-Hook):
-//  Standard-Tracker NoAlc und Mood, dazu "Doomscrolling" (Preset ohne HealthKit)
-//  hinzufuegen und heute eine Stimmung (Mood-Level) eintragen.
+//  Gefuellt und leer stehen als Wert `filled` bzw. `empty` an `dayDetail.habitValue.<uuid>`; die Zeile wird ueber den
+//  gelieferten Namen gefunden, die gefuellte Zeile zeigt den gelieferten Namen der Stufe.
 //
 
 import XCTest
 
-final class DayDetailHabitsUITests: XCTestCase {
-    var app: XCUIApplication!
+final class DayDetailHabitsUITests: KetteUITestCase {
 
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        app = XCUIApplication()
-    }
+    private let stufen = "zusatz-s6-bestand-stufen.json"
+    private let bewusstsein = "zusatz-s6-bestand-bewusstsein.json"
 
     // MARK: - Helfer
 
-    private func launchArguments(calendarFilter: Bool) -> [String] {
-        var args = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
-        if calendarFilter { args += ["-calendarFilterEnabled", "YES"] }
-        return args
-    }
+    /// Liefert die Stufen-Gewohnheit und die Bewusstseins-Gewohnheit (bleibt leer) und traegt bei der ersten heute die erste
+    /// gelieferte Stufe ein. Gibt beide Lieferungen und den gelieferten Namen der eingetragenen Stufe zurueck.
+    private func prepareTrackersAndLogLevel(calendarFilter: Bool) throws
+        -> (filled: ChainDelivery.Item, empty: ChainDelivery.Item, levelName: String) {
+        let filled = try ChainDelivery(stufen).base()
+        let empty = try ChainDelivery(bewusstsein).base()
+        start(filled)
+        waitForTrackerRow(filled)
+        startTrackerList(empty, reset: false, extraArguments: calendarFilter ? ["-calendarFilterEnabled", "YES"] : [])
+        waitForTrackerRow(empty)
 
-    /// Tabs haben keine Kennung: nur positionsbasiert (0 Meditation, 1 Workout, 2 Tracker, 3 Erfolge).
-    private func tab(_ index: Int) -> XCUIElement {
-        let count = app.tabBars.buttons.count
-        XCTAssertEqual(count, 4, "Erwartet 4 Tabs (Meditation/Workout/Tracker/Erfolge), gefunden \(count)")
-        return app.tabBars.buttons.element(boundBy: index)
-    }
-
-    private func dayIdentifier(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = Calendar.current.timeZone
-        f.dateFormat = "yyyy-MM-dd"
-        return "calendar.day.\(f.string(from: date))"
-    }
-
-    /// Legt "Doomscrolling" an (bleibt leer) und loggt heute eine Stimmung. Gibt das Label des geloggten Levels zurueck.
-    private func prepareTrackersAndLogMood() throws -> String {
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20), "Tab-Leiste fehlt")
-        app.dismissHealthSheetIfAny()
-
-        tab(2).tap()
-
-        let addButton = app.buttons.matching(
-            NSPredicate(format: "identifier == 'addTrackerButton' OR label == 'Add Tracker' OR label == 'Tracker hinzufügen'")
-        ).firstMatch
-        var swipes = 0
-        while !addButton.exists && swipes < 4 {
-            app.scrollViews.firstMatch.swipeUp()
-            swipes += 1
-        }
-        XCTAssertTrue(addButton.waitForExistence(timeout: 5), "addTrackerButton nicht gefunden")
-        addButton.tap()
-
-        let preset = app.staticTexts["Doomscrolling"]
-        XCTAssertTrue(preset.waitForExistence(timeout: 5), "Preset Doomscrolling fehlt")
-        preset.tap()
-
-        XCTAssertTrue(app.staticTexts["Doomscrolling"].waitForExistence(timeout: 5),
-                      "Doomscrolling muss nach dem Anlegen in der Liste stehen")
-
-        // Mood-Level 'Gut' (Icon 🙂): Kennung ist das Icon, im Level-Layout 'generic_<Icon>'.
-        let moodLevel = app.buttons.matching(
-            NSPredicate(format: "identifier == '🙂' OR identifier == 'generic_🙂'")
-        ).firstMatch
-        swipes = 0
-        while !moodLevel.exists && swipes < 4 {
-            app.scrollViews.firstMatch.swipeDown()
-            swipes += 1
-        }
-        XCTAssertTrue(moodLevel.waitForExistence(timeout: 5), "Mood-Level-Knopf 🙂 nicht gefunden")
-        let levelLabel = moodLevel.label
-        XCTAssertFalse(levelLabel.isEmpty, "Level-Knopf hat kein Label")
-        moodLevel.tap()
-        app.dismissHealthSheetIfAny()
-        return levelLabel
-    }
-
-    private func habitValues() -> XCUIElementQuery {
-        app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier BEGINSWITH 'dayDetail.habitValue.'")
-        )
+        let levelName = logFirstLevel(filled)
+        XCTAssertFalse(levelName.isEmpty, "Die erste gelieferte Stufe traegt keinen Namen")
+        return (filled, empty, levelName)
     }
 
     private func runFilledAndEmptyRowScenario(calendarFilter: Bool) throws {
-        app.launchArguments = launchArguments(calendarFilter: calendarFilter)
-        app.launch()
+        let trackers = try prepareTrackersAndLogLevel(calendarFilter: calendarFilter)
 
-        let moodLabel = try prepareTrackersAndLogMood()
-        tab(3).tap()
-        app.dismissHealthSheetIfAny()
-
-        let todayCellID = dayIdentifier(Date())
-        let todayCell = app.descendants(matching: .any)[todayCellID]
-        XCTAssertTrue(todayCell.waitForExistence(timeout: 10), "Tageszelle \(todayCellID) fehlt im Kalender")
-        todayCell.tap()
-
-        let section = app.descendants(matching: .any)["dayDetail.habitsSection"]
+        tapCalendarDay(offset: 0)
+        let section = el(habitsSectionId)
         XCTAssertTrue(section.waitForExistence(timeout: 10),
                       "Tag nur mit Tracker-Eintrag muss das Fenster mit Abschnitt Gewohnheiten oeffnen")
         XCTAssertTrue(section.isHittable, "Abschnitt Gewohnheiten muss im geoeffneten Fenster sichtbar sein")
 
-        XCTAssertTrue(habitValues().firstMatch.waitForExistence(timeout: 5), "Keine Wertzeile gefunden")
+        let filledValue = habitValue(trackers.filled)
+        XCTAssertEqual(valueText(filledValue), "filled", "Wert der Zeile mit Eintrag")
+        XCTAssertTrue(filledValue.label.contains(trackers.levelName),
+                      "Gefuellte Zeile muss die gelieferte Stufe '\(trackers.levelName)' zeigen: '\(filledValue.label)'")
 
-        let filled = habitValues().matching(NSPredicate(format: "label CONTAINS %@", moodLabel))
-        XCTAssertGreaterThanOrEqual(filled.count, 1,
-                                    "Gefuellte Zeile muss das Level-Label '\(moodLabel)' zeigen")
+        let emptyValue = habitValue(trackers.empty)
+        XCTAssertEqual(valueText(emptyValue), "empty", "Wert der Zeile ohne Eintrag")
 
-        let empty = habitValues().matching(NSPredicate(format: "label == 'kein Eintrag'"))
-        XCTAssertGreaterThanOrEqual(empty.count, 1, "Leere Zeile muss 'kein Eintrag' zeigen")
-
-        let rows = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier BEGINSWITH 'dayDetail.habitRow.'")
-        )
-        XCTAssertGreaterThanOrEqual(rows.count, 2, "Mindestens Mood und Doomscrolling als Zeilen erwartet")
+        XCTAssertGreaterThanOrEqual(habitRows().count, 2, "Mindestens die beiden gelieferten Gewohnheiten als Zeilen erwartet")
 
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "DayDetail_Gewohnheiten"
@@ -133,33 +66,19 @@ final class DayDetailHabitsUITests: XCTestCase {
     // MARK: - Tests
 
     /// Verhalten (AC-13, AC-8, AC-6/4): Tag ohne Sessions, nur mit Tracker-Eintrag, oeffnet das Fenster;
-    /// gefuellte Zeile zeigt das Level, leere Zeile "kein Eintrag".
+    /// gefuellte Zeile zeigt die Stufe (Wert `filled`), leere Zeile den Wert `empty`.
     func test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow() throws {
         try runFilledAndEmptyRowScenario(calendarFilter: false)
     }
 
-    /// Verhalten (AC-14): Tag ohne Aktivitaet und ohne Tracker-Eintrag oeffnet kein Fenster.
+    /// Verhalten (AC-14): Tag ohne Aktivitaet und ohne Tracker-Eintrag oeffnet kein Fenster. Geprueft an einem anderen Tag
+    /// des sichtbaren Monats (gestern, am Monatsersten morgen), waehrend heute ein Eintrag steht.
     func test_dayWithOnlyEmptyTrackers_doesNotOpenSheet() throws {
-        let calendar = Calendar.current
-        guard calendar.component(.day, from: Date()) >= 2 else {
-            throw XCTSkip("Heute ist der 1.: kein vergangener Tag im sichtbaren Monat ohne Aktivitaet verfuegbar")
-        }
-        let pastDay = calendar.date(byAdding: .day, value: -1, to: Date())!
+        _ = try prepareTrackersAndLogLevel(calendarFilter: false)
 
-        app.launchArguments = launchArguments(calendarFilter: false)
-        app.launch()
+        tapCalendarDay(offset: otherDayOffset)
 
-        _ = try prepareTrackersAndLogMood()
-        tab(3).tap()
-        app.dismissHealthSheetIfAny()
-
-        let cellID = dayIdentifier(pastDay)
-        let cell = app.descendants(matching: .any)[cellID]
-        XCTAssertTrue(cell.waitForExistence(timeout: 10), "Tageszelle \(cellID) fehlt im Kalender")
-        cell.tap()
-
-        let section = app.descendants(matching: .any)["dayDetail.habitsSection"]
-        XCTAssertFalse(section.waitForExistence(timeout: 3),
+        XCTAssertFalse(el(habitsSectionId).waitForExistence(timeout: 3),
                        "Fuer einen Tag ohne Eintraege darf sich kein Fenster mit Gewohnheiten oeffnen")
     }
 

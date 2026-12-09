@@ -1,0 +1,34 @@
+{
+  "description": "Bestand tracker_create, Modus Ja/Nein: Gemüse zum Abendessen, einmal am Tag abhaken.",
+  "formatVersion": 2,
+  "step": "S6",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Gemüse zum Abendessen",
+    "symbol": "🥦",
+    "type": "good",
+    "mode": "yesNo",
+    "why": "Jeden Abend Gemüse essen und abhaken."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c02",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Jeden Abend Gemüse essen und abhaken.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.gemuese-zum-abendessen-s6j2n4",
+        "revision": 1,
+        "name": "Gemüse zum Abendessen",
+        "symbol": "🥦",
+        "type": "good",
+        "mode": "yesNo"
+      }
+    ]
+  }
+}

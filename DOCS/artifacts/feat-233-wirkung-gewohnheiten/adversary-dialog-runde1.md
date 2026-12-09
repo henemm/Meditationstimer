@@ -1,0 +1,577 @@
+# Adversary Dialog — feat-233-wirkung-gewohnheiten
+Spec: DOCS/specs/features/feature-233-wirkung-gewohnheiten.md
+Datum: 2026-12-08 07:40
+
+## Checkliste
+- [x] **AC-G-1 (Lieferprobe, Schritt 1 der roten Tests):** Die sechzehn Gewohnheiten-Paare (sechs erweiterte und zehn neue Dateien: vier `zusatz-s7-…`/`zusatz-s8-…` aus dem Grundumfang und sechs aus der zweiten Phase, nämlich fünf Bestand `tracker_create` und ein Paar für die Ziel-Stufe auf einen Claude-Tracker) tragen `delivery`, und der Dienst erzeugt aus `input` genau diese Lieferung (nach `normalized`). Die Lieferprobe ist das Paar `s7-dehnen-einfuehren.json` auf zwei Ebenen: Dienst `server/test/kette-gewohnheiten.test.ts/testKetteDehnenEinfuehrenInputErzeugtDelivery` (zuerst) **und** UI `KetteStufenplanUITests/testStufe1Von3AusDerKette` (siehe AC-G-14); beide waren in der ersten roten Phase rot am selben Grund (Paar ohne `delivery`). Danach ein Dienst-Test je Paar des Grundumfangs: `testKetteHandyBeimEssenWegInputErzeugtDelivery`, `testKetteSchlafCheckInputErzeugtDelivery`, `testKetteAbendrueckblickInputErzeugtDelivery`, `testKetteDankbarkeitInputErzeugtDelivery`, `testKetteMeditationEinuebenS7InputErzeugtDelivery`, `testKetteAbendroutineInputErzeugtDelivery`, `testKetteMeditationEinuebenS8InputErzeugtDelivery`, `testKetteBewegungAmTagInputErzeugtDelivery`, `testKetteNoalcInputErzeugtDelivery` (dazu `testKetteDehnenEinfuehrenInputErzeugtDelivery`, zusammen zehn). Für die sechs in der zweiten Phase neuen Paare je eine Kette: `testKetteBestandZaehlerInputErzeugtDelivery`, `testKetteBestandJaNeinInputErzeugtDelivery`, `testKetteBestandStufenInputErzeugtDelivery`, `testKetteBestandBewusstseinInputErzeugtDelivery`, `testKetteBestandVermeidenInputErzeugtDelivery`, `testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery` (Letzterer über zwei Aufrufe, siehe AC-G-34). Dienst-Tests der Varianten, je Paar eine Schleife über alle Varianten des Paares (Variantentabelle unter „Paare“): `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg`, `testKetteVariantenErzeugenDeliverySchlafCheck`, `testKetteVariantenErzeugenDeliveryDehnenEinfuehren`, `testKetteVariantenErzeugenDeliveryMeditationEinuebenS8`, `testKetteVariantenErzeugenDeliveryBewegungAmTag`, `testKetteVariantenErzeugenDeliveryNoalc`, `testKetteVariantenErzeugenDeliveryAbendrueckblick`, `testKetteVariantenErzeugenDeliveryBestandZaehler`, `testKetteVariantenErzeugenDeliveryBestandStufen`, `testKetteVariantenErzeugenDeliveryBestandBewusstsein`, `testKetteVariantenErzeugenDeliveryZielStufeAufClaudeTracker`.
+- [x] **AC-G-2 (Funktionstest von `normalized`):** `normalized` ersetzt `items[].startDate` durch den Versatz „+N“ zu `createdAt`; `kette.ts` hat `withStartDates` für `input` und `update.input.fields`. Dienst, `kette-geruest.test.ts`: `testNormalizedSetztStartdatumAlsVersatz` (an Beispiel-Lieferungen mit festem `createdAt`, `startDate` = Tag von `createdAt` plus 0, 1 und 30: erwartet „+0“, „+1“, „+30“), `testNormalizedLaesstTrackerOhneStartdatumUnveraendert`, `testWithStartDatesErsetztNurPlatzhalter` (festes Datum im `input` ist ein Fehler, wie in `vertrag.test.ts`).
+- [x] **AC-G-3:** `ChainDelivery(file, startDaysAgo:)` setzt in `base`, `variant`, `update`, `withdraw` das Startdatum auf heute minus n Tage und ändert sonst nur `deliveryId` (E3); ohne Angabe bleibt der Versatz der Datei ab heute erhalten. UI ohne App-Start, `KetteGeruestUITests`: `testStartDaysAgoSetztNurStartdatumUndDeliveryId`, `testOhneStartDaysAgoBleibtVersatzDerDatei`.
+- [x] **AC-G-4:** `ChainDelivery.allFiles` enthält genau die Paare mit `delivery`; nach diesem Schnitt gehören dazu die sechzehn Gewohnheiten-Paare plus die drei S9-Paare. UI ohne App-Start, `KetteGeruestUITests`: `testAllFilesEnthaeltDieSechzehnGewohnheitenPaare` (umbenannter Test: `allFiles` enthält die sechzehn Gewohnheiten-Paare plus die drei S9-Paare; zusätzlich zum Test aus Schnitt 0).
+- [x] **AC-G-5:** `vertrag.test.ts` (nicht geändert) besteht mit den sechzehn Paaren: jede `delivery`, `variants[].delivery`, `update.delivery`, `withdraw.delivery` besteht `validateDelivery` ohne Kontext; `sN-` je genau einmal; alle Dateien erfüllen die Form. Dienst, `server/test/vertrag.test.ts`: bestehende Tests grün, `Executed N tests`, N ≥ 1.
+- [x] **AC-G-6 (E1, Pfadregel):** `saboteur` mit `answer.type scale` wird abgelehnt mit Pfad `/items/0/type`, Grund und Ausweg („`good` setzen oder `answer` weglassen“), nichts gespeichert; `saboteur` mit `answer.type note` bleibt abgelehnt bei `/items/0/answer/type` (unverändert). Prüfer, `Contracts/validator/test/karte-s6.test.ts`: `saboteur mit Skala wird abgelehnt` (neu, plus `invalid/tracker-saboteur-scale.json`), `saboteur mit Antwort note wird abgelehnt` (unverändert), `good mit Skala oder Notiz sind gültig` (Rest des umgedrehten Tests); Dienst, `kette-gewohnheiten.test.ts`: `testSaboteurMitSkalaWirdAbgelehnt` (Pfad `/items/0/type`), `testSaboteurMitNotizWirdAbgelehnt` (Pfad `/items/0/answer/type`). Rot-Beleg: `red-pruefer.txt`, `red-dienst.txt`.
+- [x] **AC-G-7 (E4):** `builtin.noalc` als `goal.trackerId` einer Stufe ist ohne Prüfkontext bekannt; die Kette `zusatz-s8-noalc` besteht. Prüfer, `rules.test.ts`: `knownTrackers fehlt: builtin.noalc ist immer bekannt` (umgedreht, vorher `… ist unbekannt`); Dienst: `testKetteNoalcInputErzeugtDelivery` (in der ersten roten Phase rot bis E4), `testUnbekannterTrackerBleibtAbgelehnt` (`own.…` ohne Lieferung weiter `/items/0/stages/0/content/goal/trackerId`).
+- [x] **AC-G-8 (D10, Geklärte Frage 1):** E1 und E4 stehen im selben Änderungssatz in `DOCS/vertrag/lieferformat.md` (Satz der S6-Regeln **ersetzt**, Spalte Werkzeug berichtigt: `impulses` nur an `challenge_create`, neue Zeile in „Wirkt oder wird abgelehnt“, Satz zu `builtin.noalc` in den S8-Regeln, Beschreibung der Fassungsregel genau nach `usesV2` (siehe Geklärte Frage 1 (c): jedes `answer` löst `/2` aus, ein Impuls nur mit `moment` **und** `kind`), Satz zum Ziel einer Stufe auf einen Tracker laut „Doku“ in „Scope“) und in `server/src/forms.ts` (ein Satz); `./Scripts/test-vertrag.sh` ist grün ohne Änderung des Skripts (Prüfungen 1, 2, 3, 4, 5, 7, 8, 10 im Standardlauf); AC-9 und AC-6 laufen nicht im Standardlauf (Kopfkommentar des Skripts) und werden nicht gefahren; `felder.json` unverändert; die Wurzel-`CLAUDE.md` hat höchstens 2 Zeilen mehr gegen `BASE`. Ebene Skript `./Scripts/test-vertrag.sh`: `Checks: N passed`, Exit 0.
+- [x] **AC-G-9 (maschinell prüfbar):** Jede lieferbare Angabe von `tracker_create` und `challenge_create` im Bereich hat in der Tabelle „Angabe → Wirkungstest“ eine Zeile mit Wirkung oder Ablehnung und mindestens einem Testnamen. Ausgenommen ist ausdrücklich nur, was nicht Feld eines Werkzeug-Eintrags ist (siehe Text vor der Tabelle). Ebene Skript: `Tests/release/test-233-umfang.sh` prüft die Tabelle in dieser Spec: keine Zeile enthält das Wort „fehlt“ in der Wirkungsspalte, keine Zeile hat eine leere Spalte, und jeder in der Spalte „Ebene und Test“ in Backticks genannte Testname kommt wörtlich in den Testdateien vor (`server/test/`, `Contracts/validator/test/`, `LeanHealthTimerUITests/`, `LeanHealthTimerTests/`). Zusätzlich im Abschlusskommentar von #233 (Gegenlesen gegen `DOCS/vertrag/lieferformat.md`, Abschnitt „Gewohnheiten“). Bestandstests, die die Tabelle nennt und die in keinem anderen Kriterium stehen (sie heißen genau wie in den Testdateien): `testWortlautKarteSkala`, `testWochenzeileGegenTaeglich`, `testRhythmUnitDayWirdAbgelehnt`, `testZweiGegenDreiMalZeigtVonZweiGegenVonDrei`, `testRhythmOhneAnswerWirdAbgelehnt`, `testKraftDreimalDieWocheZeigtNullVonDrei`, `testKraftWirdAngenommen`, `testAutoOhneRhythmWirdAbgelehnt`, `testQuelleWorkoutGegenMeditation`, `testWorkoutSourceIgnoresMeditationMinutes`, `testMeditationSourceIgnoresWorkoutMinutes`, `testAutoZielUnbekannterTypWirdAbgelehnt`, `testMinutenFuenfzehnGegenZwanzig`, `testFifteenMinutesFulfillDay`, `testFourteenMinutesDoNotFulfillDay`, `testKarteQuelleTrackerWirdAngenommen`, `testErfuelltRegelBeiEintragDrei`, `testErfuelltRegelBeiEintragZwei`, `testScaleAtLeastThreeRule`, `testScaleAtMostRule`, `testAtLeastAnTaeglicherKarteWirdAbgelehnt`, `testAutoMitFulfilledWirdAbgelehnt`, `testAtLeastAtMostBoundary`, `testAntwortVierOhneNotizUndNotizSpaeter`, `testSheetShowsQuestionAsHeading`, `testApplyChallengeResolvesBuiltinOwnAndClaudeTracker` sowie der Prüfer-Test `answer.max 7 wird abgelehnt`.
+- [x] **AC-G-10:** Karte S6 und Notiz: Skala mit `note: false` zeigt kein Notizfeld (`challengeInlineNote` nicht vorhanden), mit `note: true` (Paar `s6-schlaf-check`) ist es da; `answer.type note` (Paar `zusatz-s6-dankbarkeit`) zeigt die Notiz-Karte; die Variante `kind-impulse` an `zusatz-s6-abendrueckblick` zeigt `challengeImpulseText` statt `challengeQuestionText`. UI, `KetteKarteUITests`: `testSchlafCheckZeigtNotizfeld`, `testVarianteNoteFalseZeigtKeinNotizfeld`, `testDankbarkeitKarteMitNotiz`, `testVarianteKindImpulseZeigtImpulsText`. Dazu die Antwortart an zwei Lieferungen: die Variante `art-notiz` an `s6-schlaf-check` (`answer` ohne `note`, `min`, `max`, mit `type: note`; `text` und `fulfilled` bleiben) zeigt die Notiz-Karte statt der Skala; UI, `KetteKarteUITests`: `testVarianteArtNotizZeigtKeineSkala` (Skala der Karte in der Grundfassung vorhanden, in der Variante nicht vorhanden; Notizfeld umgekehrt); Dienst: Namenliste von `testKetteVariantenErzeugenDeliverySchlafCheck`.
+- [x] **AC-G-11:** Das Symbol der Karte hat die Kennung `challengeSymbol` (1 Zeile in `ChallengeTodayCard.swift`) und zeigt das gelieferte Symbol; die Variante `symbol` an `s3-handy-beim-essen-weg` zeigt das andere. UI, `KetteKarteUITests`: `testKarteZeigtGeliefertesSymbol` (Paar `s6-schlaf-check`, Lieferung von `tracker_create`; in der ersten roten Phase rot bis zur Kennung), `testVarianteSymbolAendertDieAnzeige` (Paar `s3-handy-beim-essen-weg`, Lieferung von `challenge_create`, Grundfassung gegen Variante); damit ist das Symbol für beide Werkzeuge belegt; verglichen wird der Wert der Kennung (das Symbol selbst), kein deutscher Text.
+- [x] **AC-G-12 (festgelegt am Code):** `challengeMoment` steht bei `day` und bei `evening`; es fehlt bei keinem von beiden. Der Wert der Kennung (`accessibilityValue`, siehe „Kennungswerte“) ist `day` bzw. `evening`. UI, `KetteKarteUITests`: `testHandyBeimEssenWegZeigtMomentTag` (Wert `day`), `testAbendrueckblickZeigtMomentAbend` (Wert `evening`), `testVarianteMomentEveningAnS3` (Variante `moment-evening` an `s3-handy-beim-essen-weg`: Wert wechselt von `day` auf `evening`). `challengeMoment` ist nur bei Frage-Tagen im Kartenmodus nicht vorhanden (Bestand `testQuestionDayShowsHeaderQuestionNoteField`).
+- [x] **AC-G-13:** `description` erscheint vor dem Starttag (Phase `upcoming`, `challengeDescription`); die Paare starten mit „+1“, die unveränderte Kette genügt. UI, `KetteKarteUITests`: `testBeschreibungErscheintVorDemStarttag`; ab dem Starttag (`startDaysAgo: 0`) ist sie weg: `testBeschreibungVerschwindetAmStarttag`.
+- [x] **AC-G-14 (Lieferprobe UI):** Stufenzahl und Tagesanzeige: `challengeDayLabel` trägt den Wert `<stage>/<count> <dayInStage>/<stageLength>` (siehe „Kennungswerte“). `s7-dehnen-einfuehren` hat Stufen von 3, 4 und 7 Tagen: am ersten Tag (`startDaysAgo: 0`) `1/3 1/3`, nach `startDaysAgo: 3` `2/3 1/4`, am letzten Tag (`startDaysAgo: 13`) `3/3 7/7`; die Variante `stufen-zwei` (zwei Stufen) zeigt `1/2 1/3`; die zwei neuen S7-Paare zeigen am ersten Tag `1/3 …` (Zähler der Stufen). UI, `KetteStufenplanUITests`: `testStufe1Von3AusDerKette` (erster roter UI-Test, Teil der Lieferprobe), `testStufe2NachDreiTagen`, `testLetzterTagDerLetztenStufe`, `testVarianteStufenzahlZwei`, `testZusatzPaareS7ZeigenStufe1Von3`.
+- [x] **AC-G-15 (Zahlen festgelegt):** Ziel-Stufen (S8), Erwartung über Kennungen und ihre Existenz (`challengeDoneState`, `challengeAutoLabel_<itemId>`, `challengeGoalLine_<itemId>`), nie über deutschen Text. Das Paar `s8-meditation-einueben` hat Stufen mit 2, 5 und 10 Minuten Meditation; am ersten Tag (`startDaysAgo: 0`) gilt 2 Minuten. Eine Sitzung von genau 2 Minuten (`uitest-seed-session`, Art `meditation`, `UITEST_SEED_MINUTES=2`) füllt den Tag (`challengeDoneState` da, kein Eintragen-Knopf, `challengeAutoLabel_<itemId>` da); eine Sitzung von 1 Minute füllt ihn nicht (`challengeDoneState` nicht vorhanden). Die Variante `minutes-andere` setzt das Stufenziel auf 3 Minuten: 2 Minuten füllen nicht, 3 füllen. `zusatz-s8-bewegung-am-tag` (Workout, 20 Minuten, 14 Tage, Annahme O10) wird von 20 Minuten Workout gefüllt, 19 Minuten Workout füllen nicht, 20 Minuten Meditation zählen nicht. `zusatz-s8-noalc` (Tracker `builtin.noalc`) zeigt `challengeGoalLine_<itemId>` und `challengeAutoLabel_<itemId>` ohne Eintragen-Knopf. Gemischte Stufen (Variante `stufen-gemischt`: Impuls-Stufe, dann Ziel-Stufe) zeigen am Impuls-Tag `challengeImpulseText`, am Ziel-Tag `challengeGoalLine_<itemId>`. UI, `KetteZielStufeUITests`: `testSitzungFuelltTagDerZielStufe` (2 Minuten), `testZuWenigMinutenFuelltNicht` (1 Minute), `testVarianteMinutesAendertSchwelle`, `testGemischteStufenZeigenJeTagDieRichtigeZeile`, `testBewegungAmTagFuelltNachWorkout`, `testBewegungAmTagMeditationZaehltNicht`, `testNoalcKarteIstQuelleTracker`.
+- [x] **AC-G-16 (E8):** Bestand `tracker_create` am Bildschirm: die Statusanzeige trägt die Kennung `trackerStatus_<mode>` (an beiden Stellen in `TrackerRow.swift`, dazu zwei Zeilen `.accessibilityElement(children: .combine)`, AC-G-25); je Modus (Ja/Nein, Stufen, Bewusstsein, Vermeiden und die Felder `levels`, `dailyGoal`) zeigt der Bildschirm den gelieferten Wert. UI, `ClaudeGewohnheitUITests`: die sechs Fälle `testBestandJaNeinZeigtStatus`, `testBestandStufenZeigtStatus`, `testBestandBewusstseinZeigtStatus`, `testBestandVermeidenZeigtStatus`, `testBestandTagesZielZeigtZaehlerStand`, `testBestandStufenZahlZeigtAnzahl` existieren als Bestand aus der ersten roten Phase (Grundumfang) und werden in der zweiten Phase auf Paare umgestellt und berichtigt (Auswahl der sechs: Annahme O6). Berichtigung nach dem ersten Grün-Lauf (`testBestandStufenZeigtStatus` und `testBestandStufenZahlZeigtAnzahl` sind rot, weil die Annahme des Tests nicht zur Anzeige passt; die App verhält sich richtig): Die Statusanzeige wird innerhalb der Karte der Gewohnheit gesucht, nicht über einen Punktabstand (die Statusanzeige einer Stufen-Gewohnheit steht 83 Punkte unter dem Namen, der erste Entwurf erlaubte 80); die Stufenzahl steht nicht im Statustext, sondern ist die Zahl der Knöpfe `generic_<icon>` der Karte. Zahlen sonst aus dem Label, kein fester deutscher Text. Die Lieferungen der Fälle kommen aus den Paaren `zusatz-s6-bestand-*` (AC-G-39), nicht aus handgebautem JSON (`bestandDeliveryJSON` entfällt). Zwei Lieferungen je Angabe: `dailyGoal` an der Variante `ziel-andere` des Paares `zusatz-s6-bestand-zaehler` (6 gegen 10): neu in der zweiten Phase, UI, `ClaudeGewohnheitUITests`: `testVarianteDailyGoalAendertZaehlerStand` (Zahl im Statustext `trackerStatus_counter` entspricht dem gelieferten Wert); `levels` an der Variante `stufen-vier` (drei gegen vier Knöpfe `generic_<icon>`: `testBestandStufenZahlZeigtAnzahl`).
+- [ ] **AC-G-17 (E6):** `joker`, `dayStartHour` und `fulfilled.rule entered` wirken im Verhalten; die zwei Lieferungen je Angabe sind Varianten des Paares `zusatz-s6-bestand-stufen` (`mit-joker`: Joker hinzugefügt; `tagesstart-vier`: `dayStartHour` 4 hinzugefügt). Unit, `LeanHealthTimerTests/ClaudeTrackerWirkungTests`: `testJokerAendertStreakBeiGleichenEintraegen`, `testDayStartHourVerschiebtDenTag`, `testEnteredGleichFehlendeFulfilledRegel`. Der Typ des Trackers wirkt an zwei Lieferungen, die sich nur im Typ unterscheiden (Variante `typ-saboteur` am Paar `zusatz-s6-bestand-stufen`, Modus `levels` ist für beide Typen erlaubt): Unit, `ClaudeTrackerWirkungTests`: `testTypWirdAusDerLieferungUebernommen` (Grundfassung `good`, Variante `saboteur`). Ein Typ-Wechsel allein an `zusatz-s6-bestand-ja-nein` wird vom Dienst abgelehnt (Modus `yesNo` passt nicht zu `saboteur`): `testTypPasstNichtZumModusWirdAbgelehnt` (AC-G-19).
+- [x] **AC-G-18 (Ziel-Stufe auf Tracker, ohne Grenze):** Die Kennung des Ziel-Trackers wirkt in allen drei Formen, jeweils mit eigener Ebene und eigenem Test: (a) `builtin.noalc`: Ebene UI, Datei `KetteZielStufeUITests.swift`, `testNoalcEintragFuelltTagDerZielStufe` (AC-G-31); (b) `claude.<id>`: Ebene UI, Datei `KetteZielStufeUITests.swift`, `testZielStufeAufClaudeTrackerZeigtTrackerName`, und Ebene Dienst, Datei `server/test/kette-gewohnheiten.test.ts`, `testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery` (AC-G-34); (c) `own.<uuid>`: Ebene Unit, Datei `LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift`, `testStoreApplyResolvesExistingOwnTrackerForGoalStage` (angenommen) gegen `testStoreApplyRejectsUnknownOwnTrackerForGoalStage` (abgelehnt), und Ebene Dienst, Datei `server/test/mcp-habit.test.ts`, `challenge_create: Ziel-Stufe auf Tracker aus der Abschrift (Claude, eigen, builtin.noalc)` gegen `challenge_create: Ziel-Stufe auf unbekannten Tracker -> isError mit Pfad, nichts gespeichert` (AC-G-34). Die Tabelle „Angabe → Wirkungstest“ führt für diese Angabe keine Zeile ohne Testnamen (Ebene Skript, AC-G-9).
+- [x] **AC-G-19:** Der Dienst lehnt ab mit Feldpfad, Grund und Ausweg, nichts wird gespeichert (Anzahl Lieferungen unverändert). Ebene Dienst, Datei `kette-gewohnheiten.test.ts`, je Fall ein Test; Pfade aus dem Prüfer (`tracker.ts`, `challenge.ts`); 38 Ablehnungen im Endstand (21 im Grundumfang, 17 neu in der zweiten Phase):
+- [x] **AC-G-20:** Fassung genau nach `usesV2` in `write-tools.ts` (`V2_FIELDS`): `hhhaven.delivery/2` schreibt der Dienst, sobald im Eintrag ein `answer` vorkommt (jede Art, ob `scale`, `note` oder `auto`; `note`, `min`, `max` sind keine eigenen Auslöser), ferner bei `goal` (Ziel-Stufe, Karte), `rhythm`, `fulfilled`, bei einem Stufenplan (`stages` mit mehr als einer Stufe) und bei einem Impuls, der `moment` **und** `kind` trägt (`kind` allein oder `moment` allein löst nichts aus); alles andere bleibt `/1`. Eine App, die nur `1` meldet, bekommt eine `/2`-Lieferung nicht (bleibt `waiting`). Dienst, `kette-gewohnheiten.test.ts`: `testFassungNotizIstZwei`, `testFassungKindQuestionIstZwei`, `testFassungKindImpulseIstZwei`, `testFassungStufenplanS7IstZweiUndWartetBeiAlterApp`, `testFassungZielStufeS8IstZweiUndWartetBeiAlterApp`. Isolierung des Auslösers `answer`: `testFassungBestandJaNeinKommtBeiAlterAppAn` (Paar `zusatz-s6-bestand-ja-nein` ohne `answer` bleibt `/1` und wird an eine App mit Kopfzeile `1` ausgeliefert) gegen `testFassungAnswerWartetBeiAlterApp` (AC-G-42). Isolierung des Auslösers `kind` mit `moment`: `testFassungHandyBeimEssenWegIstEinsUndKommtBeiAlterAppAn` (S3, AC-G-41: Impulse mit `moment` ohne `kind`) gegen `testFassungKindQuestionWartetBeiAlterApp`. **`fulfilled` und `rhythm`** sind allein nicht lieferbar und deshalb über die zweite zulässige Form gedeckt (Ablehnung mit Grund und Ausweg), je Angabe: `fulfilled` allein nicht lieferbar (Ablehnung: `testFulfilledOhneAnswerWirdAbgelehnt`, Prüfer `fulfilled ohne answer wird abgelehnt`); mit `answer` wartet die Lieferung bei älterer App (`testFassungAnswerWartetBeiAlterApp`, `testFulfilledAtLeastNurAnAppsMitFassung2`). `rhythm` allein nicht lieferbar (Ablehnung: `testRhythmOhneAnswerWirdAbgelehnt`); mit `answer` wartet die Lieferung bei älterer App (`testRhythmAnSkalaNurAnAppsMitFassung2`, `testRhythmAnNotizNurAnAppsMitFassung2`). Die UI-seitige Annahme je Angabe (Skala, Stufenplan, Ziel-Stufe) besteht schon im Bestand; kein neuer App-Test. Je Angabe, die `/2` auslöst, ein eigener Test gegen die ältere App (AC-G-42 bis AC-G-45).
+- [x] **AC-G-21:** Neustart (AC-4): Karte S6, Stufenplan S7 und Ziel-Stufe S8 aus der Kette überstehen einen Neustart der App (`uitest-disk-store`, `uitest-reset-store` nur im ersten Start). UI: `KetteKarteUITests/testKarteUeberstehtNeustart`, `KetteStufenplanUITests/testStufenplanUeberstehtNeustart`, `KetteZielStufeUITests/testZielStufeUeberstehtNeustart`. Zusätzlich für S3 (AC-G-41) und S9 (vorhandener Test `testWochenstandUeberstehtNeustart`).
+- [x] **AC-G-22:** Ändern (AC-6): `item_update` je S6, S7, S8 erzeugt `update.delivery` (Revision 2) wie in der Datei; Dienst-Test mit Startdatum (Geklärte Frage 2) und UI-Test „geänderte Angabe sichtbar“. Dienst, `kette-gewohnheiten.test.ts`: `testUpdateKarteSchlafCheck`, `testUpdateStufenplanDehnen` (Update mit `startDate` „+1“ wird angenommen und gleicht der Datei), `testUpdateZielStufeMeditation`, je `update.delivery` gleich der Datei und Revision 2; UI: `KetteKarteUITests/testUpdateAendertKarte`, `KetteStufenplanUITests/testUpdateAendertStufenplan`, `KetteZielStufeUITests/testUpdateAendertZielStufe`. Zusätzlich für S3 (AC-G-41) und S9 (vorhandener Test `testAktualisierungDreiAufZweiMalZeigtVonZwei`). Vier Paare des Bereichs tragen `update` und `withdraw` (`s3-handy-beim-essen-weg`, `s6-schlaf-check`, `s7-dehnen-einfuehren`, `s8-meditation-einueben`), dazu `s9-kraft-dreimal-die-woche` aus S9; Regel: je Schritt genügt ein Paar (Entscheidung E12).
+- [x] **AC-G-23:** Zurücknehmen (AC-6): `item_withdraw` je S6, S7, S8 erzeugt `withdraw.delivery` (Fassung `/1`, `kind: withdrawal`); die Karte verschwindet aus „Heute“, nichts bleibt geplant (kein Punkt, keine Karte, keine Stufe), die Gewohnheit bleibt mit ihrem Verlauf. Dienst: `testWithdrawKarteSchlafCheck`, `testWithdrawStufenplanDehnen`, `testWithdrawZielStufeMeditation`; UI: `KetteKarteUITests/testWithdrawNimmtKarteAusHeute`, `KetteStufenplanUITests/testWithdrawNimmtStufenplanAusHeute`, `KetteZielStufeUITests/testWithdrawNimmtZielStufeAusHeute`, jeweils mit Prüfung „nichts bleibt geplant“. Zusätzlich für S3 (AC-G-41) und S9 (vorhandener Test `testRuecknahmeEntferntKarteAusHeute`).
+- [x] **AC-G-24 (Umfang):** App-Code höchstens 250 Zeilen und höchstens 5 App-Dateien; gemessener Stand des Grundumfangs 14 Zeilen in 2 Dateien (Zählung des Skripts, einschließlich zweier `.accessibilityElement(children: .combine)`), dazu 13 neue Zeilen, erwartet 27, mit Zeilenumbrüchen höchstens 38, in 4 Dateien: `ChallengeTodayCard.swift`, `TrackerRow.swift`, `TrackerEditorSheet.swift`, `DayDetailSheet.swift`; keine Funktion über 50 Zeilen; „Nicht anfassen“ ohne Diff gegen `origin/main`. Ebene Skript `Tests/release/test-233-umfang.sh` (Prüfung „App-Umfang“).
+- [x] **AC-G-25 (D9):** Kein neuer sichtbarer Text, kein neues Design, keine neue Oberfläche, kein Hinweis „von Claude“. Ausnahmen für Kennungen und Werte, ausdrücklich: (1) die Kennungen `challengeSymbol`, `trackerStatus_<mode>`, `challengeMenuEnd_<itemId>`, `challengeEndConfirm_<itemId>`, `trackerQuickLog_awareness`, `trackerQuickLog_avoidance`, `trackerEditorDone`, dazu zwei Zeilen `.accessibilityElement(children: .combine)` an der Statusanzeige in `TrackerRow.swift` (ohne sie liegt die Kennung `trackerStatus_<mode>` nicht auf einem lesbaren Element); (2) die `accessibilityValue` an `challengeMoment`, `challengeDayLabel`, `challengeStartsOn`, `challengeDoneState` (Skala), `challengeGoalLine_<itemId>`, `dayDetail.habitValue.<uuid>`; (3) Korrektur bei echtem Fehler, im Abschlusskommentar benannt (wie `fulfilled` in S9; er nennt Fehler, Stelle und Zeilen). Ebene Skript, Datei `Tests/release/test-233-umfang.sh`, Prüfung „Oberfläche“: Der Diff der Swift-Dateien unter `Meditationstimer iOS/` zeigt außer (3) nur `accessibilityIdentifier`-/`accessibilityValue`-Zeilen samt der kleinen Hilfsvariable für `challengeGoalLine` und den zwei `.accessibilityElement`-Zeilen; `Localizable.xcstrings` unverändert.
+- [ ] **AC-G-26 (D7, D11, D12):** Bestand und Durchlauf: die UI-Klassen `KarteFrageSkalaUITests`, `ChallengeHeuteKarteUITests`, `ChallengeStufenUITests`, `ChallengeQuelleUITests`, `ChallengeBeendenUITests`, `ClaudeGewohnheitUITests`, `HabitStripUITests`, `DayDetailHabitsUITests`, `KarteWocheUITests`, `KetteGeruestUITests` und die drei Kette-Klassen (`KetteKarteUITests`, `KetteStufenplanUITests`, `KetteZielStufeUITests`); dazu Unit `KarteWocheAnnahmeTests`, `ClaudeChallengeAnnahmeTests`, `ClaudeTrackerAnnahmeTests`, `WeekRhythmTests`, `ClaudeTrackerWirkungTests`, die Unit-Suite, Dienst-Suite, Prüfer-Suite und `Scripts/test-vertrag.sh` sind grün, jeweils mit `Executed N tests`, N ≥ 1 (Beleg je Lauf: `green-*.txt`, vom Skript geprüft, AC-G-51). Durchlauf im Simulator als Nutzer mit dem Stand, der ausgeliefert wird (iPhone 17 Pro, iOS 27.2): Lieferung `s7-dehnen-einfuehren` einspeisen, Karte „Stufe 1 von 3“, späterer Tag, Neustart, Aktualisieren, Zurücknehmen; Bilder über `simctl recordVideo` und `ffmpeg`; nichts auf Hennings Geräten.
+- [x] **AC-G-27 (Anzeige-Texte):** Jeder Anzeige-Text hat eine Variante mit anderem Wert an einem Paar, und der UI-Test vergleicht zwei Lieferungen, die sich nur in diesem Text unterscheiden: Grundfassung und Variante werden nacheinander gestartet (`uitest-reset-store`), verglichen wird der Wert der Kennung mit dem Wert aus der gelieferten Datei (gelieferte Daten, kein fester Text). Varianten: `s3-handy-beim-essen-weg` `titel-andere` (`title`), `beschreibung-andere` (`description`), `impuls-text-andere` (`stages.0.content.impulses.0.text`); `s6-schlaf-check` `text-andere` (`text`), `name-andere` (`name`). Ebene UI, Datei `LeanHealthTimerUITests/KetteKarteUITests.swift`: `testVarianteTitelAendertDieKarte` (`challengeTitle`), `testVarianteBeschreibungAendertDenText` (`challengeDescription` vor dem Starttag), `testVarianteImpulsTextAendertDieAnzeige` (`challengeImpulseText`), `testVarianteFrageTextAendertDieKarte` (`challengeQuestionText`), `testVarianteNameAendertDenZeilennamenImTagesblatt` (Zeile in `dayDetail.habitRow.<uuid>`, Name über den gelieferten Text gefunden, O15). Ebene Dienst, Datei `server/test/kette-gewohnheiten.test.ts`: die Namenlisten in `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg` (`moment-evening`, `symbol`, `titel-andere`, `beschreibung-andere`, `impuls-text-andere`, `nachfrage`) und `testKetteVariantenErzeugenDeliverySchlafCheck` (`note-false`, `text-andere`, `name-andere`, `symbol-andere`, `art-notiz`) werden erweitert (geänderte rote Tests, keine neuen Namen).
+- [x] **AC-G-28 (Symbol bei tracker_create):** Das Symbol der Karte eines Karten-Trackers wirkt an zwei Lieferungen, die sich nur im Symbol unterscheiden. Variante `symbol-andere` an `s6-schlaf-check` (`symbol` → anderes Symbol, Dienst-Variantenzeile in `testKetteVariantenErzeugenDeliverySchlafCheck`). Ebene UI, Datei `KetteKarteUITests.swift`: `testVarianteSymbolSchlafCheckAendertDieKarte` (Wert von `challengeSymbol`, Karte `challengeCard_card-<itemId>`). `testKarteZeigtGeliefertesSymbol` bleibt als Grundfall.
+- [x] **AC-G-29 (Nachfrage vorhanden oder nicht vorhanden):** `impulses[].question` wirkt an zwei Lieferungen: Variante `nachfrage` an `s3-handy-beim-essen-weg` fügt `stages.0.content.impulses.0.question` hinzu. Ebene UI, Datei `KetteKarteUITests.swift`: `testVarianteNachfrageZeigtUeberschriftImBlatt` (Tipp auf `challengeCompleteButton`, dann `challengeSheetQuestion` vorhanden und mit dem gelieferten Wert; in der Grundfassung nicht vorhanden). Ebene Dienst: Namenliste von `testKetteVariantenErzeugenDeliveryHandyBeimEssenWeg` (siehe AC-G-27).
+- [x] **AC-G-30 (sechs Stufen):** Die Variante `stufen-sechs` an `s7-dehnen-einfuehren` wirkt am Bildschirm: `challengeDayLabel` trägt am ersten Tag den Wert `1/6 1/<Tage der ersten Stufe>`, die Zahl der Tage liest der Test aus `stages[0].days` der gelieferten Variante. Ebene UI, Datei `LeanHealthTimerUITests/KetteStufenplanUITests.swift`: `testVarianteStufenSechsZeigtSechsStufen`.
+- [ ] **AC-G-31 (NoAlc füllt):** Eine Ziel-Stufe auf `builtin.noalc` füllt sich aus einem NoAlc-Eintrag und nicht aus einer Meditation; die Variante `quelle-meditation` an `zusatz-s8-noalc` kehrt das um. Muster: `KarteWocheUITests.swift` `testQuelleTrackerFuelltKarteAusTagesergebnis` samt Zeitzweig (vor 18 Uhr Ortszeit zählt der NoAlc-Tag für gestern, ab 18 Uhr für heute; O17). `tapNoAlcSteady()` wird aus `KarteWocheUITests.swift` in `KetteUITestCase.swift` gehoben. Ebene UI, Datei `LeanHealthTimerUITests/KetteZielStufeUITests.swift`: `testNoalcEintragFuelltTagDerZielStufe`, `testNoalcQuelleMeditationFuelltNichtAusNoalc`. Der bisherige `testNoalcKarteIstQuelleTracker` bleibt (Ziel-Zeile ohne Eintragen-Knopf).
+- [x] **AC-G-32 (Bewegung, Minuten):** Die Variante `minutes-andere` an `zusatz-s8-bewegung-am-tag` (20 → 30) wirkt am Bildschirm: Eine Workout-Sitzung von 20 Minuten füllt die Grundfassung und füllt die Variante nicht. Ebene UI, Datei `KetteZielStufeUITests.swift`: `testBewegungAmTagVarianteMinutesAndereFuelltNichtBei20Minuten` (Sitzung per `uitest-seed-session`, Art `workout`).
+- [x] **AC-G-33 (kind-impulse am Dienst):** Die Variante `kind-impulse` an `zusatz-s6-abendrueckblick` wird vom Dienst gegen `variant.delivery` verglichen, nicht nur auf `format` und `kind` geprüft. Ebene Dienst, Datei `server/test/kette-gewohnheiten.test.ts`: `testKetteVariantenErzeugenDeliveryAbendrueckblick` (Namenliste `kind-impulse`, Schleife `variantsGiveDelivery`). `testFassungKindImpulseIstZwei` bleibt.
+- [x] **AC-G-34 (goal.trackerId):** Die Kennung des Ziel-Trackers wirkt in allen drei Formen, ohne Grenze (E5). (a) `claude.<id>`: Paar `zusatz-s8-tracker-claude` (Ziel-Stufe auf den Tracker aus dem Paar `zusatz-s6-bestand-ja-nein`) mit Variante `quelle-noalc` (`goal.trackerId` → `builtin.noalc`); die Zahl der Lieferungen ist zwei (erst Tracker, dann Challenge). Ebene UI, Datei `KetteZielStufeUITests.swift`: `testZielStufeAufClaudeTrackerZeigtTrackerName` (Wert von `challengeGoalLine_<itemId>` ist `tracker:<Name des gelieferten Trackers>` in der Grundfassung und ein anderer Wert in der Variante `quelle-noalc`). Ebene Dienst, Datei `kette-gewohnheiten.test.ts`: `testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery` (Aufruf 1 `tracker_create` aus `zusatz-s6-bestand-ja-nein`, Aufruf 2 `challenge_create` mit der zurückgegebenen `itemId` statt der Datei-Kennung, Vergleich über `chainWithTracker` und `normalized`), `testKetteVariantenErzeugenDeliveryZielStufeAufClaudeTracker`, `testZielStufeAufUnbekanntenClaudeTrackerWirdAbgelehnt` (Ablehnung mit Feldpfad `/items/0/stages/0/content/goal/trackerId`, Grund, Ausweg). Der Dienst nimmt `claude.<id>` einer wartenden oder abgeholten `tracker_create`-Lieferung an (Beleg `write-tools.ts`, `trackers: idsOf(entries, "tracker")` aus Abschrift und Lieferungen; Test in `server/test/mcp-habit.test.ts`). (b) `own.<uuid>` ist belegt, nicht Grenze: zwei Lieferungen, die sich nur in der Kennung unterscheiden, in App und Dienst. Ebene Unit, Datei `LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift`: `testStoreApplyResolvesExistingOwnTrackerForGoalStage` (bekannt: angenommen aus der Abschrift, Name im Ziel) gegen `testStoreApplyRejectsUnknownOwnTrackerForGoalStage` (unbekannt: `TARGET_UNKNOWN`, nichts gespeichert). Ebene Dienst, Datei `server/test/mcp-habit.test.ts`: `challenge_create: Ziel-Stufe auf Tracker aus der Abschrift (Claude, eigen, builtin.noalc)` (angenommen) gegen `challenge_create: Ziel-Stufe auf unbekannten Tracker -> isError mit Pfad, nichts gespeichert` (abgelehnt). Eine UI-Fassung für `own.<uuid>` gibt es nicht: die Kennung des eigenen Trackers entsteht erst zur Laufzeit in der App und lässt sich vor dem Start nicht in eine Paar-Datei schreiben (O22, Rückfall dort). (c) `builtin.noalc`: AC-G-31.
+- [x] **AC-G-35 (why):** `why` ist Pflicht der Lieferung, 1 bis 300 Zeichen, eine Zeile (Prüfer `Contracts/validator/src/index.ts`, `single(300)`; Schema `server/src/mcp.ts`). Der Dienst lehnt leeres und zu langes `why` mit Feldpfad `/why`, Grund und Ausweg ab, nichts wird gespeichert (O18 zum Pfad). Ebene Dienst, Datei `server/test/kette-gewohnheiten.test.ts` (Hilfsfunktion `refused`, `challenge_create` und `tracker_create`, je Werkzeug im selben Test): `testWhyLeerWirdAbgelehnt` (nur Leerzeichen), `testWhyUeberDreihundertZeichenWirdAbgelehnt` (301 Zeichen). Die Zeilen `why` der Tabelle („keine Anzeige“) bleiben als Wirkung, dazu diese Ablehnung.
+- [x] **AC-G-36 (S9 in den Tabellen):** Die drei S9-Paare (`s9-kraft-dreimal-die-woche`, `zusatz-s9-wochenrueckblick-sonntag`, `zusatz-s9-dehnen-zweimal-die-woche`, mit `delivery`, Varianten, `update`, `withdraw`, ausgeliefert in #177) stehen in „Paare“ und je Angabe in „Angabe → Wirkungstest“ (`rhythm.unit`, `rhythm.times`, `answer.type auto`, `answer.goal.type`, `answer.goal.minutes`, `answer.goal.trackerId`, `fulfilled.rule`, `fulfilled.value`, `answer.note`, `answer.min`, `answer.max`), alle Zeilen mit Testnamen. Ebene Skript, Datei `Tests/release/test-233-umfang.sh` (Tabellenprüfung wie AC-G-9).
+- [x] **AC-G-37 (S9, Ablehnungen am Dienst-Aufruf):** Jede Ablehnung, die heute nur der Prüfer zeigt (`Contracts/validator/test/karte-s9.test.ts`), steht zusätzlich als Dienst-Test mit Feldpfad, Grund, Ausweg und „nichts gespeichert“ (Hilfsfunktion `refused` in `server/test/karte-s9.test.ts`). Ebene Dienst, Datei `server/test/karte-s9.test.ts`, je Fall ein Test (16, Pfad aus dem Prüfer): `testAutoOhneGoalWirdAbgelehnt` (`/items/0/answer/goal`), `testAutoMitSaboteurWirdAbgelehnt` (`/items/0/type`), `testGoalMinutenNullWirdAbgelehnt`, `testGoalMinutenEinhunderteinundachtzigWirdAbgelehnt` (beide `/items/0/answer/goal/minutes`), `testGoalTrackerOhneIdWirdAbgelehnt`, `testGoalTrackerUnbekanntWirdAbgelehnt` (beide `/items/0/answer/goal/trackerId`), `testGoalGemischtTrackerMitMinutenWirdAbgelehnt` (`/items/0/answer/goal/minutes`), `testGoalGemischtWorkoutMitTrackerIdWirdAbgelehnt` (`/items/0/answer/goal/trackerId`), `testGoalAnSkalaWirdAbgelehnt`, `testGoalAnNotizWirdAbgelehnt` (beide `/items/0/answer/goal`), `testAutoMitNoteWirdAbgelehnt` (`/items/0/answer/note`), `testAutoMitMinWirdAbgelehnt` (`/items/0/answer/min`), `testAutoMitMaxWirdAbgelehnt` (`/items/0/answer/max`), `testAutoMitTextWirdAbgelehnt` (`/items/0/text`), `testAtLeastAtMostAnNotizWirdAbgelehnt` (einer der Pfade `/items/0/fulfilled`, `…/fulfilled/rule`, `…/fulfilled/value`, wie im Prüfer-Test; beide Regeln im selben Test), `testAutoMitAtLeastWirdAbgelehnt` (`/items/0/fulfilled`). „`fulfilled.value` 0 und 6 bei Rhythmus“ ist schon AC-G-19 (`testFulfilledValueNullWirdAbgelehnt`, `testFulfilledValueSechsWirdAbgelehnt` mit wöchentlichem Rhythmus): kein neuer Test.
+- [x] **AC-G-38 (S9, Randwerte rhythm.times):** `rhythm.times` 1 und 7 wirken im Verhalten, und die Anzeige nutzt dieselbe Rechnung: `ChallengeTodayState.cardItems` ruft `WeekRhythm.progress(… times: rhythm.times …)` in `ChallengeTodayCard.swift`, die Zeile `challengeWeekLine_<itemId>` zeigt `week.done`/`week.times` aus derselben `Progress`. Ebene Unit, Datei `LeanHealthTimerTests/WeekRhythmTests.swift`: `testTimesOneReachedAfterOneDay`, `testTimesSevenNeedsSevenDays`. Ebene Dienst, Datei `server/test/karte-s9.test.ts`: `testRhythmEinsUndSiebenWerdenAngenommen` (beide Randwerte, Vertragsgrenze 1 bis 7, Gegenstück zu `testRhythmNullMalWirdAbgelehntMitFeldpfadUndAusweg` und `testRhythmAchtMalWirdAbgelehntMitFeldpfadUndAusweg`).
+- [x] **AC-G-39 (kein handgeschriebenes JSON):** Alle UI-Klassen des Bereichs beziehen jede Lieferung über `ChainDelivery` aus einem Paar unter `Contracts/deliveries/vertrag/`: `ChallengeHeuteKarteUITests`, `ChallengeBeendenUITests`, `ChallengeStufenUITests`, `ChallengeQuelleUITests`, `KarteFrageSkalaUITests`, `ClaudeGewohnheitUITests`, `HabitStripUITests`, `DayDetailHabitsUITests`; sie erben von `KetteUITestCase` (Start, Neustart, Abbau, Health, keine Sprache). In der zweiten Phase neue Paare (alle mit Dienst-Kette, `input` erzeugt `delivery`): `zusatz-s6-bestand-zaehler` (Zähler, `dailyGoal` 6; Variante `ziel-andere`), `zusatz-s6-bestand-ja-nein`, `zusatz-s6-bestand-stufen` (drei Stufen; Varianten `stufen-vier`, `typ-saboteur`, `mit-joker`, `tagesstart-vier`), `zusatz-s6-bestand-bewusstsein` (Variante `name-andere`, anderer Name und damit andere `itemId`, für zwei Karten in der Gewohnheitsleiste), `zusatz-s6-bestand-vermeiden`, `zusatz-s8-tracker-claude`. Abgrenzung: `*AnnahmeTests` (Unit) lesen weiter `valid/` und `invalid/`, weil sie den Leser prüfen und nicht die Kette. Gerüsttests ohne App-Start (`KetteGeruestUITests`, Wegwerf-Eingaben) bleiben die einzige Ausnahme. **Alle klasseneigenen Handbau-Helfer entfallen**, nicht nur `withdrawal(_:)` in `KetteUITestCase.swift`: in `ChallengeHeuteKarteUITests` `json(_:)`, `deliveryJSON(_:startOffset:days:question:…)` und `withdrawalJSON(itemId:)`; in `ChallengeBeendenUITests` `json(_:)`, `makeDelivery(startOffset:)` und `withdrawalJSON(itemId:)`; in `ChallengeQuelleUITests` und `ChallengeStufenUITests` je `json(_:)`, `makeDelivery(sample:daysAgo:)` und `withdrawalJSON(itemId:)`; in `KarteFrageSkalaUITests` `json(_:)` und `withdrawalJSON(itemId:)`; in `ClaudeGewohnheitUITests` `json(_:)`, `trackerDeliveryJSON(_:)`, `bestandDeliveryJSON(_:extra:)` und `withdrawalJSON(itemId:)`; in `HabitStripUITests` und `DayDetailHabitsUITests` jeder Helfer, der JSON einer Lieferung baut. Rücknahmen zum Aufräumen leitet `ChainDelivery` aus dem Paar ab (`Item.withdrawalJSON`: `withdraw.delivery`, sonst aus `delivery` gebaut). Aufräumen in `KetteUITestCase`: Challenge-Rahmen liegen in der Ablage `claudeChallenges` und überstehen `uitest-reset-store`; der Abbau nimmt jede im Test gelieferte Challenge zurück. Der Aufbau räumt zusätzlich alle Paar-Kennungen des Bereichs auf (Rücknahme aus dem Paar, `Item.withdrawalJSON`), damit ein abgebrochener Lauf den nächsten nicht rot färbt. Ebene UI, Datei `KetteKarteUITests.swift`: `testAufbauRaeumtLiegengebliebenePaarKennungenAuf` (eine Lieferung aus einem Paar bleibt ohne Abbau liegen, der nächste Start räumt sie auf und zeigt sie nicht mehr). Ebene UI, Datei `KetteGeruestUITests.swift`: `testAbgeleiteteRuecknahmeGleichtDemDienst` (abgeleitete Rücknahme gleicht `withdraw.delivery` von `s6-schlaf-check` bis auf `deliveryId`). Ebene Dienst, Datei `server/test/kette-gewohnheiten.test.ts`: die sechs Ketten der zweiten Phase aus AC-G-1; Datei `server/test/kette-geruest.test.ts`: `testNormalizedErsetztClaudeTrackerReferenz`, `testChainWithTrackerErsetztDieKennungDesTrackers`. Umgebaute Tests (alle Tests der Klasse): ChallengeHeuteKarteUITests 19, ChallengeBeendenUITests 5, ChallengeStufenUITests 4, ChallengeQuelleUITests 7, KarteFrageSkalaUITests 14, ClaudeGewohnheitUITests 9, HabitStripUITests 5, DayDetailHabitsUITests 3 (Namen unverändert, Zahlen laut `func test`-Zählung einschließlich des in der zweiten Phase neuen `testVarianteDailyGoalAendertZaehlerStand`).
+- [x] **AC-G-40 (Skript, Kette):** `Tests/release/test-233-umfang.sh` schlägt fehl, wenn in den Dateien der Bereichsliste (AC-G-39 plus `KetteUITestCase.swift`, ohne `KetteGeruestUITests.swift` und `ChainDelivery.swift`) ein Lieferungs-Literal steht: `hhhaven.delivery`, `"kind"` als Zeichenkette in einem Wörterbuch, `Contracts/deliveries/valid`, `Contracts/deliveries/invalid`, oder wenn dort eine Funktion mit einem der Namen `json`, `withdrawalJSON`, `withdrawal`, `makeDelivery`, `deliveryJSON`, `trackerDeliveryJSON`, `bestandDeliveryJSON` definiert ist. Ebene Skript. Zusätzlich prüft es, dass jedes Paar der Schritte S3, S6, S7, S8, S9 mit Werkzeug `tracker_create` oder `challenge_create` ein `delivery` trägt.
+- [x] **AC-G-41 (S3 #210):** Das Paar `s3-handy-beim-essen-weg` bekommt `update` (mit `startDate` „+1“ in `fields`, Änderung des Titels, Revision 2) und `withdraw`. S3 löst kein `/2` aus: die Impulse tragen `moment` ohne `kind`, die Lieferung ist `hhhaven.delivery/1` (auch in den Varianten `moment-evening`, `symbol`, `titel-andere`, `beschreibung-andere`, `impuls-text-andere`, `nachfrage`) und kommt bei Kopfzeile `1` an. Dienst, `kette-gewohnheiten.test.ts`: `testUpdateKarteHandyBeimEssenWeg`, `testWithdrawKarteHandyBeimEssenWeg` (Hilfsfunktionen `updateGivesDelivery`, `withdrawGivesDelivery`), `testFassungHandyBeimEssenWegIstEinsUndKommtBeiAlterAppAn` (Kopfzeile `1`: Lieferung wird ausgeliefert, nicht `waiting`; Format `/1` auch für die Variante `nachfrage`). UI, `KetteKarteUITests.swift`: `testHandyBeimEssenWegUpdateAendertTitel` (`challengeTitle` trägt nach `update.delivery` den neuen Titel), `testHandyBeimEssenWegWithdrawNimmtKarteAusHeute` (mit `assertNothingPlanned`), `testHandyBeimEssenWegUeberstehtNeustart` (Tag über das Blatt abschließen, Neustart ohne Lieferung, `challengeDoneState` bleibt). Das Beenden („Challenge beenden“) läuft über die neuen Kennungen in `ChallengeBeendenUITests` (AC-G-46).
+- [x] **AC-G-42 (S6 #173, ältere App je Angabe, Neustart):** Der Auslöser von `/2` an Karten ist `answer` (jede Art), nicht `note`, `min`, `max` und nicht die Art; ein Tracker ohne `answer` bleibt `/1`. Der Dienst liefert eine Lieferung mit `answer` nicht an eine App mit Kopfzeile `1` (bleibt `waiting`), mit Kopfzeile `1,2` schon (Hilfsfunktion `onlyForVersion2`). Ebene Dienst, Datei `kette-gewohnheiten.test.ts`: `testFassungAnswerTypeNoteWartetBeiAlterApp` (`answer.type note`, Paar `zusatz-s6-dankbarkeit`), `testFassungKindQuestionWartetBeiAlterApp` (Paar `zusatz-s6-abendrueckblick`, Auslöser Impuls mit `moment` und `kind`), `testFassungKindImpulseWartetBeiAlterApp` (Variante `kind-impulse`, gleicher Auslöser), `testFassungAnswerWartetBeiAlterApp` (Paar `s6-schlaf-check` und Variante `note-false` warten beide: `note` ist kein Auslöser, `answer` ist es; Gegenprobe `testFassungBestandJaNeinKommtBeiAlterAppAn` aus AC-G-20). **`fulfilled` und `rhythm` (Deckung über Ablehnung mit Grund und Ausweg):** `fulfilled` allein nicht lieferbar (Ablehnung: `testFulfilledOhneAnswerWirdAbgelehnt`, Pfad `/items/0/fulfilled`, Beleg `Contracts/validator/src/tracker.ts`, `checkCard`: ohne `answer` sind `text`, `fulfilled` und `rhythm` verboten); mit `answer` wartet die Lieferung bei älterer App (`testFassungAnswerWartetBeiAlterApp` am Paar `s6-schlaf-check`, das `fulfilled` trägt). `rhythm` allein nicht lieferbar (Ablehnung: `testRhythmOhneAnswerWirdAbgelehnt`); mit `answer` wartet die Lieferung bei älterer App (`testRhythmAnSkalaNurAnAppsMitFassung2`, `testRhythmAnNotizNurAnAppsMitFassung2`, AC-G-45). Ebene UI, Datei `KetteKarteUITests.swift`: `testSchlafCheckAntwortUeberstehtNeustart` (Antwort 4 auf der Skala geben, Neustart ohne Lieferung, `challengeDoneState` mit Wert `4`).
+- [x] **AC-G-43 (S7 #175):** Auslöser an Stufenplänen ist `stages` mit mehr als einer Stufe. Ältere App für die zwei Zusatz-Paare und die Variante `stufen-sechs`; echter Abschluss eines Tages über den Neustart. Ebene Dienst, Datei `kette-gewohnheiten.test.ts`: `testFassungMeditationEinuebenS7WartetBeiAlterApp`, `testFassungAbendroutineWartetBeiAlterApp`, `testFassungStufenSechsWartetBeiAlterApp`. Ebene UI, Datei `KetteStufenplanUITests.swift`: `testStufenplanTagAbschlussUeberstehtNeustart` (Tag 1 über das Blatt abschließen, Neustart ohne Lieferung, `challengeDoneState` bleibt, `challengeDayLabel` unverändert).
+- [x] **AC-G-44 (S8 #213):** Auslöser an Ziel-Stufen ist `goal`. Ältere App für NoAlc und Bewegung (Meditation steht in `testFassungZielStufeS8IstZweiUndWartetBeiAlterApp`). Ebene Dienst, Datei `kette-gewohnheiten.test.ts`: `testFassungBewegungAmTagWartetBeiAlterApp`, `testFassungNoalcWartetBeiAlterApp`. Neustart, Ändern, Zurücknehmen für S8 stehen schon in AC-G-21 bis AC-G-23.
+- [x] **AC-G-45 (S9 #177, ältere App je Angabe):** Jede Angabe der Wochenkarte, die `/2` auslöst, wird einzeln gegen die ältere App geprüft, nicht gebündelt am Paar Kraft: `rhythm` an Skala und `rhythm` an Notiz, `fulfilled`, `goal` (schon `testGoalNurAnAppsMitFassung2`). Ebene Dienst, Datei `server/test/karte-s9.test.ts`: `testRhythmAnSkalaNurAnAppsMitFassung2` (Eingabe aus `s6-schlaf-check` plus `rhythm`), `testRhythmAnNotizNurAnAppsMitFassung2` (Eingabe aus `zusatz-s6-dankbarkeit` plus `rhythm`), `testFulfilledAtLeastNurAnAppsMitFassung2` (Eingabe aus `zusatz-s9-dehnen-zweimal-die-woche`, Variante `erfuellt-atleast-4`). Vorhanden und unverändert: `testRhythmNurAnAppsMitFassung2`, `testGoalNurAnAppsMitFassung2`. **Deckung nach dem Maßstab über Ablehnung mit Grund und Ausweg, je Angabe:** `rhythm` allein nicht lieferbar (Ablehnung: `testRhythmOhneAnswerWirdAbgelehnt`); mit `answer` wartet die Lieferung bei älterer App (`testRhythmAnSkalaNurAnAppsMitFassung2`, `testRhythmAnNotizNurAnAppsMitFassung2`, `testRhythmNurAnAppsMitFassung2`). `fulfilled` allein nicht lieferbar (Ablehnung: `testFulfilledOhneAnswerWirdAbgelehnt`, AC-G-19); mit `answer` wartet die Lieferung bei älterer App (`testFulfilledAtLeastNurAnAppsMitFassung2`). Dass `answer` für sich schon `/2` auslöst, ist der Grund, warum die Angaben nur so prüfbar sind; es ist keine Lücke der Deckung.
+- [x] **AC-G-46 (keine Sprache, kein fester Text, keine Ausnahme):** Kein UI-Test des Bereichs setzt `-AppleLanguages` oder `-AppleLocale` oder sucht über festen Text, auch nicht negativ; gefunden wird über Kennungen, ihre Werte und gelieferte Daten. Betrifft die Klassen aus AC-G-39. Neue Kennungen und Werte siehe Tabelle „Kennungen für Tests“ unter „Scope“. Ebene UI: Wirkung je Klasse über die vorhandenen Tests; neue Prüfung der Menüeinträge: `ChallengeBeendenUITests/testKarteHatNurBeendenImMenue` (Menü hat genau einen Eintrag, `challengeMenuEnd_<itemId>` da, `challengeMenuDelete_<itemId>` nicht vorhanden; Zählung ohne Text), `testChallengeBeendenUndNeustart` (Menü, `challengeMenuEnd_<itemId>`, `challengeEndConfirm_<itemId>`). **`ClaudeGewohnheitUITests/testGelieferteGewohnheitErscheintOhneKennzeichen` (kein Hinweis „von Claude“, PO 2026-11-30) wird ohne festen Text gebaut:** Die Zeile der gelieferten Gewohnheit wird über ihre Kennung gefunden (die Karte der Tracker-Liste, die das Element `trackerStatus_<mode>` enthält, O28); geprüft wird positiv gegen gelieferte Daten, dass die Texte der Zeile genau aus dem gelieferten Namen, dem gelieferten Symbol und den Werten der bekannten Kennungen der Zeile bestehen (Statusanzeige `trackerStatus_<mode>`, Streak-Abzeichen `trackerStreak`, Stufen-Knöpfe `generic_<icon>` bzw. `<icon>`, Knöpfe `trackerQuickLog_awareness` und `trackerQuickLog_avoidance`, `trackerEditButton`, `trackerDateButton`) und kein weiteres Textelement in der Zeile steht. Damit ist ein Herkunftskennzeichen in jeder Sprache ausgeschlossen, ohne nach „von Claude“ zu suchen. Gelesen in `TrackerRow.swift`: Die Zeile trägt Texte nur in Symbol, Name, Statusanzeige, Streak-Abzeichen und den Knöpfen „Notice“ (`awareness`) und „Relapse“ (`avoidance`); Zähler- und Ja/Nein-Knöpfe und der Bearbeiten-Knopf sind Bilder ohne Text. Eine Kennung fehlte nur am Knopf „Relapse“: `trackerQuickLog_avoidance` kommt als App-Zeile in die Tabelle „Kennungen für Tests“ (AC-G-25). `KarteFrageSkalaUITests/testKeineVorlageCheckInUndKeinBearbeitenBlatt` verliert die Textsuche nach „Check-in“; ihr Inhalt steht als Unit `LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift` `testPresetsContainNoCheckIn`.
+- [x] **AC-G-47 (Skript, Sprache und Text):** `Tests/release/test-233-umfang.sh` schlägt fehl bei `AppleLanguages` oder `AppleLocale` in den Dateien der Bereichsliste (AC-G-40), bei Zugriffen mit Zeichenketten-Literal der Form `staticTexts["…"]`, `buttons["…"]` und bei `label == '…'` oder `label CONTAINS '…'` mit Literal sowie bei den Zeichenketten „von Claude“ und „from Claude“; es gibt keine erlaubte Ausnahme. Ebene Skript.
+- [x] **AC-G-48 (Unit, Dienst, UI):** Kein Test des Bereichs überspringt eine Beispieldatei oder einen Fall still. Ebene Unit: `LeanHealthTimerTests/KarteWocheAnnahmeTests.swift` (`throw XCTSkip("\(file): kein Tracker")` in `readCard`) und `LeanHealthTimerTests/ClaudeChallengeAnnahmeTests.swift` (`throw XCTSkip("keine challenge")` in `firstImpulse`) schlagen mit `XCTFail` fehl (kein neuer Testname, geänderte Hilfen). Ebene Dienst, Datei `server/test/mcp-write.test.ts`: Der Prüfer-Gleichlauf (`plan()`) übergeht heute `tracker`- und `challenge`-Dateien still, weil `KINDS` nur `exercise`, `program`, `breath` kennt; das ist die Ursache des Rots. Der Test erweitert `KINDS` um `tracker` (`tracker_create`) und `challenge` (`challenge_create`; Startdatum der Challenge „+1“ wie `challengeInputFrom`), bildet den Kontext `knownTrackers` (`builtin.…`, `own.…`, `claude.…`) als Abschrift nach (`transcriptFor`) und führt jede Datei unter `valid/` und `invalid/`, die er nicht ausführt, in der Konstanten `SKIPPED` mit Grund; `testGleichlaufUebersprungeneDateienSindFesteListe` vergleicht sie mit den tatsächlich übersprungenen Dateien. **Soll-Liste, abgeleitet aus der Logik des Tests (Regel, Grund):** (1) Dateien, deren `delivery.items` nicht genau einen Eintrag trägt: Das Werkzeug nimmt einen Eintrag je Aufruf. (2) Dateien, deren `kind` nicht zu einem Werkzeug in `KINDS` gehört: `reminder` (Werkzeug `reminder_create` gehört zu S10, nicht zum Bereich; Dateien `reminder-*` unter `valid/` und `invalid/`) und `withdrawal` (`item_withdraw` hat eine andere Eingabe). (3) `invalid/`-Dateien, deren erwartete Pfade nicht unter `/items/0/` liegen oder `itemId`, `revision`, `kind` treffen (`why-*`, `source-not-claude`, `unknown-field-root`, `root-array`, `revision-*`): Umschlag und Kennung setzt der Dienst selbst, der Aufruf kann den Fehler nicht ausdrücken (Regel des Tests „Fehler außerhalb des Eintrags“). (4) Bestehend: Aktualisierung derselben Übung (`exercise` mit `knownExercises`, `itemId` vergibt der Dienst). (5) `tracker`- und `challenge`-Dateien, deren Kontext die Abschrift nicht nachbilden kann (Grund je Datei im ersten Lauf). Die Dateien je Regel hält die Konstante; O21 bleibt nur für Abweichungen im ersten Lauf (Dateien, die gegen die Erwartung abgelehnt oder angenommen werden). Der bestehende Test „mindestens 30 Dateien werden geprüft“ bleibt. Ebene UI, Datei `LeanHealthTimerUITests/DayDetailHabitsUITests.swift`: `test_dayWithOnlyEmptyTrackers_doesNotOpenSheet` überspringt nicht mehr am Monatsersten, sondern nimmt wie `HabitStripUITests.otherDay` den folgenden Tag. Ebene UI, Datei `LeanHealthTimerUITests/LeanHealthTimerUITests.swift`: `testEditorSheetShowsHistoryLink`, `testEditorSheetShowsIntegrationToggles`, `testEditorSheetShowsHealthKitToggleForCompatibleTracker` schlagen fehl statt zu überspringen und legen ihren Tracker aus dem Paar `zusatz-s6-bestand-zaehler` an (O19). Namentlich bleibt: `LeanHealthTimerTests/TrackerSchemaMigrationTests.swift` (`TRACKER_FIXTURE_GENERATE nicht gesetzt`), ein bewusst abschaltbarer Generatorlauf, kein Prüffall; Grund und Name stehen im Abschlusskommentar. Die übrigen `XCTSkip` in `LeanHealthTimerUITests.swift` (Bug 36, Workout, Meditation, Layout) liegen außerhalb des Bereichs und werden nicht angefasst; sie stehen nicht in der Liste.
+- [x] **AC-G-49 (Skript, XCTSkip):** `Tests/release/test-233-umfang.sh` schlägt fehl bei `XCTSkip` oder `t.skip` in den Dateien der Bereichsliste sowie in den drei benannten Funktionen von `LeanHealthTimerUITests.swift` (awk je `func`); erlaubt ist allein die Zeile `TRACKER_FIXTURE_GENERATE nicht gesetzt` in `TrackerSchemaMigrationTests.swift`. Ebene Skript.
+- [x] **AC-G-50 (F004 und F006, Antwortart-Wechsel):** Der Dienst meldet bei einer nicht-textlichen Antwortart den richtigen Grund; die App nennt im Ablehnungstext den Ausweg; der Fall „nur Abschrift“ ist geprüft. Beleg: `answerTypeChange` in `write-tools.ts` (`const now = … typeof fields.answer.type === "string" ? … : undefined`, danach „jetzt ohne Antwort“ für `answer: {type: 5}`); Korrektur: ist `answer.type` vorhanden und kein Text, gibt `answerTypeChange` `undefined` zurück und der Prüfer meldet `/items/0/answer/type` („ein Text“); Umfang 2 Zeilen in `server/src` (zählt nicht zur Grenze). Ebene Dienst, Datei `server/test/antwortart-wechsel.test.ts`: `testNichtTextAntwortartMeldetPrueferGrund` (Pfad `/items/0/answer/type`, Text enthält nicht „ohne Antwort“), `testAbschriftNurUebergehtDenVergleich` (höchste Fassung nur in der Abschrift, `source: "transcript"`: kein Vergleich, F006; Fixture wie `withTranscript` in `mcp-write.test.ts`, O20). Ebene Unit, Datei `LeanHealthTimerTests/ClaudeTrackerAnnahmeTests.swift`: `testChangingAnswerTypeRejectionNamesWayOut` (Ablehnungstext enthält „neuen itemId“; die App-Meldung in `ClaudeStore.swift` lautet „liefere sie unter einer neuen itemId neu“, der Test hält sie fest).
+- [x] **AC-G-51 (Verbleib F001 bis F008):** Der Abschlusskommentar von #233 nennt je Befund F001 bis F008 einen Verbleib (Tabelle in „Offene Annahmen“, O24); F005 wird durch das Skript geprüft: jede Datei `DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-*.txt` trägt eine Zeile `Executed N tests` mit N ≥ 1 und ist eingecheckt. Ebene Skript, Datei `test-233-umfang.sh`. F003 wird im Test abgefangen: Ebene UI, Datei `KetteGeruestUITests.swift`: `testSeedListenSindParallel` (`KetteSeed` weist unterschiedlich lange Listen von Minuten und Tagen ab).
+- [x] **AC-G-52 (Abschluss, D1 bis D14 einzeln):** Der Abschlusskommentar von #233 nennt D1 bis D14 einzeln mit Beleg (Testname und Protokollzeile `Executed N tests`) und enthält die Tabelle „Angabe → Wirkungstest“ vollständig, einschließlich S9, ohne Zeile „fehlt“ und ohne Zeile „Grenze“, die keinen Test nennt. Er nennt je Angabe, die `/2` auslöst, aber allein nicht lieferbar ist: `fulfilled` allein nicht lieferbar (Ablehnung: `testFulfilledOhneAnswerWirdAbgelehnt`); mit `answer` wartet die Lieferung bei älterer App (`testFassungAnswerWartetBeiAlterApp`, `testFulfilledAtLeastNurAnAppsMitFassung2`); `rhythm` allein nicht lieferbar (Ablehnung: `testRhythmOhneAnswerWirdAbgelehnt`); mit `answer` wartet die Lieferung bei älterer App (`testRhythmAnSkalaNurAnAppsMitFassung2`, `testRhythmAnNotizNurAnAppsMitFassung2`). Dazu nennt er den Generatorlauf in `TrackerSchemaMigrationTests` (AC-G-48), den einzigen benannten Rest. Ebene Skript: `test-233-umfang.sh` prüft die Tabelle und zusätzlich: kein Wort „Grenze“ in der Spalte Wirkung ohne Testnamen in der Spalte Ebene.
+- [x] **AC-G-53 (Reihenfolge, Lieferprobe):** Der erste rote Test bleibt die Lieferprobe (Paar `s7-dehnen-einfuehren`, Dienst und UI). Die zweite Lieferprobe ist das Paar `zusatz-s8-tracker-claude` mit `zusatz-s6-bestand-ja-nein`: eine Lieferung von Claude mit einem Inhalt, den es vorher nie gab, die in der Karte ohne Zutun läuft. Ebene UI, Datei `LeanHealthTimerUITests/KetteZielStufeUITests.swift`: `testZielStufeAufClaudeTrackerZeigtTrackerName`; Ebene Dienst, Datei `server/test/kette-gewohnheiten.test.ts`: `testKetteZielStufeAufClaudeTrackerInputErzeugtDelivery`. Beide rot, weil Paare und Wert fehlen; der Rot-Beleg steht vor der Umsetzung im Issue.
+
+## Dialog
+
+### Runde 1
+**Adversary:** Beweis je Punkt verlangt, nicht die Berichte. Eigene Läufe: Prüfer (npm test: 972 Tests, 972 pass, 0 fail, 0 skipped); Dienst (node --test test/*.test.ts mit Postgres: 1186 Tests, 1185 pass, 0 fail, 1 skipped); Scripts/test-vertrag.sh (Checks: 8 passed, Exit 0); Tests/release/test-233-umfang.sh mit BASE=6b8106c (41 ok, 0 FAIL). Jeder in AC-G-1 bis AC-G-53 in Backticks genannte Testname (221) existiert in den Testdateien; Stichprobe der Hilfsfunktionen (refused, onlyForVersion2, arrivesAtOldApp, variantsGiveDelivery) zeigt echte Prüfungen (Feldpfad, Ausweg, nichts gespeichert, Header 1 gegen 1,2, Namensliste gegen Datei). App-Diff vollständig gelesen: nur Kennungen, Werte, Hilfsvariablen und zwei .combine. Grün-Belege: 15 UI-Logs und Unit-Log mit Executed N, 0 Failures; Zeitstempel der UI-Logs liegen nach der letzten Änderung der App-Dateien.
+**Implementierer:** (nicht gesehen, nur Spec und Belege). Die Belege tragen die Behauptungen, mit den Ausnahmen in Runde 2.
+
+### Runde 2
+**Adversary:** Gezielte Angriffe. (a) Validator-Proben saboteur mit scale, note, auto, answer als Zahl oder null: richtige Pfade. (b) builtin.noalc mit Großschreibung, Leerzeichen, builtin.water, own.abc: korrekt abgelehnt. (c) item_update mit answer als Zahl, null, Text: lehnt ab, nennt aber „jetzt ohne Antwort“ (F008). (d) why-Randfälle: alle richtig. (e) Spec-Kette gegen Belege: UI-Klasse KarteWocheUITests ist in AC-G-26 verlangt, es gibt kein Beleg-Log (F002). (f) Unit-Tests zu joker/dayStartHour/Typ lesen Contracts/deliveries/vertrag nie, die Varianten mit-joker, tagesstart-vier, typ-saboteur werden von keinem App-Test benutzt (F001). (g) NoAlc-Test: Grün-Lauf lag vor 18 Uhr; dort prüft er nur „bleibt offen“, das Füllen ist nicht belegt (F003).
+**Implementierer:** (nicht gesehen).
+
+## Findings
+
+Finding:
+  ID: F001
+  Severity: MEDIUM
+  Category: spec_violation
+  Code reference: LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift:61
+  Description: levelsTracker baut die Lieferung aus Contracts/deliveries/valid/tracker-levels-full.json (fünf Stufen, Typ saboteur, joker 30/10) und setzt joker, dayStartHour und type von Hand (apply(...) Z.34 bis 55). Keiner der Unit-Tests liest ein Paar unter Contracts/deliveries/vertrag. Die Varianten mit-joker (earnEveryDays 7, maxOnHand 3), tagesstart-vier und typ-saboteur des Paares zusatz-s6-bestand-stufen werden nur im Dienst (variantsGiveDelivery) geprüft, in der App von keinem Test (grep nach den Namen in LeanHealthTimerUITests: keine Treffer, in LeanHealthTimerTests: keine).
+  Spec requirement: AC-G-17 — die zwei Lieferungen je Angabe sind Varianten des Paares zusatz-s6-bestand-stufen; der Maßstab D2 verlangt die geschlossene Kette Eingabe, Dienst, Lieferung, App.
+  Conflict: Der Teilweg-Aufbau (Ausgangszustand selbst hergestellt) belegt die Rechnung der App für eine andere Lieferung, nicht dass die vom Dienst erzeugte Variante in der App wirkt. Ändert sich die Variante (Werte, Form), merkt es kein App-Test.
+  Remediation: Unit-Tests lesen delivery und variants[].delivery des Paares aus Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json (itemId je Aufruf neu) und rechnen daran Streak, Tagesgrenze und Typ; oder die Spec auf valid/ ändern und das als Abweichung benennen.
+
+Finding:
+  ID: F002
+  Severity: MEDIUM
+  Category: spec_violation
+  Code reference: LeanHealthTimerUITests/KarteWocheUITests.swift:26
+  Description: AC-G-26 nennt KarteWocheUITests (23 Tests) als Klasse, die grün mit Executed N sein und als green-*.txt belegt sein muss. Unter DOCS/artifacts/feat-233-wirkung-gewohnheiten gibt es kein Log dafür (grep nach KarteWocheUITests in allen green-ui-*.txt: 0 Treffer; das Skript prüft die Beleg-Logs nur auf Executed N, nicht auf Vollständigkeit der Klassenliste). Folge: Die S9-Teile von AC-G-21 (testWochenstandUeberstehtNeustart), AC-G-22 (testAktualisierungDreiAufZweiMalZeigtVonZwei), AC-G-23 (testRuecknahmeEntferntKarteAusHeute), AC-G-31 (Muster testQuelleTrackerFuelltKarteAusTagesergebnis) und AC-G-45 sind ohne Beleg. Die App-Änderungen dieses Schnitts (challengeDayLabel-Wert, TrackerRow) liegen in der Nähe der Kennungen, die die Klasse liest (challengeDayLabel nur auf Existenz, Z.318, 484, 490), ein Regressionsrisiko ist gering, aber nicht belegt. Ich habe die Klasse nicht selbst gefahren: fremder xcodebuild-Lauf (pid 26341) und fremde Sperren /tmp/heavy-build.lock und /tmp/loose-ends-testlauf.lock.
+  Spec requirement: AC-G-26 — Durchlauf aller genannten Klassen mit Executed N, N >= 1, Beleg je Lauf.
+  Conflict: Beleg fehlt für eine der 15 verlangten UI-Klassen.
+  Remediation: UITEST_NO_RETRY=1 ./Scripts/run-uitests.sh KarteWocheUITests/ unter den Sperren fahren, Log als green-ui-KarteWocheUITests.txt ablegen; im Skript die Klassenliste aus AC-G-26 gegen die Logs prüfen.
+
+Finding:
+  ID: F003
+  Severity: MEDIUM
+  Category: edge_case
+  Code reference: LeanHealthTimerUITests/KetteZielStufeUITests.swift:296
+  Description: testNoalcEintragFuelltTagDerZielStufe verzweigt nach Uhrzeit (Z.306). Vor 18 Uhr Ortszeit prüft er nur, dass die Karte offen bleibt (assertFalse doneState). Der Grün-Lauf (Log 12-08 02:30) lief vor 18 Uhr, der Test bestand also, ohne dass je belegt wurde, dass ein NoAlc-Eintrag die Ziel-Stufe füllt; er bliebe auch grün, wenn NoAlc nie füllte. Der Zweig vor 18 Uhr prüft auch nicht den gestrigen Tag (startDaysAgo 1), dem der Eintrag dann zählt.
+  Spec requirement: AC-G-31 — eine Ziel-Stufe auf builtin.noalc füllt sich aus einem NoAlc-Eintrag (Zeitzweig O17 ist vorgesehen).
+  Conflict: Die Wirkung (Füllen) ist im Beleg ungeprüft; die Spec nimmt den Zeitzweig in Kauf, die Aussage AC-G-31 wird damit tagsüber nur negativ belegt.
+  Remediation: Im Zweig vor 18 Uhr den gestrigen Tag prüfen (Punkt im challengeDots-Wert oder Anzahl erfüllter Tage), oder den Lauf nach 18 Uhr wiederholen und beide Zweige belegen.
+
+Finding:
+  ID: F004
+  Severity: LOW
+  Category: spec_violation
+  Code reference: DOCS/vertrag/felder.json:53
+  Description: Die Datei wurde um icon und effect (area habits, status bestand) erweitert, weil lieferformat.md sie jetzt in Backticks nennt.
+  Spec requirement: AC-G-8 und Geklärte Frage 1 (d) — felder.json bleibt unverändert.
+  Conflict: Wortlaut verletzt; vom Tech Lead am 2026-12-08 freigegeben (bekannte Abweichung 2), test-vertrag.sh bleibt grün (Checks: 8 passed). Sachlich folgerichtig, die Spec ist nicht nachgezogen.
+  Remediation: Spec (AC-G-8, Geklärte Frage 1 (d)) um die Ausnahme ergänzen oder im Abschlusskommentar benennen.
+
+Finding:
+  ID: F005
+  Severity: LOW
+  Category: spec_violation
+  Code reference: LeanHealthTimerUITests/KetteGeruestUITests.swift:43
+  Description: Die Negativprüfung auf s10- in allFiles entfiel. Die vier s10-Paare aus main tragen delivery, allFiles hat daher 23 statt 19 Einträge; AC-G-4 und AC-G-40 sprechen von 16 plus 3 und das Skript zählt „19 Paare (S3, S6 bis S9)“.
+  Spec requirement: AC-G-4 — allFiles enthält genau die Paare mit delivery (16 Gewohnheiten plus 3 S9).
+  Conflict: Zahl in der Spec veraltet nach dem Einarbeiten von S10; die Änderung am Test ist richtig (bekannte Abweichung 2), die Spec nennt sie nicht. Nebenwirkung: withdrawalOfAllPairsJSON räumt in jedem Aufbau auch die S10-Paare ab (ChainDelivery.swift:157 ff.), das ist harmlos.
+  Remediation: Spec-Zahl und Skriptmeldung nachziehen.
+
+Finding:
+  ID: F006
+  Severity: LOW
+  Category: anti_pattern
+  Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:408
+  Description: Die Testwerte (day/evening, yyyy-MM-dd, 1/3 1/3, workout:20, filled/empty, Skalenzahl) hängen als accessibilityValue im Release-Build, nicht unter #if DEBUG. VoiceOver liest sie hinter dem Label vor („Tagsüber, day“; „kein Eintrag, empty“; „… 1/3 1/3“), in englischer Technikschreibweise.
+  Spec requirement: AC-G-25 (2) lässt diese Werte ausdrücklich zu und verlangt keinen neuen sichtbaren Text.
+  Conflict: Keine Spec-Verletzung, aber ein hörbarer Zugänglichkeitsnachteil für Nutzer mit VoiceOver, der kein neuer sichtbarer Text ist, aber „kein neues Design“ im Geist berührt.
+  Remediation: Werte nur im Testmodus setzen (Startargument enable-testing / #if DEBUG), oder accessibilityHint statt Wert; Entscheidung beim Tech Lead.
+
+Finding:
+  ID: F007
+  Severity: LOW
+  Category: anti_pattern
+  Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt:1
+  Description: Die Zusammenfassungszeilen der Belege sind von Hand geschrieben: green-dienst.txt „Executed 1186 tests, with 0 failures“ (tatsächlich 1185 pass, 1 skipped), green-pruefer.txt und green-umfang.txt „Executed 41 tests“ (keine Testzahl, sondern Zahl der Skript-Prüfungen). Das Protokoll erfasst den Skip nicht. Das Log erstgruen-ui-KetteZielStufeUITests-x3.txt (Beleg für den früher einmal roten Test) endet ohne Executed-Zeile.
+  Spec requirement: AC-G-51 / AC-G-48 — Belege mit Executed N; kein stilles Überspringen.
+  Conflict: Der Skip (vertrag.test.ts „Ablehnung: nur bekannte neue Felder“, gesperrte, unveränderte Datei, nicht im Bereich) ist harmlos, aber im Beleg nicht benannt.
+  Remediation: Zusammenfassungszeile mit „1 skipped“ und Verweis auf vertrag.test.ts ergänzen.
+
+Finding:
+  ID: F008
+  Severity: LOW
+  Category: edge_case
+  Code reference: server/src/write-tools.ts:237
+  Description: Der F004-Schutz greift nur, wenn answer ein Objekt mit nicht-textlichem type ist. Bei item_update mit answer als Zahl, null oder Text (z. B. "scale") meldet der Dienst weiter „bisher „scale“, jetzt ohne Antwort“ (eigene Probe, Pfad /items/0/answer/type), obwohl eine Antwort mitgeliefert wurde; der Prüfer meldet für denselben Fall /items/0/answer (falscher Typ).
+  Spec requirement: AC-G-50 — der Dienst meldet bei nicht-textlicher Antwortart den richtigen Grund (Spec nennt nur answer: {type: 5}).
+  Conflict: Gleiche Fehlerklasse, anderer Auslöser; abgelehnt und nichts gespeichert, nur der Grund irreführt.
+  Remediation: Auch bei vorhandenem, aber nicht-objektförmigem answer undefined zurückgeben, damit der Prüfer meldet.
+
+Finding:
+  ID: F009
+  Severity: LOW
+  Category: anti_pattern
+  Code reference: Contracts/deliveries/invalid/tracker-saboteur-scale.json:1
+  Description: Neue Dateien sind noch untracked: tracker-saboteur-scale.json, die zehn neuen Paare zusatz-s6-bestand-*, zusatz-s7-*, zusatz-s8-* und der Symlink Contracts/validator/node_modules. Prüfer, Dienst und UI-Helfer lesen die Dateien vom Datenträger.
+  Spec requirement: AC-G-1, AC-G-5 — Paare sind Teil der Lieferung.
+  Conflict: Beim Commit müssen die Dateien dabei sein, der Symlink node_modules darf nicht eingecheckt werden (git status: ?? Contracts/validator/node_modules).
+  Remediation: Dateien gezielt hinzufügen, Symlink ausnehmen (nicht per git add -A).
+
+## Confirmations
+
+Confirmation:
+  AC: AC-G-1
+Code reference: server/test/kette-gewohnheiten.test.ts:77
+  Evidence: testKetteDehnenEinfuehrenInputErzeugtDelivery und 20 weitere Ketten-/Varianten-Tests; Dienst-Lauf 1186 Tests, 1185 pass, 0 fail, 1 skipped (vertrag.test.ts, nicht im Bereich); alle 221 in den ACs genannten Testnamen existieren; Varianten-Helfer prüft die Namensliste gegen die Datei (kette-gewohnheiten.test.ts:134)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-2
+Code reference: server/test/kette.ts:61
+  Evidence: normalized setzt startDate als Versatz +N; Tests in kette-geruest.test.ts:31 grün im Dienst-Lauf
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-3
+Code reference: LeanHealthTimerUITests/ChainDelivery.swift:111
+  Evidence: movedStart ändert nur startDate; deliveryId neu in item(from:); green-ui-KetteGeruestUITests.txt: Executed 6 tests, 0 failures
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-4
+Code reference: LeanHealthTimerUITests/KetteGeruestUITests.swift:169
+  Evidence: allFiles = Paare mit delivery; die Negativprüfung auf s10- entfiel zu Recht, weil die vier s10-Paare aus main jetzt delivery tragen (bekannte Abweichung 2, beanstandungsfrei, siehe F005)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-5
+Code reference: server/test/vertrag.test.ts:1
+  Evidence: vertrag.test.ts unverändert (git diff leer), im Dienst-Lauf grün mit den 16 Paaren; Scripts/test-vertrag.sh eigener Lauf: Checks: 8 passed, Exit 0
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-6
+Code reference: Contracts/validator/src/tracker.ts:162
+  Evidence: Eigene Probe: saboteur+scale -> /items/0/type, saboteur+note -> /items/0/answer/type, saboteur+auto -> /items/0/type, answer=5 -> /items/0/answer; Dienst-Test server/test/kette-gewohnheiten.test.ts:290; Prüfer-Lauf 972 pass
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-7
+Code reference: Contracts/validator/src/challenge.ts:58
+  Evidence: Eigene Probe: builtin.noalc ohne Kontext gültig, builtin.NoAlc/Leerzeichen-Variante INVALID_ID, builtin.water und own.abc TARGET_UNKNOWN; Prüfer-Test rules.test.ts:883
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-8
+Code reference: DOCS/vertrag/lieferformat.md:140
+  Evidence: E1-Satz ersetzt (Z.128), builtin.noalc-Satz (Z.132), Fassungsregel nach usesV2 (Z.140), forms.ts Z.82/86; test-vertrag.sh Checks: 8 passed; Abweichung felder.json siehe F004
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-9
+Code reference: Tests/release/test-233-umfang.sh:17
+  Evidence: Eigener Lauf mit BASE=6b8106c: 41 ok, 0 FAIL, Tabelle mit 59 Zeilen, alle Testnamen vorhanden
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-10
+Code reference: LeanHealthTimerUITests/KetteKarteUITests.swift:63
+  Evidence: testSchlafCheckZeigtNotizfeld, testVarianteNoteFalseZeigtKeinNotizfeld (Z.75), art-notiz, kind-impulse im Grün-Log bestanden (27 Tests, 0 Failures)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-11
+Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:254
+  Evidence: Kennung challengeSymbol an Text(item.symbol); testVarianteSymbolAendertDieAnzeige KetteKarteUITests.swift:109
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-12
+Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:408
+  Evidence: accessibilityValue day/evening an challengeMoment; testVarianteMomentEveningAnS3 KetteKarteUITests.swift:147
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-13
+Code reference: LeanHealthTimerUITests/KetteKarteUITests.swift:185
+  Evidence: testBeschreibungErscheintVorDemStarttag, testBeschreibungVerschwindetAmStarttag im Grün-Log
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-14
+Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:262
+  Evidence: dayValue gibt <stage>/<count> <dayInStage>/<stageLength>; testStufe1Von3AusDerKette KetteStufenplanUITests.swift:10; 10 Tests, 0 Failures
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-15
+Code reference: LeanHealthTimerUITests/KetteZielStufeUITests.swift:75
+  Evidence: testSitzungFuelltTagDerZielStufe, testZuWenigMinutenFuelltNicht (Z.87), Bewegung (Z.138), Variante minutes-andere; 14 Tests, 0 Failures
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-16
+Code reference: Meditationstimer iOS/Tracker/TrackerRow.swift:127
+  Evidence: trackerStatus_<mode> an beiden Stellen (Z.127, Z.177) mit .combine; testVarianteDailyGoalAendertZaehlerStand ClaudeGewohnheitUITests.swift:146, testBestandStufenZahlZeigtAnzahl Z.123; 9 Tests, 0 Failures
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-18
+Code reference: LeanHealthTimerUITests/KetteZielStufeUITests.swift:268
+  Evidence: claude.<id> UI testZielStufeAufClaudeTrackerZeigtTrackerName und Dienst (kette-gewohnheiten.test.ts:109); own.<uuid> Unit ClaudeTrackerAnnahmeTests.swift:883; builtin.noalc UI (Wirkung des Füllens siehe F003)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-19
+Code reference: server/test/kette-gewohnheiten.test.ts:256
+  Evidence: Helfer refused prüft Feldpfad am Zeilenanfang, Ausweg, Anzahl Lieferungen unverändert; Stichproben testTypPasstNichtZumModusWirdAbgelehnt Z.361, testUpdateOhneStartdatumWirdAbgelehnt Z.320; eigene why-Proben (leer, Leerzeichen, Umbruch, Tab, 301 Zeichen, Zahl, fehlend) alle abgelehnt, 300 Zeichen angenommen
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-20
+Code reference: server/src/write-tools.ts:130
+  Evidence: usesV2 entspricht der Beschreibung in lieferformat.md:140; Helfer onlyForVersion2/arrivesAtOldApp prüft Header 1 gegen 1,2 (kette-gewohnheiten.test.ts:438, 460); Isolierung testFassungBestandJaNeinKommtBeiAlterAppAn gegen testFassungAnswerWartetBeiAlterApp (Z.480)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-21
+Code reference: LeanHealthTimerUITests/KetteKarteUITests.swift:206
+  Evidence: Neustart-Tests testKarteUeberstehtNeustart, testStufenplanUeberstehtNeustart, testZielStufeUeberstehtNeustart (KetteZielStufeUITests.swift:173) im Grün-Log; S9-Teil siehe F002
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-22
+Code reference: server/test/kette-gewohnheiten.test.ts:204
+  Evidence: testUpdateStufenplanDehnen und Geschwister: update.delivery gleicht der Datei, Revision 2; UI testUpdateAendertKarte/Stufenplan/ZielStufe grün; S9-Teil siehe F002
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-23
+Code reference: server/test/kette-gewohnheiten.test.ts:231
+  Evidence: testWithdrawKarteSchlafCheck und Geschwister; UI testWithdrawNimmt...AusHeute grün; S9-Teil siehe F002
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-24
+Code reference: Tests/release/test-233-umfang.sh:17
+  Evidence: Skript meldet App-Code 40 Zeilen in 4 Dateien (Grenze 250/5); git diff --numstat gegen 6b8106c: ChallengeTodayCard 20/6, EditorSheet 1/1, TrackerRow 6/2, DayDetailSheet 2/2; keine Funktion über 50 Zeilen
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-25
+Code reference: Meditationstimer iOS/Views/DayDetailSheet.swift:463
+  Evidence: Diff selbst gelesen: nur accessibilityIdentifier/-Value, zwei .combine, Hilfsvariablen dayValue/goalValue; kein neuer Text, Localizable.xcstrings unverändert; Skript-Prüfung ok; Hinweis F006 zur Auslesung per VoiceOver
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-27
+Code reference: server/test/kette-gewohnheiten.test.ts:341
+  Evidence: Varianten titel-andere, beschreibung-andere, impuls-text-andere, text-andere, name-andere je am Dienst gegen variant.delivery verglichen; UI-Gegenstücke im Grün-Log
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-28
+Code reference: LeanHealthTimerUITests/KetteKarteUITests.swift:109
+  Evidence: Variante symbol-andere an s6-schlaf-check im Dienst (Namensliste) und UI
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-29
+Code reference: server/test/kette-gewohnheiten.test.ts:341
+  Evidence: Variante nachfrage an s3 im Dienst und UI (KetteKarteUITests, Überschrift im Blatt Z.411)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-30
+Code reference: LeanHealthTimerUITests/KetteStufenplanUITests.swift:78
+  Evidence: Variante stufen-sechs: Dienst-Namensliste (DEHNEN) und UI-Test im Grün-Log
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-32
+Code reference: LeanHealthTimerUITests/KetteZielStufeUITests.swift:338
+  Evidence: testBewegungAmTagVarianteMinutesAndereFuelltNichtBei20Minuten prüft 20 gegen mehr als 20; im endgültigen Grün-Log bestanden (14 Tests); der frühere Rotlauf ist nicht reproduziert (erstgruen-...-x3.txt trägt keine Executed-Zeile, siehe F007)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-33
+Code reference: server/test/kette-gewohnheiten.test.ts:431
+  Evidence: Variante kind-impulse wird gegen variant.delivery verglichen (variantsGiveDelivery) und Format /2 plus kind impulse geprüft
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-34
+Code reference: server/test/kette.ts:107
+  Evidence: chainWithTracker: zwei Aufrufe, Kennung ersetzt, Vergleich nach normalized; Rückfall O23 (Tracker als zweiter Eintrag der Dateilieferung, Vergleich nur gegen den Challenge-Eintrag) ist in der Spec Z.751 ausdrücklich als Rückfall vorgesehen und wirkt; UI-Test liefert Tracker und Challenge getrennt (KetteZielStufeUITests.swift:268)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-35
+Code reference: server/test/kette-gewohnheiten.test.ts:347
+  Evidence: testWhyLeerWirdAbgelehnt, testWhyUeberDreihundertZeichenWirdAbgelehnt; eigene Probe bestätigt Pfad /why und keine Speicherung
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-36
+Code reference: Tests/release/test-233-umfang.sh:17
+  Evidence: Tabellenprüfung grün (S9-Zeilen mit Testnamen, alle vorhanden)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-37
+Code reference: server/test/karte-s9.test.ts:148
+  Evidence: testAutoMitSaboteurWirdAbgelehnt und die Geschwister prüfen refused(...) mit Feldpfad; Dienst-Lauf grün
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-38
+Code reference: server/test/karte-s9.test.ts:202
+  Evidence: testRhythmEinsUndSiebenWerdenAngenommen; Unit WeekRhythmTests.swift:277 testTimesSevenNeedsSevenDays im Unit-Beleg bestanden (27 Tests der Klasse, 0 Failures)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-39
+Code reference: LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:10
+  Evidence: Skript: keine Handbau-Helfer, keine Literale hhhaven.delivery/valid/invalid in der Bereichsliste; alle 19 Paare tragen delivery
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-40
+Code reference: Tests/release/test-233-umfang.sh:18
+  Evidence: Skript-Läufe grün, 0 FAIL
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-41
+Code reference: server/test/kette-gewohnheiten.test.ts:341
+  Evidence: s3 trägt update (+1) und withdraw; testFassungHandyBeimEssenWegIstEinsUndKommtBeiAlterAppAn vorhanden, Dienst grün
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-42
+Code reference: server/test/kette-gewohnheiten.test.ts:480
+  Evidence: answer ist Auslöser, nicht note: Grundfassung und Variante note-false warten beide, Ja/Nein-Tracker ohne answer bleibt /1
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-43
+Code reference: server/test/kette-gewohnheiten.test.ts:453
+  Evidence: Stufenplan S7 und Zusatzpaare /2 und waiting bei Header 1
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-44
+Code reference: server/test/kette-gewohnheiten.test.ts:453
+  Evidence: S8 Meditation, NoAlc, Bewegung je /2 mit waiting
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-45
+Code reference: server/test/kette-gewohnheiten.test.ts:480
+  Evidence: Ältere-App-Tests je Angabe der Wochenkarte im Dienst grün (Namen vorhanden)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-46
+Code reference: Tests/release/test-233-umfang.sh:18
+  Evidence: Eigene Grep-Probe: keine AppleLanguages/AppleLocale, keine staticTexts[".."]/buttons[".."]-Literale, label-Vergleiche nur gegen gelieferte Paar-Daten
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-47
+Code reference: Tests/release/test-233-umfang.sh:18
+  Evidence: Skript-Prüfungen AC-G-47 alle ok
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-48
+Code reference: server/test/mcp-write.test.ts:271
+  Evidence: Gleichlauf-Test führt tracker/challenge-Dateien mit und hat eine feste Liste mit Grund; Unit XCTSkip wurde zu XCTFail (Skript ok); im Dienst-Lauf steht ein Skip in vertrag.test.ts (gesperrt, unverändert, nicht im Bereich)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-49
+Code reference: Tests/release/test-233-umfang.sh:17
+  Evidence: XCTSkip/t.skip in der Bereichsliste: keine Treffer; einzige erlaubte Stelle in TrackerSchemaMigrationTests (Generator, im Unit-Beleg die einzige Überspringung)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-50
+Code reference: server/test/antwortart-wechsel.test.ts:102
+  Evidence: testNichtTextAntwortartMeldetPrueferGrund, testAbschriftNurUebergehtDenVergleich Z.114; App-Text ClaudeTrackerAnnahmeTests.swift:821; Randfall answer als Nicht-Objekt siehe F008
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-53
+Code reference: server/test/kette-gewohnheiten.test.ts:77
+  Evidence: Erster Rotlauf-Beleg red-dienst.txt, red-ui-lieferprobe.txt; die zweite Lieferprobe ist das Paar zusatz-s8-tracker-claude (Dienst Z.109, UI Z.268)
+  Status: CONFIRMED
+
+Confirmation:
+  AC: AC-G-51
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt:1
+  Evidence: Skript prüft nur die Beleg-Logs (20, alle mit Executed N). Der Abschlusskommentar von #233 mit Verbleib F001 bis F008 existiert noch nicht; erst nach Auslieferung prüfbar. Kein Befund am Code.
+  Status: AMBIGUOUS (nicht vor Auslieferung prüfbar)
+
+Confirmation:
+  AC: AC-G-52
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt:1
+  Evidence: Abschlusskommentar mit D1 bis D14 und der Tabelle existiert noch nicht; erst nach Auslieferung prüfbar. Kein Befund am Code.
+  Status: AMBIGUOUS (nicht vor Auslieferung prüfbar)
+
+Offene Punkte ohne Bestätigung: AC-G-17 (F001), AC-G-26 (F002), AC-G-31 (F003).
+
+## Pflichtdateien (Code reference je Datei)
+
+Code reference: Contracts/validator/src/challenge.ts:58
+Code reference: Contracts/validator/src/tracker.ts:162
+Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:254
+Code reference: Meditationstimer iOS/Tracker/TrackerEditorSheet.swift:200
+Code reference: Meditationstimer iOS/Tracker/TrackerRow.swift:127
+Code reference: Meditationstimer iOS/Views/DayDetailSheet.swift:463
+Code reference: server/src/forms.ts:82
+Code reference: server/src/write-tools.ts:237
+
+## Herkunft der Vorbedingungen
+
+kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
+
+## Verdict
+
+**BROKEN**
+
+Tests: Prüfer 972 bestanden, 0 fehlgeschlagen, 0 übersprungen; Dienst 1185 bestanden, 0 fehlgeschlagen, 1 übersprungen (vertrag.test.ts, gesperrte unveränderte Datei); Skripte test-vertrag.sh 8 bestanden und test-233-umfang.sh 41 ok; UI und Unit aus den Belegen (nicht selbst gefahren): 15 UI-Klassen und 1096 Unit-Tests, 0 Failures, 1 Skip (TrackerSchemaMigrationTests Generator, erlaubt).
+Kein CRITICAL und kein HIGH. Blockierend: F001 (AC-G-17), F002 (AC-G-26), F003 (AC-G-31, Beleg zu schwach). F004 bis F009 sind LOW.
+
+## Geprüfte Dateien
+
+- sha256:f2c0c228ec95b69bbda1f216d0b3b83d6cfd0fa92e945304ade2efc2102da6eb  Contracts/deliveries/invalid/tracker-saboteur-scale.json
+- sha256:deba8477459de8b516d2817396413563fd7ae1ebf6f8694463c265a26bb1026f  Contracts/validator/src/challenge.ts
+- sha256:9c54f057c1671d4c714cee327cb52c432edc1c6566f58217460fa3fa46b11b5f  Contracts/validator/src/tracker.ts
+- sha256:d148c4a5bd2caf41f8aa593cc501b4dfd069eb1c53131f0b987579cb799c87e3  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt
+- sha256:bfc3e0a366f3b48c647e1a4c585e569336b8d65499aca550a89d65295e512a8f  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt
+- sha256:f2226ec2b562b713d8874ba8d525f72094276e4cddc2cc9ae5264965213a1986  DOCS/vertrag/felder.json
+- sha256:289f22ebe51eef881f76e325fb38985bcaa87d35ca0b5fc80d8d0db187aec7f0  DOCS/vertrag/lieferformat.md
+- sha256:de1d8a4e8c06e48d19fefc1b1a1efa585eda7cb642a8c0b46d4e22fda3824d07  LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift
+- sha256:98d9a2ce9c7bfd3952118d077e8440c318db9e69da98b7897187bdeaa08727fd  LeanHealthTimerUITests/ChainDelivery.swift
+- sha256:f8aee4025a40454bf32157045c3884162a4977e51d6c399612338658e11fc078  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
+- sha256:43842fe049cac085f3b2bc6692ef11d83b47d6e3e782c9a97b16b2e8dc0a3a17  LeanHealthTimerUITests/KarteWocheUITests.swift
+- sha256:32476190ab83e5952d0db8f98e69040394446e51dfc11eea06df1b67595ea0a4  LeanHealthTimerUITests/KetteGeruestUITests.swift
+- sha256:ff1ad8c86381dbe589dff5ed314b9f1d36905c911c16827a203de7a089a7a471  LeanHealthTimerUITests/KetteKarteUITests.swift
+- sha256:643204601dbb12dd00b7222bf8cd4f7acf5cbc6581c2c28db0401056b231f9f8  LeanHealthTimerUITests/KetteStufenplanUITests.swift
+- sha256:1994ae2933e9ab1d720195cd0258757c0a87b0af04d554b930accf460672eaf2  LeanHealthTimerUITests/KetteZielStufeUITests.swift
+- sha256:edf03f8881564f15e4705430ccdee00e3ba6d7e32a0dc3c8c327d42f10c7f991  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- sha256:6e642d13a9264d5bb01f7486ad444d940f1953f534140efc1ab91a7977646d95  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- sha256:9dc5d12fac60d7c610206e024afc1d1876485fe351d5408daf4174ee0fe35eba  Meditationstimer iOS/Tracker/TrackerRow.swift
+- sha256:d918058d55f93521899add32cda6cb3e2ab3f40154a8c1af4857bd71fa57cd9e  Meditationstimer iOS/Views/DayDetailSheet.swift
+- sha256:61652ac10afc554e13125f1e37730ab371d1cec80d8fb7dd0d73583a2bc275f6  Tests/release/test-233-umfang.sh
+- sha256:996f31e3944475c02ae3a9283bab1e12758814aaf55e62c24926e1500f6ae976  server/src/forms.ts
+- sha256:ebb0909dcda86545e46489c8d68c3992f687c3279f6f394ceb24758eaf0f9a4b  server/src/write-tools.ts
+- sha256:6dd963aa91d33d1e9e371973d2593a565211b306acf2d617c0037dea0d7ac92a  server/test/antwortart-wechsel.test.ts
+- sha256:e6f0316f6ed3babbd42d36da8d7cafdae5dde612d1adad01883d4b0c24a7c825  server/test/karte-s9.test.ts
+- sha256:0e9d635dd4d3904f83db2f60312d961e9f93d3891cf4dd6fc4a7d3db998af693  server/test/kette-gewohnheiten.test.ts
+- sha256:190272941c66e381a6b600be4b62a257ba8f0a1ba6b5f7f3b1b618d35a8355e8  server/test/kette.ts
+- sha256:87a3978fba3318a996ca38dcd57c6f56b6fd5d24a38a7d4d82c26b297dd76d75  server/test/mcp-write.test.ts
+- sha256:97f0a980489e5c8c440d7697741c4437b97f516dd6dd843a9e7e6f6e3feaaa71  server/test/vertrag.test.ts
+
+## Prüfbasis
+
+- base: 6b8106cdfb203fb5789ce069dae9eaebe5eadc32
+- blob:f7319589ac98de332e1e4bbe99cd59684e40e3f7  Contracts/deliveries/invalid/tracker-saboteur-scale.json
+- blob:7447647ff44816593a49727428b48c7df30ff926  Contracts/validator/src/challenge.ts
+- blob:2641406c1253fd13aef0529fc5dad08219c4a162  Contracts/validator/src/tracker.ts
+- blob:02d2e74a939868a01ac02c3e19c6d18332ae3a4d  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt
+- blob:b4a9ce709623b810d76c22aafbed2914b2cd0a85  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt
+- blob:906427eeb6c0278d0862c78a15ece2da64cc015c  DOCS/vertrag/felder.json
+- blob:a3bb18fa86a1b535855d8aa97090b044701d0d94  DOCS/vertrag/lieferformat.md
+- blob:67ca3f70c8294f40a60adb47c76fc6c5b3f0c404  LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift
+- blob:ad54e4a74c2716845528983ea8dc8ccc80cc6794  LeanHealthTimerUITests/ChainDelivery.swift
+- blob:6adcc39a1db13328e853fcee29980ee58c18dffb  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
+- blob:0625279f8902f3679ee6343deefa6429c6be016d  LeanHealthTimerUITests/KarteWocheUITests.swift
+- blob:f1fe4c312d3f94f19415a375a512faffdc9555ba  LeanHealthTimerUITests/KetteGeruestUITests.swift
+- blob:1e15245b18d1afe0940e3c523819fe9302940710  LeanHealthTimerUITests/KetteKarteUITests.swift
+- blob:8eb9a9c05fd226645b9903de7b2c33bd2fe32364  LeanHealthTimerUITests/KetteStufenplanUITests.swift
+- blob:ec7b26fd1099e830fbabaa352cd5d9343943951b  LeanHealthTimerUITests/KetteZielStufeUITests.swift
+- blob:d32e65c03e4d2144e58e23650f67bce6fb82f9fc  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- blob:b36c8fd0c834cf268d0113ac9f5dd389602e3ac1  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- blob:20a8fc87691dc416fcc7d18db17250659f671e9f  Meditationstimer iOS/Tracker/TrackerRow.swift
+- blob:17ef5c540a4b622637284d4ebd20e2c4bcdbf0c4  Meditationstimer iOS/Views/DayDetailSheet.swift
+- blob:afc85b50541025f62298ede8dd5bf2929b706c1c  Tests/release/test-233-umfang.sh
+- blob:4de40902500f8670f6aa01301ca7608cf6f89bcd  server/src/forms.ts
+- blob:0644b52457aab1343f4f3bdae1ce6ed3d7acffdc  server/src/write-tools.ts
+- blob:5fda6aef1b6814ba27ef0b96b48287bbaf0359fb  server/test/antwortart-wechsel.test.ts
+- blob:86d61c60cba9c8371db89bc0f2666733a9659b5d  server/test/karte-s9.test.ts
+- blob:0df47ecb51d6289b2d1f05d000e462cc9d1d20bb  server/test/kette-gewohnheiten.test.ts
+- blob:6501c7efa31fdca81519dfd74aa2155c0b562761  server/test/kette.ts
+- blob:f471ce9e4afa1df153022ae2377a855383c7ce04  server/test/mcp-write.test.ts
+- blob:8fe2c4f7127f16be4de57ff2ad9bec697653234e  server/test/vertrag.test.ts
+- fp:2fefa0813a574a4da5a201ef8e1c32d0dbb50bb8bbd36076903f295fe41cca40  Contracts/deliveries/invalid/tracker-saboteur-scale.json
+- fp:48db762acc05d9563b7be407a89dd4f9206b2f77b1588593bc28faa70d592b21  Contracts/validator/src/challenge.ts
+- fp:afaee1bd62f79ebea4ed8a74092d32846ba315dd1c026c13422fb1ce91256699  Contracts/validator/src/tracker.ts
+- fp:dd3694c3cf05c3e501c709ab053f83c9e475d35a9a76aeca90268e154b765eee  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt
+- fp:aeadb49cc8a84186720f2549958aa1d29d359f4970bbc620f5c40d8eff26def1  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt
+- fp:b82875f852415b708dd75bc25a54cf385d5fa468755ec19334354ebd29116cf0  DOCS/vertrag/felder.json
+- fp:5e0f3595c814bc7283366de083174f754690beee7d75cf752b8c32cc5c0dc939  DOCS/vertrag/lieferformat.md
+- fp:05e8ca3eee30af994060a18e4c6d18e6749d9c151d4932d20101f5aa007a707b  LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift
+- fp:0cf98243c6883ca06e8d9cd76f91aefaefa98c22d2b1cccfe959632b306d8f41  LeanHealthTimerUITests/ChainDelivery.swift
+- fp:edc55c2ca218872f4013136cf938562d321c2a88494ff7ed5bdbacb61022d9f6  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  LeanHealthTimerUITests/KarteWocheUITests.swift
+- fp:224720e2b95436ae3fa07366ed9a8f58980b0c0b53d7d83a17259ab6113c61bb  LeanHealthTimerUITests/KetteGeruestUITests.swift
+- fp:f9a5c9bcbde59f84505bab6cad4b379e3a9aaadca2d7b9bbef062947b7387874  LeanHealthTimerUITests/KetteKarteUITests.swift
+- fp:f90467be4a2c6912295dc6e3d1cd39e88014e8572e133bc475e7df644a944b54  LeanHealthTimerUITests/KetteStufenplanUITests.swift
+- fp:c828cbea088b9dd4db08126dc2201fd723c2f2220c111b2ec44f0179e634c2b1  LeanHealthTimerUITests/KetteZielStufeUITests.swift
+- fp:f80a03aab6872ebddcd0ae622229f8d5f3e5caebb5da6082dee329c2971f6103  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- fp:29236fd0b2a24e4f773720a80be15c46f3600f1dc9f26c9c7824dbffd817f852  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- fp:5c3cf24ba016e5c7eba5ea6ffc2fd9a61a947c4f07b23d0c80829baf307c2f49  Meditationstimer iOS/Tracker/TrackerRow.swift
+- fp:14f04f1066f49ef005a1a158cb844f0417d815958f6ded910b049582f03faac0  Meditationstimer iOS/Views/DayDetailSheet.swift
+- fp:41d8567d2af9e8301c8b65a31ffe7b5544451c9404fa6374237002d07ed29497  Tests/release/test-233-umfang.sh
+- fp:358a7dabdc15aca4e15a19047ec8f65e33620134d0735d10521a89281ac59a48  server/src/forms.ts
+- fp:b4ee13f63b98f06c32cf873beb1685e85733f430d290dd6aac49c27cefcfab71  server/src/write-tools.ts
+- fp:c69043b7586ca1bbf8be268f67ed90a4a2dcde4a54808e84ff88a52a495b4e52  server/test/antwortart-wechsel.test.ts
+- fp:be83ee39ebf04d3c90cc737bc9c1bff931fbeb0caaf747c8ac801711bee66ffc  server/test/karte-s9.test.ts
+- fp:ca9fc10975ad9298b3d17937e3f7cee64720648560c26d9369e457320228550f  server/test/kette-gewohnheiten.test.ts
+- fp:9227a0204345021a3423548b4a906a3281da35cb3ac7b3efa2fcb944e89b32d6  server/test/kette.ts
+- fp:a9112a07ac94f2d6008c71f1a3c86016a53df6c510d5adc2d386f70d46811b24  server/test/mcp-write.test.ts
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  server/test/vertrag.test.ts

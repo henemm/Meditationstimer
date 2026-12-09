@@ -55,6 +55,7 @@
     {"name": "trackerId", "area": "habits", "step": null, "status": "bestand"},
     {"name": "mode", "area": "habits", "step": null, "status": "bestand"},
     {"name": "levels", "area": "habits", "step": null, "status": "bestand"},
+    {"name": "icon", "area": "habits", "step": null, "status": "bestand"},
     {"name": "dailyGoal", "area": "habits", "step": null, "status": "bestand"},
     {"name": "message", "area": "common", "step": null, "status": "bestand"},
     {"name": "time", "area": "common", "step": null, "status": "bestand"},

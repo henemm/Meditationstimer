@@ -156,7 +156,10 @@ function checkCard(st: GoalState, item: Obj, base: string, trackerType: string |
   if (type === 'auto') checkAutoCard(st, item, base, trackerType);
   else {
     // Die App liest Notiz als Ja/Nein; „saboteur“ kennt das nicht (Bewusstsein, Vermeiden, Stufen).
-    if (type === 'note' && trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(ptr(base, 'answer'), 'type'), '„scale“ (bei Typ „saboteur“)'));
+    // Für „saboteur“ zeigt die App auch keine Skala-Karte: mit „answer“ ist nur „good“ lieferbar (#233, E1).
+    const way = 'Ausweg: type „good“ setzen oder „answer“ weglassen';
+    if (type === 'note' && trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(ptr(base, 'answer'), 'type'), `„note“ bei Typ „good“; ${way}`));
+    if (type === 'scale' && trackerType === 'saboteur') st.errors.push(M.notAllowed(ptr(base, 'type'), `„good“ (bei „answer“); ${way}`));
     field(st, item, 'text', base, true, (v, p) => checkText(v, p, 300, false));
     if (has(item, 'fulfilled')) checkFulfilled(st, item.fulfilled, ptr(base, 'fulfilled'), type, has(item, 'rhythm'));
   }

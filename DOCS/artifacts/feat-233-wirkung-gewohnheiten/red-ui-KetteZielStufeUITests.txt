@@ -1,0 +1,122 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteZielStufeUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 12:16:45 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 12:16:46 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-07 12:16:46 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 12:16:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:59: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout] : failed: caught error: "ChainDelivery: zusatz-s8-bewegung-am-tag.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s8-bewegung-am-tag.json"
+2026-12-07 13:17:08.148 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout]' failed (10.983 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:59: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht] : failed: caught error: "ChainDelivery: zusatz-s8-bewegung-am-tag.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s8-bewegung-am-tag.json"
+2026-12-07 13:17:18.165 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht]' failed (7.128 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:75: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel variants fehlt"
+2026-12-07 13:17:25.273 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile]' failed (6.926 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:59: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker] : failed: caught error: "ChainDelivery: zusatz-s8-noalc.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s8-noalc.json"
+2026-12-07 13:17:32.207 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker]' failed (7.581 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:17:39.789 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe]' failed (6.862 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:17:46.645 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe]' failed (7.211 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:75: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel variants fehlt"
+2026-12-07 13:17:53.857 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle]' failed (7.177 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:18:01.044 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute]' failed (6.906 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:18:07.944 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart]' failed (6.952 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:18:14.892 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht]' failed (6.873 seconds).
+Test Suite 'KetteZielStufeUITests' failed at 2026-12-07 13:18:21.749.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:18:21.750.
+Test Suite 'Selected tests' failed at 2026-12-07 13:18:21.751.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:59: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout] : failed: caught error: "ChainDelivery: zusatz-s8-bewegung-am-tag.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s8-bewegung-am-tag.json"
+2026-12-07 13:17:08.148 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout]' failed (10.983 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:59: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht] : failed: caught error: "ChainDelivery: zusatz-s8-bewegung-am-tag.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s8-bewegung-am-tag.json"
+2026-12-07 13:17:18.165 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht]' failed (7.128 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:75: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel variants fehlt"
+2026-12-07 13:17:25.273 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile]' failed (6.926 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:59: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker] : failed: caught error: "ChainDelivery: zusatz-s8-noalc.json: Datei fehlt unter /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/Contracts/deliveries/vertrag/zusatz-s8-noalc.json"
+2026-12-07 13:17:32.207 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker]' failed (7.581 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:17:39.789 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe]' failed (6.862 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:17:46.645 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe]' failed (7.211 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:75: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel variants fehlt"
+2026-12-07 13:17:53.857 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle]' failed (7.177 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:18:01.044 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute]' failed (6.906 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:18:07.944 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart]' failed (6.952 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/ChainDelivery.swift:105: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht] : failed: caught error: "ChainDelivery: s8-meditation-einueben.json: Schluessel delivery fehlt oder ist kein Objekt"
+2026-12-07 13:18:14.892 xcodebuild[5125:134188856] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht]' failed (6.873 seconds).
+Test Suite 'KetteZielStufeUITests' failed at 2026-12-07 13:18:21.749.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 13:18:21.750.
+Test Suite 'Selected tests' failed at 2026-12-07 13:18:21.751.
+
+EXIT=1

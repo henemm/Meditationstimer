@@ -58,7 +58,9 @@ final class KarteWocheAnnahmeTests: XCTestCase {
     private func readCard(_ file: String, dir: String = "valid") throws -> ClaudeCard {
         let raw = try CardTestSupport.rawDelivery(file, dir: dir)
         let d = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
-        guard case .tracker(let t) = try XCTUnwrap(d.items.first, file) else { throw XCTSkip("\(file): kein Tracker") }
+        guard case .tracker(let t) = try XCTUnwrap(d.items.first, file) else {
+            XCTFail("\(file): kein Tracker"); throw ClaudeDeliveryError(code: "TEST", reason: "\(file): kein Tracker")
+        }
         return try XCTUnwrap(t.card, "\(file): keine Karte")
     }
 

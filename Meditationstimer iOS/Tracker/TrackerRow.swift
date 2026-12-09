@@ -123,6 +123,8 @@ struct TrackerRow: View {
 
             // Row 3: Today's status
             levelStatusView
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("trackerStatus_\(tracker.trackingMode.rawValue)")   // #233
         }
         .padding(.vertical, 4)
     }
@@ -171,6 +173,8 @@ struct TrackerRow: View {
                     streakBadge
                 }
                 todayStatusView
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("trackerStatus_\(tracker.trackingMode.rawValue)")   // #233
             }
 
             Spacer()
@@ -450,7 +454,7 @@ struct TrackerRow: View {
                     .foregroundStyle(.white)
                     .cornerRadius(16)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.plain).accessibilityIdentifier("trackerQuickLog_awareness")
 
         case .avoidance:
             Button(action: quickLog) {
@@ -465,7 +469,7 @@ struct TrackerRow: View {
                 .foregroundStyle(.white)
                 .cornerRadius(16)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.plain).accessibilityIdentifier("trackerQuickLog_avoidance")
 
         case .levels:
             // Handled by levelQuickLogButton, this is a fallback

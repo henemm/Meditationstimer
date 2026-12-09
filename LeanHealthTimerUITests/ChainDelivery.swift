@@ -7,8 +7,9 @@
 //  `variants[name].delivery`, `update.delivery` bzw. `withdraw.delivery` als JSON-Text fuer
 //  `UITEST_CLAUDE_DELIVERY` weiter. Kein UI-Test baut eine Lieferung von Hand.
 //
-//  Einzige Aenderung gegenueber der Datei: `deliveryId` bekommt je Aufruf eine frische Kennung (wie die vorhandenen
-//  UI-Tests; die App darf eine schon verarbeitete Lieferung nicht als Duplikat ueberspringen). `itemId`, Inhalt und
+//  Einzige Aenderungen gegenueber der Datei: `deliveryId` bekommt je Aufruf eine frische Kennung (wie die vorhandenen
+//  UI-Tests; die App darf eine schon verarbeitete Lieferung nicht als Duplikat ueberspringen) und `startDate` wird in
+//  Geraetezeit gesetzt (#233, E3: `startDaysAgo` oder der Versatz der Datei ab heute). `itemId`, Inhalt und
 //  Revision bleiben, wie der Dienst sie erzeugt. Fehlt etwas, scheitert der Test mit klarer Meldung.
 //
 
@@ -24,6 +25,11 @@ struct ChainDelivery {
     struct Item {
         let json: String
         let itemId: String
+
+        /// #233 (E10, AC-G-39): Ruecknahme dieses Eintrags zum Aufraeumen, als JSON-Text: `withdraw.delivery` des Paares,
+        /// sonst aus `delivery` abgeleitet (Fassung `/1`, `kind: withdrawal`, gleiche `itemId`).
+        /// Geprueft von `KetteGeruestUITests/testAbgeleiteteRuecknahmeGleichtDemDienst`.
+        var withdrawalJSON: String = ""
     }
 
     static let kraft = "s9-kraft-dreimal-die-woche.json"
@@ -42,6 +48,8 @@ struct ChainDelivery {
     }
 
     let fileName: String
+    /// #233 Schnitt 1 (E3): Start vor n Tagen (Geraetezeit) in `base`, `variant`, `update`, `withdraw`; `nil` = Versatz der Datei ab heute.
+    let startDaysAgo: Int?
     private let root: [String: Any]
 
     static func directory(file: StaticString = #filePath) -> URL {
@@ -49,8 +57,9 @@ struct ChainDelivery {
             .appendingPathComponent("../Contracts/deliveries/vertrag").standardized
     }
 
-    init(_ fileName: String, file: StaticString = #filePath) throws {
+    init(_ fileName: String, startDaysAgo: Int? = nil, file: StaticString = #filePath) throws {
         self.fileName = fileName
+        self.startDaysAgo = startDaysAgo
         let url = ChainDelivery.directory(file: file).appendingPathComponent(fileName)
         guard let data = try? Data(contentsOf: url) else {
             throw ChainError("\(fileName): Datei fehlt unter \(url.path)")
@@ -97,6 +106,29 @@ struct ChainDelivery {
 
     // MARK: - Aufbau
 
+    /// #233 (E3): Startdatum in Geraetezeit. Mit `daysAgo` heute minus n Tage; ohne Angabe bleibt der Versatz der Datei
+    /// (Tage zwischen dem Tag von `createdAt` und `startDate`) ab heute erhalten. Nicht lesbare Werte bleiben, wie sie sind.
+    private static func movedStart(_ start: String, createdAt: String?, daysAgo: Int?) -> String {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let parse = DateFormatter()
+        parse.calendar = utc
+        parse.timeZone = utc.timeZone
+        parse.locale = Locale(identifier: "en_US_POSIX")
+        parse.dateFormat = "yyyy-MM-dd"
+        var offset = -(daysAgo ?? 0)
+        if daysAgo == nil {
+            guard let created = createdAt.flatMap({ parse.date(from: String($0.prefix(10))) }),
+                  let startDay = parse.date(from: start),
+                  let days = utc.dateComponents([.day], from: created, to: startDay).day else { return start }
+            offset = days
+        }
+        let cal = Calendar.current
+        guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: Date())) else { return start }
+        let c = cal.dateComponents([.year, .month, .day], from: day)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
     private func item(from value: Any?, at path: String) throws -> Item {
         guard var delivery = value as? [String: Any] else {
             throw ChainError("\(fileName): Schluessel \(path) fehlt oder ist kein Objekt")
@@ -106,9 +138,54 @@ struct ChainDelivery {
             throw ChainError("\(fileName): \(path).items[0].itemId fehlt")
         }
         delivery["deliveryId"] = UUID().uuidString.lowercased()
+        let createdAt = delivery["createdAt"] as? String
+        delivery["items"] = items.map { entry -> [String: Any] in
+            guard let start = entry["startDate"] as? String else { return entry }
+            var moved = entry
+            moved["startDate"] = Self.movedStart(start, createdAt: createdAt, daysAgo: startDaysAgo)
+            return moved
+        }
         guard let data = try? JSONSerialization.data(withJSONObject: delivery) else {
             throw ChainError("\(fileName): \(path) laesst sich nicht als JSON schreiben")
         }
-        return Item(json: String(decoding: data, as: UTF8.self), itemId: itemId)
+        return Item(json: String(decoding: data, as: UTF8.self), itemId: itemId,
+                    withdrawalJSON: withdrawal(itemId: itemId, from: delivery))
+    }
+
+    /// #233 (E10): Ruecknahme zu `itemId` mit frischer `deliveryId`: `withdraw.delivery` des Paares, wenn sie dieser `itemId`
+    /// gilt; sonst aus `delivery` abgeleitet (Fassung `/1`, `kind: withdrawal`, `source` und `createdAt` der Lieferung).
+    private func withdrawal(itemId: String, from delivery: [String: Any]) -> String {
+        var result: [String: Any]
+        if let own = (root["withdraw"] as? [String: Any])?["delivery"] as? [String: Any],
+           let first = (own["items"] as? [[String: Any]])?.first, first["itemId"] as? String == itemId {
+            result = own
+        } else {
+            result = ["format": "hhhaven.delivery/1", "source": delivery["source"] ?? "claude",
+                      "createdAt": delivery["createdAt"] ?? "", "why": "Aufraeumen nach dem UI-Test.",
+                      "items": [["kind": "withdrawal", "itemId": itemId]]]
+        }
+        result["deliveryId"] = UUID().uuidString.lowercased()
+        guard let data = try? JSONSerialization.data(withJSONObject: result) else { return "" }
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    /// #233 (AC-G-39): eine Ruecknahme aller `itemId` aller Paare mit `delivery` (Aufraeumen im Aufbau der UI-Tests): Umschlag
+    /// wie `Item.withdrawalJSON` (Fassung `/1`, frische `deliveryId`), je `itemId` ein Eintrag `kind: withdrawal`.
+    static func withdrawalOfAllPairsJSON() -> String {
+        let ids = Array(Set(allFiles.compactMap { try? ChainDelivery($0) }.flatMap(\.allItemIds))).sorted()
+        let delivery: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(),
+                                       "source": "claude", "createdAt": "2026-12-07T10:00:00Z", "why": "Aufraeumen vor dem UI-Test.",
+                                       "items": ids.map { ["kind": "withdrawal", "itemId": $0] }]
+        guard let data = try? JSONSerialization.data(withJSONObject: delivery) else { return "" }
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    /// #233 (AC-G-39): alle `itemId` eines Paares (Grundfassung, Varianten, Aktualisierung), z. B. zum Aufraeumen.
+    var allItemIds: [String] {
+        var deliveries: [Any?] = [root["delivery"], (root["update"] as? [String: Any])?["delivery"]]
+        deliveries += ((root["variants"] as? [[String: Any]]) ?? []).map { $0["delivery"] }
+        let ids = deliveries.compactMap { ($0 as? [String: Any])?["items"] as? [[String: Any]] }
+            .flatMap { $0 }.compactMap { $0["itemId"] as? String }
+        return Array(Set(ids)).sorted()
     }
 }

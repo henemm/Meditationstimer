@@ -1,0 +1,18 @@
+START Mo.  7 Dez. 2026 19:26:13 CET
+unit exit=0 Mo.  7 Dez. 2026 19:27:20 CET
+KetteGeruestUITests exit=1 Mo.  7 Dez. 2026 19:28:11 CET
+KetteZielStufeUITests exit=1 Mo.  7 Dez. 2026 19:52:46 CET
+KetteKarteUITests exit=1 Mo.  7 Dez. 2026 20:08:38 CET
+KetteStufenplanUITests exit=0 Mo.  7 Dez. 2026 20:18:45 CET
+ChallengeBeendenUITests exit=1 Mo.  7 Dez. 2026 20:24:27 CET
+ChallengeStufenUITests exit=1 Mo.  7 Dez. 2026 20:28:42 CET
+ChallengeQuelleUITests exit=1 Mo.  7 Dez. 2026 20:42:34 CET
+ChallengeHeuteKarteUITests exit=1 Mo.  7 Dez. 2026 21:00:33 CET
+KarteFrageSkalaUITests exit=1 Mo.  7 Dez. 2026 21:14:03 CET
+ClaudeGewohnheitUITests exit=1 Mo.  7 Dez. 2026 21:16:30 CET
+HabitStripUITests exit=1 Mo.  7 Dez. 2026 21:17:56 CET
+DayDetailHabitsUITests exit=1 Mo.  7 Dez. 2026 21:19:05 CET
+testEditorSheetShowsHistoryLink exit=1 Mo.  7 Dez. 2026 21:19:56 CET
+testEditorSheetShowsIntegrationToggles exit=1 Mo.  7 Dez. 2026 21:20:47 CET
+testEditorSheetShowsHealthKitToggleForCompatibleTracker exit=1 Mo.  7 Dez. 2026 21:21:38 CET
+ENDE Mo.  7 Dez. 2026 21:21:38 CET

@@ -2,446 +2,311 @@
 //  KarteFrageSkalaUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #173 (S6, Epic #160): Karte "Frage und Skala 1-5 mit Notiz" unter "Heute" (AC-1 bis AC-5, AC-8).
-//  Spec: DOCS/specs/features/feature-173-checkin.md, ersetzt CheckInKarteUITests.
+//  #173 (S6, Epic #160): Karte "Frage und Skala 1-5 mit Notiz" unter "Heute" (AC-1 bis AC-5, AC-8).
+//  TDD RED #233 (zweite rote Phase, AC-G-39, AC-G-46): auf die Kette umgebaut. Die Klasse erbt von `KetteUITestCase`,
+//  jede Lieferung kommt ueber `ChainDelivery` aus einem Paar unter Contracts/deliveries/vertrag/, es wird keine Sprache
+//  erzwungen und nie ueber festen Text gesucht: Kennungen, ihre Werte und gelieferte Daten (Frage, Name aus dem Paar).
 //  Aufruf: ./Scripts/run-uitests.sh KarteFrageSkalaUITests/<Methode>
 //
-//  Anlegen NUR per Lieferung: Startargument `uitest-claude-apply`, `UITEST_CLAUDE_DELIVERY` = Beispieldatei aus
-//  Contracts/deliveries/valid/ (deliveryId und itemId je Lauf neu, beim Abendrueckblick startDate = heute).
-//  Kein Vorlagen-Weg, kein Bearbeiten. Tab-Knoepfe haben keine Kennung: positionsbasiert (2 = Tracker, 3 = Kalender).
-//  Challenge-Rahmen liegen in UserDefaults und werden im tearDown per Ruecknahme geloest.
+//  Paare: s6-schlaf-check (tracker_create, Skala mit Notiz), zusatz-s6-dankbarkeit (tracker_create, Notiz),
+//  zusatz-s6-abendrueckblick (challenge_create, Fragen). Neue Werte und Kennungen aus GREEN: Wert von `challengeDoneState`
+//  (Skalenzahl), Wert `filled` an `dayDetail.habitValue.<uuid>`, `challengeMenuEnd_<itemId>`.
 //
 
 import XCTest
 
-final class KarteFrageSkalaUITests: XCTestCase {
-    var app: XCUIApplication!
-    private var challengeIds: [String] = []
-    private let schlafFrage = "Wie erholt bist du aufgewacht?"
-    private let dankFrage = "Wofür bist du heute dankbar?"
-    private let ersteAbendFrage = "Was hat dich heute zum Lächeln gebracht?"
+final class KarteFrageSkalaUITests: KetteUITestCase {
 
-    override func setUpWithError() throws {
-        continueAfterFailure = false
-        app = XCUIApplication()
+    private let schlaf = "s6-schlaf-check.json"
+    private let dankbar = "zusatz-s6-dankbarkeit.json"
+    private let abend = "zusatz-s6-abendrueckblick.json"
+
+    private let questionId = "challengeQuestionText"
+    private let noteId = "challengeInlineNote"
+    private let doneNoteId = "challengeDoneNote"
+    private let todaySectionId = "challengeTodaySection"
+
+    // MARK: - Lieferungen und Schritte
+
+    /// Startet mit dem Schlaf-Check aus dem Paar und wartet auf die Karte.
+    private func startSchlafCheck() throws -> ChainDelivery.Item {
+        let d = try ChainDelivery(schlaf, startDaysAgo: 0).base()
+        start(d)
+        waitForCard(d)
+        return d
     }
 
-    override func tearDown() {
-        for id in challengeIds {
-            if app.state != .notRunning { app.terminate() }
-            launch(delivery: withdrawalJSON(itemId: id), diskStore: false, reset: false)
-            _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
-            app.terminate()
-        }
-        challengeIds = []
-        super.tearDown()
+    /// Text der ersten Frage der gelieferten Challenge (`stages[0].content.impulses[0].text`).
+    private func firstQuestion(_ d: ChainDelivery.Item) -> String {
+        let stages = itemDict(d)["stages"] as? [[String: Any]] ?? []
+        let content = stages.first?["content"] as? [String: Any]
+        let impulses = content?["impulses"] as? [[String: Any]] ?? []
+        return impulses.first?["text"] as? String ?? ""
     }
 
-    // MARK: - Lieferungen aus den Beispieldateien
+    private func scale(_ d: ChainDelivery.Item, _ n: Int) -> XCUIElement { inCard(d, "\(checkinScalePrefix)\(n)") }
 
-    private func json(_ object: Any) -> String {
-        String(decoding: try! JSONSerialization.data(withJSONObject: object), as: UTF8.self)
+    private func tapScale(_ d: ChainDelivery.Item, _ n: Int) {
+        let button = scale(d, n)
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "\(checkinScalePrefix)\(n) fehlt")
+        button.tap()
     }
 
-    private func today() -> String {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
-    }
-
-    /// Beispieldatei aus valid/ als Lieferung; deliveryId und itemId tragen je Lauf ein Suffix.
-    private func sample(_ file: String, filePath: StaticString = #filePath) -> (json: String, itemId: String) {
-        let url = URL(fileURLWithPath: "\(filePath)").deletingLastPathComponent()
-            .appendingPathComponent("../Contracts/deliveries/valid/\(file)").standardized
-        let data = try! Data(contentsOf: url)
-        var root = try! JSONSerialization.jsonObject(with: data) as! [String: Any]
-        var delivery = root["delivery"] as! [String: Any]
-        delivery["deliveryId"] = UUID().uuidString.lowercased()
-        var items = delivery["items"] as! [[String: Any]]
-        let suffix = String(UUID().uuidString.prefix(6)).lowercased()
-        let itemId = "\(items[0]["itemId"] as! String)-\(suffix)"
-        items[0]["itemId"] = itemId
-        if items[0]["kind"] as? String == "challenge" {
-            items[0]["startDate"] = today()
-            challengeIds.append(itemId)
-        }
-        delivery["items"] = items
-        root["delivery"] = delivery
-        return (json(delivery), itemId)
-    }
-
-    private func withdrawalJSON(itemId: String) -> String {
-        json(["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-              "createdAt": "2026-12-06T11:15:00Z", "why": "UI-Test Ruecknahme",
-              "items": [["kind": "withdrawal", "itemId": itemId]]])
-    }
-
-    // MARK: - Start und Navigation
-
-    private func launch(delivery: String?, diskStore: Bool = false, reset: Bool = false) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
-        if diskStore { app.launchArguments.append("uitest-disk-store") }
-        if reset { app.launchArguments.append("uitest-reset-store") }
-        app.launchEnvironment = [:]
-        if let delivery {
-            app.launchArguments.append("uitest-claude-apply")
-            app.launchEnvironment["UITEST_CLAUDE_DELIVERY"] = delivery
-        }
-        app.launch()
-    }
-
-    private func tab(_ index: Int) -> XCUIElement {
-        XCTAssertEqual(app.tabBars.buttons.count, 4, "Erwartet 4 Tabs")
-        return app.tabBars.buttons.element(boundBy: index)
-    }
-
-    private func openTrackerTab() {
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
-        app.dismissHealthSheetIfAny()
-        tab(2).tap()
-    }
-
-    /// Startet mit der Beispieldatei und wartet auf die Karte.
-    @discardableResult
-    private func start(_ file: String, diskStore: Bool = false, reset: Bool = false) -> String {
-        let s = sample(file)
-        launch(delivery: s.json, diskStore: diskStore, reset: reset)
-        openTrackerTab()
-        let c = card()
-        XCTAssertTrue(c.waitForExistence(timeout: 20), "Karte challengeCard_… fehlt (Lieferung angenommen?)")
-        return s.itemId
-    }
-
-    private func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
-
-    private func cards(prefix: String) -> XCUIElementQuery {
-        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
-    }
-
-    /// Karte eines Karten-Trackers (Kennung `challengeCard_card-<itemId>`).
-    private func card() -> XCUIElement { cards(prefix: "challengeCard_card-").firstMatch }
-
-    private func inCard(_ id: String) -> XCUIElement { card().descendants(matching: .any)[id].firstMatch }
-
-    private func scale(_ n: Int) -> XCUIElement { inCard("checkinScale_\(n)") }
-
-    private func tapScale(_ n: Int) {
-        let b = scale(n)
-        XCTAssertTrue(b.waitForExistence(timeout: 10), "checkinScale_\(n) fehlt")
-        b.tap()
-    }
-
-    private func typeNote(_ text: String, in query: () -> XCUIElement) {
-        let field = query()
-        XCTAssertTrue(field.waitForExistence(timeout: 10), "Notizfeld fehlt")
+    private func typeNote(_ d: ChainDelivery.Item, _ text: String) {
+        let field = inCard(d, noteId)
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "\(noteId) fehlt")
         field.tap()
         field.typeText(text)
     }
 
-    private func complete(in query: () -> XCUIElement) {
-        let button = query()
-        XCTAssertTrue(button.waitForExistence(timeout: 10), "Abschliessen fehlt")
+    private func tapComplete(_ d: ChainDelivery.Item) {
+        let button = inCard(d, completeButtonId)
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "\(completeButtonId) fehlt")
         if !button.isHittable { app.swipeUp() }
         button.tap()
     }
 
-    private func waitUntilGone(_ element: XCUIElement, timeout: TimeInterval = 10) -> Bool {
-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
-        return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
+    /// Wartet auf "Erledigt" und gibt den Wert der Kennung zurueck (Skalenzahl, Tabelle "Kennungen fuer Tests").
+    private func doneValue(_ d: ChainDelivery.Item) -> String {
+        let done = inCard(d, doneStateId)
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "\(doneStateId) fehlt")
+        return done.value as? String ?? ""
     }
 
-    private func dayCellID(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = Calendar.current.timeZone
-        f.dateFormat = "yyyy-MM-dd"
-        return "calendar.day.\(f.string(from: date))"
-    }
-
-    private func openCalendarToday() {
-        tab(3).tap()
-        app.dismissHealthSheetIfAny()
-        let cell = el(dayCellID(Date()))
-        XCTAssertTrue(cell.waitForExistence(timeout: 15), "Tageszelle fehlt")
-        cell.tap()
-    }
-
-    private func habitValues(_ label: String) -> XCUIElement {
-        app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'dayDetail.habitValue.' AND label == %@", label)).firstMatch
+    /// Die auf der Karte gezeigte Notiz enthaelt den eingegebenen Text (Anfuehrungszeichen bildet die App).
+    private func assertDoneNote(_ d: ChainDelivery.Item, contains text: String) {
+        let note = inCard(d, doneNoteId)
+        XCTAssertTrue(note.waitForExistence(timeout: 10), "\(doneNoteId) fehlt nach dem Abschliessen")
+        XCTAssertTrue(note.label.contains(text), "Notiz der Karte zeigt die Eingabe nicht: '\(note.label)'")
     }
 
     // MARK: - AC-1 Lieferprobe
 
-    /// Verhalten (AC-1): Der gelieferte Schlaf-Check steht ohne weiteres Zutun als Karte unter "Heute": Frage, "täglich",
-    /// Zahlen 1 bis 5, Notizfeld, Abschliessen; die Frage steht nur einmal im Reiter (nicht zusaetzlich in der Liste).
+    /// Verhalten (AC-1): Der gelieferte Schlaf-Check steht ohne weiteres Zutun als Karte unter "Heute": gelieferte Frage,
+    /// Tagesangabe, Zahlen 1 bis 5, Notizfeld, Abschliessen; die Frage steht nur einmal im Reiter (nicht zusaetzlich in der Liste).
     func testSchlafCheckErscheintAlsKarteUnterHeute() throws {
-        start("tracker-schlaf-check.json")
-        XCTAssertTrue(el("challengeTodaySection").waitForExistence(timeout: 10), "Ueberschrift Heute fehlt")
+        let d = try startSchlafCheck()
+        let frage = delivered(d, "text")
+        XCTAssertTrue(el(todaySectionId).waitForExistence(timeout: 10), "\(todaySectionId) fehlt")
 
-        let question = inCard("challengeQuestionText")
-        XCTAssertTrue(question.waitForExistence(timeout: 10), "Frage fehlt")
-        XCTAssertEqual(question.label, schlafFrage)
-        XCTAssertEqual(inCard("challengeDayLabel").label, "täglich")
-        for n in 1...5 { XCTAssertTrue(scale(n).exists, "checkinScale_\(n) fehlt") }
-        let note = inCard("challengeInlineNote")
-        let button = inCard("challengeCompleteButton")
-        XCTAssertTrue(note.exists, "Notizfeld fehlt")
-        XCTAssertTrue(button.exists, "Abschliessen fehlt")
-        XCTAssertLessThan(question.frame.maxY, scale(1).frame.minY + 1, "Frage steht nicht ueber der Zahlenreihe")
-        XCTAssertLessThan(scale(1).frame.maxY, note.frame.minY + 1, "Zahlenreihe steht nicht ueber dem Notizfeld")
+        let question = inCard(d, questionId)
+        XCTAssertTrue(question.waitForExistence(timeout: 10), "\(questionId) fehlt")
+        XCTAssertEqual(question.label, frage, "Frage der Karte weicht von der Lieferung ab")
+        XCTAssertTrue(inCard(d, dayLabelId).exists, "\(dayLabelId) fehlt an der Karte")
+        for n in 1...5 { XCTAssertTrue(scale(d, n).exists, "\(checkinScalePrefix)\(n) fehlt") }
+        let note = inCard(d, noteId)
+        let button = inCard(d, completeButtonId)
+        XCTAssertTrue(note.exists, "\(noteId) fehlt")
+        XCTAssertTrue(button.exists, "\(completeButtonId) fehlt")
+        XCTAssertLessThan(question.frame.maxY, scale(d, 1).frame.minY + 1, "Frage steht nicht ueber der Zahlenreihe")
+        XCTAssertLessThan(scale(d, 1).frame.maxY, note.frame.minY + 1, "Zahlenreihe steht nicht ueber dem Notizfeld")
         XCTAssertLessThan(note.frame.maxY, button.frame.minY + 1, "Notizfeld steht nicht ueber Abschliessen")
 
-        let count = app.staticTexts.matching(NSPredicate(format: "label == %@", schlafFrage)).count
+        let count = app.staticTexts.matching(NSPredicate(format: "label == %@", frage)).count
         XCTAssertEqual(count, 1, "Die Frage darf nur einmal im Reiter stehen (nicht zusaetzlich in der Liste)")
     }
 
     // MARK: - AC-2 Antwort
 
-    /// Verhalten (AC-2): 4 ohne Notiz abschliessen zeigt "✓ 4 von 5" ohne Notiz; die Antwort am selben Tag mit Notiz
-    /// ergaenzen zeigt die Notiz, die 4 bleibt.
+    /// Verhalten (AC-2): 4 ohne Notiz abschliessen zeigt "Erledigt" mit der 4 und ohne Notiz; die Antwort am selben Tag mit
+    /// Notiz ergaenzen zeigt die Notiz, die 4 bleibt.
     func testAntwortVierOhneNotizUndNotizSpaeter() throws {
-        start("tracker-schlaf-check.json")
-        tapScale(4)
-        complete { self.inCard("challengeCompleteButton") }
+        let d = try startSchlafCheck()
+        tapScale(d, 4)
+        tapComplete(d)
 
-        let done = inCard("challengeDoneState")
-        XCTAssertTrue(done.waitForExistence(timeout: 10), "Erledigt fehlt")
-        XCTAssertEqual(done.label, "✓ 4 von 5")
-        XCTAssertFalse(inCard("challengeDoneNote").exists, "Ohne Eingabe darf keine Notiz stehen")
-        XCTAssertFalse(scale(4).exists, "Zahlenreihe muss nach dem Abschliessen weg sein")
-        XCTAssertFalse(inCard("challengeInlineNote").exists, "Notizfeld muss weg sein")
+        XCTAssertEqual(doneValue(d), "4", "Wert von \(doneStateId) nach der Antwort 4")
+        XCTAssertFalse(inCard(d, doneNoteId).exists, "Ohne Eingabe darf keine Notiz stehen")
+        XCTAssertFalse(scale(d, 4).exists, "Zahlenreihe muss nach dem Abschliessen weg sein")
+        XCTAssertFalse(inCard(d, noteId).exists, "Notizfeld muss weg sein")
 
-        done.tap()
-        XCTAssertTrue(scale(4).waitForExistence(timeout: 10), "Zahlenreihe muss wieder da sein")
-        XCTAssertTrue(scale(4).isSelected, "Bisherige Zahl 4 muss vorgewaehlt sein")
-        typeNote("Der Kopf war klar.") { self.inCard("challengeInlineNote") }
-        complete { self.inCard("challengeCompleteButton") }
+        inCard(d, doneStateId).tap()
+        XCTAssertTrue(scale(d, 4).waitForExistence(timeout: 10), "Zahlenreihe muss wieder da sein")
+        XCTAssertTrue(scale(d, 4).isSelected, "Bisherige Zahl 4 muss vorgewaehlt sein")
+        typeNote(d, "Der Kopf war klar.")
+        tapComplete(d)
 
-        XCTAssertEqual(inCard("challengeDoneState").label, "✓ 4 von 5")
-        let doneNote = inCard("challengeDoneNote")
-        XCTAssertTrue(doneNote.waitForExistence(timeout: 5), "Notiz fehlt")
-        XCTAssertEqual(doneNote.label, "„Der Kopf war klar.“")
-        XCTAssertEqual(cards(prefix: "challengeCard_card-").count, 1)
+        XCTAssertEqual(doneValue(d), "4", "Die 4 muss nach dem Ergaenzen der Notiz bleiben")
+        assertDoneNote(d, contains: "Der Kopf war klar.")
+        XCTAssertEqual(allCards().count, 1, "Es darf nur eine Karte unter Heute stehen")
     }
 
     /// Verhalten (AC-2): Die Antwort (4 und Notiz) ueberlebt einen Neustart mit demselben Speicher, ohne neue Lieferung.
     func testAntwortUeberstehtNeustart() throws {
-        start("tracker-schlaf-check.json", diskStore: true, reset: true)
-        tapScale(4)
-        typeNote("Lange geschlafen.") { self.inCard("challengeInlineNote") }
-        complete { self.inCard("challengeCompleteButton") }
-        XCTAssertTrue(inCard("challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
-        app.terminate()
+        let d = try startSchlafCheck()
+        tapScale(d, 4)
+        typeNote(d, "Lange geschlafen.")
+        tapComplete(d)
+        XCTAssertTrue(inCard(d, doneStateId).waitForExistence(timeout: 10), "\(doneStateId) fehlt")
 
-        launch(delivery: nil, diskStore: true, reset: false)
-        openTrackerTab()
-        XCTAssertTrue(card().waitForExistence(timeout: 20), "Karte muss nach dem Neustart da sein")
-        let done = inCard("challengeDoneState")
-        XCTAssertTrue(done.waitForExistence(timeout: 10), "Erledigt fehlt nach Neustart")
-        XCTAssertEqual(done.label, "✓ 4 von 5")
-        XCTAssertEqual(inCard("challengeDoneNote").label, "„Lange geschlafen.“")
+        restart()
+        waitForCard(d)
+        XCTAssertEqual(doneValue(d), "4", "Wert von \(doneStateId) nach dem Neustart")
+        assertDoneNote(d, contains: "Lange geschlafen.")
     }
 
     /// Verhalten (AC-2, Nutzenbeweis): Ohne gewaehlte Zahl ist Abschliessen aus; Tippen auf 4 waehlt nur aus
     /// und speichert nichts, erst Abschliessen speichert.
     func testCompleteDisabledWithoutScale() throws {
-        start("tracker-schlaf-check.json")
-        let button = inCard("challengeCompleteButton")
-        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        let d = try startSchlafCheck()
+        let button = inCard(d, completeButtonId)
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "\(completeButtonId) fehlt")
         XCTAssertFalse(button.isEnabled, "Ohne Zahl muss Abschliessen deaktiviert sein")
 
-        tapScale(4)
+        tapScale(d, 4)
         XCTAssertTrue(button.isEnabled, "Mit Zahl muss Abschliessen aktiv sein")
-        XCTAssertFalse(inCard("challengeDoneState").exists, "Tippen auf eine Zahl speichert nicht")
+        XCTAssertFalse(inCard(d, doneStateId).exists, "Tippen auf eine Zahl speichert nicht")
     }
 
     /// Verhalten (AC-2, Nutzenbeweis): Es ist immer nur eine Zahl gewaehlt; Tippen auf 2 loest die 4 ab.
     func testSelectedScaleHasOnlyOneSelected() throws {
-        start("tracker-schlaf-check.json")
-        tapScale(4)
-        XCTAssertTrue(scale(4).isSelected, "4 muss ausgewaehlt sein")
-        for n in [1, 2, 3, 5] { XCTAssertFalse(scale(n).isSelected, "\(n) darf nicht ausgewaehlt sein") }
-        tapScale(2)
-        XCTAssertTrue(scale(2).isSelected, "2 muss ausgewaehlt sein")
-        XCTAssertFalse(scale(4).isSelected, "4 darf nach Wechsel auf 2 nicht mehr ausgewaehlt sein")
+        let d = try startSchlafCheck()
+        tapScale(d, 4)
+        XCTAssertTrue(scale(d, 4).isSelected, "4 muss ausgewaehlt sein")
+        for n in [1, 2, 3, 5] { XCTAssertFalse(scale(d, n).isSelected, "\(n) darf nicht ausgewaehlt sein") }
+        tapScale(d, 2)
+        XCTAssertTrue(scale(d, 2).isSelected, "2 muss ausgewaehlt sein")
+        XCTAssertFalse(scale(d, 4).isSelected, "4 darf nach Wechsel auf 2 nicht mehr ausgewaehlt sein")
     }
 
     // MARK: - AC-3 Frage-Tage
 
-    /// Verhalten (AC-3): Der gelieferte Abendrueckblick zeigt unter "Heute" die Frage des Tages (die erste der 14)
+    /// Verhalten (AC-3): Der gelieferte Abendrueckblick zeigt unter "Heute" die Frage des Tages (die erste der Lieferung)
     /// mit Notizfeld; mit Notiz abschliessen zeigt die Notiz auf der Karte.
     func testAbendrueckblickZeigtFrageDesTages() throws {
-        let s = sample("challenge-abendrueckblick.json")
-        launch(delivery: s.json)
-        openTrackerTab()
-        let c = el("challengeCard_\(s.itemId)")
-        XCTAssertTrue(c.waitForExistence(timeout: 20), "Karte des Abendrueckblicks fehlt")
+        let d = try ChainDelivery(abend, startDaysAgo: 0).base()
+        let frage = firstQuestion(d)
+        XCTAssertFalse(frage.isEmpty, "Lieferung traegt keine erste Frage")
+        start(d)
+        waitForCard(d)
 
-        let question = c.descendants(matching: .any)["challengeQuestionText"].firstMatch
-        XCTAssertTrue(question.waitForExistence(timeout: 10), "Frage fehlt")
-        XCTAssertEqual(question.label, ersteAbendFrage)
-        let field = c.descendants(matching: .any)["challengeInlineNote"].firstMatch
-        XCTAssertTrue(field.exists, "Notizfeld fehlt")
-        field.tap()
-        field.typeText("Der Kaffee am Morgen.")
-        complete { c.descendants(matching: .any)["challengeCompleteButton"].firstMatch }
+        let question = inCard(d, questionId)
+        XCTAssertTrue(question.waitForExistence(timeout: 10), "\(questionId) fehlt")
+        XCTAssertEqual(question.label, frage, "Frage des Tages weicht von der Lieferung ab")
+        XCTAssertTrue(inCard(d, noteId).exists, "\(noteId) fehlt")
+        typeNote(d, "Der Kaffee am Morgen.")
+        tapComplete(d)
 
-        let note = c.descendants(matching: .any)["challengeDoneNote"].firstMatch
-        XCTAssertTrue(note.waitForExistence(timeout: 10), "Notiz fehlt nach dem Abschliessen")
-        XCTAssertEqual(note.label, "„Der Kaffee am Morgen.“")
+        assertDoneNote(d, contains: "Der Kaffee am Morgen.")
     }
 
     // MARK: - AC-4 dritter Inhalt
 
-    /// Verhalten (AC-4): Dankbarkeit mit Notiz: Karte mit Frage und Notizfeld, keine Zahlenreihe; Notiz abschliessen zeigt sie.
+    /// Verhalten (AC-4): Dankbarkeit mit Notiz: Karte mit gelieferter Frage und Notizfeld, keine Zahlenreihe; Notiz
+    /// abschliessen zeigt sie.
     func testDankbarkeitMitNotizSchliesstAb() throws {
-        start("tracker-dankbarkeit.json")
-        XCTAssertEqual(inCard("challengeQuestionText").label, dankFrage)
-        XCTAssertTrue(inCard("challengeInlineNote").exists, "Notizfeld fehlt")
-        XCTAssertFalse(scale(1).exists, "Bei Antwort Notiz darf es keine Zahlenreihe geben")
+        let d = try ChainDelivery(dankbar, startDaysAgo: 0).base()
+        start(d)
+        waitForCard(d)
+        let question = inCard(d, questionId)
+        XCTAssertTrue(question.waitForExistence(timeout: 10), "\(questionId) fehlt")
+        XCTAssertEqual(question.label, delivered(d, "text"), "Frage der Karte weicht von der Lieferung ab")
+        XCTAssertTrue(inCard(d, noteId).exists, "\(noteId) fehlt")
+        XCTAssertFalse(scale(d, 1).exists, "Bei Antwort Notiz darf es keine Zahlenreihe geben")
 
-        typeNote("Für die Ruhe am Abend.") { self.inCard("challengeInlineNote") }
-        complete { self.inCard("challengeCompleteButton") }
+        typeNote(d, "Die Ruhe am Abend.")
+        tapComplete(d)
 
-        let note = inCard("challengeDoneNote")
-        XCTAssertTrue(note.waitForExistence(timeout: 10), "Notiz fehlt nach dem Abschliessen")
-        XCTAssertEqual(note.label, "„Für die Ruhe am Abend.“")
+        assertDoneNote(d, contains: "Die Ruhe am Abend.")
     }
 
-    // MARK: - AC-5 Wortlaut
+    // MARK: - AC-5 Aufbau der Karte
 
-    /// Verhalten (AC-5): Genau der freigegebene Wortlaut: "täglich", Knoepfe "1" bis "5", Platzhalter "Notiz …",
-    /// "Abschließen", nach der Antwort "✓ 4 von 5".
+    /// Verhalten (AC-5): Die Skala-Karte traegt Tagesangabe, die Knoepfe 1 bis 5 (jeder mit seiner Zahl), Notizfeld und
+    /// Abschliessen; nach der Antwort 4 traegt "Erledigt" die 4. Geprueft ueber Kennungen, Zahlen und Werte; der Wortlaut
+    /// der App-Texte ist kein Gegenstand eines UI-Tests mehr (E11).
     func testWortlautKarteSkala() throws {
-        start("tracker-schlaf-check.json")
-        XCTAssertEqual(inCard("challengeDayLabel").label, "täglich")
-        for n in 1...5 { XCTAssertEqual(scale(n).label, "\(n)", "Beschriftung von checkinScale_\(n)") }
-        XCTAssertEqual(inCard("challengeInlineNote").placeholderValue, "Notiz …")
-        XCTAssertEqual(inCard("challengeCompleteButton").label, "Abschließen")
-        tapScale(4)
-        complete { self.inCard("challengeCompleteButton") }
-        XCTAssertEqual(inCard("challengeDoneState").label, "✓ 4 von 5")
+        let d = try startSchlafCheck()
+        XCTAssertTrue(inCard(d, dayLabelId).exists, "\(dayLabelId) fehlt an der Karte")
+        for n in 1...5 {
+            XCTAssertEqual(digits(in: scale(d, n).label), [n], "Zahl am Knopf \(checkinScalePrefix)\(n)")
+        }
+        XCTAssertTrue(inCard(d, noteId).exists, "\(noteId) fehlt")
+        XCTAssertTrue(inCard(d, completeButtonId).exists, "\(completeButtonId) fehlt")
+        tapScale(d, 4)
+        tapComplete(d)
+        XCTAssertEqual(doneValue(d), "4", "Wert von \(doneStateId) nach der Antwort 4")
     }
 
-    /// Verhalten (AC-5): Das Kalender-Tagesblatt zeigt heute den Schlaf-Check mit "4 von 5" und der Notiz in Anfuehrungszeichen.
+    /// Verhalten (AC-5): Das Kalender-Tagesblatt zeigt heute den Schlaf-Check als gefuellte Zeile mit dem gelieferten Namen,
+    /// den Zahlen 4 und 5 und der Notiz.
     func testTagesblattZeigtNVonFuenfUndNotiz() throws {
-        start("tracker-schlaf-check.json")
-        tapScale(4)
-        typeNote("Lange geschlafen.") { self.inCard("challengeInlineNote") }
-        complete { self.inCard("challengeCompleteButton") }
-        XCTAssertTrue(inCard("challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
+        let d = try startSchlafCheck()
+        tapScale(d, 4)
+        typeNote(d, "Lange geschlafen.")
+        tapComplete(d)
+        XCTAssertTrue(inCard(d, doneStateId).waitForExistence(timeout: 10), "\(doneStateId) fehlt")
 
         openCalendarToday()
-        let value = habitValues("4 von 5")
-        XCTAssertTrue(value.waitForExistence(timeout: 10), "Wert '4 von 5' fehlt im Tagesblatt")
-        let uuid = value.identifier.replacingOccurrences(of: "dayDetail.habitValue.", with: "")
-        XCTAssertTrue(el("dayDetail.habitRow.\(uuid)").exists, "Zeile der Karte fehlt")
-        XCTAssertTrue(app.staticTexts["Schlaf-Check"].exists, "Trackername als Zeilenname fehlt")
-        let note = el("dayDetail.habitNote.\(uuid)")
-        XCTAssertTrue(note.waitForExistence(timeout: 5), "Notiz fehlt")
-        XCTAssertEqual(note.label, "„Lange geschlafen.“")
+        let uuid = habitUUID(d)
+        let value = habitValue(d)
+        XCTAssertEqual(valueText(value), "filled", "Wert der Wertzeile nach einer Antwort")
+        XCTAssertEqual(digits(in: value.label), [4, 5], "Wertzeile zeigt nicht die Antwort 4 auf der Skala bis 5: '\(value.label)'")
+        let note = el(habitNotePrefix + uuid)
+        XCTAssertTrue(note.waitForExistence(timeout: 5), "Notiz fehlt im Tagesblatt")
+        XCTAssertTrue(note.label.contains("Lange geschlafen."), "Notiz im Tagesblatt zeigt die Eingabe nicht: '\(note.label)'")
     }
 
-    // MARK: - AC-8 Loeschen, keine Vorlage
+    // MARK: - AC-8 Loeschen, kein Bearbeiten
 
-    /// Oeffnet das Menue der Karte und waehlt "Löschen"; danach steht die Rueckfrage "Tracker löschen?" da.
-    @discardableResult
-    private func openDeleteQuestion() -> CGRect? {
-        let menu = cards(prefix: "challengeMenu_card-").firstMatch
-        XCTAssertTrue(menu.waitForExistence(timeout: 10), "Menue challengeMenu_card-… fehlt an der Karte")
-        menu.tap()
-        let entry = app.buttons["Löschen"].firstMatch
-        XCTAssertTrue(entry.waitForExistence(timeout: 10), "Menueeintrag 'Löschen' fehlt")
-        let frame = entry.frame
-        entry.tap()
-        XCTAssertTrue(app.staticTexts["Tracker löschen?"].waitForExistence(timeout: 10), "Rueckfrage 'Tracker löschen?' fehlt")
-        return frame
-    }
-
-    /// Verhalten (AC-8, K7): Keine Vorlage "Check-in" in "Tracker hinzufuegen", kein "•••"-Knopf `checkinMenu`
-    /// auf der Karte, und das Menue der Karte oeffnet kein Bearbeiten-Blatt.
+    /// Verhalten (AC-8, K7): Kein "•••"-Knopf `checkinMenu` auf der Karte; das Menue der Karte traegt den Eintrag zum
+    /// Loeschen und oeffnet kein Bearbeiten-Blatt. (Keine Vorlage "Check-in": Unit `testPresetsContainNoCheckIn`, AC-G-46.)
     func testKeineVorlageCheckInUndKeinBearbeitenBlatt() throws {
-        start("tracker-schlaf-check.json")
+        let d = try startSchlafCheck()
         XCTAssertFalse(el("checkinMenu").exists, "Es darf keinen •••-Knopf checkinMenu geben")
-        let menu = cards(prefix: "challengeMenu_card-").firstMatch
-        XCTAssertTrue(menu.waitForExistence(timeout: 10), "Menue der Karte fehlt")
-        menu.tap()
-        XCTAssertTrue(app.buttons["Löschen"].firstMatch.waitForExistence(timeout: 10), "Menue zeigt kein 'Löschen'")
+        openCardMenu(d)
+        let entry = el(cardMenuDeleteId(d))
+        XCTAssertTrue(entry.waitForExistence(timeout: 10), "Menueeintrag \(cardMenuDeleteId(d)) fehlt")
         XCTAssertFalse(el("trackerEditor.nameField").exists, "Das Menue darf kein Bearbeiten-Blatt oeffnen")
+        XCTAssertFalse(el(trackerEditorDoneId).exists, "Das Menue darf keinen Editor oeffnen")
         app.dismissQuestionBubble()
-        XCTAssertTrue(waitUntilGone(app.buttons["Löschen"].firstMatch), "Menue schliesst nicht")
-
-        let addButton = app.buttons.matching(
-            NSPredicate(format: "identifier == 'addTrackerButton' OR label == 'Add Tracker' OR label == 'Tracker hinzufügen'")
-        ).firstMatch
-        var swipes = 0
-        while !addButton.exists && swipes < 4 {
-            app.scrollViews.firstMatch.swipeUp()
-            swipes += 1
-        }
-        XCTAssertTrue(addButton.waitForExistence(timeout: 5), "addTrackerButton nicht gefunden")
-        addButton.tap()
-        XCTAssertTrue(app.staticTexts["Doomscrolling"].waitForExistence(timeout: 10), "Blatt Tracker hinzufügen fehlt")
-        let checkIn = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Check-in'"))
-        for _ in 0..<4 {
-            XCTAssertEqual(checkIn.count, 0, "Es darf keine Vorlage Check-in geben")
-            app.swipeUp()
-        }
-        XCTAssertEqual(checkIn.count, 0, "Es darf keine Vorlage Check-in geben")
+        XCTAssertTrue(waitUntilGone(entry), "Menue schliesst nicht")
+        XCTAssertTrue(card(d).exists, "Karte muss nach dem Schliessen des Menues stehen bleiben")
     }
 
-    /// Verhalten (AC-8): Menue "…" -> "Löschen" -> Rueckfrage -> "Löschen" entfernt Karte und Ueberschrift "Heute".
+    /// Verhalten (AC-8): Menue "…" -> Loeschen -> Rueckfrage -> Loeschen entfernt Karte und Abschnitt "Heute".
     func testKarteLoeschenEntferntKarteAusHeute() throws {
-        start("tracker-schlaf-check.json")
-        let frame = openDeleteQuestion()
-        let confirm = app.questionButton("Löschen", excluding: frame)
-        XCTAssertNotNil(confirm, "Roter Knopf 'Löschen' fehlt in der Rueckfrage")
-        confirm?.tap()
-
-        XCTAssertTrue(waitUntilGone(card()), "Karte muss nach dem Loeschen weg sein")
-        XCTAssertTrue(waitUntilGone(el("challengeTodaySection")), "Ohne Karte keine Ueberschrift Heute")
+        let d = try startSchlafCheck()
+        deleteCardViaMenu(d)
+        XCTAssertTrue(waitUntilGone(el(todaySectionId)), "Ohne Karte kein Abschnitt Heute (\(todaySectionId))")
     }
 
-    /// Verhalten (AC-8, Nutzenbeweis): "Löschen" in der Rueckfrage abbrechen laesst die Karte stehen.
+    /// Verhalten (AC-8, Nutzenbeweis): Die Rueckfrage abbrechen laesst die Karte stehen.
     func testKarteLoeschenAbbrechenBehaeltKarte() throws {
-        start("tracker-schlaf-check.json")
-        openDeleteQuestion()
+        let d = try startSchlafCheck()
+        openCardDeleteQuestion(d)
         app.dismissQuestionBubble()
-        XCTAssertTrue(waitUntilGone(app.staticTexts["Tracker löschen?"]), "Rueckfrage bleibt nach dem Abbruch")
-        XCTAssertTrue(card().exists, "Karte muss nach Abbruch stehen bleiben")
-        XCTAssertTrue(el("challengeTodaySection").exists)
+        XCTAssertTrue(waitUntilGone(el(cardDeleteConfirmId(d))), "Rueckfrage bleibt nach dem Abbruch")
+        XCTAssertTrue(card(d).exists, "Karte muss nach Abbruch stehen bleiben")
+        XCTAssertTrue(el(todaySectionId).exists, "\(todaySectionId) muss nach Abbruch stehen bleiben")
     }
 
-    /// Verhalten (AC-8): Challenge-Karten behalten ihr Menue: "Challenge beenden", kein "Löschen".
+    /// Verhalten (AC-8): Challenge-Karten behalten ihr Menue: Eintrag zum Beenden, keiner zum Loeschen.
     func testChallengeKarteMenueBleibtUnveraendert() throws {
-        let s = sample("challenge-abendrueckblick.json")
-        launch(delivery: s.json)
-        openTrackerTab()
-        XCTAssertTrue(el("challengeCard_\(s.itemId)").waitForExistence(timeout: 20), "Challenge-Karte fehlt")
-        let menu = el("challengeMenu_\(s.itemId)")
-        XCTAssertTrue(menu.waitForExistence(timeout: 10), "Menue der Challenge-Karte fehlt")
-        menu.tap()
-        XCTAssertTrue(app.buttons["Challenge beenden"].firstMatch.waitForExistence(timeout: 10), "'Challenge beenden' fehlt")
-        XCTAssertFalse(app.buttons["Löschen"].firstMatch.exists, "Challenge-Karte darf kein 'Löschen' haben")
+        let d = try ChainDelivery(abend, startDaysAgo: 0).base()
+        start(d)
+        waitForCard(d)
+        openCardMenu(d)
+        XCTAssertTrue(el(challengeMenuEndId(d)).waitForExistence(timeout: 10), "Menueeintrag \(challengeMenuEndId(d)) fehlt")
+        XCTAssertFalse(el(cardMenuDeleteId(d)).exists, "Challenge-Karte darf keinen Eintrag \(cardMenuDeleteId(d)) haben")
     }
 
     /// Verhalten (AC-8): Nach Antwort und Loeschen der Karte steht der Schlaf-Check nicht mehr im Tagesblatt.
     func testGeloeschteKarteHatKeineAntwortImTagesblatt() throws {
-        start("tracker-schlaf-check.json")
-        tapScale(4)
-        complete { self.inCard("challengeCompleteButton") }
-        XCTAssertTrue(inCard("challengeDoneState").waitForExistence(timeout: 10), "Erledigt fehlt")
+        let d = try startSchlafCheck()
+        let name = delivered(d, "name")
+        tapScale(d, 4)
+        tapComplete(d)
+        XCTAssertTrue(inCard(d, doneStateId).waitForExistence(timeout: 10), "\(doneStateId) fehlt")
 
-        let frame = openDeleteQuestion()
-        app.questionButton("Löschen", excluding: frame)?.tap()
-        XCTAssertTrue(waitUntilGone(card()), "Karte muss nach dem Loeschen weg sein")
+        deleteCardViaMenu(d)
 
-        openCalendarToday()
-        // Ohne Eintraege oeffnet der Kalender kein Tagesblatt (CalendarView: nur Tage mit Aktivitaet); offen oder nicht,
-        // die Antwort darf nirgends mehr stehen.
-        _ = app.staticTexts["Zusammenfassung"].firstMatch.waitForExistence(timeout: 5)
-        XCTAssertFalse(habitValues("4 von 5").exists, "Antwort '4 von 5' darf nicht mehr im Tagesblatt stehen")
-        XCTAssertFalse(app.staticTexts["Schlaf-Check"].exists, "Zeile Schlaf-Check darf nicht mehr im Tagesblatt stehen")
+        // Ohne Eintraege oeffnet der Kalender kein Tagesblatt (nur Tage mit Aktivitaet); offen oder nicht,
+        // die Zeile der geloeschten Gewohnheit darf nirgends mehr stehen.
+        tapCalendarDay(offset: 0)
+        _ = el(habitsSectionId).waitForExistence(timeout: 5)
+        XCTAssertFalse(habitRow(named: name).exists, "Zeile '\(name)' darf nicht mehr im Tagesblatt stehen")
+        XCTAssertEqual(app.staticTexts.matching(NSPredicate(format: "label == %@", name)).count, 0,
+                       "Der gelieferte Name '\(name)' darf nach dem Loeschen nicht mehr im Kalender stehen")
     }
 }

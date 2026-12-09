@@ -8,6 +8,7 @@ import { join } from "node:path";
 import type pg from "pg";
 import { migrate } from "../src/migrate.ts";
 import { listDeliveries } from "../src/deliveries.ts";
+import { putTranscript } from "../src/transcripts.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
 
@@ -93,4 +94,40 @@ test("testAbgelehnterWechselSpeichertNichts: Anzahl und Inhalt der Lieferungen b
   assert.equal(rows.length, r.before);
   assert.equal(rows.length, 1);
   assert.equal(((rows[0]!.delivery as Doc).items as Doc[])[0]!.revision, 1, "es gibt keine Revision 2");
+});
+
+// ---------- #233, zweite rote Phase (AC-G50): Nebenbefunde F004 und F006 ----------
+
+/** Verhalten: Ist die Antwortart kein Text (hier die Zahl 5), meldet der Dienst den Grund des Prüfers am Feld der Antwortart und behauptet nicht, die Antwort sei entfernt worden. */
+test("testNichtTextAntwortartMeldetPrueferGrund", async (t) => {
+  const fields = { ...fieldsOf(scaleInput()), answer: { type: 5 } };
+  const r = await createThenUpdate(t, scaleInput(), fields);
+  assert.equal(r.isError, true, `wurde angenommen: ${r.text}`);
+  assert.ok(r.text.split("\n").some((line) => line.startsWith("/items/0/answer/type (")), `Feldpfad /items/0/answer/type erwartet, Antwort: ${r.text}`);
+  assert.ok(!r.text.includes("ohne Antwort"), `falscher Grund „ohne Antwort“ in: ${r.text}`);
+  assert.ok(!r.text.includes("lässt sich nicht ändern"), `Antwortart-Wechsel gemeldet statt Prüfer-Grund: ${r.text}`);
+  assert.match(r.text, /Ausweg:/);
+  assert.equal(await count(r.pool), r.before, "nichts gespeichert");
+});
+
+/** Verhalten: Kennt der Dienst die höchste Fassung nur aus der Abschrift der App (keine eigene Lieferung), vergleicht er die Antwortart nicht und nimmt die Aktualisierung an; die App entscheidet beim Anwenden. */
+test("testAbschriftNurUebergehtDenVergleich", async (t) => {
+  const pool = await migrated(t);
+  const TRACKER_ID = "claude.wasser-n5r7t2";
+  const transcript = JSON.parse(readFileSync(join(root, "Contracts", "transcript", "v2", "valid", "full.json"), "utf8")).transcript;
+  transcript.generatedAt = new Date().toISOString();
+  // Zähler ohne Antwort, von Claude geliefert und in der App aktiv; im Dienst liegt dazu keine Lieferung.
+  transcript.trackers = [{
+    id: TRACKER_ID, name: "Wasser", symbol: "💧", type: "good", mode: "counter", dailyGoal: 6, origin: "claude", revision: 1, state: "active",
+    deliveredAt: new Date(Date.now() - 3 * 24 * 3_600_000).toISOString(),
+  }];
+  transcript.challenges = [];
+  assert.equal(await putTranscript(pool, HENNING, transcript), "stored");
+  assert.equal(await count(pool), 0, "höchste Fassung steht nur in der Abschrift");
+  const client = await connect(t, pool, HENNING);
+  // Die neue Fassung trägt eine Antwort (Skala). Gegen eine eigene Lieferung ohne Antwort wäre das ein Wechsel (testAntwortNeuHinzugekommenWirdAbgelehnt).
+  const { text, isError } = await call(client, "item_update", { itemId: TRACKER_ID, basedOnRevision: 1, why: "Anders.", fields: fieldsOf(scaleInput()) });
+  assert.equal(isError, false, `ohne eigene Lieferung gibt es keinen Vergleich der Antwortart: ${text}`);
+  assert.equal(JSON.parse(text).revision, 2);
+  assert.equal(await count(pool), 1);
 });

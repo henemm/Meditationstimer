@@ -1,0 +1,61 @@
+{
+  "description": "Bestand tracker_create, Modus Bewusstsein: Doomscrolling bemerken.",
+  "formatVersion": 2,
+  "step": "S6",
+  "area": "habits",
+  "tool": "tracker_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Doomscrolling",
+    "symbol": "📱",
+    "type": "saboteur",
+    "mode": "awareness",
+    "why": "Bemerken, wann das endlose Scrollen anfängt."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/1",
+    "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c04",
+    "source": "claude",
+    "createdAt": "2026-12-07T10:00:00Z",
+    "why": "Bemerken, wann das endlose Scrollen anfängt.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.doomscrolling-s6b4w6",
+        "revision": 1,
+        "name": "Doomscrolling",
+        "symbol": "📱",
+        "type": "saboteur",
+        "mode": "awareness"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "name-andere",
+      "change": {
+        "path": "name",
+        "value": "Grübeln"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c04",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Bemerken, wann das endlose Scrollen anfängt.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.gruebeln-s6b4w7",
+            "revision": 1,
+            "name": "Grübeln",
+            "symbol": "📱",
+            "type": "saboteur",
+            "mode": "awareness"
+          }
+        ]
+      }
+    }
+  ]
+}

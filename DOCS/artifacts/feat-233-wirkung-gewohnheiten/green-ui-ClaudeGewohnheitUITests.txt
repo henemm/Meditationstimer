@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ClaudeGewohnheitUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-08 00:43:48 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-08 00:43:48 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-08 00:43:48 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-08 00:43:49 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus]' started.
+2026-12-08 01:44:10.670 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:44:18.128 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:44:49.926 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus]' passed (45.665 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus]' started.
+2026-12-08 01:44:55.995 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:45:02.075 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:45:33.820 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus]' passed (43.734 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl]' started.
+2026-12-08 01:45:39.742 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:45:45.730 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:46:17.755 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:46:49.623 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl]' passed (76.175 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus]' started.
+2026-12-08 01:46:55.918 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:47:01.863 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:47:33.395 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus]' passed (43.666 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand]' started.
+2026-12-08 01:47:39.570 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:47:45.657 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:48:17.323 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand]' passed (43.645 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus]' started.
+2026-12-08 01:48:23.226 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:48:29.229 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:49:00.841 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus]' passed (43.606 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGelieferteGewohnheitErscheintOhneKennzeichen]' started.
+2026-12-08 01:49:06.823 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:49:12.815 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:49:45.062 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGelieferteGewohnheitErscheintOhneKennzeichen]' passed (44.280 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGewohnheitBleibtNachRuecknahmeSichtbar]' started.
+2026-12-08 01:49:51.106 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:49:57.130 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:50:26.223 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:50:57.822 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGewohnheitBleibtNachRuecknahmeSichtbar]' passed (72.656 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testVarianteDailyGoalAendertZaehlerStand]' started.
+2026-12-08 01:51:03.761 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:51:09.665 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:51:41.130 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-08 01:52:12.593 xcodebuild[28516:140208359] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testVarianteDailyGoalAendertZaehlerStand]' passed (74.857 seconds).
+Test Suite 'ClaudeGewohnheitUITests' passed at 2026-12-08 01:52:18.597.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-08 01:52:18.598.
+Test Suite 'Selected tests' passed at 2026-12-08 01:52:18.598.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Auszug aus dem vollstaendigen xcodebuild-Protokoll:
+	 Executed 9 tests, with 0 failures (0 unexpected) in 488.285 (488.294) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 488.285 (488.295) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 488.285 (488.295) seconds

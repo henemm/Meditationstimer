@@ -1,0 +1,81 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteGeruestUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-07 18:27:26 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-07 18:27:26 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 18:27:26 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-07 18:27:27 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAbgeleiteteRuecknahmeGleichtDemDienst]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:180: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAbgeleiteteRuecknahmeGleichtDemDienst] : XCTUnwrap failed: expected non-nil value of type "Dictionary<String, Any>" - Paar mit withdraw: withdrawalJSON liefert kein JSON-Objekt (Text: '')
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAbgeleiteteRuecknahmeGleichtDemDienst]' failed (1.087 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieSechzehnGewohnheitenPaare]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:173: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieSechzehnGewohnheitenPaare] : XCTAssertEqual failed: ("["zusatz-s6-bestand-zaehler.json", "zusatz-s6-bestand-ja-nein.json", "zusatz-s6-bestand-stufen.json", "zusatz-s6-bestand-bewusstsein.json", "zusatz-s6-bestand-vermeiden.json", "zusatz-s8-tracker-claude.json"]") is not equal to ("[]") - Paare fehlen im Satz (kein delivery oder Datei fehlt)
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieSechzehnGewohnheitenPaare]' failed (0.055 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:43: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery] : XCTAssertFalse failed - Dateien ohne delivery (s1-, s10-) duerfen nicht im Satz stehen
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' failed (0.043 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei]' started.
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testOhneStartDaysAgoBleibtVersatzDerDatei]' passed (0.047 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:234: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - ohne Tage: alle Einheiten heute
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:235: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - zwei Einheiten ohne Tage
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:236: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - je eine Angabe
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:237: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - je drei Angaben
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel]' failed (0.043 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId]' started.
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testStartDaysAgoSetztNurStartdatumUndDeliveryId]' passed (0.040 seconds).
+Test Suite 'KetteGeruestUITests' failed at 2026-12-07 19:27:50.259.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 19:27:50.259.
+Test Suite 'Selected tests' failed at 2026-12-07 19:27:50.260.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:180: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAbgeleiteteRuecknahmeGleichtDemDienst] : XCTUnwrap failed: expected non-nil value of type "Dictionary<String, Any>" - Paar mit withdraw: withdrawalJSON liefert kein JSON-Objekt (Text: '')
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAbgeleiteteRuecknahmeGleichtDemDienst]' failed (1.087 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:173: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieSechzehnGewohnheitenPaare] : XCTAssertEqual failed: ("["zusatz-s6-bestand-zaehler.json", "zusatz-s6-bestand-ja-nein.json", "zusatz-s6-bestand-stufen.json", "zusatz-s6-bestand-bewusstsein.json", "zusatz-s6-bestand-vermeiden.json", "zusatz-s8-tracker-claude.json"]") is not equal to ("[]") - Paare fehlen im Satz (kein delivery oder Datei fehlt)
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesEnthaeltDieSechzehnGewohnheitenPaare]' failed (0.055 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:43: error: -[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery] : XCTAssertFalse failed - Dateien ohne delivery (s1-, s10-) duerfen nicht im Satz stehen
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testAllFilesLiestDenOrdnerUndNurPaareMitDelivery]' failed (0.043 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:234: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - ohne Tage: alle Einheiten heute
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:235: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - zwei Einheiten ohne Tage
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:236: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - je eine Angabe
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-233-schnitt1/LeanHealthTimerUITests/KetteGeruestUITests.swift:237: error: -[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel] : XCTAssertTrue failed - je drei Angaben
+Test Case '-[LeanHealthTimerUITests.KetteGeruestUITests testSeedListenSindParallel]' failed (0.043 seconds).
+Test Suite 'KetteGeruestUITests' failed at 2026-12-07 19:27:50.259.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-07 19:27:50.259.
+Test Suite 'Selected tests' failed at 2026-12-07 19:27:50.260.
+

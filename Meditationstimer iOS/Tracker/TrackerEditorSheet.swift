@@ -197,7 +197,7 @@ struct TrackerEditorSheet: View {
         ToolbarItem(placement: .confirmationAction) {
             Button(NSLocalizedString("Done", comment: "Done button")) {
                 dismiss()
-            }
+            }.accessibilityIdentifier("trackerEditorDone")
         }
     }
 
