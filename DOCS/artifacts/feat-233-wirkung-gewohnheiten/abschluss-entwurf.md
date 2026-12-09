@@ -22,7 +22,7 @@ Belege liegen unter `DOCS/artifacts/feat-233-wirkung-gewohnheiten/` (Logs `green
 | Nebenbefunde (D13) | erfüllt | Verbleib je Befund unten (Abschnitt 6) |
 | S9 #177 im Schnitt | erfüllt | `KarteWocheUITests` 23 Tests grün (`green-ui-KarteWocheUITests.txt`); `KarteWocheAnnahmeTests` ohne stilles Überspringen (AC-G-48); drei S9-Paare mit Dienst-Kette `testKetteVariantenErzeugenDelivery` in `karte-s9.test.ts` |
 | Ältere App und Neustart für S6 | erfüllt | `testFassungAnswerTypeNoteWartetBeiAlterApp`, `testSchlafCheckAntwortUeberstehtNeustart` |
-| Fertig, wenn: D1 bis D14 einzeln | siehe Abschnitt 4; D12 und D14 offen | – |
+| Fertig, wenn: D1 bis D14 einzeln | siehe Abschnitt 4; D12 belegt (2026-12-09), D14 siehe dort | – |
 
 ---
 
@@ -98,7 +98,7 @@ Skript: `ok AC-G-51 alle 22 Beleg-Logs tragen Executed N (N >= 1) und sind einge
 | D9 Oberfläche | erfüllt | `ok AC-G-25 App-Diff nur Kennungen, Werte und Hilfsvariable`; kein neuer sichtbarer Text, keine neue Anlege-Oberfläche, kein „von Claude“ (`ok AC-G-47 …`); Sprache siehe Abschnitt 1; Vorbehalt F006 (VoiceOver) |
 | D10 Vertrag | erfüllt | `DOCS/vertrag/lieferformat.md` im selben Änderungssatz fortgeschrieben (Saboteur mit Skala abgelehnt, `builtin.noalc` immer bekannt, Fassungsregel nach `usesV2`, Ziel einer Stufe auf einen Tracker); `Scripts/test-vertrag.sh`: Checks: 8 passed, Gegenprobe 7 Exit 0 (`green-vertrag.txt`); Abweichung `felder.json`: nur `icon` (habits), siehe F004 |
 | D11 Tests | erfüllt | Abschnitt 3 |
-| D12 Durchlauf | Beleg fehlt | Die Spec verlangt Durchlauf im Simulator mit Bildern im Issue (Checkbox „Durchlauf im Simulator mit dem ausgelieferten Stand, Belege im Issue (D12)“ offen); unter `DOCS/artifacts/feat-233-wirkung-gewohnheiten/` liegen keine Bilder oder Videos. Die UI-Klassen laufen als Nutzer im Simulator (Abschnitt 3), das ersetzt die Bilder nicht |
+| D12 Durchlauf | erfüllt | 2026-12-09 12:50–12:52 Uhr MEZ im Simulator (iPhone 17 Pro, iOS 27.2) mit dem ausgelieferten Stand: Lieferungen `s6-schlaf-check`, `s7-dehnen-einfuehren`, `s8-meditation-einueben` per `uitest-disk-store` + `uitest-claude-apply`, Karte per simuliertem Mitteilungstipp geöffnet, je hell und dunkel; Bilder `d12/*.png`, Übersicht ![D12](https://github.com/henemm/Meditationstimer/blob/ab410cc/DOCS/artifacts/feat-233-wirkung-gewohnheiten/d12/uebersicht.png?raw=true) |
 | D13 Nebenbefunde | erfüllt | Abschnitt 6 |
 | D14 Gegenprüfung | nach Auslieferung durch den Tech Lead | – |
 
@@ -194,8 +194,8 @@ Kurzfassung der Spec-Tabelle (59 Zeilen); jede Angabe eine Zeile, alle Testnamen
 | F007 | LOW | Zusammenfassungszeilen der Belege von Hand geschrieben, Skip nicht benannt | **behoben** (Runde 3): `green-dienst.txt`, `green-pruefer.txt`, `green-umfang.txt` nennen „1 übersprungen“ samt Datei bzw. „42 Prüfungen des Skripts“ |
 | F008 | LOW | `item_update` mit `answer` als Zahl, null oder Text meldete „jetzt ohne Antwort“ (irreführender Grund; abgelehnt, nichts gespeichert) | **offen, in diesem Schnitt nicht behoben**: Der Dialog schlägt Korrektur an `write-tools.ts:237` vor; geändert wurde nur der Fall `answer: {type: 5}` (F004 aus Schnitt 0). Die Lieferung wird abgelehnt, nur der Grund irritiert. Issue-Nummer: Beleg fehlt, Folge-Issue noch anzulegen |
 | F009 | LOW | neue Dateien (`tracker-saboteur-scale.json`, zehn Paare, Symlink `node_modules`) noch nicht eingecheckt | **behoben**: Paare und `invalid/tracker-saboteur-scale.json` sind versioniert (Commit 86d82b5, `git ls-files`); der Symlink `Contracts/validator/node_modules` bleibt ungetrackt |
-| F010 | LOW | Wert an `challengeDots` kam nach den UI-Logs von sechs Klassen (ChallengeHeuteKarte, ChallengeStufen, ChallengeQuelle, ChallengeBeenden, KetteKarte, KetteStufenplan) | **offen**: Der Dialog verweist auf den Abschluss-Lauf; die Logs liegen mit Executed-Zahlen vor (Abschnitt 3), ein Nachweis, dass sie nach der Änderung gelaufen sind, steht in den Quellen nicht: Beleg fehlt. Risiko klein (nur ein Wert an einem bestehenden Element) |
-| F011 | LOW | `testNoalcEintragFuelltTagDerZielStufe`: der Zweig ab 18 Uhr ist ungelaufen | **offen, mit Grund**: Beleg nur für den Zweig vor 18 Uhr (`abend=false`); nachholbar mit einem Lauf nach 18 Uhr MEZ. Der Zweig ist symmetrisch gebaut (Muster aus `KarteWocheUITests`) |
+| F010 | LOW | `challengeDots`/Tagesblatt in ChallengeHeuteKarteUITests (Rückgabe aus Validierung 08.12.) | **erledigt**: nicht nachstellbar (13 grüne Läufe inkl. CPU-Last, vor und nach 18 Uhr), Uhrzeit-Verdacht widerlegt, Adversary Runde 5 VERIFIED; Nachlauf 2026-12-09 11:03–11:13 Uhr MEZ beide Tests je 3× ohne Wiederholung grün (`validate-f010-nachlauf-*.txt`) |
+| F011 | LOW | `testNoalcEintragFuelltTagDerZielStufe`: Zweig ab 18 Uhr | **erledigt**: 2026-12-08 19:28–19:31 Uhr MEZ grün (`validate-f011-abendzweig.txt`, Issue-Kommentar) |
 | F012 | LOW | Stand nicht vollständig vorgemerkt (Auflösung, neue Paare) | **behoben**: alles in Commit 86d82b5 (`git ls-files`); `green-umfang.txt` danach gefahren |
 
 **6b. Befunde aus Schnitt 0 (F001 bis F008, Spec O24, AC-G-51; #229 AC-18)**
@@ -216,3 +216,6 @@ Kurzfassung der Spec-Tabelle (59 Zeilen); jede Angabe eine Zeile, alle Testnamen
 ---
 
 Teil von #229; #229 bleibt offen bis nach Schnitt 3.
+
+
+**Nachträge Validierung 2026-12-09:** F006 und F008 an #229 übergeben (Kommentar vom 09.12.). F013 (LOW, Wartezeit `openCalendarToday`) nur vermerkt. F014 (LOW, Testaufbau): nach Neuinstallation der App fragt Health beim ersten „Abschließen“, das Blatt verdeckt das Abschlussblatt, `testDayDetailImpulseDayUnchanged` dann rot; mit erteilter Health-Antwort grün (`validate-f010-nachlauf-nach-neuinstallation.txt`). Schnitt-0-F001 am Mittwoch nachgeholt: `testWocheErreichtNachDreiTagenAufEchtemWeg` 3/3 grün (`validate-f001-woche-mittwoch.txt`).
