@@ -1,0 +1,8 @@
+[Wartezeit (Zeitablauf), keine Testverzweigung] KetteZielStufeUITests.swift:77:        let deadline = Date().addingTimeInterval(15)
+[Wartezeit (Zeitablauf), keine Testverzweigung] KetteZielStufeUITests.swift:79:        while Date() < deadline {
+[Wartezeit (Zeitablauf), keine Testverzweigung] KetteZielStufeUITests.swift:82:            if !reloaded, Date().addingTimeInterval(8) > deadline {
+[Rueckfall nur ohne feste Uhr] KarteWocheUITests.swift:234:        return (cal.component(.weekday, from: festeUhr ?? Date()) - cal.firstWeekday + 7) % 7
+[Herleitung der festen Zeitpunkte] KetteUITestCase.swift:38:    private static func jetzt() -> Date { Date() }
+[Rueckfall nur ohne feste Uhr] KetteUITestCase.swift:152:        let d = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: ChainDelivery.referenzZeit ?? Date()))!
+[Rueckfall nur ohne feste Uhr] ChainDelivery.swift:130:        guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: referenzZeit ?? Date())) else { return start }
+STELLEN=7 NICHT_EINGEORDNET=0 STUNDENVERZWEIGUNGEN=0
