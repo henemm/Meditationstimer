@@ -209,7 +209,7 @@ struct TrackerRow: View {
 
     @ViewBuilder
     private var levelStatusView: some View {
-        let todayLogs = manager.todayLogs(for: tracker, in: modelContext)
+        let todayLogs = manager.logs(for: tracker, on: AppClock.now, in: modelContext)
         if let lastLog = todayLogs.last,
            let levelId = lastLog.value,
            let level = trackerLevels.first(where: { $0.id == levelId }) {
@@ -392,6 +392,7 @@ struct TrackerRow: View {
             for: tracker,
             value: level.id,
             note: "\(level.icon) \(level.localizedLabel)",
+            timestamp: AppClock.now,
             in: modelContext
         )
 

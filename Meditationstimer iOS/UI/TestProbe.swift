@@ -12,6 +12,27 @@ enum TestProbe {
     }
 }
 
+/// #229 AC-33: Uhr der App. Ohne Testmodus exakt `Date()`. Nur in DEBUG mit `enable-testing`, `uitest-now` und
+/// gültigem `UITEST_NOW` (ISO 8601 mit Zeitzone) startet sie beim festen Zeitpunkt und läuft von dort normal weiter.
+enum AppClock {
+    nonisolated static func offset(arguments: [String], environment: [String: String], realNow: Date) -> TimeInterval {
+        #if DEBUG
+        guard TestProbe.isActive(arguments: arguments), arguments.contains("uitest-now"),
+              let text = environment["UITEST_NOW"], !text.isEmpty,
+              let target = ISO8601DateFormatter().date(from: text) else { return 0 }
+        return target.timeIntervalSince(realNow)
+        #else
+        return 0
+        #endif
+    }
+
+    nonisolated private static let startOffset = offset(arguments: ProcessInfo.processInfo.arguments,
+                                                        environment: ProcessInfo.processInfo.environment,
+                                                        realNow: Date())
+
+    nonisolated static var now: Date { Date().addingTimeInterval(startOffset) }
+}
+
 extension View {
     /// Setzt den Prüfwert nur im Testmodus, sonst bleibt die View unverändert.
     @ViewBuilder

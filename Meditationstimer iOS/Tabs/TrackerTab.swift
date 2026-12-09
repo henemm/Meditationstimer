@@ -32,7 +32,7 @@ struct TrackerTab: View {
     // #155: Karte "Heute" fuer Challenges (Rahmen aus UserDefaults, Eintraege aus den Challenge-Trackern)
     @Query(filter: #Predicate<Tracker> { $0.challengeItemId != nil }) private var challengeTrackers: [Tracker]
     @State private var challengeFrames: [ClaudeStoredChallenge] = []
-    @State private var challengeToday = Date()
+    @State private var challengeToday = AppClock.now
     @State private var challengeSheetItem: ChallengeTodayItem?
     @State private var challengeCompletions = 0
     // #213: aus der Quelle erfuellte Ziel-Tage je itemId; neu geladen beim Oeffnen und bei Rueckkehr in den Vordergrund
@@ -125,7 +125,7 @@ struct TrackerTab: View {
 
     private func reloadChallenges() {
         challengeFrames = ClaudeStore.loadChallenges(from: .standard)
-        challengeToday = Date()
+        challengeToday = AppClock.now
         sourceReload += 1
     }
 

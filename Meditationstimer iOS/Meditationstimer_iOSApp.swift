@@ -137,7 +137,7 @@ struct Meditationstimer_iOSApp: App {
         guard let t = uitestDelivery(), t.delay <= 0 else { return }
         // #177: same order as the real app (default trackers first, then the delivery)
         try? TrackerMigration.shared.createDefaultTrackersIfNeeded(context: container.mainContext)
-        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date(),
+        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: AppClock.now,
                               trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
 
@@ -145,7 +145,7 @@ struct Meditationstimer_iOSApp: App {
     private static func applyUITestDeliveryDelayed(container: ModelContainer) async {
         guard let t = uitestDelivery(), t.delay > 0 else { return }
         try? await Task.sleep(for: .seconds(t.delay))
-        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: Date(),
+        _ = ClaudeStore.apply(t.delivery, lastSnapshotAt: nil, now: AppClock.now,
                               trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
 
@@ -164,7 +164,7 @@ struct Meditationstimer_iOSApp: App {
             await MainActor.run {
                 _ = SessionDiary().recordSeed(itemId: item, presets: ClaudeStore.loadPresets(from: .standard).list,
                                               sets: ClaudeStore.loadSets(from: .standard).list,
-                                              now: d > 0 ? seedEnd(daysAgo: d) : Date())
+                                              now: d > 0 ? seedEnd(daysAgo: d) : AppClock.now)
             }
             return
         }
@@ -172,9 +172,9 @@ struct Meditationstimer_iOSApp: App {
         do {
             try await hk.requestAuthorization()
             if env["UITEST_SEED_RESET"] == "1" {
-                let weekStart = WeekRhythm.weekDays(today: Date(), calendar: .current).first
+                let weekStart = WeekRhythm.weekDays(today: AppClock.now, calendar: .current).first
                 let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
-                    HKQuery.predicateForSamples(withStart: weekStart, end: Date().addingTimeInterval(86_400)),
+                    HKQuery.predicateForSamples(withStart: weekStart, end: AppClock.now.addingTimeInterval(86_400)),
                     HKQuery.predicateForObjects(from: HKSource.default())])
                 for type in [HKObjectType.categoryType(forIdentifier: .mindfulSession), HKObjectType.workoutType()].compactMap({ $0 }) {
                     _ = try? await HKHealthStore().deleteObjects(of: type, predicate: predicate)
@@ -200,7 +200,7 @@ struct Meditationstimer_iOSApp: App {
 
     /// DEBUG-only (#229): Ende der ersten Einheit eines Tages: heute eine Minute vor jetzt, sonst 12:00 Uhr Ortszeit.
     private static func seedEnd(daysAgo d: Int) -> Date {
-        let cal = Calendar.current, now = Date()
+        let cal = Calendar.current, now = AppClock.now
         guard d > 0, let day = cal.date(byAdding: .day, value: -d, to: cal.startOfDay(for: now)),
               let noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: day) else { return now.addingTimeInterval(-60) }
         return noon
