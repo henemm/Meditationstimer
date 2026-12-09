@@ -139,12 +139,12 @@ final class ChallengeQuelleUITests: KetteUITestCase {
 
     // MARK: - AC-4
 
-    /// Verhalten: Quelle Tracker NoAlc: Der NoAlc-Eintrag im Tracker-Reiter fuellt die Karte, auf der Karte wird
-    /// nichts eingetragen.
-    /// Erwarteter Tag (NoAlc-Stichtag 18 Uhr): ab 18:00 Ortszeit zaehlt der Eintrag fuer den heutigen Kalendertag, die
-    /// heutige Karte ist erledigt. Vor 18:00 zaehlt er fuer GESTERN; die heutige Karte bleibt offen (Karte existiert,
-    /// kein Erledigt). Der Test prueft den Zweig, der zur Uhrzeit des Laufs passt.
-    func testTrackerQuelleFuelltKarteAusNoAlcEintrag() throws {
+    /// Verhalten (#229 AC-33): Quelle Tracker NoAlc: Der NoAlc-Eintrag im Tracker-Reiter fuellt die Karte, auf der Karte wird
+    /// nichts eingetragen. NoAlc-Stichtag 18 Uhr: die App-Uhr steht fest (`uitest-now`), je Zweig ein eigener Test.
+    /// Ab 18:00 zaehlt der Eintrag fuer den "heutigen" Kalendertag der App-Uhr, die Karte ist erledigt. Davor zaehlt er
+    /// fuer den Vortag; die heutige Karte bleibt offen (Karte existiert, kein Erledigt).
+    private func pruefeTrackerQuelleFuelltKarteAusNoAlcEintrag(abend: Bool) throws {
+        festeUhr = abend ? FesteUhr.gestern2000 : FesteUhr.gestern1000
         let d = try ChainDelivery(noalc, startDaysAgo: 0).base()
         XCTAssertEqual(goal(d, stage: 0)["trackerId"] as? String, "builtin.noalc", "Das Paar muss auf builtin.noalc zeigen")
         start(d)
@@ -156,13 +156,23 @@ final class ChallengeQuelleUITests: KetteUITestCase {
         tapNoAlcSteady()
         waitForCard(d)
 
-        if Calendar.current.component(.hour, from: Date()) >= 18 {
+        if abend {
             waitForDone(d)
         } else {
             XCTAssertFalse(inCard(d, doneStateId).waitForExistence(timeout: 8),
                            "Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen")
         }
         assertNoManualEntryOnCard(d)
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr gestern 10:00 (vor 18 Uhr): die Karte bleibt offen.
+    func testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen() throws {
+        try pruefeTrackerQuelleFuelltKarteAusNoAlcEintrag(abend: false)
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr gestern 20:00 (ab 18 Uhr): die Karte ist erledigt.
+    func testTrackerQuelleAbAchtzehnUhrKarteErledigt() throws {
+        try pruefeTrackerQuelleFuelltKarteAusNoAlcEintrag(abend: true)
     }
 
     // MARK: - AC-7

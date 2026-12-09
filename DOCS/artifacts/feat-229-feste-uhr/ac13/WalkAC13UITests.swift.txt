@@ -1,0 +1,93 @@
+// Wegwerf-Durchlauf #229 AC-13 (nur Scratch-Kopie, nie im Repo): App OHNE "enable-testing",
+// Tracker-Reiter, Karte, Wochenkarte, Kalender, Tagesansicht; Bilder als Anhang (#229 Runde 2, feste Uhr).
+import XCTest
+
+final class WalkAC13UITests: XCTestCase {
+    var app: XCUIApplication!
+
+    override func setUpWithError() throws {
+        continueAfterFailure = true
+        app = XCUIApplication()
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func el(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func launch(_ delivery: ChainDelivery.Item?, reset: Bool) {
+        app.launchArguments = ["uitest-disk-store"]   // bewusst OHNE enable-testing
+        app.launchEnvironment = [:]
+        if reset { app.launchArguments.append("uitest-reset-store") }
+        if let delivery {
+            app.launchArguments.append("uitest-claude-apply")
+            app.launchEnvironment["UITEST_CLAUDE_DELIVERY"] = delivery.json
+        }
+        app.launch()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        app.dismissHealthSheetIfAny()
+    }
+
+    func testWalk() throws {
+        let tag = ProcessInfo.processInfo.environment["WALK_TAG"] ?? "x"
+        let day = try ChainDelivery("s6-schlaf-check.json").base()
+        let week = try ChainDelivery(ChainDelivery.kraft).base()
+        launch(day, reset: true)
+        app.terminate()
+        launch(week, reset: false)
+
+        // Karte und Wochenkarte unter "Heute"
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        XCTAssertTrue(el("challengeCard_card-\(day.itemId)").waitForExistence(timeout: 15), "Tageskarte fehlt")
+        XCTAssertTrue(el("challengeCard_card-\(week.itemId)").waitForExistence(timeout: 15), "Wochenkarte fehlt")
+        // Ohne Testmodus: keine Pruefwerte
+        let wl = el("challengeWeekLine_card-\(week.itemId)")
+        if wl.exists { print("WALK weekLine value=<\(wl.value as? String ?? "nil")> label=<\(wl.label)>") }
+        sleep(2)
+        shot("\(tag)-1-heute-karten")
+        app.swipeUp()
+        sleep(1)
+        shot("\(tag)-2-heute-wochenkarte")
+        app.swipeUp()
+        sleep(1)
+        shot("\(tag)-2a-tracker-liste")
+        app.swipeDown()
+        app.swipeDown()
+        sleep(1)
+        // Karte beantworten (Skala 3), damit der Tag einen Eintrag hat und die Tagesansicht oeffnet
+        let dc = el("challengeCard_card-\(day.itemId)")
+        let scale = dc.descendants(matching: .any)["checkinScale_3"].firstMatch
+        XCTAssertTrue(scale.waitForExistence(timeout: 10), "Skala 3 fehlt")
+        scale.tap()
+        let done = dc.descendants(matching: .any)["challengeCompleteButton"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "Abschliessen fehlt")
+        done.tap()
+        XCTAssertTrue(dc.descendants(matching: .any)["challengeDoneState"].firstMatch.waitForExistence(timeout: 10), "Erledigt fehlt")
+        let ds = dc.descendants(matching: .any)["challengeDoneState"].firstMatch
+        print("WALK doneState value=<\(ds.value as? String ?? "nil")>")
+        sleep(1)
+        shot("\(tag)-2b-heute-karte-erledigt")
+
+        // Tagesansicht
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX")
+        let cell = el("calendar.day.\(f.string(from: Date()))")
+        XCTAssertTrue(cell.waitForExistence(timeout: 15), "Tageszelle fehlt")
+        sleep(1)
+        shot("\(tag)-3-kalender")
+        cell.tap()
+        XCTAssertTrue(el("dayDetail.habitsSection").waitForExistence(timeout: 10), "Tagesansicht oeffnet nicht")
+        sleep(2)
+        shot("\(tag)-4-tagesansicht")
+        app.swipeDown(velocity: .fast)
+        sleep(1)
+
+        app.terminate()
+        launch(nil, reset: true)
+        app.terminate()
+    }
+}

@@ -1,0 +1,35 @@
+GREEN-Lauf feat-229-feste-uhr (AC-33), Basis-Commit 6207632 + Arbeitsstand (App-Code ungecommittet zum Laufzeitpunkt), erstellt 2026-12-09 21:36 CET
+Simulator: iPhone 17 Pro, iOS 27.2; UI-Laeufe mit UITEST_NO_RETRY=1, je Methode einzeln (Executed-Zeile druckt dieses xcodebuild nicht; je Lauf 1 Test Case, N=1)
+
+== Unit: -only-testing:LeanHealthTimerTests/AppClockGateTests
+Test case 'AppClockGateTests.testEnableTestingOhneUitestNowVersatzNull()' passed (0.002 seconds)
+Test case 'AppClockGateTests.testGueltigerVersatzIstZielMinusEchteZeit()' passed (0.002 seconds)
+Test case 'AppClockGateTests.testNowEntsprichtEchterZeitOhneTestmodus()' passed (0.000 seconds)
+Test case 'AppClockGateTests.testOhneArgumenteVersatzNull()' passed (0.000 seconds)
+Test case 'AppClockGateTests.testUhrLaeuftNachDemStartWeiter()' passed (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowFehlendVersatzNull()' passed (0.000 seconds)
+Test case 'AppClockGateTests.testUitestNowLeerVersatzNull()' passed (0.007 seconds)
+Test case 'AppClockGateTests.testUitestNowOhneEnableTestingVersatzNull()' passed (0.000 seconds)
+Test case 'AppClockGateTests.testUitestNowOhneZeitzoneVersatzNull()' passed (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowUngueltigVersatzNull()' passed (0.001 seconds)
+** TEST SUCCEEDED **
+
+== Unit: -only-testing:LeanHealthTimerTests (ganze Suite)
+passed: 1195, failed: 0
+** TEST SUCCEEDED **
+
+== UI (7 Zweig-Tests)
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleAbAchtzehnUhrKarteErledigt]' passed (137.739 seconds).
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen]' passed (155.371 seconds).
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche]' passed (295.178 seconds).
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute]' passed (285.929 seconds).
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern]' passed (291.953 seconds).
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt]' passed (156.167 seconds).
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen]' passed (163.323 seconds).
+** TEST SUCCEEDED **

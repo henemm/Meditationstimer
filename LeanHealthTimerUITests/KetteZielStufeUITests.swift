@@ -315,20 +315,21 @@ final class KetteZielStufeUITests: KetteUITestCase {
         XCTAssertNotEqual(other, "tracker:\(name)", "Variante quelle-noalc: Ziel-Zeile nennt weiter den Claude-Tracker")
     }
 
-    /// Verhalten (AC-G-31): Eine Ziel-Stufe auf `builtin.noalc` fuellt sich aus dem NoAlc-Eintrag im Tracker-Reiter.
-    /// NoAlc-Stichtag 18 Uhr (O17): ab 18:00 Ortszeit zaehlt der Eintrag fuer heute, die heutige Karte ist erledigt; davor
-    /// zaehlt er fuer gestern (Tag 1 der Karte, `startDaysAgo` 1), die heutige Karte bleibt offen. In beiden Zweigen wird
-    /// die Fuellung belegt: Wert von `challengeDots` (je Tag `x` erfuellt, `o` heute offen, `-` sonst) zeigt am Tag, dem
-    /// der Eintrag zaehlt, vorher kein `x` und danach `x`. Die Ziel-Zeile nennt als Quelle einen Tracker (Wert `tracker:<Name>`).
-    func testNoalcEintragFuelltTagDerZielStufe() throws {
+    /// Verhalten (AC-G-31, #229 AC-33): Eine Ziel-Stufe auf `builtin.noalc` fuellt sich aus dem NoAlc-Eintrag im Tracker-Reiter.
+    /// NoAlc-Stichtag 18 Uhr (O17). Die App-Uhr steht fest (`uitest-now`), je Zweig ein eigener Test: davor zaehlt der
+    /// Eintrag fuer gestern (Tag 1 der Karte, `startDaysAgo` 1, Index 0), die heutige Karte bleibt offen; ab 18:00 fuer
+    /// heute (Index 1), die Karte ist erledigt. Belegt wird die Fuellung ueber `challengeDots` (je Tag `x` erfuellt,
+    /// `o` heute offen, `-` sonst): vorher kein `x`, danach `x` am Tag, dem der Eintrag zaehlt. Die Ziel-Zeile nennt als
+    /// Quelle einen Tracker (Wert `tracker:<Name>`). `jetzt` ist "gestern" im Sinne der echten Uhr; die App-Uhr steht dort.
+    private func pruefeNoalcEintragFuelltZielStufe(abend: Bool) throws {
+        festeUhr = abend ? FesteUhr.gestern2000 : FesteUhr.gestern1000
         let d = try ChainDelivery(noalc, startDaysAgo: 1).base()
         XCTAssertEqual(firstGoal(d)["trackerId"] as? String, "builtin.noalc", "Die Stufe der Datei muss auf builtin.noalc zeigen")
         start(d)
         waitForCard(d)
         XCTAssertTrue(inCard(d, goalLineId(d)).waitForExistence(timeout: 10), "\(goalLineId(d)) fehlt")
         XCTAssertFalse(inCard(d, doneStateId).exists, "Vor dem NoAlc-Eintrag darf nichts erledigt sein")
-        let abend = Calendar.current.component(.hour, from: Date()) >= 18
-        let index = abend ? 1 : 0   // Tag der Karte, dem der Eintrag zaehlt: heute (Tag 2) oder gestern (Tag 1)
+        let index = abend ? 1 : 0   // Tag der Karte, dem der Eintrag zaehlt: "heute" der App-Uhr (Tag 2) oder der Tag davor (Tag 1)
         let vorher = dotsValue(d)
         XCTAssertEqual(vorher.count, 30, "challengeDots muss je Tag der Karte ein Zeichen tragen ('\(vorher)')")
         XCTAssertEqual(dot(vorher, index), abend ? "o" : "-", "Vor dem NoAlc-Eintrag ist der Tag nicht erfuellt ('\(vorher)')")
@@ -348,6 +349,16 @@ final class KetteZielStufeUITests: KetteUITestCase {
         assertNoManualEntry(d)
         let value = goalValue(d)
         XCTAssertTrue(value.hasPrefix("tracker:") && value.count > "tracker:".count, "Ziel-Zeile nennt keinen Tracker als Quelle ('\(value)')")
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr gestern 10:00 (vor 18 Uhr): der NoAlc-Eintrag zaehlt fuer den Vortag, die Karte bleibt offen.
+    func testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen() throws {
+        try pruefeNoalcEintragFuelltZielStufe(abend: false)
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr gestern 20:00 (ab 18 Uhr): der NoAlc-Eintrag zaehlt fuer heute, die Karte ist erledigt.
+    func testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt() throws {
+        try pruefeNoalcEintragFuelltZielStufe(abend: true)
     }
 
     /// Verhalten (AC-G-31, Gegenprobe): Die Variante `quelle-meditation` kehrt die Quelle um: Ein NoAlc-Eintrag fuellt die

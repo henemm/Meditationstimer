@@ -108,6 +108,9 @@ struct ChainDelivery {
 
     /// #233 (E3): Startdatum in Geraetezeit. Mit `daysAgo` heute minus n Tage; ohne Angabe bleibt der Versatz der Datei
     /// (Tage zwischen dem Tag von `createdAt` und `startDate`) ab heute erhalten. Nicht lesbare Werte bleiben, wie sie sind.
+    /// #229 AC-33: fester Zeitpunkt der App-Uhr (`uitest-now`); `nil` = echte Zeit. Setzt `KetteUITestCase.festeUhr`.
+    static var referenzZeit: Date?
+
     private static func movedStart(_ start: String, createdAt: String?, daysAgo: Int?) -> String {
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!
@@ -124,7 +127,7 @@ struct ChainDelivery {
             offset = days
         }
         let cal = Calendar.current
-        guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: Date())) else { return start }
+        guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: referenzZeit ?? Date())) else { return start }
         let c = cal.dateComponents([.year, .month, .day], from: day)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }

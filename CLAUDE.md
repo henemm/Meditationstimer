@@ -136,6 +136,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 
 - `enable-testing`: SwiftData nur im Arbeitsspeicher (Standard aller UI-Tests).
 - Prüfwerte (`accessibilityValue` nur für UI-Tests) setzt man ausschließlich über `.testProbe(_:)`, reine Prüf-Elemente über `.probeOnly()` (#229, AC-31 hörbare Technik). Sie gelten nur mit `enable-testing`; UI-Tests, die solche Werte lesen, müssen damit starten. `TestProbeGateTests` schlägt bei neuen nackten Prüfwerten fehl.
+- `uitest-now` (nur DEBUG, nur mit `enable-testing`, #229 AC-33): feste App-Uhr `AppClock.now`. `UITEST_NOW` = Startzeitpunkt in ISO 8601 mit Zeitzone (z. B. `2026-12-08T20:00:00+01:00`); ungültig oder fehlend = echte Zeit. Die Uhr läuft ab dem Start normal weiter. Gilt nur an Tracker-Reiter, NoAlc-Stufenknopf, Seed und Kalender.
 - `uitest-disk-store` (nur DEBUG): eigene Datei `Application Support/uitest.store`, übersteht einen Neustart.
 - `uitest-reset-store` (nur DEBUG, mit `uitest-disk-store`): löscht `uitest.store` samt `-wal`/`-shm` vor dem Öffnen.
 - `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).

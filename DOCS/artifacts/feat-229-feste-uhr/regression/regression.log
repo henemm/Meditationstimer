@@ -1,0 +1,9 @@
+SPERREN=ok 21:52:04
+== KetteKarteUITests 21:52
+EXIT KetteKarteUITests 0
+== KetteStufenplanUITests 22:30
+EXIT KetteStufenplanUITests 0
+== ChallengeHeuteKarteUITests 22:43
+EXIT ChallengeHeuteKarteUITests 0
+== DayDetailHabitsUITests 23:04
+EXIT DayDetailHabitsUITests 0

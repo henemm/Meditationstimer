@@ -27,6 +27,8 @@ final class KarteWocheUITests: XCTestCase {
     var app: XCUIApplication!
     /// Health wurde in diesem Test schon frisch zurueckgesetzt und erlaubt (wie ChallengeQuelleUITests).
     private var healthGrantedInThisTest = false
+    /// #229 AC-33: fester Zeitpunkt der App-Uhr (`uitest-now`); `nil` = echte Uhr. `todayIndex()` rechnet von hier.
+    private var festeUhr: Date?
 
     private let cardPrefix = "challengeCard_card-"
     private let weekLinePrefix = "challengeWeekLine_card-"
@@ -44,10 +46,12 @@ final class KarteWocheUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        festeUhr = nil
     }
 
     override func tearDown() {
         // Wegwerf-Speicher leeren, damit keine Karte in spaetere Tests (anderer Klassen mit uitest-disk-store) ragt.
+        festeUhr = nil
         if app.state != .notRunning { app.terminate() }
         launch(delivery: nil, seed: nil, reset: true)
         _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
@@ -99,6 +103,7 @@ final class KarteWocheUITests: XCTestCase {
             if let daysAgo = seed.daysAgo { app.launchEnvironment["UITEST_SEED_DAYS_AGO"] = daysAgo }
             app.launchEnvironment["UITEST_SEED_RESET"] = "1" // alte eigene Sitzungen von heute vorher loeschen
         }
+        FesteUhr.anwenden(auf: app, zeitpunkt: festeUhr)
         app.launch()
     }
 
@@ -223,9 +228,10 @@ final class KarteWocheUITests: XCTestCase {
     // MARK: - Tagespunkte
 
     /// Index des heutigen Tages in der Kalenderreihenfolge des Geraets (Wochenbeginn nach firstWeekday).
+    /// Rechnet vom festen Zeitpunkt der App-Uhr, wenn einer gesetzt ist (#229 AC-33).
     private func todayIndex() -> Int {
         let cal = Calendar.current
-        return (cal.component(.weekday, from: Date()) - cal.firstWeekday + 7) % 7
+        return (cal.component(.weekday, from: festeUhr ?? Date()) - cal.firstWeekday + 7) % 7
     }
 
     private func dotsValue(_ d: ChainDelivery.Item) -> String {
@@ -511,10 +517,10 @@ final class KarteWocheUITests: XCTestCase {
         expectWeek(meditationFrisch, "1/3")
     }
 
-    /// Verhalten (AC-10, Quelle Tracker): Mit Quelle Workout bleibt die Karte nach einem NoAlc-Eintrag 0/3; mit Quelle
-    /// Tracker (builtin.noalc) fuellt der Eintrag die Karte. Vor 18 Uhr Ortszeit zaehlt der NoAlc-Tag fuer gestern
-    /// (Punkt gestern, am Wochenbeginn bleibt der Stand 0/3), ab 18 Uhr fuer heute (derselbe Zeitzweig wie in S8).
-    func testQuelleTrackerFuelltKarteAusTagesergebnis() throws {
+    /// Gemeinsamer Ablauf (AC-10, Quelle Tracker, #229 AC-33): Mit Quelle Workout bleibt die Karte nach einem NoAlc-Eintrag
+    /// 0/3; mit Quelle Tracker (builtin.noalc) fuellt der Eintrag die Karte nach dem Ergebnis `erwartet`. Die App-Uhr
+    /// steht fest (`festeUhr`); `erwartet` = Tagespunkt-Index der Karte oder `nil` fuer "bleibt 0/3".
+    private func pruefeQuelleTracker(erwartetPunkt: Int?) throws {
         let pair = try ChainDelivery(ChainDelivery.kraft)
         let workout = try pair.base()
         start(workout)
@@ -531,18 +537,33 @@ final class KarteWocheUITests: XCTestCase {
         tapNoAlcSteady()
         waitForCard(tracker)
 
-        let hour = Calendar.current.component(.hour, from: Date())
-        let today = todayIndex()
-        if hour >= 18 {
+        if let punkt = erwartetPunkt {
             expectWeek(tracker, "1/3")
-            assertDots(tracker, done: [today])
-        } else if today > 0 {
-            expectWeek(tracker, "1/3")
-            assertDots(tracker, done: [today - 1])
+            assertDots(tracker, done: [punkt])
         } else {
             expectWeekStays(tracker, "0/3") // Eintrag zaehlt fuer gestern = Vorwoche
             assertDots(tracker, done: [])
         }
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr Wochenmitte 10:00 (vor 18 Uhr): der NoAlc-Tag zaehlt fuer gestern, 1/3 mit Punkt gestern.
+    func testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern() throws {
+        festeUhr = FesteUhr.wochenmitte1000
+        XCTAssertGreaterThan(todayIndex(), 0, "Wochenmitte darf nicht der Wochenbeginn sein")
+        try pruefeQuelleTracker(erwartetPunkt: todayIndex() - 1)
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr Wochenmitte 20:00 (ab 18 Uhr): der NoAlc-Tag zaehlt fuer heute, 1/3 mit Punkt heute.
+    func testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute() throws {
+        festeUhr = FesteUhr.wochenmitte2000
+        try pruefeQuelleTracker(erwartetPunkt: todayIndex())
+    }
+
+    /// Verhalten (#229 AC-33): App-Uhr Wochenbeginn-Tag 10:00: der NoAlc-Tag zaehlt fuer gestern = Vorwoche, Stand 0/3.
+    func testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche() throws {
+        festeUhr = FesteUhr.wochenbeginn1000
+        XCTAssertEqual(todayIndex(), 0, "Wochenbeginn-Tag muss Index 0 sein")
+        try pruefeQuelleTracker(erwartetPunkt: nil)
     }
 
     /// Verhalten (AC-10, goal.minutes 15 gegen 20): Eine Sitzung von 15 Minuten erfuellt bei Soll 15 den Tag (1/3), bei Soll 20 nicht (0/3).

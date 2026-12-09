@@ -31,8 +31,62 @@ struct KetteSeed {
     }
 }
 
+/// #229 AC-33: feste Zeitpunkte der App-Uhr fuer die Zweig-Tests. Alle liegen in der Vergangenheit und mindestens 2 Stunden
+/// von der 18-Uhr-Grenze des NoAlc-Tags entfernt (10:00 und 20:00 Ortszeit). Die einzige Stelle mit der echten Uhr ist
+/// `jetzt()`, nur zur Herleitung dieser Konstanten; kein Test verzweigt danach.
+enum FesteUhr {
+    private static func jetzt() -> Date { Date() }
+
+    private static func zeit(_ tag: Date, stunde: Int) -> Date {
+        Calendar.current.date(bySettingHour: stunde, minute: 0, second: 0, of: tag)!
+    }
+
+    /// Gestern um `stunde` Uhr Ortszeit.
+    static func gestern(stunde: Int) -> Date {
+        let cal = Calendar.current
+        return zeit(cal.date(byAdding: .day, value: -1, to: cal.startOfDay(for: jetzt()))!, stunde: stunde)
+    }
+
+    /// Erster Tag der Vorwoche (Wochenbeginn nach `firstWeekday` des Geraets), 00:00 Ortszeit.
+    private static func vorwochenBeginn() -> Date {
+        let cal = Calendar.current
+        let beginn = cal.dateInterval(of: .weekOfYear, for: jetzt())!.start
+        return cal.date(byAdding: .day, value: -7, to: beginn)!
+    }
+
+    /// Wochenmitte der Vorwoche (Tag mit Index 2 der Woche, also nie der Wochenbeginn) um `stunde` Uhr.
+    static func wochenmitteVorwoche(stunde: Int) -> Date {
+        zeit(Calendar.current.date(byAdding: .day, value: 2, to: vorwochenBeginn())!, stunde: stunde)
+    }
+
+    /// Wochenbeginn-Tag der Vorwoche (Index 0) um `stunde` Uhr.
+    static func wochenbeginnVorwoche(stunde: Int) -> Date { zeit(vorwochenBeginn(), stunde: stunde) }
+
+    static let gestern1000 = gestern(stunde: 10)
+    static let gestern2000 = gestern(stunde: 20)
+    static let wochenmitte1000 = wochenmitteVorwoche(stunde: 10)
+    static let wochenmitte2000 = wochenmitteVorwoche(stunde: 20)
+    static let wochenbeginn1000 = wochenbeginnVorwoche(stunde: 10)
+
+    /// Ein fester Tag mitten im Monat (der 15.), unabhaengig vom echten Kalendertag.
+    static let tagImMonat = 15
+
+    /// Hängt `uitest-now` und `UITEST_NOW` (ISO 8601 mit Zeitzone) an den Start; ohne Zeitpunkt bleibt alles wie es war.
+    static func anwenden(auf app: XCUIApplication, zeitpunkt: Date?) {
+        guard let zeitpunkt else { return }
+        let format = ISO8601DateFormatter()
+        format.timeZone = TimeZone.current
+        format.formatOptions = [.withInternetDateTime]
+        app.launchArguments.append("uitest-now")
+        app.launchEnvironment["UITEST_NOW"] = format.string(from: zeitpunkt)
+    }
+}
+
 class KetteUITestCase: XCTestCase {
     var app: XCUIApplication!
+    /// #229 AC-33: fester Zeitpunkt der App-Uhr fuer diesen Test (`nil` = echte Uhr). Wer ihn setzt, setzt ihn VOR dem Bauen
+    /// der Lieferungen; Startdatum der Lieferung und `dayString(offset:)` rechnen dann von diesem Zeitpunkt.
+    var festeUhr: Date? { didSet { ChainDelivery.referenzZeit = festeUhr } }
     /// Health wurde in diesem Test schon frisch zurueckgesetzt und erlaubt (Muster wie ChallengeQuelleUITests).
     var healthGrantedInThisTest = false
     /// Ruecknahmen (`Item.withdrawalJSON`) der in diesem Test gelieferten Challenges, je itemId (fuer den Abbau).
@@ -71,6 +125,7 @@ class KetteUITestCase: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        festeUhr = nil
         deliveredChallenges = [:]
         withdrawAllPairs()
     }
@@ -85,6 +140,7 @@ class KetteUITestCase: XCTestCase {
             app.resetAuthorizationStatus(for: .health)
             healthGrantedInThisTest = false
         }
+        festeUhr = nil
         super.tearDown()
     }
 
@@ -93,7 +149,7 @@ class KetteUITestCase: XCTestCase {
     /// Tag als `yyyy-MM-dd` in Ortszeit, `offset` Tage ab heute.
     static func dayString(offset: Int) -> String {
         let cal = Calendar.current
-        let d = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: Date()))!
+        let d = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: ChainDelivery.referenzZeit ?? Date()))!
         let c = cal.dateComponents([.year, .month, .day], from: d)
         return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
     }
@@ -135,6 +191,7 @@ class KetteUITestCase: XCTestCase {
             if let days = seed.daysAgo { app.launchEnvironment["UITEST_SEED_DAYS_AGO"] = days }
             app.launchEnvironment["UITEST_SEED_RESET"] = "1" // alte eigene Sitzungen von heute vorher loeschen
         }
+        FesteUhr.anwenden(auf: app, zeitpunkt: festeUhr)
         app.launch()
     }
 

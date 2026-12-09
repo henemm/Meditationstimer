@@ -1,0 +1,57 @@
+Rotlauf AC-33, echte Ortszeit beim Start: 2026-12-09 20:33 CET, Stand 2a359c6 + Testaenderungen
+=== KetteZielStufeUITests/testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen (20:33)
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteZielStufeUITests.swift:342: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen] : XCTAssertFalse failed - Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen]' failed (144.763 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteZielStufeUITests.swift:342: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen] : XCTAssertFalse failed - Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen]' failed (144.763 seconds).
+=== KetteZielStufeUITests/testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt (20:36)
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteZielStufeUITests.swift:335: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt] : XCTAssertEqual failed: ("-") is not equal to ("o") - Vor dem NoAlc-Eintrag ist der Tag nicht erfuellt ('--o---------------------------')
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt]' failed (67.592 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteZielStufeUITests.swift:335: error: -[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt] : XCTAssertEqual failed: ("-") is not equal to ("o") - Vor dem NoAlc-Eintrag ist der Tag nicht erfuellt ('--o---------------------------')
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt]' failed (67.592 seconds).
+=== ChallengeQuelleUITests/testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen (20:38)
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:162: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen] : XCTAssertFalse failed - Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen]' failed (146.317 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/ChallengeQuelleUITests.swift:162: error: -[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen] : XCTAssertFalse failed - Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen]' failed (146.317 seconds).
+=== ChallengeQuelleUITests/testTrackerQuelleAbAchtzehnUhrKarteErledigt (20:42)
+exit=0
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleAbAchtzehnUhrKarteErledigt]' passed (147.696 seconds).
+** TEST SUCCEEDED **
+=== KarteWocheUITests/testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern (20:45)
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:542: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern] : XCTAssertEqual failed: ("--x----") is not equal to ("-xo----") - Tagespunkte (Kalenderreihenfolge, heute = Index 2)
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern]' failed (289.840 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:542: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern] : XCTAssertEqual failed: ("--x----") is not equal to ("-xo----") - Tagespunkte (Kalenderreihenfolge, heute = Index 2)
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern]' failed (289.840 seconds).
+=== KarteWocheUITests/testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute (20:51)
+exit=0
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute]' passed (290.802 seconds).
+** TEST SUCCEEDED **
+=== KarteWocheUITests/testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche (20:56)
+exit=1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:530: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche] : XCTAssertEqual failed: ("--o----") is not equal to ("o------") - Tagespunkte (Kalenderreihenfolge, heute = Index 0)
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche]' failed (215.225 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:530: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche] : XCTAssertEqual failed: ("--o----") is not equal to ("o------") - Tagespunkte (Kalenderreihenfolge, heute = Index 0)
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche]' failed (215.225 seconds).
+ENDE 21:01
+
+--- Fehlermeldungen je Test (App ignoriert uitest-now, rechnet mit echter Uhr 20:33-21:01 MEZ, Mittwoch) ---
+run-testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt: ] : XCTAssertEqual failed: ("-") is not equal to ("o") - Vor dem NoAlc-Eintrag ist der Tag nicht erfuellt ('--o---------------------------')
+run-testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen: ] : XCTAssertFalse failed - Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen
+run-testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche: ] : XCTAssertEqual failed: ("--o----") is not equal to ("o------") - Tagespunkte (Kalenderreihenfolge, heute = Index 0)
+run-testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute: Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute]' passed (290.802 seconds)
+run-testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern: ] : XCTAssertEqual failed: ("--x----") is not equal to ("-xo----") - Tagespunkte (Kalenderreihenfolge, heute = Index 2)
+run-testTrackerQuelleAbAchtzehnUhrKarteErledigt: Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleAbAchtzehnUhrKarteErledigt]' passed (147.696 seconds)
+run-testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen: ] : XCTAssertFalse failed - Vor 18 Uhr zaehlt der NoAlc-Eintrag fuer gestern; die heutige Karte bleibt offen
+
+Bewertung: 5 von 7 rot, jeweils weil die App die feste Uhr ignoriert (heute = echter Tag, Lauf nach 18 Uhr). Die beiden Ab-18-Uhr-Faelle (ChallengeQuelle, KarteWoche Wochenmitte) sind zur echten Uhrzeit 20:33 zufaellig gruen - genau der Befund aus AC-33; KetteZielStufe ab 18 ist rot, weil das Startdatum der Lieferung schon vom festen Zeitpunkt gestern rechnet.
+AppClockGateTests (Unit): kompiliert nicht, 'cannot find AppClock in scope' (Rot laut Spec-Entscheidung 5); fuer den UI-Lauf beiseitegelegt.

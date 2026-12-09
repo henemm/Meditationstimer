@@ -128,7 +128,7 @@ struct CalendarView: View {
                 ScrollView {
                     LazyVStack(spacing: 20) {
                         ForEach(-6...6, id: \.self) { monthOffset in
-                            let monthDate = calendar.date(byAdding: .month, value: monthOffset, to: Date())!
+                            let monthDate = calendar.date(byAdding: .month, value: monthOffset, to: AppClock.now)!
                             MonthView(month: monthDate, activityDays: activityDays, dailyMinutes: dailyMinutes, alcoholDays: alcoholDays, meditationGoalMinutes: meditationGoalMinutes, workoutGoalMinutes: workoutGoalMinutes, habitRows: habitRows, highlightedDays: highlightedDays)
                                 .id(monthOffset) // Für ScrollViewReader
                         }
@@ -392,7 +392,7 @@ struct CalendarView: View {
             var allDailyMinutes = [Date: (mindfulnessMinutes: Double, workoutMinutes: Double)]()
             var allAlcoholDays = [Date: TrackerLevel]()
             for monthOffset in -6...6 {
-                let monthDate = calendar.date(byAdding: .month, value: monthOffset, to: Date())!
+                let monthDate = calendar.date(byAdding: .month, value: monthOffset, to: AppClock.now)!
                 do {
                     let days = try await hk.fetchActivityDaysDetailedFiltered(forMonth: monthDate)
                     let minutes = try await hk.fetchDailyMinutesFiltered(forMonth: monthDate)
@@ -530,7 +530,7 @@ struct MonthView: View {
     }
 
     private func dayView(for date: Date) -> some View {
-        let isToday = calendar.isDateInToday(date)
+        let isToday = calendar.isDate(date, inSameDayAs: AppClock.now)
         let dayNumber = calendar.component(.day, from: date)
         let dayKey = calendar.startOfDay(for: date)
         let mins = dailyMinutes[dayKey] ?? (0, 0)
