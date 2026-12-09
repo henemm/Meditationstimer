@@ -1,0 +1,37 @@
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testNeueAtemuebungOhneAenderungWirdAngelegt
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathRowHasNoBadgeAndInfoShowsWhy
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathMinimalDeliveryStillHasInfoButton
+ok   WorkoutCountdownUITests.swift sprachfrei
+ok   WorkoutHintUITests.swift sprachfrei
+ok   WorkoutRepsUITests.swift sprachfrei
+ok   WorkoutSidesUITests.swift sprachfrei
+ok   WorkoutSoundUITests.swift sprachfrei
+ok   WorkoutTeileUITests.swift sprachfrei
+ok   ClaudeUebungsauswahlUITests.swift sprachfrei
+ok   ClaudeSpeichernUITests.swift sprachfrei
+ok   ClaudeKennzeichenUITests.swift sprachfrei
+ok   ProgrammFreigabeUITests.swift sprachfrei
+ok   KetteWorkoutUITests.swift sprachfrei
+ok   AtemKreisUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Atem-Editor; Issue folgt (#247)
+ok   AtemLieferungUITests.swift erzwingt Sprache, Ausnahme: Meditation, Prüfung AC-7 #247; Issue folgt
+ok   AtemSectionsUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Abschnitts-Editor; Issue folgt (#247)
+ok   ChallengeBeendenUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   ChallengeHeuteKarteUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   ChallengeQuelleUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   ChallengeStufenUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   ClaudeEinstellungenUITests.swift erzwingt Sprache, Ausnahme: Einstellungen (Verbindung zu Claude); Issue folgt (#247)
+FAIL ClaudeFelderUITests.swift erzwingt Sprache und steht in keiner Ausnahme
+       30:        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+ok   ClaudeGewohnheitUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   DayDetailHabitsUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   HabitStripUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   KarteFrageSkalaUITests.swift erzwingt Sprache, Ausnahme: Gewohnheiten, gehört #233
+ok   LeanHealthTimerUITests.swift erzwingt Sprache, Ausnahme: gemeinsame Hauptklasse, nur per Issue (Tabu #247)
+FAIL LiveActivityStepUITests.swift erzwingt Sprache und steht in keiner Ausnahme
+       23:        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+ok   LoeschenRueckfrageUITests.swift erzwingt Sprache, Ausnahme: Erinnerung, gehört #246
+ok   MeditationLieferungUITests.swift erzwingt Sprache, Ausnahme: Meditation, Prüfung AC-7 #247; Issue folgt
+ok   SessionFeedbackUITests.swift erzwingt Sprache, Ausnahme: Meditation, Rückmeldung nach der Sitzung; Issue folgt (#247)
+2 Prüfung(en) fehlgeschlagen

@@ -1,0 +1,101 @@
+✔ testKetteTabataInputErzeugtDelivery (157.790667ms)
+✔ testKetteKraftZuHauseInputErzeugtDelivery (52.359291ms)
+✔ testKettePhysioRueckenInputErzeugtDelivery (74.051542ms)
+✔ testKetteHuefteOeffnenInputErzeugtDelivery (51.209917ms)
+✔ testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein change (122.379333ms)
+✖ testKetteVariantenKraftErzeugenDelivery: teil-name, teil-runden-2 und die Varianten aus #247 (AC-8) (45.524916ms)
+✖ testKetteReihenfolgeTeileVertauschtTeile: Variante traegt Teil 1 vorn, Teil 0 an zweiter Stelle (0.441625ms)
+✖ testKetteReihenfolgeSchritteVertauschtSchritte: Teil 0 mit vertauschten Schritten (0.565042ms)
+✔ testKetteVariantenPhysioErzeugenDelivery: wiederholungen-7 (45.918542ms)
+✔ testKetteUpdateTabataErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2) (62.116792ms)
+✔ testKetteWithdrawTabataErzeugtDelivery: item_withdraw eines von der App abgeholten Programms ergibt withdraw.delivery (51.673708ms)
+✔ testNurPartsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (46.1865ms)
+✔ testNurRepsHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (49.581083ms)
+✔ testNurBothSidesTrueHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (44.810792ms)
+✔ testNurBothSidesFalseHebtAufFassung2: Kopf 1 bekommt sie nicht (bleibt waiting), 1,2 schon (44.828083ms)
+✔ testTabataOhneNeueAngabenBleibtFassung1: geht an eine App mit Kopf 1 (50.442625ms)
+✔ testItemUpdateMitRepsBleibtFuerFassung1Wartend: Revision 2 mit reps geht nicht an Kopf 1 (88.163292ms)
+✔ testHinweisSymbolBeschreibungBleibenFassung1: die drei Varianten heben die Fassung nicht (84.816625ms)
+✔ testKetteUebungWandengelInputErzeugtDelivery (78.665042ms)
+✔ testKetteVariantenUebungErzeugenDelivery: sechs Varianten, je genau ein change (55.865084ms)
+✔ testKetteUpdateUebungErzeugtDelivery: item_update mit gleichem Namen ergibt update.delivery (Revision 2) (47.279334ms)
+✔ testKetteWithdrawUebungErzeugtDelivery: item_withdraw einer von der App abgeholten Übung ergibt withdraw.delivery (46.849166ms)
+✔ testKetteProgrammEigeneUebungInputErzeugtDelivery: program_create nach vorheriger Übungslieferung (53.700583ms)
+✔ testKetteVariantenProgrammEigeneUebungErzeugenDelivery: je Variante der Übung ein Programm, das auf sie zeigt (103.214916ms)
+✔ testUebungBleibtFassung1: geht an eine App mit Kopf 1 (46.151791ms)
+✔ testProgrammMitEigenerUebungBleibtFassung1: Kopf 1 bekommt erst die Übung, dann das Programm (58.647334ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 23
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2038.670958
+
+✖ failing tests:
+
+test at test/kette-workout.test.ts:93:1
+✖ testKetteVariantenKraftErzeugenDelivery: teil-name, teil-runden-2 und die Varianten aus #247 (AC-8) (45.524916ms)
+  AssertionError [ERR_ASSERTION]: s1-kraft-zu-hause.json: Varianten
+  + actual - expected
+  
+    [
+      'teil-name',
+      'teil-runden-2',
+  -   'reihenfolge-teile',
+  -   'reihenfolge-schritte',
+  -   'programm-name',
+  -   'why'
+    ]
+  
+      at variantsChain (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/server/test/kette-workout.test.ts:79:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/server/test/kette-workout.test.ts:94:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'teil-name', 'teil-runden-2' ],
+    expected: [ 'teil-name', 'teil-runden-2', 'reihenfolge-teile', 'reihenfolge-schritte', 'programm-name', 'why' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/kette-workout.test.ts:98:1
+✖ testKetteReihenfolgeTeileVertauschtTeile: Variante traegt Teil 1 vorn, Teil 0 an zweiter Stelle (0.441625ms)
+  AssertionError [ERR_ASSERTION]: s1-kraft-zu-hause.json: Variante reihenfolge-teile fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/server/test/kette-workout.test.ts:101:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/kette-workout.test.ts:109:1
+✖ testKetteReihenfolgeSchritteVertauschtSchritte: Teil 0 mit vertauschten Schritten (0.565042ms)
+  AssertionError [ERR_ASSERTION]: s1-kraft-zu-hause.json: Variante reihenfolge-schritte fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-247-nachweis-meditation-workout/server/test/kette-workout.test.ts:112:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

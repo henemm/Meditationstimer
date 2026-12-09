@@ -22,6 +22,10 @@
 //  und Ziffern ("1 / 3") verglichen, nicht mit dem Wort "Runde"; die Seiten ueber den Wechsel der Beschriftung
 //  (rechts -> andere Beschriftung), nicht ueber "Rechte Seite"/"Linke Seite". Wortlaut: WorkoutSpracheTests.
 //
+//  #247 (AC-7): Die Lieferungen kommen ueber `ChainDelivery` aus den Paaren unter `Contracts/deliveries/vertrag/`
+//  (`s1-kraft-zu-hause`, `zusatz-s1-huefte-oeffnen`, `zusatz-s1-physio-ruecken`, `zusatz-s1-tabata-klassisch`), so wie der
+//  Dienst sie erzeugt; keine Handverpackung mehr. Inhalt gleich den frueheren `valid/`-Dateien, nur die `itemId` des Paars.
+//
 
 import XCTest
 
@@ -33,7 +37,15 @@ final class WorkoutTeileUITests: XCTestCase {
 
     /// Alle Programme, die diese Klasse liefert. Einmal je Lauf vorab zurueckgenommen, damit ein abgebrochener frueherer Lauf
     /// (Teardown nicht erreicht) keine Reste hinterlaesst, die Folgetests vergiften.
-    private static let allItemIds = ["claude.kraft-zu-hause", "claude.huefte-oeffnen", "claude.physio-ruecken", "claude.tabata-klassisch-193"]
+    private static let kraft = "s1-kraft-zu-hause.json"
+    private static let huefte = "zusatz-s1-huefte-oeffnen.json"
+    private static let physio = "zusatz-s1-physio-ruecken.json"
+    private static let tabata = "zusatz-s1-tabata-klassisch.json"
+    /// Kennungen frueherer Laeufe (Handverpackung bis #247) und die Basis-Kennungen der vier Paare.
+    private static var allItemIds: [String] {
+        ["claude.kraft-zu-hause", "claude.huefte-oeffnen", "claude.physio-ruecken", "claude.tabata-klassisch-193"]
+            + [kraft, huefte, physio, tabata].compactMap { try? ChainDelivery($0).base().itemId }
+    }
     private static var cleaned = false
 
     override func setUpWithError() throws {
@@ -61,36 +73,15 @@ final class WorkoutTeileUITests: XCTestCase {
 
     // MARK: - Lieferungen
 
-    private func root(_ file: StaticString = #filePath) -> URL {
-        URL(fileURLWithPath: "\(file)").deletingLastPathComponent().appendingPathComponent("..").standardized
-    }
-
-    private func object(at url: URL) throws -> Json {
-        try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json, url.lastPathComponent)
-    }
-
     private func text(_ json: Json) -> String {
         String(decoding: try! JSONSerialization.data(withJSONObject: json), as: UTF8.self)
     }
 
-    /// Lieferung aus `Contracts/deliveries/valid/<name>`, nur mit neuer `deliveryId`. Merkt die `itemId` zum Zuruecknehmen.
-    private func validDelivery(_ name: String) throws -> String {
-        var file = try object(at: root().appendingPathComponent("Contracts/deliveries/valid/\(name)"))
-        var delivery = try XCTUnwrap(file["delivery"] as? Json, "\(name): delivery fehlt")
-        delivery["deliveryId"] = UUID().uuidString.lowercased()
-        for item in (delivery["items"] as? [Json]) ?? [] { if let id = item["itemId"] as? String { itemIds.append(id) } }
-        return text(delivery)
-    }
-
-    /// Tabata klassisch (Bestandsformat ohne Teile): Eingabe aus dem Vertragsbeispiel, als Lieferung /1 verpackt.
-    private func tabataDelivery() throws -> String {
-        let example = try object(at: root().appendingPathComponent("Contracts/deliveries/vertrag/zusatz-s1-tabata-klassisch.json"))
-        var input = try XCTUnwrap(example["input"] as? Json)
-        let why = try XCTUnwrap(input.removeValue(forKey: "why") as? String)
-        input["kind"] = "program"; input["itemId"] = "claude.tabata-klassisch-193"; input["revision"] = 1
-        itemIds.append("claude.tabata-klassisch-193")
-        return text(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-                     "createdAt": "2026-12-05T10:15:00Z", "why": why, "items": [input]])
+    /// Lieferung des Dienstes aus dem Paar (`delivery`, frische `deliveryId`). Merkt die `itemId` zum Zuruecknehmen.
+    private func chainDelivery(_ file: String) throws -> ChainDelivery.Item {
+        let item = try ChainDelivery(file).base()
+        itemIds.append(item.itemId)
+        return item
     }
 
     private func withdrawalJSON(_ ids: [String]) -> String {
@@ -358,7 +349,7 @@ final class WorkoutTeileUITests: XCTestCase {
     /// auf "Fertig", das Rudern laeuft rechts, Wechsel, links; zwischen den Uebungen liegen 45 s Pause; die Kindhaltung endet
     /// nach 60 s ohne Tippen und die Sitzung endet.
     func testLieferprobeKraftZuHauseLaeuftOhneZutun() throws {
-        launch(delivery: try validDelivery("program-kraft-zu-hause.json"))
+        launch(delivery: try chainDelivery(Self.kraft).json)
         XCTAssertTrue(startProgram("Kraft zu Hause"), "Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen")
         var steps = [Step(round: Round(part: "Aufwärmen", round: 1, of: 1), work: 40, rest: 10),
                      Step(round: Round(part: "Aufwärmen", round: 1, of: 1), work: 30, rest: 0)]
@@ -381,7 +372,7 @@ final class WorkoutTeileUITests: XCTestCase {
     /// Verhalten (AC-3): Given "Hüfte öffnen" ohne Zutun eingespeist, When es gestartet wird, Then zeigt jeder der fuenf Schritte
     /// seinen Hinweis, rechts, Wechsel, links (je 45 s), und die Sitzung endet.
     func testHuefteOeffnenLaeuftBisZumEndeMitHinweis() throws {
-        launch(delivery: try validDelivery("program-huefte-oeffnen.json"))
+        launch(delivery: try chainDelivery(Self.huefte).json)
         XCTAssertTrue(startProgram("Hüfte öffnen"), "Programmzeile 'Hüfte öffnen' fehlt: die Lieferung wurde nicht angenommen")
         let hints = ["Hüfte nach vorn sinken lassen.", "Knie sanft sinken lassen.", "Große, langsame Kreise.",
                      "Locker aus der Hüfte schwingen.", "Ruhig ausatmen."]
@@ -392,7 +383,7 @@ final class WorkoutTeileUITests: XCTestCase {
     /// Verhalten (AC-3): Given "Rücken stabilisieren" ohne Zutun eingespeist, When es gestartet wird, Then zeigt die Rundenzeile
     /// Mobilisieren 1/1, Kraeftigen 1/2 und 2/2, Dehnen 1/1; jeder der sechs Schritte zeigt seinen Hinweis; die Sitzung endet.
     func testPhysioLaeuftBisZumEndeMitHinweis() throws {
-        launch(delivery: try validDelivery("program-physio-ruecken.json"))
+        launch(delivery: try chainDelivery(Self.physio).json)
         XCTAssertTrue(startProgram("Rücken stabilisieren"), "Programmzeile 'Rücken stabilisieren' fehlt: die Lieferung wurde nicht angenommen")
         var steps = [Step(round: Round(part: "Mobilisieren", round: 1, of: 1), work: 30, rest: 10, reps: 10, hint: "Langsam mit dem Atem bewegen."),
                      Step(round: Round(part: "Mobilisieren", round: 1, of: 1), work: 30, rest: 15, hint: "Schultern weg von den Ohren, nur so weit wie angenehm.")]
@@ -412,7 +403,7 @@ final class WorkoutTeileUITests: XCTestCase {
     /// Verhalten (Bestandsschutz, AC-6): Given Tabata klassisch (rounds und steps, keine Teile), When es gestartet wird,
     /// Then zeigt die Rundenzeile "Runde 1 / 4" ohne Teilnamen und ohne "·".
     func testProgrammOhneTeileZeigtBisherigeRundenzeile() throws {
-        launch(delivery: try tabataDelivery())
+        launch(delivery: try chainDelivery(Self.tabata).json)
         XCTAssertTrue(startProgram("Tabata klassisch"), "Programmzeile 'Tabata klassisch' fehlt")
         let round = roundLabel
         XCTAssertTrue(round.waitForExistence(timeout: 60), "Rundenzeile erscheint nicht")
@@ -425,7 +416,7 @@ final class WorkoutTeileUITests: XCTestCase {
     /// Verhalten (AC-7): Given "Kraft zu Hause" ist geliefert, When das Bearbeiten-Blatt geoeffnet und ohne Aenderung geschlossen wird,
     /// Then zeigt es die 12 ausgerollten Schritte ohne Teilnamen, und das Programm startet danach weiter mit "Aufwärmen · Runde 1 / 1".
     func testEditorZeigtAusgerollteSchritteUndBehaeltTeile() throws {
-        launch(delivery: try validDelivery("program-kraft-zu-hause.json"))
+        launch(delivery: try chainDelivery(Self.kraft).json)
         openWorkoutTab()
         let edit = element("workout.programRow.Kraft zu Hause.edit")
         XCTAssertTrue(edit.waitForExistence(timeout: 30), "Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen")
@@ -458,12 +449,13 @@ final class WorkoutTeileUITests: XCTestCase {
     /// Verhalten (AC-8): Given "Kraft zu Hause" ist geliefert, When die Ruecknahme derselben `itemId` eingespeist wird,
     /// Then ist das Programm aus der Programmliste verschwunden.
     func testRuecknahmeEntferntProgramm() throws {
-        launch(delivery: try validDelivery("program-kraft-zu-hause.json"))
+        let kraft = try chainDelivery(Self.kraft)
+        launch(delivery: kraft.json)
         openWorkoutTab()
         let row = element("workout.programRow.Kraft zu Hause.start")
         XCTAssertTrue(row.waitForExistence(timeout: 30), "Programmzeile 'Kraft zu Hause' fehlt: die Lieferung wurde nicht angenommen")
         app.terminate()
-        launch(delivery: withdrawalJSON(["claude.kraft-zu-hause"]))
+        launch(delivery: withdrawalJSON([kraft.itemId]))
         openWorkoutTab()
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'workout.programRow.'")).firstMatch
             .waitForExistence(timeout: 30), "Keine Programmzeile sichtbar")

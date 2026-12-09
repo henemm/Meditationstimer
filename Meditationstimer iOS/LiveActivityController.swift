@@ -232,6 +232,42 @@ final class LiveActivityController: ObservableObject {
     // Watchdog removed — automatic auto-stop disabled
 }
 
+#if DEBUG
+/// #247 AC-3: Pruefelement `liveactivity.held` (nur DEBUG, nur mit `enable-testing`). Wert = Zustand, den ActivityKit
+/// wirklich haelt (`Activity<MeditationAttributes>.activities.first?.content.state`), Form
+/// `kind=<stepKind|->|label=<stepLabel|->|paused=<0|1>` oder `none`. Liest alle 0,3 s neu.
+struct LiveHeldProbe: ViewModifier {
+    @State private var held = "none"
+
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .topLeading) {
+            if ProcessInfo.processInfo.arguments.contains("enable-testing") {
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityIdentifier("liveactivity.held")
+                    .accessibilityValue(held)
+                    .task {
+                        while !Task.isCancelled {
+                            held = Self.heldValue()
+                            try? await Task.sleep(for: .milliseconds(300))
+                        }
+                    }
+            }
+        }
+    }
+
+    static func heldValue() -> String {
+        guard let state = Activity<MeditationAttributes>.activities.first?.content.state else { return "none" }
+        return "kind=\(state.stepKind ?? "-")|label=\(state.stepLabel ?? "-")|paused=\(state.isPaused ? 1 : 0)"
+    }
+}
+
+extension View {
+    /// #247 AC-3: haengt das Pruefelement `liveactivity.held` an (nur DEBUG).
+    func liveHeldProbe() -> some View { modifier(LiveHeldProbe()) }
+}
+#endif
+
 #else
 // Fallback no-op controller for non-iOS platforms
 final class LiveActivityController: ObservableObject {

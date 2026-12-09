@@ -86,6 +86,42 @@ for f in "${FILES[@]}"; do
   fi
 done
 
+# ---------- #247 AC-6: erzwungene Sprache über ALLE UI-Testdateien ----------
+# Jede Datei unter $DIR, die nicht oben geprüft wird, darf `-AppleLanguages`/`-AppleLocale` nur tragen, wenn sie hier
+# namentlich mit Grund steht. Neue Dateien sind automatisch erfasst (keine feste Liste der geprüften Dateien).
+LANG_EXEMPT=(
+  "AtemKreisUITests.swift:Meditation, Textsuche im Atem-Editor; Issue #253"
+  "AtemLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue #253"
+  "AtemSectionsUITests.swift:Meditation, Textsuche im Abschnitts-Editor; Issue #253"
+  "MeditationLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue #253"
+  "SessionFeedbackUITests.swift:Meditation, Rückmeldung nach der Sitzung; Issue #253"
+  "ClaudeEinstellungenUITests.swift:Einstellungen (Verbindung zu Claude); Issue #253"
+  "LeanHealthTimerUITests.swift:gemeinsame Hauptklasse, nur per Issue (Tabu #247)"
+  "LoeschenRueckfrageUITests.swift:Erinnerung, gehört #246"
+)
+
+for entry in "${LANG_EXEMPT[@]}"; do
+  f="${entry%%:*}"
+  [ -f "$DIR/$f" ] || fail "Sprach-Ausnahme $f: Datei fehlt (Liste veraltet)"
+done
+
+for path in "$DIR"/*.swift; do
+  f="$(basename "$path")"
+  case " ${FILES[*]} " in *" $f "*) continue ;; esac
+  reason=""
+  for entry in "${LANG_EXEMPT[@]}"; do [ "${entry%%:*}" = "$f" ] && reason="${entry#*:}"; done
+  hits="$(grep -nE -- '-Apple(Languages|Locale)' "$path" | grep -vE '^[0-9]+:[[:space:]]*//')"
+  if [ -z "$hits" ]; then
+    [ -n "$reason" ] && fail "Sprach-Ausnahme $f ohne Treffer (Liste veraltet)"
+    continue
+  fi
+  if [ -n "$reason" ]; then ok "$f erzwingt Sprache, Ausnahme: $reason"
+  else
+    fail "$f erzwingt Sprache und steht in keiner Ausnahme"
+    printf '%s\n' "$hits" | sed 's/^/       /'
+  fi
+done
+
 [ "$FAILED" -eq 0 ] && { echo "ALLE PRÜFUNGEN BESTANDEN"; exit 0; }
 echo "$FAILED Prüfung(en) fehlgeschlagen"
 exit 1

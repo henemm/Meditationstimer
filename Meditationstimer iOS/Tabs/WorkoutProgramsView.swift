@@ -620,6 +620,9 @@ enum WorkoutProgramsView {
                 .accessibilityIdentifier("workout.training.close")
                 .padding(8)
             }
+            #if DEBUG
+            .liveHeldProbe()  // #247 AC-3: was ActivityKit haelt, nur UI-Test
+            #endif
             .task {
                 // 0. Prepare audio session
                 sounds.prepare()

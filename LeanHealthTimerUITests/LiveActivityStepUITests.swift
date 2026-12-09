@@ -16,11 +16,13 @@ import XCTest
 final class LiveActivityStepUITests: XCTestCase {
     var app: XCUIApplication!
     private let presetName = "Core Circuit"
+    /// #247 AC-6: Seitenanzeige in Deutsch oder Englisch (keine erzwungene Sprache).
+    private let rightSide = ["Rechte Seite", "Right side"], leftSide = ["Linke Seite", "Left side"]
 
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]  // #247 AC-6: keine erzwungene Sprache
         app.launch()
         app.dismissHealthSheetIfAny()
         if let problem = restoreStepZero() { XCTFail("Setup: Ausgangslage nicht hergestellt: \(problem)") }
@@ -69,7 +71,7 @@ final class LiveActivityStepUITests: XCTestCase {
     private func setTwelveReps() {
         let picker = element("workout.phaseEditor.modePicker")
         XCTAssertTrue(picker.waitForExistence(timeout: 10), "Umschalter Zeit | Wiederholungen fehlt")
-        picker.buttons["Wiederholungen"].tap()
+        picker.buttons.element(boundBy: 1).tap()  // Segment 1 = Wiederholungen (Position statt Text, #247 AC-6)
         let wheel = element("workout.phaseEditor.repsPicker")
         XCTAssertTrue(wheel.waitForExistence(timeout: 10), "Rad 'Anzahl' fehlt")
         let inner = wheel.pickerWheels.firstMatch
@@ -103,10 +105,10 @@ final class LiveActivityStepUITests: XCTestCase {
         let round = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Runde ' OR label BEGINSWITH 'Round '"))
             .firstMatch
         guard round.exists else { return }
-        let close = app.buttons["xmark"].firstMatch
+        let close = element("workout.training.close")
         if close.exists, close.isHittable { close.tap() }
         for _ in 0..<10 {
-            if !round.exists, !app.buttons["xmark"].firstMatch.exists { break }
+            if !round.exists, !element("workout.training.close").exists { break }
             for label in ["Überspringen", "Skip", "OK"] {
                 let b = app.buttons[label].firstMatch
                 if b.exists, b.isHittable { b.tap() }
@@ -121,8 +123,8 @@ final class LiveActivityStepUITests: XCTestCase {
         return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
     }
 
-    private func waitForLabel(_ element: XCUIElement, _ label: String, timeout: TimeInterval) -> Bool {
-        let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: element)
+    private func waitForLabel(_ element: XCUIElement, _ labels: [String], timeout: TimeInterval) -> Bool {
+        let exp = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label IN %@", labels), object: element)
         return XCTWaiter().wait(for: [exp], timeout: timeout) == .completed
     }
 
@@ -154,7 +156,7 @@ final class LiveActivityStepUITests: XCTestCase {
         let row = element("workout.setEditor.phaseRow.0")
         guard row.waitForExistence(timeout: 10) else { return "Schrittzeile 0 fehlt" }
         row.tap()
-        let timeButton = element("workout.phaseEditor.modePicker").buttons["Zeit"]
+        let timeButton = element("workout.phaseEditor.modePicker").buttons.element(boundBy: 0)  // Segment 0 = Zeit (#247 AC-6)
         guard timeButton.waitForExistence(timeout: 10) else { return "Segment 'Zeit' fehlt" }
         timeButton.tap()
         let toggle = element("workout.phaseEditor.bothSidesToggle")
@@ -181,7 +183,7 @@ final class LiveActivityStepUITests: XCTestCase {
         XCTAssertTrue(count.waitForExistence(timeout: 60), "'12×' erscheint nicht")
         let side = element("workout.training.sideLabel")
         XCTAssertTrue(side.waitForExistence(timeout: 5))
-        XCTAssertEqual(side.label, "Rechte Seite")
+        XCTAssertTrue(rightSide.contains(side.label), "Seite ist nicht rechts: \(side.label)")
         backgroundAndReturn("LiveActivityStep_Reps_Rechts")
         XCTAssertTrue(count.waitForExistence(timeout: 10), "'12×' nach dem Hintergrund weg")
 
@@ -192,13 +194,13 @@ final class LiveActivityStepUITests: XCTestCase {
         let switchLabel = element("workout.training.switchLabel")
         XCTAssertTrue(switchLabel.waitForExistence(timeout: 5), "Wechselanzeige nach 'Fertig' fehlt")
         backgroundAndReturn("LiveActivityStep_Wechsel")
-        XCTAssertTrue(waitForLabel(side, "Linke Seite", timeout: 15), "Nach der Wechselzeit steht nicht 'Linke Seite'")
+        XCTAssertTrue(waitForLabel(side, leftSide, timeout: 15), "Nach der Wechselzeit steht nicht 'Linke Seite'")
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         XCTAssertTrue(done.isEnabled && done.isHittable, "'Fertig' links nicht tippbar")
         done.tap()
         XCTAssertTrue(waitUntilGone(count, timeout: 10), "Nach dem zweiten 'Fertig' steht weiter '12×'")
         XCTAssertTrue(app.state == .runningForeground, "App ist nicht mehr im Vordergrund")
-        XCTAssertTrue(app.buttons["xmark"].firstMatch.waitForExistence(timeout: 20),
+        XCTAssertTrue(element("workout.training.close").waitForExistence(timeout: 20),
                       "Training laeuft nach den Wiederholungen nicht weiter")
     }
 
@@ -216,6 +218,6 @@ final class LiveActivityStepUITests: XCTestCase {
             let appears = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true"), object: element(id))
             XCTAssertEqual(XCTWaiter().wait(for: [appears], timeout: 4), .timedOut, "\(id) bei reinem Zeitprogramm")
         }
-        XCTAssertTrue(app.buttons["xmark"].firstMatch.exists, "Training laeuft nicht mehr")
+        XCTAssertTrue(element("workout.training.close").exists, "Training laeuft nicht mehr")
     }
 }

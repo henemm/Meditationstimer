@@ -7,7 +7,7 @@
 //  Aufruf: ./Scripts/run-uitests.sh AtemLieferungUITests/<Methode>   (immer mit Klasse)
 //
 //  Die Lieferung kommt wie in WorkoutTeileUITests ueber den DEBUG-Testeinstieg: Startargument `uitest-claude-apply`,
-//  Umgebungsvariable `UITEST_CLAUDE_DELIVERY`. Der Inhalt wird unveraendert aus `Contracts/deliveries/valid/` gelesen
+//  Umgebungsvariable `UITEST_CLAUDE_DELIVERY`. Der Inhalt wird unveraendert aus den Paaren unter `Contracts/deliveries/vertrag/` gelesen (#247 AC-7, `ChainDelivery`)
 //  (Pfad ueber #filePath); nur `deliveryId` wird je Lauf neu vergeben. Atemuebungen liegen in UserDefaults und bleiben
 //  zwischen Laeufen; der Teardown nimmt sie per Ruecknahme (`kind: withdrawal`, `itemId`) wieder zurueck.
 //
@@ -25,7 +25,12 @@ final class AtemLieferungUITests: XCTestCase {
 
     private typealias Json = [String: Any]
 
-    private static let allItemIds = ["claude.wim-hof-runden", "claude.anhalte-tabelle", "claude.abendatem-kreis", "claude.kreis-flach"]
+    /// Kennungen frueherer Laeufe (`valid/`, bis #247) und die der Paare.
+    private static var allItemIds: [String] {
+        ["claude.wim-hof-runden", "claude.anhalte-tabelle", "claude.abendatem-kreis", "claude.kreis-flach"]
+            + ["s2-wim-hof-runden.json", "zusatz-s2-anhalte-tabelle.json", "zusatz-s2-abendatem-kreis.json",
+               "zusatz-s2-kreis-flach.json"].compactMap { try? ChainDelivery($0).base().itemId }
+    }
     private static var cleaned = false
 
     override func setUpWithError() throws {
@@ -60,13 +65,14 @@ final class AtemLieferungUITests: XCTestCase {
         String(decoding: try! JSONSerialization.data(withJSONObject: json), as: UTF8.self)
     }
 
+    /// #247 AC-7: Lieferung des Dienstes aus dem Paar `Contracts/deliveries/vertrag/<name>` ueber `ChainDelivery` (gleicher
+    /// Inhalt wie die frueheren `valid/`-Dateien, nur die `itemId` des Paars).
     private func validFile(_ name: String) throws -> Json {
-        let url = root().appendingPathComponent("Contracts/deliveries/valid/\(name)")
-        let file = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json, name)
-        return try XCTUnwrap(file["delivery"] as? Json, "\(name): delivery fehlt")
+        let item = try ChainDelivery(name).base()
+        return try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? Json, name)
     }
 
-    /// Lieferung aus `Contracts/deliveries/valid/<name>`, nur mit neuer `deliveryId`; `edit` darf das erste Element aendern.
+    /// Lieferung aus dem Paar `<name>`, nur mit neuer `deliveryId`; `edit` darf das erste Element aendern.
     private func validDelivery(_ name: String, edit: ((inout Json) -> Void)? = nil) throws -> String {
         var delivery = try validFile(name)
         delivery["deliveryId"] = UUID().uuidString.lowercased()
@@ -189,7 +195,7 @@ final class AtemLieferungUITests: XCTestCase {
 
     /// Verhalten (AC-1): Wim-Hof-Runden aus der Lieferung laeuft ohne Zutun im Kreis, haelt bis zum Tipp, drei Folgerunden, 9 Abschnitte.
     func testLieferprobeWimHofLaeuftOhneZutun() throws {
-        launch(delivery: try validDelivery("breath-wim-hof-runden.json"))
+        launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
         try start("Wim-Hof-Runden")
 
@@ -213,7 +219,7 @@ final class AtemLieferungUITests: XCTestCase {
 
     /// Verhalten (AC-2, AC-3): Die Anhalte-Tabelle laeuft fuenf Abschnitte in Reihenfolge bis zum Ende.
     func testAnhalteTabelleLaeuftFuenfAbschnitte() throws {
-        launch(delivery: try validDelivery("breath-anhalte-tabelle.json"))
+        launch(delivery: try validDelivery("zusatz-s2-anhalte-tabelle.json"))
         openAtemTab()
         try start("Anhalte-Tabelle")
         let plan: [(pattern: String, seconds: TimeInterval)] = [("4-10-6", 80), ("4-15-6", 75), ("4-20-6", 90), ("4-25-6", 70), ("4-30-6", 80)]
@@ -228,7 +234,7 @@ final class AtemLieferungUITests: XCTestCase {
 
     /// Verhalten (AC-2): "Ruhiger Abendatem mit Kreis" zeigt den Kreis und laeuft bis zum Ende; die flache Atemuebung mit Kreis ebenso.
     func testAbendatemKreisUndFlachKreis() throws {
-        launch(delivery: try validDelivery("breath-abendatem-kreis.json"))
+        launch(delivery: try validDelivery("zusatz-s2-abendatem-kreis.json"))
         openAtemTab()
         try start("Ruhiger Abendatem mit Kreis")
         XCTAssertTrue(element("atem.session.circle").waitForExistence(timeout: 30), "Kreis fehlt beim Abendatem")
@@ -237,7 +243,7 @@ final class AtemLieferungUITests: XCTestCase {
         assertSessionEnds(within: 72 + 20)
 
         app.terminate()
-        launch(delivery: try validDelivery("breath-kreis-flach.json"))
+        launch(delivery: try validDelivery("zusatz-s2-kreis-flach.json"))
         openAtemTab()
         try start("Box mit Kreis")
         XCTAssertTrue(element("atem.session.circle").waitForExistence(timeout: 30), "Kreis fehlt bei der flachen Atemuebung")
@@ -247,12 +253,12 @@ final class AtemLieferungUITests: XCTestCase {
 
     /// Verhalten (AC-9): Eine Aktualisierung (hoehere revision) ohne display behaelt den Kreis.
     func testAktualisierungOhneDisplayBehaeltLokaleDarstellung() throws {
-        launch(delivery: try validDelivery("breath-abendatem-kreis.json"))
+        launch(delivery: try validDelivery("zusatz-s2-abendatem-kreis.json"))
         openAtemTab()
         _ = rowTitle("Ruhiger Abendatem mit Kreis")
         app.terminate()
 
-        launch(delivery: try validDelivery("breath-abendatem-kreis.json") { item in
+        launch(delivery: try validDelivery("zusatz-s2-abendatem-kreis.json") { item in
             item["revision"] = 2
             item.removeValue(forKey: "display")
         })
@@ -266,7 +272,7 @@ final class AtemLieferungUITests: XCTestCase {
 
     /// Verhalten (AC-6): Das Bearbeiten-Blatt bietet nichts Neues; ohne Speichern geschlossen bleiben 9 Abschnitte und Kreis.
     func testBearbeitenBlattAendertNichts() throws {
-        launch(delivery: try validDelivery("breath-wim-hof-runden.json"))
+        launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
         let title = rowTitle("Wim-Hof-Runden")
         try XCTUnwrap(editButton(belowTitleAt: title.frame.midY), "Bearbeiten-Knopf fehlt").tap()
@@ -288,11 +294,11 @@ final class AtemLieferungUITests: XCTestCase {
 
     /// Verhalten (AC-7): Nach der Ruecknahme derselben `itemId` ist die Atemuebung aus der Liste verschwunden.
     func testRuecknahmeEntferntAtemuebung() throws {
-        launch(delivery: try validDelivery("breath-wim-hof-runden.json"))
+        launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
         _ = rowTitle("Wim-Hof-Runden")
         app.terminate()
-        launch(delivery: withdrawalJSON(["claude.wim-hof-runden"]))
+        launch(delivery: withdrawalJSON([try ChainDelivery("s2-wim-hof-runden.json").base().itemId]))
         openAtemTab()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
         XCTAssertTrue(waitUntilGone(app.staticTexts["Wim-Hof-Runden"].firstMatch, timeout: 15), "Atemuebung nach der Ruecknahme noch in der Liste")

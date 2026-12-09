@@ -17,12 +17,19 @@
 //  Oberflaeche ueber die Abwesenheit der Kennungen (`claudeOrigin.*`, `.claudeBadge`); den Wortlaut je Sprache
 //  ("von Claude"/"from Claude", englische Fassung des Eintrags) prueft LeanHealthTimerTests/WorkoutSpracheTests.swift.
 //
+//  #247 (AC-7): Faelle mit bestehendem Schritt auf der gelieferten Uebung speisen Uebung und Programm aus den Paaren
+//  `zusatz-s1-uebung-wandengel` und `zusatz-s1-programm-eigene-uebung` ueber `ChainDelivery` ein (zwei Lieferungen
+//  nacheinander, wie der Dienst sie erzeugt). Die Menue-Faelle bleiben bei `delivery()`: kein Paar mit package, siehe Issue
+//  Paar für Paket-Lieferung; zudem braucht das Menue den Namen "Aaa UITest Uebung …" (steht nur so im Baum, s. oben).
+//
 
 import XCTest
 
 final class ClaudeUebungsauswahlUITests: XCTestCase {
     var app: XCUIApplication!
     private var packageIds: [String] = []
+    /// #247 AC-7: aus Paaren gelieferte Kennungen, im Teardown per itemId zurueckgenommen.
+    private var pairItemIds: [String] = []
     private var editedProgramNames: [String] = []
 
     override func setUpWithError() throws {
@@ -56,6 +63,13 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
             app.terminate()
         }
         packageIds = []
+        for id in pairItemIds {
+            if app.state != .notRunning { app.terminate() }
+            launch(delivery: withdrawalJSON(itemId: id))
+            _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+            app.terminate()
+        }
+        pairItemIds = []
         super.tearDown()
     }
 
@@ -82,7 +96,35 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         return String(decoding: data, as: UTF8.self)
     }
 
+    /// #247 AC-7: Namen der aus den Paaren gelieferten Uebung und des Programms, dessen erster Schritt sie nutzt.
+    private struct PairNames {
+        let exercise: String
+        let exerciseId: String
+        let program: String
+    }
+
+    private func firstItem(_ item: ChainDelivery.Item) throws -> [String: Any] {
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? [String: Any])
+        return try XCTUnwrap((root["items"] as? [[String: Any]])?.first, "items[0] fehlt")
+    }
+
+    /// Liefert erst die Uebung, dann das Programm (je eine Lieferung aus dem Paar); die App laeuft danach weiter.
+    private func deliverPairs() throws -> PairNames {
+        let exercise = try ChainDelivery("zusatz-s1-uebung-wandengel.json").base()
+        let program = try ChainDelivery("zusatz-s1-programm-eigene-uebung.json").base()
+        let step = try XCTUnwrap((try firstItem(program)["steps"] as? [[String: Any]])?.first)
+        XCTAssertEqual(step["exerciseId"] as? String, exercise.itemId, "Paar: Programm zeigt nicht auf die Uebung")
+        pairItemIds += [program.itemId, exercise.itemId]
+        launch(delivery: exercise.json)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
+        launch(delivery: program.json)
+        return PairNames(exercise: try XCTUnwrap(try firstItem(exercise)["name"] as? String), exerciseId: exercise.itemId,
+                         program: try XCTUnwrap(try firstItem(program)["name"] as? String))
+    }
+
     /// Paket mit einer Uebung (Kategorie `core`) und einem Programm; `stepOnClaude`: der Schritt nutzt die Uebung.
+    /// Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
     private func delivery(_ names: Names, program: Bool, stepOnClaude: Bool = false) -> String {
         var items: [[String: Any]] = [
             ["kind": "exercise", "itemId": names.exerciseId, "revision": 1, "name": names.exercise,
@@ -327,8 +369,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
     /// Verhalten (#149): Ein bestehender Schritt auf eine gelieferte Uebung oeffnet mit dem Eintrag gewaehlt
     /// (nur Name, ohne "von Claude"), ohne Namensfeld.
     func testBestehenderSchrittZeigtGelieferteUebungAlsAuswahl() throws {
-        let names = makeNames()
-        launch(delivery: delivery(names, program: true, stepOnClaude: true))
+        let names = try deliverPairs()
         openProgramEditor(names.program)
         openStepEditor(row: 0)
         let shown = shownSelection()
@@ -360,10 +401,9 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
     /// Verhalten: Ein Schritt auf eine zurueckgezogene Uebung oeffnet als "Eigene Uebung..." mit Namensfeld
     /// und unveraendertem Namen; nach dem Speichern behaelt der Schritt den Namen.
     func testSchrittOhneEintragFaelltAufEigeneUebungZurueck() throws {
-        let names = makeNames()
-        let henning = "Henning Fassung \(names.suffix.uppercased())"
+        let henning = "Henning Fassung \(String(UUID().uuidString.prefix(6)).uppercased())"
         editedProgramNames.append(henning)
-        launch(delivery: delivery(names, program: true, stepOnClaude: true))
+        let names = try deliverPairs()
         openProgramEditor(names.program)
         renameInOpenProgramEditor(to: henning)
         let save = element("workout.setEditor.save")
