@@ -68,6 +68,7 @@ extension KetteUITestCase {
         app.launchArguments = ["enable-testing", "uitest-disk-store", "uitest-claude-apply"] + extraArguments
         if reset { app.launchArguments.append("uitest-reset-store") }
         app.launchEnvironment = ["UITEST_CLAUDE_DELIVERY": delivery.json]
+        FesteUhr.anwenden(auf: app, zeitpunkt: festeUhr)
         app.launch()
         openTab(2)
     }
@@ -259,8 +260,9 @@ extension KetteUITestCase {
 
     func calendarCell(offset: Int) -> XCUIElement { el("calendar.day.\(KetteUITestCase.dayString(offset: offset))") }
 
-    /// Ein vom heutigen Tag verschiedener Tag im sichtbaren Monat: gestern, am Monatsersten morgen.
-    var otherDayOffset: Int { Calendar.current.component(.day, from: Date()) >= 2 ? -1 : 1 }
+    /// Ein vom heutigen Tag verschiedener Tag im sichtbaren Monat: gestern. Rechnet vom festen Tag mitten im Monat
+    /// (`FesteUhr.tagImMonat`, #229 AC-33), nicht vom echten Kalendertag: dort ist "gestern" nie der Vormonat.
+    var otherDayOffset: Int { FesteUhr.tagImMonat >= 2 ? -1 : 1 }
 
     /// Kalender-Reiter oeffnen und die Tageszelle antippen; ob ein Tagesblatt aufgeht, prueft der Aufrufer.
     func tapCalendarDay(offset: Int, file: StaticString = #filePath, line: UInt = #line) {
