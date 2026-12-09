@@ -127,3 +127,9 @@ Tests: 20 passed, 0 failed (eigener Lauf), UI-Beleg green-ui.txt 1 passed. Zwei 
 - base: c5148fb88fd7efa200bbd40d15e75fd76e258ac7
 - blob:0260905718c3cfa48807b4397059b2915def23fc  Meditationstimer iOS/SmartReminderEngine.swift
 - fp:5e83aa0bcc19aa5f3658b317335b7f0a2a20b307ec93dc09f69e8cd16293e7aa  Meditationstimer iOS/SmartReminderEngine.swift
+
+## Nachtrag Orchestrator (2026-12-09): Verbleib der Befunde
+
+- F003 (MEDIUM) behoben: UI-Test `testSixClaudePlusTenOwnDailyStayWithinSystemLimit` (zehn eigene, echte Planung) und Prüfpunkt (iv) „keine fehlende wiederholende Zeile löst früher aus als eine vorhandene“; beide UI-Tests passed (green-ui-testSixClaudePlus*.txt), Commit 02b091b.
+- F002 (MEDIUM) behoben: Vertrag `lieferformat.md` nennt den Wegfall ferner Wochentage (Commit fedb226); Unit `testCapOverSixtyRepeatingDropsFarthestWeekdays` passed (green-cap-zusatz.txt).
+- F001, F004, F005, F006 (LOW): Verbleib im Abschlusskommentar des Issues #246.
