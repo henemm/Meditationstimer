@@ -612,6 +612,65 @@ Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:254
 Code reference: Meditationstimer iOS/Tracker/TrackerEditorSheet.swift:200
 Code reference: Meditationstimer iOS/Views/DayDetailSheet.swift:463
 
+## Runde 5: Nachprüfung F010 aus der Validierung
+
+**Adversary:** Zusatzrunde, eigene Lesung, keine Simulator-Läufe, kein Entwicklerbericht. Gegenstand: Validierungsbefund F010 (ChallengeHeuteKarteUITests `testDayDetailImpulseDayUnchanged` und `testDayDetailShowsQuestionAboveAnswerOnQuestionDay` rot am 08.12. 17:27 bis 17:35 MEZ, "dayDetail.habitsSection" fehlt).
+
+**1. Uhrzeit-/cutoffHour-Abhängigkeit im Pfad: nicht vorhanden.**
+- Der Challenge-Tracker entsteht mit `dayAssignmentRaw = nil` (`ChallengeEntryWriter.makeTracker`), `effectiveDayAssignment` liefert dann `.timestamp` (`Services/TrackerModels.swift:356`), also `startOfDay`, kein `cutoffHour`.
+- Der Eintrag wird auf 12:00 Uhr des Tages gelegt (`calendar.date(bySettingHour: 12 ...)` in `Services/ChallengeProgress.swift`, `complete`), nicht auf Mitternacht; selbst bei `.cutoffHour(18)` läge 12:00 nach der Regel am Vortag, aber diese Regel greift hier nie.
+- `TrackerDayEntries.group` nutzt nur `assignedDay` einmal (`Services/TrackerDayEntries.swift:43-50`), kein zweites cutoffHour. `DayDetailSheet.habitsSection` erscheint nur bei `!habitRows.isEmpty` (`Meditationstimer iOS/Views/DayDetailSheet.swift:124`), `CalendarView` öffnet das Blatt nur bei `hasActivity` (`Meditationstimer iOS/CalendarView.swift:605-608`); beides ohne Uhrzeitbezug. Die Karte schreibt mit `now = Date()` und `day: now`, bewertet über `startOfDay` (`Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:435-439`).
+- Die Verdachts-These "Tagesgrenze 18 Uhr" ist damit durch den Code nicht gestützt.
+
+**2. App-Code seit dem roten Lauf:** `git diff --stat 86d82b5 HEAD -- '*.swift'` leer; `git status` zeigt nur unversionierte Hilfsdateien, keine Änderung an App-Code. Der rote Lauf und alle Nachläufe laufen gegen denselben App-Stand (86d82b5 / c8119c9).
+
+**3. Belege der Nachläufe** (alle ohne Wiederholung; die Protokolle tragen unter Xcode 27 keine Zeile `Executed N tests`, daher zählen die Zeilen `Test Case ... passed` mit Zeitstempel):
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-1745.txt` (08.12., Start 17:26 MEZ, Ende 17:47): beide Tests `failed` (je ca. 90 s, Zusicherung `ChallengeHeuteKarteUITests.swift:426` bzw. `:401`, `KetteUITestCase.openCalendarToday` Zeile 297), 10 andere Tests derselben Klasse `passed`.
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-abend-klasse.txt` (08.12. 19:08, nach 18 Uhr, ganze Klasse): alle Tests der Klasse `passed`, darunter beide Verdachtstests (89 s und 84 s); Skript "ALLE TESTS BESTANDEN".
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-1903.txt` (08.12. 19:03): `testDayDetailImpulseDayUnchanged` passed.
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-impuls.txt` (09.12. 08:32): passed (100 s).
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-klasse.txt` (09.12. 08:35, vor 18 Uhr, ganze Klasse): alle Tests passed, beide Verdachtstests dabei.
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last-impuls.txt` (09.12. 09:57): ungültig; `** TEST FAILED **` ohne einen fehlgeschlagenen Test (nur "Fehlgeschlagene Tests:" leer, Suite beendet nach 63 s), also vom fremden Lauf abgebrochen, wie berichtet; nicht gewertet.
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last2-impuls.txt` (09.12. 10:09, unter CPU-Last): passed (101 s).
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-impuls.txt` (09.12. 10:12): 3 von 3 Durchläufen passed (93 s, 94 s, 95 s), "Iteration 1 of 3".
+- `DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-frage.txt` (09.12. 10:17): 3 von 3 Durchläufen passed (89 s, 94 s, 93 s).
+- Summe der Nachläufe: 2 mal vor 18 Uhr und 1 mal nach 18 Uhr als ganze Klasse bzw. Einzeltest plus 6 Wiederholungen, 0 Fehlschläge außer dem als ungültig belegten Abbruch. Eine Tageszeitabhängigkeit ist widerlegt, weil Abend-, Morgen- und Vormittagsläufe gleich grün sind.
+
+**4. Urteil:** F010 ist als Produktfehler nicht belegt. Kein Codepfad hängt von Uhrzeit oder Tagesgrenze ab, der App-Code ist unverändert, und derselbe Stand besteht 13 von 13 gültigen Nachläufen zu drei verschiedenen Tageszeiten. Einstufung: nicht nachstellbarer Umgebungsbefund (wahrscheinlich Last oder Wartezeit beim Tippen auf die Tageszelle, Wartezeit in `openCalendarToday` 10 s) ohne Code-Ursache; vermerkt als Restrisiko, nicht als Mangel. Ein unabhängiger Beleg für die Last-These fehlt (im roten Protokoll steht keine CPU-Last); die Aussage "Umgebung" bleibt eine Einordnung, kein Beweis. Weitere Belege nur optional: ein ganzer Lauf der Klasse mit `UITEST_NO_RETRY=1 UITEST_ITERATIONS=3` zur Zeit eines parallelen zweiten Builds, falls ein Nachweis der Last-These gewünscht ist.
+
+Finding:
+  ID: F013
+  Severity: LOW
+  Category: anti_pattern
+  Code reference: LeanHealthTimerUITests/KetteUITestCase.swift:297
+  Description: Das Warten auf `dayDetail.habitsSection` ist auf 10 Sekunden begrenzt; bei einem verzögerten Öffnen des Tagesblatts (Last) ist der Test rot, ohne dass ein Produktfehler vorliegt. Das passt zum nicht wiederholbaren Rot vom 08.12.
+  Spec requirement: keine; Robustheit der Prüfung.
+  Conflict: Ein einmaliges Rot ohne Ursache im Code kann die Validierung blockieren.
+  Remediation: Optional Wartezeit auf 20 Sekunden anheben; keine Änderung an App-Code nötig.
+
+Confirmation:
+  AC: AC-G-17 (Tagesblatt zeigt Gewohnheiten und Frage/Impuls des Tages)
+  Code reference: Meditationstimer iOS/Views/DayDetailSheet.swift:124
+  Evidence: Abschnitt erscheint ohne Uhrzeitbedingung; 13 gültige Nachläufe grün.
+  Status: CONFIRMED
+
+Code reference: Services/ChallengeProgress.swift:181
+Code reference: Services/TrackerDayEntries.swift:38
+Code reference: Services/TrackerModels.swift:355
+Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:435
+Code reference: Meditationstimer iOS/CalendarView.swift:605
+Code reference: Meditationstimer iOS/Views/DayDetailSheet.swift:148
+Code reference: LeanHealthTimerUITests/KetteUITestCase.swift:292
+Code reference: LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:426
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-1745.txt:214
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-abend-klasse.txt:1
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-klasse.txt:1
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-impuls.txt:1
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last-impuls.txt:1
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last2-impuls.txt:1
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-impuls.txt:1
+Code reference: DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-frage.txt:1
+
 ## Altes Ergebnis Runde 1 (ersetzt, nur zur Nachvollziehbarkeit)
 
 Ergebnis Runde 1: BROKEN (F001, F002, F003)
@@ -623,7 +682,7 @@ Kein CRITICAL und kein HIGH. Blockierend: F001 (AC-G-17), F002 (AC-G-26), F003 (
 
 **VERIFIED**
 
-Nach Runde 4 (Zusammenführung mit dem Hauptstand): Dienst 1299 bestanden, 0 fehlgeschlagen, 1 übersprungen (Skip aus dem Hauptstand, `vertrag.test.ts` byte-gleich origin/main); `Scripts/test-vertrag.sh` 8 bestanden; Umfang-Skript 0 FAIL, Exit 0. Keine Verletzung von AC-G-4, AC-G-5, AC-G-8 oder der übrigen ACs, keine semantische Kollision mit Dateien des Schnitts. Offen nur LOW: F004 bis F006, F008 bis F012 (F012: vor dem Commit alle Dateien des Schnitts hinzufügen). AC-G-51 und AC-G-52 bleiben AMBIGUOUS-nicht-vor-Auslieferung, kein Befund.
+Nach Runde 5 (Nachprüfung F010): kein Codepfad zwischen Karte, Kalender und Tagesblatt hängt von Uhrzeit oder cutoffHour ab (Challenge-Tracker `.timestamp`, Eintrag um 12:00), der App-Code ist seit 86d82b5 unverändert, und beide Verdachtstests bestehen in 13 gültigen Nachläufen zu Abend-, Morgen- und Vormittagszeit (ein Lauf als abgebrochen ungültig). F010 ist ein nicht nachstellbarer Umgebungsbefund ohne Code-Ursache, kein Produktfehler; Vermerk als LOW F013 (10-Sekunden-Wartezeit in `openCalendarToday`). Offen nur LOW: F004 bis F006, F008 bis F013. Aus Runde 4 weiter: Dienst 1299 bestanden, `Scripts/test-vertrag.sh` 8 bestanden, Umfang-Skript 0 FAIL; AC-G-51 und AC-G-52 bleiben AMBIGUOUS-nicht-vor-Auslieferung, kein Befund.
 
 ## Geprüfte Dateien
 
@@ -706,6 +765,136 @@ Nach Runde 4 (Zusammenführung mit dem Hauptstand): Dienst 1299 bestanden, 0 feh
 - fp:29236fd0b2a24e4f773720a80be15c46f3600f1dc9f26c9c7824dbffd817f852  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
 - fp:5c3cf24ba016e5c7eba5ea6ffc2fd9a61a947c4f07b23d0c80829baf307c2f49  Meditationstimer iOS/Tracker/TrackerRow.swift
 - fp:14f04f1066f49ef005a1a158cb844f0417d815958f6ded910b049582f03faac0  Meditationstimer iOS/Views/DayDetailSheet.swift
+- fp:ed74bbd2b2d3e30243686816da5901443a7bf33f5e96a7980d2f7cb4253bc77b  Tests/release/test-233-umfang.sh
+- fp:358a7dabdc15aca4e15a19047ec8f65e33620134d0735d10521a89281ac59a48  server/src/forms.ts
+- fp:b4ee13f63b98f06c32cf873beb1685e85733f430d290dd6aac49c27cefcfab71  server/src/write-tools.ts
+- fp:c69043b7586ca1bbf8be268f67ed90a4a2dcde4a54808e84ff88a52a495b4e52  server/test/antwortart-wechsel.test.ts
+- fp:be83ee39ebf04d3c90cc737bc9c1bff931fbeb0caaf747c8ac801711bee66ffc  server/test/karte-s9.test.ts
+- fp:ca9fc10975ad9298b3d17937e3f7cee64720648560c26d9369e457320228550f  server/test/kette-gewohnheiten.test.ts
+- fp:9227a0204345021a3423548b4a906a3281da35cb3ac7b3efa2fcb944e89b32d6  server/test/kette.ts
+- fp:a9112a07ac94f2d6008c71f1a3c86016a53df6c510d5adc2d386f70d46811b24  server/test/mcp-write.test.ts
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  server/test/vertrag.test.ts
+
+## Geprüfte Dateien
+
+- sha256:f2c0c228ec95b69bbda1f216d0b3b83d6cfd0fa92e945304ade2efc2102da6eb  Contracts/deliveries/invalid/tracker-saboteur-scale.json
+- sha256:deba8477459de8b516d2817396413563fd7ae1ebf6f8694463c265a26bb1026f  Contracts/validator/src/challenge.ts
+- sha256:9c54f057c1671d4c714cee327cb52c432edc1c6566f58217460fa3fa46b11b5f  Contracts/validator/src/tracker.ts
+- sha256:17e5ac3b622cda900d5001ec971467e9483b6c4eb25387f64ac4bfa780400ab1  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt
+- sha256:e9d0e6872b98999a75c94a717a9e782de2ab57b14e12caa7b82254b4dc6704b5  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt
+- sha256:568290a9aa0ca6f6a06a2850fbfe25d6f0e7245281e96f786d68e9e91b5380cd  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-1745.txt
+- sha256:79837ee2a5cf6f1e5dee10176f8ec2143401e182ac9542c07540dbe3f98d54ed  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-abend-klasse.txt
+- sha256:2768d4676472e3051079c10554be731147374712c4cf99119e2162e1024072a4  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-frage.txt
+- sha256:ca16fc92fa1c4560ef09b2946e0d8637cb8725630fb566ec973aeb2f57e03c20  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-impuls.txt
+- sha256:40c718cdb3a8d66c7ece500b33ad1851b26e820e6971a87c9abc26594be522f2  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last-impuls.txt
+- sha256:0b28446efd9c695818965251afff7b3344f7e5c642c291a1b6379c1091cf8a61  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last2-impuls.txt
+- sha256:acc2ed92397c219a6f4695cadb0d26b71a3b8917d2e4b30a8c61cbae12ba9cd5  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-impuls.txt
+- sha256:25cfcb791a1f2fc33b2d6d9452c4267f10053abc79f438f839bddeb9b2a86e41  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-klasse.txt
+- sha256:aca1e668da6f4481057c37ab51d3b39d5d67a1c58764f2af304af6a3a5a0aeb3  DOCS/vertrag/felder.json
+- sha256:8792d020afbb49b993250b631a6992f8ea65cf2598bf07373eb3fd67322f3cc5  DOCS/vertrag/lieferformat.md
+- sha256:9b31a76b46bd6e8beb0e1d97420cf48fdb7b0a83c1b675f77e81d7322f56b3a0  LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift
+- sha256:98d9a2ce9c7bfd3952118d077e8440c318db9e69da98b7897187bdeaa08727fd  LeanHealthTimerUITests/ChainDelivery.swift
+- sha256:f8aee4025a40454bf32157045c3884162a4977e51d6c399612338658e11fc078  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
+- sha256:43842fe049cac085f3b2bc6692ef11d83b47d6e3e782c9a97b16b2e8dc0a3a17  LeanHealthTimerUITests/KarteWocheUITests.swift
+- sha256:3ea1e7d1ceb6b1ac3b310ef4ce1c2a2f6161d1d63239f40c41d61d22fcf96635  LeanHealthTimerUITests/KetteGeruestUITests.swift
+- sha256:ff1ad8c86381dbe589dff5ed314b9f1d36905c911c16827a203de7a089a7a471  LeanHealthTimerUITests/KetteKarteUITests.swift
+- sha256:643204601dbb12dd00b7222bf8cd4f7acf5cbc6581c2c28db0401056b231f9f8  LeanHealthTimerUITests/KetteStufenplanUITests.swift
+- sha256:fb64855a3246e575bc9360636f413da85349cb780d27ceff9a9f0d5c7cc8100b  LeanHealthTimerUITests/KetteUITestCase.swift
+- sha256:761f75180a0cdc1bde48cb4f6fe49b90d18598de6b529ccadef6a0a25c73cd48  LeanHealthTimerUITests/KetteZielStufeUITests.swift
+- sha256:f02f0bcee4544feb4e4338a1b64fa9828759982d30ab927fddc459dbea0ec35b  Meditationstimer iOS/CalendarView.swift
+- sha256:9114a8a5612b1f5b2a83adf72bc64e2546e5a0bc35291d79419346dc0a415f03  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- sha256:6e642d13a9264d5bb01f7486ad444d940f1953f534140efc1ab91a7977646d95  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- sha256:9dc5d12fac60d7c610206e024afc1d1876485fe351d5408daf4174ee0fe35eba  Meditationstimer iOS/Tracker/TrackerRow.swift
+- sha256:d918058d55f93521899add32cda6cb3e2ab3f40154a8c1af4857bd71fa57cd9e  Meditationstimer iOS/Views/DayDetailSheet.swift
+- sha256:e88b8cad9aede828b64a5bd44f5f1f8a29c187c11b690137abc9086e20d5de84  Services/ChallengeProgress.swift
+- sha256:5ff2505d410ff097f4514723db3c47765d5aa9322abb1ddaaffa243c1640c58c  Services/TrackerDayEntries.swift
+- sha256:1de4e273c9163f2abbd9354598d7b2c130a77580e297d5d92e070261ae3b68e4  Services/TrackerModels.swift
+- sha256:8176e9b7d8ed1cc1f8306cc928a5d3be57c7e47fd94cf9069de7b13e3039917b  Tests/release/test-233-umfang.sh
+- sha256:996f31e3944475c02ae3a9283bab1e12758814aaf55e62c24926e1500f6ae976  server/src/forms.ts
+- sha256:83aa5481223e8c250c10a0d76783590667dd0a110772f52492fd06178216f9e9  server/src/write-tools.ts
+- sha256:6dd963aa91d33d1e9e371973d2593a565211b306acf2d617c0037dea0d7ac92a  server/test/antwortart-wechsel.test.ts
+- sha256:e6f0316f6ed3babbd42d36da8d7cafdae5dde612d1adad01883d4b0c24a7c825  server/test/karte-s9.test.ts
+- sha256:0e9d635dd4d3904f83db2f60312d961e9f93d3891cf4dd6fc4a7d3db998af693  server/test/kette-gewohnheiten.test.ts
+- sha256:190272941c66e381a6b600be4b62a257ba8f0a1ba6b5f7f3b1b618d35a8355e8  server/test/kette.ts
+- sha256:87a3978fba3318a996ca38dcd57c6f56b6fd5d24a38a7d4d82c26b297dd76d75  server/test/mcp-write.test.ts
+- sha256:47ab2f4b449ce65477757a21bcdaf1e37f871753c6a32af8e8514ed6d313f626  server/test/vertrag.test.ts
+
+## Prüfbasis
+
+- base: c5148fb88fd7efa200bbd40d15e75fd76e258ac7
+- blob:f7319589ac98de332e1e4bbe99cd59684e40e3f7  Contracts/deliveries/invalid/tracker-saboteur-scale.json
+- blob:7447647ff44816593a49727428b48c7df30ff926  Contracts/validator/src/challenge.ts
+- blob:2641406c1253fd13aef0529fc5dad08219c4a162  Contracts/validator/src/tracker.ts
+- blob:55195998252e35e1af9a5af46b95334794a372c9  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt
+- blob:9c9965952c086e43928540f5b1bb13c40a5969f4  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt
+- blob:ebb9de1249340c766493361f144539b8784f0e69  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-1745.txt
+- blob:69690961c2f13d6e4a1251ce8f29c0648b427559  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-abend-klasse.txt
+- blob:bd3f79c42f5b13fbb99904bda48d20e9004ca49d  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-frage.txt
+- blob:b5e9e2bf452cc942e0641b72d033e487dc52b9b7  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-impuls.txt
+- blob:98c2f584b4d4557750a5e9f8f4cfdafcc3767cf8  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last-impuls.txt
+- blob:d293331a8ce5667725c6c326d174b9ef01263226  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last2-impuls.txt
+- blob:a0cc0987f0987363ca1173cf99037c1556215107  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-impuls.txt
+- blob:cbfe9e01f9e246c70d8979528cbc926672e3e938  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-klasse.txt
+- blob:9422e6d0ae9371f980a9b6e331b9cb8ce6c5a486  DOCS/vertrag/felder.json
+- blob:ae2a19195c15e5d11a3e37a8da4fae7940f39946  DOCS/vertrag/lieferformat.md
+- blob:3d3b61fc4693a44343ba263aea48109377ac9e22  LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift
+- blob:ad54e4a74c2716845528983ea8dc8ccc80cc6794  LeanHealthTimerUITests/ChainDelivery.swift
+- blob:6adcc39a1db13328e853fcee29980ee58c18dffb  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
+- blob:0625279f8902f3679ee6343deefa6429c6be016d  LeanHealthTimerUITests/KarteWocheUITests.swift
+- blob:758ca414bf4fa926ebd04b191af08e587bd0f878  LeanHealthTimerUITests/KetteGeruestUITests.swift
+- blob:1e15245b18d1afe0940e3c523819fe9302940710  LeanHealthTimerUITests/KetteKarteUITests.swift
+- blob:8eb9a9c05fd226645b9903de7b2c33bd2fe32364  LeanHealthTimerUITests/KetteStufenplanUITests.swift
+- blob:36942705d1d783c964941b687acab4c2a7cdf069  LeanHealthTimerUITests/KetteUITestCase.swift
+- blob:030055b3a81bbca80c63382595efb41d916afee0  LeanHealthTimerUITests/KetteZielStufeUITests.swift
+- blob:f95d597f863e826c71fd1440da7191b22cc96fed  Meditationstimer iOS/CalendarView.swift
+- blob:d3d8c305f53ec742c268ec203766dd402399b5ac  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- blob:b36c8fd0c834cf268d0113ac9f5dd389602e3ac1  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- blob:20a8fc87691dc416fcc7d18db17250659f671e9f  Meditationstimer iOS/Tracker/TrackerRow.swift
+- blob:17ef5c540a4b622637284d4ebd20e2c4bcdbf0c4  Meditationstimer iOS/Views/DayDetailSheet.swift
+- blob:87876f6d57a5f416f631ffc912ac2ad79ef9530a  Services/ChallengeProgress.swift
+- blob:ed06696e5ffbdb837273e49d188997d920dd56ff  Services/TrackerDayEntries.swift
+- blob:399135553dbff611b5aabc85d52757d9b6294118  Services/TrackerModels.swift
+- blob:933c8e3c50e8c9f82ee64d0e1f52b91d8b24b292  Tests/release/test-233-umfang.sh
+- blob:4de40902500f8670f6aa01301ca7608cf6f89bcd  server/src/forms.ts
+- blob:814eceefc3ee5afe932521fc45e73f65540d982f  server/src/write-tools.ts
+- blob:5fda6aef1b6814ba27ef0b96b48287bbaf0359fb  server/test/antwortart-wechsel.test.ts
+- blob:86d61c60cba9c8371db89bc0f2666733a9659b5d  server/test/karte-s9.test.ts
+- blob:0df47ecb51d6289b2d1f05d000e462cc9d1d20bb  server/test/kette-gewohnheiten.test.ts
+- blob:6501c7efa31fdca81519dfd74aa2155c0b562761  server/test/kette.ts
+- blob:f471ce9e4afa1df153022ae2377a855383c7ce04  server/test/mcp-write.test.ts
+- blob:3af8924745beefaa0e893b562c6fcf3f33f72c6b  server/test/vertrag.test.ts
+- fp:2fefa0813a574a4da5a201ef8e1c32d0dbb50bb8bbd36076903f295fe41cca40  Contracts/deliveries/invalid/tracker-saboteur-scale.json
+- fp:48db762acc05d9563b7be407a89dd4f9206b2f77b1588593bc28faa70d592b21  Contracts/validator/src/challenge.ts
+- fp:afaee1bd62f79ebea4ed8a74092d32846ba315dd1c026c13422fb1ce91256699  Contracts/validator/src/tracker.ts
+- fp:215250d2534ad50fa42b60c780210f8a51198119dcb7723e3c899dd963e3cee3  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-dienst.txt
+- fp:bc493b55fc6d3f960ada2754fec6d4bdcf90e845dffd23b728386f7a85eab2a4  DOCS/artifacts/feat-233-wirkung-gewohnheiten/green-umfang.txt
+- fp:46badb2403f69653d404193462d2db011026f438d1af6ba005e11e03eb9dafe0  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-1745.txt
+- fp:b08274a4e271e96fd96b824f1da45edc8f8b51b00d2e6724887d8b08fa9ec33b  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-ChallengeHeuteKarte-abend-klasse.txt
+- fp:b45712c79d9404fdb70b0991d1d2c36a71ed4a13d53879adf3f92985b26400c1  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-frage.txt
+- fp:9e1d47d4315557d90518c6f1d80d893fd2855cb283446afb095ef3491e7ac823  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-iter-impuls.txt
+- fp:fb03c4f96ba3e0107dd8ac1efc4d6df5cc348094f5e82288a84667340b7ef37a  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last-impuls.txt
+- fp:a9512db4db389abfb9c6c4702a31680598804cd545f1fefffe68cc0f41cee513  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-last2-impuls.txt
+- fp:0700ca63264bb34fb5d69be6891a04d54c2eb04c9a26661fddf6b26f10d6b5cf  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-impuls.txt
+- fp:8fd7c777e7613d693742ebd9f7bf8ee8a7e64fa95231818309adf12a9810a5c3  DOCS/artifacts/feat-233-wirkung-gewohnheiten/validate-f010-morgen-klasse.txt
+- fp:9e8effa8a9cfbea3469e2b5e6e2ca94b891656d06915baaf8e4d29bbf8342779  DOCS/vertrag/felder.json
+- fp:907bc3677d996e428fd78469a952bc754a0e9f870c9a31f91fc7484a14f61add  DOCS/vertrag/lieferformat.md
+- fp:6ff952dc3fb369fd86728f35ebcd837f680dbebfd9d341f7dc07d514ed1ef46a  LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift
+- fp:0cf98243c6883ca06e8d9cd76f91aefaefa98c22d2b1cccfe959632b306d8f41  LeanHealthTimerUITests/ChainDelivery.swift
+- fp:edc55c2ca218872f4013136cf938562d321c2a88494ff7ed5bdbacb61022d9f6  LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  LeanHealthTimerUITests/KarteWocheUITests.swift
+- fp:36b53e9e3fb272a0462ed9a753c2e0d5336dfecdb17766a2911497e8f6a801cf  LeanHealthTimerUITests/KetteGeruestUITests.swift
+- fp:f9a5c9bcbde59f84505bab6cad4b379e3a9aaadca2d7b9bbef062947b7387874  LeanHealthTimerUITests/KetteKarteUITests.swift
+- fp:f90467be4a2c6912295dc6e3d1cd39e88014e8572e133bc475e7df644a944b54  LeanHealthTimerUITests/KetteStufenplanUITests.swift
+- fp:ea64165024c84947dbbe4e38210f56a8f5e93fbb0584fe7d9ef0e92b37e2c730  LeanHealthTimerUITests/KetteUITestCase.swift
+- fp:4e82adce0e7fc77b61f4b3528271114254b9d1e1e7acb983c42efdb23741dacd  LeanHealthTimerUITests/KetteZielStufeUITests.swift
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  Meditationstimer iOS/CalendarView.swift
+- fp:3936ab984228717cfaef28b7edc47ef26994252d143510c9e5f517625f2d2945  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+- fp:29236fd0b2a24e4f773720a80be15c46f3600f1dc9f26c9c7824dbffd817f852  Meditationstimer iOS/Tracker/TrackerEditorSheet.swift
+- fp:5c3cf24ba016e5c7eba5ea6ffc2fd9a61a947c4f07b23d0c80829baf307c2f49  Meditationstimer iOS/Tracker/TrackerRow.swift
+- fp:14f04f1066f49ef005a1a158cb844f0417d815958f6ded910b049582f03faac0  Meditationstimer iOS/Views/DayDetailSheet.swift
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  Services/ChallengeProgress.swift
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  Services/TrackerDayEntries.swift
+- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  Services/TrackerModels.swift
 - fp:ed74bbd2b2d3e30243686816da5901443a7bf33f5e96a7980d2f7cb4253bc77b  Tests/release/test-233-umfang.sh
 - fp:358a7dabdc15aca4e15a19047ec8f65e33620134d0735d10521a89281ac59a48  server/src/forms.ts
 - fp:b4ee13f63b98f06c32cf873beb1685e85733f430d290dd6aac49c27cefcfab71  server/src/write-tools.ts
