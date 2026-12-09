@@ -135,6 +135,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 ### Startargumente für UI-Tests
 
 - `enable-testing`: SwiftData nur im Arbeitsspeicher (Standard aller UI-Tests).
+- Prüfwerte (`accessibilityValue` nur für UI-Tests) setzt man ausschließlich über `.testProbe(_:)`, reine Prüf-Elemente über `.probeOnly()` (#229, AC-31 hörbare Technik). Sie gelten nur mit `enable-testing`; UI-Tests, die solche Werte lesen, müssen damit starten. `TestProbeGateTests` schlägt bei neuen nackten Prüfwerten fehl.
 - `uitest-disk-store` (nur DEBUG): eigene Datei `Application Support/uitest.store`, übersteht einen Neustart.
 - `uitest-reset-store` (nur DEBUG, mit `uitest-disk-store`): löscht `uitest.store` samt `-wal`/`-shm` vor dem Öffnen.
 - `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).

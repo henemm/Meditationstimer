@@ -90,7 +90,7 @@ private extension CircularRing {
                               y: geo.size.height / 2 + radius * CGFloat(sin(angle.radians)))
                     .accessibilityElement()
                     .accessibilityIdentifier("meditation.bellMark.\(index + 1)")
-                    .accessibilityValue(past ? "past" : "upcoming")
+                    .testProbe(past ? "past" : "upcoming").probeOnly()
             }
         }
     }
