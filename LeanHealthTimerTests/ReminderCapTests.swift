@@ -76,4 +76,29 @@ final class ReminderCapTests: XCTestCase {
         XCTAssertEqual(SmartReminderEngine.cappedRequests(input, now: now, calendar: cal), input, "Standardbudget 60")
         XCTAssertEqual(capped([], budget: 60), [], "leere Liste")
     }
+
+    /// Verhalten: Mehr als 60 wiederholende Anfragen (zehn taegliche, nichts erledigt = 70): genau 60 bleiben, alle wiederholend,
+    /// und jede behaltene naechste Ausloesung liegt nicht nach einer gekappten (die fernsten Wochentage entfallen).
+    func testCapOverSixtyRepeatingDropsFarthestWeekdays() {
+        let days = Weekday.allCases   // sunday zuerst, wie Calendar.weekday
+        var input: [PlannedReminderRequest] = []
+        for hour in 6..<16 { for day in days { input.append(request(day, hour: hour)) } }
+        XCTAssertEqual(input.count, 70, "Aufbau: 10 taegliche mal 7 Wochentage")
+
+        let result = capped(input, budget: 60)
+        XCTAssertEqual(result.count, 60, "genau 60 bleiben")
+        XCTAssertTrue(result.allSatisfy { $0.oneShotDate == nil }, "nur wiederholende")
+        XCTAssertEqual(ids(result).count, 60, "keine Anfrage doppelt")
+
+        func next(_ r: PlannedReminderRequest) -> Date {
+            let wd = days.firstIndex(of: r.weekday)! + 1
+            return cal.nextDate(after: now, matching: DateComponents(hour: r.hour, minute: r.minute, weekday: wd),
+                                matchingPolicy: .nextTime)!
+        }
+        let kept = ids(result)
+        let dropped = input.filter { !kept.contains($0.reminderId) }
+        XCTAssertEqual(dropped.count, 10, "zehn entfallen")
+        let latestKept = result.map(next).max()!
+        XCTAssertTrue(dropped.allSatisfy { next($0) >= latestKept }, "jede behaltene Ausloesung <= jeder gekappten")
+    }
 }

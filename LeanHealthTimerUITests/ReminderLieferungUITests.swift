@@ -743,6 +743,15 @@ final class ReminderLieferungUITests: XCTestCase {
     /// (i) die eigenen Erinnerungen (itemId `-`, mindestens vier Uhrzeiten), (ii) hoechstens 60 Zeilen und (iii) keine
     /// Leiterstufe `+w<k>`, solange eine wiederholende Zeile der anderen Wochentage fehlt (Vorrang: wiederholend zuerst).
     func testSixClaudePlusOwnDailyStayWithinSystemLimit() throws {
+        try sixClaudePlusOwnDailyStayWithinSystemLimit(own: 4)
+    }
+
+    /// Verhalten (AC-1, wie oben): zehn eigene taegliche Erinnerungen statt vier; dieselben Pruefungen.
+    func testSixClaudePlusTenOwnDailyStayWithinSystemLimit() throws {
+        try sixClaudePlusOwnDailyStayWithinSystemLimit(own: 10)
+    }
+
+    private func sixClaudePlusOwnDailyStayWithinSystemLimit(own: Int) throws {
         let pair = try file(sechsTaeglich)
         let suffix = String(UUID().uuidString.prefix(6)).lowercased()
         let delivery = suffixed(pair, suffix)
@@ -751,7 +760,6 @@ final class ReminderLieferungUITests: XCTestCase {
         let targets = Array(Set(items(delivery).filter { $0["kind"] as? String == "reminder" }
             .compactMap { ($0["target"] as? Json)?["itemId"] as? String })).sorted()
         XCTAssertEqual(targets.count, 2, "Aufbau: zwei Inhalte (abendruhe-6, tagesmitte-8)")
-        let own = 4
         seededOwnReminders = true   // Teardown startet mit UITEST_OWN_REMINDERS=0
 
         // 1. Lieferung plus Altbestand: alles geplant
@@ -794,6 +802,25 @@ final class ReminderLieferungUITests: XCTestCase {
         XCTAssertTrue(missing.isEmpty || ladder.isEmpty,
                       "Leiterstufe(n) \(ladder.map { "\($0.itemId) \($0.weekday)+w\($0.week)" }) angemeldet, obwohl \(missing.count) "
                       + "wiederholende Zeile(n) fehlen: \(missing.prefix(5))")
+
+        // (iv) Ist gekappt worden, loest keine fehlende wiederholende Zeile frueher aus als eine vorhandene (Kappung nach Naehe)
+        guard !missing.isEmpty else { return }
+        let presentNexts = all.compactMap(\.next)
+        let latestPresent = try XCTUnwrap(presentNexts.max(), "Diagnose ohne next=-Felder")
+        for key in missing {
+            let f = key.split(separator: "|").map(String.init)
+            let day = f[1]
+            let time = f[0] == "-" ? f[2] : (all.first { $0.itemId == f[0] }?.time ?? "")
+            let hm = time.split(separator: ":").compactMap { Int($0) }
+            guard hm.count == 2, let weekdayIndex = Self.dayNames.firstIndex(of: day) else {
+                XCTFail("Uhrzeit/Wochentag der fehlenden Zeile \(key) nicht bestimmbar (Zeit '\(time)')"); continue
+            }
+            let comps = DateComponents(hour: hm[0], minute: hm[1], weekday: weekdayIndex + 1)
+            let missingNext = try XCTUnwrap(cal.nextDate(after: Date(), matching: comps, matchingPolicy: .nextTime))
+            XCTAssertGreaterThanOrEqual(missingNext, latestPresent.addingTimeInterval(-60),
+                "fehlende Zeile \(key) loest \(missingNext) aus, frueher als eine vorhandene (spaeteste \(latestPresent)); "
+                + "Kappung muss die fernsten Ausloesungen verwerfen")
+        }
     }
 
     /// Verhalten (AC-5): Die Leiter folgt Aenderung, Ruecknahme und Loeschen ohne verwaiste `+w<k>`-Anfragen:
