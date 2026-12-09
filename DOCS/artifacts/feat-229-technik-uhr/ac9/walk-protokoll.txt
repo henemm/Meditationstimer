@@ -1,0 +1,13 @@
+LOCK taken 18:33:29
+light RC=0
+WALK weekLine value=<> label=<0 von 3 diese Woche>
+WALK doneState value=<>
+	 Executed 1 test, with 0 failures (0 unexpected) in 223.378 (223.379) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 223.378 (223.385) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 223.378 (223.385) seconds
+dark RC=0
+WALK weekLine value=<> label=<0 von 3 diese Woche>
+WALK doneState value=<>
+	 Executed 1 test, with 0 failures (0 unexpected) in 226.675 (226.679) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 226.675 (226.681) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 226.675 (226.684) seconds

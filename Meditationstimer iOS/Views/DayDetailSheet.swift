@@ -460,7 +460,7 @@ struct HabitRow: View {
                 if let entry = row.entry {
                     Text(entry.value)
                         .font(.caption)
-                        .accessibilityIdentifier("dayDetail.habitValue.\(row.trackerID.uuidString)").accessibilityValue("filled")
+                        .accessibilityIdentifier("dayDetail.habitValue.\(row.trackerID.uuidString)").testProbe("filled")
                     if let question {
                         Text(question)
                             .font(.caption.weight(.medium))
@@ -475,7 +475,7 @@ struct HabitRow: View {
                 } else {
                     Text("kein Eintrag")
                         .font(.caption)
-                        .accessibilityIdentifier("dayDetail.habitValue.\(row.trackerID.uuidString)").accessibilityValue("empty")
+                        .accessibilityIdentifier("dayDetail.habitValue.\(row.trackerID.uuidString)").testProbe("empty")
                 }
             }
 
