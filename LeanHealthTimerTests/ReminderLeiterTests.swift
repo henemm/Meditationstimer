@@ -10,7 +10,11 @@
 //  `oneShotDate = calendar.date(byAdding: .weekOfYear, value: k - 1, to: oneShotDate der Woche 1)`. Wiederholende Anfragen
 //  bleiben unveraendert (je eine, `week == 1`).
 //  Budget: R = Zahl der wiederholenden Anfragen, n = Zahl der Einmal-Anfragen; K = clamp(floor((budget - R) / n), 1, maxWeeks)
-//  mit budget = 60 (4 Reserve bis 64) und maxWeeks = 52; bei n = 0 keine Leiter.
+//  mit budget = 60 (Sicherheitsabstand zur Systemgrenze 64) und maxWeeks = 52; bei n = 0 keine Leiter.
+//
+//  #246 (S12 Schnitt 4, Epic #160, Spec DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md): Kappung auf 60 nach
+//  `expandedRequests` (`cappedRequests`, Tests dazu in ReminderCapTests.swift). Die Tests dieser Datei zu #246 nutzen die Engine
+//  (`lastScheduledRequests` = gekappt, `lastPlannedRequests` = ungekappte Woche 1), nicht `cappedRequests` selbst.
 //
 //  Alle Tests mit fester Uhr `now` und festem Kalender (gregorianisch, Europe/Berlin), nie mit der Echtzeit.
 //
@@ -181,7 +185,7 @@ final class ReminderLeiterTests: XCTestCase {
     // MARK: - AC-3 Budget
 
     /// Verhalten: Sechs Claude-Erinnerungen taeglich plus eigene taegliche, alle heute erledigt (Claude per Tagebuch,
-    /// eigene per Storno): hoechstens 60 Anfragen, mit 4 Reserve hoechstens 64.
+    /// eigene per Storno): hoechstens 60 Anfragen (Sicherheitsabstand zur Systemgrenze 64).
     func testSixClaudePlusOwnDailyAllDoneStaysWithinBudget() throws {
         for ownCount in [1, 2] {
             let claude = (0..<6).map { _ in reminder(days: allDays, content: doneContent) }
@@ -192,7 +196,7 @@ final class ReminderLeiterTests: XCTestCase {
             XCTAssertEqual(n, 6 + ownCount, "Aufbau: alle \(6 + ownCount) Erinnerungen heute erledigt")
             let all = SmartReminderEngine.expandedRequests(p, now: monday18, calendar: cal)   // Standard: 60 / 52
             XCTAssertLessThanOrEqual(all.count, 60, "\(6 + ownCount) taegliche: hoechstens 60, ist \(all.count)")
-            XCTAssertLessThanOrEqual(all.count + 4, 64, "mit Reserve hoechstens 64")
+            XCTAssertLessThanOrEqual(all.count, 60, "Sicherheitsabstand zur Systemgrenze 64: hoechstens 60, ist \(all.count)")
             let r = p.count - n
             let expectedK = max(1, min((60 - r) / n, 52))
             XCTAssertEqual(all.count, r + n * expectedK, "R=\(r), n=\(n): K=\(expectedK)")
@@ -222,7 +226,7 @@ final class ReminderLeiterTests: XCTestCase {
         XCTAssertEqual(c.count, 42, "R=0, n=42 -> 1 (keine weitere Woche)")
         XCTAssertTrue(c.allSatisfy { $0.week == 1 })
 
-        // R = 59, n = 7 -> 1 (Altgrenze)
+        // R = 59, n = 7 -> 1 (Altgrenze); die Leiter selbst bleibt bei K = 1, die Kappung auf 60 folgt (#246, siehe unten)
         let repeating = (0..<8).map { _ in reminder(days: allDays, content: openContent) }            // 56
             + (0..<3).map { _ in reminder(days: [.tuesday], content: openContent) }                     // 3
         let p = planned(repeating + seven, context(doneAt: monday17), now: monday18)
@@ -231,6 +235,10 @@ final class ReminderLeiterTests: XCTestCase {
         let d = expanded(p, now: monday18)
         XCTAssertEqual(d.count, 66, "R=59, n=7 -> K=1 (Altgrenze), keine Leiterstufe")
         XCTAssertTrue(d.allSatisfy { $0.week == 1 })
+        // #246: an iOS gehen nach der Kappung 60 statt 66 Anfragen (R = 59 wiederholende bleiben, davon 1 Einmal-Anfrage)
+        let capped = try scheduledByEngine(claudeDone: 7, claudeDailyOpen: 8, tuesdayOpen: 3, doneDays: [.monday]).scheduled
+        XCTAssertEqual(capped.count, 60, "R=59, n=7 -> K=1, nach der Kappung 60 statt 66")
+        XCTAssertEqual(capped.filter { $0.oneShotDate == nil }.count, 59, "alle 59 wiederholenden bleiben")
 
         // n = 0 -> keine Leiter
         let none = planned([reminder(days: allDays, content: openContent)], context(doneAt: monday17), now: monday18)
@@ -399,6 +407,106 @@ final class ReminderLeiterTests: XCTestCase {
         let mineToday = scheduled.filter { $0.reminderId == r.id && $0.weekday == today }
         XCTAssertGreaterThan(mineToday.count, 1, "Leiter fehlt in der Anmeldung")
         XCTAssertLessThanOrEqual(scheduled.count, 60, "Budget")
+    }
+
+    // MARK: - #246 Kappung auf 60 (Engine, an der echten Planung)
+
+    /// Engine mit festem `now` (Montag 7.12.2026 18:00 Ortszeit, `Calendar.current` wie die Engine). Sechs/`claudeDone`
+    /// Claude-Erinnerungen am Montag-Tag "heute erledigt" (Tagebuch 17:00), weitere offene (`claudeDailyOpen` taeglich,
+    /// `tuesdayOpen` nur Dienstag) und `ownDaily` eigene taegliche Erinnerungen ohne Ziel (offen). Gibt `lastPlannedRequests`
+    /// (ungekappt) und `lastScheduledRequests` (an iOS uebergeben) zurueck. Die "erledigten" sind taeglich (`doneDays` nil).
+    private func scheduledByEngine(claudeDone: Int, claudeDailyOpen: Int = 0, tuesdayOpen: Int = 0, ownDaily: Int = 0,
+                                   ownDays: Set<Weekday>? = nil, doneHours: [Int]? = nil,
+                                   doneDays: Set<Weekday>? = nil) throws -> (planned: [PlannedReminderRequest], scheduled: [PlannedReminderRequest]) {
+        let local = Calendar.current
+        let now = local.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 18))!
+        func trigger(_ hour: Int) -> Date { local.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: hour))! }
+        func claude(_ days: Set<Weekday>, _ content: String, hour: Int) -> SmartReminder {
+            var r = SmartReminder(id: UUID(), title: "Kappung", message: "Zeit.", hoursInactive: 12, triggerTime: trigger(hour),
+                                  isEnabled: true, selectedDays: days, activityType: .mindfulness)
+            r.target = .breath(breathId: content)
+            r.claude = ClaudeOrigin(itemId: "claude.kappung-\(r.id.uuidString.prefix(8))", revision: 1, why: "Test",
+                                    packageId: nil, packageName: nil, deliveredAt: trigger(hour))
+            return r
+        }
+        var reminders: [SmartReminder] = []
+        for i in 0..<claudeDone { reminders.append(claude(doneDays ?? allDays, doneContent, hour: doneHours?[i % doneHours!.count] ?? 20)) }
+        for _ in 0..<claudeDailyOpen { reminders.append(claude(allDays, openContent, hour: 21)) }
+        for _ in 0..<tuesdayOpen { reminders.append(claude([.tuesday], openContent, hour: 21)) }
+        for i in 0..<ownDaily {
+            reminders.append(SmartReminder(id: UUID(), title: "Eigene \(i)", message: "Eigene Erinnerung.", hoursInactive: 12,
+                                           triggerTime: trigger(8), isEnabled: true, selectedDays: ownDays ?? allDays,
+                                           activityType: .mindfulness))
+        }
+        let diary = [S10.diaryEntry(doneContent, at: local.date(byAdding: .hour, value: -1, to: now)!)]
+        let defaults = S10.isolatedDefaults("kappung-246-\(UUID().uuidString)")
+        defaults.set(try JSONEncoder().encode(reminders), forKey: "smartReminders")
+        let engine = SmartReminderEngine(nowProvider: { now }, defaults: defaults, notificationCenter: NotificationCenter(),
+                                         contextProvider: { ReminderPlanContext(diary: diary) })
+        engine.scheduleNotifications()
+        return (engine.lastPlannedRequests, engine.lastScheduledRequests)
+    }
+
+    /// Ausloesung einer Anfrage ab `now` (wie die Vorrangregel): Einmal-Anfrage = oneShotDate, sonst naechste Wochentag-Uhrzeit.
+    private func fireDate(_ r: PlannedReminderRequest, now: Date) -> Date {
+        if let d = r.oneShotDate { return d }
+        let c = DateComponents(hour: r.hour, minute: r.minute, weekday: r.weekday.calendarWeekday)
+        return Calendar.current.nextDate(after: now, matching: c, matchingPolicy: .nextTime) ?? .distantFuture
+    }
+
+    /// Verhalten (AC-1 #246): Sechs Claude-Erinnerungen taeglich, alle heute erledigt, dazu vier eigene taegliche: an iOS gehen
+    /// hoechstens 60 Anfragen (heute 70). Die eigenen stehen offen (nicht erledigt), das ergibt dieselbe Zahl: 36 + 28 + 6.
+    func testSixClaudePlusFourOwnDailyAllDoneCappedTo60() throws {
+        let (planned, scheduled) = try scheduledByEngine(claudeDone: 6, ownDaily: 4)
+        XCTAssertEqual(planned.count, 6 * 7 + 4 * 7, "Aufbau: Woche 1 hat 70 Anfragen (ungekappt)")
+        XCTAssertLessThanOrEqual(scheduled.count, 60, "sechs Claude + vier eigene taegliche: hoechstens 60 an iOS, ist \(scheduled.count)")
+    }
+
+    /// Verhalten (AC-1 #246): Mit zehn eigenen taeglichen Erinnerungen ebenso hoechstens 60 (heute 112).
+    func testSixClaudePlusTenOwnDailyAllDoneCappedTo60() throws {
+        let (planned, scheduled) = try scheduledByEngine(claudeDone: 6, ownDaily: 10)
+        XCTAssertEqual(planned.count, 6 * 7 + 10 * 7, "Aufbau: Woche 1 hat 112 Anfragen (ungekappt)")
+        XCTAssertLessThanOrEqual(scheduled.count, 60, "sechs Claude + zehn eigene taegliche: hoechstens 60 an iOS, ist \(scheduled.count)")
+    }
+
+    /// Verhalten (AC-1 #246): Passt die Zahl der wiederholenden Anfragen in 60 (hier 57 = 6 x 6 + 3 x 7 bei 6 erledigten
+    /// Claude-Erinnerungen und 3 eigenen), bleiben alle, und die Kappung trifft nur Einmal-Anfragen bzw. Leiterstufen.
+    func testCapKeepsAllRepeatingBeforeAnyLadderStep() throws {
+        let (planned, scheduled) = try scheduledByEngine(claudeDone: 6, ownDaily: 3)
+        let repeatingPlanned = planned.filter { $0.oneShotDate == nil }
+        XCTAssertEqual(repeatingPlanned.count, 57, "Aufbau: 57 wiederholende Anfragen")
+        XCTAssertLessThanOrEqual(scheduled.count, 60, "hoechstens 60 an iOS, ist \(scheduled.count)")
+        let repeatingKept = scheduled.filter { $0.oneShotDate == nil }
+        XCTAssertEqual(repeatingKept.count, 57, "alle wiederholenden Anfragen bleiben vor jeder Einmal-Anfrage/Leiterstufe")
+        XCTAssertTrue(scheduled.filter { $0.week >= 2 }.isEmpty || repeatingKept.count == repeatingPlanned.count,
+                      "keine Leiterstufe, solange wiederholende fehlen")
+    }
+
+    /// Verhalten (AC-1 #246): Bei Platzmangel bleiben die naeheren Ausloesungen: jede behaltene Anfrage loest nicht nach einer
+    /// gekappten aus (sechs erledigte Claude-Erinnerungen um 19, 19, 20, 21, 22, 23 Uhr, dazu drei eigene taegliche).
+    func testCapKeepsNearerFireDatesFirst() throws {
+        let now = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 18))!
+        let (planned, scheduled) = try scheduledByEngine(claudeDone: 6, ownDaily: 3, doneHours: [19, 19, 20, 21, 22, 23])
+        XCTAssertGreaterThan(planned.count, 60, "Aufbau: ungekappt ueber 60 (Woche 1: \(planned.count))")
+        XCTAssertLessThanOrEqual(scheduled.count, 60, "hoechstens 60 an iOS, ist \(scheduled.count)")
+        let kept = Set(scheduled.map(id)), dropped = (planned + scheduled).filter { !kept.contains(id($0)) }
+        XCTAssertFalse(dropped.isEmpty, "es muss etwas gekappt sein")
+        let latestKept = scheduled.map { fireDate($0, now: now) }.max() ?? .distantPast
+        let earliestDropped = dropped.map { fireDate($0, now: now) }.min() ?? .distantFuture
+        XCTAssertLessThanOrEqual(latestKept, earliestDropped, "behalten bis \(latestKept), gekappt ab \(earliestDropped)")
+    }
+
+    /// Verhalten (AC-1/AC-4 #246): Gekappte Kennungen werden beim naechsten Planen aus dem Bestand entfernt: `pending` = was
+    /// vor der Kappung angemeldet war (Woche 1), `planned` = was jetzt angemeldet wird; entfernt wird genau der Unterschied.
+    func testIdentifiersToRemoveDropsCappedIdentifiers() throws {
+        let (planned, scheduled) = try scheduledByEngine(claudeDone: 6, ownDaily: 4)
+        let pending = planned.map(id)
+        let nowPlanned = scheduled.map(id)
+        let remove = SmartReminderEngine.identifiersToRemove(pending: pending, planned: nowPlanned)
+        XCTAssertEqual(Set(remove), Set(pending).subtracting(nowPlanned), "genau die gekappten Kennungen werden entfernt")
+        XCTAssertFalse(remove.isEmpty, "es wurde nichts gekappt: \(pending.count) geplant, \(nowPlanned.count) angemeldet")
+        XCTAssertTrue(Set(remove).isDisjoint(with: nowPlanned), "nichts entfernen, was angemeldet bleibt")
+        XCTAssertEqual(nowPlanned.count, Set(nowPlanned).count, "keine doppelten Kennungen")
     }
 
     private struct LadderTooShort: Error, CustomStringConvertible {

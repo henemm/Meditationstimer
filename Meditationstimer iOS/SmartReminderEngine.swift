@@ -40,6 +40,9 @@ public final class SmartReminderEngine {
         self.defaults = defaults
         self.contextProvider = contextProvider
         logger.info("🚀 SmartReminderEngine initializing...")
+        #if DEBUG
+        seedOwnRemindersForUITests()
+        #endif
         loadReminders()
         loadCancelled()
         // #61: Lieferungen von Claude (ClaudeStore) neu laden; synchron im Thread des Senders (queue: nil)
@@ -82,6 +85,29 @@ public final class SmartReminderEngine {
             reminders = []
         }
     }
+
+    #if DEBUG
+    /// #246 (nur UI-Tests): Altbestand eigener Erinnerungen. `uitest-seed-own-reminders` mit `UITEST_OWN_REMINDERS=<n>`
+    /// entfernt eigene Test-Erinnerungen mit Index >= n und legt fehlende 0..<n an (taeglich, Achtsamkeit, ohne Ziel,
+    /// 08:00 + i Minuten, feste Kennung je i). Idempotent ueber Neustarts.
+    private func seedOwnRemindersForUITests() {
+        let info = ProcessInfo.processInfo
+        guard info.arguments.contains("uitest-seed-own-reminders"),
+              let n = Int(info.environment["UITEST_OWN_REMINDERS"] ?? "") else { return }
+        func seedId(_ i: Int) -> UUID { UUID(uuidString: String(format: "00000246-0000-4000-8000-%012d", i))! }
+        let data = defaults.data(forKey: "smartReminders") ?? Data()
+        var list = (try? JSONDecoder().decode([SmartReminder].self, from: data)) ?? []
+        let wanted = Set((0..<max(0, n)).map(seedId))
+        list.removeAll { $0.id.uuidString.hasPrefix("00000246-0000-4000-8000-") && !wanted.contains($0.id) }
+        for i in 0..<max(0, n) where !list.contains(where: { $0.id == seedId(i) }) {
+            let time = Calendar.current.date(bySettingHour: 8, minute: i % 60, second: 0, of: Date()) ?? Date()
+            list.append(SmartReminder(id: seedId(i), title: "Eigene \(i)", message: "Eigene Erinnerung.", hoursInactive: 12,
+                                      triggerTime: time, isEnabled: true, selectedDays: Set(Weekday.allCases),
+                                      activityType: .mindfulness))
+        }
+        if let encoded = try? JSONEncoder().encode(list) { defaults.set(encoded, forKey: "smartReminders") }
+    }
+    #endif
 
     /// Speichert Reminders in AppStorage.
     func saveReminders() {
@@ -391,7 +417,9 @@ public final class SmartReminderEngine {
         let now = nowProvider()
         lastPlannedRequests = Self.plannedRequests(reminders, context: context, now: now, calendar: .current)
         // #243: Einmal-Anfragen werden zur Leiter der Folgewochen (Budget 60)
-        let requests = Self.expandedRequests(lastPlannedRequests, now: now, calendar: .current)
+        // #246: Kappung auf 60 (Systemgrenze 64); `lastPlannedRequests` bleibt ungekappt
+        let requests = Self.cappedRequests(Self.expandedRequests(lastPlannedRequests, now: now, calendar: .current),
+                                           now: now, calendar: .current)
         lastScheduledRequests = requests
         let snapshot = reminders
         let planned = requests.map { Self.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday, week: $0.week) }
@@ -523,6 +551,21 @@ extension SmartReminderEngine {
             }
         }
         return planned + ladder
+    }
+
+    /// #246 (rein): Kappung auf `budget`. Bis `budget` Eintraege unveraendert; sonst bleiben die ersten `budget` nach
+    /// (naechste Ausloesung ab `now`, wiederholend vor einmalig, Eingabereihenfolge), Ausgabe in Eingabereihenfolge.
+    static func cappedRequests(_ requests: [PlannedReminderRequest], now: Date, calendar: Calendar,
+                               budget: Int = 60) -> [PlannedReminderRequest] {
+        guard requests.count > budget else { return requests }
+        func fire(_ r: PlannedReminderRequest) -> Date {
+            if let d = r.oneShotDate { return d }
+            let c = DateComponents(hour: r.hour, minute: r.minute, weekday: r.weekday.calendarWeekday)
+            return calendar.nextDate(after: now, matching: c, matchingPolicy: .nextTime) ?? .distantFuture
+        }
+        let keys = requests.enumerated().map { (fire($0.element), $0.element.oneShotDate == nil ? 0 : 1, $0.offset) }
+        let kept = Set(keys.sorted { ($0.0, $0.1, $0.2) < ($1.0, $1.1, $1.2) }.prefix(max(0, budget)).map(\.2))
+        return requests.enumerated().filter { kept.contains($0.offset) }.map(\.element)
     }
 
     /// Idempotentes Neuplanen (#238): nur `activity-reminder-*`-Kennungen, die nicht neu geplant werden.

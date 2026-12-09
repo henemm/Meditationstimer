@@ -51,6 +51,11 @@
 //  Leiterstufe k; `DiagLine.weekday` ist immer der reine Wochentag, `DiagLine.week` die Stufe. Helfer, die je Wochentag genau
 //  eine Zeile erwarten (`matchesDone`, Zaehlvergleiche), werten nur Woche 1 aus.
 //
+//  #246 (S12 Schnitt 4, Epic #160, Spec DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md): Systemgrenze.
+//  `testSixClaudePlusOwnDailyStayWithinSystemLimit` (Lieferprobe, `vertrag/s10c-sechs-taeglich.json` plus vier eigene taegliche
+//  Erinnerungen aus dem Altbestand): Startargument `uitest-seed-own-reminders` mit `UITEST_OWN_REMINDERS=<n>` (nur DEBUG, legt n
+//  eigene Erinnerungen ohne Ziel idempotent im echten Speicher an, Diagnose-itemId `-`); Diagnose zaehlt hoechstens 60 Zeilen.
+//
 //  Sprache: keine erzwungen (CI englisch, lokal evtl. deutsch); gesucht wird ueber Kennungen, gelieferte Namen und
 //  Zustaende. Wo die App keine Kennung hat (Systemabfrage, Loeschen-Knopf, Start-Knopf), stehen beide Sprachen.
 //  Hauptschalter `smartRemindersEnabled` per Startargument an (Claude-Erinnerungen nur dann geplant).
@@ -63,6 +68,8 @@ final class ReminderLieferungUITests: XCTestCase {
     var app: XCUIApplication!
     /// Kennungen, die der Teardown per Ruecknahme entfernt (Erinnerungen und Inhalte).
     private var withdrawIds: [String] = []
+    /// #246: Test hat Altbestand eigener Erinnerungen angelegt; der Teardown raeumt ihn (`UITEST_OWN_REMINDERS=0`).
+    private var seededOwnReminders = false
 
     // Beispieldateien (Spec, Abschnitt "Beispielinhalte")
     private let zazen = "vertrag/s10-zazen-25-erinnerung.json"
@@ -80,12 +87,14 @@ final class ReminderLieferungUITests: XCTestCase {
     }
 
     override func tearDown() {
-        if !withdrawIds.isEmpty {
+        if !withdrawIds.isEmpty || seededOwnReminders {
             if app.state != .notRunning { app.terminate() }
-            launch(delivery: withdrawalString(withdrawIds))
+            // Ruecknahme der Lieferung und (falls angelegt) Altbestand eigener Erinnerungen entfernen, im selben Start
+            launch(delivery: withdrawIds.isEmpty ? nil : withdrawalString(withdrawIds), ownReminders: seededOwnReminders ? 0 : nil)
             _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             app.terminate()
             withdrawIds = []
+            seededOwnReminders = false
         }
         super.tearDown()
     }
@@ -176,7 +185,8 @@ final class ReminderLieferungUITests: XCTestCase {
     private var launchedAt = Date()
 
     private func launch(delivery: String? = nil, target: String? = nil, delay: Int = 0, diag: Bool = false,
-                        diskStore: Bool = false, resetStore: Bool = false, seedItem: String? = nil, seedDaysAgo: Int? = nil) {
+                        diskStore: Bool = false, resetStore: Bool = false, seedItem: String? = nil, seedDaysAgo: Int? = nil,
+                        seedMeditationMinutes: Int? = nil, ownReminders: Int? = nil) {
         app.launchArguments = ["enable-testing", "uitest-reminders-list", "-smartRemindersEnabled", "YES"]
         app.launchEnvironment = [:]
         if diag { app.launchArguments.append("uitest-notifications-diag") }
@@ -195,6 +205,15 @@ final class ReminderLieferungUITests: XCTestCase {
             app.launchArguments.append("uitest-seed-session")
             app.launchEnvironment["UITEST_SEED_ITEM"] = seedItem
             if let seedDaysAgo { app.launchEnvironment["UITEST_SEED_DAYS_AGO"] = String(seedDaysAgo) }
+        }
+        if let seedMeditationMinutes {   // #246: eigene Erinnerungen ohne Ziel werden ueber eine Health-Einheit von heute erledigt
+            app.launchArguments.append("uitest-seed-session")
+            app.launchEnvironment["UITEST_SEED_KIND"] = "meditation"
+            app.launchEnvironment["UITEST_SEED_MINUTES"] = String(seedMeditationMinutes)
+        }
+        if let ownReminders {   // #246 Entscheidung 7: Altbestand eigener Erinnerungen
+            app.launchArguments.append("uitest-seed-own-reminders")
+            app.launchEnvironment["UITEST_OWN_REMINDERS"] = String(ownReminders)
         }
         app.launch()
         launchedAt = Date()
@@ -715,6 +734,92 @@ final class ReminderLieferungUITests: XCTestCase {
         XCTAssertEqual(l.total, l.w1 + l.n * (l.k - 1), "Leiterstufen = n x (K - 1): \(l)")
         for id in ids where id != r.itemId {
             XCTAssertFalse(lines.contains { $0.itemId == id && $0.week >= 2 }, "\(id) ist nicht erledigt, darf keine Leiter haben")
+        }
+    }
+
+    /// Verhalten (AC-1 #246, Lieferprobe, ERSTER roter Test): Sechs taegliche Erinnerungen von Claude (Paar s10c-sechs-taeglich)
+    /// und vier eigene taegliche aus dem Altbestand (`uitest-seed-own-reminders`, `UITEST_OWN_REMINDERS=4`), alles heute
+    /// erledigt (Claude je Inhalt per Tagebuch-Sitzung, eigene per Health-Einheit). Die echte Planung (Diagnose) zeigt
+    /// (i) die eigenen Erinnerungen (itemId `-`, mindestens vier Uhrzeiten), (ii) hoechstens 60 Zeilen und (iii) keine
+    /// Leiterstufe `+w<k>`, solange eine wiederholende Zeile der anderen Wochentage fehlt (Vorrang: wiederholend zuerst).
+    func testSixClaudePlusOwnDailyStayWithinSystemLimit() throws {
+        try sixClaudePlusOwnDailyStayWithinSystemLimit(own: 4)
+    }
+
+    /// Verhalten (AC-1, wie oben): zehn eigene taegliche Erinnerungen statt vier; dieselben Pruefungen.
+    func testSixClaudePlusTenOwnDailyStayWithinSystemLimit() throws {
+        try sixClaudePlusOwnDailyStayWithinSystemLimit(own: 10)
+    }
+
+    private func sixClaudePlusOwnDailyStayWithinSystemLimit(own: Int) throws {
+        let pair = try file(sechsTaeglich)
+        let suffix = String(UUID().uuidString.prefix(6)).lowercased()
+        let delivery = suffixed(pair, suffix)
+        let claudeIds = items(delivery).filter { $0["kind"] as? String == "reminder" }.compactMap { $0["itemId"] as? String }
+        XCTAssertEqual(claudeIds.count, 6, "Aufbau: sechs Erinnerungen im Paar")
+        let targets = Array(Set(items(delivery).filter { $0["kind"] as? String == "reminder" }
+            .compactMap { ($0["target"] as? Json)?["itemId"] as? String })).sorted()
+        XCTAssertEqual(targets.count, 2, "Aufbau: zwei Inhalte (abendruhe-6, tagesmitte-8)")
+        seededOwnReminders = true   // Teardown startet mit UITEST_OWN_REMINDERS=0
+
+        // 1. Lieferung plus Altbestand: alles geplant
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: true, resetStore: true, ownReminders: own)
+        openSmartRemindersDiag()
+        waitForDiag("Vorher: jede der sechs Claude-Erinnerungen angemeldet, hoechstens 60 Anfragen (Systemgrenze)") { lines in
+            lines.count <= 60
+                && claudeIds.allSatisfy { id in lines.contains { $0.itemId == id && $0.week == 1 } }
+        }
+        app.terminate()
+
+        // 2. heute erledigt: je Inhalt eine Tagebuch-Sitzung, dann die eigenen ueber eine Health-Einheit
+        for target in targets {
+            launch(diag: true, diskStore: true, seedItem: target, ownReminders: own)
+            openSmartRemindersDiag()   // Sitzung ist nach der Freigabe geschrieben, Planung gelaufen
+            app.terminate()
+        }
+        launch(diag: true, diskStore: true, seedMeditationMinutes: 5, ownReminders: own)
+        openSmartRemindersDiag()
+
+        // (i) eigene Erinnerungen sind in der Planung (sonst fehlt der Altbestand, `uitest-seed-own-reminders` wirkt nicht)
+        let ownLines = waitForDiag("Altbestand fehlt: keine eigene Erinnerung (itemId -) in der Diagnose, mindestens \(own) "
+                                   + "verschiedene Uhrzeiten erwartet (Startargument uitest-seed-own-reminders)") { lines in
+            Set(lines.filter { $0.itemId == "-" }.map(\.time)).count >= own
+        }.filter { $0.itemId == "-" }
+        let ownTimes = Set(ownLines.map(\.time))
+
+        // (ii) hoechstens 60 Anfragen bei iOS (Systemgrenze 64 mit Sicherheitsabstand)
+        let all = waitForDiag("Mehr als 60 angemeldete Anfragen (Systemgrenze 64, Budget 60)") { $0.count <= 60 }
+        XCTAssertLessThanOrEqual(all.count, 60, "hoechstens 60 Zeilen, ist \(all.count)")
+
+        // (iii) alle wiederholenden Zeilen der anderen Wochentage stehen vor jeder Leiterstufe
+        let today = dayName(Date())
+        let expected = Self.dayNames.filter { $0 != today }.flatMap { day in
+            claudeIds.map { "\($0)|\(day)" } + ownTimes.map { "-|\(day)|\($0)" }
+        }
+        let present = Set(all.filter { $0.week == 1 }.map { $0.itemId == "-" ? "-|\($0.weekday)|\($0.time)" : "\($0.itemId)|\($0.weekday)" })
+        let missing = expected.filter { !present.contains($0) }
+        let ladder = all.filter { $0.week >= 2 }
+        XCTAssertTrue(missing.isEmpty || ladder.isEmpty,
+                      "Leiterstufe(n) \(ladder.map { "\($0.itemId) \($0.weekday)+w\($0.week)" }) angemeldet, obwohl \(missing.count) "
+                      + "wiederholende Zeile(n) fehlen: \(missing.prefix(5))")
+
+        // (iv) Ist gekappt worden, loest keine fehlende wiederholende Zeile frueher aus als eine vorhandene (Kappung nach Naehe)
+        guard !missing.isEmpty else { return }
+        let presentNexts = all.compactMap(\.next)
+        let latestPresent = try XCTUnwrap(presentNexts.max(), "Diagnose ohne next=-Felder")
+        for key in missing {
+            let f = key.split(separator: "|").map(String.init)
+            let day = f[1]
+            let time = f[0] == "-" ? f[2] : (all.first { $0.itemId == f[0] }?.time ?? "")
+            let hm = time.split(separator: ":").compactMap { Int($0) }
+            guard hm.count == 2, let weekdayIndex = Self.dayNames.firstIndex(of: day) else {
+                XCTFail("Uhrzeit/Wochentag der fehlenden Zeile \(key) nicht bestimmbar (Zeit '\(time)')"); continue
+            }
+            let comps = DateComponents(hour: hm[0], minute: hm[1], weekday: weekdayIndex + 1)
+            let missingNext = try XCTUnwrap(cal.nextDate(after: Date(), matching: comps, matchingPolicy: .nextTime))
+            XCTAssertGreaterThanOrEqual(missingNext, latestPresent.addingTimeInterval(-60),
+                "fehlende Zeile \(key) loest \(missingNext) aus, frueher als eine vorhandene (spaeteste \(latestPresent)); "
+                + "Kappung muss die fernsten Ausloesungen verwerfen")
         }
     }
 
