@@ -7,7 +7,7 @@
 //  Aufruf: ./Scripts/run-uitests.sh MeditationSatzUITests/<Methode>   (immer mit Klasse)
 //
 //  Lieferprobe zuerst: Die Lieferungen kommen ueber den DEBUG-Testeinstieg `uitest-claude-apply` mit
-//  `UITEST_CLAUDE_DELIVERY`, Inhalt unveraendert aus `Contracts/deliveries/valid/` (Pfad ueber #filePath); nur
+//  `UITEST_CLAUDE_DELIVERY`, Inhalt unveraendert aus den Paaren unter `Contracts/deliveries/vertrag/` (#247 AC-7, `ChainDelivery`) (Pfad ueber #filePath); nur
 //  `deliveryId` wird je Lauf neu vergeben. Der Teardown nimmt die Meditationen per Ruecknahme (`kind: withdrawal`) zurueck.
 //
 //  Gelieferte Saetze, Titel und Namen werden aus der Beispieldatei gelesen, nie als Literal geprueft. Kennungen laut Spec:
@@ -27,8 +27,11 @@ final class MeditationSatzUITests: XCTestCase {
 
     private typealias Json = [String: Any]
 
-    private static let files = ["breath-koerperreise-am-abend.json", "breath-metta.json", "breath-muskelentspannung.json",
-                                "breath-leitsatz-tag.json", "breath-zazen-25.json"]
+    private static let files = ["s5-koerperreise-am-abend.json", "zusatz-s5-metta.json", "zusatz-s5-muskelentspannung.json",
+                                "zusatz-s5-leitsatz-tag.json", "s4-zazen-25.json"]
+    /// Kennungen frueherer Laeufe (`valid/`, bis #247), nur zum Aufraeumen.
+    private static let legacyItemIds = ["claude.koerperreise-am-abend", "claude.metta", "claude.muskelentspannung",
+                                        "claude.leitsatz-tag", "claude.zazen-25"]
     private static var cleaned = false
 
     override func setUpWithError() throws {
@@ -36,7 +39,7 @@ final class MeditationSatzUITests: XCTestCase {
         app = XCUIApplication()
         if !Self.cleaned {
             Self.cleaned = true
-            let ids = Self.files.compactMap { try? item(of: $0)["itemId"] as? String }
+            let ids = Self.files.compactMap { try? item(of: $0)["itemId"] as? String } + Self.legacyItemIds
             if !ids.isEmpty {
                 launch(delivery: withdrawalJSON(ids))
                 _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
@@ -66,10 +69,11 @@ final class MeditationSatzUITests: XCTestCase {
         String(decoding: try! JSONSerialization.data(withJSONObject: json), as: UTF8.self)
     }
 
+    /// #247 AC-7: Lieferung des Dienstes aus dem Paar `Contracts/deliveries/vertrag/<name>` ueber `ChainDelivery` (gleicher
+    /// Inhalt wie die frueheren `valid/`-Dateien, nur die `itemId` des Paars).
     private func validFile(_ name: String) throws -> Json {
-        let url = root().appendingPathComponent("Contracts/deliveries/valid/\(name)")
-        let file = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json, name)
-        return try XCTUnwrap(file["delivery"] as? Json, "\(name): delivery fehlt")
+        let item = try ChainDelivery(name).base()
+        return try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? Json, name)
     }
 
     /// Erstes (einziges) Element der Lieferung `name`.
@@ -96,7 +100,7 @@ final class MeditationSatzUITests: XCTestCase {
         try XCTUnwrap(try sections(of: file)[index]["title"] as? String, "\(file): Abschnitt \(index + 1) ohne title")
     }
 
-    /// Lieferung aus `Contracts/deliveries/valid/<name>`, nur mit neuer `deliveryId`.
+    /// Lieferung aus dem Paar `<name>`, nur mit neuer `deliveryId`.
     private func validDelivery(_ name: String) throws -> String {
         var delivery = try validFile(name)
         delivery["deliveryId"] = UUID().uuidString.lowercased()
@@ -256,7 +260,7 @@ final class MeditationSatzUITests: XCTestCase {
     /// ersten Abschnitts, die Restzeit in der Ringmitte liegt zwischen 1:00 und 1:30, die Abschnittszeile zeigt
     /// 1 von 8 mit dem Titel des ersten Abschnitts; nach "Beenden" ist die Liste wieder da.
     func testLieferprobeKoerperreiseZeigtSatzUnterDemRing() throws {
-        let file = "breath-koerperreise-am-abend.json"
+        let file = "s5-koerperreise-am-abend.json"
         let meditation = try name(of: file)
         XCTAssertEqual(try sections(of: file).count, 8, "Beispieldatei soll 8 Abschnitte haben")
         try deliverAndOpen(file)
@@ -279,7 +283,7 @@ final class MeditationSatzUITests: XCTestCase {
     /// Verhalten (AC-2): Muskelentspannung (5 s Anspannen, 20 s Loesen): Nach etwa 5 s ersetzt der Satz des zweiten
     /// Abschnitts den ersten (2 von 12), nach weiteren etwa 20 s der Satz des dritten (3 von 12).
     func testMuskelentspannungWechseltSatzNachFuenfSekunden() throws {
-        let file = "breath-muskelentspannung.json"
+        let file = "zusatz-s5-muskelentspannung.json"
         let meditation = try name(of: file)
         let all = try sections(of: file)
         XCTAssertEqual(all.count, 12, "Beispieldatei soll 12 Abschnitte haben")
@@ -305,7 +309,7 @@ final class MeditationSatzUITests: XCTestCase {
 
     /// Verhalten (AC-4): Zazen 25 hat keinen Satz: Abschnittszeile und Restzeit wie in S4, aber kein Satz unter dem Ring.
     func testMeditationOhneTextHatKeineSatzAnzeige() throws {
-        let file = "breath-zazen-25.json"
+        let file = "s4-zazen-25.json"
         let meditation = try name(of: file)
         XCTAssertTrue(try sections(of: file).allSatisfy { $0["text"] == nil }, "Gegenprobe braucht eine Meditation ohne text")
         try deliverAndOpen(file)
@@ -324,7 +328,7 @@ final class MeditationSatzUITests: XCTestCase {
 
     /// Verhalten (AC-6): "Metta" und "Leitsatz für den Tag" zeigen nach dem Start genau den Satz ihres ersten Abschnitts.
     func testMettaUndLeitsatzZeigenErstenSatz() throws {
-        for file in ["breath-metta.json", "breath-leitsatz-tag.json"] {
+        for file in ["zusatz-s5-metta.json", "zusatz-s5-leitsatz-tag.json"] {
             let meditation = try name(of: file)
             try deliverAndOpen(file)
             try start(meditation)
@@ -339,7 +343,7 @@ final class MeditationSatzUITests: XCTestCase {
     /// Verhalten (AC-10): Die gelieferte "Körperreise am Abend" laesst sich ueber das Menue "…" der Zeile mit dem Loeschen-Knopf
     /// entfernen und ist danach aus der Liste "Meditationen" verschwunden.
     func testKoerperreiseLaesstSichLoeschen() throws {
-        let file = "breath-koerperreise-am-abend.json"
+        let file = "s5-koerperreise-am-abend.json"
         let meditation = try name(of: file)
         try deliverAndOpen(file)
         let row = rowTitle(meditation)

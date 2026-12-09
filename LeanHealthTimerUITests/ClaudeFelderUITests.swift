@@ -27,13 +27,18 @@ final class ClaudeFelderUITests: XCTestCase {
     // MARK: - Helfer
 
     private func launch() {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]  // #247 AC-6: keine erzwungene Sprache
         app.launch()
         dismissSystemAlertsIfAny()
     }
 
     private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    /// #247 AC-6: Knopf ohne eigene Kennung, gefunden in Deutsch oder Englisch (keine erzwungene Sprache).
+    private func button(_ de: String, _ en: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", [de, en], [de, en])).firstMatch
     }
 
     private func dismissSystemAlertsIfAny() {
@@ -110,12 +115,13 @@ final class ClaudeFelderUITests: XCTestCase {
 
     private func createWorkout() {
         openTab(1)
-        scrollUntilHittable(app.buttons["Neues Workout-Set hinzufügen"])
-        app.buttons["Neues Workout-Set hinzufügen"].tap()
+        let addSet = button("Neues Workout-Set hinzufügen", "Add new workout set")
+        scrollUntilHittable(addSet)
+        addSet.tap()
         let name = app.textFields.firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 15), "Namensfeld im Programm-Editor fehlt")
         clearAndType(name, workoutName)
-        let addExercise = app.buttons["Übung hinzufügen"]
+        let addExercise = element("workout.setEditor.addExercise")
         scrollUntilHittable(addExercise)
         addExercise.tap()
         let phaseSave = element("workout.phaseEditor.save")
@@ -130,13 +136,13 @@ final class ClaudeFelderUITests: XCTestCase {
 
     private func createBreath() {
         openTab(0)
-        let add = app.buttons["Neues Preset hinzufügen"]
+        let add = button("Neues Preset hinzufügen", "Add new preset")
         scrollUntilHittable(add)
         add.tap()
         let name = app.textFields.firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 15), "Namensfeld im Atem-Editor fehlt")
         clearAndType(name, breathName)
-        let save = app.buttons["Speichern"]
+        let save = button("Speichern", "Save")
         XCTAssertTrue(save.waitForExistence(timeout: 10), "Speichern fehlt im Atem-Editor")
         save.tap()
         XCTAssertTrue(app.staticTexts[breathName].waitForExistence(timeout: 10), "Neue Atemuebung \(breathName) nicht sichtbar")
@@ -145,7 +151,7 @@ final class ClaudeFelderUITests: XCTestCase {
     private func deleteViaEditor(_ editButton: XCUIElement, scrollUp: Bool = true) {
         scrollUntilHittable(editButton, up: scrollUp)
         editButton.tap()
-        let delete = app.buttons["Löschen"]
+        let delete = button("Löschen", "Delete")
         scrollUntilHittable(delete)
         app.tapDeleteConfirmingIfAsked(delete)
     }

@@ -90,21 +90,13 @@ done
 # Jede Datei unter $DIR, die nicht oben geprüft wird, darf `-AppleLanguages`/`-AppleLocale` nur tragen, wenn sie hier
 # namentlich mit Grund steht. Neue Dateien sind automatisch erfasst (keine feste Liste der geprüften Dateien).
 LANG_EXEMPT=(
-  "AtemKreisUITests.swift:Meditation, Textsuche im Atem-Editor; Issue folgt (#247)"
-  "AtemLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue folgt"
-  "AtemSectionsUITests.swift:Meditation, Textsuche im Abschnitts-Editor; Issue folgt (#247)"
-  "MeditationLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue folgt"
-  "SessionFeedbackUITests.swift:Meditation, Rückmeldung nach der Sitzung; Issue folgt (#247)"
-  "ClaudeEinstellungenUITests.swift:Einstellungen (Verbindung zu Claude); Issue folgt (#247)"
+  "AtemKreisUITests.swift:Meditation, Textsuche im Atem-Editor; Issue #253"
+  "AtemLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue #253"
+  "AtemSectionsUITests.swift:Meditation, Textsuche im Abschnitts-Editor; Issue #253"
+  "MeditationLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue #253"
+  "SessionFeedbackUITests.swift:Meditation, Rückmeldung nach der Sitzung; Issue #253"
+  "ClaudeEinstellungenUITests.swift:Einstellungen (Verbindung zu Claude); Issue #253"
   "LeanHealthTimerUITests.swift:gemeinsame Hauptklasse, nur per Issue (Tabu #247)"
-  "ChallengeBeendenUITests.swift:Gewohnheiten, gehört #233"
-  "ChallengeStufenUITests.swift:Gewohnheiten, gehört #233"
-  "ChallengeHeuteKarteUITests.swift:Gewohnheiten, gehört #233"
-  "ChallengeQuelleUITests.swift:Gewohnheiten, gehört #233"
-  "ClaudeGewohnheitUITests.swift:Gewohnheiten, gehört #233"
-  "DayDetailHabitsUITests.swift:Gewohnheiten, gehört #233"
-  "HabitStripUITests.swift:Gewohnheiten, gehört #233"
-  "KarteFrageSkalaUITests.swift:Gewohnheiten, gehört #233"
   "LoeschenRueckfrageUITests.swift:Erinnerung, gehört #246"
 )
 

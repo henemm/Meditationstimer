@@ -6,9 +6,9 @@
 //  Spec: DOCS/specs/features/feature-202-sperrbildschirm.md, Test Plan Punkte 1, 2, 3 (AC-1, AC-7, AC-3).
 //  Aufruf: ./Scripts/run-uitests.sh MeditationSperrbildschirmUITests/<Methode>   (immer mit Klasse)
 //
-//  Lieferprobe zuerst: Die Wim-Hof-Lieferung ist die Eingabe aus `Contracts/deliveries/vertrag/s11-wim-hof-sperrbildschirm.json`
-//  (unveraendert), als Lieferung /2 verpackt (Muster WorkoutTeileUITests), mit eigener itemId und je Lauf neuer deliveryId.
-//  Zazen kommt unveraendert aus `Contracts/deliveries/valid/breath-zazen-25.json`. Der Teardown nimmt alles per
+//  Lieferprobe zuerst: Die Wim-Hof-Lieferung ist `delivery` aus `Contracts/deliveries/vertrag/s11-wim-hof-sperrbildschirm.json`
+//  (so, wie der Dienst sie erzeugt, `ChainDelivery`, #247 AC-7), je Lauf mit neuer deliveryId.
+//  Zazen kommt unveraendert aus dem Paar `s4-zazen-25.json`; die gekuerzte Fassung (AC-11) bleibt eine Abwandlung davon. Der Teardown nimmt alles per
 //  Ruecknahme (`kind: withdrawal`) zurueck.
 //
 //  Beleg der Live-Activity-Felder: Widget-Prozess und Konsole sind aus XCUITest nicht lesbar. Die App legt (nur DEBUG,
@@ -38,7 +38,9 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         if !Self.cleaned {
             Self.cleaned = true
             // Reste frueherer Laeufe (auch gleichnamige Wim-Hof-Runden aus S2) entfernen, damit die Zeile eindeutig ist.
-            launch(delivery: withdrawalJSON([Self.wimHofItemId, "claude.wim-hof-runden", "claude.zazen-25", Self.zazenKurzItemId]))
+            launch(delivery: withdrawalJSON([Self.wimHofItemId, "claude.wim-hof-runden", "claude.zazen-25", Self.zazenKurzItemId]
+                + ["s11-wim-hof-sperrbildschirm.json", "s2-wim-hof-runden.json", "s4-zazen-25.json"]
+                .compactMap { try? ChainDelivery($0).base().itemId }))
             _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             app.terminate()
         }
@@ -75,14 +77,11 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         return try XCTUnwrap(example["input"] as? Json, "s11-wim-hof-sperrbildschirm.json: input fehlt")
     }
 
-    /// Lieferprobe als Lieferung /2: `why` wandert in den Umschlag, dazu kind, eigene itemId und revision.
+    /// Lieferprobe: die Lieferung des Dienstes aus dem Paar (`delivery`, #247 AC-7 `ChainDelivery`).
     private func wimHofDelivery() throws -> String {
-        var input = try wimHofInput()
-        let why = try XCTUnwrap(input.removeValue(forKey: "why") as? String)
-        input["kind"] = "breath"; input["itemId"] = Self.wimHofItemId; input["revision"] = 1
-        if !itemIds.contains(Self.wimHofItemId) { itemIds.append(Self.wimHofItemId) }
-        return text(["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-                     "createdAt": "2026-12-06T10:15:00Z", "why": why, "items": [input]])
+        let item = try ChainDelivery("s11-wim-hof-sperrbildschirm.json").base()
+        if !itemIds.contains(item.itemId) { itemIds.append(item.itemId) }
+        return item.json
     }
 
     /// Ausgerollte Abschnittszahl der Lieferprobe: Abschnitte x Folge-Runden (Wert aus der Datei, nicht angenommen).
@@ -106,12 +105,14 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         return perRound * max((first["rounds"] as? Int) ?? 1, 1)
     }
 
+    /// #247 AC-7: Lieferung des Dienstes aus dem Paar `Contracts/deliveries/vertrag/<name>` ueber `ChainDelivery` (gleicher
+    /// Inhalt wie die frueheren `valid/`-Dateien, nur die `itemId` des Paars).
     private func validFile(_ name: String) throws -> Json {
-        let file = try object(at: root().appendingPathComponent("Contracts/deliveries/valid/\(name)"))
-        return try XCTUnwrap(file["delivery"] as? Json, "\(name): delivery fehlt")
+        let item = try ChainDelivery(name).base()
+        return try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? Json, name)
     }
 
-    /// Lieferung aus `Contracts/deliveries/valid/<name>`, nur mit neuer `deliveryId`.
+    /// Lieferung aus dem Paar `<name>`, nur mit neuer `deliveryId`.
     private func validDelivery(_ name: String) throws -> String {
         var delivery = try validFile(name)
         delivery["deliveryId"] = UUID().uuidString.lowercased()
@@ -127,7 +128,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
 
     /// "Zazen 25" gekuerzt (AC-11): beide Abschnitte auf `seconds`, eigene itemId und deliveryId, sonst unveraendert.
     private func zazenKurzDelivery(seconds: Int) throws -> String {
-        var delivery = try validFile("breath-zazen-25.json")
+        var delivery = try validFile("s4-zazen-25.json")
         delivery["deliveryId"] = UUID().uuidString.lowercased()
         var item = try XCTUnwrap((delivery["items"] as? [Json])?.first)
         var sections = try XCTUnwrap(item["sections"] as? [Json])
@@ -312,7 +313,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
     /// Verhalten (AC-3): "Zazen 25" (Stille mit Glocken, kein Halten) meldet nach Start und Hintergrund
     /// "gewoehnlicher Schritt, Abschnitt 1 von 2, Sitzungsende bekannt".
     func testZazenMeldetAbschnittOhneHalten() throws {
-        let file = "breath-zazen-25.json"
+        let file = "s4-zazen-25.json"
         let item = try validItem(file)
         let name = try XCTUnwrap(item["name"] as? String)
         let total = try XCTUnwrap(item["sections"] as? [Json]).count
@@ -334,7 +335,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
     /// "Abschnitt 2 von 2, gewoehnlicher Schritt, Sitzungsende bekannt".
     func testZazenGekuerztWechseltImHintergrundAufAbschnitt2() throws {
         let sectionSeconds = 20
-        let item = try validItem("breath-zazen-25.json")
+        let item = try validItem("s4-zazen-25.json")
         let name = try XCTUnwrap(item["name"] as? String)
         deliverAndOpen(try zazenKurzDelivery(seconds: sectionSeconds))
         try start(name)

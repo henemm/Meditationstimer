@@ -7,7 +7,7 @@
 //  Aufruf: ./Scripts/run-uitests.sh MeditationLieferungUITests/<Methode>   (immer mit Klasse)
 //
 //  Die Lieferung kommt wie in AtemLieferungUITests ueber den DEBUG-Testeinstieg: Startargument `uitest-claude-apply`,
-//  Umgebungsvariable `UITEST_CLAUDE_DELIVERY`. Der Inhalt wird unveraendert aus `Contracts/deliveries/valid/` gelesen
+//  Umgebungsvariable `UITEST_CLAUDE_DELIVERY`. Der Inhalt wird unveraendert aus den Paaren unter `Contracts/deliveries/vertrag/` gelesen (#247 AC-7, `ChainDelivery`)
 //  (Pfad ueber #filePath); nur `deliveryId` wird je Lauf neu vergeben. Gelieferte Meditationen liegen in UserDefaults
 //  und bleiben zwischen Laeufen; der Teardown nimmt sie per Ruecknahme (`kind: withdrawal`, `itemId`) wieder zurueck.
 //
@@ -26,8 +26,11 @@ final class MeditationLieferungUITests: XCTestCase {
 
     private typealias Json = [String: Any]
 
-    private static let files = ["breath-zazen-25.json", "breath-gehmeditation.json", "breath-sitzen-ausklang.json",
-                                "breath-einschlafen-still.json", "breath-stille-kurz.json"]
+    private static let files = ["s4-zazen-25.json", "zusatz-s4-gehmeditation.json", "zusatz-s4-sitzen-ausklang.json",
+                                "zusatz-s4-einschlafen-still.json", "zusatz-s4-stille-kurz.json"]
+    /// Kennungen frueherer Laeufe (`valid/`, bis #247), nur zum Aufraeumen.
+    private static let legacyItemIds = ["claude.zazen-25", "claude.gehmeditation", "claude.sitzen-ausklang",
+                                        "claude.einschlafen-still", "claude.stille-kurz"]
     private static var cleaned = false
 
     override func setUpWithError() throws {
@@ -35,7 +38,7 @@ final class MeditationLieferungUITests: XCTestCase {
         app = XCUIApplication()
         if !Self.cleaned {
             Self.cleaned = true
-            let ids = Self.files.compactMap { try? itemId(of: $0) }
+            let ids = Self.files.compactMap { try? itemId(of: $0) } + Self.legacyItemIds
             if !ids.isEmpty {
                 launch(delivery: withdrawalJSON(ids))
                 _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
@@ -65,10 +68,11 @@ final class MeditationLieferungUITests: XCTestCase {
         String(decoding: try! JSONSerialization.data(withJSONObject: json), as: UTF8.self)
     }
 
+    /// #247 AC-7: Lieferung des Dienstes aus dem Paar `Contracts/deliveries/vertrag/<name>` ueber `ChainDelivery` (gleicher
+    /// Inhalt wie die frueheren `valid/`-Dateien, nur die `itemId` des Paars).
     private func validFile(_ name: String) throws -> Json {
-        let url = root().appendingPathComponent("Contracts/deliveries/valid/\(name)")
-        let file = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json, name)
-        return try XCTUnwrap(file["delivery"] as? Json, "\(name): delivery fehlt")
+        let item = try ChainDelivery(name).base()
+        return try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? Json, name)
     }
 
     private func itemId(of name: String) throws -> String {
@@ -76,7 +80,7 @@ final class MeditationLieferungUITests: XCTestCase {
         return try XCTUnwrap(items.first?["itemId"] as? String, "\(name): itemId fehlt")
     }
 
-    /// Lieferung aus `Contracts/deliveries/valid/<name>`, nur mit neuer `deliveryId`.
+    /// Lieferung aus dem Paar `<name>`, nur mit neuer `deliveryId`.
     private func validDelivery(_ name: String) throws -> String {
         var delivery = try validFile(name)
         delivery["deliveryId"] = UUID().uuidString.lowercased()
@@ -220,7 +224,7 @@ final class MeditationLieferungUITests: XCTestCase {
     /// Verhalten (AC-1): Zazen 25 aus der Lieferung startet ohne Zutun: "Abschnitt 1 von 2 · Sitzen", Restzeit 24:00 bis 25:00
     /// in der Ringmitte, vier Glockenpunkte, keine Zeile "Runde"; nach "Beenden" ist die Liste wieder da.
     func testLieferprobeZazen25StartetOhneZutun() throws {
-        try deliverAndOpen("breath-zazen-25.json")
+        try deliverAndOpen("s4-zazen-25.json")
         try start("Zazen 25")
 
         expectSection(1, of: 2, "Sitzen", within: 30)
@@ -242,9 +246,9 @@ final class MeditationLieferungUITests: XCTestCase {
     /// starten mit dem passenden Abschnittstext.
     func testRasterGehmeditationSitzenEinschlafen() throws {
         let raster: [(file: String, name: String, summary: String, total: Int, first: String)] = [
-            ("breath-gehmeditation.json", "Gehmeditation", "3 Abschnitte · 30:00 min", 3, "Sitzen"),
-            ("breath-sitzen-ausklang.json", "20 Minuten sitzen mit Ausklang", "3 Abschnitte · 23:40 min", 3, "Ankommen"),
-            ("breath-einschlafen-still.json", "Einschlafen", "15:00 min", 1, "Stille"),
+            ("zusatz-s4-gehmeditation.json", "Gehmeditation", "3 Abschnitte · 30:00 min", 3, "Sitzen"),
+            ("zusatz-s4-sitzen-ausklang.json", "20 Minuten sitzen mit Ausklang", "3 Abschnitte · 23:40 min", 3, "Ankommen"),
+            ("zusatz-s4-einschlafen-still.json", "Einschlafen", "15:00 min", 1, "Stille"),
         ]
         for entry in raster {
             try deliverAndOpen(entry.file)
@@ -265,7 +269,7 @@ final class MeditationLieferungUITests: XCTestCase {
     /// "Abschnitt 2 von 2 · Ausklang" mit Restzeit hoechstens 0:10 und endet nach etwa 80 s von selbst.
     /// Einschlafen (ohne Titel) zeigt "Abschnitt 1 von 1 · Stille".
     func testKurzeStilleWechseltAbschnittUndEndet() throws {
-        try deliverAndOpen("breath-stille-kurz.json")
+        try deliverAndOpen("zusatz-s4-stille-kurz.json")
         try start("Kurze Stille")
         expectSection(1, of: 2, "Sitzen", within: 30)
         XCTAssertTrue(element("atem.session.bellMark.0").waitForExistence(timeout: 5), "Glockenpunkt bei 1:00 fehlt")
@@ -283,7 +287,7 @@ final class MeditationLieferungUITests: XCTestCase {
         app.dismissHealthSheetIfAny()
         XCTAssertTrue(app.staticTexts["Kurze Stille"].firstMatch.waitForExistence(timeout: 15), "Liste nach dem Ende nicht sichtbar")
 
-        try deliverAndOpen("breath-einschlafen-still.json")
+        try deliverAndOpen("zusatz-s4-einschlafen-still.json")
         try start("Einschlafen")
         expectSection(1, of: 1, "Stille", within: 30)
         endSession(backTo: "Einschlafen")
@@ -294,7 +298,7 @@ final class MeditationLieferungUITests: XCTestCase {
     /// Verhalten (AC-4): Die Liste heisst "Meditationen" (nicht mehr "Atemübungen"); Zazen 25 zeigt
     /// "2 Abschnitte · 27:00 min", Box Breathing weiter seinen Rhythmus.
     func testUeberschriftMeditationenUndZeilentext() throws {
-        try deliverAndOpen("breath-zazen-25.json")
+        try deliverAndOpen("s4-zazen-25.json")
         let heading = app.staticTexts["Meditationen"].firstMatch
         for _ in 0..<6 where !heading.exists { app.swipeUp() }
         XCTAssertTrue(heading.waitForExistence(timeout: 10), "Ueberschrift 'Meditationen' fehlt im Reiter Meditation")
@@ -319,7 +323,7 @@ final class MeditationLieferungUITests: XCTestCase {
     /// Verhalten (AC-8): Das Menue "…" der Zeile Zazen 25 bietet "Löschen", aber kein Bearbeiten (kein Editor, kein "Speichern");
     /// nach der Rueckfrage ist die Zeile weg. Gegenprobe: Box Breathing (ohne Stille) oeffnet weiter den Editor.
     func testMeditationMitStilleNurLoeschen() throws {
-        try deliverAndOpen("breath-zazen-25.json")
+        try deliverAndOpen("s4-zazen-25.json")
         let title = rowTitle("Zazen 25")
         let menu = try XCTUnwrap(rowMenuButton(belowTitleAt: title.frame.midY), "Knopf '…' der Zeile Zazen 25 fehlt")
         let menuFrame = menu.frame

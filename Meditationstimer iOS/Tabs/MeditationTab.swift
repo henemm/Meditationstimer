@@ -684,6 +684,9 @@ private struct RunCard: View {
         .frame(maxWidth: 420)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(uiColor: .systemBackground))
+        #if DEBUG
+        .liveHeldProbe()  // #247 AC-3: was ActivityKit haelt, nur UI-Test
+        #endif
         .onAppear {
             timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
                 currentTime = Date()

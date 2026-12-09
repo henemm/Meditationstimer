@@ -733,6 +733,9 @@ enum AtemView {
                 .clipShape(Circle())
                 .padding(8)
             }
+            #if DEBUG
+            .liveHeldProbe()  // #247 AC-3: was ActivityKit haelt, nur UI-Test
+            #endif
             .task {
                 // Disable idle timer to keep display on during session
                 setIdleTimer(true)

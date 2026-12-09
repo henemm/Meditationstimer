@@ -760,7 +760,7 @@ extension ExerciseDatabase {
             let url = bundle.bundleURL
             let language = url.pathExtension == "lproj" ? url.deletingPathExtension().lastPathComponent : bundle.preferredLocalizations.first
             guard language?.hasPrefix("en") == true else { return storedName }
-            let nameEn = ClaudeStore.readState(from: defaults).state.exercises.first { $0.claude.itemId == id }?.nameEn
+            let nameEn = ClaudeNameEnCache.shared.names(in: defaults)[id]
             return nameEn?.isEmpty == false ? nameEn! : storedName
         }
         guard let id = exerciseId, ExerciseOrigin(exerciseId: id) == .builtin, let info = info(forId: id) else {
@@ -778,5 +778,41 @@ extension ExerciseDatabase {
         let effect = bundle.localizedString(forKey: "exercise.\(slug).effect", value: info.effect, table: nil)
         let instructions = bundle.localizedString(forKey: "exercise.\(slug).instructions", value: info.instructions, table: nil)
         return ExerciseTexts(name: name, effect: effect, instructions: instructions)
+    }
+}
+
+/// #247 F003: Zwischenspeicher `itemId -> nameEn` der gelieferten Uebungen fuer `displayName`. Liest den Claude-Zustand
+/// einmal je UserDefaults-Instanz; jedes Schreiben in UserDefaults (also auch `ClaudeStore.apply`) macht ihn ungueltig.
+final class ClaudeNameEnCache: @unchecked Sendable {
+    static let shared = ClaudeNameEnCache()
+
+    private let lock = NSLock()
+    private weak var owner: UserDefaults?
+    private var names: [String: String]?
+    private var observer: NSObjectProtocol?
+
+    private init() {
+        observer = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil,
+                                                          queue: nil) { [weak self] _ in self?.invalidate() }
+    }
+
+    func invalidate() {
+        lock.lock(); defer { lock.unlock() }
+        names = nil
+    }
+
+    func names(in defaults: UserDefaults) -> [String: String] {
+        lock.lock(); defer { lock.unlock() }
+        if let names, owner === defaults { return names }
+        var fresh: [String: String] = [:]
+        // Ein Lesevorgang (object statt data: data(forKey:) liest intern noch einmal ueber object(forKey:)).
+        let data = defaults.object(forKey: ClaudeStore.stateKey) as? Data
+        let exercises = data.flatMap { try? JSONDecoder().decode(ClaudeStoredState.self, from: $0) }?.exercises ?? []
+        for exercise in exercises {
+            if fresh[exercise.claude.itemId] == nil { fresh[exercise.claude.itemId] = exercise.nameEn ?? "" }
+        }
+        owner = defaults
+        names = fresh
+        return fresh
     }
 }

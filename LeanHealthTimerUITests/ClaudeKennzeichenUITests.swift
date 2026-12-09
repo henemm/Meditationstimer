@@ -17,6 +17,10 @@
 //  (Bereich Meditation, Schnitt 3 #235) starten weiter deutsch; sie stehen in der Ausnahmeliste von
 //  Tests/release/test-234-sprache.sh.
 //
+//  #247 (AC-7): Der Programmfall ohne Paket (eingebaute Programme ohne Kapsel) speist das Programm aus dem Paar
+//  `s1-kraft-zu-hause` ueber `ChainDelivery` ein. Bearbeiten ohne "angepasst" bleibt beim Paket (Begruendung am Test). Paket-Faelle (`mixedDelivery`, `exerciseDelivery`)
+//  bleiben von Hand gebaut: kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
+//
 
 import XCTest
 
@@ -105,7 +109,17 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         return item
     }
 
+    /// #247 AC-7: Programm aus dem Paar (Lieferung des Dienstes, kein Paket), Ruecknahme per itemId; liefert JSON und Namen.
+    private func pairProgram() throws -> (json: String, name: String) {
+        let item = try ChainDelivery("s1-kraft-zu-hause.json").base()
+        withdrawals.append(withdrawalJSON("itemId", item.itemId))
+        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? [String: Any])
+        let name = try XCTUnwrap(((root["items"] as? [[String: Any]])?.first?["name"]) as? String, "Programmname fehlt")
+        return (item.json, name)
+    }
+
     /// Paket mit Programm und Atemuebung (Form von package-mixed.json), Rücknahme per Paket.
+    /// Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
     private func mixedDelivery(_ names: Names) -> String {
         withdrawals.append(withdrawalJSON("packageId", names.package))
         return envelope([programItem(names), breathItem(names, description: "Ruhige Atmung am Abend.")], why: names.why,
@@ -113,6 +127,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     }
 
     /// Paket mit gelieferter Uebung und einem Programm, dessen Schritt sie nutzt.
+    /// Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
     private func exerciseDelivery(_ names: Names) -> String {
         withdrawals.append(withdrawalJSON("packageId", names.package))
         let exId = "claude.uitest-kz-ex-\(names.suffix)"
@@ -259,12 +274,12 @@ final class ClaudeKennzeichenUITests: XCTestCase {
 
     /// Verhalten: Eingebaute Programme tragen keine Kapsel, das gelieferte daneben ebenfalls nicht.
     func testBuiltinProgramHasNoClaudeBadge() throws {
-        let names = makeNames()
-        launch(delivery: mixedDelivery(names))
+        let program = try pairProgram()
+        launch(delivery: program.json)
         openTab(1)
-        assertDelivered(names.program)
-        scrollUntilHittable(element("workout.programRow.\(names.program).edit"), "Zeile des gelieferten Programms")
-        XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Gelieferte Zeile traegt eine Kapsel")
+        assertDelivered(program.name)
+        scrollUntilHittable(element("workout.programRow.\(program.name).edit"), "Zeile des gelieferten Programms")
+        XCTAssertFalse(element("workout.programRow.\(program.name).claudeBadge").exists, "Gelieferte Zeile traegt eine Kapsel")
         for builtin in ["Tabata Classic", "Core Circuit", "Full Body Burn", "Quick Burn"] {
             scrollUntilHittable(element("workout.programRow.\(builtin).edit"), "Zeile \(builtin)")
             XCTAssertFalse(element("workout.programRow.\(builtin).claudeBadge").exists, "Eingebautes Programm \(builtin) darf keine Kapsel tragen")
@@ -348,6 +363,9 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         let names = makeNames()
         let henning = "KZ Henning Fassung \(names.suffix.uppercased())"
         editedProgramNames.append(henning)
+        // Bleibt beim Paket (eindeutiger Name je Lauf): das Bearbeiten macht das Programm zu Hennings Fassung, eine
+        // Ruecknahme greift danach nicht mehr; mit der festen itemId eines Paars bliebe ein Rest, der andere Klassen
+        // (WorkoutTeile, KetteWorkout) blockiert (#247). Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
         launch(delivery: mixedDelivery(names))
         openTab(1)
         assertDelivered(names.program)
