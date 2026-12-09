@@ -232,7 +232,7 @@ struct ChallengeTodayCard: View {
                 header
                 switch item.phase {
                 case .upcoming:
-                    if let text = item.startsOnText { Text(text).accessibilityIdentifier("challengeStartsOn").accessibilityValue(item.startDate) }
+                    if let text = item.startsOnText { Text(text).accessibilityIdentifier("challengeStartsOn").testProbe(item.startDate) }
                     if let text = item.description {
                         Text(text).font(.subheadline).italic().foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
                     }
@@ -259,7 +259,7 @@ struct ChallengeTodayCard: View {
                     Text(isCard ? LocalizedStringKey("täglich") : item.phase == .upcoming ? LocalizedStringKey("\(item.totalDays) Tage")
                          : dayLabel)
                         .font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("challengeDayLabel")
-                        .accessibilityValue(dayValue)
+                        .testProbe(dayValue)
                 }
                 endMenu
             }
@@ -335,7 +335,7 @@ struct ChallengeTodayCard: View {
                     Label("Erledigt", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                 }
             }
-            .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState").accessibilityValue(item.answer == .scale ? "\(item.scaleValue ?? 0)" : "")
+            .buttonStyle(.plain).accessibilityIdentifier("challengeDoneState").testProbe(item.answer == .scale ? "\(item.scaleValue ?? 0)" : "")
             if let note = item.todayNote {
                 Text(verbatim: "„\(note)“").font(.subheadline).italic().foregroundStyle(.secondary)
                     .accessibilityIdentifier("challengeDoneNote")
@@ -359,12 +359,12 @@ struct ChallengeTodayCard: View {
                 }
             }
             .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeWeekDots_\(item.itemId)")
-            .accessibilityValue(Text(verbatim: String(week.marks.map { $0 == .fulfilled ? "x" : $0 == .todayOpen ? "o" : "-" })))
+            .testProbe(String(week.marks.map { $0 == .fulfilled ? "x" : $0 == .todayOpen ? "o" : "-" })).probeOnly()
             Text(week.reached ? LocalizedStringKey("✓ \(week.done) von \(week.times) diese Woche")
                  : LocalizedStringKey("\(week.done) von \(week.times) diese Woche"))
                 .font(.subheadline).foregroundStyle(week.reached ? Color.green : Color.secondary)
                 .accessibilityIdentifier("challengeWeekLine_\(item.itemId)")
-                .accessibilityValue(Text(verbatim: "\(week.done)/\(week.times)"))
+                .testProbe("\(week.done)/\(week.times)")
         }
     }
 
@@ -394,19 +394,19 @@ struct ChallengeTodayCard: View {
             }
         }
         .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeDots")   // #233: Wert je Tag x/o/-
-        .accessibilityValue(Text(verbatim: String(item.dots.map { $0 == .done ? "x" : $0 == .today ? "o" : "-" })))
+        .testProbe(String(item.dots.map { $0 == .done ? "x" : $0 == .today ? "o" : "-" })).probeOnly()
         if let goal = item.goal {
-            Text(goalLine(goal)).accessibilityIdentifier("challengeGoalLine_\(item.itemId)").accessibilityValue(goalValue)
+            Text(goalLine(goal)).accessibilityIdentifier("challengeGoalLine_\(item.itemId)").testProbe(goalValue)
             Text("füllt sich von selbst").font(.subheadline).foregroundStyle(.secondary)
                 .accessibilityIdentifier("challengeAutoLabel_\(item.itemId)")
         } else if let impulse = item.impulse {
             HStack(spacing: 4) {
-                Text(verbatim: impulse.moment == .day ? "☀︎" : "☾")
+                Text(verbatim: impulse.moment == .day ? "☀︎" : "☾").accessibilityHidden(true)
                 Text(impulse.moment == .day ? LocalizedStringKey("Tagsüber") : LocalizedStringKey("Abends"))
             }
             .font(.caption).foregroundStyle(.secondary)
             .accessibilityElement(children: .combine).accessibilityIdentifier("challengeMoment")
-            .accessibilityValue(impulse.moment == .day ? "day" : "evening")
+            .testProbe(impulse.moment == .day ? "day" : "evening")
             Text(impulse.text).accessibilityIdentifier(isQuestion ? "challengeQuestionText" : "challengeImpulseText")
         }
         if item.isDone {

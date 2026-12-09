@@ -1,0 +1,209 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteKarteUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-09 15:11:31 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-09 15:11:32 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-09 15:11:32 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-09 15:11:33 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' started.
+2026-12-09 16:12:28.968 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:12:37.479 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:13:10.441 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' passed (61.520 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf]' started.
+2026-12-09 16:13:30.036 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:13:36.223 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:14:05.700 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:14:11.826 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:14:48.286 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:14:54.330 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf]' passed (104.297 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' started.
+2026-12-09 16:15:14.298 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:15:20.682 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:15:51.373 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' passed (53.178 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' started.
+2026-12-09 16:16:07.475 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:16:13.607 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:16:44.206 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' passed (43.062 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' started.
+2026-12-09 16:16:50.531 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:16:56.627 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:17:27.394 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' passed (43.211 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUeberstehtNeustart]' started.
+2026-12-09 16:17:33.750 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:17:39.997 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:18:16.688 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:18:47.522 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUeberstehtNeustart]' passed (81.140 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel]' started.
+2026-12-09 16:18:54.890 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:19:01.077 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:19:31.774 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:20:02.650 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel]' passed (74.110 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute]' started.
+2026-12-09 16:20:08.999 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:20:15.327 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:20:44.607 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:21:14.590 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute]' passed (78.039 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' started.
+2026-12-09 16:21:27.039 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:21:33.129 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:22:03.893 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' passed (52.190 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' started.
+2026-12-09 16:22:19.231 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:22:25.476 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:22:54.928 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:23:25.762 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' passed (76.406 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' started.
+2026-12-09 16:23:35.638 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:23:41.718 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:24:12.242 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' passed (47.725 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart]' started.
+2026-12-09 16:24:23.360 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:24:29.543 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:25:04.343 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:25:34.925 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart]' passed (77.806 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' started.
+2026-12-09 16:25:41.173 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:25:47.415 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:26:18.161 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' passed (43.280 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' started.
+2026-12-09 16:26:24.438 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:26:30.782 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:27:00.911 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:27:32.340 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' passed (76.722 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala]' started.
+2026-12-09 16:27:41.177 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:27:48.095 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:28:19.526 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:28:52.276 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala]' passed (81.999 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText]' started.
+2026-12-09 16:29:03.180 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:29:09.649 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:29:40.966 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:29:47.505 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:30:18.401 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText]' passed (85.871 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte]' started.
+2026-12-09 16:30:29.049 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:30:35.359 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:31:07.566 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:31:38.879 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte]' passed (80.274 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige]' started.
+2026-12-09 16:31:49.319 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:31:55.410 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:32:25.992 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:32:32.179 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:33:02.760 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige]' passed (79.717 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' started.
+2026-12-09 16:33:09.037 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:33:15.242 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:33:45.996 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:33:52.096 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:34:22.559 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' passed (79.786 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' started.
+2026-12-09 16:34:28.811 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:34:34.944 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:35:05.527 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:35:11.665 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:35:42.366 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' passed (88.673 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt]' started.
+2026-12-09 16:35:57.495 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:36:03.746 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:36:36.193 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:36:42.293 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:37:15.689 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt]' passed (93.724 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt]' started.
+2026-12-09 16:37:31.220 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:37:37.344 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:38:39.104 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:39:40.716 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt]' passed (145.995 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' started.
+2026-12-09 16:39:57.216 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:40:03.177 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:40:33.824 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' passed (53.178 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' started.
+2026-12-09 16:40:50.392 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:40:56.343 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:41:27.000 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:41:33.161 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:42:03.696 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' passed (90.836 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte]' started.
+2026-12-09 16:42:21.230 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:42:27.461 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:42:58.332 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:43:28.828 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte]' passed (83.561 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte]' started.
+2026-12-09 16:43:44.791 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:43:50.816 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:44:21.394 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:44:27.395 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:44:57.800 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte]' passed (79.627 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' started.
+2026-12-09 16:45:04.423 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:45:10.717 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:45:40.081 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 16:46:10.211 xcodebuild[2865:161646054] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' passed (77.565 seconds).
+Test Suite 'KetteKarteUITests' passed at 2026-12-09 16:46:21.944.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-09 16:46:21.953.
+Test Suite 'Selected tests' passed at 2026-12-09 16:46:21.953.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
