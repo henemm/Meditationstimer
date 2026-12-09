@@ -1,0 +1,63 @@
+# Context: #229 Runde 3 (AC-32, AC-19, AC-17, AC-34, AC-35)
+
+## Request Summary
+Runde 3 des Restabschlusses von #229 (Epic #160, ADR 0002): fehlende Wirkungstests für Stufen und Joker, ein Vertragstest, der wieder etwas prüft, sprachunabhängige UI-Tests, belegte Ursache des roten Laufs F010 und Verbleib der Altbefunde. Wortlaut der ACs: Issue #229. Rundenplan: Issue-Kommentar 7569172343.
+
+## Ziel vor Ticket
+- Bereich: Gewohnheiten (AC-32, 34, 35), dazu Prüfmittel für alle Bereiche (AC-32 Skript, AC-17, AC-19).
+- Baustein: Kette Lieferung → Dienst → App; keine neue Fähigkeit, sondern der Nachweis der vorhandenen.
+- Die App kann schon: Stufen mit Wirkung, Joker mit Obergrenze, Stufennamen annehmen und anwenden.
+- Echter Unterschied: Heute belegt kein Paar, dass GENAU diese eine Angabe wirkt; die Prüftabelle merkt fehlende Angaben nicht.
+
+## Ist-Stand
+
+### AC-32 Wirkung Stufen/Joker
+- Annahme: `ClaudeDelivery.swift:397-413`; Abbildung `Models/ClaudeTrackerGateway.swift:93-100` (Name → labelKey, effect → streakEffect, joker → RewardConfig mit canHealGrace fest true).
+- Wirkung: `Services/TrackerModels.swift` StreakCalculator ab 702, `maxOnHand` 757 und 856, Heilen 843; Anzeige/Farbe je effect `Tracker/TrackerRow.swift:377-380`.
+- Prüfer: `Contracts/validator/src/tracker.ts:32-68` (2 bis 5 Stufen, Namen eindeutig, mindestens eine success; maxOnHand 1 bis 10).
+- Einziges Bestandspaar: `Contracts/deliveries/vertrag/zusatz-s6-bestand-stufen.json` (Varianten stufen-vier, typ-saboteur, mit-joker, tagesstart-vier). Keine Variante ändert genau EINE Angabe bei `levels[].effect`, `levels[].name`, `joker.maxOnHand`.
+- Vorhandene Tests: Dienst `kette-gewohnheiten.test.ts:380-395` (Grenzen), Unit `ClaudeTrackerWirkungTests.swift:84` (mit/ohne Joker).
+- Variantenmechanik: `server/test/kette.ts:37-45` (path/value), Swift `LeanHealthTimerUITests/ChainDelivery.swift:76-99`.
+
+### AC-32 Prüfskript der Tabelle
+- Tabellen gibt es je Schnitt in den Specs (#233 59 Zeilen, #234, #235, #238); `Tests/release/test-233-umfang.sh:76-128` prüft nur die eigene Tabelle: Spalten, „fehlt“, Testnamen vorhanden.
+- Lücke: Die Soll-Liste kommt aus der Tabelle selbst. `felder.json` (67 Einträge: habits 25, common 18, workout 12, meditation 12) wird nicht abgeglichen. `joker` und `maxOnHand` fehlen in `felder.json`; `lieferformat.md` nennt `joker` nur als Verbot mit `answer`. Erinnerung hat keinen eigenen Bereich in `felder.json`.
+
+### AC-19 Vertragstest
+- `server/test/vertrag.test.ts:279-300` überspringt, weil keine Datei mehr `deliverableToday: false` hat (seit #237). Nachbartests 229-249 prüfen die Annahme je Beispiel; eine Datei ohne Wahrheitswert fiele dort still heraus. Kein Test verlangt ausdrücklich „alle sind lieferbar“.
+
+### AC-17 Sprache
+- Die fünf genannten Dateien erzwingen keine Sprache mehr (0 Treffer). Feste App-Texte noch: `ReminderLieferungUITests:341`, `ReminderListUITests:141, 236, 243` (4 Stellen).
+- Sprache erzwingen noch zehn Dateien: AtemKreis, AtemSections, AtemLieferung, ClaudeKennzeichen, ClaudeEinstellungen, ClaudeSpeichern, SessionFeedback, LoeschenRueckfrage, MeditationLieferung, LeanHealthTimer. Offen: welche davon zum Umbau S1 bis S11 gehören (AC sagt „kein UI-Test aus S1 bis S11“).
+- Prüfungen verstreut und lückenhaft: `test-229-0`, `test-233`, `test-238`, `test-243-umfang.sh`; `label CONTAINS` und `buttons[` fehlen in `test-238`; MeditationSatz und MeditationSperrbildschirm deckt keine.
+
+### AC-34 roter Lauf F010
+- Rot am 08.12.2026 17:27 bis 17:35 MEZ: `dayDetail.habitsSection` fehlt (`testDayDetailImpulseDayUnchanged`, `testDayDetailShowsQuestionAboveAnswerOnQuestionDay`). Seither 13 grüne Nachläufe; dazu am 09.12. die ganze Klasse 19/19.
+- F014-Verdacht (Health-Blatt beim ersten „Abschließen“ nach Neuinstallation) ist NICHT durch Protokoll oder Bild belegt. Im Abschließen-Pfad (`ChallengeCompleteSheet`, `TrackerManager:122-134`) steht keine Health-Anfrage, nur eine Statusabfrage.
+- Anfrage beim Öffnen des Kalenders: `CalendarView.swift:332` (onAppear). `KetteUITestCase.openCalendarToday` (349-356) behandelt Health nur VOR dem Reiterwechsel, danach nicht. Arbeitshypothese: Das Blatt erscheint erst nach dem Wechsel und schluckt den Tipp auf den Tag. Zweite Spur: der Kalender rollt nach dem Laden erneut (F013).
+- Verlangt: frische Installation nachstellen, Bild im Fehlermoment; keine längere Wartezeit als Ersatz.
+
+### AC-35 Altbefunde
+| Befund | Stand |
+|---|---|
+| #233 F006 Prüfwerte im Release | durch AC-31 behoben (`.testProbe`), Beleg nennen |
+| #233 F008 irreführender Grund bei `answer` als Zahl/null/Text | offen, `server/src/write-tools.ts:239-249` |
+| #233 F013 Wartezeit Kalender | offen, hängt an AC-34 |
+| #233 F014 Health-Blatt | offen, hängt an AC-34 |
+| Schnitt 0 F007 Erinnerung-Neuplanung beim Löschen | offen, gegen Stand nach #246 prüfen |
+| Schnitt 0 F008 `cardIds` nur höchste Fassung | laut Entwurf durch #243 überarbeitet, Nachweis fehlt |
+- Protokolle neu erzeugen: `green-ui-KetteZielStufe-noalc.txt` (Test heißt seit Runde 2 anders: zwei Zweig-Tests) und drei `green-ui-Editor-*` (Tests bestehen, `LeanHealthTimerUITests.swift:2405-2424`), Ablage in `DOCS/artifacts/feat-233-wirkung-gewohnheiten/`.
+
+## Dependencies
+- Upstream: Prüfer `Contracts/validator`, Werkzeuge `server/src`, Testuhr `AppClock` (Runde 2).
+- Downstream: Runde 4 (AC-44 bis 46) und Runde 7 (AC-47/48) bauen auf dem Prüfskript und den Paaren auf.
+
+## Grenzen
+- Reminder-UI-Dateien aus #246 waren tabu; AC-17 nennt sie namentlich, #246 ist zu: nur die vier Textstellen ändern.
+- Nicht vorgreifen: AC-47 bewertet die übrigen Angaben. Das Skript darf offene Angaben nur mit namentlichem Vermerk samt Runde durchlassen, nie still.
+- Hennings Geräte tabu; beide Sperren je Simulatorlauf.
+
+## Risks & Considerations
+- Bleibt F010 auch nach frischer Installation grün, ist „Ursache anders belegt“ nicht erfüllt; dann ehrlich melden statt als erledigt führen.
+- Ein falscher App-Fix für einen reinen Testfehler wäre unnötige Produktänderung; erst nachstellen.
+- Englischlauf nötig für AC-17 (Simulator-Sprache umstellen und zurücksetzen).
