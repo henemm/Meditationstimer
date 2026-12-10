@@ -1,0 +1,14 @@
+# DIAGNOSE, nicht der ausgelieferte Teststand: vor dem Neustart zusaetzlich Home-Taste und 3 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC08_12_ZielStufeAufGelieferteGewohnheit]' started.
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC08_12_ZielStufeAufGelieferteGewohnheit]' passed (178.782 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 178.782 (178.788) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 178.782 (178.789) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 178.782 (178.790) seconds
+** TEST SUCCEEDED **
+# DIAGNOSE, nicht der ausgelieferte Teststand: vor dem Neustart zusaetzlich Home-Taste und 3 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_JedeAntwortartWirdEingetragen]' started.
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_JedeAntwortartWirdEingetragen]' passed (284.209 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 284.209 (284.211) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 284.209 (284.211) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 284.209 (284.212) seconds
+** TEST SUCCEEDED **

@@ -263,6 +263,46 @@ final class TrackerModelTests: XCTestCase {
         XCTAssertEqual(tracker.logs.count, 1)
     }
 
+    // MARK: - #261: Eintraege sind sofort gespeichert
+
+    /// Werte aller gespeicherten Eintraege, gelesen in einem zweiten Kontext (sieht nur Gespeichertes, wie ein Neustart).
+    private func gespeicherteWerte() throws -> [Int?] {
+        try ModelContext(container).fetch(FetchDescriptor<TrackerLog>(sortBy: [SortDescriptor(\.timestamp)])).map(\.value)
+    }
+
+    /// Verhalten: Given ein gespeicherter Tracker, When `logEntry` ohne weiteres Speichern des Aufrufers, Then steht der Eintrag
+    /// samt Tracker in einem zweiten Kontext desselben Containers.
+    func testLogEntryIstSofortGespeichert() throws {
+        let tracker = Tracker(name: "Gemüse", icon: "🥦", type: .good, trackingMode: .yesNo)
+        context.insert(tracker)
+        try context.save()
+
+        _ = TrackerManager.shared.logEntry(for: tracker, value: 3, note: "Probe", in: context)
+
+        let logs = try ModelContext(container).fetch(FetchDescriptor<TrackerLog>())
+        XCTAssertEqual(logs.map(\.value), [3])
+        XCTAssertEqual(logs.first?.note, "Probe")
+        XCTAssertEqual(logs.first?.tracker?.id, tracker.id)
+    }
+
+    /// Verhalten: When der letzte Eintrag des Tages am Zaehler zurueckgenommen wird, Then fehlt er auch im zweiten Kontext,
+    /// Eintraege frueherer Tage bleiben.
+    func testZuruecknehmenAmZaehlerIstSofortGespeichert() throws {
+        let tracker = Tracker(name: "Obst", icon: "🍎", type: .good, trackingMode: .counter)
+        context.insert(tracker)
+        let gestern = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
+        _ = TrackerManager.shared.logEntry(for: tracker, value: 5, timestamp: gestern, in: context)
+        _ = TrackerManager.shared.logEntry(for: tracker, value: 1, in: context)
+        try context.save()
+        XCTAssertEqual(try gespeicherteWerte(), [5, 1])
+
+        TrackerManager.shared.removeLastLogToday(for: tracker, in: context)
+        XCTAssertEqual(try gespeicherteWerte(), [5])
+
+        TrackerManager.shared.removeLastLogToday(for: tracker, in: context)
+        XCTAssertEqual(try gespeicherteWerte(), [5], "Ohne Eintrag heute wird nichts geloescht")
+    }
+
     func testTrackerManagerTodayLogs() {
         // Given
         let tracker = Tracker(

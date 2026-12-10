@@ -310,21 +310,29 @@ class KettenprobeUITestCase: KetteMeditationBasis {
 
     // MARK: - Bilder
 
-    /// Haengt ein ruhiges Bild an: wartet, bis zwei aufeinanderfolgende Aufnahmen gleich sind, hoechstens 10 s (#261 AC-28).
+    /// Haengt ein ruhiges Bild an (#261 AC-28), wartet dafuer hoechstens 10 s. Ruhig heisst: kein Ladekreis und drei gleiche Aufnahmen in
+    /// Folge. Die Abstaende sind ungleich, damit eine Drehung sie nicht zufaellig gleich aussehen laesst. Wie es ausging, steht im Protokoll.
     func bild(_ name: String) {
+        let beginn = Date(), ladekreis = app.activityIndicators.firstMatch
         var aufnahme = XCUIScreen.main.screenshot(), ruhig = false
-        let ende = Date().addingTimeInterval(10)
-        while !ruhig, Date() < ende {
-            pause(0.3)
-            let naechste = XCUIScreen.main.screenshot()
-            ruhig = naechste.pngRepresentation == aufnahme.pngRepresentation
-            aufnahme = naechste
+        while !ruhig, Date().timeIntervalSince(beginn) < 10 {
+            let davor = ladekreis.exists
+            aufnahme = XCUIScreen.main.screenshot()
+            let erste = aufnahme.pngRepresentation
+            let gleich = [0.3, 0.55].allSatisfy { abstand in
+                pause(abstand)
+                aufnahme = XCUIScreen.main.screenshot()
+                return aufnahme.pngRepresentation == erste
+            }
+            ruhig = gleich && !davor && !ladekreis.exists
         }
-        if !ruhig { print("Hinweis: Bild '\(name)' war nach 10 s noch nicht ruhig") }
-        let anhang = XCTAttachment(screenshot: aufnahme)
-        anhang.name = name
-        anhang.lifetime = .keepAlways
-        add(anhang)
+        let dauer = String(format: "%.1f", Date().timeIntervalSince(beginn))
+        XCTContext.runActivity(named: "Bild '\(name)': " + (ruhig ? "ruhig nach \(dauer) s" : "noch nicht ruhig nach \(dauer) s")) { vorgang in
+            let anhang = XCTAttachment(screenshot: aufnahme)
+            anhang.name = name
+            anhang.lifetime = .keepAlways
+            vorgang.add(anhang)
+        }
     }
 
     // MARK: - Toter Port

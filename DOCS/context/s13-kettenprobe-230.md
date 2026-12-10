@@ -134,3 +134,6 @@ Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
 5. **Fassung 1** bleiben die fünf `zusatz-s6-bestand-*` und `s3`; alles andere verlangt Fassung 2.
 6. **Vermeiden:** Der Rückfall steht nur im Kalender-Tagesblatt (`dayDetail.habitValue.<uuid>` = `filled`), nicht in der Zeile.
 7. Erreicht heißt `challengeWeekLine_card-<itemId>` = `n/n`; das Ende einer Challenge zeigt `challengeClosingText` am Tag danach, zwei Tage danach ist die Karte weg.
+8. **App-Fehler gefunden und behoben:** `TrackerManager.logEntry` speicherte nicht; ein Eintrag aus der Gewohnheiten-Liste ging verloren, wenn die App im Vordergrund endete. Jetzt speichert `logEntry` sofort (Ausnahme `save: false` für `CardAnswerWriter`, das selbst speichert und zurücknimmt).
+9. **Nebenbefund, nicht behoben:** Im Tagesblatt heißt die mitgelieferte Gewohnheit „Mood“ statt „Stimmung“ (`DayDetailSheet.swift:457` zeigt den Namen unübersetzt).
+10. **Für #262:** `kettenprobe.sh` soll vor dem Lauf die Größe von `PRBPosterExtensionDataStore` prüfen (am 2026-12-10 7,8 GB, PosterBoard-Absturzschleife) und den Simulator ab etwa 2 GB leeren.

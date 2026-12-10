@@ -1,0 +1,131 @@
+# Ganze Unit-Suite nach dem Fix, 2026-12-10 19:46
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.061 (0.065) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.019 (0.020) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.368 (7.371) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 2.543 (2.546) seconds
+Test Case '-[LeanHealthTimerTests.BreathCircleTests testAC2_circleWirdAlsTextGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.BreathCircleTests testAC2_circleWirdAlsTextGespeichert]' passed (0.002 seconds).
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.017 (0.022) seconds
+Test Case '-[LeanHealthTimerTests.BreathSectionsTests testAC7_EinAbschnittWirdFlachGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.BreathSectionsTests testAC7_EinAbschnittWirdFlachGespeichert]' passed (0.000 seconds).
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.017 (0.024) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Case '-[LeanHealthTimerTests.CardAnswerWriterTests testWriteFailureKeepsPreviousAnswer]' started.
+Test Case '-[LeanHealthTimerTests.CardAnswerWriterTests testWriteFailureKeepsPreviousAnswer]' passed (0.008 seconds).
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.134 (0.138) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.037 (0.039) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Case '-[LeanHealthTimerTests.ChallengeTodayStateTests testSkippedDayIsNeutralGrey]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeTodayStateTests testSkippedDayIsNeutralGrey]' passed (0.000 seconds).
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.017 (0.022) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.022 (0.023) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.167 (0.174) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+	 Executed 47 tests, with 0 failures (0 unexpected) in 0.080 (0.088) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.037 (0.039) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.170 (0.173) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.031 (0.034) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.037 (0.039) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeStoreTests testAC2_GespeicherteListenBleibenErhalten]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeStoreTests testAC2_GespeicherteListenBleibenErhalten]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeStoreTests testLaderMitVorgabenMeldetFehlendGespeichertUnlesbar]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeStoreTests testLaderMitVorgabenMeldetFehlendGespeichertUnlesbar]' passed (0.004 seconds).
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.090 (0.094) seconds
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.151 (0.155) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.871 (0.878) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.073 (0.075) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.018 (0.020) seconds
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.011 (0.015) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.020 (0.023) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.010 (0.012) seconds
+	 Executed 32 tests, with 0 failures (0 unexpected) in 0.012 (0.017) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.058 (0.059) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.030 (0.032) seconds
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.009 (0.013) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.054 (0.056) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.014 (0.014) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.029 (0.031) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.015 (0.017) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.102 (0.103) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.032 (0.035) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.019 (0.021) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.046 (0.050) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
+Test Case '-[LeanHealthTimerTests.SessionDiaryTests testGleicheArtUndStartWirdNichtDoppeltGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.SessionDiaryTests testGleicheArtUndStartWirdNichtDoppeltGespeichert]' passed (0.002 seconds).
+	 Executed 19 tests, with 0 failures (0 unexpected) in 2.590 (2.594) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 4.032 (4.032) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.015 (0.018) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.118 (0.125) seconds
+Test Case '-[LeanHealthTimerTests.StableDefaultIdsTests testAC7_GespeicherteZufallskennungenBleibenUnveraendert]' started.
+Test Case '-[LeanHealthTimerTests.StableDefaultIdsTests testAC7_GespeicherteZufallskennungenBleibenUnveraendert]' passed (0.006 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.027 (0.029) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.009 (0.012) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+	 Executed 36 tests, with 0 failures (0 unexpected) in 0.109 (0.115) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.020 (0.021) seconds
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' passed (0.004 seconds).
+	 Executed 48 tests, with 0 failures (0 unexpected) in 0.105 (0.113) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerSchemaMigrationTests.swift:137: -[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchreibtFixture] : Test skipped - TRACKER_FIXTURE_GENERATE nicht gesetzt
+Test Case '-[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchreibtFixture]' skipped (0.003 seconds).
+	 Executed 7 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.077 (0.078) seconds
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testReadCurrentLiestGespeicherteWerte]' started.
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testReadCurrentLiestGespeicherteWerte]' passed (0.003 seconds).
+	 Executed 37 tests, with 0 failures (0 unexpected) in 0.831 (0.838) seconds
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testBothPhases_OneMinute_NotSkipped]' started.
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testBothPhases_OneMinute_NotSkipped]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testPhase1_OneMinute_NotSkipped]' started.
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testPhase1_OneMinute_NotSkipped]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testPhase1_ZeroMinutes_IsSkipped]' started.
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testPhase1_ZeroMinutes_IsSkipped]' passed (0.202 seconds).
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testPhase2_OneMinute_NotSkipped]' started.
+Test Case '-[LeanHealthTimerTests.TwoPhaseTimerTests testPhase2_OneMinute_NotSkipped]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.203 (0.204) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.009 (0.013) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.023 (0.026) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.009 (0.012) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.115 (0.117) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+	 Executed 1214 tests, with 1 test skipped and 0 failures (0 unexpected) in 20.929 (21.163) seconds
+	 Executed 1214 tests, with 1 test skipped and 0 failures (0 unexpected) in 20.929 (21.163) seconds
+** TEST SUCCEEDED **
