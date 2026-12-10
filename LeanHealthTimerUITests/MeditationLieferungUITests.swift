@@ -2,7 +2,7 @@
 //  MeditationLieferungUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #211 (S4 Meditation: benannte Meditation mit Stille und Glocken, Liste "Meditationen").
+//  #211 (S4 Meditation: benannte Meditation mit Stille und Glocken, Liste "Meditationen").
 //  Spec: DOCS/specs/features/feature-211-meditation-stille-glocken.md, Test Plan Punkte 1 bis 5 (AC-1, AC-3, AC-4, AC-5, AC-8).
 //  Aufruf: ./Scripts/run-uitests.sh MeditationLieferungUITests/<Methode>   (immer mit Klasse)
 //
@@ -13,9 +13,12 @@
 //
 //  Kennungen laut Spec: atem.session.sectionLabel ("Abschnitt x von y · <Titel>" bzw. "· Stille"), atem.session.remaining
 //  (Restzeit mm:ss in der Ringmitte bei Stille), atem.session.bellMark.0 … (Glockenpunkte auf dem inneren Ring),
-//  atem.session.roundLabel (Zeile "Runde", fehlt bei Stille). Bestehend: atem.row.<Name>.info, Knopf "Bearbeiten" (Zeile),
-//  "Start", "Beenden". Laeufe sind echte Zeit; jeder Abschnitt wartet mit eigener Frist (Abschnittszeit + 20 s), nie mit
-//  festem Schlaf. Heute rot, weil der Leser Lieferungen mit Stille-Abschnitt verwirft (Zeile fehlt in der Liste).
+//  atem.session.roundLabel (Zeile "Runde", fehlt bei Stille), atem.session.end, atem.list.heading, atem.row.<Name>.info und
+//  .start, "Bearbeiten" (Knopf "…" der Zeile), atem.editor.save/.cancel/.delete. Laeufe sind echte Zeit; jeder Abschnitt
+//  wartet mit eigener Frist (Abschnittszeit + 20 s), nie mit festem Schlaf.
+//
+//  #229 Runde 3b (AC-17): laeuft in der Sprache des Simulators. Knoepfe ueber Kennungen, Namen und Titel aus der Lieferung,
+//  geprüfte Texte woertlich aus dem Katalog der App (`UITestCatalog`).
 //
 
 import XCTest
@@ -25,6 +28,10 @@ final class MeditationLieferungUITests: XCTestCase {
     private var itemIds: [String] = []
 
     private typealias Json = [String: Any]
+
+    /// Namen aus den Lieferungen.
+    private let zazen = "Zazen 25"
+    private let shortSilence = "Kurze Stille"
 
     private static let files = ["s4-zazen-25.json", "zusatz-s4-gehmeditation.json", "zusatz-s4-sitzen-ausklang.json",
                                 "zusatz-s4-einschlafen-still.json", "zusatz-s4-stille-kurz.json"]
@@ -98,7 +105,7 @@ final class MeditationLieferungUITests: XCTestCase {
     // MARK: - Start und Suche
 
     private func launch(delivery: String? = nil) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -163,25 +170,31 @@ final class MeditationLieferungUITests: XCTestCase {
 
     private func start(_ name: String) throws {
         let rowY = rowTitle(name).frame.midY
-        let button = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
+        let button = app.buttons.matching(identifier: "atem.row.\(name).start").allElementsBoundByIndex
             .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(button, "Start-Knopf neben '\(name)' fehlt").tap()
+        let startButton = try XCTUnwrap(button, "Start-Knopf neben '\(name)' fehlt")
+        XCTAssertEqual(startButton.label, UITestCatalog.text("Start"), "Beschriftung des Start-Knopfs")
+        startButton.tap()
         app.handleProgramStartHealthPrompts()
     }
 
-    /// Zeilentext (Zusammenfassung) der Zeile `name`: das Element, dessen Text `expected` enthaelt und der Zeile am naechsten ist.
+    /// Zeilentext bei mehreren Abschnitten im Wortlaut der laufenden Sprache ("3 Abschnitte · 30:00 min").
+    private func sectionsSummary(_ count: Int, _ duration: String) -> String {
+        UITestCatalog.text("%lld sections · %@ min", count, duration)
+    }
+
+    /// Zeilentext (Zusammenfassung) der Zeile `name`: der Text, der genau `expected` lautet und der Zeile am naechsten ist.
     /// Der Text liegt in der 140-pt-Karte ~91 pt unter dem Titel (#211, wie #163); Karte darueber liegt ueber dem Titel und zaehlt nicht.
-    private func rowSummary(_ name: String, containing expected: String) -> String? {
+    private func rowSummary(_ name: String, _ expected: String) -> String? {
         let rowY = rowTitle(name).frame.midY
-        let candidates = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@ AND label != %@", expected, name)).allElementsBoundByIndex
-        return candidates.filter { $0.frame.midY > rowY - 30 && $0.frame.midY - rowY < 150 }
+        return app.staticTexts.matching(identifier: expected).allElementsBoundByIndex
+            .filter { $0.frame.midY > rowY - 30 && $0.frame.midY - rowY < 150 }
             .min { abs($0.frame.midY - rowY) < abs($1.frame.midY - rowY) }?.label
     }
 
     /// Knopf "…" der Zeile (bestehend: Kennung "Bearbeiten" unter dem Titel).
     private func rowMenuButton(belowTitleAt rowY: CGFloat) -> XCUIElement? {
-        app.buttons.matching(NSPredicate(format: "identifier == 'Bearbeiten' OR label == '…' OR label == 'Mehr'"))
+        app.buttons.matching(identifier: "Bearbeiten")
             .allElementsBoundByIndex
             .filter { $0.isHittable && $0.frame.midY > rowY - 30 && $0.frame.midY - rowY < 150 }
             .min { abs($0.frame.midY - rowY) < abs($1.frame.midY - rowY) }
@@ -201,18 +214,19 @@ final class MeditationLieferungUITests: XCTestCase {
     /// Wartet, bis der Abschnitt `n` von `total` laeuft; Frist = Dauer des vorigen Abschnitts + 20 s.
     private func expectSection(_ n: Int, of total: Int, _ part: String, within timeout: TimeInterval,
                                file: StaticString = #filePath, line: UInt = #line) {
-        let parts = ["Abschnitt \(n) von \(total)", "· \(part)"]
-        XCTAssertTrue(waitForLabel(sectionLabel, containing: parts, timeout: timeout),
-                      "Erwartet \(parts), ist: \(currentLabel(sectionLabel) ?? "-")", file: file, line: line)
+        let expected = UITestCatalog.text("Section %d of %d · %@", n, total, part)
+        XCTAssertTrue(waitForLabel(sectionLabel, containing: [expected], timeout: timeout),
+                      "Erwartet '\(expected)', ist: \(currentLabel(sectionLabel) ?? "-")", file: file, line: line)
     }
+
+    private var endButton: XCUIElement { app.buttons.matching(identifier: "atem.session.end").firstMatch }
+    private var saveButton: XCUIElement { app.buttons.matching(identifier: "atem.editor.save").firstMatch }
 
     /// Beendet die laufende Sitzung per "Beenden"; danach ist die Liste wieder sichtbar.
     private func endSession(backTo name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let end = app.buttons["Beenden"].firstMatch
-        XCTAssertTrue(end.waitForExistence(timeout: 10), "Knopf 'Beenden' fehlt", file: file, line: line)
-        let endFrame = end.frame
-        end.tap()
-        if let confirm = app.questionButton("Beenden"), confirm.exists, confirm.isHittable, confirm.frame != endFrame { confirm.tap() }
+        XCTAssertTrue(endButton.waitForExistence(timeout: 10), "Knopf 'Beenden' fehlt", file: file, line: line)
+        XCTAssertEqual(endButton.label, UITestCatalog.text("End"), "Beschriftung von 'Beenden'", file: file, line: line)
+        endButton.tap()
         app.dismissHealthSheetIfAny()
         XCTAssertTrue(waitUntilGone(sectionLabel, timeout: 15), "Abspieler bleibt nach 'Beenden' offen", file: file, line: line)
         XCTAssertTrue(app.staticTexts[name].firstMatch.waitForExistence(timeout: 15), "Liste nach 'Beenden' nicht sichtbar",
@@ -225,7 +239,7 @@ final class MeditationLieferungUITests: XCTestCase {
     /// in der Ringmitte, vier Glockenpunkte, keine Zeile "Runde"; nach "Beenden" ist die Liste wieder da.
     func testLieferprobeZazen25StartetOhneZutun() throws {
         try deliverAndOpen("s4-zazen-25.json")
-        try start("Zazen 25")
+        try start(zazen)
 
         expectSection(1, of: 2, "Sitzen", within: 30)
         XCTAssertTrue(remaining.waitForExistence(timeout: 10), "Restzeit atem.session.remaining fehlt in der Ringmitte")
@@ -237,7 +251,7 @@ final class MeditationLieferungUITests: XCTestCase {
         XCTAssertFalse(element("atem.session.bellMark.4").exists, "mehr als vier Glockenpunkte")
         XCTAssertFalse(element("atem.session.roundLabel").exists, "Stille zeigt keine Zeile 'Runde'")
 
-        endSession(backTo: "Zazen 25")
+        endSession(backTo: zazen)
     }
 
     // MARK: - Test 2: Raster (AC-3)
@@ -246,17 +260,14 @@ final class MeditationLieferungUITests: XCTestCase {
     /// starten mit dem passenden Abschnittstext.
     func testRasterGehmeditationSitzenEinschlafen() throws {
         let raster: [(file: String, name: String, summary: String, total: Int, first: String)] = [
-            ("zusatz-s4-gehmeditation.json", "Gehmeditation", "3 Abschnitte · 30:00 min", 3, "Sitzen"),
-            ("zusatz-s4-sitzen-ausklang.json", "20 Minuten sitzen mit Ausklang", "3 Abschnitte · 23:40 min", 3, "Ankommen"),
-            ("zusatz-s4-einschlafen-still.json", "Einschlafen", "15:00 min", 1, "Stille"),
+            ("zusatz-s4-gehmeditation.json", "Gehmeditation", sectionsSummary(3, "30:00"), 3, "Sitzen"),
+            ("zusatz-s4-sitzen-ausklang.json", "20 Minuten sitzen mit Ausklang", sectionsSummary(3, "23:40"), 3, "Ankommen"),
+            ("zusatz-s4-einschlafen-still.json", "Einschlafen", "15:00 min", 1, UITestCatalog.text("Silence")),
         ]
         for entry in raster {
             try deliverAndOpen(entry.file)
-            let summary = rowSummary(entry.name, containing: entry.summary)
-            XCTAssertNotNil(summary, "Zeile '\(entry.name)' zeigt nicht '\(entry.summary)'")
-            if entry.total == 1 {
-                XCTAssertFalse(summary?.contains("Abschnitt") ?? true, "ein Abschnitt: nur die Dauer, ist: \(summary ?? "-")")
-            }
+            // Genau dieser Text, sonst nichts: bei einem Abschnitt also nur die Dauer, ohne Zahl der Abschnitte.
+            XCTAssertEqual(rowSummary(entry.name, entry.summary), entry.summary, "Zeile '\(entry.name)' zeigt nicht '\(entry.summary)'")
             try start(entry.name)
             expectSection(1, of: entry.total, entry.first, within: 30)
             endSession(backTo: entry.name)
@@ -270,11 +281,12 @@ final class MeditationLieferungUITests: XCTestCase {
     /// Einschlafen (ohne Titel) zeigt "Abschnitt 1 von 1 · Stille".
     func testKurzeStilleWechseltAbschnittUndEndet() throws {
         try deliverAndOpen("zusatz-s4-stille-kurz.json")
-        try start("Kurze Stille")
+        try start(shortSilence)
         expectSection(1, of: 2, "Sitzen", within: 30)
         XCTAssertTrue(element("atem.session.bellMark.0").waitForExistence(timeout: 5), "Glockenpunkt bei 1:00 fehlt")
         XCTAssertFalse(element("atem.session.bellMark.1").exists, "Sitzen (70 s, jede Minute) hat genau einen Glockenpunkt")
         XCTAssertFalse(element("atem.session.roundLabel").exists, "Stille zeigt keine Zeile 'Runde'")
+        XCTAssertTrue(endButton.exists, "Vorbedingung: Knopf 'Beenden' der laufenden Sitzung fehlt")
 
         expectSection(2, of: 2, "Ausklang", within: 70 + 20)
         XCTAssertTrue(remaining.waitForExistence(timeout: 5), "Restzeit fehlt im Ausklang")
@@ -283,13 +295,13 @@ final class MeditationLieferungUITests: XCTestCase {
 
         // Ende von selbst: Abspieler weg, Liste wieder sichtbar, ohne "Beenden" zu tippen.
         XCTAssertTrue(waitUntilGone(sectionLabel, timeout: 10 + 20), "Sitzung endet nicht von selbst")
-        XCTAssertTrue(waitUntilGone(app.buttons["Beenden"], timeout: 15), "Abspieler bleibt nach dem Ende offen")
+        XCTAssertTrue(waitUntilGone(endButton, timeout: 15), "Abspieler bleibt nach dem Ende offen")
         app.dismissHealthSheetIfAny()
-        XCTAssertTrue(app.staticTexts["Kurze Stille"].firstMatch.waitForExistence(timeout: 15), "Liste nach dem Ende nicht sichtbar")
+        XCTAssertTrue(app.staticTexts[shortSilence].firstMatch.waitForExistence(timeout: 15), "Liste nach dem Ende nicht sichtbar")
 
         try deliverAndOpen("zusatz-s4-einschlafen-still.json")
         try start("Einschlafen")
-        expectSection(1, of: 1, "Stille", within: 30)
+        expectSection(1, of: 1, UITestCatalog.text("Silence"), within: 30)
         endSession(backTo: "Einschlafen")
     }
 
@@ -299,23 +311,30 @@ final class MeditationLieferungUITests: XCTestCase {
     /// "2 Abschnitte · 27:00 min", Box Breathing weiter seinen Rhythmus.
     func testUeberschriftMeditationenUndZeilentext() throws {
         try deliverAndOpen("s4-zazen-25.json")
-        let heading = app.staticTexts["Meditationen"].firstMatch
+        // Festes Paar statt Katalog: geprueft wird die Umbenennung selbst.
+        let expectedHeading = UITestCatalog.language == "de" ? "Meditationen" : "Meditations"
+        let heading = app.staticTexts.matching(identifier: "atem.list.heading").firstMatch
         for _ in 0..<6 where !heading.exists { app.swipeUp() }
-        XCTAssertTrue(heading.waitForExistence(timeout: 10), "Ueberschrift 'Meditationen' fehlt im Reiter Meditation")
-        XCTAssertFalse(app.staticTexts["Atemübungen"].exists, "alte Ueberschrift 'Atemübungen' steht noch im Reiter Meditation")
+        XCTAssertTrue(heading.waitForExistence(timeout: 10), "Ueberschrift '\(expectedHeading)' fehlt im Reiter Meditation")
+        XCTAssertEqual(heading.label, expectedHeading, "Ueberschrift der Liste im Reiter Meditation")
+        for old in ["Atemübungen", "Breathing Exercises"] {
+            XCTAssertFalse(app.staticTexts[old].exists, "alte Ueberschrift '\(old)' steht noch im Reiter Meditation")
+        }
 
-        let summary = rowSummary("Zazen 25", containing: "2 Abschnitte · 27:00 min")
-        XCTAssertNotNil(summary, "Zeile 'Zazen 25' zeigt nicht '2 Abschnitte · 27:00 min'")
+        let summary = sectionsSummary(2, "27:00")
+        XCTAssertEqual(rowSummary(zazen, summary), summary, "Zeile '\(zazen)' zeigt nicht '\(summary)'")
 
         for _ in 0..<10 { app.swipeDown() }
         let box = element("atem.row.Box Breathing.info")
         XCTAssertTrue(box.waitForExistence(timeout: 10), "Zeile Box Breathing fehlt")
         for _ in 0..<10 where !box.isHittable { app.swipeUp() }
         let boxY = box.frame.midY
-        let boxLine = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '4-4-4-4'")).allElementsBoundByIndex
-            .filter { abs($0.frame.midY - boxY) < 80 }.first
+        let boxLine = app.staticTexts.allElementsBoundByIndex
+            .first { $0.exists && abs($0.frame.midY - boxY) < 80 && $0.label.contains("4-4-4-4") }
         XCTAssertNotNil(boxLine, "Box Breathing zeigt nicht mehr seinen Rhythmus 4-4-4-4")
-        XCTAssertFalse(boxLine?.label.contains("Abschnitte") ?? false, "Box Breathing darf keinen Abschnitts-Zeilentext haben")
+        // Wort "Abschnitte" bzw. "sections" aus dem Zeilentext der laufenden Sprache ("2 Abschnitte · 27:00 min").
+        let sectionsWord = try XCTUnwrap(summary.split(separator: " ").dropFirst().first.map(String.init))
+        XCTAssertFalse(boxLine?.label.contains(sectionsWord) ?? false, "Box Breathing darf keinen Abschnitts-Zeilentext haben")
     }
 
     // MARK: - Test 5: Loeschen ohne Bearbeiten (AC-8)
@@ -324,23 +343,26 @@ final class MeditationLieferungUITests: XCTestCase {
     /// nach der Rueckfrage ist die Zeile weg. Gegenprobe: Box Breathing (ohne Stille) oeffnet weiter den Editor.
     func testMeditationMitStilleNurLoeschen() throws {
         try deliverAndOpen("s4-zazen-25.json")
-        let title = rowTitle("Zazen 25")
+        let title = rowTitle(zazen)
         let menu = try XCTUnwrap(rowMenuButton(belowTitleAt: title.frame.midY), "Knopf '…' der Zeile Zazen 25 fehlt")
         let menuFrame = menu.frame
         menu.tap()
 
-        let delete = app.buttons["Löschen"].firstMatch
+        let delete = app.buttons.matching(identifier: "atem.editor.delete").firstMatch
         for _ in 0..<8 where !(delete.exists && delete.isHittable) { app.swipeUp() }
         XCTAssertTrue(delete.waitForExistence(timeout: 10), "'Löschen' fehlt im Menue von Zazen 25")
-        XCTAssertFalse(app.buttons["Speichern"].exists, "Meditation mit Stille darf kein Bearbeiten-Fenster oeffnen ('Speichern')")
+        XCTAssertEqual(delete.label, UITestCatalog.text("Delete"), "Beschriftung von 'Löschen'")
+        XCTAssertFalse(saveButton.exists || app.buttons[UITestCatalog.text("Save")].exists, "Meditation mit Stille darf kein Bearbeiten-Fenster oeffnen ('Speichern')")
         XCTAssertFalse(element("atem.editor.display").exists, "Bearbeiten-Fenster (Darstellung) offen")
         XCTAssertFalse(element("atem.editor.section.1").exists, "Bearbeiten-Fenster (Abschnitt 1) offen")
-        let editItems = app.buttons.matching(NSPredicate(format: "label == 'Bearbeiten'")).allElementsBoundByIndex
-            .filter { $0.exists && $0.frame != menuFrame }
-        XCTAssertTrue(editItems.isEmpty, "Menue bietet 'Bearbeiten' an")
+        // Nur die Beschriftung zaehlt: die KENNUNG "Bearbeiten" tragen auch die Knoepfe "…" der Zeilen dahinter.
+        let editText = UITestCatalog.text("Edit")
+        let editItems = app.buttons.allElementsBoundByIndex
+            .filter { $0.exists && $0.frame != menuFrame && editText == $0.label }
+        XCTAssertTrue(editItems.isEmpty, "Menue bietet '\(editText)' an")
 
         XCTAssertTrue(app.tapDeleteConfirmingIfAsked(delete, wait: 5), "Rueckfrage beim Loeschen fehlt")
-        XCTAssertTrue(waitUntilGone(app.staticTexts["Zazen 25"].firstMatch, timeout: 15), "Zazen 25 nach Bestaetigung noch in der Liste")
+        XCTAssertTrue(waitUntilGone(app.staticTexts[zazen].firstMatch, timeout: 15), "Zazen 25 nach Bestaetigung noch in der Liste")
 
         // Gegenprobe: Atemuebung ohne Stille behaelt Bearbeiten.
         for _ in 0..<10 { app.swipeDown() }
@@ -350,7 +372,8 @@ final class MeditationLieferungUITests: XCTestCase {
         let edit = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
             .first { $0.isHittable && abs($0.frame.midY - info.frame.midY) < 30 }
         try XCTUnwrap(edit, "Bearbeiten-Knopf der Zeile Box Breathing fehlt").tap()
-        XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Box Breathing oeffnet kein Bearbeiten-Fenster mehr")
-        app.buttons["Abbrechen"].firstMatch.tap()
+        XCTAssertTrue(saveButton.waitForExistence(timeout: 10), "Box Breathing oeffnet kein Bearbeiten-Fenster mehr")
+        XCTAssertEqual(saveButton.label, UITestCatalog.text("Save"), "Beschriftung von 'Speichern'")
+        app.buttons.matching(identifier: "atem.editor.cancel").firstMatch.tap()
     }
 }

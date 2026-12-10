@@ -1,0 +1,96 @@
+Nachbarklassen der geänderten Helfer, Simulator feat229-3b, de-DE, ohne Wiederholung
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' passed (91.530 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenUndAusatmen]' passed (104.151 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' passed (185.271 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' passed (65.863 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' passed (80.874 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' passed (103.711 seconds).
+Test Suite 'AtemKreisUITests' passed at 2026-12-10 13:06:21.255.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 631.400 (631.407) seconds
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_addSectionErzeugtAbschnittZweiMitGleichemMuster]' passed (95.783 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_aufklappenRaederEntfernenKnopfUndGesamtdauer]' passed (186.853 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_entfernenBisEinAbschnittZeigtEditorWieHeute]' passed (105.420 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_hoechstensFuenfAbschnitte]' passed (103.870 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC11_AC12b_sitzungZeigtAbschnittswechselUndLaeuftWeiter]' passed (170.521 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_addHoldLegtHalteAbschnittAn]' passed (100.373 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_addSectionKopiertLetztenNormalenAbschnitt]' passed (124.810 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_hoechstensFuenfAbschnitteMitHalten]' passed (97.866 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (120.405 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster]' passed (138.928 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC8_163_sitzungHaltenZeigtZeitUndGehaltenNachTipp]' passed (185.209 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC9_163_haltenAlsLetzterSchrittSchliesstSofort]' passed (137.656 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC9_editorEinMusterZeigtNurAbschnittHinzufuegen]' passed (93.964 seconds).
+Test Suite 'AtemSectionsUITests' passed at 2026-12-10 13:34:02.927.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 1661.656 (1661.667) seconds
+BackgroundMeditationUITests.swift:253: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN (nicht der zu prüfende Bug): Die Sitzung lief vor dem Hintergrund-Wechsel gar nicht — die Sitzungskarte war innerhalb von 15s nicht da (Abbruch-Knopf 'xmark' sichtbar = false, Fortschrittszähler = ["Übung 2 / 8", "Runde 1 / 1"]). Ohne laufende Sitzung ist über den Hintergrund-Wechsel nichts aussagbar.
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' failed (128.094 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' passed (59.005 seconds).
+BackgroundMeditationUITests.swift:450: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : failed - VORBEDINGUNG FEHLGESCHLAGEN (nicht der zu prüfende Bug): Die Sitzung ließ sich nicht starten — die Sitzungskarte war innerhalb von 15s nicht da (Abbruch-Knopf 'xmark' sichtbar = false, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]). Ohne laufende Sitzung ist über den Abbruch nichts aussagbar.
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (64.642 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' passed (61.326 seconds).
+BackgroundMeditationUITests.swift:149: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning] : failed - Play-Button nicht gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning]' failed (33.296 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-12-10 13:39:49.297.
+	 Executed 5 tests, with 3 failures (0 unexpected) in 346.363 (346.367) seconds
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab]' passed (62.265 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC11_GeliefertesProgrammErscheintImSichtbarenWorkoutTab]' passed (62.932 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags]' passed (102.771 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC12_GeliefertesProgrammNachTabwechselUndSpeichernEinesAnderenEintrags]' passed (94.441 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC13_AC14_LieferungUebersteht_NeustartUndRuecknahmeRaeumtAuf]' passed (207.858 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC15_UnlesbareLieferungBrichtNichtsUndGueltigeWirkt]' passed (100.840 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testBearbeitetesClaudeProgrammBleibtBeiNeuerRevision]' passed (190.674 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testNeueAtemuebungOhneAenderungWirdAngelegt]' passed (63.686 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testSchrittEditorBehaeltClaudeUebung]' passed (176.338 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testUnveraendertBestaetigtesClaudeProgrammWirdAktualisiert]' passed (100.503 seconds).
+Test Suite 'ClaudeSpeichernUITests' passed at 2026-12-10 13:59:11.620.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1162.307 (1162.318) seconds
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testAbschnittsRoundsVerkuerztDenAbschnitt]' passed (137.140 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testAtemzeitenAendernDieAbschnittsrestzeit]' passed (136.356 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testFlacheRoundsEndeNachEinerRunde]' passed (165.467 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testFlacheZeitenAendernPhasenzeit]' passed (185.801 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testFolgeRoundsEineRundeEndetNachDerFolge]' passed (125.488 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testGlockenmarkenFolgenEveryMinutes]' passed (228.754 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testHaltenBisTippenGegenFestesHalten]' passed (125.100 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testStilleSekundenKurzerAblauf]' passed (230.102 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testTextInStilleErscheintUnterDemRing]' passed (350.107 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testTitelErscheintInDerAbschnittszeile]' passed (337.381 seconds).
+Test Suite 'KetteMeditationAblaufUITests' passed at 2026-12-10 14:32:53.340.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2021.696 (2021.713) seconds
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAendernUITests testAendernZeigtGeaenderteAngabe]' passed (437.283 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAendernUITests testNameAendernZeigtNeuenTitel]' passed (105.061 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAendernUITests testZuruecknehmenEntferntMeditation]' passed (338.627 seconds).
+Test Suite 'KetteMeditationAendernUITests' passed at 2026-12-10 14:47:34.319.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 880.970 (880.976) seconds
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBeschreibungImInfoBlatt]' passed (145.860 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testDisplayKreisGegenRinge]' passed (126.303 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testJedePaarLieferungWirdAngenommen]' passed (688.809 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testSymbolErscheintInDerZeile]' passed (126.794 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testTextImAtemAbschnitt]' passed (127.258 seconds).
+Test Suite 'KetteMeditationAnzeigeUITests' passed at 2026-12-10 15:07:49.359.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1215.023 (1215.035) seconds
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (133.111 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (132.948 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (138.034 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (124.458 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (249.824 seconds).
+Test Suite 'KetteMeditationKlangUITests' passed at 2026-12-10 15:20:47.747.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 778.375 (778.385) seconds
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' passed (227.165 seconds).
+Test Suite 'KetteMeditationNeustartUITests' passed at 2026-12-10 15:24:34.916.
+	 Executed 1 test, with 0 failures (0 unexpected) in 227.165 (227.167) seconds
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' passed (101.031 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' passed (103.198 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' passed (100.093 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' passed (168.024 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' passed (125.810 seconds).
+Test Suite 'MeditationSatzUITests' passed at 2026-12-10 15:34:33.078.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 598.155 (598.162) seconds
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' passed (131.451 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' passed (72.435 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' passed (229.835 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' passed (133.375 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' passed (105.773 seconds).
+Test Suite 'MeditationSperrbildschirmUITests' passed at 2026-12-10 15:45:45.971.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 672.869 (672.885) seconds
+	 Executed 68 tests, with 3 failures (0 unexpected) in 10195.979 (10196.124) seconds
+	 Executed 68 tests, with 3 failures (0 unexpected) in 10195.979 (10196.125) seconds

@@ -197,7 +197,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         return title
     }
 
-    /// #235 (AC-S3-11): Start-Knopf ohne Kennung, gefunden ueber die Lage (KetteMeditationHilfe), nicht ueber Text.
+    /// #229 (AC-17): Start-Knopf ueber die Kennung `atem.row.<Name>.start` (KetteMeditationHilfe), nicht ueber Text.
     private func start(_ name: String) throws {
         let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: rowTitle(name)), "Start-Knopf neben '\(name)' fehlt")
         app.meditationTap(frame)
@@ -248,7 +248,7 @@ final class MeditationSperrbildschirmUITests: XCTestCase {
         XCTFail("\(what): erwartet \(expected.sorted { $0.key < $1.key }), ist: \(liveRaw())", file: file, line: line)
     }
 
-    /// Beendet die laufende Sitzung per "Beenden" (Knopf ohne Kennung, ueber die Lage, #235); danach ist der
+    /// Beendet die laufende Sitzung per "Beenden" (Kennung `atem.session.end`); danach ist der
     /// Abspieler verschwunden.
     private func endSession(file: StaticString = #filePath, line: UInt = #line) {
         let endFrame = app.waitForMeditationEndFrame(timeout: 10)

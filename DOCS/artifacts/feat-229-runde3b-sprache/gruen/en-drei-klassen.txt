@@ -1,0 +1,27 @@
+Simulator feat229-3b, Sprache en-US, ohne Wiederholung
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAbendatemKreisUndFlachKreis]' passed (336.887 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAktualisierungOhneDisplayBehaeltLokaleDarstellung]' passed (102.015 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAnhalteTabelleLaeuftFuenfAbschnitte]' passed (469.984 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts]' passed (71.790 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testLieferprobeWimHofLaeuftOhneZutun]' passed (533.540 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testRuecknahmeEntferntAtemuebung]' passed (104.441 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1618.658 (1618.668) seconds
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungLoeschenFragtNach]' passed (112.840 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut]' passed (76.677 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' passed (72.869 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testErinnerungLoeschenFragtNach]' passed (70.413 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testGelieferteGleichnamigeBehaeltLoeschen]' passed (73.594 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen]' passed (65.134 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen]' passed (62.849 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach]' passed (122.978 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testRueckfrageAbbrechenBehaeltElement]' passed (221.864 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 879.217 (879.226) seconds
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testKurzeStilleWechseltAbschnittUndEndet]' passed (240.082 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testLieferprobeZazen25StartetOhneZutun]' passed (93.420 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testMeditationMitStilleNurLoeschen]' passed (103.059 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testRasterGehmeditationSitzenEinschlafen]' passed (206.956 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testUeberschriftMeditationenUndZeilentext]' passed (91.302 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 734.818 (734.825) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 3232.693 (3232.748) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 3232.693 (3232.751) seconds
+** TEST SUCCEEDED **

@@ -396,6 +396,7 @@ enum AtemView {
                         .tint(.blue)
                         .clipShape(Circle())
                         .accessibilityLabel("Start")
+                        .accessibilityIdentifier("atem.row.\(preset.name).start")
                     }
 
                     // Spacer to bias layout so bottom feels like lower third
@@ -708,6 +709,7 @@ enum AtemView {
                     .buttonStyle(.borderedProminent)
                     .tint(.red)
                     .controlSize(.large)
+                    .accessibilityIdentifier("atem.session.end")
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 8)
                 }
@@ -1172,7 +1174,7 @@ enum AtemView {
                         .navigationTitle(draft.name)
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            ToolbarItem(placement: .cancellationAction) { Button(NSLocalizedString("Cancel", comment: "Button")) { dismiss() } }
+                            ToolbarItem(placement: .cancellationAction) { Button(NSLocalizedString("Cancel", comment: "Button")) { dismiss() }.accessibilityIdentifier("atem.editor.cancel") }
                         }
                 }
             } else {
@@ -1187,9 +1189,11 @@ enum AtemView {
                     Button(role: .destructive) {
                         confirmDelete = true
                     } label: { Text(NSLocalizedString("Delete", comment: "Button")) }
+                    .accessibilityIdentifier("atem.editor.delete")
                     .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
                                         titleVisibility: .visible) {
                         Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
+                            .accessibilityIdentifier("atem.editor.deleteConfirm")
                     } message: { Text("Das lässt sich nicht rückgängig machen.") }
                 }
             }
@@ -1265,11 +1269,12 @@ enum AtemView {
                 .navigationTitle(isNew ? NSLocalizedString("New Breathe Preset", comment: "Navigation title") : NSLocalizedString("Breathe Preset", comment: "Navigation title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button(NSLocalizedString("Cancel", comment: "Button")) { dismiss() } }
+                    ToolbarItem(placement: .cancellationAction) { Button(NSLocalizedString("Cancel", comment: "Button")) { dismiss() }.accessibilityIdentifier("atem.editor.cancel") }
                     ToolbarItem(placement: .confirmationAction) {
                         Button(NSLocalizedString("Save", comment: "Button")) {
                             onSave(draft.withSections(sections)); dismiss()
                         }.disabled(draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .accessibilityIdentifier("atem.editor.save")
                     }
                 }
             }

@@ -1,0 +1,34 @@
+# Deutscher Lauf am eingearbeiteten Hauptstand (Simulator feat229-3b, ohne Wiederholung, a93bc87)
+Test Case '-[LeanHealthTimerUITests.ClaudeFelderUITests testProgrammeUndAtemuebungenUeberstehenNeustart]' passed (293.773 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBreathMinimalDeliveryStillHasInfoButton]' passed (89.871 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBreathRowHasNoBadgeAndInfoShowsWhy]' passed (85.113 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBuiltinProgramHasNoClaudeBadge]' passed (105.370 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testClaudeExerciseInfoShowsTextsOnFirstTap]' passed (83.574 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testEditedClaudeProgramHasNoAngepasst]' passed (153.652 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testWorkoutRowHasNoBadgeAndInfoShowsWhy]' passed (77.011 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 594.590 (594.595) seconds
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testBestehenderSchrittZeigtGelieferteUebungAlsAuswahl]' passed (135.634 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testGelieferteUebungStehtImAuswahlmenue]' passed (257.272 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testNachRueckzugVerschwindetEintragAusAuswahl]' passed (139.407 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testOhneLieferungNurKatalogUebungen]' passed (246.966 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testSchrittOhneEintragFaelltAufEigeneUebungZurueck]' passed (251.894 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testWahlUebernimmtGelieferteUebungInSchritt]' passed (103.606 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1134.777 (1134.783) seconds
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungLoeschenFragtNach]' passed (114.469 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut]' passed (82.220 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' passed (81.882 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testErinnerungLoeschenFragtNach]' passed (64.932 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testGelieferteGleichnamigeBehaeltLoeschen]' passed (73.729 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen]' passed (70.173 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen]' passed (72.440 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach]' passed (133.492 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testRueckfrageAbbrechenBehaeltElement]' passed (221.400 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 914.736 (914.745) seconds
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testKurzeStilleWechseltAbschnittUndEndet]' passed (282.141 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testLieferprobeZazen25StartetOhneZutun]' passed (112.670 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testMeditationMitStilleNurLoeschen]' passed (127.541 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testRasterGehmeditationSitzenEinschlafen]' passed (258.550 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testUeberschriftMeditationenUndZeilentext]' passed (106.078 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 886.980 (886.986) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 3824.858 (3824.951) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 3824.858 (3824.958) seconds

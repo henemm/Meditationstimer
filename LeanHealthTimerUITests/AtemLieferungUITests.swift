@@ -2,7 +2,7 @@
 //  AtemLieferungUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #180 (S2 Meditation: Atem mit Abschnitten, Halten bis Tippen, Kreis und Runden der Folge von Claude beschreiben).
+//  #180 (S2 Meditation: Atem mit Abschnitten, Halten bis Tippen, Kreis und Runden der Folge von Claude beschreiben).
 //  Spec: DOCS/specs/features/feature-180-atem-abschnitte.md, Test Plan Punkte 1, 2, 2b, 3 (AC-1, AC-2, AC-6, AC-7, AC-9).
 //  Aufruf: ./Scripts/run-uitests.sh AtemLieferungUITests/<Methode>   (immer mit Klasse)
 //
@@ -11,10 +11,14 @@
 //  (Pfad ueber #filePath); nur `deliveryId` wird je Lauf neu vergeben. Atemuebungen liegen in UserDefaults und bleiben
 //  zwischen Laeufen; der Teardown nimmt sie per Ruecknahme (`kind: withdrawal`, `itemId`) wieder zurueck.
 //
-//  Kennungen (bestehend, AtemView): atem.session.sectionLabel ("Abschnitt x von y · Muster" / "· Luft anhalten"),
+//  Kennungen (AtemView): atem.row.<Name>.start, atem.session.end, atem.session.sectionLabel ("Abschnitt x von y · Muster"
+//  / "· Luft anhalten"), atem.editor.cancel,
 //  atem.session.roundLabel, atem.session.circle, atem.session.phaseRing, atem.session.holdTimer, atem.session.holdTap,
 //  atem.editor.display. Die Laeufe sind echte Zeit; jeder Abschnitt wartet mit eigener Frist (Abschnittszeit + 20 s),
-//  nie mit festem Schlaf. Heute rot, weil der Leser Lieferungen mit `sections` oder `display` verwirft (Zeile fehlt).
+//  nie mit festem Schlaf.
+//
+//  #229 Runde 3b (AC-17): laeuft in der Sprache des Simulators. Knoepfe ueber Kennungen, Namen aus der Lieferung,
+//  geprüfte Texte woertlich aus dem Katalog der App (`UITestCatalog`).
 //
 
 import XCTest
@@ -24,6 +28,9 @@ final class AtemLieferungUITests: XCTestCase {
     private var itemIds: [String] = []
 
     private typealias Json = [String: Any]
+
+    /// Name aus der Lieferung `s2-wim-hof-runden.json`.
+    private let wimHof = "Wim-Hof-Runden"
 
     /// Kennungen frueherer Laeufe (`valid/`, bis #247) und die der Paare.
     private static var allItemIds: [String] {
@@ -92,7 +99,7 @@ final class AtemLieferungUITests: XCTestCase {
     // MARK: - Start und Suche
 
     private func launch(delivery: String? = nil) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing"]
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -149,9 +156,11 @@ final class AtemLieferungUITests: XCTestCase {
 
     private func start(_ name: String) throws {
         let rowY = rowTitle(name).frame.midY
-        let button = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
+        let button = app.buttons.matching(identifier: "atem.row.\(name).start").allElementsBoundByIndex
             .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(button, "Start-Knopf neben '\(name)' fehlt").tap()
+        let startButton = try XCTUnwrap(button, "Start-Knopf neben '\(name)' fehlt")
+        XCTAssertEqual(startButton.label, UITestCatalog.text("Start"), "Beschriftung des Start-Knopfs")
+        startButton.tap()
         app.handleProgramStartHealthPrompts()
     }
 
@@ -163,19 +172,30 @@ final class AtemLieferungUITests: XCTestCase {
 
     private var sectionLabel: XCUIElement { element("atem.session.sectionLabel") }
 
+    private var endButton: XCUIElement { app.buttons.matching(identifier: "atem.session.end").firstMatch }
+
+    /// Abschnittszeile im Wortlaut der laufenden Sprache; ohne `part` nur der Anfang bis zum Trennpunkt.
+    private func sectionText(_ n: Int, of total: Int, _ part: String? = nil) -> String {
+        UITestCatalog.text("Section %d of %d · %@", n, total, part ?? "")
+    }
+
+    private var holdText: String { UITestCatalog.text("Hold your breath") }
+
     /// Wartet, bis der Abschnitt `n` von `total` laeuft; Frist = Dauer des vorigen Abschnitts + 20 s.
     private func expectSection(_ n: Int, of total: Int, _ part: String? = nil, within timeout: TimeInterval,
                                file: StaticString = #filePath, line: UInt = #line) {
-        let parts = ["Abschnitt \(n) von \(total)"] + (part.map { [$0] } ?? [])
-        XCTAssertTrue(waitForLabel(sectionLabel, containing: parts, timeout: timeout),
-                      "Erwartet \(parts), ist: \(currentLabel(sectionLabel) ?? "-")", file: file, line: line)
+        let expected = sectionText(n, of: total, part)
+        XCTAssertTrue(waitForLabel(sectionLabel, containing: [expected], timeout: timeout),
+                      "Erwartet '\(expected)', ist: \(currentLabel(sectionLabel) ?? "-")", file: file, line: line)
     }
 
     /// Ende der Sitzung: Abspieler (Rundenzeile und "Beenden") verschwindet innerhalb der Frist.
     private func assertSessionEnds(within seconds: TimeInterval, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(endButton.exists, "Vorbedingung: Knopf 'Beenden' der laufenden Sitzung fehlt", file: file, line: line)
+        XCTAssertEqual(endButton.label, UITestCatalog.text("End"), "Beschriftung von 'Beenden'", file: file, line: line)
         XCTAssertTrue(waitUntilGone(element("atem.session.roundLabel"), timeout: seconds),
                       "Sitzung endet nicht innerhalb \(Int(seconds)) s", file: file, line: line)
-        XCTAssertTrue(waitUntilGone(app.buttons["Beenden"], timeout: 15), "Sitzungskarte bleibt nach dem Ende offen", file: file, line: line)
+        XCTAssertTrue(waitUntilGone(endButton, timeout: 15), "Sitzungskarte bleibt nach dem Ende offen", file: file, line: line)
     }
 
     /// Halten bis Tippen: steht mindestens 5 s (Abschnitt wechselt nicht), dann beendet ein Tipp das Halten.
@@ -183,7 +203,7 @@ final class AtemLieferungUITests: XCTestCase {
         XCTAssertTrue(element("atem.session.holdTimer").waitForExistence(timeout: 10), "Halte-Uhr fehlt", file: file, line: line)
         wait(seconds: 5)
         let label = currentLabel(sectionLabel) ?? "-"
-        XCTAssertTrue(label.contains("Abschnitt \(n) von \(total)") && label.contains("Luft anhalten"),
+        XCTAssertTrue(label.contains(sectionText(n, of: total, holdText)),
                       "Halten endet ohne Tipp, ist: \(label)", file: file, line: line)
         XCTAssertTrue(element("atem.session.holdTimer").exists, "Halte-Uhr nach 5 s weg, ohne Tipp", file: file, line: line)
         let tap = element("atem.session.holdTap")
@@ -197,7 +217,7 @@ final class AtemLieferungUITests: XCTestCase {
     func testLieferprobeWimHofLaeuftOhneZutun() throws {
         launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
-        try start("Wim-Hof-Runden")
+        try start(wimHof)
 
         XCTAssertTrue(element("atem.session.circle").waitForExistence(timeout: 30), "Kreis atem.session.circle fehlt")
         XCTAssertFalse(element("atem.session.phaseRing").exists, "Ringe statt Kreis")
@@ -207,7 +227,7 @@ final class AtemLieferungUITests: XCTestCase {
             expectSection(base + 1, of: 9, "2-0-2", within: r == 0 ? 30 : 21 + 20)
             XCTAssertTrue(element("atem.session.circle").exists, "Kreis fehlt in Runde \(r + 1)")
             // Halten bis Tippen
-            expectSection(base + 2, of: 9, "Luft anhalten", within: 120 + 20)
+            expectSection(base + 2, of: 9, holdText, within: 120 + 20)
             holdAtLeastFiveSecondsThenTap(section: base + 2, of: 9)
             // einatmen 5, halten 15, ausatmen 1
             expectSection(base + 3, of: 9, "5-15-1", within: 20)
@@ -274,18 +294,19 @@ final class AtemLieferungUITests: XCTestCase {
     func testBearbeitenBlattAendertNichts() throws {
         launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
-        let title = rowTitle("Wim-Hof-Runden")
+        let title = rowTitle(wimHof)
         try XCTUnwrap(editButton(belowTitleAt: title.frame.midY), "Bearbeiten-Knopf fehlt").tap()
         let display = element("atem.editor.display")
         XCTAssertTrue(display.waitForExistence(timeout: 10), "Bearbeiten-Blatt oeffnet nicht")
-        XCTAssertTrue(display.buttons["Kreis"].isSelected, "Kreis im Bearbeiten-Blatt nicht gewaehlt")
+        XCTAssertTrue(display.buttons[UITestCatalog.text("Circle")].isSelected, "Kreis im Bearbeiten-Blatt nicht gewaehlt")
         // Eingefroren: nur die bekannten Bedienelemente (Darstellung, Abschnitte, Halten); der Abschnitt 1 zeigt das gelieferte Muster.
         XCTAssertTrue(element("atem.editor.section.1").exists, "Abschnitt 1 fehlt im Bearbeiten-Blatt")
-        let cancel = app.buttons["Abbrechen"]
+        let cancel = app.buttons.matching(identifier: "atem.editor.cancel").firstMatch
         XCTAssertTrue(cancel.waitForExistence(timeout: 5), "Abbrechen fehlt")
+        XCTAssertEqual(cancel.label, UITestCatalog.text("Cancel"), "Beschriftung von 'Abbrechen'")
         cancel.tap()
 
-        try start("Wim-Hof-Runden")
+        try start(wimHof)
         XCTAssertTrue(element("atem.session.circle").waitForExistence(timeout: 30), "Kreis nach dem Bearbeiten-Blatt verloren")
         expectSection(1, of: 9, nil, within: 10)
     }
@@ -296,11 +317,11 @@ final class AtemLieferungUITests: XCTestCase {
     func testRuecknahmeEntferntAtemuebung() throws {
         launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
-        _ = rowTitle("Wim-Hof-Runden")
+        _ = rowTitle(wimHof)
         app.terminate()
         launch(delivery: withdrawalJSON([try ChainDelivery("s2-wim-hof-runden.json").base().itemId]))
         openAtemTab()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
-        XCTAssertTrue(waitUntilGone(app.staticTexts["Wim-Hof-Runden"].firstMatch, timeout: 15), "Atemuebung nach der Ruecknahme noch in der Liste")
+        XCTAssertTrue(waitUntilGone(app.staticTexts[wimHof].firstMatch, timeout: 15), "Atemuebung nach der Ruecknahme noch in der Liste")
     }
 }

@@ -8,15 +8,15 @@
 //  (`kind: withdrawal`) wird hier gebaut. Keine Pruefung auf festen sichtbaren Text (CI laeuft englisch): nur Kennungen,
 //  `accessibilityValue` und Werte aus den Paar-Dateien.
 //
-//  Knoepfe ohne Kennung (Stand AtemView): Start-Knopf der Zeile (nur accessibilityLabel) und "Beenden" der laufenden
-//  Sitzung. Beide werden ueber ihre Lage gefunden (siehe `meditationStartFrame`, `meditationEndFrame`).
+//  Start-Knopf der Zeile und "Beenden" der laufenden Sitzung werden ueber ihre Kennungen gefunden (#229 Runde 3b:
+//  `atem.row.<Name>.start`, `atem.session.end`; siehe `meditationStartFrame`, `meditationEndFrame`).
 //
 
 import XCTest
 
 typealias KetteJson = [String: Any]
 
-// MARK: - Lage-Suche ohne Text (auch fuer MeditationSatzUITests und MeditationSperrbildschirmUITests)
+// MARK: - Suche ohne Text (auch fuer MeditationSatzUITests und MeditationSperrbildschirmUITests)
 
 extension XCUIApplication {
     /// Element mit Kennung, gleich welcher Art.
@@ -41,14 +41,13 @@ extension XCUIApplication {
         coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
     }
 
-    /// Start-Knopf einer Zeile "Meditationen": hat keine eigene Kennung; XCUITest meldet als Kennung den Symbolnamen
-    /// `play.fill` (oder leer). Kleiner runder Knopf rechts neben dem Titel derselben Zeile (Titel = gelieferter Name).
+    /// Start-Knopf einer Zeile "Meditationen": Kennung `atem.row.<Name>.start`, auf Hoehe des Titels derselben Zeile.
     func meditationStartFrame(rowTitle title: XCUIElement) -> CGRect? {
         let t = title.frame
         return meditationSnapshots()
-            .filter { $0.elementType == .button && ($0.identifier.isEmpty || $0.identifier == "play.fill")
-                && abs($0.frame.midY - t.midY) < 40 && $0.frame.minX >= t.maxX && $0.frame.width <= 80 && $0.frame.width > 0 }
-            .max { $0.frame.minX < $1.frame.minX }?.frame
+            .filter { $0.elementType == .button && $0.identifier.hasPrefix("atem.row.") && $0.identifier.hasSuffix(".start")
+                && !$0.frame.isEmpty && abs($0.frame.midY - t.midY) < 40 }
+            .min { abs($0.frame.midY - t.midY) < abs($1.frame.midY - t.midY) }?.frame
     }
 
     /// Diagnose: Knoepfe in Hoehe einer Zeile (Kennung, Rahmen), fuer Fehlermeldungen.
@@ -59,26 +58,13 @@ extension XCUIApplication {
             .joined(separator: " ") + " Titel \(t)"
     }
 
-    /// Knopf "Beenden" der laufenden Sitzung: hat keine Kennung. Breiter Knopf ohne Kennung unmittelbar unter dem Ring
-    /// (unter dem untersten Sitzungs-Element mit Kennung), horizontal mittig, oberhalb der Tab-Leiste.
+    /// Knopf "Beenden" der laufenden Sitzung (Kennung `atem.session.end`).
     func meditationEndFrame() -> CGRect? {
-        let all = meditationSnapshots()
-        let anchorIds: Set<String> = ["atem.session.remaining", "atem.session.circle", "atem.session.phaseRing",
-                                      "atem.session.holdTap", "atem.session.sectionText", "atem.session.roundLabel",
-                                      "atem.session.heldLabel", "atem.session.phaseIcon", "atem.session.sectionLabel"]
-        let anchors = all.filter { anchorIds.contains($0.identifier) }
-        guard let bottom = anchors.map({ $0.frame.maxY }).max() else { return nil }
-        let ring = anchors.first { ["atem.session.remaining", "atem.session.circle", "atem.session.phaseRing",
-                                    "atem.session.holdTap"].contains($0.identifier) }?.frame ?? anchors[0].frame
-        let tabTop = all.first { $0.elementType == .tabBar }?.frame.minY ?? .greatestFiniteMagnitude
-        return all
-            .filter { $0.elementType == .button && $0.identifier.isEmpty && $0.frame.width >= 50 && $0.frame.height >= 30
-                && $0.frame.minY >= bottom - 2 && $0.frame.minY - bottom < 220 && abs($0.frame.midX - ring.midX) < 60
-                && $0.frame.maxY <= tabTop }
-            .min { $0.frame.minY < $1.frame.minY }?.frame
+        meditationSnapshots()
+            .first { $0.elementType == .button && $0.identifier == "atem.session.end" && !$0.frame.isEmpty }?.frame
     }
 
-    /// Wartet bis zu `timeout` Sekunden auf den Knopf "Beenden" (ueber die Lage) und gibt seinen Rahmen zurueck.
+    /// Wartet bis zu `timeout` Sekunden auf den Knopf "Beenden" (`atem.session.end`) und gibt seinen Rahmen zurueck.
     func waitForMeditationEndFrame(timeout: TimeInterval) -> CGRect? {
         let end = Date().addingTimeInterval(timeout)
         repeat {
@@ -309,7 +295,7 @@ class KetteMeditationBasis: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'atem.session.bellMark.'"))
     }
 
-    /// Startet die Meditation `name` (Start-Knopf ueber die Lage) und wartet auf die laufende Sitzung.
+    /// Startet die Meditation `name` (Start-Knopf ueber seine Kennung) und wartet auf die laufende Sitzung.
     func start(_ name: String, file: StaticString = #filePath, line: UInt = #line) throws {
         let title = rowTitle(name, file: file, line: line)
         let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: title), "Start-Knopf neben '\(name)' fehlt: \(app.meditationButtonsNear(title))",
@@ -321,7 +307,7 @@ class KetteMeditationBasis: XCTestCase {
                       file: file, line: line)
     }
 
-    /// Beendet die laufende Sitzung ueber den Knopf "Beenden" (Lage) und wartet, bis sie geschlossen ist.
+    /// Beendet die laufende Sitzung ueber den Knopf "Beenden" (`atem.session.end`) und wartet, bis sie geschlossen ist.
     func endSession(file: StaticString = #filePath, line: UInt = #line) {
         guard let frame = app.waitForMeditationEndFrame(timeout: 10) else {
             XCTFail("Knopf 'Beenden' der Sitzung nicht gefunden", file: file, line: line)
