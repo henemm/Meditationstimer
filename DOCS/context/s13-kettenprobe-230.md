@@ -1,0 +1,66 @@
+# Kontext und Analyse: S13 Kettenprobe am lokalen Dienst (#230), Schnitt 1
+
+Stand 2026-12-10, Hauptstand e5b9b26. Maßstab: Issue #230 (AC-1 bis AC-24), Definition of Done D1 bis D14 im Epic #160, Bericht „Review End-to-End“ (2026-12-09).
+
+## Ziel vor Ticket
+- Bereich: alle drei; Baustein: die Lieferkette selbst, kein neuer Inhalt. Was es schon gibt: Dienst-Tests (Werkzeug → Lieferung) und UI-Tests (Datei → App). Echter Unterschied: Kein Test verbindet beide über Anmeldung, Abholung und Rückmeldung (H1 im Bericht).
+- Sichtbar ändert sich für Henning nichts; deshalb kein Entwurf.
+
+## Befunde (mit Fundstelle)
+1. `start()` in `server/src/main.ts` lässt sich ohne Änderung mit eigener Apple-Attrappe starten (`auth.config`, `auth.fetch`, `auth.allowedSubs`), mit eigenem Prüfer für `/mcp` (`oauth.verifier`) und Zusatzrouten (`extraRoutes`). Am Dienst ist kein Produktcode nötig.
+2. Die App läuft unter `enable-testing` gegen feste Antworten: `ClaudeWiring.makeAccount` setzt `UITestTransport` und `InMemorySessionStore`; `ClaudeSync.isSilent` schaltet den Abgleich ab; `ClaudeSettingsView.signInWithStandIn` schickt ein festes Token. An genau diesen Stellen muss die Probe den echten Weg öffnen.
+3. `ClaudeWiring.serviceURL` lässt http schon heute nur zu localhost/127.0.0.1 und nur im Debug-Bau zu.
+4. **Unverschlüsselte Verbindung zum eigenen Rechner (gemessen 2026-12-10, iOS 27.2, Wegwerf-App ohne Eintrag in der Info.plist):** `http://127.0.0.1` und `http://localhost` antworten 200, `http://example.com` scheitert mit -1022. Die Sperre ist also aktiv und nimmt den eigenen Rechner aus; Info.plist bleibt unverändert. (Im Netz nur uneinheitliche Fallberichte, https://developer.apple.com/forums/thread/6205, deshalb gemessen.)
+5. Die App holt beim Start und bei jedem Aktivwerden ab (`Meditationstimer_iOSApp.swift`, `.task` und `onChange(scenePhase)`), höchstens 15 Lieferungen je Durchlauf, danach sendet sie die Abschrift (Grundlage von `history`, `overview`, `catalog`, `show`).
+6. `uitest-reset-store` löscht nur `uitest.store`; Lieferungen liegen in den UserDefaults (M3 im Bericht). Die Probe braucht einen wirklich leeren Ausgangszustand.
+7. Die App meldet ihre Fassung fest als `1,2` (`ServiceClient.claimDelivery`); für AC-7/AC-16 muss die Probe „1“ melden können.
+8. Kurze Einheit für „bis zum Ende“: Paar `zusatz-s4-stille-kurz.json` („Kurze Stille“, 80 s). „Zazen 25“ dauert 27 Minuten und eignet sich nur für Start.
+9. `server/scripts/test-local.sh` startet schon ein Wegwerf-Postgres und räumt es auf.
+10. `Scripts/run-uitests.sh` wiederholt Fehlschläge, außer mit `UITEST_NO_RETRY=1`. Umgebungswerte erreichen den Testläufer mit Vorsatz `TEST_RUNNER_`.
+11. Die Sitzung #229 ändert gerade `KetteUITestCase*.swift`, `HealthSheetHelper.swift`, `ReminderL*UITests.swift`, `server/test/kette.ts`. Diese Dateien bleiben unberührt.
+
+## Entscheidung (AC-18): Wie erreicht die App den lokalen Dienst?
+**Gewählt:** Debug-Startargument `uitest-service` mit `UITEST_SERVICE_URL` (nur eigener Rechner, nur Debug-Bau, nur zusammen mit `enable-testing`). Die App nutzt dann den echten Netzweg, den echten Schlüsselbund (eigener Eintrag für die Probe), die echte Anmeldung `/auth/apple` und den echten Abgleich. Nur Apples Anmeldefenster wird ersetzt: Der Prüfknopf holt sein Apple-Token von der Apple-Attrappe des lokalen Dienstes, passend zur Nonce der App; der Dienst prüft Unterschrift, Nonce und Code wie im Betrieb.
+
+**Verworfen:**
+- *App ohne `enable-testing` starten, Adresse per Info.plist:* Prüfwerte (`testProbe`) fehlen, Apples Anmeldefenster ist im Simulator ohne Konto nicht bedienbar.
+- *Sitzungstoken per Startargument einspeisen:* umgeht die Anmeldung, AC-20 verlangt sie.
+- *Nachgebauter Server im Test:* genau das, was es schon gibt (`ClaudeSyncTests`).
+
+Keine Entscheidungsvorlage (ADR) kippt; ADR 0002 bleibt.
+
+## Entscheidung: Teil der Prüfungen vor jeder Auslieferung?
+UI-Tests laufen nicht auf den Rechnern der automatischen Prüfung (bekannte Grenze). Der Prüfdienst selbst (Anmeldung → Werkzeug → Abholung → Rückmeldung) bekommt einen Dienst-Test und läuft damit bei jeder Auslieferung mit; die volle Kette mit der App ist ein eigener Befehl (`Scripts/kettenprobe.sh`).
+
+## Zuschnitt: vier Runden
+| Schnitt | Inhalt | AC |
+|---|---|---|
+| 1 (dieser, #259) | Aufbau (Prüfdienst, Befehl, App-Anschluss) und Meditation als durchgehende Kette | 1, 2, 8, 18, 19, 20, 23; für Meditation 6/14, 7/16, 10, 15, 22, 24 |
+| 2 (#260) | Workout | 3, 11; für Workout 14, 15, 22, 24 |
+| 3 (#261) | Gewohnheiten | 4, 12; für Karten 14, 15, 16, 22, 24 |
+| 4 (#262) | Erinnerungen, Lesewerkzeuge, Vollständigkeit aller Paare, Abschluss D1 bis D14 | 5, 9, 13, 16 Rest, 17, 21, 24 |
+
+## Betroffene Dateien in Schnitt 1
+App (geschätzt 60 bis 90 Zeilen, Grenze 250): `Claude/ClaudeWiring.swift`, `Claude/ClaudeSettingsView.swift`, `Claude/ServiceClient.swift`, `Claude/KeychainSessionStore.swift`, `Meditationstimer_iOSApp.swift` (dazu `ClaudeSync.isSilent`, falls die Weiche nicht im App-Struct sitzt).
+Neu: `server/test/kettendienst.ts`, `server/test/kettendienst.test.ts`, `Scripts/kettenprobe.sh`, `LeanHealthTimerUITests/KettenprobeUITestCase.swift`, `LeanHealthTimerUITests/KettenprobeMeditationUITests.swift`, Unit-Tests zur Weiche. Geändert: `server/scripts/test-local.sh` (Befehl als Argument).
+
+## Risiken
+- Die Weiche darf nie in den Betrieb geraten: Debug-Bau, nur eigener Rechner, Unit-Tests für beide Grenzen.
+- Health-Fenster beim Start einer Sitzung: vorhandene Helfer nutzen.
+- Ohne laufenden Prüfdienst überspringen sich die Tests mit klarer Meldung; der Befehl wertet Übersprungenes als Fehlschlag.
+
+## Auftragsgrenzen (Tech Lead, gelten für jede Übergabe)
+- Auto-Modus ohne Halt bis zur Auslieferung; ein Schnitt je Runde; höchstens 250 Zeilen App-Code, nie selbst anheben.
+- Kein `uitest-claude-apply` in der Probe; Paare nur als `input` und Vergleich.
+- Vor jedem xcodebuild- oder Simulator-Lauf `/tmp/heavy-build.lock` und `/tmp/loose-ends-testlauf.lock` per `mkdir` nehmen, danach freigeben, auch in Teilagenten; Läufe mit Zeitgrenze, nie zwei zugleich. Nimmt `Scripts/kettenprobe.sh` die Sperren selbst, nimmt der Aufrufer sie nicht.
+- Bilder per `recordVideo`; Fehlschläge nicht stillschweigend wiederholen (`UITEST_NO_RETRY=1`).
+- Dateien der Sitzung #229 nicht umbauen; vor der Auslieferung Hauptstand nachziehen.
+- Hennings Geräte tabu. Keine weitere Sitzung außer der Übergabe an sich selbst im Arbeitsbereich w3S; Teilagenten nur Opus oder Sonnet. Freigaben mit Hennings Wort nie selbst setzen.
+- Nach dem letzten Schnitt Abschlusskommentar (D1 bis D14) an #230, danach eigenen Arbeitsbereich schließen.
+
+## Entwurf für die Spec von Schnitt 1
+- Prüfdienst `server/test/kettendienst.ts`: `start()` aus `main.ts` mit Apple-Attrappe (Muster `server/test/auth.test.ts`, Zeilen 20 bis 85); Zusatzrouten `/test/neu` (neues Konto je Test), `/test/apple?nonce=` (Token und Code), `/test/tool` (echter MCP-Aufruf über HTTP an `/mcp`). `allowedSubs` mit vorab erzeugten Konten.
+- `test-local.sh` führt mit Argumenten deren Befehl statt Typprüfung und Tests aus.
+- `Scripts/kettenprobe.sh [Klasse/[test]]`: Sperren, Datenbank, Prüfdienst, `run-uitests.sh` mit `UITEST_NO_RETRY=1` und `TEST_RUNNER_KETTE_URL`, Video, Auswertung `Executed N tests` mit N ≥ 1 und 0 übersprungen, Aufräumen.
+- App: `uitest-service` (Debug, nur mit `enable-testing`, nur eigener Rechner), eigener Schlüsselbund-Eintrag, `uitest-reset-store` leert dabei auch UserDefaults und diesen Eintrag, `UITEST_SERVICE_FORMATS` für AC-7.
+- Netzfehler (AC-23): App gegen einen toten Port starten, danach gegen den richtigen.
