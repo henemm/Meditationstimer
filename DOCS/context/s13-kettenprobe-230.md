@@ -137,3 +137,4 @@ Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
 8. **App-Fehler gefunden und behoben:** `TrackerManager.logEntry` speicherte nicht; ein Eintrag aus der Gewohnheiten-Liste ging verloren, wenn die App im Vordergrund endete. Jetzt speichert `logEntry` sofort (Ausnahme `save: false` für `CardAnswerWriter`, das selbst speichert und zurücknimmt).
 9. **Nebenbefund, nicht behoben:** Im Tagesblatt heißt die mitgelieferte Gewohnheit „Mood“ statt „Stimmung“ (`DayDetailSheet.swift:457` zeigt den Namen unübersetzt).
 10. **Für #262:** `kettenprobe.sh` soll vor dem Lauf die Größe von `PRBPosterExtensionDataStore` prüfen (am 2026-12-10 7,8 GB, PosterBoard-Absturzschleife) und den Simulator ab etwa 2 GB leeren.
+11. **Hauptstand e2762eb (#267 D1):** Der Dienst nimmt jetzt Antworten und Stände der Gewohnheiten an und zeigt sie im Rückblick; die App schickt sie noch nicht. Die Probe prüft weiter nur die Sitzung in `history`.
