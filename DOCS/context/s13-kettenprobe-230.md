@@ -64,3 +64,18 @@ Neu: `server/test/kettendienst.ts`, `server/test/kettendienst.test.ts`, `Scripts
 - `Scripts/kettenprobe.sh [Klasse/[test]]`: Sperren, Datenbank, Prüfdienst, `run-uitests.sh` mit `UITEST_NO_RETRY=1` und `TEST_RUNNER_KETTE_URL`, Video, Auswertung `Executed N tests` mit N ≥ 1 und 0 übersprungen, Aufräumen.
 - App: `uitest-service` (Debug, nur mit `enable-testing`, nur eigener Rechner), eigener Schlüsselbund-Eintrag, `uitest-reset-store` leert dabei auch UserDefaults und diesen Eintrag, `UITEST_SERVICE_FORMATS` für AC-7.
 - Netzfehler (AC-23): App gegen einen toten Port starten, danach gegen den richtigen.
+
+## Analysis (Gegenprüfung am Code, 2026-12-10)
+Befunde 1 bis 11 am Stand e5b9b26 nachgelesen und bestätigt. Ergänzungen, die in die Spec gehören:
+1. **Zwei Stellen bauen die Verbindung:** `ClaudeWiring.makeAccount` (Anmeldung) und `makeClaudeSync` im App-Struct (Abholung) erzeugen je einen eigenen `ServiceClient`. Die Weiche muss an einer gemeinsamen Stelle in `ClaudeWiring` sitzen, sonst ginge die Anmeldung zum lokalen und die Abholung zum echten Dienst. Ein Unit-Test prüft beide.
+2. **Ungültige Probe-Adresse:** Fehlt `UITEST_SERVICE_URL` oder zeigt sie auf einen fremden Rechner, gilt das bisherige Stand-in ohne Netz, nie die Betriebsadresse.
+3. **Nach dem Anmelden läuft kein Abgleich von selbst;** Auslöser sind nur Start und Aktivwerden. Die Probe holt deshalb nach Anmeldung oder Werkzeugaufruf durch Neustart oder Aktivieren der App ab (Weg wie beim Nutzer, kein Produktfehler).
+4. **Neustart:** Inhalte der Meditation liegen in den UserDefaults, Tracker im Datenspeicher; für AC-15 läuft die Probe mit `uitest-disk-store`. `uitest-reset-store` nur beim ersten Start je Test.
+5. **Geräte-Kennung** liegt ebenfalls im Schlüsselbund (`DeviceIdentity`); sie darf über die Läufe gleich bleiben, weil jeder Test ein neues Konto hat.
+6. **Versteckte Wiederholung:** `run-uitests.sh` startet bei „Code=64“ auch mit `UITEST_NO_RETRY=1` einen zweiten Versuch und löscht dabei DerivedData. `kettenprobe.sh` meldet diesen Fall ausdrücklich im Ergebnis (AC-24).
+7. **Uhr und Schlüssel der Apple-Attrappe:** echte Zeit, `auth.fetch` beantwortet Schlüsselabruf und Code-Einlösung; unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz.
+
+**Alternative:** App-Test ohne Simulator-Oberfläche (Unit-Test der Abholung gegen den lokalen Dienst). Billiger und schneller, belegt aber weder Sichtbarkeit noch Ablauf bis zum Ende (AC-2, AC-22); verworfen. Keine ADR kippt.
+
+**Von Claude lieferbar:** ja, unverändert; die Probe beweist es über die ganze Kette.
+**Risiko:** mittel (neue Weiche im Debug-Bau, lange Simulatorläufe), Umfang 60 bis 90 Zeilen App-Code.
