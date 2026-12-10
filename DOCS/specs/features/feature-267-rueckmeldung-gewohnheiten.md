@@ -198,6 +198,14 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - [ ] Dienst (AC-1, AC-2, AC-6, AC-7, AC-13): GIVEN gültige und ungültige Beispiele WHEN geprüft und im Rückblick gelesen THEN erwartete Zeile bzw. Ablehnung nur mit Pfad.
 - [ ] Dienst (AC-10): GIVEN Zustimmungsseite THEN enthält sie die neuen Sätze wörtlich und den alten Satz nicht mehr.
 
+## Definition of Done
+
+- AC-1 bis AC-16 belegt durch Tests, je Durchgang zuerst rot, dann grün; Testzahl fest, keine Übersprungenen, keine stille Wiederholung.
+- Prüfung des Vertrags (`Scripts/test-vertrag.sh`), Wirkungstabelle, alle Unit- und Dienst-Tests und die eigene Kettenprobe grün; die Kettenproben zu Meditation und Workout bleiben grün.
+- Je Durchgang ist der Dienst ausgeliefert und geprüft, bevor die App auf main geht.
+- Vertrag, Konzept und Zustimmungstext sind im selben Änderungssatz angepasst; Protokolle und Video der letzten grünen Kette liegen im Repo und sind im Issue eingebettet.
+- #267 wird erst nach D3 mit Belegen je Kriterium geschlossen.
+
 ## Expected Behavior
 
 - **Input:** Antworten in der App auf Gewohnheiten und Stufenpläne von Claude.
