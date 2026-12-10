@@ -238,6 +238,8 @@ function ownEntries(snap: Snapshot, itemId: string): Known[] | string {
 // ist die höchste Fassung nur in der Abschrift bekannt (ohne Antwortart), lehnt erst die App ab.
 function answerTypeChange(latest: Known, fields: Doc): string | undefined {
   if (latest.kind !== "tracker" || latest.source === "transcript") return undefined;
+  // F008 (#233): answer vorhanden, aber kein Objekt -> kein Vergleich, der Prüfer meldet den Grund (/items/0/answer).
+  if (fields.answer !== undefined && !isRecord(fields.answer)) return undefined;
   // F004 (#233): Antwortart vorhanden, aber kein Text -> kein Vergleich, der Prüfer meldet den Grund (/items/0/answer/type).
   if (isRecord(fields.answer) && fields.answer.type !== undefined && typeof fields.answer.type !== "string") return undefined;
   const now = isRecord(fields.answer) && typeof fields.answer.type === "string" ? fields.answer.type : undefined;

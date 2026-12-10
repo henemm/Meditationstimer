@@ -5,9 +5,7 @@
   "area": "meditation",
   "tool": "reminder_create",
   "deliverableToday": true,
-  "newFields": [
-    "itemId"
-  ],
+  "newFields": [],
   "input": {
     "title": "Eine Minute atmen",
     "message": "Nach dem Zähneputzen eine Minute atmen",

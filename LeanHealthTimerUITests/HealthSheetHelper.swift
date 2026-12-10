@@ -94,6 +94,19 @@ extension XCUIApplication {
         ]
     }
 
+    /// Ein System-Blatt "Health-Zugriff" liegt gerade ueber der App (#229, AC-34). Ein Rest im Health-Dienst-Prozess bleibt
+    /// nach dem Schliessen im Baum; deshalb gilt das Blatt nur als da, wenn die Tab-Leiste verdeckt ist.
+    var healthSheetCoversApp: Bool {
+        guard !tabBars.firstMatch.isHittable else { return false }
+        let deny = NSPredicate(format: "identifier == 'UIA.Health.DoNotAllow.Button'")
+        let bar = NSPredicate(format: """
+            identifier == 'HKHealthPrivacyHostAuthorizationView' OR identifier == 'Health-Zugriff' OR identifier == 'Health Access'
+            """)
+        return healthSheetHosts.contains {
+            $0.descendants(matching: .any).matching(deny).firstMatch.exists || $0.navigationBars.matching(bar).firstMatch.exists
+        }
+    }
+
     private func tapByCoordinate(_ element: XCUIElement) {
         let frame = element.frame
         coordinate(withNormalizedOffset: .zero)

@@ -1,52 +1,6 @@
-═══════════════════════════════════════════════════════════════════════
-  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
-═══════════════════════════════════════════════════════════════════════
-
-📋 Einzelner Test: LeanHealthTimerUITests/testEditorSheetShowsIntegrationToggles
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  VERSUCH 1/2
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📱 Simulator vorbereiten...
-
-   → Stoppe alle Simulatoren...
-   → Starte CoreSimulator Service neu...
-   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
-   → Warte auf Simulator...
-Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
-[2026-12-08 00:33:54 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
-	Waiting on Data Migration
-		Reason:(null)
-		Migration Elapsed:00:00 seconds
-
-[2026-12-08 00:33:54 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
-	Waiting on System App
-
-[2026-12-08 00:33:54 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
-	Waiting on System App
-
-[2026-12-08 00:33:55 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
-	Finished
-
-
-✅ Simulator bereit!
-
-═══════════════════════════════════════════════════════════════════════
-  🧪 Tests ausführen
-═══════════════════════════════════════════════════════════════════════
-
+# testEditorSheetShowsIntegrationToggles (#229 Runde 3, 2026-12-10, ohne Wiederholung, UITEST_NO_RETRY=1)
 Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsIntegrationToggles]' started.
-2026-12-08 01:34:13.406 xcodebuild[19014:140146723] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsIntegrationToggles]' passed (34.257 seconds).
-Test Suite 'LeanHealthTimerUITests' passed at 2026-12-08 01:34:47.477.
-Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-08 01:34:47.478.
-Test Suite 'Selected tests' passed at 2026-12-08 01:34:47.479.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsIntegrationToggles]' passed (55.537 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.537 (55.556) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.537 (55.559) seconds
 ** TEST SUCCEEDED **
-
-═══════════════════════════════════════════════════════════════════════
-  ✅ ALLE TESTS BESTANDEN
-═══════════════════════════════════════════════════════════════════════
---- Auszug aus dem vollstaendigen xcodebuild-Protokoll:
-	 Executed 1 test, with 0 failures (0 unexpected) in 34.257 (34.259) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 34.257 (34.260) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 34.257 (34.261) seconds

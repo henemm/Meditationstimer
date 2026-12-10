@@ -197,6 +197,7 @@ struct SettingsSheet: View {
                         Label(NSLocalizedString("Smart Reminders", comment: ""), systemImage: "bell.badge")
                             .help("Configure smart reminders that are automatically cancelled when you've already completed the activity.")
                     }
+                    .accessibilityIdentifier("settings.smartReminders")
 
                 }
 

@@ -30,7 +30,16 @@ FILES=(
   KetteWorkoutUITests.swift
   KettenprobeUITestCase.swift
   KettenprobeMeditationUITests.swift
+  # #229 Runde 3 (AC-17): die fünf dort genannten Dateien
+  ChallengeQuelleUITests.swift
+  MeditationSatzUITests.swift
+  MeditationSperrbildschirmUITests.swift
+  ReminderLieferungUITests.swift
+  ReminderListUITests.swift
 )
+
+# Feste Texte, die keine Sprache haben: Name des SF Symbols am Einstellungen-Knopf
+NO_LANGUAGE=(gearshape)
 
 # Atem-Fälle (Meditation, #235): Datei:Methode
 EXEMPT=(
@@ -57,8 +66,9 @@ for f in "${FILES[@]}"; do
   for entry in "${EXEMPT[@]}"; do
     [ "${entry%%:*}" = "$f" ] && exempt_methods="$exempt_methods ${entry#*:}"
   done
-  hits="$(awk -v exempt="$exempt_methods" -v file="$f" '
-    BEGIN { n = split(exempt, ex, " "); for (i = 1; i <= n; i++) skip[ex[i]] = 1; cur = "" }
+  hits="$(awk -v exempt="$exempt_methods" -v symbols="${NO_LANGUAGE[*]}" -v file="$f" '
+    BEGIN { n = split(exempt, ex, " "); for (i = 1; i <= n; i++) skip[ex[i]] = 1; cur = ""
+            m = split(symbols, sy, " "); for (i = 1; i <= m; i++) symbol[sy[i]] = 1 }
     # Mitglieder auf Klassenebene (4 Leerzeichen): Methode merken, anderes Mitglied setzt zurück.
     /^    [^ \/}]/ {
       if (match($0, /func [A-Za-z0-9_]+/)) { cur = substr($0, RSTART + 5, RLENGTH - 5) } else { cur = "" }
@@ -75,6 +85,7 @@ for f in "${FILES[@]}"; do
         rest = substr(rest, RSTART + RLENGTH)
         lit = token; sub(/^[^"]*"/, "", lit); sub(/"\]$/, "", lit)
         if (lit ~ /\\\(/) continue
+        if (lit in symbol) continue
         if (lit ~ /^[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9]/) continue
         print file ":" NR ": (c) fester Text \"" lit "\": " line
       }
@@ -93,13 +104,13 @@ done
 # namentlich mit Grund steht. Neue Dateien sind automatisch erfasst (keine feste Liste der geprüften Dateien).
 LANG_EXEMPT=(
   "AtemKreisUITests.swift:Meditation, Textsuche im Atem-Editor; Issue #253"
-  "AtemLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue #253"
+  "AtemLieferungUITests.swift:Runde 3b von #229 (S2), braucht neue Kennungen"
   "AtemSectionsUITests.swift:Meditation, Textsuche im Abschnitts-Editor; Issue #253"
-  "MeditationLieferungUITests.swift:Meditation, Prüfung AC-7 #247; Issue #253"
+  "MeditationLieferungUITests.swift:Runde 3b von #229 (S4), braucht neue Kennungen"
   "SessionFeedbackUITests.swift:Meditation, Rückmeldung nach der Sitzung; Issue #253"
   "ClaudeEinstellungenUITests.swift:Einstellungen (Verbindung zu Claude); Issue #253"
   "LeanHealthTimerUITests.swift:gemeinsame Hauptklasse, nur per Issue (Tabu #247)"
-  "LoeschenRueckfrageUITests.swift:Erinnerung, gehört #246"
+  "LoeschenRueckfrageUITests.swift:Runde 3b von #229 (S3), braucht neue Kennungen"
 )
 
 for entry in "${LANG_EXEMPT[@]}"; do

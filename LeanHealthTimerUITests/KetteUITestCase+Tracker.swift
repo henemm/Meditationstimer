@@ -141,20 +141,34 @@ extension KetteUITestCase {
         handleHealth(allow: false)
     }
 
-    /// Eintrag heute ueber die erste gelieferte Stufe (`generic_<icon>` in der Zeile); gibt den gelieferten Namen der Stufe zurueck.
+    /// Eintrag heute ueber die erste gelieferte Stufe; gibt den gelieferten Namen der Stufe zurueck.
     @discardableResult
     func logFirstLevel(_ d: ChainDelivery.Item, file: StaticString = #filePath, line: UInt = #line) -> String {
+        logLevel(d, index: 0, file: file, line: line)
+    }
+
+    /// Eintrag heute ueber die gelieferte Stufe `index` (`generic_<icon>` in der Zeile); gibt den gelieferten Namen der Stufe zurueck.
+    @discardableResult
+    func logLevel(_ d: ChainDelivery.Item, index: Int, file: StaticString = #filePath, line: UInt = #line) -> String {
         waitForTrackerRow(d, file: file, line: line)
-        guard let level = deliveredLevels(d).first, !level.icon.isEmpty else {
-            XCTFail("Lieferung \(d.itemId) traegt keine Stufen", file: file, line: line)
+        let levels = deliveredLevels(d)
+        guard levels.indices.contains(index), !levels[index].icon.isEmpty else {
+            XCTFail("Lieferung \(d.itemId) traegt keine Stufe \(index)", file: file, line: line)
             return ""
         }
+        let level = levels[index]
         let button = inTrackerRow(d, levelButtonPrefix + level.icon)
         XCTAssertTrue(button.waitForExistence(timeout: 5), "Stufen-Knopf \(levelButtonPrefix)\(level.icon) fehlt in der Zeile", file: file, line: line)
         bringIntoView(button, file: file, line: line)
         button.tap()
         handleHealth(allow: false)
         return level.name
+    }
+
+    /// Zahl der Serie an der Zeile (`trackerStreak`); `nil` = keine Zahl zu sehen.
+    func streakNumber(_ d: ChainDelivery.Item) -> Int? {
+        let parts = trackerRow(d).descendants(matching: .any).matching(identifier: trackerStreakId).allElementsBoundByIndex
+        return parts.compactMap { digits(in: $0.label).first }.first
     }
 
     // MARK: - Editor

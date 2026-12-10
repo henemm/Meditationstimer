@@ -1,0 +1,65 @@
+# RED Runde 3 (#229), Stand 987df76 plus Testfolge-Korrektur
+## Unit ClaudeTrackerWirkungTests
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testDayStartHourVerschiebtDenTag]' passed (0.045 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testEnteredGleichFehlendeFulfilledRegel]' passed (0.020 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerAendertStreakBeiGleichenEintraegen]' passed (0.016 seconds).
+LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift:49: error: -[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerVorratBegrenztDasHeilen] : XCTUnwrap failed: expected non-nil value of type "Dictionary<String, Any>" - vertrag/zusatz-s6-bestand-stufen.json: Variante mit-joker-vorrat-eins fehlt
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerVorratBegrenztDasHeilen]' failed (0.630 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testPaketRuecknahmeNimmtKarteUndTrackerZurueck]' passed (0.035 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testTypWirdAusDerLieferungUebernommen]' passed (0.013 seconds).
+LeanHealthTimerTests/ClaudeTrackerWirkungTests.swift:49: error: -[LeanHealthTimerTests.ClaudeTrackerWirkungTests testWirkungDerMittlerenStufeAendertDieSerie] : XCTUnwrap failed: expected non-nil value of type "Dictionary<String, Any>" - vertrag/zusatz-s6-bestand-stufen.json: Variante mit-joker-mittlere-erfolg fehlt
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testWirkungDerMittlerenStufeAendertDieSerie]' failed (0.010 seconds).
+	 Executed 7 tests, with 2 failures (0 unexpected) in 0.768 (0.771) seconds
+	 Executed 7 tests, with 2 failures (0 unexpected) in 0.768 (0.771) seconds
+	 Executed 7 tests, with 2 failures (0 unexpected) in 0.768 (0.772) seconds
+## UI (ohne Wiederholung)
+== KetteStufenWirkungUITests/testStufennameErscheintImTagesblatt
+	 Executed 1 test, with 1 failure (1 unexpected) in 37.271 (37.273) seconds
+	 Executed 1 test, with 1 failure (1 unexpected) in 37.271 (37.274) seconds
+LeanHealthTimerUITests/ChainDelivery.swift:85: error: -[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufennameErscheintImTagesblatt] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Variante stufe-umbenannt fehlt (vorhanden: stufen-vier, typ-saboteur, mit-joker, tagesstart-vier)"
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufennameErscheintImTagesblatt]' failed (37.271 seconds).
+== KetteStufenWirkungUITests/testStufenwirkungAendertDieSerieNachDemAntippen
+	 Executed 1 test, with 1 failure (1 unexpected) in 203.431 (203.435) seconds
+	 Executed 1 test, with 1 failure (1 unexpected) in 203.431 (203.440) seconds
+LeanHealthTimerUITests/ChainDelivery.swift:85: error: -[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufenwirkungAendertDieSerieNachDemAntippen] : failed: caught error: "ChainDelivery: zusatz-s6-bestand-stufen.json: Variante mit-joker-mittlere-erfolg fehlt (vorhanden: stufen-vier, typ-saboteur, mit-joker, tagesstart-v
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufenwirkungAendertDieSerieNachDemAntippen]' failed (203.431 seconds).
+== KarteLoeschenErinnerungUITests/testKarteLoeschenNimmtGeplanteMitteilungWeg
+	 Executed 1 test, with 1 failure (0 unexpected) in 116.367 (116.368) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 116.367 (116.369) seconds
+LeanHealthTimerUITests/KarteLoeschenErinnerungUITests.swift:46: error: -[LeanHealthTimerUITests.KarteLoeschenErinnerungUITests testKarteLoeschenNimmtGeplanteMitteilungWeg] : XCTAssertTrue failed - settings.smartReminders nicht antippbar
+Test Case '-[LeanHealthTimerUITests.KarteLoeschenErinnerungUITests testKarteLoeschenNimmtGeplanteMitteilungWeg]' failed (116.367 seconds).
+== ReminderListUITests/testListHasNoAddButtonAndNoTargetPicker
+	 Executed 1 test, with 1 failure (0 unexpected) in 119.926 (119.931) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 119.926 (119.955) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 119.926 (119.956) seconds
+LeanHealthTimerUITests/ReminderListUITests.swift:119: error: -[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker] : XCTAssertTrue failed - Zeile Smart Reminders fehlt
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' failed (119.926 seconds).
+## Dienst
+✖ testAnswerAlsZahlMeldetFormfehler (28.866875ms)
+✖ testAnswerAlsNullMeldetFormfehler (30.047125ms)
+✖ testAnswerAlsTextMeldetFormfehler (32.335209ms)
+✖ testKetteVariantenErzeugenDeliveryBestandStufen (19.713ms)
+✖ testVariantenUnterscheidenSichVonIhrerBasisInEinerAngabe (0.1825ms)
+✖ Lieferbar: jede Beispieldatei trägt deliverableToday true und leere newFields (0.697125ms)
+✖ Feldnamen: jeder Schlüssel jedes input und jeder Variante steht in felder.json (1.284583ms)
+ℹ tests 181
+ℹ pass 174
+ℹ fail 7
+ℹ skipped 0
+✖ failing tests:
+✖ testAnswerAlsZahlMeldetFormfehler (28.866875ms)
+✖ testAnswerAlsNullMeldetFormfehler (30.047125ms)
+✖ testAnswerAlsTextMeldetFormfehler (32.335209ms)
+✖ testKetteVariantenErzeugenDeliveryBestandStufen (19.713ms)
+✖ testVariantenUnterscheidenSichVonIhrerBasisInEinerAngabe (0.1825ms)
+✖ Lieferbar: jede Beispieldatei trägt deliverableToday true und leere newFields (0.697125ms)
+✖ Feldnamen: jeder Schlüssel jedes input und jeder Variante steht in felder.json (1.284583ms)
+## Sprachprüfung gegen den bisherigen Stand
+FAIL ReminderLieferungUITests.swift: 1 Stelle(n) mit Sprache/Textsuche
+       ReminderLieferungUITests.swift:341: (b) Text-Praedikat:         let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+FAIL ReminderListUITests.swift: 3 Stelle(n) mit Sprache/Textsuche
+       ReminderListUITests.swift:141: (b) Text-Praedikat:         let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+       ReminderListUITests.swift:236: (b) Text-Praedikat:         let add = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Add New Reminder' OR label CONTAINS[c] 'Neue Erinnerung'"))
+       ReminderListUITests.swift:243: (b) Text-Praedikat:             .matching(NSPredicate(format: "label BEGINSWITH 'Open on tap' OR label BEGINSWITH 'Beim Antippen öffnen'")).firstMatch
+2 Prüfung(en) fehlgeschlagen
+## AC-13 (fabrikneuer Simulator): siehe ../ac34/rot-neuer-simulator.txt

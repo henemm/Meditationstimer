@@ -5,9 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "sections"
-  ],
+  "newFields": [],
   "input": {
     "name": "Anhalte-Tabelle",
     "symbol": "⏱️",

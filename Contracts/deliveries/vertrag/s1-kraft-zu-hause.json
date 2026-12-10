@@ -5,9 +5,7 @@
   "area": "workout",
   "tool": "program_create",
   "deliverableToday": true,
-  "newFields": [
-    "parts"
-  ],
+  "newFields": [],
   "input": {
     "name": "Kraft zu Hause",
     "symbol": "💪",

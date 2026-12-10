@@ -5,10 +5,7 @@
   "area": "habits",
   "tool": "tracker_create",
   "deliverableToday": true,
-  "newFields": [
-    "answer",
-    "rhythm"
-  ],
+  "newFields": [],
   "input": {
     "name": "Kraft dreimal die Woche",
     "symbol": "💪",

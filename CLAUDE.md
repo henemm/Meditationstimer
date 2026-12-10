@@ -151,7 +151,11 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 
 ### Health-Fenster in UI-Tests
 
-`LeanHealthTimerUITests/HealthSheetHelper.swift` bündelt die Helfer für Health-Blätter (`dismissHealthSheetIfAny(until:)`, `dismissStartHealthSheetIfAny`, `handleProgramStartHealthPrompts`); UI-Tests nutzen sie, statt eigene Taps auf das Health-Fenster zu bauen. Der Helfer bedient das Fenster in deutscher und englischer Simulatorsprache (#229).
+`LeanHealthTimerUITests/HealthSheetHelper.swift` bündelt die Helfer für Health-Blätter (`dismissHealthSheetIfAny(until:)`, `dismissStartHealthSheetIfAny`, `handleProgramStartHealthPrompts`); UI-Tests nutzen sie, statt eigene Taps auf das Health-Fenster zu bauen. Der Helfer bedient das Fenster in deutscher und englischer Simulatorsprache (#229). Ein Health-Blatt, das erst spät erscheint, lehnen die Helfer in `KetteUITestCase` ab und tippen genau einmal neu; ohne Blatt kein zweiter Tipp (#229).
+
+`Scripts/uitest-neuer-simulator.sh [-n <Durchläufe>] Klasse/Methode...` fährt UI-Tests auf einem eigenen, je Durchlauf geleerten Simulator (Name endet auf `-frisch`, Standard `feat229-frisch`): Nur dort kommen die Health-Abfragen des ersten Starts, `simctl uninstall` setzt sie nicht zurück. Keine Wiederholung bei Fehlern; grün nur mit „Executed N tests“, N >= 1; die rechnerweiten Sperren nimmt und löst das Skript selbst (#229, AC-34).
+
+`Scripts/sim-mitteilungen-bereit.sh <UDID>` wartet nach `simctl bootstatus`, bis der Mitteilungsserver des Simulators antwortet (sonst geht die erste Anfrage der App verloren und `pendingNotificationRequests` hängt); `run-uitests.sh` und `uitest-neuer-simulator.sh` rufen es selbst auf, Exit 1 nach 300 s ist nur eine Warnung (#229).
 
 `Scripts/run-uitests.sh` wiederholt fehlgeschlagene Tests standardmäßig; `UITEST_NO_RETRY=1` schaltet das ab (Wiederholungen verdecken wackliges Grün), `UITEST_ITERATIONS=<n>` (nur zusammen mit `UITEST_NO_RETRY=1`) fährt n Durchläufe, jeder zählt (#229).
 
@@ -205,7 +209,7 @@ vorbereitet, noch nicht hochgeladen. Statische Prüfung: `Tests/release/test-tes
 **Tracker-Datenbank (versioniert, #63):** Den Tracker-`ModelContainer` baut allein `TrackerStore.makeContainer` (`Services/TrackerSchema.swift`), nie direkt. Jede Schemaänderung braucht eine neue `TrackerSchemaVn` plus Stufe in `TrackerMigrationPlan`; `TrackerSchemaV1` bleibt eingefroren und wird nie geändert. Prüfung gegen den Altbestand: Fixture `LeanHealthTimerTests/Fixtures/tracker-v1/` (`TrackerSchemaMigrationTests`). Sichtbare Tracker-Listen (`@Query` für Liste, Erinnerungs-Auswahl, Gewohnheitsleiste) filtern mit `ChallengeTrackerFilter.visible` (`Services/ChallengeProgress.swift`), damit versteckte Challenge-Tracker nie auftauchen.
 
 **Inhaltsmodell (ADR 0002, #209):** Inhalte folgen drei Bereichen mit je einem festen Rahmen, den Claude per Beschreibung füllt: Meditation, Workout, Gewohnheiten (`DOCS/adr/0002-inhaltsmodell-drei-bereiche.md`); die vier Grundformen der ADR 0001 sind abgelöst. Umbau in Epic #160 in elf Schritten.
-Die Schreibweise der Beschreibungen steht im Vertrag `DOCS/vertrag/lieferformat.md` (#215, Beispiele `Contracts/deliveries/vertrag/`); jeder Schritt schreibt ihn im selben Änderungssatz fort wie den Code (Prüfung `Scripts/test-vertrag.sh`).
+Die Schreibweise der Beschreibungen steht im Vertrag `DOCS/vertrag/lieferformat.md` (#215, Beispiele `Contracts/deliveries/vertrag/`); jeder Schritt schreibt ihn im selben Änderungssatz fort wie den Code (Prüfung `Scripts/test-vertrag.sh`). Welcher Test die Wirkung jeder Angabe belegt (alle drei Bereiche und Erinnerung), steht in `DOCS/vertrag/wirkungstabelle.md`; `Tests/release/test-wirkungstabelle.sh` verlangt dort für jede Angabe aus `felder.json` und den Beispielpaaren eine Zeile mit existierendem Test oder dem Vermerk „Runde 7“ (#229, AC-47).
 
 **Ablauf-Modell (G1–G7, Epic #160):** Details zu FlowSpec, Atem-Abschnitten, Wiederholungen, Seitenwechsel und Intervallglocken stehen in `Meditationstimer iOS/CLAUDE.md` (lädt bei Arbeit im App-Ordner). Neue Teile des Ablauf-Modells dort ergänzen, nicht hier.
 

@@ -1,0 +1,27 @@
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' started.
+    t =     0.51s         Launch henemm.Meditationstimer-iOS
+    t =     9.89s     Launch henemm.Meditationstimer-iOS
+    t =    35.90s Tap Button (Element at index 2)
+    t =    42.31s Tap "challengeCompleteButton" Button
+    t =    43.30s Waiting 10.0s for "challengeSheetTitle" Any to exist
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:421: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged] : XCTAssertTrue failed - Blatt oeffnet nicht (challengeSheetTitle fehlt)
+    t =    55.22s         Launch henemm.Meditationstimer-iOS
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' failed (62.909 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' started.
+    t =     0.04s         Launch henemm.Meditationstimer-iOS
+    t =     7.22s     Launch henemm.Meditationstimer-iOS
+    t =    21.81s Tap Target Application 'henemm.Meditationstimer-iOS'[0.00, 0.00] -> (201.0, 868.3)
+    t =    23.48s Tap Target Application 'henemm.Meditationstimer-iOS'[0.00, 0.00] -> (201.0, 507.0)
+    t =    39.61s Tap Button (Element at index 2)
+    t =    44.15s Tap "challengeInlineNote" Any
+    t =    46.70s Tap "challengeCompleteButton" Button
+    t =    64.94s Tap Button (Element at index 3)
+    t =    67.12s Waiting 15.0s for "calendar.day.2026-12-10" Any to exist
+    t =    68.40s Tap "calendar.day.2026-12-10" Any
+    t =    69.15s Waiting 10.0s for "dayDetail.habitsSection" Any to exist
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/ChallengeHeuteKarteUITests.swift:401: error: -[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay] : XCTAssertTrue failed - Tagesblatt zeigt den Abschnitt der Gewohnheiten nicht (dayDetail.habitsSection)
+    t =    80.73s         Launch henemm.Meditationstimer-iOS
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' failed (87.648 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 150.557 (150.622) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 150.557 (150.626) seconds
+	 Executed 2 tests, with 2 failures (0 unexpected) in 150.557 (150.627) seconds

@@ -5,9 +5,7 @@
   "area": "meditation",
   "tool": "reminder_create",
   "deliverableToday": true,
-  "newFields": [
-    "itemId"
-  ],
+  "newFields": [],
   "input": {
     "title": "Zazen 25",
     "message": "Zeit für Zazen 25. Ein ruhiger Moment wartet.",
