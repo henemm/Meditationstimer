@@ -61,3 +61,33 @@ Runde 3 des Restabschlusses von #229 (Epic #160, ADR 0002): fehlende Wirkungstes
 - Bleibt F010 auch nach frischer Installation grün, ist „Ursache anders belegt“ nicht erfüllt; dann ehrlich melden statt als erledigt führen.
 - Ein falscher App-Fix für einen reinen Testfehler wäre unnötige Produktänderung; erst nachstellen.
 - Englischlauf nötig für AC-17 (Simulator-Sprache umstellen und zurücksetzen).
+
+## Analysis
+
+### Type
+Feature (Nachweis und Prüfmittel) mit einem Bug-Anteil (AC-34). Von Claude lieferbar: ja, unverändert; es kommt keine neue Fähigkeit dazu.
+
+### Entscheidungen je AC
+**AC-32 Wirkung.** Vier neue Varianten am Paar `zusatz-s6-bestand-stufen` (kein neues Paar, keine Handlieferung):
+- `stufe-umbenannt`: nur `levels[1].name`. UI: Stufe antippen, Tagesblatt zeigt den gelieferten Namen (`dayDetail.habitValue`, `DayDetailSheet.swift:433`).
+- `mit-joker-mittlere-erfolg` und `mit-joker-mittlere-bricht`: gegenüber `mit-joker` nur `levels[1].effect`. Ohne Joker wirken `needsGrace` und `breaksStreak` gleich (Serie reißt), deshalb Vergleich MIT Joker: gleiche Einträge, drei verschiedene Serien. Unit am echten Rechenweg, dazu UI an `trackerStreak` (heute Erfolg = 1, sonst 0).
+- `mit-joker-vorrat-eins`: gegenüber `mit-joker` nur `maxOnHand` 3 → 1. 14 Erfolgstage, dann zwei Gnade-Tage: Vorrat 2 heilt beide, Vorrat 1 nur einen.
+
+**AC-32 Prüfskript.** Eine Tabelle für alle Bereiche, `DOCS/vertrag/wirkungstabelle.md`, statt Tabellen in vier eingefrorenen Specs. `Tests/release/test-wirkungstabelle.sh` verlangt eine Zeile für
+1. jeden Namen aus `felder.json` und
+2. jeden Pfad je Lieferart (`tracker.levels[].effect`), der in `input` oder Varianten eines Paars vorkommt.
+Grund für 2: `effect` steht in `felder.json` nur als Workout-Feld; nach Namen allein bliebe genau die Lücke aus AC-32 unsichtbar. `felder.json` bekommt `joker`, `earnEveryDays`, `maxOnHand`, `dayStartHour` (heute unbemerkt, weil der Vertragstest nur `input`, nicht die Varianten prüft; das wird mit geprüft). Testnamen müssen existieren. Offen bleiben dürfen nur die in AC-47 genannten Angaben, namentlich mit „Runde 7“; jede andere offene Zeile ist rot.
+Verworfen: Pfade aus den Werkzeugschemata (dort stehen Unterfelder nur als Beschreibungstext).
+
+**AC-19.** Der übersprungene Test wird ersetzt: jede Beispieldatei trägt `deliverableToday: true` (Datei ohne Wahrheitswert fällt auf) und `newFields` ist leer. Negativprobe im selben Test: ein erfundenes Feld an einer Beispieldatei wird mit „im Format nicht vorgesehen“ abgelehnt. Kein `t.skip` mehr.
+
+**AC-17.** Vier Textstellen in den Erinnerungs-Tests auf Kennungen (dafür Kennung an der Zeile „Smart Reminders“ in den Einstellungen, falls keine vorhanden). `test-234-sprache.sh` deckt heute nur Workout für Textsuche; es bekommt die fünf in AC-17 genannten Dateien dazu, auch für Textsuche. Drei Dateien aus S2, S3, S4 (`AtemLieferung`, `LoeschenRueckfrage`, `MeditationLieferung`) erzwingen noch Deutsch; AC-17 schließt sie wörtlich ein. Sie brauchen neue Kennungen an Atem-Editor, Abspieler und Liste (geschätzt 60 Textstellen) und werden als eigene Runde 3b geführt (deckt #253 für diese Dateien mit ab). Bis dahin stehen sie namentlich in der Ausnahmeliste.
+
+**AC-35.** #233 F006: erledigt durch AC-31. #233 F008: hier behoben (`answer` vorhanden, aber kein Objekt: der Prüfer nennt den Grund), roter Dienst-Test zuerst. Schnitt 0 F008: erledigt durch #238, Beleg `server/test/reminder-s10.test.ts` „card target uses only highest revision“. Schnitt 0 F007: Code plant beim Löschen der Karte neu (`ChallengeTodayCard.swift:322`, `TrackerEditorSheet.swift:498`), es fehlt nur der Test; kommt als UI-Test (Karte mit Erinnerung löschen, Diagnose zeigt keine geplante Mitteilung). #233 F013/F014: siehe AC-34. Vier Protokolle neu erzeugen.
+
+### Scope Assessment
+- App-Code: höchstens 2 Dateien, unter 20 Zeilen (Kennungen). Dienst: 1 Datei, unter 5 Zeilen. Rest Tests, Vertrag, Skripte.
+- Risk Level: LOW
+
+### Alternative
+Tabelle je Bereich in den Specs lassen und nur das Skript verallgemeinern: verworfen, weil drei Specs eingefroren sind und die Prüfung dann vier Formate lesen müsste. Keine ADR wird berührt.
