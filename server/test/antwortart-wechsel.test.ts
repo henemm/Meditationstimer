@@ -110,6 +110,17 @@ test("testNichtTextAntwortartMeldetPrueferGrund", async (t) => {
   assert.equal(await count(r.pool), r.before, "nichts gespeichert");
 });
 
+/** Verhalten (#229 Runde 3, AC-15; F008 aus #233): Ist `answer` in der Aktualisierung vorhanden, aber kein Objekt, nennt die Ablehnung den Formfehler an `answer`, nicht einen Wechsel der Antwortart. */
+for (const [name, answer] of [["Zahl", 5], ["Null", null], ["Text", "scale"]] as [string, unknown][]) {
+  test(`testAnswerAls${name}MeldetFormfehler`, async (t) => {
+    const r = await createThenUpdate(t, scaleInput(), { ...fieldsOf(scaleInput()), answer });
+    assert.equal(r.isError, true, `wurde angenommen: ${r.text}`);
+    assert.ok(!r.text.includes("lässt sich nicht ändern"), `Antwortart-Wechsel gemeldet statt Formfehler: ${r.text}`);
+    assert.ok(r.text.split("\n").some((line) => line.startsWith("/items/0/answer (")), `Feldpfad /items/0/answer erwartet, Antwort: ${r.text}`);
+    assert.equal(await count(r.pool), r.before, "nichts gespeichert");
+  });
+}
+
 /** Verhalten: Kennt der Dienst die höchste Fassung nur aus der Abschrift der App (keine eigene Lieferung), vergleicht er die Antwortart nicht und nimmt die Aktualisierung an; die App entscheidet beim Anwenden. */
 test("testAbschriftNurUebergehtDenVergleich", async (t) => {
   const pool = await migrated(t);

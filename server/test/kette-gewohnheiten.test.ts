@@ -13,7 +13,7 @@ import { appRoutes } from "../src/app-routes.ts";
 import { claimDelivery, listDeliveries } from "../src/deliveries.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
-import { applyChange, challengeInputFrom, chainOf, chainWithTracker, day, normalized, pair, trackerInputFrom, withStartDates } from "./kette.ts";
+import { applyChange, challengeInputFrom, chainOf, chainWithTracker, day, inputOfVariant, normalized, pair, trackerInputFrom, withStartDates } from "./kette.ts";
 
 const migrations = join(import.meta.dirname, "..", "migrations");
 const HENNING = "henning";
@@ -66,10 +66,7 @@ async function createFrom(t: T, pool: pg.Pool, tool: string, input: Doc, account
 }
 /** Eingabe einer benannten Variante eines Paares (Grundeingabe plus `change`), mit echtem Startdatum. */
 function variantInput(file: string, name: string): Doc {
-  const probe = pair(file);
-  const variant = (probe.variants as Doc[] | undefined)?.find((v) => v.name === name);
-  assert.ok(variant, `Variante ${name} fehlt in ${file}`);
-  return withStartDates(applyChange(probe.input, variant.change));
+  return withStartDates(inputOfVariant(pair(file), name));
 }
 
 // ---------- 1. Ketten: Eingabe -> Dienst -> Lieferung (AC-G1); die Lieferprobe zuerst ----------
@@ -140,7 +137,7 @@ async function variantsGiveDelivery(t: T, tool: string, file: string, names: str
   let n = 0;
   for (const v of variants) {
     const account = `variante-${n++}`;
-    const answer = await createFrom(t, pool, tool, withStartDates(applyChange(probe.input, v.change)), account);
+    const answer = await createFrom(t, pool, tool, withStartDates(inputOfVariant(probe, v.name as string)), account);
     assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId, account)), normalized(v.delivery), `${file} / ${v.name}`);
   }
 }
@@ -171,7 +168,35 @@ test("testKetteVariantenErzeugenDeliveryBestandZaehler", async (t) => {
   await variantsGiveDelivery(t, "tracker_create", BESTAND_ZAEHLER, ["ziel-andere"]);
 });
 test("testKetteVariantenErzeugenDeliveryBestandStufen", async (t) => {
-  await variantsGiveDelivery(t, "tracker_create", BESTAND_STUFEN, ["stufen-vier", "typ-saboteur", "mit-joker", "tagesstart-vier"]);
+  await variantsGiveDelivery(t, "tracker_create", BESTAND_STUFEN, ["stufen-vier", "typ-saboteur", "mit-joker", "tagesstart-vier",
+    "stufe-umbenannt", "mit-joker-mittlere-erfolg", "mit-joker-mittlere-bricht", "mit-joker-vorrat-eins"]);
+});
+/** Alle Angaben eines Werts als „Pfad = Wert“, Listen mit Index. */
+function leaves(value: unknown, path = ""): string[] {
+  if (value === null || typeof value !== "object") return [`${path} = ${JSON.stringify(value)}`];
+  return Object.entries(value).flatMap(([k, v]) => leaves(v, path === "" ? k : `${path}.${k}`));
+}
+// #229 Runde 3 (AC-5): Verhalten: Die vier Wirkungs-Varianten unterscheiden sich in der Lieferung von ihrer Basis in genau der einen Angabe.
+test("testVariantenUnterscheidenSichVonIhrerBasisInEinerAngabe", () => {
+  const probe = pair(BESTAND_STUFEN);
+  const expected: [string, string | undefined, string][] = [
+    ["stufe-umbenannt", undefined, "levels.1.name"],
+    ["mit-joker-mittlere-erfolg", "mit-joker", "levels.1.effect"],
+    ["mit-joker-mittlere-bricht", "mit-joker", "levels.1.effect"],
+    ["mit-joker-vorrat-eins", "mit-joker", "joker.maxOnHand"],
+  ];
+  const variant = (name: string): Doc => {
+    const found = (probe.variants as Doc[]).find((v) => v.name === name);
+    assert.ok(found, `Variante ${name} fehlt in ${BESTAND_STUFEN}`);
+    return found;
+  };
+  for (const [name, base, path] of expected) {
+    assert.equal(variant(name).base, base, `${name}: base`);
+    const mine = leaves(normalized(variant(name).delivery).items[0]);
+    const other = leaves(normalized(base === undefined ? probe.delivery : variant(base).delivery).items[0]);
+    const changed = [...mine.filter((l) => !other.includes(l)), ...other.filter((l) => !mine.includes(l))].map((l) => l.split(" = ")[0]);
+    assert.deepEqual(changed, [path, path], `${name}: abweichende Angaben`);
+  }
 });
 test("testKetteVariantenErzeugenDeliveryBestandBewusstsein", async (t) => {
   await variantsGiveDelivery(t, "tracker_create", BESTAND_BEWUSSTSEIN, ["name-andere"]);

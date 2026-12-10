@@ -43,6 +43,16 @@ export function applyChange(input: Doc, change: Doc): Doc {
   else o[keys[keys.length - 1] as string] = deep(change.value);
   return out;
 }
+/** Eingabe einer Variante eines Paares (Platzhalter bleiben): ihr `change` gilt gegenüber `input` oder, mit `base`, gegenüber der genannten Variante (#229, AC-32). */
+export function inputOfVariant(probe: Doc, name: string): Doc {
+  const list = (Array.isArray(probe.variants) ? probe.variants : []) as Doc[];
+  const variant = list.find((v) => v.name === name);
+  assert.ok(variant, `Variante ${name} fehlt`);
+  if (variant.base === undefined) return applyChange(probe.input, variant.change);
+  const before = list.slice(0, list.indexOf(variant)).find((v) => v.name === variant.base);
+  assert.ok(before, `Variante ${name}: base „${variant.base}“ steht nicht davor`);
+  return applyChange(inputOfVariant(probe, before.name as string), variant.change);
+}
 /** Ersetzt jeden Platzhalter „+N“ unter dem Schlüssel `startDate` (rekursiv, auch in `update.input.fields`) durch day(N); ein festes Datum ist ein Fehler (#233, E2). */
 export function withStartDates(value: unknown): any {
   if (Array.isArray(value)) return value.map(withStartDates);

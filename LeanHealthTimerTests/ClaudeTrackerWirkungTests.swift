@@ -108,6 +108,48 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
         XCTAssertEqual(streak(mit), 9, "Mit joker heilt ein verdienter Joker die Gnade-Stufe")
     }
 
+    // MARK: - Stufenwirkung und Joker-Vorrat (#229 Runde 3, AC-2 und AC-4)
+
+    /// Serie des Trackers aus einer Stufenfolge, aeltester Eintrag zuerst, letzter Eintrag heute, jeweils 12 Uhr.
+    private func streak(_ t: Tracker, levels: [Int]) -> Int {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let logs = levels.enumerated().map { index, level -> TrackerLog in
+            let day = calendar.date(byAdding: .day, value: index - (levels.count - 1), to: today)!
+            return TrackerLog(timestamp: calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day)!, value: level, tracker: t)
+        }
+        return StreakCalculator(calendar: calendar).calculate(
+            logs: logs, valueType: t.effectiveValueType, successCondition: t.effectiveSuccessCondition,
+            dayAssignment: t.effectiveDayAssignment, rewardConfig: t.rewardConfig).currentStreak
+    }
+
+    /// Verhalten (AC-2): Drei Lieferungen, die sich nur in der Wirkung der mittleren Stufe unterscheiden, dieselben Eintraege
+    /// (mittlere, Erfolg, siebenmal Erfolg, mittlere), drei verschiedene Serien: "braucht Gnade" 8 (die erste mittlere reisst,
+    /// die zweite heilt der Joker), "Erfolg" 10, "bricht" 0.
+    func testWirkungDerMittlerenStufeAendertDieSerie() throws {
+        let m = 1, s = 0
+        let folge = [m, s] + Array(repeating: s, count: 7) + [m]
+        let erwartet = [("mit-joker", "needsGrace", 8), ("mit-joker-mittlere-erfolg", "success", 10), ("mit-joker-mittlere-bricht", "breaksStreak", 0)]
+        for (variante, wirkung, serie) in erwartet {
+            let levels = try XCTUnwrap(try pairItem(variant: variante)["levels"] as? [[String: Any]])
+            XCTAssertEqual(levels[m]["effect"] as? String, wirkung, "\(variante): Wirkung der mittleren Stufe in der Lieferung")
+            let t = try pairTracker(variant: variante, itemId: "claude.wirkung-stufe-\(variante)")
+            XCTAssertEqual(streak(t, levels: folge), serie, "\(variante): Serie")
+        }
+    }
+
+    /// Verhalten (AC-4): Zwei Lieferungen, die sich nur im Joker-Vorrat unterscheiden (3 gegen 1). Vierzehn Erfolgstage
+    /// verdienen zwei Joker; von zwei Gnade-Tagen danach heilt Vorrat 3 beide (Serie 16), Vorrat 1 nur einen (Serie 0).
+    func testJokerVorratBegrenztDasHeilen() throws {
+        let folge = Array(repeating: 0, count: 14) + [1, 1]
+        for (variante, vorrat, serie) in [("mit-joker", 3, 16), ("mit-joker-vorrat-eins", 1, 0)] {
+            let joker = try XCTUnwrap(try pairItem(variant: variante)["joker"] as? [String: Int], "\(variante) ohne joker")
+            XCTAssertEqual(joker["maxOnHand"], vorrat, "\(variante): Vorrat in der Lieferung")
+            let t = try pairTracker(variant: variante, itemId: "claude.wirkung-vorrat-\(variante)")
+            XCTAssertEqual(streak(t, levels: folge), serie, "\(variante): Serie")
+        }
+    }
+
     // MARK: - dayStartHour
 
     /// Verhalten (AC-G17): Lieferungen: Grundfassung und Variante `tagesstart-vier` des Paares `zusatz-s6-bestand-stufen`.
