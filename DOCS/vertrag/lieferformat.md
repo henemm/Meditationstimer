@@ -169,6 +169,22 @@ Wirkt oder wird abgelehnt (jede Ablehnung nennt Feldpfad, Grund und Ausweg; nich
 
 Beispiele: `Contracts/deliveries/valid/tracker-kraft-dreimal-die-woche.json` (Lieferprobe: Workout ab 15 Minuten, dreimal), `tracker-wochenrueckblick-sonntag.json` (Notiz, einmal, Tag frei) und `tracker-dehnen-zweimal-die-woche.json` (Skala mit Notiz, zweimal); zehn Ablehnungen unter `Contracts/deliveries/invalid/` (`tracker-rhythm-…`, `tracker-auto-…`, `tracker-atleast-daily.json`). Paare aus Eingabe und Lieferung unter `Contracts/deliveries/vertrag/`: `s9-kraft-dreimal-die-woche.json`, `zusatz-s9-wochenrueckblick-sonntag.json` und `zusatz-s9-dehnen-zweimal-die-woche.json`. Ein Paar trägt neben `input` das `delivery`, das der Dienst daraus erzeugt, dazu wo nötig `variants` (je eine geänderte Angabe mit ihrer Lieferung), `update` (Eingabe und Lieferung für `item_update`) und `withdraw` (für `item_withdraw`); ein Dienst-Test erzeugt jede dieser Lieferungen aus der Eingabe, die UI-Tests der App speisen genau sie ein. Die Gewohnheiten-Paare (S3, S6, S7, S8, #233) laufen als geschlossene Ketten (Dienst-Test `server/test/kette-gewohnheiten.test.ts`, UI-Tests `Kette*UITests`); das Format ändert sich dadurch nicht.
 
+Rückweg (#267): Das Lieferformat ändert sich nicht. Was aus einer Lieferung von Claude wurde, meldet die App in der Abschrift Fassung 2 (`Contracts/transcript/transcript-v2.schema.json`); Claude liest es mit `history`. Im Dienst gilt das für alle Arten, die App sendet Stufenpläne und selbstfüllende Karten erst mit dem dritten Durchgang. Je Art liegt ein Paar aus Lieferung, Antwort, Abschrift und Rückblick unter `Contracts/transcript/rueckweg/<art>.json`; eine neue Art (`answer.type`, `mode`, `kind` eines Impulses) braucht im selben Änderungssatz ein Paar, sonst schlägt `server/test/rueckweg.test.ts` fehl.
+
+| Geliefert | Zurück je Tag |
+|---|---|
+| `answer.type` `scale` | Wert 1 bis 5, Notiz, erfüllt ja/nein |
+| `answer.type` `note` | Notiz, erfüllt ja/nein |
+| `answer.type` `auto` | nur die Tage mit erreichtem Ziel, nie Minuten |
+| `mode` `counter`, `awareness`, `avoidance` | Tagessumme bzw. Zahl der Einträge, erfüllt ja/nein |
+| `mode` `yesNo` | erfüllt ja/nein |
+| `mode` `levels` | Name der letzten Stufe des Tages, erfüllt ja/nein |
+| `rhythm` | zusätzlich Stand der laufenden Woche „x von y“ |
+| `impulses` (Impuls oder Frage) | Tagesstatus und Notiz; der Rückblick nennt dazu den Impuls oder die Frage |
+| `goal` einer Stufe | nur die Summe „x von y Tagen“ |
+
+Eigene und eingebaute Gewohnheiten gehen nur als Baustein mit, nie mit Einträgen. Regeln im Einzelnen: `openspec/specs/integrations/claude-gewohnheit-stufenplan.md` Abschnitt 3.
+
 ## Erinnerung
 
 Werkzeug `reminder_create` (Bestand: `title`, `message`, `time`, `weekdays`, `lookbackHours`, `target`). Eine Erinnerung ist eine Angabe an einem Inhalt: Uhrzeit, Wochentage, optional ein Satz. Die Auswahlliste in der App entfällt (S10); Henning wählt kein Ziel mehr aus.

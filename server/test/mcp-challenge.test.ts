@@ -254,7 +254,7 @@ test("history.challenges: ohne Notizen ist notes leer, und es erscheinen keine f
   const { client } = await stored(t, [entry(1, -1, 7, ["done", "open"])]);
   const doc = await json(client, "history");
   assert.deepEqual(doc.challenges[0].notes, []);
-  assert.deepEqual(Object.keys(doc.challenges[0]).sort(), ["counts", "day", "extendedBy", "id", "notes", "startDate", "title", "totalDays"]);
+  assert.deepEqual(Object.keys(doc.challenges[0]).sort(), ["completed", "counts", "day", "extendedBy", "id", "notes", "startDate", "title", "totalDays"]);
 });
 
 test("history.challenges: Notiz steht nur, wenn sie in progress steht (Nachfrage-Text des Impulses ist keine Notiz)", async (t) => {

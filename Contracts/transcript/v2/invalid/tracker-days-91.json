@@ -1,0 +1,557 @@
+{
+  "description": "91 Tage Verlauf.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "builtin.noalc",
+        "name": "NoAlc",
+        "symbol": "🍷",
+        "type": "saboteur",
+        "mode": "levels",
+        "origin": "builtin",
+        "levels": [
+          {
+            "name": "Steady",
+            "icon": "💧",
+            "effect": "success"
+          },
+          {
+            "name": "Easy",
+            "icon": "⚡",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Wild",
+            "icon": "💥",
+            "effect": "breaksStreak"
+          }
+        ]
+      },
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      },
+      {
+        "id": "claude.schritte-pause-c1n3t5",
+        "name": "Gehpausen",
+        "symbol": "🚶",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "counter",
+        "dailyGoal": 3,
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-11",
+              "fulfilled": true,
+              "value": 3
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": false,
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.dehnen-kurz-y1n3o5",
+        "name": "Kurz dehnen",
+        "symbol": "🤸",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-08-15",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-16",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-17",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-18",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-19",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-20",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-21",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-22",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-23",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-24",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-25",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-26",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-27",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-28",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-29",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-30",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-08-31",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-01",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-02",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-03",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-04",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-05",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-06",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-07",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-08",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-09",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-10",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-11",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-12",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-13",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-14",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-15",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-16",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-17",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-18",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-19",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-20",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-21",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-22",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-23",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-24",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-25",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-26",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-27",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-28",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-29",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-09-30",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-01",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-02",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-03",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-04",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-05",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-06",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-07",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-08",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-09",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-10",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-11",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-12",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-13",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-14",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-15",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-16",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-17",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-18",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-19",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-20",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-21",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-22",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-23",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-24",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-25",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-26",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-27",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-28",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-29",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-30",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-10-31",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-01",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-02",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-03",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-04",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-05",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-06",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-07",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-08",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-09",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-10",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-11",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.schlafstufe-l1v3l5",
+        "name": "Schlafstufe",
+        "symbol": "😴",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "levels",
+        "levels": [
+          {
+            "name": "Leicht",
+            "icon": "✅",
+            "effect": "success"
+          },
+          {
+            "name": "Schwer",
+            "icon": "🔥",
+            "effect": "breaksStreak"
+          }
+        ],
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-11",
+              "fulfilled": true,
+              "level": "Leicht"
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": false,
+              "level": "Schwer"
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.griff-zum-glas-a1w3a5",
+        "name": "Griff zum Glas",
+        "symbol": "🥂",
+        "type": "saboteur",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "awareness",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-13",
+              "fulfilled": true,
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.kein-zucker-a1v3o5",
+        "name": "Kein Zucker",
+        "symbol": "🍭",
+        "type": "saboteur",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "avoidance",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-11",
+              "fulfilled": true,
+              "value": 0
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": false,
+              "value": 2
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "höchstens 90 Tage",
+    "schemaRejects": true,
+    "rejectPath": "/trackers/3/progress/days"
+  }
+}

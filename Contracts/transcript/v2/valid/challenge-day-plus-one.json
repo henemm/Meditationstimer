@@ -1,0 +1,102 @@
+{
+  "description": "Stufenplan-Tag einen Tag nach dem UTC-Tag von generatedAt.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "challenges": [
+      {
+        "id": "claude.kleine-schritte-k1s3t5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 7,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 4: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 5: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 6: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 7: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "done"
+            },
+            {
+              "date": "2026-11-11",
+              "status": "done"
+            },
+            {
+              "date": "2026-11-12",
+              "status": "done"
+            },
+            {
+              "date": "2026-11-13",
+              "status": "done"
+            },
+            {
+              "date": "2026-11-14",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": true
+  }
+}

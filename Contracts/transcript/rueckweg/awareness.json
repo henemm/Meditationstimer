@@ -1,0 +1,86 @@
+{
+  "art": "awareness",
+  "note": "Wahrnehmen; Zahl der Einträge je Tag mit Eintrag.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-awareness-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.handy-griff-h3j5k7",
+        "revision": 1,
+        "name": "Griff zum Handy beim Essen",
+        "symbol": "📵",
+        "type": "saboteur",
+        "mode": "awareness"
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T12:30:00+01:00"
+    },
+    {
+      "at": "2026-12-07T19:00:00+01:00"
+    },
+    {
+      "at": "2026-12-09T13:00:00+01:00"
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.handy-griff-h3j5k7",
+        "name": "Griff zum Handy beim Essen",
+        "symbol": "📵",
+        "type": "saboteur",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "mode": "awareness",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true,
+              "value": 2
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true,
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.handy-griff-h3j5k7",
+        "name": "Griff zum Handy beim Essen",
+        "mode": "awareness",
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 2
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true,
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+}

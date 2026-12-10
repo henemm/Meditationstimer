@@ -35,6 +35,13 @@ export function ageHours(transcript: Transcript, now: Date): number {
 type Message = { kind: string; text: string; deliveryId?: string; itemId?: string };
 
 const dayOf = (ms: number): number => Math.floor(ms / DAY);
+
+// „Heute“ als UTC-Tageszahl: der spätere von UTC-Tag von generatedAt und letztem gemeldetem Tag (Gewohnheiten und Stufenpläne). Kurz nach
+// Mitternacht deutscher Zeit ist der UTC-Tag noch der Vortag (#267).
+export function todayOf(transcript: Transcript): number {
+  const reported = [...(transcript.trackers ?? []), ...(transcript.challenges ?? [])].flatMap((e) => (e.progress?.days ?? []).map((d) => dayOf(Date.parse(d.date))));
+  return reported.reduce((latest, day) => Math.max(latest, day), dayOf(Date.parse(transcript.generatedAt)));
+}
 const totalDays = (e: Entry): number => (e.stages ?? []).reduce((sum, st) => sum + st.days, 0);
 
 // Letzter Tag einer Challenge als UTC-Tageszahl: startDate + Summe(days) + extendedBy - 1 (Spec claude-challenge.md, Festlegungen).
@@ -42,10 +49,10 @@ export function lastDay(e: Entry): number {
   return dayOf(Date.parse(`${e.startDate}T00:00:00Z`)) + totalDays(e) + (e.progress?.extendedBy ?? 0) - 1;
 }
 
-// Aktive Challenges, deren letzter Tag heute, morgen oder übermorgen (UTC-Tage von generatedAt) ist.
+// Aktive Challenges, deren letzter Tag heute, morgen oder übermorgen (todayOf) ist.
 function endingMessages(transcript: Transcript | undefined): Message[] {
   if (transcript === undefined) return [];
-  const today = dayOf(Date.parse(transcript.generatedAt));
+  const today = todayOf(transcript);
   return lists(transcript).challenge
     .filter((e) => e.state === "active" && lastDay(e) >= today && lastDay(e) <= today + 2)
     .map((e) => ({ kind: "challenge_ending", itemId: e.id, text: `Die Challenge „${e.name}“ endet ${["heute", "morgen", "übermorgen"][lastDay(e) - today]}` }));
@@ -96,7 +103,7 @@ const hasGoal = (e: Entry): boolean => (e.stages ?? []).some((st) => st.content?
 // Claude-Challenges mit Ziel-Stufe, die noch nicht beendet sind; dazu das, was noch auf dem Weg in die App ist. Hinweis ab zwei, keine Sperre.
 export function buildingDoc(transcript: Transcript | undefined, open: OpenDelivery[], now: Date): Doc {
   const all = lists(transcript);
-  const today = dayOf(transcript === undefined ? now.getTime() : Date.parse(transcript.generatedAt));
+  const today = transcript === undefined ? dayOf(now.getTime()) : todayOf(transcript);
   const active = (e: Entry) => e.origin === "claude" && e.state === "active";
   const trackers = all.tracker.filter(active).filter((e) => e.mode !== "awareness")
     .filter((e) => e.deliveredAt === undefined || now.getTime() - Date.parse(e.deliveredAt) <= TRACKER_BUILDING_DAYS * DAY)

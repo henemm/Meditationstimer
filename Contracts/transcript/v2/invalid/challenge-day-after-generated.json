@@ -1,5 +1,5 @@
 {
-  "description": "Tag nach generatedAt.",
+  "description": "Tag zwei Tage nach dem UTC-Tag von generatedAt (ein Tag danach ist erlaubt, #267).",
   "transcript": {
     "version": 2,
     "generatedAt": "2026-11-13T10:00:00Z",
@@ -234,6 +234,10 @@
               "status": "open"
             },
             {
+              "date": "2026-11-14",
+              "status": "open"
+            },
+            {
               "date": "2026-11-15",
               "status": "open"
             }
@@ -245,7 +249,8 @@
   },
   "expected": {
     "accepted": false,
-    "reason": "Tag in der Zukunft",
-    "schemaRejects": false
+    "reason": "Tag mehr als einen Tag nach generatedAt",
+    "schemaRejects": false,
+    "rejectPath": "/challenges/0/progress/days/5/date"
   }
 }

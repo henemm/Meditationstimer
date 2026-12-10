@@ -25,7 +25,7 @@ export const INSTRUCTIONS = [
   "10. Impulse laden ein und bewerten nicht. Kein Leistungsdruck, keine Schuld.",
   "11. Trainings sind Vorschläge und kein medizinischer Rat. Halte dich an genannte Einschränkungen und frage im Zweifel nach.",
   "",
-  "Werkzeuge zum Lesen: `overview`, `catalog`, `show`, `forms` (der Bauplan), `delivery_status` und `history` (Rückblick auf die Einheiten der letzten 90 Tage).",
+  "Werkzeuge zum Lesen: `overview`, `catalog`, `show`, `forms` (der Bauplan), `delivery_status` und `history` (Rückblick auf die Einheiten der letzten 90 Tage, dazu Antworten, Notizen und Wochenstand deiner Gewohnheiten und der Stand deiner Stufenpläne).",
   "Werkzeuge zum Liefern: `exercise_define`, `program_create`, `breath_create`, `reminder_create`, `challenge_create`, `tracker_create`, `item_update`, `item_withdraw` und `wish_report`.",
   "Höchstens sechs Erinnerungen von Claude gleichzeitig; Erinnerungen laden ein und mahnen nicht.",
   "Eine Challenge (`challenge_create`) hat 1 bis 6 Stufen: Impuls-Stufen mit einem Impuls je Tag oder Ziel-Stufen (Minuten Meditation oder Workout, oder ein Tracker); `history` zeigt Fortschritt, Notizen zu deinen Impulsen und bei Ziel-Stufen die Summe erreichter Tage. Ausgelassene Tage sind neutral; frag nach, statt zu bewerten.",
@@ -148,7 +148,7 @@ export function mcpHandler(pool: pg.Pool): McpHttpHandler {
       return rows.length === 0 && deliveryId !== undefined ? "Lieferung nicht gefunden" : deliveryStatusDoc(rows);
     }));
     server.registerTool("history", {
-      description: "Rückblick: Einheiten (Meditation, Workout, Atemübung) mit Dauer, Abbruch und Rückmeldung nach dem Training, Zusammenfassung und Serien; Zeitraum from/to als JJJJ-MM-TT (UTC, höchstens 90 Tage, Vorgabe die letzten 30 Tage), Filter kind und programId",
+      description: "Rückblick: Einheiten (Meditation, Workout, Atemübung) mit Dauer, Abbruch und Rückmeldung nach dem Training, Zusammenfassung und Serien; Zeitraum from/to als JJJJ-MM-TT (UTC, höchstens 90 Tage, Vorgabe die letzten 30 Tage), Filter kind und programId (nur für Einheiten). Dazu `trackers`: Antworten, Notizen und Wochenstand der Gewohnheiten, die du geliefert hast; `challenges`: Stand, Notizen und Abschluss (`completed`) deiner Stufenpläne",
       inputSchema: z.object({ from: z.string().max(20).optional(), to: z.string().max(20).optional(), kind: z.string().max(20).optional(), programId: z.string().max(100).optional() }),
       annotations: ReadOnly,
     }, guarded<HistoryArgs>(async (owner, args) => historyDoc(await getTranscript(pool, owner), args)));
