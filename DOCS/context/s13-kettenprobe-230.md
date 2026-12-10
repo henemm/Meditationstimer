@@ -105,3 +105,11 @@ Spec `docs/specs/fast/feat-260-kettenprobe-workout.md` ist automatisch freigegeb
 - **Start:** `handleProgramStartHealthPrompts()`, danach `dismissHealthSheetIfAny(until: Rundenzeile)`. „Schultern kurz“ dauert nur 4 s + 2 s: der erste Durchgang kann hinter der Health-Abfrage ungesehen enden (`startShortProgram` startet dann ein zweites Mal); die Zahl der Einheiten im Rückblick danach richten, nicht fest auf 1.
 - **Eigene Übung:** `exercise_define` und `program_create` bei beendeter App nacheinander, dann einmal abholen; der Dienst kennt auch wartende Übungen.
 - **Skript:** `STANDARD_NAME`/`STANDARD_FILTER` in `kettenprobe.sh` je Klasse ableiten; Muster für Prüfungen ohne Simulator: `Tests/release/test-kettenprobe-auswertung.sh` (lädt das Skript per `.`).
+
+## Nachträge aus der Gegenprüfung von #259 (Tech Lead, 2026-12-10)
+Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
+1. (#260, #261) Je Bereich mindestens ein Lauf bis zum Schluss mit Bild **nach** dem Ende.
+2. (#260) Protokolle des letzten grünen Laufs liegen im Repo, der Kommentar verweist darauf.
+3. (#262) Der Abschluss nennt alle Abkürzungen der Probe (Apples Anmeldefenster, Anmeldung von Claude an `/mcp`, https und Betriebsadresse, Sperrbildschirm nur über Konsolenkennung) mit Verbleib je Punkt in #241.
+4. (#262) Zwei volle Läufe hintereinander als Beleg der Wiederholbarkeit (AC-9).
+5. (#262, #241) `note` für ältere Apps wirkt im Betrieb erst nach dem Ausrollen des Dienstes; beim Ausrollen prüfen.
