@@ -69,4 +69,46 @@ final class AppClockGateTests: XCTestCase {
     func testNowEntsprichtEchterZeitOhneTestmodus() {
         XCTAssertEqual(AppClock.now.timeIntervalSinceNow, 0, accuracy: 2)
     }
+
+    // MARK: #267 D1 (AC-8): Die neuen Uhr-Stellen laufen ueber `AppClock.now`
+
+    private func quelle(_ pfad: String, file: StaticString = #filePath) throws -> String {
+        let url = URL(fileURLWithPath: "\(file)").deletingLastPathComponent().appendingPathComponent("../\(pfad)").standardized
+        return try String(contentsOf: url, encoding: .utf8)
+    }
+
+    /// Text von `anfang` bis zur naechsten schliessenden Klammer auf Einrueckung `einrueckung` (Rumpf einer Funktion).
+    private func rumpf(_ text: String, ab anfang: String, einrueckung: String = "    ") throws -> String {
+        let start = try XCTUnwrap(text.range(of: anfang), "Stelle fehlt: \(anfang)")
+        let rest = text[start.lowerBound...]
+        let ende = rest.range(of: "\n\(einrueckung)}\n")?.upperBound ?? rest.endIndex
+        return String(rest[..<ende])
+    }
+
+    /// Kopf einer Funktion: alles bis zur oeffnenden Klammer des Rumpfs (Zeilenende nach `) {` oder `) -> Typ {`).
+    private func kopf(_ funktion: String) throws -> String {
+        let ende = try XCTUnwrap(funktion.range(of: #"\)\s*(->\s*\w+\s*)?\{\n"#, options: .regularExpression), "Kopf nicht gefunden")
+        return String(funktion[..<ende.lowerBound])
+    }
+
+    /// Verhalten (AC-8): Mit fester App-Uhr tragen Karte, Stufenplan-Tag und Zaehler den Tag der festen Uhr. Der Testlauf hat keine
+    /// feste Uhr; deshalb belegt dieser Test die Stellen im Quelltext: `logEntry` nimmt ohne Angabe `AppClock.now`, `submitCard`
+    /// und `submitInline` lesen nie `Date()`, der Abgleich nutzt `AppClock.now` als Uhr. (Die Kettenprobe belegt es am Lauf.)
+    func testSchreibstellenUndAbgleichNutzenAppClock() throws {
+        let manager = try quelle("Services/TrackerManager.swift")
+        let signatur = try kopf(try rumpf(manager, ab: "func logEntry("))
+        XCTAssertTrue(signatur.contains("timestamp: Date = AppClock.now"), "logEntry: Standardzeitpunkt ist nicht AppClock.now")
+
+        let karte = try quelle("Meditationstimer iOS/Tracker/ChallengeTodayCard.swift")
+        for funktion in ["private func submitCard()", "private func submitInline()"] {
+            let text = try rumpf(karte, ab: funktion)
+            XCTAssertTrue(text.contains("AppClock.now"), "\(funktion): nutzt nicht AppClock.now")
+            XCTAssertFalse(text.contains("Date()"), "\(funktion): liest noch die echte Zeit (Date())")
+        }
+
+        let sync = try quelle("Meditationstimer iOS/Claude/ClaudeSync.swift")
+        let syncKopf = try kopf(try rumpf(sync, ab: "init(account:"))
+        XCTAssertTrue(syncKopf.contains("AppClock.now"), "ClaudeSync: Vorgabe der Uhr ist nicht AppClock.now")
+        XCTAssertFalse(syncKopf.contains("Date.init"), "ClaudeSync: Vorgabe der Uhr ist noch Date.init")
+    }
 }
