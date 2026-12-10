@@ -10,6 +10,7 @@ import type pg from "pg";
 import { migrate } from "../src/migrate.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
+import { inputOfVariant } from "./kette.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
 import { pairExerciseContext, reminderItem, withStock } from "./s10-stock.ts";
 
@@ -35,14 +36,6 @@ const STEP = /^S([1-9]|1[01])$/;
 // S10c (#243): Leiter nach "erledigt"; Beispiele s10c-<name>.json (Paare).
 const EXAMPLE_STEP = /^S([1-9]|1[01]|10[bc])$/;
 const PLACEHOLDER = /^\+[0-9]{1,2}$/;
-// Pflichtfelder der heutigen Form, die eine neue Form ersetzt (Spec „Beispieldatei: genaue Form“)
-const REPLACED_REQUIRED = new Set(["rounds", "steps", "inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds", "mode"]);
-// Meldungsarten, die eine Ablehnung nicht enthalten darf (Typ, Länge, Zeichen, Bezug und übrige Prüferfehler, Contracts/validator/src/messages.ts)
-const OTHER_ERRORS: RegExp[] = [
-  /falschen Typ/, /länger als/, /\bleer\b/, /Bezug/, /unzulässige Zeichen/, /kein gültiges/, /kein gültiger/, /keine gültige/,
-  /erlaubten Bereich/, /Kennungs-Muster/, /nicht erlaubten Wert/, /ist unbekannt/, /weder eingebaut/, /zeigt auf/,
-  /Vergangenheit/, /Gesamtdauer/, /mehr als 30 Tage/, /schon vor\./, /namens/,
-];
 
 type Example = { file: string; data?: Doc; error?: string };
 
@@ -77,8 +70,6 @@ function readDoc(): string {
   return readFileSync(DOC_PATH, "utf8");
 }
 const felderNames = (felder: Doc): Set<string> => new Set((felder.fields as Doc[]).map((f) => f.name as string));
-const newNames = (felder: Doc): Set<string> =>
-  new Set((felder.fields as Doc[]).filter((f) => f.status === "neu").map((f) => f.name as string));
 
 // Alle Schlüssel eines Werts, rekursiv durch Objekte und Listen
 function allKeys(value: unknown, out: Set<string> = new Set()): Set<string> {
@@ -226,7 +217,7 @@ test("Bereiche: je Bereich mindestens drei Beispiele", () => {
   }
 });
 
-// 4. und 5. je Beispieldatei: Annahme oder Ablehnung, wie deliverableToday sagt
+// 4. und 5. je lieferbare Beispieldatei: Annahme (dass keine fehlt, prüft Abschnitt 6)
 
 for (const ex of EXAMPLES) {
   const d = ex.data;
@@ -235,15 +226,6 @@ for (const ex of EXAMPLES) {
       const { text, isError } = await deliver(t, d.tool, withStartDates(d.input, ex.file), d.delivery);
       assert.equal(isError, false, `${ex.file} abgelehnt: ${text}`);
       assert.equal(JSON.parse(text).state, "waiting", text);
-    });
-  } else if (d?.deliverableToday === false) {
-    test(`Ablehnung: ${ex.file} wird abgelehnt und nennt jedes neue Feld als nicht vorgesehen (deliverableToday false)`, async (t) => {
-      const { text, isError } = await deliver(t, d.tool, withStartDates(d.input, ex.file));
-      assert.equal(isError, true, `${ex.file} wurde angenommen: ${text}`);
-      assert.ok(Array.isArray(d.newFields) && d.newFields.length > 0, `${ex.file}: deliverableToday false ohne newFields`);
-      for (const name of d.newFields as string[]) {
-        assert.ok(text.includes(`Feld „${name}“ ist im Format nicht vorgesehen`), `${ex.file}: „${name}“ nicht als nicht vorgesehen gemeldet: ${text}`);
-      }
     });
   }
 }
@@ -274,36 +256,34 @@ test("S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferpr
   assert.deepEqual(validateDelivery(ex.delivery, ex.context).errors, []);
 });
 
-// 6. Ablehnung nur aus bekannten Gründen
+// 6. Endzustand: alles lieferbar, und der Dienst lehnt weiter ab, was das Format nicht kennt (#229, AC-19)
 
-test("Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder", async (t) => {
-  const felder = readFelder();
-  const neu = newNames(felder);
-  const rejected = parsed().filter((ex) => ex.data.deliverableToday === false);
-  if (rejected.length === 0) {
-    t.skip("alle Beispieldateien sind lieferbar (deliverableToday true); nichts abzulehnen, Endzustand des Vertrags");
-    return;
-  }
-  for (const ex of rejected) {
-    const { text, isError } = await deliver(t, ex.data.tool, withStartDates(ex.data.input, ex.file));
-    assert.equal(isError, true, `${ex.file} wurde angenommen: ${text}`);
-    for (const m of text.matchAll(/Feld „([^“]+)“ ist im Format nicht vorgesehen/g)) {
-      const name = m[1] as string;
-      assert.ok((ex.data.newFields as string[]).includes(name) || neu.has(name), `${ex.file}: „${name}“ nicht vorgesehen, steht aber weder in newFields noch als neu in felder.json`);
-    }
-    for (const m of text.matchAll(/Feld „([^“]+)“ fehlt, ist aber Pflicht/g)) {
-      assert.ok(REPLACED_REQUIRED.has(m[1] as string), `${ex.file}: Pflichtfeld „${m[1]}“ fehlt, wird aber von keiner neuen Form ersetzt`);
-    }
-    for (const re of OTHER_ERRORS) assert.doesNotMatch(text, re, `${ex.file}: andere Fehlerart (${re}) in: ${text}`);
+test("Lieferbar: jede Beispieldatei trägt deliverableToday true und leere newFields", () => {
+  const open = parsed().filter((ex) => ex.data.deliverableToday !== true || !Array.isArray(ex.data.newFields) || ex.data.newFields.length > 0);
+  assert.deepEqual(open.map((ex) => ex.file), []);
+});
+
+test("Ablehnung: ein erfundenes Feld an einer Beispieldatei wird je Werkzeug als nicht vorgesehen abgelehnt", async (t) => {
+  const byTool = new Map(parsed().map((ex) => [ex.data.tool as string, ex]));
+  assert.ok(byTool.size >= 4, `nur ${byTool.size} Werkzeuge mit Beispieldatei`);
+  for (const [tool, ex] of byTool) {
+    const input = { ...withStartDates(ex.data.input, ex.file), erfundenesFeld: 1 };
+    const { text, isError } = await deliver(t, tool, input, ex.data.delivery);
+    assert.equal(isError, true, `${ex.file} mit erfundenem Feld wurde angenommen: ${text}`);
+    assert.ok(text.includes("Feld „erfundenesFeld“ ist im Format nicht vorgesehen"), `${ex.file}: ${text}`);
   }
 });
 
 // 7. Feldnamen
 
-test("Feldnamen: jeder Schlüssel jedes input steht in felder.json", () => {
+test("Feldnamen: jeder Schlüssel jedes input und jeder Variante steht in felder.json", () => {
   const names = felderNames(readFelder());
-  const missing = parsed().flatMap((ex) => [...allKeys(ex.data.input)].filter((k) => !names.has(k)).map((k) => `${ex.file}: ${k}`));
-  assert.deepEqual(missing, []);
+  const missing = new Set<string>();
+  for (const ex of parsed()) {
+    const inputs = [ex.data.input, ...((ex.data.variants ?? []) as Doc[]).map((v) => inputOfVariant(ex.data, v.name as string))];
+    for (const input of inputs) for (const k of allKeys(input)) if (!names.has(k)) missing.add(`${ex.file}: ${k}`);
+  }
+  assert.deepEqual([...missing], []);
 });
 
 // 8. Rückbezug ins Dokument

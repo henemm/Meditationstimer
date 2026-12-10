@@ -338,7 +338,7 @@ final class ReminderLieferungUITests: XCTestCase {
         let gear = app.buttons["gearshape"]
         XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt")
         gear.tap()
-        let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+        let link = element("settings.smartReminders")
         for _ in 0..<10 where !link.exists { app.swipeUp() }
         for _ in 0..<5 where !link.isHittable { app.swipeUp() }
         XCTAssertTrue(link.isHittable, "Zeile Smart Reminders nicht antippbar")

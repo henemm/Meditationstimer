@@ -1,0 +1,46 @@
+UNIT:
+	 Executed 1197 tests, with 1 test skipped and 0 failures (0 unexpected) in 22.550 (22.800) seconds
+UI DE:
+# UI-Tests Deutsch (#229 Runde 3, 2026-12-10, ohne Wiederholung, UITEST_NO_RETRY=1)
+## Lauf 05:35 bis 06:00 (danach nur Testhelfer fuer Tagesblatt/Abhaken geaendert; beide Klassen nutzen sie nicht)
+	 Executed 5 tests, with 0 failures (0 unexpected) in 672.108 (672.114) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 672.108 (672.115) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.943 (186.948) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.943 (186.949) seconds
+## Nachlauf 08:00 bis 10:14 am Endstand der Testhelfer
+### KetteStufenWirkungUITests
+	 Executed 2 tests, with 0 failures (0 unexpected) in 397.574 (397.587) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 397.574 (397.588) seconds
+### ChallengeHeuteKarteUITests
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1220.290 (1220.302) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1220.290 (1220.306) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1220.290 (1220.307) seconds
+### KetteKarteUITests
+	 Executed 27 tests, with 0 failures (0 unexpected) in 2085.182 (2085.194) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 2085.182 (2085.198) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 2085.182 (2085.199) seconds
+### ReminderLieferungUITests
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3738.698 (3738.730) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3738.698 (3738.739) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3738.698 (3738.740) seconds
+UI EN:
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3796.302 (3796.324) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3796.302 (3796.329) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 666.136 (666.149) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 666.136 (666.156) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 666.136 (666.157) seconds
+DIENST:
+== bash Tests/release/test-wirkungstabelle.sh: Exit 0
+== bash Tests/release/test-234-sprache.sh: Exit 0
+== bash Scripts/test-vertrag.sh: Exit 0
+== server: npm run typecheck: Exit 0
+== server: npm test (Postgres 18, Wegwerf-Instanz): Exit 0
+ℹ tests 1307
+ℹ pass 1307
+ℹ fail 0
+ℹ skipped 0
+== Contracts/validator: npm test (samt Typprüfung, in Wegwerf-Kopie)
+ℹ tests 972
+ℹ pass 972
+ℹ fail 0
+ℹ skipped 0

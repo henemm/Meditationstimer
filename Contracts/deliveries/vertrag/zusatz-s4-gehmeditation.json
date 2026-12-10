@@ -5,15 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "sections",
-    "type",
-    "title",
-    "seconds",
-    "bell",
-    "atStart",
-    "endGong"
-  ],
+  "newFields": [],
   "input": {
     "name": "Gehmeditation",
     "symbol": "🚶",

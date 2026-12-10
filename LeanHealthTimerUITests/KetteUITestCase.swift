@@ -108,7 +108,7 @@ class KetteUITestCase: XCTestCase {
 
     /// #233 (AC-G-39): Aufbau raeumt alle Paar-Kennungen auf (eine Ruecknahme aus den Paaren, frischer Speicher), damit ein
     /// abgebrochener Lauf den naechsten nicht rot faerbt (Challenge-Rahmen ueberstehen `uitest-reset-store`).
-    private func withdrawAllPairs() {
+    func withdrawAllPairs() {
         let json = ChainDelivery.withdrawalOfAllPairsJSON()
         guard !json.isEmpty else { return XCTFail("Ruecknahme aller Paare laesst sich nicht bauen") }
         launch(delivery: ChainDelivery.Item(json: json, itemId: "-"), seed: nil, reset: true)
@@ -299,9 +299,69 @@ class KetteUITestCase: XCTestCase {
     func openCompleteSheet(_ d: ChainDelivery.Item, file: StaticString = #filePath, line: UInt = #line) {
         let button = inCard(d, completeButtonId)
         XCTAssertTrue(button.waitForExistence(timeout: 10), "\(completeButtonId) fehlt in \(cardId(d))", file: file, line: line)
-        if !button.isHittable { app.swipeUp() }
-        button.tap()
-        XCTAssertTrue(el(sheetTitleId).waitForExistence(timeout: 10), "Blatt oeffnet nicht (\(sheetTitleId) fehlt)", file: file, line: line)
+        let tap = {
+            if !button.isHittable { self.app.swipeUp() }
+            button.tap()
+        }
+        if app.healthSheetCoversApp {   // verspaetetes Start-Blatt, vor dem ersten Tipp
+            app.dismissHealthSheetIfAny()
+            guard !app.healthSheetCoversApp else {
+                return XCTFail("Health-Blatt verdeckt die Karte und laesst sich nicht ablehnen", file: file, line: line)
+            }
+        }
+        tap()
+        XCTAssertTrue(reachedAfterTap(el(sheetTitleId), retap: tap), "Blatt oeffnet nicht (\(sheetTitleId) fehlt)", file: file, line: line)
+    }
+
+    /// #229 (AC-34, F010/F014): Wartet nach einem Tipp hoechstens 10 s auf `target` oder auf das System-Blatt "Health-Zugriff",
+    /// das den Tipp geschluckt haben kann. Kommt das Blatt, wird es abgelehnt und genau EINMAL neu getippt (nur, wenn das Blatt
+    /// danach weg ist und das Ziel fehlt). Ohne Blatt oder solange es stehen bleibt, gibt es keinen zweiten Tipp: Bleibt das
+    /// Ziel bis zur Frist aus, ist das ein Fehler.
+    func reachedAfterTap(_ target: XCUIElement, retap: () -> Void) -> Bool {
+        let deadline = Date().addingTimeInterval(10)
+        var sheetSeen = false
+        while Date() < deadline {
+            if target.waitForExistence(timeout: 0.5) { return true }
+            if app.healthSheetCoversApp {
+                if target.waitForExistence(timeout: 1) { return true }
+                sheetSeen = true
+                app.dismissHealthSheetIfAny()
+                if target.waitForExistence(timeout: 1) { return true }
+            }
+            guard sheetSeen, !app.healthSheetCoversApp else { continue }
+            retap()
+            return target.waitForExistence(timeout: 10)
+        }
+        return false
+    }
+
+    /// #229 (F013, AC-18): Tippt `cell` erst, wenn sie antippbar ist und ihre Lage sich zwischen zwei Abfragen nicht mehr
+    /// aendert (der Kalender rollt nach dem Laden noch einmal). Hoechstens 15 s; die Zeit zum Ablehnen eines Health-Blatts
+    /// zaehlt nicht mit, hoechstens zweimal und nur, wenn das Blatt danach weg ist (sonst liefe die Frist nie ab).
+    /// Kommt die Zelle nicht zur Ruhe, scheitert der Test mit eigener Meldung.
+    func tapWhenStill(_ cell: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        var deadline = Date().addingTimeInterval(15)
+        var extensions = 0
+        var last: CGRect?
+        while Date() < deadline {
+            if app.healthSheetCoversApp {
+                let begin = Date()
+                app.dismissHealthSheetIfAny()
+                if extensions < 2, !app.healthSheetCoversApp {
+                    deadline.addTimeInterval(Date().timeIntervalSince(begin))
+                    extensions += 1
+                }
+                last = nil
+                continue
+            }
+            guard cell.waitForExistence(timeout: 0.5), cell.isHittable else { last = nil; continue }
+            let frame = cell.frame
+            if frame == last { return cell.tap() }
+            last = frame
+            _ = XCTWaiter().wait(for: [XCTestExpectation(description: "Abstand der Abfragen")], timeout: 0.3)
+        }
+        XCTAssertTrue(cell.exists, "Tageszelle von heute fehlt im Kalender", file: file, line: line)
+        XCTFail("Tageszelle von heute kommt nicht zur Ruhe oder ist nicht antippbar", file: file, line: line)
     }
 
     /// Schliesst den heutigen Tag ueber das Blatt ab (ohne Notiz) und wartet auf den Erledigt-Zustand der Karte.
@@ -349,9 +409,8 @@ class KetteUITestCase: XCTestCase {
     func openCalendarToday(file: StaticString = #filePath, line: UInt = #line) {
         openTab(3)
         let cell = el("calendar.day.\(KetteUITestCase.dayString(offset: 0))")
-        XCTAssertTrue(cell.waitForExistence(timeout: 15), "Tageszelle von heute fehlt im Kalender", file: file, line: line)
-        cell.tap()
-        XCTAssertTrue(el("dayDetail.habitsSection").waitForExistence(timeout: 10),
+        tapWhenStill(cell, file: file, line: line)
+        XCTAssertTrue(reachedAfterTap(el("dayDetail.habitsSection"), retap: { self.tapWhenStill(cell, file: file, line: line) }),
                       "Tagesblatt zeigt den Abschnitt der Gewohnheiten nicht (dayDetail.habitsSection)", file: file, line: line)
     }
 

@@ -5,17 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "sections",
-    "type",
-    "title",
-    "text",
-    "seconds",
-    "bell",
-    "atStart",
-    "soft",
-    "endGong"
-  ],
+  "newFields": [],
   "input": {
     "name": "Muskelentspannung",
     "symbol": "💪",

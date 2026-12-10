@@ -5,13 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "endGong",
-    "type",
-    "title",
-    "seconds",
-    "bell"
-  ],
+  "newFields": [],
   "input": {
     "name": "Zazen 25",
     "symbol": "🧘",

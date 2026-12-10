@@ -5,16 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "sections",
-    "type",
-    "title",
-    "seconds",
-    "bell",
-    "atStart",
-    "everyMinutes",
-    "endGong"
-  ],
+  "newFields": [],
   "input": {
     "name": "20 Minuten sitzen mit Ausklang",
     "symbol": "🪷",

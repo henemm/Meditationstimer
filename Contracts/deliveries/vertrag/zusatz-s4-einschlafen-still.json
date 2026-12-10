@@ -5,14 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "sections",
-    "type",
-    "seconds",
-    "bell",
-    "atStart",
-    "endGong"
-  ],
+  "newFields": [],
   "input": {
     "name": "Einschlafen",
     "symbol": "🌙",

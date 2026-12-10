@@ -15,8 +15,8 @@
 //    reminder.editor.weekday.<tag>    Schalter je Wochentag (Weekday.rawValue, z. B. wednesday)
 //    reminder.editor.save             Knopf "Save"
 //  Bestehend: reminder.diag.pending (Format siehe ReminderLieferungUITests, Feld target=<type>:<id>).
-//  Ohne Kennung bleiben Systemabfragen, die Wisch-Aktion Loeschen samt Rueckfrage und die Zeile "Smart Reminders" in den
-//  Einstellungen (Beschriftung in beiden Sprachen gleich); dort stehen beide Sprachen.
+//    settings.smartReminders          Zeile in den Einstellungen (#229, AC-17)
+//  Ohne Kennung bleiben Systemabfragen und die Wisch-Aktion Loeschen samt Rueckfrage; dort stehen beide Sprachen.
 //
 
 import XCTest
@@ -133,12 +133,12 @@ final class ReminderListUITests: XCTestCase {
         return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
     }
 
-    /// Einstellungen (Zahnrad) -> "Smart Reminders" (Beschriftung in beiden Sprachen gleich); Seite am Hauptschalter erkannt.
+    /// Einstellungen (Zahnrad) -> `settings.smartReminders`; Seite am Hauptschalter erkannt.
     private func openSmartReminders() {
         let gear = app.buttons["gearshape"]
         XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt")
         gear.tap()
-        let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+        let link = element("settings.smartReminders")
         for _ in 0..<10 where !link.exists { app.swipeUp() }
         scrollUntilHittable(link, "Zeile Smart Reminders")
         link.tap()
@@ -157,6 +157,31 @@ final class ReminderListUITests: XCTestCase {
         for _ in 0..<4 where !save.isHittable { app.swipeDown() }
         save.tap()
         XCTAssertTrue(waitGone(save), "Editor schliesst nicht")
+    }
+
+    /// Knoepfe der Erinnerungsliste ohne bekannte Herkunft, je Zelle: nicht die Zeile einer Erinnerung, nicht der Hinweis auf
+    /// fehlende Rechte (Zelle mit dem Warnsymbol).
+    private func unknownListButtons() -> [String] {
+        let prefix = "reminder.row."
+        let known = NSPredicate(format: "identifier BEGINSWITH %@", prefix)
+        return app.cells.allElementsBoundByIndex.filter { cell in
+            cell.buttons.count > 0 && !cell.identifier.hasPrefix(prefix)
+                && cell.descendants(matching: .any).matching(known).count == 0
+                && cell.images.matching(identifier: "exclamationmark.triangle.fill").count == 0
+        }.map { "\($0.buttons.firstMatch.label) [\($0.buttons.firstMatch.identifier)]" }
+    }
+
+    /// Auswahlfelder des Editors ohne die Aktivitaet und die Uhrzeit: Zellen mit Knopf, ohne Kennung `reminder.editor.…` und
+    /// ohne Datumsfeld. Die Liste hinter dem Editor bleibt im Baum; ihr Hinweis auf fehlende Rechte (Zelle mit dem Warnsymbol)
+    /// zaehlt nicht mit.
+    private func otherEditorChoices() -> [String] {
+        let prefix = "reminder.editor."
+        let known = NSPredicate(format: "identifier BEGINSWITH %@", prefix)
+        return app.cells.allElementsBoundByIndex.filter { cell in
+            cell.buttons.count > 0 && cell.datePickers.count == 0 && cell.switches.count == 0
+                && !cell.identifier.hasPrefix(prefix) && cell.descendants(matching: .any).matching(known).count == 0
+                && cell.images.matching(identifier: "exclamationmark.triangle.fill").count == 0
+        }.map { "\($0.buttons.firstMatch.label) [\($0.buttons.firstMatch.identifier)]" }
     }
 
     // MARK: Diagnose (Format: <itemId> | <wochentag> | <HH:mm> | <Text> | target=… [| cancelledToday] | next=…)
@@ -231,17 +256,19 @@ final class ReminderListUITests: XCTestCase {
         launch(delivery: delivery)
         openSmartReminders()
         scrollUntilHittable(row(itemId), "Gelieferte Erinnerung")
-        let rows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'reminder.row.'"))
-        // Kein Anlege-Knopf: frueher "Add New Reminder" / "Neue Erinnerung hinzufügen" (beide Sprachen)
-        let add = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Add New Reminder' OR label CONTAINS[c] 'Neue Erinnerung'"))
-        XCTAssertEqual(add.count, 0, "Knopf zum Anlegen muss entfallen")
-        XCTAssertGreaterThanOrEqual(rows.count, 1)
+        // Kein Anlege-Knopf, ohne Textsuche: ausser den Zeilen selbst und dem Hinweis auf fehlende Rechte (erkannt an seinem
+        // Warnsymbol) traegt die Liste keinen Knopf, und die Titelleiste nur den Zurueck-Knopf.
+        XCTAssertEqual(app.navigationBars.firstMatch.buttons.count, 1, "Titelleiste der Liste hat nur den Zurueck-Knopf")
+        for _ in 0..<4 { app.swipeDown() }
+        for step in 0..<5 {
+            XCTAssertEqual(unknownListButtons(), [], "Knopf zum Anlegen muss entfallen (Bildschirm \(step))")
+            app.swipeUp()
+        }
 
         openEditor(itemId)
-        for _ in 0..<4 { app.swipeUp() }
-        let targetPicker = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label BEGINSWITH 'Open on tap' OR label BEGINSWITH 'Beim Antippen öffnen'")).firstMatch
-        XCTAssertFalse(targetPicker.exists, "Zielwahl im Editor muss entfallen")
+        // Keine Zielwahl, ohne Textsuche: ausser der Aktivitaet (Kennung) und der Uhrzeit gibt es im Editor genau eine
+        // weitere Auswahl, den Rueckblick.
+        XCTAssertEqual(otherEditorChoices().count, 1, "Zielwahl im Editor muss entfallen: \(otherEditorChoices())")
         XCTAssertTrue(app.datePickers.firstMatch.exists, "Uhrzeit bleibt bearbeitbar")
     }
 

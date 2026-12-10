@@ -59,6 +59,9 @@ prepare_simulator() {
     echo "   → Warte auf Simulator..."
     xcrun simctl bootstatus "$SIMULATOR_ID" -b
 
+    # Die Mitteilungsanfrage der ersten App ginge sonst verloren (#229); bei Ablauf nur Warnung.
+    "$(dirname "$0")/sim-mitteilungen-bereit.sh" "$SIMULATOR_ID" || true
+
     echo ""
     echo "✅ Simulator bereit!"
 }

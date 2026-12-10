@@ -267,6 +267,189 @@
           }
         ]
       }
+    },
+    {
+      "name": "stufe-umbenannt",
+      "change": {
+        "path": "levels.1.name",
+        "value": "Wach gelegen"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c03",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Jeden Morgen festhalten, wie das Einschlafen war.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.einschlafen-s6s3l5",
+            "revision": 1,
+            "name": "Einschlafen",
+            "symbol": "🌙",
+            "type": "good",
+            "mode": "levels",
+            "levels": [
+              {
+                "name": "Ruhig",
+                "icon": "✅",
+                "effect": "success"
+              },
+              {
+                "name": "Wach gelegen",
+                "icon": "⚠️",
+                "effect": "needsGrace"
+              },
+              {
+                "name": "Schwer",
+                "icon": "🔥",
+                "effect": "breaksStreak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "mit-joker-mittlere-erfolg",
+      "base": "mit-joker",
+      "change": {
+        "path": "levels.1.effect",
+        "value": "success"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c03",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Jeden Morgen festhalten, wie das Einschlafen war.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.einschlafen-s6s3l5",
+            "revision": 1,
+            "name": "Einschlafen",
+            "symbol": "🌙",
+            "type": "good",
+            "mode": "levels",
+            "levels": [
+              {
+                "name": "Ruhig",
+                "icon": "✅",
+                "effect": "success"
+              },
+              {
+                "name": "Unruhig",
+                "icon": "⚠️",
+                "effect": "success"
+              },
+              {
+                "name": "Schwer",
+                "icon": "🔥",
+                "effect": "breaksStreak"
+              }
+            ],
+            "joker": {
+              "earnEveryDays": 7,
+              "maxOnHand": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "mit-joker-mittlere-bricht",
+      "base": "mit-joker",
+      "change": {
+        "path": "levels.1.effect",
+        "value": "breaksStreak"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c03",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Jeden Morgen festhalten, wie das Einschlafen war.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.einschlafen-s6s3l5",
+            "revision": 1,
+            "name": "Einschlafen",
+            "symbol": "🌙",
+            "type": "good",
+            "mode": "levels",
+            "levels": [
+              {
+                "name": "Ruhig",
+                "icon": "✅",
+                "effect": "success"
+              },
+              {
+                "name": "Unruhig",
+                "icon": "⚠️",
+                "effect": "breaksStreak"
+              },
+              {
+                "name": "Schwer",
+                "icon": "🔥",
+                "effect": "breaksStreak"
+              }
+            ],
+            "joker": {
+              "earnEveryDays": 7,
+              "maxOnHand": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "mit-joker-vorrat-eins",
+      "base": "mit-joker",
+      "change": {
+        "path": "joker.maxOnHand",
+        "value": 1
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/1",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c03",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "why": "Jeden Morgen festhalten, wie das Einschlafen war.",
+        "items": [
+          {
+            "kind": "tracker",
+            "itemId": "claude.einschlafen-s6s3l5",
+            "revision": 1,
+            "name": "Einschlafen",
+            "symbol": "🌙",
+            "type": "good",
+            "mode": "levels",
+            "levels": [
+              {
+                "name": "Ruhig",
+                "icon": "✅",
+                "effect": "success"
+              },
+              {
+                "name": "Unruhig",
+                "icon": "⚠️",
+                "effect": "needsGrace"
+              },
+              {
+                "name": "Schwer",
+                "icon": "🔥",
+                "effect": "breaksStreak"
+              }
+            ],
+            "joker": {
+              "earnEveryDays": 7,
+              "maxOnHand": 1
+            }
+          }
+        ]
+      }
     }
   ]
 }

@@ -5,9 +5,7 @@
   "area": "workout",
   "tool": "program_create",
   "deliverableToday": true,
-  "newFields": [
-    "bothSides"
-  ],
+  "newFields": [],
   "input": {
     "name": "Hüfte öffnen",
     "symbol": "🤸",
