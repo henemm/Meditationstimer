@@ -120,3 +120,17 @@ Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
 - **Adversary F001 bis F006** (alle LOW/INFO): belassen, im Abschlusskommentar mit Verbleib nennen. F001/F004 bei nächster Änderung am Skript mitnehmen.
 - **Abschlusskommentar #260:** D1 bis D14 einzeln (Muster: Kommentar 7582714088 an #259), Bilder `docs/artifacts/s13-kettenprobe-230/kettenprobe-workout-bilder.png` (Karte, Übung, 12×, Pause, Seitenwechsel, Hinweis nach dem Ende, Liste nach dem Schließen, nach dem Neustart) und Video über feste Commit-Adresse. Grenze nennen: Im Simulator ohne Health-Freigabe erscheint „Nicht in Health gespeichert“, der Rückblick kommt aus dem Tagebuch der App.
 - **Für #261:** Vor dem Bild nach dem Ende kurz warten; im Lauf 2 ist es mitten im Übergang aufgenommen (unscharf).
+
+## Nachträge aus der Gegenprüfung von #260 (Tech Lead, 2026-12-10)
+1. (#261) Vor jedem Bild auf den ruhenden Zustand warten; das Schlussbild von #260 war im Übergang.
+2. (#261) Auch für Gewohnheiten eine Einheit bis zum Ende mit Bild danach und Rückweg: Ändern, Zurücknehmen, Ablehnung.
+3. (#262) Ältere App mit Workout-Lieferung; Abholversuch bei nicht erreichbarem Dienst; Restfelder der Übung und zwei Zusatz-Paare; feste Mindestzahl an Tests je Klasse.
+
+## Schnitt 3 (#261): Befunde am Code (2026-12-10, Stand 3de4b7e)
+1. **Lücke im Rückblick:** `TranscriptBuilder.build` sendet weder Gewohnheiten noch Challenges. `history.challenges` ist in der echten Kette immer leer, `show`/`catalog` kennen Karten nicht; für Antworten gibt es im Schema kein Feld. AC-15 „history zeigt die gefüllte Karte“ ist heute nicht erfüllbar (geplante Runde „63-7 Abschrift“, #63 offen). In #261 nicht gebaut, als Befund geführt. PO-Entscheidung 2026-12-10: eigener Schritt #267 (läuft auf dem iMac, eigene Testdateien); #261 baut es nicht ein, verweist im Abschluss darauf und wertet diesen Teil von AC-15/AC-22 nicht als erfüllt. Spec von Henning am 2026-12-10 freigegeben.
+2. **App-Uhr:** Antworten auf Skala, Notiz, Frage-Tag, Haken und Zähler tragen die echte Zeit, nur Impuls-Tage (Blatt) und Stufen-Knöpfe die App-Uhr. Mehrtägige Verläufe also nur über Impuls-Stufenplan oder eingespielte Sitzungen.
+3. **startDate:** „+1“ ist ein Platzhalter der Paare; der Dienst nimmt nur `JJJJ-MM-TT` (UTC-Tag der Lieferung −1 bis +30). Der Test ersetzt genau diese Angabe, auch in `update.input.fields`.
+4. **Ziel meditation/workout** füllt sich nur über Health; `starte()` lehnt Health ab. Für diese Fälle Freigabe zurücksetzen, erlauben, danach wieder zurücksetzen (Muster `KetteUITestCase.start`).
+5. **Fassung 1** bleiben die fünf `zusatz-s6-bestand-*` und `s3`; alles andere verlangt Fassung 2.
+6. **Vermeiden:** Der Rückfall steht nur im Kalender-Tagesblatt (`dayDetail.habitValue.<uuid>` = `filled`), nicht in der Zeile.
+7. Erreicht heißt `challengeWeekLine_card-<itemId>` = `n/n`; das Ende einer Challenge zeigt `challengeClosingText` am Tag danach, zwei Tage danach ist die Karte weg.
