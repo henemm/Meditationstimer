@@ -96,3 +96,7 @@ Checks: 6 passed, 2 failed
 CLAUDE.md im Arbeitsstand gegen origin/main (neu, entfernt): 2	0	CLAUDE.md
 Der Vertragslauf zählt erst nach dem Commit neu; Nachweis steht bis dahin aus.
 Gescheiterter Aufbau (simuliert): Exit 2, Video und Protokolle des vollen Laufs unverändert (Prüfsummen gleich)
+
+== 7. Nachtrag nach dem Commit 004c829 (Validierung, 2026-12-10)
+Scripts/test-vertrag.sh: Exit 0, Checks: 8 passed (AC-8 und Gegenprobe 7 grün, CLAUDE.md 2 neue Zeilen). Die Aussage in Abschnitt 6, der Nachweis stehe aus, ist damit erledigt.
+Tests/release/test-234-sprache.sh: ALLE PRÜFUNGEN BESTANDEN; test-kettenprobe-auswertung.sh: 17 von 17
