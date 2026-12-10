@@ -4,6 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash, generateKeyPairSync, randomBytes, randomUUID, sign } from "node:crypto";
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { join } from "node:path";
 import pg from "pg";
@@ -326,4 +327,54 @@ test("verbindung trennen: alles des kontos weg, 401 fuer sitzung und claude-toke
   assert.equal(Number((await running.pool.query("SELECT count(*) FROM oauth_records WHERE account_id = $1 OR grant_id IN (SELECT grant_id FROM oauth_records WHERE account_id = $1)", [ids[ANNA]])).rows[0].count), Number(annaOauth));
   assert.equal((await appCall(running, anna.app.sessionToken!, "/app/deliveries/claim")).status, 200, "Sitzung des anderen Kontos gilt");
   assert.notEqual((await mcpStatus(running, anna.claude.access_token)).status, 401, "Claude-Token des anderen Kontos gilt");
+});
+
+// #267, Nachträge der Gegenprüfung: Abschriften, die die App gebaut hat (Feld für Feld belegt in HabitTranscriptTests.swift), gehen über die
+// echte Route mit Anmeldung an den Dienst, und Claude liest sie mit `history`.
+const appGenerated = (name: string): Doc =>
+  JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "Contracts", "transcript", "app-generated", name), "utf8"));
+async function verbunden(t: T) {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  const session = (await appSignIn(running, world, HENNING)).sessionToken!;
+  const claude = await mcp(t, running, (await claudeToken(running, world, HENNING)).token.access_token);
+  return { running, claude, send: (doc: Doc, token = session) => appCall(running, token, "/app/transcript", doc) };
+}
+
+test("kaputte gewohnheit: die abschrift der app kommt an, meditation und gesunde gewohnheit stehen im rueckblick", async (t) => {
+  const { claude, send } = await verbunden(t);
+  const doc = appGenerated("habits-defekt.json");
+  assert.equal((await send(doc, "falsche-sitzung")).status, 401, "ohne gültige Anmeldung nimmt die Route nichts an");
+
+  // Gegenprobe: Ginge die kaputte Gewohnheit ungefiltert hinaus, verlöre der Dienst die ganze Abschrift.
+  const ungefiltert = structuredClone(doc);
+  ungefiltert.trackers[0].progress.days[0].value = 9;
+  const abgelehnt = await send(ungefiltert);
+  assert.equal(abgelehnt.status, 400, abgelehnt.body);
+  assert.ok(!abgelehnt.body.includes("Gut geschlafen"), "Ablehnung nennt keinen Inhalt");
+
+  const stored = await send(doc);
+  assert.equal(stored.status, 204, stored.body);
+  const history = await tool(claude, "history");
+  assert.deepEqual(history.sessions.map((s: Doc) => [s.kind, s.startedAt]), [["meditation", "2026-12-07T07:00:00Z"]]);
+  assert.deepEqual(history.trackers.map((x: Doc) => [x.id, x.days]),
+    [["claude.defekt-gut", [{ date: "2026-12-07", fulfilled: true, value: 4, note: "Gut geschlafen" }]]]);
+});
+
+test("claude aendert beantwortete gewohnheiten: die naechste abschrift wird angenommen, der verlauf bleibt", async (t) => {
+  const { claude, send } = await verbunden(t);
+  const doc = appGenerated("habits-geaendert.json");
+
+  // Gegenprobe: Trüge die Abschrift die neuen Stufen zu den alten Tagen, lehnte der Dienst sie ab.
+  const neueStufen = structuredClone(doc);
+  neueStufen.trackers[0].levels = [{ name: "Leicht", icon: "✅", effect: "success" }, { name: "Zäh", icon: "⚠️", effect: "needsGrace" }];
+  assert.equal((await send(neueStufen)).status, 400);
+
+  const stored = await send(doc);
+  assert.equal(stored.status, 204, stored.body);
+  const history = await tool(claude, "history");
+  assert.deepEqual(history.trackers.map((x: Doc) => [x.name, x.days]), [
+    ["Einschlafen neu", [{ date: "2026-12-06", fulfilled: false, level: "Unruhig" }, { date: "2026-12-07", fulfilled: true, level: "Ruhig" }]],
+    ["Morgen-Check", [{ date: "2026-12-07", fulfilled: true, value: 4, note: "Montag gut" }, { date: "2026-12-08", fulfilled: true, value: 2 }]],
+  ]);
 });

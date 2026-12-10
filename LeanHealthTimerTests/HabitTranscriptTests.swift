@@ -450,6 +450,61 @@ final class HabitTranscriptTests: XCTestCase {
         for geheim in ["Montag gut", "Dienstag müde"] { XCTAssertFalse(text.contains(geheim), "Antwort '\(geheim)' ging mit") }
     }
 
+    // MARK: - Nachtraege aus der Gegenpruefung (Tech Lead, #267): Dateien, die server/test/anmeldung.test.ts an den echten Dienst schickt
+
+    /// Verhalten (Nachtrag AC-11): Kaputte Gewohnheiten (leerer Kartentext, sechs Stufen, unzulaessige Kennung) und ein unzulaessiger
+    /// Skalenwert entfallen einzeln; die gesunde Gewohnheit und die Meditation stehen in der Abschrift. Feld fuer Feld habits-defekt.json.
+    func testKaputteGewohnheitNimmtDieMeditationNichtMit() throws {
+        try nimmAn([skala("claude.defekt-gut"), skala("claude.defekt-text", "Ohne Text"), skala("claude.defekt-kennung", "Kennung"),
+                    item("claude.defekt-stufen", "Sechs Stufen", ["mode": "levels", "levels": [
+                        ["name": "Ja", "icon": "✅", "effect": "success"], ["name": "Nein", "icon": "🔥", "effect": "breaksStreak"]] as [Json]])])
+        let gut = try tracker("claude.defekt-gut")
+        antworte(gut, "2026-12-07T20:00:00+01:00", level: 4, note: "Gut geschlafen")
+        roh(gut, date("2026-12-06T20:00:00+01:00"), value: 9, note: "unzulaessiger Wert")
+        let ohneText = try tracker("claude.defekt-text"), kennung = try tracker("claude.defekt-kennung")
+        var a = try XCTUnwrap(ohneText.claudeOrigin), b = try XCTUnwrap(kennung.claudeOrigin)
+        a.card?.text = "  \n "
+        ohneText.claudeOrigin = a
+        b.itemId = "claude.UNGUELTIG!"
+        kennung.claudeOrigin = b
+        try tracker("claude.defekt-stufen").levels = (0..<6).map {
+            TrackerLevel(id: $0, key: "k\($0)", icon: "✅", labelKey: "Stufe \($0)", streakEffect: .success)
+        }
+        let meditation = SessionDiaryEntry(id: UUID(), startedAt: date("2026-12-07T08:00:00+01:00"), kind: .meditation, programId: nil,
+                                           durationSeconds: 600, completed: true, rating: nil, note: nil)
+        let ist = try wurzel(baue(alleTracker(), now: "2026-12-08T09:00:00+01:00", diary: [meditation]))
+        XCTAssertEqual(alleTracker().count, 4, "Testaufbau: drei kaputte und eine gesunde Gewohnheit")
+        XCTAssertEqual(unterschiede(normal(ist), normal(try datei("transcript/app-generated/habits-defekt.json"))), [])
+    }
+
+    /// Verhalten (Nachtrag AC-12): Aendert Claude Stufen, Art, Rhythmus oder Notizfeld einer beantworteten Gewohnheit, bleiben alle
+    /// Tage mit ihren Stufen und Werten, und die Abschrift passt zu sich selbst. Feld fuer Feld habits-geaendert.json.
+    func testAendernVonStufenArtUndRhythmusBehaeltDenVerlauf() throws {
+        func stufen(_ namen: [String]) -> [Json] {
+            zip(namen, [("✅", "success"), ("⚠️", "needsGrace"), ("🔥", "breaksStreak")]).map { ["name": $0, "icon": $1.0, "effect": $1.1] }
+        }
+        try nimmAn([item("claude.geaendert-stufen", "Einschlafen", symbol: "🌙",
+                         ["mode": "levels", "dayStartHour": 4, "levels": stufen(["Ruhig", "Unruhig", "Schwer"])]),
+                    skala("claude.geaendert-skala")])
+        let s = try tracker("claude.geaendert-stufen"), k = try tracker("claude.geaendert-skala")
+        s.displayOrder = 1
+        k.displayOrder = 2
+        logge(s, "2026-12-06T22:00:00+01:00", value: 1)
+        logge(s, "2026-12-07T22:00:00+01:00", value: 0)
+        antworte(k, "2026-12-07T20:00:00+01:00", level: 4, note: "Montag gut")
+        antworte(k, "2026-12-08T20:00:00+01:00", level: 2)
+
+        // Erst andere Stufen, dann sogar eine andere Art: die App behaelt Art und Stufen, nur Name und Karte aendern sich.
+        for neu in [["mode": "levels", "levels": stufen(["Leicht", "Zäh"])], ["mode": "counter", "dailyGoal": 3]] as [Json] {
+            try nimmAn([item("claude.geaendert-stufen", "Einschlafen neu", rev: 2, symbol: "🌙", neu),
+                        item("claude.geaendert-skala", "Morgen-Check", rev: 2, symbol: "😴",
+                             ["text": "Wie erholt bist du aufgewacht?", "answer": ["type": "scale", "note": false] as Json,
+                              "fulfilled": ["rule": "entered"] as Json])], now: "2026-12-09T07:00:00Z")
+            let ist = try wurzel(baue(alleTracker(), now: "2026-12-09T09:00:00+01:00"))
+            XCTAssertEqual(unterschiede(normal(ist), normal(try datei("transcript/app-generated/habits-geaendert.json"))), [])
+        }
+    }
+
     // MARK: - AC-6: Eigene und eingebaute Gewohnheiten nie mit Eintraegen
 
     /// Verhalten (AC-6): Eigene und eingebaute Gewohnheiten gehen nur mit Kennung, Name, Symbol, Art und Einstellungen mit,

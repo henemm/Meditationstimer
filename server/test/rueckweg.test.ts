@@ -312,6 +312,12 @@ test("Nach Mitternacht: Tag +1 wird angenommen, +2 abgelehnt; Rückblick ohne Ze
   assert.equal(result.range.from, "2026-11-10");
   assert.deepEqual(result.trackers[0].days, [{ date: "2026-12-10", fulfilled: true, value: 4, note: "Ruhig." }]);
   assert.equal(result.challenges[0].day, 2, "Stufenplan: heute ist der 10.12.");
+  // Gegenprobe: nach UTC wäre „heute“ noch der 9.12.; dieselben Vergleiche fallen dann durch.
+  for (const [ist, falsch] of [[result.range.to, "2026-12-09"], [result.challenges[0].day, 1], [result.trackers[0].days, falsify(result.trackers[0].days)]]) {
+    assert.throws(() => assert.deepEqual(ist, falsch), assert.AssertionError);
+  }
+  const utcTag = history(base(night, { challenges: [{ ...plan, progress: { days: plan.progress.days.slice(0, 1), extendedBy: 0 } }] }));
+  assert.equal(utcTag.range.to, "2026-12-09", "ohne gemeldeten deutschen Tag bleibt es beim UTC-Tag: der Vergleich hängt am gemeldeten Tag");
   rejected(base(night, { trackers: [card("2026-12-11")] }), "Tag +2 an der Gewohnheit");
   const planTwo = structuredClone(plan);
   planTwo.progress.days.push({ date: "2026-12-11", status: "open" });
@@ -386,4 +392,21 @@ test("completed (Ziel-Stufe): mit Verlängerung am bisherigen letzten Tag falsch
 
 test("completed (Ziel-Stufe): am Folgetag auch mit 4 von 5 wahr", () => {
   assert.equal(completedOf(goalPlanDoc({ met: 4, today: "2026-12-10" })), true);
+});
+
+// Gegenprobe zu completed: genau eine geänderte Angabe kippt den Wert, in beide Richtungen; ein fester Wert bestünde das nie.
+test("Gegenprobe completed: je eine geänderte Angabe kippt wahr zu falsch", () => {
+  const plan = { start: "2026-12-07", days: 3, through: "2026-12-09", last: "done", today: "2026-12-09" };
+  const ziel = { met: 5, today: "2026-12-09" };
+  assert.equal(completedOf(planDoc(plan)), true);
+  assert.equal(completedOf(goalPlanDoc(ziel)), true);
+  const gekippt: [string, Doc][] = [
+    ["letzter Tag offen", planDoc({ ...plan, last: "open" })], ["ein Tag länger", planDoc({ ...plan, days: 4 })],
+    ["um einen Tag verlängert", planDoc({ ...plan, extendedBy: 1 })],
+    ["Ziel einmal verfehlt", goalPlanDoc({ ...ziel, met: 4 })], ["Ziel-Stufe verlängert", goalPlanDoc({ ...ziel, extendedBy: 1 })],
+  ];
+  for (const [label, doc] of gekippt) {
+    assert.equal(completedOf(doc), false, label);
+    assert.throws(() => assert.equal(completedOf(doc), true), assert.AssertionError, `${label}: falscher Erwartungswert wurde nicht erkannt`);
+  }
 });
