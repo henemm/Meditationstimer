@@ -28,7 +28,7 @@ struct LevelSelectionView: View {
         self.onSave = onSave
         self._isExpanded = State(initialValue: initiallyExpanded)
     }
-    @State private var selectedDate = Date()
+    @State private var selectedDate = AppClock.now
     @State private var isLogging = false
     @State private var errorMessage: String?
 
@@ -185,7 +185,7 @@ struct LevelSelectionView: View {
     private var subtitleText: String {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
-        return formatter.string(from: Date())
+        return formatter.string(from: AppClock.now)
     }
 
     /// Calculate compact sheet height based on number of levels
@@ -205,7 +205,7 @@ struct LevelSelectionView: View {
         errorMessage = nil
 
         // Use selected date if expanded, otherwise today
-        let dateToLog = isExpanded ? selectedDate : Date()
+        let dateToLog = isExpanded ? selectedDate : AppClock.now
 
         // Log entry with level ID as value and selected timestamp
         // When calendar picker is used (isExpanded), bypass cutoffHour so the explicit date is kept

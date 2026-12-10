@@ -93,13 +93,13 @@ enum TranscriptBuilder {
                         "streaks": ["meditation": streak(streaks.meditation), "workout": streak(streaks.workout)]],
         ]
         guard let trackers else { return encode(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
-        var data = Data()
         for window in [90, 30, 7, 0] {   // #267 AC-12: nur das Tagefenster der Gewohnheiten schrumpft, nie die Sitzungen
             root["trackers"] = HabitTranscript.items(trackers, now: now, calendar: calendar, window: window)
-            data = encode(root)
-            if data.count < maxBytes { break }
+            let data = encode(root)
+            if data.count < maxBytes { return data }
         }
-        return data
+        root["trackers"] = nil   // passt es auch ohne Tage nicht, gehen Meditation und Workout allein hinaus
+        return encode(root)
     }
 
     /// Grenze des Dienstes fuer eine Abschrift (256 KiB).

@@ -418,14 +418,14 @@ extension Tracker {
     func successDays(from: Date, to: Date, calendar: Calendar = .current) -> Set<Date> {
         let calculator = StreakCalculator(calendar: calendar), assignment = effectiveDayAssignment
         let byDay = Dictionary(grouping: logs.sorted { $0.timestamp < $1.timestamp }) {
-            assignment.assignedDay(for: $0.timestamp, calendar: calendar)
+            calendar.startOfDay(for: assignment.assignedDay(for: $0.timestamp, calendar: calendar))
         }
         var result = Set<Date>(), day = calendar.startOfDay(for: from)
         while day <= to {
             if calculator.evaluateDayOutcome(logs: byDay[day] ?? [], valueType: effectiveValueType,
                                              successCondition: effectiveSuccessCondition) == .success { result.insert(day) }
             guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
-            day = next
+            day = calendar.startOfDay(for: next)   // #267: Zeitumstellung um Mitternacht (z. B. Azoren)
         }
         return result
     }
@@ -812,7 +812,10 @@ final class StreakCalculator {
             guard case .integer(let goal) = valueType, let goal = goal else {
                 return logs.isEmpty ? .noData : .success
             }
-            let total = logs.compactMap { $0.value }.reduce(0, +)
+            let total = logs.compactMap { $0.value }.reduce(0) { sum, value in   // #267: kein Absturz bei riesigen Werten
+                let (next, overflow) = sum.addingReportingOverflow(value)
+                return overflow ? (value > 0 ? .max : .min) : next
+            }
             return total >= goal ? .success : .noData
         case .levelMatches:
             guard case .levels(let levels) = valueType,

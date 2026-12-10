@@ -201,6 +201,9 @@ final class HabitTranscriptTests: XCTestCase {
         case let (a as String, b as String):
             return a == b ? [] : ["\(pfad): '\(a)' statt '\(b)'"]
         case let (a as NSNumber, b as NSNumber):
+            // F007: Wahrheitswerte und Zahlen sind verschieden (`true` ist nicht `1`)
+            let aBool = CFGetTypeID(a) == CFBooleanGetTypeID(), bBool = CFGetTypeID(b) == CFBooleanGetTypeID()
+            if aBool != bBool { return ["\(pfad): \(a) statt \(b) (Wahrheitswert gegen Zahl)"] }
             return a == b ? [] : ["\(pfad): \(a) statt \(b)"]
         default:
             return ["\(pfad): \(String(describing: ist)) statt \(String(describing: soll))"]
@@ -681,5 +684,118 @@ final class HabitTranscriptTests: XCTestCase {
         XCTAssertNil(ohne["trackers"], "ohne Parameter kein Schluessel trackers")
         let leer = try wurzel(baue([], now: "2026-12-08T09:00:00+01:00"))
         XCTAssertEqual((leer["trackers"] as? [Any])?.count, 0, "leere Liste statt fehlendem Schluessel")
+    }
+
+    // MARK: - Befunde der unabhaengigen Pruefung (F001, F002, F006, F007)
+
+    private static let azoren: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Atlantic/Azores")!
+        c.locale = Locale(identifier: "de_DE")
+        c.firstWeekday = 2
+        return c
+    }()
+
+    /// Verhalten (F007): Der Vergleich unterscheidet Wahrheitswerte von Zahlen und meldet gleiche Werte nicht.
+    func testVergleichUnterscheidetWahrheitswertVonZahl() {
+        let wahr = normal(["x": true] as Json), eins = normal(["x": 1] as Json)
+        XCTAssertFalse(unterschiede(wahr, eins).isEmpty, "true und 1 gelten als gleich")
+        XCTAssertFalse(unterschiede(eins, wahr).isEmpty, "1 und true gelten als gleich")
+        XCTAssertEqual(unterschiede(wahr, normal(["x": true] as Json)), [])
+        XCTAssertEqual(unterschiede(eins, normal(["x": 1] as Json)), [])
+    }
+
+    /// Verhalten (F001): Auf den Azoren faellt die Mitternacht am 29.03. in die Sommerzeit-Luecke; eine Ja/Nein-Gewohnheit von
+    /// Claude mit Eintrag an jedem Tag hat im Fenster 30 an jedem Tag `fulfilled: true`, lueckenlos und ohne doppelte Tage.
+    func testSommerzeitLueckeAzorenJaNeinJederTagErfuellt() throws {
+        let cal = Self.azoren
+        let jetzt = "2026-04-10T12:00:00Z"
+        try nimmAn([item("claude.azoren-janein", "Dehnen", symbol: "🤸", ["mode": "yesNo"])])
+        let t = try tracker("claude.azoren-janein")
+        let heute = date(jetzt)
+        for k in 0..<45 { roh(t, cal.date(byAdding: .day, value: -k, to: heute)!, value: nil, note: nil) }
+        let liste = HabitTranscript.items(alleTracker(), now: heute, calendar: cal, window: 30)
+        let tageListe = tage(eintrag(liste, "claude.azoren-janein"))
+        let f = DateFormatter()
+        f.calendar = cal; f.timeZone = cal.timeZone; f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        let erwartet = (0..<30).reversed().map { f.string(from: cal.date(byAdding: .day, value: -$0, to: heute)!) }
+        let ist = tageListe.compactMap { $0["date"] as? String }
+        XCTAssertEqual(ist.count, Set(ist).count, "Tage sind nicht eindeutig: \(ist)")
+        XCTAssertEqual(ist, erwartet, "Tage lueckenlos von 2026-03-12 bis 2026-04-10")
+        XCTAssertTrue(ist.contains("2026-03-29"), "der Tag der Zeitumstellung fehlt")
+        XCTAssertEqual(tageListe.map { $0["fulfilled"] as? Bool }, Array(repeating: true, count: 30), "nicht jeder Tag ist erfuellt")
+    }
+
+    /// Verhalten (F001): `Tracker.successDays` liefert auch ueber die Sommerzeit-Luecke der Azoren genau die Tage mit Eintrag,
+    /// jeder als `startOfDay` des Kalenders.
+    func testSuccessDaysAzorenLieferStartOfDay() {
+        let cal = Self.azoren
+        let heute = date("2026-04-10T12:00:00Z")
+        let t = eigener("Dehnen", mode: .yesNo)
+        for k in 0..<45 { roh(t, cal.date(byAdding: .day, value: -k, to: heute)!, value: nil, note: nil) }
+        let von = cal.date(byAdding: .day, value: -20, to: heute)!
+        let erwartet = Set((0...20).map { cal.startOfDay(for: cal.date(byAdding: .day, value: -$0, to: heute)!) })
+        let tageMenge = t.successDays(from: von, to: heute, calendar: cal)
+        XCTAssertEqual(tageMenge.count, 21, "ein Erfolgstag je Tag, auch am 29.03.")
+        XCTAssertEqual(tageMenge, erwartet, "gelieferte Tage sind nicht alle startOfDay")
+        XCTAssertTrue(tageMenge.allSatisfy { $0 == cal.startOfDay(for: $0) })
+    }
+
+    /// Verhalten (F001): Beginnt die Woche am Tag der Sommerzeit-Luecke (Azoren, Wochenbeginn Sonntag, 29.03.), zaehlen die
+    /// Antworten von Sonntag, Montag und Dienstag alle: Wochenstand 3 von 3 ab dem 29.03.
+    func testWochenstandAzorenWochenbeginnAmSprungtag() throws {
+        var cal = Self.azoren
+        cal.firstWeekday = 1
+        try nimmAn([skala("claude.azoren-woche")])
+        let t = try tracker("claude.azoren-woche")
+        for tag in ["2026-03-29", "2026-03-30", "2026-03-31"] { antworte(t, "\(tag)T12:00:00Z", level: 4, calendar: cal) }
+        let e = eintrag(items(now: "2026-03-31T20:00:00Z", calendar: cal), "claude.azoren-woche")
+        XCTAssertEqual(tage(e).compactMap { $0["date"] as? String }, ["2026-03-29", "2026-03-30", "2026-03-31"])
+        let woche = try XCTUnwrap((e["progress"] as? Json)?["week"] as? Json)
+        XCTAssertEqual(woche["start"] as? String, "2026-03-29")
+        XCTAssertEqual(woche["met"] as? Int, 3)
+        XCTAssertEqual(woche["of"] as? Int, 3)
+    }
+
+    /// Verhalten (F006): Ein Zaehler mit zwei Eintraegen nahe Int.max stuerzt nicht ab; der Tageswert ist hoechstens 100000.
+    func testZaehlerNaheIntMaxStuerztNichtUndKappt() throws {
+        try nimmAn([item("claude.zaehler-riesig", "Wasser", symbol: "💧", ["mode": "counter", "dailyGoal": 4])])
+        let t = try tracker("claude.zaehler-riesig")
+        roh(t, date("2026-12-07T09:00:00+01:00"), value: Int.max, note: nil)
+        roh(t, date("2026-12-07T10:00:00+01:00"), value: Int.max - 5, note: nil)
+        let e = eintrag(items(now: "2026-12-08T09:00:00+01:00"), "claude.zaehler-riesig")
+        XCTAssertEqual(tage(e).compactMap { $0["value"] as? Int }, [100_000])
+    }
+
+    /// Verhalten (F002): Passt die Abschrift auch ohne Tage der Gewohnheiten nicht unter 262144 Byte, fehlt der Schluessel
+    /// `trackers` ganz und alle 1000 Sitzungen bleiben. Die Testdaten sind nachweislich mit Fenster 0 zu gross.
+    func testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben() throws {
+        for block in 0..<5 {
+            try nimmAn((0..<10).map {
+                skala(String(format: "claude.riesig-%02d", block * 10 + $0), String(repeating: "🙂", count: 36) + String(format: "%04d", block * 10 + $0), rhythm: true)
+            })
+        }
+        for t in alleTracker() {
+            var herkunft = try XCTUnwrap(t.claudeOrigin)
+            herkunft.card?.text = String(repeating: "🙂", count: 300)
+            t.claudeOrigin = herkunft
+            t.icon = String(repeating: "🙂", count: 16)
+        }
+        let jetzt = date("2026-12-08T12:00:00+01:00")
+        let diary = (0..<1000).map { i in
+            SessionDiaryEntry(id: UUID(), startedAt: jetzt.addingTimeInterval(-600 - Double(i) * 2000), kind: .meditation, programId: nil,
+                              durationSeconds: 86_400, completed: true, rating: .tooHard, note: String(repeating: "n", count: 200))
+        }
+        let ohne = baue(nil, now: "2026-12-08T12:00:00+01:00", diary: diary)
+        let items0 = HabitTranscript.items(alleTracker(), now: jetzt, calendar: Self.berlin, window: 0)
+        XCTAssertEqual(items0.count, 50, "alle 50 groessten Gewohnheiten")
+        let items0Data = try JSONSerialization.data(withJSONObject: items0, options: [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes])
+        XCTAssertGreaterThan(ohne.count + items0Data.count, 262_144,
+                             "Testdaten zu klein: Abschrift ohne trackers \(ohne.count) + Gewohnheiten mit Fenster 0 \(items0Data.count)")
+
+        let data = baue(alleTracker(), now: "2026-12-08T12:00:00+01:00", diary: diary)
+        let root = try wurzel(data)
+        XCTAssertNil(root["trackers"], "Schluessel trackers muss ganz fehlen, wenn auch Fenster 0 nicht passt")
+        XCTAssertEqual(((root["history"] as? Json)?["sessions"] as? [Json])?.count, 1000, "Sitzungen bleiben alle")
     }
 }

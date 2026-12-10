@@ -111,4 +111,25 @@ final class AppClockGateTests: XCTestCase {
         XCTAssertTrue(syncKopf.contains("AppClock.now"), "ClaudeSync: Vorgabe der Uhr ist nicht AppClock.now")
         XCTAssertFalse(syncKopf.contains("Date.init"), "ClaudeSync: Vorgabe der Uhr ist noch Date.init")
     }
+
+    /// Verhalten (AC-8, F003): `todayLogs`, `todayTotal` und `quickLog` rechnen mit dem Tag der festen App-Uhr, nie mit `Date()`;
+    /// `LevelSelectionView` liest die Zeit nur ueber `AppClock.now` (Vorgabe des Datums, Untertitel, Schreibweg der Stufe).
+    func testTagesabfragenUndStufenAuswahlNutzenAppClock() throws {
+        let manager = try quelle("Services/TrackerManager.swift")
+        let heute = try rumpf(manager, ab: "func todayLogs(")
+        XCTAssertTrue(heute.contains("AppClock.now"), "todayLogs: nutzt nicht AppClock.now")
+        XCTAssertFalse(heute.contains("Date()"), "todayLogs: liest die echte Zeit (Date())")
+        for funktion in ["func todayTotal(", "func quickLog("] {
+            let text = try rumpf(manager, ab: funktion)
+            XCTAssertFalse(text.contains("Date()"), "\(funktion): liest die echte Zeit (Date())")
+            XCTAssertFalse(text.contains("Date.now"), "\(funktion): liest die echte Zeit (Date.now)")
+        }
+        XCTAssertTrue(try rumpf(manager, ab: "func todayTotal(").contains("todayLogs("), "todayTotal rechnet nicht ueber todayLogs")
+
+        let stufen = try quelle("Meditationstimer iOS/Tracker/LevelSelectionView.swift")
+        let schreiben = try rumpf(stufen, ab: "private func logLevel(")
+        XCTAssertTrue(schreiben.contains("AppClock.now"), "LevelSelectionView.logLevel: schreibt nicht mit AppClock.now")
+        XCTAssertFalse(schreiben.contains("Date()"), "LevelSelectionView.logLevel: liest die echte Zeit (Date())")
+        XCTAssertFalse(stufen.contains("Date()"), "LevelSelectionView: liest irgendwo noch die echte Zeit (Date())")
+    }
 }

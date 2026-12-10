@@ -160,7 +160,9 @@ enum HabitTranscript {
     private static func values(_ t: Tracker, _ entries: [TrackerLog]) -> Item? {
         switch t.trackingMode {
         case .yesNo: return [:]
-        case .counter: return ["value": Rules.clamp(entries.compactMap(\.value).reduce(0, +), 0, 100_000)]
+        case .counter:
+            let sum = entries.compactMap(\.value).reduce(0) { $0 + Rules.clamp($1, -100_000, 100_000) }   // nie Ueberlauf
+            return ["value": Rules.clamp(sum, 0, 100_000)]
         case .awareness, .avoidance: return ["value": Rules.clamp(entries.count, 0, 100_000)]
         case .levels:
             guard let level = t.levels?.first(where: { $0.id == entries.last?.value }),

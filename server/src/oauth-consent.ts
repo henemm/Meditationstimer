@@ -53,7 +53,7 @@ function page(host: string, uid: string): string {
 <li>Übungen, Workout-Programme und Atemübungen liefern, eigene Lieferungen ändern und zurückziehen</li>
 <li>Bausteinwünsche melden</li>
 <li>deinen Verlauf der letzten 90 Tage lesen: Einheiten, Dauer, Rückmeldung nach dem Training und Serien</li>
-<li>deine Gewohnheiten lesen: Name und Art; bei Gewohnheiten und Stufenplänen, die ${who} geliefert hat, auch deine Antworten, Notizen und den Stand</li></ul>
+<li>deine Gewohnheiten lesen: Name, Symbol, Art und Einstellungen; bei Gewohnheiten und Stufenplänen, die ${who} geliefert hat, auch deine Antworten, Notizen und den Stand</li></ul>
 <p class="no">Nicht möglich: etwas starten oder eintragen, deine eigenen Inhalte ändern oder löschen. Einträge in deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann ${who} nicht lesen.</p>
 <p class="no">Du kannst den Zugriff jederzeit in ${who} beenden. „Verbindung trennen“ in der App löscht alles, was der Dienst von dir hat.</p>
 <form method="post" action="${action}/confirm"><button class="yes" type="submit">Zulassen</button></form>

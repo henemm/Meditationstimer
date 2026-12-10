@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-267-rueckmeldung-gewohnheiten.md
-spec_sha256: 62d5e66c7b0673039ccc7b09581b63e0827de39c595cf7d312bc5e030f7abbd3
-spec_frozen_sha256: 835077d1d4902e3999202cd0e05e2a8c0462da8a6534aacb7dc43768fa8d02ed
+spec_sha256: 37180a27d359974f2a949d3fc9f40074342c61b48d25de9e5ec762ffa9e5d73e
+spec_frozen_sha256: 0fcfcf52a0284863a2b66ffca3bc86510f3fa4fc91bd98d850c28ca27fdd244c
 ---
 
 # PO-Briefing: feat-267-rueckmeldung-gewohnheiten
@@ -24,8 +24,8 @@ Automatische Tests und Kettenproben am lokalen Dienst, je mit absichtlich falsch
 
 ## Kritische Anmerkungen
 
-- Zusätzlich: Namen und Art auch eigener Gewohnheiten gehen an Claude; die Zustimmungsseite wird neu formuliert, Altverbindungen sehen sie nicht.
-- Lieferung in drei Durchgängen; bis zum zweiten kommt der Stand erst beim Öffnen, Stufenpläne erst im dritten.
+- Zustimmungsseite des Dienstes wird neu formuliert (Symbol, Einstellungen, Antworten werden lesbar); bestehende Verbindungen sehen sie erst nach neuer Verbindung.
+- Bei sehr großem Inhalt zeigt der Rückblick weniger als 90 Tage; Lieferung in drei Durchgängen, Stufenpläne erst im dritten.
 
 ## Freigabe-Frage
 

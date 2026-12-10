@@ -801,7 +801,7 @@ test("zustimmung: nennt die gelesenen Gewohnheiten wörtlich und behauptet nicht
   const page = await raw(running.url, c.path, { headers: { cookie: c.cookie } });
   assert.equal(page.status, 200);
   const text = page.body.replace(/\s+/g, " ");
-  const reads = "deine Gewohnheiten lesen: Name und Art; bei Gewohnheiten und Stufenplänen, die claude.ai geliefert hat, auch deine Antworten, Notizen und den Stand";
+  const reads = "deine Gewohnheiten lesen: Name, Symbol, Art und Einstellungen; bei Gewohnheiten und Stufenplänen, die claude.ai geliefert hat, auch deine Antworten, Notizen und den Stand";
   const cannot = "Einträge in deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann claude.ai nicht lesen.";
   assert.ok(text.includes(`<li>${reads}</li>`), "Punkt unter „kann in deinem Namen“ fehlt oder steht nicht in der Liste");
   assert.ok(text.indexOf(reads) < text.indexOf("Nicht möglich"), "der neue Punkt gehört über „Nicht möglich“");

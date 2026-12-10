@@ -90,7 +90,7 @@ Antwort (JSON):
 
 `overview` meldet zusätzlich `history_missing`, wenn die Abschrift Fassung 1 ist (Meldung nach den bisherigen).
 Die Server-Anweisung nennt `history` bei den Lesewerkzeugen. Die Zustimmungsseite (B2b) nennt zusätzlich „deinen Verlauf der
-letzten 90 Tage lesen: Einheiten, Dauer, Rückmeldung nach dem Training und Serien“, seit #267 außerdem „deine Gewohnheiten lesen: Name und Art; bei Gewohnheiten und
+letzten 90 Tage lesen: Einheiten, Dauer, Rückmeldung nach dem Training und Serien“, seit #267 außerdem „deine Gewohnheiten lesen: Name, Symbol, Art und Einstellungen; bei Gewohnheiten und
 Stufenplänen, die <Antragsteller> geliefert hat, auch deine Antworten, Notizen und den Stand“ und unter „Nicht möglich“: „Einträge in
 deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann <Antragsteller> nicht lesen.“
 

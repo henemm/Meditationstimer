@@ -102,7 +102,7 @@ Tage sind aufsteigend, eindeutig, höchstens 90 Tage alt. `fulfilled` folgt ders
 
 Die Seite sagt heute „Tracker-Einträge, Stimmung, Notizen … kann … nicht lesen“. Das stimmt danach nicht mehr. Neu, wörtlich:
 
-- Zusätzlicher Punkt unter „kann in deinem Namen“: „deine Gewohnheiten lesen: Name und Art; bei Gewohnheiten und Stufenplänen, die ${who} geliefert hat, auch deine Antworten, Notizen und den Stand“
+- Zusätzlicher Punkt unter „kann in deinem Namen“: „deine Gewohnheiten lesen: Name, Symbol, Art und Einstellungen; bei Gewohnheiten und Stufenplänen, die ${who} geliefert hat, auch deine Antworten, Notizen und den Stand“
 - Unter „Nicht möglich“: „Einträge in deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann ${who} nicht lesen.“
 
 ## Acceptance Criteria
@@ -120,7 +120,7 @@ AC-1 bis AC-10 tragen die Nummern aus dem Issue; AC-11 bis AC-16 sind aus der An
 - **AC-9:** (kein Falsch-Grün, D1 bis D3) GIVEN jede Kette aus AC-3 bis AC-5 WHEN derselbe Vergleich gegen einen absichtlich falschen Erwartungswert läuft THEN schlägt er nachweislich fehl; die Läufe haben keine stille Wiederholung, melden eine feste Testzahl ohne Übersprungene, und die Protokolle des letzten grünen Laufs liegen unter `DOCS/artifacts/feat-267-rueckmeldung-gewohnheiten/`.
 - **AC-10:** (Datenschutz, D1 und D3) GIVEN Einträge mit Auslöser, Ort, Uhrzeit und Notiz an einer Gewohnheit, die keine Karte ist, sowie Minuten aus Health WHEN die App ihre Abschrift baut THEN kommt nichts davon darin vor; hinaus geht nur, was im Abschnitt „Was hinausgeht“ steht, und die Zustimmungsseite sagt das wörtlich wie oben.
 - **AC-11:** (eine Einzelheit verdirbt nie alles, D1 und D3) GIVEN ein Name, Symbol, eine Stufe oder ein Stufenplan, den der Dienst ablehnen würde WHEN die App ihre Abschrift baut THEN bereinigt sie diese Einzelheit, ersetzt ein unzulässiges Symbol durch ein neutrales oder lässt nur diesen Eintrag weg; die Abschrift bleibt gültig und Meditation und Workout kommen an.
-- **AC-12:** (Größe, D1) GIVEN der größtmögliche Inhalt (50 Gewohnheiten, je 90 Tage mit längster Notiz, dazu 1000 Sitzungen) WHEN die App ihre Abschrift baut THEN bleibt sie unter der Grenze des Dienstes von 256 KiB, indem sie das Tagefenster der Gewohnheiten von 90 auf 30, 7 und zuletzt 0 Tage verkürzt; Sitzungen werden dafür nie gekürzt.
+- **AC-12:** (Größe, D1) GIVEN der größtmögliche Inhalt (50 Gewohnheiten, je 90 Tage mit längster Notiz, dazu 1000 Sitzungen) WHEN die App ihre Abschrift baut THEN bleibt sie unter der Grenze des Dienstes von 256 KiB, indem sie das Tagefenster der Gewohnheiten von 90 auf 30, 7 und zuletzt 0 Tage verkürzt; Sitzungen werden dafür nie gekürzt. Reicht auch das nicht, fehlt `trackers` in dieser Abschrift ganz, damit Meditation und Workout ankommen.
 - **AC-13:** (nach Mitternacht, D1) GIVEN es ist in Deutschland 00:30 Uhr und der UTC-Tag noch der Vortag WHEN eine Karte beantwortet und die Abschrift gesendet wird THEN nimmt der Dienst sie an, und der Rückblick ohne Zeitraumangabe zeigt die Antwort unter dem deutschen Tag; ein Tag, der zwei Tage nach dem UTC-Tag liegt, wird abgelehnt.
 - **AC-14:** (kein verlorener Durchlauf, D2) GIVEN ein Abgleich läuft gerade WHEN in dieser Zeit mehrere Antworten gespeichert werden THEN folgt genau ein weiterer Durchlauf mit allen Antworten; zwei Abschriften in derselben Sekunde tragen aufsteigende Zeitpunkte, sodass der Dienst die spätere nicht verwirft; ein Durchlauf ohne neue Lieferung löst keinen weiteren aus.
 - **AC-15:** (antworten und App sofort verlassen, D2) GIVEN eine Antwort wird gegeben WHEN die App unmittelbar danach in den Hintergrund geht THEN fordert sie Hintergrundzeit an und die Antwort steht ohne erneutes Öffnen am Dienst.
@@ -222,3 +222,4 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 ## Changelog
 
 - 2026-12-10: erstellt
+- 2026-12-10: nach der unabhängigen Prüfung D1: Zustimmungstext nennt auch Symbol und Einstellungen (die App sendet sie), letzte Stufe der Größengrenze ergänzt
