@@ -130,9 +130,8 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 ./Scripts/run-uitests.sh                            # Alle UI Tests
 ./Scripts/run-uitests.sh Klasse/testMethodName      # Einzelner Test — IMMER mit Klasse!
 ./Scripts/run-uitests.sh Klasse/                    # Ganze Klasse (Schrägstrich am Ende, #155)
+./Scripts/kettenprobe.sh [Klasse/[testMethode]]     # Kettenprobe (#259): Werkzeug → lokaler Dienst → App → Rückmeldung; nimmt die Sperren selbst
 ```
-
-**Kettenprobe (#259):** `./Scripts/kettenprobe.sh [Klasse/[testMethode]]` fährt Claudes Werkzeug → lokaler Dienst → App → Rückmeldung (Wegwerf-Postgres, Prüfdienst, Video, Auswertung). Das Skript nimmt die rechnerweiten Sperren selbst; Protokolle und Video unter `DOCS/artifacts/s13-kettenprobe-230/`.
 
 ### Startargumente für UI-Tests
 

@@ -147,7 +147,8 @@ lauf_begleiten() {
 
 video_pruefen() {
   local groesse
-  groesse=$(wc -c <"$1" 2>/dev/null || echo 0)
+  [ -f "$1" ] || return 1
+  groesse=$(wc -c <"$1")
   [ "$groesse" -ge "$VIDEO_MIN_BYTES" ]
 }
 
@@ -202,10 +203,12 @@ main() {
   if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „iPhone 17 Pro“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
   sperren_nehmen "$warten" || return 2
   ende=$((SECONDS + grenze * 60))
+  # Scheitert der Aufbau, bleiben die Belege des letzten Laufs unberührt; das Protokoll dazu steht dann in „…-dienst.neu“.
+  dienst_starten "$ziel/$name-dienst.neu" || return 2
   # Nie alte Belege auswerten.
   rm -f "$XCUITEST_LOG" "$video" "$ziel/$name"-*.log
   if [ -e "$XCUITEST_LOG" ]; then echo "Abbruch: altes Protokoll $XCUITEST_LOG lässt sich nicht löschen" >&2; return 2; fi
-  dienst_starten "$ziel/$name-dienst.log" || return 2
+  mv -f "$ziel/$name-dienst.neu" "$ziel/$name-dienst.log"   # der Dienst schreibt in dieselbe Datei weiter
 
   echo "Kettenprobe: $filter gegen $KETTE_URL, höchstens $grenze Minuten"
   UITEST_NO_RETRY=1 UITEST_ITERATIONS=1 TEST_RUNNER_KETTE_URL="$KETTE_URL" \

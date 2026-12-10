@@ -66,10 +66,33 @@ Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64
 
 Abbruch per SIGTERM während der Aufnahme: Exit 143 nach 1 s; danach weder Dienst, Postgres, Aufnahme, xcodebuild noch Sperren übrig
 
-== 4. Statische Prüfungen, alle Exit 0
+== 4. Statische Prüfungen (Stand vor dem Commit)
 Tests/release/test-234-sprache.sh: Exit 0: ALLE PRÜFUNGEN BESTANDEN
 Tests/release/test-kettenprobe-auswertung.sh: Exit 0: Executed 17 checks, 17 passed, 0 failed
-Scripts/test-vertrag.sh: Exit 0: Checks: 8 passed
+Scripts/test-vertrag.sh: RICHTIGSTELLUNG: Exit 0 galt nur vor dem Commit, das Skript vergleicht allein Committetes (origin/main...HEAD). Nach dem Commit rot: AC-8, CLAUDE.md 3 statt höchstens 2 neue Zeilen. Siehe Abschnitt 6.
 uitest-claude-apply in Kettenprobe*.swift: 0 Treffer
 
 == 5. Release-Bau: BUILD SUCCEEDED; UITEST_SERVICE kommt im Release-Programm nicht vor
+
+== 6. Nachbesserung nach der unabhängigen Prüfung (F001, F002, F004, F005, F007), 2026-12-10
+Scripts/kettenprobe.sh KettenprobeMeditationUITests/testAC10c_SperrbildschirmHaeltGemeldetenZustand
+Kettenprobe: KettenprobeMeditationUITests/testAC10c_SperrbildschirmHaeltGemeldetenZustand gegen http://127.0.0.1:50800, höchstens 90 Minuten
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 80 MB → 1 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' passed (224.814 seconds).
+Tests/release/test-234-sprache.sh: Exit 0: ALLE PRÜFUNGEN BESTANDEN
+Tests/release/test-kettenprobe-auswertung.sh: Exit 0: Executed 17 checks, 17 passed, 0 failed
+ok   KettenprobeUITestCase.swift sprachfrei
+ok   KettenprobeMeditationUITests.swift sprachfrei
+ok   KettenprobeMeditationUITests.swift ohne uitest-claude-apply
+ok   KettenprobeUITestCase.swift ohne uitest-claude-apply
+Scripts/test-vertrag.sh (KEEP_GOING=1, vor dem Commit der Nachbesserung): Exit 1
+FAIL AC-8 CLAUDE.md: 3 Zeilen hinzugekommen gegen origin/main (höchstens 2)
+FAIL AC-10 Gegenprobe 7 (unveränderter Baum): Exit 1 statt 0
+Checks: 6 passed, 2 failed
+CLAUDE.md im Arbeitsstand gegen origin/main (neu, entfernt): 2	0	CLAUDE.md
+Der Vertragslauf zählt erst nach dem Commit neu; Nachweis steht bis dahin aus.
+Gescheiterter Aufbau (simuliert): Exit 2, Video und Protokolle des vollen Laufs unverändert (Prüfsummen gleich)

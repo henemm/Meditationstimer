@@ -229,17 +229,19 @@ final class KettenprobeMeditationUITests: KettenprobeUITestCase {
         try start(try paar.name())
         expectLive(["kind": "timed", "section": "1/\(folge.total)"], within: 10, "Erster Abschnitt")
 
-        func pruefeGehalten(_ kind: String, timeout: TimeInterval) {
+        /// Position und Gesamtzahl stehen als ganze Zahlen im Text, gleich in welcher Sprache („9" nicht in „19").
+        func pruefeGehalten(_ kind: String, position: Int, timeout: TimeInterval) {
             let passt = measure(timeout: timeout) {
-                guard let g = gehalten(), g["kind"] == kind, g["paused"] == "0", let label = g["label"] else { return false }
-                return label.contains("\(folge.total)") && label == currentLabel(sectionLabel)
+                guard let g = gehalten(), g["kind"] == kind, g["paused"] == "0", let text = g["label"] else { return false }
+                let zahlen = text.split { !$0.isASCII || !$0.isNumber }.compactMap { Int($0) }
+                return zahlen.contains(position) && zahlen.contains(folge.total) && text == currentLabel(sectionLabel)
             }
             XCTAssertNotNil(passt, "Sperrbildschirm soll \(kind) und '\(currentLabel(sectionLabel) ?? "-")' halten, haelt: \(gehalten() ?? [:])")
         }
-        pruefeGehalten("timed", timeout: 20)
+        pruefeGehalten("timed", position: 1, timeout: 20)
         expectLive(["kind": "hold", "section": "\(folge.position)/\(folge.total)"],
                    within: TimeInterval(folge.sekundenDavor + 20), "Halten bis Tippen")
-        pruefeGehalten("hold", timeout: 10)
+        pruefeGehalten("hold", position: folge.position, timeout: 10)
         endSession()
     }
 
