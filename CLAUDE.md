@@ -132,6 +132,8 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 ./Scripts/run-uitests.sh Klasse/                    # Ganze Klasse (Schrägstrich am Ende, #155)
 ```
 
+**Kettenprobe (#259):** `./Scripts/kettenprobe.sh [Klasse/[testMethode]]` fährt Claudes Werkzeug → lokaler Dienst → App → Rückmeldung (Wegwerf-Postgres, Prüfdienst, Video, Auswertung). Das Skript nimmt die rechnerweiten Sperren selbst; Protokolle und Video unter `DOCS/artifacts/s13-kettenprobe-230/`.
+
 ### Startargumente für UI-Tests
 
 - `enable-testing`: SwiftData nur im Arbeitsspeicher (Standard aller UI-Tests).
@@ -139,6 +141,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 - `uitest-now` (nur DEBUG, nur mit `enable-testing`, #229 AC-33): feste App-Uhr `AppClock.now`. `UITEST_NOW` = Startzeitpunkt in ISO 8601 mit Zeitzone (z. B. `2026-12-08T20:00:00+01:00`); ungültig oder fehlend = echte Zeit. Die Uhr läuft ab dem Start normal weiter. Gilt nur an Tracker-Reiter, NoAlc-Stufenknopf, Seed und Kalender.
 - `uitest-disk-store` (nur DEBUG): eigene Datei `Application Support/uitest.store`, übersteht einen Neustart.
 - `uitest-reset-store` (nur DEBUG, mit `uitest-disk-store`): löscht `uitest.store` samt `-wal`/`-shm` vor dem Öffnen.
+- `uitest-service` (nur DEBUG, nur mit `enable-testing`, #259): echte Anmeldung, Schlüsselbund (eigener Eintrag) und Abgleich gegen den lokalen Prüfdienst `server/test/kettendienst.ts`. `UITEST_SERVICE_URL` = dessen Adresse (nur http zu `localhost`/`127.0.0.1`; sonst Stand-in ohne Netz), `UITEST_SERVICE_ACCOUNT` = Konto aus `POST /test/neu`, `UITEST_SERVICE_FORMATS` = gemeldete Fassungen (Vorgabe `1,2`). `uitest-reset-store` leert dann auch UserDefaults und Probe-Sitzung. Aufruf nur über `Scripts/kettenprobe.sh`.
 - `uitest-reminder-tap` (nur DEBUG): simuliert das Antippen einer Erinnerung. `UITEST_REMINDER_TARGET` = JSON wie `userInfo["target"]`, `UITEST_REMINDER_DELAY` = Sekunden bis zum Tipp (0 = vor der Oberfläche, Kaltstart).
 - `uitest-claude-apply` (nur DEBUG): speist eine Claude-Lieferung ein, ohne Verbindung zu Claude. `UITEST_CLAUDE_DELIVERY` = JSON der Lieferung (z. B. Art `tracker`, Gewohnheit von Claude, #65).
 - `uitest-reminders-list` (nur DEBUG): zeigt die Erinnerungsliste auch ohne Mitteilungsrechte.

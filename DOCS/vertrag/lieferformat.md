@@ -11,6 +11,7 @@ Dieser Vertrag legt fest, wie Claude Inhalte in den drei Bereichen der ADR 0002 
 5. Neue Namen werden nur hier und in `felder.json` eingeführt, nie zuerst im Code.
 6. S11 braucht nichts am Format: Der Sperrbildschirm zeigt jede Meditation, ohne dass die Beschreibung etwas dazu angibt.
 7. Die Beispieldateien zeigen je Schritt eine Lieferprobe; der Test im Dienst prüft, ob der Dienst sie heute annimmt (`deliverableToday`).
+8. **Hinweis bei wartenden Lieferungen (#259):** `delivery_status` gibt jeder Lieferung im Zustand `waiting`, deren Fassung `hhhaven.delivery/2` ist, das Feld `note` mit: „Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.“ Bei Fassung 1 und in jedem anderen Zustand fehlt `note`. Es gehört zur Antwort des Werkzeugs, nicht zur Beschreibung.
 
 ## Gemeinsame Begriffe
 

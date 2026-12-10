@@ -151,6 +151,31 @@ video_pruefen() {
   [ "$groesse" -ge "$VIDEO_MIN_BYTES" ]
 }
 
+# Verkleinert das Video an Ort und Stelle (roh gut 15 MB je Minute; die Ablage nimmt höchstens 100 MB). Misslingt es, bleibt das
+# Original und es gibt einen Befund; am Ergebnis des Laufs ändert das nichts.
+video_verkleinern() {
+  local video="$1" klein="${1%.mp4}-klein.mp4" log="${1%.mp4}-video.log" vorher nachher
+  vorher=$(wc -c <"$video")
+  if command -v ffmpeg >/dev/null 2>&1; then
+    ffmpeg -nostdin -loglevel error -y -i "$video" -vf "fps=15,scale=-2:1280" -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p \
+      -an -movflags +faststart "$klein" >>"$log" 2>&1
+  elif command -v avconvert >/dev/null 2>&1; then
+    avconvert --source "$video" --output "$klein" --preset Preset960x540 --replace >>"$log" 2>&1
+  else
+    echo "Befund: Video nicht verkleinert, weder ffmpeg noch avconvert vorhanden ($((vorher / 1000000)) MB)."
+    return 0
+  fi
+  if [ $? -ne 0 ] || ! video_pruefen "$klein"; then
+    rm -f "$klein"
+    echo "Befund: Video nicht verkleinert, Umwandlung gescheitert ($((vorher / 1000000)) MB, Grund in $log)."
+    return 0
+  fi
+  nachher=$(wc -c <"$klein")
+  if [ "$nachher" -lt "$vorher" ]; then mv -f "$klein" "$video"; else rm -f "$klein"; nachher=$vorher; fi
+  echo "Video verkleinert: $((vorher / 1000000)) MB → $((nachher / 1000000)) MB"
+  [ "$nachher" -lt 100000000 ] || echo "Befund: Das Video ist mit $((nachher / 1000000)) MB zu groß für die Ablage (Grenze 100 MB)."
+}
+
 zahl() { case "$1" in '' | *[!0-9]* | 0) echo "Abbruch: $2 muss eine Zahl ab 1 sein (ist „${1}“)" >&2; return 1 ;; esac; }
 
 main() {
@@ -195,7 +220,7 @@ main() {
   auswerten "$XCUITEST_LOG" "$ziel/$name-lauf.log" || code=1
   if [ "$zeit" != ok ]; then echo "Befund: Zeitgrenze von $grenze Minuten überschritten, Lauf abgebrochen."; code=1; fi
   if ! kill -0 "$dienst_pid" 2>/dev/null; then echo "Befund: Der Prüfdienst ist während des Laufs ausgestiegen."; code=1; fi
-  if video_pruefen "$video"; then echo "Video: $video"
+  if video_pruefen "$video"; then video_verkleinern "$video"; echo "Video: $video"
   else
     echo "Befund: Das Video fehlt oder ist leer ($video)."
     if [ "$code" -eq 0 ] && [ "$name" = "$STANDARD_NAME" ]; then code=3; fi

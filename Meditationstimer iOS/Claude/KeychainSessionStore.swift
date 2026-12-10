@@ -56,22 +56,29 @@ struct KeychainEntry {
 struct KeychainSessionStore: SessionStoring {
     static let entry = KeychainEntry(service: "henemm.Meditationstimer-iOS.claude.session", account: "session")
 
-    let operations: any KeychainOperations
+    #if DEBUG
+    /// Eigener Eintrag der Kettenprobe (`uitest-service`, #259): die echte Sitzung bleibt unberührt.
+    static let probeEntry = KeychainEntry(service: "henemm.Meditationstimer-iOS.claude.session.uitest", account: "session")
+    #endif
 
-    init(operations: any KeychainOperations = SystemKeychain()) {
+    let operations: any KeychainOperations
+    let entry: KeychainEntry
+
+    init(operations: any KeychainOperations = SystemKeychain(), entry: KeychainEntry = KeychainSessionStore.entry) {
         self.operations = operations
+        self.entry = entry
     }
 
     /// Bei Duplikat nur den Wert aktualisieren, nie vorher löschen; Update ohne Treffer ist ein Fehler, kein Retry.
     func save(_ token: String) throws {
         let data = Data(token.utf8)
-        let status = operations.add(Self.entry.add(data))
+        let status = operations.add(entry.add(data))
         guard status == errSecDuplicateItem else { return try Self.check(status) }
-        try Self.check(operations.update(Self.entry.base, [kSecValueData as String: data]))
+        try Self.check(operations.update(entry.base, [kSecValueData as String: data]))
     }
 
     func load() throws -> String? {
-        let (status, data) = operations.copyMatching(Self.entry.read)
+        let (status, data) = operations.copyMatching(entry.read)
         if status == errSecItemNotFound { return nil }
         try Self.check(status)
         guard let data, !data.isEmpty, let token = String(data: data, encoding: .utf8) else {
@@ -81,7 +88,7 @@ struct KeychainSessionStore: SessionStoring {
     }
 
     func clear() throws {
-        let status = operations.delete(Self.entry.base)
+        let status = operations.delete(entry.base)
         if status == errSecItemNotFound { return }
         try Self.check(status)
     }

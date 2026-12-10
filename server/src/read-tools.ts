@@ -190,12 +190,20 @@ function brief(delivery: unknown): Doc[] {
   }));
 }
 
+// Grund, warum eine Lieferung liegen bleiben kann (#259): eine App, die nur Fassung 1 meldet, bekommt Fassung 2 nie.
+const FORMAT_2_NOTE = "Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.";
+
+function waitsForFormat2(r: DeliveryRow): boolean {
+  return r.state === "waiting" && (r.delivery as Doc).format === "hhhaven.delivery/2";
+}
+
 export function deliveryStatusDoc(rows: DeliveryRow[]): Doc {
   return {
     deliveries: rows.map((r) => ({
       deliveryId: r.deliveryId, state: OUTER_STATE[r.state], createdAt: r.createdAt,
       ...(r.decidedAt === undefined ? {} : { decidedAt: r.decidedAt }),
-      ...(r.errors === undefined ? {} : { errors: r.errors }), items: brief(r.delivery),
+      ...(r.errors === undefined ? {} : { errors: r.errors }),
+      ...(waitsForFormat2(r) ? { note: FORMAT_2_NOTE } : {}), items: brief(r.delivery),
     })),
   };
 }
