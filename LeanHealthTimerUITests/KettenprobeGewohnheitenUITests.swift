@@ -92,37 +92,61 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         return element.exists && element.isHittable
     }
 
-    /// Kennungen aller Karten; die Liste baut sich beim Blaettern auf, deshalb einmal ganz durch.
-    private func alleKarten() -> Set<String> {
+    /// Kennungen aller Karten unter „Heute", jede so oft, wie sie dasteht (zwei Karten mit gleicher Kennung ergeben zwei Eintraege).
+    /// Die Liste baut sich beim Blaettern auf, deshalb einmal ganz durch; je Kennung zaehlt die groesste Anzahl in einer Ansicht.
+    private func alleKarten(file: StaticString = #filePath, line: UInt = #line) -> [String] {
         nachOben()
-        var gefunden: Set<String> = []
+        var anzahl: [String: Int] = [:]
         for _ in 0..<6 {
-            let sicht = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'challengeCard_'"))
-                .allElementsBoundByIndex.map(\.identifier)
-            gefunden.formUnion(sicht)
+            guard let baum = try? app.snapshot() else {
+                XCTFail("Ansicht nicht lesbar, Karten nicht gezaehlt", file: file, line: line)
+                return []
+            }
+            anzahl.merge(kartenIn(baum)) { max($0, $1) }
             app.swipeUp()
         }
         nachOben()
-        return gefunden
+        return anzahl.flatMap { Array(repeating: $0.key, count: $0.value) }.sorted()
     }
 
+    /// Anzahl je Kennung in einem Schnappschuss. Dieselbe Karte kann im Baum mehrfach stehen: ein Element innerhalb einer Karte gleicher
+    /// Kennung oder mit genau deren Rahmen zaehlt nicht noch einmal.
+    private func kartenIn(_ baum: any XCUIElementSnapshot) -> [String: Int] {
+        var rahmen: [String: [CGRect]] = [:]
+        func gehe(_ knoten: any XCUIElementSnapshot, in aeussere: Set<String>) {
+            let id = knoten.identifier
+            var innen = aeussere
+            if id.hasPrefix("challengeCard_"), innen.insert(id).inserted, !rahmen[id, default: []].contains(knoten.frame) {
+                rahmen[id, default: []].append(knoten.frame)
+            }
+            knoten.children.forEach { gehe($0, in: innen) }
+        }
+        gehe(baum, in: [])
+        return rahmen.mapValues(\.count)
+    }
+
+    /// Genau die erwarteten Karten stehen da, jede genau einmal.
     private func pruefeKarten(_ erwartet: [String], _ wann: String, file: StaticString = #filePath, line: UInt = #line) {
         oeffneHeute(file: file, line: line)
         for id in erwartet { XCTAssertTrue(sichtbar(karte(id), timeout: 20), "Karte \(id) fehlt \(wann)", file: file, line: line) }
-        XCTAssertEqual(alleKarten(), Set(erwartet), "Karten \(wann)", file: file, line: line)
+        XCTAssertEqual(alleKarten(file: file, line: line), erwartet.sorted(), "Karten \(wann)", file: file, line: line)
     }
 
     private func wert(_ element: XCUIElement) -> String? { (try? element.snapshot())?.value as? String }
 
-    /// Wartet auf einen Pruefwert. Health kommt verzoegert an: bleibt er aus, laedt ein Wechsel in den Hintergrund einmal neu.
-    private func erwarteWert(_ id: String, _ teil: String, _ erwartet: String, file: StaticString = #filePath, line: UInt = #line) {
+    /// Wartet auf einen Pruefwert. Nur mit `ausHealth`: Health kommt verzoegert an; bleibt der Wert aus, laedt ein Wechsel in den
+    /// Hintergrund einmal neu, im Protokoll sichtbar.
+    private func erwarteWert(_ id: String, _ teil: String, _ erwartet: String, ausHealth: Bool = false,
+                             file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(sichtbar(karte(id), timeout: 20), "Karte \(id) fehlt", file: file, line: line)
-        if measure(timeout: 10, { wert(in_(id, teil)) == erwartet }) == nil {
-            XCUIDevice.shared.press(.home)
-            app.activate()
-            oeffneHeute(file: file, line: line)
-            sichtbar(karte(id), timeout: 20)
-            _ = measure(timeout: 20) { wert(in_(id, teil)) == erwartet }
+        if measure(timeout: 10, { wert(in_(id, teil)) == erwartet }) == nil, ausHealth {
+            XCTContext.runActivity(named: "Ausweichstufe Health: \(teil) nach 10 s nicht '\(erwartet)', Wechsel in den Hintergrund") { _ in
+                XCUIDevice.shared.press(.home)
+                app.activate()
+                oeffneHeute(file: file, line: line)
+                sichtbar(karte(id), timeout: 20)
+                _ = measure(timeout: 20) { wert(in_(id, teil)) == erwartet }
+            }
         }
         XCTAssertEqual(wert(in_(id, teil)), erwartet, "Wert von \(teil) an \(id)", file: file, line: line)
     }
@@ -363,7 +387,7 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         func pruefeGefuellt(_ wann: String) throws {
             oeffneHeute()
             let tage = try XCTUnwrap(try stufen(plan.input).first?["days"] as? Int)
-            erwarteWert(id, "challengeDots", "x" + String(repeating: "-", count: tage - 1))
+            erwarteWert(id, "challengeDots", "x" + String(repeating: "-", count: tage - 1), ausHealth: true)
             XCTAssertTrue(in_(id, "challengeDoneState").exists, "Karte ist \(wann) nicht erledigt")
             XCTAssertFalse(in_(id, "challengeCompleteButton").exists, "Ziel-Karte bietet Eintragen an")
         }
@@ -408,12 +432,12 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         starte()
         einheiten = nil
         oeffneHeute()
-        erwarteWert(id, wochenzeile, "\(mal)/\(mal)")
+        erwarteWert(id, wochenzeile, "\(mal)/\(mal)", ausHealth: true)
         erwarteWert(id, "challengeWeekDots_card-\(bestellung.itemId)", "xxx----")
         bild("Kraft dreimal die Woche: erreicht")
         starte()
         oeffneHeute()
-        erwarteWert(id, wochenzeile, "\(mal)/\(mal)")
+        erwarteWert(id, wochenzeile, "\(mal)/\(mal)", ausHealth: true)
     }
 
     // MARK: - AC-8, AC-12: Ziel-Stufe auf eine gelieferte Gewohnheit
