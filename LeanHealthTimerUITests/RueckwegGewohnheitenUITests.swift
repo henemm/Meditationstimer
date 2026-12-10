@@ -140,7 +140,10 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         abschliessen.tap()
         // Bestaetigung nur abwarten (kein Befund): ob die Antwort ankommt, beweist allein der Rueckblick am Dienst.
         let erledigt = innen("challengeDoneState")
-        _ = measure(timeout: 10) { erledigt.exists || !zahl.isSelected }
+        // Eine Abfrage, die kein Attribut eines evtl. verschwundenen Elements liest (sonst "Failed to get matching snapshot").
+        let nochGewaehlt = karte.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == %@ AND selected == true", "checkinScale_\(wert)")).firstMatch
+        _ = measure(timeout: 10) { erledigt.exists || !nochGewaehlt.exists }
     }
 
     /// Zeile der Gewohnheit in der Tracker-Liste (gefunden ueber den gelieferten Namen) und ihr Stufen-Knopf `generic_<icon>`.
