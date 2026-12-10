@@ -1,0 +1,9 @@
+Am Stand a93bc87 (Hauptstand eingearbeitet), Simulator feat229-3b, en-US, ohne Wiederholung
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut]' passed (103.693 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach]' passed (141.474 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 245.167 (245.169) seconds
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testLieferprobeZazen25StartetOhneZutun]' passed (153.877 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.877 (153.878) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 399.044 (399.048) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 399.044 (399.051) seconds
+Kettenprobe testAC02_ZazenKommtAnUndIstStartbar: Executed 1 tests, 0 fehlgeschlagen, BESTANDEN
