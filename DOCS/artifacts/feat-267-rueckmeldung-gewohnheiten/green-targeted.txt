@@ -1,0 +1,12 @@
+Stand: 6d1ab9f + Korrekturen Runde 1
+	 Executed 1237 tests, with 1 test skipped and 0 failures (0 unexpected) in 22.722 (22.973) seconds
+ℹ tests 1425
+ℹ pass 1425
+ℹ fail 0
+ℹ skipped 0
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:64234, höchstens 90 Minuten
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 170 MB → 3 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log

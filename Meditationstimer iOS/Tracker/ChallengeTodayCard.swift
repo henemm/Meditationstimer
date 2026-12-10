@@ -377,7 +377,7 @@ struct ChallengeTodayCard: View {
     private func submitCard() {
         guard let id = item.trackerID,
               let tracker = (try? modelContext.fetch(FetchDescriptor<Tracker>(predicate: #Predicate { $0.id == id })))?.first else { return }
-        let writer = CardAnswerWriter(context: modelContext), now = Date()
+        let writer = CardAnswerWriter(context: modelContext), now = AppClock.now
         let result = ChallengeTodayState.submitInlineNote(inlineNote) { note in
             item.answer == .scale ? writer.answer(tracker: tracker, level: scaleChoice, note: note, now: now)
                 : writer.answerNote(tracker: tracker, note: note, now: now)
@@ -432,7 +432,7 @@ struct ChallengeTodayCard: View {
     }
 
     private func submitInline() {
-        let now = Date()
+        let now = AppClock.now
         let result = ChallengeTodayState.submitInlineNote(inlineNote) { note in
             ChallengeEntryWriter(context: modelContext).complete(
                 itemId: item.itemId, title: item.title, symbol: item.symbol, startDate: item.startDate,

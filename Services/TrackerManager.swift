@@ -59,7 +59,7 @@ final class TrackerManager {
         note: String? = nil,
         trigger: String? = nil,
         location: String? = nil,
-        timestamp: Date = Date(),
+        timestamp: Date = AppClock.now,
         dayAssignmentOverride: DayAssignment? = nil,
         in context: ModelContext
     ) -> TrackerLog {
@@ -192,7 +192,7 @@ final class TrackerManager {
 
     /// Get all logs for today
     func todayLogs(for tracker: Tracker, in context: ModelContext) -> [TrackerLog] {
-        return logs(for: tracker, on: Date(), in: context)
+        return logs(for: tracker, on: AppClock.now, in: context)
     }
 
     /// Get total value for today (for counter trackers)
@@ -353,7 +353,7 @@ final class TrackerManager {
         alcoholDays: [Date: TrackerLevel],
         calendar: Calendar = .current
     ) -> StreakResult {
-        let today = calendar.startOfDay(for: Date())
+        let today = calendar.startOfDay(for: AppClock.now)
 
         guard let firstDate = alcoholDays.keys.min() else {
             return .zero
