@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prüft die Auswertung von Scripts/kettenprobe.sh mit Beispielprotokollen, ohne Simulator (#259, AC-9 und AC-24):
 # Exit 0 nur bei N ≥ 1, 0 übersprungen, 0 rot, TEST SUCCEEDED und ohne stille Wiederholung nach „Code=64“.
+# Dazu #260, AC-27: Belegname je Klasse, Klassenliste und Gesamturteil (die Einzelfahrt ist eine Attrappe).
 # Aufruf: ./Tests/release/test-kettenprobe-auswertung.sh   (Exit 0 = alles grün)
 set -u
 cd "$(dirname "$0")/../.."
@@ -50,6 +51,80 @@ erwarte "Code=64 nur noch in der Ausgabe von run-uitests.sh" 1 "still wiederholt
   "$(log runner "  VERSUCH 1/2\nError Code=64\n  VERSUCH 2/2 (nach DerivedData-Cleanup)\n  ALLE TESTS BESTANDEN\n")"
 erwarte "Ausgabe mit nur einem Versuch" 0 "BESTANDEN" "$OK" "$(log runner1 "  VERSUCH 1/2\n  ALLE TESTS BESTANDEN\n")"
 erwarte "fehlendes Protokoll" 1 "kein Testprotokoll" "$TMP/gibt-es-nicht"
+
+# --- #260 AC-27: Belegname, Pflicht zum Video ---
+# name_ist <filter> <erwarteter Belegname>
+name_ist() {
+  local ist; ist=$(beleg_name "$1" 2>/dev/null)
+  [ "$ist" = "$2" ]; check "Belegname von „${1}“ ist $2" $? "ist „${ist}“"
+}
+name_ist KettenprobeMeditationUITests/ kettenprobe-meditation
+name_ist KettenprobeWorkoutUITests/ kettenprobe-workout
+name_ist KettenprobeWorkoutUITests/testEins kettenprobe-teil
+name_ist AndereUITests/testEins kettenprobe-teil
+# Passt der Klassenname nicht, trägt der Beleg einen Namen, den keine Bereichsklasse und kein Teillauf schreibt.
+name_ist AndereUITests/ klasse-AndereUITests
+name_ist KettenprobeUITests/ klasse-KettenprobeUITests
+name_ist KettenprobeTeilUITests/ klasse-KettenprobeTeilUITests
+
+# video_ist <filter> <bisheriger Code> <erwarteter Code>
+video_ist() {
+  local ist; ist=$(code_ohne_video "$1" "$2" 2>/dev/null)
+  [ "$ist" = "$3" ]; check "fehlendes Video bei „${1}“ macht aus Exit $2 Exit $3" $? "ist „${ist}“"
+}
+video_ist KettenprobeMeditationUITests/ 0 3
+video_ist KettenprobeWorkoutUITests/ 0 3
+video_ist KettenprobeWorkoutUITests/ 1 1
+video_ist KettenprobeWorkoutUITests/testEins 0 0
+
+# --- #260 AC-27: Klassenliste ---
+echte=$(testklassen 2>/dev/null)
+soll=$(cd LeanHealthTimerUITests && ls Kettenprobe*UITests.swift | sed 's/\.swift$//')
+[ -n "$echte" ] && [ "$echte" = "$soll" ]; check "Klassenliste = alle Kettenprobe*UITests im Ordner" $? "ist „${echte}“ statt „${soll}“"
+! printf '%s\n' "$echte" | grep -qx KettenprobeUITestCase; check "Basisklasse steht nicht in der Klassenliste" $? "$echte"
+for k in KettenprobeAUITests KettenprobeBUITests KettenprobeCUITests KettenprobeUITestCase KetteWorkoutUITests; do
+  mkdir -p "$TMP/klassen" "$TMP/leer"; : >"$TMP/klassen/$k.swift"
+done
+[ "$(testklassen "$TMP/klassen" 2>/dev/null | tr '\n' ' ')" = "KettenprobeAUITests KettenprobeBUITests KettenprobeCUITests " ]
+check "Klassenliste aus einem Beispielordner" $? "$(testklassen "$TMP/klassen" 2>&1)"
+
+# --- #260 AC-27: alle Klassen nacheinander, Gesamturteil ---
+# gesamt <name> <erwarteter Exit> <codes der drei Klassen> <erwartete Zeile der Übersicht>
+gesamt() {
+  local out ist gefahren
+  CODES="$3"; : >"$TMP/gefahren"
+  out=$(
+    eine_fahrt() { # Attrappe: merkt sich den Filter, liefert den n-ten Code
+      echo "$1" >>"$TMP/gefahren"
+      return "$(echo "$CODES" | cut -d' ' -f"$(wc -l <"$TMP/gefahren" | tr -d ' ')")"
+    }
+    alle_fahren "$TMP/klassen" 2>&1
+  ); ist=$?
+  gefahren=$(tr '\n' ' ' <"$TMP/gefahren")
+  [ "$ist" -eq "$2" ]; check "$1: Exit $2" $? "Exit $ist: $out"
+  [ "$gefahren" = "KettenprobeAUITests/ KettenprobeBUITests/ KettenprobeCUITests/ " ]
+  check "$1: jede ganze Klasse genau einmal gefahren" $? "gefahren: $gefahren"
+  printf '%s\n' "$out" | grep -qF -- "$4"; check "$1: Übersicht nennt „${4}“" $? "$out"
+}
+gesamt "alle bestanden" 0 "0 0 0" "KettenprobeCUITests: BESTANDEN"
+gesamt "erste rot, übrige laufen weiter" 1 "1 0 0" "KettenprobeAUITests: NICHT BESTANDEN (Exit 1)"
+gesamt "letzte rot" 1 "0 0 1" "KettenprobeCUITests: NICHT BESTANDEN (Exit 1)"
+gesamt "Aufbau einer Klasse gescheitert" 2 "0 2 0" "KettenprobeBUITests: NICHT BESTANDEN (Exit 2)"
+gesamt "nur ein Video fehlt" 3 "0 3 0" "KettenprobeBUITests: NICHT BESTANDEN (Exit 3)"
+gesamt "rote Tests wiegen mehr als Video und Aufbau" 1 "3 1 2" "KettenprobeBUITests: NICHT BESTANDEN (Exit 1)"
+alle_fahren "$TMP/leer" >/dev/null 2>&1; [ $? -eq 2 ]; check "keine gefundene Klasse endet mit 2" $? "anderer Exit-Code"
+
+# Nach jeder Fahrt sind Prozesse und Sperren frei: sonst hielte die nächste Klasse die eigene Sperre für eine fremde.
+aufraeumen_ist() {
+  (
+    fahrt_ablauf() { mkdir "$TMP/sperre" || return 9; genommen="$TMP/sperre"; sleep 60 & dienst_pid=$!; echo "$dienst_pid" >"$TMP/pid"; return 1; }
+    set -m
+    eine_fahrt A/; a=$?
+    eine_fahrt B/; b=$?
+    [ "$a" -eq 1 ] && [ "$b" -eq 1 ] && [ -z "$genommen$dienst_pid$lauf_pid$video_pid" ] && [ ! -e "$TMP/sperre" ] && ! kill -0 "$(cat "$TMP/pid")"
+  ) >/dev/null 2>&1
+}
+aufraeumen_ist; check "Sperren und Prozesse sind nach jeder Fahrt frei, der Exit-Code bleibt" $? "Reste nach der Fahrt"
 
 # Aufrufe, die 0 Tests ausführen würden, scheitern vor jeder Sperre und jedem Simulator.
 for aufruf in KettenprobeMeditationUITests test_ohne_klasse A/b/c; do

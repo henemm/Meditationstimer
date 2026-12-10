@@ -1,0 +1,19 @@
+diff --git a/LeanHealthTimerUITests/KettenprobeWorkoutUITests.swift b/LeanHealthTimerUITests/KettenprobeWorkoutUITests.swift
+index 0e26424..40a9143 100644
+--- a/LeanHealthTimerUITests/KettenprobeWorkoutUITests.swift
++++ b/LeanHealthTimerUITests/KettenprobeWorkoutUITests.swift
+@@ -418,7 +418,13 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
+         XCTAssertTrue(folge.contains { $0.art == .wechsel }, "Paar soll einen beidseitigen Schritt haben")
+ 
+         let vorher = try anmeldenUndKartenLesen()
+-        let bestellung = try liefere(paar)
++        var falsch = paar.input
++        var teile = falsch["parts"] as! [KetteJson]
++        var schritte = teile[1]["steps"] as! [KetteJson]
++        schritte[0]["reps"] = 13
++        teile[1]["steps"] = schritte
++        falsch["parts"] = teile
++        let bestellung = try bestelle(paar.tool, falsch)
+         try holeAb(bestellung.deliveryId)
+         XCTAssertEqual(try einheiten().count, 0, "Vor dem Training darf der Rueckblick leer sein")
+         pruefeKarten(vorher + [name], "nach dem Abholen")

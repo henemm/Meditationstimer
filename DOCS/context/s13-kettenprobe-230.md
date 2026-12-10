@@ -96,3 +96,27 @@ Befunde 1 bis 11 am Stand e5b9b26 nachgelesen und bestätigt. Ergänzungen, die 
 - Rot: 3 Dienst-Tests (`note`), `ClaudeWiringTests` (übersetzt nicht, Weiche fehlt), alle 10 UI-Tests (`sitzungen` = 0: Anmeldung erreicht den Prüfdienst nicht). Nachweise `docs/artifacts/s13-kettenprobe-230/test-red-*.txt`.
 - `Scripts/kettenprobe.sh` lief echt durch (Aufbau, Video, Auswertung, Aufräumen). Offen: Das Video ist zu groß (171 MB für 11 Minuten, Grenze der Ablage 100 MB); das Skript muss es nach dem Lauf verkleinern (ffmpeg, wenn vorhanden, sonst `avconvert`) oder auf je Test einen kurzen Teil begrenzen.
 - Der Lauf braucht etwa 60 s je App-Start mit Health-Abfrage; für den grünen Lauf Zeitgrenze prüfen (90 Minuten Vorgabe).
+
+## Schnitt 2 (#260): Stand für die Umsetzung (2026-12-10)
+Spec `docs/specs/fast/feat-260-kettenprobe-workout.md` ist automatisch freigegeben, Workflow `s13-kettenprobe-workout-260`, Fast Track. Noch nichts umgesetzt. Auftragsgrenzen oben gelten; Arbeitsbereich ist jetzt der von #260 statt w3S.
+- **Hilfen:** `KettenprobeUITestCase` (anmelden, liefere, holeAb, gelesen, werkzeug, pruefeWartet, warteAufAngenommen, starte). `roundLabel` der Basis gehört zur Meditation (`atem.session.roundLabel`); für Workout eigene Elemente. Muster für Karte, Info-Blatt, Start und Ende: `KetteWorkoutUITests.swift` (private Funktionen, dort nicht ändern).
+- **Kennungen:** Karte `workout.programRow.<Name>.(start|info|symbol|edit)`; Training `workout.training.(roundLabel|exerciseCounter|exerciseName|repsCount|doneButton|sideLabel|switchLabel|close)`; Übungsblatt `workout.programInfo.exerciseInfo.0`, `exerciseDetail.effect`; `workout.effort.skip`. Workout ist Reiter 1. Rundenzeile bei Teilen: enthält den Teilnamen und endet auf „r / n“.
+- **Ablauf:** „Fertig“ ist 1 s gesperrt; Seitenwechsel 5 s; nach dem Ende Schlussgong, dann ggf. Hinweis „Nicht in Health gespeichert“ (`acknowledgeWriteFailedAlertIfAny`) oder Anstrengungsblatt. Einheiten ab mehr als 3 s zählen fürs Tagebuch.
+- **Start:** `handleProgramStartHealthPrompts()`, danach `dismissHealthSheetIfAny(until: Rundenzeile)`. „Schultern kurz“ dauert nur 4 s + 2 s: der erste Durchgang kann hinter der Health-Abfrage ungesehen enden (`startShortProgram` startet dann ein zweites Mal); die Zahl der Einheiten im Rückblick danach richten, nicht fest auf 1.
+- **Eigene Übung:** `exercise_define` und `program_create` bei beendeter App nacheinander, dann einmal abholen; der Dienst kennt auch wartende Übungen.
+- **Skript:** `STANDARD_NAME`/`STANDARD_FILTER` in `kettenprobe.sh` je Klasse ableiten; Muster für Prüfungen ohne Simulator: `Tests/release/test-kettenprobe-auswertung.sh` (lädt das Skript per `.`).
+
+## Nachträge aus der Gegenprüfung von #259 (Tech Lead, 2026-12-10)
+Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
+1. (#260, #261) Je Bereich mindestens ein Lauf bis zum Schluss mit Bild **nach** dem Ende.
+2. (#260) Protokolle des letzten grünen Laufs liegen im Repo, der Kommentar verweist darauf.
+3. (#262) Der Abschluss nennt alle Abkürzungen der Probe (Apples Anmeldefenster, Anmeldung von Claude an `/mcp`, https und Betriebsadresse, Sperrbildschirm nur über Konsolenkennung) mit Verbleib je Punkt in #241.
+4. (#262) Zwei volle Läufe hintereinander als Beleg der Wiederholbarkeit (AC-9).
+5. (#262, #241) `note` für ältere Apps wirkt im Betrieb erst nach dem Ausrollen des Dienstes; beim Ausrollen prüfen.
+
+## Schnitt 2 (#260): Stand für Validierung und Auslieferung (2026-12-10, 13:10 Uhr MEZ)
+- **Fertig:** 4 Tests in `KettenprobeWorkoutUITests`; `kettenprobe.sh` ohne Angabe fährt alle Klassen; Lauf 1 4/4, Lauf 2 auf 4629831 über alle Bereiche 10/10 und 4/4 (`docs/artifacts/s13-kettenprobe-workout-260/lauf2-alle.txt`); Gegenprobe (13 statt 12) rot wie erwartet (`gegenprobe*.`); Unit-Suite 1212, 0 Fehler, 1 übersprungen; Adversary VERIFIED, 2 Runden. Hauptstand war bei der Fahrt enthalten; nur bei neuem App- oder Dienst-Code im Hauptstand neu fahren.
+- **App-Fund, behoben:** Pause im Programm zeigte „Up next“ statt „Als Nächstes“ (`Text` mit String-Variable); Test `WorkoutPauseTextUITests` rot, dann grün. Verwandter Fund (angehaltenes Training, fest deutscher Text) steht als Kommentar an #91.
+- **Adversary F001 bis F006** (alle LOW/INFO): belassen, im Abschlusskommentar mit Verbleib nennen. F001/F004 bei nächster Änderung am Skript mitnehmen.
+- **Abschlusskommentar #260:** D1 bis D14 einzeln (Muster: Kommentar 7582714088 an #259), Bilder `docs/artifacts/s13-kettenprobe-230/kettenprobe-workout-bilder.png` (Karte, Übung, 12×, Pause, Seitenwechsel, Hinweis nach dem Ende, Liste nach dem Schließen, nach dem Neustart) und Video über feste Commit-Adresse. Grenze nennen: Im Simulator ohne Health-Freigabe erscheint „Nicht in Health gespeichert“, der Rückblick kommt aus dem Tagebuch der App.
+- **Für #261:** Vor dem Bild nach dem Ende kurz warten; im Lauf 2 ist es mitten im Übergang aufgenommen (unscharf).

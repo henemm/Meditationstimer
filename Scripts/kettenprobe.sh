@@ -3,21 +3,22 @@
 # kettenprobe.sh - Kettenprobe am lokalen Dienst (#259, Teil von #230): Claudes Werkzeug → Dienst → App im Simulator → Rückmeldung
 #
 # VERWENDUNG:
-#   ./Scripts/kettenprobe.sh                                     # ganze Klasse KettenprobeMeditationUITests
-#   ./Scripts/kettenprobe.sh Klasse/                             # andere ganze Klasse (Schrägstrich am Ende)
+#   ./Scripts/kettenprobe.sh                                     # alle Klassen Kettenprobe*UITests nacheinander
+#   ./Scripts/kettenprobe.sh Klasse/                             # eine ganze Klasse (Schrägstrich am Ende)
 #   ./Scripts/kettenprobe.sh Klasse/testMethode                  # einzelner Test
 #   KETTE_ZEITGRENZE_MIN=120 KETTE_WARTEN_MIN=30 ./Scripts/kettenprobe.sh
 #
 # Startet ein leeres Wegwerf-Postgres und den Prüfdienst (server/test/kettendienst.ts, nur 127.0.0.1), ruft run-uitests.sh ohne
 # Wiederholungen auf, nimmt ein Video auf und räumt am Ende alles auf. Die rechnerweiten Sperren nimmt das Skript selbst:
-# der Aufrufer nimmt sie NICHT.
+# der Aufrufer nimmt sie NICHT. Zeitgrenze und Wartezeit gelten je Klasse; zwischen zwei Klassen sind die Sperren frei.
+# Belege unter DOCS/artifacts/s13-kettenprobe-230: je Klasse „kettenprobe-<bereich>“, Einzeltest „kettenprobe-teil“.
 #
-# Exit 0: mindestens ein Test, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, beim vollen Lauf mit Video.
+# Exit 0: mindestens ein Test, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, bei ganzer Klasse mit Video.
 # Exit 1: Tests nicht bestanden. 2: falscher Aufruf oder Aufbau gescheitert. 3: Tests grün, aber das Video fehlt.
+# Ohne Angabe: 0 nur, wenn jede Klasse besteht; sonst der schwerste Befund (1 vor 2 vor 3).
 set -uo pipefail
 
-STANDARD_FILTER="KettenprobeMeditationUITests/"
-STANDARD_NAME="kettenprobe-meditation"
+TESTORDNER="LeanHealthTimerUITests"
 SPERREN="/tmp/heavy-build.lock /tmp/loose-ends-testlauf.lock /tmp/meditationstimer-uitest.lock"
 XCUITEST_LOG="/tmp/xcuitest_output.log"   # schreibt run-uitests.sh
 VIDEO_MIN_BYTES=100000                    # ein abgerissenes Video hat nur ein paar Kilobyte
@@ -51,6 +52,57 @@ auswerten() {
   return "$urteil"
 }
 
+# --- Klassen und Belege (ebenfalls ohne Simulator prüfbar) -------------------------------------------------------------
+
+# beleg_name <filter>: Name der Belege. Ein Einzeltest überschreibt nie den Beleg einer ganzen Klasse, keine Klasse den einer anderen.
+beleg_name() {
+  local klasse="${1%/}" bereich
+  case "$1" in */) ;; *) echo "kettenprobe-teil"; return ;; esac
+  bereich="${klasse#Kettenprobe}"; bereich="${bereich%UITests}"
+  if [ "$klasse" = "Kettenprobe${bereich}UITests" ] && [ -n "$bereich" ] && [ "$bereich" != Teil ]; then
+    printf 'kettenprobe-%s\n' "$bereich" | tr '[:upper:]' '[:lower:]'
+  else
+    echo "klasse-$klasse"
+  fi
+}
+
+# code_ohne_video <filter> <bisheriger Code>: Nur eine ganze, sonst grüne Klasse scheitert am fehlenden Video.
+code_ohne_video() {
+  case "$1" in */) if [ "$2" -eq 0 ]; then echo 3; return; fi ;; esac
+  echo "$2"
+}
+
+# testklassen [<ordner>]: alle Testklassen der Kettenprobe, eine je Zeile; 1, wenn es keine gibt.
+testklassen() {
+  local datei gefunden=1
+  for datei in "${1:-$TESTORDNER}"/Kettenprobe*UITests.swift; do
+    [ -f "$datei" ] || continue
+    basename "$datei" .swift; gefunden=0
+  done
+  return "$gefunden"
+}
+
+# alle_fahren [<ordner>]: jede Klasse, auch nach einem Fehlschlag; 0 nur, wenn jede besteht.
+alle_fahren() {
+  local klassen klasse code gesamt=0 uebersicht=""
+  if ! klassen=$(testklassen "${1:-$TESTORDNER}"); then
+    echo "Abbruch: keine Testklasse Kettenprobe*UITests in ${1:-$TESTORDNER}" >&2
+    return 2
+  fi
+  for klasse in $klassen; do
+    code=0
+    eine_fahrt "$klasse/" || code=$?
+    if [ "$code" -eq 0 ]; then uebersicht="$uebersicht  $klasse: BESTANDEN
+"; continue; fi
+    uebersicht="$uebersicht  $klasse: NICHT BESTANDEN (Exit $code)
+"
+    if [ "$gesamt" -eq 0 ] || [ "$code" -lt "$gesamt" ]; then gesamt=$code; fi
+  done
+  printf 'Übersicht:\n%s' "$uebersicht"
+  if [ "$gesamt" -eq 0 ]; then echo "Gesamtergebnis: BESTANDEN"; else echo "Gesamtergebnis: NICHT BESTANDEN"; fi
+  return "$gesamt"
+}
+
 # --- Prozesse und Sperren ----------------------------------------------------------------------------------------------
 
 # beenden <pid> <signal> <sekunden> [gruppe]: erst das Signal (mit „gruppe“ an die ganze Prozessgruppe), nach der Frist SIGKILL.
@@ -73,12 +125,17 @@ freigeben() {
   genommen=""
 }
 
+# Setzt alles auf den Anfang zurück, damit die nächste Klasse weder fremde Prozesse noch die eigenen Sperren antrifft.
+fahrt_beenden() {
+  beenden "$video_pid" INT 30; video_pid=""
+  beenden "$lauf_pid" TERM 20 gruppe; lauf_pid=""
+  beenden "$dienst_pid" TERM 40; dienst_pid=""
+  freigeben
+}
+
 aufraeumen() {
   trap - EXIT INT TERM HUP
-  beenden "$video_pid" INT 30
-  beenden "$lauf_pid" TERM 20 gruppe
-  beenden "$dienst_pid" TERM 40
-  freigeben
+  fahrt_beenden
 }
 
 # Alle Sperren oder keine: wer nur einen Teil hält, gibt ihn vor dem Warten frei (sonst warten zwei Sitzungen aufeinander).
@@ -179,25 +236,13 @@ video_verkleinern() {
 
 zahl() { case "$1" in '' | *[!0-9]* | 0) echo "Abbruch: $2 muss eine Zahl ab 1 sein (ist „${1}“)" >&2; return 1 ;; esac; }
 
-main() {
-  local filter="${1:-$STANDARD_FILTER}" grenze="${KETTE_ZEITGRENZE_MIN:-90}" warten="${KETTE_WARTEN_MIN:-60}"
-  local name="$STANDARD_NAME" ziel="DOCS/artifacts/s13-kettenprobe-230" udid video ende zeit=ok code=0
-  # Ohne Schrägstrich liefe kein einziger Test (#33).
-  case "$filter" in
-    */*/* | /* | -*) echo "Aufruf: $0 [Klasse/[testMethode]]" >&2; return 2 ;;
-    */*) ;;
-    *) echo "Aufruf: $0 [Klasse/[testMethode]] (Schrägstrich fehlt in „${filter}“)" >&2; return 2 ;;
-  esac
-  zahl "$grenze" KETTE_ZEITGRENZE_MIN && zahl "$warten" KETTE_WARTEN_MIN || return 2
-  cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 2
-  # Ein Teillauf überschreibt nie den Beleg des vollen Laufs.
-  [ "$filter" = "$STANDARD_FILTER" ] || name="kettenprobe-teil"
+# fahrt_ablauf <filter>: ein Lauf mit eigenem Dienst, Video und Belegen; räumt nicht auf (das macht eine_fahrt).
+fahrt_ablauf() {
+  local filter="$1" grenze="${KETTE_ZEITGRENZE_MIN:-90}" warten="${KETTE_WARTEN_MIN:-60}"
+  local name ziel="DOCS/artifacts/s13-kettenprobe-230" udid video ende zeit=ok code=0
+  name=$(beleg_name "$filter")
   mkdir -p "$ziel"
   video="$ziel/$name.mp4"
-
-  set -m   # jeder Hintergrundprozess bekommt seine Gruppe (zum Beenden) und nimmt SIGINT an (braucht recordVideo)
-  trap aufraeumen EXIT
-  trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
 
   udid=$(simulator_id)
   if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „iPhone 17 Pro“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
@@ -226,10 +271,35 @@ main() {
   if video_pruefen "$video"; then video_verkleinern "$video"; echo "Video: $video"
   else
     echo "Befund: Das Video fehlt oder ist leer ($video)."
-    if [ "$code" -eq 0 ] && [ "$name" = "$STANDARD_NAME" ]; then code=3; fi
+    code=$(code_ohne_video "$filter" "$code")
   fi
   echo "Protokolle: $ziel/$name-*.log"
   return "$code"
+}
+
+eine_fahrt() {
+  local code=0
+  fahrt_ablauf "$1" || code=$?
+  fahrt_beenden
+  return "$code"
+}
+
+main() {
+  local filter="${1:-}"
+  # Ohne Schrägstrich liefe kein einziger Test (#33).
+  case "$filter" in
+    '') ;;
+    */*/* | /* | -*) echo "Aufruf: $0 [Klasse/[testMethode]]" >&2; return 2 ;;
+    */*) ;;
+    *) echo "Aufruf: $0 [Klasse/[testMethode]] (Schrägstrich fehlt in „${filter}“)" >&2; return 2 ;;
+  esac
+  zahl "${KETTE_ZEITGRENZE_MIN:-90}" KETTE_ZEITGRENZE_MIN && zahl "${KETTE_WARTEN_MIN:-60}" KETTE_WARTEN_MIN || return 2
+  cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 2
+
+  set -m   # jeder Hintergrundprozess bekommt seine Gruppe (zum Beenden) und nimmt SIGINT an (braucht recordVideo)
+  trap aufraeumen EXIT
+  trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
+  if [ -z "$filter" ]; then alle_fahren; else eine_fahrt "$filter"; fi
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
