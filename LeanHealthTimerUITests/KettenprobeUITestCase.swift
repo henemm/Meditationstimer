@@ -47,6 +47,10 @@ class KettenprobeUITestCase: KetteMeditationBasis {
     private(set) var dienst: URL!
     /// Frisches Konto je Test (`POST /test/neu`).
     private(set) var konto = ""
+    /// Feste App-Uhr jedes folgenden Starts; nil = echte Zeit.
+    var uhr: Date?
+    /// Health-Einheiten, die jeder folgende Start frisch einspielt; nil = keine.
+    var einheiten: KetteSeed?
 
     /// Antwort eines Werkzeugs (`POST /test/tool`).
     struct Werkzeugantwort {
@@ -154,6 +158,17 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         return bestellung
     }
 
+    /// Werkzeugaufruf bei beendeter App mit angepasster Eingabe (Kennung, Startdatum); gibt Liefer- und Inhaltskennung zurueck.
+    func bestelle(_ werkzeug: String, _ eingabe: KetteJson, file: StaticString = #filePath, line: UInt = #line) throws -> Bestellung {
+        XCTAssertEqual(app.state, .notRunning, "App muss beim Werkzeugaufruf beendet sein", file: file, line: line)
+        let daten = try gelesen(werkzeug, eingabe, file: file, line: line)
+        let bestellung = Bestellung(
+            deliveryId: try XCTUnwrap(daten["deliveryId"] as? String, "\(werkzeug) ohne deliveryId: \(daten)", file: file, line: line),
+            itemId: try XCTUnwrap(daten["itemId"] as? String, "\(werkzeug) ohne itemId: \(daten)", file: file, line: line))
+        try pruefeWartet(bestellung.deliveryId, file: file, line: line)
+        return bestellung
+    }
+
     /// Eintrag einer Lieferung in `delivery_status`.
     func lieferstatus(_ deliveryId: String) throws -> KetteJson {
         let liste = try gelesen("delivery_status", ["deliveryId": deliveryId])["deliveries"] as? [KetteJson]
@@ -191,6 +206,15 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         app.launchArguments = ["enable-testing", "uitest-service", "uitest-disk-store"] + (leer ? ["uitest-reset-store"] : [])
         app.launchEnvironment = ["UITEST_SERVICE_URL": (adresse ?? dienst).absoluteString, "UITEST_SERVICE_ACCOUNT": konto,
                                  "UITEST_SERVICE_FORMATS": fassungen]
+        if let einheiten {
+            XCTAssertTrue(einheiten.listsAreParallel, "Minuten und Tage der Einheiten passen nicht zusammen", file: file, line: line)
+            app.launchArguments.append("uitest-seed-session")
+            app.launchEnvironment["UITEST_SEED_KIND"] = einheiten.kind
+            app.launchEnvironment["UITEST_SEED_MINUTES"] = einheiten.minutes
+            if let tage = einheiten.daysAgo { app.launchEnvironment["UITEST_SEED_DAYS_AGO"] = tage }
+            app.launchEnvironment["UITEST_SEED_RESET"] = "1"
+        }
+        FesteUhr.anwenden(auf: app, zeitpunkt: uhr)
         app.launch()
         app.dismissHealthSheetIfAny()
         let reiter = app.tabBars.buttons.element(boundBy: 0)
@@ -282,6 +306,25 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         XCTAssertNotNil(measure(timeout: 20) { !zeilenNamen().isEmpty }, "Liste Meditationen ist leer", file: file, line: line)
         XCTAssertNotNil(measure(timeout: 5) { !zeilenNamen().contains(name) },
                         "'\(name)' steht unter Meditationen, soll aber fehlen: \(zeilenNamen())", file: file, line: line)
+    }
+
+    // MARK: - Bilder
+
+    /// Haengt ein ruhiges Bild an: wartet, bis zwei aufeinanderfolgende Aufnahmen gleich sind, hoechstens 10 s (#261 AC-28).
+    func bild(_ name: String) {
+        var aufnahme = XCUIScreen.main.screenshot(), ruhig = false
+        let ende = Date().addingTimeInterval(10)
+        while !ruhig, Date() < ende {
+            pause(0.3)
+            let naechste = XCUIScreen.main.screenshot()
+            ruhig = naechste.pngRepresentation == aufnahme.pngRepresentation
+            aufnahme = naechste
+        }
+        if !ruhig { print("Hinweis: Bild '\(name)' war nach 10 s noch nicht ruhig") }
+        let anhang = XCTAttachment(screenshot: aufnahme)
+        anhang.name = name
+        anhang.lifetime = .keepAlways
+        add(anhang)
     }
 
     // MARK: - Toter Port
