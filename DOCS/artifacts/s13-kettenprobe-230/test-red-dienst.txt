@@ -1,0 +1,261 @@
+# 2026-12-10 08:55 CET server/scripts/test-local.sh node --test test/kettendienst.test.ts
+# Stand: vor dem Bau von server/test/kettendienst.ts
+Postgres on 127.0.0.1:52492, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.dHnqg7r80A
+
+added 94 packages, and audited 95 packages in 606ms
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+1 critical severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+✖ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (56.127917ms)
+✖ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (25.928708ms)
+✖ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (21.923708ms)
+✖ kette: Anmeldung, Werkzeug über HTTP, Abholen, Rückmeldung, Abschrift, Rückblick (0.300375ms)
+✖ kette: eine App mit Fassung 1 bekommt die Körperreise nicht, mit 1,2 schon (AC-7) (0.094958ms)
+✖ kette: ein ungültiger Aufruf nennt Feldpfad und Ausweg, nichts liegt bereit (AC-8) (0.07ms)
+✖ anmeldung: falsche Nonce, fremder, erfundener und verbrauchter Code geben 401, es entsteht keine Sitzung (0.080833ms)
+✖ attrappe: jede unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz (0.062667ms)
+✖ konten: zwei Aufrufe von /test/neu geben verschiedene Konten, ihre Lieferungen bleiben getrennt (0.057208ms)
+✖ konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am Werkzeug (0.069959ms)
+✖ werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App (0.055958ms)
+✖ programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Adresse und endet auf SIGTERM mit 0 (71.362625ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 0
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 379.091375
+
+✖ failing tests:
+
+test at test/kettendienst.test.ts:134:1
+✖ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (56.127917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:139:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst.test.ts:142:1
+✖ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (25.928708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:149:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst.test.ts:152:1
+✖ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (21.923708ms)
+  AssertionError [ERR_ASSERTION]: wartend
+  + actual - expected
+  
+  + undefined
+  - 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:156:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst.test.ts:169:1
+✖ kette: Anmeldung, Werkzeug über HTTP, Abholen, Rückmeldung, Abschrift, Rückblick (0.300375ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:205:1
+✖ kette: eine App mit Fassung 1 bekommt die Körperreise nicht, mit 1,2 schon (AC-7) (0.094958ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:221:1
+✖ kette: ein ungültiger Aufruf nennt Feldpfad und Ausweg, nichts liegt bereit (AC-8) (0.07ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:238:1
+✖ anmeldung: falsche Nonce, fremder, erfundener und verbrauchter Code geben 401, es entsteht keine Sitzung (0.080833ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:256:1
+✖ attrappe: jede unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz (0.062667ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:270:1
+✖ konten: zwei Aufrufe von /test/neu geben verschiedene Konten, ihre Lieferungen bleiben getrennt (0.057208ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:281:1
+✖ konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am Werkzeug (0.069959ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:291:1
+✖ werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App (0.055958ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+  }
+
+test at test/kettendienst.test.ts:300:1
+✖ programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Adresse und endet auf SIGTERM mit 0 (71.362625ms)
+  Error: vorzeitig beendet (1): node:internal/modules/cjs/loader:1607
+    throw err;
+    ^
+  
+  Error: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.ts'
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)
+      at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)
+      at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)
+      at Module._load (node:internal/modules/cjs/loader:1370:5)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)
+      at node:internal/main/run_main_module:33:47 {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: []
+  }
+  
+  Node.js v26.14.0
+  
+      at file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:313:93
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:313:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+exit=1

@@ -1,0 +1,41 @@
+TDD RED #259, Unit-Tests der Weiche (AC-25), 2026-12-10 08:59 CET, Stand 40bc23f plus neue Testdateien
+Befehl: xcodebuild test -scheme 'Lean Health Timer' -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests/ClaudeWiringTests
+Ergebnis: Exit 65, 0 Tests gelaufen; das Testziel uebersetzt nicht, weil die Weiche in der App fehlt.
+
+LeanHealthTimerTests/ClaudeWiringTests.swift:76:22: error: type 'ClaudeWiring' has no member 'makeClient'
+LeanHealthTimerTests/ClaudeWiringTests.swift:80:95: error: extra argument 'environment' in call
+LeanHealthTimerTests/ClaudeWiringTests.swift:114:40: error: type 'ClaudeWiring' has no member 'usesTestService'
+LeanHealthTimerTests/ClaudeWiringTests.swift:121:41: error: cannot convert value of type '_' to expected argument type 'Bool'
+LeanHealthTimerTests/ClaudeWiringTests.swift:128:41: error: cannot convert value of type '_' to expected argument type 'Bool'
+LeanHealthTimerTests/ClaudeWiringTests.swift:134:37: error: type 'ClaudeWiring' has no member 'usesTestService'
+LeanHealthTimerTests/ClaudeWiringTests.swift:160:39: error: type 'ClaudeWiring' has no member 'makeSync'
+LeanHealthTimerTests/ClaudeWiringTests.swift:171:26: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:183:26: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:186:35: error: type 'ClaudeWiring' has no member 'makeSync'
+LeanHealthTimerTests/ClaudeWiringTests.swift:197:47: error: type 'ClaudeWiring' has no member 'makeSync'
+LeanHealthTimerTests/ClaudeWiringTests.swift:203:51: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:210:47: error: type 'ClaudeWiring' has no member 'makeSync'
+LeanHealthTimerTests/ClaudeWiringTests.swift:220:37: error: type 'ClaudeWiring' has no member 'usesTestService'
+LeanHealthTimerTests/ClaudeWiringTests.swift:222:35: error: type 'ClaudeWiring' has no member 'makeSync'
+LeanHealthTimerTests/ClaudeWiringTests.swift:229:55: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:230:71: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:231:73: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:232:66: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:233:73: error: value of type 'ServiceClient' has no member 'formats'
+LeanHealthTimerTests/ClaudeWiringTests.swift:241:78: error: extra argument 'formats' in call
+LeanHealthTimerTests/ClaudeWiringTests.swift:250:56: error: type 'KeychainSessionStore' has no member 'probeEntry'
+LeanHealthTimerTests/ClaudeWiringTests.swift:251:48: error: type 'KeychainSessionStore' has no member 'probeEntry'
+LeanHealthTimerTests/ClaudeWiringTests.swift:252:101: error: type 'KeychainSessionStore' has no member 'probeEntry'
+LeanHealthTimerTests/ClaudeWiringTests.swift:259:86: error: extra argument 'entry' in call
+
+** TEST FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 LeanHealthTimerTests/ClaudeWiringTests.swift (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	SwiftCompile normal arm64 Compiling\ ClaudeWiringTests.swift LeanHealthTimerTests/ClaudeWiringTests.swift (in target 'LeanHealthTimerTests' from project 'Medit
+	Testing project Meditationstimer with scheme Lean Health Timer
+(3 failures)
+
+UI-Testziel (KettenprobeUITestCase.swift, KettenprobeMeditationUITests.swift; ohne ClaudeWiringTests.swift): build-for-testing
+** TEST BUILD SUCCEEDED **

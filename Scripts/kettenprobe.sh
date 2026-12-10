@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+#
+# kettenprobe.sh - Kettenprobe am lokalen Dienst (#259, Teil von #230): Claudes Werkzeug → Dienst → App im Simulator → Rückmeldung
+#
+# VERWENDUNG:
+#   ./Scripts/kettenprobe.sh                                     # ganze Klasse KettenprobeMeditationUITests
+#   ./Scripts/kettenprobe.sh Klasse/                             # andere ganze Klasse (Schrägstrich am Ende)
+#   ./Scripts/kettenprobe.sh Klasse/testMethode                  # einzelner Test
+#   KETTE_ZEITGRENZE_MIN=120 KETTE_WARTEN_MIN=30 ./Scripts/kettenprobe.sh
+#
+# Startet ein leeres Wegwerf-Postgres und den Prüfdienst (server/test/kettendienst.ts, nur 127.0.0.1), ruft run-uitests.sh ohne
+# Wiederholungen auf, nimmt ein Video auf und räumt am Ende alles auf. Die rechnerweiten Sperren nimmt das Skript selbst:
+# der Aufrufer nimmt sie NICHT.
+#
+# Exit 0: mindestens ein Test, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, beim vollen Lauf mit Video.
+# Exit 1: Tests nicht bestanden. 2: falscher Aufruf oder Aufbau gescheitert. 3: Tests grün, aber das Video fehlt.
+set -uo pipefail
+
+STANDARD_FILTER="KettenprobeMeditationUITests/"
+STANDARD_NAME="kettenprobe-meditation"
+SPERREN="/tmp/heavy-build.lock /tmp/loose-ends-testlauf.lock /tmp/meditationstimer-uitest.lock"
+XCUITEST_LOG="/tmp/xcuitest_output.log"   # schreibt run-uitests.sh
+VIDEO_MIN_BYTES=100000                    # ein abgerissenes Video hat nur ein paar Kilobyte
+
+genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
+
+# --- Auswertung (ohne Simulator prüfbar: Tests/release/test-kettenprobe-auswertung.sh) ---------------------------------
+
+# auswerten <xcuitest-log> [<ausgabe von run-uitests.sh>] → 0 nur bei vollem Grün.
+# Die zweite Datei ist nötig, weil run-uitests.sh nach „Code=64“ neu startet und dabei das erste Protokoll überschreibt.
+auswerten() {
+  local log="$1" ausgabe="${2:-}" zeile="" n=0 s=0 f=0 gruen=nein code64=nein urteil=0
+  if [ ! -f "$log" ]; then
+    echo "Ergebnis: NICHT BESTANDEN, kein Testprotokoll ($log)"
+    return 1
+  fi
+  zeile=$(LC_ALL=C grep -aE 'Executed [0-9]+ tests?, with ' "$log" | tail -1)
+  n=$(printf '%s\n' "$zeile" | sed -nE 's/.*Executed ([0-9]+) tests?,.*/\1/p'); n=${n:-0}
+  s=$(printf '%s\n' "$zeile" | sed -nE 's/.*[^0-9]([0-9]+) tests? skipped.*/\1/p'); s=${s:-0}
+  f=$(printf '%s\n' "$zeile" | sed -nE 's/.*[^0-9]([0-9]+) failures?.*/\1/p'); f=${f:-0}
+  if LC_ALL=C grep -aqF 'TEST SUCCEEDED' "$log" && ! LC_ALL=C grep -aqF 'TEST FAILED' "$log"; then gruen=ja; fi
+  if LC_ALL=C grep -aqF 'Code=64' "$log"; then code64=ja; fi
+  if [ -n "$ausgabe" ] && [ -f "$ausgabe" ] && LC_ALL=C grep -aqE 'Code=64|VERSUCH 2/2' "$ausgabe"; then code64=ja; fi
+
+  [ "$n" -ge 1 ] && [ "$s" -eq 0 ] && [ "$f" -eq 0 ] && [ "$gruen" = ja ] && [ "$code64" = nein ] || urteil=1
+  echo "Executed $n tests, $s übersprungen, $f fehlgeschlagen; TEST SUCCEEDED: $gruen; Code=64: $code64"
+  [ "$n" -ge 1 ] || echo "Befund: Es lief kein einziger Test (Filter oder Start prüfen)."
+  [ "$s" -eq 0 ] || echo "Befund: Übersprungene Tests gelten als Fehlschlag."
+  [ "$code64" = nein ] || echo "Befund: „Code=64“, run-uitests.sh hat den Lauf still wiederholt; er gilt als fehlgeschlagen."
+  if [ "$urteil" -eq 0 ]; then echo "Ergebnis: BESTANDEN"; else echo "Ergebnis: NICHT BESTANDEN"; fi
+  return "$urteil"
+}
+
+# --- Prozesse und Sperren ----------------------------------------------------------------------------------------------
+
+# beenden <pid> <signal> <sekunden> [gruppe]: erst das Signal (mit „gruppe“ an die ganze Prozessgruppe), nach der Frist SIGKILL.
+beenden() {
+  local pid="$1" ziel="$1" i
+  [ -n "$pid" ] || return 0
+  [ "${4:-}" != gruppe ] || ziel="-$pid"
+  kill "-$2" -- "$ziel" 2>/dev/null || true
+  for ((i = 0; i < $3 * 5; i++)); do
+    kill -0 -- "$ziel" 2>/dev/null || break
+    sleep 0.2
+  done
+  kill -KILL -- "-$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+}
+
+freigeben() {
+  local sperre
+  for sperre in $genommen; do rmdir "$sperre" 2>/dev/null || true; done
+  genommen=""
+}
+
+aufraeumen() {
+  trap - EXIT INT TERM HUP
+  beenden "$video_pid" INT 30
+  beenden "$lauf_pid" TERM 20 gruppe
+  beenden "$dienst_pid" TERM 40
+  freigeben
+}
+
+# Alle Sperren oder keine: wer nur einen Teil hält, gibt ihn vor dem Warten frei (sonst warten zwei Sitzungen aufeinander).
+# Sitzungen legen die Sperren als Verzeichnis oder Datei an; mkdir scheitert an beidem. Verwaiste Sperren löscht das Skript nie.
+sperren_nehmen() {
+  local ende=$((SECONDS + $1 * 60)) sperre grund
+  while :; do
+    grund=""
+    if pgrep -x xcodebuild >/dev/null; then grund="ein laufendes xcodebuild"; fi
+    for sperre in $SPERREN; do
+      [ -z "$grund" ] || break
+      if mkdir "$sperre" 2>/dev/null; then genommen="$genommen $sperre"; else grund="$sperre"; fi
+    done
+    [ -n "$grund" ] || return 0
+    freigeben
+    if [ "$SECONDS" -ge "$ende" ]; then
+      echo "Abbruch: nach $1 Minuten noch belegt durch $grund" >&2
+      return 1
+    fi
+    sleep 10
+  done
+}
+
+# --- Aufbau ------------------------------------------------------------------------------------------------------------
+
+simulator_id() {
+  xcrun simctl list devices available "iOS ${SIMULATOR_OS:-27.2}" | grep "^    iPhone 17 Pro (" \
+    | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' | head -1
+}
+
+# Startet Datenbank und Prüfdienst und setzt KETTE_URL. Höchstens 5 Minuten (der erste Lauf installiert die Pakete).
+dienst_starten() {
+  local log="$1" ende=$((SECONDS + 300))
+  PORT=0 server/scripts/test-local.sh node test/kettendienst.ts >"$log" 2>&1 &
+  dienst_pid=$!
+  while [ "$SECONDS" -lt "$ende" ]; do
+    KETTE_URL=$(sed -nE 's#^KETTE_URL=(http://127\.0\.0\.1:[0-9]+)$#\1#p' "$log")
+    [ -z "$KETTE_URL" ] || return 0
+    kill -0 "$dienst_pid" 2>/dev/null || break
+    sleep 0.5
+  done
+  echo "Abbruch: Der Prüfdienst ist nicht gestartet. Letzte Zeilen aus $log:" >&2
+  tail -5 "$log" >&2
+  return 1
+}
+
+# Der erste Test läuft, sobald der Test-Runner im frisch gebooteten Simulator lebt. Die Zeile „Test Case … started“ taugt nicht als
+# Auslöser: die Ausgabe von xcodebuild ist gepuffert. Vor „Simulator bereit“ wäre ein gefundener Runner ein alter.
+erster_test_laeuft() {
+  grep -q 'Simulator bereit' "$1" && pgrep -f 'LeanHealthTimerUITests-Runner\.app/LeanHealthTimerUITests-Runner' >/dev/null
+}
+
+# Wartet auf das Ende von run-uitests.sh und startet unterwegs das Video; 1 bei Überschreiten der Zeitgrenze.
+lauf_begleiten() {
+  local ausgabe="$1" video="$2" udid="$3" ende="$4"
+  while kill -0 "$lauf_pid" 2>/dev/null; do
+    if [ "$SECONDS" -ge "$ende" ]; then return 1; fi
+    if [ -z "$video_pid" ] && erster_test_laeuft "$ausgabe"; then
+      xcrun simctl io "$udid" recordVideo --codec=h264 --force "$video" >"${video%.mp4}-video.log" 2>&1 &
+      video_pid=$!
+    fi
+    sleep 1
+  done
+  return 0
+}
+
+video_pruefen() {
+  local groesse
+  groesse=$(wc -c <"$1" 2>/dev/null || echo 0)
+  [ "$groesse" -ge "$VIDEO_MIN_BYTES" ]
+}
+
+zahl() { case "$1" in '' | *[!0-9]* | 0) echo "Abbruch: $2 muss eine Zahl ab 1 sein (ist „${1}“)" >&2; return 1 ;; esac; }
+
+main() {
+  local filter="${1:-$STANDARD_FILTER}" grenze="${KETTE_ZEITGRENZE_MIN:-90}" warten="${KETTE_WARTEN_MIN:-60}"
+  local name="$STANDARD_NAME" ziel="DOCS/artifacts/s13-kettenprobe-230" udid video ende zeit=ok code=0
+  # Ohne Schrägstrich liefe kein einziger Test (#33).
+  case "$filter" in
+    */*/* | /* | -*) echo "Aufruf: $0 [Klasse/[testMethode]]" >&2; return 2 ;;
+    */*) ;;
+    *) echo "Aufruf: $0 [Klasse/[testMethode]] (Schrägstrich fehlt in „${filter}“)" >&2; return 2 ;;
+  esac
+  zahl "$grenze" KETTE_ZEITGRENZE_MIN && zahl "$warten" KETTE_WARTEN_MIN || return 2
+  cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 2
+  # Ein Teillauf überschreibt nie den Beleg des vollen Laufs.
+  [ "$filter" = "$STANDARD_FILTER" ] || name="kettenprobe-teil"
+  mkdir -p "$ziel"
+  video="$ziel/$name.mp4"
+
+  set -m   # jeder Hintergrundprozess bekommt seine Gruppe (zum Beenden) und nimmt SIGINT an (braucht recordVideo)
+  trap aufraeumen EXIT
+  trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
+
+  udid=$(simulator_id)
+  if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „iPhone 17 Pro“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
+  sperren_nehmen "$warten" || return 2
+  ende=$((SECONDS + grenze * 60))
+  # Nie alte Belege auswerten.
+  rm -f "$XCUITEST_LOG" "$video" "$ziel/$name"-*.log
+  if [ -e "$XCUITEST_LOG" ]; then echo "Abbruch: altes Protokoll $XCUITEST_LOG lässt sich nicht löschen" >&2; return 2; fi
+  dienst_starten "$ziel/$name-dienst.log" || return 2
+
+  echo "Kettenprobe: $filter gegen $KETTE_URL, höchstens $grenze Minuten"
+  UITEST_NO_RETRY=1 UITEST_ITERATIONS=1 TEST_RUNNER_KETTE_URL="$KETTE_URL" \
+    Scripts/run-uitests.sh "$filter" >"$ziel/$name-lauf.log" 2>&1 &
+  lauf_pid=$!
+  lauf_begleiten "$ziel/$name-lauf.log" "$video" "$udid" "$ende" || zeit=abgelaufen
+  beenden "$video_pid" INT 30; video_pid=""
+  beenden "$lauf_pid" TERM 20 gruppe; lauf_pid=""
+  cp "$XCUITEST_LOG" "$ziel/$name-xcuitest.log" 2>/dev/null || true
+
+  LC_ALL=C grep -aE ': error: ' "$XCUITEST_LOG" 2>/dev/null | cut -c1-300 | head -20
+  auswerten "$XCUITEST_LOG" "$ziel/$name-lauf.log" || code=1
+  if [ "$zeit" != ok ]; then echo "Befund: Zeitgrenze von $grenze Minuten überschritten, Lauf abgebrochen."; code=1; fi
+  if ! kill -0 "$dienst_pid" 2>/dev/null; then echo "Befund: Der Prüfdienst ist während des Laufs ausgestiegen."; code=1; fi
+  if video_pruefen "$video"; then echo "Video: $video"
+  else
+    echo "Befund: Das Video fehlt oder ist leer ($video)."
+    if [ "$code" -eq 0 ] && [ "$name" = "$STANDARD_NAME" ]; then code=3; fi
+  fi
+  echo "Protokolle: $ziel/$name-*.log"
+  return "$code"
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+  main "$@"
+  exit $?
+fi

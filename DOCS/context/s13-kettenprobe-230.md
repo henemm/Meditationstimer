@@ -79,3 +79,20 @@ Befunde 1 bis 11 am Stand e5b9b26 nachgelesen und bestätigt. Ergänzungen, die 
 
 **Von Claude lieferbar:** ja, unverändert; die Probe beweist es über die ganze Kette.
 **Risiko:** mittel (neue Weiche im Debug-Bau, lange Simulatorläufe), Umfang 60 bis 90 Zeilen App-Code.
+
+## Schnittstelle des Prüfdienstes (Festlegung 2026-12-10, gilt für Dienst-Test, Skript, App und UI-Tests)
+- `server/test/kettendienst.ts` exportiert `startKettendienst({ databaseUrl, port?, now? }): Promise<{ url, ready, close }>`; als Programm (`import.meta.main`) liest es `DATABASE_URL` und `PORT` (0 = frei), schreibt nach `ready` genau eine Zeile `KETTE_URL=http://127.0.0.1:<port>` nach stdout, endet auf SIGTERM mit 0.
+- `POST /test/neu` → `{"konto":"<sub>"}` (jedes Mal ein anderes aus der vorab erzeugten Menge).
+- `GET /test/apple?konto=<sub>&nonce=<SHA-256-Hex, Rückgabe von AccountState.beginSignIn()>` → `{"identityToken":"…","code":"…"}`; unbekanntes Konto 404. Der Code ist an das Konto gebunden und wird nur von der Attrappe eingelöst.
+- `GET /test/konto?konto=<sub>` → `{"sitzungen":<n>}` (Beleg der Anmeldung, AC-18).
+- `POST /test/tool` `{"konto","name","arguments"}` → `{"isError":bool,"text":"…","data":<JSON oder null>}`; echter MCP-Client über HTTP an `/mcp` mit Prüf-Token; unbekanntes oder nie angemeldetes Konto 404.
+- App-Start: Argumente `enable-testing`, `uitest-service`, `uitest-disk-store`, beim ersten Start `uitest-reset-store`; Umgebung `UITEST_SERVICE_URL`, `UITEST_SERVICE_ACCOUNT`, `UITEST_SERVICE_FORMATS` (Vorgabe `1,2`).
+- Testläufer: `KETTE_URL` (gesetzt über `TEST_RUNNER_KETTE_URL`).
+- App-Namen für die Unit-Tests: `ClaudeWiring.usesTestService(arguments:environment:debugBuild:) -> Bool` (wahr nur mit beiden Argumenten, Debug-Bau und gültiger Adresse), `ClaudeWiring.makeClient(info:arguments:environment:debugBuild:) -> ServiceClient`, `ServiceClient.formats: String` (Vorgabe `"1,2"`), `KeychainSessionStore.probeEntry` und `init(operations:entry:)`, `ClaudeWiring.makeSync(account:arguments:environment:…) -> ClaudeSync?` nur, falls der Bau des Abgleichs sonst nicht prüfbar ist.
+- Zusätzliche Signaturen aus `ClaudeWiringTests.swift`: `makeAccount(info:arguments:environment:defaults:debugBuild:)` (`environment` mit Vorgabe), `makeSync(account:info:arguments:environment:debugBuild:) -> ClaudeSync?` (`@MainActor`, `trackerGateway` mit Vorgabe; der App-Struct nutzt genau diese Funktion), `ServiceClient(baseURL:transport:formats:)`; `AccountState`, `ClaudeSync` und `KeychainSessionStore` behalten Client bzw. Eintrag als gespeicherte Eigenschaft (Tests lesen per `Mirror`); `enable-testing` mit ungültiger Adresse oder `debugBuild: false` → `UITestTransport`.
+- Offen nach dem roten Lauf prüfen: AC-7-Test verlangt in `note` nur „Fassung 2“ (der volle Wortlaut steht im Dienst-Test).
+
+## Stand nach der roten Phase (2026-12-10, 09:15 Uhr MEZ)
+- Rot: 3 Dienst-Tests (`note`), `ClaudeWiringTests` (übersetzt nicht, Weiche fehlt), alle 10 UI-Tests (`sitzungen` = 0: Anmeldung erreicht den Prüfdienst nicht). Nachweise `docs/artifacts/s13-kettenprobe-230/test-red-*.txt`.
+- `Scripts/kettenprobe.sh` lief echt durch (Aufbau, Video, Auswertung, Aufräumen). Offen: Das Video ist zu groß (171 MB für 11 Minuten, Grenze der Ablage 100 MB); das Skript muss es nach dem Lauf verkleinern (ffmpeg, wenn vorhanden, sonst `avconvert`) oder auf je Test einen kurzen Teil begrenzen.
+- Der Lauf braucht etwa 60 s je App-Start mit Health-Abfrage; für den grünen Lauf Zeitgrenze prüfen (90 Minuten Vorgabe).

@@ -1,0 +1,100 @@
+# 2026-12-10 09:01 CET server/scripts/test-local.sh node --test test/kettendienst.test.ts
+# Stand: Prüfdienst gebaut, note in server/src/read-tools.ts fehlt noch
+Postgres on 127.0.0.1:53116, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.vB8QDUsMJA
+✖ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (77.909333ms)
+✖ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (33.439083ms)
+✖ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (27.819292ms)
+2026-12-10T08:01:25.871Z listening
+2026-12-10T08:01:25.888Z migrated
+✔ kette: Anmeldung, Werkzeug über HTTP, Abholen, Rückmeldung, Abschrift, Rückblick (210.903958ms)
+2026-12-10T08:01:25.971Z listening
+2026-12-10T08:01:25.988Z migrated
+✔ kette: eine App mit Fassung 1 bekommt die Körperreise nicht, mit 1,2 schon (AC-7) (69.999833ms)
+2026-12-10T08:01:26.023Z listening
+2026-12-10T08:01:26.039Z migrated
+✔ kette: ein ungültiger Aufruf nennt Feldpfad und Ausweg, nichts liegt bereit (AC-8) (42.824ms)
+2026-12-10T08:01:26.100Z listening
+2026-12-10T08:01:26.119Z migrated
+✔ anmeldung: falsche Nonce, fremder, erfundener und verbrauchter Code geben 401, es entsteht keine Sitzung (77.107791ms)
+✔ attrappe: jede unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz (25.921875ms)
+2026-12-10T08:01:26.192Z listening
+2026-12-10T08:01:26.212Z migrated
+✔ konten: zwei Aufrufe von /test/neu geben verschiedene Konten, ihre Lieferungen bleiben getrennt (74.035208ms)
+2026-12-10T08:01:26.261Z listening
+2026-12-10T08:01:26.277Z migrated
+✔ konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am Werkzeug (50.205875ms)
+2026-12-10T08:01:26.310Z listening
+2026-12-10T08:01:26.327Z migrated
+✔ werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App (51.803208ms)
+✔ programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Adresse und endet auf SIGTERM mit 0 (404.17275ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 9
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1466.003875
+
+✖ failing tests:
+
+test at test/kettendienst.test.ts:134:1
+✖ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (77.909333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:139:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst.test.ts:142:1
+✖ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (33.439083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:149:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst.test.ts:152:1
+✖ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (27.819292ms)
+  AssertionError [ERR_ASSERTION]: wartend
+  + actual - expected
+  
+  + undefined
+  - 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:156:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1
