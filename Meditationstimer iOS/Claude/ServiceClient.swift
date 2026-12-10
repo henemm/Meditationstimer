@@ -28,10 +28,13 @@ enum ServiceError: Error, Equatable {
 struct ServiceClient: Sendable {
     let baseURL: URL
     let transport: any HTTPTransport
+    /// Fassungen im Kopf `X-Delivery-Formats`; #193: Leser kann Fassung 2 (Teile, reps, bothSides).
+    let formats: String
 
-    init(baseURL: URL, transport: any HTTPTransport = URLSessionTransport()) {
+    init(baseURL: URL, transport: any HTTPTransport = URLSessionTransport(), formats: String = "1,2") {
         self.baseURL = baseURL
         self.transport = transport
+        self.formats = formats
     }
 
     /// `POST /auth/apple` mit genau `identityToken`, dem rohen `nonce` und `code`; liefert das Sitzungstoken.
@@ -62,7 +65,7 @@ struct ServiceClient: Sendable {
     /// `POST /app/deliveries/claim`: nil bei 204 (nichts offen), sonst Kennung und rohe Lieferung.
     func claimDelivery(token: String, device: UUID) async throws -> (deliveryId: String, delivery: Data)? {
         var request = json(path: "app/deliveries/claim", token, device, Data("{}".utf8))
-        request.setValue("1,2", forHTTPHeaderField: "X-Delivery-Formats")   // #193: Leser kann Fassung 2 (Teile, reps, bothSides)
+        request.setValue(formats, forHTTPHeaderField: "X-Delivery-Formats")
         let (data, status) = try await perform(request, success: [200, 204])
         if status == 204 { return nil }
         guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],

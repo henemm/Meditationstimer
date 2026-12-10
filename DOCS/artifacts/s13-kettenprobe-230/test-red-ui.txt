@@ -1,0 +1,17 @@
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:56207, höchstens 90 Minuten
+./Scripts/kettenprobe.sh: child setpgid (95905 to 95905): Operation not permitted
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:54: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart] : XCTAssertEqual faile
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:68: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar] : XCTAssertEqual failed: ("0") is not equal to
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:100: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen] : XCTAssertEqual failed: ("0") is not equal t
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:136: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten] : XCTAssertEqual failed: ("
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:169: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts] : XCTAssertEqual failed: ("0") is not e
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:193: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint] : XCTAssertEqual failed: ("0") is not equal to
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:206: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter] : XCTAssertEqual failed: ("0") is not equal
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:227: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand] : XCTAssertEqual failed: ("0") is
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:255: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick] : XCTAssertEqual failed: ("0") is not
+LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:286: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts] : XCTAssertEqual failed: ("0") is not equal to
+Executed 10 tests, 0 übersprungen, 10 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+exit 1

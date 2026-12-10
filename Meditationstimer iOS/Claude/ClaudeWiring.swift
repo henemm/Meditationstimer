@@ -36,20 +36,55 @@ enum ClaudeWiring {
 
     /// Das Konto der App: nil bei ausgeschaltetem Schalter; im Debug-Bau unter `enable-testing` das Stand-in ohne Netz.
     /// Endet eine Sitzung, wird `lastSnapshotAt` gelöscht (danach gilt wieder „erster Lauf“).
-    @MainActor static func makeAccount(info: [String: Any]?, arguments: [String], defaults: UserDefaults = .standard,
+    @MainActor static func makeAccount(info: [String: Any]?, arguments: [String],
+                                       environment: [String: String] = ProcessInfo.processInfo.environment,
+                                       defaults: UserDefaults = .standard,
                                        debugBuild: Bool = ClaudeWiring.debugBuild) -> AccountState? {
         guard isEnabled(info: info, arguments: arguments, debugBuild: debugBuild) else { return nil }
-        var client = ServiceClient(baseURL: serviceURL(info: info))
+        let client = makeClient(info: info, arguments: arguments, environment: environment, debugBuild: debugBuild)
         var store: any SessionStoring = KeychainSessionStore()
         #if DEBUG
-        if usesStandIn(arguments: arguments) {
-            client = ServiceClient(baseURL: client.baseURL, transport: UITestTransport(arguments: arguments))
+        if usesTestService(arguments: arguments, environment: environment, debugBuild: debugBuild) {
+            store = KeychainSessionStore(entry: KeychainSessionStore.probeEntry)
+        } else if usesStandIn(arguments: arguments) {
             store = InMemorySessionStore()
         }
         #endif
         let account = AccountState(client: client, store: store)
         account.onSessionEnded = { defaults.removeObject(forKey: ClaudeSync.lastSnapshotKey) }
         return account
+    }
+
+    /// Der eine Weg zum Dienst für Konto und Abgleich, damit beide nie an verschiedene Adressen senden (#259).
+    static func makeClient(info: [String: Any]?, arguments: [String],
+                           environment: [String: String] = ProcessInfo.processInfo.environment,
+                           debugBuild: Bool = ClaudeWiring.debugBuild) -> ServiceClient {
+        let baseURL = serviceURL(info: info)
+        #if DEBUG
+        if let probe = testServiceURL(arguments: arguments, environment: environment, debugBuild: debugBuild) {
+            return ServiceClient(baseURL: probe, formats: environment["UITEST_SERVICE_FORMATS"] ?? "1,2")
+        }
+        if usesStandIn(arguments: arguments) {
+            return ServiceClient(baseURL: baseURL, transport: UITestTransport(arguments: arguments))
+        }
+        #endif
+        return ServiceClient(baseURL: baseURL)
+    }
+
+    /// Der Abgleich der App: nil ohne Konto und unter Tests (`ClaudeSync.isSilent`), außer in der Kettenprobe.
+    @MainActor static func makeSync(account: AccountState?, info: [String: Any]?, arguments: [String],
+                                    environment: [String: String] = ProcessInfo.processInfo.environment,
+                                    debugBuild: Bool = ClaudeWiring.debugBuild,
+                                    trackerGateway: ClaudeTrackerGateway? = nil) -> ClaudeSync? {
+        guard let account else { return nil }
+        var silent = ClaudeSync.isSilent(arguments: arguments, environment: environment)
+        #if DEBUG
+        if usesTestService(arguments: arguments, environment: environment, debugBuild: debugBuild) { silent = false }
+        #endif
+        guard !silent else { return nil }
+        let client = makeClient(info: info, arguments: arguments, environment: environment, debugBuild: debugBuild)
+        return ClaudeSync(account: account, client: client, device: { try DeviceIdentity().current() },
+                          trackerGateway: trackerGateway)
     }
 
     /// Stand-in statt Apples Knopf: nur im Debug-Bau unter `enable-testing`.
@@ -63,6 +98,45 @@ enum ClaudeWiring {
 }
 
 #if DEBUG
+/// Weiche der Kettenprobe (#259): `uitest-service` mit `UITEST_SERVICE_URL`, nur zusammen mit `enable-testing`.
+/// Echter Netzweg, Schlüsselbund und Abgleich gegen den Prüfdienst; ersetzt wird nur Apples Anmeldefenster.
+extension ClaudeWiring {
+    static func usesTestService(arguments: [String], environment: [String: String],
+                                debugBuild: Bool = ClaudeWiring.debugBuild) -> Bool {
+        testServiceURL(arguments: arguments, environment: environment, debugBuild: debugBuild) != nil
+    }
+
+    /// Nur http zum eigenen Rechner; jede andere oder fehlende Adresse ist nil (es bleibt beim Stand-in ohne Netz).
+    private static func testServiceURL(arguments: [String], environment: [String: String], debugBuild: Bool) -> URL? {
+        guard debugBuild, arguments.contains("enable-testing"), arguments.contains("uitest-service"),
+              let url = environment["UITEST_SERVICE_URL"].flatMap({ URL(string: $0) }), url.scheme?.lowercased() == "http",
+              let host = url.host()?.lowercased(), ["localhost", "127.0.0.1"].contains(host) else { return nil }
+        return url
+    }
+
+    /// `uitest-reset-store` in der Kettenprobe: leert UserDefaults der App (dort liegen Lieferungen) und die Probe-Sitzung.
+    /// Läuft vor dem Lesen von Konto und Einstellungen.
+    static func resetTestServiceIfAsked(arguments: [String], environment: [String: String]) {
+        guard usesTestService(arguments: arguments, environment: environment), arguments.contains("uitest-reset-store") else { return }
+        if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }
+        do {
+            try KeychainSessionStore(entry: KeychainSessionStore.probeEntry).clear()
+        } catch {
+            fatalError("Kettenprobe: Probe-Eintrag im Schlüsselbund nicht löschbar: \(error)")
+        }
+    }
+
+    /// Was Apples Anmeldefenster liefern würde, von der Apple-Attrappe des Prüfdienstes, passend zur Nonce; nil außerhalb der Probe.
+    static func testAppleAnswer(nonce: String, arguments: [String], environment: [String: String]) async throws -> (token: String, code: String)? {
+        guard let base = testServiceURL(arguments: arguments, environment: environment, debugBuild: debugBuild) else { return nil }
+        let query = [URLQueryItem(name: "konto", value: environment["UITEST_SERVICE_ACCOUNT"]), URLQueryItem(name: "nonce", value: nonce)]
+        let (data, _) = try await URLSessionTransport().send(URLRequest(url: base.appending(path: "test/apple").appending(queryItems: query)))
+        let answer = try JSONDecoder().decode([String: String].self, from: data)
+        guard let token = answer["identityToken"], let code = answer["code"] else { throw ServiceError.invalidResponse }
+        return (token, code)
+    }
+}
+
 /// Dienst-Attrappe für UI-Tests: Anmelden zugelassen, mit `uitest-claude-not-allowed` 401,
 /// mit `uitest-claude-retry-later` 503; Abmelden und Trennen 204. Sendet nichts.
 struct UITestTransport: HTTPTransport {

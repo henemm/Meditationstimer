@@ -28,6 +28,8 @@ FILES=(
   ClaudeKennzeichenUITests.swift
   ProgrammFreigabeUITests.swift
   KetteWorkoutUITests.swift
+  KettenprobeUITestCase.swift
+  KettenprobeMeditationUITests.swift
   # #229 Runde 3 (AC-17): die fünf dort genannten Dateien
   ChallengeQuelleUITests.swift
   MeditationSatzUITests.swift
@@ -131,6 +133,16 @@ for path in "$DIR"/*.swift; do
     fail "$f erzwingt Sprache und steht in keiner Ausnahme"
     printf '%s\n' "$hits" | sed 's/^/       /'
   fi
+done
+
+# ---------- #259 AC-18: Kettenprobe ohne Einspeiseweg ----------
+# Alle Dateien Kettenprobe*.swift, auch künftige; auch Kommentare zählen.
+for path in "$DIR"/Kettenprobe*.swift; do
+  f="$(basename "$path")"
+  if [ ! -f "$path" ]; then fail "keine Datei Kettenprobe*.swift gefunden"; continue; fi
+  hits="$(grep -n -- 'uitest-claude-apply' "$path")"
+  if [ -z "$hits" ]; then ok "$f ohne uitest-claude-apply"
+  else fail "$f speist eine Lieferung ein (uitest-claude-apply)"; printf '%s\n' "$hits" | sed 's/^/       /'; fi
 done
 
 [ "$FAILED" -eq 0 ] && { echo "ALLE PRÜFUNGEN BESTANDEN"; exit 0; }

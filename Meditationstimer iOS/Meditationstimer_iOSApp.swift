@@ -35,10 +35,14 @@ struct Meditationstimer_iOSApp: App {
     static var sharedModelContainer: ModelContainer!
 
     init() {
+        #if DEBUG
+        ClaudeWiring.resetTestServiceIfAsked(arguments: CommandLine.arguments, environment: ProcessInfo.processInfo.environment)
+        #endif
         modelContainer = Self.makeModelContainer()
         Self.sharedModelContainer = modelContainer
         claudeAccount = ClaudeWiring.makeAccount(info: Bundle.main.infoDictionary, arguments: CommandLine.arguments)
-        claudeSync = Self.makeClaudeSync(account: claudeAccount, container: modelContainer)
+        claudeSync = ClaudeWiring.makeSync(account: claudeAccount, info: Bundle.main.infoDictionary, arguments: CommandLine.arguments,
+                                           trackerGateway: ClaudeTrackerGateway(context: modelContainer.mainContext))
         let stale = Activity<MeditationAttributes>.activities   // #15: Reste einer beendeten Sitzung
         Task { await LiveActivityController.endStale(stale) }
         _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
@@ -46,14 +50,6 @@ struct Meditationstimer_iOSApp: App {
         Self.applyUITestDeliveryAtStart(container: modelContainer)
         if let t = Self.uitestReminderTap(), t.delay <= 0 { ReminderRouter.shared.pending = t.target }
         #endif
-    }
-
-    private static func makeClaudeSync(account: AccountState?, container: ModelContainer) -> ClaudeSync? {
-        guard let account, !ClaudeSync.isSilent(arguments: CommandLine.arguments,
-                                                environment: ProcessInfo.processInfo.environment) else { return nil }
-        let client = ServiceClient(baseURL: ClaudeWiring.serviceURL(info: Bundle.main.infoDictionary))
-        return ClaudeSync(account: account, client: client, device: { try DeviceIdentity().current() },
-                          trackerGateway: ClaudeTrackerGateway(context: container.mainContext))
     }
 
     /// Builds the SwiftData container. DEBUG-only UI-test switches:

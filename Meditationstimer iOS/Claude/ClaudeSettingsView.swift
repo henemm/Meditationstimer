@@ -94,7 +94,17 @@ struct ClaudeSettingsView: View {
     }
 
     private func signInWithStandIn() async {
-        guard (try? account.beginSignIn()) != nil else { return }
+        guard let nonce = try? account.beginSignIn() else { return }
+        #if DEBUG
+        do {
+            if let apple = try await ClaudeWiring.testAppleAnswer(nonce: nonce, arguments: CommandLine.arguments,
+                                                                  environment: ProcessInfo.processInfo.environment) {
+                return await account.completeSignIn(identityToken: apple.token, code: apple.code)
+            }
+        } catch {
+            return account.cancelSignIn()
+        }
+        #endif
         await account.completeSignIn(identityToken: "uitest-token", code: "uitest-code")
     }
 

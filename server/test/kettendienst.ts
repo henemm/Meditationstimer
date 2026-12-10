@@ -1,0 +1,187 @@
+// Prüfdienst der Kettenprobe (S13 Schnitt 1, #259): der echte Dienst aus main.ts mit Apple-Attrappe und Zusatzrouten unter /test/.
+// Nur Prüfwerkzeug: liegt unter test/ und kommt nie ins Image. Hört nur auf 127.0.0.1; nichts hier spricht mit Apple oder dem Betrieb.
+// Schnittstelle: DOCS/context/s13-kettenprobe-230.md, „Schnittstelle des Prüfdienstes“. Aufruf: scripts/test-local.sh node test/kettendienst.ts
+import { generateKeyPairSync, randomBytes, randomUUID, sign } from "node:crypto";
+import { join } from "node:path";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { type AuthInfo, OAuthError, OAuthErrorCode, type OAuthTokenVerifier } from "@modelcontextprotocol/server";
+import type pg from "pg";
+import type { AppleConfig } from "../src/apple.ts";
+import { type Route, type Running, start } from "../src/main.ts";
+import { resourceFor } from "../src/oauth-resource.ts";
+
+type Doc = Record<string, any>;
+
+const CLIENT_ID = "henemm.Meditationstimer-iOS";
+const ACCOUNTS = 200;
+const APPLE = "https://appleid.apple.com";
+// Feste Adresse der Ressource /mcp: der Port steht erst nach dem Start fest und spielt für das Prüf-Token keine Rolle.
+const PUBLIC_URL = "http://127.0.0.1";
+const HOUR = 3600;
+
+export type AppleAttrappe = {
+  config: AppleConfig;
+  fetch: typeof fetch;
+  /** Was Apples Anmeldefenster liefern würde. Der Code gehört zu diesem Konto und gilt einmal; nonce ist der SHA-256 in Hex. */
+  issue: (konto: string, nonce: string) => { identityToken: string; code: string };
+};
+
+const segment = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
+
+/** Beantwortet genau Schlüsselabruf und Code-Einlösung; jede andere Adresse ist ein Fehler, nie ein Durchgriff ins Netz. */
+export function createAppleAttrappe(options: { now?: () => number } = {}): AppleAttrappe {
+  const now = options.now ?? Date.now;
+  const rsa = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const kid = randomUUID();
+  const jwks = { keys: [{ ...rsa.publicKey.export({ format: "jwk" }), kid, alg: "RS256", use: "sig" }] };
+  const codes = new Map<string, string>();
+
+  const token = (sub: string, claims: Doc = {}): string => {
+    const iat = Math.floor(now() / 1000);
+    const data = `${segment({ alg: "RS256", kid })}.${segment({ iss: APPLE, aud: CLIENT_ID, sub, iat, exp: iat + HOUR, ...claims })}`;
+    return `${data}.${sign("sha256", Buffer.from(data), rsa.privateKey).toString("base64url")}`;
+  };
+  const redeem = (form: URLSearchParams): Response => {
+    const code = form.get("code") ?? "";
+    const konto = codes.get(code);
+    codes.delete(code);
+    if (konto === undefined || form.get("grant_type") !== "authorization_code" || form.get("client_id") !== CLIENT_ID) {
+      return Response.json({ error: "invalid_grant" }, { status: 400 });
+    }
+    return Response.json({ refresh_token: randomUUID(), id_token: token(konto) });
+  };
+
+  return {
+    config: {
+      teamId: "PRUEFTEAM1", keyId: "PRUEFKEY01", clientIds: [CLIENT_ID],
+      privateKey: generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey, tokenKey: randomBytes(32),
+    },
+    fetch: async (url, init) => {
+      const address = String(url);
+      if (address === `${APPLE}/auth/keys`) return Response.json(jwks);
+      if (address === `${APPLE}/auth/token` && init?.method === "POST") return redeem(new URLSearchParams(String(init.body)));
+      throw new Error(`Apple-Attrappe: unbekannte Adresse ${address}`);
+    },
+    issue: (konto, nonce) => {
+      const code = randomUUID();
+      codes.set(code, konto);
+      return { identityToken: token(konto, { nonce }), code };
+    },
+  };
+}
+
+/** Prüf-Token für /mcp: je Konto-ID eines, nur in diesem Prozess gültig. */
+function createTokens(): { issue: (account: string) => string; verifier: OAuthTokenVerifier } {
+  const accounts = new Map<string, string>();
+  return {
+    issue: (account) => {
+      const token = randomUUID();
+      accounts.set(token, account);
+      return token;
+    },
+    verifier: {
+      verifyAccessToken: async (token): Promise<AuthInfo> => {
+        const account = accounts.get(token);
+        if (account === undefined) throw new OAuthError(OAuthErrorCode.InvalidToken, "invalid token");
+        const expiresAt = Math.floor(Date.now() / 1000) + HOUR;
+        return { token, clientId: "kettenprobe", scopes: [], expiresAt, resource: resourceFor(PUBLIC_URL), extra: { account } };
+      },
+    },
+  };
+}
+
+/** Ein Werkzeugaufruf, wie Claude ihn macht: echter MCP-Client über HTTP an /mcp. */
+async function callTool(base: string, token: string, name: string, args: Doc): Promise<Doc> {
+  const client = new Client({ name: "kettenprobe", version: "1" });
+  await client.connect(new StreamableHTTPClientTransport(new URL("/mcp", base), { requestInit: { headers: { authorization: `Bearer ${token}` } } }));
+  try {
+    const result: Doc = await client.callTool({ name, arguments: args });
+    const text: string = result.content.map((part: Doc) => part.text).join("");
+    let data: unknown = null;
+    try { data = JSON.parse(text); } catch { /* Ablehnungen sind Text */ }
+    return { isError: result.isError === true, text, data };
+  } finally {
+    await client.close();
+  }
+}
+
+const failure = (status: number, text: string) => new Response(text, { status });
+
+type Deps = { pool: pg.Pool; attrappe: AppleAttrappe; subs: ReadonlySet<string>; tokenFor: (account: string) => string; base: () => string };
+
+function testRoutes({ pool, attrappe, subs, tokenFor, base }: Deps): Record<string, Route> {
+  const free = [...subs];
+  const only = (method: string, route: Route): Route =>
+    async (request) => (request.method === method ? route(request) : new Response(null, { status: 405, headers: { allow: method } }));
+  const query = (request: Request, name: string) => new URL(request.url).searchParams.get(name) ?? "";
+
+  return {
+    "/test/neu": only("POST", async () => {
+      const konto = free.shift();
+      return konto === undefined ? failure(409, `alle ${subs.size} Konten vergeben; Prüfdienst neu starten`) : Response.json({ konto });
+    }),
+    "/test/apple": only("GET", async (request) => {
+      const [konto, nonce] = [query(request, "konto"), query(request, "nonce")];
+      if (!subs.has(konto)) return failure(404, "unbekanntes Konto");
+      if (!/^[0-9a-f]{64}$/.test(nonce)) return failure(400, "nonce: erwartet SHA-256 in Hex");
+      return Response.json(attrappe.issue(konto, nonce));
+    }),
+    "/test/konto": only("GET", async (request) => {
+      const konto = query(request, "konto");
+      if (!subs.has(konto)) return failure(404, "unbekanntes Konto");
+      const found = await pool.query(
+        "SELECT count(*)::int AS n FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE a.apple_sub = $1", [konto],
+      );
+      return Response.json({ sitzungen: found.rows[0].n });
+    }),
+    "/test/tool": only("POST", async (request) => {
+      const body = (await request.json().catch(() => null)) as Doc | null;
+      if (typeof body?.konto !== "string" || typeof body.name !== "string") return failure(400, "erwartet {konto, name, arguments}");
+      const found = await pool.query("SELECT id FROM accounts WHERE apple_sub = $1", [body.konto]);
+      if (found.rowCount !== 1) return failure(404, "unbekanntes oder nie angemeldetes Konto");
+      try {
+        return Response.json(await callTool(base(), tokenFor(found.rows[0].id), body.name, body.arguments ?? {}));
+      } catch (error) {
+        // Keine Ablehnung des Werkzeugs, sondern ein Fehler der Verbindung oder ein unbekanntes Werkzeug: der Test soll laut scheitern.
+        return failure(502, `MCP-Aufruf gescheitert: ${(error as Error).message}`);
+      }
+    }),
+  };
+}
+
+export async function startKettendienst(options: { databaseUrl: string; port?: number; now?: () => number }): Promise<Running> {
+  const { databaseUrl, port = 0, now } = options;
+  const attrappe = createAppleAttrappe({ now });
+  const tokens = createTokens();
+  const subs = new Set(Array.from({ length: ACCOUNTS }, () => `001234.${randomBytes(16).toString("hex")}.0042`));
+  let base = "";
+  const running = await start({
+    databaseUrl, port, host: "127.0.0.1", now, migrationsDir: join(import.meta.dirname, "../migrations"),
+    retryMs: 500, maxAttempts: 20, applicationName: "kettenprobe",
+    auth: { config: attrappe.config, fetch: attrappe.fetch, allowedSubs: subs },
+    oauth: { publicUrl: PUBLIC_URL, verifier: tokens.verifier, fetch: attrappe.fetch },
+    extraRoutes: (pool) => testRoutes({ pool, attrappe, subs, tokenFor: tokens.issue, base: () => base }),
+  });
+  base = running.url;
+  return running;
+}
+
+async function main(): Promise<void> {
+  // stdout trägt nur die eine Zeile mit der Adresse; die Ereignisse des Dienstes gehen nach stderr.
+  console.log = console.error;
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) throw new Error("DATABASE_URL fehlt");
+  const running = await startKettendienst({ databaseUrl, port: Number(process.env.PORT || 0) });
+  const stop = () => void running.close().then(() => process.exit(0));
+  process.once("SIGTERM", stop);
+  process.once("SIGINT", stop);
+  await running.ready;
+  process.stdout.write(`KETTE_URL=${running.url}\n`);
+}
+
+if (import.meta.main) {
+  main().catch((error: Error) => {
+    console.error(`Prüfdienst beendet: ${error.message}`);
+    process.exit(1);
+  });
+}
