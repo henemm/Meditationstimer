@@ -1,0 +1,149 @@
+{
+  "art": "scale",
+  "note": "Karte mit Skala 1 bis 5 und Notiz; Rhythmus dreimal die Woche, erfüllt ab 4; zwei von drei Tagen erfüllt.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-scale-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.ruhe-nach-tisch-r1a2b3",
+        "revision": 1,
+        "name": "Ruhe nach dem Essen",
+        "symbol": "🍵",
+        "type": "good",
+        "text": "Wie ruhig war es nach dem Abendessen?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "fulfilled": {
+          "rule": "atLeast",
+          "value": 4
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 3
+        }
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T21:00:00+01:00",
+      "value": 4,
+      "note": "Kein Handy am Tisch."
+    },
+    {
+      "at": "2026-12-08T21:30:00+01:00",
+      "value": 2
+    },
+    {
+      "at": "2026-12-09T19:30:00+01:00",
+      "value": 5,
+      "note": "Spaziergang danach."
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.ruhe-nach-tisch-r1a2b3",
+        "name": "Ruhe nach dem Essen",
+        "symbol": "🍵",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "card": {
+          "text": "Wie ruhig war es nach dem Abendessen?",
+          "answer": {
+            "type": "scale",
+            "note": true
+          },
+          "rhythm": {
+            "unit": "week",
+            "times": 3
+          },
+          "fulfilled": {
+            "rule": "atLeast",
+            "value": 4
+          }
+        },
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true,
+              "value": 4,
+              "note": "Kein Handy am Tisch."
+            },
+            {
+              "date": "2026-12-08",
+              "fulfilled": false,
+              "value": 2
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true,
+              "value": 5,
+              "note": "Spaziergang danach."
+            }
+          ],
+          "week": {
+            "start": "2026-12-07",
+            "met": 2,
+            "of": 3
+          }
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.ruhe-nach-tisch-r1a2b3",
+        "name": "Ruhe nach dem Essen",
+        "text": "Wie ruhig war es nach dem Abendessen?",
+        "answer": {
+          "type": "scale",
+          "note": true
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 3
+        },
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 4,
+            "note": "Kein Handy am Tisch."
+          },
+          {
+            "date": "2026-12-08",
+            "fulfilled": false,
+            "value": 2
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true,
+            "value": 5,
+            "note": "Spaziergang danach."
+          }
+        ],
+        "week": {
+          "start": "2026-12-07",
+          "met": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

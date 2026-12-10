@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:hhhaven:transcript:2",
   "title": "Healthy Habits Haven: Abschrift für Claude, Fassung 2 (mit Verlauf)",
-  "description": "Fassung 1 plus history (Einheiten der letzten 90 Tage, Rückmeldung nach dem Training, Serien). Datenschutzgrenze: kein Feld außerhalb dieser Liste. Spec: openspec/specs/integrations/claude-rueckblick.md",
+  "description": "Fassung 1 plus history (Einheiten der letzten 90 Tage, Rückmeldung nach dem Training, Serien), Stufenpläne und Gewohnheiten; Antworten (card, progress) nur an Gewohnheiten von Claude. Datenschutzgrenze: kein Feld außerhalb dieser Liste. Spec: openspec/specs/integrations/claude-rueckblick.md",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -1458,8 +1458,35 @@
               "pattern": "[^ \\u00A0\\n]"
             }
           ]
+        },
+        "kind": {
+          "enum": [
+            "impulse",
+            "question"
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "question"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "question"
+              ]
+            }
+          }
+        }
+      ]
     },
     "stage": {
       "type": "object",
@@ -1821,6 +1848,293 @@
         }
       }
     },
+    "trackerCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answer"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "allOf": [
+            {
+              "pattern": "^[^\\u0000-\\u0009\\u000B-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+            },
+            {
+              "pattern": "[^ \\u00A0\\n]"
+            }
+          ]
+        },
+        "answer": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "scale",
+                "note",
+                "auto"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "scale"
+                  }
+                }
+              },
+              "then": {
+                "additionalProperties": false,
+                "properties": {
+                  "type": {},
+                  "note": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "note"
+                  }
+                }
+              },
+              "then": {
+                "additionalProperties": false,
+                "properties": {
+                  "type": {}
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "auto"
+                  }
+                }
+              },
+              "then": {
+                "additionalProperties": false,
+                "required": [
+                  "goal"
+                ],
+                "properties": {
+                  "type": {},
+                  "goal": {
+                    "$ref": "#/$defs/goal"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rhythm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "times"
+          ],
+          "properties": {
+            "unit": {
+              "const": "week"
+            },
+            "times": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            }
+          }
+        },
+        "fulfilled": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rule"
+          ],
+          "properties": {
+            "rule": {
+              "enum": [
+                "entered",
+                "atLeast",
+                "atMost"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "const": "entered"
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "rule": {
+                    "enum": [
+                      "atLeast",
+                      "atMost"
+                    ]
+                  }
+                },
+                "required": [
+                  "rule"
+                ]
+              },
+              "then": {
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "note"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fulfilled": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "const": "entered"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trackerProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days"
+      ],
+      "properties": {
+        "days": {
+          "type": "array",
+          "maxItems": 90,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "fulfilled"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+              },
+              "fulfilled": {
+                "type": "boolean"
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "level": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "allOf": [
+                  {
+                    "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+                  },
+                  {
+                    "pattern": "[^ \\u00A0\\n]"
+                  }
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "allOf": [
+                  {
+                    "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F  ‪-‮⁦-⁩]*$"
+                  },
+                  {
+                    "pattern": "[^ \\u00A0\\n]"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "week": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "met",
+            "of"
+          ],
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+            },
+            "met": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            "of": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            }
+          }
+        }
+      }
+    },
     "tracker": {
       "type": "object",
       "additionalProperties": false,
@@ -1829,7 +2143,6 @@
         "name",
         "symbol",
         "type",
-        "mode",
         "origin"
       ],
       "properties": {
@@ -1934,6 +2247,12 @@
         "deliveredAt": {
           "type": "string",
           "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,3})?Z$"
+        },
+        "card": {
+          "$ref": "#/$defs/trackerCard"
+        },
+        "progress": {
+          "$ref": "#/$defs/trackerProgress"
         }
       },
       "allOf": [
@@ -1982,6 +2301,16 @@
                 {
                   "required": [
                     "deliveredAt"
+                  ]
+                },
+                {
+                  "required": [
+                    "card"
+                  ]
+                },
+                {
+                  "required": [
+                    "progress"
                   ]
                 }
               ]
@@ -2034,6 +2363,16 @@
                   "required": [
                     "deliveredAt"
                   ]
+                },
+                {
+                  "required": [
+                    "card"
+                  ]
+                },
+                {
+                  "required": [
+                    "progress"
+                  ]
                 }
               ]
             }
@@ -2059,6 +2398,62 @@
               "state"
             ]
           }
+        },
+        {
+          "if": {
+            "required": [
+              "card"
+            ],
+            "properties": {
+              "card": {
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "scale"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "progress": {
+                "type": "object",
+                "properties": {
+                  "days": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "mode"
+          ]
+        },
+        {
+          "required": [
+            "card"
+          ]
         }
       ]
     }

@@ -1,0 +1,893 @@
+{
+  "description": "21 Stufenpläne.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "challenges": [
+      {
+        "id": "claude.plan-00-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-01-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-02-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-03-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-04-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-05-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-06-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-07-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-08-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-09-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-10-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-11-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-12-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-13-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-14-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-15-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-16-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-17-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-18-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-19-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      },
+      {
+        "id": "claude.plan-20-p1l3a5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-10",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Ein kleiner Schritt.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-09T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-10",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "höchstens 20 Stufenpläne",
+    "schemaRejects": true,
+    "rejectPath": "/challenges"
+  }
+}

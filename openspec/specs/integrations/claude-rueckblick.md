@@ -38,7 +38,8 @@ Fassung 2 = Fassung 1 mit `version: 2` und einem zusätzlichen Pflichtfeld `hist
 | `streaks` | Pflicht; `meditation` und `workout` je `{current, longest}`, ganze Zahlen 0–10 000, `current ≤ longest` |
 
 **Datenschutzgrenze (Konzept 7):** Keine weiteren Felder, auf keiner Ebene. Insbesondere kein Puls, keine Kalorien, keine
-Herzfrequenz, keine Tracker-Einträge (Alkohol, Stimmung, Gefühle, Dankbarkeit, Saboteure), keine Notizen außer der Rückmeldungs-Notiz,
+Herzfrequenz, keine Einträge eigener oder eingebauter Gewohnheiten (Alkohol, Stimmung, Gefühle, Dankbarkeit, Saboteure), keine Notizen
+außer der Rückmeldungs-Notiz und denen zu Gewohnheiten und Stufenplänen, die Claude geliefert hat (seit #267, Abschnitt 3a),
 keine Rohdaten aus Apple Health. Der Dienst prüft das im Schema **und** in der Datenbank (CHECK: oberste Schlüssel; in Fassung 2 ist
 `history` zusätzlich erlaubt).
 
@@ -49,7 +50,7 @@ sein); was nur das Schema nicht prüfen kann (Zeitfenster 90 Tage, Kennung von `
 
 ## 3. Werkzeug `history`
 
-Eingabe: `from?`, `to?` (Datum `JJJJ-MM-TT`, UTC-Tage, beide einschließlich; Vorgabe: letzte 30 Tage bis `generatedAt`), `kind?`,
+Eingabe: `from?`, `to?` (Datum `JJJJ-MM-TT`, UTC-Tage, beide einschließlich; Vorgabe: letzte 30 Tage bis „heute“, Abschnitt 3a), `kind?`,
 `programId?`. Lesewerkzeug (`readOnlyHint: true`), ohne Konto „kein Konto“.
 
 Antwort (JSON):
@@ -65,10 +66,12 @@ Antwort (JSON):
     "byProgram": [ { "programId": "…", "name": "Rücken A", "kind": "workout", "count": 4, "completed": 1, "aborted": 3,
                      "averageMinutes": 11.5, "feedback": { "too_easy": 0, "right": 1, "too_hard": 2 } } ]
   },
-  "streaks": { "meditation": { "current": 4, "longest": 21 }, "workout": { "current": 0, "longest": 9 } }
+  "streaks": { "meditation": { "current": 4, "longest": 21 }, "workout": { "current": 0, "longest": 9 } },
+  "challenges": [ … ], "trackers": [ … ]
 }
 ```
 
+- `challenges` und `trackers`: Abschnitt 3a.
 - `sessions`: im Zeitraum und Filter, neueste zuerst, höchstens 200 (`count` = alle Treffer). `programName` aus der Abschrift
   (fehlt der Baustein dort, z. B. gelöscht: ohne `programName`).
 - `minutes` und `averageMinutes`: aus `durationSeconds`, auf eine Nachkommastelle gerundet; `byProgram` nach `count` absteigend, dann Name.
@@ -77,9 +80,9 @@ Antwort (JSON):
 - Ungültige Eingaben (Datum, `from` nach `to`, Zeitraum über 90 Tage, unbekannte `kind`): Ablehnung mit Ausweg.
 - Festlegungen: `summary` (byKind, byProgram) zählt **alle** Treffer, nicht nur die gelieferten 200. `byProgram` enthält nur Einheiten
   mit `programId`; fehlt der Baustein in der Abschrift, ist `name` die Kennung. Zeitraum: Zahl der Tage `to − from + 1` höchstens 90;
-  fehlt eine Seite, gilt für sie die Vorgabe (`to` = Tag von `generatedAt`, `from` = `to − 29`). Ausweg bei ungültigem Datum nennt
+  fehlt eine Seite, gilt für sie die Vorgabe (`to` = „heute“ nach Abschnitt 3a, `from` = `to − 30`). Ausweg bei ungültigem Datum nennt
   „JJJJ-MM-TT“. `history_missing` steht immer als letzte Meldung.
-- Die Antwort enthält nichts, was nicht in `history` und den Namen der Bausteine steht.
+- Die Antwort enthält nichts, was nicht in `history`, `challenges`, `trackers` (nur von Claude) und den Namen der Bausteine steht.
 - Härtung (Nachtrag Adversary): `history` kopiert je Einheit, Rückmeldung und Serie nur die in Abschnitt 2 genannten Felder, auch wenn
   ein Dokument an der Prüfung vorbei in die Datenbank käme.
 - Kalenderdatum (Nachtrag Adversary, gilt für Fassung 1 und 2): `generatedAt`, `startedAt` und `deliveredAt` müssen echte Kalenderdaten
@@ -87,7 +90,28 @@ Antwort (JSON):
 
 `overview` meldet zusätzlich `history_missing`, wenn die Abschrift Fassung 1 ist (Meldung nach den bisherigen).
 Die Server-Anweisung nennt `history` bei den Lesewerkzeugen. Die Zustimmungsseite (B2b) nennt zusätzlich „deinen Verlauf der
-letzten 90 Tage lesen: Einheiten, Dauer, Rückmeldung nach dem Training und Serien“.
+letzten 90 Tage lesen: Einheiten, Dauer, Rückmeldung nach dem Training und Serien“, seit #267 außerdem „deine Gewohnheiten lesen: Name, Symbol, Art und Einstellungen; bei Gewohnheiten und
+Stufenplänen, die <Antragsteller> geliefert hat, auch deine Antworten, Notizen und den Stand“ und unter „Nicht möglich“: „Einträge in
+deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann <Antragsteller> nicht lesen.“
+
+## 3a. Gewohnheiten und Stufenpläne im Rückblick (#267)
+
+Form in der Abschrift: `claude-gewohnheit-stufenplan.md` Abschnitt 3. Beispiele je Art (Lieferung, Antwort, Abschrift, Rückblick):
+`Contracts/transcript/rueckweg/`.
+
+- **„Heute“** ist der spätere von UTC-Tag von `generatedAt` und letztem gemeldetem Tag (Gewohnheiten und Stufenpläne): Kurz nach
+  Mitternacht ist in Deutschland schon der nächste Tag. Es gilt für die Vorgabe von `to`, `day`, `completed` und in `overview` für
+  endende Stufenpläne und „im Aufbau“. `generatedAt` selbst bleibt UTC.
+- **`trackers`**: nur Gewohnheiten mit `origin: "claude"`, in der Reihenfolge der Abschrift, je
+  `{id, name, text?, mode | answer, rhythm?, days, week?}`. `answer` ist das Objekt der Karte, `days` sind die gemeldeten Tage im
+  Zeitraum (`from` und `to` eingeschlossen), `week` ist der gemeldete Stand der laufenden Woche, unabhängig vom Zeitraum. Eine Gewohnheit
+  ohne Tage im Zeitraum erscheint mit leerer Liste; ohne `trackers` in der Abschrift ist die Liste leer. Die Filter `kind` und
+  `programId` wirken nur auf Einheiten.
+- **`challenges[].completed`**: wahr, wenn „heute“ nach dem letzten Tag (Dauer plus `extendedBy`) liegt, oder der letzte Tag heute ist
+  und `done` oder `made_up` trägt. Endet der Plan mit einer Ziel-Stufe (nur
+  Summen), gilt der letzte Tag als erledigt, wenn `met` und `of` der letzten Stufe gleich ihrer Tageszahl sind und der Plan nicht
+  verlängert ist; sonst ist `completed` erst am Folgetag wahr.
+- **`challenges[].notes`**: zu einem Impuls `{date, impulse, note}`, zu einer Frage (`kind: "question"`) `{date, question, note}`.
 
 ## 4. Fertig, wenn
 

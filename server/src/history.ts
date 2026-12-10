@@ -1,7 +1,7 @@
 // Rückblick (B3a, Issue #58): reine Funktion des Werkzeugs `history`; mcp.ts holt die Abschrift und reicht sie hierher.
 // Spec: openspec/specs/integrations/claude-rueckblick.md Abschnitt 3
-import { lastDay, type Entry } from "./read-tools.ts";
-import type { HistorySession, Streak, Transcript } from "./transcripts.ts";
+import { lastDay, todayOf, type Entry } from "./read-tools.ts";
+import type { HistorySession, Streak, TrackerCard, TrackerDay, TrackerEntry, TrackerWeek, Transcript } from "./transcripts.ts";
 
 export type HistoryArgs = { from?: string; to?: string; kind?: string; programId?: string };
 type Doc = Record<string, any>;
@@ -21,16 +21,16 @@ function parseDay(text: string): number | undefined {
   return Number.isNaN(ms) || dayOf(ms) !== text ? undefined : ms;
 }
 
-// Zeitraum in UTC-Tagen (Beginn des ersten und des letzten Tages) oder die Ablehnung mit Ausweg.
-function resolveRange(args: HistoryArgs, generatedAt: string): { from: number; to: number } | string {
+// Zeitraum in UTC-Tagen (Beginn des ersten und des letzten Tages; today als Vorgabe für to) oder die Ablehnung mit Ausweg.
+function resolveRange(args: HistoryArgs, today: number): { from: number; to: number } | string {
   const given: Record<string, number | undefined> = {};
   for (const name of ["from", "to"] as const) {
     const text = args[name];
     if (text === undefined) continue;
     given[name] = parseDay(text);
-    if (given[name] === undefined) return `${name} ist kein gültiges Datum; erwartet wird JJJJ-MM-TT (UTC-Tag), zum Beispiel ${dayOf(Date.parse(generatedAt))}`;
+    if (given[name] === undefined) return `${name} ist kein gültiges Datum; erwartet wird JJJJ-MM-TT (UTC-Tag), zum Beispiel ${dayOf(today * DAY)}`;
   }
-  const to = given.to ?? parseDay(dayOf(Date.parse(generatedAt)))!;
+  const to = given.to ?? today * DAY;
   const from = given.from ?? to - 30 * DAY;
   if (from > to) return "from liegt nach to; bitte from auf den früheren und to auf den späteren Tag setzen (JJJJ-MM-TT)";
   if ((to - from) / DAY + 1 > MAX_DAYS) return `Der Zeitraum darf höchstens ${MAX_DAYS} Tage umfassen; bitte from und to enger setzen oder in mehreren Abfragen lesen`;
@@ -86,7 +86,26 @@ function byProgram(found: HistorySession[], names: Names): Doc[] {
 
 const STATUSES = ["done", "made_up", "skipped", "open"] as const;
 type ProgressDay = { date: string; status: (typeof STATUSES)[number]; note?: string };
-type ChallengeDoc = Omit<Entry, "stages" | "progress" | "startDate"> & { title: string; startDate: string; stages: { days: number; content: { type: string; impulses?: { text: string }[] } }[]; progress: { days: ProgressDay[]; goals?: { stage: number; met: number; of: number }[]; extendedBy: number } };
+type ChallengeDoc = Omit<Entry, "stages" | "progress" | "startDate"> & { title: string; startDate: string; stages: { days: number; content: { type: string; impulses?: { text: string; kind?: string }[] } }[]; progress: { days: ProgressDay[]; goals?: { stage: number; met: number; of: number }[]; extendedBy: number } };
+
+// Abgeschlossen: der letzte Tag (Dauer + Verlängerung) ist vorbei, oder er ist heute und erledigt. Eine Ziel-Stufe meldet nur Summen:
+// Dort ist der letzte Tag nachweislich erledigt, wenn alle Tage der Stufe erreicht sind (Verlängerungstage zählt die Summe nicht mit).
+function isCompleted(c: ChallengeDoc, today: number): boolean {
+  const last = lastDay(c);
+  if (today !== last) return today > last;
+  const final = c.stages.at(-1)!;
+  if (final.content.type === "goal") {
+    const sum = c.progress.goals?.find((g) => g.stage === c.stages.length - 1);
+    return c.progress.extendedBy === 0 && sum?.met === final.days && sum.of === final.days;
+  }
+  const status = c.progress.days.find((d) => d.date === dayOf(last * DAY))?.status;
+  return status === "done" || status === "made_up";
+}
+
+// Notiz mit dem Text ihres Tages: bei einer Frage (kind question) unter question, sonst unter impulse.
+function noteRow(d: ProgressDay, impulse: { text: string; kind?: string } | undefined): Doc {
+  return { date: d.date, [impulse?.kind === "question" ? "question" : "impulse"]: impulse?.text, note: d.note };
+}
 
 // Eine Challenge für Claude: Zähler, aktueller Tag (1-basiert, vor dem Start 0, höchstens Dauer + Verlängerung), Notizen mit dem Text des Impulses ihres Tages
 // und bei Ziel-Stufen die Summen (goals; Ziel-Stufen haben keine Impulse und keine Tageswerte).
@@ -97,20 +116,37 @@ function challengeRow(c: ChallengeDoc, today: number): Doc {
   const counts = Object.fromEntries(STATUSES.map((status) => [status, c.progress.days.filter((d) => d.status === status).length]));
   const notes = c.progress.days.filter((d) => d.note !== undefined)
     .sort((a, b) => a.date.localeCompare(b.date))
-    .map((d) => ({ date: d.date, impulse: impulses[Date.parse(`${d.date}T00:00:00Z`) / DAY - start]?.text, note: d.note }));
+    .map((d) => noteRow(d, impulses[Date.parse(`${d.date}T00:00:00Z`) / DAY - start]));
   return {
     id: c.id, title: c.title, startDate: c.startDate, totalDays: total, extendedBy: c.progress.extendedBy,
     day: Math.max(0, Math.min(today - start + 1, total + c.progress.extendedBy)), counts, notes,
     ...(c.stages.some((st) => st.content.type === "goal") ? { goals: c.progress.goals ?? [] } : {}),
+    completed: isCompleted(c, today),
   };
 }
 
 // Challenges, deren Zeitraum (Start bis letzter Tag, UTC-Tage) den Abfragezeitraum berührt; ohne Challenges eine leere Liste.
-function challengeRows(transcript: Transcript, range: { from: number; to: number }): Doc[] {
-  const today = Math.floor(Date.parse(transcript.generatedAt) / DAY);
+function challengeRows(transcript: Transcript, range: { from: number; to: number }, today: number): Doc[] {
   return ((transcript as unknown as { challenges?: ChallengeDoc[] }).challenges ?? [])
     .filter((c) => Date.parse(`${c.startDate}T00:00:00Z`) <= range.to && lastDay(c) * DAY >= range.from)
     .map((c) => challengeRow(c, today));
+}
+
+// Nur die genannten Felder, ohne fehlende (Härtung wie bei Einheiten und Serien).
+const pick = <T extends object>(from: T, keys: readonly (keyof T)[]): Doc => Object.fromEntries(keys.filter((k) => from[k] !== undefined).map((k) => [k, from[k]]));
+const DAY_KEYS: (keyof TrackerDay)[] = ["date", "fulfilled", "value", "level", "note"];
+const WEEK_KEYS: (keyof TrackerWeek)[] = ["start", "met", "of"];
+const ANSWER_KEYS: (keyof TrackerCard["answer"])[] = ["type", "note", "goal"];
+
+// Eine Gewohnheit von Claude: Frage, Art und Rhythmus der Karte oder die Art (mode), die Tage im Zeitraum und der gemeldete Wochenstand.
+function trackerRow(t: TrackerEntry, range: { from: number; to: number }): Doc {
+  const days = (t.progress?.days ?? []).filter((d) => { const day = Date.parse(d.date); return day >= range.from && day <= range.to; });
+  return {
+    id: t.id, name: t.name,
+    ...(t.card === undefined ? { mode: t.mode } : { ...pick(t.card, ["text"]), answer: pick(t.card.answer, ANSWER_KEYS), ...pick(t.card, ["rhythm"]) }),
+    days: days.map((d) => pick(d, DAY_KEYS)),
+    ...(t.progress?.week === undefined ? {} : { week: pick(t.progress.week, WEEK_KEYS) }),
+  };
 }
 
 // Die Antwort des Werkzeugs oder ein String mit Grund und Ausweg (Ablehnung). Die Zusammenfassung zählt alle Treffer, die Liste höchstens 200.
@@ -118,7 +154,8 @@ export function historyDoc(transcript: Transcript | undefined, args: HistoryArgs
   if (transcript === undefined) return "noch keine Abschrift; bitte Healthy Habits öffnen, die App schickt sie dann";
   if (transcript.history === undefined) return "Die App schickt noch keinen Verlauf; bitte Healthy Habits aktualisieren und öffnen";
   if (args.kind !== undefined && !(KINDS as readonly string[]).includes(args.kind)) return "kind ist unbekannt; erlaubt sind meditation, workout und breath";
-  const range = resolveRange(args, transcript.generatedAt);
+  const today = todayOf(transcript);
+  const range = resolveRange(args, today);
   if (typeof range === "string") return range;
   const names = namesOf(transcript);
   const found = transcript.history.sessions
@@ -131,6 +168,7 @@ export function historyDoc(transcript: Transcript | undefined, args: HistoryArgs
     sessions: found.slice(0, MAX_SESSIONS).map((s) => sessionRow(s, names)),
     summary: { byKind: byKind(found), byProgram: byProgram(found, names) },
     streaks: { meditation: streakRow(transcript.history.streaks.meditation), workout: streakRow(transcript.history.streaks.workout) },
-    challenges: challengeRows(transcript, range),
+    challenges: challengeRows(transcript, range, today),
+    trackers: (transcript.trackers ?? []).filter((t) => t.origin === "claude").map((t) => trackerRow(t, range)),
   };
 }

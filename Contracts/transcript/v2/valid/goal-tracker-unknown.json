@@ -1,5 +1,5 @@
 {
-  "description": "Ziel-Stufe auf unbekanntem Tracker.",
+  "description": "Ziel-Stufe auf einem Tracker, den die Abschrift nicht kennt (gelöscht oder nie vorhanden): bleibt gültig (#267).",
   "transcript": {
     "version": 2,
     "generatedAt": "2026-11-13T10:00:00Z",
@@ -353,8 +353,6 @@
     ]
   },
   "expected": {
-    "accepted": false,
-    "reason": "Tracker unbekannt",
-    "schemaRejects": false
+    "accepted": true
   }
 }

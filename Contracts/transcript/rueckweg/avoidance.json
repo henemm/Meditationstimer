@@ -1,0 +1,90 @@
+{
+  "art": "avoidance",
+  "note": "Vermeiden; jeder Tag ab Ankunft, 0 Einträge = gelungen.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-avoidance-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.suesses-abend-s6t8u1",
+        "revision": 1,
+        "name": "Süßes am Abend",
+        "symbol": "🍬",
+        "type": "saboteur",
+        "mode": "avoidance"
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-08T21:00:00+01:00"
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.suesses-abend-s6t8u1",
+        "name": "Süßes am Abend",
+        "symbol": "🍬",
+        "type": "saboteur",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "mode": "avoidance",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true,
+              "value": 0
+            },
+            {
+              "date": "2026-12-08",
+              "fulfilled": false,
+              "value": 1
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.suesses-abend-s6t8u1",
+        "name": "Süßes am Abend",
+        "mode": "avoidance",
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 0
+          },
+          {
+            "date": "2026-12-08",
+            "fulfilled": false,
+            "value": 1
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true,
+            "value": 0
+          }
+        ]
+      }
+    ]
+  }
+}

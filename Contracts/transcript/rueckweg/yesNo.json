@@ -1,0 +1,79 @@
+{
+  "art": "yesNo",
+  "note": "Ja/Nein-Gewohnheit; Tage mit Eintrag, ohne Wert.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-yesNo-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.lueften-y1z3a5",
+        "revision": 1,
+        "name": "Fenster gelüftet",
+        "symbol": "🪟",
+        "type": "good",
+        "mode": "yesNo"
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T07:10:00+01:00"
+    },
+    {
+      "at": "2026-12-09T07:20:00+01:00"
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.lueften-y1z3a5",
+        "name": "Fenster gelüftet",
+        "symbol": "🪟",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "mode": "yesNo",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.lueften-y1z3a5",
+        "name": "Fenster gelüftet",
+        "mode": "yesNo",
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true
+          }
+        ]
+      }
+    ]
+  }
+}

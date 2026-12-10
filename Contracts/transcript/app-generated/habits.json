@@ -1,0 +1,689 @@
+{
+  "breaths": [],
+  "deliveries": [],
+  "exercises": [
+    {
+      "category": "fullBody",
+      "id": "builtin.burpees",
+      "name": "Burpees",
+      "origin": "builtin"
+    },
+    {
+      "category": "cardio",
+      "id": "builtin.mountain-climbers",
+      "name": "Mountain Climbers",
+      "origin": "builtin"
+    },
+    {
+      "category": "cardio",
+      "id": "builtin.high-knees",
+      "name": "High Knees",
+      "origin": "builtin"
+    },
+    {
+      "category": "cardio",
+      "id": "builtin.hampelmaenner",
+      "name": "Hampelmänner",
+      "origin": "builtin"
+    },
+    {
+      "category": "cardio",
+      "id": "builtin.butt-kicks",
+      "name": "Butt Kicks",
+      "origin": "builtin"
+    },
+    {
+      "category": "warmup",
+      "id": "builtin.marschieren-auf-der-stelle",
+      "name": "Marschieren auf der Stelle",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.jump-kniebeugen",
+      "name": "Jump-Kniebeugen",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.planke",
+      "name": "Planke",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.planke-knie",
+      "name": "Planke (Knie)",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.seitliche-planke-links",
+      "name": "Seitliche Planke links",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.seitliche-planke-rechts",
+      "name": "Seitliche Planke rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.fahrrad-crunches",
+      "name": "Fahrrad-Crunches",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.beinheben",
+      "name": "Beinheben",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.russian-twists",
+      "name": "Russian Twists",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.kniebeugen",
+      "name": "Kniebeugen",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.ausfallschritte",
+      "name": "Ausfallschritte",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.reverse-ausfallschritte",
+      "name": "Reverse-Ausfallschritte",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.ausfallschritte-gehend",
+      "name": "Ausfallschritte gehend",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.glute-bridges",
+      "name": "Glute Bridges",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.einbeiniges-kreuzheben-links",
+      "name": "Einbeiniges Kreuzheben links",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.einbeiniges-kreuzheben-rechts",
+      "name": "Einbeiniges Kreuzheben rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.bulgarische-split-kniebeugen-links",
+      "name": "Bulgarische Split-Kniebeugen links",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.bulgarische-split-kniebeugen-rechts",
+      "name": "Bulgarische Split-Kniebeugen rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.wadenheben",
+      "name": "Wadenheben",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.knieheben-stehend",
+      "name": "Knieheben stehend",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.liegestuetze",
+      "name": "Liegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.wandliegestuetze",
+      "name": "Wandliegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.diamond-liegestuetze",
+      "name": "Diamond-Liegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.breite-liegestuetze",
+      "name": "Breite Liegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.pike-liegestuetze",
+      "name": "Pike-Liegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "fullBody",
+      "id": "builtin.planke-zu-herabschauender-hund",
+      "name": "Planke zu Herabschauender Hund",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.quadrizeps-dehnung-links",
+      "name": "Quadrizeps-Dehnung links",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.quadrizeps-dehnung-rechts",
+      "name": "Quadrizeps-Dehnung rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.hamstring-dehnung-links",
+      "name": "Hamstring-Dehnung links",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.hamstring-dehnung-rechts",
+      "name": "Hamstring-Dehnung rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.hueftbeuger-dehnung-links",
+      "name": "Hüftbeuger-Dehnung links",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.hueftbeuger-dehnung-rechts",
+      "name": "Hüftbeuger-Dehnung rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.waden-dehnung-links",
+      "name": "Waden-Dehnung links",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.waden-dehnung-rechts",
+      "name": "Waden-Dehnung rechts",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.schmetterlings-dehnung",
+      "name": "Schmetterlings-Dehnung",
+      "origin": "builtin"
+    },
+    {
+      "category": "cooldown",
+      "id": "builtin.kindspose",
+      "name": "Kindspose",
+      "origin": "builtin"
+    },
+    {
+      "category": "warmup",
+      "id": "builtin.beinpendel",
+      "name": "Beinpendel",
+      "origin": "builtin"
+    },
+    {
+      "category": "warmup",
+      "id": "builtin.hueftkreisen",
+      "name": "Hüftkreisen",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.hollow-hold",
+      "name": "Hollow Hold",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.dead-bug",
+      "name": "Dead Bug",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.flutter-kicks",
+      "name": "Flutter Kicks",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.v-ups",
+      "name": "V-Ups",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.sit-ups",
+      "name": "Sit-ups",
+      "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.crunches",
+      "name": "Crunches",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.archer-liegestuetze",
+      "name": "Archer-Liegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.decline-liegestuetze",
+      "name": "Decline-Liegestütze",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.dips",
+      "name": "Dips",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.klimmzuege",
+      "name": "Klimmzüge",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.chin-ups",
+      "name": "Chin-ups",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.australische-klimmzuege",
+      "name": "Australische Klimmzüge",
+      "origin": "builtin"
+    },
+    {
+      "category": "upperBody",
+      "id": "builtin.umgekehrtes-rudern",
+      "name": "Umgekehrtes Rudern",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.step-ups",
+      "name": "Step-ups",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.wandsitzen",
+      "name": "Wandsitzen",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.box-jumps",
+      "name": "Box Jumps",
+      "origin": "builtin"
+    },
+    {
+      "category": "cardio",
+      "id": "builtin.skater-hops",
+      "name": "Skater Hops",
+      "origin": "builtin"
+    },
+    {
+      "category": "cardio",
+      "id": "builtin.seilspringen",
+      "name": "Seilspringen",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.herabschauender-hund",
+      "name": "Herabschauender Hund",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.cobra-dehnung",
+      "name": "Kobra-Dehnung",
+      "origin": "builtin"
+    },
+    {
+      "category": "warmup",
+      "id": "builtin.cat-cow",
+      "name": "Katze-Kuh",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.sitzende-vorbeuge",
+      "name": "Vorbeuge im Sitzen",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.schulter-dehnung-links",
+      "name": "Schulter-Dehnung links",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.schulter-dehnung-rechts",
+      "name": "Schulter-Dehnung rechts",
+      "origin": "builtin"
+    }
+  ],
+  "generatedAt": "2026-12-07T23:30:00Z",
+  "history": {
+    "sessions": [],
+    "streaks": {
+      "meditation": {
+        "current": 0,
+        "longest": 0
+      },
+      "workout": {
+        "current": 0,
+        "longest": 0
+      }
+    }
+  },
+  "programs": [],
+  "trackers": [
+    {
+      "card": {
+        "answer": {
+          "note": true,
+          "type": "scale"
+        },
+        "fulfilled": {
+          "rule": "entered"
+        },
+        "rhythm": {
+          "times": 3,
+          "unit": "week"
+        },
+        "text": "Wie erholt bist du aufgewacht?"
+      },
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-skala",
+      "name": "Schlaf-Check",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "note": "Ruhig geschlafen",
+            "value": 4
+          },
+          {
+            "date": "2026-12-08",
+            "fulfilled": true,
+            "note": "Spät, aber gut",
+            "value": 5
+          }
+        ],
+        "week": {
+          "met": 2,
+          "of": 3,
+          "start": "2026-12-07"
+        }
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "😴",
+      "type": "good"
+    },
+    {
+      "card": {
+        "answer": {
+          "type": "note"
+        },
+        "fulfilled": {
+          "rule": "entered"
+        },
+        "text": "Wofür bist du dankbar?"
+      },
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-notiz",
+      "name": "Dankbarkeit",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "note": "Dankbar für die Sonne"
+          }
+        ]
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "🙏",
+      "type": "good"
+    },
+    {
+      "dailyGoal": 4,
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-zaehler",
+      "mode": "counter",
+      "name": "Wasser",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-06",
+            "fulfilled": false,
+            "value": 3
+          },
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 4
+          }
+        ]
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "💧",
+      "type": "good"
+    },
+    {
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-janein",
+      "mode": "yesNo",
+      "name": "Dehnen",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true
+          }
+        ]
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "🤸",
+      "type": "good"
+    },
+    {
+      "dayStartHour": 4,
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-stufen",
+      "levels": [
+        {
+          "effect": "success",
+          "icon": "✅",
+          "name": "Ruhig"
+        },
+        {
+          "effect": "needsGrace",
+          "icon": "⚠️",
+          "name": "Unruhig"
+        },
+        {
+          "effect": "breaksStreak",
+          "icon": "🔥",
+          "name": "Schwer"
+        }
+      ],
+      "mode": "levels",
+      "name": "Einschlafen",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-06",
+            "fulfilled": false,
+            "level": "Unruhig"
+          },
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "level": "Ruhig"
+          }
+        ]
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "🌙",
+      "type": "good"
+    },
+    {
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-wahrnehmen",
+      "mode": "awareness",
+      "name": "Autopilot bemerkt",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 2
+          }
+        ]
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "👀",
+      "type": "saboteur"
+    },
+    {
+      "deliveredAt": "2026-12-05T09:00:00Z",
+      "id": "claude.golden-vermeiden",
+      "mode": "avoidance",
+      "name": "Handy beim Essen",
+      "origin": "claude",
+      "progress": {
+        "days": [
+          {
+            "date": "2026-12-05",
+            "fulfilled": true,
+            "value": 0
+          },
+          {
+            "date": "2026-12-06",
+            "fulfilled": false,
+            "value": 1
+          },
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 0
+          },
+          {
+            "date": "2026-12-08",
+            "fulfilled": true,
+            "value": 0
+          }
+        ]
+      },
+      "revision": 1,
+      "state": "active",
+      "symbol": "📵",
+      "type": "saboteur"
+    },
+    {
+      "dayStartHour": 18,
+      "id": "builtin.noalc",
+      "joker": {
+        "earnEveryDays": 7,
+        "maxOnHand": 3
+      },
+      "levels": [
+        {
+          "effect": "success",
+          "icon": "💧",
+          "name": "Kaum"
+        },
+        {
+          "effect": "needsGrace",
+          "icon": "✨",
+          "name": "Überschaubar"
+        },
+        {
+          "effect": "breaksStreak",
+          "icon": "💥",
+          "name": "Party"
+        }
+      ],
+      "mode": "levels",
+      "name": "NoAlc",
+      "origin": "builtin",
+      "symbol": "🍷",
+      "type": "saboteur"
+    },
+    {
+      "dailyGoal": 8,
+      "id": "own.00000000-0000-4000-8000-0000000000a1",
+      "mode": "counter",
+      "name": "Wasser",
+      "origin": "own",
+      "symbol": "💧",
+      "type": "good"
+    },
+    {
+      "id": "own.00000000-0000-4000-8000-0000000000a2",
+      "mode": "yesNo",
+      "name": "Dehnen",
+      "origin": "own",
+      "symbol": "⭐️",
+      "type": "good"
+    }
+  ],
+  "version": 2
+}

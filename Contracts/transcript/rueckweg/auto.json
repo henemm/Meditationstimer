@@ -1,0 +1,125 @@
+{
+  "art": "auto",
+  "note": "Karte, die sich nach einer Meditation von zehn Minuten selbst füllt, dreimal die Woche; nur Tage mit erreichtem Ziel, ohne Wert; 2 von 3.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-auto-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.zehn-minuten-still-a3b5c7",
+        "revision": 1,
+        "name": "Zehn Minuten still",
+        "symbol": "🧘",
+        "type": "good",
+        "answer": {
+          "type": "auto",
+          "goal": {
+            "type": "meditation",
+            "minutes": 10
+          }
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 3
+        }
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T06:40:00+01:00",
+      "kind": "meditation",
+      "minutes": 12
+    },
+    {
+      "at": "2026-12-09T06:35:00+01:00",
+      "kind": "meditation",
+      "minutes": 10
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.zehn-minuten-still-a3b5c7",
+        "name": "Zehn Minuten still",
+        "symbol": "🧘",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "card": {
+          "answer": {
+            "type": "auto",
+            "goal": {
+              "type": "meditation",
+              "minutes": 10
+            }
+          },
+          "rhythm": {
+            "unit": "week",
+            "times": 3
+          }
+        },
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true
+            }
+          ],
+          "week": {
+            "start": "2026-12-07",
+            "met": 2,
+            "of": 3
+          }
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.zehn-minuten-still-a3b5c7",
+        "name": "Zehn Minuten still",
+        "answer": {
+          "type": "auto",
+          "goal": {
+            "type": "meditation",
+            "minutes": 10
+          }
+        },
+        "rhythm": {
+          "unit": "week",
+          "times": 3
+        },
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true
+          }
+        ],
+        "week": {
+          "start": "2026-12-07",
+          "met": 2,
+          "of": 3
+        }
+      }
+    ]
+  }
+}

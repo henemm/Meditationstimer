@@ -15,7 +15,16 @@ export type ChallengeEntry = {
   id: string; startDate: string; stages: Stage[]; deliveredAt?: string;
   progress: { days: { date: string; status: string; note?: string }[]; goals?: { stage: number; met: number; of: number }[]; extendedBy: number };
 };
-export type TrackerEntry = { id: string; name: string; origin: string; deliveredAt?: string };
+export type TrackerDay = { date: string; fulfilled: boolean; value?: number; level?: string; note?: string };
+export type TrackerWeek = { start: string; met: number; of: number };
+export type TrackerCard = {
+  text?: string; answer: { type: "scale" | "note" | "auto"; note?: boolean; goal?: { type: string; minutes?: number; trackerId?: string } };
+  rhythm?: { unit: "week"; times: number }; fulfilled?: { rule: string; value?: number };
+};
+export type TrackerEntry = {
+  id: string; name: string; origin: string; deliveredAt?: string; mode?: string; levels?: { name: string }[]; card?: TrackerCard;
+  progress?: { days: TrackerDay[]; week?: TrackerWeek };
+};
 export type Streak = { current: number; longest: number };
 export type History = { sessions: HistorySession[]; streaks: { meditation: Streak; workout: Streak } };
 
@@ -101,22 +110,72 @@ function calendarProblem(doc: Transcript): string | undefined {
       if (!realDate(d.date)) return `/challenges/${index}/progress/days/${at}/date: kein echtes Kalenderdatum`;
     }
   }
+  return trackerCalendarProblem(doc);
+}
+
+// Tage und Wochenbeginn der Gewohnheiten (Fassung 2).
+function trackerCalendarProblem(doc: Transcript): string | undefined {
+  for (const [index, t] of (doc.trackers ?? []).entries()) {
+    for (const [at, d] of (t.progress?.days ?? []).entries()) {
+      if (!realDate(d.date)) return `/trackers/${index}/progress/days/${at}/date: kein echtes Kalenderdatum`;
+    }
+    if (t.progress?.week !== undefined && !realDate(t.progress.week.start)) return `/trackers/${index}/progress/week/start: kein echtes Kalenderdatum`;
+  }
   return undefined;
 }
 
-// Tracker (Fassung 2, Spec claude-gewohnheit-stufenplan.md Abschnitt 3): Kennungen eindeutig. Nennt nur Pfade, nie Inhalte.
+// Späteste erlaubte Tageszahl: UTC-Tag von generatedAt plus 1 (kurz nach Mitternacht ist in Deutschland schon der nächste Tag, #267).
+const latestDay = (doc: Transcript): number => dayNumber(doc.generatedAt) + 1;
+
+// Welche Werte ein Tag je Art trägt (#267): genau diese, dazu Notizen nur bei Karten mit Skala oder Notiz.
+const NUMBERED = ["scale", "counter", "awareness", "avoidance"];
+const NOTED = ["scale", "note"];
+
+// Werte eines Tages nach der Art der Gewohnheit. Nennt nur den Pfad und das Feld, nie den Wert.
+function trackerDayProblem(t: TrackerEntry, d: TrackerDay, path: string): string | undefined {
+  const art = t.card?.answer.type ?? t.mode!;
+  if (NUMBERED.includes(art) !== (d.value !== undefined)) return `${path}: value ${d.value === undefined ? "fehlt" : "passt nicht zur Art"}`;
+  if ((art === "levels") !== (d.level !== undefined)) return `${path}: level ${d.level === undefined ? "fehlt" : "passt nicht zur Art"}`;
+  if (d.level !== undefined && !(t.levels ?? []).some((l) => l.name === d.level)) return `${path}/level: keine Stufe dieser Gewohnheit`;
+  if (d.note !== undefined && !NOTED.includes(art)) return `${path}: note passt nicht zur Art`;
+  if (art === "auto" && !d.fulfilled) return `${path}/fulfilled: nur Tage mit erreichtem Ziel`;
+  return undefined;
+}
+
+// Antworten einer Gewohnheit von Claude: Tage aufsteigend und eindeutig, höchstens 90 Tage vor dem UTC-Tag von generatedAt; Wochenstand nur mit Rhythmus.
+function trackerProgressProblem(t: TrackerEntry, base: string, latest: number): string | undefined {
+  let last = -Infinity;
+  for (const [at, d] of (t.progress?.days ?? []).entries()) {
+    const path = `${base}/days/${at}`;
+    const day = dayNumber(d.date);
+    if (day <= last) return `${path}/date: Tage müssen aufsteigen und eindeutig sein`;
+    if (day > latest) return `${path}/date: liegt mehr als einen Tag nach dem Tag von generatedAt`;
+    if (day < latest - 1 - 90) return `${path}/date: liegt mehr als 90 Tage vor generatedAt`;
+    last = day;
+    const problem = trackerDayProblem(t, d, path);
+    if (problem !== undefined) return problem;
+  }
+  const week = t.progress?.week;
+  if (week === undefined) return undefined;
+  if (t.card?.rhythm === undefined) return `${base}/week: nur bei einer Karte mit Rhythmus`;
+  return week.met > week.of ? `${base}/week/met: größer als of` : undefined;
+}
+
+// Tracker (Fassung 2, Spec claude-gewohnheit-stufenplan.md Abschnitt 3): Kennungen eindeutig, Antworten. Nennt nur Pfade, nie Inhalte.
 function trackerProblem(doc: Transcript): string | undefined {
   const seen = new Set<string>();
   for (const [index, tracker] of (doc.trackers ?? []).entries()) {
     if (seen.has(tracker.id)) return `/trackers/${index}/id: Kennung kommt in der Liste mehrfach vor`;
     seen.add(tracker.id);
+    const problem = trackerProgressProblem(tracker, `/trackers/${index}/progress`, latestDay(doc));
+    if (problem !== undefined) return problem;
   }
   return undefined;
 }
 
-// Tage einer Challenge: nur aus Impuls-Stufen, je Stufe lückenlos ab deren erstem Tag, aufsteigend, keiner nach dem UTC-Tag von generatedAt,
+// Tage einer Challenge: nur aus Impuls-Stufen, je Stufe lückenlos ab deren erstem Tag, aufsteigend, keiner mehr als einen Tag nach dem UTC-Tag von generatedAt,
 // höchstens Gesamtdauer + extendedBy. Tage nach der Gesamtdauer (Verlängerung) gehören zur letzten Stufe.
-function challengeDaysProblem(c: ChallengeEntry, base: string, today: number): string | undefined {
+function challengeDaysProblem(c: ChallengeEntry, base: string, latest: number): string | undefined {
   const start = dayNumber(c.startDate);
   const total = c.stages.reduce((sum, st) => sum + st.days, 0);
   if (c.progress.days.length > total + c.progress.extendedBy) return `${base}/progress/days: mehr Tage als Dauer plus Verlängerung`;
@@ -129,19 +188,16 @@ function challengeDaysProblem(c: ChallengeEntry, base: string, today: number): s
     const stage = Math.max(0, firsts.findLastIndex((first) => first <= offset));
     if (c.stages[stage]!.content.type !== "impulses") return `${path}: Tage gibt es nur in Impuls-Stufen`;
     if (offset !== (next.get(stage) ?? firsts[stage]!) || offset <= last) return `${path}: Tage müssen lückenlos ab dem ersten Tag der Stufe aufsteigen`;
-    if (dayNumber(d.date) > today) return `${path}: liegt nach dem Tag von generatedAt`;
+    if (dayNumber(d.date) > latest) return `${path}: liegt mehr als einen Tag nach dem Tag von generatedAt`;
     next.set(stage, offset + 1);
     last = offset;
   }
   return undefined;
 }
 
-// Summen der Ziel-Stufen: je Ziel-Stufe höchstens ein Eintrag, 0 <= met <= of <= Tage der Stufe; Tracker-Ziele zeigen auf einen Tracker der Abschrift.
-function challengeGoalsProblem(c: ChallengeEntry, base: string, trackers: Set<string>): string | undefined {
-  for (const [at, stage] of c.stages.entries()) {
-    const goal = stage.content.goal;
-    if (goal?.type === "tracker" && !trackers.has(goal.trackerId!)) return `${base}/stages/${at}/content/goal/trackerId: kein Tracker in der Abschrift`;
-  }
+// Summen der Ziel-Stufen: je Ziel-Stufe höchstens ein Eintrag, 0 <= met <= of <= Tage der Stufe. Ein Tracker-Ziel darf auf eine Gewohnheit zeigen,
+// die es in der App nicht mehr gibt (#267).
+function challengeGoalsProblem(c: ChallengeEntry, base: string): string | undefined {
   const seen = new Set<number>();
   for (const [at, g] of (c.progress.goals ?? []).entries()) {
     const path = `${base}/progress/goals/${at}`;
@@ -156,14 +212,12 @@ function challengeGoalsProblem(c: ChallengeEntry, base: string, trackers: Set<st
 
 // Challenges (Fassung 2, Spec claude-challenge.md Abschnitt 3 und claude-gewohnheit-stufenplan.md Abschnitt 3): Kennungen eindeutig, Tage, Summen.
 function challengeProblem(doc: Transcript): string | undefined {
-  const today = dayNumber(doc.generatedAt);
-  const trackers = new Set((doc.trackers ?? []).map((t) => t.id));
   const seen = new Set<string>();
   for (const [index, c] of (doc.challenges ?? []).entries()) {
     if (seen.has(c.id)) return `/challenges/${index}/id: Kennung kommt in der Liste mehrfach vor`;
     seen.add(c.id);
     const base = `/challenges/${index}`;
-    const problem = challengeDaysProblem(c, base, today) ?? challengeGoalsProblem(c, base, trackers);
+    const problem = challengeDaysProblem(c, base, latestDay(doc)) ?? challengeGoalsProblem(c, base);
     if (problem !== undefined) return problem;
   }
   return undefined;

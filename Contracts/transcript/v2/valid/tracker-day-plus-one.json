@@ -1,0 +1,81 @@
+{
+  "description": "Ein Tag liegt einen Tag nach dem UTC-Tag von generatedAt (in Deutschland schon nach Mitternacht).",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "builtin.noalc",
+        "name": "NoAlc",
+        "symbol": "🍷",
+        "type": "saboteur",
+        "mode": "levels",
+        "origin": "builtin",
+        "levels": [
+          {
+            "name": "Steady",
+            "icon": "💧",
+            "effect": "success"
+          },
+          {
+            "name": "Easy",
+            "icon": "⚡",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Wild",
+            "icon": "💥",
+            "effect": "breaksStreak"
+          }
+        ]
+      },
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      },
+      {
+        "id": "claude.dehnen-kurz-y1n3o5",
+        "name": "Kurz dehnen",
+        "symbol": "🤸",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-14",
+              "fulfilled": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": true
+  }
+}

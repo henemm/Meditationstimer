@@ -1,0 +1,587 @@
+{
+  "description": "Genau 50 Gewohnheiten (Höchstzahl).",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "claude.gewohnheit-00",
+        "name": "Gewohnheit 0",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-13",
+              "fulfilled": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.gewohnheit-01",
+        "name": "Gewohnheit 1",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-02",
+        "name": "Gewohnheit 2",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-03",
+        "name": "Gewohnheit 3",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-04",
+        "name": "Gewohnheit 4",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-05",
+        "name": "Gewohnheit 5",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-06",
+        "name": "Gewohnheit 6",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-07",
+        "name": "Gewohnheit 7",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-08",
+        "name": "Gewohnheit 8",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-09",
+        "name": "Gewohnheit 9",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-10",
+        "name": "Gewohnheit 10",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-11",
+        "name": "Gewohnheit 11",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-12",
+        "name": "Gewohnheit 12",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-13",
+        "name": "Gewohnheit 13",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-14",
+        "name": "Gewohnheit 14",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-15",
+        "name": "Gewohnheit 15",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-16",
+        "name": "Gewohnheit 16",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-17",
+        "name": "Gewohnheit 17",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-18",
+        "name": "Gewohnheit 18",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-19",
+        "name": "Gewohnheit 19",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-20",
+        "name": "Gewohnheit 20",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-21",
+        "name": "Gewohnheit 21",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-22",
+        "name": "Gewohnheit 22",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-23",
+        "name": "Gewohnheit 23",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-24",
+        "name": "Gewohnheit 24",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-25",
+        "name": "Gewohnheit 25",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-26",
+        "name": "Gewohnheit 26",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-27",
+        "name": "Gewohnheit 27",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-28",
+        "name": "Gewohnheit 28",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-29",
+        "name": "Gewohnheit 29",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-30",
+        "name": "Gewohnheit 30",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-31",
+        "name": "Gewohnheit 31",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-32",
+        "name": "Gewohnheit 32",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-33",
+        "name": "Gewohnheit 33",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-34",
+        "name": "Gewohnheit 34",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-35",
+        "name": "Gewohnheit 35",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-36",
+        "name": "Gewohnheit 36",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-37",
+        "name": "Gewohnheit 37",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-38",
+        "name": "Gewohnheit 38",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-39",
+        "name": "Gewohnheit 39",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-40",
+        "name": "Gewohnheit 40",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-41",
+        "name": "Gewohnheit 41",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-42",
+        "name": "Gewohnheit 42",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-43",
+        "name": "Gewohnheit 43",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-44",
+        "name": "Gewohnheit 44",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-45",
+        "name": "Gewohnheit 45",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-46",
+        "name": "Gewohnheit 46",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-47",
+        "name": "Gewohnheit 47",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-48",
+        "name": "Gewohnheit 48",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      },
+      {
+        "id": "claude.gewohnheit-49",
+        "name": "Gewohnheit 49",
+        "symbol": "⭐",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo"
+      }
+    ]
+  },
+  "expected": {
+    "accepted": true
+  }
+}
