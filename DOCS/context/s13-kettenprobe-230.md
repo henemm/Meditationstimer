@@ -113,3 +113,10 @@ Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
 3. (#262) Der Abschluss nennt alle Abkürzungen der Probe (Apples Anmeldefenster, Anmeldung von Claude an `/mcp`, https und Betriebsadresse, Sperrbildschirm nur über Konsolenkennung) mit Verbleib je Punkt in #241.
 4. (#262) Zwei volle Läufe hintereinander als Beleg der Wiederholbarkeit (AC-9).
 5. (#262, #241) `note` für ältere Apps wirkt im Betrieb erst nach dem Ausrollen des Dienstes; beim Ausrollen prüfen.
+
+## Schnitt 2 (#260): Stand für Validierung und Auslieferung (2026-12-10, 13:10 Uhr MEZ)
+- **Fertig:** 4 Tests in `KettenprobeWorkoutUITests`; `kettenprobe.sh` ohne Angabe fährt alle Klassen; Lauf 1 4/4, Lauf 2 auf 4629831 über alle Bereiche 10/10 und 4/4 (`docs/artifacts/s13-kettenprobe-workout-260/lauf2-alle.txt`); Gegenprobe (13 statt 12) rot wie erwartet (`gegenprobe*.`); Unit-Suite 1212, 0 Fehler, 1 übersprungen; Adversary VERIFIED, 2 Runden. Hauptstand war bei der Fahrt enthalten; nur bei neuem App- oder Dienst-Code im Hauptstand neu fahren.
+- **App-Fund, behoben:** Pause im Programm zeigte „Up next“ statt „Als Nächstes“ (`Text` mit String-Variable); Test `WorkoutPauseTextUITests` rot, dann grün. Verwandter Fund (angehaltenes Training, fest deutscher Text) steht als Kommentar an #91.
+- **Adversary F001 bis F006** (alle LOW/INFO): belassen, im Abschlusskommentar mit Verbleib nennen. F001/F004 bei nächster Änderung am Skript mitnehmen.
+- **Abschlusskommentar #260:** D1 bis D14 einzeln (Muster: Kommentar 7582714088 an #259), Bilder `docs/artifacts/s13-kettenprobe-230/kettenprobe-workout-bilder.png` (Karte, Übung, 12×, Pause, Seitenwechsel, Hinweis nach dem Ende, Liste nach dem Schließen, nach dem Neustart) und Video über feste Commit-Adresse. Grenze nennen: Im Simulator ohne Health-Freigabe erscheint „Nicht in Health gespeichert“, der Rückblick kommt aus dem Tagebuch der App.
+- **Für #261:** Vor dem Bild nach dem Ende kurz warten; im Lauf 2 ist es mitten im Übergang aufgenommen (unscharf).
