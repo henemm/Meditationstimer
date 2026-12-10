@@ -19,6 +19,7 @@ FAILED=0
 FILES=(
   WorkoutCountdownUITests.swift
   WorkoutHintUITests.swift
+  WorkoutPauseTextUITests.swift
   WorkoutRepsUITests.swift
   WorkoutSidesUITests.swift
   WorkoutSoundUITests.swift
