@@ -1,0 +1,156 @@
+{
+  "art": "question",
+  "note": "Stufenplan mit Fragen (kind question); die Notiz nennt die Frage; letzter Tag erledigt, also abgeschlossen.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-05T10:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-question-0001-bbbb",
+    "source": "claude",
+    "createdAt": "2026-12-05T10:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.abendfrage-q8w9e1",
+        "revision": 1,
+        "title": "Abendfrage",
+        "symbol": "🌆",
+        "description": "Drei Abende mit je einer Frage.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Was hat dich heute zum Lächeln gebracht?",
+                  "moment": "evening",
+                  "kind": "question"
+                },
+                {
+                  "text": "Wem hast du heute zugehört?",
+                  "moment": "evening",
+                  "kind": "question"
+                },
+                {
+                  "text": "Was hat dir heute Kraft gegeben?",
+                  "moment": "evening",
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T21:00:00+01:00",
+      "status": "done",
+      "note": "Der Nachbarshund."
+    },
+    {
+      "at": "2026-12-08T21:00:00+01:00",
+      "status": "done"
+    },
+    {
+      "at": "2026-12-09T19:45:00+01:00",
+      "status": "done",
+      "note": "Ein Brief im Briefkasten."
+    }
+  ],
+  "transcript": {
+    "challenges": [
+      {
+        "id": "claude.abendfrage-q8w9e1",
+        "title": "Abendfrage",
+        "symbol": "🌆",
+        "description": "Drei Abende mit je einer Frage.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 3,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Was hat dich heute zum Lächeln gebracht?",
+                  "moment": "evening",
+                  "kind": "question"
+                },
+                {
+                  "text": "Wem hast du heute zugehört?",
+                  "moment": "evening",
+                  "kind": "question"
+                },
+                {
+                  "text": "Was hat dir heute Kraft gegeben?",
+                  "moment": "evening",
+                  "kind": "question"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-05T10:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "status": "done",
+              "note": "Der Nachbarshund."
+            },
+            {
+              "date": "2026-12-08",
+              "status": "done"
+            },
+            {
+              "date": "2026-12-09",
+              "status": "done",
+              "note": "Ein Brief im Briefkasten."
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ]
+  },
+  "history": {
+    "challenges": [
+      {
+        "id": "claude.abendfrage-q8w9e1",
+        "title": "Abendfrage",
+        "startDate": "2026-12-07",
+        "totalDays": 3,
+        "extendedBy": 0,
+        "day": 3,
+        "counts": {
+          "done": 3,
+          "made_up": 0,
+          "skipped": 0,
+          "open": 0
+        },
+        "notes": [
+          {
+            "date": "2026-12-07",
+            "question": "Was hat dich heute zum Lächeln gebracht?",
+            "note": "Der Nachbarshund."
+          },
+          {
+            "date": "2026-12-09",
+            "question": "Was hat dir heute Kraft gegeben?",
+            "note": "Ein Brief im Briefkasten."
+          }
+        ],
+        "completed": true
+      }
+    ]
+  }
+}

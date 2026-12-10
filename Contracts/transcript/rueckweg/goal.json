@@ -1,0 +1,176 @@
+{
+  "art": "goal",
+  "note": "Stufenplan mit Ziel-Stufe auf NoAlc; nur Summen 2 von 3 für die Ziel-Stufe, Tage nur aus der Impuls-Stufe.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-03T10:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-goal-0001-bbbb",
+    "source": "claude",
+    "createdAt": "2026-12-03T10:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.woche-ohne-wein-g4h6j8",
+        "revision": 1,
+        "title": "Woche ohne Wein",
+        "symbol": "🍇",
+        "description": "Zwei Vorbereitungstage, dann fünf Tage mit NoAlc.",
+        "startDate": "2026-12-05",
+        "stages": [
+          {
+            "days": 2,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Notiere, wann du sonst zum Glas greifst.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Tag 2: Plane einen Ersatz für diese Zeit.",
+                  "moment": "evening"
+                }
+              ]
+            }
+          },
+          {
+            "days": 5,
+            "content": {
+              "type": "goal",
+              "goal": {
+                "type": "tracker",
+                "trackerId": "builtin.noalc"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-05T21:00:00+01:00",
+      "status": "done"
+    },
+    {
+      "at": "2026-12-06T21:00:00+01:00",
+      "status": "done",
+      "note": "Gut gestartet."
+    },
+    {
+      "at": "2026-12-07T21:00:00+01:00",
+      "tracker": "builtin.noalc",
+      "level": "Steady"
+    },
+    {
+      "at": "2026-12-08T21:00:00+01:00",
+      "tracker": "builtin.noalc",
+      "level": "Wild"
+    },
+    {
+      "at": "2026-12-09T21:00:00+01:00",
+      "tracker": "builtin.noalc",
+      "level": "Steady"
+    }
+  ],
+  "transcript": {
+    "challenges": [
+      {
+        "id": "claude.woche-ohne-wein-g4h6j8",
+        "title": "Woche ohne Wein",
+        "symbol": "🍇",
+        "description": "Zwei Vorbereitungstage, dann fünf Tage mit NoAlc.",
+        "startDate": "2026-12-05",
+        "stages": [
+          {
+            "days": 2,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Notiere, wann du sonst zum Glas greifst.",
+                  "moment": "evening"
+                },
+                {
+                  "text": "Tag 2: Plane einen Ersatz für diese Zeit.",
+                  "moment": "evening"
+                }
+              ]
+            }
+          },
+          {
+            "days": 5,
+            "content": {
+              "type": "goal",
+              "goal": {
+                "type": "tracker",
+                "trackerId": "builtin.noalc"
+              }
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-03T10:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-05",
+              "status": "done"
+            },
+            {
+              "date": "2026-12-06",
+              "status": "done",
+              "note": "Gut gestartet."
+            }
+          ],
+          "goals": [
+            {
+              "stage": 1,
+              "met": 2,
+              "of": 3
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ]
+  },
+  "history": {
+    "challenges": [
+      {
+        "id": "claude.woche-ohne-wein-g4h6j8",
+        "title": "Woche ohne Wein",
+        "startDate": "2026-12-05",
+        "totalDays": 7,
+        "extendedBy": 0,
+        "day": 5,
+        "counts": {
+          "done": 2,
+          "made_up": 0,
+          "skipped": 0,
+          "open": 0
+        },
+        "notes": [
+          {
+            "date": "2026-12-06",
+            "impulse": "Tag 2: Plane einen Ersatz für diese Zeit.",
+            "note": "Gut gestartet."
+          }
+        ],
+        "goals": [
+          {
+            "stage": 1,
+            "met": 2,
+            "of": 3
+          }
+        ],
+        "completed": false
+      }
+    ]
+  }
+}

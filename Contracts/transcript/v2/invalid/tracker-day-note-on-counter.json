@@ -1,0 +1,198 @@
+{
+  "description": "Notiz an einem Zähler-Tag (Notizen nur bei Karten).",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "builtin.noalc",
+        "name": "NoAlc",
+        "symbol": "🍷",
+        "type": "saboteur",
+        "mode": "levels",
+        "origin": "builtin",
+        "levels": [
+          {
+            "name": "Steady",
+            "icon": "💧",
+            "effect": "success"
+          },
+          {
+            "name": "Easy",
+            "icon": "⚡",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Wild",
+            "icon": "💥",
+            "effect": "breaksStreak"
+          }
+        ]
+      },
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      },
+      {
+        "id": "claude.schritte-pause-c1n3t5",
+        "name": "Gehpausen",
+        "symbol": "🚶",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "counter",
+        "dailyGoal": 3,
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-11",
+              "fulfilled": true,
+              "value": 3,
+              "note": "Zu viel."
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": false,
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.dehnen-kurz-y1n3o5",
+        "name": "Kurz dehnen",
+        "symbol": "🤸",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "yesNo",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-12",
+              "fulfilled": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.schlafstufe-l1v3l5",
+        "name": "Schlafstufe",
+        "symbol": "😴",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "levels",
+        "levels": [
+          {
+            "name": "Leicht",
+            "icon": "✅",
+            "effect": "success"
+          },
+          {
+            "name": "Schwer",
+            "icon": "🔥",
+            "effect": "breaksStreak"
+          }
+        ],
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-11",
+              "fulfilled": true,
+              "level": "Leicht"
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": false,
+              "level": "Schwer"
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.griff-zum-glas-a1w3a5",
+        "name": "Griff zum Glas",
+        "symbol": "🥂",
+        "type": "saboteur",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "awareness",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-13",
+              "fulfilled": true,
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "claude.kein-zucker-a1v3o5",
+        "name": "Kein Zucker",
+        "symbol": "🍭",
+        "type": "saboteur",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "mode": "avoidance",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-11",
+              "fulfilled": true,
+              "value": 0
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": false,
+              "value": 2
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": true,
+              "value": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "Notiz nur bei Karten",
+    "schemaRejects": false,
+    "rejectPath": "/trackers/2/progress/days/0"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "description": "Ein Tag liegt 91 Tage vor dem UTC-Tag von generatedAt.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "builtin.noalc",
+        "name": "NoAlc",
+        "symbol": "🍷",
+        "type": "saboteur",
+        "mode": "levels",
+        "origin": "builtin",
+        "levels": [
+          {
+            "name": "Steady",
+            "icon": "💧",
+            "effect": "success"
+          },
+          {
+            "name": "Easy",
+            "icon": "⚡",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Wild",
+            "icon": "💥",
+            "effect": "breaksStreak"
+          }
+        ]
+      },
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      },
+      {
+        "id": "claude.abendblick-s1a3c5",
+        "name": "Abendblick",
+        "symbol": "🌇",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "card": {
+          "text": "Wie war der Tag?",
+          "answer": {
+            "type": "scale",
+            "note": true
+          },
+          "rhythm": {
+            "unit": "week",
+            "times": 3
+          },
+          "fulfilled": {
+            "rule": "atLeast",
+            "value": 3
+          }
+        },
+        "progress": {
+          "days": [
+            {
+              "date": "2026-08-14",
+              "fulfilled": true,
+              "value": 4,
+              "note": "Viel draußen."
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": false,
+              "value": 2
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": true,
+              "value": 3
+            }
+          ],
+          "week": {
+            "start": "2026-11-09",
+            "met": 2,
+            "of": 3
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "höchstens 90 Tage alt",
+    "schemaRejects": false,
+    "rejectPath": "/trackers/2/progress/days/0/date"
+  }
+}
