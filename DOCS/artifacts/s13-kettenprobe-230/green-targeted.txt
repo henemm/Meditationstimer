@@ -1,0 +1,75 @@
+S13 Schnitt 1 (#259), grüne Läufe am 2026-12-10, iPhone 17 Pro / iOS 27.2 (Simulator)
+
+== 1. Dienst: server/scripts/test-local.sh (Typprüfung + npm test), Exit 0; voll in green-dienst.txt
+ℹ tests 1314
+ℹ pass 1313
+ℹ fail 0
+ℹ skipped 1
+✔ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (221.258584ms)
+✔ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (157.948041ms)
+✔ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (190.258709ms)
+﹣ Ablehnung: nur bekannte neue Felder und ersetzte Pflichtfelder (0.261917ms) # alle Beispieldateien sind lieferbar (deliverableToday true); nichts abzulehnen, Endzustand des Vertrags
+
+== 2. Unit: xcodebuild test -scheme 'Lean Health Timer' -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests, Exit 0
+	 Executed 1210 tests, with 1 test skipped and 0 failures (0 unexpected) in 20.709 (20.940) seconds
+	 Executed 1210 tests, with 1 test skipped and 0 failures (0 unexpected) in 20.709 (20.941) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchreibtFixture]' skipped (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testAlleZugriffeGehenAnDenGewaehltenEintrag]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testEnableTestingAlleinWieHeute]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testFassungenAusDerUmgebungMitVorgabe]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKontoUndAbgleichImBetriebNutzenDieselbeAdresse]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKontoUndAbgleichNutzenDieselbeAdresse]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKopfzeileTraegtDieFassungen]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testOhneEnableTestingIstDieWeicheWirkungslos]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testProbeNutztEchtenNetzwegZurProbeAdresse]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testProbeNutztEigenenSchluesselbundEintrag]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testUngueltigeAdresseBleibtOhneNetz]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testUnitTestHostBleibtStill]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheBrauchtBeideStartargumente]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheGiltFuerEigenenRechner]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheGiltNieImBetriebsBau]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheLehntJedeAndereAdresseAb]' passed (0.000 seconds).
+
+Bestehende Claude-, Konto- und Dienstzugang-Klassen: 341 passed, 0 failed
+
+== 3. Ganze Kette: Scripts/kettenprobe.sh (ohne Argument), Exit 0
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:60881, höchstens 90 Minuten
+Scripts/kettenprobe.sh: child setpgid (31226 to 31226): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (31928 to 31928): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (35310 to 35310): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (43632 to 43632): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (45378 to 45378): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (45980 to 45980): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (46453 to 46453): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (48342 to 48342): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (50382 to 50382): Operation not permitted
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 817 MB → 16 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' passed (124.239 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' passed (135.938 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' passed (174.182 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' passed (126.076 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' passed (118.467 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' passed (104.581 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' passed (228.769 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' passed (222.139 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' passed (218.752 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' passed (214.122 seconds).
+
+Vorher einzeln: testAC02 und testAC01_18_20, je Exit 0
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+
+Abbruch per SIGTERM während der Aufnahme: Exit 143 nach 1 s; danach weder Dienst, Postgres, Aufnahme, xcodebuild noch Sperren übrig
+
+== 4. Statische Prüfungen, alle Exit 0
+Tests/release/test-234-sprache.sh: Exit 0: ALLE PRÜFUNGEN BESTANDEN
+Tests/release/test-kettenprobe-auswertung.sh: Exit 0: Executed 17 checks, 17 passed, 0 failed
+Scripts/test-vertrag.sh: Exit 0: Checks: 8 passed
+uitest-claude-apply in Kettenprobe*.swift: 0 Treffer
+
+== 5. Release-Bau: BUILD SUCCEEDED; UITEST_SERVICE kommt im Release-Programm nicht vor
