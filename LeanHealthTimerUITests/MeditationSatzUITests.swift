@@ -184,7 +184,7 @@ final class MeditationSatzUITests: XCTestCase {
 
     /// Startet die Meditation `name` ohne etwas einzustellen. Health-Rueckfragen werden wie in HealthSheetHelper
     /// behandelt; das Health-Blatt wird nur so lange abgewartet, bis der Abspieler steht (kurze Abschnitte von 5 s).
-    /// #235 (AC-S3-11): Start-Knopf ohne Kennung, gefunden ueber die Lage (KetteMeditationHilfe), nicht ueber Text.
+    /// #229 (AC-17): Start-Knopf ueber die Kennung `atem.row.<Name>.start` (KetteMeditationHilfe), nicht ueber Text.
     private func start(_ name: String) throws {
         let frame = try XCTUnwrap(app.meditationStartFrame(rowTitle: rowTitle(name)), "Start-Knopf neben '\(name)' fehlt")
         app.meditationTap(frame)
@@ -221,7 +221,7 @@ final class MeditationSatzUITests: XCTestCase {
         return parts.count == 2 ? parts[0] * 60 + parts[1] : nil
     }
 
-    /// Beendet die laufende Sitzung per "Beenden" (Knopf ohne Kennung, ueber die Lage, #235); danach ist die Liste
+    /// Beendet die laufende Sitzung per "Beenden" (Kennung `atem.session.end`); danach ist die Liste
     /// wieder sichtbar.
     private func endSession(backTo name: String, file: StaticString = #filePath, line: UInt = #line) {
         let endFrame = app.waitForMeditationEndFrame(timeout: 10)
@@ -350,7 +350,7 @@ final class MeditationSatzUITests: XCTestCase {
         let menu = try XCTUnwrap(rowMenuButton(belowTitleAt: row.frame.midY), "Knopf '…' der Zeile '\(meditation)' fehlt")
         menu.tap()
 
-        // #235 (AC-S3-11): Der Loeschen-Knopf hat keine Kennung. Bei Stille-Inhalten ist es der einzige Knopf im Formular des
+        // #235 (AC-S3-11): ohne Text gesucht. Bei Stille-Inhalten ist es der einzige Knopf im Formular des
         // Blatts; die Rueckfrage (Apple-Sprechblase) hat nur den roten Bestaetigungsknopf.
         let delete = app.collectionViews.buttons.firstMatch
         XCTAssertTrue(delete.waitForExistence(timeout: 10), "'Löschen' fehlt im Menue von '\(meditation)'")

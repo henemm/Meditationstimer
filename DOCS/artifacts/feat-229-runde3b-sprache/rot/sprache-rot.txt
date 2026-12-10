@@ -1,0 +1,68 @@
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testNeueAtemuebungOhneAenderungWirdAngelegt
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathRowHasNoBadgeAndInfoShowsWhy
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathMinimalDeliveryStillHasInfoButton
+ok   WorkoutCountdownUITests.swift sprachfrei
+ok   WorkoutHintUITests.swift sprachfrei
+ok   WorkoutRepsUITests.swift sprachfrei
+ok   WorkoutSidesUITests.swift sprachfrei
+ok   WorkoutSoundUITests.swift sprachfrei
+ok   WorkoutTeileUITests.swift sprachfrei
+ok   ClaudeUebungsauswahlUITests.swift sprachfrei
+ok   ClaudeSpeichernUITests.swift sprachfrei
+ok   ClaudeKennzeichenUITests.swift sprachfrei
+ok   ProgrammFreigabeUITests.swift sprachfrei
+ok   KetteWorkoutUITests.swift sprachfrei
+ok   ChallengeQuelleUITests.swift sprachfrei
+ok   MeditationSatzUITests.swift sprachfrei
+ok   MeditationSperrbildschirmUITests.swift sprachfrei
+ok   ReminderLieferungUITests.swift sprachfrei
+ok   ReminderListUITests.swift sprachfrei
+FAIL AtemLieferungUITests.swift: 6 Stelle(n) mit Sprache/Textsuche
+       AtemLieferungUITests.swift:95: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       AtemLieferungUITests.swift:152: (b) Text-Praedikat:         let button = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
+       AtemLieferungUITests.swift:178: (c) fester Text "Beenden":         XCTAssertTrue(waitUntilGone(app.buttons["Beenden"], timeout: 15), "Sitzungskarte bleibt nach dem Ende offen", file: file, line: line)
+       AtemLieferungUITests.swift:281: (c) fester Text "Kreis":         XCTAssertTrue(display.buttons["Kreis"].isSelected, "Kreis im Bearbeiten-Blatt nicht gewaehlt")
+       AtemLieferungUITests.swift:284: (c) fester Text "Abbrechen":         let cancel = app.buttons["Abbrechen"]
+       AtemLieferungUITests.swift:304: (c) fester Text "Wim-Hof-Runden":         XCTAssertTrue(waitUntilGone(app.staticTexts["Wim-Hof-Runden"].firstMatch, timeout: 15), "Atemuebung nach der Ruecknahme noch in der Liste")
+FAIL LoeschenRueckfrageUITests.swift: 16 Stelle(n) mit Sprache/Textsuche
+       LoeschenRueckfrageUITests.swift:135: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "uitest-reminders-list", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       LoeschenRueckfrageUITests.swift:185: (c) fester Text "Speichern":         XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
+       LoeschenRueckfrageUITests.swift:190: (c) fester Text "Löschen":         let delete = app.buttons["Löschen"].firstMatch
+       LoeschenRueckfrageUITests.swift:208: (b) Text-Praedikat:         let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+       LoeschenRueckfrageUITests.swift:220: (c) fester Text "Löschen":         let delete = app.buttons["Löschen"].firstMatch
+       LoeschenRueckfrageUITests.swift:241: (c) fester Text "Box Breathing":         XCTAssertTrue(app.staticTexts["Box Breathing"].firstMatch.exists, "Mitgeliefertes muss in der Liste bleiben")
+       LoeschenRueckfrageUITests.swift:244: (c) fester Text "Box Breathing":         XCTAssertTrue(app.staticTexts["Box Breathing"].firstMatch.waitForExistence(timeout: 20), "Liste nicht geladen")
+       LoeschenRueckfrageUITests.swift:321: (c) fester Text "Speichern":         XCTAssertTrue(app.buttons["Speichern"].exists, "Editor muss nach Abbruch offen bleiben")
+       LoeschenRueckfrageUITests.swift:368: (c) fester Text "Speichern":         XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
+       LoeschenRueckfrageUITests.swift:370: (c) fester Text "Speichern":         XCTAssertTrue(app.buttons["Speichern"].exists || app.buttons["Abbrechen"].exists, "Vorbedingung: Editor ist offen")
+       LoeschenRueckfrageUITests.swift:370: (c) fester Text "Abbrechen":         XCTAssertTrue(app.buttons["Speichern"].exists || app.buttons["Abbrechen"].exists, "Vorbedingung: Editor ist offen")
+       LoeschenRueckfrageUITests.swift:371: (c) fester Text "Löschen":         XCTAssertFalse(app.buttons["Löschen"].exists, "Mitgelieferte Atemuebung darf kein 'Löschen' zeigen")
+       LoeschenRueckfrageUITests.swift:384: (c) fester Text "Löschen":         XCTAssertFalse(app.buttons["Löschen"].exists, "Mitgeliefertes Programm darf kein 'Löschen' zeigen")
+       LoeschenRueckfrageUITests.swift:440: (b) Text-Praedikat:         let row = try XCTUnwrap(app.staticTexts.matching(NSPredicate(format: "label == %@", title)).allElementsBoundByIndex
+       LoeschenRueckfrageUITests.swift:443: (c) fester Text "Löschen":         let swipe = app.buttons["Löschen"].firstMatch
+       LoeschenRueckfrageUITests.swift:451: (b) Text-Praedikat:             !self.app.staticTexts.matching(NSPredicate(format: "label == %@", title)).allElementsBoundByIndex.contains { $0.isHittable }
+FAIL MeditationLieferungUITests.swift: 16 Stelle(n) mit Sprache/Textsuche
+       MeditationLieferungUITests.swift:101: (a) erzwungene Sprache:         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+       MeditationLieferungUITests.swift:166: (b) Text-Praedikat:         let button = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
+       MeditationLieferungUITests.swift:177: (b) Text-Praedikat:             .matching(NSPredicate(format: "label CONTAINS %@ AND label != %@", expected, name)).allElementsBoundByIndex
+       MeditationLieferungUITests.swift:184: (b) Text-Praedikat:         app.buttons.matching(NSPredicate(format: "identifier == 'Bearbeiten' OR label == '…' OR label == 'Mehr'"))
+       MeditationLieferungUITests.swift:211: (c) fester Text "Beenden":         let end = app.buttons["Beenden"].firstMatch
+       MeditationLieferungUITests.swift:286: (c) fester Text "Beenden":         XCTAssertTrue(waitUntilGone(app.buttons["Beenden"], timeout: 15), "Abspieler bleibt nach dem Ende offen")
+       MeditationLieferungUITests.swift:288: (c) fester Text "Kurze Stille":         XCTAssertTrue(app.staticTexts["Kurze Stille"].firstMatch.waitForExistence(timeout: 15), "Liste nach dem Ende nicht sichtbar")
+       MeditationLieferungUITests.swift:302: (c) fester Text "Meditationen":         let heading = app.staticTexts["Meditationen"].firstMatch
+       MeditationLieferungUITests.swift:305: (c) fester Text "Atemübungen":         XCTAssertFalse(app.staticTexts["Atemübungen"].exists, "alte Ueberschrift 'Atemübungen' steht noch im Reiter Meditation")
+       MeditationLieferungUITests.swift:315: (b) Text-Praedikat:         let boxLine = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '4-4-4-4'")).allElementsBoundByIndex
+       MeditationLieferungUITests.swift:332: (c) fester Text "Löschen":         let delete = app.buttons["Löschen"].firstMatch
+       MeditationLieferungUITests.swift:335: (c) fester Text "Speichern":         XCTAssertFalse(app.buttons["Speichern"].exists, "Meditation mit Stille darf kein Bearbeiten-Fenster oeffnen ('Speichern')")
+       MeditationLieferungUITests.swift:338: (b) Text-Praedikat:         let editItems = app.buttons.matching(NSPredicate(format: "label == 'Bearbeiten'")).allElementsBoundByIndex
+       MeditationLieferungUITests.swift:343: (c) fester Text "Zazen 25":         XCTAssertTrue(waitUntilGone(app.staticTexts["Zazen 25"].firstMatch, timeout: 15), "Zazen 25 nach Bestaetigung noch in der Liste")
+       MeditationLieferungUITests.swift:353: (c) fester Text "Speichern":         XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Box Breathing oeffnet kein Bearbeiten-Fenster mehr")
+       MeditationLieferungUITests.swift:354: (c) fester Text "Abbrechen":         app.buttons["Abbrechen"].firstMatch.tap()
+ok   AtemKreisUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Atem-Editor; Issue #253
+ok   AtemSectionsUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Abschnitts-Editor; Issue #253
+ok   ClaudeEinstellungenUITests.swift erzwingt Sprache, Ausnahme: Einstellungen (Verbindung zu Claude); Issue #253
+ok   LeanHealthTimerUITests.swift erzwingt Sprache, Ausnahme: gemeinsame Hauptklasse, nur per Issue (Tabu #247)
+ok   SessionFeedbackUITests.swift erzwingt Sprache, Ausnahme: Meditation, Rückmeldung nach der Sitzung; Issue #253
+3 Prüfung(en) fehlgeschlagen

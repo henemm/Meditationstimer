@@ -144,6 +144,7 @@ struct SmartRemindersView: View {
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
+                                .accessibilityIdentifier("reminder.delete")
                             }
                         }
                     }
@@ -170,6 +171,7 @@ struct SmartRemindersView: View {
                             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                             titleVisibility: .visible, presenting: pendingDelete) { reminder in
             Button("Delete", role: .destructive) { deleteReminder(reminder) }
+                .accessibilityIdentifier("reminder.deleteConfirm")
         } message: { _ in Text("Das lässt sich nicht rückgängig machen.") }
         .onAppear {
             loadReminders()

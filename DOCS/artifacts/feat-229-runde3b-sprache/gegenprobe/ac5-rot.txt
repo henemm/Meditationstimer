@@ -1,0 +1,12 @@
+Wegwerf-Kopie: Löschen auch bei Mitgeliefertem, Bearbeiten-Fenster auch bei Stille. Erwartet: rot.
+LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift:400: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen] : XCTAssertFalse failed - Mitgelieferte Atemuebung darf kein 'Löschen' zeigen
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen]' failed (80.707 seconds).
+LeanHealthTimerUITests/LoeschenRueckfrageUITests.swift:413: error: -[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen] : XCTAssertFalse failed - Mitgeliefertes Programm darf kein 'Löschen' zeigen
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen]' failed (79.064 seconds).
+	 Executed 2 tests, with 2 failures (0 unexpected) in 159.771 (159.773) seconds
+LeanHealthTimerUITests/MeditationLieferungUITests.swift:355: error: -[LeanHealthTimerUITests.MeditationLieferungUITests testMeditationMitStilleNurLoeschen] : XCTAssertFalse failed - Meditation mit Stille darf kein Bearbeiten-Fenster oeffnen ('Speichern')
+Test Case '-[LeanHealthTimerUITests.MeditationLieferungUITests testMeditationMitStilleNurLoeschen]' failed (117.415 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 117.415 (117.416) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 277.186 (277.190) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 277.186 (277.191) seconds
+** TEST FAILED **

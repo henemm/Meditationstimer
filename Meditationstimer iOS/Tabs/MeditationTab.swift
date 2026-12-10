@@ -131,6 +131,7 @@ struct MeditationTab: View {
                             Text(NSLocalizedString("Breathing Exercises", comment: "Section title"))
                                 .font(.headline)
                                 .foregroundStyle(.secondary)
+                                .accessibilityIdentifier("atem.list.heading")
                             Spacer()
                         }
                         .padding(.horizontal, 20)

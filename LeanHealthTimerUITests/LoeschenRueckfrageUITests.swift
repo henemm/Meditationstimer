@@ -2,7 +2,7 @@
 //  LoeschenRueckfrageUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #210 (S3/11): Loeschen fragt nach (Atemuebung, Programm, Erinnerung); Mitgeliefertes ohne "Löschen".
+//  #210 (S3/11): Loeschen fragt nach (Atemuebung, Programm, Erinnerung); Mitgeliefertes ohne "Löschen".
 //  Spec: DOCS/specs/features/feature-210-loeschen-beenden.md (AC-5, AC-6).
 //  Aufruf: ./Scripts/run-uitests.sh LoeschenRueckfrageUITests/<Methode>
 //
@@ -11,6 +11,10 @@
 //  Atemuebung und Programm loescht man im Bearbeiten-Fenster, die Erinnerung per Wischen. Tab-Knoepfe haben keine
 //  Kennung: positionsbasiert (0 = Meditation/Atem, 1 = Workout). Die Rueckfrage ist die Apple-Sprechblase; Abbruch ueber
 //  `app.dismissQuestionBubble()` (DeleteConfirmHelper).
+//
+//  #229 Runde 3b (AC-17): laeuft in der Sprache des Simulators. Knoepfe ueber Kennungen (atem.editor.*, workout.setEditor.*,
+//  reminder.delete, reminder.deleteConfirm, reminder.row.<itemId>), Namen aus der Lieferung, der Wortlaut der Rueckfrage
+//  genau aus dem Katalog der App (`UITestCatalog`).
 //
 
 import XCTest
@@ -21,7 +25,12 @@ final class LoeschenRueckfrageUITests: XCTestCase {
     /// #178: einzeln per itemId zurueckzunehmende Kennungen (Lieferungen aus Vertragsdateien ohne Paket).
     private var itemIds: [String] = []
 
-    private let message = "Das lässt sich nicht rückgängig machen."
+    /// Mitgelieferte Atemuebung.
+    private let boxBreathing = "Box Breathing"
+    /// Roter Knopf der Rueckfrage je Bereich.
+    private let breathConfirm = "atem.editor.deleteConfirm"
+    private let programConfirm = "workout.setEditor.deleteConfirm"
+    private let reminderConfirm = "reminder.deleteConfirm"
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -132,7 +141,7 @@ final class LoeschenRueckfrageUITests: XCTestCase {
     // MARK: - Start und Navigation
 
     private func launch(delivery: String? = nil, diag: Bool = false) {
-        app.launchArguments = ["enable-testing", "uitest-reminders-list", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing", "uitest-reminders-list"]
         if diag { app.launchArguments += ["uitest-notifications-diag", "-smartRemindersEnabled", "YES"] }
         app.launchEnvironment = [:]
         if let delivery {
@@ -150,6 +159,8 @@ final class LoeschenRueckfrageUITests: XCTestCase {
     }
 
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+
+    private func button(_ id: String) -> XCUIElement { app.buttons.matching(identifier: id).firstMatch }
 
     private func scrollUntilHittable(_ el: XCUIElement, _ what: String) {
         XCTAssertTrue(el.waitForExistence(timeout: 20), "\(what) fehlt")
@@ -182,21 +193,35 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         let edit = editButton(belowTitleAt: title.frame.midY)
         XCTAssertNotNil(edit, "Bearbeiten-Knopf unter \(name) fehlt")
         edit?.tap()
-        XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
+        XCTAssertTrue(button("atem.editor.save").waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
+        XCTAssertEqual(button("atem.editor.save").label, UITestCatalog.text("Save"), "Beschriftung von 'Speichern'")
     }
 
-    /// Scrollt zum "Löschen"-Knopf am Ende des Formulars (Lazy-Liste).
-    private func deleteButton() -> XCUIElement {
-        let delete = app.buttons["Löschen"].firstMatch
+    /// Scrollt zum "Löschen"-Knopf (Kennung `id`) am Ende des Formulars (Lazy-Liste).
+    private func deleteButton(_ id: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let delete = button(id)
         for _ in 0..<8 where !(delete.exists && delete.isHittable) { app.swipeUp() }
+        if delete.exists {
+            XCTAssertEqual(delete.label, UITestCatalog.text("Delete"), "Beschriftung von 'Löschen'", file: file, line: line)
+        }
         return delete
     }
 
-    /// Prueft Titel (mit Namen), Text und roten Knopf der Rueckfrage wörtlich.
-    private func assertQuestion(for name: String) {
-        XCTAssertTrue(app.deleteQuestionTitle(name).waitForExistence(timeout: 10), "Rueckfrage '„\(name)“ löschen?' fehlt")
-        XCTAssertTrue(app.deleteQuestionMessage.exists, "Text '\(message)' fehlt")
-        XCTAssertNotNil(app.questionButton("Löschen"), "Roter Knopf 'Löschen' fehlt in der Rueckfrage")
+    /// Weder der Knopf mit der Kennung `id` noch irgendein Knopf mit dem Text "Löschen" der laufenden Sprache.
+    private func assertNoDelete(_ id: String, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(button(id).exists, what, file: file, line: line)
+        XCTAssertFalse(app.buttons[UITestCatalog.text("Delete")].exists, what, file: file, line: line)
+    }
+
+    /// Prueft Titel (mit Namen), Text und roten Knopf der Rueckfrage woertlich in der laufenden Sprache.
+    private func assertQuestion(for name: String, confirm id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let title = UITestCatalog.text("„%@“ löschen?", name)
+        let message = UITestCatalog.text("Das lässt sich nicht rückgängig machen.")
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 10), "Rueckfrage '\(title)' fehlt", file: file, line: line)
+        XCTAssertTrue(app.staticTexts[message].exists, "Text '\(message)' fehlt", file: file, line: line)
+        let confirm = button(id)
+        XCTAssertTrue(confirm.exists, "Roter Knopf \(id) fehlt in der Rueckfrage", file: file, line: line)
+        XCTAssertEqual(confirm.label, UITestCatalog.text("Delete"), "Beschriftung des roten Knopfs", file: file, line: line)
     }
 
     // MARK: - Erinnerung (Einstellungen -> Smart Reminders)
@@ -205,7 +230,7 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         let gear = app.buttons["gearshape"]
         XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt")
         gear.tap()
-        let link = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Smart Reminders'")).firstMatch
+        let link = element("settings.smartReminders")
         for _ in 0..<10 where !link.exists { app.swipeUp() }
         scrollUntilHittable(link, "Zeile Smart Reminders")
         link.tap()
@@ -213,12 +238,17 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         XCTAssertTrue(app.switches.firstMatch.waitForExistence(timeout: 15), "Smart-Reminders-Seite oeffnet nicht")
     }
 
-    private func swipeToDelete(_ title: String) -> XCUIElement {
-        let row = app.staticTexts[title].firstMatch
+    private func reminderRow(_ itemId: String) -> XCUIElement { element("reminder.row.\(itemId)") }
+
+    /// Wischt die Zeile der Erinnerung (Kennung, zeigt `title`) und gibt den Wisch-Knopf "Löschen" zurueck.
+    private func swipeToDelete(_ itemId: String, _ title: String) -> XCUIElement {
+        let row = reminderRow(itemId)
         scrollUntilHittable(row, "Erinnerung \(title)")
+        XCTAssertTrue(row.label.contains(title), "Zeile zeigt '\(title)' nicht, ist: \(row.label)")
         row.swipeLeft()
-        let delete = app.buttons["Löschen"].firstMatch
+        let delete = button("reminder.delete")
         XCTAssertTrue(delete.waitForExistence(timeout: 5), "Wisch-Aktion 'Löschen' fehlt")
+        XCTAssertEqual(delete.label, UITestCatalog.text("Delete"), "Beschriftung der Wisch-Aktion")
         return delete
     }
 
@@ -232,16 +262,16 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         openTab(0)
         openBreathEditor(app.staticTexts[n.breath].firstMatch, n.breath)
 
-        let delete = deleteButton()
+        let delete = deleteButton("atem.editor.delete")
         XCTAssertTrue(delete.exists && delete.isHittable, "Löschen fehlt im Editor einer gelieferten Atemuebung")
         let asked = app.tapDeleteConfirmingIfAsked(delete, wait: 5)
         XCTAssertTrue(asked, "Loeschen muss nachfragen (keine Rueckfrage erschienen)")
 
         XCTAssertTrue(waitUntilGone(app.staticTexts[n.breath].firstMatch, timeout: 15), "Atemuebung muss nach Bestaetigung weg sein")
-        XCTAssertTrue(app.staticTexts["Box Breathing"].firstMatch.exists, "Mitgeliefertes muss in der Liste bleiben")
+        XCTAssertTrue(app.staticTexts[boxBreathing].firstMatch.exists, "Mitgeliefertes muss in der Liste bleiben")
         restart()
         openTab(0)
-        XCTAssertTrue(app.staticTexts["Box Breathing"].firstMatch.waitForExistence(timeout: 20), "Liste nicht geladen")
+        XCTAssertTrue(app.staticTexts[boxBreathing].firstMatch.waitForExistence(timeout: 20), "Liste nicht geladen")
         XCTAssertFalse(app.staticTexts[n.breath].firstMatch.exists, "Atemuebung darf nach Neustart nicht zurueckkommen")
     }
 
@@ -252,10 +282,10 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         launch(delivery: try delivery([breathItem(n)], n))
         openTab(0)
         openBreathEditor(app.staticTexts[n.breath].firstMatch, n.breath)
-        let delete = deleteButton()
+        let delete = deleteButton("atem.editor.delete")
         XCTAssertTrue(delete.exists, "Löschen fehlt im Editor")
         delete.tap()
-        assertQuestion(for: n.breath)
+        assertQuestion(for: n.breath, confirm: breathConfirm)
         app.dismissQuestionBubble()
         XCTAssertTrue(waitUntilGone(app.deleteQuestionTitle(n.breath)), "Rueckfrage bleibt nach Abbruch")
     }
@@ -270,12 +300,11 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         edit.tap()
         XCTAssertTrue(element("workout.setEditor.save").waitForExistence(timeout: 10), "Programm-Editor oeffnet nicht")
 
-        let delete = deleteButton()
+        let delete = deleteButton("workout.setEditor.delete")
         XCTAssertTrue(delete.exists && delete.isHittable, "Löschen fehlt im Editor eines gelieferten Programms")
         delete.tap()
-        assertQuestion(for: n.program)
-        let formFrame = delete.frame
-        app.questionButton("Löschen", excluding: formFrame)?.tap()
+        assertQuestion(for: n.program, confirm: programConfirm)
+        button(programConfirm).tap()
 
         XCTAssertTrue(waitUntilGone(element("workout.programRow.\(n.program).edit"), timeout: 15), "Programm muss nach Bestaetigung weg sein")
         scrollUntilHittable(element("workout.programRow.Tabata Classic.edit"), "Mitgeliefertes Programm Tabata Classic")
@@ -291,16 +320,16 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         launch(delivery: try delivery([breathItem(n), reminderItem(n)], n))
         openSmartReminders()
 
-        let swipe = swipeToDelete(n.reminder)
-        let formFrame = swipe.frame
-        swipe.tap()
-        assertQuestion(for: n.reminder)
-        app.questionButton("Löschen", excluding: formFrame)?.tap()
+        swipeToDelete(n.reminderId, n.reminder).tap()
+        assertQuestion(for: n.reminder, confirm: reminderConfirm)
+        button(reminderConfirm).tap()
 
-        XCTAssertTrue(waitUntilGone(app.staticTexts[n.reminder].firstMatch, timeout: 15), "Erinnerung muss nach Bestaetigung weg sein")
+        XCTAssertTrue(waitUntilGone(reminderRow(n.reminderId), timeout: 15), "Erinnerung muss nach Bestaetigung weg sein")
+        XCTAssertFalse(app.staticTexts[n.reminder].firstMatch.exists, "Titel der Erinnerung steht noch in der Liste")
         restart()
         openSmartReminders()
-        XCTAssertFalse(app.staticTexts[n.reminder].firstMatch.exists, "Erinnerung darf nach Neustart nicht zurueckkommen")
+        XCTAssertFalse(reminderRow(n.reminderId).exists || app.staticTexts[n.reminder].firstMatch.exists,
+                       "Erinnerung darf nach Neustart nicht zurueckkommen")
     }
 
     /// Verhalten: Tippt Henning neben die Rueckfrage, bleibt alles wie es war: Atemuebung, Programm und Erinnerung
@@ -312,13 +341,13 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         // Atemuebung
         openTab(0)
         openBreathEditor(app.staticTexts[n.breath].firstMatch, n.breath)
-        let breathDelete = deleteButton()
+        let breathDelete = deleteButton("atem.editor.delete")
         XCTAssertTrue(breathDelete.exists, "Löschen fehlt im Atem-Editor")
         breathDelete.tap()
         XCTAssertTrue(app.deleteQuestionTitle(n.breath).waitForExistence(timeout: 10), "Rueckfrage (Atemuebung) fehlt")
         app.dismissQuestionBubble()
         XCTAssertTrue(waitUntilGone(app.deleteQuestionTitle(n.breath)), "Rueckfrage bleibt nach Abbruch")
-        XCTAssertTrue(app.buttons["Speichern"].exists, "Editor muss nach Abbruch offen bleiben")
+        XCTAssertTrue(button("atem.editor.save").exists, "Editor muss nach Abbruch offen bleiben")
 
         // Programm
         restart()
@@ -326,7 +355,7 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         let edit = element("workout.programRow.\(n.program).edit")
         scrollUntilHittable(edit, "Bearbeiten-Knopf von \(n.program)")
         edit.tap()
-        let programDelete = deleteButton()
+        let programDelete = deleteButton("workout.setEditor.delete")
         XCTAssertTrue(programDelete.exists, "Löschen fehlt im Programm-Editor")
         programDelete.tap()
         XCTAssertTrue(app.deleteQuestionTitle(n.program).waitForExistence(timeout: 10), "Rueckfrage (Programm) fehlt")
@@ -336,12 +365,12 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         // Erinnerung
         restart()
         openSmartReminders()
-        let swipe = swipeToDelete(n.reminder)
-        swipe.tap()
+        swipeToDelete(n.reminderId, n.reminder).tap()
         XCTAssertTrue(app.deleteQuestionTitle(n.reminder).waitForExistence(timeout: 10), "Rueckfrage (Erinnerung) fehlt")
         app.dismissQuestionBubble()
         XCTAssertTrue(waitUntilGone(app.deleteQuestionTitle(n.reminder)), "Rueckfrage bleibt nach Abbruch")
-        XCTAssertTrue(app.staticTexts[n.reminder].firstMatch.exists, "Erinnerung muss nach Abbruch in der Liste bleiben")
+        XCTAssertTrue(reminderRow(n.reminderId).exists, "Erinnerung muss nach Abbruch in der Liste bleiben")
+        XCTAssertTrue(reminderRow(n.reminderId).label.contains(n.reminder), "Zeile der Erinnerung zeigt ihren Titel nicht mehr")
 
         // Alles ueberlebt einen Neustart
         restart()
@@ -365,10 +394,10 @@ final class LoeschenRueckfrageUITests: XCTestCase {
             .first { $0.isHittable && abs($0.frame.midY - info.frame.midY) < 30 }
         XCTAssertNotNil(edit, "Bearbeiten-Knopf der Zeile Box Breathing fehlt")
         edit?.tap()
-        XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
+        XCTAssertTrue(button("atem.editor.save").waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
         for _ in 0..<8 { app.swipeUp() }
-        XCTAssertTrue(app.buttons["Speichern"].exists || app.buttons["Abbrechen"].exists, "Vorbedingung: Editor ist offen")
-        XCTAssertFalse(app.buttons["Löschen"].exists, "Mitgelieferte Atemuebung darf kein 'Löschen' zeigen")
+        XCTAssertTrue(button("atem.editor.save").exists || button("atem.editor.cancel").exists, "Vorbedingung: Editor ist offen")
+        assertNoDelete("atem.editor.delete", "Mitgelieferte Atemuebung darf kein 'Löschen' zeigen")
     }
 
     /// Verhalten: Im Bearbeiten-Fenster des mitgelieferten Programms "Tabata Classic" gibt es kein "Löschen".
@@ -381,16 +410,16 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         XCTAssertTrue(element("workout.setEditor.save").waitForExistence(timeout: 10), "Programm-Editor oeffnet nicht")
         for _ in 0..<8 { app.swipeUp() }
         XCTAssertTrue(element("workout.setEditor.save").exists, "Vorbedingung: Editor ist offen")
-        XCTAssertFalse(app.buttons["Löschen"].exists, "Mitgeliefertes Programm darf kein 'Löschen' zeigen")
+        assertNoDelete("workout.setEditor.delete", "Mitgeliefertes Programm darf kein 'Löschen' zeigen")
     }
 
     /// Verhalten: Eine gelieferte Atemuebung, die ebenfalls "Box Breathing" heisst (andere Kennung), behaelt "Löschen";
     /// die Erkennung laeuft ueber die id, nicht ueber den Namen. (Absicherung: darf schon vor der Umsetzung gruen sein.)
     func testGelieferteGleichnamigeBehaeltLoeschen() throws {
         let n = makeNames()
-        launch(delivery: try delivery([breathItem(n, name: "Box Breathing")], n))
+        launch(delivery: try delivery([breathItem(n, name: boxBreathing)], n))
         openTab(0)
-        let titles = app.staticTexts.matching(identifier: "Box Breathing")
+        let titles = app.staticTexts.matching(identifier: boxBreathing)
         XCTAssertTrue(titles.firstMatch.waitForExistence(timeout: 20), "Keine Zeile 'Box Breathing'")
         var rows = titles.allElementsBoundByIndex.filter { $0.exists }
         for _ in 0..<10 where rows.count < 2 {
@@ -400,7 +429,7 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         XCTAssertEqual(rows.count, 2, "Vorbedingung: mitgelieferte und gelieferte 'Box Breathing' stehen beide in der Liste")
         let delivered = try XCTUnwrap(rows.max { $0.frame.minY < $1.frame.minY })
         openBreathEditor(delivered, "Box Breathing (geliefert)")
-        let delete = deleteButton()
+        let delete = deleteButton("atem.editor.delete")
         XCTAssertTrue(delete.exists && delete.isHittable, "Gelieferte 'Box Breathing' (andere id) muss 'Löschen' behalten")
     }
 
@@ -436,21 +465,11 @@ final class LoeschenRueckfrageUITests: XCTestCase {
         let scheduled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in planned() }, object: nil)
         XCTAssertEqual(XCTWaiter().wait(for: [scheduled], timeout: 20), .completed, "Vorher: Mitteilung fuer \(reminderId) geplant")
 
-        // Titel der Erinnerung: nur die sichtbare (antippbare) Zeile, nicht die verdeckte Meditationsliste.
-        let row = try XCTUnwrap(app.staticTexts.matching(NSPredicate(format: "label == %@", title)).allElementsBoundByIndex
-            .last { $0.isHittable }, "Erinnerung \(title) fehlt in der Liste")
-        row.swipeLeft()
-        let swipe = app.buttons["Löschen"].firstMatch
-        XCTAssertTrue(swipe.waitForExistence(timeout: 5), "Wisch-Aktion 'Löschen' fehlt")
-        let formFrame = swipe.frame
-        swipe.tap()
-        XCTAssertTrue(app.deleteQuestionTitle(title).waitForExistence(timeout: 10), "Rueckfrage fehlt")
-        app.questionButton("Löschen", excluding: formFrame)?.tap()
+        swipeToDelete(reminderId, title).tap()
+        assertQuestion(for: title, confirm: reminderConfirm)
+        button(reminderConfirm).tap()
 
-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            !self.app.staticTexts.matching(NSPredicate(format: "label == %@", title)).allElementsBoundByIndex.contains { $0.isHittable }
-        }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 15), .completed, "Erinnerung muss nach Bestaetigung weg sein")
+        XCTAssertTrue(waitUntilGone(reminderRow(reminderId), timeout: 15), "Erinnerung muss nach Bestaetigung weg sein")
         let unplanned = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in !planned() }, object: nil)
         XCTAssertEqual(XCTWaiter().wait(for: [unplanned], timeout: 20), .completed, "Nachher: keine Mitteilung fuer \(reminderId)")
 

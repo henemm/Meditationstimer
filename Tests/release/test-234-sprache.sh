@@ -36,6 +36,10 @@ FILES=(
   MeditationSperrbildschirmUITests.swift
   ReminderLieferungUITests.swift
   ReminderListUITests.swift
+  # #229 Runde 3b (AC-17): S2, S3 und S4 der Meditation
+  AtemLieferungUITests.swift
+  LoeschenRueckfrageUITests.swift
+  MeditationLieferungUITests.swift
 )
 
 # Feste Texte, die keine Sprache haben: Name des SF Symbols am Einstellungen-Knopf
@@ -104,13 +108,10 @@ done
 # namentlich mit Grund steht. Neue Dateien sind automatisch erfasst (keine feste Liste der geprüften Dateien).
 LANG_EXEMPT=(
   "AtemKreisUITests.swift:Meditation, Textsuche im Atem-Editor; Issue #253"
-  "AtemLieferungUITests.swift:Runde 3b von #229 (S2), braucht neue Kennungen"
   "AtemSectionsUITests.swift:Meditation, Textsuche im Abschnitts-Editor; Issue #253"
-  "MeditationLieferungUITests.swift:Runde 3b von #229 (S4), braucht neue Kennungen"
   "SessionFeedbackUITests.swift:Meditation, Rückmeldung nach der Sitzung; Issue #253"
   "ClaudeEinstellungenUITests.swift:Einstellungen (Verbindung zu Claude); Issue #253"
   "LeanHealthTimerUITests.swift:gemeinsame Hauptklasse, nur per Issue (Tabu #247)"
-  "LoeschenRueckfrageUITests.swift:Runde 3b von #229 (S3), braucht neue Kennungen"
 )
 
 for entry in "${LANG_EXEMPT[@]}"; do

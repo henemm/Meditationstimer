@@ -1846,6 +1846,7 @@ enum WorkoutProgramsView {
                             .confirmationDialog(Text("„\(draft.name)“ löschen?"), isPresented: $confirmDelete,
                                                 titleVisibility: .visible) {
                                 Button("Delete", role: .destructive) { onDelete(draft.id); dismiss() }
+                                    .accessibilityIdentifier("workout.setEditor.deleteConfirm")
                             } message: { Text("Das lässt sich nicht rückgängig machen.") }
                         }
                     }
