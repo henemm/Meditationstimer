@@ -30,6 +30,7 @@ FILES=(
   KetteWorkoutUITests.swift
   KettenprobeUITestCase.swift
   KettenprobeMeditationUITests.swift
+  KettenprobeWorkoutUITests.swift
   # #229 Runde 3 (AC-17): die fünf dort genannten Dateien
   ChallengeQuelleUITests.swift
   MeditationSatzUITests.swift
