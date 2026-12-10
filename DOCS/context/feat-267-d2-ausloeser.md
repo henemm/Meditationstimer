@@ -80,3 +80,9 @@ N1 (läuft im Hintergrund, App-Code bis dahin unberührt) → Spec fortschreiben
 
 ### Stand N1 (10.12.2026, Übergabe)
 Läuft losgelöst auf dem iMac: `DOCS/artifacts/feat-267-rueckmeldung-gewohnheiten/n1-warten.sh RueckwegGewohnheitenUITests/` wartet im Sekundentakt (höchstens 6 h) auf die Sperren von feat-229 und startet dann die Kettenprobe. Ergebnis mit Commit und `EXIT=` in `n1-lauf.txt` daneben; Prozess: `pgrep -fl n1-warten`. Nicht doppelt starten. Bis dahin Tests, App-Code und `Scripts/kettenprobe.sh` nicht ändern (der Lauf baut aus diesem Worktree). Danach die Protokolle aus `DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests*` in denselben Ordner verschieben und versionieren (`git add -f`).
+
+## Stand bei der Übergabe an Phase 4 (10.12.2026, 23:45 Uhr MEZ)
+
+- Spec für D2 fortgeschrieben und freigegeben (Auto-Modus, Ampel grün): AC-4, AC-9, AC-14, AC-15, dazu AC-17 (= N2) und AC-18 (= N3). Zweiter Anstoß nach Health gehört zu D3.
+- N1 wartet losgelöst auf die Sperren von feat-229 (`n1-warten.sh`, höchstens 6 Stunden ab 23:42 Uhr), Ergebnis in `DOCS/artifacts/feat-267-rueckmeldung-gewohnheiten/n1-lauf.txt`. Nicht doppelt starten. Bis dort `EXIT=` steht: keine Tests, keinen App-Code und `Scripts/kettenprobe.sh` nicht ändern; Lesen und Planen der Tests ist frei.
+- Danach die N1-Belege aus `DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*` in den eigenen Ordner verschieben und mit dem Commit aus `n1-lauf.txt` nennen.
