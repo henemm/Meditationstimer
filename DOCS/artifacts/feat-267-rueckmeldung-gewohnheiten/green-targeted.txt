@@ -1,0 +1,21 @@
+9c94d15 test: Kettenprobe liest kein verschwundenes Element mehr (#267)
+== Unit
+	 Executed 1230 tests, with 1 test skipped and 0 failures (0 unexpected) in 22.407 (22.663) seconds
+	 Executed 1230 tests, with 1 test skipped and 0 failures (0 unexpected) in 22.407 (22.664) seconds
+== Dienst
+ℹ tests 1422
+ℹ pass 1422
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 973
+ℹ pass 973
+ℹ fail 0
+ℹ skipped 0
+== Kettenprobe
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:54739, höchstens 90 Minuten
+Scripts/kettenprobe.sh: child setpgid (26635 to 26635): Operation not permitted
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 169 MB → 3 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log

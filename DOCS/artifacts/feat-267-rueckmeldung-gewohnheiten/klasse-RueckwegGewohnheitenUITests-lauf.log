@@ -14,21 +14,21 @@
    → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
    → Warte auf Simulator...
 Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
-[2026-12-10 17:17:16 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+[2026-12-10 17:54:45 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
 	Waiting on Data Migration
 		Reason:(null)
 		Migration Elapsed:00:00 seconds
 
-[2026-12-10 17:17:17 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+[2026-12-10 17:54:46 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
 	Waiting on System App
 
-[2026-12-10 17:17:17 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+[2026-12-10 17:54:46 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
 	Waiting on System App
 
-[2026-12-10 17:17:18 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+[2026-12-10 17:54:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
 	Finished
 
-   → Mitteilungsdienst bereit nach 28 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+   → Mitteilungsdienst bereit nach 26 s (Aufzeichnungen: 2 hängend, 0 ungültig)
 
 ✅ Simulator bereit!
 
@@ -36,58 +36,31 @@ Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
   🧪 Tests ausführen
 ═══════════════════════════════════════════════════════════════════════
 
-54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
 Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' started.
-2026-12-10 18:18:23.733 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:19:29.529 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:20:29.307 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:21:28.628 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-267-rueckmeldung/9c457cae-8548-4d85-9db2-f8e69dfab90e/scratchpad/copy/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:261: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick] : failed - vor der Aenderung:
-Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' failed (235.468 seconds).
+2026-12-10 18:55:31.479 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 18:56:35.842 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 18:57:35.052 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 18:58:34.342 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 18:59:03.400 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 18:59:32.565 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' passed (292.273 seconds).
 Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' started.
-2026-12-10 18:22:18.776 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:23:21.296 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:24:35.563 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-267-rueckmeldung/9c457cae-8548-4d85-9db2-f8e69dfab90e/scratchpad/copy/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:302: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag] : failed - Eintrag um 02:00 Uhr (Tagesbeginn 4 Uhr) gehoert zum 7.12., nicht zum 8.12.:
-Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' failed (181.105 seconds).
+2026-12-10 19:00:23.270 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 19:01:25.585 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 19:02:39.869 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' passed (188.360 seconds).
 Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' started.
-2026-12-10 18:25:19.881 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:26:22.527 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:27:21.413 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:28:19.677 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:29:19.097 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-267-rueckmeldung/9c457cae-8548-4d85-9db2-f8e69dfab90e/scratchpad/copy/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:235: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick] : failed - history zeigt nicht die drei beantworteten Tage mit Notiz und 3 von 3:
-Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' failed (288.720 seconds).
-Test Suite 'RueckwegGewohnheitenUITests' failed at 2026-12-10 18:30:08.569.
-Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-10 18:30:08.573.
-Test Suite 'Selected tests' failed at 2026-12-10 18:30:08.573.
-** TEST FAILED **
+2026-12-10 19:03:31.629 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 19:04:34.250 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 19:05:32.985 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 19:06:31.150 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-10 19:07:30.376 xcodebuild[26765:170832715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' passed (289.554 seconds).
+Test Suite 'RueckwegGewohnheitenUITests' passed at 2026-12-10 19:08:21.152.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-10 19:08:21.155.
+Test Suite 'Selected tests' passed at 2026-12-10 19:08:21.155.
+** TEST SUCCEEDED **
 
 ═══════════════════════════════════════════════════════════════════════
-  ❌ TESTS FEHLGESCHLAGEN
+  ✅ ALLE TESTS BESTANDEN
 ═══════════════════════════════════════════════════════════════════════
-
-Fehlgeschlagene Tests:
-54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
-2026-12-10 18:18:23.733 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:19:29.529 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:20:29.307 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:21:28.628 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-267-rueckmeldung/9c457cae-8548-4d85-9db2-f8e69dfab90e/scratchpad/copy/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:261: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick] : failed - vor der Aenderung:
-Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' failed (235.468 seconds).
-2026-12-10 18:22:18.776 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:23:21.296 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:24:35.563 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-267-rueckmeldung/9c457cae-8548-4d85-9db2-f8e69dfab90e/scratchpad/copy/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:302: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag] : failed - Eintrag um 02:00 Uhr (Tagesbeginn 4 Uhr) gehoert zum 7.12., nicht zum 8.12.:
-Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' failed (181.105 seconds).
-2026-12-10 18:25:19.881 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:26:22.527 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:27:21.413 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:28:19.677 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 18:29:19.097 xcodebuild[82785:170636899] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-267-rueckmeldung/9c457cae-8548-4d85-9db2-f8e69dfab90e/scratchpad/copy/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:235: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick] : failed - history zeigt nicht die drei beantworteten Tage mit Notiz und 3 von 3:
-Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' failed (288.720 seconds).
-Test Suite 'RueckwegGewohnheitenUITests' failed at 2026-12-10 18:30:08.569.
-Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-10 18:30:08.573.
-Test Suite 'Selected tests' failed at 2026-12-10 18:30:08.573.
-
