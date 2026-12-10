@@ -124,11 +124,11 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
     }
 
     /// Verhalten (AC-2): Drei Lieferungen, die sich nur in der Wirkung der mittleren Stufe unterscheiden, dieselben Eintraege
-    /// (mittlere, Erfolg, siebenmal Erfolg, mittlere), drei verschiedene Serien: "braucht Gnade" 8 (die erste mittlere reisst,
+    /// (Erfolg, mittlere, siebenmal Erfolg, mittlere), drei verschiedene Serien: "braucht Gnade" 8 (die erste mittlere reisst,
     /// die zweite heilt der Joker), "Erfolg" 10, "bricht" 0.
     func testWirkungDerMittlerenStufeAendertDieSerie() throws {
         let m = 1, s = 0
-        let folge = [m, s] + Array(repeating: s, count: 7) + [m]
+        let folge = [s, m] + Array(repeating: s, count: 7) + [m]
         let erwartet = [("mit-joker", "needsGrace", 8), ("mit-joker-mittlere-erfolg", "success", 10), ("mit-joker-mittlere-bricht", "breaksStreak", 0)]
         for (variante, wirkung, serie) in erwartet {
             let levels = try XCTUnwrap(try pairItem(variant: variante)["levels"] as? [[String: Any]])

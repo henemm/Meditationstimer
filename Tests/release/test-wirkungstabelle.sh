@@ -76,7 +76,7 @@ def known_tests():
             names |= set(re.findall(r"^\s*(?:@\w+\s+)*func (test\w+)\(", open(file, encoding="utf8").read(), re.M))
     for file in glob.glob("server/test/*.test.ts") + glob.glob("Contracts/validator/test/**/*.test.*", recursive=True):
         for _, title in re.findall(r"^\s*(?:test|it)\(\s*([\"'`])(.+?)\1\s*,", open(file, encoding="utf8").read(), re.M):
-            names |= {title, title.split(":")[0]}
+            names |= {title, title.split(":")[0] if title.startswith("test") else title}
     return names
 
 
