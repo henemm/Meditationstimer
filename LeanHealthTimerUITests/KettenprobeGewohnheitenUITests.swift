@@ -16,6 +16,14 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
 
     private var healthBenutzt = false
 
+    /// Jeder Test laeuft an einem Stichtag, am Testanfang einmal festgelegt, mit der App-Uhr ab mittags. So kippt kein Ergebnis, wenn der
+    /// Lauf ueber Mitternacht geht. Ausnahme: die echte Sitzung (`echteZeit`).
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        stichtag = Calendar.current.startOfDay(for: Date())
+        uhr = mittags(0)
+    }
+
     override func tearDown() {
         if healthBenutzt { app.resetAuthorizationStatus(for: .health) }
         super.tearDown()
@@ -23,21 +31,52 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
 
     // MARK: - Lieferung
 
-    private let heute = KettenprobeGewohnheitenUITests.tag(0)
+    /// Beginn des Stichtags in Ortszeit.
+    private var stichtag = Date()
 
-    /// Tag als `yyyy-MM-dd` in Ortszeit.
-    private static func tag(_ versatz: Int) -> String {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: mittags(versatz))
+    private var heute: String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: stichtag)
         return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
     }
 
-    private static func mittags(_ versatz: Int) -> Date {
+    /// Uhrzeit (Ortszeit) `versatz` Tage nach dem Stichtag.
+    private func zeit(_ versatz: Int, _ stunde: Int, _ minute: Int) -> Date {
         let cal = Calendar.current
-        let tag = cal.date(byAdding: .day, value: versatz, to: cal.startOfDay(for: Date()))!
-        return cal.date(bySettingHour: 12, minute: 0, second: 0, of: tag)!
+        return cal.date(bySettingHour: stunde, minute: minute, second: 0, of: cal.date(byAdding: .day, value: versatz, to: stichtag)!)!
     }
 
-    /// `input` des Paars; ein Startdatum wird auf heute gesetzt.
+    private func mittags(_ versatz: Int) -> Date { zeit(versatz, 12, 0) }
+
+    private var gestelltUm = Date()
+
+    /// Die gestellte App-Uhr laeuft ueber Neustarts weiter. Finge sie je Start neu an, waere die naechste Abschrift fuer den Dienst nicht
+    /// juenger, und er verwuerfe sie (`putTranscript` in server/src/transcripts.ts).
+    override var uhr: Date? {
+        get { super.uhr?.addingTimeInterval(Date().timeIntervalSince(gestelltUm)) }
+        set {
+            super.uhr = newValue
+            gestelltUm = Date()
+        }
+    }
+
+    /// Nur fuer die echte Sitzung: App mit echter Uhr. Endet der Tag in weniger als zehn Minuten, beginnt der Test erst nach Mitternacht.
+    private func echteZeit() {
+        let warten = Self.wartezeit(ab: Date())
+        if warten > 0 {
+            XCTContext.runActivity(named: "Warte \(Int(warten)) s bis nach Mitternacht, der Test braucht einen ganzen Tag") { _ in pause(warten) }
+        }
+        stichtag = Calendar.current.startOfDay(for: Date())
+        uhr = nil
+    }
+
+    /// Sekunden bis kurz nach Mitternacht (Ortszeit), wenn weniger als `reserve` uebrig ist, sonst 0.
+    private static func wartezeit(ab jetzt: Date, reserve: TimeInterval = 600, kalender: Calendar = .current) -> TimeInterval {
+        let mitternacht = kalender.date(byAdding: .day, value: 1, to: kalender.startOfDay(for: jetzt))!
+        let rest = mitternacht.timeIntervalSince(jetzt)
+        return rest < reserve ? rest + 5 : 0
+    }
+
+    /// `input` des Paars; ein Startdatum wird auf den Stichtag gesetzt.
     private func eingabeAbHeute(_ felder: KetteJson) throws -> KetteJson {
         guard felder["startDate"] != nil else { return felder }
         XCTAssertEqual(felder["startDate"] as? String, "+1", "Paar traegt kein Platzhalter-Datum mehr")
@@ -207,7 +246,7 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
 
     private func zahlen(_ text: String) -> [Int] { text.split { !$0.isASCII || !$0.isNumber }.compactMap { Int($0) } }
 
-    /// Oeffnet im Kalender das Tagesblatt von heute.
+    /// Oeffnet im Kalender das Tagesblatt des Stichtags.
     private func oeffneTagesblatt(file: StaticString = #filePath, line: UInt = #line) {
         oeffneReiter(3, file: file, line: line)
         let zelle = app.meditationElement("calendar.day.\(heute)")
@@ -368,6 +407,7 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertEqual(ziel["type"] as? String, "meditation")
         XCTAssertTrue((minuten * 60..<minuten * 60 + 60).contains(dauer), "Meditation soll das Ziel knapp erfuellen: \(dauer) s")
 
+        echteZeit()  // Tagebuch und Health tragen die echte Zeit der Sitzung, eine gestellte Uhr passte nicht dazu
         erlaubeHealth()
         try anmelden()
         let karteB = try liefereAbHeute(plan), atemB = try liefere(atem)
@@ -496,7 +536,6 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         let paar = try KettenprobePaar("zusatz-s7-abendroutine.json")
         let liste = try stufen(paar.input)
         XCTAssertEqual(liste.count, 3, "Paar soll drei Stufen haben")
-        uhr = Self.mittags(0)
         try anmelden()
         let bestellung = try liefereAbHeute(paar)
         try holeAb(bestellung.deliveryId)
@@ -509,7 +548,7 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
             XCTAssertEqual(texte.count, tage, "Stufe \(i + 1) soll je Tag einen Impuls haben")
             for t in 0..<tage {
                 if tag > 0 {
-                    uhr = Self.mittags(tag)
+                    uhr = mittags(tag)
                     starte()
                     oeffneHeute()
                 }
@@ -524,7 +563,7 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
             }
         }
 
-        uhr = Self.mittags(tag)
+        uhr = mittags(tag)
         starte()
         pruefeKarten([id], "am Tag nach dem Ende")
         let ende = in_(id, "challengeClosingText")
@@ -533,9 +572,37 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertFalse(in_(id, "challengeCompleteButton").exists, "Abschluss darf keinen Knopf haben")
         bild("Abendroutine: nach dem Ende")
 
-        uhr = Self.mittags(tag + 1)
+        uhr = mittags(tag + 1)
         starte()
         pruefeKarten([], "zwei Tage nach dem Ende")
+    }
+
+    /// Verhalten: Given ein Stufenplan ab dem Stichtag, When die App um 23:58 Uhr offen ist, Then zeigt die Karte Tag 1 mit dem ersten
+    /// Impuls; When sie um 00:02 Uhr des Folgetags neu startet, Then zeigt sie Tag 2 mit dem zweiten.
+    func testAC22_TageswechselUmMitternacht() throws {
+        let paar = try KettenprobePaar("zusatz-s7-abendroutine.json")
+        let liste = try stufen(paar.input), texte = try impulse(liste[0]), tage = try XCTUnwrap(liste[0]["days"] as? Int)
+        XCTAssertGreaterThanOrEqual(texte.count, 2, "Erste Stufe braucht zwei Impulse")
+        XCTAssertNotEqual(texte[0], texte[1], "Gleiche Impulse belegen keinen Tageswechsel")
+        try anmelden()
+        let bestellung = try liefereAbHeute(paar)
+        try holeAb(bestellung.deliveryId)
+        let id = kartenId(bestellung, gewohnheit: false), vorher = zeit(0, 23, 58), nachher = zeit(1, 0, 2)
+
+        uhr = vorher
+        starte()
+        oeffneHeute()
+        XCTAssertLessThan(try XCTUnwrap(uhr), zeit(1, 0, 0), "Start dauerte zu lange: App-Uhr ist schon ueber Mitternacht")
+        erwarteWert(id, "challengeDayLabel", "1/\(liste.count) 1/\(tage)")
+        pruefeText(id, "challengeImpulseText", texte[0])
+        bild("Tageswechsel: 23:58 Uhr, Tag 1")
+
+        uhr = nachher
+        starte()
+        oeffneHeute()
+        erwarteWert(id, "challengeDayLabel", "1/\(liste.count) 2/\(tage)")
+        pruefeText(id, "challengeImpulseText", texte[1])
+        bild("Tageswechsel: 00:02 Uhr, Tag 2")
     }
 
     // MARK: - AC-14: Aendern und Zuruecknehmen
