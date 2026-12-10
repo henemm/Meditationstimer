@@ -77,3 +77,6 @@ Risiko mittel: Endlosschleife (ein Durchlauf, der eine Lieferung anwendet, speic
 
 ### Reihenfolge
 N1 (läuft im Hintergrund, App-Code bis dahin unberührt) → Spec fortschreiben → rote Tests → N2, N3, Auslöser → Kettenprobe.
+
+### Stand N1 (10.12.2026, Übergabe)
+Läuft losgelöst auf dem iMac: `DOCS/artifacts/feat-267-rueckmeldung-gewohnheiten/n1-warten.sh RueckwegGewohnheitenUITests/` wartet im Sekundentakt (höchstens 6 h) auf die Sperren von feat-229 und startet dann die Kettenprobe. Ergebnis mit Commit und `EXIT=` in `n1-lauf.txt` daneben; Prozess: `pgrep -fl n1-warten`. Nicht doppelt starten. Bis dahin Tests, App-Code und `Scripts/kettenprobe.sh` nicht ändern (der Lauf baut aus diesem Worktree). Danach die Protokolle aus `DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests*` in denselben Ordner verschieben und versionieren (`git add -f`).
