@@ -1,0 +1,37 @@
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags
+ok   Ausnahme vorhanden: ClaudeSpeichernUITests.swift testNeueAtemuebungOhneAenderungWirdAngelegt
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathRowHasNoBadgeAndInfoShowsWhy
+ok   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift testBreathMinimalDeliveryStillHasInfoButton
+ok   WorkoutCountdownUITests.swift sprachfrei
+ok   WorkoutHintUITests.swift sprachfrei
+ok   WorkoutPauseTextUITests.swift sprachfrei
+ok   WorkoutRepsUITests.swift sprachfrei
+ok   WorkoutSidesUITests.swift sprachfrei
+ok   WorkoutSoundUITests.swift sprachfrei
+ok   WorkoutTeileUITests.swift sprachfrei
+ok   ClaudeUebungsauswahlUITests.swift sprachfrei
+ok   ClaudeSpeichernUITests.swift sprachfrei
+ok   ClaudeKennzeichenUITests.swift sprachfrei
+ok   ProgrammFreigabeUITests.swift sprachfrei
+ok   KetteWorkoutUITests.swift sprachfrei
+ok   KettenprobeUITestCase.swift sprachfrei
+ok   KettenprobeMeditationUITests.swift sprachfrei
+ok   KettenprobeWorkoutUITests.swift sprachfrei
+ok   ChallengeQuelleUITests.swift sprachfrei
+ok   MeditationSatzUITests.swift sprachfrei
+ok   MeditationSperrbildschirmUITests.swift sprachfrei
+ok   ReminderLieferungUITests.swift sprachfrei
+ok   ReminderListUITests.swift sprachfrei
+ok   AtemKreisUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Atem-Editor; Issue #253
+ok   AtemLieferungUITests.swift erzwingt Sprache, Ausnahme: Runde 3b von #229 (S2), braucht neue Kennungen
+ok   AtemSectionsUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Abschnitts-Editor; Issue #253
+ok   ClaudeEinstellungenUITests.swift erzwingt Sprache, Ausnahme: Einstellungen (Verbindung zu Claude); Issue #253
+ok   LeanHealthTimerUITests.swift erzwingt Sprache, Ausnahme: gemeinsame Hauptklasse, nur per Issue (Tabu #247)
+ok   LoeschenRueckfrageUITests.swift erzwingt Sprache, Ausnahme: Runde 3b von #229 (S3), braucht neue Kennungen
+ok   MeditationLieferungUITests.swift erzwingt Sprache, Ausnahme: Runde 3b von #229 (S4), braucht neue Kennungen
+ok   SessionFeedbackUITests.swift erzwingt Sprache, Ausnahme: Meditation, Rückmeldung nach der Sitzung; Issue #253
+ok   KettenprobeMeditationUITests.swift ohne uitest-claude-apply
+ok   KettenprobeUITestCase.swift ohne uitest-claude-apply
+ok   KettenprobeWorkoutUITests.swift ohne uitest-claude-apply
+ALLE PRÜFUNGEN BESTANDEN

@@ -1251,10 +1251,13 @@ enum WorkoutProgramsView {
 
             VStack(spacing: 4) {
                 // "Up next" prefix in small font
-                Text(nextInfo.prefix)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                if !nextInfo.prefix.isEmpty {
+                    Text(LocalizedStringKey(nextInfo.prefix))  // #260: String-Variable uebersetzt SwiftUI nicht von selbst
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("workout.training.upNext")
+                }
 
                 // Exercise name in large font with info button
                 HStack(spacing: 6) {

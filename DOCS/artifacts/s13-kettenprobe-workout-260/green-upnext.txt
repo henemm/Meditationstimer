@@ -1,0 +1,50 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutPauseTextUITests/testPauseKuendigtNaechsteUebungInGeraeteSpracheAn
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-10 11:11:09 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-10 11:11:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+   → Mitteilungsdienst bereit nach 17 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutPauseTextUITests testPauseKuendigtNaechsteUebungInGeraeteSpracheAn]' started.
+2026-12-10 12:11:42.869 xcodebuild[22935:72129986] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutPauseTextUITests testPauseKuendigtNaechsteUebungInGeraeteSpracheAn]' passed (57.512 seconds).
+Test Suite 'WorkoutPauseTextUITests' passed at 2026-12-10 12:12:39.202.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-10 12:12:39.203.
+Test Suite 'Selected tests' passed at 2026-12-10 12:12:39.203.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- xcodebuild ---
+Test Case '-[LeanHealthTimerUITests.WorkoutPauseTextUITests testPauseKuendigtNaechsteUebungInGeraeteSpracheAn]' started.
+Test Case '-[LeanHealthTimerUITests.WorkoutPauseTextUITests testPauseKuendigtNaechsteUebungInGeraeteSpracheAn]' passed (57.512 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.512 (57.513) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.512 (57.514) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 57.512 (57.515) seconds
+** TEST SUCCEEDED **
