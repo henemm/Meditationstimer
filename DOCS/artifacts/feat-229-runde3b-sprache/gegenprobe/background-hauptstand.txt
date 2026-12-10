@@ -1,0 +1,10 @@
+Gleiche drei Tests am Hauptstand 63a7f50 ohne diese Änderung, gleicher Simulator: ebenfalls rot, gleiche Zeilen
+BackgroundMeditationUITests.swift:253: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning] : failed - VORBEDINGUNG FEHLGESCHLAGEN (nicht der zu prüfende Bug): Die Sitzung lief vor dem Hintergrund-Wechsel gar nicht — die Sitzungskarte war innerhalb von 15s nicht da (Abbruch-Knopf 'xmark' sichtbar = false, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]). Ohne laufende Sitzung ist über den Hintergrund-Wechsel nichts aussagbar.
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' failed (78.214 seconds).
+BackgroundMeditationUITests.swift:450: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : failed - VORBEDINGUNG FEHLGESCHLAGEN (nicht der zu prüfende Bug): Die Sitzung ließ sich nicht starten — die Sitzungskarte war innerhalb von 15s nicht da (Abbruch-Knopf 'xmark' sichtbar = false, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]). Ohne laufende Sitzung ist über den Abbruch nichts aussagbar.
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (69.680 seconds).
+BackgroundMeditationUITests.swift:149: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning] : failed - Play-Button nicht gefunden
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning]' failed (33.244 seconds).
+	 Executed 3 tests, with 3 failures (0 unexpected) in 181.138 (181.143) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 181.138 (181.148) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 181.138 (181.149) seconds

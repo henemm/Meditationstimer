@@ -149,6 +149,10 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 - `uitest-notifications-diag` (nur DEBUG, #178): Element `reminder.diag.pending` in der Erinnerungsliste; `accessibilityValue` je geplanter Mitteilung eine Zeile `<itemId> | <wochentag> | <HH:mm> | <Text> | target=<type>:<id>[ | cancelledToday] | next=<ISO>`; Leiterstufen ab Woche 2 (#243) mit Wochentag-Feld `<wochentag>+w<k>`.
 - `uitest-seed-own-reminders` (nur DEBUG, #246): legt als Altbestand `UITEST_OWN_REMINDERS=<n>` eigene tägliche Erinnerungen an (0 räumt). Die Planung kappt Claude- plus eigene Erinnerungen auf das Budget von 60 (iOS-Grenze 64): wiederholende Anfragen vor Leiterstufen, nähere vor ferneren Terminen.
 
+### Sprache in UI-Tests (#229, AC-17)
+
+UI-Tests erzwingen keine Sprache und suchen nie über festen Text (Prüfung `Tests/release/test-234-sprache.sh`). Knöpfe findet man über Kennungen (z. B. `atem.row.<Name>.start`, `atem.session.end`, `atem.editor.save|cancel|delete|deleteConfirm`, `workout.setEditor.delete|deleteConfirm`, `reminder.delete|deleteConfirm`). Wird ein sichtbarer Text selbst geprüft, kommt der erwartete Wortlaut aus `UITestCatalog.text(<Schlüssel>, …)` (liest `Localizable.xcstrings` in der Sprache des Simulators, scheitert bei fehlender Übersetzung).
+
 ### Health-Fenster in UI-Tests
 
 `LeanHealthTimerUITests/HealthSheetHelper.swift` bündelt die Helfer für Health-Blätter (`dismissHealthSheetIfAny(until:)`, `dismissStartHealthSheetIfAny`, `handleProgramStartHealthPrompts`); UI-Tests nutzen sie, statt eigene Taps auf das Health-Fenster zu bauen. Der Helfer bedient das Fenster in deutscher und englischer Simulatorsprache (#229). Ein Health-Blatt, das erst spät erscheint, lehnen die Helfer in `KetteUITestCase` ab und tippen genau einmal neu; ohne Blatt kein zweiter Tipp (#229).
