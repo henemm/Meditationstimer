@@ -19,3 +19,24 @@ Spec (freigegeben, gilt weiter): `DOCS/specs/features/feature-267-rueckmeldung-g
 ## Grenzen (Auftrag des Tech Lead, bei jeder Übergabe weitergeben)
 
 Auto-Modus bis zur Auslieferung. Nur #267, nicht #241. Keine zusätzliche Sitzung außer einer Übergabe. Hennings Geräte nicht anfassen. Beide Sperren `/tmp/heavy-build.lock` und `/tmp/loose-ends-testlauf.lock` vor jedem xcodebuild- oder Simulator-Lauf. #267 bleibt nach D2 offen, erst D3 schließt es (Abschlusskommentar je Kriterium, danach eigenen Arbeitsbereich schließen). N4 gehört zu #44, N5 zu #229.
+
+## Kontext (Phase 1, Stand ff42700)
+
+- **Auslöser heute:** nur `.task` beim Start und `scenePhase == .active` (`Meditationstimer_iOSApp.swift:100-104`). Ein Anstoß während eines Durchlaufs endet mit `.busy` und verfällt (`ClaudeSync.run`); `testDoppellaufLiefertBusy` hält das für einfache Aufrufe fest und bleibt gültig.
+- **Schreibstellen:** Karten speichern ausdrücklich (`ChallengeTodayCard`), `TrackerManager.logEntry` (Zähler, Stufen, Ja/Nein, Wahrnehmen) verlässt sich auf das selbsttätige Speichern des Hauptkontexts. In D1 überstand ein Stufen-Tipp das Beenden nach gut 1 s, das Speichern läuft also im Testmodus.
+- **`ModelContext.didSave`:** laut Apple-DTS ab iOS 18 zuverlässig (App-Mindestversion 18.5), Objekt der Meldung ist der Kontext. Berichte zu iOS 26 widersprüchlich, darum Beleg in Unit-Test und Kettenprobe. Quellen: developer.apple.com/documentation/swiftdata/modelcontext/didsave, developer.apple.com/forums/thread/731378
+- **Hintergrundzeit:** `beginBackgroundTask(withName:expirationHandler:)` möglichst vor dem Wechsel in den Hintergrund aufrufen, jedes Begin genau ein End, auch im Ablauf-Handler. Quelle: developer.apple.com/documentation/uikit/extending-your-app-s-background-execution-time
+- **Sitzung:** alle vier Arten enden in `SessionDiary.save` → `SessionDiary.didChange`, vor dem Schreiben nach Health (`Services/HealthKitManager.swift`, `logMindfulness`, `logWorkout`).
+- **Zeitpunkt:** `generatedAt` hat ganze Sekunden, der Dienst verwirft still alles, was nicht jünger ist (`server/src/transcripts.ts:262-264`, Antwort trotzdem 204).
+- **Ablehnung (N3):** der Dienst antwortet auf eine ungültige Abschrift mit 400 ohne Körper; die App kennt den Pfad nicht. Ins Log kommt daher nur „400, ohne trackers nachgesendet“.
+- **Risiken:** Schleife, falls ein Durchlauf selbst speichert (nur bei angewendeter Lieferung); zwei Starts beim Öffnen; Tests ohne `uitest-service` müssen still bleiben (`claudeSync` ist dort nil).
+
+## Vorarbeit für die Analyse (Entwurf der Vorgängersitzung, zu prüfen)
+
+- `ClaudeSync.run()` bleibt für einfache Aufrufe wie heute. Neu ein Merker „noch einmal“: Kommt ein Anstoß vom Auslöser während eines Durchlaufs, folgt nach dessen Ende genau einer mehr.
+- `generatedAt` = Uhr, mindestens 1 s nach dem letzten gesendeten Wert (nur im Speicher gemerkt). `lastSnapshotAt` behält die echte Uhr, sonst gälte eine Änderung in dieser Sekunde als schon bekannt.
+- Neu `ClaudeSyncTrigger`: beobachtet `ModelContext.didSave` (nur Hauptkontext) und `SessionDiary.didChange`, Sammelpause etwa 2 s. Hintergrundzeit schon beim Anstoß anfordern und bis zum Ende des Durchlaufs halten. Start und Rückkehr in den Vordergrund laufen über denselben Weg, damit auch ihr Durchlauf Hintergrundzeit hat. Beim Wechsel in den Hintergrund den Hauptkontext ausdrücklich speichern.
+- Zweiter Anstoß nach Health: Meldung aus `Services/HealthKitManager.swift` (vierte Datei, erlaubt) oder nach D3 verschieben, weil in D2 nichts in der Abschrift davon abhängt; in der Analyse entscheiden.
+- N3: bei 400 und vorhandenen `trackers` einmal ohne sie neu bauen und senden.
+- N2 und N3 als AC-17 und AC-18 in die Spec aufnehmen (Weg phase3_spec, neues Briefing).
+- Solange die Kettenprobe N1 läuft oder wartet: `Scripts/kettenprobe.sh` und App-Code nicht ändern.
