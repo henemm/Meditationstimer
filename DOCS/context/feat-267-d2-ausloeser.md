@@ -40,3 +40,40 @@ Auto-Modus bis zur Auslieferung. Nur #267, nicht #241. Keine zusätzliche Sitzun
 - N3: bei 400 und vorhandenen `trackers` einmal ohne sie neu bauen und senden.
 - N2 und N3 als AC-17 und AC-18 in die Spec aufnehmen (Weg phase3_spec, neues Briefing).
 - Solange die Kettenprobe N1 läuft oder wartet: `Scripts/kettenprobe.sh` und App-Code nicht ändern.
+
+## Analysis
+
+**Art:** Feature (Durchgang 2 von 3). Bereich Gewohnheiten, Baustein Rückweg. Von Claude lieferbar: ja, unverändert; neu ist nur, dass Antworten ohne Neustart ankommen. Nichts Sichtbares, keine Produktfrage.
+
+**Grundlage:** Kontext oben, Spec D2, selbst gelesener Code (ClaudeSync, ClaudeWiring, App-Struct, SessionDiary, HealthKitManager, TrackerManager, Kettenprobe, Dienst `putTranscript`). Keine weiteren Teilagenten, weil der Suchraum damit vollständig ist.
+
+### Ursache
+Ein Abgleich beginnt nur beim Start und bei `scenePhase == .active`. Fällt ein Anstoß in einen laufenden Durchlauf, verfällt er (`.busy`). Zwei Abschriften derselben Sekunde: der Dienst verwirft die zweite still (`generated_at <`), die App merkt es nicht (204).
+
+### Empfehlung
+1. **`Claude/ClaudeSyncTrigger.swift` (neu):** einziger Weg, auf dem die App einen Abgleich anstößt (auch Start und Vordergrund). Beobachtet `ModelContext.didSave` (nur der eigene Container) und `SessionDiary.didChange`. `request(after:)` setzt „offen“; eine Schleife wartet die Sammelpause (1 s, beim Start 0) ab, löscht „offen“, ruft `run()` auf und wiederholt, solange inzwischen ein neuer Anstoß kam. So folgt auf beliebig viele Anstöße genau ein weiterer Durchlauf, und `.busy` kann aus diesem Weg nicht entstehen.
+2. **Hintergrundzeit:** Begin beim Anstoß (nicht erst beim Wechsel), genau ein End nach der Schleife oder im Ablauf-Handler. Begin und End werden in den Initialisierer gereicht, damit Tests sie zählen.
+3. **Aufsteigende Zeit (`ClaudeSync`):** `generatedAt` = jetzt, mindestens aber eine Sekunde nach der letzten gesendeten Abschrift; gemerkt im Speicher neben `lastSnapshotAt`. `lastSnapshotAt` bleibt die echte Uhrzeit, sonst gälte eine Änderung im selben Augenblick fälschlich als schon gemeldet. Liegt die letzte Abschrift mehr als eine Minute in der Zukunft (Uhr war verstellt), gilt die echte Uhr.
+4. **N3 (`ClaudeSync`):** Antwortet der Dienst mit 400 auf eine Abschrift mit `trackers`, im selben Durchlauf genau einmal ohne `trackers` nachsenden; im Log nur Status und Grund, kein Inhalt. Andere Fehler (401, 5xx, offline) bleiben wie heute.
+5. **N2 (`Scripts/kettenprobe.sh`):** Soll je Klasse (`soll_tests`: Rückweg 3, mit D2 die neue Zahl); Abweichung ist rot, auch bei sonst grünem Lauf. Klassen ohne Eintrag bleiben wie heute (gehören #261/#262).
+
+### Alternativen (verworfen)
+- **Aufruf an jeder Schreibstelle:** leicht zu vergessen, vier bis sechs Dateien; kippt die Festlegung „ein zentraler Auslöser“ der Spec. Rückfall nur, falls die Kettenprobe zeigt, dass Zähler oder Stufen den Beobachter nicht erreichen.
+- **Takt alle 30 Sekunden:** einfacher, aber unnötiger Verkehr und kein Schutz beim sofortigen Verlassen.
+- **`BGTaskScheduler`:** Zeitpunkt bestimmt das System, hält 30 s nicht ein, neue Berechtigung.
+
+### Abweichung von der Spec
+Der „zweite Anstoß nach dem Schreiben nach Health“ (Implementation Details 4) wandert nach D3: In D2 steht nichts in der Abschrift, was davon abhängt; erst die selbstfüllenden Karten und Ziel-Stufen lesen Minuten.
+
+### Umfang und Risiko
+| Datei | Art | Zeilen |
+|---|---|---|
+| `Meditationstimer iOS/Claude/ClaudeSyncTrigger.swift` | CREATE | ca. 75 |
+| `Meditationstimer iOS/Claude/ClaudeSync.swift` | MODIFY | ca. 30 |
+| `Meditationstimer iOS/Meditationstimer_iOSApp.swift` | MODIFY | ca. 8 |
+| `LeanHealthTimerTests/ClaudeSyncTriggerTests.swift` (neu), `ClaudeSyncTests.swift`, `LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift`, `Scripts/kettenprobe.sh`, `Tests/release/test-kettenprobe-auswertung.sh` | Test/Werkzeug | zählt nicht |
+
+Risiko mittel: Endlosschleife (ein Durchlauf, der eine Lieferung anwendet, speichert selbst und stößt einmal nach; danach wird nichts mehr gespeichert, Test dafür) und das selbsttätige Speichern von Zählern und Stufen (Beleg in der Kettenprobe). Kein Dienst-Code, also kein Ausrollen des Dienstes.
+
+### Reihenfolge
+N1 (läuft im Hintergrund, App-Code bis dahin unberührt) → Spec fortschreiben → rote Tests → N2, N3, Auslöser → Kettenprobe.
