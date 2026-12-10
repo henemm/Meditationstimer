@@ -72,14 +72,16 @@ Fassung 2 erhält das optionale Feld `challenges` (höchstens 20): Challenges vo
 - Werkzeug `challenge_create {title, symbol, description?, startDate, stages, why, package?}` wie die übrigen Lieferwerkzeuge.
 - `history` gibt zusätzlich `challenges` aus: je Challenge, deren Zeitraum den Abfragezeitraum berührt,
   `{id, title, startDate, totalDays, extendedBy, day (aktueller Tag, 1-basiert, höchstens totalDays + extendedBy), counts: {done, made_up,
-  skipped, open}, notes: [{date, impulse (Text des Impulses dieses Tages), note}]}`. Notizen nur aus `progress.days[].note`.
+  skipped, open}, notes: [{date, impulse (Text des Impulses dieses Tages), note}], goals?, completed}`. Notizen nur aus
+  `progress.days[].note`; bei einer Frage (`kind: "question"`) steht ihr Text unter `question` statt `impulse` (#267). `completed` ist
+  wahr, sobald der letzte Tag erledigt oder vorbei ist (#267, genaue Regel: `claude-rueckblick.md` Abschnitt 3a).
 - `catalog {kind: "challenge"}`, `show`, `forms`, `overview` (Meldung `challenge_ending`, wenn eine aktive Challenge in höchstens zwei
   Tagen endet, mit Kennung; Zählung `counts.challenge`), `item_update`/`item_withdraw` gelten auch für Challenges.
 - Server-Anweisung, Grundregel 10 wörtlich („Impulse laden ein und bewerten nicht. Kein Leistungsdruck, keine Schuld.“) und zusätzlich:
   „Ausgelassene Tage sind neutral; frag nach, statt zu bewerten.“
 
 Festlegungen: Letzter Tag = `startDate + Summe(days) + extendedBy − 1`. `challenge_ending` für Challenges mit `state: "active"`, deren
-letzter Tag heute, morgen oder übermorgen (UTC-Tage von `generatedAt`) ist; die Meldung trägt `itemId`. `counts.challenge = {builtin,
+letzter Tag heute, morgen oder übermorgen ist („heute“ = der spätere von UTC-Tag von `generatedAt` und letztem gemeldetem Tag, #267); die Meldung trägt `itemId`. `counts.challenge = {builtin,
 own, claude}`. `catalog`-Zeile: `{id, name (= title), origin, startDate, totalDays}`. `notes` nach Datum aufsteigend. Ohne Challenges ist
 `history.challenges` eine leere Liste; abgelaufene Challenges erscheinen, wenn ihr Zeitraum den Abfragezeitraum berührt. `item_update`
 erwartet in `fields` alle Felder wie `challenge_create` ohne `why` und `package`.

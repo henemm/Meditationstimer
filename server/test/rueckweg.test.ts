@@ -362,3 +362,28 @@ test("completed: vor dem letzten Tag falsch; Verlängerung verschiebt den letzte
   assert.equal(completedOf(planDoc({ start: "2026-12-05", days: 3, extendedBy: 2, through: "2026-12-09", last: "done", today: "2026-12-09" })), true);
   assert.equal(completedOf(planDoc({ start: "2026-12-05", days: 3, extendedBy: 3, through: "2026-12-09", last: "done", today: "2026-12-09" })), false);
 });
+
+// 10. completed bei Ziel-Stufe als letzter Stufe (5 Tage, nur Summen)
+
+function goalPlanDoc(opts: { met: number; extendedBy?: number; today: string }): Doc {
+  const plan = {
+    id: "claude.ziel-fuenf-g5z5t5", title: "Ziel fünf", symbol: "🎯", startDate: "2026-12-05",
+    stages: [{ days: 5, content: { type: "goal", goal: { type: "tracker", trackerId: "builtin.noalc" } } }],
+    origin: "claude", revision: 1, state: "active", deliveredAt: "2026-12-03T10:00:00Z",
+    progress: { days: [], goals: [{ stage: 0, met: opts.met, of: 5 }], extendedBy: opts.extendedBy ?? 0 },
+  };
+  return base(`${opts.today}T19:00:00Z`, { challenges: [plan] });
+}
+
+test("completed (Ziel-Stufe): am letzten Tag 5 von 5 wahr, 4 von 5 falsch", () => {
+  assert.equal(completedOf(goalPlanDoc({ met: 5, today: "2026-12-09" })), true);
+  assert.equal(completedOf(goalPlanDoc({ met: 4, today: "2026-12-09" })), false);
+});
+
+test("completed (Ziel-Stufe): mit Verlängerung am bisherigen letzten Tag falsch", () => {
+  assert.equal(completedOf(goalPlanDoc({ met: 5, extendedBy: 1, today: "2026-12-09" })), false);
+});
+
+test("completed (Ziel-Stufe): am Folgetag auch mit 4 von 5 wahr", () => {
+  assert.equal(completedOf(goalPlanDoc({ met: 4, today: "2026-12-10" })), true);
+});

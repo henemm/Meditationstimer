@@ -20,7 +20,7 @@ Grundlage ist die Spec `DOCS/specs/features/feature-267-rueckmeldung-gewohnheite
 
 ## Rückblick (`historyDoc`)
 - `trackers: [{id, name, text?, mode? | answer?, rhythm?, days, week?}]`, nur `origin: claude`, nach Reihenfolge der Abschrift; `answer` = Objekt `card.answer` unverändert, `days` unverändert, auf den Zeitraum gefiltert (einschließlich `from` und `to`). Ohne `trackers`: `[]`.
-- `challenges[].completed`: wahr, wenn „heute“ nach dem letzten Tag (Dauer + Verlängerung) liegt, oder „heute“ der letzte Tag ist und er erledigt ist (`done`/`made_up`, bei Ziel-Stufe `met`/`of` der letzten Stufe: `of` = Stufentage und der letzte Tag vorbei).
+- `challenges[].completed`: wahr, wenn „heute“ nach dem letzten Tag (Dauer + Verlängerung) liegt, oder „heute“ der letzte Tag ist und er erledigt ist (`done`/`made_up`, bei Ziel-Stufe ohne Verlängerung: `met` = `of` = Stufentage der letzten Stufe; sonst erst am Folgetag).
 - Notiz zu einer Frage: `{date, question, note}` statt `{date, impulse, note}`.
 - „Heute“ = späterer von UTC-Tag von `generatedAt` und letztem gemeldetem Tag (Gewohnheiten und Stufenpläne); gilt für `day`, `completed` und das vorgegebene `to`.
 
@@ -46,7 +46,7 @@ Arten: `scale note auto counter yesNo levels awareness avoidance impulse questio
   "transcript": { "trackers"|"challenges": [ genau der erwartete Eintrag ] },
   "history": { "trackers"|"challenges": [ genau die erwartete Zeile ] } }
 ```
-`deliveredAt` im erwarteten Eintrag = `now` der Annahme; dafür `"deliveredAt"` im Paar (ISO) angeben. Der Dienst-Test nimmt alle 11 Arten. Der App-Test nimmt in D1 alle außer der ausdrücklichen Liste `offenBisD3 = [auto, impulse, question, goal]`.
+`deliveredAt` im erwarteten Eintrag = `createdAt` der Lieferung (Regel seit #51); dafür `"deliveredAt"` im Paar (ISO) angeben. Der Dienst-Test nimmt alle 11 Arten. Der App-Test nimmt in D1 alle außer der ausdrücklichen Liste `offenBisD3 = [auto, impulse, question, goal]`.
 Die Liste der Arten leitet der Vollständigkeitstest aus `felder.json` und dem Liefer-Schema ab (Enums der Arten), nie aus einer Handliste.
 
 ## Goldendatei

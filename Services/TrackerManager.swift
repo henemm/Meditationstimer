@@ -59,7 +59,7 @@ final class TrackerManager {
         note: String? = nil,
         trigger: String? = nil,
         location: String? = nil,
-        timestamp: Date = Date(),
+        timestamp: Date = AppClock.now,
         dayAssignmentOverride: DayAssignment? = nil,
         in context: ModelContext
     ) -> TrackerLog {

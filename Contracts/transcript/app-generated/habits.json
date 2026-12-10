@@ -436,7 +436,7 @@
         },
         "text": "Wie erholt bist du aufgewacht?"
       },
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-skala",
       "name": "Schlaf-Check",
       "origin": "claude",
@@ -476,7 +476,7 @@
         },
         "text": "Wofür bist du dankbar?"
       },
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-notiz",
       "name": "Dankbarkeit",
       "origin": "claude",
@@ -496,7 +496,7 @@
     },
     {
       "dailyGoal": 4,
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-zaehler",
       "mode": "counter",
       "name": "Wasser",
@@ -521,7 +521,7 @@
       "type": "good"
     },
     {
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-janein",
       "mode": "yesNo",
       "name": "Dehnen",
@@ -541,7 +541,7 @@
     },
     {
       "dayStartHour": 4,
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-stufen",
       "levels": [
         {
@@ -583,7 +583,7 @@
       "type": "good"
     },
     {
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-wahrnehmen",
       "mode": "awareness",
       "name": "Autopilot bemerkt",
@@ -603,7 +603,7 @@
       "type": "saboteur"
     },
     {
-      "deliveredAt": "2026-12-05T10:00:00Z",
+      "deliveredAt": "2026-12-05T09:00:00Z",
       "id": "claude.golden-vermeiden",
       "mode": "avoidance",
       "name": "Handy beim Essen",
