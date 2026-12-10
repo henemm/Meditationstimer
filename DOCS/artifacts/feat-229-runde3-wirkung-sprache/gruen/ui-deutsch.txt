@@ -1,0 +1,107 @@
+# UI-Tests Deutsch (#229 Runde 3, 2026-12-10, ohne Wiederholung, UITEST_NO_RETRY=1)
+## Lauf 05:35 bis 06:00 (danach nur Testhelfer fuer Tagesblatt/Abhaken geaendert; beide Klassen nutzen sie nicht)
+	 Executed 5 tests, with 0 failures (0 unexpected) in 672.108 (672.114) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 672.108 (672.115) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (132.357 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (155.141 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' passed (185.831 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed (93.355 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (105.425 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.943 (186.948) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.943 (186.949) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KarteLoeschenErinnerungUITests testKarteLoeschenNimmtGeplanteMitteilungWeg]' passed (186.943 seconds).
+## Nachlauf 08:00 bis 10:14 am Endstand der Testhelfer
+### KetteStufenWirkungUITests
+	 Executed 2 tests, with 0 failures (0 unexpected) in 397.574 (397.587) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 397.574 (397.588) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufennameErscheintImTagesblatt]' passed (201.206 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufenwirkungAendertDieSerieNachDemAntippen]' passed (196.368 seconds).
+### ChallengeHeuteKarteUITests
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1220.290 (1220.302) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1220.290 (1220.306) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1220.290 (1220.307) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCancelSheetWritesNothing]' passed (67.636 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCardShowsDayImpulseAndMoment]' passed (62.068 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCompleteWithEmptyNoteWorks]' passed (61.188 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testCompleteWithNoteShowsDoneAndNote]' passed (62.001 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailImpulseDayUnchanged]' passed (93.876 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testDayDetailShowsQuestionAboveAnswerOnQuestionDay]' passed (80.479 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testFutureStartShowsStartsOnWithoutButton]' passed (46.177 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testImpulseDayKeepsHeaderAndSheetFlow]' passed (93.095 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testNoCardTwoDaysAfterEnd]' passed (60.101 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testNoChallengeShowsNoTodaySection]' passed (53.473 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithEmptyNoteShowsDoneOnly]' passed (49.874 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayCompleteWithNoteShowsDoneAndNoteWithoutSheet]' passed (46.464 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionDayShowsHeaderQuestionNoteField]' passed (51.362 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuestionOnlyOnMarkedDayInMixedChallenge]' passed (60.006 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testQuietClosingOneDayAfterLastDay]' passed (42.964 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testSheetShowsQuestionAsHeading]' passed (60.356 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testSheetWithoutQuestionHasNoHeading]' passed (53.740 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testTapDoneChangesNote]' passed (72.535 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeHeuteKarteUITests testTwoRunningChallengesStackedIndependent]' passed (102.896 seconds).
+### KetteKarteUITests
+	 Executed 27 tests, with 0 failures (0 unexpected) in 2085.182 (2085.194) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 2085.182 (2085.198) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 2085.182 (2085.199) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAbendrueckblickZeigtMomentAbend]' passed (52.924 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testAufbauRaeumtLiegengebliebenePaarKennungenAuf]' passed (103.387 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungErscheintVorDemStarttag]' passed (46.850 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testBeschreibungVerschwindetAmStarttag]' passed (49.982 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testDankbarkeitKarteMitNotiz]' passed (50.741 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUeberstehtNeustart]' passed (91.716 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegUpdateAendertTitel]' passed (82.461 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegWithdrawNimmtKarteAusHeute]' passed (75.814 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testHandyBeimEssenWegZeigtMomentTag]' passed (48.947 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteUeberstehtNeustart]' passed (83.538 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testKarteZeigtGeliefertesSymbol]' passed (43.791 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckAntwortUeberstehtNeustart]' passed (92.422 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testSchlafCheckZeigtNotizfeld]' passed (43.165 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testUpdateAendertKarte]' passed (82.678 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteArtNotizZeigtKeineSkala]' passed (80.513 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteBeschreibungAendertDenText]' passed (93.553 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteFrageTextAendertDieKarte]' passed (84.297 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteImpulsTextAendertDieAnzeige]' passed (96.020 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteKindImpulseZeigtImpulsText]' passed (93.451 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteMomentEveningAnS3]' passed (92.575 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNachfrageZeigtUeberschriftImBlatt]' passed (94.961 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNameAendertDenZeilennamenImTagesblatt]' passed (143.654 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteNoteFalseZeigtKeinNotizfeld]' passed (44.693 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolAendertDieAnzeige]' passed (84.063 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteSymbolSchlafCheckAendertDieKarte]' passed (73.319 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testVarianteTitelAendertDieKarte]' passed (82.595 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testWithdrawNimmtKarteAusHeute]' passed (73.071 seconds).
+### ReminderLieferungUITests
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3738.698 (3738.730) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3738.698 (3738.739) seconds
+	 Executed 25 tests, with 0 failures (0 unexpected) in 3738.698 (3738.740) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletedZazenLeavesNoPlannedRequest]' passed (124.696 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletingZazenInAppRemovesPlannedRequestWithoutRestart]' passed (132.747 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDiagShowsPlannedZazenRequest]' passed (93.053 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks]' passed (127.378 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' passed (133.975 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testItemUpdateChangesRealPendingRequest]' passed (135.341 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' passed (326.884 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' passed (163.280 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testReactivationReplansAfterDayChange]' passed (122.851 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testRealSessionOfZazenCancelsTodaysNotificationAndSurvivesRestart]' passed (174.663 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusOwnDailyStayWithinSystemLimit]' passed (229.495 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusTenOwnDailyStayWithinSystemLimit]' passed (229.043 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget]' passed (137.938 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapKraftZuHauseReminderOpensProgram]' passed (124.767 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapSchlafCheckReminderOpensCard]' passed (123.358 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetBreathOpensThatBreath]' passed (125.563 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetCardOpensThatCard]' passed (124.861 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetMeditationOpensThatMeditation]' passed (125.172 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetWorkoutOpensThatProgram]' passed (125.469 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapZazen25ReminderOpensZazen25]' passed (190.320 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTextDifferenceShowsInDiagnosis]' passed (157.635 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTimeDifferenceShowsInDiagnosis]' passed (156.202 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWeekdaysDifferenceShowsInDiagnosis]' passed (155.144 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWennDannAnkerPlannedRequestInDiagnosis]' passed (82.371 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testYesterdayDoneDoesNotSuppressToday]' passed (116.489 seconds).

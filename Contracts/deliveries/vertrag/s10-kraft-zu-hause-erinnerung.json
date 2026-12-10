@@ -5,9 +5,7 @@
   "area": "workout",
   "tool": "reminder_create",
   "deliverableToday": true,
-  "newFields": [
-    "itemId"
-  ],
+  "newFields": [],
   "input": {
     "title": "Kraft zu Hause",
     "message": "Zeit für Kraft zu Hause, falls heute noch kein Training war.",

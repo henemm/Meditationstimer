@@ -15,9 +15,9 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `breath.description` | Text im Info-Blatt | `testBeschreibungImInfoBlatt` | belegt |
 | `breath.why` | Begründung im Info-Blatt | `testBreathRowHasNoBadgeAndInfoShowsWhy` | belegt |
 | `breath.inhaleSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | belegt |
-| `breath.holdInSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | belegt |
-| `breath.exhaleSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | belegt |
-| `breath.holdOutSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | belegt |
+| `breath.holdInSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | offen, Runde 7 |
+| `breath.exhaleSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | offen, Runde 7 |
+| `breath.holdOutSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | offen, Runde 7 |
 | `breath.rounds` | Zahl der Runden, flach und als Folge | `testFlacheRoundsEndeNachEinerRunde`, `testFolgeRoundsAendertSchrittzahl` | belegt |
 | `breath.display` | Kreis statt Ringe | `testDisplayKreisGegenRinge` | belegt |
 | `breath.endGong` | Schlussgong am Ende oder keiner; bisher nur die Entscheidung geprüft | `testSchlussgongEntscheidungMitAbschnitten`, `testSchlussgongEntscheidungFlach` | offen, Runde 7 |
@@ -26,9 +26,9 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `breath.sections[].title` | Name der Abschnittszeile | `testTitelErscheintInDerAbschnittszeile` | belegt |
 | `breath.sections[].text` | Satz unter dem Ring | `testTextInStilleErscheintUnterDemRing`, `testTextImAtemAbschnitt` | belegt |
 | `breath.sections[].seconds` | Dauer der Stille | `testStilleSecondsAendernGesamtdauer`, `testStilleSekundenKurzerAblauf` | belegt |
-| `breath.sections[].inhaleSeconds` | Dauer der Atemphase im Abschnitt | `testAtemzeitenAendernSchrittdauer`, `testAtemzeitenAendernDieAbschnittsrestzeit` | belegt |
-| `breath.sections[].exhaleSeconds` | Dauer der Atemphase im Abschnitt | `testAtemzeitenAendernSchrittdauer`, `testAtemzeitenAendernDieAbschnittsrestzeit` | belegt |
-| `breath.sections[].holdInSeconds` | Halten nach dem Einatmen, fest statt bis Tippen | `testHaltenBisTippenGegenFestesHalten` | belegt |
+| `breath.sections[].inhaleSeconds` | Dauer der Atemphase im Abschnitt | `testAtemzeitenAendernSchrittdauer`, `testAtemzeitenAendernDieAbschnittsrestzeit` | offen, Runde 7 |
+| `breath.sections[].exhaleSeconds` | Dauer der Atemphase im Abschnitt | `testAtemzeitenAendernSchrittdauer`, `testAtemzeitenAendernDieAbschnittsrestzeit` | offen, Runde 7 |
+| `breath.sections[].holdInSeconds` | Halten nach dem Einatmen, fest statt bis Tippen | `testHaltenBisTippenGegenFestesHalten` | offen, Runde 7 |
 | `breath.sections[].rounds` | Atemzüge des Abschnitts | `testAbschnittsRoundsVerkuerztDenAbschnitt` | belegt |
 | `breath.sections[].untilTap` | Halten bis zum Tippen, ohne feste Dauer | `testHaltenBisTippenGegenFestesHalten`, `testUntilTapFlowStepHatKeineDauer` | belegt |
 | `breath.sections[].bell` | Glocken im Abschnitt; leer wirkt wie fehlend | `testGlockeAmAbschnittsanfang` | belegt |
@@ -55,12 +55,12 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `program.parts[].name` | Name des Teils in der Rundenzeile | `testTeilNameUndRundenWirkenInDerRundenzeile` | belegt |
 | `program.parts[].rounds` | Runden des Teils in der Rundenzeile | `testTeilNameUndRundenWirkenInDerRundenzeile`, `testTeilRundenRollenAus` | belegt |
 | `program.parts[].steps` | Reihenfolge der Schritte im Teil | `testReihenfolgeDerSchritteWirktImInfoBlatt` | belegt |
-| `program.parts[].steps[].exerciseId` | Übung im Training | `testUebungsnameKommtAusDemKatalog`, `testEigeneUebungLaeuftImProgramm` | belegt |
+| `program.parts[].steps[].exerciseId` | Übung im Training | `testUebungsnameKommtAusDemKatalog`, `testEigeneUebungLaeuftImProgramm` | offen, Runde 7 |
 | `program.parts[].steps[].reps` | Wiederholungen mit Ende auf „Fertig“ | `testWiederholungenWirkenImTraining` | belegt |
 | `program.parts[].steps[].workSeconds` | Arbeitszeit des Schritts im Teil | `testArbeitszeitWirkt` | offen, Runde 7 |
 | `program.parts[].steps[].restSeconds` | Pause nach dem Schritt im Teil | `testPauseWirkt` | offen, Runde 7 |
 | `program.parts[].steps[].hint` | Hinweis im Training | `testHuefteOeffnenLaeuftBisZumEndeMitHinweis` | belegt |
-| `program.parts[].steps[].bothSides` | Seitenwechsel im Training | `testSeitenwechselWirktImTraining` | belegt |
+| `program.parts[].steps[].bothSides` | Seitenwechsel im Training | `testSeitenwechselWirktImTraining` | offen, Runde 7 |
 
 ## Workout: eigene Übung (`exercise_define`)
 
@@ -72,7 +72,7 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `exercise.effect` | Wirkung im Übungs-Blatt | `testWirkungWirktImUebungsBlatt` | belegt |
 | `exercise.instructions` | Anleitung im Übungs-Blatt | `testAnleitungWirktImUebungsBlatt` | belegt |
 | `exercise.notes` | Notizen im Übungs-Blatt | `testNotizenWirkenImUebungsBlatt` | belegt |
-| `exercise.why` | Pflichtangabe der Lieferung, ohne Anzeige an der Übung | `testKetteUebungWandengelInputErzeugtDelivery` | belegt |
+| `exercise.why` | Pflichtangabe der Lieferung, ohne Anzeige an der Übung | `testKetteUebungWandengelInputErzeugtDelivery` | offen, Runde 7 |
 
 ## Gewohnheiten: Stufenplan (`challenge_create`)
 
@@ -110,10 +110,10 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `tracker.dailyGoal` | Tagesziel des Zählers | `testVarianteDailyGoalAendertZaehlerStand` | offen, Runde 7 |
 | `tracker.levels` | Zahl der Stufen | `testBestandStufenZahlZeigtAnzahl` | belegt |
 | `tracker.levels[].name` | Name der Stufe im Tagesblatt | `testStufennameErscheintImTagesblatt` | belegt |
-| `tracker.levels[].icon` | Zeichen auf dem Stufenknopf der Zeile | `testStufennameErscheintImTagesblatt` | belegt |
+| `tracker.levels[].icon` | Zeichen auf dem Stufenknopf der Zeile | `testStufennameErscheintImTagesblatt` | offen, Runde 7 |
 | `tracker.levels[].effect` | Wirkung der Stufe auf die Serie: Erfolg 10, braucht Gnade 8, bricht 0 | `testWirkungDerMittlerenStufeAendertDieSerie`, `testStufenwirkungAendertDieSerieNachDemAntippen` | belegt |
 | `tracker.joker` | heilt einen Gnade-Tag in der Serie | `testJokerAendertStreakBeiGleichenEintraegen` | offen, Runde 7 |
-| `tracker.joker.earnEveryDays` | nach so vielen Erfolgstagen ein Joker; 0 und 31 werden abgelehnt | `testJokerAendertStreakBeiGleichenEintraegen`, `testJokerEarnEveryDaysNullWirdAbgelehnt` | belegt |
+| `tracker.joker.earnEveryDays` | je so viele Tage Serie ein Joker; 0 und 31 werden abgelehnt | `testJokerAendertStreakBeiGleichenEintraegen`, `testJokerEarnEveryDaysNullWirdAbgelehnt` | offen, Runde 7 |
 | `tracker.joker.maxOnHand` | Vorrat begrenzt das Heilen: 3 ergibt Serie 16, 1 ergibt 0 | `testJokerVorratBegrenztDasHeilen` | belegt |
 | `tracker.dayStartHour` | Tagesgrenze des Eintrags | `testDayStartHourVerschiebtDenTag` | offen, Runde 7 |
 | `tracker.answer` | Karte mit Antwort statt Zeile | `testSchlafCheckZeigtNotizfeld` | belegt |
@@ -144,7 +144,7 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `reminder.target` | Ziel beim Antippen; offen ist das Ziel NoAlc | `testTapTargetMeditationOpensThatMeditation`, `testTapTargetCardOpensThatCard` | offen, Runde 7 |
 | `reminder.target.type` | Bereich des Ziels | `testTapTargetBreathOpensThatBreath`, `testTapTargetWorkoutOpensThatProgram` | belegt |
 | `reminder.target.itemId` | genau dieser Inhalt | `testTapTargetMeditationOpensThatMeditation`, `testTapTargetCardOpensThatCard` | belegt |
-| `reminder.why` | Pflichtangabe der Lieferung, ohne Anzeige | `delivery is built from input` | belegt |
+| `reminder.why` | Pflichtangabe der Lieferung, ohne Anzeige | `delivery is built from input` | offen, Runde 7 |
 
 ## Gemeinsame Angaben
 

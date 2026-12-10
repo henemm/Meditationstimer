@@ -5,9 +5,7 @@
   "area": "habits",
   "tool": "challenge_create",
   "deliverableToday": true,
-  "newFields": [
-    "kind"
-  ],
+  "newFields": [],
   "input": {
     "title": "Abendrückblick",
     "symbol": "🌙",

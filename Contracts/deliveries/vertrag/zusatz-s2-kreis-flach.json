@@ -5,9 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "display"
-  ],
+  "newFields": [],
   "input": {
     "name": "Box mit Kreis",
     "symbol": "🔵",

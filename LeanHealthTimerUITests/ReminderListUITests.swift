@@ -172,13 +172,15 @@ final class ReminderListUITests: XCTestCase {
     }
 
     /// Auswahlfelder des Editors ohne die Aktivitaet und die Uhrzeit: Zellen mit Knopf, ohne Kennung `reminder.editor.…` und
-    /// ohne Datumsfeld.
+    /// ohne Datumsfeld. Die Liste hinter dem Editor bleibt im Baum; ihr Hinweis auf fehlende Rechte (Zelle mit dem Warnsymbol)
+    /// zaehlt nicht mit.
     private func otherEditorChoices() -> [String] {
         let prefix = "reminder.editor."
         let known = NSPredicate(format: "identifier BEGINSWITH %@", prefix)
         return app.cells.allElementsBoundByIndex.filter { cell in
             cell.buttons.count > 0 && cell.datePickers.count == 0 && cell.switches.count == 0
                 && !cell.identifier.hasPrefix(prefix) && cell.descendants(matching: .any).matching(known).count == 0
+                && cell.images.matching(identifier: "exclamationmark.triangle.fill").count == 0
         }.map { "\($0.buttons.firstMatch.label) [\($0.buttons.firstMatch.identifier)]" }
     }
 

@@ -3,7 +3,7 @@ entity_id: feature-229-6-wirkung-sprache
 type: feature
 created: 2026-12-10
 updated: 2026-12-10
-status: draft
+status: approved
 workflow: feat-229-runde3-wirkung-sprache
 issue: 229
 epic: 160
@@ -21,7 +21,7 @@ Quelle: Issue #229, AC-17, AC-19, AC-32, AC-34, AC-35 (Wortlaut dort), Rundenpla
 
 ## Approval
 
-- [ ] Approved
+- [x] Approved (Auto-Modus, im Workflow-Stand vermerkt am 2026-12-10)
 
 Keine offene Produktfrage: kein neuer Text, kein neues Design, keine neue Oberfläche. Die Entscheidungen sind technisch und vom Tech Lead getroffen.
 

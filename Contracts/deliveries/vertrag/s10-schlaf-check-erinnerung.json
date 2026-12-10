@@ -5,9 +5,7 @@
   "area": "habits",
   "tool": "reminder_create",
   "deliverableToday": true,
-  "newFields": [
-    "itemId"
-  ],
+  "newFields": [],
   "input": {
     "title": "Schlaf-Check",
     "message": "Wie erholt bist du heute aufgewacht? Kurz eintragen.",

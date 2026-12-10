@@ -5,10 +5,7 @@
   "area": "meditation",
   "tool": "breath_create",
   "deliverableToday": true,
-  "newFields": [
-    "sections",
-    "display"
-  ],
+  "newFields": [],
   "input": {
     "name": "Wim-Hof-Runden",
     "symbol": "🫁",

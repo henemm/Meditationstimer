@@ -2,7 +2,8 @@
 # Fährt UI-Tests auf einem eigenen, fabrikneuen Simulator (#229, AC-34): Nur dort kommen die Health-Abfragen des ersten
 # Starts, `simctl uninstall` setzt sie nicht zurück.
 # Aufruf: Scripts/uitest-neuer-simulator.sh [-n <Durchläufe>] <Klasse/Methode>...
-# Umgebung: UITEST_SIM_NAME (Standard feat229-frisch), UITEST_SIM_OS (27.2), UITEST_OUT (Ablage von Protokoll, Bildern).
+# Umgebung: UITEST_SIM_NAME (Standard feat229-frisch; muss auf -frisch enden, weil das Gerät geleert wird),
+# UITEST_SIM_OS (27.2), UITEST_OUT (Ablage von Protokoll, Bildern).
 # Je Durchlauf wird das eigene Gerät geleert; der gemeinsame Simulator und fremde Geräte bleiben unberührt. Das Skript nimmt
 # und löst beide rechnerweiten Sperren selbst. Keine Wiederholung bei Fehlern. Grün nur mit „Executed N tests“, N >= 1.
 set -u
@@ -11,7 +12,7 @@ RUNS=1
 [ "${1:-}" = "-n" ] && { RUNS="$2"; shift 2; }
 [ $# -ge 1 ] || { echo "Aufruf: $0 [-n <Durchläufe>] <Klasse/Methode>..."; exit 2; }
 NAME="${UITEST_SIM_NAME:-feat229-frisch}"; OS="${UITEST_SIM_OS:-27.2}"
-[ "$NAME" != "iPhone 17 Pro" ] || { echo "Der gemeinsame Simulator wird nie geleert"; exit 2; }
+case "$NAME" in *-frisch) ;; *) echo "Gerätename muss auf -frisch enden, weil das Gerät geleert wird: $NAME"; exit 2 ;; esac
 OUT="${UITEST_OUT:-$(mktemp -d)}/$(date +%H%M%S)"; mkdir -p "$OUT" || exit 1
 FILTER=()
 for t in "$@"; do
@@ -40,6 +41,7 @@ for ((run = 1; run <= RUNS; run++)); do
   xcrun simctl shutdown "$ID" 2>/dev/null
   xcrun simctl erase "$ID" || exit 1
   { xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b >/dev/null; } || exit 1
+  Scripts/sim-mitteilungen-bereit.sh "$ID" || true   # nur Warnung
   xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,id=$ID" \
     -parallel-testing-enabled NO -resultBundlePath "$RESULT" "${FILTER[@]}" > "$LOG" 2>&1 || STATUS=1
   echo "== Durchlauf $run ($NAME, frisch geleert)"

@@ -30,6 +30,11 @@ AC47 = {
     "challenge.stages[].content.goal.trackerId", "challenge.stages[].content.goal.minutes",
     "challenge.title", "challenge.symbol", "tracker.mode", "tracker.joker", "tracker.dayStartHour", "tracker.dailyGoal",
     "reminder.title", "reminder.lookbackHours", "reminder.target",
+    # Am 2026-12-10 nach der Gegenprüfung in AC-47 des Issues ergänzt: kein Test ändert genau diese Angabe.
+    "breath.holdInSeconds", "breath.exhaleSeconds", "breath.holdOutSeconds",
+    "breath.sections[].inhaleSeconds", "breath.sections[].holdInSeconds",
+    "tracker.levels[].icon", "tracker.joker.earnEveryDays", "reminder.why",
+    "breath.sections[].exhaleSeconds", "program.parts[].steps[].exerciseId", "program.parts[].steps[].bothSides", "exercise.why",
 }
 
 

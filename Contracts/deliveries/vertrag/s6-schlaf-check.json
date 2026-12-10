@@ -5,11 +5,7 @@
   "area": "habits",
   "tool": "tracker_create",
   "deliverableToday": true,
-  "newFields": [
-    "answer",
-    "text",
-    "fulfilled"
-  ],
+  "newFields": [],
   "input": {
     "name": "Schlaf-Check",
     "symbol": "😴",

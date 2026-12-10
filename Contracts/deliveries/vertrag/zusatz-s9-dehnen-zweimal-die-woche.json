@@ -5,12 +5,7 @@
   "area": "habits",
   "tool": "tracker_create",
   "deliverableToday": true,
-  "newFields": [
-    "answer",
-    "text",
-    "fulfilled",
-    "rhythm"
-  ],
+  "newFields": [],
   "input": {
     "name": "Dehnen zweimal die Woche",
     "symbol": "🤸",

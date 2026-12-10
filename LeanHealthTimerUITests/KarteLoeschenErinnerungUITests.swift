@@ -38,6 +38,7 @@ final class KarteLoeschenErinnerungUITests: KetteUITestCase {
 
     /// Oeffnet die Erinnerungsliste und wartet bis 20 s, bis die Diagnose Zeilen fuer `itemId` hat bzw. keine mehr hat.
     private func geplant(_ itemId: String, erwartet: Bool) -> [String] {
+        openTab(0)   // den Einstellungen-Knopf gibt es nur in Meditation und Workout, der Test steht im Tracker-Reiter
         let gear = app.buttons["gearshape"]
         XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt")
         gear.tap()

@@ -303,22 +303,32 @@ class KetteUITestCase: XCTestCase {
             if !button.isHittable { self.app.swipeUp() }
             button.tap()
         }
-        if app.healthSheetCoversApp { app.dismissHealthSheetIfAny() }   // verspaetetes Start-Blatt, vor dem ersten Tipp
+        if app.healthSheetCoversApp {   // verspaetetes Start-Blatt, vor dem ersten Tipp
+            app.dismissHealthSheetIfAny()
+            guard !app.healthSheetCoversApp else {
+                return XCTFail("Health-Blatt verdeckt die Karte und laesst sich nicht ablehnen", file: file, line: line)
+            }
+        }
         tap()
         XCTAssertTrue(reachedAfterTap(el(sheetTitleId), retap: tap), "Blatt oeffnet nicht (\(sheetTitleId) fehlt)", file: file, line: line)
     }
 
     /// #229 (AC-34, F010/F014): Wartet nach einem Tipp hoechstens 10 s auf `target` oder auf das System-Blatt "Health-Zugriff",
-    /// das den Tipp geschluckt haben kann. Kommt das Blatt, wird es abgelehnt und genau EINMAL neu getippt (nur, wenn das Ziel
-    /// danach fehlt). Ohne Blatt gibt es keinen zweiten Tipp: Bleibt das Ziel aus, ist das ein Fehler.
+    /// das den Tipp geschluckt haben kann. Kommt das Blatt, wird es abgelehnt und genau EINMAL neu getippt (nur, wenn das Blatt
+    /// danach weg ist und das Ziel fehlt). Ohne Blatt oder solange es stehen bleibt, gibt es keinen zweiten Tipp: Bleibt das
+    /// Ziel bis zur Frist aus, ist das ein Fehler.
     func reachedAfterTap(_ target: XCUIElement, retap: () -> Void) -> Bool {
         let deadline = Date().addingTimeInterval(10)
+        var sheetSeen = false
         while Date() < deadline {
             if target.waitForExistence(timeout: 0.5) { return true }
-            guard app.healthSheetCoversApp else { continue }
-            if target.waitForExistence(timeout: 1) { return true }
-            app.dismissHealthSheetIfAny()
-            if target.waitForExistence(timeout: 1) { return true }
+            if app.healthSheetCoversApp {
+                if target.waitForExistence(timeout: 1) { return true }
+                sheetSeen = true
+                app.dismissHealthSheetIfAny()
+                if target.waitForExistence(timeout: 1) { return true }
+            }
+            guard sheetSeen, !app.healthSheetCoversApp else { continue }
             retap()
             return target.waitForExistence(timeout: 10)
         }
@@ -327,15 +337,20 @@ class KetteUITestCase: XCTestCase {
 
     /// #229 (F013, AC-18): Tippt `cell` erst, wenn sie antippbar ist und ihre Lage sich zwischen zwei Abfragen nicht mehr
     /// aendert (der Kalender rollt nach dem Laden noch einmal). Hoechstens 15 s; die Zeit zum Ablehnen eines Health-Blatts
-    /// zaehlt nicht mit. Kommt die Zelle nicht zur Ruhe, scheitert der Test mit eigener Meldung.
+    /// zaehlt nicht mit, hoechstens zweimal und nur, wenn das Blatt danach weg ist (sonst liefe die Frist nie ab).
+    /// Kommt die Zelle nicht zur Ruhe, scheitert der Test mit eigener Meldung.
     func tapWhenStill(_ cell: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         var deadline = Date().addingTimeInterval(15)
+        var extensions = 0
         var last: CGRect?
         while Date() < deadline {
             if app.healthSheetCoversApp {
                 let begin = Date()
                 app.dismissHealthSheetIfAny()
-                deadline.addTimeInterval(Date().timeIntervalSince(begin))
+                if extensions < 2, !app.healthSheetCoversApp {
+                    deadline.addTimeInterval(Date().timeIntervalSince(begin))
+                    extensions += 1
+                }
                 last = nil
                 continue
             }

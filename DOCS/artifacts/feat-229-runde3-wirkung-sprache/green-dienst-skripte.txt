@@ -1,0 +1,56 @@
+Protokoll Dienst und Skripte, Runde 3 (#229), am Endstand, 2026-12-10 10:16
+
+== bash Tests/release/test-wirkungstabelle.sh: Exit 0
+ok   Tabelle DOCS/vertrag/wirkungstabelle.md vorhanden
+ok   geprüfte Angaben: 114 (108 Pfade aus Paaren, 73 Namen aus felder.json, 114 Zeilen)
+     offen (Runde 7): 36: breath.holdInSeconds, breath.exhaleSeconds, breath.holdOutSeconds, breath.endGong, breath.sections[].inhaleSeconds, breath.sections[].exhaleSeconds, breath.sections[].holdInSeconds, program.rounds, program.steps[].workSeconds, program.steps[].restSeconds, program.parts[].steps[].exerciseId, program.parts[].steps[].workSeconds, program.parts[].steps[].restSeconds, program.parts[].steps[].bothSides, exercise.nameEn, exercise.why, challenge.title, challenge.symbol, challenge.stages[].content.goal.minutes, challenge.stages[].content.goal.trackerId, tracker.mode, tracker.dailyGoal, tracker.levels[].icon, tracker.joker, tracker.joker.earnEveryDays, tracker.dayStartHour, tracker.answer.note, tracker.answer.min, tracker.answer.max, tracker.answer.goal.minutes, tracker.answer.goal.trackerId, tracker.rhythm.times, reminder.title, reminder.lookbackHours, reminder.target, reminder.why
+ok   Gegenprobe Zeile fehlt: tracker.levels[].effect: keine Zeile (kommt in einem Paar vor)
+ok   Gegenprobe Testname erfunden: tracker.levels[].effect: Test „testGibtEsNichtErfunden“ gibt es nicht
+ok   Gegenprobe Feld nur in felder.json: nurImVertrag: keine Zeile im Bereich habits (steht in felder.json)
+ok   Gegenprobe offen ohne AC-47: tracker.levels[].effect: offen, steht aber nicht in AC-47
+ALLE PRÜFUNGEN BESTANDEN
+
+== bash Tests/release/test-234-sprache.sh: Exit 0
+ok   ChallengeQuelleUITests.swift sprachfrei
+ok   MeditationSatzUITests.swift sprachfrei
+ok   MeditationSperrbildschirmUITests.swift sprachfrei
+ok   ReminderLieferungUITests.swift sprachfrei
+ok   ReminderListUITests.swift sprachfrei
+ok   AtemKreisUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Atem-Editor; Issue #253
+ok   AtemLieferungUITests.swift erzwingt Sprache, Ausnahme: Runde 3b von #229 (S2), braucht neue Kennungen
+ok   AtemSectionsUITests.swift erzwingt Sprache, Ausnahme: Meditation, Textsuche im Abschnitts-Editor; Issue #253
+ok   ClaudeEinstellungenUITests.swift erzwingt Sprache, Ausnahme: Einstellungen (Verbindung zu Claude); Issue #253
+ok   LeanHealthTimerUITests.swift erzwingt Sprache, Ausnahme: gemeinsame Hauptklasse, nur per Issue (Tabu #247)
+ok   LoeschenRueckfrageUITests.swift erzwingt Sprache, Ausnahme: Runde 3b von #229 (S3), braucht neue Kennungen
+ok   MeditationLieferungUITests.swift erzwingt Sprache, Ausnahme: Runde 3b von #229 (S4), braucht neue Kennungen
+ok   SessionFeedbackUITests.swift erzwingt Sprache, Ausnahme: Meditation, Rückmeldung nach der Sitzung; Issue #253
+ALLE PRÜFUNGEN BESTANDEN
+
+== bash Scripts/test-vertrag.sh: Exit 0
+    [G6] FAIL AC-9 Vergleichsstand BASE=gibt-es-nicht nicht vorhanden (kein Git-Stand in /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss oder Ref fehlt; vorher git fetch origin main)
+    [G6] Checks: 0 passed, 1 failed
+    Gegenprobe 6 (BASE=gibt-es-nicht): AC-9 FAIL wie erwartet
+    [G7] ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+    [G7] ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+    [G7] ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+    [G7] ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+    [G7] ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+    [G7] ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+    [G7] ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+    [G7] Checks: 7 passed
+    Gegenprobe 7 (unveränderter Baum): Exit 0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
+
+== server: npm run typecheck: Exit 0
+== server: npm test (Postgres 18, Wegwerf-Instanz): Exit 0
+ℹ tests 1307
+ℹ pass 1307
+ℹ fail 0
+ℹ skipped 0
+
+== Contracts/validator: npm test (samt Typprüfung, in Wegwerf-Kopie)
+ℹ tests 972
+ℹ pass 972
+ℹ fail 0
+ℹ skipped 0
