@@ -277,7 +277,7 @@ test("Rückblick: eigene und eingebaute Gewohnheiten erscheinen nie, Gewohnheite
   assert.deepEqual(rows.map((r) => r.id), [a.id, b.id]);
   assert.deepEqual(rows.map((r) => r.name), ["Erste", "Zweite"]);
   assert.deepEqual(rows[0], { id: a.id, name: "Erste", mode: "yesNo", days: [{ date: "2026-11-13", fulfilled: true }] });
-  assert.deepEqual(rows[1], { id: b.id, name: "Zweite", mode: "yesNo", days: [] }, "ohne Antworten: leere Tage, kein week");
+  assert.deepEqual(rows[1], { id: b.id, name: "Zweite", mode: "yesNo" }, "ohne progress: kein Schlüssel days (D3), kein week");
 });
 
 test("Rückblick: Zeitraum filtert die Tage einschließlich from und to", () => {

@@ -1,0 +1,96 @@
+RED D3 Unit (Hilfsprotokoll #267)  Lauf: Beginn nach Sperren 2026-12-11 12:31:35 CET  Exit-Code xcodebuild: 65
+Befehl: xcodebuild test -project Meditationstimer.xcodeproj -scheme 'Lean Health Timer' -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests/{HabitTranscriptTests,HabitTranscriptChallengeTests,HabitSourceLoaderTests,ClaudeSyncTests}
+Ergebnis: Testziel uebersetzt nicht (erwartetes Rot), kein Test ausgefuehrt. 80 verschiedene Fehlermeldungen in 4 Testdateien.
+
+FEHLENDE NEUE SYMBOLE (Grundursache aller Meldungen):
+  - cannot find 'HabitSourceLoader' in scope
+  - cannot find type 'HabitSourceLoader' in scope
+  - extra argument 'habitSource' in call
+  - extra argument 'plans' in call
+  - extra arguments at positions #8, #9, #10 in call
+  - type 'HabitTranscript' has no member 'challenges'
+  - type 'HabitTranscript' has no member 'reportable'
+
+Folgefehler (Typ nicht aufloesbar, weil das neue Symbol fehlt): 'cannot infer ...', 'dictionary of type T cannot be used with array literal', 'Equatable has no member done/stopped/applied', 'nil requires contextual type'.
+
+GEFILTERTE FEHLERMELDUNGEN (Datei:Zeile:Spalte):
+LeanHealthTimerTests/ClaudeSyncTests.swift:1198:29: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/ClaudeSyncTests.swift:1201:25: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/ClaudeSyncTests.swift:173:27: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/ClaudeSyncTests.swift:182:56: error: extra argument 'habitSource' in call
+LeanHealthTimerTests/ClaudeSyncTests.swift:182:59: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/ClaudeSyncTests.swift:187:39: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/ClaudeSyncTests.swift:209:33: error: type 'Equatable' has no member 'done'
+LeanHealthTimerTests/ClaudeSyncTests.swift:232:33: error: type 'Equatable' has no member 'done'
+LeanHealthTimerTests/ClaudeSyncTests.swift:250:33: error: type 'Equatable' has no member 'done'
+LeanHealthTimerTests/ClaudeSyncTests.swift:276:33: error: type 'Equatable' has no member 'stopped'
+LeanHealthTimerTests/ClaudeSyncTests.swift:292:33: error: type 'Equatable' has no member 'done'
+LeanHealthTimerTests/ClaudeSyncTests.swift:313:37: error: type 'Equatable' has no member 'stopped'
+LeanHealthTimerTests/ClaudeSyncTests.swift:317:49: error: type 'Equatable' has no member 'signedOut'
+LeanHealthTimerTests/ClaudeSyncTests.swift:329:33: error: type 'Equatable' has no member 'stopped'
+LeanHealthTimerTests/ClaudeSyncTests.swift:358:37: error: type 'Equatable' has no member 'stopped'
+LeanHealthTimerTests/ClaudeSyncTests.swift:362:49: error: type 'Equatable' has no member 'signedIn'
+LeanHealthTimerTests/ClaudeSyncTests.swift:377:32: error: cannot infer key path type from context; consider explicitly specifying a root type
+LeanHealthTimerTests/ClaudeSyncTests.swift:377:45: error: reference to member 'applied' cannot be resolved without a contextual type
+LeanHealthTimerTests/ClaudeSyncTests.swift:377:55: error: reference to member 'noEffect' cannot be resolved without a contextual type
+LeanHealthTimerTests/ClaudeSyncTests.swift:377:9: error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+LeanHealthTimerTests/ClaudeSyncTests.swift:400:33: error: type 'Equatable' has no member 'done'
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:113:28: error: cannot infer contextual base in reference to member 'success'
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:118:28: error: cannot infer contextual base in reference to member 'failure'
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:142:23: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:143:23: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:144:23: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:146:23: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:147:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:148:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:149:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:160:116: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:161:9: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:164:64: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:170:66: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:175:68: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:176:68: error: use [:] to get an empty dictionary literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:184:63: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:185:63: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:193:55: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:195:61: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:203:63: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:205:61: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:213:99: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:214:99: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:215:99: error: use [:] to get an empty dictionary literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:216:99: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:22:33: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:261:30: error: 'nil' requires a contextual type
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:270:31: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:280:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:281:21: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:283:9: error: type 'Any' cannot conform to 'Equatable' [#ProtocolTypeNonConformance]
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:291:20: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:303:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:308:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:67:29: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:69:25: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:70:13: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:90:24: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:91:24: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:92:24: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:94:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:95:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:96:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitSourceLoaderTests.swift:97:22: error: cannot find 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:100:25: error: type 'HabitTranscript' has no member 'challenges'
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:103:88: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:105:32: error: extra arguments at positions #8, #9, #10 in call
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:222:51: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:289:66: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:331:49: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:342:101: error: cannot infer key path type from context; consider explicitly specifying a root type
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:342:40: error: type 'HabitTranscript' has no member 'reportable'
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:344:54: error: dictionary of type 'T' cannot be used with array literal
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:350:105: error: cannot infer key path type from context; consider explicitly specifying a root type
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:350:44: error: type 'HabitTranscript' has no member 'reportable'
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:369:65: error: extra argument 'plans' in call
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:674:87: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitTranscriptChallengeTests.swift:98:73: error: cannot find type 'HabitSourceLoader' in scope
+LeanHealthTimerTests/HabitTranscriptTests.swift:304:38: error: type 'HabitTranscript' has no member 'challenges'

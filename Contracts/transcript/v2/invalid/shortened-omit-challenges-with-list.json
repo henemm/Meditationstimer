@@ -1,0 +1,70 @@
+{
+  "description": "challenges als fehlend genannt, die Liste steht aber da.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "challenges": [
+      {
+        "id": "claude.kleine-schritte-k1s3t5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-13",
+        "stages": [
+          {
+            "days": 1,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-12T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-13",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ],
+    "shortened": {
+      "omitted": [
+        "challenges"
+      ]
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "widerspricht der Liste challenges",
+    "schemaRejects": true,
+    "rejectPath": "/shortened"
+  }
+}

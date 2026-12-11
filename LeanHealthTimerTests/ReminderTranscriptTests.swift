@@ -52,8 +52,9 @@ final class ReminderTranscriptTests: XCTestCase {
         return r
     }
 
-    private func baue(_ reminders: [SmartReminder]?, trackers: [Tracker]? = nil, log: [ClaudeApplyLogEntry] = [],
-                      exercises: [ClaudeStoredExercise] = [], zone: String = "Europe/Berlin") -> Data {
+    private func baue(_ reminders: [SmartReminder]?, trackers: [Tracker]? = nil, challenges: [ClaudeStoredChallenge]? = nil,
+                      withoutHabits: Bool = false, log: [ClaudeApplyLogEntry] = [], exercises: [ClaudeStoredExercise] = [],
+                      zone: String = "Europe/Berlin") -> Data {
         let programm = WorkoutSet(id: programmId, name: "Kern 20", emoji: "💪",
                                   phases: [WorkoutPhase(name: "Planke", workDuration: 45, restDuration: 15, exerciseId: "builtin.planke")],
                                   repetitions: 3, description: nil)
@@ -63,7 +64,8 @@ final class ReminderTranscriptTests: XCTestCase {
         let atem = AtemView.Preset(id: atemId, name: "Meine Ruhe", emoji: "🪷", inhale: 4, holdIn: 2, exhale: 6, holdOut: 1,
                                    repetitions: 8, description: nil)
         return TranscriptBuilder.build(sets: [programm, kraft], presets: [atem], claudeExercises: exercises, log: log, diary: [],
-                                       streaks: keineSerien, trackers: trackers, reminders: reminders, calendar: kalender(zone),
+                                       streaks: keineSerien, trackers: trackers, challenges: challenges, withoutHabits: withoutHabits,
+                                       reminders: reminders, calendar: kalender(zone),
                                        now: date("2026-12-07T23:30:00Z"))
     }
 
@@ -239,7 +241,7 @@ final class ReminderTranscriptTests: XCTestCase {
         XCTAssertEqual(try eintraege([]).count, 0)
     }
 
-    /// Verhalten: Reicht der Platz nicht, entfallen die Erinnerungen; Meditation und Workout gehen weiter hinaus.
+    /// Verhalten: Reicht der Platz auch ohne Gewohnheiten nicht, entfallen die Erinnerungen; Meditation und Workout gehen weiter hinaus.
     func testZuGrosseAbschriftGehtOhneErinnerungenHinaus() throws {
         let uebungen = (0..<400).map { i in
             ClaudeStoredExercise(id: UUID(), name: "Uebung \(i)", nameEn: nil, category: "core", effect: String(repeating: "e", count: 200),
@@ -252,6 +254,39 @@ final class ReminderTranscriptTests: XCTestCase {
         let knapp = baue([erinnerung(1)], exercises: Array(uebungen.prefix(10)))
         XCTAssertEqual(try eintraege(knapp).count, 1, "Passt es, bleiben sie")
         XCTAssertEqual(baue(viele, exercises: uebungen), ohne, "Aufbau: mit Erinnerungen muss es zu gross sein")
+    }
+
+    /// Verhalten: Passt die Abschrift nicht, entfallen zuerst Gewohnheiten und Plaene (mit Vermerk), die Erinnerungen bleiben, auch die an
+    /// eine Karte; erst wenn es auch dann zu gross ist, entfallen sie. Seit #267 D3 in dieser Reihenfolge (vorher entfielen die Erinnerungen
+    /// vor den Gewohnheiten): So nennt der Vermerk `shortened` alles, was neben ihnen fehlt, und braucht keinen Wert, den der Dienst ablehnt.
+    func testGewohnheitenUndPlaeneEntfallenVorDenErinnerungen() throws {
+        let (tracker, itemId, container) = try kartenTracker()
+        try withExtendedLifetime(container) {
+            let liste = [erinnerung(1), erinnerung(2, ziel: .card(itemId: itemId))]
+            let plan = TranscriptTestSupport.plan(start: "2026-12-05", stages: [.impulses(["Eins", "Zwei", "Drei"])])
+            @MainActor func uebung(_ n: Int, _ laenge: Int) -> ClaudeStoredExercise {
+                ClaudeStoredExercise(id: uuid(5000 + n), name: "Uebung \(n)", nameEn: nil, category: "core", effect: "Wirkung",
+                                     instructions: String(repeating: "a", count: laenge), notes: nil, claude: herkunft("claude.fuell-\(n)"))
+            }
+            @MainActor func frei(_ uebungen: [ClaudeStoredExercise]) -> Int {
+                let data = baue(liste, trackers: [tracker], withoutHabits: true, exercises: uebungen)
+                return (try? wurzel(data))?["reminders"] == nil ? 0 : 262_144 - data.count   // ohne Erinnerungen war es schon zu gross
+            }
+            var fuellung: [ClaudeStoredExercise] = []
+            while frei(fuellung) > 2500 { fuellung.append(uebung(fuellung.count, 1500)) }
+            let letzte = try XCTUnwrap(stride(from: 1500, to: 0, by: -20).map { fuellung + [uebung(999, $0)] }.first { frei($0) > 60 })   // 60: Platz fuer den Vermerk
+            XCTAssertLessThan(frei(letzte), 400, "Aufbau: fuer Gewohnheiten und Plaene darf kein Platz sein")
+
+            let knapp = baue(liste, trackers: [tracker], challenges: [plan], exercises: letzte), root = try wurzel(knapp)
+            XCTAssertEqual(ids(try eintraege(knapp)), [ownId(1), ownId(2)], "die Erinnerungen bleiben")
+            XCTAssertNil(root["trackers"]); XCTAssertNil(root["challenges"])
+            XCTAssertEqual((root["shortened"] as? Json)?["omitted"] as? [String], ["trackers", "challenges"])
+
+            let viele = liste + (3...9).map { erinnerung($0) }
+            let zuGross = try wurzel(baue(viele, trackers: [tracker], challenges: [plan], exercises: letzte))
+            XCTAssertNil(zuGross["reminders"], "auch ohne Gewohnheiten zu gross: dann ohne Erinnerungen")
+            XCTAssertEqual((zuGross["shortened"] as? Json)?["omitted"] as? [String], ["trackers", "challenges"])
+        }
     }
 
     // MARK: - Gespeicherte Liste
