@@ -14,15 +14,15 @@
    → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
    → Warte auf Simulator...
 Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
-[2026-12-11 05:37:03 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+[2026-12-11 08:45:07 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
 	Waiting on Data Migration
 		Reason:(null)
 		Migration Elapsed:00:00 seconds
 
-[2026-12-11 05:37:03 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+[2026-12-11 08:45:08 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
 	Finished
 
-   → Mitteilungsdienst bereit nach 17 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+   → Mitteilungsdienst bereit nach 4 s (Aufzeichnungen: 0 hängend, 0 ungültig)
 
 ✅ Simulator bereit!
 
@@ -31,23 +31,23 @@ Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
 ═══════════════════════════════════════════════════════════════════════
 
 Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' started.
-2026-12-11 06:37:33.909 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:38:39.118 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:39:07.636 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:40:00.663 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:98: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Tag 1: Leg das Handy beim Frühstück außer Reichweite.")") - challengeImpulseText an challengeCard_claude.handy-beim-essen-weg-ihg4t6
-Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' failed (209.589 seconds).
+2026-12-11 09:45:38.086 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:46:43.804 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:47:12.325 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:48:06.469 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:98: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Tag 1: Leg das Handy beim Frühstück außer Reichweite.")") - challengeImpulseText an challengeCard_claude.handy-beim-essen-weg-j1cje9
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' failed (211.670 seconds).
 Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' started.
-2026-12-11 06:41:03.339 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:42:05.079 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:42:38.965 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:43:44.197 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:45:29.193 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:210: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Wie erholt bist du aufgewacht?")") - challengeQuestionText an challengeCard_card-claude.schlaf-check-bsd5mp
-Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' failed (355.162 seconds).
-Test Suite 'KettenprobeLesenUITests' failed at 2026-12-11 06:46:58.480.
-Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 06:46:58.481.
-Test Suite 'Selected tests' failed at 2026-12-11 06:46:58.481.
+2026-12-11 09:49:09.338 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:50:11.660 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:50:46.518 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:51:52.445 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:53:37.694 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:210: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Wie erholt bist du aufgewacht?")") - challengeQuestionText an challengeCard_card-claude.schlaf-check-47kkrj
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' failed (357.596 seconds).
+Test Suite 'KettenprobeLesenUITests' failed at 2026-12-11 09:55:06.909.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 09:55:06.910.
+Test Suite 'Selected tests' failed at 2026-12-11 09:55:06.910.
 ** TEST FAILED **
 
 ═══════════════════════════════════════════════════════════════════════
@@ -55,20 +55,20 @@ Test Suite 'Selected tests' failed at 2026-12-11 06:46:58.481.
 ═══════════════════════════════════════════════════════════════════════
 
 Fehlgeschlagene Tests:
-2026-12-11 06:37:33.909 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:38:39.118 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:39:07.636 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:40:00.663 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:98: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Tag 1: Leg das Handy beim Frühstück außer Reichweite.")") - challengeImpulseText an challengeCard_claude.handy-beim-essen-weg-ihg4t6
-Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' failed (209.589 seconds).
-2026-12-11 06:41:03.339 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:42:05.079 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:42:38.965 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:43:44.197 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-11 06:45:29.193 xcodebuild[25475:80882756] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:210: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Wie erholt bist du aufgewacht?")") - challengeQuestionText an challengeCard_card-claude.schlaf-check-bsd5mp
-Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' failed (355.162 seconds).
-Test Suite 'KettenprobeLesenUITests' failed at 2026-12-11 06:46:58.480.
-Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 06:46:58.481.
-Test Suite 'Selected tests' failed at 2026-12-11 06:46:58.481.
+2026-12-11 09:45:38.086 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:46:43.804 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:47:12.325 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:48:06.469 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:98: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Tag 1: Leg das Handy beim Frühstück außer Reichweite.")") - challengeImpulseText an challengeCard_claude.handy-beim-essen-weg-j1cje9
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' failed (211.670 seconds).
+2026-12-11 09:49:09.338 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:50:11.660 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:50:46.518 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:51:52.445 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:53:37.694 xcodebuild[96725:83352232] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLesenUITests.swift:210: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Wie erholt bist du aufgewacht?")") - challengeQuestionText an challengeCard_card-claude.schlaf-check-47kkrj
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' failed (357.596 seconds).
+Test Suite 'KettenprobeLesenUITests' failed at 2026-12-11 09:55:06.909.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 09:55:06.910.
+Test Suite 'Selected tests' failed at 2026-12-11 09:55:06.910.
 
