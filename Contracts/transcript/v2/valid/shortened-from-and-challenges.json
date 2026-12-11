@@ -1,0 +1,66 @@
+{
+  "description": "trackersFrom und fehlende Stufenpläne zusammen.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "claude.gewohnheit-01",
+        "name": "Abendspaziergang",
+        "symbol": "🚶",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-07",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-08",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-12",
+              "fulfilled": true
+            },
+            {
+              "date": "2026-11-13",
+              "fulfilled": true
+            }
+          ]
+        }
+      }
+    ],
+    "shortened": {
+      "trackersFrom": "2026-11-07",
+      "omitted": [
+        "challenges"
+      ]
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

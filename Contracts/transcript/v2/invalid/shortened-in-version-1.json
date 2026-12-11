@@ -1,0 +1,21 @@
+{
+  "description": "Fassung 1 kennt keinen Vermerk.",
+  "transcript": {
+    "version": 1,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "shortened": {
+      "omitted": [
+        "trackers"
+      ]
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "nur Fassung 2",
+    "schemaRejects": true
+  }
+}

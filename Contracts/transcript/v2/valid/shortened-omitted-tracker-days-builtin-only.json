@@ -1,0 +1,77 @@
+{
+  "description": "trackerDays genannt, die Gewohnheiten tragen keine Tage.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      }
+    ],
+    "challenges": [
+      {
+        "id": "claude.kleine-schritte-k1s3t5",
+        "title": "Kleine Schritte",
+        "symbol": "👣",
+        "startDate": "2026-11-13",
+        "stages": [
+          {
+            "days": 1,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Ein kleiner Schritt.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-12T19:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-13",
+              "status": "open"
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ],
+    "shortened": {
+      "omitted": [
+        "trackerDays"
+      ]
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}
