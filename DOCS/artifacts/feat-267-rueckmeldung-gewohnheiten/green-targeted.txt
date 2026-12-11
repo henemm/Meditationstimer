@@ -47,3 +47,15 @@ Test Case '-[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchre
 	 Executed 1261 tests, with 1 test skipped and 0 failures (0 unexpected) in 32.658 (32.920) seconds
 ** TEST SUCCEEDED **
 Ende Fr. 11 Dez. 2026 05:39:07 CET EXIT=0
+
+== Nachtrag: ClaudeSyncTests mit Größengrenze
+Stand: b33df1096b10b946d2c408da674a0515acbcd523 plus Arbeitsstand, Beginn Fr. 11 Dez. 2026 05:40:06 CET
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKeinNachsendenWennTrackersWegenDerGroesseFehlt]' passed (0.111 seconds).
+	 Executed 32 tests, with 0 failures (0 unexpected) in 4.547 (4.554) seconds
+Ende Fr. 11 Dez. 2026 05:40:20 CET EXIT=0
+
+== Kettenprobe Rückweg
+Stand: 92ed2ef284ff5acf6ec6ca1654a01d73b2e9cdbb plus Arbeitsstand
+Executed 7 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Ende Fr. 11 Dez. 2026 08:06:48 CET EXIT=0
