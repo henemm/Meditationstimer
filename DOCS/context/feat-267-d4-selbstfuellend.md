@@ -62,3 +62,30 @@ Niedrig bis mittel: Anzeige unverändert; jede Einheit löst einen zweiten Abgle
 
 ### Open Questions
 - keine (Produkt)
+
+## Nachträge der Gegenprüfung von D3 (Kommentar an #267, 11.12.2026 17:26 UTC, „Einordnung Tech Lead“)
+
+Die Nummern des Tech Lead sind in der Spec teils vergeben, daher:
+
+| Tech Lead | Spec | Inhalt | Durchgang |
+|---|---|---|---|
+| AC-17 | AC-20 | Nachholen nach Netzfehler, Verhaltenstest; gilt auch beim nächsten Öffnen nach abgelaufener Hintergrundzeit. Nicht noch einmal verschieben | D4 |
+| AC-18 | AC-23 | Vorzeitig beendeter Stufenplan steht als abgebrochen mit erreichtem Stand im Rückblick | D5 |
+| AC-19 | AC-24 | Rückblick erklärt `goals`, Zählweise von `stage`, „noch nicht begonnen“ gegen „nicht lesbar“ | D4 (nur Dienst) |
+| AC-22 | AC-25 | Von der App erzeugte Abschriften mit `trackersFrom` bzw. `trackerDays` als Golddateien über die echte Route | D4 (nur Tests) |
+| Kette | AC-26 | „Plan vorbei ohne Erledigung“ und Ziel-Stufe als letzte Stufe; Minuten-Ziel über die Karte aus AC-3 | D4 (nur Tests) |
+| Beleg | AC-9 | Voller Lauf aller Klassen am Ende, Rohprotokoll (xcuitest, dienst) je Klasse mit Stand-Zeile im Repo | nach D5 |
+
+Im Abschlusskommentar außerdem nennen: über 50 Gewohnheiten, über 20 Pläne, Einzelfehler ohne Vermerk.
+
+### Neuer Zuschnitt: zwei Auslieferungen
+Alles zusammen bräuchte 7 App-Dateien (Grenze 5). Daher **D4** (selbstfüllende Karten, Anstoß nach Health, AC-20, 24, 25, 26) und **D5** (AC-23 samt Anstoß nach „Challenge beenden“), je eigener Workflow-Lauf, je zuerst der Dienst. #267 schließt erst nach D5. Der volle Lauf aller Klassen gehört auf den Stand mit D5.
+
+### Entwurf AC-24 (Dienst)
+`history.challenges[]` bekommt ein freiwilliges `goalsMissing: [{stage, reason}]`, nur wenn eine Ziel-Stufe keinen Eintrag in `goals` hat: `notStarted`, wenn ihr erster Tag nach „heute“ des Dienstes liegt, sonst `unknown` (Health nicht lesbar oder Ziel-Gewohnheit gelöscht). `goals` bleibt unverändert. Werkzeugbeschreibung: `stage` zählt ab 0, `of` = vergangene Tage der Stufe mit heute, `goalsMissing` heißt unbekannt oder noch nicht dran, nie „nicht geschafft“.
+
+### Entwurf AC-23 (D5)
+- App: „Challenge beenden“ legt den Rahmen mit Datum in eine eigene Liste (eigener Schlüssel in UserDefaults), der Reiter liest sie nie. Die Abschrift führt beide zusammen; ein laufender Plan mit derselben Kennung hat Vorrang. Stand eingefroren am Tag des Beendens; Frist und Höchstzahl wie bei laufenden Plänen, beim Schreiben aufräumen.
+- Vertrag: freiwilliges `ended` (Datum) am Stufenplan; Rückblick reicht es weiter, `completed` rechnet mit diesem Tag statt „heute“.
+- Datenbanksperre erlaubter Schlüssel am Dienst prüfen (Migration 010 war in D3 genau deshalb nötig).
+- Dateien: `ClaudeStore`, `HabitTranscript`, `ClaudeSync`, `ClaudeSyncTrigger`, dazu das Modell des gespeicherten Plans.
