@@ -107,8 +107,19 @@ function noteRow(d: ProgressDay, impulse: { text: string; kind?: string } | unde
   return { date: d.date, [impulse?.kind === "question" ? "question" : "impulse"]: impulse?.text, note: d.note };
 }
 
+// Ziel-Stufen ohne Summe mit Grund (aufsteigend, stage ab 0): notStarted, wenn ihr erster Tag nach heute liegt, sonst unknown.
+function goalsMissing(c: ChallengeDoc, start: number, today: number): { stage: number; reason: "notStarted" | "unknown" }[] {
+  let first = start;
+  return c.stages.flatMap((st, stage) => {
+    const begins = first;
+    first += st.days;
+    if (st.content.type !== "goal" || c.progress.goals?.some((g) => g.stage === stage)) return [];
+    return [{ stage, reason: begins > today ? "notStarted" as const : "unknown" as const }];
+  });
+}
+
 // Eine Challenge für Claude: Zähler, aktueller Tag (1-basiert, vor dem Start 0, höchstens Dauer + Verlängerung), Notizen mit dem Text des Impulses ihres Tages
-// und bei Ziel-Stufen die Summen (goals; Ziel-Stufen haben keine Impulse und keine Tageswerte).
+// und bei Ziel-Stufen die Summen (goals; Ziel-Stufen haben keine Impulse und keine Tageswerte), fehlende mit Grund (goalsMissing).
 function challengeRow(c: ChallengeDoc, today: number): Doc {
   const start = Date.parse(`${c.startDate}T00:00:00Z`) / DAY;
   const total = c.stages.reduce((sum, st) => sum + st.days, 0);
@@ -117,10 +128,12 @@ function challengeRow(c: ChallengeDoc, today: number): Doc {
   const notes = c.progress.days.filter((d) => d.note !== undefined)
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((d) => noteRow(d, impulses[Date.parse(`${d.date}T00:00:00Z`) / DAY - start]));
+  const missing = goalsMissing(c, start, today);
   return {
     id: c.id, title: c.title, startDate: c.startDate, totalDays: total, extendedBy: c.progress.extendedBy,
     day: Math.max(0, Math.min(today - start + 1, total + c.progress.extendedBy)), counts, notes,
     ...(c.stages.some((st) => st.content.type === "goal") ? { goals: c.progress.goals ?? [] } : {}),
+    ...(missing.length === 0 ? {} : { goalsMissing: missing }),
     completed: isCompleted(c, today),
   };
 }
