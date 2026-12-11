@@ -101,3 +101,34 @@ Nachtrag der Umsetzung (nicht vom Prüfer): F001 behoben in 5840dcf (Gegenproben
 - fp:a3d1d2fe98def55cfb660a5a12dbe54bbb7fca6196d2999271a45d626349e3b0  Meditationstimer iOS/Meditationstimer_iOSApp.swift
 - fp:dbea416703c308942ff5d3ec60858a7b114f366de13e630b255b2ff873d421c0  Scripts/kettenprobe.sh
 - fp:7478e77d385298a3eb046a85eb46064fc2784ad1247df30b69dee345023934c3  Tests/release/test-kettenprobe-auswertung.sh
+
+## Geprüfte Dateien
+
+- sha256:ca18c195f461fcfb58035d3ee180fe38a6b2d6915455bda46f16a4f8f25b5172  LeanHealthTimerTests/ClaudeSyncTests.swift
+- sha256:7fd8fc792c5124a23ff0b8af21aff00dc36b25889a6f70f2e1605c3b655b1bb9  LeanHealthTimerTests/ClaudeSyncTriggerTests.swift
+- sha256:d0bb51c3461ea99d2ccf979aee4e43920a03cd68394a2ed750e079c5f115d8f5  LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift
+- sha256:e28eb8232cb157d25da1976850d92fd1ee4503434b25d792b8bc9f8d93d7c6bd  Meditationstimer iOS/Claude/ClaudeSync.swift
+- sha256:a3d8122f0d42e5de769f0c5414e1a4e0618502bfb3894fad7c46875406818562  Meditationstimer iOS/Claude/ClaudeSyncTrigger.swift
+- sha256:9daba9037b4ef882566bcc7ca508dac5ce9abb6c24f75c7c4e1009c16f348153  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+- sha256:e71c0770cdbb6026d200ef2e8533f6200c1e28789326df8651e4d0ad95911885  Scripts/kettenprobe.sh
+- sha256:a2e8140db1a268f0289e94f4edd6edcd98b9989165690bdacbf1bdadee9a91bf  Tests/release/test-kettenprobe-auswertung.sh
+
+## Prüfbasis
+
+- base: ed2c454b8044133a2c883b9e4ce35ba1bcadd265
+- blob:ab5e7f836d8f24f764229f0b2946fba00bba5818  LeanHealthTimerTests/ClaudeSyncTests.swift
+- blob:54cfe0ae44b5e626352b971cadb28e32c621370c  LeanHealthTimerTests/ClaudeSyncTriggerTests.swift
+- blob:8f97375a6da814f79ebdc6834b78326f3e04948b  LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift
+- blob:977c7a6aa1ce02daef86ae7ebddd7543b9e6b9fc  Meditationstimer iOS/Claude/ClaudeSync.swift
+- blob:72f3a516cdff2d862f98708139bb5968625a1f9e  Meditationstimer iOS/Claude/ClaudeSyncTrigger.swift
+- blob:d6820b5a96c388859365fcf89c7a328fd42ef89a  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+- blob:504613919c4bcb636c01f1217bd789dca4484e95  Scripts/kettenprobe.sh
+- blob:c43fee89f6eaef4b93132a343311984f1fe7772c  Tests/release/test-kettenprobe-auswertung.sh
+- fp:9e627499586f1e11fe95c8c7bdb7434753e5f722e131e38b8596f31dda0faf00  LeanHealthTimerTests/ClaudeSyncTests.swift
+- fp:a5587c64a79050aec69aca719219df85d5e4c85a94f9c5cb2172be4186bd44cd  LeanHealthTimerTests/ClaudeSyncTriggerTests.swift
+- fp:b88632e67b42a88137045b07694d044243a6a0e816db78f10dc3e356a6c33954  LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift
+- fp:8eed29a384a17f3b765e2516995f09cf55317deaa3a9399e49338732acae2566  Meditationstimer iOS/Claude/ClaudeSync.swift
+- fp:5da0038b60c93545671fc4eda22b0e100e81bf0de4bf782ffed7dc5673e49cd5  Meditationstimer iOS/Claude/ClaudeSyncTrigger.swift
+- fp:a3d1d2fe98def55cfb660a5a12dbe54bbb7fca6196d2999271a45d626349e3b0  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+- fp:dbea416703c308942ff5d3ec60858a7b114f366de13e630b255b2ff873d421c0  Scripts/kettenprobe.sh
+- fp:7478e77d385298a3eb046a85eb46064fc2784ad1247df30b69dee345023934c3  Tests/release/test-kettenprobe-auswertung.sh
