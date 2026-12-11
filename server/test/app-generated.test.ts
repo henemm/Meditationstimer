@@ -6,8 +6,8 @@ import { join } from "node:path";
 import { checkTranscript } from "../src/transcripts.ts";
 
 const GOLDEN_DIR = join(import.meta.dirname, "..", "..", "Contracts", "transcript", "app-generated");
-// habits.json: #267 D1 (Gewohnheiten und Antworten), von Hand geschrieben vom App-Agenten.
-const REQUIRED = ["empty.json", "full.json", "limits.json", "habits.json", "habits-defekt.json", "habits-geaendert.json"];
+// habits.json: #267 D1 (Gewohnheiten und Antworten), von Hand geschrieben vom App-Agenten. reminders.json: #262 (Erinnerungen), ebenso.
+const REQUIRED = ["empty.json", "full.json", "limits.json", "habits.json", "habits-defekt.json", "habits-geaendert.json", "reminders.json"];
 
 type Obj = Record<string, any>;
 const read = (name: string): Obj => JSON.parse(readFileSync(join(GOLDEN_DIR, name), "utf8"));
@@ -55,5 +55,22 @@ test("Dienst lehnt veränderte Kopien von full.json je mit Begründung ab", () =
     const reason = checkTranscript(doc);
     assert.equal(typeof reason, "string", `Mutation „${label}“ wurde nicht abgelehnt`);
     assert.ok((reason as string).length > 0, `Mutation „${label}“: Grund darf nicht leer sein`);
+  }
+});
+
+// #262 (AC-17): Genau diese Einträge filtert die App heraus (ReminderTranscriptTests.swift); gingen sie ungefiltert hinaus, fiele die ganze Abschrift durch.
+test("Dienst lehnt reminders.json mit einem ungefilterten Eintrag ab", () => {
+  const mutations: [string, (list: Obj[]) => void][] = [
+    ["Ziel-Programm fehlt", (list) => { list[0].target.programId = "claude.geloescht"; }],
+    ["Ziel-Atemübung fehlt", (list) => { list[6].target.breathId = "claude.geloescht"; }],
+    ["keine Wochentage", (list) => { list[2].weekdays = []; }],
+    ["leerer Text", (list) => { list[2].message = ""; }],
+    ["Rückblick 48", (list) => { list[3].lookbackHours = 48; }],
+    ["doppelte Kennung", (list) => { list[3].id = list[2].id; }],
+  ];
+  for (const [label, mutate] of mutations) {
+    const doc = read("reminders.json");
+    mutate(doc.reminders);
+    assert.equal(typeof checkTranscript(doc), "string", `„${label}“ wurde nicht abgelehnt`);
   }
 });

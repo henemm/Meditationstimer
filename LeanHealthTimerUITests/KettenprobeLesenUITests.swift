@@ -20,9 +20,9 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
         let text: (weg: [String], wortlaut: String)?
     }
 
-    /// Befund (#262): `TranscriptBuilder.build` schickt weder Erinnerungen noch Stufenplaene. `overview`, `catalog` und `show` kennen sie
-    /// deshalb nicht, obwohl sie in der App stehen. Meldet die App eine dieser Arten, scheitert der Test: dann hier streichen.
-    private static let nichtGemeldet: Set<String> = ["reminder", "challenge"]
+    /// Befund (#262): `TranscriptBuilder.build` schickt noch keine Stufenplaene (kommt mit #267). `overview`, `catalog` und `show` kennen sie
+    /// deshalb nicht, obwohl sie in der App stehen. Meldet die App die Art, scheitert der Test: dann hier streichen.
+    private static let nichtGemeldet: Set<String> = ["challenge"]
 
     override func setUpWithError() throws {
         try super.setUpWithError()
@@ -73,7 +73,7 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
             try inhalt("exercise", uebung.input, uebungB, ["effect"]),
             try inhalt("program", programmEingabe, try bestelle(programm.tool, programmEingabe), ["description"]),
             try inhalt("breath", zazen.input, zazenB, ["description"]),
-            try inhalt("reminder", erinnerungEingabe, try bestelle(erinnerung.tool, erinnerungEingabe), nil),
+            try inhalt("reminder", erinnerungEingabe, try bestelle(erinnerung.tool, erinnerungEingabe), ["message"]),
             try inhalt("challenge", plan.input, try liefereAbHeute(plan), nil),
             try inhalt("tracker", frage.input, try liefere(frage), ["card", "text"]),
         ]

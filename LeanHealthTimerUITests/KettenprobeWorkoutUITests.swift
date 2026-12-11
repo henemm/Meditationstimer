@@ -384,6 +384,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
             XCTAssertNil(try lieferstatus(b.deliveryId)["note"], "\(paar.datei): angenommene Lieferung braucht keinen Hinweis")
         }
         pruefeProgramme(vorher + (try ([alt] + neue).map { try $0.name() }), "in der neuen App")
+        for paar in neue { XCTAssertTrue(sichtbar(karte(try paar.name(), "start")), "\(paar.datei): nicht zu sehen") }
         bild("Neue App: alle Programme")
         try pruefeStart(neue[0])
     }

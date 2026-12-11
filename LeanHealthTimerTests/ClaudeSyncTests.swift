@@ -250,7 +250,7 @@ final class ClaudeSyncTests: XCTestCase {
         let input = TranscriptBuilder.readCurrent(defaults: rig.defaults)
         let expected = TranscriptBuilder.build(sets: input.sets, presets: input.presets,
                                                claudeExercises: input.claudeExercises, log: input.log,
-                                               diary: input.diary, streaks: input.streaks, now: rig.clock.base)
+                                               diary: input.diary, streaks: input.streaks, reminders: input.reminders, now: rig.clock.base)
         let raw2 = await wire.bodies("transcript").first
         let sent = try XCTUnwrap(raw2)
         XCTAssertEqual(sent, expected, "gesendet wird genau, was TranscriptBuilder fuer diesen Bestand und dieses now baut")
@@ -869,6 +869,32 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertEqual(endeLeer, .done)
         let rawLeer = await wireLeer.bodies("transcript").first
         XCTAssertEqual((parse(try XCTUnwrap(rawLeer))["trackers"] as? [Any])?.count, 0, "Mit Gateway ohne Gewohnheiten: leere Liste")
+    }
+
+    // MARK: #262: Erinnerungen in der Abschrift
+
+    /// Verhalten (#262 AC-17): Eine eben angenommene Erinnerung steht im selben Abgleich in der gesendeten Abschrift. Ist die
+    /// gespeicherte Liste unlesbar, fehlt nur der Schluessel `reminders`; die Abschrift geht trotzdem hinaus.
+    func testAbschriftEnthaeltErinnerungenUnlesbareListeBlockiertNicht() async throws {
+        let item: Json = ["kind": "reminder", "itemId": "claude.abend-sitzen", "revision": 1, "title": "Abends sitzen",
+                          "message": "Zehn Minuten.", "time": "20:30", "weekdays": ["monday", "friday"], "lookbackHours": 12,
+                          "target": ["type": "meditation"] as Json]
+        let wire = SyncWire(claim: [claimAnswer(uid(262), items: [item]), .answer(204, Data())])
+        let rig = makeRig(wire)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let raw = await wire.bodies("transcript").first
+        let reminders = try XCTUnwrap(parse(try XCTUnwrap(raw))["reminders"] as? [Json], "Die Abschrift muss reminders tragen")
+        XCTAssertEqual(reminders.compactMap { $0["id"] as? String }, ["claude.abend-sitzen"])
+        XCTAssertEqual(reminders.first?["message"] as? String, "Zehn Minuten.")
+        XCTAssertEqual(reminders.first?["time"] as? String, "20:30")
+
+        rig.defaults.set(Data("kaputt".utf8), forKey: ClaudeStore.smartRemindersKey)
+        let zweites = await rig.sync.run()
+        XCTAssertEqual(zweites, .done)
+        let alle = await wire.bodies("transcript")
+        XCTAssertEqual(alle.count, 2, "Die unlesbare Liste blockiert die Abschrift")
+        XCTAssertNil(parse(try XCTUnwrap(alle.last))["reminders"], "Unlesbare Liste: Schluessel fehlt")
     }
 
     // MARK: AC-19

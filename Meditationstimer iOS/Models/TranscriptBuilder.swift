@@ -17,6 +17,7 @@ struct TranscriptInput {
     var log: [ClaudeApplyLogEntry] = []
     var diary: [SessionDiaryEntry] = []
     var streaks = TranscriptStreaks(meditation: .init(current: 0, longest: 0), workout: .init(current: 0, longest: 0))
+    var reminders: [SmartReminder]?   // #262: nil, wenn die Liste nicht lesbar war; blockiert die Abschrift nicht
     var unreadable = false
 }
 
@@ -52,7 +53,13 @@ enum TranscriptBuilder {
                                         workout: readStreak(StreakManager.workoutStreakKey, defaults))
         return TranscriptInput(sets: sets.list, presets: presets.list, claudeExercises: state.state.exercises,
                                log: state.state.log, diary: SessionDiary(defaults: defaults).entries(), streaks: streaks,
-                               unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+                               reminders: readReminders(defaults), unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+    }
+
+    /// #262: fehlend oder leer ergibt `[]` (wie `SmartReminderEngine`), unlesbar nil.
+    private static func readReminders(_ defaults: UserDefaults) -> [SmartReminder]? {
+        guard let data = defaults.data(forKey: ClaudeStore.smartRemindersKey), !data.isEmpty else { return [] }
+        return try? JSONDecoder().decode([SmartReminder].self, from: data)
     }
 
     /// R22: fehlend oder unlesbar ergibt 0/0 und blockiert nicht.
@@ -73,7 +80,8 @@ enum TranscriptBuilder {
 
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
-                      trackers: [Tracker]? = nil, calendar: Calendar = .current, now: Date) -> Data {
+                      trackers: [Tracker]? = nil, reminders: [SmartReminder]? = nil, calendar: Calendar = .current,
+                      now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -92,9 +100,14 @@ enum TranscriptBuilder {
             "history": ["sessions": sessions(diary, programs: ids(programs), breaths: ids(breaths), now: now),
                         "streaks": ["meditation": streak(streaks.meditation), "workout": streak(streaks.workout)]],
         ]
-        guard let trackers else { return encode(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
-        for window in [90, 30, 7, 0] {   // #267 AC-12: nur das Tagefenster der Gewohnheiten schrumpft, nie die Sitzungen
-            root["trackers"] = HabitTranscript.items(trackers, now: now, calendar: calendar, window: window)
+        let known = ReminderTranscript.Known(programs: ids(programs), breaths: ids(breaths), trackers: trackers ?? [])
+        let reminderItems = reminders.map { ReminderTranscript.items($0, known: known, calendar: calendar) }
+        // #267 AC-12: Wird es zu gross, schrumpft erst das Tagefenster der Gewohnheiten, dann entfallen die Erinnerungen (#262), dann die
+        // Gewohnheiten; die Sitzungen nie. Ohne Zugang (nil) fehlt der jeweilige Schluessel.
+        let steps: [(window: Int, reminders: Bool)] = [(90, true), (30, true), (7, true), (0, true), (0, false)]
+        for step in steps {
+            root["trackers"] = trackers.map { HabitTranscript.items($0, now: now, calendar: calendar, window: step.window) }
+            root["reminders"] = step.reminders ? reminderItems : nil
             let data = encode(root)
             if data.count < maxBytes { return data }
         }
