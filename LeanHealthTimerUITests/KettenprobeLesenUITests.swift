@@ -16,13 +16,9 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
     /// Ein gelieferter Inhalt: Art und Name, wie die Lesewerkzeuge sie nennen sollen, und die Felder, die Claude angegeben hat.
     private struct Inhalt {
         let art: String, name: String, eingabe: KetteJson, bestellung: Bestellung
-        /// Gelieferter Text, den `show` unveraendert zeigen soll: Weg im Bestand und Wortlaut; nil, wenn die App die Art nicht meldet.
-        let text: (weg: [String], wortlaut: String)?
+        /// Gelieferter Text, den `show` unveraendert zeigen soll: Weg im Bestand und Wortlaut.
+        let text: (weg: [String], wortlaut: String)
     }
-
-    /// Befund (#262): `TranscriptBuilder.build` schickt noch keine Stufenplaene (kommt mit #267). `overview`, `catalog` und `show` kennen sie
-    /// deshalb nicht, obwohl sie in der App stehen. Meldet die App die Art, scheitert der Test: dann hier streichen.
-    private static let nichtGemeldet: Set<String> = ["challenge"]
 
     override func setUpWithError() throws {
         try super.setUpWithError()
@@ -53,10 +49,10 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
 
     /// Liefert je Art einen Inhalt; ersetzt werden nur vergebene Kennungen und das Startdatum.
     private func liefereJeArt() throws -> [Inhalt] {
-        func inhalt(_ art: String, _ eingabe: KetteJson, _ b: Bestellung, _ weg: [String]?) throws -> Inhalt {
+        func inhalt(_ art: String, _ eingabe: KetteJson, _ b: Bestellung, _ weg: [String]) throws -> Inhalt {
             let name = try XCTUnwrap((eingabe["name"] ?? eingabe["title"]) as? String, "\(art) ohne Namen")
-            let text = try weg.map { weg in (weg, try XCTUnwrap(eingabe[weg.last ?? ""] as? String, "\(art) ohne \(weg)")) }
-            return Inhalt(art: art, name: name, eingabe: eingabe, bestellung: b, text: text)
+            let wortlaut = try XCTUnwrap(eingabe[weg.last ?? ""] as? String, "\(art) ohne \(weg)")
+            return Inhalt(art: art, name: name, eingabe: eingabe, bestellung: b, text: (weg, wortlaut))
         }
         let uebung = try KettenprobePaar("zusatz-s1-uebung-wandengel.json"), programm = try KettenprobePaar("zusatz-s1-programm-eigene-uebung.json")
         let zazen = try KettenprobePaar("s4-zazen-25.json"), erinnerung = try KettenprobePaar("s10-zazen-25-erinnerung.json")
@@ -74,7 +70,7 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
             try inhalt("program", programmEingabe, try bestelle(programm.tool, programmEingabe), ["description"]),
             try inhalt("breath", zazen.input, zazenB, ["description"]),
             try inhalt("reminder", erinnerungEingabe, try bestelle(erinnerung.tool, erinnerungEingabe), ["message"]),
-            try inhalt("challenge", plan.input, try liefereAbHeute(plan), nil),
+            try inhalt("challenge", plan.input, try liefereAbHeute(plan), ["description"]),
             try inhalt("tracker", frage.input, try liefere(frage), ["card", "text"]),
         ]
     }
@@ -113,28 +109,23 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
     /// `overview` zaehlt genau diese Inhalte als von Claude, alles andere unveraendert, und nichts wartet mehr.
     private func pruefeUebersicht(_ inhalte: [Inhalt], _ vorher: [String: [String: Int]]) throws {
         var erwartet = vorher
-        for i in inhalte where !Self.nichtGemeldet.contains(i.art) { erwartet[i.art]?["claude", default: 0] += 1 }
+        for i in inhalte { erwartet[i.art]?["claude", default: 0] += 1 }
         XCTAssertEqual(try zahlenJeArt(), erwartet, "overview zaehlt nicht genau die gelieferten Inhalte als von Claude")
         XCTAssertEqual(try gelesen("overview")["waiting"] as? Int, 0, "overview: es wartet noch etwas")
     }
 
-    /// `catalog` und `show` nennen jeden gemeldeten Inhalt mit vergebener Kennung, geliefertem Namen und geliefertem Text.
+    /// `catalog` und `show` nennen jeden Inhalt mit vergebener Kennung, geliefertem Namen und geliefertem Text.
     private func pruefeBestand(_ inhalte: [Inhalt]) throws {
         for i in inhalte {
             let liste = try XCTUnwrap(try gelesen("catalog", ["kind": i.art, "origin": "claude"])["items"] as? [KetteJson])
-            guard let text = i.text else {
-                XCTAssertTrue(Self.nichtGemeldet.contains(i.art) && liste.isEmpty, "\(i.art): App meldet die Art jetzt: \(liste)")
-                XCTAssertTrue(try werkzeug("show", ["id": i.bestellung.itemId]).isError, "\(i.art): show kennt den Inhalt jetzt")
-                continue
-            }
             XCTAssertEqual(liste.map { $0["id"] as? String }, [i.bestellung.itemId], "catalog \(i.art): Kennung")
             XCTAssertEqual(liste.map { $0["name"] as? String }, [i.name], "catalog \(i.art): Name")
             let gezeigt = try gelesen("show", ["id": i.bestellung.itemId]), eintrag = try XCTUnwrap(gezeigt["item"] as? KetteJson)
             XCTAssertEqual(gezeigt["kind"] as? String, i.art, "show: Art")
             XCTAssertEqual(eintrag["id"] as? String, i.bestellung.itemId, "show \(i.art): Kennung")
             XCTAssertEqual(eintrag["name"] as? String, i.name, "show \(i.art): Name")
-            let wert = text.weg.reduce(eintrag as Any?) { ($0 as? KetteJson)?[$1] }
-            XCTAssertEqual(wert as? String, text.wortlaut, "show \(i.art): \(text.weg.joined(separator: "."))")
+            let wert = i.text.weg.reduce(eintrag as Any?) { ($0 as? KetteJson)?[$1] }
+            XCTAssertEqual(wert as? String, i.text.wortlaut, "show \(i.art): \(i.text.weg.joined(separator: "."))")
             XCTAssertEqual((gezeigt["pending"] as? [KetteJson])?.count, 0, "show \(i.art): es wartet noch etwas")
         }
     }
