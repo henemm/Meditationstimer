@@ -289,7 +289,7 @@ final class HabitTranscriptTests: XCTestCase {
                 }()
                 noAlc = t
                 let name = try XCTUnwrap(a["level"] as? String, "\(art): level fehlt")
-                let stufe = try XCTUnwrap(try XCTUnwrap(t.levels).first { $0.localizedLabel == name || $0.labelKey == name || $0.key == name },
+                let stufe = try XCTUnwrap(try XCTUnwrap(t.levels).first { $0.key == name.lowercased() || $0.key == name },
                                           "\(art): NoAlc kennt die Stufe \(name) nicht")
                 logge(t, a["at"] as? String ?? "", value: stufe.id)
             } else if a["status"] as? String == "done" {

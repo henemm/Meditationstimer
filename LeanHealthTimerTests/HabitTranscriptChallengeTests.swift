@@ -101,8 +101,9 @@ final class HabitTranscriptChallengeTests: XCTestCase {
     }
 
     private func baue(trackers: [Tracker]?, plaene: [ClaudeStoredChallenge]?, minutes: HabitSourceLoader.Minutes? = nil,
-                      withoutHabits: Bool = false, diary: [SessionDiaryEntry] = [], now: String? = nil, calendar: Calendar = S.berlin) -> Data {
-        TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: diary, streaks: keineSerien,
+                      withoutHabits: Bool = false, diary: [SessionDiaryEntry] = [], now: String? = nil, calendar: Calendar = S.berlin,
+                      sets: [WorkoutSet] = []) -> Data {
+        TranscriptBuilder.build(sets: sets, presets: [], claudeExercises: [], log: [], diary: diary, streaks: keineSerien,
                                 trackers: trackers, challenges: plaene, minutes: minutes, withoutHabits: withoutHabits,
                                 calendar: calendar, now: date(now ?? jetzt))
     }
@@ -512,10 +513,12 @@ final class HabitTranscriptChallengeTests: XCTestCase {
         }
     }
 
-    private func sitzungen(_ n: Int, notiz: Int = 0) -> [SessionDiaryEntry] {
+    /// Mit `programId` sind es Workout-Einheiten mit Bewertung: nur sie tragen eine Notiz (bis 200 Zeichen) in die Abschrift.
+    private func sitzungen(_ n: Int, notiz: Int = 0, programId: String? = nil) -> [SessionDiaryEntry] {
         (0..<n).map { i in
-            SessionDiaryEntry(id: UUID(), startedAt: date("2026-12-09T10:00:00+01:00").addingTimeInterval(-600 - Double(i) * 900), kind: .meditation,
-                              programId: nil, durationSeconds: 600, completed: true, rating: nil,
+            SessionDiaryEntry(id: UUID(), startedAt: date("2026-12-09T10:00:00+01:00").addingTimeInterval(-600 - Double(i) * 900),
+                              kind: programId == nil ? .meditation : .workout,
+                              programId: programId, durationSeconds: 600, completed: true, rating: programId == nil ? nil : .right,
                               note: notiz > 0 ? String(repeating: "s", count: notiz) : nil)
         }
     }
@@ -577,11 +580,11 @@ final class HabitTranscriptChallengeTests: XCTestCase {
 
     /// Findet Sitzungen, bei denen die Abschrift ohne Gewohnheiten knapp unter der Grenze bleibt (mit `passtMit` Bytes zusaetzlich noch
     /// darunter) und mit `zuvielMit` Bytes zusaetzlich deutlich darueber liegt; sucht ueber Zahl und Notizlaenge der Sitzungen.
-    private func fuelleMitSitzungen(zuvielMit: Int, passtMit: Int, file: StaticString = #filePath, line: UInt = #line) -> [SessionDiaryEntry]? {
-        for notiz in [0, 60, 150] {
+    private func fuelleMitSitzungen(zuvielMit: Int, passtMit: Int, workout: WorkoutSet? = nil, file: StaticString = #filePath, line: UInt = #line) -> [SessionDiaryEntry]? {
+        for notiz in [0, 60, 150, 200] {
             for n in stride(from: 100, through: 1000, by: 20) {
-                let diary = sitzungen(n, notiz: notiz)
-                let b = baue(trackers: [], plaene: nil, diary: diary).count
+                let diary = sitzungen(n, notiz: notiz, programId: workout.map { "own." + $0.id.uuidString.lowercased() })
+                let b = baue(trackers: [], plaene: nil, diary: diary, sets: workout.map { [$0] } ?? []).count
                 if b + zuvielMit > Int(Double(grenze) * 1.08), b + passtMit < Int(Double(grenze) * 0.92) { return diary }
             }
         }
@@ -650,12 +653,15 @@ final class HabitTranscriptChallengeTests: XCTestCase {
             t.icon = String(repeating: "🙂", count: 16)
         }
         let i0 = groesse(HabitTranscript.items(alleTracker(), now: date(jetzt), calendar: S.berlin, window: 0))
-        guard let diary = fuelleMitSitzungen(zuvielMit: i0, passtMit: 0) else { return }
-        let root = try wurzel(baue(trackers: alleTracker(), plaene: grossePlaene(), diary: diary))
+        // Meditationssitzungen tragen keine Notiz in die Abschrift und kommen so nie ueber die Grenze: Workout-Einheiten mit Notiz fuellen auf.
+        let programm = WorkoutSet(name: "Fuellprogramm", emoji: "💪",
+                                  phases: [WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 10, exerciseId: "builtin.planke")], repetitions: 2)
+        guard let diary = fuelleMitSitzungen(zuvielMit: i0, passtMit: 0, workout: programm) else { return }
+        let root = try wurzel(baue(trackers: alleTracker(), plaene: grossePlaene(), diary: diary, sets: [programm]))
         XCTAssertNil(root["trackers"]); XCTAssertNil(root["challenges"])
         XCTAssertEqual(((root["history"] as? Json)?["sessions"] as? [Json])?.count, diary.count, "Sitzungen bleiben alle")
         pruefeVermerk(root, ["omitted": ["trackers", "challenges"]], "beides fehlt")
-        XCTAssertLessThan(baue(trackers: alleTracker(), plaene: grossePlaene(), diary: diary).count, grenze)
+        XCTAssertLessThan(baue(trackers: alleTracker(), plaene: grossePlaene(), diary: diary, sets: [programm]).count, grenze)
     }
 
     /// Verhalten (AC-19): Gab es keine Plaene, nennt der Vermerk keine; er nennt nur das Tagefenster (`trackersFrom`).
