@@ -4,17 +4,17 @@ type: feature
 created: 2026-12-10
 updated: 2026-12-11
 status: draft
-workflow: feat-267-d3-stufenplaene
+workflow: feat-267-d4-selbstfuellend
 issue: 267
 epic: 160
-step: S13e (vier Durchgänge)
+step: S13e (fünf Durchgänge)
 ---
 
 # S13e: Die App meldet den Stand der Gewohnheiten an Claude zurück (#267, Epic #160)
 
 Von Claude lieferbar: ja, unverändert (Karten, Zähler, Stufenpläne gibt es). Neu ist nur der Rückweg: Claude sieht, was aus den eigenen Lieferungen wurde. In der App ändert sich nichts Sichtbares.
 
-Grundlage: `DOCS/context/feat-267-rueckmeldung-gewohnheiten.md`, Abschnitt Analysis; dort gilt „Nach der Gegenprüfung“ samt den drei Schnitten vor dem Text darüber. Für D3 und D4 gilt der Abschnitt Analysis in `DOCS/context/feat-267-d3-stufenplaene.md`.
+Grundlage: `DOCS/context/feat-267-rueckmeldung-gewohnheiten.md`, Abschnitt Analysis; dort gilt „Nach der Gegenprüfung“ samt den drei Schnitten vor dem Text darüber. Für D3 gilt der Abschnitt Analysis in `DOCS/context/feat-267-d3-stufenplaene.md`, für D4 und D5 `DOCS/context/feat-267-d4-selbstfuellend.md`.
 
 ## Approval
 
@@ -89,6 +89,8 @@ Tage sind aufsteigend, eindeutig, höchstens 90 Tage alt. `fulfilled` folgt ders
 
 **Stufenpläne** (`challenges`, höchstens 20): Form wie heute. Ein Impuls darf zusätzlich `kind: question` tragen; die Frage steht dann in `text`, `question` ist daneben verboten. Ziel-Stufen melden nur Summen `goals {stage, met, of}`; `of` = vergangene Tage der Stufe einschließlich heute, `met` = genau die Tage, die der Reiter als erfüllt zeigt. Eine noch nicht begonnene Stufe hat keinen Eintrag, eine nicht lesbare auch nicht (AC-16).
 
+**Beendeter Stufenplan** (`ended`, freiwillig, D5): Tag, an dem der Plan vor seinem Ende beendet wurde (AC-23). Höchstens der UTC-Tag von `generatedAt` + 1; `progress` steht auf dem Stand dieses Tages.
+
 **Vermerk bei Kürzung** (`shortened`, freiwillig, D3): steht nur da, wenn der Abschrift etwas fehlt, und hat mindestens eines der beiden Felder.
 
 | Feld | Regel |
@@ -109,6 +111,10 @@ Was als fehlend genannt ist, darf nicht zugleich in der Abschrift stehen: `track
 - Neu `shortened` (D3): unverändert aus der Abschrift; fehlt es dort, fehlt es auch hier. Die Beschreibung des Werkzeugs sagt Claude, was es bedeutet: Tage davor sind unbekannt, nicht unerledigt.
 - Hat eine Gewohnheit in der Abschrift kein `progress`, fehlt `days` in ihrer Zeile (D3), statt als leere Liste wie „nichts getan“ auszusehen.
 
+- `challenges` bekommt `goalsMissing` (D4), nur wenn eine Ziel-Stufe keinen Eintrag in `goals` hat: je Stufe `stage` und `reason`. `notStarted`, wenn ihr erster Tag nach dem „heute“ des Dienstes liegt, sonst `unknown` (Minuten nicht lesbar oder Ziel-Gewohnheit gelöscht). `goals` bleibt, wie es ist.
+- `challenges` bekommt `ended` (D5), unverändert aus der Abschrift; `completed` rechnet dann mit diesem Tag statt mit „heute“.
+- Die Beschreibung des Werkzeugs erklärt `goals` (D4): `stage` zählt ab 0, `of` sind die vergangenen Tage der Stufe mit heute, `goalsMissing` heißt „noch nicht dran“ oder „unbekannt“, nie „nicht geschafft“; ab D5 auch `ended`.
+
 ## Sichtbarer Text (Zustimmungsseite des Dienstes)
 
 Die Seite sagt heute „Tracker-Einträge, Stimmung, Notizen … kann … nicht lesen“. Das stimmt danach nicht mehr. Neu, wörtlich:
@@ -118,7 +124,7 @@ Die Seite sagt heute „Tracker-Einträge, Stimmung, Notizen … kann … nicht 
 
 ## Acceptance Criteria
 
-AC-1 bis AC-10 tragen die Nummern aus dem Issue; AC-11 bis AC-16 sind aus der Analyse ergänzt, AC-17 und AC-18 aus der Gegenprüfung von D1 (dort N2 und N3; N3 heißt beim Tech Lead „AC-15“), AC-19 und AC-20 aus der von D2 (beim Tech Lead „AC-16 neu“ und „AC-17 neu“). (D1 bis D4 = Durchgang, in dem das Kriterium erfüllt wird.)
+AC-1 bis AC-10 tragen die Nummern aus dem Issue; AC-11 bis AC-16 sind aus der Analyse ergänzt, AC-17 und AC-18 aus der Gegenprüfung von D1 (dort N2 und N3; N3 heißt beim Tech Lead „AC-15“), AC-19 und AC-20 aus der von D2 (beim Tech Lead „AC-16 neu“ und „AC-17 neu“), AC-23 bis AC-26 aus der von D3 (AC-23, AC-24 und AC-25 heißen beim Tech Lead „AC-18“, „AC-19“ und „AC-22“). (D1 bis D5 = Durchgang, in dem das Kriterium erfüllt wird.)
 
 - **AC-1:** (Abschrift, D1 und D3, selbstfüllende Karten D4) GIVEN Gewohnheiten und Stufenpläne von Claude in der App WHEN die App ihre Abschrift baut THEN enthält sie je Gewohnheit Kennung, Name, Herkunft und die Tage nach der Tabelle oben, je Stufenplan Stufen, Starttag, Tagesstatus und Notizen, für Ziel-Stufen und Wochenrhythmus „x von y“; die von der App erzeugten Beispieldateien bestehen die Prüfung des Dienstes, und der Dienst prüft jede neue Regel mit je einem gültigen und einem ungültigen Beispiel.
 - **AC-2:** (jede Antwortart, D1 und D3, selbstfüllende Karten D4) GIVEN die im Liefer-Schema erlaubten Arten (Skala, Notiz, selbstfüllend, Zähler, Ja/Nein, Stufen, Wahrnehmen, Vermeiden, Impuls, Frage, Ziel) WHEN die Vollständigkeitsprüfung läuft THEN gibt es je Art ein Paar aus Lieferung, Antwort, erwartetem Ausschnitt der Abschrift und erwarteter Zeile im Rückblick, gelesen von App-Test und Dienst-Test; die Liste der Arten kommt aus `felder.json` und dem Liefer-Schema, eine neue Art ohne Paar macht die Prüfung rot.
@@ -128,7 +134,7 @@ AC-1 bis AC-10 tragen die Nummern aus dem Issue; AC-11 bis AC-16 sind aus der An
 - **AC-6:** (nur Antworten auf Claudes Gewohnheiten, D1) GIVEN eigene und eingebaute Gewohnheiten mit Einträgen WHEN die App ihre Abschrift baut THEN stehen dort nur Kennung, Name, Symbol, Art und Einstellungen, nie Einträge; der Dienst lehnt `card` oder `progress` an `own` und `builtin` ab; die versteckten Hilfs-Gewohnheiten der Stufenpläne tauchen nie auf. Begründung: gleiche Regel wie bei Programmen und Meditationen, und Claude braucht die Kennung, um ein Ziel darauf zu setzen.
 - **AC-7:** (ältere App und Grenzen, D1) GIVEN eine Abschrift ohne `trackers` und `challenges` WHEN sie am Dienst ankommt THEN wird sie angenommen und alle Antworten bleiben wie bisher, mit leerer Liste `trackers` im Rückblick; mehr als 50 Gewohnheiten, 20 Stufenpläne oder 90 Tage lehnt der Dienst ab, und jede Ablehnung nennt nur den Pfad, nie den Inhalt.
 - **AC-8:** (Datum, D1) GIVEN die feste Uhr der App steht auf einem anderen Tag als die echte WHEN eine Karte, ein Stufenplan-Tag oder ein Zähler beantwortet wird THEN tragen Eintrag, Abschrift und Rückblick den Tag der festen Uhr; bei Gewohnheiten mit eigenem Tagesbeginn gehört ein Eintrag vor dieser Stunde zum Vortag.
-- **AC-9:** (kein Falsch-Grün, D1 bis D4) GIVEN jede Kette aus AC-3 bis AC-5 WHEN derselbe Vergleich gegen einen absichtlich falschen Erwartungswert läuft THEN schlägt er nachweislich fehl; die Läufe haben keine stille Wiederholung, melden eine feste Testzahl ohne Übersprungene, und die Protokolle des letzten grünen Laufs liegen unter `DOCS/artifacts/feat-267-rueckmeldung-gewohnheiten/`.
+- **AC-9:** (kein Falsch-Grün, D1 bis D5) GIVEN jede Kette aus AC-3 bis AC-5 WHEN derselbe Vergleich gegen einen absichtlich falschen Erwartungswert läuft THEN schlägt er nachweislich fehl; die Läufe haben keine stille Wiederholung, melden eine feste Testzahl ohne Übersprungene, und die Protokolle des letzten grünen Laufs liegen unter `DOCS/artifacts/feat-267-rueckmeldung-gewohnheiten/`. Nach D5 läuft jede Kettenprobe-Klasse (Meditation, Workout, Gewohnheiten, Lesen und Rückweg, soweit vorhanden) einmal auf demselben eingecheckten Stand; je Klasse liegt das Rohprotokoll von App und Dienst mit einer Zeile zum Stand im Repo.
 - **AC-10:** (Datenschutz, D1, D3 und D4) GIVEN Einträge mit Auslöser, Ort, Uhrzeit und Notiz an einer Gewohnheit, die keine Karte ist, sowie Minuten aus Health WHEN die App ihre Abschrift baut THEN kommt nichts davon darin vor; hinaus geht nur, was im Abschnitt „Was hinausgeht“ steht, und die Zustimmungsseite sagt das wörtlich wie oben.
 - **AC-11:** (eine Einzelheit verdirbt nie alles, D1 und D3) GIVEN ein Name, Symbol, eine Stufe oder ein Stufenplan, den der Dienst ablehnen würde WHEN die App ihre Abschrift baut THEN bereinigt sie diese Einzelheit, ersetzt ein unzulässiges Symbol durch ein neutrales oder lässt nur diesen Eintrag weg; die Abschrift bleibt gültig und Meditation und Workout kommen an.
 - **AC-12:** (Größe, D1, Stufenpläne D3) GIVEN der größtmögliche Inhalt (50 Gewohnheiten, je 90 Tage mit längster Notiz, dazu 1000 Sitzungen) WHEN die App ihre Abschrift baut THEN bleibt sie unter der Grenze des Dienstes von 256 KiB, indem sie das Tagefenster der Gewohnheiten von 90 auf 30, 7 und zuletzt 0 Tage verkürzt; Sitzungen werden dafür nie gekürzt. Reicht auch das nicht, fehlen in dieser Abschrift zuerst die Stufenpläne (D3, das Tagefenster beginnt dann wieder bei 90) und zuletzt auch `trackers` ganz, damit Meditation und Workout ankommen.
@@ -139,9 +145,13 @@ AC-1 bis AC-10 tragen die Nummern aus dem Issue; AC-11 bis AC-16 sind aus der An
 - **AC-17:** (feste Testzahl, D2) GIVEN eine ganze Testklasse mit hinterlegtem Soll in `Scripts/kettenprobe.sh` (Rückweg-Klasse) WHEN der Lauf mehr oder weniger Tests ausführt als das Soll THEN endet er rot und nennt Soll und Ist, auch wenn alle gelaufenen Tests grün sind; Klassen ohne hinterlegtes Soll und Einzeltests werden gewertet wie bisher.
 - **AC-18:** (Ablehnung reißt nichts mit, D2, in D3 um Stufenpläne erweitert) GIVEN der Dienst lehnt eine Abschrift mit `trackers` oder `challenges` mit 400 ab WHEN der Abgleich läuft THEN sendet die App im selben Durchlauf genau einmal dieselbe Abschrift ohne beide nach, mit dem Vermerk aus AC-19, alles andere bleibt (auch `reminders`, falls vorhanden), sodass Meditation und Workout ankommen; ins Protokoll kommt nur Status und Grund, nie Inhalt; wird auch die zweite abgelehnt oder trägt die erste keines von beiden, endet der Durchlauf ohne weiteren Versuch, und andere Fehler (401, 5xx, kein Netz) lösen kein Nachsenden aus.
 - **AC-19:** (Kürzung sichtbar, D3) GIVEN die App kürzt ihre Abschrift wegen der Größe (AC-12) oder sendet nach einer Ablehnung ohne Gewohnheiten und Stufenpläne nach (AC-18) WHEN die Abschrift ankommt THEN trägt sie den Vermerk `shortened` und `history` zeigt ihn: ab welchem Tag die Antworten vollständig sind, oder was ganz fehlt; eine ungekürzte Abschrift trägt keinen Vermerk. Belegt mit einer von der App erzeugten Goldendatei, die der Dienst-Test prüft, und am Dienst mit je einem gültigen und ungültigen Beispiel je Regel.
-- **AC-20:** (Nachholen nach Netzfehler, D4) GIVEN eine Antwort wird ohne Netz gegeben und das Senden scheitert WHEN das Netz wieder da ist und der nächste Anstoß oder das nächste Öffnen kommt THEN steht diese Antwort am Dienst, ohne dass sie erneut gegeben werden muss.
-- **AC-21:** (Anstoß nach Health und Beenden, D4) GIVEN eine geöffnete, angemeldete App WHEN eine Einheit nach Health geschrieben ist, an der eine selbstfüllende Karte oder eine Ziel-Stufe hängt, oder ein Stufenplan beendet wird THEN zeigt der Rückblick binnen 30 Sekunden den neuen Stand, ohne Neustart; ein Durchlauf, der selbst eine Lieferung einspielt, löst dadurch keine Schleife aus.
-- **AC-22:** (Reiter unverändert, D3) GIVEN der Reiter und der Rückweg nutzen denselben Lader WHEN Ziel-Stufen und Wochenkarten angezeigt werden THEN zeigt der Reiter dasselbe wie vorher, belegt durch die unveränderten vorhandenen Tests dazu; ohne Ziel auf Minuten fragt die App Health für den Rückweg nicht ab.
+- **AC-20:** (Nachholen nach Netzfehler, D4) GIVEN eine Antwort wird ohne Netz gegeben und das Senden scheitert WHEN das Netz wieder da ist und der nächste Anstoß oder das nächste Öffnen kommt THEN steht diese Antwort am Dienst, ohne dass sie erneut gegeben werden muss; dasselbe gilt, wenn die Hintergrundzeit vor dem Senden abgelaufen ist und die App später geöffnet wird.
+- **AC-21:** (Anstoß nach Health D4, nach Beenden D5) GIVEN eine geöffnete, angemeldete App WHEN eine Einheit nach Health geschrieben ist, an der eine selbstfüllende Karte oder eine Ziel-Stufe hängt, oder ein Stufenplan beendet wird THEN zeigt der Rückblick binnen 30 Sekunden den neuen Stand, ohne Neustart; ein Durchlauf, der selbst eine Lieferung einspielt, löst dadurch keine Schleife aus.
+- **AC-22:** (Reiter unverändert, D3) GIVEN der Reiter und der Rückweg nutzen denselben Lader WHEN Ziel-Stufen und Wochenkarten angezeigt werden THEN zeigt der Reiter dasselbe wie vorher, belegt durch die unveränderten vorhandenen Tests dazu; ohne Ziel auf Minuten (Stufenplan oder Karte) fragt die App Health für den Rückweg nicht ab.
+- **AC-23:** (vorzeitig beendet, D5) GIVEN ein begonnener Stufenplan mit erledigten Tagen und Notizen WHEN Henning ihn vor dem letzten Tag beendet THEN zeigt der Rückblick ihn mit `ended` (Tag des Beendens), `completed` falsch und dem bis dahin erreichten Stand, auch an späteren Tagen unverändert, nicht als „nie geliefert“; in der App bleibt er verschwunden wie heute. Liefert Claude denselben Plan neu, zeigt der Rückblick nur den neuen. Belegt mit einer von der App erzeugten Goldendatei, die der Dienst prüft, und in der Kettenprobe.
+- **AC-24:** (Rückblick erklärt Ziel-Stufen, D4) GIVEN Stufenpläne mit einer noch nicht begonnenen, einer nicht lesbaren und einer lesbaren Ziel-Stufe WHEN Claude `history` liest THEN steht die lesbare in `goals`, die beiden anderen stehen mit `notStarted` und `unknown` in `goalsMissing`; hat jede Ziel-Stufe eine Summe oder gibt es keine, fehlt `goalsMissing`. Die Beschreibung des Werkzeugs erklärt `goals`, `stage` ab 0 und beide Gründe; ein Test prüft den Wortlaut.
+- **AC-25:** (gekürzte Abschrift der App am Dienst, D4) GIVEN zwei von der App gebaute, wegen der Größe gekürzte Abschriften, eine mit `trackersFrom`, eine mit `omitted` `trackerDays` WHEN sie über die echte Route des Dienstes gesendet werden THEN nimmt er beide an und `history` zeigt ihren Vermerk unverändert; der App-Test belegt, dass die App genau diese Dateien baut.
+- **AC-26:** (Abschluss in der Kette, D4) GIVEN ein Stufenplan, dessen letzte Stufe ein Ziel auf eine Gewohnheit ist WHEN am letzten Tag das Ziel noch offen ist, dann erreicht wird THEN ist `completed` erst falsch, dann wahr; GIVEN ein zweiter Plan, an dem nichts erledigt wird WHEN der Tag nach seinem letzten Tag kommt THEN zeigt der Rückblick `completed` wahr mit null erledigten Tagen.
 
 ## Was hinausgeht (AC-10)
 
@@ -151,29 +161,32 @@ AC-1 bis AC-10 tragen die Nummern aus dem Issue; AC-11 bis AC-16 sind aus der An
 
 ## Scope
 
-Vier Durchgänge, je Durchgang ein eigener Workflow-Lauf mit höchstens 250 Zeilen App-Code und 5 App-Dateien. D1 und D2 sind ausgeliefert. Der ursprüngliche D3 hätte 7 Dateien und bis 320 Zeilen gebraucht und ist deshalb geteilt. #267 schließt erst nach D4.
+Fünf Durchgänge, je Durchgang ein eigener Workflow-Lauf mit höchstens 250 Zeilen App-Code und 5 App-Dateien. D1 bis D3 sind ausgeliefert. Der ursprüngliche D3 und der um die Nachträge ergänzte D4 hätten je 7 Dateien gebraucht und sind deshalb geteilt. #267 schließt erst nach D5.
 
 | Durchgang | Inhalt | App-Code (Schätzung) |
 |---|---|---|
 | D1 | Vertrag, Prüfung, Rückblick und Zustimmungstext vollständig (auch für Stufenpläne); App sendet Gewohnheiten mit Antworten und Wochenstand (Skala, Notiz, Zähler, Ja/Nein, Stufen, Wahrnehmen, Vermeiden), Uhr, Größengrenze; Kettenprobe Karte, 3 von 3, Zurücknehmen, Ändern | 5 Dateien, ca. 230 |
 | D2 | Auslöser nach Antwort und Sitzung, Folgedurchlauf, Hintergrundzeit, aufsteigende Zeit, Nachsenden ohne `trackers`; feste Testzahl der Kettenprobe; Kettenprobe ohne Neustart | 3 Dateien, ca. 115 |
 | D3 | Vermerk bei Kürzung und fehlendes `days` am Dienst; App sendet Stufenpläne mit Impuls-, Frage- und Ziel-Tagen, gemeinsamer Lader mit dem Reiter, AC-16 je Ziel-Stufe, AC-18 erweitert, AC-19, AC-22; Kettenprobe bis zum letzten Tag | 5 Dateien, ca. +200/-35 |
-| D4 | Selbstfüllende Karten mit Wochenstand (AC-16), zweiter Anstoß nach dem Schreiben nach Health und nach „Challenge beenden“ (AC-21), Nachholen nach Netzfehler (AC-20) | 5 Dateien, ca. +90/-30 |
+| D4 | `goalsMissing` und Beschreibung am Dienst (AC-24); selbstfüllende Karten mit Wochenstand (AC-16), Anstoß nach dem Schreiben nach Health (AC-21), Nachholen nach Netzfehler (AC-20); Goldendateien mit Kürzung (AC-25); Kette bis zum Abschluss (AC-26) | 5 Dateien, ca. +75/-15 |
+| D5 | Vorzeitig beendeter Stufenplan im Rückblick (AC-23) samt Anstoß nach „Challenge beenden“ und nach Einheiten von der Uhr (AC-21); voller Lauf aller Kettenprobe-Klassen (AC-9) | 5 Dateien, ca. +60/-10 |
 
 ### Affected Files (App-Code)
 
 | File | Change Type | Description |
 |------|-------------|-------------|
 | `Meditationstimer iOS/Models/HabitTranscript.swift` | CREATE | Gewohnheiten und Stufenpläne der Abschrift, rein (D1, D3), selbstfüllende Karten (D4) |
-| `Meditationstimer iOS/Models/TranscriptBuilder.swift` | MODIFY | neue Listen einhängen, Größengrenze, Hilfen teilen (D1); Stufenpläne, Vermerk bei Kürzung (D3) |
-| `Meditationstimer iOS/Claude/ClaudeSync.swift` | MODIFY | Gewohnheiten lesen (D1), aufsteigende Zeit, Nachsenden ohne `trackers` (D2), Quellen laden, Stufenpläne, Nachsenden auch ohne `challenges` (D3) |
+| `Meditationstimer iOS/Models/TranscriptBuilder.swift` | MODIFY | neue Listen einhängen, Größengrenze, Hilfen teilen (D1); Stufenpläne, Vermerk bei Kürzung (D3); Minuten für Karten durchreichen (D4) |
+| `Meditationstimer iOS/Claude/ClaudeSync.swift` | MODIFY | Gewohnheiten lesen (D1), aufsteigende Zeit, Nachsenden ohne `trackers` (D2), Quellen laden, Stufenpläne, Nachsenden auch ohne `challenges` (D3); Minuten auch für Karten (D4); beendete Pläne (D5) |
 | `Meditationstimer iOS/Tracker/ChallengeTodayCard.swift` | MODIFY | `AppClock.now` statt echter Zeit (D1) |
 | `Services/TrackerManager.swift` | MODIFY | Standardzeitpunkt aus `AppClock.now` (D1) |
-| `Meditationstimer iOS/Claude/ClaudeSyncTrigger.swift` | CREATE | ein Beobachter, Sammelpause, Folgedurchlauf, Hintergrundzeit (D2); Anstoß nach Health und „Challenge beenden“ (D4) |
+| `Meditationstimer iOS/Claude/ClaudeSyncTrigger.swift` | CREATE | ein Beobachter, Sammelpause, Folgedurchlauf, Hintergrundzeit (D2); Anstoß nach Health (D4) und „Challenge beenden“ (D5) |
 | `Meditationstimer iOS/Meditationstimer_iOSApp.swift` | MODIFY | Auslöser verdrahten, Uhr übergeben (D1, D2) |
-| `Meditationstimer iOS/Services/HabitSourceLoader.swift` | CREATE | Minuten und Ziel-Gewohnheiten laden, aus dem Reiter herausgezogen (D3); selbstfüllende Karten (D4) |
-| `Meditationstimer iOS/Tabs/TrackerTab.swift` | MODIFY | nutzt den gemeinsamen Lader (D3, D4) |
+| `Meditationstimer iOS/Services/HabitSourceLoader.swift` | CREATE | Minuten und Ziel-Gewohnheiten laden, aus dem Reiter herausgezogen (D3) |
+| `Meditationstimer iOS/Tabs/TrackerTab.swift` | MODIFY | nutzt den gemeinsamen Lader (D3) |
 | `Services/HealthKitManager.swift` | MODIFY | Meldung nach erfolgreichem Schreiben (D4) |
+| `Meditationstimer iOS/Models/ClaudeStore.swift` | MODIFY | Beendete Pläne mit Tag aufheben (D5) |
+| `Meditationstimer iOS/PhoneMindfulnessReceiver.swift` | MODIFY | dieselbe Meldung nach dem Schreiben einer Einheit von der Uhr (D5) |
 
 ### Affected Files (Dienst, Vertrag, Tests; zählen nicht zur App-Grenze)
 
@@ -194,7 +207,7 @@ Vier Durchgänge, je Durchgang ein eigener Workflow-Lauf mit höchstens 250 Zeil
 
 ### Estimated Changes
 
-App-Code rund 650 Zeilen in vier Durchgängen, Dienst rund 150 Zeilen, je Durchgang höchstens 250 Zeilen App-Code.
+App-Code rund 700 Zeilen in fünf Durchgängen, Dienst rund 150 Zeilen, je Durchgang höchstens 250 Zeilen App-Code.
 
 ## Implementation Details
 
@@ -211,8 +224,15 @@ App-Code rund 650 Zeilen in vier Durchgängen, Dienst rund 150 Zeilen, je Durchg
    - **Ablauf eines Durchgangs:** Pläne lesen und den Bedarf als Werte bestimmen, Minuten laden, danach Pläne und Gewohnheiten neu holen, Zeitpunkt nehmen und ohne weitere Pause bauen. Nie ein Datenbank-Objekt über das Laden hinweg festhalten.
    - **Lader:** Die Abfrage ist als Parameter ersetzbar und unterscheidet „nicht lesbar“ von „nichts getan“. Zeitraum, Kalender und „heute“ gibt der Aufrufer vor.
    - **Verkleinern (AC-12, AC-19):** mit Stufenplänen Tagefenster 90, 30, 7, 0; dann ohne Stufenpläne 90, 30, 7, 0; dann ohne beides. Das Fenster gilt nur für Gewohnheiten, die Tage eines Stufenplans bleiben lückenlos.
-6. **Testmodus:** Ohne `uitest-service` bleibt der Abgleich in Tests still wie heute; auch der neue Auslöser.
-7. **Kettenprobe mit mehreren Tagen:** je Tag ein App-Start mit `uitest-now`, gleicher Speicher (`uitest-disk-store`), kein Reset dazwischen.
+6. **Selbstfüllende Karte (D4):**
+   - `card` ohne `text`, mit `answer {type: auto, goal}` und `rhythm`. Ein Tag gilt nach `WeekRhythm.sourceDays`, derselben Regel wie im Reiter; keine zweite.
+   - `days`: erfüllte Tage ab Ankunft der Karte, im Tagefenster, ohne Wert und Notiz. `week`: ganze laufende Woche wie im Reiter, also auch erfüllte Tage vor der Ankunft.
+   - Minuten-Ziel ohne lesbare Minuten oder gelöschte Ziel-Gewohnheit: `progress` fehlt ganz. Lesbar und leer: leere `days`, `met` 0.
+   - Der Bedarf an Minuten kommt aus Stufenplänen und Karten (je Karte ab Beginn der Woche ihres ersten gezeigten Tages), auch wenn gar kein Stufenplan gespeichert ist; er wird vor dem Laden als Wert bestimmt.
+   - Die Meldung nach dem Schreiben nach Health kommt nur bei Erfolg und stößt immer an, ohne Vorprüfung.
+7. **Beendeter Stufenplan (D5):** „Challenge beenden“ legt den Plan mit Tag in eine eigene gespeicherte Liste, die nur die Abschrift liest. Ein laufender Plan mit derselben Kennung hat Vorrang. Höchstzahl und 90-Tage-Frist wie bei laufenden Plänen; aufgeräumt wird beim Schreiben. War der Plan am Tag des Beendens schon abgeschlossen, bleibt `completed` wahr.
+8. **Testmodus:** Ohne `uitest-service` bleibt der Abgleich in Tests still wie heute; auch der neue Auslöser.
+9. **Kettenprobe mit mehreren Tagen:** je Tag ein App-Start mit `uitest-now`, gleicher Speicher (`uitest-disk-store`), kein Reset dazwischen.
 
 ## Test Plan
 
@@ -230,8 +250,16 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - [ ] Dienst D3 (AC-19): GIVEN Abschriften mit gültigem, widersprüchlichem und ohne Vermerk WHEN geprüft und im Rückblick gelesen THEN erscheint der Vermerk unverändert, wird mit Pfad abgelehnt oder fehlt.
 - [ ] App-Unit D3 (AC-12, AC-18, AC-19): GIVEN zu großer Inhalt oder Ablehnung mit 400 WHEN gekürzt oder nachgesendet wird THEN nennt der Vermerk genau das Fehlende; ungekürzt fehlt er.
 - [ ] App-Unit D3 (AC-16, AC-22): GIVEN lesbare, leere und nicht lesbare Minuten WHEN der Lader rechnet THEN Summe, 0 oder kein Eintrag, Gewohnheits-Ziele immer gewertet, keine Abfrage ohne Minuten-Ziel.
-- [ ] Kettenprobe D4 (AC-3, AC-21): GIVEN selbstfüllende Karte mit Wochenrhythmus WHEN eine Einheit endet, und WHEN ein Stufenplan beendet wird THEN neuer Stand im Rückblick ohne Neustart.
-- [ ] App-Unit D4 (AC-20): GIVEN Senden scheitert ohne Netz WHEN danach ein Anstoß mit Netz kommt THEN enthält die Abschrift die Antwort.
+- [ ] Kettenprobe D4 (AC-3): GIVEN neue selbstfüllende Karte mit Wochenrhythmus, Einheiten der Woche gelöscht, App neu gestartet, Rückblick nachweislich leer WHEN eine echte Stille-Einheit über eine Minute endet THEN stehen Tag und Wochenstand 1 von n binnen 30 Sekunden im Rückblick ohne Neustart; Gegenprobe mit falschem Wert scheitert.
+- [ ] Kettenprobe D4 (AC-26): GIVEN Plan mit Ziel-Stufe am Ende und Plan ohne Erledigung WHEN letzter Tag und Folgetag kommen THEN `completed` wie in AC-26.
+- [ ] App-Unit D4 (AC-21): GIVEN Auslöser ohne Tagebuch-Meldung WHEN die Meldung nach dem Schreiben nach Health kommt THEN genau ein Durchlauf. Die Kettenprobe allein belegt das nicht, weil das Tagebuch kurz vorher anstößt.
+- [ ] App-Unit D4 (AC-1, AC-2, AC-16): GIVEN Karte mit Minuten-Ziel und mit Gewohnheits-Ziel, Ankunft mitten in der Woche, lesbare, leere und nicht lesbare Minuten, gelöschtes Ziel WHEN die Abschrift gebaut wird THEN Tage ab Ankunft, Wochenstand gleich dem Reiter, leer oder kein `progress`.
+- [ ] App-Unit D4 (AC-16, AC-22): GIVEN kein Stufenplan, aber eine Karte mit Minuten-Ziel WHEN abgeglichen wird THEN genau eine Abfrage ab dem richtigen Tag; ohne Minuten-Ziel keine.
+- [ ] App-Unit D4 (AC-20): GIVEN Senden scheitert ohne Netz WHEN danach ein Anstoß mit Netz kommt, im selben Lauf und nach neuem Start THEN enthält die Abschrift die Antwort. Voraussichtlich schon vor der Umsetzung grün; das wird ausgewiesen.
+- [ ] App-Unit und Dienst D4 (AC-25): GIVEN Goldendateien mit `trackersFrom` und mit `trackerDays` WHEN die App sie baut und der Dienst sie über die echte Route bekommt THEN gleich, angenommen, Vermerk im Rückblick.
+- [ ] Dienst D4 (AC-24): GIVEN Pläne vor, in und nach der Ziel-Stufe, mit und ohne Summe WHEN `history` gelesen wird THEN `goalsMissing` je Fall, Wortlaut der Beschreibung.
+- [ ] Kettenprobe D5 (AC-21, AC-23): GIVEN begonnener Plan, der nachweislich im Rückblick steht WHEN er beendet wird THEN zeigt eine jüngere Abschrift ihn binnen 30 Sekunden mit `ended` und Stand.
+- [ ] App-Unit und Dienst D5 (AC-23): GIVEN beendete, neu gelieferte, abgelaufene und schon abgeschlossene Pläne WHEN gebaut und gelesen wird THEN wie in AC-23; Goldendatei vom Dienst angenommen.
 - [ ] App-Unit (AC-1, AC-2, AC-6, AC-10, AC-11, AC-12, AC-16): GIVEN Paare je Art und Grenzfälle WHEN die Abschrift gebaut wird THEN entspricht sie Feld für Feld der Erwartung; erzeugte Dateien werden vom Dienst-Test geprüft.
 - [ ] App-Unit (AC-14): GIVEN laufender Abgleich WHEN drei Anstöße kommen THEN genau ein weiterer Durchlauf und aufsteigende Zeitpunkte.
 - [ ] Dienst (AC-1, AC-2, AC-6, AC-7, AC-13): GIVEN gültige und ungültige Beispiele WHEN geprüft und im Rückblick gelesen THEN erwartete Zeile bzw. Ablehnung nur mit Pfad.
@@ -239,11 +267,11 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 
 ## Definition of Done
 
-- AC-1 bis AC-22 belegt durch Tests, je Durchgang zuerst rot, dann grün; Testzahl fest, keine Übersprungenen, keine stille Wiederholung.
+- AC-1 bis AC-26 belegt durch Tests, je Durchgang zuerst rot, dann grün; Testzahl fest, keine Übersprungenen, keine stille Wiederholung.
 - Prüfung des Vertrags (`Scripts/test-vertrag.sh`), Wirkungstabelle, alle Unit- und Dienst-Tests und die eigene Kettenprobe grün; die Kettenproben zu Meditation und Workout bleiben grün.
 - Je Durchgang ist der Dienst ausgeliefert und geprüft, bevor die App auf main geht.
 - Vertrag, Konzept und Zustimmungstext sind im selben Änderungssatz angepasst; Protokolle und Video der letzten grünen Kette liegen im Repo und sind im Issue eingebettet.
-- #267 wird erst nach D4 mit Belegen je Kriterium geschlossen.
+- #267 wird erst nach D5 mit Belegen je Kriterium geschlossen.
 
 ## Expected Behavior
 
@@ -256,10 +284,12 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - Wer Claude schon verbunden hat, sieht die geänderte Zustimmungsseite erst bei einer neuen Verbindung.
 - Bei sehr vielen Antworten kann der Rückblick weniger als 90 Tage zeigen (AC-12).
 - Wochenstände vergangener Wochen werden nicht eigens gemeldet; sie ergeben sich aus den Tagen.
-- Bis D4 fehlen selbstfüllende Karten im Rückblick, und der Stand einer Ziel-Stufe auf Minuten sowie das Beenden eines Stufenplans kommen erst mit dem nächsten Anstoß an.
+- Bis D5 verschwindet ein beendeter Stufenplan ohne Vermerk aus dem Rückblick, und das Beenden sowie Einheiten von der Uhr kommen erst mit dem nächsten Anstoß an.
+- Minuten-Ziele laufen in der Kettenprobe nur an der selbstfüllenden Karte (echte Einheit); Ziel-Stufen auf Minuten sind per Unit-Test belegt, weil ein mehrtägiger Plan Health-Einheiten an künftigen Tagen bräuchte.
+- Eine Meditation, die als Yoga-Training nach Health geht, zählt wie in der App nicht für ein Meditations-Ziel.
 - Darf die App nicht nach Health schreiben, gibt es keine Minuten; der Rückblick zeigt dann dasselbe wie die App.
 - Der Vermerk aus AC-19 gilt der Größe und dem Nachsenden. Gewohnheiten über 50, Stufenpläne über 20 und einzelne ungültige Einträge (AC-11) fehlen weiter ohne Vermerk.
-- „App sofort verlassen“ (AC-15) ist nur im Simulator belegt; die Wirkung auf dem Gerät prüft #241. Der gemeinsame Lauf aller vier Kettenproben-Klassen ist Abschlusskriterium von #230.
+- „App sofort verlassen“ (AC-15) ist nur im Simulator belegt; die Wirkung auf dem Gerät prüft #241.
 
 ## Changelog
 
@@ -267,3 +297,4 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - 2026-12-10: nach der unabhängigen Prüfung D1: Zustimmungstext nennt auch Symbol und Einstellungen (die App sendet sie), letzte Stufe der Größengrenze ergänzt
 - 2026-12-10: für D2 fortgeschrieben: AC-17 (feste Testzahl) und AC-18 (Nachsenden ohne `trackers`) aus der Gegenprüfung von D1; Auslöser genauer beschrieben; zweiter Anstoß nach Health nach D3 verschoben
 - 2026-12-11: für D3 fortgeschrieben: alter D3 in D3 und D4 geteilt; AC-16 je Ziel-Stufe genauer, AC-18 um Stufenpläne erweitert; neu AC-19 (Kürzung sichtbar), AC-20 (Nachholen nach Netzfehler), AC-21 (Anstoß nach Health und Beenden), AC-22 (Reiter unverändert)
+- 2026-12-11: für D4 fortgeschrieben (Gegenprüfung von D3): D4 in D4 und D5 geteilt; neu AC-23 (vorzeitig beendet), AC-24 (Ziel-Stufen erklärt), AC-25 (gekürzte Abschrift der App am Dienst), AC-26 (Abschluss in der Kette); voller Lauf aller Klassen mit Rohprotokoll nach D5; selbstfüllende Karte genauer

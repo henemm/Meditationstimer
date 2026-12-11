@@ -88,4 +88,12 @@ Alles zusammen bräuchte 7 App-Dateien (Grenze 5). Daher **D4** (selbstfüllende
 - App: „Challenge beenden“ legt den Rahmen mit Datum in eine eigene Liste (eigener Schlüssel in UserDefaults), der Reiter liest sie nie. Die Abschrift führt beide zusammen; ein laufender Plan mit derselben Kennung hat Vorrang. Stand eingefroren am Tag des Beendens; Frist und Höchstzahl wie bei laufenden Plänen, beim Schreiben aufräumen.
 - Vertrag: freiwilliges `ended` (Datum) am Stufenplan; Rückblick reicht es weiter, `completed` rechnet mit diesem Tag statt „heute“.
 - Datenbanksperre erlaubter Schlüssel am Dienst prüfen (Migration 010 war in D3 genau deshalb nötig).
-- Dateien: `ClaudeStore`, `HabitTranscript`, `ClaudeSync`, `ClaudeSyncTrigger`, dazu das Modell des gespeicherten Plans.
+
+### Nach der Gegenprüfung der D4-Analyse
+Dienst, Regel, Schleifenfreiheit und Kalender bestätigt. Übernommen:
+- Die Kettenprobe mit echter Einheit belegt den Anstoß nach Health nicht (das Tagebuch stößt kurz vorher an, die Minuten werden erst danach gelesen); der Beleg ist der Unit-Test mit der Meldung allein.
+- Zurücksetzen der Einheiten läuft nebenher: erst Start mit `uitest-seed-session` und `UITEST_SEED_RESET=1`, dann zweiter Start ohne dieses Argument, und „leer“ zählt erst bei einer jüngeren Abschrift. Einheit rund 70 s; `logMeditationAsYogaWorkout` muss aus sein.
+- `loadMinutes` endet heute ohne gespeicherten Stufenplan; der Bedarf der Karten braucht die Gewohnheiten vor dem Laden (nur Werte behalten).
+- Gelungene Tage einer Ziel-Gewohnheit ab Beginn der Woche des ersten gezeigten Tages rechnen.
+- Ziel-Minuten klemmt schon die Vorprüfung am Dienst auf 1 bis 180; die Karte nutzt dieselbe Umrechnung wie die Ziel-Stufe.
+- `PhoneMindfulnessReceiver` schreibt Einheiten der Uhr selbst nach Health, ohne Meldung. Das wird benutzt (Uhr schickt Einheiten ans iPhone), kommt als eine Zeile in D5, weil D4 schon 5 Dateien hat. D5-Dateien damit: `ClaudeStore`, `HabitTranscript`, `ClaudeSync`, `ClaudeSyncTrigger`, `PhoneMindfulnessReceiver`.
