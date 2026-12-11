@@ -52,6 +52,20 @@ erwarte "Code=64 nur noch in der Ausgabe von run-uitests.sh" 1 "still wiederholt
 erwarte "Ausgabe mit nur einem Versuch" 0 "BESTANDEN" "$OK" "$(log runner1 "  VERSUCH 1/2\n  ALLE TESTS BESTANDEN\n")"
 erwarte "fehlendes Protokoll" 1 "kein Testprotokoll" "$TMP/gibt-es-nicht"
 
+# --- #262 N2: feste Testzahl je Klasse ---
+# zahl_log <n>: ein voll grünes Protokoll mit n Tests
+zahl_log() { log "n$1" "\t Executed $1 tests, with 0 failures (0 unexpected) in 9.0 (9.1) seconds\n** TEST SUCCEEDED **\n"; }
+W=$(soll_tests KettenprobeWorkoutUITests 2>/dev/null); W=${W:-4}
+erwarte "ganze Klasse mit genau der Sollzahl" 0 "Ergebnis: BESTANDEN" "$(zahl_log "$W")" "" KettenprobeWorkoutUITests/
+erwarte "eine Prüfung weniger als Soll" 1 "Testzahl von KettenprobeWorkoutUITests: Soll $W, Ist $((W-1))" "$(zahl_log $((W-1)))" "" KettenprobeWorkoutUITests/
+erwarte "eine Prüfung mehr als Soll" 1 "Testzahl von KettenprobeWorkoutUITests: Soll $W, Ist $((W+1))" "$(zahl_log $((W+1)))" "" KettenprobeWorkoutUITests/
+erwarte "ganze Klasse ohne Soll" 1 "keine Testzahl hinterlegt" "$(zahl_log 4)" "" KettenprobeGibtEsNichtUITests/
+erwarte "Einzeltest hat kein Soll" 0 "Ergebnis: BESTANDEN" "$(zahl_log 1)" "" KettenprobeWorkoutUITests/testEins
+for k in $(testklassen); do
+  ist=$(grep -cE '^[[:space:]]*func test' "LeanHealthTimerUITests/$k.swift"); soll=$(soll_tests "$k" 2>/dev/null)
+  [ -n "$soll" ] && [ "$soll" = "$ist" ]; check "Soll von $k entspricht der Datei" $? "Soll „${soll}“, in der Datei $ist"
+done
+
 # --- #260 AC-27: Belegname, Pflicht zum Video ---
 # name_ist <filter> <erwarteter Belegname>
 name_ist() {

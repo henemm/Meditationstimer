@@ -13,7 +13,7 @@
 # der Aufrufer nimmt sie NICHT. Zeitgrenze und Wartezeit gelten je Klasse; zwischen zwei Klassen sind die Sperren frei.
 # Belege unter DOCS/artifacts/s13-kettenprobe-230: je Klasse „kettenprobe-<bereich>“, Einzeltest „kettenprobe-teil“.
 #
-# Exit 0: mindestens ein Test, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, bei ganzer Klasse mit Video.
+# Exit 0: mindestens ein Test, bei ganzer Klasse genau die Zahl aus soll_tests, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, bei ganzer Klasse mit Video.
 # Exit 1: Tests nicht bestanden. 2: falscher Aufruf oder Aufbau gescheitert. 3: Tests grün, aber das Video fehlt.
 # Ohne Angabe: 0 nur, wenn jede Klasse besteht; sonst der schwerste Befund (1 vor 2 vor 3).
 set -uo pipefail
@@ -27,10 +27,21 @@ genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
 
 # --- Auswertung (ohne Simulator prüfbar: Tests/release/test-kettenprobe-auswertung.sh) ---------------------------------
 
-# auswerten <xcuitest-log> [<ausgabe von run-uitests.sh>] → 0 nur bei vollem Grün.
+# soll_tests <klasse>: feste Testzahl (#262, N2), eine Zeile je Klasse; leer und 1, wenn keine hinterlegt ist.
+# Wer einen Test ergänzt oder streicht, ändert hier die Zahl (Prüfung: Tests/release/test-kettenprobe-auswertung.sh).
+soll_tests() {
+  case "$1" in
+    KettenprobeGewohnheitenUITests) echo 9 ;;
+    KettenprobeMeditationUITests) echo 10 ;;
+    KettenprobeWorkoutUITests) echo 4 ;;
+    *) return 1 ;;
+  esac
+}
+
+# auswerten <xcuitest-log> [<ausgabe von run-uitests.sh> [<filter>]] → 0 nur bei vollem Grün, bei „Klasse/“ nur mit der Sollzahl.
 # Die zweite Datei ist nötig, weil run-uitests.sh nach „Code=64“ neu startet und dabei das erste Protokoll überschreibt.
 auswerten() {
-  local log="$1" ausgabe="${2:-}" zeile="" n=0 s=0 f=0 gruen=nein code64=nein urteil=0
+  local log="$1" ausgabe="${2:-}" klasse="${3:-}" zeile="" n=0 s=0 f=0 gruen=nein code64=nein urteil=0 soll="" zahl_befund=""
   if [ ! -f "$log" ]; then
     echo "Ergebnis: NICHT BESTANDEN, kein Testprotokoll ($log)"
     return 1
@@ -44,10 +55,18 @@ auswerten() {
   if [ -n "$ausgabe" ] && [ -f "$ausgabe" ] && LC_ALL=C grep -aqE 'Code=64|VERSUCH 2/2' "$ausgabe"; then code64=ja; fi
 
   [ "$n" -ge 1 ] && [ "$s" -eq 0 ] && [ "$f" -eq 0 ] && [ "$gruen" = ja ] && [ "$code64" = nein ] || urteil=1
+  case "$klasse" in
+    */)
+      klasse="${klasse%/}"
+      if ! soll=$(soll_tests "$klasse"); then zahl_befund="Befund: Für $klasse ist keine Testzahl hinterlegt (soll_tests in kettenprobe.sh)."
+      elif [ "$n" -ne "$soll" ]; then zahl_befund="Befund: Testzahl von $klasse: Soll $soll, Ist $n."; fi ;;
+  esac
+  [ -z "$zahl_befund" ] || urteil=1
   echo "Executed $n tests, $s übersprungen, $f fehlgeschlagen; TEST SUCCEEDED: $gruen; Code=64: $code64"
   [ "$n" -ge 1 ] || echo "Befund: Es lief kein einziger Test (Filter oder Start prüfen)."
   [ "$s" -eq 0 ] || echo "Befund: Übersprungene Tests gelten als Fehlschlag."
   [ "$code64" = nein ] || echo "Befund: „Code=64“, run-uitests.sh hat den Lauf still wiederholt; er gilt als fehlgeschlagen."
+  [ -z "$zahl_befund" ] || echo "$zahl_befund"
   if [ "$urteil" -eq 0 ]; then echo "Ergebnis: BESTANDEN"; else echo "Ergebnis: NICHT BESTANDEN"; fi
   return "$urteil"
 }
@@ -265,7 +284,7 @@ fahrt_ablauf() {
   cp "$XCUITEST_LOG" "$ziel/$name-xcuitest.log" 2>/dev/null || true
 
   LC_ALL=C grep -aE ': error: ' "$XCUITEST_LOG" 2>/dev/null | cut -c1-300 | head -20
-  auswerten "$XCUITEST_LOG" "$ziel/$name-lauf.log" || code=1
+  auswerten "$XCUITEST_LOG" "$ziel/$name-lauf.log" "$filter" || code=1
   if [ "$zeit" != ok ]; then echo "Befund: Zeitgrenze von $grenze Minuten überschritten, Lauf abgebrochen."; code=1; fi
   if ! kill -0 "$dienst_pid" 2>/dev/null; then echo "Befund: Der Prüfdienst ist während des Laufs ausgestiegen."; code=1; fi
   if video_pruefen "$video"; then video_verkleinern "$video"; echo "Video: $video"
