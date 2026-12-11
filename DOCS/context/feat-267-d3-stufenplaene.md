@@ -48,3 +48,59 @@ Danach: Abschlusskommentar an #267 mit Beleg je Kriterium AC-1 bis AC-18, Issue 
 - **Auswahl über 50:** Ziel-Gewohnheiten der Stufenpläne zwischen „von Claude“ und NoAlc einordnen (Spec, Implementation Details 2).
 - **Zweiter Anstoß:** Meldung nach erfolgreichem Schreiben in `HealthKitManager`, beobachtet von `ClaudeSyncTrigger`. „Challenge beenden“ über `claudeStoreDidChange` nur, wenn keine Schleife entsteht (ein Durchlauf mit Lieferung meldet dasselbe).
 - **Dateien:** HabitSourceLoader (neu), HabitTranscript, TranscriptBuilder, ClaudeSync, TrackerTab, dazu je wenige Zeilen HealthKitManager und ClaudeSyncTrigger. Das sind 7 statt 4 bis 5; Analyse muss zuschneiden oder begründen.
+
+## Analysis
+
+### Type
+Feature (Durchgang 3 der freigegebenen Spec #267), nach unabhängiger Gegenprüfung des Entwurfs.
+
+### Ziel vor Ticket
+Bereich Gewohnheiten, Baustein Rückweg. Vorhanden: Dienst, Vertrag, Beispielpaare, Antworten auf Karten, Auslöser. Echter Unterschied: Stufenpläne, Ziel-Stufen und selbstfüllende Karten meldet die App noch nie. Von Claude lieferbar: ja, unverändert.
+
+### Zuschnitt
+Alles zusammen: 7 App-Dateien und 225 bis 320 Zeilen; erlaubt sind 5 und 250. Daher zwei Durchgänge, #267 schließt nach D4:
+
+| | Inhalt | App-Dateien | App-Zeilen |
+|---|---|---|---|
+| **D3** | Stufenpläne mit Impuls-, Frage- und Ziel-Tagen, gemeinsamer Lader, AC-16 je Ziel-Stufe, AC-18 erweitert, AC-19 (Dienst zuerst) | HabitSourceLoader (neu), HabitTranscript, TranscriptBuilder, ClaudeSync, TrackerTab | +200/-35 |
+| **D4** | Selbstfüllende Karten (AC-16 Wochenstand), zweiter Anstoß nach dem Schreiben nach Health, Anstoß nach „Challenge beenden“, AC-20 | HabitTranscript, HabitSourceLoader, TrackerTab, HealthKitManager, ClaudeSyncTrigger | +90/-30 |
+
+### Entscheidungen
+
+1. **Reihenfolge in `ClaudeSync.pass`:** Pläne lesen, Bedarf als Werte bestimmen (gibt es Minuten-Ziele, ab welchem Tag) → Minuten laden (`await`) → danach Pläne und Gewohnheiten **neu** holen, `now` und `stamp` nehmen und ohne weiteres `await` bauen. Nie ein SwiftData-Objekt über das `await` halten.
+2. **Lader `HabitSourceLoader`:** Minutenabfrage als Parameter ersetzbar; Rohwert `[Date: DayMinutes]?`, nil = nicht lesbar, leer = nichts getan. Zeitraum, Kalender und „heute“ kommen vom Aufrufer. Keine Abfrage ohne Minuten-Ziel. Auswertung als reine Funktionen: Vereinigung je Plan für den Reiter, Summe je Ziel-Stufe für den Rückweg.
+3. **Reiter bleibt gleich:** gleiche Zeiträume, gleiche Auslösung, Abbruchprüfung nach dem Laden; nil heißt dort „offen“, Gewohnheits-Ziele werden trotzdem gewertet.
+4. **Lesbarkeit je Ziel-Stufe:** Meditation und Workout hängen an den Minuten, Gewohnheits-Ziele nicht. Nicht lesbar oder Ziel-Gewohnheit gelöscht → der `goals`-Eintrag dieser Stufe fehlt, nie 0. Nicht begonnene Stufe: kein Eintrag.
+5. **`met`/`of`:** `of` = vergangene Tage der Stufe einschließlich heute (Spec); `met` genau die Tage, die der Reiter als erfüllt zeigt. Keine zweite Tagesregel für den Rückweg.
+6. **Tage:** nur aus Impuls-Stufen, nach Kalendertag; Einträge an Ziel-Tagen zählen nicht; Notiz nur an erledigten Tagen.
+7. **Auswahl der Pläne:** Pläne, deren letzter Tag mehr als 90 Tage zurückliegt, werden weder geladen noch gemeldet; von mehr als 20 bleiben die mit dem spätesten Starttag.
+8. **Ungültiger Plan:** Summe aus `stageDays` und Anzahl `impulses` passt nicht, Stufe ist nicht einheitlich, Ziel fehlt, Text leer → nur dieser Plan entfällt. Zu lange oder unzulässige Nebentexte werden bereinigt.
+9. **Größe (AC-12):** Das Tagefenster gilt nur für Gewohnheiten (Tage der Pläne müssen lückenlos sein). Versuche: mit Plänen 90, 30, 7, 0; ohne Pläne 90, 30, 7, 0; ohne beides. Sitzungen nie gekürzt.
+10. **AC-19 Kürzung sichtbar** („AC-16 neu“ im Kommentar der Gegenprüfung; Nummer war vergeben): freiwilliges Feld `shortened`, nur wenn etwas fehlt: `trackersFrom` (Tag, ab dem die Antworten vollständig sind) und `omitted` (`trackers`, `challenges`). `history` gibt es weiter. Gilt auch für das Nachsenden. Vertrag und Dienst zuerst ausliefern und prüfen, dann die App.
+11. **AC-18 erweitert:** Nachsenden bei 400 ohne `trackers` und ohne `challenges`, alles andere bleibt (auch `reminders` aus #262), mit Vermerk aus AC-19.
+12. **`progress` fehlt (D4, Dienst schon in D3):** `history` zeigt heute `days: []`, was wie „nichts getan“ aussieht; `days` entfällt dann.
+13. **Auswahl über 50 Gewohnheiten:** Ziel-Gewohnheiten der Pläne nach „von Claude“, vor NoAlc.
+14. **Selbstfüllende Karte (D4):** `card` ohne `text`; Tage erst ab Ankunft der Karte; nicht lesbar → `progress` fehlt ganz.
+15. **AC-20 Nachholen nach Netzfehler** („AC-17 neu“, D4): Test, voraussichtlich ohne App-Code.
+16. Kein eigener Wiederholungslauf aller vier Kettenproben-Klassen (Abschluss in #230 und S14).
+
+### Gegenprüfung: nicht übernommen
+- „Verweigerter Lesezugriff ergibt 0“: Die Abfrage liest nur eigene Einheiten der App, und eigene Einheiten bleiben lesbar. Ist das **Schreiben** nach Health verweigert, gibt es keine Minuten; der Rückblick zeigt dann dasselbe wie die App. Bekannte Grenze, in die Spec.
+- Zeitgrenze um die Abfrage, eigene Tagesregel für Vermeiden: zusätzliche Regeln ohne belegten Fall.
+
+### Alternative (verworfen)
+Anzeigewerte aus dem Reiter übernehmen statt eines eigenen Laders: spart eine Datei, meldet aber nur, wenn der Reiter offen war, und macht aus „nicht lesbar“ eine 0 (AC-16). Keine ADR betroffen.
+
+### Weitere Dateien in D3 (zählen nicht zur App-Grenze)
+`Contracts/transcript/transcript-v2.schema.json` samt Beispielen, `server/src/transcripts.ts`, `server/src/history.ts`, `DOCS/vertrag/lieferformat.md`, `openspec/specs/integrations/claude-rueckblick.md`; Tests `HabitTranscriptTests` (`offenBisD3` nur noch `auto`), neue `HabitSourceLoaderTests`, `ClaudeSyncTests`, `RueckwegGewohnheitenUITests`, feste Testzahl in `Scripts/kettenprobe.sh`.
+
+### Scope Assessment
+- Files: 5 App-Dateien
+- Estimated LoC: +200/-35 App, Dienst rund 25
+- Risk Level: MEDIUM (Anzeige des Reiters hängt am herausgezogenen Lader; vorhandene Ketten zu Ziel-Stufe und Wochenkarte sichern sie)
+
+### Dependencies
+`ChallengeProgress`, `ChallengeSource`, `WeekRhythm`, `Tracker.successDays` werden nur genutzt. #262 (Feld `reminders`) ändert `ClaudeSync.swift` und `TranscriptBuilder.swift` mit; wer später ausliefert, führt zusammen.
+
+### Open Questions
+- keine (Produkt). Die Fortschreibung der Spec (Zuschnitt, AC-18 bis AC-20) läuft über Spec-Phase und Freigabe.
