@@ -1,11 +1,8 @@
-Stand: 92ed2ef284ff5acf6ec6ca1654a01d73b2e9cdbb plus Arbeitsstand
-Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:63856, höchstens 90 Minuten
-Scripts/kettenprobe.sh: child setpgid (71029 to 71029): Operation not permitted
-Scripts/kettenprobe.sh: child setpgid (72283 to 72283): Operation not permitted
+Stand: 5840dcfda4e028c5fc9abe2b74c0796805b7040a plus Arbeitsstand
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:49629, höchstens 90 Minuten
 Executed 7 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
 Ergebnis: BESTANDEN
-Video verkleinert: 403 MB → 7 MB
+Video verkleinert: 344 MB → 7 MB
 Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
 Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
-Scripts/kettenprobe.sh: child setpgid (74640 to 74640): Operation not permitted
-Ende Fr. 11 Dez. 2026 08:06:48 CET EXIT=0
+Ende Fr. 11 Dez. 2026 08:52:08 CET EXIT=0
