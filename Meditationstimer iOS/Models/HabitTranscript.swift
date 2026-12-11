@@ -16,12 +16,14 @@ enum HabitTranscript {
     private static let maxItems = 50
     private static let neutralSymbol = "⭐️"
 
-    /// Hoechstens 50 Gewohnheiten: von Claude, dann NoAlc, dann der Rest, je Gruppe in Anzeigereihenfolge.
+    /// Hoechstens 50 Gewohnheiten: von Claude, dann Ziele der `plans`, dann NoAlc, dann der Rest, je Gruppe in Anzeigereihenfolge.
     /// `window` = Tage einschliesslich heute; 0 = `progress.days` ist leer.
-    static func items(_ trackers: [Tracker], now: Date, calendar: Calendar, window: Int) -> [[String: Any]] {
+    static func items(_ trackers: [Tracker], plans: [ClaudeStoredChallenge] = [], now: Date, calendar: Calendar, window: Int) -> [[String: Any]] {
+        let goalIds = Set(plans.flatMap(\.impulses).compactMap(\.goal?.trackerId))
+        let goals = Set(goalIds.compactMap { HabitSourceLoader.goalTracker($0, in: trackers)?.id })
         let ranked = trackers.filter { $0.isActive && $0.challengeItemId == nil }.map { t in
             let origin = t.claudeOrigin
-            return (tracker: t, origin: origin, rank: origin != nil ? 0 : TrackerDayEntries.isNoAlc(t) ? 1 : 2)
+            return (tracker: t, origin: origin, rank: origin != nil ? 0 : goals.contains(t.id) ? 1 : TrackerDayEntries.isNoAlc(t) ? 2 : 3)
         }
         let sorted = ranked.sorted {
             $0.rank != $1.rank ? $0.rank < $1.rank : TrackerDayEntries.isOrderedBefore($0.tracker, $1.tracker)
@@ -30,9 +32,78 @@ enum HabitTranscript {
         return Array(Rules.unique(items).prefix(maxItems))
     }
 
+    // MARK: - Stufenplaene von Claude (D3)
+
+    /// Gemeldete Plaene nach Starttag und Kennung: gueltig (AC-11), letzter Tag hoechstens 90 Tage her, hoechstens 20 mit dem spaetesten Starttag.
+    static func reportable(_ plans: [ClaudeStoredChallenge], now: Date, calendar: Calendar) -> [ClaudeStoredChallenge] {
+        var seen = Set<String>()
+        let current = plans.filter { plan in
+            guard frame(plan) != nil, let start = ChallengeProgress.startDay(from: plan.startDate, calendar: calendar),
+                  let limit = calendar.date(byAdding: .day, value: plan.impulses.count - 1 + 90, to: start) else { return false }
+            return limit >= calendar.startOfDay(for: now)
+        }
+        return current.sorted { ($0.startDate, $0.claude.itemId) < ($1.startDate, $1.claude.itemId) }   // JJJJ-MM-TT
+            .filter { seen.insert($0.claude.itemId).inserted }.suffix(20)
+    }
+
+    static func challenges(_ plans: [ClaudeStoredChallenge], trackers: [Tracker], minutes: HabitSourceLoader.Minutes?, now: Date, calendar: Calendar) -> [[String: Any]] {
+        reportable(plans, now: now, calendar: calendar).compactMap { plan in
+            let goals = HabitSourceLoader.stageSums(plan, minutes: minutes, trackers: trackers, today: now, calendar: calendar)
+                .map { ["stage": $0.stage, "met": $0.met, "of": $0.of] }
+            var item = frame(plan)
+            item?["progress"] = Rules.compact(["days": days(plan, trackers, now: now, calendar: calendar),
+                                               "goals": goals.isEmpty ? nil : goals, "extendedBy": 0])
+            return item
+        }
+    }
+
+    /// Plan ohne Fortschritt; nil = dieser Plan entfaellt (AC-11).
+    private static func frame(_ plan: ClaudeStoredChallenge) -> Item? {
+        let ranges = HabitSourceLoader.stages(plan), stages = ranges.compactMap { stage(plan.impulses[$0]) }
+        guard (1...6).contains(ranges.count), stages.count == ranges.count, let title = Rules.clean(plan.title, 40),
+              var item = Rules.meta(UUID(), plan.claude, adapted: false) else { return nil }
+        item["why"] = nil
+        item.merge(Rules.compact(["title": title, "symbol": symbol(plan.symbol), "description": Rules.clean(plan.description, 500, lines: true),
+                                  "startDate": plan.startDate, "stages": stages])) { $1 }
+        return item
+    }
+
+    /// Stufe nur aus Impulsen und Fragen oder nur aus demselben Ziel; sonst nil.
+    private static func stage(_ days: ArraySlice<ClaudeChallenge.Impulse>) -> Item? {
+        let impulses = days.compactMap(impulse), goals = days.compactMap(goal)
+        if impulses.count == days.count { return ["days": days.count, "content": ["type": "impulses", "impulses": impulses] as Item] }
+        guard goals.count == days.count, Set(goals).count == 1 else { return nil }
+        return ["days": days.count, "content": ["type": "goal", "goal": goals[0]] as Item]
+    }
+
+    private static func impulse(_ i: ClaudeChallenge.Impulse) -> Item? {
+        guard i.kind != .goal, let text = Rules.clean(i.text, 300, lines: true) else { return nil }
+        return Rules.compact(["text": text, "moment": i.moment.rawValue, "kind": i.kind == .question ? "question" : nil,
+                              "question": i.kind == .question ? nil : Rules.clean(i.question, 120)])
+    }
+
+    /// Ziel ohne den Namen der Gewohnheit (AC-10).
+    private static func goal(_ i: ClaudeChallenge.Impulse) -> [String: AnyHashable]? {
+        guard i.kind == .goal, let g = i.goal else { return nil }
+        if g.source == .tracker { return g.trackerId.flatMap(Rules.validId).map { ["type": "tracker", "trackerId": $0] } }
+        return g.minutes.map { ["type": g.source.rawValue, "minutes": Rules.clamp($0, 1, 180)] }
+    }
+
+    /// Begonnene Tage der Impuls-Stufen aus den Antworten im versteckten Tracker; Notiz nur an erledigten Tagen.
+    private static func days(_ plan: ClaudeStoredChallenge, _ trackers: [Tracker], now: Date, calendar: Calendar) -> [Item] {
+        let logs = trackers.filter { $0.challengeItemId == plan.claude.itemId }.flatMap(\.logs).sorted { $0.timestamp < $1.timestamp }
+        let answers = Dictionary(grouping: logs) { calendar.startOfDay(for: $0.timestamp) }
+        let progress = ChallengeProgress.compute(startDate: plan.startDate, days: plan.impulses.count, impulseCount: 0,
+                                                 entryDays: Set(answers.keys), today: now, calendar: calendar)
+        return zip(progress?.dayList ?? [], plan.impulses).filter { $1.kind != .goal }.map { day, _ in
+            let note = Rules.clean(ChallengeProgress.normalizedNote(answers[day.date]?.last?.note), 300)
+            return Rules.compact(["date": dayText(day.date, calendar), "status": day.status.rawValue, "note": note])
+        }
+    }
+
     // MARK: - Baustein
 
-    /// nil = dieser Eintrag entfaellt (AC-11); selbstfuellende Karten folgen erst in D3.
+    /// nil = dieser Eintrag entfaellt (AC-11); selbstfuellende Karten folgen erst in D4.
     private static func item(_ t: Tracker, _ origin: ClaudeOrigin?, now: Date, calendar: Calendar, window: Int) -> Item? {
         guard origin?.card?.answer.type != .auto, let name = Rules.clean(t.name, 40),
               var item = identity(t, origin) else { return nil }
@@ -137,7 +208,7 @@ enum HabitTranscript {
     }
 
     /// Kalendertag im Gregorianischen Kalender, unabhaengig vom Kalender des iPhones.
-    private static func dayText(_ day: Date, _ calendar: Calendar) -> String {
+    static func dayText(_ day: Date, _ calendar: Calendar) -> String {
         Date.ISO8601FormatStyle(timeZone: calendar.timeZone).year().month().day().format(day)
     }
 

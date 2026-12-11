@@ -133,26 +133,12 @@ struct TrackerTab: View {
     private func reloadSources() async {
         let cal = Calendar.current, today = challengeToday
         let frames = challengeFrames.filter { $0.impulses.contains { $0.kind == .goal } }
-        guard let from = frames.compactMap({ ChallengeProgress.startDay(from: $0.startDate, calendar: cal) }).min(),
-              let end = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: today)) else { sourceDays = [:]; return }
-        var minutes = [Date: ChallengeSource.DayMinutes]()
-        if let raw = try? await HealthKitManager.shared.fetchDailyMinutesFiltered(from: from, to: end) {
-            minutes = raw.mapValues { .init(meditation: ChallengeSource.wholeMinutes($0.mindfulnessMinutes),
-                                            workout: ChallengeSource.wholeMinutes($0.workoutMinutes)) }
-        }
+        let from = HabitSourceLoader.firstMinuteDay(frames, today: today, calendar: cal)
+        let minutes = if let from { await HabitSourceLoader().minutes(from: from, today: today, calendar: cal) } else { HabitSourceLoader.Minutes?.none }
         guard !Task.isCancelled else { return }
         var result = [String: Set<Date>]()
         for f in frames {
-            var days = ChallengeSource.fulfilledDays(startDate: f.startDate, impulses: f.impulses, minutes: minutes,
-                                                     trackerSuccessDays: [], today: today, calendar: cal)
-            for id in Set(f.impulses.compactMap(\.goal?.trackerId)) {
-                guard let tracker = goalTracker(id) else { continue }
-                let only = f.impulses.map { $0.goal?.trackerId == id ? $0 : .init(text: "", moment: .day, question: nil) }
-                days.formUnion(ChallengeSource.fulfilledDays(
-                    startDate: f.startDate, impulses: only, minutes: [:],
-                    trackerSuccessDays: tracker.successDays(from: from, to: today, calendar: cal), today: today, calendar: cal))
-            }
-            result[f.claude.itemId] = days
+            result[f.claude.itemId] = HabitSourceLoader.fulfilledDays(f, minutes: minutes, trackers: allTrackers, today: today, calendar: cal)
         }
         sourceDays = result
     }
@@ -165,13 +151,8 @@ struct TrackerTab: View {
             guard let origin = t.claudeOrigin, origin.card?.rhythm != nil, let goal = origin.card?.answer.goal else { return nil }
             return (origin.itemId, goal)
         }
-        guard !cards.isEmpty, let from = cal.dateInterval(of: .weekOfYear, for: today)?.start,
-              let end = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: today)) else { weekSourceDays = [:]; return }
-        var minutes = [Date: ChallengeSource.DayMinutes]()
-        if let raw = try? await HealthKitManager.shared.fetchDailyMinutesFiltered(from: from, to: end) {
-            minutes = raw.mapValues { .init(meditation: ChallengeSource.wholeMinutes($0.mindfulnessMinutes),
-                                            workout: ChallengeSource.wholeMinutes($0.workoutMinutes)) }
-        }
+        guard !cards.isEmpty, let from = cal.dateInterval(of: .weekOfYear, for: today)?.start else { weekSourceDays = [:]; return }
+        let minutes = await HabitSourceLoader().minutes(from: from, today: today, calendar: cal) ?? [:]
         guard !Task.isCancelled else { return }
         var result = [String: Set<Date>]()
         for card in cards {
@@ -183,12 +164,7 @@ struct TrackerTab: View {
     }
 
     /// #213: Ziel-Tracker zur Kennung der Lieferung (`builtin.noalc`, `own.<uuid>`, `claude.<id>`).
-    private func goalTracker(_ id: String) -> Tracker? {
-        allTrackers.first { t in
-            id == "builtin.noalc" ? TrackerDayEntries.isNoAlc(t)
-                : id.hasPrefix("own.") ? "own.\(t.id.uuidString)".lowercased() == id.lowercased() : t.claudeOrigin?.itemId == id
-        }
-    }
+    private func goalTracker(_ id: String) -> Tracker? { HabitSourceLoader.goalTracker(id, in: allTrackers) }
 
     private var listTrackers: [Tracker] { ChallengeTodayState.listTrackers(from: allTrackers) }
 
