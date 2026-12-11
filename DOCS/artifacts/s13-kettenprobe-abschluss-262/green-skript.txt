@@ -18,10 +18,10 @@ PASS: eine Prüfung mehr als Soll
 PASS: ganze Klasse ohne Soll
 PASS: Einzeltest hat kein Soll
 PASS: Soll von KettenprobeGewohnheitenUITests entspricht der Datei
-FAIL: Soll von KettenprobeLesenUITests entspricht der Datei — Soll „“, in der Datei 2
-FAIL: Soll von KettenprobeLoeschenUITests entspricht der Datei — Soll „“, in der Datei 3
+PASS: Soll von KettenprobeLesenUITests entspricht der Datei
+PASS: Soll von KettenprobeLoeschenUITests entspricht der Datei
 PASS: Soll von KettenprobeMeditationUITests entspricht der Datei
-FAIL: Soll von KettenprobeWorkoutUITests entspricht der Datei — Soll „4“, in der Datei 6
+PASS: Soll von KettenprobeWorkoutUITests entspricht der Datei
 PASS: Belegname von „KettenprobeMeditationUITests/“ ist kettenprobe-meditation
 PASS: Belegname von „KettenprobeWorkoutUITests/“ ist kettenprobe-workout
 PASS: Belegname von „KettenprobeWorkoutUITests/testEins“ ist kettenprobe-teil
@@ -96,4 +96,4 @@ PASS: falscher Aufruf „KettenprobeMeditationUITests“ endet mit 2
 PASS: falscher Aufruf „test_ohne_klasse“ endet mit 2
 PASS: falscher Aufruf „A/b/c“ endet mit 2
 ---
-Executed 97 checks, 94 passed, 3 failed
+Executed 97 checks, 97 passed, 0 failed

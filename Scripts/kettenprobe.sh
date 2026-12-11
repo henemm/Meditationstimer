@@ -40,8 +40,10 @@ genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
 soll_tests() {
   case "$1" in
     KettenprobeGewohnheitenUITests) echo 9 ;;
+    KettenprobeLesenUITests) echo 2 ;;
+    KettenprobeLoeschenUITests) echo 3 ;;
     KettenprobeMeditationUITests) echo 10 ;;
-    KettenprobeWorkoutUITests) echo 4 ;;
+    KettenprobeWorkoutUITests) echo 6 ;;
     *) return 1 ;;
   esac
 }
