@@ -131,7 +131,7 @@ enum WeekRhythm {
     /// Die sieben Kalendertage der laufenden Woche, Wochenbeginn nach `calendar`.
     static func weekDays(today: Date, calendar: Calendar) -> [Date] {
         let start = calendar.dateInterval(of: .weekOfYear, for: today)?.start ?? calendar.startOfDay(for: today)
-        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+        return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: start).map(calendar.startOfDay(for:)) }
     }
 
     static func progress(fulfilledDays: Set<Date>, times: Int, today: Date, calendar: Calendar) -> Progress {

@@ -1,0 +1,168 @@
+{
+  "art": "impulse",
+  "note": "Stufenplan mit Impulsen; Tag 3 von 5, ein Tag übersprungen, Notizen mit dem Text des Impulses.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-05T10:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-impulse-0001-bbbb",
+    "source": "claude",
+    "createdAt": "2026-12-05T10:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.achtsam-gehen-i7j9k1",
+        "revision": 1,
+        "title": "Achtsam gehen",
+        "symbol": "🚶",
+        "description": "Fünf Tage mit einem kleinen Impuls fürs Gehen.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 5,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Spüre heute bei einem Weg bewusst deine Füße.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Zähle heute auf einem Weg deine Schritte bis hundert.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Geh heute einmal langsamer als sonst.",
+                  "moment": "day",
+                  "question": "Was hat dich überrascht?"
+                },
+                {
+                  "text": "Tag 4: Such dir einen Weg mit Bäumen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 5: Bleib unterwegs eine Minute stehen.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T18:00:00+01:00",
+      "status": "done",
+      "note": "Auf dem Weg zum Bäcker."
+    },
+    {
+      "at": "2026-12-08T18:00:00+01:00",
+      "status": "skipped"
+    },
+    {
+      "at": "2026-12-09T18:00:00+01:00",
+      "status": "done",
+      "note": "Die Füße waren kalt."
+    }
+  ],
+  "transcript": {
+    "challenges": [
+      {
+        "id": "claude.achtsam-gehen-i7j9k1",
+        "title": "Achtsam gehen",
+        "symbol": "🚶",
+        "description": "Fünf Tage mit einem kleinen Impuls fürs Gehen.",
+        "startDate": "2026-12-07",
+        "stages": [
+          {
+            "days": 5,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Tag 1: Spüre heute bei einem Weg bewusst deine Füße.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 2: Zähle heute auf einem Weg deine Schritte bis hundert.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 3: Geh heute einmal langsamer als sonst.",
+                  "moment": "day",
+                  "question": "Was hat dich überrascht?"
+                },
+                {
+                  "text": "Tag 4: Such dir einen Weg mit Bäumen.",
+                  "moment": "day"
+                },
+                {
+                  "text": "Tag 5: Bleib unterwegs eine Minute stehen.",
+                  "moment": "day"
+                }
+              ]
+            }
+          }
+        ],
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-05T10:00:00Z",
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "status": "done",
+              "note": "Auf dem Weg zum Bäcker."
+            },
+            {
+              "date": "2026-12-08",
+              "status": "skipped"
+            },
+            {
+              "date": "2026-12-09",
+              "status": "done",
+              "note": "Die Füße waren kalt."
+            }
+          ],
+          "extendedBy": 0
+        }
+      }
+    ]
+  },
+  "history": {
+    "challenges": [
+      {
+        "id": "claude.achtsam-gehen-i7j9k1",
+        "title": "Achtsam gehen",
+        "startDate": "2026-12-07",
+        "totalDays": 5,
+        "extendedBy": 0,
+        "day": 3,
+        "counts": {
+          "done": 2,
+          "made_up": 0,
+          "skipped": 1,
+          "open": 0
+        },
+        "notes": [
+          {
+            "date": "2026-12-07",
+            "impulse": "Tag 1: Spüre heute bei einem Weg bewusst deine Füße.",
+            "note": "Auf dem Weg zum Bäcker."
+          },
+          {
+            "date": "2026-12-09",
+            "impulse": "Tag 3: Geh heute einmal langsamer als sonst.",
+            "note": "Die Füße waren kalt."
+          }
+        ],
+        "completed": false
+      }
+    ]
+  }
+}

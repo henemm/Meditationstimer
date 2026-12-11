@@ -1,5 +1,6 @@
 import Foundation
 import OSLog
+import SwiftData
 
 /// Abgleich mit dem Claude-Dienst (#57 Schnitt 4): Lieferungen abholen, anwenden, melden, danach die Abschrift senden.
 /// Jeder Fehler beendet den Durchlauf still; der nächste Auslöser ist die Wiederholung. Nie Token oder Körper im Log.
@@ -19,7 +20,7 @@ import OSLog
     private var running = false
 
     init(account: AccountState, client: ServiceClient, defaults: UserDefaults = .standard,
-         device: @escaping () throws -> UUID, clock: @escaping () -> Date = Date.init,
+         device: @escaping () throws -> UUID, clock: @escaping () -> Date = { AppClock.now },
          trackerGateway: ClaudeTrackerGateway? = nil) {
         self.trackerGateway = trackerGateway
         self.account = account
@@ -66,10 +67,15 @@ import OSLog
         guard !input.unreadable else { return .done }
         let transcript = TranscriptBuilder.build(sets: input.sets, presets: input.presets,
                                                  claudeExercises: input.claudeExercises, log: input.log,
-                                                 diary: input.diary, streaks: input.streaks, now: now)
+                                                 diary: input.diary, streaks: input.streaks, trackers: trackers(), now: now)
         try await client.sendTranscript(token: token, data: transcript)
         defaults.set(now, forKey: Self.lastSnapshotKey)
         return .done
+    }
+
+    /// #267: Gewohnheiten der App; nil (Schluessel fehlt) ohne Zugang oder wenn sie nicht lesbar sind.
+    private func trackers() -> [Tracker]? {
+        trackerGateway.flatMap { try? $0.context.fetch(FetchDescriptor<Tracker>()) }
     }
 
     private func apply(_ raw: Data, _ snapshot: Date?) -> ClaudeApplyResult {

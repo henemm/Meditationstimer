@@ -73,7 +73,7 @@ enum TranscriptBuilder {
 
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
-                      now: Date) -> Data {
+                      trackers: [Tracker]? = nil, calendar: Calendar = .current, now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -82,7 +82,7 @@ enum TranscriptBuilder {
             .compactMap(claudeExercise)
         let programs = Array(unique(sets.compactMap(program)).prefix(200))
         let breaths = Array(unique(presets.compactMap(breath)).prefix(200))
-        let root: Item = [
+        var root: Item = [
             "version": 2,
             "generatedAt": iso(now),
             "exercises": Array(unique(catalog + claude).prefix(500)),
@@ -92,6 +92,20 @@ enum TranscriptBuilder {
             "history": ["sessions": sessions(diary, programs: ids(programs), breaths: ids(breaths), now: now),
                         "streaks": ["meditation": streak(streaks.meditation), "workout": streak(streaks.workout)]],
         ]
+        guard let trackers else { return encode(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
+        for window in [90, 30, 7, 0] {   // #267 AC-12: nur das Tagefenster der Gewohnheiten schrumpft, nie die Sitzungen
+            root["trackers"] = HabitTranscript.items(trackers, now: now, calendar: calendar, window: window)
+            let data = encode(root)
+            if data.count < maxBytes { return data }
+        }
+        root["trackers"] = nil   // passt es auch ohne Tage nicht, gehen Meditation und Workout allein hinaus
+        return encode(root)
+    }
+
+    /// Grenze des Dienstes fuer eine Abschrift (256 KiB).
+    private static let maxBytes = 262_144
+
+    private static func encode(_ root: Item) -> Data {
         let options: JSONSerialization.WritingOptions = [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes]
         let json = (try? JSONSerialization.data(withJSONObject: root, options: options)) ?? Data()
         return json + Data("\n".utf8)
@@ -134,7 +148,7 @@ enum TranscriptBuilder {
     }
 
     /// R6: Kennung und Herkunftsfelder; nil, wenn die Claude-Kennung ungueltig ist.
-    private static func meta(_ id: UUID, _ c: ClaudeOrigin?, adapted: Bool) -> Item? {
+    static func meta(_ id: UUID, _ c: ClaudeOrigin?, adapted: Bool) -> [String: Any]? {
         guard let c else { return ["id": "own." + id.uuidString.lowercased(), "origin": "own"] }
         guard matches(c.itemId, claudeIdPattern) else { return nil }
         let package = c.packageId.flatMap { matches($0, claudeIdPattern) ? $0 : nil }
@@ -197,21 +211,21 @@ enum TranscriptBuilder {
 
     private static func ids(_ items: [Item]) -> Set<String> { Set(items.compactMap { $0["id"] as? String }) }
 
-    // MARK: - Hilfen (R2, R8, R9, R11)
+    // MARK: - Hilfen (R2, R8, R9, R11), auch fuer `HabitTranscript` (#267)
 
-    private static func compact(_ d: [String: Any?]) -> Item { d.compactMapValues { $0 } }
+    static func compact(_ d: [String: Any?]) -> [String: Any] { d.compactMapValues { $0 } }
 
-    private static func clamp(_ v: Int, _ lo: Int, _ hi: Int) -> Int { min(max(v, lo), hi) }
+    static func clamp(_ v: Int, _ lo: Int, _ hi: Int) -> Int { min(max(v, lo), hi) }
 
     private static func matches(_ s: String, _ pattern: String) -> Bool { s.range(of: pattern, options: .regularExpression) != nil }
 
-    private static func unique(_ items: [Item]) -> [Item] {
+    static func unique(_ items: [[String: Any]]) -> [[String: Any]] {
         var seen = Set<String>()
         return items.filter { seen.insert($0["id"] as? String ?? "").inserted }
     }
 
     /// Ganze Sekunden (abgerundet), UTC, `Z`, unabhaengig von Zeitzone und Sprache.
-    private static func iso(_ date: Date) -> String {
+    static func iso(_ date: Date) -> String {
         Date.ISO8601FormatStyle().format(Date(timeIntervalSince1970: date.timeIntervalSince1970.rounded(.down)))
     }
 
@@ -221,7 +235,7 @@ enum TranscriptBuilder {
     }
 
     /// Erst bereinigen, dann auf `max` Unicode-Skalare kuerzen; nur Leerraum gilt als leer (nil).
-    private static func clean(_ text: String?, _ max: Int, lines: Bool = false) -> String? {
+    static func clean(_ text: String?, _ max: Int, lines: Bool = false) -> String? {
         guard let text else { return nil }
         let kept = text.unicodeScalars.filter { !forbidden($0.value, lines: lines) }.prefix(max)
         guard kept.contains(where: { $0 != " " && $0 != "\u{A0}" && $0 != "\n" }) else { return nil }
@@ -231,7 +245,7 @@ enum TranscriptBuilder {
     }
 
     /// R10: Symbol unveraendert pruefen (1 bis 16 Skalare, keine verbotenen Zeichen, kein Leerraum, kein ASCII-Buchstabe oder -Ziffer).
-    private static func validSymbol(_ s: String) -> Bool {
+    static func validSymbol(_ s: String) -> Bool {
         let scalars = s.unicodeScalars
         return (1...16).contains(scalars.count) && !scalars.contains {
             forbidden($0.value, lines: false) || $0 == " " || $0.value == 0xA0

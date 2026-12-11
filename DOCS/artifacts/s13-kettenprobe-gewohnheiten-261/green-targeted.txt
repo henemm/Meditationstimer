@@ -1,0 +1,30 @@
+Stand e257182, 2026-12-11 ab 00:13 Uhr MEZ
+    t =   164.70s Bild 'Meditation einueben: offen': ruhig nach 1.4 s
+    t =   314.83s Bild 'Nach dem Ende der Sitzung': ruhig nach 1.4 s
+    t =   325.18s Bild 'Meditation einueben: von selbst erfuellt': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC04_15_22_EchteSitzungFuelltKarte]' passed (368.307 seconds).
+    t =   189.15s Bild 'Karten beantwortet': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC04_FrageKommtAnUndWirdBeantwortet]' passed (250.962 seconds).
+    t =   125.55s Bild 'Gemuese jeden Abend: vom Haken erfuellt': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC08_12_ZielStufeAufGelieferteGewohnheit]' passed (162.216 seconds).
+    t =   116.25s Bild 'Abendroutine: Stufe 1, Tag 1 abgeschlossen': ruhig nach 1.4 s
+    t =   205.15s Bild 'Abendroutine: Stufe 2, Tag 1 abgeschlossen': ruhig nach 1.4 s
+    t =   294.31s Bild 'Abendroutine: Stufe 3, Tag 1 abgeschlossen': ruhig nach 1.4 s
+    t =   385.37s Bild 'Abendroutine: nach dem Ende': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_22_StufenplanBisZumEnde]' passed (422.013 seconds).
+    t =   205.43s Bild 'Gewohnheiten eingetragen': ruhig nach 1.4 s
+    t =   321.40s Bild 'Tagesblatt': ruhig nach 2.3 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_JedeAntwortartWirdEingetragen]' passed (324.656 seconds).
+    t =   196.74s Bild 'Kraft dreimal die Woche: erreicht': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_WochenrhythmusWirdErreicht]' passed (230.327 seconds).
+    t =   184.56s Bild 'Nach der Aenderung': ruhig nach 1.3 s
+    t =   230.88s Bild 'Nach der Ruecknahme': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC14_AendernUndZuruecknehmen]' passed (232.370 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC16_AeltereAppBekommtNurFassungEins]' passed (178.476 seconds).
+    t =   114.83s Bild 'Tageswechsel: 23:58 Uhr, Tag 1': ruhig nach 1.4 s
+    t =   149.65s Bild 'Tageswechsel: 00:02 Uhr, Tag 2': ruhig nach 1.4 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC22_TageswechselUmMitternacht]' passed (150.891 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2320.218 (2320.226) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2320.218 (2320.226) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 2320.218 (2320.227) seconds
+** TEST SUCCEEDED **

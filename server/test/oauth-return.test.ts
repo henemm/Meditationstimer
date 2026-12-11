@@ -782,7 +782,8 @@ test("zustimmung: die seite nennt den client, sagt was geht und was nicht, und h
   for (const part of ["Bausteine lesen: Übungen, Programme, Atemübungen und den Stand der Lieferungen",
     "Übungen, Workout-Programme und Atemübungen liefern, eigene Lieferungen ändern und zurückziehen", "Bausteinwünsche melden",
     "Nicht möglich: etwas starten oder eintragen, deine eigenen Inhalte ändern oder löschen",
-    "Tracker-Einträge, Stimmung, Notizen", "Daten aus Apple Health", "jederzeit in claude.ai beenden", "„Verbindung trennen“ in der App löscht alles"]) {
+    "Einträge in deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann claude.ai nicht lesen.",
+    "jederzeit in claude.ai beenden", "„Verbindung trennen“ in der App löscht alles"]) {
     assert.ok(page.body.replace(/\s+/g, " ").includes(part), `Seitentext ohne: ${part}`);
   }
   assert.doesNotMatch(page.body, /Loose Ends|Aufgaben/);
@@ -790,6 +791,24 @@ test("zustimmung: die seite nennt den client, sagt was geht und was nicht, und h
   assert.match(page.body, new RegExp(`action="${c.path}/abort"`));
   assert.ok(!/<script/i.test(page.body));
   assert.equal(await grantsOf(running.pool), 0, "die Seite allein erteilt nichts");
+});
+
+// #267 D1 (AC-10): the page says what the habit feedback reads, word for word, and no longer claims that tracker entries are unreadable.
+test("zustimmung: nennt die gelesenen Gewohnheiten wörtlich und behauptet nicht mehr, Tracker-Einträge seien unlesbar", async (t) => {
+  const apple = fakeApple();
+  const running = await withApple(t, apple);
+  const c = await atConsent(running, apple);
+  const page = await raw(running.url, c.path, { headers: { cookie: c.cookie } });
+  assert.equal(page.status, 200);
+  const text = page.body.replace(/\s+/g, " ");
+  const reads = "deine Gewohnheiten lesen: Name, Symbol, Art und Einstellungen; bei Gewohnheiten und Stufenplänen, die claude.ai geliefert hat, auch deine Antworten, Notizen und den Stand";
+  const cannot = "Einträge in deinen eigenen Gewohnheiten, deine Stimmung und Daten aus Apple Health kann claude.ai nicht lesen.";
+  assert.ok(text.includes(`<li>${reads}</li>`), "Punkt unter „kann in deinem Namen“ fehlt oder steht nicht in der Liste");
+  assert.ok(text.indexOf(reads) < text.indexOf("Nicht möglich"), "der neue Punkt gehört über „Nicht möglich“");
+  assert.ok(text.includes(cannot), "Satz unter „Nicht möglich“ fehlt");
+  assert.ok(text.indexOf("Nicht möglich") < text.indexOf(cannot), "der neue Satz gehört unter „Nicht möglich“");
+  assert.ok(!text.includes("Tracker-Einträge, Stimmung, Notizen"), "der alte Satz steht noch auf der Seite");
+  assert.ok(!text.includes("Tracker-Einträge"), "Tracker-Einträge als unlesbar genannt");
 });
 
 // The known gap of Loose Ends: client_name is chosen by whoever publishes the document, so the page never shows it.

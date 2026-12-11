@@ -1,0 +1,7 @@
+Dienst habits.henemm.com, Durchgang D1 (#267), ausgerollt 2026-12-10 22:05 MEZ
+Stand vorher: d7705c3 · Stand jetzt: e2762eb (PR #268; henemm-infra PR #618)
+Container: habits-server habits-server:e2762eb Up, Log: "listening", "migrated"
+GET  https://habits.henemm.com/health              200 {"status":"ok","db":"up","migrated":true,"errorRate":0,"requests":0}
+POST https://habits.henemm.com/mcp (ohne Anmeldung) 401 mit WWW-Authenticate
+POST https://habits.henemm.com/app/deliveries/claim (ohne Anmeldung) 401
+Nicht geprüft: Rückblick mit echtem Konto (folgt in S14, #241)

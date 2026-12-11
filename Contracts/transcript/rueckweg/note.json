@@ -1,0 +1,96 @@
+{
+  "art": "note",
+  "note": "Karte mit freier Notiz, ohne Rhythmus; jeder Tag mit Antwort zählt.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-note-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.tagesnotiz-n2c4d6",
+        "revision": 1,
+        "name": "Kurznotiz zum Tag",
+        "symbol": "📝",
+        "type": "good",
+        "text": "Was war heute dein ruhigster Moment?",
+        "answer": {
+          "type": "note"
+        }
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-08T20:15:00+01:00",
+      "note": "Der Kaffee am Fenster."
+    },
+    {
+      "at": "2026-12-09T18:00:00+01:00",
+      "note": "Die Pause im Park."
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.tagesnotiz-n2c4d6",
+        "name": "Kurznotiz zum Tag",
+        "symbol": "📝",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "card": {
+          "text": "Was war heute dein ruhigster Moment?",
+          "answer": {
+            "type": "note"
+          }
+        },
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-08",
+              "fulfilled": true,
+              "note": "Der Kaffee am Fenster."
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true,
+              "note": "Die Pause im Park."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.tagesnotiz-n2c4d6",
+        "name": "Kurznotiz zum Tag",
+        "text": "Was war heute dein ruhigster Moment?",
+        "answer": {
+          "type": "note"
+        },
+        "days": [
+          {
+            "date": "2026-12-08",
+            "fulfilled": true,
+            "note": "Der Kaffee am Fenster."
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true,
+            "note": "Die Pause im Park."
+          }
+        ]
+      }
+    ]
+  }
+}

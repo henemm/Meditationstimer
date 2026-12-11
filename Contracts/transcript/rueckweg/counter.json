@@ -1,0 +1,105 @@
+{
+  "art": "counter",
+  "note": "Zähler mit Tagesziel 4; Tagessumme je Tag.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-counter-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.kraeutertee-t5u7v9",
+        "revision": 1,
+        "name": "Tassen Kräutertee",
+        "symbol": "🫖",
+        "type": "good",
+        "mode": "counter",
+        "dailyGoal": 4
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T09:00:00+01:00",
+      "value": 2
+    },
+    {
+      "at": "2026-12-07T15:00:00+01:00",
+      "value": 2
+    },
+    {
+      "at": "2026-12-08T10:00:00+01:00",
+      "value": 3
+    },
+    {
+      "at": "2026-12-09T08:30:00+01:00",
+      "value": 5
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.kraeutertee-t5u7v9",
+        "name": "Tassen Kräutertee",
+        "symbol": "🫖",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "mode": "counter",
+        "dailyGoal": 4,
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true,
+              "value": 4
+            },
+            {
+              "date": "2026-12-08",
+              "fulfilled": false,
+              "value": 3
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true,
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.kraeutertee-t5u7v9",
+        "name": "Tassen Kräutertee",
+        "mode": "counter",
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "value": 4
+          },
+          {
+            "date": "2026-12-08",
+            "fulfilled": false,
+            "value": 3
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true,
+            "value": 5
+          }
+        ]
+      }
+    ]
+  }
+}

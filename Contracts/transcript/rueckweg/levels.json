@@ -1,0 +1,137 @@
+{
+  "art": "levels",
+  "note": "Gewohnheit mit drei Stufen; am dritten Tag zählt die letzte Stufe des Tages.",
+  "now": "2026-12-09T20:00:00+01:00",
+  "timeZone": "Europe/Berlin",
+  "deliveredAt": "2026-12-07T08:00:00Z",
+  "delivery": {
+    "format": "hhhaven.delivery/2",
+    "deliveryId": "d1-levels-0001-aaaa",
+    "source": "claude",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "why": "Von Claude im Dezember geliefert.",
+    "items": [
+      {
+        "kind": "tracker",
+        "itemId": "claude.lernzeit-l2m4n6",
+        "revision": 1,
+        "name": "Lernzeit",
+        "symbol": "📚",
+        "type": "good",
+        "mode": "levels",
+        "levels": [
+          {
+            "name": "Konzentriert",
+            "icon": "✅",
+            "effect": "success"
+          },
+          {
+            "name": "Zäh",
+            "icon": "⚠️",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Zerstreut",
+            "icon": "🔥",
+            "effect": "breaksStreak"
+          }
+        ]
+      }
+    ]
+  },
+  "answers": [
+    {
+      "at": "2026-12-07T17:00:00+01:00",
+      "level": "Konzentriert"
+    },
+    {
+      "at": "2026-12-08T17:00:00+01:00",
+      "level": "Zerstreut"
+    },
+    {
+      "at": "2026-12-09T11:00:00+01:00",
+      "level": "Zäh"
+    },
+    {
+      "at": "2026-12-09T17:00:00+01:00",
+      "level": "Konzentriert"
+    }
+  ],
+  "transcript": {
+    "trackers": [
+      {
+        "id": "claude.lernzeit-l2m4n6",
+        "name": "Lernzeit",
+        "symbol": "📚",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-12-07T08:00:00Z",
+        "mode": "levels",
+        "levels": [
+          {
+            "name": "Konzentriert",
+            "icon": "✅",
+            "effect": "success"
+          },
+          {
+            "name": "Zäh",
+            "icon": "⚠️",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Zerstreut",
+            "icon": "🔥",
+            "effect": "breaksStreak"
+          }
+        ],
+        "progress": {
+          "days": [
+            {
+              "date": "2026-12-07",
+              "fulfilled": true,
+              "level": "Konzentriert"
+            },
+            {
+              "date": "2026-12-08",
+              "fulfilled": false,
+              "level": "Zerstreut"
+            },
+            {
+              "date": "2026-12-09",
+              "fulfilled": true,
+              "level": "Konzentriert"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "history": {
+    "trackers": [
+      {
+        "id": "claude.lernzeit-l2m4n6",
+        "name": "Lernzeit",
+        "mode": "levels",
+        "days": [
+          {
+            "date": "2026-12-07",
+            "fulfilled": true,
+            "level": "Konzentriert"
+          },
+          {
+            "date": "2026-12-08",
+            "fulfilled": false,
+            "level": "Zerstreut"
+          },
+          {
+            "date": "2026-12-09",
+            "fulfilled": true,
+            "level": "Konzentriert"
+          }
+        ]
+      }
+    ]
+  }
+}

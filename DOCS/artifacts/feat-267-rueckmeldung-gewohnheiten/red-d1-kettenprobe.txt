@@ -1,0 +1,20 @@
+Kettenprobe D1 gegen Wegwerf-Geruest (Scratchpad-Kopie, App ohne Rueckweg): Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/
+Test Case '-RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' started.
+Test Case '-RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' failed (235.468 seconds).
+Test Case '-RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' started.
+Test Case '-RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' failed (181.105 seconds).
+Test Case '-RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' started.
+Test Case '-RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' failed (288.720 seconds).
+261: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick] : failed - vor der Aenderung:
+history.trackers fehlt: ["challenges", "count", "generatedAt", "range", "sessions", "streaks", "summary"]
+history.trackers: nil
+--
+302: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag] : failed - Eintrag um 02:00 Uhr (Tagesbeginn 4 Uhr) gehoert zum 7.12., nicht zum 8.12.:
+history.trackers fehlt: ["challenges", "count", "generatedAt", "range", "sessions", "streaks", "summary"]
+history.trackers: nil
+--
+235: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick] : failed - history zeigt nicht die drei beantworteten Tage mit Notiz und 3 von 3:
+history.trackers fehlt: ["challenges", "count", "generatedAt", "range", "sessions", "streaks", "summary"]
+history.trackers: nil
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 156 MB → 3 MB

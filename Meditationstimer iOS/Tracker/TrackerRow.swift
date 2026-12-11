@@ -504,11 +504,7 @@ struct TrackerRow: View {
     }
 
     private func decrementCounter() {
-        // For counter, we need to adjust. Get today's total and decrement.
-        let todayLogs = manager.todayLogs(for: tracker, in: modelContext)
-        if let lastLog = todayLogs.last {
-            modelContext.delete(lastLog)
-        }
+        manager.removeLastLogToday(for: tracker, in: modelContext)
     }
 }
 

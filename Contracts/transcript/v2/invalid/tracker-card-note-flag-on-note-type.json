@@ -1,0 +1,91 @@
+{
+  "description": "answer.note an einer Notiz-Karte (nur bei Skala erlaubt).",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "builtin.noalc",
+        "name": "NoAlc",
+        "symbol": "🍷",
+        "type": "saboteur",
+        "mode": "levels",
+        "origin": "builtin",
+        "levels": [
+          {
+            "name": "Steady",
+            "icon": "💧",
+            "effect": "success"
+          },
+          {
+            "name": "Easy",
+            "icon": "⚡",
+            "effect": "needsGrace"
+          },
+          {
+            "name": "Wild",
+            "icon": "💥",
+            "effect": "breaksStreak"
+          }
+        ]
+      },
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      },
+      {
+        "id": "claude.lichtblick-n1b3d5",
+        "name": "Lichtblick",
+        "symbol": "💡",
+        "type": "good",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z",
+        "card": {
+          "text": "Was hat heute geklappt?",
+          "answer": {
+            "type": "note",
+            "note": true
+          }
+        },
+        "progress": {
+          "days": [
+            {
+              "date": "2026-11-12",
+              "fulfilled": true,
+              "note": "Der Zug kam pünktlich."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "note nur bei Skala",
+    "schemaRejects": true,
+    "rejectPath": "/trackers/2/card"
+  }
+}

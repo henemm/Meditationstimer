@@ -53,14 +53,17 @@ final class TrackerManager {
     /// - Parameter dayAssignmentOverride: When set, overrides the tracker's dayAssignment for HealthKit.
     ///   Use `.timestamp` when the user explicitly picks a date from a calendar picker,
     ///   so the cutoffHour logic doesn't shift the chosen date.
+    /// - Parameter save: Saves at once (#261: otherwise the entry is lost when the app ends in the foreground).
+    ///   `false` only for callers that save themselves and roll back on failure.
     func logEntry(
         for tracker: Tracker,
         value: Int? = nil,
         note: String? = nil,
         trigger: String? = nil,
         location: String? = nil,
-        timestamp: Date = Date(),
+        timestamp: Date = AppClock.now,
         dayAssignmentOverride: DayAssignment? = nil,
+        save: Bool = true,
         in context: ModelContext
     ) -> TrackerLog {
         let log = TrackerLog(
@@ -73,6 +76,7 @@ final class TrackerManager {
         )
         context.insert(log)
         tracker.logs.append(log)
+        if save { try? context.save() }
 
         // HealthKit-Write (async, fire-and-forget)
         // Resolve all values on MainActor BEFORE Task boundary to avoid SwiftData actor-isolation issues
@@ -178,6 +182,13 @@ final class TrackerManager {
         }
     }
 
+    /// Takes back today's last entry (minus button of a counter)
+    func removeLastLogToday(for tracker: Tracker, in context: ModelContext) {
+        guard let lastLog = todayLogs(for: tracker, in: context).last else { return }
+        context.delete(lastLog)
+        try? context.save()
+    }
+
     // MARK: - Queries
 
     /// Get all logs for a tracker on a specific date
@@ -192,7 +203,7 @@ final class TrackerManager {
 
     /// Get all logs for today
     func todayLogs(for tracker: Tracker, in context: ModelContext) -> [TrackerLog] {
-        return logs(for: tracker, on: Date(), in: context)
+        return logs(for: tracker, on: AppClock.now, in: context)
     }
 
     /// Get total value for today (for counter trackers)
@@ -353,7 +364,7 @@ final class TrackerManager {
         alcoholDays: [Date: TrackerLevel],
         calendar: Calendar = .current
     ) -> StreakResult {
-        let today = calendar.startOfDay(for: Date())
+        let today = calendar.startOfDay(for: AppClock.now)
 
         guard let firstDate = alcoholDays.keys.min() else {
             return .zero

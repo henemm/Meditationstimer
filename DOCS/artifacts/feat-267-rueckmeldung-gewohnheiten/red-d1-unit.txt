@@ -1,0 +1,30 @@
+== 1. build-for-testing ohne Schnittstelle (Fehler der Testdateien) ==
+** TEST BUILD FAILED
+
+== 2. Lauf gegen Wegwerf-Geruest (HabitTranscript.items = [], build ohne Wirkung; nur in Scratchpad-Kopie) ==
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testSchreibstellenUndAbgleichNutzenAppClock]' failed
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftEnthaeltTrackersMitGateway]' failed
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testAendernBehaeltTageZuruecknehmenEntferntAntworten]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testEigeneUndEingebauteOhneEintraege]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testEinzelheitenWerdenBereinigtOderNurDerEintragEntfaellt]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testFensterNeunzigTageUndKuerzung]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testFesterBestandGleichGoldendatei]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testGegenprobeVergleichMeldetAbweichung]' passed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testGroessterInhaltBleibtUnterDerGrenzeSitzungenWerdenNieGekuerzt]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testJedeArtDesSchemasHatEinPaar]' passed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testNachMitternachtDeutscherTagStehtEinenTagNachDemUtcTag]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testNichtKartenGebenKeineNotizenAuslöserOrtUhrzeit]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testPaareJeArtErgebenErwarteteAbschrift]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSelbstfuellendeKartenFehlenInD1]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testTagesbeginnOrdnetEintragVorDerStundeDemVortagZu]' failed
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testTrackersFehltOhneParameterUndIstLeerMitLeererListe]' failed
+	 Executed 28 tests, with 62 failures (0 unexpected) in 0.947 (0.955) seconds
+Hinweis: 2 bestanden = reine Pruefer (Gegenprobe des Vergleichs, Vollstaendigkeit der Paare); alle anderen rot, Grund: leere/fehlende Abschrift.
+
+Beispiele des Rots:
+HabitTranscriptTests.swift:654: error: -[LeanHealthTimerTests.HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig] : XCTAssertEqual failed: ("0") is not equal to ("50")
+HabitTranscriptTests.swift:656: error: -[LeanHealthTimerTests.HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig] : XCTAssertEqual failed: ("[]") is not equal to ("["claude.auswahl-a", "claude.auswahl-b", "claude.auswahl-c", "buil
+HabitTranscriptTests.swift:658: error: -[LeanHealthTimerTests.HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig] : XCTAssertEqual failed: ("[]") is not equal to ("["Eigene 00", "Eigene 01", "Eigene 02", "Eigene 03", "Eigene 04", 
+HabitTranscriptTests.swift:164: error: -[LeanHealthTimerTests.HabitTranscriptTests testNachMitternachtDeutscherTagStehtEinenTagNachDemUtcTag] : XCTUnwrap failed: expected non-nil value of type "Array<Dictionary<String, Any>>" - Sc

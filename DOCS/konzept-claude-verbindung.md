@@ -15,7 +15,7 @@ Das Denken bleibt bei Claude, die Regeln und das Abspielen bleiben in der App. D
 | Frage | Entscheidung |
 |---|---|
 | Für wen | Zuerst nur für Henning. In der Store-Version unsichtbar, Öffnung für andere ist ein späterer eigener Schritt. |
-| Was Claude liest | Bausteine und Verlauf (absolvierte Einheiten, Serien, Challenge-Fortschritt). Keine einzelnen Tracker-Einträge wie Alkohol oder Stimmung. |
+| Was Claude liest | Bausteine und Verlauf (absolvierte Einheiten, Serien, Challenge-Fortschritt). Antworten auf Gewohnheiten, die Claude geliefert hat (seit 10.12.2026, #267); keine Einträge eigener oder eingebauter Tracker wie Alkohol oder Stimmung. |
 | Impuls-Notizen | Claude darf die Notizen zu seinen Impulsen lesen und darauf aufbauen. |
 | Wie Lieferungen ankommen | Direkt an ihrem Platz, gekennzeichnet als „von Claude" *(seit #149, 2026-12-01, ohne sichtbare Kennzeichnung)*, jederzeit zurücknehmbar. Bestätigt wird im Gespräch. |
 | Challenges | Im Kern Achtsamkeits-Impulse („Achte heute einmal bewusst darauf …", „Blicke auf den Tag zurück und frage dich …"). Dazu Zeitraum-Challenge, Tagesaufgaben, Stufenplan und dauerhafte Gewohnheit. |
@@ -184,12 +184,15 @@ Weil der Baustein nur Text und Pausen enthält, bleibt die Wahl der Stimme bis z
 
 | Claude sieht | Claude sieht nicht |
 |---|---|
-| Alle Bausteine mit Herkunft (mitgeliefert, eigene, von Claude) | Einzelne Tracker-Einträge: Alkohol, Stimmung, Gefühle, Dankbarkeit, Saboteure |
+| Alle Bausteine mit Herkunft (mitgeliefert, eigene, von Claude) | Einträge in eigenen und eingebauten Trackern: Alkohol, Stimmung, Gefühle, Dankbarkeit, Saboteure |
 | Einheiten der letzten 90 Tage: Datum, Art, welches Programm, Dauer, zu Ende geführt oder abgebrochen | Rohdaten aus Apple Health, Puls |
 | Serien für Meditation und Workout | Notizen in eigenen Trackern |
-| Challenge-Fortschritt und Notizen zu Claudes Impulsen | Gesundheitliche Anforderungen (liegen bei Claude selbst) |
+| Challenge-Fortschritt und Notizen zu Claudes Impulsen und Fragen | Gesundheitliche Anforderungen (liegen bei Claude selbst) |
+| Gewohnheiten von Claude: Antwort, Stufe oder Zahl je Tag, Notiz der Karte, Stand der Woche (#267) | Uhrzeit, Auslöser und Ort eines Eintrags; Minuten aus Health; Notizen an Gewohnheiten ohne Karte |
 | Rückmeldung nach dem Training (zu leicht / passt / zu schwer, optional ein Satz) | |
 | Stand der Lieferungen und Zeitpunkt des letzten Abgleichs | |
+
+**Geändert am 10.12.2026 (PO-Entscheidung, #267):** Die frühere Festlegung „Tracker in der Abschrift tragen nie Einträge“ ist aufgehoben, und zwar nur für Gewohnheiten, die Claude geliefert hat. Eigene und eingebaute Tracker (auch NoAlc) gehen weiterhin nur als Baustein mit (Kennung, Name, Symbol, Art, Einstellungen), nie mit Einträgen; der Dienst lehnt anderes ab. Nimmt Claude eine Gewohnheit zurück, verschwinden ihre Antworten aus Abschrift und Rückblick. Einzelheiten: `openspec/specs/integrations/claude-gewohnheit-stufenplan.md` Abschnitt 3.
 
 Neu in der App: ein kleines Tagebuch der Einheiten, das festhält, welches Programm wann wie lange lief. Es speist den Rückblick und ersetzt den Umweg über Apple Health (verwandt mit der offenen Aufgabe #35).
 
@@ -249,7 +252,7 @@ Englische Namen, deutsche Beschreibungen, wie in beiden Vorbildern.
 | Lesen | `overview` | Einstieg: Meldungen zuerst, dann laufende Challenges, Bestand in Zahlen, Alter des Stands |
 | | `catalog` | Bausteine einer Art auflisten oder suchen |
 | | `show` | Einen Baustein vollständig zeigen |
-| | `history` | Verlauf: Einheiten, Serien, Challenge-Fortschritt, Impuls-Notizen |
+| | `history` | Verlauf: Einheiten, Serien, Challenge-Fortschritt, Impuls-Notizen, Antworten auf Gewohnheiten von Claude |
 | | `forms` | Bauplan: Felder, Grenzen und erlaubte Werte je Baustein |
 | | `delivery_status` | Ist eine Lieferung in der App angekommen, angenommen oder abgelehnt? |
 | Liefern | `exercise_define` | Neue Übung |

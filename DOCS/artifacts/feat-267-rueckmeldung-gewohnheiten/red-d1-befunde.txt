@@ -1,0 +1,200 @@
+bc6c078 docs: Belege Durchgang 1, Unit, Dienst und Kettenprobe (#267)
+Vor der Korrektur der Befunde F001, F002, F003, F006 (alle Unit-Tests, 10.12.2026 19:46)
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.039 (0.043) seconds
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testEnableTestingOhneUitestNowVersatzNull]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testGueltigerVersatzIstZielMinusEchteZeit]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testNowEntsprichtEchterZeitOhneTestmodus]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testOhneArgumenteVersatzNull]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testSchreibstellenUndAbgleichNutzenAppClock]' passed (0.003 seconds).
+LeanHealthTimerTests/AppClockGateTests.swift:120: error: -[LeanHealthTimerTests.AppClockGateTests testTagesabfragenUndStufenAuswahlNutzenAppClock] : XCTAssertTrue failed - todayLogs: nutzt nicht AppClock.now
+LeanHealthTimerTests/AppClockGateTests.swift:121: error: -[LeanHealthTimerTests.AppClockGateTests testTagesabfragenUndStufenAuswahlNutzenAppClock] : XCTAssertFalse failed - todayLogs: liest die echte Zeit (Date())
+LeanHealthTimerTests/AppClockGateTests.swift:131: error: -[LeanHealthTimerTests.AppClockGateTests testTagesabfragenUndStufenAuswahlNutzenAppClock] : XCTAssertTrue failed - LevelSelectionView.logLevel: schreibt nicht mit AppClock.now
+LeanHealthTimerTests/AppClockGateTests.swift:132: error: -[LeanHealthTimerTests.AppClockGateTests testTagesabfragenUndStufenAuswahlNutzenAppClock] : XCTAssertFalse failed - LevelSelectionView.logLevel: liest die echte Zeit (Date())
+LeanHealthTimerTests/AppClockGateTests.swift:133: error: -[LeanHealthTimerTests.AppClockGateTests testTagesabfragenUndStufenAuswahlNutzenAppClock] : XCTAssertFalse failed - LevelSelectionView: liest irgendwo noch die echte Zeit (Date())
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testTagesabfragenUndStufenAuswahlNutzenAppClock]' failed (0.252 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testUhrLaeuftNachDemStartWeiter]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testUitestNowFehlendVersatzNull]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testUitestNowLeerVersatzNull]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testUitestNowOhneEnableTestingVersatzNull]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testUitestNowOhneZeitzoneVersatzNull]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AppClockGateTests testUitestNowUngueltigVersatzNull]' passed (0.000 seconds).
+	 Executed 12 tests, with 5 failures (0 unexpected) in 0.261 (0.263) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.022 (0.023) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 7.363 (7.366) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 2.543 (2.545) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.015 (0.018) seconds
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.017 (0.027) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.184 (0.188) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.005 (0.008) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.048 (0.050) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Case '-[LeanHealthTimerTests.ChallengeTodayStateTests testInvalidStartDateIsHiddenNotCrash]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeTodayStateTests testInvalidStartDateIsHiddenNotCrash]' passed (0.000 seconds).
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.026 (0.031) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.022 (0.023) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.197 (0.204) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeChallengeAnnahmeTests testInvalidChallengeSamplesNeverCrashAndAreClassified]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeChallengeAnnahmeTests testInvalidChallengeSamplesNeverCrashAndAreClassified]' passed (0.008 seconds).
+	 Executed 47 tests, with 0 failures (0 unexpected) in 0.083 (0.090) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.038 (0.039) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.192 (0.195) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.007 (0.011) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.032 (0.034) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.010 (0.012) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.010 (0.012) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.041 (0.044) seconds
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.085 (0.088) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblaufReihenfolgeClaimResultClaimTranscript]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftEnthaeltTrackersMitGateway]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDoppellaufLiefertBusy]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperAcceptedFuerAppliedUndNoEffect]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperGrenzenKlemmenKuerzenErsatzwert]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperRejectedMitFehlerliste]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testGeraeteKennungEinmalJeDurchlauf]' passed (0.014 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testHoechstens15LieferungenDanachAbschrift]' passed (0.019 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKonflikt409BeimMeldenWirdVerworfen]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtBeiFehlerUnveraendert]' passed (0.014 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtErstNachAbschrift204Gesetzt]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtWirdAnApplyUebergeben]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLeere200BeimAbholenIstUngueltigeAntwort]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testNichtsOffenBeendetSchleifeUndSendetAbschrift]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneSitzungKeinNetzverkehr]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testServiceClientLieferungsRouten]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testSonstigerFehlerBeendetStillOhneAbschrift]' passed (0.022 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testUnauthorizedMeldetAbUeberWithSession]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testUnlesbarerBestandSendetKeineAbschrift]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testVeraltete401LoeschtKeineNeuereSitzung]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testWaechterIstStummUnterTests]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testWithSessionTokenOhneSitzungUnd401]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiterDurchlaufMitGleicherLieferungIstIdempotent]' passed (0.006 seconds).
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.190 (0.195) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.870 (0.876) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.063 (0.064) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.019 (0.021) seconds
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.013 (0.017) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.021 (0.024) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.010 (0.012) seconds
+	 Executed 32 tests, with 0 failures (0 unexpected) in 0.012 (0.017) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.030 (0.030) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.031 (0.033) seconds
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testAendernBehaeltTageZuruecknehmenEntferntAntworten]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testEigeneUndEingebauteOhneEintraege]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testEinzelheitenWerdenBereinigtOderNurDerEintragEntfaellt]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testFensterNeunzigTageUndKuerzung]' passed (0.018 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testFesterBestandGleichGoldendatei]' passed (0.023 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testGegenprobeVergleichMeldetAbweichung]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testGroessterInhaltBleibtUnterDerGrenzeSitzungenWerdenNieGekuerzt]' passed (0.703 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testJedeArtDesSchemasHatEinPaar]' passed (0.014 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testNachMitternachtDeutscherTagStehtEinenTagNachDemUtcTag]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testNichtKartenGebenKeineNotizenAuslöserOrtUhrzeit]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testPaareJeArtErgebenErwarteteAbschrift]' passed (0.055 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSelbstfuellendeKartenFehlenInD1]' passed (0.006 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:726: error: -[LeanHealthTimerTests.HabitTranscriptTests testSommerzeitLueckeAzorenJaNeinJederTagErfuellt] : XCTAssertEqual failed: ("[Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false), Optional(false)]") is not equal to ("[Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true), Optional(true)]") - nicht jeder Tag ist erfuellt
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSommerzeitLueckeAzorenJaNeinJederTagErfuellt]' failed (0.015 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:739: error: -[LeanHealthTimerTests.HabitTranscriptTests testSuccessDaysAzorenLieferStartOfDay] : XCTAssertEqual failed: ("9") is not equal to ("21") - ein Erfolgstag je Tag, auch am 29.03.
+LeanHealthTimerTests/HabitTranscriptTests.swift:740: error: -[LeanHealthTimerTests.HabitTranscriptTests testSuccessDaysAzorenLieferStartOfDay] : XCTAssertEqual failed: ("[2026-03-22 01:00:00 +0000, 2026-03-26 01:00:00 +0000, 2026-03-23 01:00:00 +0000, 2026-03-28 01:00:00 +0000, 2026-03-21 01:00:00 +0000, 2026-03-27 01:00:00 +0000, 2026-03-29 01:00:00 +0000, 2026-03-24 01:00:00 +0000, 2026-03-25 01:00:00 +0000]") is not equal to ("[2026-03-29 01:00:00 +0000, 2026-04-07 00:00:00 +0000, 2026-04-04 00:00:00 +0000, 2026-04-01 00:00:00 +0000, 2026-03-23 01:00:00 +0000, 2026-03-25 01:00:00 +0000, 2026-03-21 01:00:00 +0000, 2026-03-22 01:00:00 +0000, 2026-04-05 00:00:00 +0000, 2026-04-06 00:00:00 +0000, 2026-04-02 00:00:00 +0000, 2026-04-08 00:00:00 +0000, 2026-03-31 00:00:00 +0000, 2026-03-26 01:00:00 +0000, 2026-03-30 00:00:00 +0000, 2026-03-24 01:00:00 +0000, 2026-04-10 00:00:00 +0000, 2026-04-03 00:00:00 +0000, 2026-04-09 00:00:00 +0000, 2026-03-27 01:00:00 +0000, 2026-03-28 01:00:00 +0000]") - gelieferte Tage sind nicht alle startOfDay
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSuccessDaysAzorenLieferStartOfDay]' failed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testTagesbeginnOrdnetEintragVorDerStundeDemVortagZu]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testTrackersFehltOhneParameterUndIstLeerMitLeererListe]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testVergleichUnterscheidetWahrheitswertVonZahl]' passed (0.002 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+LeanHealthTimerTests/HabitTranscriptTests.swift:776: error: -[LeanHealthTimerTests.HabitTranscriptTests testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben] : XCTAssertGreaterThan failed: ("213482") is not greater than ("262144") - Testdaten zu klein: Abschrift ohne trackers 166180 + Gewohnheiten mit Fenster 0 47302
+LeanHealthTimerTests/HabitTranscriptTests.swift:781: error: -[LeanHealthTimerTests.HabitTranscriptTests testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben] : XCTAssertNil failed: "(
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben]' failed (0.175 seconds).
+	 Executed 1 test, with 2 failures (0 unexpected) in 0.175 (0.177) seconds
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.013 (0.019) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.092 (0.094) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.029 (0.032) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.005 (0.008) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.030 (0.033) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.023 (0.025) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.047 (0.050) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 2.902 (2.906) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 4.081 (4.081) seconds
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.019 (0.023) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.128 (0.135) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.030 (0.032) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.005 (0.008) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.010 (0.013) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+	 Executed 36 tests, with 0 failures (0 unexpected) in 0.121 (0.127) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.025 (0.026) seconds
+	 Executed 46 tests, with 0 failures (0 unexpected) in 0.116 (0.124) seconds
+Test Case '-[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchreibtFixture]' skipped (0.004 seconds).
+	 Executed 7 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.089 (0.090) seconds
+	 Executed 37 tests, with 0 failures (0 unexpected) in 0.938 (0.945) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.204 (0.205) seconds
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.009 (0.018) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.068 (0.070) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.021 (0.024) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.011 (0.016) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.190 (0.191) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.014 (0.016) seconds
+	 Executed 640 tests, with 1 test skipped and 2 failures (0 unexpected) in 9.555 (9.690) seconds
+	 Executed 640 tests, with 1 test skipped and 2 failures (0 unexpected) in 9.555 (9.691) seconds
+** TEST FAILED **
+
+== Nachtrag: WeekRhythm.weekDays vor der Korrektur (gezielt HabitTranscriptTests) ==
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testAendernBehaeltTageZuruecknehmenEntferntAntworten]' passed (0.084 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig]' passed (0.029 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testEigeneUndEingebauteOhneEintraege]' passed (0.026 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testEinzelheitenWerdenBereinigtOderNurDerEintragEntfaellt]' passed (0.013 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testFensterNeunzigTageUndKuerzung]' passed (0.022 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testFesterBestandGleichGoldendatei]' passed (0.025 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testGegenprobeVergleichMeldetAbweichung]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testGroessterInhaltBleibtUnterDerGrenzeSitzungenWerdenNieGekuerzt]' passed (0.724 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testJedeArtDesSchemasHatEinPaar]' passed (0.035 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testNachMitternachtDeutscherTagStehtEinenTagNachDemUtcTag]' passed (0.233 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testNichtKartenGebenKeineNotizenAuslöserOrtUhrzeit]' passed (0.044 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testPaareJeArtErgebenErwarteteAbschrift]' passed (0.083 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSelbstfuellendeKartenFehlenInD1]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSommerzeitLueckeAzorenJaNeinJederTagErfuellt]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testSuccessDaysAzorenLieferStartOfDay]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testTagesbeginnOrdnetEintragVorDerStundeDemVortagZu]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testTrackersFehltOhneParameterUndIstLeerMitLeererListe]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testVergleichUnterscheidetWahrheitswertVonZahl]' passed (0.003 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:756: error: -[LeanHealthTimerTests.HabitTranscriptTests testWochenstandAzorenWochenbeginnAmSprungtag] : XCTAssertEqual failed: ("Optional(1)") is not equal to ("Optional(3)")
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testWochenstandAzorenWochenbeginnAmSprungtag]' failed (0.235 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testZaehlerNaheIntMaxStuerztNichtUndKappt]' passed (0.028 seconds).
+Test Case '-[LeanHealthTimerTests.HabitTranscriptTests testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben]' passed (0.130 seconds).
+	 Executed 21 tests, with 1 failure (0 unexpected) in 1.764 (1.770) seconds
+	 Executed 21 tests, with 1 failure (0 unexpected) in 1.764 (1.773) seconds
+	 Executed 21 tests, with 1 failure (0 unexpected) in 1.764 (1.773) seconds
+** TEST FAILED **

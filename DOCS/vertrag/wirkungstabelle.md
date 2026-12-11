@@ -132,6 +132,24 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `tracker.rhythm.unit` | nur Woche, sonst Ablehnung | `testWochenzeileGegenTaeglich`, `testRhythmUnitDayWirdAbgelehnt` | belegt |
 | `tracker.rhythm.times` | Soll je Woche | `testZweiGegenDreiMalZeigtVonZweiGegenVonDrei` | offen, Runde 7 |
 
+## Gewohnheiten: Rückweg (#267)
+
+Keine neue Angabe im Lieferformat, daher keine Zeile der Form Angabe → Wirkung. Je Art belegt ein Paar unter `Contracts/transcript/rueckweg/`, dass die Antwort im Rückblick (`history`) ankommt. Im Dienst prüft `server/test/rueckweg.test.ts` alle elf Arten (Annahme der Abschrift, Zeile Feld für Feld, Gegenprobe mit falschem Wert) und dass keine Art ohne Paar bleibt. Die App-Seite folgt für `auto`, `impulse`, `question` und `goal` im dritten Durchgang.
+
+| Art | Paar | Im Rückblick |
+|---|---|---|
+| Skala | `scale.json` | Wert, Notiz, Wochenstand |
+| Notiz | `note.json` | Notiz |
+| füllt sich selbst | `auto.json` | Tage mit erreichtem Ziel |
+| Zähler | `counter.json` | Tagessumme |
+| Ja/Nein | `yesNo.json` | Tag erfüllt |
+| Stufen | `levels.json` | Name der Stufe |
+| Wahrnehmen | `awareness.json` | Zahl der Einträge |
+| Vermeiden | `avoidance.json` | Zahl der Einträge, 0 = gelungen |
+| Impuls | `impulse.json` | Status, Notiz mit Impuls |
+| Frage | `question.json` | Status, Notiz mit Frage |
+| Ziel-Stufe | `goal.json` | Summe erreichter Tage |
+
 ## Erinnerung (`reminder_create`)
 
 | Angabe | Wirkung | Test | Stand |

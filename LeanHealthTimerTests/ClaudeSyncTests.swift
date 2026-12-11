@@ -20,6 +20,7 @@
 
 import XCTest
 import Foundation
+import SwiftData
 @testable import Lean_Health_Timer
 
 // MARK: - Attrappen (Namen privat, damit nichts mit anderen Testdateien kollidiert)
@@ -168,7 +169,7 @@ final class ClaudeSyncTests: XCTestCase {
         let device = DeviceProbe()
         let sync: ClaudeSync
 
-        init(defaults: UserDefaults, wire: SyncWire, token: String?) {
+        init(defaults: UserDefaults, wire: SyncWire, token: String?, trackerGateway: ClaudeTrackerGateway? = nil) {
             self.defaults = defaults
             self.wire = wire
             store = InMemorySessionStore(token: token)
@@ -176,16 +177,16 @@ final class ClaudeSyncTests: XCTestCase {
             account = AccountState(client: client, store: store)
             let clock = self.clock, device = self.device
             sync = ClaudeSync(account: account, client: client, defaults: defaults,
-                              device: { try device.read() }, clock: { clock.next() })
+                              device: { try device.read() }, clock: { clock.next() }, trackerGateway: trackerGateway)
         }
     }
 
-    private func makeRig(_ wire: SyncWire = SyncWire(), token: String? = "T1") -> Rig {
+    private func makeRig(_ wire: SyncWire = SyncWire(), token: String? = "T1", trackerGateway: ClaudeTrackerGateway? = nil) -> Rig {
         let name = "ClaudeSyncTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)
         addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
-        return Rig(defaults: defaults, wire: wire, token: token)
+        return Rig(defaults: defaults, wire: wire, token: token, trackerGateway: trackerGateway)
     }
 
     private func state(_ defaults: UserDefaults) -> ClaudeStoredState { ClaudeStore.readState(from: defaults).state }
@@ -829,6 +830,45 @@ final class ClaudeSyncTests: XCTestCase {
                 XCTAssertEqual(error as? ServiceError, .invalidResponse, body)
             }
         }
+    }
+
+    // MARK: #267 D1: Gewohnheiten in der Abschrift
+
+    /// Verhalten (#267 AC-1): Mit Gewohnheiten-Zugang (`trackerGateway`) enthaelt die gesendete Abschrift `trackers` mit der
+    /// Gewohnheit von Claude (Kennung, Herkunft); der Abgleich liest sie selbst aus dem Speicher.
+    func testAbschriftEnthaeltTrackersMitGateway() async throws {
+        let container = try CardTestSupport.makeContainer()
+        let context = ModelContext(container)
+        let tracker = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let itemId = try XCTUnwrap(tracker.claudeOrigin?.itemId)
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let ending = await rig.sync.run()
+        XCTAssertEqual(ending, .done)
+        let raw = await wire.bodies("transcript").first
+        let sent = parse(try XCTUnwrap(raw))
+        let trackers = try XCTUnwrap(sent["trackers"] as? [Json], "Mit Gateway muss die Abschrift trackers tragen")
+        XCTAssertEqual(trackers.compactMap { $0["id"] as? String }, [itemId])
+        XCTAssertEqual(trackers.first?["origin"] as? String, "claude")
+    }
+
+    /// Verhalten (#267 AC-7): Ohne Gewohnheiten-Zugang fehlt der Schluessel `trackers` ganz (aelterer Stand, keine Luege mit
+    /// leerer Liste); mit Zugang und ohne Gewohnheiten steht eine leere Liste da.
+    func testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe() async throws {
+        let wireOhne = SyncWire(claim: [.answer(204, Data())])
+        let ohne = makeRig(wireOhne)
+        let endeOhne = await ohne.sync.run()
+        XCTAssertEqual(endeOhne, .done)
+        let rawOhne = await wireOhne.bodies("transcript").first
+        XCTAssertNil(parse(try XCTUnwrap(rawOhne))["trackers"], "Ohne Gateway darf kein Schluessel trackers gesendet werden")
+
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        let wireLeer = SyncWire(claim: [.answer(204, Data())])
+        let leer = makeRig(wireLeer, trackerGateway: ClaudeTrackerGateway(context: context))
+        let endeLeer = await leer.sync.run()
+        XCTAssertEqual(endeLeer, .done)
+        let rawLeer = await wireLeer.bodies("transcript").first
+        XCTAssertEqual((parse(try XCTUnwrap(rawLeer))["trackers"] as? [Any])?.count, 0, "Mit Gateway ohne Gewohnheiten: leere Liste")
     }
 
     // MARK: AC-19

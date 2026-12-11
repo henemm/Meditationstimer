@@ -1,0 +1,17 @@
+# ROT vor dem Fix (logEntry und removeLastLogToday speichern nicht), 2026-12-10 19:45
+Test Case '-[LeanHealthTimerTests.CardAnswerWriterTests testWriteFailureKeepsPreviousAnswer]' started.
+Test Case '-[LeanHealthTimerTests.CardAnswerWriterTests testWriteFailureKeepsPreviousAnswer]' passed (0.013 seconds).
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.159 (0.164) seconds
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:283: error: -[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert] : XCTAssertEqual failed: ("[]") is not equal to ("[Optional(3)]")
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:284: error: -[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Probe")")
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:285: error: -[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(0C921909-3411-4842-9A60-01C783D8B83B)")
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' failed (0.326 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:300: error: -[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert] : XCTAssertEqual failed: ("[Optional(5), Optional(1)]") is not equal to ("[Optional(5)]")
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:303: error: -[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert] : XCTAssertEqual failed: ("[Optional(5), Optional(1)]") is not equal to ("[Optional(5)]") - Ohne Eintrag heute wird nichts geloescht
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' failed (0.004 seconds).
+	 Executed 48 tests, with 5 failures (0 unexpected) in 0.452 (0.461) seconds
+	 Executed 67 tests, with 5 failures (0 unexpected) in 0.611 (0.625) seconds
+	 Executed 67 tests, with 5 failures (0 unexpected) in 0.611 (0.625) seconds
+** TEST FAILED **
