@@ -1,0 +1,8 @@
+Stand: 3db3d9eb154da2437ca646f43fb6988761d94322 plus Arbeitsstand
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:52373, höchstens 90 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 621 MB → 14 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Ende Fr. 11 Dez. 2026 10:07:55 CET EXIT=0

@@ -9,8 +9,8 @@
 //  Aufruf: Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/   (nie direkt, sonst fehlt der Pruefdienst)
 //
 //  Je Tag ein App-Start mit fester Uhr (`uitest-now`), gleicher Speicher (`uitest-disk-store`), kein Reset dazwischen.
-//  In D1 gibt es noch keinen Ausloeser: gesendet wird beim naechsten App-Start; darum startet jeder Test nach der letzten
-//  Antwort noch einmal mit etwas spaeterer fester Uhr. Alle Uhren steigen streng an (der Dienst verwirft ältere Abschriften).
+//  Die Tests aus D1 pruefen den Weg ueber den naechsten App-Start (letzter Start mit etwas spaeterer fester Uhr); die Tests
+//  aus D2 (AC-4, AC-15) pruefen den Weg ohne Neustart, auch nach sofortigem Verlassen der App. Alle Uhren steigen streng an (der Dienst verwirft ältere Abschriften).
 //  Gesucht wird nur ueber Kennungen und Werte, nie ueber deutschen Text (CI laeuft englisch).
 //  Kein `uitest-claude-apply`: jede Lieferung kommt ueber das Werkzeug des Dienstes.
 //
@@ -307,5 +307,177 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         falsch["days"] = [["date": dienstag, "fulfilled": true, "level": "Ruhig"] as KetteJson]
         XCTAssertNotNil(RueckwegVergleich.abweichung(try rueckblick(), id: bestellung.itemId, erwartet: falsch),
                         "Gegenprobe: der falsche Tag wurde nicht bemerkt")
+    }
+
+
+    // MARK: - D2, AC-4, AC-15: Ausloeser ohne Neustart
+
+    /// Fragt `history` bis zu 30 Sekunden ab, bis die Zeile der Erwartung entspricht; die App wird dabei nicht angefasst.
+    private func warteAufZeile(_ id: String, _ erwartet: KetteJson, _ meldung: String, frist: TimeInterval = 30,
+                               file: StaticString = #filePath, line: UInt = #line) throws {
+        let ende = Date().addingTimeInterval(frist)
+        var ist = try rueckblick()
+        while RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) != nil, Date() < ende {
+            pause(0.5)
+            ist = try rueckblick()
+        }
+        if let abweichung = RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) {
+            XCTFail("\(meldung) (Frist \(Int(frist)) s):\n\(abweichung)\nhistory.trackers: \(String(describing: ist["trackers"]))", file: file, line: line)
+        }
+    }
+
+    /// Vor dem Tipp darf der Rueckblick keinen Tag zeigen, sonst bewiese die Frist nichts.
+    private func pruefeNochLeer(_ id: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let zeile = try XCTUnwrap(RueckwegVergleich.zeile(try rueckblick(), id: id), "\(id) fehlt im Rueckblick", file: file, line: line)
+        XCTAssertEqual((zeile["days"] as? [KetteJson])?.count, 0, "Vor der Antwort steht schon ein Tag da: \(zeile)", file: file, line: line)
+    }
+
+    /// Plus-Knopf der Zaehler-Zeile (Symbolkennung `plus.circle.fill`).
+    private func tippePlus(zeile name: String, mal anzahl: Int, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let zeile = app.cells.containing(NSPredicate(format: "label == %@", name)).firstMatch
+        var wischen = 0
+        while !zeile.waitForExistence(timeout: wischen == 0 ? 20 : 2), wischen < 5 { app.swipeUp(); wischen += 1 }
+        let knopf = zeile.buttons["plus.circle.fill"].firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "Plus-Knopf fehlt in der Zeile '\(name)'", file: file, line: line)
+        wischen = 0
+        while !knopf.isHittable, wischen < 5 { app.swipeUp(); wischen += 1 }
+        for _ in 0..<anzahl { knopf.tap() }
+    }
+
+    private func zaehler(_ name: String) -> KetteJson {
+        ["name": name, "symbol": "🥕", "type": "good", "mode": "counter", "dailyGoal": 2, "why": "Zwei Portionen am Tag zaehlen."]
+    }
+
+    /// Verhalten (AC-4, AC-9): Die App bleibt offen; eine beantwortete Karte steht binnen 30 Sekunden im Rueckblick.
+    /// Gegenprobe: derselbe Vergleich gegen einen falschen Wert meldet eine Abweichung.
+    func testKarteStehtOhneNeustartImRueckblick() throws {
+        let name = "Abend-Check Sofort"
+        try meldeAn("\(dienstag)T06:00:00+01:00")
+        let bestellung = try liefereAnApp("tracker_create", karte(name: name))
+        try startUndSende("\(dienstag)T08:00:00+01:00", lieferung: bestellung.deliveryId)
+        oeffneTracker()
+        try pruefeNochLeer(bestellung.itemId)
+        beantworte(bestellung.itemId, wert: 4, notiz: "Sofort da")
+        let erwartet = erwarteteZeile(bestellung.itemId, name: name, tage: [tag(dienstag, 4, "Sofort da")])
+        try warteAufZeile(bestellung.itemId, erwartet, "Antwort steht nicht ohne Neustart am Dienst")
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
+        var falsch = erwartet
+        falsch["days"] = [tag(dienstag, 3, "Sofort da")]
+        XCTAssertNotNil(RueckwegVergleich.abweichung(try rueckblick(), id: bestellung.itemId, erwartet: falsch),
+                        "Gegenprobe: der falsche Wert wurde nicht bemerkt")
+    }
+
+    /// Verhalten (AC-4): Zaehler und Stufe gehen nicht ueber die Karte; auch sie stehen beide binnen 30 Sekunden am Dienst.
+    func testZaehlerUndStufeStehenOhneNeustartImRueckblick() throws {
+        let gemuese = "Gemuese Sofort", schlaf = "Schlaf Sofort"
+        try meldeAn("\(dienstag)T06:00:00+01:00")
+        let erste = try liefereAnApp("tracker_create", zaehler(gemuese))
+        let zweite = try liefereAnApp("tracker_create", [
+            "name": schlaf, "symbol": "🌙", "type": "good", "mode": "levels",
+            "levels": [["name": "Tief", "icon": "✅", "effect": "success"], ["name": "Leicht", "icon": "⚠️", "effect": "needsGrace"],
+                       ["name": "Wach", "icon": "🔥", "effect": "breaksStreak"]] as [KetteJson],
+            "why": "Morgens festhalten, wie die Nacht war."])
+        try startUndSende("\(dienstag)T08:00:00+01:00", lieferung: erste.deliveryId)
+        try warteAufAngenommen(zweite.deliveryId)
+        oeffneTracker()
+        try pruefeNochLeer(erste.itemId)
+        try pruefeNochLeer(zweite.itemId)
+
+        tippePlus(zeile: gemuese, mal: 2)
+        let zaehlerZeile: KetteJson = ["id": erste.itemId, "name": gemuese, "mode": "counter",
+                                       "days": [["date": dienstag, "fulfilled": true, "value": 2] as KetteJson]]
+        try warteAufZeile(erste.itemId, zaehlerZeile, "Zaehler steht nicht ohne Neustart am Dienst")
+
+        tippeStufe(zeile: schlaf, symbol: "✅")
+        let stufenZeile: KetteJson = ["id": zweite.itemId, "name": schlaf, "mode": "levels",
+                                      "days": [["date": dienstag, "fulfilled": true, "level": "Tief"] as KetteJson]]
+        try warteAufZeile(zweite.itemId, stufenZeile, "Stufe steht nicht ohne Neustart am Dienst")
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
+        var falsch = zaehlerZeile
+        falsch["days"] = [["date": dienstag, "fulfilled": true, "value": 1] as KetteJson]
+        XCTAssertNotNil(RueckwegVergleich.abweichung(try rueckblick(), id: erste.itemId, erwartet: falsch),
+                        "Gegenprobe: die falsche Zahl wurde nicht bemerkt")
+    }
+
+    /// Genau eine Sitzung mit dieser Kennung und diesem Abschluss im Rueckblick? Liefert die Abweichung als Text; nil = stimmt.
+    private func sitzungsAbweichung(_ rueckblick: KetteJson, programId: String, completed: Bool) -> String? {
+        let alle = rueckblick["sessions"] as? [KetteJson] ?? []
+        let passende = alle.filter { $0["programId"] as? String == programId }
+        guard passende.count == 1, let sitzung = passende.first else { return "\(passende.count) Sitzungen zu \(programId) statt 1: \(alle)" }
+        let ist = sitzung["completed"] as? Bool
+        return ist == completed ? nil : "completed: \(String(describing: ist)) statt \(completed)"
+    }
+
+    /// Verhalten (AC-4, AC-9): Eine beendete Sitzung steht binnen 30 Sekunden im Rueckblick, ohne Neustart. Echte Uhr, weil die
+    /// Sitzung ihren Beginn mit der echten Uhr speichert. Gegenprobe: derselbe Vergleich gegen den falschen Abschluss meldet eine Abweichung.
+    func testSitzungStehtOhneNeustartImRueckblick() throws {
+        let name = "Stille Sofort"
+        try anmelden()
+        let bestellung = try liefereAnApp("breath_create", [
+            "name": name, "symbol": "🔔", "description": "Stille fuer den Rueckweg.", "endGong": false,
+            "sections": [["type": "silence", "title": "Sitzen", "seconds": 120] as KetteJson],
+            "why": "Kurz sitzen und sofort zurueckmelden."])
+        try holeAb(bestellung.deliveryId)
+        let einheiten = { (try self.rueckblick()["sessions"] as? [KetteJson] ?? []).filter { $0["programId"] as? String == bestellung.itemId } }
+        XCTAssertEqual(try einheiten().count, 0, "Vor der Sitzung darf der Rueckblick leer sein")
+        try start(name)
+        pause(6)   // das Tagebuch nimmt erst Sitzungen ueber 3 Sekunden auf
+        endSession()
+        let ende = Date().addingTimeInterval(30)
+        while try einheiten().isEmpty, Date() < ende { pause(0.5) }
+        let ist = try rueckblick()
+        if let abweichung = sitzungsAbweichung(ist, programId: bestellung.itemId, completed: false) {   // vorzeitig beendet
+            XCTFail("Die Sitzung steht nicht wie erwartet ohne Neustart am Dienst: \(abweichung)")
+        }
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
+        XCTAssertNotNil(sitzungsAbweichung(ist, programId: bestellung.itemId, completed: true),
+                        "Gegenprobe: der falsche Abschluss wurde nicht bemerkt")
+    }
+
+    /// Drueckt sofort Home und wartet, bis der Wechsel fertig ist; kurz danach meldet `app.state` noch den Vordergrund.
+    private func verlasseApp(file: StaticString = #filePath, line: UInt = #line) {
+        XCUIDevice.shared.press(.home)
+        let ende = Date().addingTimeInterval(10)
+        while app.state == .runningForeground, Date() < ende { pause(0.1) }
+        if app.state == .runningForeground { XCTFail("Die App ist 10 s nach dem Home-Druck noch im Vordergrund", file: file, line: line) }
+    }
+
+    /// Verhalten (AC-15, AC-9): Antworten und die App sofort verlassen; ohne erneutes Oeffnen stehen Karte und Zaehler am Dienst.
+    /// Gegenprobe: derselbe Vergleich gegen je einen falschen Wert meldet eine Abweichung.
+    func testAntwortUndSofortVerlassenKommtAn() throws {
+        let frage = "Abend-Check Verlassen", gemuese = "Gemuese Verlassen"
+        try meldeAn("\(dienstag)T06:00:00+01:00")
+        let karteneintrag = try liefereAnApp("tracker_create", karte(name: frage))
+        let zaehlereintrag = try liefereAnApp("tracker_create", zaehler(gemuese))
+        try startUndSende("\(dienstag)T08:00:00+01:00", lieferung: karteneintrag.deliveryId)
+        try warteAufAngenommen(zaehlereintrag.deliveryId)
+        oeffneTracker()
+        try pruefeNochLeer(karteneintrag.itemId)
+        try pruefeNochLeer(zaehlereintrag.itemId)
+
+        tippePlus(zeile: gemuese, mal: 1)
+        verlasseApp()
+        let zaehlerZeile: KetteJson = ["id": zaehlereintrag.itemId, "name": gemuese, "mode": "counter",
+                                       "days": [["date": dienstag, "fulfilled": false, "value": 1] as KetteJson]]
+        try warteAufZeile(zaehlereintrag.itemId, zaehlerZeile, "Zaehler kam nach dem Verlassen nicht an")
+        XCTAssertNotEqual(app.state, .runningForeground, "Die App darf nicht wieder offen sein")
+
+        app.activate()
+        beantworte(karteneintrag.itemId, wert: 5, notiz: nil)
+        verlasseApp()
+        let kartenZeile = erwarteteZeile(karteneintrag.itemId, name: frage, tage: [["date": dienstag, "fulfilled": true, "value": 5]])
+        try warteAufZeile(karteneintrag.itemId, kartenZeile, "Karte kam nach dem Verlassen nicht an")
+        XCTAssertNotEqual(app.state, .runningForeground, "Die App darf nicht wieder offen sein")
+
+        let ist = try rueckblick()
+        var falscheKarte = kartenZeile
+        falscheKarte["days"] = [["date": dienstag, "fulfilled": true, "value": 4] as KetteJson]
+        XCTAssertNotNil(RueckwegVergleich.abweichung(ist, id: karteneintrag.itemId, erwartet: falscheKarte),
+                        "Gegenprobe: der falsche Kartenwert wurde nicht bemerkt")
+        var falscherZaehler = zaehlerZeile
+        falscherZaehler["days"] = [["date": dienstag, "fulfilled": false, "value": 2] as KetteJson]
+        XCTAssertNotNil(RueckwegVergleich.abweichung(ist, id: zaehlereintrag.itemId, erwartet: falscherZaehler),
+                        "Gegenprobe: der falsche Zaehlerwert wurde nicht bemerkt")
     }
 }

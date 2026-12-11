@@ -1,0 +1,14 @@
+Stand: dcd3af04623324dadf3f07e4256effbe55f0a433 plus Arbeitsstand
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:58452, höchstens 90 Minuten
+Scripts/kettenprobe.sh: child setpgid (35822 to 35822): Operation not permitted
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:442: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAntwortUndSofortVerlassenKommtAn] : failed - Zaehler kam nach dem Verlassen nic
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:363: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteStehtOhneNeustartImRueckblick] : failed - Antwort steht nicht ohne Neustar
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:421: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSitzungStehtOhneNeustartImRueckblick] : XCTAssertEqual failed: ("0") is not equ
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:390: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testZaehlerUndStufeStehenOhneNeustartImRueckblick] : failed - Zaehler steht nicht o
+Executed 7 tests, 0 übersprungen, 4 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Befund: Für RueckwegGewohnheitenUITests ist keine Testzahl hinterlegt (soll_tests in kettenprobe.sh).
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 315 MB → 7 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Ende Fr. 11 Dez. 2026 05:23:35 CET EXIT=1
