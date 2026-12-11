@@ -1018,6 +1018,39 @@ final class ClaudeSyncTests: XCTestCase {
         }
     }
 
+    /// Verhalten: Gibt es Gewohnheiten, laesst die Abschrift `trackers` aber schon wegen der Groessengrenze weg, geht nach 400
+    /// nicht dieselbe Abschrift ein zweites Mal hinaus.
+    func testKeinNachsendenWennTrackersWegenDerGroesseFehlt() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let hinweis = String(repeating: "h", count: 80)
+        let programme: [WorkoutSet] = (0..<60).map { nummer in
+            let schritte: [WorkoutPhase] = (0..<40).map { _ in
+                WorkoutPhase(name: "Planke", workDuration: 30, restDuration: 10, exerciseId: "builtin.planke", hint: hinweis)
+            }
+            return WorkoutSet(name: "Programm \(nummer)", emoji: "💪", phases: schritte, repetitions: 2)
+        }
+        rig.defaults.set(try JSONEncoder().encode(programme), forKey: setsKey)
+
+        let ende = await rig.sync.run()
+
+        let gewohnheiten = try context.fetch(FetchDescriptor<Tracker>())
+        let eintraege = HabitTranscript.items(gewohnheiten, now: iso("2026-12-10T10:00:00Z"), calendar: .current, window: 0)
+        XCTAssertFalse(eintraege.isEmpty, "Voraussetzung: es gibt eine Gewohnheit, die sonst mitginge")
+        let gesendet = await wire.bodies("transcript")
+        let erste = try XCTUnwrap(gesendet.first, "Voraussetzung: es wurde gesendet")
+        XCTAssertGreaterThan(erste.count, 262_144, "Voraussetzung: die Abschrift ist schon ohne trackers zu gross")
+        let koerper = parse(erste)
+        XCTAssertNotNil(koerper["programs"], "Voraussetzung: die Abschrift ist lesbar")
+        XCTAssertNil(koerper["trackers"], "Voraussetzung: die gesendete Abschrift traegt kein trackers")
+
+        XCTAssertEqual(gesendet.count, 1, "dieselbe Abschrift darf nicht noch einmal hinaus")
+        XCTAssertEqual(ende, .stopped)
+        XCTAssertNil(rig.sync.lastSnapshotAt)
+    }
+
     // MARK: AC-19
 
     /// Verhalten: Der Abgleich ist unter Tests stumm: wahr bei Startargument `enable-testing` oder gesetztem

@@ -423,6 +423,14 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
     }
 
+    /// Drueckt sofort Home und wartet, bis der Wechsel fertig ist; kurz danach meldet `app.state` noch den Vordergrund.
+    private func verlasseApp(file: StaticString = #filePath, line: UInt = #line) {
+        XCUIDevice.shared.press(.home)
+        let ende = Date().addingTimeInterval(10)
+        while app.state == .runningForeground, Date() < ende { pause(0.1) }
+        if app.state == .runningForeground { XCTFail("Die App ist 10 s nach dem Home-Druck noch im Vordergrund", file: file, line: line) }
+    }
+
     /// Verhalten (AC-15): Antworten und die App sofort verlassen; ohne erneutes Oeffnen stehen Karte und Zaehler am Dienst.
     func testAntwortUndSofortVerlassenKommtAn() throws {
         let frage = "Abend-Check Verlassen", gemuese = "Gemuese Verlassen"
@@ -436,7 +444,7 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         try pruefeNochLeer(zaehlereintrag.itemId)
 
         tippePlus(zeile: gemuese, mal: 1)
-        XCUIDevice.shared.press(.home)
+        verlasseApp()
         let zaehlerZeile: KetteJson = ["id": zaehlereintrag.itemId, "name": gemuese, "mode": "counter",
                                        "days": [["date": dienstag, "fulfilled": false, "value": 1] as KetteJson]]
         try warteAufZeile(zaehlereintrag.itemId, zaehlerZeile, "Zaehler kam nach dem Verlassen nicht an")
@@ -444,7 +452,7 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
 
         app.activate()
         beantworte(karteneintrag.itemId, wert: 5, notiz: nil)
-        XCUIDevice.shared.press(.home)
+        verlasseApp()
         let kartenZeile = erwarteteZeile(karteneintrag.itemId, name: frage, tage: [["date": dienstag, "fulfilled": true, "value": 5]])
         try warteAufZeile(karteneintrag.itemId, kartenZeile, "Karte kam nach dem Verlassen nicht an")
         XCTAssertNotEqual(app.state, .runningForeground, "Die App darf nicht wieder offen sein")
