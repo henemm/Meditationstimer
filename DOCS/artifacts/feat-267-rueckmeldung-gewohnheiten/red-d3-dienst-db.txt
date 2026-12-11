@@ -1,0 +1,104 @@
+✖ gekürzte Abschrift (shortened-from-and-challenges): gespeichert, history liefert shortened unverändert (35.303709ms)
+✖ gekürzte Abschrift (shortened-omitted-trackers-and-challenges): gespeichert, history liefert shortened unverändert (21.474625ms)
+✔ Datenschutz DB: shortened in Fassung 1 wird von der Datenbank abgelehnt (23514) (20.747625ms)
+✖ ungekürzte Abschrift ersetzt die gekürzte: shortened fehlt in history (20.813125ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.16575
+
+✖ failing tests:
+
+test at test/rueckweg-kuerzung-db.test.ts:41:3
+✖ gekürzte Abschrift (shortened-from-and-challenges): gespeichert, history liefert shortened unverändert (35.303709ms)
+  error: neue Zeile für Relation »transcripts« verletzt Check-Constraint »transcripts_top_keys_check«
+      at /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async putTranscript (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/src/transcripts.ts:280:18)
+      at async transcript (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/src/app-routes.ts:124:19)
+      at async send (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung-db.test.ts:36:11)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung-db.test.ts:45:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    length: 405,
+    severity: 'FEHLER',
+    code: '23514',
+    detail: 'Fehlgeschlagene Zeile enthält (konto-a, {"breaths": [], "history": {"streaks": {"workout": {"current": 0..., 2026-11-13 11:00:00+01, 2026-12-11 13:04:59.601556+01).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 't_2fe54f888e664ce891cea1005837935e',
+    table: 'transcripts',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'transcripts_top_keys_check',
+    file: 'execMain.c',
+    line: '2097',
+    routine: 'ExecConstraints'
+  }
+
+test at test/rueckweg-kuerzung-db.test.ts:41:3
+✖ gekürzte Abschrift (shortened-omitted-trackers-and-challenges): gespeichert, history liefert shortened unverändert (21.474625ms)
+  error: neue Zeile für Relation »transcripts« verletzt Check-Constraint »transcripts_top_keys_check«
+      at /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async putTranscript (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/src/transcripts.ts:280:18)
+      at async transcript (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/src/app-routes.ts:124:19)
+      at async send (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung-db.test.ts:36:11)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung-db.test.ts:45:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    length: 404,
+    severity: 'FEHLER',
+    code: '23514',
+    detail: 'Fehlgeschlagene Zeile enthält (konto-a, {"breaths": [], "history": {"streaks": {"workout": {"current": 0..., 2026-11-13 11:00:00+01, 2026-12-11 13:04:59.62392+01).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 't_71e4742b609d47d4a9cbc91930b29d22',
+    table: 'transcripts',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'transcripts_top_keys_check',
+    file: 'execMain.c',
+    line: '2097',
+    routine: 'ExecConstraints'
+  }
+
+test at test/rueckweg-kuerzung-db.test.ts:64:1
+✖ ungekürzte Abschrift ersetzt die gekürzte: shortened fehlt in history (20.813125ms)
+  error: neue Zeile für Relation »transcripts« verletzt Check-Constraint »transcripts_top_keys_check«
+      at /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/node_modules/pg-pool/index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async putTranscript (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/src/transcripts.ts:280:18)
+      at async transcript (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/src/app-routes.ts:124:19)
+      at async send (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung-db.test.ts:36:11)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung-db.test.ts:67:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    length: 405,
+    severity: 'FEHLER',
+    code: '23514',
+    detail: 'Fehlgeschlagene Zeile enthält (konto-a, {"breaths": [], "history": {"streaks": {"workout": {"current": 0..., 2026-11-13 11:00:00+01, 2026-12-11 13:04:59.665554+01).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 't_d79dad494289456889d8c0f655bf7bcd',
+    table: 'transcripts',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'transcripts_top_keys_check',
+    file: 'execMain.c',
+    line: '2097',
+    routine: 'ExecConstraints'
+  }

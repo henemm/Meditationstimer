@@ -183,6 +183,8 @@ Rückweg (#267): Das Lieferformat ändert sich nicht. Was aus einer Lieferung vo
 | `impulses` (Impuls oder Frage) | Tagesstatus und Notiz; der Rückblick nennt dazu den Impuls oder die Frage |
 | `goal` einer Stufe | nur die Summe „x von y Tagen“ |
 
+Fehlt der Abschrift etwas (zu groß oder nach einer Ablehnung nachgesendet), trägt sie den Vermerk `shortened`, und `history` zeigt ihn unverändert: `trackersFrom` = ab diesem Tag sind die Antworten der Gewohnheiten vollständig, `omitted` = was ganz fehlt (`trackerDays`, `trackers`, `challenges`). Tage davor und genannte Listen sind unbekannt, nicht unerledigt; ebenso ist der Stand einer Gewohnheit unbekannt, wenn `days` in ihrer Zeile fehlt. Regeln: `openspec/specs/integrations/claude-rueckblick.md` Abschnitt 3a.
+
 Eigene und eingebaute Gewohnheiten gehen nur als Baustein mit, nie mit Einträgen. Regeln im Einzelnen: `openspec/specs/integrations/claude-gewohnheit-stufenplan.md` Abschnitt 3.
 
 ## Erinnerung

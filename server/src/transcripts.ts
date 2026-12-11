@@ -25,6 +25,7 @@ export type TrackerEntry = {
   id: string; name: string; origin: string; deliveredAt?: string; mode?: string; levels?: { name: string }[]; card?: TrackerCard;
   progress?: { days: TrackerDay[]; week?: TrackerWeek };
 };
+export type Shortened = { trackersFrom?: string; omitted?: ("trackerDays" | "trackers" | "challenges")[] };
 export type Streak = { current: number; longest: number };
 export type History = { sessions: HistorySession[]; streaks: { meditation: Streak; workout: Streak } };
 
@@ -40,6 +41,7 @@ export type Transcript = {
   reminders?: { id: string; target: { type: string; programId?: string; breathId?: string } }[];
   challenges?: ChallengeEntry[];
   trackers?: TrackerEntry[];
+  shortened?: Shortened;
 };
 
 // Einmal kompiliert; das Schema ist die einzige Quelle der Regeln. Im Image liegt es unter /app/Contracts, im Repo an derselben Stelle relativ zu server/.
@@ -110,6 +112,8 @@ function calendarProblem(doc: Transcript): string | undefined {
       if (!realDate(d.date)) return `/challenges/${index}/progress/days/${at}/date: kein echtes Kalenderdatum`;
     }
   }
+  const from = doc.shortened?.trackersFrom;
+  if (from !== undefined && !realDate(from)) return "/shortened/trackersFrom: kein echtes Kalenderdatum";
   return trackerCalendarProblem(doc);
 }
 
@@ -223,6 +227,21 @@ function challengeProblem(doc: Transcript): string | undefined {
   return undefined;
 }
 
+// Vermerk bei Kürzung (Fassung 2, #267 AC-19): Was als fehlend genannt ist, steht nicht zugleich in der Abschrift. Nennt nur Pfade, nie Inhalte.
+function shortenedProblem(doc: Transcript): string | undefined {
+  const { trackersFrom: from, omitted = [] } = doc.shortened ?? {};
+  if (omitted.includes("trackers") && (doc.trackers !== undefined || from !== undefined || omitted.includes("trackerDays"))) return "/shortened/omitted: trackers schließt die Liste trackers, trackerDays und trackersFrom aus";
+  if (omitted.includes("trackerDays")) {
+    if (doc.trackers === undefined) return "/shortened/omitted: trackerDays nur zusammen mit der Liste trackers";
+    if (from !== undefined) return "/shortened/omitted: trackerDays schließt trackersFrom aus";
+    if (doc.trackers.some((t) => (t.progress?.days ?? []).length > 0)) return "/shortened/omitted: trackerDays, aber eine Gewohnheit trägt Tage";
+  }
+  if (omitted.includes("challenges") && doc.challenges !== undefined) return "/shortened/omitted: challenges schließt die Liste challenges aus";
+  if (from === undefined) return undefined;
+  if (doc.trackers === undefined) return "/shortened/trackersFrom: nur zusammen mit der Liste trackers";
+  return dayNumber(from) > latestDay(doc) ? "/shortened/trackersFrom: liegt mehr als einen Tag nach dem Tag von generatedAt" : undefined;
+}
+
 // Was das Schema nicht kann (Fassung 2): Zeitfenster, Kennungen der Bausteine, Serien. Nennt nur Pfade, nie Inhalte.
 function historyProblem(doc: Transcript): string | undefined {
   const history = doc.history!;
@@ -251,7 +270,7 @@ export function checkTranscript(doc: unknown): string | undefined {
     const path = validate.errors?.[0]?.instancePath || "Wurzel";
     return `${path}: entspricht nicht der Abschrift, Fassung ${version}`;
   }
-  return duplicateId(doc as Transcript) ?? calendarProblem(doc as Transcript) ?? (version === 2 ? historyProblem(doc as Transcript) ?? reminderProblem(doc as Transcript) ?? trackerProblem(doc as Transcript) ?? challengeProblem(doc as Transcript) : undefined);
+  return duplicateId(doc as Transcript) ?? calendarProblem(doc as Transcript) ?? (version === 2 ? historyProblem(doc as Transcript) ?? reminderProblem(doc as Transcript) ?? trackerProblem(doc as Transcript) ?? challengeProblem(doc as Transcript) ?? shortenedProblem(doc as Transcript) : undefined);
 }
 
 // Erst Form, dann ein Statement: die erste Abschrift wird abgelegt, eine neuere ersetzt sie, eine ältere oder gleich alte nicht.
