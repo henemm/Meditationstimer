@@ -36,6 +36,24 @@ enum RueckwegVergleich {
         (rueckblick["trackers"] as? [KetteJson])?.first { $0["id"] as? String == id }
     }
 
+    // MARK: Stufenplaene (D3)
+
+    /// Vergleicht eine Zeile von `history.challenges` mit der Erwartung (Schluessel der Erwartung zaehlen; Listen immer ganz,
+    /// `completed` nur als echter Wahrheitswert, nie als Zahl) und liefert die Abweichungen als Text; nil = gleich.
+    static func challengeAbweichung(_ rueckblick: KetteJson, id: String, erwartet: KetteJson) -> String? {
+        guard let zeilen = rueckblick["challenges"] as? [KetteJson] else { return "history.challenges fehlt: \(Array(rueckblick.keys).sorted())" }
+        guard let zeile = zeilen.first(where: { $0["id"] as? String == id }) else {
+            return "history.challenges hat keine Zeile \(id), vorhanden: \(zeilen.compactMap { $0["id"] as? String })"
+        }
+        var aus = vergleiche(zeile, erwartet.filter { $0.key != "completed" }, pfad: id, exakt: false)
+        if let soll = erwartet["completed"] as? Bool {
+            let wert = zeile["completed"] as? NSNumber
+            if wert == nil || CFGetTypeID(wert!) != CFBooleanGetTypeID() { aus.append("\(id).completed: kein Wahrheitswert: \(String(describing: zeile["completed"]))") }
+            else if wert!.boolValue != soll { aus.append("\(id).completed: \(wert!.boolValue) statt \(soll)") }
+        }
+        return aus.isEmpty ? nil : aus.joined(separator: "\n")
+    }
+
     private static func vergleiche(_ ist: Any?, _ soll: Any?, pfad: String, exakt: Bool) -> [String] {
         switch (ist, soll) {
         case let (a as KetteJson, b as KetteJson):
@@ -43,7 +61,7 @@ enum RueckwegVergleich {
             for schluessel in b.keys.sorted() {
                 let p = "\(pfad).\(schluessel)"
                 guard let wert = a[schluessel] else { aus.append("\(p): fehlt (erwartet \(b[schluessel]!))"); continue }
-                aus += vergleiche(wert, b[schluessel], pfad: p, exakt: exakt || schluessel == "days")
+                aus += vergleiche(wert, b[schluessel], pfad: p, exakt: exakt || ["days", "notes", "goals", "counts"].contains(schluessel))
             }
             if exakt { for ueberzaehlig in Set(a.keys).subtracting(b.keys).sorted() { aus.append("\(pfad).\(ueberzaehlig): unerwartet \(a[ueberzaehlig]!)") } }
             return aus
@@ -479,5 +497,184 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         falscherZaehler["days"] = [["date": dienstag, "fulfilled": false, "value": 2] as KetteJson]
         XCTAssertNotNil(RueckwegVergleich.abweichung(ist, id: zaehlereintrag.itemId, erwartet: falscherZaehler),
                         "Gegenprobe: der falsche Zaehlerwert wurde nicht bemerkt")
+    }
+
+    // MARK: - D3, AC-3, AC-9, AC-16, AC-19: Stufenplan bis zum letzten Tag
+
+    private static let berlin: Calendar = {
+        var kalender = Calendar(identifier: .gregorian)
+        kalender.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return kalender
+    }()
+
+    private func berlinFormat(_ muster: String) -> DateFormatter {
+        let f = DateFormatter()
+        f.calendar = Self.berlin; f.timeZone = Self.berlin.timeZone; f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = muster
+        return f
+    }
+
+    /// Kalendertag `plus` Tage nach dem Starttag des Plans (JJJJ-MM-TT).
+    private func planTag(_ start: Date, _ plus: Int) -> String {
+        berlinFormat("yyyy-MM-dd").string(from: Self.berlin.date(byAdding: .day, value: plus, to: start)!)
+    }
+
+    /// Feste App-Uhr am `plus`-ten Tag des Plans zur vollen Stunde (ISO 8601 mit Zone, Sommerzeit stimmt).
+    private func planUhr(_ start: Date, _ plus: Int, stunde: Int) -> String {
+        let tag = Self.berlin.date(byAdding: .day, value: plus, to: start)!
+        return berlinFormat("yyyy-MM-dd'T'HH:mm:ssXXX").string(from: Self.berlin.date(bySettingHour: stunde, minute: 0, second: 0, of: tag)!)
+    }
+
+    private let impulsText = "Spuer heute beim Spaziergang den Wind im Gesicht."
+    private let frageEins = "Welches Geraeusch hat dich heute beruhigt?"
+    private let frageLetzte = "Was nimmst du aus diesen fuenf Tagen mit?"
+
+    /// Eingabe von `challenge_create`: Tag 1 Impuls, Tag 2 Frage, Tag 3 und 4 Ziel auf die Gewohnheit `zielId`, Tag 5 Frage.
+    private func planEingabe(titel: String, start: String, zielId: String) -> KetteJson {
+        let stufe1: KetteJson = ["days": 2, "content": ["type": "impulses", "impulses": [
+            ["text": impulsText, "moment": "day"] as KetteJson,
+            ["text": frageEins, "moment": "evening", "kind": "question"] as KetteJson] as [KetteJson]] as KetteJson]
+        let stufe2: KetteJson = ["days": 2, "content": ["type": "goal", "goal": ["type": "tracker", "trackerId": zielId] as KetteJson] as KetteJson]
+        let stufe3: KetteJson = ["days": 1, "content": ["type": "impulses", "impulses": [
+            ["text": frageLetzte, "moment": "evening", "kind": "question"] as KetteJson] as [KetteJson]] as KetteJson]
+        return ["title": titel, "symbol": "🌿", "description": "Fuenf Tage Wind, Gehoer und Dehnrunden.", "startDate": start,
+                "stages": [stufe1, stufe2, stufe3] as [KetteJson], "why": "Fuenf Tage zum Ankommen."]
+    }
+
+    /// Die erwartete Zeile von `history.challenges`; `ziel` = Summe der Ziel-Stufe (nil = Stufe noch nicht begonnen: leere Liste).
+    private func planZeile(_ id: String, titel: String, start: Date, notizen: [KetteJson], erledigt: Int,
+                           ziel: (met: Int, of: Int)?, abgeschlossen: Bool) -> KetteJson {
+        let summen: [KetteJson] = ziel.map { [["stage": 1, "met": $0.met, "of": $0.of] as KetteJson] } ?? []
+        return ["id": id, "title": titel, "startDate": planTag(start, 0), "totalDays": 5, "extendedBy": 0,
+                "counts": ["done": erledigt, "made_up": 0, "skipped": 0, "open": 0] as KetteJson,
+                "notes": notizen, "goals": summen, "completed": abgeschlossen]
+    }
+
+    /// Der Vergleicher ist nicht blind (AC-9): gleiche Daten melden nichts; falscher Wert, falsche Summe, Zahl statt Wahrheitswert,
+    /// fehlende Zeile und fehlende Summen melden etwas.
+    private func pruefeChallengeVergleicher(file: StaticString = #filePath, line: UInt = #line) {
+        let echt: KetteJson = ["challenges": [[
+            "id": "claude.x", "title": "X", "counts": ["done": 3, "made_up": 0, "skipped": 0, "open": 0] as KetteJson,
+            "notes": [["date": montag, "question": "F", "note": "n"] as KetteJson], "goals": [["stage": 1, "met": 1, "of": 2] as KetteJson],
+            "completed": true] as KetteJson]]
+        let soll: KetteJson = ["id": "claude.x", "counts": ["done": 3, "made_up": 0, "skipped": 0, "open": 0] as KetteJson, "goals": [["stage": 1, "met": 1, "of": 2] as KetteJson],
+                               "notes": [["date": montag, "question": "F", "note": "n"] as KetteJson], "completed": true]
+        XCTAssertNil(RueckwegVergleich.challengeAbweichung(echt, id: "claude.x", erwartet: soll), "Gleiches gilt als Abweichung", file: file, line: line)
+        var falsch = soll
+        falsch["goals"] = [["stage": 1, "met": 2, "of": 2] as KetteJson]
+        XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(echt, id: "claude.x", erwartet: falsch), "Falsche Summe bleibt unbemerkt", file: file, line: line)
+        falsch = soll
+        falsch["notes"] = [["date": montag, "impulse": "F", "note": "n"] as KetteJson]
+        XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(echt, id: "claude.x", erwartet: falsch), "Impuls statt Frage bleibt unbemerkt", file: file, line: line)
+        falsch = soll
+        falsch["completed"] = false
+        XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(echt, id: "claude.x", erwartet: falsch), "Falsches completed bleibt unbemerkt", file: file, line: line)
+        var alsZahl = echt
+        alsZahl["challenges"] = [["id": "claude.x", "completed": 1] as KetteJson]
+        XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(alsZahl, id: "claude.x", erwartet: ["completed": true]),
+                        "Zahl 1 gilt als wahr", file: file, line: line)
+        XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(echt, id: "claude.y", erwartet: soll), "Fehlende Zeile bleibt unbemerkt", file: file, line: line)
+        XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(["challenges": []], id: "claude.x", erwartet: soll), "Leere Liste bleibt unbemerkt", file: file, line: line)
+    }
+
+    /// Schliesst den Impuls des Tages ab (Blatt mit Notiz): Karte `challengeCard_<id>`, `challengeCompleteButton`, `challengeSheetNote`,
+    /// `challengeSheetConfirm`.
+    private func schliesseImpulsAb(_ itemId: String, notiz: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let karte = app.meditationElement("challengeCard_\(itemId)")
+        XCTAssertTrue(karte.waitForExistence(timeout: 30), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
+        let knopf = karte.descendants(matching: .any)["challengeCompleteButton"].firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
+        if !knopf.isHittable { app.swipeUp() }
+        knopf.tap()
+        let feld = app.meditationElement("challengeSheetNote")
+        XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeSheetNote fehlt: das Blatt oeffnet nicht", file: file, line: line)
+        feld.tap()
+        feld.typeText(notiz)
+        let bestaetigen = app.meditationElement("challengeSheetConfirm")
+        XCTAssertTrue(bestaetigen.waitForExistence(timeout: 10), "challengeSheetConfirm fehlt", file: file, line: line)
+        bestaetigen.tap()
+        let erledigt = karte.descendants(matching: .any)["challengeDoneState"].firstMatch
+        _ = measure(timeout: 10) { erledigt.exists }
+    }
+
+    /// Beantwortet die Frage des Tages in der Karte (Feld `challengeInlineNote`, `challengeCompleteButton`).
+    private func beantworteFrage(_ itemId: String, notiz: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let karte = app.meditationElement("challengeCard_\(itemId)")
+        XCTAssertTrue(karte.waitForExistence(timeout: 30), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
+        let feld = karte.descendants(matching: .any)["challengeInlineNote"].firstMatch
+        XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeInlineNote fehlt: heute steht keine Frage an", file: file, line: line)
+        feld.tap()
+        feld.typeText(notiz)
+        let knopf = karte.descendants(matching: .any)["challengeCompleteButton"].firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
+        if !knopf.isHittable { app.swipeUp() }
+        knopf.tap()
+        let erledigt = karte.descendants(matching: .any)["challengeDoneState"].firstMatch
+        _ = measure(timeout: 10) { erledigt.exists }
+    }
+
+    /// Verhalten (AC-3, AC-9, AC-16, AC-19): Claude liefert ueber `tracker_create` eine Zaehler-Gewohnheit und ueber `challenge_create`
+    /// einen Stufenplan, den es so nie gab (Tag 1 Impuls, Tag 2 Frage, Tag 3 und 4 Ziel auf diese Gewohnheit, Tag 5 Frage). Je Tag ein
+    /// App-Start mit fester Uhr, gleicher Speicher. Bis zum letzten Tag bedient (das Ziel an Tag 3 erreicht, an Tag 4 nicht) zeigt `history`
+    /// genau diese Zeile: Zaehler, Notizen mit Impuls bzw. Frage, Summe der Ziel-Stufe 1 von 2 und `completed` wahr; Zwischenstaende davor
+    /// zeigen `completed` falsch und noch keine bzw. die halbe Summe, und kein Vermerk `shortened` (nichts wurde gekuerzt).
+    /// Gegenprobe: derselbe Vergleich gegen falsche Werte meldet je eine Abweichung. Die Zwischenstaende werden gesammelt, damit
+    /// der Lauf bis zum Ende bedient wird.
+    func testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss() throws {
+        pruefeChallengeVergleicher()
+        let start = Self.berlin.startOfDay(for: Date())
+        let zielName = "Dehnrunden Plan", titel = "Fuenf Tage Wind"
+        let notizen = ["Wind aus Westen", "Das Zirpen im Hof", "Alles in Ruhe"]
+        var befunde: [String] = []
+        func zwischenstand(_ id: String, _ erwartet: KetteJson, _ wann: String) throws {
+            if let a = RueckwegVergleich.challengeAbweichung(try rueckblick(), id: id, erwartet: erwartet) { befunde.append("\(wann):\n\(a)") }
+        }
+
+        try meldeAn(planUhr(start, 0, stunde: 6))
+        let ziel = try liefereAnApp("tracker_create", zaehler(zielName))
+        let plan = try liefereAnApp("challenge_create", planEingabe(titel: titel, start: planTag(start, 0), zielId: ziel.itemId))
+        try startUndSende(planUhr(start, 0, stunde: 8), lieferung: plan.deliveryId)
+        try warteAufAngenommen(ziel.deliveryId)
+        schliesseImpulsAb(plan.itemId, notiz: notizen[0])                        // Tag 1: Impuls
+
+        starteMitUhr(planUhr(start, 1, stunde: 8))
+        beantworteFrage(plan.itemId, notiz: notizen[1])                          // Tag 2: Frage
+        try startUndSende(planUhr(start, 1, stunde: 12))
+        let anfang = [["date": planTag(start, 0), "impulse": impulsText, "note": notizen[0]] as KetteJson,
+                      ["date": planTag(start, 1), "question": frageEins, "note": notizen[1]] as KetteJson]
+        try zwischenstand(plan.itemId, planZeile(plan.itemId, titel: titel, start: start, notizen: anfang, erledigt: 2, ziel: nil,
+                                                 abgeschlossen: false), "nach Tag 2: Ziel-Stufe noch nicht begonnen")
+
+        starteMitUhr(planUhr(start, 2, stunde: 8))
+        tippePlus(zeile: zielName, mal: 2)                                      // Tag 3: Ziel erreicht
+        starteMitUhr(planUhr(start, 3, stunde: 8))
+        tippePlus(zeile: zielName, mal: 1)                                      // Tag 4: Ziel nicht erreicht
+        try startUndSende(planUhr(start, 3, stunde: 12))
+        try zwischenstand(plan.itemId, planZeile(plan.itemId, titel: titel, start: start, notizen: anfang, erledigt: 2, ziel: (1, 2),
+                                                 abgeschlossen: false), "nach Tag 4: Ziel 1 von 2, Plan noch nicht abgeschlossen")
+
+        starteMitUhr(planUhr(start, 4, stunde: 8))
+        beantworteFrage(plan.itemId, notiz: notizen[2])                          // Tag 5: Frage, letzter Tag
+        try startUndSende(planUhr(start, 4, stunde: 12))
+
+        let alle = anfang + [["date": planTag(start, 4), "question": frageLetzte, "note": notizen[2]] as KetteJson]
+        let erwartet = planZeile(plan.itemId, titel: titel, start: start, notizen: alle, erledigt: 3, ziel: (1, 2), abgeschlossen: true)
+        let ist = try rueckblick()
+        var probleme = befunde
+        if let a = RueckwegVergleich.challengeAbweichung(ist, id: plan.itemId, erwartet: erwartet) { probleme.append("nach dem letzten Tag:\n\(a)") }
+        if ist["shortened"] != nil { probleme.append("history.shortened steht da, obwohl nichts gekuerzt wurde: \(String(describing: ist["shortened"]))") }
+        if !probleme.isEmpty {
+            XCTFail("history zeigt den Stufenplan nicht wie erwartet:\n\(probleme.joined(separator: "\n---\n"))\nhistory.challenges: \(String(describing: ist["challenges"]))")
+        }
+
+        // Gegenprobe (AC-9): derselbe Vergleich gegen absichtlich falsche Werte muss je eine Abweichung melden.
+        var falscheSumme = erwartet; falscheSumme["goals"] = [["stage": 1, "met": 2, "of": 2] as KetteJson]
+        var falscheNotiz = erwartet; falscheNotiz["notes"] = [alle[0], alle[1], ["date": planTag(start, 4), "question": frageLetzte, "note": "falsch"] as KetteJson]
+        var ohneAbschluss = erwartet; ohneAbschluss["completed"] = false
+        var alsImpuls = erwartet; alsImpuls["notes"] = [alle[0], alle[1], ["date": planTag(start, 4), "impulse": frageLetzte, "note": notizen[2]] as KetteJson]
+        for (name, falsch) in [("Summe", falscheSumme), ("Notiz", falscheNotiz), ("completed", ohneAbschluss), ("Frage als Impuls", alsImpuls)] {
+            XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(ist, id: plan.itemId, erwartet: falsch), "Gegenprobe: falscher Wert (\(name)) wurde nicht bemerkt")
+        }
     }
 }

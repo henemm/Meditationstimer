@@ -33,8 +33,8 @@ final class HabitTranscriptTests: XCTestCase {
 
     private typealias Json = [String: Any]
 
-    /// Arten, die der App-Test in D1 noch nicht prueft (Stufenplaene und selbstfuellende Karten kommen in D3).
-    private static let offenBisD3: Set<String> = ["auto", "impulse", "question", "goal"]
+    /// Arten, die der App-Test noch nicht prueft: nur noch selbstfuellende Karten (offen bis D4); Impuls, Frage und Ziel gehoeren seit D3 dazu.
+    private static let offenBisD4: Set<String> = ["auto"]
 
     private var container: ModelContainer!
     private var context: ModelContext!
@@ -176,38 +176,10 @@ final class HabitTranscriptTests: XCTestCase {
 
     // MARK: - Vergleich (reine Funktion, liefert die Abweichungen als Text)
 
-    private func normal(_ any: Any) -> Any {
-        guard JSONSerialization.isValidJSONObject(["x": any]),
-              let d = try? JSONSerialization.data(withJSONObject: ["x": any]),
-              let o = (try? JSONSerialization.jsonObject(with: d)) as? Json else { return any }
-        return o["x"] ?? any
-    }
+    private func normal(_ any: Any) -> Any { TranscriptTestSupport.normal(any) }
 
     private func unterschiede(_ ist: Any?, _ soll: Any?, _ pfad: String = "") -> [String] {
-        switch (ist, soll) {
-        case let (a as Json, b as Json):
-            var out: [String] = []
-            for k in Set(a.keys).union(b.keys).sorted() {
-                let p = pfad.isEmpty ? k : "\(pfad).\(k)"
-                if a[k] == nil { out.append("\(p): fehlt (erwartet \(String(describing: b[k]!)))") }
-                else if b[k] == nil { out.append("\(p): unerwartet \(String(describing: a[k]!))") }
-                else { out += unterschiede(a[k], b[k], p) }
-            }
-            return out
-        case let (a as [Any], b as [Any]):
-            var out = a.count == b.count ? [] : ["\(pfad): \(a.count) Eintraege statt \(b.count)"]
-            for (i, paar) in zip(a, b).enumerated() { out += unterschiede(paar.0, paar.1, "\(pfad)[\(i)]") }
-            return out
-        case let (a as String, b as String):
-            return a == b ? [] : ["\(pfad): '\(a)' statt '\(b)'"]
-        case let (a as NSNumber, b as NSNumber):
-            // F007: Wahrheitswerte und Zahlen sind verschieden (`true` ist nicht `1`)
-            let aBool = CFGetTypeID(a) == CFBooleanGetTypeID(), bBool = CFGetTypeID(b) == CFBooleanGetTypeID()
-            if aBool != bBool { return ["\(pfad): \(a) statt \(b) (Wahrheitswert gegen Zahl)"] }
-            return a == b ? [] : ["\(pfad): \(a) statt \(b)"]
-        default:
-            return ["\(pfad): \(String(describing: ist)) statt \(String(describing: soll))"]
-        }
+        TranscriptTestSupport.unterschiede(ist, soll, pfad)
     }
 
     // MARK: - Dateien
@@ -261,6 +233,7 @@ final class HabitTranscriptTests: XCTestCase {
     }
 
     private func pruefePaar(_ art: String) throws {
+        if ["impulse", "question", "goal"].contains(art) { return try pruefeStufenplanPaar(art) }
         try neueUmgebung()
         let p = try datei("transcript/rueckweg/\(art).json")
         XCTAssertEqual(p["art"] as? String, art, "\(art).json: Feld art stimmt nicht mit dem Dateinamen")
@@ -287,12 +260,60 @@ final class HabitTranscriptTests: XCTestCase {
                        "\(art): trackers der Abschrift weichen vom Paar ab")
     }
 
+    /// Paar eines Stufenplans (impulse, question, goal): Lieferung ueber den echten Annahme-Weg, Antworten `done` ueber den Schreibweg
+    /// der Karte (`ChallengeEntryWriter`), `skipped` bleibt ohne Eintrag, Antworten auf `builtin.noalc` ueber die Stufe des Gewohnheits-Eintrags.
+    private func pruefeStufenplanPaar(_ art: String) throws {
+        try neueUmgebung()
+        let p = try datei("transcript/rueckweg/\(art).json")
+        XCTAssertEqual(p["art"] as? String, art, "\(art).json: Feld art stimmt nicht mit dem Dateinamen")
+        var cal = Self.berlin
+        cal.timeZone = try XCTUnwrap(TimeZone(identifier: try XCTUnwrap(p["timeZone"] as? String, "\(art): timeZone fehlt")))
+        let now = try XCTUnwrap(p["now"] as? String, "\(art): now fehlt")
+        let deliveredAt = try XCTUnwrap(p["deliveredAt"] as? String, "\(art): deliveredAt fehlt")
+        let lieferung = try XCTUnwrap(p["delivery"] as? Json, "\(art): delivery fehlt")
+        let delivery = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: lieferung))
+        let result = ClaudeStore.apply(delivery, in: defaults, lastSnapshotAt: nil, now: date(deliveredAt), center: NotificationCenter(),
+                                       trackerGateway: gateway)
+        XCTAssertEqual(result, .applied, "\(art): Lieferung wird nicht angenommen")
+        let plaene = ClaudeStore.loadChallenges(from: defaults)
+        let plan = try XCTUnwrap(plaene.first, "\(art): kein Stufenplan angenommen")
+        var noAlc: Tracker?
+        for a in try XCTUnwrap(p["answers"] as? [Json], "\(art): answers fehlt") {
+            let at = date(try XCTUnwrap(a["at"] as? String, "\(art): answers[].at fehlt"))
+            if let ziel = a["tracker"] as? String {
+                XCTAssertEqual(ziel, "builtin.noalc", "\(art): nur NoAlc ist als Ziel vorgesehen")
+                let t = try noAlc ?? { () throws -> Tracker in
+                    let neu = try XCTUnwrap(TrackerPreset.all.first { $0.name == "NoAlc" }).createTracker()
+                    context.insert(neu)
+                    return neu
+                }()
+                noAlc = t
+                let name = try XCTUnwrap(a["level"] as? String, "\(art): level fehlt")
+                let stufe = try XCTUnwrap(try XCTUnwrap(t.levels).first { $0.localizedLabel == name || $0.labelKey == name || $0.key == name },
+                                          "\(art): NoAlc kennt die Stufe \(name) nicht")
+                logge(t, a["at"] as? String ?? "", value: stufe.id)
+            } else if a["status"] as? String == "done" {
+                XCTAssertTrue(ChallengeEntryWriter(context: context).complete(
+                    itemId: plan.claude.itemId, title: plan.title, symbol: plan.symbol, startDate: plan.startDate, days: plan.days,
+                    day: at, note: a["note"] as? String, today: at, calendar: cal), "\(art): Antwort wird nicht gespeichert")
+            } else {
+                XCTAssertEqual(a["status"] as? String, "skipped", "\(art): unbekannte Antwort \(a)")
+            }
+        }
+        let soll = try XCTUnwrap((p["transcript"] as? Json)?["challenges"], "\(art): transcript.challenges fehlt")
+        let direkt = HabitTranscript.challenges(plaene, trackers: alleTracker(), minutes: nil, now: date(now), calendar: cal)
+        XCTAssertEqual(unterschiede(normal(direkt), normal(soll)), [], "\(art): HabitTranscript.challenges weicht vom Paar ab")
+        let data = TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: [], streaks: keineSerien,
+                                           trackers: alleTracker(), challenges: plaene, calendar: cal, now: date(now))
+        XCTAssertEqual(unterschiede(try wurzel(data)["challenges"], normal(soll)), [], "\(art): challenges der Abschrift weichen vom Paar ab")
+    }
+
     // MARK: - AC-1, AC-2: Paare und Vollstaendigkeit
 
     /// Verhalten (AC-2): Je Art, die die App in D1 meldet, gibt es ein Paar aus Lieferung, Antworten und erwarteter Abschrift;
     /// die App baut daraus Feld fuer Feld den erwarteten Eintrag.
     func testPaareJeArtErgebenErwarteteAbschrift() throws {
-        let arten = try artenAusSchema().subtracting(Self.offenBisD3)
+        let arten = try artenAusSchema().subtracting(Self.offenBisD4)
         XCTAssertFalse(arten.isEmpty, "Keine Arten aus dem Liefer-Schema gelesen")
         for art in arten.sorted() {
             try XCTContext.runActivity(named: "Art \(art)") { _ in try pruefePaar(art) }
@@ -300,12 +321,12 @@ final class HabitTranscriptTests: XCTestCase {
     }
 
     /// Verhalten (AC-2): Die Liste der Arten kommt aus Liefer-Schema und `felder.json`; jede Art hat eine Paardatei, die
-    /// ausdrueckliche Liste `offenBisD3` nennt nur Arten, die es gibt; eine neue Art ohne Paar macht die Pruefung rot.
+    /// ausdrueckliche Liste `offenBisD4` nennt nur Arten, die es gibt; eine neue Art ohne Paar macht die Pruefung rot.
     func testJedeArtDesSchemasHatEinPaar() throws {
         let arten = try artenAusSchema()
         XCTAssertEqual(arten, ["scale", "note", "auto", "counter", "yesNo", "levels", "awareness", "avoidance", "impulse", "question", "goal"],
                        "Arten im Liefer-Schema weichen von der Annahme ab (neue Art braucht ein Paar)")
-        XCTAssertTrue(Self.offenBisD3.isSubset(of: arten), "offenBisD3 nennt Arten, die es nicht gibt")
+        XCTAssertTrue(Self.offenBisD4.isSubset(of: arten), "offenBisD4 nennt Arten, die es nicht gibt")
         let felder = try XCTUnwrap(try datei("../DOCS/vertrag/felder.json")["fields"] as? [Json], "felder.json: fields fehlt")
         let namen = Set(felder.compactMap { $0["name"] as? String })
         XCTAssertTrue(namen.isSuperset(of: ["answer", "kind", "rhythm"]), "felder.json kennt die Felder der Arten nicht: \(namen)")

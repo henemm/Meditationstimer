@@ -1,0 +1,25 @@
+RED D3 Kettenprobe (Hilfsprotokoll #267)  Lauf: 2026-12-11 12:35 bis 12:56 CET (davon bis 12:53 Warten auf fremde Sperren)
+Befehl: ./Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss
+Hinweis: fuer diesen Lauf lagen die neuen Unit-Testdateien (noch ohne App-Typen, Testziel LeanHealthTimerTests uebersetzt nicht) beiseite; der App-Stand war unveraendert. Die Dateien sind wieder an ihrem Platz.
+Exit-Code Skript: 1   (Ergebnis: NICHT BESTANDEN)
+
+Kettenprobe: RueckwegGewohnheitenUITests/testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss gegen http://127.0.0.1:58361, höchstens 90 Minuten
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+
+Dauer des Tests: 449.740 seconds
+(Alle fuenf Tage wurden bedient: Anmeldung, Lieferung von Gewohnheit und Stufenplan, Impuls Tag 1, Frage Tag 2, Zaehler Tag 3 und 4, Frage Tag 5; erst der Vergleich am Ende scheitert.)
+
+FEHLERMELDUNG (Zeile 668 = Vergleich nach dem letzten Tag):
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:668: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss] : failed - history zeigt den Stufenplan nicht wie erwartet:
+nach Tag 2: Ziel-Stufe noch nicht begonnen:
+history.challenges hat keine Zeile claude.fuenf-tage-wind-nlikni, vorhanden: []
+---
+nach Tag 4: Ziel 1 von 2, Plan noch nicht abgeschlossen:
+history.challenges hat keine Zeile claude.fuenf-tage-wind-nlikni, vorhanden: []
+---
+nach dem letzten Tag:
+history.challenges hat keine Zeile claude.fuenf-tage-wind-nlikni, vorhanden: []
+history.challenges: Optional(<__NSArray0 0x2222a37a0>(
+
+)
