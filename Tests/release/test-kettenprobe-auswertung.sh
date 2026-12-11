@@ -241,6 +241,12 @@ for aufruf in KettenprobeMeditationUITests test_ohne_klasse A/b/c; do
   "$SCRIPT" "$aufruf" >/dev/null 2>&1; [ $? -eq 2 ]; check "falscher Aufruf „${aufruf}“ endet mit 2" $? "anderer Exit-Code"
 done
 
+# --- #267 AC-17: auch der Rückweg der Gewohnheiten hat ein Soll (heißt nicht Kettenprobe*, fehlt darum in testklassen) ---
+k=RueckwegGewohnheitenUITests
+ist=$(grep -cE '^[[:space:]]*func test' "LeanHealthTimerUITests/$k.swift"); soll=$(soll_tests "$k" 2>/dev/null)
+[ -n "$soll" ] && [ "$soll" = "$ist" ]; check "Soll von $k entspricht der Datei" $? "Soll „${soll}“, in der Datei $ist"
+erwarte "Rückweg: eine Prüfung weniger als in der Datei" 1 "Testzahl von $k: Soll $ist, Ist $((ist-1))" "$(zahl_log $((ist-1)))" "" "$k/"
+
 echo "---"
 echo "Executed $((PASS+FAIL)) checks, $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

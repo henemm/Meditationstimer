@@ -1,0 +1,8 @@
+Stand: ebf1ee464df19838902268a37a64fa9b12f438a8 Beginn Fr. 11 Dez. 2026 04:28:11 CET
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:57635, höchstens 90 Minuten
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 162 MB → 3 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Ende Fr. 11 Dez. 2026 04:42:24 CET EXIT=0

@@ -29,7 +29,7 @@ struct Meditationstimer_iOSApp: App {
 
     // Konto der Claude-Verbindung (#57), nil wenn abgeschaltet; der Abgleich nutzt dasselbe Konto, nil auch unter Tests
     let claudeAccount: AccountState?
-    let claudeSync: ClaudeSync?
+    let claudeTrigger: ClaudeSyncTrigger?   // #267: einziger Weg, auf dem die App einen Abgleich anstößt
 
     // Static access for notification action handler (AppDelegate needs SwiftData access)
     static var sharedModelContainer: ModelContainer!
@@ -41,8 +41,12 @@ struct Meditationstimer_iOSApp: App {
         modelContainer = Self.makeModelContainer()
         Self.sharedModelContainer = modelContainer
         claudeAccount = ClaudeWiring.makeAccount(info: Bundle.main.infoDictionary, arguments: CommandLine.arguments)
-        claudeSync = ClaudeWiring.makeSync(account: claudeAccount, info: Bundle.main.infoDictionary, arguments: CommandLine.arguments,
-                                           trackerGateway: ClaudeTrackerGateway(context: modelContainer.mainContext))
+        let context = modelContainer.mainContext
+        let sync = ClaudeWiring.makeSync(account: claudeAccount, info: Bundle.main.infoDictionary, arguments: CommandLine.arguments,
+                                         trackerGateway: ClaudeTrackerGateway(context: context))
+        claudeTrigger = sync.map { sync in
+            ClaudeSyncTrigger(context: context, beginBackground: ClaudeSyncTrigger.systemBackground) { _ = await sync.run() }
+        }
         let stale = Activity<MeditationAttributes>.activities   // #15: Reste einer beendeten Sitzung
         Task { await LiveActivityController.endStale(stale) }
         _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
@@ -98,9 +102,10 @@ struct Meditationstimer_iOSApp: App {
                 .task { await Self.seedUITestSession() }
                 .task { await Self.requestUITestNotifications() }
                 #endif
-                .task { _ = await claudeSync?.run() }
+                .task { claudeTrigger?.request(immediately: true) }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { Task { _ = await claudeSync?.run() } }
+                    if phase == .active { claudeTrigger?.request(immediately: true) }
+                    if phase == .background { claudeTrigger?.enterBackground() }
                 }
                 .task {
                     // Generic Tracker System: Create default trackers on first launch

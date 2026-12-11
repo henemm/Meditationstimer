@@ -1,0 +1,8 @@
+Stand: 5840dcfda4e028c5fc9abe2b74c0796805b7040a plus Arbeitsstand
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:49629, höchstens 90 Minuten
+Executed 7 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 344 MB → 7 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Ende Fr. 11 Dez. 2026 08:52:08 CET EXIT=0

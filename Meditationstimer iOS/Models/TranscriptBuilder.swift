@@ -80,8 +80,8 @@ enum TranscriptBuilder {
 
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
-                      trackers: [Tracker]? = nil, reminders: [SmartReminder]? = nil, calendar: Calendar = .current,
-                      now: Date) -> Data {
+                      trackers: [Tracker]? = nil, sendTrackers: Bool = true, reminders: [SmartReminder]? = nil,
+                      calendar: Calendar = .current, now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -103,10 +103,11 @@ enum TranscriptBuilder {
         let known = ReminderTranscript.Known(programs: ids(programs), breaths: ids(breaths), trackers: trackers ?? [])
         let reminderItems = reminders.map { ReminderTranscript.items($0, known: known, calendar: calendar) }
         // #267 AC-12: Wird es zu gross, schrumpft erst das Tagefenster der Gewohnheiten, dann entfallen die Erinnerungen (#262), dann die
-        // Gewohnheiten; die Sitzungen nie. Ohne Zugang (nil) fehlt der jeweilige Schluessel.
+        // Gewohnheiten; die Sitzungen nie. Ohne Zugang (nil) fehlt der jeweilige Schluessel. Mit `sendTrackers: false` (Nachsendung nach 400)
+        // fehlen nur die Gewohnheiten selbst; Erinnerungen an Karten kennen ihr Ziel weiterhin.
         let steps: [(window: Int, reminders: Bool)] = [(90, true), (30, true), (7, true), (0, true), (0, false)]
         for step in steps {
-            root["trackers"] = trackers.map { HabitTranscript.items($0, now: now, calendar: calendar, window: step.window) }
+            root["trackers"] = (sendTrackers ? trackers : nil).map { HabitTranscript.items($0, now: now, calendar: calendar, window: step.window) }
             root["reminders"] = step.reminders ? reminderItems : nil
             let data = encode(root)
             if data.count < maxBytes { return data }
