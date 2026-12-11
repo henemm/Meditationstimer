@@ -170,3 +170,8 @@ Spec `docs/specs/fast/feat-262-kettenprobe-abschluss.md` automatisch freigegeben
 - **Simulator-Speicher:** `~/Library/Developer/CoreSimulator/Devices/<UDID>/data/Library/Application Support/PRBPosterExtensionDataStore`, am 2026-12-11 1,5 GB.
 - **`Tests/release/*.sh` laufen nicht in der automatischen Prüfung**, nur von Hand; neue Testdateien in die Liste von `test-234-sprache.sh` eintragen. Dort darf das Wort für den Einspeiseweg auch in Kommentaren nicht stehen.
 - **An den Tech Lead:** Feste Testzahl möglichst früh ausliefern, weil #267 (iMac, w6F) darauf aufsetzt.
+
+### Funde der Proben Erinnerungen und Paare (2026-12-11, nicht behoben, Entscheidung beim PO)
+1. **Erinnerungsschalter auf frischem Gerät gesperrt:** `SmartRemindersView.swift:58` sperrt den Schalter, bis alle Rechte da sind; die App fragt nach Mitteilungen aber erst nach dem Umlegen (`:60-63`, `:295`). Am Code belegt, nicht nachgestellt. Die Probe löst die Frage über `uitest-notifications-diag` aus; AC-5 belegt den Weg nach einer Neuinstallation also nicht (Abkürzung, gehört in den Abschlusskommentar).
+2. **30-Tage-Plan macht „Heute“ breiter als der Bildschirm:** Die Punktereihe (`ChallengeTodayCard.swift:390-395`) bricht nicht um. Beleg: `kettenprobe-paare-bilder.png`, obere Reihe, 6. Bild.
+3. **Falscher Text bei Erinnerungen an eine Karte:** „Schlaf-Check“ zeigt „… keine Meditation“ (`SmartReminder.description` kennt nur Meditation, Workout, NoAlc). Beleg: dieselbe Tafel, 3. Bild.

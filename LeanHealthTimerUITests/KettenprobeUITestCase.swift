@@ -41,6 +41,19 @@ struct KettenprobePaar {
     }
 
     func name() throws -> String { try XCTUnwrap(input["name"] as? String, "\(datei): input.name fehlt") }
+
+    /// `input` mit den Angaben der genannten Varianten (`change.path`, `change.value`; nur Felder der obersten Ebene).
+    func eingabe(mit varianten: [String]) throws -> KetteJson {
+        var eingabe = input
+        for variante in varianten {
+            let liste = wurzel["variants"] as? [KetteJson] ?? []
+            let aenderung = try XCTUnwrap(liste.first { $0["name"] as? String == variante }?["change"] as? KetteJson, "\(datei): \(variante) fehlt")
+            let feld = try XCTUnwrap(aenderung["path"] as? String)
+            XCTAssertFalse(feld.contains("."), "\(datei): \(variante) aendert kein Feld der obersten Ebene")
+            eingabe[feld] = aenderung["value"]
+        }
+        return eingabe
+    }
 }
 
 class KettenprobeUITestCase: KetteMeditationBasis {
@@ -703,9 +716,10 @@ extension KettenprobeUITestCase {
         return eingabe
     }
 
-    /// Einstellungen → Erinnerungen, Weg des Nutzers. Die Zeilen zeigt die Liste im Simulator nur mit `uitest-reminders-list` in
-    /// `zusatzArgumente`.
+    /// Reiter Meditation (dort steht das Zahnrad) → Einstellungen → Erinnerungen, Weg des Nutzers. Die Zeilen zeigt die Liste im
+    /// Simulator nur mit `uitest-reminders-list` in `zusatzArgumente`.
     func oeffneErinnerungen(file: StaticString = #filePath, line: UInt = #line) {
+        oeffneReiter(0, file: file, line: line)
         let zahnrad = app.buttons.matching(identifier: "gearshape").firstMatch
         XCTAssertTrue(wartetAntippbar(zahnrad, timeout: 30), "Knopf Einstellungen nicht antippbar", file: file, line: line)
         zahnrad.tap()
