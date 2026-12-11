@@ -271,6 +271,13 @@ test("forms: Art reminder mit lookbackHours 1–24 und den Wochentagen", async (
   assert.ok(!only.text.includes("inhaleSeconds"));
 });
 
+// #262 (AC-21, M2): Wer die Zielkennung aus einem Beispiel abschreibt oder sich ausdenkt, bekommt TARGET_UNKNOWN; der Bauplan sagt, woher sie kommt.
+test("forms: die Notiz der Erinnerung nennt die Herkunft der Zielkennung", async (t) => {
+  const { forms } = await json(await connect(t, await migrated(t), HENNING), "forms", { kind: "reminder" });
+  const note: string = forms.reminder.note;
+  assert.match(note, /itemId im target kommt aus der Antwort der Lieferung \(itemId\) oder aus catalog, nie selbst ausdenken/);
+});
+
 test("overview: Erinnerungen je Herkunft und activeClaudeReminders", async (t) => {
   const pool = await migrated(t);
   await withReminders(pool, [ownEntry(1), ownEntry(2), ...activeEntries(3), claudeEntry(4, { enabled: false })]);
