@@ -871,6 +871,153 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertEqual((parse(try XCTUnwrap(rawLeer))["trackers"] as? [Any])?.count, 0, "Mit Gateway ohne Gewohnheiten: leere Liste")
     }
 
+    // MARK: #267 D2: aufsteigende Zeitpunkte (AC-14)
+
+    /// Abgleich mit gestellter Uhr; `uhr` liefert je Durchlauf den naechsten Wert, der letzte bleibt stehen.
+    private func syncMitUhr(_ wire: SyncWire, _ uhr: [Date]) -> (sync: ClaudeSync, defaults: UserDefaults) {
+        let rig = makeRig(wire)
+        let client = ServiceClient(baseURL: Self.base, transport: wire)
+        var rest = uhr
+        let sync = ClaudeSync(account: rig.account, client: client, defaults: rig.defaults,
+                              device: { try rig.device.read() }, clock: { rest.count > 1 ? rest.removeFirst() : rest[0] })
+        return (sync, rig.defaults)
+    }
+
+    private func zeitpunkte(_ wire: SyncWire) async -> [Date] {
+        await wire.bodies("transcript").compactMap { (parse($0)["generatedAt"] as? String).map(iso) }
+    }
+
+    /// Verhalten: Abschriften in derselben Sekunde tragen aufsteigende Zeitpunkte (je eine Sekunde), weil der Dienst gleich
+    /// alte still verwirft. Der Ueberschreibschutz (`lastSnapshotAt`) bleibt auf der echten App-Uhr.
+    func testZeitpunkteSteigenInDerselbenSekunde() async {
+        let t = iso("2026-12-10T10:00:00Z")
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let (sync, _) = syncMitUhr(wire, [t, t.addingTimeInterval(0.4), t.addingTimeInterval(0.8)])
+        for _ in 0..<3 { _ = await sync.run() }
+        let gesendet = await zeitpunkte(wire)
+        XCTAssertEqual(gesendet, [t, t.addingTimeInterval(1), t.addingTimeInterval(2)])
+        XCTAssertEqual(sync.lastSnapshotAt, t.addingTimeInterval(0.8), "lastSnapshotAt bleibt die echte Uhr")
+    }
+
+    /// Verhalten: Auch nach einer Abschrift, deren Antwort verloren ging, ist die naechste juenger (der Dienst kann sie haben).
+    func testZeitpunktSteigtAuchNachVerlorenerAntwort() async {
+        let t = iso("2026-12-10T10:00:00Z")
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.offline, .answer(204, Data())])
+        let (sync, _) = syncMitUhr(wire, [t])
+        _ = await sync.run()
+        _ = await sync.run()
+        let gesendet = await zeitpunkte(wire)
+        XCTAssertEqual(gesendet, [t, t.addingTimeInterval(1)])
+    }
+
+    /// Verhalten: Lag die letzte Abschrift mehr als eine Minute in der Zukunft (verstellte Uhr), gilt wieder die App-Uhr;
+    /// bei hoechstens einer Minute steigt der Zeitpunkt weiter.
+    func testZeitpunktNachVerstellterUhr() async {
+        let t = iso("2026-12-10T10:00:00Z")
+        let weit = SyncWire(claim: [.answer(204, Data())])
+        let (a, _) = syncMitUhr(weit, [t.addingTimeInterval(3600), t])
+        _ = await a.run(); _ = await a.run()
+        let gesendetWeit = await zeitpunkte(weit)
+        XCTAssertEqual(gesendetWeit, [t.addingTimeInterval(3600), t], "verstellte Uhr: es gilt die App-Uhr")
+
+        let nah = SyncWire(claim: [.answer(204, Data())])
+        let (b, _) = syncMitUhr(nah, [t.addingTimeInterval(30), t])
+        _ = await b.run(); _ = await b.run()
+        let gesendetNah = await zeitpunkte(nah)
+        XCTAssertEqual(gesendetNah, [t.addingTimeInterval(30), t.addingTimeInterval(31)])
+    }
+
+    /// Verhalten (AC-14, ganzer Weg): Kommen waehrend eines laufenden Abgleichs drei Antworten, folgt genau ein weiterer mit
+    /// allen Antworten und spaeterem Zeitpunkt, auch wenn die Uhr steht.
+    func testDreiAntwortenImAbgleichErgebenEineWeitereAbschriftMitAllen() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        let tracker = try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let t = iso("2026-12-10T10:00:00Z")
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire)
+        let sync = ClaudeSync(account: rig.account, client: ServiceClient(baseURL: Self.base, transport: wire), defaults: rig.defaults,
+                              device: { try rig.device.read() }, clock: { t }, trackerGateway: ClaudeTrackerGateway(context: context))
+        let trigger = ClaudeSyncTrigger(context: context, pause: .milliseconds(50), beginBackground: { _ in {} },
+                                        run: { _ = await sync.run() })
+        await wire.onFirst("transcript") {
+            for tag in 1...3 {
+                context.insert(TrackerLog(timestamp: t.addingTimeInterval(-86_400 * Double(tag)), value: tag, note: nil, trigger: nil,
+                                          location: nil, tracker: tracker))
+                try? context.save()
+            }
+        }
+        trigger.request(immediately: true)
+        for _ in 0..<40 {   // bis zu 4 s; danach muesste eine dritte Abschrift laengst da sein
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let koerper = await wire.bodies("transcript").map(parse)
+        XCTAssertEqual(koerper.count, 2, "genau ein weiterer Durchlauf")
+        let zeiten = await zeitpunkte(wire)
+        XCTAssertEqual(zeiten, [t, t.addingTimeInterval(1)])
+        func tage(_ k: Json?) -> Int? { (((k?["trackers"] as? [Json])?.first?["progress"] as? Json)?["days"] as? [Json])?.count }
+        XCTAssertEqual(tage(koerper.first), 0, "die erste Abschrift war vor den Antworten gebaut")
+        XCTAssertEqual(tage(koerper.last), 3, "die zweite enthaelt alle Antworten")
+        withExtendedLifetime(trigger) {}
+    }
+
+    // MARK: #267 D2: Ablehnung reisst nichts mit (AC-18)
+
+    /// Verhalten: Lehnt der Dienst eine Abschrift mit `trackers` mit 400 ab, geht im selben Durchlauf genau einmal dieselbe ohne
+    /// `trackers` hinaus; der Durchlauf gilt als gelungen, der naechste versucht es wieder mit `trackers`.
+    func testAblehnungMitTrackersSendetEinmalOhneNach() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let wire = SyncWire(claim: [.answer(204, Data())],
+                            transcript: [.answer(400, Data()), .answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done, "Meditation und Workout sind angekommen")
+        let koerper = await wire.bodies("transcript").map(parse)
+        XCTAssertEqual(koerper.count, 2, "genau eine Nachsendung")
+        XCTAssertNotNil(koerper.first?["trackers"], "die erste traegt trackers")
+        var erste = koerper.first ?? [:]
+        erste.removeValue(forKey: "trackers")
+        XCTAssertEqual(erste as NSDictionary, (koerper.last ?? [:]) as NSDictionary, "die zweite ist dieselbe Abschrift ohne trackers")
+        XCTAssertNotNil(rig.sync.lastSnapshotAt)
+        _ = await rig.sync.run()
+        let danach = await wire.bodies("transcript").map(parse)
+        XCTAssertEqual(danach.count, 3)
+        XCTAssertNotNil(danach.last?["trackers"], "der naechste Durchlauf versucht es wieder mit trackers")
+    }
+
+    /// Verhalten: Wird auch die zweite abgelehnt, endet der Durchlauf ohne weiteren Versuch.
+    func testZweiteAblehnungEndetOhneWeiterenVersuch() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .stopped)
+        let anzahl = await wire.bodies("transcript").count
+        XCTAssertEqual(anzahl, 2)
+        XCTAssertNil(rig.sync.lastSnapshotAt)
+    }
+
+    /// Verhalten: Ohne `trackers` in der ersten Abschrift und bei anderen Fehlern (401, 5xx, kein Netz) wird nie nachgesendet.
+    func testKeinNachsendenOhneTrackersUndBeiAnderenFehlern() async throws {
+        let ohneWire = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data())])
+        let ohne = makeRig(ohneWire)
+        let ohneEnde = await ohne.sync.run()
+        XCTAssertEqual(ohneEnde, .stopped)
+        let ohneAnzahl = await ohneWire.bodies("transcript").count
+        XCTAssertEqual(ohneAnzahl, 1, "400 ohne trackers: kein zweiter Versuch")
+
+        for fehler in [SyncWire.Reply.answer(401, Data()), .answer(409, Data()), .answer(500, Data()), .answer(503, Data()), .offline] {
+            let context = ModelContext(try CardTestSupport.makeContainer())
+            try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+            let wire = SyncWire(claim: [.answer(204, Data())], transcript: [fehler])
+            let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+            _ = await rig.sync.run()
+            let anzahl = await wire.bodies("transcript").count
+            XCTAssertEqual(anzahl, 1, "\(fehler): genau eine Sendung")
+        }
+    }
+
     // MARK: AC-19
 
     /// Verhalten: Der Abgleich ist unter Tests stumm: wahr bei Startargument `enable-testing` oder gesetztem
