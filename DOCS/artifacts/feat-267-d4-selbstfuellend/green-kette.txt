@@ -1,0 +1,21 @@
+Stand: cbdf500 (App = cbdf500), 2026-12-11 21:31 CET, Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/ mit UITEST_NO_RETRY=1
+./Scripts/kettenprobe.sh: child setpgid (39204 to 39204): Operation not permitted
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:64386, höchstens 90 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 673 MB → 13 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAbschlussMitZielStufeAmEndeUndOhneErledigung]' passed (272.773 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' passed (258.519 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAntwortUndSofortVerlassenKommtAn]' passed (175.509 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' passed (165.615 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' passed (252.020 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteStehtOhneNeustartImRueckblick]' passed (145.179 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSelbstfuellendeKarteStehtOhneNeustartImRueckblick]' passed (264.222 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSitzungStehtOhneNeustartImRueckblick]' passed (123.876 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss]' passed (396.762 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testZaehlerUndStufeStehenOhneNeustartImRueckblick]' passed (174.283 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2228.758 (2228.765) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2228.758 (2228.772) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2228.758 (2228.772) seconds

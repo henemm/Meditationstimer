@@ -1,0 +1,253 @@
+#267 D4, rote App-Unit-Tests, 11.12.2026 18:39 CET, iPhone 17 Pro, iOS 27.2, ein Lauf ohne Wiederholung, Klassen HabitTranscriptTests, ClaudeSyncTests, ClaudeSyncTriggerTests
+Wegwerf-Kopie des Worktrees (Stand 2c1a0de plus diese Tests) mit leeren Platzhaltern: items(minutes:) ohne Wirkung, firstMinuteDay -> nil, Name healthSessionSaved. Im Worktree selbst uebersetzt das Testziel nicht, solange die drei fehlen.
+Gefiltert: Ergebnis je Test, jede Fehlerzeile (auf 420 Zeichen gekuerzt, Pfade gekuerzt), Summen.
+
+Test Case '[ClaudeSyncTests testAbgelaufeneHintergrundzeitSpaeteresOeffnenBringtDieAntwort]' passed (1.359 seconds).
+Test Case '[ClaudeSyncTests testAblaufReihenfolgeClaimResultClaimTranscript]' passed (0.023 seconds).
+Test Case '[ClaudeSyncTests testAblehnungMitGewohnheitenUndPlaenenSendetEinmalOhneBeideNach]' passed (0.022 seconds).
+Test Case '[ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach]' passed (0.012 seconds).
+Test Case '[ClaudeSyncTests testAblehnungNurMitPlaenenSendetNachOhneZugangNicht]' passed (0.013 seconds).
+Test Case '[ClaudeSyncTests testAbschriftEnthaeltTrackersMitGateway]' passed (0.009 seconds).
+Test Case '[ClaudeSyncTests testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe]' passed (0.007 seconds).
+Test Case '[ClaudeSyncTests testAbschriftTraegtStufenplanMitAntworten]' passed (0.010 seconds).
+Test Case '[ClaudeSyncTests testDoppellaufLiefertBusy]' passed (0.004 seconds).
+Test Case '[ClaudeSyncTests testDreiAntwortenImAbgleichErgebenEineWeitereAbschriftMitAllen]' passed (4.087 seconds).
+Test Case '[ClaudeSyncTests testErgebnisKoerperAcceptedFuerAppliedUndNoEffect]' passed (0.009 seconds).
+Test Case '[ClaudeSyncTests testErgebnisKoerperGrenzenKlemmenKuerzenErsatzwert]' passed (0.010 seconds).
+Test Case '[ClaudeSyncTests testErgebnisKoerperRejectedMitFehlerliste]' passed (0.005 seconds).
+Test Case '[ClaudeSyncTests testGeraeteKennungEinmalJeDurchlauf]' passed (0.015 seconds).
+Test Case '[ClaudeSyncTests testHoechstens15LieferungenDanachAbschrift]' passed (0.017 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:1350: error: [ClaudeSyncTests testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal] : XCTAssertEqual failed: ("0") is not equal to ("1") - genau eine Abfrage
+LeanHealthTimerTests/ClaudeSyncTests.swift:1351: error: [ClaudeSyncTests testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-11-15 23:00:00 +0000)") - ab Beginn der Woche der Ankunft
+LeanHealthTimerTests/ClaudeSyncTests.swift:1352: error: [ClaudeSyncTests testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-11-24 23:00:00 +0000)") - bis zum Beginn des Folgetags
+LeanHealthTimerTests/ClaudeSyncTests.swift:1355: error: [ClaudeSyncTests testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(["2026-11-23"])")
+Test Case '[ClaudeSyncTests testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal]' failed (0.281 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:1398: error: [ClaudeSyncTests testKarteOhneMinutenZielFragtNicht] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(["2026-11-24"])")
+LeanHealthTimerTests/ClaudeSyncTests.swift:1402: error: [ClaudeSyncTests testKarteOhneMinutenZielFragtNicht] : XCTAssertEqual failed: ("0") is not equal to ("1") - Gegenprobe: mit Minuten-Ziel genau eine Abfrage
+Test Case '[ClaudeSyncTests testKarteOhneMinutenZielFragtNicht]' failed (0.044 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:1375: error: [ClaudeSyncTests testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(["2026-11-23"])") - Plan ab 2026-11-10: die Karte bekommt ihre Minuten
+LeanHealthTimerTests/ClaudeSyncTests.swift:1373: error: [ClaudeSyncTests testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag] : XCTAssertEqual failed: ("Optional(2026-11-22 23:00:00 +0000)") is not equal to ("Optional(2026-11-01 23:00:00 +0000)") - Plan ab 2026-11-23, Karte seit 2026-11-05T10:00:00Z: der fruehere Tag
+LeanHealthTimerTests/ClaudeSyncTests.swift:1375: error: [ClaudeSyncTests testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(["2026-11-23"])") - Plan ab 2026-11-23: die Karte bekommt ihre Minuten
+Test Case '[ClaudeSyncTests testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag]' failed (0.022 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:1437: error: [ClaudeSyncTests testKarteWaehrendDesMinutenladensGeloescht] : XCTAssertEqual failed: ("0") is not equal to ("1")
+LeanHealthTimerTests/ClaudeSyncTests.swift:1439: error: [ClaudeSyncTests testKarteWaehrendDesMinutenladensGeloescht] : XCTAssertEqual failed: ("Optional([])") is not equal to ("Optional(["claude.auto-bleibt"])")
+Test Case '[ClaudeSyncTests testKarteWaehrendDesMinutenladensGeloescht]' failed (0.013 seconds).
+Test Case '[ClaudeSyncTests testKeineAbfrageOhneMinutenZiel]' passed (0.020 seconds).
+Test Case '[ClaudeSyncTests testKeinNachsendenOhneTrackersUndBeiAnderenFehlern]' passed (0.046 seconds).
+Test Case '[ClaudeSyncTests testKeinNachsendenWennTrackersWegenDerGroesseFehlt]' passed (0.109 seconds).
+Test Case '[ClaudeSyncTests testKonflikt409BeimMeldenWirdVerworfen]' passed (0.008 seconds).
+Test Case '[ClaudeSyncTests testLastSnapshotAtBeiFehlerUnveraendert]' passed (0.017 seconds).
+Test Case '[ClaudeSyncTests testLastSnapshotAtErstNachAbschrift204Gesetzt]' passed (0.004 seconds).
+Test Case '[ClaudeSyncTests testLastSnapshotAtWirdAnApplyUebergeben]' passed (0.009 seconds).
+Test Case '[ClaudeSyncTests testLeere200BeimAbholenIstUngueltigeAntwort]' passed (0.001 seconds).
+Test Case '[ClaudeSyncTests testLesefehlerBrichtDenDurchlaufNichtAb]' passed (0.013 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:1415: error: [ClaudeSyncTests testLesefehlerLaesstNurDenFortschrittDerKarteWeg] : XCTAssertEqual failed: ("0") is not equal to ("1")
+LeanHealthTimerTests/ClaudeSyncTests.swift:1417: error: [ClaudeSyncTests testLesefehlerLaesstNurDenFortschrittDerKarteWeg] : XCTUnwrap failed: expected non-nil value of type "Dictionary<String, Any>" - die Karte steht trotzdem in der Abschrift
+Test Case '[ClaudeSyncTests testLesefehlerLaesstNurDenFortschrittDerKarteWeg]' failed (0.014 seconds).
+Test Case '[ClaudeSyncTests testNachNetzfehlerBringtDerNaechsteAnstossDieAntwort]' passed (0.754 seconds).
+Test Case '[ClaudeSyncTests testNachNetzfehlerUndNeustartBringtDasOeffnenDieAntwort]' passed (0.415 seconds).
+Test Case '[ClaudeSyncTests testNichtsOffenBeendetSchleifeUndSendetAbschrift]' passed (0.014 seconds).
+Test Case '[ClaudeSyncTests testOhneGatewayKeinStufenplanInDerAbschrift]' passed (0.017 seconds).
+Test Case '[ClaudeSyncTests testOhneSitzungKeinNetzverkehr]' passed (0.008 seconds).
+Test Case '[ClaudeSyncTests testPlanUndAntwortWaehrendDesMinutenladensStehenInDerselbenAbschrift]' passed (0.013 seconds).
+Test Case '[ClaudeSyncTests testServiceClientLieferungsRouten]' passed (0.002 seconds).
+Test Case '[ClaudeSyncTests testSonstigerFehlerBeendetStillOhneAbschrift]' passed (0.022 seconds).
+Test Case '[ClaudeSyncTests testUnauthorizedMeldetAbUeberWithSession]' passed (0.006 seconds).
+Test Case '[ClaudeSyncTests testUnlesbarerBestandSendetKeineAbschrift]' passed (0.006 seconds).
+Test Case '[ClaudeSyncTests testVeraltete401LoeschtKeineNeuereSitzung]' passed (0.001 seconds).
+Test Case '[ClaudeSyncTests testWaechterIstStummUnterTests]' passed (0.000 seconds).
+Test Case '[ClaudeSyncTests testWithSessionTokenOhneSitzungUnd401]' passed (0.001 seconds).
+Test Case '[ClaudeSyncTests testZeitpunkteSteigenInDerselbenSekunde]' passed (0.007 seconds).
+Test Case '[ClaudeSyncTests testZeitpunktNachVerstellterUhr]' passed (0.009 seconds).
+Test Case '[ClaudeSyncTests testZeitpunktSteigtAuchNachVerlorenerAntwort]' passed (0.004 seconds).
+Test Case '[ClaudeSyncTests testZweiteAblehnungEndetOhneWeiterenVersuch]' passed (0.007 seconds).
+Test Case '[ClaudeSyncTests testZweiteAblehnungUndAndereFehlerOhnePlaeneNachsenden]' passed (0.048 seconds).
+Test Case '[ClaudeSyncTests testZweiterDurchlaufMitGleicherLieferungIstIdempotent]' passed (0.006 seconds).
+	 Executed 48 tests, with 13 failures (0 unexpected) in 7.542 (7.554) seconds
+Test Case '[ClaudeSyncTriggerTests testDreiAnstoesseImDurchlaufErgebenGenauEinenWeiteren]' passed (0.775 seconds).
+Test Case '[ClaudeSyncTriggerTests testFremderContainerLoestNichtsAus]' passed (0.475 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:109: error: [ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus] : XCTAssertTrue failed - Die Einheit in Health loest keinen Abgleich aus
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:111: error: [ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("0") is not equal to ("1") - Eine Einheit ergibt genau einen Durchlauf
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:112: error: [ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("[]") is not equal to ("["begin", "lauf", "end"]")
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus]' failed (5.414 seconds).
+[healthSessionSaved] logMindfulness: Schreiben gescheitert, Meldungen 0
+[healthSessionSaved] logWorkout: Schreiben gescheitert, Meldungen 0
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungFolgtDemErgebnisDesSchreibens]' passed (1.005 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:127: error: [ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus] : XCTAssertTrue failed - Die Einheit in Health loest keinen Abgleich aus
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:129: error: [ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("0") is not equal to ("1")
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:130: error: [ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(true)")
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus]' failed (5.416 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:139: error: [ClaudeSyncTriggerTests testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren] : XCTAssertTrue failed - kein Folgedurchlauf nach der Meldung
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:141: error: [ClaudeSyncTriggerTests testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren] : XCTAssertEqual failed: ("1") is not equal to ("2")
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren]' failed (5.422 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundKuerztLaufendeSammelpause]' passed (0.828 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundOhneOffenesBleibtStill]' passed (0.410 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundSpeichertOffenesUndSendetSofort]' passed (0.020 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundzeitVomAnstossBisZumLetztenDurchlauf]' passed (0.521 seconds).
+Test Case '[ClaudeSyncTriggerTests testKeineSchleife]' passed (0.533 seconds).
+Test Case '[ClaudeSyncTriggerTests testSammelpauseFasstZusammen]' passed (0.468 seconds).
+Test Case '[ClaudeSyncTriggerTests testSelbsttaetigesSpeichernErreichtDenAusloeser]' passed (0.064 seconds).
+Test Case '[ClaudeSyncTriggerTests testSofortigerAnstossWartetNicht]' passed (0.017 seconds).
+Test Case '[ClaudeSyncTriggerTests testSpeichernLoestEinenDurchlaufAus]' passed (0.473 seconds).
+Test Case '[ClaudeSyncTriggerTests testTagebuchLoestAus]' passed (0.076 seconds).
+Test Case '[ClaudeSyncTriggerTests testVorzeitigesAblaufenEndetGenauEinmal]' passed (0.532 seconds).
+	 Executed 17 tests, with 8 failures (0 unexpected) in 22.449 (22.457) seconds
+Test Case '[HabitTranscriptTests testAendernBehaeltTageZuruecknehmenEntferntAntworten]' passed (0.034 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:836: error: [HabitTranscriptTests testAendernDerKarteBehaeltTageVorDerAenderung] : failed - Eintrag claude.auto-neu fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:837: error: [HabitTranscriptTests testAendernDerKarteBehaeltTageVorDerAenderung] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Still am Abend")")
+LeanHealthTimerTests/HabitTranscriptTests.swift:838: error: [HabitTranscriptTests testAendernDerKarteBehaeltTageVorDerAenderung] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-23", "2026-11-25"]")
+Test Case '[HabitTranscriptTests testAendernDerKarteBehaeltTageVorDerAenderung]' failed (0.014 seconds).
+Test Case '[HabitTranscriptTests testAendernVonStufenArtUndRhythmusBehaeltDenVerlauf]' passed (0.022 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:808: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : failed - Eintrag claude.auto-mitte fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:809: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-25", "2026-11-27"]") - Tage ab Ankunft, der 26. mit 9 Minuten fehlt
+LeanHealthTimerTests/HabitTranscriptTests.swift:811: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("2026-11-23")")
+LeanHealthTimerTests/HabitTranscriptTests.swift:812: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(4)") - Montag und Dienstag vor der Ankunft zaehlen im Wochenstand
+LeanHealthTimerTests/HabitTranscriptTests.swift:813: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(4)") - gleich dem Reiter
+LeanHealthTimerTests/HabitTranscriptTests.swift:814: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(5)")
+LeanHealthTimerTests/HabitTranscriptTests.swift:816: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : failed - Eintrag claude.auto-mitte fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:817: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-25", "2026-11-27"]") - die Tage der Vorwoche bleiben
+LeanHealthTimerTests/HabitTranscriptTests.swift:818: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(0)") - neue Woche beginnt bei 0
+LeanHealthTimerTests/HabitTranscriptTests.swift:819: error: [HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("2026-11-30")")
+Test Case '[HabitTranscriptTests testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter]' failed (0.011 seconds).
+Test Case '[HabitTranscriptTests testAuswahlBeiMehrAlsFuenfzig]' passed (0.014 seconds).
+Test Case '[HabitTranscriptTests testEigeneUndEingebauteOhneEintraege]' passed (0.006 seconds).
+Test Case '[HabitTranscriptTests testEinzelheitenWerdenBereinigtOderNurDerEintragEntfaellt]' passed (0.011 seconds).
+Test Case '[HabitTranscriptTests testFensterNeunzigTageUndKuerzung]' passed (0.019 seconds).
+Test Case '[HabitTranscriptTests testFesterBestandGleichGoldendatei]' passed (0.029 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:983: error: [HabitTranscriptTests testFirstMinuteDayHoechstensNeunzigTageZurueck] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-09-06 22:00:00 +0000)") - erster gezeigter Tag ist Donnerstag, der 10.9., seine Woche beginnt am 7.9.
+Test Case '[HabitTranscriptTests testFirstMinuteDayHoechstensNeunzigTageZurueck]' failed (0.007 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:975: error: [HabitTranscriptTests testFirstMinuteDayIstDerBeginnDerAnkunftswocheDerFruehestenKarte] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-12-06 23:00:00 +0000)") - Mittwoch: ab Montag
+LeanHealthTimerTests/HabitTranscriptTests.swift:977: error: [HabitTranscriptTests testFirstMinuteDayIstDerBeginnDerAnkunftswocheDerFruehestenKarte] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-11-22 23:00:00 +0000)") - die fruehere Karte entscheidet
+Test Case '[HabitTranscriptTests testFirstMinuteDayIstDerBeginnDerAnkunftswocheDerFruehestenKarte]' failed (0.010 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:963: error: [HabitTranscriptTests testFirstMinuteDayNilOhneAktiveKarteMitMinutenZiel] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-12-06 23:00:00 +0000)") - Gegenprobe: aktive Karte
+Test Case '[HabitTranscriptTests testFirstMinuteDayNilOhneAktiveKarteMitMinutenZiel]' failed (0.015 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:991: error: [HabitTranscriptTests testFirstMinuteDayUeberDieZeitumstellung] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-10-18 22:00:00 +0000)")
+LeanHealthTimerTests/HabitTranscriptTests.swift:996: error: [HabitTranscriptTests testFirstMinuteDayUeberDieZeitumstellung] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2026-03-29 01:00:00 +0000)") - 00:00 gibt es an diesem Tag nicht
+Test Case '[HabitTranscriptTests testFirstMinuteDayUeberDieZeitumstellung]' failed (0.011 seconds).
+Test Case '[HabitTranscriptTests testGegenprobeVergleichMeldetAbweichung]' passed (0.005 seconds).
+Test Case '[HabitTranscriptTests testGekuerzteAbschriftAbTagGleichGoldendatei]' passed (0.151 seconds).
+Test Case '[HabitTranscriptTests testGekuerzteAbschriftOhneTageGleichGoldendatei]' passed (0.533 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:888: error: [HabitTranscriptTests testGeloeschteZielGewohnheitOhneProgress] : failed - Eintrag claude.auto-weg fehlt, vorhanden: ["own.00000000-0000-4000-8000-0000000000c1"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:888: error: [HabitTranscriptTests testGeloeschteZielGewohnheitOhneProgress] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-25"]") - Voraussetzung: mit Ziel gibt es einen Tag
+LeanHealthTimerTests/HabitTranscriptTests.swift:891: error: [HabitTranscriptTests testGeloeschteZielGewohnheitOhneProgress] : failed - Eintrag claude.auto-weg fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:892: error: [HabitTranscriptTests testGeloeschteZielGewohnheitOhneProgress] : XCTAssertNotNil failed
+Test Case '[HabitTranscriptTests testGeloeschteZielGewohnheitOhneProgress]' failed (0.019 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:872: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : failed - Eintrag claude.auto-dehnen fehlt, vorhanden: ["own.00000000-0000-4000-8000-0000000000c1"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:873: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("[": Optional(fehlt) statt Optional({\n    answer =     {\n        goal =         {\n            trackerId = \"own.00000000-0000-4000-8000-0000000000c1\";\n            type = tracker;\n        };\n        type = auto;\n    };\n    rhythm =     {\n        times = 3;\n  
+LeanHealthTimerTests/HabitTranscriptTests.swift:875: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-25", "2026-11-26"]") - gelungene Tage ab Ankunft
+LeanHealthTimerTests/HabitTranscriptTests.swift:876: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)") - Montag vor der Ankunft zaehlt in der Woche mit
+LeanHealthTimerTests/HabitTranscriptTests.swift:872: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : failed - Eintrag claude.auto-dehnen fehlt, vorhanden: ["own.00000000-0000-4000-8000-0000000000c1"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:873: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("[": Optional(fehlt) statt Optional({\n    answer =     {\n        goal =         {\n            trackerId = \"own.00000000-0000-4000-8000-0000000000c1\";\n            type = tracker;\n        };\n        type = auto;\n    };\n    rhythm =     {\n        times = 3;\n  
+LeanHealthTimerTests/HabitTranscriptTests.swift:875: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-25", "2026-11-26"]") - gelungene Tage ab Ankunft
+LeanHealthTimerTests/HabitTranscriptTests.swift:876: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)") - Montag vor der Ankunft zaehlt in der Woche mit
+LeanHealthTimerTests/HabitTranscriptTests.swift:872: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : failed - Eintrag claude.auto-dehnen fehlt, vorhanden: ["own.00000000-0000-4000-8000-0000000000c1"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:873: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("[": Optional(fehlt) statt Optional({\n    answer =     {\n        goal =         {\n            trackerId = \"own.00000000-0000-4000-8000-0000000000c1\";\n            type = tracker;\n        };\n        type = auto;\n    };\n    rhythm =     {\n        times = 3;\n  
+LeanHealthTimerTests/HabitTranscriptTests.swift:875: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-11-25", "2026-11-26"]") - gelungene Tage ab Ankunft
+LeanHealthTimerTests/HabitTranscriptTests.swift:876: error: [HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)") - Montag vor der Ankunft zaehlt in der Woche mit
+Test Case '[HabitTranscriptTests testGewohnheitsZielAuchOhneLesbareMinuten]' failed (0.017 seconds).
+Test Case '[HabitTranscriptTests testGroessterInhaltBleibtUnterDerGrenzeSitzungenWerdenNieGekuerzt]' passed (0.703 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:904: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("0") is not equal to ("90")
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:905: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("2026-09-11")")
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:905: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("2026-12-09")")
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:906: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("0") is not equal to ("7")
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:908: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)") - Fenster 90: Montag bis Mittwoch
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:908: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)") - Fenster 7: Montag bis Mittwoch
+LeanHealthTimerTests/HabitTranscriptTests.swift:903: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : failed - Eintrag claude.auto-alt fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:908: error: [HabitTranscriptTests testHoechstensNeunzigTageUndFenster] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)") - Fenster 0: Montag bis Mittwoch
+Test Case '[HabitTranscriptTests testHoechstensNeunzigTageUndFenster]' failed (0.022 seconds).
+Test Case '[HabitTranscriptTests testJedeArtDesSchemasHatEinPaar]' passed (0.007 seconds).
+Test Case '[HabitTranscriptTests testKaputteGewohnheitNimmtDieMeditationNichtMit]' passed (0.011 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:847: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : failed - Eintrag claude.auto-health fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:848: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : XCTAssertNotNil failed - items: die Karte steht trotzdem da
+LeanHealthTimerTests/HabitTranscriptTests.swift:847: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : failed - Eintrag claude.auto-health fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:848: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : XCTAssertNotNil failed - Abschrift: die Karte steht trotzdem da
+LeanHealthTimerTests/HabitTranscriptTests.swift:852: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : failed - Eintrag claude.auto-health fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:853: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : XCTAssertEqual failed: ("[": Optional(fehlt) statt Optional({\n    days =     (\n    );\n    week =     {\n        met = 0;\n        of = 3;\n        start = \"2026-12-07\";\n    };\n})"]") is not equal to ("[]") - items: lesbar und leer
+LeanHealthTimerTests/HabitTranscriptTests.swift:852: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : failed - Eintrag claude.auto-health fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:853: error: [HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull] : XCTAssertEqual failed: ("[": Optional(fehlt) statt Optional({\n    days =     (\n    );\n    week =     {\n        met = 0;\n        of = 3;\n        start = \"2026-12-07\";\n    };\n})"]") is not equal to ("[]") - Abschrift: lesbar und leer
+Test Case '[HabitTranscriptTests testMinutenNichtLesbarOhneProgressLeerMitNull]' failed (0.010 seconds).
+Test Case '[HabitTranscriptTests testNachMitternachtDeutscherTagStehtEinenTagNachDemUtcTag]' passed (0.007 seconds).
+Test Case '[HabitTranscriptTests testNichtKartenGebenKeineNotizenAuslöserOrtUhrzeit]' passed (0.014 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:269: error: [HabitTranscriptTests testPaareJeArtErgebenErwarteteAbschrift] : XCTAssertEqual failed: ("[": 0 Eintraege statt 1"]") is not equal to ("[]") - auto: HabitTranscript.items weicht vom Paar ab
+LeanHealthTimerTests/HabitTranscriptTests.swift:273: error: [HabitTranscriptTests testPaareJeArtErgebenErwarteteAbschrift] : XCTAssertEqual failed: ("[": 0 Eintraege statt 1"]") is not equal to ("[]") - auto: trackers der Abschrift weichen vom Paar ab
+Test Case '[HabitTranscriptTests testPaareJeArtErgebenErwarteteAbschrift]' failed (0.100 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:791: error: [HabitTranscriptTests testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift] : XCTAssertEqual failed: ("["claude.skala-neben"]") is not equal to ("["claude.auto-kraft", "claude.skala-neben"]")
+LeanHealthTimerTests/HabitTranscriptTests.swift:798: error: [HabitTranscriptTests testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift] : failed - Eintrag claude.auto-kraft fehlt, vorhanden: ["claude.skala-neben"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:798: error: [HabitTranscriptTests testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift] : XCTAssertEqual failed: ("["card: fehlt (erwartet {\n    answer =     {\n        goal =         {\n            minutes = 15;\n            type = workout;\n        };\n        type = auto;\n    };\n    rhythm =     {\n        times = 3;\n        unit = week;\n    };\n})", "deliv
+Test Case '[HabitTranscriptTests testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift]' failed (0.008 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:939: error: [HabitTranscriptTests testSelbstfuellendeKarteUeberDieSommerzeitLuecke] : failed - Eintrag claude.auto-azoren fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:941: error: [HabitTranscriptTests testSelbstfuellendeKarteUeberDieSommerzeitLuecke] : XCTAssertEqual failed: ("[]") is not equal to ("["2026-03-30", "2026-03-31"]")
+LeanHealthTimerTests/HabitTranscriptTests.swift:942: error: [HabitTranscriptTests testSelbstfuellendeKarteUeberDieSommerzeitLuecke] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("2026-03-29")")
+LeanHealthTimerTests/HabitTranscriptTests.swift:943: error: [HabitTranscriptTests testSelbstfuellendeKarteUeberDieSommerzeitLuecke] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(3)")
+Test Case '[HabitTranscriptTests testSelbstfuellendeKarteUeberDieSommerzeitLuecke]' failed (0.007 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:927: error: [HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen] : failed - Eintrag claude.auto-stille fehlt, vorhanden: ["own.00000000-0000-4000-8000-0000000000c1"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:928: error: [HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen] : XCTAssertEqual failed: ("[]") is not equal to ("["rhythm", "answer"]") - claude.auto-stille: nur Antwort und Rhythmus
+LeanHealthTimerTests/HabitTranscriptTests.swift:929: error: [HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen] : XCTAssertEqual failed: ("[": 0 Eintraege statt 1"]") is not equal to ("[]") - claude.auto-stille: nur Datum und erfuellt
+LeanHealthTimerTests/HabitTranscriptTests.swift:927: error: [HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen] : failed - Eintrag claude.auto-ziel fehlt, vorhanden: ["own.00000000-0000-4000-8000-0000000000c1"]
+LeanHealthTimerTests/HabitTranscriptTests.swift:928: error: [HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen] : XCTAssertEqual failed: ("[]") is not equal to ("["rhythm", "answer"]") - claude.auto-ziel: nur Antwort und Rhythmus
+LeanHealthTimerTests/HabitTranscriptTests.swift:929: error: [HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen] : XCTAssertEqual failed: ("[": 0 Eintraege statt 1"]") is not equal to ("[]") - claude.auto-ziel: nur Datum und erfuellt
+Test Case '[HabitTranscriptTests testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen]' failed (0.012 seconds).
+Test Case '[HabitTranscriptTests testSommerzeitLueckeAzorenJaNeinJederTagErfuellt]' passed (0.011 seconds).
+Test Case '[HabitTranscriptTests testSuccessDaysAzorenLieferStartOfDay]' passed (0.006 seconds).
+Test Case '[HabitTranscriptTests testTagesbeginnOrdnetEintragVorDerStundeDemVortagZu]' passed (0.007 seconds).
+Test Case '[HabitTranscriptTests testTrackersFehltOhneParameterUndIstLeerMitLeererListe]' passed (0.003 seconds).
+Test Case '[HabitTranscriptTests testVergleichUnterscheidetWahrheitswertVonZahl]' passed (0.002 seconds).
+Test Case '[HabitTranscriptTests testWochenstandAzorenWochenbeginnAmSprungtag]' passed (0.010 seconds).
+LeanHealthTimerTests/HabitTranscriptTests.swift:826: error: [HabitTranscriptTests testWochenstandHoechstensDasVerlangte] : failed - Eintrag claude.auto-viel fehlt, vorhanden: []
+LeanHealthTimerTests/HabitTranscriptTests.swift:827: error: [HabitTranscriptTests testWochenstandHoechstensDasVerlangte] : XCTAssertEqual failed: ("0") is not equal to ("3") - alle drei Tage stehen da
+LeanHealthTimerTests/HabitTranscriptTests.swift:828: error: [HabitTranscriptTests testWochenstandHoechstensDasVerlangte] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2)")
+LeanHealthTimerTests/HabitTranscriptTests.swift:829: error: [HabitTranscriptTests testWochenstandHoechstensDasVerlangte] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2)")
+Test Case '[HabitTranscriptTests testWochenstandHoechstensDasVerlangte]' failed (0.008 seconds).
+Test Case '[HabitTranscriptTests testZaehlerNaheIntMaxStuerztNichtUndKappt]' passed (0.006 seconds).
+Test Case '[HabitTranscriptTests testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben]' passed (0.128 seconds).
+	 Executed 38 tests, with 77 failures (0 unexpected) in 2.013 (2.020) seconds
+	 Executed 103 tests, with 98 failures (0 unexpected) in 32.004 (32.033) seconds
+	 Executed 103 tests, with 98 failures (0 unexpected) in 32.004 (32.033) seconds
+** TEST FAILED **
+
+=== Nachtrag HealthKitManager.announcing, nur ClaudeSyncTriggerTests, 11.12.2026 19:34 CET, ein Lauf; Platzhalter wie oben, announcing fuehrt write nur aus ===
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:196: error: [ClaudeSyncTriggerTests testAnnouncingMeldetGenauEinmalNachErfolgreichemSchreiben] : XCTAssertEqual failed: ("0") is not equal to ("1") - Genau eine Meldung nach dem Schreiben
+Test Case '[ClaudeSyncTriggerTests testAnnouncingMeldetGenauEinmalNachErfolgreichemSchreiben]' failed (0.963 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:216: error: [ClaudeSyncTriggerTests testAnnouncingMeldetNichtBeiFehlerUndReichtIhnDurch] : XCTAssertEqual failed: ("0") is not equal to ("1") - Gegenprobe: gelungenes Schreiben meldet sich
+Test Case '[ClaudeSyncTriggerTests testAnnouncingMeldetNichtBeiFehlerUndReichtIhnDurch]' failed (0.842 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:230: error: [ClaudeSyncTriggerTests testAnnouncingStoesstGenauEinenDurchlaufAn] : XCTAssertTrue failed - Gelungenes Schreiben loest keinen Abgleich aus
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:232: error: [ClaudeSyncTriggerTests testAnnouncingStoesstGenauEinenDurchlaufAn] : XCTAssertEqual failed: ("0") is not equal to ("1") - Eine Einheit ergibt genau einen Durchlauf
+Test Case '[ClaudeSyncTriggerTests testAnnouncingStoesstGenauEinenDurchlaufAn]' failed (6.034 seconds).
+Test Case '[ClaudeSyncTriggerTests testDreiAnstoesseImDurchlaufErgebenGenauEinenWeiteren]' passed (0.783 seconds).
+Test Case '[ClaudeSyncTriggerTests testFremderContainerLoestNichtsAus]' passed (0.512 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:109: error: [ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus] : XCTAssertTrue failed - Die Einheit in Health loest keinen Abgleich aus
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:111: error: [ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("0") is not equal to ("1") - Eine Einheit ergibt genau einen Durchlauf
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:112: error: [ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("[]") is not equal to ("["begin", "lauf", "end"]")
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungAlleinLoestGenauEinenDurchlaufAus]' failed (5.417 seconds).
+[healthSessionSaved] logMindfulness: Schreiben gescheitert, Meldungen 0
+[healthSessionSaved] logWorkout: Schreiben gescheitert, Meldungen 0
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungFolgtDemErgebnisDesSchreibens]' passed (0.986 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:127: error: [ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus] : XCTAssertTrue failed - Die Einheit in Health loest keinen Abgleich aus
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:129: error: [ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("0") is not equal to ("1")
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:130: error: [ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(true)")
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus]' failed (5.420 seconds).
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:139: error: [ClaudeSyncTriggerTests testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren] : XCTAssertTrue failed - kein Folgedurchlauf nach der Meldung
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:141: error: [ClaudeSyncTriggerTests testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren] : XCTAssertEqual failed: ("1") is not equal to ("2")
+Test Case '[ClaudeSyncTriggerTests testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren]' failed (5.417 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundKuerztLaufendeSammelpause]' passed (0.831 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundOhneOffenesBleibtStill]' passed (0.410 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundSpeichertOffenesUndSendetSofort]' passed (0.015 seconds).
+Test Case '[ClaudeSyncTriggerTests testHintergrundzeitVomAnstossBisZumLetztenDurchlauf]' passed (0.521 seconds).
+Test Case '[ClaudeSyncTriggerTests testKeineSchleife]' passed (0.531 seconds).
+Test Case '[ClaudeSyncTriggerTests testSammelpauseFasstZusammen]' passed (0.474 seconds).
+Test Case '[ClaudeSyncTriggerTests testSelbsttaetigesSpeichernErreichtDenAusloeser]' passed (0.069 seconds).
+Test Case '[ClaudeSyncTriggerTests testSofortigerAnstossWartetNicht]' passed (0.014 seconds).
+Test Case '[ClaudeSyncTriggerTests testSpeichernLoestEinenDurchlaufAus]' passed (0.470 seconds).
+Test Case '[ClaudeSyncTriggerTests testTagebuchLoestAus]' passed (0.066 seconds).
+Test Case '[ClaudeSyncTriggerTests testVorzeitigesAblaufenEndetGenauEinmal]' passed (0.521 seconds).
+	 Executed 20 tests, with 12 failures (0 unexpected) in 30.295 (30.302) seconds
+	 Executed 20 tests, with 12 failures (0 unexpected) in 30.295 (30.305) seconds
+	 Executed 20 tests, with 12 failures (0 unexpected) in 30.295 (30.308) seconds
+** TEST FAILED **

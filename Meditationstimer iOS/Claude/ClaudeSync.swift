@@ -17,7 +17,7 @@ import SwiftData
     private let device: () throws -> UUID
     private let clock: () -> Date
     private let trackerGateway: ClaudeTrackerGateway?   // #65: aus `modelContainer.mainContext`, genutzt auf dem Hauptakteur
-    private let habitSource: HabitSourceLoader   // #267 D3: Minuten fuer Ziel-Stufen
+    private let habitSource: HabitSourceLoader   // #267: Minuten fuer Ziel-Stufen und selbstfuellende Karten
     private var running = false
     private var lastStamp: Date?   // #267: Zeitpunkt der zuletzt hinausgegangenen Abschrift, auch ohne Antwort
 
@@ -101,13 +101,19 @@ import SwiftData
         trackerGateway.flatMap { try? $0.context.fetch(FetchDescriptor<Tracker>()) }
     }
 
-    /// #267 AC-16: nil = nicht lesbar oder kein gemeldeter, begonnener Plan mit Minuten-Ziel (dann keine Abfrage).
+    /// #267 AC-16: nil = nicht lesbar oder weder begonnener Plan noch Karte mit Minuten-Ziel (dann keine Abfrage).
     private func loadMinutes() async -> HabitSourceLoader.Minutes? {
-        let stored = ClaudeStore.loadChallenges(from: defaults), calendar = Calendar.current
-        guard trackerGateway != nil, !stored.isEmpty else { return nil }
-        let now = clock(), plans = HabitTranscript.reportable(stored, now: now, calendar: calendar)
-        guard let from = HabitSourceLoader.firstMinuteDay(plans, today: now, calendar: calendar) else { return nil }
+        guard trackerGateway != nil else { return nil }   // ohne Zugang weder Abfrage noch Blick auf die Uhr (wie bisher)
+        let now = clock(), calendar = Calendar.current
+        guard let from = firstMinuteDay(now: now, calendar: calendar) else { return nil }
         return await habitSource.minutes(from: from, today: now, calendar: calendar)
+    }
+
+    /// Fruehester Tag aus Stufenplaenen und Karten; ohne Pause und nur als Wert, damit kein `Tracker` das Laden ueberdauert.
+    private func firstMinuteDay(now: Date, calendar: Calendar) -> Date? {
+        let plans = HabitTranscript.reportable(ClaudeStore.loadChallenges(from: defaults), now: now, calendar: calendar)
+        return [HabitSourceLoader.firstMinuteDay(plans, today: now, calendar: calendar),
+                HabitTranscript.firstMinuteDay(trackers() ?? [], now: now, calendar: calendar)].compactMap { $0 }.min()
     }
 
     private func apply(_ raw: Data, _ snapshot: Date?) -> ClaudeApplyResult {
