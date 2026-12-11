@@ -1,0 +1,63 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: RueckwegGewohnheitenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-11 03:28:19 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 03:28:20 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-11 03:28:20 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 28 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' started.
+2026-12-11 04:29:07.931 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:30:13.640 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:31:13.122 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:32:12.362 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:32:41.402 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:33:10.469 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick]' passed (294.389 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' started.
+2026-12-11 04:34:01.985 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:35:04.651 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:36:18.947 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag]' passed (188.748 seconds).
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' started.
+2026-12-11 04:37:10.707 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:38:13.254 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:39:11.523 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:40:09.620 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 04:41:09.040 xcodebuild[12018:173584604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick]' passed (291.540 seconds).
+Test Suite 'RueckwegGewohnheitenUITests' passed at 2026-12-11 04:42:02.212.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-11 04:42:02.244.
+Test Suite 'Selected tests' passed at 2026-12-11 04:42:02.244.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
