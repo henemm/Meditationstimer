@@ -1,0 +1,157 @@
+Postgres on 127.0.0.1:49863, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.zQoCpuHTC3
+✔ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (67.807458ms)
+✔ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (29.5375ms)
+✔ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (33.183083ms)
+2026-12-11T01:27:24.186Z listening
+2026-12-11T01:27:24.199Z migrated
+✔ kette: Anmeldung, Werkzeug über HTTP, Abholen, Rückmeldung, Abschrift, Rückblick (161.098208ms)
+2026-12-11T01:27:24.285Z listening
+2026-12-11T01:27:24.300Z migrated
+✔ kette: eine App mit Fassung 1 bekommt die Körperreise nicht, mit 1,2 schon (AC-7) (78.404375ms)
+2026-12-11T01:27:24.353Z listening
+2026-12-11T01:27:24.375Z migrated
+✔ kette: ein ungültiger Aufruf nennt Feldpfad und Ausweg, nichts liegt bereit (AC-8) (69.419041ms)
+2026-12-11T01:27:24.417Z listening
+2026-12-11T01:27:24.431Z migrated
+✔ anmeldung: falsche Nonce, fremder, erfundener und verbrauchter Code geben 401, es entsteht keine Sitzung (53.071792ms)
+✔ attrappe: jede unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz (12.332958ms)
+2026-12-11T01:27:24.478Z listening
+2026-12-11T01:27:24.501Z migrated
+✔ konten: zwei Aufrufe von /test/neu geben verschiedene Konten, ihre Lieferungen bleiben getrennt (64.847125ms)
+2026-12-11T01:27:24.535Z listening
+2026-12-11T01:27:24.549Z migrated
+✔ konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am Werkzeug (33.855125ms)
+2026-12-11T01:27:24.569Z listening
+2026-12-11T01:27:24.593Z migrated
+✖ konto: zählt die gespeicherten Wünsche nur dieses Kontos, ein leerer Wunsch zählt nicht (44.004875ms)
+✖ gegenprobe: Texte, Sekunden, Wiederholungen, Runden, Minuten und Uhrzeit ändern sich, Namen und Kennungen nie (0.415167ms)
+✖ gegenprobe: Lesewerkzeuge bleiben unverändert, die Eingabe selbst auch (0.057583ms)
+2026-12-11T01:27:24.620Z listening
+2026-12-11T01:27:24.638Z migrated
+✖ gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und wird vom Dienst angenommen, auch als Änderung (43.176667ms)
+2026-12-11T01:27:24.653Z listening
+2026-12-11T01:27:24.666Z migrated
+✔ werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App (30.849375ms)
+✖ programm: verfälscht nur mit KETTE_GEGENPROBE=1 (324.383667ms)
+✔ programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Adresse und endet auf SIGTERM mit 0 (293.041042ms)
+✔ Werkzeugliste: reminder_create ist da und nicht schreibgeschützt (68.502916ms)
+✔ reminder_create ohne Konto: „kein Konto“ (39.338542ms)
+✔ reminder_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (37.020666ms)
+✔ reminder_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (21.778375ms)
+✔ reminder_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (23.40675ms)
+✔ reminder_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (21.149958ms)
+✔ Bezug: eingebautes und Claude-Programm aus der Abschrift sind gültig (22.945709ms)
+✔ Bezug: Programm aus wartender Lieferung (program_create) ist gültig (34.15375ms)
+✔ Bezug: unbekanntes Programm -> isError mit Pfad /items/0/target/programId (24.718625ms)
+✔ Bezug: Atemübung aus Abschrift und aus wartender Lieferung gültig, unbekannte abgelehnt mit Pfad …/breathId (25.978625ms)
+✔ Grenze: bei 5 aktiven in der Abschrift ist die 6. erlaubt, die 7. abgelehnt (Text mit „sechs“ und item_withdraw), nichts gespeichert (23.578417ms)
+✔ Grenze: wartende Lieferungen zählen mit (ohne Abschrift: 6 gehen, die 7. nicht) (30.448833ms)
+✔ Grenze: abgeschaltete und zurückgezogene Erinnerungen in der Abschrift zählen nicht (22.694916ms)
+✔ Grenze: eine Erinnerung mit wartender Rücknahme zählt nicht (26.460375ms)
+✔ Grenze: item_update einer bestehenden Erinnerung bei voller Grenze ist erlaubt (22.356417ms)
+✔ Grenze: eigene Erinnerungen zählen nicht (22.611709ms)
+✔ Grenze: Konten sind getrennt (32.491709ms)
+✔ catalog kind reminder: eigene und Claude-Erinnerungen mit id, name, origin, time, weekdays, target (22.855792ms)
+✔ show: zeigt eine Erinnerung (21.411334ms)
+✔ forms: Art reminder mit lookbackHours 1–24 und den Wochentagen (24.222375ms)
+✖ forms: die Notiz der Erinnerung nennt die Herkunft der Zielkennung (19.966459ms)
+✔ overview: Erinnerungen je Herkunft und activeClaudeReminders (26.8755ms)
+✔ Server-Anweisung: höchstens sechs Erinnerungen, laden ein und mahnen nicht (19.029833ms)
+✔ item_update einer wartenden Erinnerung: neue Fassung Revision 2 als gültige Lieferung (25.416958ms)
+✔ item_withdraw einer Erinnerung aus der Abschrift: Rücknahme-Lieferung (22.542125ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 36
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1598.11475
+
+✖ failing tests:
+
+test at test/kettendienst.test.ts:294:1
+✖ konto: zählt die gespeicherten Wünsche nur dieses Kontos, ein leerer Wunsch zählt nicht (44.004875ms)
+  AssertionError [ERR_ASSERTION]: vor der Anmeldung
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:297:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst.test.ts:310:1
+✖ gegenprobe: Texte, Sekunden, Wiederholungen, Runden, Minuten und Uhrzeit ändern sich, Namen und Kennungen nie (0.415167ms)
+  TypeError [Error]: (intermediate value).verfaelscht is not a function
+      at falsified (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:307:104)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:311:20)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/kettendienst.test.ts:337:1
+✖ gegenprobe: Lesewerkzeuge bleiben unverändert, die Eingabe selbst auch (0.057583ms)
+  TypeError [Error]: (intermediate value).verfaelscht is not a function
+      at falsified (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:307:104)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:340:22)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/kettendienst.test.ts:369:1
+✖ gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und wird vom Dienst angenommen, auch als Änderung (43.176667ms)
+  TypeError [Error]: (intermediate value).verfaelscht is not a function
+      at falsified (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:307:104)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:376:25)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/kettendienst.test.ts:411:1
+✖ programm: verfälscht nur mit KETTE_GEGENPROBE=1 (324.383667ms)
+  AssertionError [ERR_ASSERTION]: KETTE_GEGENPROBE=1
+  + actual - expected
+  
+    [
+      'Körperreise am Abend',
+  +   'Acht Stationen durch den Körper.'
+  -   'Falscher Text'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/kettendienst.test.ts:429:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Körperreise am Abend', 'Acht Stationen durch den Körper.' ],
+    expected: [ 'Körperreise am Abend', 'Falscher Text' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/mcp-reminder.test.ts:275:1
+✖ forms: die Notiz der Erinnerung nennt die Herkunft der Zielkennung (19.966459ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /itemId im target kommt aus der Antwort der Lieferung \(itemId\) oder aus catalog, nie selbst ausdenken/. Input:
+  
+  'Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Uhrzeit hh:mm in Ortszeit des Geräts; weekdays aus monday bis sunday, ohne Doppelte; lookbackHours 1 bis 24; message gern als Wenn-dann-Satz; target: {type: meditation | breath | workout | card, itemId} öffnet genau diesen Inhalt (card = Karte eines Trackers unter „Heute“; ist er am Tag schon erledigt, entfällt die Erinnerung), sonst Bestand {type: meditation | noalc}, {type: workout, programId?} oder {type: breath, breathId}; itemId nie zusammen mit programId oder breathId; Ziele müssen es geben. Höchstens sechs Erinnerungen von Claude gleichzeitig.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/server/test/mcp-reminder.test.ts:278:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Uhrzeit hh:mm in Ortszeit des Geräts; weekdays aus monday bis sunday, ohne Doppelte; lookbackHours 1 bis 24; message gern als Wenn-dann-Satz; target: {type: meditation | breath | workout | card, itemId} öffnet genau diesen Inhalt (card = Karte eines Trackers unter „Heute“; ist er am Tag schon erledigt, entfällt die Erinnerung), sonst Bestand {type: meditation | noalc}, {type: workout, programId?} oder {type: breath, breathId}; itemId nie zusammen mit programId oder breathId; Ziele müssen es geben. Höchstens sechs Erinnerungen von Claude gleichzeitig.',
+    expected: /itemId im target kommt aus der Antwort der Lieferung \(itemId\) oder aus catalog, nie selbst ausdenken/,
+    operator: 'match',
+    diff: 'simple'
+  }
