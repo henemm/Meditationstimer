@@ -96,7 +96,9 @@ enum TranscriptBuilder {
         guard let trackers else { return encode(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
         let plans = HabitTranscript.reportable(challenges ?? [], now: now, calendar: calendar)
         let listed = HabitTranscript.challenges(plans, trackers: trackers, minutes: minutes, now: now, calendar: calendar)
-        func items(_ window: Int) -> [Item] { HabitTranscript.items(trackers, plans: plans, now: now, calendar: calendar, window: window) }
+        func items(_ window: Int) -> [Item] {
+            HabitTranscript.items(trackers, plans: plans, minutes: minutes, now: now, calendar: calendar, window: window)
+        }
         // AC-12: Das Tagefenster der Gewohnheiten schrumpft, dann fehlen die Plaene (Fenster wieder ab 90); die Sitzungen bleiben immer.
         let attempts = (listed.isEmpty ? [[]] : [listed, []]).flatMap { sent in [90, 30, 7, 0].map { (sent: sent, window: $0) } }
         for (sent, window) in attempts where !withoutHabits {

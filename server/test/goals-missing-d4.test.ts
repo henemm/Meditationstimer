@@ -116,19 +116,21 @@ test("goalsMissing: Gegenprobe, eine hinzugefügte Summe nimmt genau diese Stufe
 });
 
 test("goalsMissing: „heute“ rechnet wie day und completed (späterer gemeldeter Tag nach Mitternacht)", () => {
-  // generatedAt 09.12. 23:30 UTC = 10.12. in Deutschland; die App meldet einen Tag 2026-12-10.
-  const mk = (stageStart: string, reported: boolean): Doc => plan(stageStart, ZIEL, undefined, reported ? [{ date: "2026-12-10", status: "open" }] : []);
-  const at = (p: Doc): Doc => {
-    const doc = base("2026-12-09T23:30:00Z", { challenges: [p] });
-    assert.equal(checkTranscript(doc), undefined);
+  // generatedAt 09.12. 23:30 UTC = 10.12. in Deutschland. Tage meldet nur ein Impuls-Plan (zweiter Plan im selben Dokument,
+  // Start 08.12., 5 Tage); der Ziel-Plan (Start 07.12.) meldet keine Tage. Gelesen wird die Zeile des Ziel-Plans.
+  const tage = (daten: string[]): Doc =>
+    ({ ...plan("2026-12-08", [{ days: 5 }], undefined, daten.map((date) => ({ date, status: "open" }))), id: "claude.ziele-b4m5s6" });
+  const at = (b: Doc): Doc => {
+    const doc = base("2026-12-09T23:30:00Z", { challenges: [plan("2026-12-07", ZIEL), b] });
+    assert.equal(checkTranscript(doc), undefined, "Testaufbau muss gültig sein");
     return (historyDoc(doc as any, {}) as Doc).challenges[0];
   };
   // Ziel-Stufe beginnt am 10.12. (Start 07.12. + 3 Tage): mit gemeldetem 10.12. ist heute der 10.12.: Stufe hat begonnen.
-  const gemeldet = at(mk("2026-12-07", true));
+  const gemeldet = at(tage(["2026-12-08", "2026-12-09", "2026-12-10"]));
   assert.equal(gemeldet.day, 4, "day rechnet mit dem 10.12.");
   assert.deepEqual(gemeldet.goalsMissing, [{ stage: 1, reason: "unknown" }]);
-  // Ohne gemeldeten Tag bleibt heute der UTC-Tag 09.12.: dieselbe Stufe ist noch nicht begonnen.
-  const utc = at(mk("2026-12-07", false));
+  // Ohne gemeldeten 10.12. bleibt heute der UTC-Tag 09.12.: dieselbe Stufe ist noch nicht begonnen.
+  const utc = at(tage(["2026-12-08", "2026-12-09"]));
   assert.equal(utc.day, 3);
   assert.deepEqual(utc.goalsMissing, [{ stage: 1, reason: "notStarted" }]);
 });
