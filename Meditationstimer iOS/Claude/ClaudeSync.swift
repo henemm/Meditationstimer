@@ -17,13 +17,15 @@ import SwiftData
     private let device: () throws -> UUID
     private let clock: () -> Date
     private let trackerGateway: ClaudeTrackerGateway?   // #65: aus `modelContainer.mainContext`, genutzt auf dem Hauptakteur
+    private let habitSource: HabitSourceLoader   // #267 D3: Minuten fuer Ziel-Stufen
     private var running = false
     private var lastStamp: Date?   // #267: Zeitpunkt der zuletzt hinausgegangenen Abschrift, auch ohne Antwort
 
     init(account: AccountState, client: ServiceClient, defaults: UserDefaults = .standard,
          device: @escaping () throws -> UUID, clock: @escaping () -> Date = { AppClock.now },
-         trackerGateway: ClaudeTrackerGateway? = nil) {
+         trackerGateway: ClaudeTrackerGateway? = nil, habitSource: HabitSourceLoader = HabitSourceLoader()) {
         self.trackerGateway = trackerGateway
+        self.habitSource = habitSource
         self.account = account
         self.client = client
         self.defaults = defaults
@@ -63,21 +65,22 @@ import SwiftData
                 continue
             }
         }
+        let minutes = await loadMinutes()   // danach alles neu lesen und ohne weitere Pause bauen
         let now = clock()
         let input = TranscriptBuilder.readCurrent(defaults: defaults)
         guard !input.unreadable else { return .done }
-        let habits = trackers(), stamp = nextStamp(now)
-        func transcript(_ trackers: [Tracker]?) -> Data {
+        let habits = trackers(), plans = ClaudeStore.loadChallenges(from: defaults), stamp = nextStamp(now)
+        func transcript(withoutHabits: Bool) -> Data {
             TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises, log: input.log,
-                                    diary: input.diary, streaks: input.streaks, trackers: trackers, now: stamp)
+                                    diary: input.diary, streaks: input.streaks, trackers: habits, challenges: plans,
+                                    minutes: minutes, withoutHabits: withoutHabits, now: stamp)
         }
-        let first = transcript(habits)
+        let first = transcript(withoutHabits: false), bare = transcript(withoutHabits: true)   // beide vor der Pause beim Senden
         do {
             try await client.sendTranscript(token: token, data: first)
         } catch ServiceError.rejected(400) {   // #267 AC-18: Meditation und Workout kommen trotzdem an
-            let bare = transcript(nil)
-            guard bare != first else { throw ServiceError.rejected(400) }   // trug schon keine trackers (auch wegen der Größengrenze)
-            Self.logger.info("transcript rejected: 400, sent once more without trackers")
+            guard bare != first else { throw ServiceError.rejected(400) }   // trug schon beides nicht (auch wegen der Größengrenze)
+            Self.logger.info("transcript rejected: 400, sent once more without trackers and challenges")
             try await client.sendTranscript(token: token, data: bare)
         }
         defaults.set(now, forKey: Self.lastSnapshotKey)
@@ -96,6 +99,15 @@ import SwiftData
     /// #267: Gewohnheiten der App; nil (Schluessel fehlt) ohne Zugang oder wenn sie nicht lesbar sind.
     private func trackers() -> [Tracker]? {
         trackerGateway.flatMap { try? $0.context.fetch(FetchDescriptor<Tracker>()) }
+    }
+
+    /// #267 AC-16: nil = nicht lesbar oder kein gemeldeter, begonnener Plan mit Minuten-Ziel (dann keine Abfrage).
+    private func loadMinutes() async -> HabitSourceLoader.Minutes? {
+        let stored = ClaudeStore.loadChallenges(from: defaults), calendar = Calendar.current
+        guard trackerGateway != nil, !stored.isEmpty else { return nil }
+        let now = clock(), plans = HabitTranscript.reportable(stored, now: now, calendar: calendar)
+        guard let from = HabitSourceLoader.firstMinuteDay(plans, today: now, calendar: calendar) else { return nil }
+        return await habitSource.minutes(from: from, today: now, calendar: calendar)
     }
 
     private func apply(_ raw: Data, _ snapshot: Date?) -> ClaudeApplyResult {

@@ -1,0 +1,1335 @@
+RED-Lauf D3 Dienst, 2026-12-11 12:04 CET, node v26.14.0
+node --test test/rueckweg-kuerzung.test.ts test/app-generated.test.ts test/transcripts-v2.test.ts test/rueckweg.test.ts
+✖ Goldendateien der App sind vorhanden und Fassung 2 (3.590666ms)
+✔ Dienst nimmt empty.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.298083ms)
+✔ Dienst nimmt full.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.7705ms)
+✔ Dienst nimmt limits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (4.3435ms)
+✔ Dienst nimmt habits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.865292ms)
+✔ Dienst nimmt habits-defekt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.260584ms)
+✔ Dienst nimmt habits-geaendert.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.230666ms)
+✖ Dienst nimmt habits-stufenplaene.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.068167ms)
+✖ Dienst nimmt habits-gekuerzt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.044708ms)
+✔ Dienst lehnt veränderte Kopien von full.json je mit Begründung ab (1.47825ms)
+✔ Beispiele: keine Datei shortened-*.json ohne Eintrag in diesem Test, keine ohne Datei (0.901667ms)
+✖ Vermerk gültig: shortened-tracks-from wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.934166ms)
+✖ Vermerk gültig: shortened-from-utc-plus-one wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.23025ms)
+✖ Vermerk gültig: shortened-day-before-from wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.238333ms)
+✖ Vermerk gültig: shortened-from-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.618125ms)
+✖ Vermerk gültig: shortened-omitted-tracker-days wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.20125ms)
+✖ Vermerk gültig: shortened-omitted-tracker-days-builtin-only wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.410542ms)
+✖ Vermerk gültig: shortened-omitted-trackers wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.110709ms)
+✖ Vermerk gültig: shortened-omitted-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.120666ms)
+✖ Vermerk gültig: shortened-omitted-trackers-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.161083ms)
+✖ Vermerk gültig: shortened-omitted-tracker-days-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.141917ms)
+✖ Vermerk ungültig: shortened-empty-object wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.21775ms)
+✖ Vermerk ungültig: shortened-empty-object fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (1.16525ms)
+✖ Vermerk ungültig: shortened-unknown-field wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.259917ms)
+✖ Vermerk ungültig: shortened-unknown-field fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (1.105583ms)
+✖ Vermerk ungültig: shortened-omitted-unknown-name wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.10425ms)
+✖ Vermerk ungültig: shortened-omitted-unknown-name fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.103333ms)
+✖ Vermerk ungültig: shortened-omitted-duplicate wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.082917ms)
+✖ Vermerk ungültig: shortened-omitted-duplicate fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.089417ms)
+✖ Vermerk ungültig: shortened-omitted-empty-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.094292ms)
+✖ Vermerk ungültig: shortened-omitted-empty-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.215625ms)
+✖ Vermerk ungültig: shortened-omitted-not-a-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.084542ms)
+✖ Vermerk ungültig: shortened-omitted-not-a-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.08325ms)
+✖ Vermerk ungültig: shortened-from-without-trackers wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.073791ms)
+✖ Vermerk ungültig: shortened-from-without-trackers fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.075958ms)
+✖ Vermerk ungültig: shortened-from-not-a-date wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.071458ms)
+✖ Vermerk ungültig: shortened-from-not-a-date fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.117583ms)
+✖ Vermerk ungültig: shortened-from-wrong-format wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.079791ms)
+✖ Vermerk ungültig: shortened-from-wrong-format fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.113166ms)
+✖ Vermerk ungültig: shortened-from-after-utc-plus-one wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.074917ms)
+✖ Vermerk ungültig: shortened-from-after-utc-plus-one fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.112542ms)
+✖ Vermerk ungültig: shortened-omit-trackers-with-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.075792ms)
+✖ Vermerk ungültig: shortened-omit-trackers-with-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.097209ms)
+✖ Vermerk ungültig: shortened-omit-trackers-with-tracker-days wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.0855ms)
+✖ Vermerk ungültig: shortened-omit-trackers-with-tracker-days fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.09875ms)
+✖ Vermerk ungültig: shortened-omit-trackers-with-from wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.076208ms)
+✖ Vermerk ungültig: shortened-omit-trackers-with-from fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.071084ms)
+✖ Vermerk ungültig: shortened-tracker-days-without-trackers wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.073042ms)
+✖ Vermerk ungültig: shortened-tracker-days-without-trackers fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.069958ms)
+✖ Vermerk ungültig: shortened-tracker-days-with-from wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.071167ms)
+✖ Vermerk ungültig: shortened-tracker-days-with-from fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.081458ms)
+✖ Vermerk ungültig: shortened-tracker-days-with-days wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.067083ms)
+✖ Vermerk ungültig: shortened-tracker-days-with-days fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.085958ms)
+✖ Vermerk ungültig: shortened-omit-challenges-with-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.116959ms)
+✖ Vermerk ungültig: shortened-omit-challenges-with-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.940875ms)
+✔ Vermerk ungültig: shortened-in-version-1 wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.404625ms)
+✔ Vermerk ungültig: shortened-in-version-1 fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.046875ms)
+✔ Fassung 1 mit shortened ist ungültig, dieselbe Abschrift ohne shortened gültig (0.0385ms)
+✖ Gegenprobe: ein falscher Pfad besteht den Vergleich nicht, ein Vermerk-Pfad nur für Vermerk-Fehler (2.878791ms)
+✖ Gegenprobe Annahme: ein gültiger Vermerk wird bei verfälschtem Datum abgelehnt (0.079625ms)
+✖ Rückblick: shortened steht unverändert im Rückblick (Tag und Namen) (0.061958ms)
+✔ Rückblick: ohne Vermerk in der Abschrift fehlt der Schlüssel shortened (kein null, kein leeres Objekt) (0.311583ms)
+✖ Rückblick: Gegenprobe, ein anderer Vermerk als der gesendete ist nicht derselbe (0.203125ms)
+✖ Rückblick: Gewohnheit ohne progress hat keinen Schlüssel days; mit days: [] steht die leere Liste (0.051208ms)
+✖ Werkzeug history: die Beschreibung nennt shortened, trackersFrom, omitted und sagt, dass Fehlendes unbekannt ist, nicht unerledigt (34.574625ms)
+✔ Arten: felder.json und Liefer-Schema ergeben die elf bekannten Arten (1.419083ms)
+✔ Vollständigkeit: je Art genau ein Paar, und kein Paar ohne Art (0.360584ms)
+✔ Paar scale: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (1.415958ms)
+✔ Paar scale: der Dienst nimmt die Abschrift an (3.0895ms)
+✔ Paar scale: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.450833ms)
+✔ Paar note: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.367666ms)
+✔ Paar note: der Dienst nimmt die Abschrift an (0.233833ms)
+✔ Paar note: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.108333ms)
+✔ Paar auto: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.450375ms)
+✔ Paar auto: der Dienst nimmt die Abschrift an (0.154167ms)
+✔ Paar auto: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.098084ms)
+✔ Paar counter: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.198625ms)
+✔ Paar counter: der Dienst nimmt die Abschrift an (0.102291ms)
+✔ Paar counter: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.072458ms)
+✔ Paar yesNo: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.169625ms)
+✔ Paar yesNo: der Dienst nimmt die Abschrift an (0.098833ms)
+✔ Paar yesNo: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.074541ms)
+✔ Paar levels: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.247208ms)
+✔ Paar levels: der Dienst nimmt die Abschrift an (0.196542ms)
+✔ Paar levels: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.06825ms)
+✔ Paar awareness: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.179792ms)
+✔ Paar awareness: der Dienst nimmt die Abschrift an (0.129625ms)
+✔ Paar awareness: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.077959ms)
+✔ Paar avoidance: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.158792ms)
+✔ Paar avoidance: der Dienst nimmt die Abschrift an (0.082166ms)
+✔ Paar avoidance: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.569375ms)
+✔ Paar impulse: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.520917ms)
+✔ Paar impulse: der Dienst nimmt die Abschrift an (0.987208ms)
+✔ Paar impulse: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.239583ms)
+✔ Paar question: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.38925ms)
+✔ Paar question: der Dienst nimmt die Abschrift an (0.110875ms)
+✔ Paar question: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.090291ms)
+✔ Paar goal: Form, Lieferung besteht das Liefer-Schema, Eintrag gehört zur Lieferung (0.18125ms)
+✔ Paar goal: der Dienst nimmt die Abschrift an (0.096416ms)
+✔ Paar goal: der Rückblick zeigt Feld für Feld die erwartete Zeile (0.075792ms)
+✔ Gegenprobe scale: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.911083ms)
+✔ Gegenprobe note: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.239292ms)
+✔ Gegenprobe auto: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.192375ms)
+✔ Gegenprobe counter: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.132084ms)
+✔ Gegenprobe yesNo: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.122291ms)
+✔ Gegenprobe levels: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.117709ms)
+✔ Gegenprobe awareness: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.101667ms)
+✔ Gegenprobe avoidance: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.103666ms)
+✔ Gegenprobe impulse: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.15175ms)
+✔ Gegenprobe question: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.128542ms)
+✔ Gegenprobe goal: der echte Rückblick stimmt, ein absichtlich falscher Wert fällt nachweislich durch (0.128292ms)
+✔ Beispiel gültig: tracker-card-scale-week wird angenommen (0.410667ms)
+✔ Beispiel gültig: tracker-card-note wird angenommen (0.30775ms)
+✔ Beispiel gültig: tracker-card-auto wird angenommen (0.429875ms)
+✔ Beispiel gültig: tracker-modes-progress wird angenommen (0.2595ms)
+✔ Beispiel gültig: tracker-day-plus-one wird angenommen (0.117833ms)
+✔ Beispiel gültig: challenge-day-plus-one wird angenommen (0.238708ms)
+✔ Beispiel gültig: challenge-question-kind wird angenommen (0.158875ms)
+✔ Beispiel gültig: tracker-days-90 wird angenommen (0.337083ms)
+✔ Beispiel gültig: trackers-50 wird angenommen (0.310459ms)
+✔ Beispiel gültig: challenges-20 wird angenommen (0.480459ms)
+✔ Beispiel gültig: goal-tracker-unknown wird angenommen (1.911ms)
+✔ Beispiel ungültig: tracker-mode-and-card wird mit Pfad und ohne Inhalt abgelehnt (0.39025ms)
+✔ Beispiel ungültig: tracker-neither-mode-nor-card wird mit Pfad und ohne Inhalt abgelehnt (0.227459ms)
+✔ Beispiel ungültig: tracker-card-own wird mit Pfad und ohne Inhalt abgelehnt (0.549542ms)
+✔ Beispiel ungültig: tracker-card-builtin wird mit Pfad und ohne Inhalt abgelehnt (0.1105ms)
+✔ Beispiel ungültig: tracker-progress-own wird mit Pfad und ohne Inhalt abgelehnt (0.09075ms)
+✔ Beispiel ungültig: tracker-progress-builtin wird mit Pfad und ohne Inhalt abgelehnt (0.104041ms)
+✔ Beispiel ungültig: tracker-week-without-rhythm wird mit Pfad und ohne Inhalt abgelehnt (0.156708ms)
+✔ Beispiel ungültig: tracker-week-met-above-of wird mit Pfad und ohne Inhalt abgelehnt (0.12525ms)
+✔ Beispiel ungültig: tracker-day-value-on-yesno wird mit Pfad und ohne Inhalt abgelehnt (0.198ms)
+✔ Beispiel ungültig: tracker-day-level-unknown wird mit Pfad und ohne Inhalt abgelehnt (0.21475ms)
+✔ Beispiel ungültig: tracker-day-note-on-counter wird mit Pfad und ohne Inhalt abgelehnt (0.251667ms)
+✔ Beispiel ungültig: tracker-day-value-missing-counter wird mit Pfad und ohne Inhalt abgelehnt (0.155042ms)
+✔ Beispiel ungültig: tracker-day-scale-value-6 wird mit Pfad und ohne Inhalt abgelehnt (0.096875ms)
+✔ Beispiel ungültig: tracker-day-scale-value-missing wird mit Pfad und ohne Inhalt abgelehnt (0.108666ms)
+✔ Beispiel ungültig: tracker-day-counter-negative wird mit Pfad und ohne Inhalt abgelehnt (0.089334ms)
+✔ Beispiel ungültig: tracker-day-auto-unfulfilled wird mit Pfad und ohne Inhalt abgelehnt (0.091375ms)
+✔ Beispiel ungültig: tracker-days-unsorted wird mit Pfad und ohne Inhalt abgelehnt (0.085125ms)
+✔ Beispiel ungültig: tracker-days-duplicate wird mit Pfad und ohne Inhalt abgelehnt (0.072958ms)
+✔ Beispiel ungültig: tracker-day-too-old wird mit Pfad und ohne Inhalt abgelehnt (0.073916ms)
+✔ Beispiel ungültig: tracker-day-plus-two wird mit Pfad und ohne Inhalt abgelehnt (0.072333ms)
+✔ Beispiel ungültig: tracker-days-91 wird mit Pfad und ohne Inhalt abgelehnt (0.204625ms)
+✔ Beispiel ungültig: trackers-51 wird mit Pfad und ohne Inhalt abgelehnt (0.265209ms)
+✔ Beispiel ungültig: challenges-21 wird mit Pfad und ohne Inhalt abgelehnt (0.271792ms)
+✔ Beispiel ungültig: tracker-note-301 wird mit Pfad und ohne Inhalt abgelehnt (0.259583ms)
+✔ Beispiel ungültig: tracker-note-newline wird mit Pfad und ohne Inhalt abgelehnt (0.114917ms)
+✔ Beispiel ungültig: tracker-card-auto-without-goal wird mit Pfad und ohne Inhalt abgelehnt (0.1805ms)
+✔ Beispiel ungültig: tracker-card-note-flag-on-note-type wird mit Pfad und ohne Inhalt abgelehnt (0.171833ms)
+✔ Beispiel ungültig: challenge-question-with-question wird mit Pfad und ohne Inhalt abgelehnt (0.518708ms)
+✔ Beispiel ungültig: challenge-day-after-generated wird mit Pfad und ohne Inhalt abgelehnt (0.326916ms)
+✔ Beispiel ungültig: tracker-entries wird mit Pfad und ohne Inhalt abgelehnt (0.286917ms)
+✔ Beispiel ungültig: tracker-note wird mit Pfad und ohne Inhalt abgelehnt (0.25425ms)
+✔ Beispiele: jedes ungültige Beispiel zu den neuen Regeln nennt seinen Ablehnungspfad (rejectPath) (0.851917ms)
+✔ goal-tracker-unknown liegt nicht mehr unter invalid (0.025167ms)
+✔ Höchstzahl: 50 Gewohnheiten gehen, 51 werden ohne Inhalt abgelehnt (0.203875ms)
+✔ Höchstzahl: 20 Stufenpläne gehen, 21 werden ohne Inhalt abgelehnt (0.198667ms)
+✔ Höchstzahl: 90 Tage Verlauf gehen, 91 werden ohne Inhalt abgelehnt (0.333875ms)
+✔ Ältere App: Abschrift ohne trackers und challenges wird angenommen, Rückblick sonst unverändert, trackers ist leer (0.148667ms)
+✖ Rückblick: eigene und eingebaute Gewohnheiten erscheinen nie, Gewohnheiten von Claude in der Reihenfolge der Abschrift (0.228208ms)
+✔ Rückblick: Zeitraum filtert die Tage einschließlich from und to (0.149875ms)
+✔ Nach Mitternacht: Tag +1 wird angenommen, +2 abgelehnt; Rückblick ohne Zeitraum zeigt den deutschen Tag (0.438792ms)
+✔ Heute: ohne gemeldeten späteren Tag bleibt der UTC-Tag von generatedAt maßgeblich (0.027541ms)
+✔ completed: nach dem letzten Tag wahr, auch mit offenen und übersprungenen Tagen (0.1525ms)
+✔ completed: am letzten Tag nur, wenn er erledigt ist (done oder made_up) (0.902458ms)
+✔ completed: vor dem letzten Tag falsch; Verlängerung verschiebt den letzten Tag (0.15825ms)
+✔ completed (Ziel-Stufe): am letzten Tag 5 von 5 wahr, 4 von 5 falsch (0.10875ms)
+✔ completed (Ziel-Stufe): mit Verlängerung am bisherigen letzten Tag falsch (0.053709ms)
+✔ completed (Ziel-Stufe): am Folgetag auch mit 4 von 5 wahr (0.040667ms)
+✔ Gegenprobe completed: je eine geänderte Angabe kippt wahr zu falsch (0.397916ms)
+file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/db.ts:8
+  throw new Error("DATABASE_URL fehlt: die Tests laufen nur gegen echtes Postgres");
+        ^
+
+Error: DATABASE_URL fehlt: die Tests laufen nur gegen echtes Postgres
+    at file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/db.ts:8:9
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.14.0
+✖ test/transcripts-v2.test.ts (293.157041ms)
+ℹ tests 171
+ℹ suites 0
+ℹ pass 116
+ℹ fail 55
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.785125
+
+✖ failing tests:
+
+test at test/app-generated.test.ts:16:1
+✖ Goldendateien der App sind vorhanden und Fassung 2 (3.590666ms)
+  AssertionError [ERR_ASSERTION]: habits-stufenplaene.json fehlt in app-generated/
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/app-generated.test.ts:20:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/app-generated.test.ts:28:3
+✖ Dienst nimmt habits-stufenplaene.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.068167ms)
+  Error: ENOENT: no such file or directory, open '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/Contracts/transcript/app-generated/habits-stufenplaene.json'
+      at readFileSync (node:fs:627:20)
+      at read (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/app-generated.test.ts:14:48)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/app-generated.test.ts:29:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/Contracts/transcript/app-generated/habits-stufenplaene.json'
+  }
+
+test at test/app-generated.test.ts:28:3
+✖ Dienst nimmt habits-gekuerzt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.044708ms)
+  Error: ENOENT: no such file or directory, open '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/Contracts/transcript/app-generated/habits-gekuerzt.json'
+      at readFileSync (node:fs:627:20)
+      at read (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/app-generated.test.ts:14:48)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/app-generated.test.ts:29:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/Contracts/transcript/app-generated/habits-gekuerzt.json'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-tracks-from wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.934166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-from-utc-plus-one wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.23025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-day-before-from wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.238333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-from-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.618125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-omitted-tracker-days wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.20125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-omitted-tracker-days-builtin-only wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.410542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-omitted-trackers wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.110709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-omitted-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.120666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-omitted-trackers-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.161083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:79:3
+✖ Vermerk gültig: shortened-omitted-tracker-days-and-challenges wird angenommen, und der Vermerk ist die Ursache (ohne ihn derselbe Befund) (0.141917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:83:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-empty-object wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.21775ms)
+  AssertionError [ERR_ASSERTION]: shortened-empty-object: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-empty-object fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (1.16525ms)
+  AssertionError [ERR_ASSERTION]: shortened-empty-object: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-unknown-field wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.259917ms)
+  AssertionError [ERR_ASSERTION]: shortened-unknown-field: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-unknown-field fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (1.105583ms)
+  AssertionError [ERR_ASSERTION]: shortened-unknown-field: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omitted-unknown-name wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.10425ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-unknown-name: Grund beginnt nicht mit /shortened/omitted: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omitted-unknown-name fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.103333ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-unknown-name: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omitted-duplicate wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.082917ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-duplicate: Grund beginnt nicht mit /shortened/omitted: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omitted-duplicate fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.089417ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-duplicate: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omitted-empty-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.094292ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-empty-list: Grund beginnt nicht mit /shortened/omitted: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omitted-empty-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.215625ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-empty-list: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omitted-not-a-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.084542ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-not-a-list: Grund beginnt nicht mit /shortened/omitted: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omitted-not-a-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.08325ms)
+  AssertionError [ERR_ASSERTION]: shortened-omitted-not-a-list: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-from-without-trackers wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.073791ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-without-trackers: Grund beginnt nicht mit /shortened/trackersFrom: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-from-without-trackers fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.075958ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-without-trackers: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-from-not-a-date wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.071458ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-not-a-date: Grund beginnt nicht mit /shortened/trackersFrom: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-from-not-a-date fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.117583ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-not-a-date: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-from-wrong-format wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.079791ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-wrong-format: Grund beginnt nicht mit /shortened/trackersFrom: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-from-wrong-format fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.113166ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-wrong-format: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-from-after-utc-plus-one wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.074917ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-after-utc-plus-one: Grund beginnt nicht mit /shortened/trackersFrom: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-from-after-utc-plus-one fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.112542ms)
+  AssertionError [ERR_ASSERTION]: shortened-from-after-utc-plus-one: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omit-trackers-with-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.075792ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-trackers-with-list: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omit-trackers-with-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.097209ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-trackers-with-list: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omit-trackers-with-tracker-days wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.0855ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-trackers-with-tracker-days: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omit-trackers-with-tracker-days fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.09875ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-trackers-with-tracker-days: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omit-trackers-with-from wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.076208ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-trackers-with-from: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omit-trackers-with-from fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.071084ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-trackers-with-from: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-tracker-days-without-trackers wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.073042ms)
+  AssertionError [ERR_ASSERTION]: shortened-tracker-days-without-trackers: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-tracker-days-without-trackers fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.069958ms)
+  AssertionError [ERR_ASSERTION]: shortened-tracker-days-without-trackers: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-tracker-days-with-from wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.071167ms)
+  AssertionError [ERR_ASSERTION]: shortened-tracker-days-with-from: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-tracker-days-with-from fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.081458ms)
+  AssertionError [ERR_ASSERTION]: shortened-tracker-days-with-from: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-tracker-days-with-days wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.067083ms)
+  AssertionError [ERR_ASSERTION]: shortened-tracker-days-with-days: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-tracker-days-with-days fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.085958ms)
+  AssertionError [ERR_ASSERTION]: shortened-tracker-days-with-days: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:88:3
+✖ Vermerk ungültig: shortened-omit-challenges-with-list wird mit dem Pfad der Regel und ohne Inhalt abgelehnt (0.116959ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-challenges-with-list: Grund beginnt nicht mit /shortened: Wurzel: entspricht nicht der Abschrift, Fassung 2
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:96:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:101:3
+✖ Vermerk ungültig: shortened-omit-challenges-with-list fällt durch genau diese Regel (nach der kleinsten Reparatur gültig, ohne Vermerk gültig) (0.940875ms)
+  AssertionError [ERR_ASSERTION]: shortened-omit-challenges-with-list: nach der Reparatur der einen Regel muss die Abschrift gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:109:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:120:1
+✖ Gegenprobe: ein falscher Pfad besteht den Vergleich nicht, ein Vermerk-Pfad nur für Vermerk-Fehler (2.878791ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception (AssertionError).
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:124:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:128:1
+✖ Gegenprobe Annahme: ein gültiger Vermerk wird bei verfälschtem Datum abgelehnt (0.079625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:130:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:138:1
+✖ Rückblick: shortened steht unverändert im Rückblick (Tag und Namen) (0.061958ms)
+  AssertionError [ERR_ASSERTION]: Testaufbau muss gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:140:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:151:1
+✖ Rückblick: Gegenprobe, ein anderer Vermerk als der gesendete ist nicht derselbe (0.203125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   omitted: [
+  -     'challenges'
+  -   ]
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:153:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { omitted: [ 'challenges' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:158:1
+✖ Rückblick: Gewohnheit ohne progress hat keinen Schlüssel days; mit days: [] steht die leere Liste (0.051208ms)
+  AssertionError [ERR_ASSERTION]: Testaufbau muss gültig sein
+  + actual - expected
+  
+  + 'Wurzel: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:161:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Wurzel: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/rueckweg-kuerzung.test.ts:171:1
+✖ Werkzeug history: die Beschreibung nennt shortened, trackersFrom, omitted und sagt, dass Fehlendes unbekannt ist, nicht unerledigt (34.574625ms)
+  AssertionError [ERR_ASSERTION]: Beschreibung nennt shortened nicht
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg-kuerzung.test.ts:176:71)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/rueckweg.test.ts:271:1
+✖ Rückblick: eigene und eingebaute Gewohnheiten erscheinen nie, Gewohnheiten von Claude in der Reihenfolge der Abschrift (0.228208ms)
+  AssertionError [ERR_ASSERTION]: ohne progress: kein Schlüssel days (D3), kein week
+  + actual - expected
+  
+    {
+  +   days: [],
+      id: 'claude.gewohnheit-02',
+      mode: 'yesNo',
+      name: 'Zweite'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/rueckweg.test.ts:280:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'claude.gewohnheit-02', name: 'Zweite', mode: 'yesNo', days: [] },
+    expected: { id: 'claude.gewohnheit-02', name: 'Zweite', mode: 'yesNo' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/transcripts-v2.test.ts:1:1
+✖ test/transcripts-v2.test.ts (293.157041ms)
+  'test failed'

@@ -169,7 +169,8 @@ final class ClaudeSyncTests: XCTestCase {
         let device = DeviceProbe()
         let sync: ClaudeSync
 
-        init(defaults: UserDefaults, wire: SyncWire, token: String?, trackerGateway: ClaudeTrackerGateway? = nil) {
+        init(defaults: UserDefaults, wire: SyncWire, token: String?, trackerGateway: ClaudeTrackerGateway? = nil,
+             habitSource: HabitSourceLoader? = nil) {
             self.defaults = defaults
             self.wire = wire
             store = InMemorySessionStore(token: token)
@@ -177,16 +178,18 @@ final class ClaudeSyncTests: XCTestCase {
             account = AccountState(client: client, store: store)
             let clock = self.clock, device = self.device
             sync = ClaudeSync(account: account, client: client, defaults: defaults,
-                              device: { try device.read() }, clock: { clock.next() }, trackerGateway: trackerGateway)
+                              device: { try device.read() }, clock: { clock.next() }, trackerGateway: trackerGateway,
+                              habitSource: habitSource ?? HabitSourceLoader())   // #267 D3: ohne Vorgabe die echte Abfrage (nur bei Minuten-Zielen)
         }
     }
 
-    private func makeRig(_ wire: SyncWire = SyncWire(), token: String? = "T1", trackerGateway: ClaudeTrackerGateway? = nil) -> Rig {
+    private func makeRig(_ wire: SyncWire = SyncWire(), token: String? = "T1", trackerGateway: ClaudeTrackerGateway? = nil,
+                         habitSource: HabitSourceLoader? = nil) -> Rig {
         let name = "ClaudeSyncTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)
         addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
-        return Rig(defaults: defaults, wire: wire, token: token, trackerGateway: trackerGateway)
+        return Rig(defaults: defaults, wire: wire, token: token, trackerGateway: trackerGateway, habitSource: habitSource)
     }
 
     private func state(_ defaults: UserDefaults) -> ClaudeStoredState { ClaudeStore.readState(from: defaults).state }
@@ -977,7 +980,11 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertNotNil(koerper.first?["trackers"], "die erste traegt trackers")
         var erste = koerper.first ?? [:]
         erste.removeValue(forKey: "trackers")
-        XCTAssertEqual(erste as NSDictionary, (koerper.last ?? [:]) as NSDictionary, "die zweite ist dieselbe Abschrift ohne trackers")
+        var zweite = koerper.last ?? [:]
+        XCTAssertEqual((zweite["shortened"] as? Json)?["omitted"] as? [String], ["trackers"], "AC-19: die Nachsendung nennt, was fehlt")
+        XCTAssertNil(koerper.first?["shortened"], "AC-19: die ungekuerzte erste Abschrift traegt keinen Vermerk")
+        zweite.removeValue(forKey: "shortened")
+        XCTAssertEqual(erste as NSDictionary, zweite as NSDictionary, "die zweite ist dieselbe Abschrift ohne trackers, nur mit dem Vermerk")
         XCTAssertNotNil(rig.sync.lastSnapshotAt)
         _ = await rig.sync.run()
         let danach = await wire.bodies("transcript").map(parse)
@@ -1045,10 +1052,254 @@ final class ClaudeSyncTests: XCTestCase {
         let koerper = parse(erste)
         XCTAssertNotNil(koerper["programs"], "Voraussetzung: die Abschrift ist lesbar")
         XCTAssertNil(koerper["trackers"], "Voraussetzung: die gesendete Abschrift traegt kein trackers")
+        XCTAssertEqual((koerper["shortened"] as? Json)?["omitted"] as? [String], ["trackers"], "AC-19: wegen der Groesse fehlt trackers, der Vermerk sagt es")
 
         XCTAssertEqual(gesendet.count, 1, "dieselbe Abschrift darf nicht noch einmal hinaus")
         XCTAssertEqual(ende, .stopped)
         XCTAssertNil(rig.sync.lastSnapshotAt)
+    }
+
+
+    // MARK: #267 D3: Stufenplaene, Nachsenden, Minuten laden (AC-16, AC-18, AC-19, AC-22)
+
+    private typealias Stufen = TranscriptTestSupport
+
+    private func syncPlan(_ id: String = "claude.sync-plan", start: String = "2026-11-24",
+                          stages: [TranscriptTestSupport.Stage] = [.impulses(["Eins", "Zwei", "Drei"])]) -> ClaudeStoredChallenge {
+        Stufen.plan(id, title: "Plan \(id)", start: start, stages: stages, deliveredAt: iso("2026-11-23T09:00:00Z"))
+    }
+
+    private func karteMitGateway() throws -> (context: ModelContext, gateway: ClaudeTrackerGateway) {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        return (context, ClaudeTrackerGateway(context: context))
+    }
+
+    private func gesendet(_ wire: SyncWire) async -> [Json] { await wire.bodies("transcript").map(parse) }
+
+    private func kennungen(_ k: Json?) -> [String] { (k?["challenges"] as? [Json])?.compactMap { $0["id"] as? String } ?? [] }
+
+    /// Verhalten (AC-1, AC-3): Der Abgleich liest die gespeicherten Stufenplaene und die Antworten und sendet sie in der Abschrift:
+    /// Plan mit Kennung, der erledigte Tag mit Notiz, der Zeitpunkt der Lieferung.
+    func testAbschriftTraegtStufenplanMitAntworten() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let plan = syncPlan()
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway)
+        try Stufen.lege([plan], in: rig.defaults)
+        Stufen.antworte(plan, at: iso("2026-11-24T09:00:00Z"), note: "Erste Notiz", context: context)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 1)
+        XCTAssertEqual(kennungen(koerper.first), ["claude.sync-plan"], "der Stufenplan steht in der Abschrift")
+        let e = try XCTUnwrap((koerper.first?["challenges"] as? [Json])?.first)
+        let tage = ((e["progress"] as? Json)?["days"] as? [Json]) ?? []
+        XCTAssertEqual(tage.first?["status"] as? String, "done")
+        XCTAssertEqual(tage.first?["note"] as? String, "Erste Notiz")
+        XCTAssertEqual(e["deliveredAt"] as? String, "2026-11-23T09:00:00Z")
+        XCTAssertNil(koerper.first?["shortened"], "ungekuerzt: kein Vermerk")
+    }
+
+    /// Verhalten (AC-7): Ohne Zugang zu den Gewohnheiten steht kein Stufenplan in der Abschrift, auch wenn einer gespeichert ist;
+    /// ohne gespeicherte Plaene fehlt der Schluessel.
+    func testOhneGatewayKeinStufenplanInDerAbschrift() async throws {
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire)
+        try Stufen.lege([syncPlan()], in: rig.defaults)
+        _ = await rig.sync.run()
+        let koerper = await gesendet(wire)
+        XCTAssertNil(koerper.first?["challenges"], "ohne Antworten waeren alle Tage falsch ausgelassen")
+        XCTAssertNil(koerper.first?["trackers"])
+
+        let (_, gateway) = try karteMitGateway()
+        let leer = SyncWire(claim: [.answer(204, Data())])
+        let ohnePlaene = makeRig(leer, trackerGateway: gateway)
+        _ = await ohnePlaene.sync.run()
+        let k2 = await gesendet(leer)
+        XCTAssertNil(k2.first?["challenges"], "ohne gespeicherte Plaene fehlt der Schluessel")
+    }
+
+    /// Verhalten (AC-18, AC-19): Lehnt der Dienst eine Abschrift mit `trackers` und `challenges` mit 400 ab, geht im selben Durchlauf genau
+    /// einmal dieselbe ohne beide hinaus, mit dem Vermerk `omitted` [trackers, challenges]; alles andere bleibt gleich.
+    func testAblehnungMitGewohnheitenUndPlaenenSendetEinmalOhneBeideNach() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let plan = syncPlan()
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data()), .answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway)
+        try Stufen.lege([plan], in: rig.defaults)
+        Stufen.antworte(plan, at: iso("2026-11-24T09:00:00Z"), note: nil, context: context)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done, "Meditation und Workout sind angekommen")
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 2, "genau eine Nachsendung")
+        XCTAssertNotNil(koerper.first?["trackers"]); XCTAssertEqual(kennungen(koerper.first), ["claude.sync-plan"])
+        XCTAssertNil(koerper.first?["shortened"])
+        var erste = koerper.first ?? [:]
+        ["trackers", "challenges"].forEach { erste.removeValue(forKey: $0) }
+        var zweite = koerper.last ?? [:]
+        XCTAssertNil(zweite["trackers"]); XCTAssertNil(zweite["challenges"])
+        XCTAssertEqual((zweite["shortened"] as? Json)?["omitted"] as? [String], ["trackers", "challenges"])
+        zweite.removeValue(forKey: "shortened")
+        XCTAssertEqual(erste as NSDictionary, zweite as NSDictionary, "alles andere bleibt (Zeitpunkt, Sitzungen, Programme)")
+        XCTAssertNotNil(rig.sync.lastSnapshotAt)
+    }
+
+    /// Verhalten (AC-18): Auch eine Abschrift nur mit `challenges` (leere Liste `trackers`) wird nach 400 genau einmal ohne beides
+    /// nachgesendet, der Vermerk nennt dann nur `challenges`; ohne Gewohnheiten-Zugang (nur gespeicherte Plaene) gibt es keine zweite Sendung.
+    func testAblehnungNurMitPlaenenSendetNachOhneZugangNicht() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data()), .answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        try Stufen.lege([syncPlan()], in: rig.defaults)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 2)
+        XCTAssertEqual(kennungen(koerper.first), ["claude.sync-plan"])
+        XCTAssertNil(koerper.last?["challenges"]); XCTAssertNil(koerper.last?["trackers"])
+        XCTAssertEqual((koerper.last?["shortened"] as? Json)?["omitted"] as? [String], ["challenges"], "leere Liste = nichts fehlt")
+
+        let ohne = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data())])
+        let ohneRig = makeRig(ohne)
+        try Stufen.lege([syncPlan()], in: ohneRig.defaults)
+        let ohneEnde = await ohneRig.sync.run()
+        XCTAssertEqual(ohneEnde, .stopped)
+        let anzahl = await ohne.bodies("transcript").count
+        XCTAssertEqual(anzahl, 1, "weder trackers noch challenges in der ersten: kein zweiter Versuch")
+    }
+
+    /// Verhalten (AC-18): Wird auch die Nachsendung mit Vermerk abgelehnt, endet der Durchlauf ohne weiteren Versuch; andere Fehler
+    /// (401, 5xx, kein Netz) loesen mit Plaenen kein Nachsenden aus.
+    func testZweiteAblehnungUndAndereFehlerOhnePlaeneNachsenden() async throws {
+        let (_, gateway) = try karteMitGateway()
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.answer(400, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway)
+        try Stufen.lege([syncPlan()], in: rig.defaults)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .stopped)
+        let anzahl = await wire.bodies("transcript").count
+        XCTAssertEqual(anzahl, 2)
+        XCTAssertNil(rig.sync.lastSnapshotAt)
+        for fehler in [SyncWire.Reply.answer(401, Data()), .answer(409, Data()), .answer(500, Data()), .answer(503, Data()), .offline] {
+            let (_, g) = try karteMitGateway()
+            let w = SyncWire(claim: [.answer(204, Data())], transcript: [fehler])
+            let r = makeRig(w, trackerGateway: g)
+            try Stufen.lege([syncPlan()], in: r.defaults)
+            _ = await r.sync.run()
+            let n = await w.bodies("transcript").count
+            XCTAssertEqual(n, 1, "\(fehler): genau eine Sendung")
+        }
+    }
+
+    /// Hilfsobjekt fuer die ersetzte Minuten-Abfrage (zaehlt Aufrufe, haelt Antwort und Nebenwirkung).
+    private final class Minutenabfrage: @unchecked Sendable {
+        var aufrufe: [(from: Date, to: Date)] = []
+        var antwort: Result<HabitSourceLoader.Minutes, Error> = .success([:])
+        var waehrendDesLadens: (@MainActor () -> Void)?
+        struct Lesefehler: Error {}
+        func lader() -> HabitSourceLoader {
+            HabitSourceLoader(fetch: { [self] von, bis in
+                aufrufe.append((von, bis))
+                if let tun = waehrendDesLadens { await MainActor.run { tun() } }
+                return try antwort.get()
+            })
+        }
+    }
+
+    /// Verhalten (AC-16, Ablauf eines Durchgangs): Aendert sich waehrend des Minutenladens ein Plan (neuer Plan) oder eine Antwort
+    /// (neuer Eintrag), steht das richtig in derselben, einzigen Abschrift; die Minuten gelten fuer die Summe der Ziel-Stufe.
+    func testPlanUndAntwortWaehrendDesMinutenladensStehenInDerselbenAbschrift() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let mitZiel = syncPlan("claude.laden", start: "2026-11-24", stages: [.meditation(days: 2, minutes: 10)])
+        let antwortPlan = syncPlan("claude.antwort", start: "2026-11-24", stages: [.impulses(["Eins", "Zwei"])])
+        let neuerPlan = syncPlan("claude.neu", start: "2026-11-24", stages: [.impulses(["Neu"])])
+        let abfrage = Minutenabfrage()
+        let heute = Calendar.current.startOfDay(for: iso("2026-11-24T10:00:00Z"))
+        abfrage.antwort = .success([heute: .init(meditation: 12, workout: 0)])
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway, habitSource: abfrage.lader())
+        try Stufen.lege([mitZiel, antwortPlan], in: rig.defaults)
+        let defaults = rig.defaults
+        abfrage.waehrendDesLadens = {
+            try? Stufen.lege([mitZiel, antwortPlan, neuerPlan], in: defaults)
+            Stufen.antworte(antwortPlan, at: self.iso("2026-11-24T10:05:00Z"), note: "Waehrend des Ladens", context: context)
+        }
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 1, "genau eine Abschrift, kein zweiter Durchlauf")
+        XCTAssertEqual(abfrage.aufrufe.count, 1, "genau eine Abfrage")
+        XCTAssertEqual(Set(kennungen(koerper.first)), ["claude.laden", "claude.antwort", "claude.neu"], "der neue Plan steht schon in dieser Abschrift")
+        let liste = (koerper.first?["challenges"] as? [Json]) ?? []
+        let a = try XCTUnwrap(liste.first { $0["id"] as? String == "claude.antwort" })
+        let tage = ((a["progress"] as? Json)?["days"] as? [Json]) ?? []
+        XCTAssertEqual(tage.first?["note"] as? String, "Waehrend des Ladens", "die neue Antwort steht schon in dieser Abschrift")
+        let l = try XCTUnwrap(liste.first { $0["id"] as? String == "claude.laden" })
+        let summen = ((l["progress"] as? Json)?["goals"] as? [Json]) ?? []
+        XCTAssertEqual(summen.count, 1)
+        XCTAssertEqual(summen.first?["met"] as? Int, 1); XCTAssertEqual(summen.first?["of"] as? Int, 1)
+        XCTAssertEqual(abfrage.aufrufe.first?.from, heute, "ab dem Starttag des Plans mit Minuten-Ziel")
+        XCTAssertEqual(abfrage.aufrufe.first?.to, Calendar.current.date(byAdding: .day, value: 1, to: heute), "bis zum Beginn des Folgetags")
+    }
+
+    /// Verhalten (AC-16): Ein Lesefehler der Minuten bricht den Durchlauf nicht ab: die Abschrift geht hinaus, die Minuten-Stufe hat keinen
+    /// Eintrag in `goals`, die Stufe auf eine Gewohnheit schon.
+    func testLesefehlerBrichtDenDurchlaufNichtAb() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let dehnen = Tracker(id: UUID(uuidString: "00000000-0000-4000-8000-0000000000A2")!, name: "Dehnen", icon: "🤸", type: .good,
+                             trackingMode: .yesNo, displayOrder: 5)
+        context.insert(dehnen)
+        _ = TrackerManager.shared.logEntry(for: dehnen, value: nil, note: nil, trigger: nil, location: nil,
+                                           timestamp: iso("2026-11-24T09:00:00Z"), in: context)
+        let minutenPlan = syncPlan("claude.minuten", start: "2026-11-23", stages: [.impulses(["Eins"]), .meditation(days: 2, minutes: 10)])
+        let gewohnheitsPlan = syncPlan("claude.gewohnheit", start: "2026-11-24",
+                                       stages: [.tracker(days: 2, "own.00000000-0000-4000-8000-0000000000a2")])
+        let abfrage = Minutenabfrage()
+        abfrage.antwort = .failure(Minutenabfrage.Lesefehler())
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway, habitSource: abfrage.lader())
+        try Stufen.lege([minutenPlan, gewohnheitsPlan], in: rig.defaults)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done, "ein Lesefehler bricht den Durchlauf nicht ab")
+        XCTAssertEqual(abfrage.aufrufe.count, 1)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 1)
+        let liste = (koerper.first?["challenges"] as? [Json]) ?? []
+        let m = try XCTUnwrap(liste.first { $0["id"] as? String == "claude.minuten" }, "der Plan steht trotzdem in der Abschrift")
+        XCTAssertNil((m["progress"] as? Json)?["goals"], "nicht lesbar: kein Eintrag statt 0")
+        let g = try XCTUnwrap(liste.first { $0["id"] as? String == "claude.gewohnheit" })
+        let summen = ((g["progress"] as? Json)?["goals"] as? [Json]) ?? []
+        XCTAssertEqual(summen.first?["met"] as? Int, 1); XCTAssertEqual(summen.first?["of"] as? Int, 1)
+        XCTAssertNotNil(rig.sync.lastSnapshotAt, "die Abschrift gilt als gesendet")
+    }
+
+    /// Verhalten (AC-22): Ohne Minuten-Ziel wird die Abfrage nie aufgerufen (Plaene nur mit Impulsen und Gewohnheits-Zielen, ein schon
+    /// lange abgeschlossener Plan mit Minuten-Ziel zaehlt nicht); mit einem Minuten-Ziel genau einmal ab dem Starttag.
+    func testKeineAbfrageOhneMinutenZiel() async throws {
+        let (_, gateway) = try karteMitGateway()
+        let ohneMinuten = [syncPlan("claude.impulse", stages: [.impulses(["Eins"])]),
+                           syncPlan("claude.ziel", stages: [.tracker(days: 2, "builtin.noalc")]),
+                           syncPlan("claude.uralt", start: "2026-06-01", stages: [.meditation(days: 3, minutes: 10)]),
+                           syncPlan("claude.spaeter", start: "2026-12-20", stages: [.meditation(days: 3, minutes: 10)])]
+        let abfrage = Minutenabfrage()
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway, habitSource: abfrage.lader())
+        try Stufen.lege(ohneMinuten, in: rig.defaults)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        XCTAssertEqual(abfrage.aufrufe.count, 0, "ohne Minuten-Ziel (aktiv und begonnen) nie nach Health fragen")
+        let koerper = await gesendet(wire)
+        XCTAssertTrue(kennungen(koerper.first).contains("claude.impulse"), "die Abschrift geht trotzdem hinaus")
+
+        let (_, g2) = try karteMitGateway()
+        let w2 = SyncWire(claim: [.answer(204, Data())])
+        let r2 = makeRig(w2, trackerGateway: g2, habitSource: abfrage.lader())
+        try Stufen.lege(ohneMinuten + [syncPlan("claude.minuten", start: "2026-11-23", stages: [.meditation(days: 3, minutes: 10)])], in: r2.defaults)
+        _ = await r2.sync.run()
+        XCTAssertEqual(abfrage.aufrufe.count, 1)
+        let start = Calendar.current.startOfDay(for: Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 23))!)
+        XCTAssertEqual(abfrage.aufrufe.first?.from, start, "ab dem Starttag 23.11. des Plans mit Minuten-Ziel")
     }
 
     // MARK: AC-19
