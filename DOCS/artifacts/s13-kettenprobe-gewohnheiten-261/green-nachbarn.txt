@@ -1,25 +1,25 @@
-Stand 5ae991d auf e2762eb
-Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC03_KraftZuHauseKommtAnUndIstStartbar]' passed (211.130 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC11_EigeneUebungLaeuftImProgramm]' passed (186.797 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC14_AendernUndZuruecknehmen]' passed (318.535 seconds).
-    t =   722.71s Bild 'Kraft zu Hause: nach dem Ende von selbst geschlossen': ruhig nach 2.1 s
-    t =   763.13s Bild 'Kraft zu Hause: Karte nach dem Neustart': ruhig nach 1.5 s
-Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' passed (764.437 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 1480.899 (1480.903) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 1480.899 (1480.904) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 1480.899 (1480.905) seconds
+Stand e257182, 2026-12-11
+Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC03_KraftZuHauseKommtAnUndIstStartbar]' passed (210.797 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC11_EigeneUebungLaeuftImProgramm]' passed (184.966 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC14_AendernUndZuruecknehmen]' passed (316.370 seconds).
+    t =   720.02s Bild 'Kraft zu Hause: nach dem Ende von selbst geschlossen': ruhig nach 2.1 s
+    t =   760.38s Bild 'Kraft zu Hause: Karte nach dem Neustart': ruhig nach 1.5 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeWorkoutUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' passed (761.665 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1473.798 (1473.801) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1473.798 (1473.802) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 1473.798 (1473.803) seconds
 ** TEST SUCCEEDED **
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' passed (123.110 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' passed (136.278 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' passed (173.927 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' passed (126.221 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' passed (118.235 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' passed (104.189 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' passed (228.717 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' passed (223.093 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' passed (218.984 seconds).
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' passed (213.925 seconds).
-	 Executed 10 tests, with 0 failures (0 unexpected) in 1666.680 (1666.689) seconds
-	 Executed 10 tests, with 0 failures (0 unexpected) in 1666.680 (1666.690) seconds
-	 Executed 10 tests, with 0 failures (0 unexpected) in 1666.680 (1666.691) seconds
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' passed (123.618 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' passed (136.859 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' passed (173.905 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' passed (126.321 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' passed (118.264 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' passed (104.561 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' passed (228.125 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' passed (222.464 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' passed (219.000 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' passed (214.588 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1667.704 (1667.712) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1667.704 (1667.713) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 1667.704 (1667.714) seconds
 ** TEST SUCCEEDED **
