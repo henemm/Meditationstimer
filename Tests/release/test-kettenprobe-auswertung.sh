@@ -6,6 +6,7 @@
 set -u
 cd "$(dirname "$0")/../.."
 SCRIPT="Scripts/kettenprobe.sh"
+export KETTE_LUECKE_S=0   # keine echte Wartezeit zwischen den Klassen
 PASS=0; FAIL=0
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
@@ -127,6 +128,19 @@ gesamt "Aufbau einer Klasse gescheitert" 2 "0 2 0" "KettenprobeBUITests: NICHT B
 gesamt "nur ein Video fehlt" 3 "0 3 0" "KettenprobeBUITests: NICHT BESTANDEN (Exit 3)"
 gesamt "rote Tests wiegen mehr als Video und Aufbau" 1 "3 1 2" "KettenprobeBUITests: NICHT BESTANDEN (Exit 1)"
 alle_fahren "$TMP/leer" >/dev/null 2>&1; [ $? -eq 2 ]; check "keine gefundene Klasse endet mit 2" $? "anderer Exit-Code"
+
+# luecke_ist <name> <KETTE_LUECKE_S, leer = nicht gesetzt> <erwartete Pause>: sleep und eine_fahrt sind Attrappen, die ihren Aufruf notieren.
+luecke_ist() {
+  local ist soll="KettenprobeAUITests/ Pause $3 KettenprobeBUITests/ Pause $3 KettenprobeCUITests/"
+  ist=$(
+    eine_fahrt() { echo "$1" >>"$TMP/ablauf"; }; sleep() { echo "Pause $1" >>"$TMP/ablauf"; }
+    if [ -n "$2" ]; then KETTE_LUECKE_S="$2"; else unset KETTE_LUECKE_S; fi
+    : >"$TMP/ablauf"; alle_fahren "$TMP/klassen" >/dev/null 2>&1; paste -sd' ' "$TMP/ablauf"
+  )
+  [ "$ist" = "$soll" ]; check "$1" $? "Ablauf: $ist"
+}
+luecke_ist "Lücke genau zwischen zwei Klassen, nicht davor und nicht danach" 7 7
+luecke_ist "Lücke ohne Vorgabe 60 s" "" 60
 
 # Nach jeder Fahrt sind Prozesse und Sperren frei: sonst hielte die nächste Klasse die eigene Sperre für eine fremde.
 aufraeumen_ist() {

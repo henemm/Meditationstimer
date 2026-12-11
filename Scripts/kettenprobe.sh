@@ -14,6 +14,7 @@
 # Startet ein leeres Wegwerf-Postgres und den Prüfdienst (server/test/kettendienst.ts, nur 127.0.0.1), ruft run-uitests.sh ohne
 # Wiederholungen auf, nimmt ein Video auf und räumt am Ende alles auf. Die rechnerweiten Sperren nimmt das Skript selbst:
 # der Aufrufer nimmt sie NICHT. Zeitgrenze und Wartezeit gelten je Klasse; zwischen zwei Klassen sind die Sperren frei.
+# KETTE_LUECKE_S (60): so viele Sekunden bleiben sie zwischen zwei Klassen frei, damit andere Projekte drankommen.
 # Belege unter DOCS/artifacts/s13-kettenprobe-230: je Klasse „kettenprobe-<bereich>“, Einzeltest „kettenprobe-teil“.
 #
 # Vor jedem Lauf, unter den Sperren: Ab 2 GB Hintergrundbild-Speicher leert das Skript den Simulator ganz (AC-28).
@@ -172,13 +173,14 @@ testklassen() {
 
 # alle_fahren [<ordner>]: jede Klasse, auch nach einem Fehlschlag; 0 nur, wenn jede besteht.
 alle_fahren() {
-  local klassen klasse code gesamt=0 uebersicht=""
+  local klassen klasse code gesamt=0 uebersicht="" luecke=""
   if ! klassen=$(testklassen "${1:-$TESTORDNER}"); then
     echo "Abbruch: keine Testklasse Kettenprobe*UITests in ${1:-$TESTORDNER}" >&2
     return 2
   fi
   for klasse in $klassen; do
-    code=0
+    [ -z "$luecke" ] || sleep "$luecke"
+    luecke="${KETTE_LUECKE_S:-60}"; code=0
     eine_fahrt "$klasse/" || code=$?
     if [ "$code" -eq 0 ]; then uebersicht="$uebersicht  $klasse: BESTANDEN
 "; continue; fi
