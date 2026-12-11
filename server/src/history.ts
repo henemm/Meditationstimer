@@ -1,7 +1,7 @@
 // Rückblick (B3a, Issue #58): reine Funktion des Werkzeugs `history`; mcp.ts holt die Abschrift und reicht sie hierher.
 // Spec: openspec/specs/integrations/claude-rueckblick.md Abschnitt 3
 import { lastDay, todayOf, type Entry } from "./read-tools.ts";
-import type { HistorySession, Streak, TrackerCard, TrackerDay, TrackerEntry, TrackerWeek, Transcript } from "./transcripts.ts";
+import type { HistorySession, Shortened, Streak, TrackerCard, TrackerDay, TrackerEntry, TrackerWeek, Transcript } from "./transcripts.ts";
 
 export type HistoryArgs = { from?: string; to?: string; kind?: string; programId?: string };
 type Doc = Record<string, any>;
@@ -136,15 +136,17 @@ function challengeRows(transcript: Transcript, range: { from: number; to: number
 const pick = <T extends object>(from: T, keys: readonly (keyof T)[]): Doc => Object.fromEntries(keys.filter((k) => from[k] !== undefined).map((k) => [k, from[k]]));
 const DAY_KEYS: (keyof TrackerDay)[] = ["date", "fulfilled", "value", "level", "note"];
 const WEEK_KEYS: (keyof TrackerWeek)[] = ["start", "met", "of"];
+const SHORTENED_KEYS: (keyof Shortened)[] = ["trackersFrom", "omitted"];
 const ANSWER_KEYS: (keyof TrackerCard["answer"])[] = ["type", "note", "goal"];
 
 // Eine Gewohnheit von Claude: Frage, Art und Rhythmus der Karte oder die Art (mode), die Tage im Zeitraum und der gemeldete Wochenstand.
+// Ohne progress ist der Stand unbekannt: days fehlt, statt leer zu sein.
 function trackerRow(t: TrackerEntry, range: { from: number; to: number }): Doc {
-  const days = (t.progress?.days ?? []).filter((d) => { const day = Date.parse(d.date); return day >= range.from && day <= range.to; });
+  const days = t.progress?.days.filter((d) => { const day = Date.parse(d.date); return day >= range.from && day <= range.to; });
   return {
     id: t.id, name: t.name,
     ...(t.card === undefined ? { mode: t.mode } : { ...pick(t.card, ["text"]), answer: pick(t.card.answer, ANSWER_KEYS), ...pick(t.card, ["rhythm"]) }),
-    days: days.map((d) => pick(d, DAY_KEYS)),
+    ...(days === undefined ? {} : { days: days.map((d) => pick(d, DAY_KEYS)) }),
     ...(t.progress?.week === undefined ? {} : { week: pick(t.progress.week, WEEK_KEYS) }),
   };
 }
@@ -170,5 +172,6 @@ export function historyDoc(transcript: Transcript | undefined, args: HistoryArgs
     streaks: { meditation: streakRow(transcript.history.streaks.meditation), workout: streakRow(transcript.history.streaks.workout) },
     challenges: challengeRows(transcript, range, today),
     trackers: (transcript.trackers ?? []).filter((t) => t.origin === "claude").map((t) => trackerRow(t, range)),
+    ...(transcript.shortened === undefined ? {} : { shortened: pick(transcript.shortened, SHORTENED_KEYS) }),
   };
 }

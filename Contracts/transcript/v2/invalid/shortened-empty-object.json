@@ -1,0 +1,31 @@
+{
+  "description": "Leerer Vermerk.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "shortened": {}
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "mindestens ein Feld",
+    "schemaRejects": true,
+    "rejectPath": "/shortened"
+  }
+}

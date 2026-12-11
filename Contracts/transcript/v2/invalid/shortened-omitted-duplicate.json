@@ -1,0 +1,36 @@
+{
+  "description": "Doppelter Name in omitted.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "shortened": {
+      "omitted": [
+        "challenges",
+        "challenges"
+      ]
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reason": "ohne Doppelte",
+    "schemaRejects": true,
+    "rejectPath": "/shortened/omitted"
+  }
+}

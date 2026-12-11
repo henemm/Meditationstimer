@@ -73,7 +73,8 @@ enum TranscriptBuilder {
 
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
-                      trackers: [Tracker]? = nil, calendar: Calendar = .current, now: Date) -> Data {
+                      trackers: [Tracker]? = nil, challenges: [ClaudeStoredChallenge]? = nil, minutes: HabitSourceLoader.Minutes? = nil,
+                      withoutHabits: Bool = false, calendar: Calendar = .current, now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -93,13 +94,31 @@ enum TranscriptBuilder {
                         "streaks": ["meditation": streak(streaks.meditation), "workout": streak(streaks.workout)]],
         ]
         guard let trackers else { return encode(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
-        for window in [90, 30, 7, 0] {   // #267 AC-12: nur das Tagefenster der Gewohnheiten schrumpft, nie die Sitzungen
-            root["trackers"] = HabitTranscript.items(trackers, now: now, calendar: calendar, window: window)
+        let plans = HabitTranscript.reportable(challenges ?? [], now: now, calendar: calendar)
+        let listed = HabitTranscript.challenges(plans, trackers: trackers, minutes: minutes, now: now, calendar: calendar)
+        func items(_ window: Int) -> [Item] { HabitTranscript.items(trackers, plans: plans, now: now, calendar: calendar, window: window) }
+        // AC-12: Das Tagefenster der Gewohnheiten schrumpft, dann fehlen die Plaene (Fenster wieder ab 90); die Sitzungen bleiben immer.
+        let attempts = (listed.isEmpty ? [[]] : [listed, []]).flatMap { sent in [90, 30, 7, 0].map { (sent: sent, window: $0) } }
+        for (sent, window) in attempts where !withoutHabits {
+            let first = calendar.date(byAdding: .day, value: 1 - window, to: now).map { HabitTranscript.dayText($0, calendar) }
+            root["trackers"] = items(window)
+            root["challenges"] = sent.isEmpty ? nil : sent
+            root["shortened"] = shortened(from: [30, 7].contains(window) ? first : nil, window == 0 ? "trackerDays" : nil,
+                                          sent.count < listed.count ? "challenges" : nil)
             let data = encode(root)
             if data.count < maxBytes { return data }
         }
         root["trackers"] = nil   // passt es auch ohne Tage nicht, gehen Meditation und Workout allein hinaus
+        root["challenges"] = nil
+        root["shortened"] = shortened(items(0).isEmpty ? nil : "trackers", listed.isEmpty ? nil : "challenges")
         return encode(root)
+    }
+
+    /// #267 AC-19: Vermerk, der genau das Fehlende nennt; nil = ungekuerzt.
+    private static func shortened(from: String? = nil, _ omitted: String?...) -> Item? {
+        let names = omitted.compactMap { $0 }
+        let note = compact(["trackersFrom": from, "omitted": names.isEmpty ? nil : names])
+        return note.isEmpty ? nil : note
     }
 
     /// Grenze des Dienstes fuer eine Abschrift (256 KiB).
@@ -218,6 +237,7 @@ enum TranscriptBuilder {
     static func clamp(_ v: Int, _ lo: Int, _ hi: Int) -> Int { min(max(v, lo), hi) }
 
     private static func matches(_ s: String, _ pattern: String) -> Bool { s.range(of: pattern, options: .regularExpression) != nil }
+    static func validId(_ s: String) -> String? { matches(s.lowercased(), anyIdPattern) ? s.lowercased() : nil }
 
     static func unique(_ items: [[String: Any]]) -> [[String: Any]] {
         var seen = Set<String>()
