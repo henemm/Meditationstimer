@@ -1,0 +1,8 @@
+# Gegenprobe #261 (2026-12-10 19:09): testAC12_22_StufenplanBisZumEnde, am Dienst ist der erste Impuls verfaelscht; der Test MUSS scheitern.
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_22_StufenplanBisZumEnde]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeGewohnheitenUITests.swift:494: error: -[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_22_StufenplanBisZumEnde] : XCTAssertEqual failed: ("Optional("Gegenprobe: ein anderer erster Impuls.")") is not equal to ("Optional("Lege heute eine halbe Stunde vor dem Schlafen das Handy aus der Hand.")") - challengeImpulseText an challengeCard_claude.abendroutine-aufbauen-1tleeh
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_22_StufenplanBisZumEnde]' failed (125.468 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 125.468 (125.476) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 125.468 (125.477) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 125.468 (125.477) seconds
+** TEST FAILED **

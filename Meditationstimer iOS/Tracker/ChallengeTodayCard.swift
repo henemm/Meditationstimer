@@ -156,7 +156,7 @@ struct CardAnswerWriter {
     private func write(_ tracker: Tracker, value: Int?, note: String?, now: Date, calendar: Calendar) -> Bool {
         for log in tracker.logs where calendar.isDate(log.timestamp, inSameDayAs: now) { context.delete(log) }
         _ = TrackerManager.shared.logEntry(for: tracker, value: value, note: ChallengeProgress.normalizedNote(note),
-                                           timestamp: now, in: context)
+                                           timestamp: now, save: false, in: context)
         do {
             try save(context)
             SmartReminderEngine.shared.scheduleNotifications()   // #178: Karte heute erledigt -> heutige Erinnerung entfaellt

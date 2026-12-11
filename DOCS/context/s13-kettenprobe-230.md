@@ -120,3 +120,28 @@ Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
 - **Adversary F001 bis F006** (alle LOW/INFO): belassen, im Abschlusskommentar mit Verbleib nennen. F001/F004 bei nächster Änderung am Skript mitnehmen.
 - **Abschlusskommentar #260:** D1 bis D14 einzeln (Muster: Kommentar 7582714088 an #259), Bilder `docs/artifacts/s13-kettenprobe-230/kettenprobe-workout-bilder.png` (Karte, Übung, 12×, Pause, Seitenwechsel, Hinweis nach dem Ende, Liste nach dem Schließen, nach dem Neustart) und Video über feste Commit-Adresse. Grenze nennen: Im Simulator ohne Health-Freigabe erscheint „Nicht in Health gespeichert“, der Rückblick kommt aus dem Tagebuch der App.
 - **Für #261:** Vor dem Bild nach dem Ende kurz warten; im Lauf 2 ist es mitten im Übergang aufgenommen (unscharf).
+
+## Nachträge aus der Gegenprüfung von #260 (Tech Lead, 2026-12-10)
+1. (#261) Vor jedem Bild auf den ruhenden Zustand warten; das Schlussbild von #260 war im Übergang.
+2. (#261) Auch für Gewohnheiten eine Einheit bis zum Ende mit Bild danach und Rückweg: Ändern, Zurücknehmen, Ablehnung.
+3. (#262) Ältere App mit Workout-Lieferung; Abholversuch bei nicht erreichbarem Dienst; Restfelder der Übung und zwei Zusatz-Paare; feste Mindestzahl an Tests je Klasse.
+
+## Schnitt 3 (#261): Befunde am Code (2026-12-10, Stand 3de4b7e)
+1. **Lücke im Rückblick:** `TranscriptBuilder.build` sendet weder Gewohnheiten noch Challenges. `history.challenges` ist in der echten Kette immer leer, `show`/`catalog` kennen Karten nicht; für Antworten gibt es im Schema kein Feld. AC-15 „history zeigt die gefüllte Karte“ ist heute nicht erfüllbar (geplante Runde „63-7 Abschrift“, #63 offen). In #261 nicht gebaut, als Befund geführt. PO-Entscheidung 2026-12-10: eigener Schritt #267 (läuft auf dem iMac, eigene Testdateien); #261 baut es nicht ein, verweist im Abschluss darauf und wertet diesen Teil von AC-15/AC-22 nicht als erfüllt. Spec von Henning am 2026-12-10 freigegeben.
+2. **App-Uhr:** Antworten auf Skala, Notiz, Frage-Tag, Haken und Zähler tragen die echte Zeit, nur Impuls-Tage (Blatt) und Stufen-Knöpfe die App-Uhr. Mehrtägige Verläufe also nur über Impuls-Stufenplan oder eingespielte Sitzungen.
+3. **startDate:** „+1“ ist ein Platzhalter der Paare; der Dienst nimmt nur `JJJJ-MM-TT` (UTC-Tag der Lieferung −1 bis +30). Der Test ersetzt genau diese Angabe, auch in `update.input.fields`.
+4. **Ziel meditation/workout** füllt sich nur über Health; `starte()` lehnt Health ab. Für diese Fälle Freigabe zurücksetzen, erlauben, danach wieder zurücksetzen (Muster `KetteUITestCase.start`).
+5. **Fassung 1** bleiben die fünf `zusatz-s6-bestand-*` und `s3`; alles andere verlangt Fassung 2.
+6. **Vermeiden:** Der Rückfall steht nur im Kalender-Tagesblatt (`dayDetail.habitValue.<uuid>` = `filled`), nicht in der Zeile.
+7. Erreicht heißt `challengeWeekLine_card-<itemId>` = `n/n`; das Ende einer Challenge zeigt `challengeClosingText` am Tag danach, zwei Tage danach ist die Karte weg.
+8. **App-Fehler gefunden und behoben:** `TrackerManager.logEntry` speicherte nicht; ein Eintrag aus der Gewohnheiten-Liste ging verloren, wenn die App im Vordergrund endete. Jetzt speichert `logEntry` sofort (Ausnahme `save: false` für `CardAnswerWriter`, das selbst speichert und zurücknimmt).
+9. **Nebenbefund, nicht behoben:** Im Tagesblatt heißt die mitgelieferte Gewohnheit „Mood“ statt „Stimmung“ (`DayDetailSheet.swift:457` zeigt den Namen unübersetzt).
+10. **Für #262:** `kettenprobe.sh` soll vor dem Lauf die Größe von `PRBPosterExtensionDataStore` prüfen (am 2026-12-10 7,8 GB, PosterBoard-Absturzschleife) und den Simulator ab etwa 2 GB leeren.
+11. **Hauptstand e2762eb (#267 D1):** Der Dienst nimmt jetzt Antworten und Stände der Gewohnheiten an und zeigt sie im Rückblick; die App schickt sie noch nicht. Die Probe prüft weiter nur die Sitzung in `history`.
+
+## Schnitt 3 (#261): Ergebnis und Übergabe an Schnitt 4 (2026-12-11)
+- **Fertig:** 9 Tests in `KettenprobeGewohnheitenUITests` (die Spec nennt 8, dazu kam `testAC22_TageswechselUmMitternacht`); Gewohnheiten 9, Workout 4, Meditation 10 auf e257182 ohne Wiederholung grün.
+- **Uhr:** Alle Gewohnheiten-Tests laufen mit gestellter App-Uhr, nur `testAC04_15_22` mit echter (Health-Sitzung). Der Tageswechsel bei offener App ist nicht abgedeckt, nur über einen Neustart.
+- **Rückblick der Karten** (AC-15/AC-22 für Gewohnheiten) gehört zu #267.
+- **Rücknahme:** `item_withdraw` nimmt die Karte aus „Heute“, die Gewohnheit bleibt mit ihrem Verlauf (Vertrag, „Ändern und Zurücknehmen“).
+- **Für #262:** #267 baut in `Scripts/kettenprobe.sh` eine feste Testzahl je Klasse ein (Zweig `feat/267-d2-ausloeser`); vor eigenen Änderungen am Skript den Hauptstand nachziehen und sich abstimmen. Bilder direkt nach dem Klassenlauf exportieren, Xcode räumt alte xcresult-Bündel schnell weg. Zwischen den Klassen eine Lücke lassen, der Rechner wird geteilt. `Tests/release/test-*-umfang.sh` früherer Tickets sind auf fremden Zweigen erwartbar rot.
