@@ -1,0 +1,30 @@
+Stand: dcd3af04623324dadf3f07e4256effbe55f0a433 plus Arbeitsstand, Beginn Fr. 11 Dez. 2026 04:55:01 CET
+Ganze Unit-Reihe, ohne die Tests, die ClaudeSyncTrigger brauchen:
+LeanHealthTimerTests/ClaudeSyncTests.swift:941: error: -[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach] : XCTAssertEqual failed: ("stopped") is not equal to ("done") - Meditation und Workout sind angekommen
+LeanHealthTimerTests/ClaudeSyncTests.swift:943: error: -[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach] : XCTAssertEqual failed: ("1") is not equal to ("2") - genau eine Nachsendung
+LeanHealthTimerTests/ClaudeSyncTests.swift:947: error: -[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach] : XCTAssertEqual failed: ("{
+LeanHealthTimerTests/ClaudeSyncTests.swift:948: error: -[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach] : XCTAssertNotNil failed
+LeanHealthTimerTests/ClaudeSyncTests.swift:951: error: -[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach] : XCTAssertEqual failed: ("2") is not equal to ("3")
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach]' failed (0.031 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:898: error: -[LeanHealthTimerTests.ClaudeSyncTests testZeitpunkteSteigenInDerselbenSekunde] : XCTAssertEqual failed: ("[2026-12-10 10:00:00 +0000, 2026-12-10 10:00:00 +0000, 2026-12-10 10:00:00 +0000]") is not equal to ("[2026-12-10 10:00:00 +0000, 2026-12-10 10:00:01 +0000, 2026-12-10 10:00:02 +0000]")
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunkteSteigenInDerselbenSekunde]' failed (0.008 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:927: error: -[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktNachVerstellterUhr] : XCTAssertEqual failed: ("[2026-12-10 10:00:30 +0000, 2026-12-10 10:00:00 +0000]") is not equal to ("[2026-12-10 10:00:30 +0000, 2026-12-10 10:00:31 +0000]")
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktNachVerstellterUhr]' failed (0.008 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:910: error: -[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktSteigtAuchNachVerlorenerAntwort] : XCTAssertEqual failed: ("[2026-12-10 10:00:00 +0000, 2026-12-10 10:00:00 +0000]") is not equal to ("[2026-12-10 10:00:00 +0000, 2026-12-10 10:00:01 +0000]")
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktSteigtAuchNachVerlorenerAntwort]' failed (0.004 seconds).
+LeanHealthTimerTests/ClaudeSyncTests.swift:964: error: -[LeanHealthTimerTests.ClaudeSyncTests testZweiteAblehnungEndetOhneWeiterenVersuch] : XCTAssertEqual failed: ("1") is not equal to ("2")
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiteAblehnungEndetOhneWeiterenVersuch]' failed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchreibtFixture]' skipped (0.004 seconds).
+	 Executed 1247 tests, with 1 test skipped and 9 failures (0 unexpected) in 22.898 (23.155) seconds
+	 Executed 1247 tests, with 1 test skipped and 9 failures (0 unexpected) in 22.898 (23.155) seconds
+Ende Fr. 11 Dez. 2026 04:56:05 CET EXIT=65
+
+Mit ClaudeSyncTriggerTests (Typ fehlt, Ziel übersetzt nicht):
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:133:22: error: cannot infer type of closure parameter 'nummer' without a type annotation
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:151:22: error: cannot infer type of closure parameter 'nummer' without a type annotation
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:167:20: error: cannot infer type of closure parameter '$0' without a type annotation
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:179:22: error: cannot infer type of closure parameter '_' without a type annotation
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:33:26: error: cannot find type 'ClaudeSyncTrigger' in scope
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:40:89: error: cannot find type 'ClaudeSyncTrigger' in scope
+LeanHealthTimerTests/ClaudeSyncTriggerTests.swift:42:23: error: cannot find 'ClaudeSyncTrigger' in scope
+Ende Fr. 11 Dez. 2026 05:23:54 CET EXIT=65

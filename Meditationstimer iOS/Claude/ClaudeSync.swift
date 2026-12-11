@@ -18,6 +18,7 @@ import SwiftData
     private let clock: () -> Date
     private let trackerGateway: ClaudeTrackerGateway?   // #65: aus `modelContainer.mainContext`, genutzt auf dem Hauptakteur
     private var running = false
+    private var lastStamp: Date?   // #267: Zeitpunkt der zuletzt hinausgegangenen Abschrift, auch ohne Antwort
 
     init(account: AccountState, client: ServiceClient, defaults: UserDefaults = .standard,
          device: @escaping () throws -> UUID, clock: @escaping () -> Date = { AppClock.now },
@@ -65,12 +66,31 @@ import SwiftData
         let now = clock()
         let input = TranscriptBuilder.readCurrent(defaults: defaults)
         guard !input.unreadable else { return .done }
-        let transcript = TranscriptBuilder.build(sets: input.sets, presets: input.presets,
-                                                 claudeExercises: input.claudeExercises, log: input.log,
-                                                 diary: input.diary, streaks: input.streaks, trackers: trackers(), now: now)
-        try await client.sendTranscript(token: token, data: transcript)
+        let habits = trackers(), stamp = nextStamp(now)
+        func transcript(_ trackers: [Tracker]?) -> Data {
+            TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises, log: input.log,
+                                    diary: input.diary, streaks: input.streaks, trackers: trackers, now: stamp)
+        }
+        let first = transcript(habits)
+        do {
+            try await client.sendTranscript(token: token, data: first)
+        } catch ServiceError.rejected(400) {   // #267 AC-18: Meditation und Workout kommen trotzdem an
+            let bare = transcript(nil)
+            guard bare != first else { throw ServiceError.rejected(400) }   // trug schon keine trackers (auch wegen der Größengrenze)
+            Self.logger.info("transcript rejected: 400, sent once more without trackers")
+            try await client.sendTranscript(token: token, data: bare)
+        }
         defaults.set(now, forKey: Self.lastSnapshotKey)
         return .done
+    }
+
+    /// #267 AC-14: Der Dienst verwirft still, was nicht jünger ist (ganze Sekunden); darum mindestens eine Sekunde später.
+    /// Lag der letzte Zeitpunkt mehr als eine Minute in der Zukunft (verstellte Uhr), gilt wieder die Uhr.
+    private func nextStamp(_ now: Date) -> Date {
+        var stamp = now
+        if let last = lastStamp, last.timeIntervalSince(now) <= 60 { stamp = max(now, last.addingTimeInterval(1)) }
+        lastStamp = stamp
+        return stamp
     }
 
     /// #267: Gewohnheiten der App; nil (Schluessel fehlt) ohne Zugang oder wenn sie nicht lesbar sind.

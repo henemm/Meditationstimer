@@ -1,12 +1,67 @@
-Stand: 6d1ab9f + Korrekturen Runde 1
-	 Executed 1237 tests, with 1 test skipped and 0 failures (0 unexpected) in 22.722 (22.973) seconds
-ℹ tests 1425
-ℹ pass 1425
-ℹ fail 0
-ℹ skipped 0
-Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:64234, höchstens 90 Minuten
-Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Stand: 9c81f442bb01f64a33b240e47d36039d9c415f10 plus Arbeitsstand, Beginn Fr. 11 Dez. 2026 05:37:54 CET
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblaufReihenfolgeClaimResultClaimTranscript]' passed (0.014 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftEnthaeltTrackersMitGateway]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDoppellaufLiefertBusy]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDreiAntwortenImAbgleichErgebenEineWeitereAbschriftMitAllen]' passed (4.080 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperAcceptedFuerAppliedUndNoEffect]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperGrenzenKlemmenKuerzenErsatzwert]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperRejectedMitFehlerliste]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testGeraeteKennungEinmalJeDurchlauf]' passed (0.013 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testHoechstens15LieferungenDanachAbschrift]' passed (0.017 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKeinNachsendenOhneTrackersUndBeiAnderenFehlern]' passed (0.035 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKonflikt409BeimMeldenWirdVerworfen]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtBeiFehlerUnveraendert]' passed (0.013 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtErstNachAbschrift204Gesetzt]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtWirdAnApplyUebergeben]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLeere200BeimAbholenIstUngueltigeAntwort]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testNichtsOffenBeendetSchleifeUndSendetAbschrift]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneSitzungKeinNetzverkehr]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testServiceClientLieferungsRouten]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testSonstigerFehlerBeendetStillOhneAbschrift]' passed (0.020 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testUnauthorizedMeldetAbUeberWithSession]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testUnlesbarerBestandSendetKeineAbschrift]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testVeraltete401LoeschtKeineNeuereSitzung]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testWaechterIstStummUnterTests]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testWithSessionTokenOhneSitzungUnd401]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunkteSteigenInDerselbenSekunde]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktNachVerstellterUhr]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktSteigtAuchNachVerlorenerAntwort]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiteAblehnungEndetOhneWeiterenVersuch]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiterDurchlaufMitGleicherLieferungIstIdempotent]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testDreiAnstoesseImDurchlaufErgebenGenauEinenWeiteren]' passed (0.777 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testFremderContainerLoestNichtsAus]' passed (0.468 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testHintergrundKuerztLaufendeSammelpause]' passed (0.820 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testHintergrundOhneOffenesBleibtStill]' passed (0.408 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testHintergrundSpeichertOffenesUndSendetSofort]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testHintergrundzeitVomAnstossBisZumLetztenDurchlauf]' passed (0.526 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testKeineSchleife]' passed (0.531 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testSammelpauseFasstZusammen]' passed (0.473 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testSelbsttaetigesSpeichernErreichtDenAusloeser]' passed (0.069 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testSofortigerAnstossWartetNicht]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testSpeichernLoestEinenDurchlaufAus]' passed (0.472 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testTagebuchLoestAus]' passed (0.064 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTriggerTests testVorzeitigesAblaufenEndetGenauEinmal]' passed (0.528 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerSchemaMigrationTests testGeneratorSchreibtFixture]' skipped (0.003 seconds).
+	 Executed 1261 tests, with 1 test skipped and 0 failures (0 unexpected) in 32.658 (32.920) seconds
+** TEST SUCCEEDED **
+Ende Fr. 11 Dez. 2026 05:39:07 CET EXIT=0
+
+== Nachtrag: ClaudeSyncTests mit Größengrenze
+Stand: b33df1096b10b946d2c408da674a0515acbcd523 plus Arbeitsstand, Beginn Fr. 11 Dez. 2026 05:40:06 CET
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKeinNachsendenWennTrackersWegenDerGroesseFehlt]' passed (0.111 seconds).
+	 Executed 32 tests, with 0 failures (0 unexpected) in 4.547 (4.554) seconds
+Ende Fr. 11 Dez. 2026 05:40:20 CET EXIT=0
+
+== Kettenprobe Rückweg
+Stand: 92ed2ef284ff5acf6ec6ca1654a01d73b2e9cdbb plus Arbeitsstand
+Executed 7 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
 Ergebnis: BESTANDEN
-Video verkleinert: 170 MB → 3 MB
-Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
-Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Ende Fr. 11 Dez. 2026 08:06:48 CET EXIT=0
+
+== Kettenprobe Rückweg, Endstand mit allen Gegenproben
+Stand: 5840dcfda4e028c5fc9abe2b74c0796805b7040a plus Arbeitsstand
+Executed 7 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Ende Fr. 11 Dez. 2026 08:52:08 CET EXIT=0
