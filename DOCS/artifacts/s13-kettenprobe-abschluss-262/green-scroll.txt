@@ -1,0 +1,31 @@
+Wegwerf-Nachweis Roll-Helfer (#262), NEUER Weg (scrollTo in KettenprobeUITestCase.swift), gleiche Ausgangslage wie test-red-scroll.txt.
+
+Kettenprobe: ScrollNachweisUITests/testNeuerWeg gegen http://127.0.0.1:51196, höchstens 90 Minuten
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 457 MB → 6 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+== Exit 0
+
+Test Case '-[LeanHealthTimerUITests.ScrollNachweisUITests testNeuerWeg]' started.
+NACHWEIS Lage: Knopf (293.0, 823.6666666666666, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS neu, unter der Reiterleiste 1: getroffen nach 6 s, Rahmen (293.0, 444.66666666666674, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS neu, unter der Reiterleiste 2: getroffen nach 6 s, Rahmen (293.0, 444.33333333333326, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.6666666666666, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS neu, unter der Reiterleiste 3: getroffen nach 6 s, Rahmen (293.0, 444.66666666666674, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS neu, unter der Reiterleiste 4: getroffen nach 6 s, Rahmen (293.0, 444.33333333333326, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.6666666666666, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS neu, unter der Reiterleiste 5: getroffen nach 6 s, Rahmen (293.0, 444.66666666666674, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS neu, unter der Reiterleiste 6: getroffen nach 6 s, Rahmen (293.0, 444.33333333333326, 18.0, 18.0)
+NACHWEIS neu, weit oberhalb: getroffen nach 9 s, Rahmen (293.0, 376.0, 18.0, 18.0)
+NACHWEIS neu: fehlende Meditation wird nicht gefunden
+NACHWEIS neu, Programm weit oberhalb: getroffen nach 3 s, Rahmen (293.0, 149.9999999999999, 18.0, 18.0)
+NACHWEIS neu: fehlendes Programm wird nicht gefunden
+Test Case '-[LeanHealthTimerUITests.ScrollNachweisUITests testNeuerWeg]' passed (305.334 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 305.334 (305.336) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 305.334 (305.336) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 305.334 (305.337) seconds

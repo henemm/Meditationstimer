@@ -124,6 +124,14 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         XCTFail("Die Kettenprobe startet die App nur ueber starte(...), nie mit einer eingespeisten Lieferung")
     }
 
+    /// Ersetzt das Blaettern der Basis (auch unter `rowTitle` und `start`): Deren Wischen mit Schwung ueberspringt Zeilen und sucht nur nach
+    /// unten weiter (#262). Scheitert, wenn das Element fehlt oder sich nicht frei hinlegen laesst.
+    @discardableResult
+    override func scrollTo(_ element: XCUIElement, timeout: TimeInterval = 20) -> Bool {
+        if !element.waitForExistence(timeout: timeout), !sucheVonOben(element) { return false }
+        return legeFrei(element)
+    }
+
     // MARK: - Pruefdienst
 
     func http(_ methode: String, _ pfad: String, query: [String: String] = [:], body: KetteJson? = nil)
@@ -476,15 +484,9 @@ extension KettenprobeUITestCase {
 
     func nachOben() { for _ in 0..<3 { app.swipeDown() } }
 
-    /// Holt ein Element in den antippbaren Bereich: erst ganz nach oben, dann schrittweise nach unten.
+    /// Holt ein Element in den freien Bereich, siehe `scrollTo`.
     @discardableResult
-    func sichtbar(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
-        _ = element.waitForExistence(timeout: timeout)
-        if element.exists, element.isHittable { return true }
-        nachOben()
-        for _ in 0..<10 where !(element.exists && element.isHittable) { app.swipeUp(velocity: .slow) }
-        return element.exists && element.isHittable
-    }
+    func sichtbar(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool { scrollTo(element, timeout: timeout) }
 
     /// Karten-Gewohnheiten (`tracker_create` mit `answer`) tragen `card-` vor der Kennung, Challenges nicht.
     func kartenId(_ b: Bestellung, gewohnheit: Bool) -> String { "challengeCard_" + (gewohnheit ? "card-" : "") + b.itemId }
@@ -572,6 +574,79 @@ extension KettenprobeUITestCase {
         let knopf = in_(id, "challengeCompleteButton")
         XCTAssertTrue(sichtbar(knopf), "Knopf zum Abschliessen fehlt an \(id)", file: file, line: line)
         knopf.tap()
+    }
+}
+
+// MARK: - Rollen ohne Schwung
+
+extension KettenprobeUITestCase {
+    /// Obergrenze der Schritte je Weg; eine Liste endet frueher, weil sich dann nichts mehr bewegt.
+    private static let hoechstensSchritte = 40
+
+    /// Was weder Kopfzeile, Zahnrad, Reiterleiste noch Tastatur verdeckt. Ein Blatt verdeckt die Reiterleiste, dann zaehlt sie nicht.
+    private func freierBereich() -> CGRect {
+        let fenster = app.frame, leiste = app.tabBars.firstMatch, tastatur = app.keyboards.firstMatch
+        let zahnrad = app.buttons.matching(identifier: "gearshape").firstMatch
+        var oben = fenster.minY + 60, unten = fenster.maxY - 34
+        for kopf in app.navigationBars.allElementsBoundByIndex.map(\.frame) where kopf.maxY < fenster.midY { oben = max(oben, kopf.maxY) }
+        if zahnrad.exists, zahnrad.isHittable { oben = max(oben, zahnrad.frame.maxY) }
+        if leiste.exists, leiste.isHittable { unten = min(unten, leiste.frame.minY) }
+        if tastatur.exists, !tastatur.frame.isEmpty { unten = min(unten, tastatur.frame.minY) }
+        return CGRect(x: fenster.minX, y: oben, width: fenster.width, height: max(unten - oben, 1))
+    }
+
+    /// Zieht den Inhalt um `strecke` (positiv: weiter nach unten in der Liste). Gemessen: langsam rollt er genau um die Strecke weniger 10 pt
+    /// Anlauf; ab Tempo 500 bleibt trotz Anhalten Schwung. Am linken Rand, neben den Karten: Dort liegt weder Auswahlrad noch Knopf.
+    private func ziehe(_ strecke: CGFloat, in bereich: CGRect) {
+        let ursprung = app.coordinate(withNormalizedOffset: .zero)
+        let von = ursprung.withOffset(CGVector(dx: 10, dy: bereich.midY + strecke / 2))
+        let nach = ursprung.withOffset(CGVector(dx: 10, dy: bereich.midY - strecke / 2))
+        von.press(forDuration: 0.05, thenDragTo: nach, withVelocity: .slow, thenHoldForDuration: 0.3)
+    }
+
+    /// Lage der Texte und Knoepfe; bleibt sie nach einem Schritt gleich, ist das Ende der Liste erreicht. nil, wenn nicht lesbar.
+    private func lage() -> [String]? {
+        func flach(_ knoten: any XCUIElementSnapshot) -> [any XCUIElementSnapshot] { [knoten] + knoten.children.flatMap(flach) }
+        guard let baum = try? app.snapshot() else { return nil }
+        return flach(baum).filter { $0.elementType == .staticText || $0.elementType == .button }
+            .map { "\($0.identifier)|\($0.label)|\(Int($0.frame.minY.rounded()))" }
+    }
+
+    /// Sucht ein noch nicht geladenes Element: bis zum Anfang der Liste, dann bis zum Ende. Jeder Schritt ist kuerzer als der freie Bereich,
+    /// deshalb kann keine Zeile uebersprungen werden. Im Blatt sind die Schritte nach oben klein, sonst schloesse das Ziehen das Blatt.
+    private func sucheVonOben(_ element: XCUIElement) -> Bool {
+        let leiste = app.tabBars.firstMatch, imBlatt = !(leiste.exists && leiste.isHittable)
+        for nachUnten in [false, true] {
+            var vorher = lage()
+            for _ in 0..<Self.hoechstensSchritte {
+                if element.exists { return true }
+                let bereich = freierBereich(), schritt = bereich.height * 0.6
+                ziehe(nachUnten ? schritt : -(imBlatt ? min(schritt, 100) : schritt), in: bereich)
+                let nachher = lage()
+                if nachher != nil, nachher == vorher { break }
+                vorher = nachher
+            }
+        }
+        return element.exists
+    }
+
+    /// Rollt ein vorhandenes Element in dosierten Schritten in den freien Bereich; die Richtung folgt aus seiner Lage. Was hoeher ist als
+    /// der Bereich oder am Listenende nicht weiter rollt, muss mit seiner Mitte frei liegen.
+    private func legeFrei(_ element: XCUIElement) -> Bool {
+        for _ in 0..<Self.hoechstensSchritte {
+            guard element.exists else { return false }
+            let bereich = freierBereich(), rahmen = element.frame
+            let passt = rahmen.height <= bereich.height
+            let frei = passt ? rahmen.minY >= bereich.minY && rahmen.maxY <= bereich.maxY : abs(rahmen.midY - bereich.midY) < 30
+            if frei { return wartetAntippbar(element, timeout: 2) }
+            let weg = rahmen.midY - bereich.midY, grenze = bereich.height * 0.6
+            ziehe(max(-grenze, min(grenze, weg + (weg > 0 ? 10 : -10))), in: bereich)
+            if element.exists, abs(element.frame.minY - rahmen.minY) < 1 {
+                let mitteFrei = rahmen.midY > bereich.minY && rahmen.midY < bereich.maxY
+                return mitteFrei && wartetAntippbar(element, timeout: 2)
+            }
+        }
+        return false
     }
 }
 

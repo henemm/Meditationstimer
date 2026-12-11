@@ -68,7 +68,8 @@ final class KettenprobeLoeschenUITests: KettenprobeUITestCase {
         XCTAssertEqual(try gemeldet(bestellung, "description"), try XCTUnwrap(paar.input["description"] as? String), "Beschreibung")
         bild("Meditation vor dem Loeschen")
 
-        let titel = rowTitle(name).frame
+        XCTAssertTrue(scrollTo(rowInfo(name)), "Knopfreihe unter '\(name)' nicht frei")
+        let titel = app.staticTexts[name].firstMatch.frame
         let bearbeiten = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
             .filter { $0.isHittable && $0.frame.midY > titel.midY && $0.frame.midY - titel.midY < 150 }
             .min { $0.frame.midY < $1.frame.midY }
