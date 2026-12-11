@@ -138,3 +138,10 @@ Quelle: Kommentar 7582854580 an #259, Urteil „bestanden mit Nachträgen“.
 9. **Nebenbefund, nicht behoben:** Im Tagesblatt heißt die mitgelieferte Gewohnheit „Mood“ statt „Stimmung“ (`DayDetailSheet.swift:457` zeigt den Namen unübersetzt).
 10. **Für #262:** `kettenprobe.sh` soll vor dem Lauf die Größe von `PRBPosterExtensionDataStore` prüfen (am 2026-12-10 7,8 GB, PosterBoard-Absturzschleife) und den Simulator ab etwa 2 GB leeren.
 11. **Hauptstand e2762eb (#267 D1):** Der Dienst nimmt jetzt Antworten und Stände der Gewohnheiten an und zeigt sie im Rückblick; die App schickt sie noch nicht. Die Probe prüft weiter nur die Sitzung in `history`.
+
+## Schnitt 3 (#261): Ergebnis und Übergabe an Schnitt 4 (2026-12-11)
+- **Fertig:** 9 Tests in `KettenprobeGewohnheitenUITests` (die Spec nennt 8, dazu kam `testAC22_TageswechselUmMitternacht`); Gewohnheiten 9, Workout 4, Meditation 10 auf e257182 ohne Wiederholung grün.
+- **Uhr:** Alle Gewohnheiten-Tests laufen mit gestellter App-Uhr, nur `testAC04_15_22` mit echter (Health-Sitzung). Der Tageswechsel bei offener App ist nicht abgedeckt, nur über einen Neustart.
+- **Rückblick der Karten** (AC-15/AC-22 für Gewohnheiten) gehört zu #267.
+- **Rücknahme:** `item_withdraw` nimmt die Karte aus „Heute“, die Gewohnheit bleibt mit ihrem Verlauf (Vertrag, „Ändern und Zurücknehmen“).
+- **Für #262:** #267 baut in `Scripts/kettenprobe.sh` eine feste Testzahl je Klasse ein (Zweig `feat/267-d2-ausloeser`); vor eigenen Änderungen am Skript den Hauptstand nachziehen und sich abstimmen. Bilder direkt nach dem Klassenlauf exportieren, Xcode räumt alte xcresult-Bündel schnell weg. Zwischen den Klassen eine Lücke lassen, der Rechner wird geteilt. `Tests/release/test-*-umfang.sh` früherer Tickets sind auf fremden Zweigen erwartbar rot.
