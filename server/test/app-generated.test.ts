@@ -7,7 +7,8 @@ import { checkTranscript } from "../src/transcripts.ts";
 
 const GOLDEN_DIR = join(import.meta.dirname, "..", "..", "Contracts", "transcript", "app-generated");
 // habits.json: #267 D1 (Gewohnheiten und Antworten), von Hand geschrieben vom App-Agenten.
-const REQUIRED = ["empty.json", "full.json", "limits.json", "habits.json", "habits-defekt.json", "habits-geaendert.json"];
+// habits-stufenplaene.json und habits-gekuerzt.json: #267 D3 (Stufenpläne, Vermerk bei Kürzung).
+const REQUIRED = ["empty.json", "full.json", "limits.json", "habits.json", "habits-defekt.json", "habits-geaendert.json", "habits-stufenplaene.json", "habits-gekuerzt.json"];
 
 type Obj = Record<string, any>;
 const read = (name: string): Obj => JSON.parse(readFileSync(join(GOLDEN_DIR, name), "utf8"));
