@@ -174,13 +174,6 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         warteBisGeschlossen(name)
     }
 
-    private func bild(_ name: String) {
-        let anhang = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        anhang.name = name
-        anhang.lifetime = .keepAlways
-        add(anhang)
-    }
-
     // MARK: - Karten
 
     private func karte(_ name: String, _ teil: String) -> XCUIElement { app.meditationElement("workout.programRow.\(name).\(teil)") }
@@ -231,16 +224,6 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
     }
 
     private func einheiten() throws -> [KetteJson] { try gelesen("history")["sessions"] as? [KetteJson] ?? [] }
-
-    /// Werkzeugaufruf bei beendeter App mit ergaenzter Kennung; gibt Liefer- und Inhaltskennung zurueck.
-    private func bestelle(_ werkzeug: String, _ eingabe: KetteJson) throws -> Bestellung {
-        XCTAssertEqual(app.state, .notRunning, "App muss beim Werkzeugaufruf beendet sein")
-        let daten = try gelesen(werkzeug, eingabe)
-        let bestellung = Bestellung(deliveryId: try XCTUnwrap(daten["deliveryId"] as? String, "\(werkzeug) ohne deliveryId: \(daten)"),
-                                    itemId: try XCTUnwrap(daten["itemId"] as? String, "\(werkzeug) ohne itemId: \(daten)"))
-        try pruefeWartet(bestellung.deliveryId)
-        return bestellung
-    }
 
     // MARK: - AC-3: Lieferprobe
 
