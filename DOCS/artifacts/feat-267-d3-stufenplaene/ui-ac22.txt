@@ -1,0 +1,56 @@
+ChallengeQuelle: bestanden 8, rot 0, übersprungen 0, Testmethoden 8
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBeendenLaesstSitzungenStehen]' passed (162.139 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testBewegungAmTagNurWorkoutZaehlt]' passed (184.579 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testKarteHatKeineQuellenwahl]' passed (73.878 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationEinuebenFuelltSichVonSelbst]' passed (42.848 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testMeditationSitzungErfuelltTag]' passed (82.071 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testNeunMinutenErfuellenNichtUndZusammenZehnSchon]' passed (175.655 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleAbAchtzehnUhrKarteErledigt]' passed (177.465 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeQuelleUITests testTrackerQuelleVorAchtzehnUhrKarteBleibtOffen]' passed (133.522 seconds).
+ChallengeStufen: bestanden 4, rot 0, übersprungen 0, Testmethoden 4
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' passed (95.011 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' passed (62.218 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' passed (69.128 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' passed (60.681 seconds).
+KetteZielStufe: bestanden 15, rot 0, übersprungen 0, Testmethoden 15
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout]' passed (186.299 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht]' passed (137.904 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagVarianteMinutesAndereFuelltNichtBei20Minuten]' passed (184.781 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile]' passed (103.326 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt]' passed (179.318 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen]' passed (143.429 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker]' passed (63.345 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcQuelleMeditationFuelltNichtAusNoalc]' passed (207.468 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe]' passed (107.076 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe]' passed (103.978 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle]' passed (168.603 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute]' passed (93.098 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeAufClaudeTrackerZeigtTrackerName]' passed (134.611 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart]' passed (115.900 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht]' passed (125.600 seconds).
+KarteWoche: bestanden 25, rot 0, übersprungen 0, Testmethoden 25
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testAktualisierungDreiAufZweiMalZeigtVonZwei]' passed (94.907 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragDrei]' passed (173.154 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragZwei]' passed (152.716 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteHatKeinenRhythmusEditor]' passed (62.495 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteLaesstSichLoeschenUndVerschwindet]' passed (62.485 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' passed (36.021 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungenKommenAusDenPaaren]' passed (20.044 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (103.626 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMeditationVonZwanzigMinutenAendertWorkoutKarteNicht]' passed (114.123 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMinutenFuenfzehnGegenZwanzig]' passed (157.294 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche]' passed (322.248 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute]' passed (242.053 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern]' passed (248.041 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleWorkoutGegenMeditation]' passed (200.294 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testRuecknahmeEntferntKarteAusHeute]' passed (81.772 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testSkalaEintragUeberstehtNeustart]' passed (83.800 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWocheErreichtNachDreiTagenAufEchtemWeg]' passed (91.652 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenrueckblickErfuelltSollUndKarteWirdRuhig]' passed (63.806 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenrueckblickUndDehnenZeigenWochenstand]' passed (65.388 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenstandUeberstehtNeustart]' passed (103.927 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenzeileGegenTaeglich]' passed (73.293 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWorkoutVonFuenfzehnMinutenErgibtEinsVonDrei]' passed (91.263 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWorkoutVonVierzehnMinutenAendertNichts]' passed (106.820 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiGegenDreiMalZeigtVonZweiGegenVonDrei]' passed (123.413 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiMalErreichtNachZweiTagenAufEchtemWeg]' passed (84.108 seconds).
