@@ -134,7 +134,7 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 
 ## Gewohnheiten: Rückweg (#267)
 
-Keine neue Angabe im Lieferformat, daher keine Zeile der Form Angabe → Wirkung. Je Art belegt ein Paar unter `Contracts/transcript/rueckweg/`, dass die Antwort im Rückblick (`history`) ankommt. Im Dienst prüft `server/test/rueckweg.test.ts` alle elf Arten (Annahme der Abschrift, Zeile Feld für Feld, Gegenprobe mit falschem Wert) und dass keine Art ohne Paar bleibt. Die App-Seite folgt für `auto`, `impulse`, `question` und `goal` im dritten Durchgang.
+Keine neue Angabe im Lieferformat, daher keine Zeile der Form Angabe → Wirkung. Je Art belegt ein Paar unter `Contracts/transcript/rueckweg/`, dass die Antwort im Rückblick (`history`) ankommt. Im Dienst prüft `server/test/rueckweg.test.ts` alle elf Arten (Annahme der Abschrift, Zeile Feld für Feld, Gegenprobe mit falschem Wert) und dass keine Art ohne Paar bleibt. In der App prüft `testPaareJeArtErgebenErwarteteAbschrift` zehn Arten; `auto` folgt im vierten Durchgang (D4).
 
 | Art | Paar | Im Rückblick |
 |---|---|---|
