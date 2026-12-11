@@ -32,12 +32,16 @@ static func firstMinuteDay(_ trackers: [Tracker], now: Date, calendar: Calendar)
 extension Notification.Name { static let healthSessionSaved = Notification.Name("HealthKitManager.sessionSaved") }
 // gesendet genau einmal nach jedem erfolgreichen Schreiben in logMindfulness und logWorkout, nie bei Fehler
 
+// Einziger Weg der Meldung: führt write aus und meldet danach genau einmal; wirft write, keine Meldung. logMindfulness und logWorkout nutzen ihn.
+extension HealthKitManager { static func announcing<T>(_ write: () async throws -> T) async rethrows -> T }
+
 // ClaudeSyncTrigger beobachtet .healthSessionSaved wie SessionDiary.didChange (auch von fremden Threads)
 ```
 
 - `TranscriptBuilder.build` behält seine Signatur; `minutes` gilt nun auch für die Karten.
 - `ClaudeSync.loadMinutes`: frühester Tag aus Stufenplänen und Karten, eine Abfrage; keine ohne Minuten-Ziel; auch ohne gespeicherten Stufenplan. Kein `Tracker` über das `await` halten.
 - `auto`-Baustein: `card = {answer: {type: "auto", goal: {type, minutes | trackerId}}, rhythm}`, kein `text`, kein `fulfilled`; `progress` wie in `Contracts/transcript/rueckweg/auto.json`.
+- Erster gezeigter Tag: Ankunft (früher aus `deliveredAt` und `createdAt`), höchstens heute minus 89. `met` ist auf `of` gedeckelt. Stillgelegte Ziel-Gewohnheit: wie der Reiter sie wertet.
 - Tag erfüllt genau dann, wenn `WeekRhythm.sourceDays(goal:…, today: tag, …)` ihn enthält.
 
 ## Tests

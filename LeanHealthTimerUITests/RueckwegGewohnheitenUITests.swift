@@ -10,7 +10,7 @@
 //
 //  Je Tag ein App-Start mit fester Uhr (`uitest-now`), gleicher Speicher (`uitest-disk-store`), kein Reset dazwischen.
 //  Die Tests aus D1 pruefen den Weg ueber den naechsten App-Start (letzter Start mit etwas spaeterer fester Uhr); die Tests
-//  aus D2 (AC-4, AC-15) pruefen den Weg ohne Neustart, auch nach sofortigem Verlassen der App. Alle Uhren steigen streng an (der Dienst verwirft ältere Abschriften).
+//  aus D2 (AC-4, AC-15) und D4 (AC-3, selbstfuellende Karte) pruefen den Weg ohne Neustart, auch nach sofortigem Verlassen der App. Alle Uhren steigen streng an (der Dienst verwirft ältere Abschriften).
 //  Gesucht wird nur ueber Kennungen und Werte, nie ueber deutschen Text (CI laeuft englisch).
 //  Kein `uitest-claude-apply`: jede Lieferung kommt ueber das Werkzeug des Dienstes.
 //
@@ -61,7 +61,7 @@ enum RueckwegVergleich {
             for schluessel in b.keys.sorted() {
                 let p = "\(pfad).\(schluessel)"
                 guard let wert = a[schluessel] else { aus.append("\(p): fehlt (erwartet \(b[schluessel]!))"); continue }
-                aus += vergleiche(wert, b[schluessel], pfad: p, exakt: exakt || ["days", "notes", "goals", "counts"].contains(schluessel))
+                aus += vergleiche(wert, b[schluessel], pfad: p, exakt: exakt || ["days", "notes", "goals", "goalsMissing", "counts"].contains(schluessel))
             }
             if exakt { for ueberzaehlig in Set(a.keys).subtracting(b.keys).sorted() { aus.append("\(pfad).\(ueberzaehlig): unerwartet \(a[ueberzaehlig]!)") } }
             return aus
@@ -79,6 +79,13 @@ enum RueckwegVergleich {
 // MARK: - Kettenprobe
 
 final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
+
+    private var healthBenutzt = false
+
+    override func tearDown() {
+        if healthBenutzt { app.resetAuthorizationStatus(for: .health) }
+        super.tearDown()
+    }
 
     private let montag = "2026-12-07", dienstag = "2026-12-08", mittwoch = "2026-12-09"
 
@@ -675,6 +682,137 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         var alsImpuls = erwartet; alsImpuls["notes"] = [alle[0], alle[1], ["date": planTag(start, 4), "impulse": frageLetzte, "note": notizen[2]] as KetteJson]
         for (name, falsch) in [("Summe", falscheSumme), ("Notiz", falscheNotiz), ("completed", ohneAbschluss), ("Frage als Impuls", alsImpuls)] {
             XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(ist, id: plan.itemId, erwartet: falsch), "Gegenprobe: falscher Wert (\(name)) wurde nicht bemerkt")
+        }
+    }
+
+    // MARK: - D4, AC-3, AC-9: selbstfuellende Karte, echte Einheit, ohne Neustart
+
+    /// Erlaubt Health frisch und loescht die eigenen Einheiten der laufenden Woche, damit keine Einheit eines frueheren Laufs die Karte fuellt.
+    /// Zwei Starts, weil der Simulator zwei Blaetter nicht zugleich zeigt; beide ohne Dienst. Danach startet die App nie mehr mit `uitest-seed-session`.
+    private func erlaubeHealthUndLeereDieWoche(file: StaticString = #filePath, line: UInt = #line) {
+        healthBenutzt = true
+        app.resetAuthorizationStatus(for: .health)
+        for leeren in [false, true] {
+            app.launchArguments = ["enable-testing"] + (leeren ? ["uitest-seed-session"] : [])
+            app.launchEnvironment = leeren ? ["UITEST_SEED_KIND": "meditation", "UITEST_SEED_MINUTES": "", "UITEST_SEED_RESET": "1"] : [:]
+            app.launch()
+            XCTAssertTrue(app.allowAllHealthSheets(timeout: 30, quiet: 3), "Health-Blatt nicht erlaubt (Woche leeren: \(leeren))", file: file, line: line)
+            app.terminate()
+        }
+    }
+
+    /// Verhalten (AC-3, AC-9): Claude liefert ueber das Werkzeug eine Karte, die sich nach einer Minute Meditation selbst fuellt (dreimal pro
+    /// Woche), und eine Stille von 120 Sekunden. Nach einem Neustart zeigt eine juengere Abschrift die Karte leer (0 von 3). Eine echte Einheit von
+    /// rund 70 Sekunden wird beendet; die App bleibt offen, und binnen 30 Sekunden stehen der heutige Tag und 1 von 3 im Rueckblick.
+    /// Echte Uhr, weil Einheiten mit der echten Uhr nach Health gehen. `logMeditationAsYogaWorkout` ist aus: der erste Start leert die Einstellungen.
+    func testSelbstfuellendeKarteStehtOhneNeustartImRueckblick() throws {
+        pruefeVergleicher()
+        let karte = "Minute Stille Rueckweg", stille = "Stille Selbstfuellend"
+        erlaubeHealthUndLeereDieWoche()
+        try anmelden()
+        let ziel: KetteJson = ["type": "auto", "goal": ["type": "meditation", "minutes": 1] as KetteJson]
+        let rhythmus: KetteJson = ["unit": "week", "times": 3]
+        let gewohnheit = try liefereAnApp("tracker_create", ["name": karte, "symbol": "🪷", "type": "good", "answer": ziel, "rhythm": rhythmus,
+                                                             "why": "Dreimal pro Woche eine Minute sitzen."])
+        let atem = try liefereAnApp("breath_create", [
+            "name": stille, "symbol": "🔔", "description": "Stille fuer die Karte, die sich selbst fuellt.", "endGong": false,
+            "sections": [["type": "silence", "title": "Sitzen", "seconds": 120] as KetteJson], "why": "Damit sich die Karte fuellt."])
+        try holeAb(gewohnheit.deliveryId)
+        try warteAufAngenommen(atem.deliveryId)
+        try holeAb()   // Neustart: „leer“ zaehlt erst an einer juengeren Abschrift
+
+        func zeile(_ tage: [KetteJson], _ geschafft: Int) -> KetteJson {
+            ["id": gewohnheit.itemId, "name": karte, "answer": ziel, "rhythm": rhythmus, "days": tage, "week": ["met": geschafft, "of": 3] as KetteJson]
+        }
+        try pruefeZeile(gewohnheit.itemId, zeile([], 0), "Vor der Einheit zeigt der Rueckblick die Karte nicht leer mit 0 von 3")
+
+        try start(stille)
+        pause(70)
+        endSession()
+        let heute = berlinFormat("yyyy-MM-dd")
+        heute.timeZone = .current
+        let erwartet = zeile([["date": heute.string(from: Date()), "fulfilled": true] as KetteJson], 1)
+        try warteAufZeile(gewohnheit.itemId, erwartet, "Die Einheit fuellt die Karte nicht ohne Neustart im Rueckblick")
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
+        let ist = try rueckblick()
+        XCTAssertNil(RueckwegVergleich.zeile(ist, id: gewohnheit.itemId)?["text"], "Eine selbstfuellende Karte hat keinen Text")
+
+        // Gegenprobe (AC-9): falscher Wochenstand, falscher Tag und fehlender Tag muessen je eine Abweichung melden.
+        for (name, falsch) in [("Wochenstand", zeile(erwartet["days"] as? [KetteJson] ?? [], 2)),
+                               ("Tag", zeile([["date": montag, "fulfilled": true] as KetteJson], 1)), ("leer", zeile([], 1))] {
+            XCTAssertNotNil(RueckwegVergleich.abweichung(ist, id: gewohnheit.itemId, erwartet: falsch), "Gegenprobe: falscher Wert (\(name)) wurde nicht bemerkt")
+        }
+    }
+
+    // MARK: - D4, AC-26, AC-24, AC-9: Abschluss mit Ziel-Stufe am Ende und ohne Erledigung
+
+    /// Verhalten (AC-26, AC-24, AC-9): Plan A (Tag 1 Impuls, Tag 2 Ziel auf einen Zaehler) ist am letzten Tag vor dem Ziel nicht abgeschlossen, danach
+    /// schon; am Tag 1 nennt `goalsMissing` die Ziel-Stufe als noch nicht begonnen, ab Tag 2 fehlt der Schluessel. Plan B (zwei Impuls-Tage, nichts
+    /// erledigt) ist am letzten Tag offen und am Tag danach abgeschlossen mit 0 erledigten Tagen. Je Stand ein Start mit fester Uhr, gleicher
+    /// Speicher. Befunde werden gesammelt, damit der Lauf bis zum Ende geht.
+    func testAbschlussMitZielStufeAmEndeUndOhneErledigung() throws {
+        pruefeChallengeVergleicher()
+        let start = Self.berlin.startOfDay(for: Date()), zielName = "Dehnrunden Abschluss"
+        var befunde: [String] = []
+        func pruefe(_ id: String, _ erwartet: KetteJson, ohne verboten: [String] = [], _ wann: String) throws {
+            let ist = try rueckblick()
+            if let a = RueckwegVergleich.challengeAbweichung(ist, id: id, erwartet: erwartet) { befunde.append("\(wann):\n\(a)") }
+            let zeile = (ist["challenges"] as? [KetteJson])?.first { $0["id"] as? String == id } ?? [:]
+            for schluessel in verboten where zeile[schluessel] != nil { befunde.append("\(wann): \(schluessel) steht da: \(zeile[schluessel]!)") }
+        }
+        func impulse(_ texte: [String]) -> KetteJson {
+            ["days": texte.count, "content": ["type": "impulses", "impulses": texte.map { ["text": $0, "moment": "day"] as KetteJson }] as KetteJson]
+        }
+        func plan(_ titel: String, _ stufen: [KetteJson]) -> KetteJson {
+            ["title": titel, "symbol": "🌾", "description": "Zwei Tage fuer den Abschluss.", "startDate": planTag(start, 0), "stages": stufen,
+             "why": "Den Abschluss sehen."]
+        }
+        func summe(_ geschafft: Int) -> [KetteJson] { [["stage": 1, "met": geschafft, "of": 1] as KetteJson] }
+
+        try meldeAn(planUhr(start, 0, stunde: 6))
+        let ziel = try liefereAnApp("tracker_create", zaehler(zielName))
+        let a = try liefereAnApp("challenge_create", plan("Feldweg mit Ziel", [
+            impulse(["Geh heute den langen Weg am Feld entlang."]),
+            ["days": 1, "content": ["type": "goal", "goal": ["type": "tracker", "trackerId": ziel.itemId] as KetteJson] as KetteJson]]))
+        let b = try liefereAnApp("challenge_create", plan("Feldweg ohne Erledigung", [impulse(["Hoer auf das Gras.", "Riech an der Erde."])]))
+
+        try startUndSende(planUhr(start, 0, stunde: 8), lieferung: a.deliveryId)                      // Tag 1
+        try warteAufAngenommen(b.deliveryId)
+        try warteAufAngenommen(ziel.deliveryId)
+        schliesseImpulsAb(a.itemId, notiz: "Ganz hinten am Zaun")
+        try startUndSende(planUhr(start, 0, stunde: 12))
+        let nichtBegonnen: [KetteJson] = [["stage": 1, "reason": "notStarted"]]
+        try pruefe(a.itemId, ["goals": [] as [KetteJson], "completed": false], "Plan A, Tag 1")
+        try pruefe(a.itemId, ["goalsMissing": nichtBegonnen], "Plan A, Tag 1: Ziel-Stufe noch nicht begonnen (AC-24)")
+        let tagEins = try rueckblick()
+
+        try startUndSende(planUhr(start, 1, stunde: 8))                                                // Tag 2 = letzter Tag, Ziel offen
+        try pruefe(a.itemId, ["goals": summe(0), "completed": false], ohne: ["goalsMissing"], "Plan A, letzter Tag, Ziel noch offen")
+        try pruefe(b.itemId, ["completed": false], ohne: ["goalsMissing"], "Plan B, letzter Tag, nichts erledigt")
+        let offen = try rueckblick()
+        tippePlus(zeile: zielName, mal: 2)
+        try startUndSende(planUhr(start, 1, stunde: 12))                                               // Ziel erreicht
+        let erreicht: KetteJson = ["goals": summe(1), "completed": true]
+        try pruefe(a.itemId, erreicht, ohne: ["goalsMissing"], "Plan A, letzter Tag, Ziel erreicht")
+
+        try startUndSende(planUhr(start, 2, stunde: 8))                                                // Tag nach dem letzten
+        let nichts: KetteJson = ["done": 0, "made_up": 0, "skipped": 2, "open": 0]
+        let vorbei: KetteJson = ["counts": nichts, "notes": [] as [KetteJson], "completed": true]
+        try pruefe(b.itemId, vorbei, ohne: ["goalsMissing"], "Plan B, Tag nach dem letzten, nichts erledigt")
+        try pruefe(a.itemId, erreicht, ohne: ["goalsMissing"], "Plan A bleibt abgeschlossen")
+        let ist = try rueckblick()
+        if !befunde.isEmpty {
+            XCTFail("history zeigt den Abschluss nicht wie erwartet:\n\(befunde.joined(separator: "\n---\n"))\nhistory.challenges: \(String(describing: ist["challenges"]))")
+        }
+
+        // Gegenprobe (AC-9): derselbe Vergleich gegen absichtlich falsche Werte muss je eine Abweichung melden.
+        var einsErledigt = vorbei; einsErledigt["counts"] = ["done": 1, "made_up": 0, "skipped": 1, "open": 0] as KetteJson
+        var nichtVorbei = vorbei; nichtVorbei["completed"] = false
+        let unbekannt: KetteJson = ["goalsMissing": [["stage": 1, "reason": "unknown"] as KetteJson]]
+        for (name, stand, id, falsch) in [("erledigte Tage", ist, b.itemId, einsErledigt), ("completed am Ende", ist, b.itemId, nichtVorbei),
+                                          ("completed vor dem Ziel", offen, a.itemId, ["completed": true]), ("Grund", tagEins, a.itemId, unbekannt),
+                                          ("Summe", ist, a.itemId, ["goals": summe(0)])] as [(String, KetteJson, String, KetteJson)] {
+            XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(stand, id: id, erwartet: falsch), "Gegenprobe: falscher Wert (\(name)) wurde nicht bemerkt")
         }
     }
 }
