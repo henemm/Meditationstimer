@@ -67,11 +67,12 @@ Antwort (JSON):
                      "averageMinutes": 11.5, "feedback": { "too_easy": 0, "right": 1, "too_hard": 2 } } ]
   },
   "streaks": { "meditation": { "current": 4, "longest": 21 }, "workout": { "current": 0, "longest": 9 } },
-  "challenges": [ … ], "trackers": [ … ]
+  "challenges": [ … ], "trackers": [ … ],
+  "shortened": { "trackersFrom": "2026-11-07" }
 }
 ```
 
-- `challenges` und `trackers`: Abschnitt 3a.
+- `challenges`, `trackers` und `shortened` (nur bei gekürzter Abschrift): Abschnitt 3a.
 - `sessions`: im Zeitraum und Filter, neueste zuerst, höchstens 200 (`count` = alle Treffer). `programName` aus der Abschrift
   (fehlt der Baustein dort, z. B. gelöscht: ohne `programName`).
 - `minutes` und `averageMinutes`: aus `durationSeconds`, auf eine Nachkommastelle gerundet; `byProgram` nach `count` absteigend, dann Name.
@@ -82,7 +83,7 @@ Antwort (JSON):
   mit `programId`; fehlt der Baustein in der Abschrift, ist `name` die Kennung. Zeitraum: Zahl der Tage `to − from + 1` höchstens 90;
   fehlt eine Seite, gilt für sie die Vorgabe (`to` = „heute“ nach Abschnitt 3a, `from` = `to − 30`). Ausweg bei ungültigem Datum nennt
   „JJJJ-MM-TT“. `history_missing` steht immer als letzte Meldung.
-- Die Antwort enthält nichts, was nicht in `history`, `challenges`, `trackers` (nur von Claude) und den Namen der Bausteine steht.
+- Die Antwort enthält nichts, was nicht in `history`, `challenges`, `trackers` (nur von Claude), `shortened` und den Namen der Bausteine steht.
 - Härtung (Nachtrag Adversary): `history` kopiert je Einheit, Rückmeldung und Serie nur die in Abschnitt 2 genannten Felder, auch wenn
   ein Dokument an der Prüfung vorbei in die Datenbank käme.
 - Kalenderdatum (Nachtrag Adversary, gilt für Fassung 1 und 2): `generatedAt`, `startedAt` und `deliveredAt` müssen echte Kalenderdaten
@@ -105,13 +106,27 @@ Form in der Abschrift: `claude-gewohnheit-stufenplan.md` Abschnitt 3. Beispiele 
 - **`trackers`**: nur Gewohnheiten mit `origin: "claude"`, in der Reihenfolge der Abschrift, je
   `{id, name, text?, mode | answer, rhythm?, days, week?}`. `answer` ist das Objekt der Karte, `days` sind die gemeldeten Tage im
   Zeitraum (`from` und `to` eingeschlossen), `week` ist der gemeldete Stand der laufenden Woche, unabhängig vom Zeitraum. Eine Gewohnheit
-  ohne Tage im Zeitraum erscheint mit leerer Liste; ohne `trackers` in der Abschrift ist die Liste leer. Die Filter `kind` und
+  ohne Tage im Zeitraum erscheint mit leerer Liste; hat sie in der Abschrift kein `progress`, fehlt `days` (Stand unbekannt). Ohne `trackers` in der Abschrift ist die Liste leer. Die Filter `kind` und
   `programId` wirken nur auf Einheiten.
 - **`challenges[].completed`**: wahr, wenn „heute“ nach dem letzten Tag (Dauer plus `extendedBy`) liegt, oder der letzte Tag heute ist
   und `done` oder `made_up` trägt. Endet der Plan mit einer Ziel-Stufe (nur
   Summen), gilt der letzte Tag als erledigt, wenn `met` und `of` der letzten Stufe gleich ihrer Tageszahl sind und der Plan nicht
   verlängert ist; sonst ist `completed` erst am Folgetag wahr.
 - **`challenges[].notes`**: zu einem Impuls `{date, impulse, note}`, zu einer Frage (`kind: "question"`) `{date, question, note}`.
+- **`shortened`** (Vermerk bei Kürzung, AC-19): Die App kürzt ihre Abschrift wegen der Größe oder sendet nach einer Ablehnung ohne
+  Gewohnheiten und Stufenpläne nach. Dann trägt die Abschrift (nur Fassung 2) an der Wurzel `shortened`, sonst fehlt der Schlüssel. Er
+  steht unverändert im Rückblick. Mindestens eines der Felder, keine weiteren:
+
+| Feld | Bedeutung | Regel |
+|---|---|---|
+| `trackersFrom` | ab diesem Tag sind die Antworten der Gewohnheiten vollständig | echtes Datum, nur mit der Liste `trackers`, höchstens der UTC-Tag von `generatedAt` + 1; einzelne frühere Tage sind erlaubt |
+| `omitted`: `trackerDays` | alle Tage der Gewohnheiten fehlen | nur mit der Liste `trackers`, nicht neben `trackersFrom`, keine Gewohnheit trägt Tage |
+| `omitted`: `trackers` | alle Gewohnheiten fehlen | nicht neben der Liste `trackers`, `trackerDays` oder `trackersFrom` |
+| `omitted`: `challenges` | alle Stufenpläne fehlen | nicht neben der Liste `challenges` |
+
+  `omitted` hat mindestens einen Eintrag und keine Doppelten. Verstöße lehnt der Dienst mit Pfad (`/shortened…`) ab, nie mit Inhalt; die
+  Datenbank-Wand erlaubt den Schlüssel nur in Fassung 2. Die Beschreibung des Werkzeugs sagt Claude: Tage vor `trackersFrom` und genannte
+  Listen sind unbekannt, nicht unerledigt. Beispiele: `Contracts/transcript/v2/{valid,invalid}/shortened-*.json`.
 
 ## 4. Fertig, wenn
 

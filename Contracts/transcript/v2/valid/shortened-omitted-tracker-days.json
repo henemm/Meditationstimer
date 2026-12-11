@@ -1,0 +1,53 @@
+{
+  "description": "Gewohnheiten da, aber ganz ohne Tage.",
+  "transcript": {
+    "version": 2,
+    "generatedAt": "2026-11-13T10:00:00Z",
+    "exercises": [],
+    "programs": [],
+    "breaths": [],
+    "deliveries": [],
+    "history": {
+      "sessions": [],
+      "streaks": {
+        "meditation": {
+          "current": 0,
+          "longest": 0
+        },
+        "workout": {
+          "current": 0,
+          "longest": 0
+        }
+      }
+    },
+    "trackers": [
+      {
+        "id": "claude.gewohnheit-01",
+        "name": "Abendspaziergang",
+        "symbol": "🚶",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "claude",
+        "revision": 1,
+        "state": "active",
+        "deliveredAt": "2026-11-01T18:00:00Z"
+      },
+      {
+        "id": "own.0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "name": "Dankbarkeit",
+        "symbol": "🙏",
+        "type": "good",
+        "mode": "yesNo",
+        "origin": "own"
+      }
+    ],
+    "shortened": {
+      "omitted": [
+        "trackerDays"
+      ]
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}
