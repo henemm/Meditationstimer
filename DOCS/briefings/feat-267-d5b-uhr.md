@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/features/feature-267-rueckmeldung-gewohnheiten.md
+spec_sha256: ace89c7a6ff7a650ce1664e685c86f5406c277ea4071c9d38c4fdc1219301f7a
+spec_frozen_sha256: 92437bddf429dc30d1f29b5dff4a17285d3fc2c0a224f55d4113e7d030311d51
+---
+
 # PO-Briefing: feat-267-d5b-uhr
 
 Von Claude lieferbar: ja
