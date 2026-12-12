@@ -1,0 +1,32 @@
+│ FAIL AC-1 Rückgabewert 0 (ist 127)
+│ grep: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.43NvlT/c1: No such file or directory
+│ FAIL AC-1 während des Laufs: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.43NvlT/heavy.lock/probe1 vorhanden
+│ grep: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.43NvlT/c1: No such file or directory
+│ FAIL AC-1 während des Laufs: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.43NvlT/loose.lock/probe1 vorhanden
+│ OK   AC-1 danach beide Sperrordner weg
+│ FAIL AC-2 exit 3 -> 3 (ist 127)
+│ OK   AC-2 nach exit 3 beide Sperrordner weg
+│ OK   AC-2 Befehl fehlt -> 127 (ist 127)
+│ OK   AC-2 nach fehlendem Befehl beide Sperrordner weg
+│ FAIL AC-3 TERM: Kind startete nicht
+│ FAIL AC-3 INT: Kind startete nicht
+│ FAIL AC-3 HUP: Kind startete nicht
+│ OK   AC-4 Befehl lief nicht, solange die fremde Sperre liegt
+│ OK   AC-4 fremde Sperre samt Unterordner unverändert
+│ OK   AC-4 Wartemeldung genau einmal
+│ FAIL AC-4 nach Freigabe: Befehl lief, Rückgabewert 0 (ist 127)
+│ OK   AC-4 danach beide Sperrordner weg
+│ FAIL AC-5 eigene Sperre /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.43NvlT/heavy.lock/probe5 wurde nicht genommen
+│ FAIL AC-6 äußerer Lauf endet ohne Hängen, Rückgabewert 0 (ist 127)
+│ FAIL AC-6 innerer Aufruf -> 2
+│ OK   AC-6 innerer Befehl lief nicht
+│ FAIL AC-6 äußere Sperren nach innerem Aufruf unverändert
+│ OK   AC-6 danach beide Sperrordner weg
+│ FAIL AC-7 ohne Befehl -> 2 (ist 127)
+│ OK   AC-7 Aufrufmeldung ausgegeben
+│ OK   AC-7 keine Sperre genommen
+│ 
+│ 13 PRÜFUNG(EN) FEHLGESCHLAGEN
+
+Zusammenfassung (Tests/release/test-281-sperren.sh, Exit 1): 12 OK, 13 FAIL
+Executed 25 tests, with 13 failures

@@ -131,6 +131,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 ./Scripts/run-uitests.sh Klasse/testMethodName      # Einzelner Test — IMMER mit Klasse!
 ./Scripts/run-uitests.sh Klasse/                    # Ganze Klasse (Schrägstrich am Ende, #155)
 ./Scripts/kettenprobe.sh [Klasse/[testMethode]]     # Kettenprobe (#259, #260): Werkzeug → lokaler Dienst → App → Rückmeldung; ohne Angabe alle Klassen Kettenprobe*UITests nacheinander (feste Testzahl je Klasse, auch für `RueckwegGewohnheitenUITests`, #267; diese Klasse nur mit Angabe); nimmt die Sperren selbst
+./Scripts/mit-sperren.sh <befehl> [argumente …]    # Einzelläufe (xcodebuild test, run-uitests.sh, qa_gate.py --run) unter beiden rechnerweiten Sperren: nimmt sie, führt den Befehl aus, gibt auf jedem Weg frei (#281); nicht für kettenprobe.sh, uitest-neuer-simulator.sh, probe-auftraege.sh, die nehmen die Sperren selbst
 ```
 
 ### Startargumente für UI-Tests
