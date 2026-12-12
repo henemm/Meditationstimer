@@ -1,0 +1,55 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationNeustartUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627: 497220 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde6 (iOS 27.2, 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde6 (4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627).
+[2026-12-12 18:06:31 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-12 18:06:32 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-12 18:06:32 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-12 18:06:32 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-12 18:06:33 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 33 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' started.
+2026-12-12 19:07:26.099 xcodebuild[73579:186492950] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:07:33.425 xcodebuild[73579:186492950] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:07:39.431 xcodebuild[73579:186492950] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:09:43.714 xcodebuild[73579:186492950] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:10:31.313 xcodebuild[73579:186492950] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' passed (191.989 seconds).
+Test Suite 'KetteMeditationNeustartUITests' passed at 2026-12-12 19:10:37.581.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 19:10:37.581.
+Test Suite 'Selected tests' passed at 2026-12-12 19:10:37.581.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

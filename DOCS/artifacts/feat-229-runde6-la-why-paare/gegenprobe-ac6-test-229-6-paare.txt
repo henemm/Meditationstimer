@@ -1,0 +1,24 @@
+Gegenprobe AC-6: test-229-6-paare.sh (neuer Stand) gegen den alten Stand (git show HEAD) von ClaudeSpeichernUITests.swift und KetteMeditationHilfe.swift, Wegwerf-Kopie /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/f42ccf26-30d4-4048-ad83-dd6d3bd64b0b/scratchpad/gegenprobe
+│ OK   Ausnahme vorhanden: KetteMeditationHilfe.swift withdraw (Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown))
+│ FAIL ClaudeSpeichernUITests.swift: 4 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+│        ClaudeSpeichernUITests.swift:97 (func deliveryJSON): return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│        ClaudeSpeichernUITests.swift:104 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│        ClaudeSpeichernUITests.swift:396 (func programDelivery): return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│        ClaudeSpeichernUITests.swift:403 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│ OK   KetteMeditationHilfe.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+│ 1 Prüfung(en) fehlgeschlagen
+
+Zusammenfassung (Tests/release/test-229-6-paare.sh, Exit 1): 2 OK, 1 FAIL
+Executed 3 tests, with 1 failures
+Exit 1
+
+Gegenprobe AC-6 (veraltete Ausnahme): neuer Stand, in der Kopie heißt KetteMeditationHilfe.withdraw umbenannt in aufraeumen
+│ FAIL Ausnahme KetteMeditationHilfe.swift:withdraw: Funktion fehlt oder enthält keine handgeschriebene Lieferung mehr (Liste veraltet)
+│ OK   ClaudeSpeichernUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+│ FAIL KetteMeditationHilfe.swift: 1 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+│        KetteMeditationHilfe.swift:243 (func aufraeumen): launch(delivery: json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│ 2 Prüfung(en) fehlgeschlagen
+
+Zusammenfassung (Tests/release/test-229-6-paare.sh, Exit 1): 1 OK, 2 FAIL
+Executed 3 tests, with 2 failures
+Exit 1

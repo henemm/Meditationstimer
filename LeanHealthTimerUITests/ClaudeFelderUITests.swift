@@ -11,6 +11,10 @@
 //  sondern je ein neuer Eintrag mit eigenem Namen angelegt. Der Teardown loescht beide ueber die
 //  Oberflaeche (Muster wie WorkoutHintUITests: Aufraeumen im Teardown).
 //
+//  #229 Runde 6 (AC-43): Knoepfe nur ueber Kennungen (`atem.list.add`, `workout.list.add`, `atem.editor.save|delete|deleteConfirm`,
+//  `workout.setEditor.delete|deleteConfirm`, Knopf "…" der Atem-Zeile mit Kennung `Bearbeiten`), Systemdialoge ueber die
+//  gemeinsamen Helfer aus HealthSheetHelper.swift; keine Suche ueber festen Text (Tests/release/test-234-sprache.sh).
+//
 
 import XCTest
 
@@ -29,37 +33,11 @@ final class ClaudeFelderUITests: XCTestCase {
     private func launch() {
         app.launchArguments = ["enable-testing"]  // #247 AC-6: keine erzwungene Sprache
         app.launch()
-        dismissSystemAlertsIfAny()
+        app.dismissHealthSheetIfAny()
     }
 
     private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
-    }
-
-    /// #247 AC-6: Knopf ohne eigene Kennung, gefunden in Deutsch oder Englisch (keine erzwungene Sprache).
-    private func button(_ de: String, _ en: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", [de, en], [de, en])).firstMatch
-    }
-
-    private func dismissSystemAlertsIfAny() {
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let hosts: [XCUIApplication] = [app!, XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService"), springboard]
-        let labels = ["OK", "Nicht erlauben", "Don’t Allow", "Don't Allow"]
-        for _ in 0..<6 {
-            var handled = false
-            for host in hosts {
-                for label in labels {
-                    let b = host.buttons[label]
-                    if b.waitForExistence(timeout: host === app ? 1 : 0.5), b.isHittable {
-                        b.tap()
-                        handled = true
-                        break
-                    }
-                }
-                if handled { break }
-            }
-            if !handled { return }
-        }
     }
 
     /// Tabs haben keine Kennung: positionsbasiert (0 = Meditation/Atem, 1 = Workout).
@@ -98,11 +76,12 @@ final class ClaudeFelderUITests: XCTestCase {
             .replacingOccurrences(of: ".edit", with: "") }.sorted()
     }
 
+    /// Knoepfe "…" der Atem-Zeilen (Kennung `Bearbeiten`, je Zeile einer).
     private func breathEditButtons() -> XCUIElementQuery {
         openTab(0)
-        XCTAssertTrue(app.buttons["Bearbeiten"].firstMatch.waitForExistence(timeout: 20),
-                      "Keine Atemuebung mit Bearbeiten-Knopf sichtbar")
-        return app.buttons.matching(identifier: "Bearbeiten")
+        let edits = app.buttons.matching(identifier: "Bearbeiten")
+        XCTAssertTrue(edits.firstMatch.waitForExistence(timeout: 20), "Keine Atemuebung mit Bearbeiten-Knopf sichtbar")
+        return edits
     }
 
     /// Sichtbare Texte des Meditation-Tabs (die Namen der Atemuebungen stehen darunter), sortiert.
@@ -115,7 +94,7 @@ final class ClaudeFelderUITests: XCTestCase {
 
     private func createWorkout() {
         openTab(1)
-        let addSet = button("Neues Workout-Set hinzufügen", "Add new workout set")
+        let addSet = element("workout.list.add")
         scrollUntilHittable(addSet)
         addSet.tap()
         let name = app.textFields.firstMatch
@@ -136,37 +115,40 @@ final class ClaudeFelderUITests: XCTestCase {
 
     private func createBreath() {
         openTab(0)
-        let add = button("Neues Preset hinzufügen", "Add new preset")
+        let add = element("atem.list.add")
         scrollUntilHittable(add)
         add.tap()
         let name = app.textFields.firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 15), "Namensfeld im Atem-Editor fehlt")
         clearAndType(name, breathName)
-        let save = button("Speichern", "Save")
+        let save = element("atem.editor.save")
         XCTAssertTrue(save.waitForExistence(timeout: 10), "Speichern fehlt im Atem-Editor")
         save.tap()
-        XCTAssertTrue(app.staticTexts[breathName].waitForExistence(timeout: 10), "Neue Atemuebung \(breathName) nicht sichtbar")
+        XCTAssertTrue(element("atem.row.\(breathName).start").waitForExistence(timeout: 10), "Neue Atemuebung \(breathName) nicht sichtbar")
     }
 
-    private func deleteViaEditor(_ editButton: XCUIElement, scrollUp: Bool = true) {
-        scrollUntilHittable(editButton, up: scrollUp)
+    /// Loescht ueber den Editor: Knopf `<editor>.delete`, Rueckfrage `<editor>.deleteConfirm` (`atem.editor`, `workout.setEditor`).
+    private func deleteViaEditor(_ editButton: XCUIElement, editor: String) {
+        scrollUntilHittable(editButton)
         editButton.tap()
-        let delete = button("Löschen", "Delete")
+        let delete = element("\(editor).delete")
         scrollUntilHittable(delete)
-        app.tapDeleteConfirmingIfAsked(delete)
+        delete.tap()
+        let confirm = element("\(editor).deleteConfirm")
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "Rueckfrage \(editor).deleteConfirm fehlt")
+        confirm.tap()
     }
 
     private func cleanUp() {
         if app.state != .runningForeground { launch() }
         openTab(1)
         let workoutEdit = element("workout.programRow.\(workoutName).edit")
-        if workoutEdit.waitForExistence(timeout: 5) { deleteViaEditor(workoutEdit) }
+        if workoutEdit.waitForExistence(timeout: 5) { deleteViaEditor(workoutEdit, editor: "workout.setEditor") }
         openTab(0)
-        let texts = app.staticTexts[breathName]
-        if texts.waitForExistence(timeout: 5) {
+        if element("atem.row.\(breathName).start").waitForExistence(timeout: 5) {
             // Die neue Atemuebung steht als letzte Zeile: ihr Bearbeiten-Knopf ist der letzte.
             let last = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex.last
-            if let last { deleteViaEditor(last) }
+            if let last { deleteViaEditor(last, editor: "atem.editor") }
         }
     }
 

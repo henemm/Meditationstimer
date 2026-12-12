@@ -1,0 +1,161 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LiveActivityHeldUITests/testMeditationHaeltEndeUndAbschnittsende
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627: Ordner fehlt, nichts zu tun
+   → Boote Simulator feat229-runde6 (iOS 27.2, 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde6 (4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627).
+[2026-12-12 11:59:58 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-12 11:59:59 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 11:59:59 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:Gathering plugins
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 11:59:59 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileContainerManager.ContainerMigrator (ContainerMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 12:00:00 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:01 seconds
+
+[2026-12-12 12:00:01 +0000] Status=2, isTerminal=NO, Elapsed=00:05.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:02 seconds
+
+[2026-12-12 12:00:02 +0000] Status=2, isTerminal=NO, Elapsed=00:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:03 seconds
+
+[2026-12-12 12:00:03 +0000] Status=2, isTerminal=NO, Elapsed=00:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:04 seconds
+
+[2026-12-12 12:00:04 +0000] Status=2, isTerminal=NO, Elapsed=00:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:05 seconds
+
+[2026-12-12 12:00:05 +0000] Status=2, isTerminal=NO, Elapsed=00:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:06 seconds
+
+[2026-12-12 12:00:06 +0000] Status=2, isTerminal=NO, Elapsed=00:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:07 seconds
+
+[2026-12-12 12:00:07 +0000] Status=2, isTerminal=NO, Elapsed=00:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:08 seconds
+
+[2026-12-12 12:00:08 +0000] Status=2, isTerminal=NO, Elapsed=00:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:09 seconds
+
+[2026-12-12 12:00:09 +0000] Status=2, isTerminal=NO, Elapsed=00:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:10 seconds
+
+[2026-12-12 12:00:10 +0000] Status=2, isTerminal=NO, Elapsed=00:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:11 seconds
+
+[2026-12-12 12:00:11 +0000] Status=2, isTerminal=NO, Elapsed=00:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:12 seconds
+
+[2026-12-12 12:00:12 +0000] Status=2, isTerminal=NO, Elapsed=00:16.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:13 seconds
+
+[2026-12-12 12:00:13 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:14 seconds
+
+[2026-12-12 12:00:15 +0000] Status=2, isTerminal=NO, Elapsed=00:18.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic) (Concurrent: Running plugin com.apple.appleaccount.mergebuddyprovisioningresponse.migrator (MergeBuddyProvisioningResponse.migrator, concurrent after com.apple.-0LaunchServicesMigrator))
+		Migration Elapsed:00:15 seconds
+
+[2026-12-12 12:00:15 +0000] Status=2, isTerminal=NO, Elapsed=00:19.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.WebBookmarks.migrator (WebBookmarks.migrator)
+		Migration Elapsed:00:16 seconds
+
+[2026-12-12 12:00:16 +0000] Status=2, isTerminal=NO, Elapsed=00:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:17 seconds
+
+[2026-12-12 12:00:17 +0000] Status=2, isTerminal=NO, Elapsed=00:21.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:18 seconds
+
+[2026-12-12 12:00:18 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:22.
+	Finished
+
+   → Mitteilungsdienst bereit nach 59 s (Aufzeichnungen: 6 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' started.
+2026-12-12 13:01:51.964 xcodebuild[78128:184224851] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/LiveActivityHeldUITests.swift:155: error: -[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende] : failed - Meditation, Ende der Sitzung: Feld end fehlt oder ist keine Zahl im gehaltenen Zustand ["label": "Abschnitt 1 von 2 · Sitzen", "paused": "0", "kind": "timed"]
+2026-12-12 13:02:41.027 xcodebuild[78128:184224851] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' failed (70.212 seconds).
+Test Suite 'LiveActivityHeldUITests' failed at 2026-12-12 13:03:01.765.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-12 13:03:01.766.
+Test Suite 'Selected tests' failed at 2026-12-12 13:03:01.766.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-12 13:01:51.964 xcodebuild[78128:184224851] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/LiveActivityHeldUITests.swift:155: error: -[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende] : failed - Meditation, Ende der Sitzung: Feld end fehlt oder ist keine Zahl im gehaltenen Zustand ["label": "Abschnitt 1 von 2 · Sitzen", "paused": "0", "kind": "timed"]
+2026-12-12 13:02:41.027 xcodebuild[78128:184224851] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' failed (70.212 seconds).
+Test Suite 'LiveActivityHeldUITests' failed at 2026-12-12 13:03:01.765.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-12 13:03:01.766.
+Test Suite 'Selected tests' failed at 2026-12-12 13:03:01.766.
+

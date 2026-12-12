@@ -1,0 +1,7 @@
+Gegenprobe AC-8: test-234-sprache.sh (neuer Stand) gegen den alten Stand (git show HEAD) von ClaudeFelderUITests.swift, Wegwerf-Kopie /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/f42ccf26-30d4-4048-ad83-dd6d3bd64b0b/scratchpad/gegenprobe
+FAIL ClaudeFelderUITests.swift: 2 Stelle(n) mit Sprache/Textsuche
+       ClaudeFelderUITests.swift:41: (b) Text-Praedikat:         app.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", [de, en], [de, en])).firstMatch
+       ClaudeFelderUITests.swift:103: (c) fester Text "Bearbeiten":         XCTAssertTrue(app.buttons["Bearbeiten"].firstMatch.waitForExistence(timeout: 20),
+1 Prüfung(en) fehlgeschlagen
+Exit 
+Exit-Code test-234-sprache.sh (alter Stand ClaudeFelderUITests.swift): 1

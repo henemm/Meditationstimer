@@ -7,9 +7,14 @@
 //  Aufruf: ./Scripts/run-uitests.sh ClaudeSpeichernUITests/<Methode>
 //
 //  Die Lieferung kommt ueber den DEBUG-Testeinstieg: Startargument `uitest-claude-apply`, Umgebungsvariable
-//  `UITEST_CLAUDE_DELIVERY` (JSON-Text), optional `UITEST_CLAUDE_DELAY` (Sekunden). Programme und Atemuebungen
-//  liegen in UserDefaults und bleiben zwischen Laeufen im Simulator; deshalb tragen die gelieferten Bausteine
-//  eindeutige Namen und eine packageId, und der Teardown nimmt sie per Paket-Ruecknahme wieder zurueck.
+//  `UITEST_CLAUDE_DELIVERY` (JSON-Text), optional `UITEST_CLAUDE_DELAY` (Sekunden).
+//
+//  #229 Runde 6 (AC-42, Spec DOCS/specs/fast/feat-229-runde6-la-why-paare.md AC-5): keine Lieferung von Hand. Das Programm
+//  kommt aus dem Paar `s1-kraft-zu-hause.json`, die Atemuebung aus `zusatz-s2-kreis-flach.json` (`ChainDelivery`, Name und
+//  Kennungen aus der Lieferung); eine neue Revision ist eine sichtbar abgeleitete Kopie der Paar-Lieferung (`revised`).
+//  Der Fall mit gelieferter Uebung nutzt die Paare `zusatz-s1-uebung-wandengel.json` und `zusatz-s1-programm-eigene-uebung.json`
+//  (s1 hat keine Claude-Uebung). Ruecknahmen kommen aus dem Paar (`Item.withdrawalJSON`). Programme und Atemuebungen liegen in
+//  UserDefaults: jeder Fall startet mit `uitest-reset-store` (ausser Neustart-Pruefungen), der Teardown leert ebenso.
 //
 //  Abweichung zur Spec (AC-11): Verzoegerung 8 statt 3 Sekunden, damit der Tab sicher sichtbar ist, bevor die Lieferung eintrifft.
 //
@@ -22,8 +27,13 @@ import XCTest
 
 final class ClaudeSpeichernUITests: XCTestCase {
     var app: XCUIApplication!
-    private var packageIds: [String] = []
-    private var editedProgramNames: [String] = []
+    /// Die App wurde in diesem Fall gestartet; der Teardown leert dann den Bestand (`uitest-reset-store`).
+    private var launched = false
+
+    private static let kraft = "s1-kraft-zu-hause.json"
+    private static let atem = "zusatz-s2-kreis-flach.json"
+    private static let uebung = "zusatz-s1-uebung-wandengel.json"
+    private static let programmMitUebung = "zusatz-s1-programm-eigene-uebung.json"
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -31,86 +41,75 @@ final class ClaudeSpeichernUITests: XCTestCase {
     }
 
     override func tearDown() {
-        // Von Henning geaenderte Programme (Runde 2b-2) lassen sich nicht zuruecknehmen (CHANGED_ON_IPHONE): im Editor loeschen.
-        if !editedProgramNames.isEmpty {
+        // Gelieferte und geaenderte Bausteine liegen in UserDefaults: ein Start mit `uitest-reset-store` raeumt alles weg
+        // (auch von Henning geaenderte Programme, die keine Ruecknahme annehmen, CHANGED_ON_IPHONE).
+        if launched {
             if app.state != .notRunning { app.terminate() }
-            launch()
-            openTab(1)
-            for name in editedProgramNames {
-                let edit = element(programEditId(name))
-                guard edit.waitForExistence(timeout: 8) else { continue }
-                for _ in 0..<10 where !edit.isHittable { app.swipeUp() }
-                edit.tap()
-                let delete = element("workout.setEditor.delete")
-                // Loeschen liegt am Formularende (Lazy-Liste): erst hinscrollen, sonst bleibt das Programm stehen und
-                // die Ruecknahme des Pakets scheitert (CHANGED_ON_IPHONE); die gelieferte Uebung bliebe in der Auswahl (#141).
-                for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
-                if delete.waitForExistence(timeout: 8) { app.tapDeleteConfirmingIfAsked(delete) }
-            }
-            app.terminate()
-            editedProgramNames = []
-        }
-        // Rest-Bausteine zuruecknehmen (AC-14); eine bereits erfolgte Ruecknahme ist ohne Wirkung.
-        for id in packageIds {
-            if app.state != .notRunning { app.terminate() }
-            launch(delivery: withdrawalJSON(packageId: id))
+            launch(reset: true)
             _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
             app.terminate()
         }
-        packageIds = []
         super.tearDown()
     }
 
-    // MARK: - Lieferungen
+    // MARK: - Lieferungen aus den Paaren
 
+    private typealias Json = [String: Any]
+
+    /// Programm aus `s1-kraft-zu-hause` und Atemuebung aus `zusatz-s2-kreis-flach` (Basis), Namen aus der Lieferung.
     private struct Names {
-        let suffix: String
-        let package: String
-        var program: String { "UITest Prog \(suffix)" }
-        var breath: String { "UITest Atem \(suffix)" }
+        let programItem: ChainDelivery.Item
+        let breathItem: ChainDelivery.Item
+        let program: String
+        let breath: String
     }
 
-    private func makeNames() -> Names {
-        let suffix = String(UUID().uuidString.prefix(6)).lowercased()
-        let names = Names(suffix: suffix, package: "claude.uitest-\(suffix)")
-        packageIds.append(names.package)
-        return names
+    private func makeNames() throws -> Names {
+        let program = try ChainDelivery(Self.kraft).base(), breath = try ChainDelivery(Self.atem).base()
+        return Names(programItem: program, breathItem: breath, program: try name(program), breath: try name(breath))
     }
 
-    private func json(_ object: [String: Any]) -> String {
+    private func object(_ item: ChainDelivery.Item) throws -> Json {
+        try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? Json, "Lieferung ist kein JSON-Objekt")
+    }
+
+    /// Name des letzten Eintrags (`items.last`, das Programm bzw. die Atemuebung).
+    private func name(_ item: ChainDelivery.Item) throws -> String {
+        try XCTUnwrap(((try object(item)["items"] as? [Json])?.last?["name"]) as? String, "Lieferung ohne name")
+    }
+
+    private func json(_ object: Json) -> String {
         let data = try! JSONSerialization.data(withJSONObject: object)
         return String(decoding: data, as: UTF8.self)
     }
 
-    private func deliveryJSON(_ names: Names, program: Bool = true, breath: Bool = true) -> String {
-        var items: [[String: Any]] = []
-        if program {
-            items.append(["kind": "program", "itemId": "claude.uitest-prog-\(names.suffix)", "revision": 1,
-                          "name": names.program, "symbol": "💪", "rounds": 2,
-                          "steps": [["exerciseId": "builtin.planke", "workSeconds": 30, "restSeconds": 10]]])
-        }
-        if breath {
-            items.append(["kind": "breath", "itemId": "claude.uitest-atem-\(names.suffix)", "revision": 1,
-                          "name": names.breath, "symbol": "🌙", "inhaleSeconds": 4, "holdInSeconds": 2,
-                          "exhaleSeconds": 6, "holdOutSeconds": 0, "rounds": 10])
-        }
-        return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-                     "createdAt": "2026-11-13T10:15:00Z", "why": "UI-Test Lieferung",
-                     "package": ["packageId": names.package, "name": "UITest Paket \(names.suffix)"],
-                     "items": items])
+    /// Sichtbar abgeleitete Kopie der Paar-Lieferung `item`: einzige Aenderungen sind `revision` und `name` des Programms
+    /// (`items.last`) und eine frische `deliveryId`; alles andere bleibt, wie der Dienst es erzeugt.
+    private func revised(_ item: ChainDelivery.Item, revision: Int, name: String) throws -> String {
+        var root = try object(item)
+        var items = try XCTUnwrap(root["items"] as? [Json], "Lieferung ohne items")
+        var program = try XCTUnwrap(items.last)
+        XCTAssertLessThan((program["revision"] as? Int) ?? 0, revision, "Abgeleitete Kopie muss eine hoehere Revision tragen")
+        program["revision"] = revision
+        program["name"] = name
+        items[items.count - 1] = program
+        root["items"] = items
+        root["deliveryId"] = UUID().uuidString.lowercased()
+        return json(root)
     }
 
-    private func withdrawalJSON(packageId: String) -> String {
-        json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-              "createdAt": "2026-11-14T10:15:00Z", "why": "UI-Test Ruecknahme",
-              "items": [["kind": "withdrawal", "packageId": packageId]]])
+    /// Name der Variante `programm-name` aus `s1-kraft-zu-hause` (Name einer neuen Revision).
+    private func revisionName() throws -> String {
+        try name(try ChainDelivery(Self.kraft).variant("programm-name"))
     }
 
     // MARK: - Start und Tabs
 
     /// Startet die App; ohne `delivery` ohne Testeinstieg (normaler Start). `extraArguments`: nur fuer die Atem-Faelle.
-    private func launch(delivery: String? = nil, delay: Double = 0, extraArguments: [String] = []) {
-        app.launchArguments = ["enable-testing"] + extraArguments
+    /// `reset`: leert vorher den Bestand (`uitest-reset-store`), fuer den ersten Start eines Falls.
+    private func launch(delivery: String? = nil, delay: Double = 0, extraArguments: [String] = [], reset: Bool = false) {
+        launched = true
+        app.launchArguments = ["enable-testing"] + (reset ? ["uitest-reset-store"] : []) + extraArguments
         app.launchEnvironment = [:]
         if let delivery {
             app.launchArguments.append("uitest-claude-apply")
@@ -230,9 +229,9 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// und die Verzoegerung ablaeuft, Then erscheint das gelieferte Programm in der Liste (ohne Tabwechsel), und mindestens
     /// ein Vorgabe-Programm ist weiterhin sichtbar.
     func testAC11_GeliefertesProgrammErscheintImSichtbarenWorkoutTab() throws {
-        let names = makeNames()
+        let names = try makeNames()
         let before = Date()
-        launch(delivery: deliveryJSON(names), delay: 8)
+        launch(delivery: names.programItem.json, delay: 8, reset: true)
         openTab(1)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'workout.programRow.'"))
             .firstMatch.waitForExistence(timeout: 20), "Keine Programmzeile sichtbar")
@@ -248,8 +247,8 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// Verhalten (AC-11, Atem): Given ein Start mit Testeinstieg und Verzoegerung, When der Meditation-Tab schon sichtbar ist
     /// und die Verzoegerung ablaeuft, Then erscheint die gelieferte Atemuebung in der Liste, und Vorgaben bleiben sichtbar.
     func testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab() throws {
-        let names = makeNames()
-        launch(delivery: deliveryJSON(names), delay: 8, extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
+        let names = try makeNames()
+        launch(delivery: names.breathItem.json, delay: 8, extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"], reset: true)
         openTab(0)
         let editButtons = app.buttons["Bearbeiten"].firstMatch
         XCTAssertTrue(editButtons.waitForExistence(timeout: 20), "Keine Atemuebung sichtbar")
@@ -265,8 +264,8 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// gewechselt und ein anderer Eintrag im Editor gespeichert wird, Then ist das gelieferte Programm sichtbar und bleibt
     /// nach dem Speichern (auch nach erneutem Tabwechsel) in der Liste (keine veraltete Kopie ueberschreibt es).
     func testAC12_GeliefertesProgrammNachTabwechselUndSpeichernEinesAnderenEintrags() throws {
-        let names = makeNames()
-        launch(delivery: deliveryJSON(names), delay: 3)
+        let names = try makeNames()
+        launch(delivery: names.programItem.json, delay: 3, reset: true)
         openTab(2)
         wait(seconds: 6)
         openTab(1)
@@ -290,8 +289,8 @@ final class ClaudeSpeichernUITests: XCTestCase {
 
     /// Verhalten (AC-12, Atem): Gleiches fuer die gelieferte Atemuebung im Meditation-Tab.
     func testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags() throws {
-        let names = makeNames()
-        launch(delivery: deliveryJSON(names), delay: 3, extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"])
+        let names = try makeNames()
+        launch(delivery: names.breathItem.json, delay: 3, extraArguments: ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"], reset: true)
         openTab(2)
         wait(seconds: 6)
         openTab(0)
@@ -314,16 +313,20 @@ final class ClaudeSpeichernUITests: XCTestCase {
     // MARK: - AC-13 und AC-14
 
     /// Verhalten (AC-13 und AC-14): Given gelieferte Bausteine, When die App beendet und ohne Testeinstieg neu gestartet wird,
-    /// Then sind Programm und Atemuebung weiter da und die Vorgaben unveraendert; When danach eine Ruecknahme per packageId
-    /// geliefert wird, Then sind beide weg, Vorgaben und Stand wie vorher, und auch ein weiterer Neustart zeigt das so.
+    /// Then sind Programm und Atemuebung weiter da und die Vorgaben unveraendert; When danach je Eintrag die Ruecknahme aus dem
+    /// Paar geliefert wird (Runde 6: die Paare tragen kein Paket), Then sind beide weg, Vorgaben und Stand wie vorher, und auch
+    /// ein weiterer Neustart zeigt das so.
     func testAC13_AC14_LieferungUebersteht_NeustartUndRuecknahmeRaeumtAuf() throws {
-        let names = makeNames()
-        launch()
+        let names = try makeNames()
+        launch(reset: true)
         let workoutBaseline = workoutNames()
         let breathCountBaseline = breathEditCount()
 
         app.terminate()
-        launch(delivery: deliveryJSON(names))
+        launch(delivery: names.programItem.json)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
+        launch(delivery: names.breathItem.json)
         let workoutDelivered = workoutNames()
         XCTAssertTrue(workoutDelivered.contains(names.program), "Programm nach Lieferung nicht in der Liste")
         XCTAssertEqual(workoutDelivered.filter { $0 != names.program }, workoutBaseline, "Vorgaben/Eigenes veraendert")
@@ -341,9 +344,12 @@ final class ClaudeSpeichernUITests: XCTestCase {
         assertBreathVisible(names.breath, "nach Neustart")
         XCTAssertEqual(breathEditCount(), breathCountDelivered, "Anzahl der Atemuebungen nach Neustart nicht gleich")
 
-        // AC-14: Ruecknahme per Paket
+        // AC-14: Ruecknahme je Eintrag aus dem Paar
         app.terminate()
-        launch(delivery: withdrawalJSON(packageId: names.package))
+        launch(delivery: names.programItem.withdrawalJSON)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
+        launch(delivery: names.breathItem.withdrawalJSON)
         XCTAssertEqual(workoutNames(), workoutBaseline, "Programm nach Ruecknahme noch da oder Vorgaben veraendert")
         XCTAssertEqual(breathEditCount(), breathCountBaseline)
         XCTAssertFalse(breathNames().contains(names.breath), "Atemuebung nach Ruecknahme noch da")
@@ -360,8 +366,8 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// Verhalten (AC-15): Given der Testeinstieg mit unlesbarem Inhalt, When die App startet, Then erscheinen die Tabs wie ohne
     /// Lieferung (gleiche Programme und Atemuebungen); eine anschliessende gueltige Lieferung zeigt, dass der Einstieg existiert.
     func testAC15_UnlesbareLieferungBrichtNichtsUndGueltigeWirkt() throws {
-        let names = makeNames()
-        launch()
+        let names = try makeNames()
+        launch(reset: true)
         let workoutBaseline = workoutNames()
         let breathCountBaseline = breathEditCount()
         app.terminate()
@@ -373,37 +379,11 @@ final class ClaudeSpeichernUITests: XCTestCase {
         app.terminate()
 
         // Positivkontrolle: derselbe Weg mit gueltiger Lieferung wirkt.
-        launch(delivery: deliveryJSON(names))
+        launch(delivery: names.programItem.json)
         XCTAssertTrue(workoutNames().contains(names.program), "Testeinstieg wendet gueltige Lieferung nicht an")
     }
 
     // MARK: - Runde 2b-2 (AC-11, AC-12): Hennings Aenderung bleibt
-
-    private func exerciseName(_ names: Names) -> String { "UITest Uebung \(names.suffix)" }
-
-    /// Programm in `revision` unter `programName`; optional mit Schritt auf eine von Claude gelieferte Uebung (`claude.*`).
-    private func programDelivery(_ names: Names, revision: Int, programName: String, withClaudeExercise: Bool = false) -> String {
-        var items: [[String: Any]] = []
-        var step: [String: Any] = ["exerciseId": "builtin.planke", "workSeconds": 30, "restSeconds": 10]
-        if withClaudeExercise {
-            let exId = "claude.uitest-ex-\(names.suffix)"
-            items.append(["kind": "exercise", "itemId": exId, "revision": 1, "name": exerciseName(names),
-                          "category": "core", "effect": "Rumpf", "instructions": "Langsam"])
-            step["exerciseId"] = exId
-        }
-        items.append(["kind": "program", "itemId": "claude.uitest-prog-\(names.suffix)", "revision": revision,
-                      "name": programName, "symbol": "💪", "rounds": 2, "steps": [step]])
-        return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-                     "createdAt": "2026-11-13T10:15:00Z", "why": "UI-Test Lieferung",
-                     "package": ["packageId": names.package, "name": "UITest Paket \(names.suffix)"],
-                     "items": items])
-    }
-
-    private func withdrawalJSON(itemId: String) -> String {
-        json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
-              "createdAt": "2026-11-14T10:15:00Z", "why": "UI-Test Ruecknahme",
-              "items": [["kind": "withdrawal", "itemId": itemId]]])
-    }
 
     private func openProgramEditor(_ name: String) {
         openTab(1)
@@ -437,10 +417,9 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// Verhalten (AC-11): Henning aendert den Namen eines gelieferten Programms; eine spaetere Revision 2 und eine Ruecknahme
     /// per itemId lassen Hennings Fassung stehen.
     func testBearbeitetesClaudeProgrammBleibtBeiNeuerRevision() throws {
-        let names = makeNames()
-        let henning = "Henning Fassung \(names.suffix.uppercased())"
-        editedProgramNames.append(henning)
-        launch(delivery: programDelivery(names, revision: 1, programName: names.program))
+        let names = try makeNames()
+        let henning = "Henning Fassung"
+        launch(delivery: names.programItem.json, reset: true)
         openProgramEditor(names.program)
         renameInOpenProgramEditor(to: henning)
         saveProgramEditor()
@@ -449,8 +428,8 @@ final class ClaudeSpeichernUITests: XCTestCase {
 
         // Neustart mit Revision 2: Hennings Fassung bleibt, Revision 2 erscheint nicht.
         app.terminate()
-        let rev2Name = "Revision Zwei \(names.suffix.uppercased())"
-        launch(delivery: programDelivery(names, revision: 2, programName: rev2Name))
+        let rev2Name = try revisionName()
+        launch(delivery: try revised(names.programItem, revision: 2, name: rev2Name))
         openTab(1)
         assertProgramVisible(henning, "nach Revision 2")
         wait(seconds: 5)
@@ -460,7 +439,7 @@ final class ClaudeSpeichernUITests: XCTestCase {
 
         // Ruecknahme per itemId wird ebenfalls abgelehnt.
         app.terminate()
-        launch(delivery: withdrawalJSON(itemId: "claude.uitest-prog-\(names.suffix)"))
+        launch(delivery: names.programItem.withdrawalJSON)
         openTab(1)
         assertProgramVisible(henning, "nach Ruecknahme")
         wait(seconds: 5)
@@ -470,15 +449,15 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// Verhalten (AC-11): Wird das Programm geoeffnet und unveraendert bestaetigt, gilt es nicht als von Henning geaendert;
     /// Revision 2 wird dann angewendet.
     func testUnveraendertBestaetigtesClaudeProgrammWirdAktualisiert() throws {
-        let names = makeNames()
-        launch(delivery: programDelivery(names, revision: 1, programName: names.program))
+        let names = try makeNames()
+        launch(delivery: names.programItem.json, reset: true)
         openProgramEditor(names.program)
         saveProgramEditor()
         assertProgramVisible(names.program, "nach unveraendertem Speichern")
 
         app.terminate()
-        let rev2Name = "Revision Zwei \(names.suffix.uppercased())"
-        launch(delivery: programDelivery(names, revision: 2, programName: rev2Name))
+        let rev2Name = try revisionName()
+        launch(delivery: try revised(names.programItem, revision: 2, name: rev2Name))
         openTab(1)
         XCTAssertTrue(element(programEditId(rev2Name)).waitForExistence(timeout: 30),
                       "Revision 2 wurde trotz unveraendertem Speichern nicht angewendet")
@@ -489,11 +468,14 @@ final class ClaudeSpeichernUITests: XCTestCase {
     /// Verhalten (AC-12): Im Schritt-Editor bleibt die gelieferte Uebung bei unveraendertem Namen; die Aenderung am Schritt
     /// zaehlt als Aenderung des Programms, eine neue Revision wird abgelehnt.
     func testSchrittEditorBehaeltClaudeUebung() throws {
-        let names = makeNames()
-        let exercise = exerciseName(names)
-        editedProgramNames.append(names.program)
-        launch(delivery: programDelivery(names, revision: 1, programName: names.program, withClaudeExercise: true))
-        openProgramEditor(names.program)
+        let exerciseItem = try ChainDelivery(Self.uebung).base()
+        let programItem = try ChainDelivery(Self.programmMitUebung).base()
+        let exercise = try name(exerciseItem), program = try name(programItem)
+        launch(delivery: exerciseItem.json, reset: true)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
+        launch(delivery: programItem.json)
+        openProgramEditor(program)
 
         let row = element("workout.setEditor.phaseRow.0")
         XCTAssertTrue(row.waitForExistence(timeout: 10), "Schrittzeile fehlt")
@@ -523,13 +505,13 @@ final class ClaudeSpeichernUITests: XCTestCase {
 
         // Programm gilt als von Henning geaendert: Revision 2 wird abgelehnt, Schritt zeigt weiter die gelieferte Uebung.
         app.terminate()
-        let rev2Name = "Revision Zwei \(names.suffix.uppercased())"
-        launch(delivery: programDelivery(names, revision: 2, programName: rev2Name, withClaudeExercise: true))
+        let rev2Name = try revisionName()
+        launch(delivery: try revised(programItem, revision: 2, name: rev2Name))
         openTab(1)
-        assertProgramVisible(names.program, "nach Revision 2")
+        assertProgramVisible(program, "nach Revision 2")
         wait(seconds: 5)
         XCTAssertFalse(element(programEditId(rev2Name)).exists, "Revision 2 hat Hennings Aenderung ueberschrieben")
-        element(programEditId(names.program)).tap()
+        element(programEditId(program)).tap()
         let reopened = element("workout.setEditor.phaseRow.0")
         XCTAssertTrue(reopened.waitForExistence(timeout: 10), "Schrittzeile nach Neustart fehlt")
         XCTAssertTrue(reopened.label.contains(exercise), "Schritt nach Neustart ohne gelieferte Uebung: \(reopened.label)")

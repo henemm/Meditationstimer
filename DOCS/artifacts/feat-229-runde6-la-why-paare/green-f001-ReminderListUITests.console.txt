@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ReminderListUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627: 669924 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde6 (iOS 27.2, 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde6 (4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627).
+[2026-12-12 18:21:41 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 18:21:42 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-12 18:21:42 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-12 18:21:43 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-12 18:21:44 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 39 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' started.
+2026-12-12 19:22:48.472 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:24:05.953 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (106.750 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' started.
+2026-12-12 19:24:34.791 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:25:38.299 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:26:22.502 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (136.530 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' started.
+2026-12-12 19:26:51.320 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:28:08.404 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:29:03.068 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' passed (160.609 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' started.
+2026-12-12 19:29:31.928 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:30:14.869 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed (71.730 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' started.
+2026-12-12 19:30:43.658 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:31:46.668 xcodebuild[97136:186632084] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (91.794 seconds).
+Test Suite 'ReminderListUITests' passed at 2026-12-12 19:32:15.438.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 19:32:15.444.
+Test Suite 'Selected tests' passed at 2026-12-12 19:32:15.445.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

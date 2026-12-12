@@ -5,7 +5,8 @@
 #
 # Scheitert, wenn in den geprüften UI-Testdateien
 #   (a) `-AppleLanguages` oder `-AppleLocale` vorkommt,
-#   (b) ein Element über ein Text-Prädikat gesucht wird (`label ==`, `label CONTAINS`, `label BEGINSWITH`, `label MATCHES`),
+#   (b) ein Element über ein Text-Prädikat gesucht wird (`label ==`, `label CONTAINS`, `label BEGINSWITH`, `label MATCHES`,
+#       seit #229 Runde 6 auch `label IN`),
 #   (c) ein Element über einen festen Text angesprochen wird (`buttons["…"]`, `staticTexts["…"]`, `textFields["…"]` u. a.
 #       mit einem Literal, das keine Kennung mit Punkt ist, z. B. `workout.training.close`).
 # Erlaubt: Werte aus der Lieferung (Variablen, Interpolation), Ziffern, Kennungen. Kommentarzeilen zählen nicht.
@@ -48,6 +49,8 @@ FILES=(
   AtemLieferungUITests.swift
   LoeschenRueckfrageUITests.swift
   MeditationLieferungUITests.swift
+  # #229 Runde 6 (AC-43): Knöpfe nur über Kennungen
+  ClaudeFelderUITests.swift
 )
 
 # Feste Texte, die keine Sprache haben: Name des SF Symbols am Einstellungen-Knopf
@@ -90,7 +93,7 @@ for f in "${FILES[@]}"; do
       if (line ~ /^[ \t]*\/\//) next
       if (cur != "" && (cur in skip)) next
       if (line ~ /-Apple(Languages|Locale)/) { print file ":" NR ": (a) erzwungene Sprache: " line; next }
-      if (line ~ /label (==|CONTAINS|BEGINSWITH|MATCHES|ENDSWITH|LIKE)/) { print file ":" NR ": (b) Text-Praedikat: " line; next }
+      if (line ~ /label (==|CONTAINS|BEGINSWITH|MATCHES|ENDSWITH|LIKE|IN)([^A-Za-z]|$)/) { print file ":" NR ": (b) Text-Praedikat: " line; next }
       rest = line
       while (match(rest, /(buttons|staticTexts|textFields|otherElements|images|cells|switches|alerts|sheets|navigationBars|\.any\))\["[^"]*"\]/)) {
         token = substr(rest, RSTART, RLENGTH)

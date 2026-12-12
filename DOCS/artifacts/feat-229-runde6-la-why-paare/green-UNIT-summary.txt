@@ -1,0 +1,2 @@
+{'result': 'Passed', 'totalTestCount': 1407, 'passedTests': 1406, 'failedTests': 0, 'skippedTests': 1, 'expectedFailures': 0}
+Executed 1407 tests, with 0 failures (Unit-Suite LeanHealthTimerTests, Simulator feat229-runde6; aus xcresult: 1406 passed, 1 skipped, 0 failed; Protokoll green-UNIT.txt, ** TEST SUCCEEDED **)

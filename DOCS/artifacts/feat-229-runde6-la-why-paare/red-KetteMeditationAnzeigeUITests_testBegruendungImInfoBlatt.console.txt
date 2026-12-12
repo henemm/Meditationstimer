@@ -1,0 +1,69 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationAnzeigeUITests/testBegruendungImInfoBlatt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627: 333720 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde6 (iOS 27.2, 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde6 (4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627).
+[2026-12-12 15:51:06 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 15:51:06 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-12 15:51:06 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-12 15:51:07 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-12 15:51:08 +0000] Status=4, isTerminal=NO, Elapsed=00:05.
+	Waiting on System App
+
+[2026-12-12 15:51:09 +0000] Status=4, isTerminal=NO, Elapsed=00:06.
+	Waiting on System App
+
+[2026-12-12 15:51:10 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:07.
+	Finished
+
+   → Mitteilungsdienst bereit nach 51 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBegruendungImInfoBlatt]' started.
+2026-12-12 16:52:26.379 xcodebuild[23834:185586342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/ChainDelivery.swift:85: error: -[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBegruendungImInfoBlatt] : failed: caught error: "ChainDelivery: zusatz-s4-stille-kurz.json: Variante why fehlt (vorhanden: bell-soft-true, endgong-false)"
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBegruendungImInfoBlatt]' failed (13.395 seconds).
+Test Suite 'KetteMeditationAnzeigeUITests' failed at 2026-12-12 16:52:39.177.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-12 16:52:39.177.
+Test Suite 'Selected tests' failed at 2026-12-12 16:52:39.178.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-12 16:52:26.379 xcodebuild[23834:185586342] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/ChainDelivery.swift:85: error: -[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBegruendungImInfoBlatt] : failed: caught error: "ChainDelivery: zusatz-s4-stille-kurz.json: Variante why fehlt (vorhanden: bell-soft-true, endgong-false)"
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBegruendungImInfoBlatt]' failed (13.395 seconds).
+Test Suite 'KetteMeditationAnzeigeUITests' failed at 2026-12-12 16:52:39.177.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-12 16:52:39.177.
+Test Suite 'Selected tests' failed at 2026-12-12 16:52:39.178.
+

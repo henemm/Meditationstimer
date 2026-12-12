@@ -49,7 +49,7 @@ const PAIRS: Record<string, string[]> = {
   "zusatz-s4-gehmeditation.json": ["bell-everyminutes-anders", "bell-atstart-false"],
   "zusatz-s4-sitzen-ausklang.json": ["endgong-false", "titel-anders"],
   [EINSCHLAFEN]: ["bell-leer", "stille-seconds-anders"],
-  [STILLE_KURZ]: ["bell-soft-true", "endgong-false"],
+  [STILLE_KURZ]: ["bell-soft-true", "endgong-false", "why"],
   "zusatz-s5-metta.json": ["text-fehlt", "bell-soft-false"],
   "zusatz-s5-muskelentspannung.json": ["titel-fehlt", "bell-soft-false"],
   "zusatz-s5-leitsatz-tag.json": ["text-anders", "endgong-false"],

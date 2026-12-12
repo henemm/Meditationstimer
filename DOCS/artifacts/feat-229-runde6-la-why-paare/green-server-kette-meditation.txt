@@ -1,0 +1,70 @@
+Postgres on 127.0.0.1:60340, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.PYJvT1eXSO
+▶ testKetteJedesPaarInputErzeugtDelivery: alle 14 Meditations-Paare ergeben ihr delivery
+  ✔ s2-wim-hof-runden.json (71.781166ms)
+  ✔ s4-zazen-25.json (27.493459ms)
+  ✔ s5-koerperreise-am-abend.json (25.302292ms)
+  ✔ s11-wim-hof-sperrbildschirm.json (24.064125ms)
+  ✔ zusatz-s2-anhalte-tabelle.json (25.114167ms)
+  ✔ zusatz-s2-abendatem-kreis.json (24.721542ms)
+  ✔ zusatz-s2-kreis-flach.json (24.168584ms)
+  ✔ zusatz-s4-gehmeditation.json (23.347667ms)
+  ✔ zusatz-s4-sitzen-ausklang.json (23.951875ms)
+  ✔ zusatz-s4-einschlafen-still.json (23.464417ms)
+  ✔ zusatz-s4-stille-kurz.json (23.015375ms)
+  ✔ zusatz-s5-metta.json (23.1185ms)
+  ✔ zusatz-s5-muskelentspannung.json (23.787917ms)
+  ✔ zusatz-s5-leitsatz-tag.json (23.603541ms)
+✔ testKetteJedesPaarInputErzeugtDelivery: alle 14 Meditations-Paare ergeben ihr delivery (390.335875ms)
+✔ testKetteJedesPaarHatEigeneItemId: s11 und s2 kollidieren nicht (0.699ms)
+▶ testVariantenErgebenAndereLieferung: je Variante gespeicherte Lieferung gleich variants[i].delivery und verschieden von der Basis
+  ✔ s2-wim-hof-runden.json (49.339709ms)
+  ✔ s4-zazen-25.json (36.888833ms)
+  ✔ s5-koerperreise-am-abend.json (37.698417ms)
+  ✔ s11-wim-hof-sperrbildschirm.json (25.180333ms)
+  ✔ zusatz-s2-anhalte-tabelle.json (25.785208ms)
+  ✔ zusatz-s2-abendatem-kreis.json (26.627333ms)
+  ✔ zusatz-s2-kreis-flach.json (29.845292ms)
+  ✔ zusatz-s4-gehmeditation.json (27.516666ms)
+  ✔ zusatz-s4-sitzen-ausklang.json (25.124458ms)
+  ✔ zusatz-s4-einschlafen-still.json (24.437167ms)
+  ✔ zusatz-s4-stille-kurz.json (64.692459ms)
+  ✔ zusatz-s5-metta.json (25.137292ms)
+  ✔ zusatz-s5-muskelentspannung.json (25.918542ms)
+  ✔ zusatz-s5-leitsatz-tag.json (26.585083ms)
+✔ testVariantenErgebenAndereLieferung: je Variante gespeicherte Lieferung gleich variants[i].delivery und verschieden von der Basis (451.713292ms)
+▶ testUpdateRevision2JeSchritt: item_update mit update.input ergibt update.delivery (Revision 2) für S2, S4, S5, S11
+  ✔ s2-wim-hof-runden.json (24.95ms)
+  ✔ s4-zazen-25.json (36.528292ms)
+  ✔ s5-koerperreise-am-abend.json (24.825792ms)
+  ✔ s11-wim-hof-sperrbildschirm.json (23.9405ms)
+✔ testUpdateRevision2JeSchritt: item_update mit update.input ergibt update.delivery (Revision 2) für S2, S4, S5, S11 (110.545166ms)
+▶ testWithdrawJeSchritt: item_withdraw einer abgeholten Meditation ergibt withdraw.delivery für S2, S4, S5, S11
+  ✔ s2-wim-hof-runden.json (27.672375ms)
+  ✔ s4-zazen-25.json (24.653167ms)
+  ✔ s5-koerperreise-am-abend.json (29.099167ms)
+  ✔ s11-wim-hof-sperrbildschirm.json (25.292167ms)
+✔ testWithdrawJeSchritt: item_withdraw einer abgeholten Meditation ergibt withdraw.delivery für S2, S4, S5, S11 (107.024042ms)
+▶ testUpdateUndWithdrawJeSchritt: Revision 2 abholen, dann zurücknehmen; beides gleich den Paar-Lieferungen
+  ✔ s2-wim-hof-runden.json (26.19475ms)
+  ✔ s4-zazen-25.json (27.201917ms)
+  ✔ s5-koerperreise-am-abend.json (25.958584ms)
+  ✔ s11-wim-hof-sperrbildschirm.json (26.989291ms)
+✔ testUpdateUndWithdrawJeSchritt: Revision 2 abholen, dann zurücknehmen; beides gleich den Paar-Lieferungen (106.615541ms)
+✔ testAeltereAppJeAngabe_text: Satz in Stille (s5) nur für Fassung 2 (23.680458ms)
+✔ testAeltereAppJeAngabe_bellSoft: leise Glocke (zusatz-s4-stille-kurz / bell-soft-true) nur für Fassung 2 (23.018416ms)
+✔ testAeltereAppJeAngabe_displayFlach: flache Übung mit display circle (zusatz-s2-kreis-flach) nur für Fassung 2 (23.800333ms)
+✔ testAeltereAppJeAngabe_endGongFlach: flache Übung nur mit endGong (ohne display) nur für Fassung 2 (24.936666ms)
+✔ testAeltereAppJeAngabe_sections: Abschnitte ohne weitere neue Angabe (zusatz-s2-anhalte-tabelle) nur für Fassung 2 (23.77375ms)
+✔ testAeltereAppJeAngabe_stille: Stille-Abschnitt (zusatz-s4-einschlafen-still) nur für Fassung 2 (23.123083ms)
+✔ testAeltereAppJeAngabe_bell: Glocken mit Intervall (s4) nur für Fassung 2 (23.21225ms)
+✔ testFlacheUebungOhneNeueAngabeIstFassung1: zusatz-s2-kreis-flach ohne display wird /1 und geht an Header 1 (22.617334ms)
+✔ testEndGongFlachNurFuerFassung2: endGong macht die flache Übung zu /2, die Variante endgong-false trägt endGong false (24.094625ms)
+✔ testTypeBreathAusdruecklichGleichOhneType: type breath am Atem-Abschnitt wird angenommen und ändert sonst nichts an der Lieferung (24.60275ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1682.51625

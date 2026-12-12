@@ -456,6 +456,7 @@ enum AtemView {
                     .tint(.blue)
                     .clipShape(Circle())
                     .accessibilityLabel("Add new preset")
+                    .accessibilityIdentifier("atem.list.add")  // #229 Runde 6 (AC-43)
                     Spacer()
                 }
                 .frame(minHeight: 70)
@@ -533,6 +534,7 @@ enum AtemView {
                                 .foregroundStyle(.secondary)
                             Text(verbatim: ClaudeStore.infoText(why: preset.claude?.why, standard: recommendedUsage))
                                 .font(.body)
+                                .accessibilityIdentifier("atem.row.\(preset.name).whyText")  // #229 Runde 6 (AC-41)
                         }
                     }
                     .padding()

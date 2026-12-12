@@ -1,0 +1,62 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LiveActivityHeldUITests/testAtemHaeltAbschnittsende
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627: 188764 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde6 (iOS 27.2, 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde6 (4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627).
+[2026-12-12 13:35:47 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 13:35:48 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-12 13:35:49 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-12 13:35:50 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 45 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' started.
+2026-12-12 14:36:54.424 xcodebuild[86498:184798836] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/LiveActivityHeldUITests.swift:155: error: -[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende] : failed - Atem, Ende des ersten Abschnitts: Feld phaseEnd fehlt oder ist keine Zahl im gehaltenen Zustand ["paused": "0", "kind": "timed", "label": "Abschnitt 1 von 9 · 2-0-2"]
+2026-12-12 14:37:37.026 xcodebuild[86498:184798836] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' failed (69.659 seconds).
+Test Suite 'LiveActivityHeldUITests' failed at 2026-12-12 14:38:03.594.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-12 14:38:03.594.
+Test Suite 'Selected tests' failed at 2026-12-12 14:38:03.594.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-12 14:36:54.424 xcodebuild[86498:184798836] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/LiveActivityHeldUITests.swift:155: error: -[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende] : failed - Atem, Ende des ersten Abschnitts: Feld phaseEnd fehlt oder ist keine Zahl im gehaltenen Zustand ["paused": "0", "kind": "timed", "label": "Abschnitt 1 von 9 · 2-0-2"]
+2026-12-12 14:37:37.026 xcodebuild[86498:184798836] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' failed (69.659 seconds).
+Test Suite 'LiveActivityHeldUITests' failed at 2026-12-12 14:38:03.594.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-12 14:38:03.594.
+Test Suite 'Selected tests' failed at 2026-12-12 14:38:03.594.
+

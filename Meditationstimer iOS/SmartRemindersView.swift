@@ -468,6 +468,7 @@ struct ReminderEditorView: View {
                         Section(header: Text("Built-in")) {
                             Text("Meditation").tag(ReminderSource.activity(.mindfulness))
                             Text("Workout").tag(ReminderSource.activity(.workout))
+                                .accessibilityIdentifier("reminder.editor.activity.workout")  // #229 Runde 6 (F001)
                             Text("NoAlc").tag(ReminderSource.activity(.noalc))
                         }
 
