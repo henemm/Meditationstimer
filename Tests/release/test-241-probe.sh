@@ -361,6 +361,11 @@ nachtrag_vorbedingungen() {
     done
   done
   hat "AC-6: Dienst nur per GET /health" "/health" "$s"
+  hat "#294 AC-13: Anmeldeschritt /oauth/auth ohne Konto" "/oauth/auth" "$s"
+  hat "#294 AC-13: Claude-Code-Client-ID" "https://claude.ai/oauth/claude-code-client-metadata" "$s"
+  hat "#294 AC-13: Gegenprobe localhost.evil.example" "localhost.evil.example" "$s"
+  hat "#294 AC-13: Gegenprobe 127.0.0.1@evil.example" "127.0.0.1@evil.example" "$s"
+  if grep -q '^- \*\*Anmeldung im Betrieb' <(abschnitt Vorbedingungen "$plan"); then ok "#294 AC-13: Vorbedingung Anmeldung im Betrieb mit Ergebnis"; else fail "#294 AC-13: Vorbedingung Anmeldung im Betrieb fehlt"; fi
   hat "AC-6: Meldung „Apple-Konto in Xcode fehlt“" "Apple-Konto in Xcode fehlt" "$s"
   hat "AC-6: Archiv per xcodebuild archive" "archive" "$s"
   hat "AC-6: wartet auf laufende xcodebuild (genau der Prozessname)" "pgrep -x xcodebuild" "$s"

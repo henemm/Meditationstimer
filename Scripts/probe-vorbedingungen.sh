@@ -12,6 +12,9 @@
 #   2. Archiv für das Gerät auf dem Stand mit D4: xcodebuild archive (Release, generic/platform=iOS) ohne -allowProvisioningUpdates
 #      (keine Anfrage an Apple), danach codesign --verify. Nur Build und Archiv, keine Installation auf einem Gerät.
 #   3. Dienst im Betrieb: nur GET /health, nur der Statuscode. Datenbank und Umgebung des Betriebs werden nie gelesen.
+#   3b. Anmeldung im Betrieb ohne Konto (#294): GET /oauth/auth mit der Client-ID von Claude Code; Loopback-Rücksprung mit
+#      freiem Port (localhost, 127.0.0.1) muss 303 liefern, Gegenproben (anderer Pfad, Fremdhost, localhost.evil.example,
+#      127.0.0.1@evil.example) 400. Nur Statuscodes, keine Anmeldung, nichts wird gespeichert.
 #   4. Der Plan beschreibt die Anmeldung an der Verbindung (Abschnitt in DOCS/probe/geraetelauf.md).
 # Ergebnis als Abschnitt „## Vorbedingungen“ in DOCS/probe/geraetelauf.md (ersetzt den bisherigen Abschnitt).
 # Fehlt das Apple-Konto, meldet das Skript „Apple-Konto in Xcode fehlt“ als offene Vorbedingung und läuft weiter.
@@ -97,6 +100,23 @@ dienst() {
   echo "$status"
 }
 
+# #294: /oauth/auth ohne Konto, nur Statuscode. Ausgabe: eine Zeile, beginnt mit „erfüllt“ oder „abweichend“.
+anmeldung() {
+  local cid="https://claude.ai/oauth/claude-code-client-metadata" port=$((49152 + RANDOM % 16000)) f u st erw fehl=""
+  local -a faelle=("303 http://localhost:$port/callback" "303 http://127.0.0.1:$port/callback"
+    "400 http://127.0.0.1:$port/anders" "400 https://evil.example/callback"
+    "400 http://localhost.evil.example/callback" "400 http://127.0.0.1@evil.example/callback")
+  for f in "${faelle[@]}"; do
+    erw="${f%% *}"; u="${f#* }"
+    st="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -G "$BETRIEB/oauth/auth" --data-urlencode "client_id=$cid" \
+      --data-urlencode "redirect_uri=$u" --data-urlencode response_type=code --data-urlencode code_challenge_method=S256 \
+      --data-urlencode code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGjSstw-cM --data-urlencode state=probe || true)"
+    [ "$st" = "$erw" ] || fehl="$fehl, \`$u\` → ${st:-keine Antwort} statt $erw"
+  done
+  if [ -z "$fehl" ]; then echo "erfüllt: freier Port $port auf localhost und 127.0.0.1 → 303, vier Gegenproben → 400"
+  else echo "abweichend${fehl}"; fi
+}
+
 # Ersetzt den Abschnitt „## Vorbedingungen“ im Plan durch den Inhalt der Datei $1.
 abschnitt_schreiben() {
   python3 -I - "$PLAN" "$1" <<'PY'
@@ -113,7 +133,7 @@ PY
 }
 
 main() {
-  local sha mit_d4 k a s anm offen=0 tmp
+  local sha mit_d4 k a s o anm offen=0 tmp
   sha="$(git rev-parse HEAD)"
   # Wie Scripts/probe-auftraege.sh: Vermerk, wenn Dateien (ohne .claude/) vom Commit abweichen.
   if [ -n "$(git status --porcelain -- . ':(exclude).claude' 2>/dev/null)" ]; then sha="$sha (ungesicherte Änderungen)"; fi
@@ -129,17 +149,19 @@ main() {
     freigeben
   fi
   s="$(dienst)"; [ "$s" = 200 ] || offen=1
+  o="$(anmeldung)"; case "$o" in erfüllt*) ;; *) offen=1 ;; esac
   if grep -q '^## Anmeldung an der Verbindung' "$PLAN"; then anm="beschrieben (Abschnitt „Anmeldung an der Verbindung“)"; else anm="fehlt im Plan"; offen=1; fi
   tmp="$(mktemp "${TMPDIR:-/tmp}/vorbedingungen.XXXXXX")" || exit 2
   {
     echo "## Vorbedingungen"
     echo
     echo "Geprüft von \`Scripts/probe-vorbedingungen.sh\` am $(date '+%Y-%m-%d %H:%M %Z') auf Code $sha, $mit_d4; ohne Gerät und ohne"
-    echo "Hennings Konto, am Betrieb nur \`GET /health\`. Ergebnis: $([ "$offen" -eq 0 ] && echo "alle erfüllt" || echo "mindestens eine offen")."
+    echo "Hennings Konto, am Betrieb nur \`GET /health\` und \`GET /oauth/auth\` ohne Anmeldung. Ergebnis: $([ "$offen" -eq 0 ] && echo "alle erfüllt" || echo "mindestens eine offen")."
     echo
     echo "- **Apple-Konto in Xcode:** $k"
     echo "- **Archiv für das Gerät:** $a"
     echo "- **Dienst im Betrieb:** \`GET $BETRIEB/health\` → Status ${s:-keine Antwort}"
+    echo "- **Anmeldung im Betrieb:** \`GET $BETRIEB/oauth/auth\` ohne Konto → $o"
     echo "- **Anmeldung an der Verbindung:** $anm"
   } >"$tmp"
   abschnitt_schreiben "$tmp" || { rm -f "$tmp"; exit 2; }
