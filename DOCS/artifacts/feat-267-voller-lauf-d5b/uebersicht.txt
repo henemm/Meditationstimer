@@ -1,5 +1,5 @@
 Stand: b31dcc1d6d9243ee98bdb0b69216a135b4aefb41 (Zweig feat/267-d5b-uhr, enthält main 933ef530f46039f8fee060bf8720c3848c43d8d4); iMac, iPhone 17 Pro iOS 27.2; Beginn 2026-12-12 10:16:30 CET
-Unit-Suite: 1395 Tests gezählt aus den Test-case-Zeilen (Xcode 27 gibt keine Summenzeile „Executed N“ aus), 1394 bestanden, 0 fehlgeschlagen, 1 übersprungen; ** TEST SUCCEEDED **
+Unit-Suite: 1395 Tests gezählt aus den Test-case-Zeilen (Xcode 27 gibt beim parallelen Lauf auf Simulator-Klonen keine Summenzeile „Executed N“ aus; ohne Parallelität erscheint sie), 1394 bestanden, 0 fehlgeschlagen, 1 übersprungen; ** TEST SUCCEEDED **
 Kettenprobe 7 Klassen: EXIT=1
 Rückweg: EXIT=0
 Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:54691, höchstens 90 Minuten, Stand: b31dcc1d
