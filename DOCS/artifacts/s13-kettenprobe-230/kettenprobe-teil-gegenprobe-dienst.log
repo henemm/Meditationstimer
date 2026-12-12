@@ -1,0 +1,5 @@
+Postgres on 127.0.0.1:59136, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.owG95BzV6T
+Gegenprobe: Der Prüfdienst verfälscht jeden Aufruf eines schreibenden Werkzeugs.
+2026-12-11T06:18:29.678Z listening
+2026-12-11T06:18:29.705Z migrated
+KETTE_URL=http://127.0.0.1:59137

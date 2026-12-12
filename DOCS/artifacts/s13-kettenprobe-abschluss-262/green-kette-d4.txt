@@ -1,0 +1,22 @@
+Stand a9620a65 nach #267 D4, 2026-12-12 06:13:01 CET
+== KettenprobeLesenUITests
+Kettenprobe: KettenprobeLesenUITests/ gegen http://127.0.0.1:58969, höchstens 150 Minuten
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 591 MB → 11 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-*.log
+== KettenprobeGewohnheitenUITests
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:60128, höchstens 150 Minuten
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 2292 MB → 31 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+== RueckwegGewohnheitenUITests
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:63798, höchstens 150 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 693 MB → 17 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log

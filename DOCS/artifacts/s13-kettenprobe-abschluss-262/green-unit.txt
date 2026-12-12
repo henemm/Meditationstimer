@@ -1,0 +1,290 @@
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testImpulseDaysAndInvalidStartNeverFulfilled]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testImpulseDaysAndInvalidStartNeverFulfilled]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testMeditationGoalIgnoresWorkoutMinutes]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testMeditationGoalIgnoresWorkoutMinutes]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testMinutesExactlyGoalFulfills]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testMinutesExactlyGoalFulfills]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testNineMinutesDoNotFulfill]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testNineMinutesDoNotFulfill]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testSumOfSessionsOfOneDayCounts]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testSumOfSessionsOfOneDayCounts]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerGoalFulfilledWhenDayOutcomeSuccess]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerGoalFulfilledWhenDayOutcomeSuccess]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerGoalOpenWhenDayOutcomeNotSuccess]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerGoalOpenWhenDayOutcomeNotSuccess]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerGoalUsesDayAssignmentCutoff]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerGoalUsesDayAssignmentCutoff]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerSuccessDaysUsesCutoffAndDayRule]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testTrackerSuccessDaysUsesCutoffAndDayRule]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testWholeMinutesRoundsDownWithOneSecondTolerance]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testWholeMinutesRoundsDownWithOneSecondTolerance]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testWorkoutGoalIgnoresMeditationMinutes]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testWorkoutGoalIgnoresMeditationMinutes]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testWorkoutTwentyMinutesFulfills]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testWorkoutTwentyMinutesFulfills]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testYesterdayMinutesDoNotFulfillToday]' started.
+Test Case '-[LeanHealthTimerTests.ChallengeSourceTests testYesterdayMinutesDoNotFulfillToday]' passed (0.000 seconds).
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.023 (0.026) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testAllFiveExampleDeliveriesAreApplied]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testAllFiveExampleDeliveriesAreApplied]' passed (0.038 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testBeispieldateienAusValidLesbar]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testBeispieldateienAusValidLesbar]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChallengeSingleStageAndStagePlanAreRead]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChallengeSingleStageAndStagePlanAreRead]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejected]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejected]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejectedWithOwnCode]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeIsRejectedWithOwnCode]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeRejectionNamesWayOut]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testChangingAnswerTypeRejectionNamesWayOut]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testClaudeOriginWithoutCardStillDecodes]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testClaudeOriginWithoutCardStillDecodes]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testCoreProducesOpsFromSnapshotsWithoutStore]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testCoreProducesOpsFromSnapshotsWithoutStore]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testCounterTrackerHasDailyGoalOnly]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testCounterTrackerHasDailyGoalOnly]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testDankbarkeitBeispieldateiWirdZuJaNeinTracker]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testDankbarkeitBeispieldateiWirdZuJaNeinTracker]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testDeleteCardTrackerRemovesTrackerAndLogs]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testDeleteCardTrackerRemovesTrackerAndLogs]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testGatewayNeverDeletesAndCoreStaysFoundationOnly]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testGatewayNeverDeletesAndCoreStaysFoundationOnly]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testHigherRevisionUpdatesNameSymbolGoalOnly]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testHigherRevisionUpdatesNameSymbolGoalOnly]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testInvalidBeispieleWerdenAbgelehnt]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testInvalidBeispieleWerdenAbgelehnt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testLegacyStoreOpensWithNewSchema]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testLegacyStoreOpensWithNewSchema]' passed (0.888 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testLevelsTrackerMappedLikeCustomSheet]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testLevelsTrackerMappedLikeCustomSheet]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testOlderOrEqualRevisionHasNoEffect]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testOlderOrEqualRevisionHasNoEffect]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testPackageWithdrawalHitsReminderAndTracker]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testPackageWithdrawalHitsReminderAndTracker]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testPresetsContainNoCheckIn]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testPresetsContainNoCheckIn]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testReadTrackerAllModes]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testReadTrackerAllModes]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testReadTrackerInvalidIsRejected]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testReadTrackerInvalidIsRejected]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testRedeliveryAfterWithdrawalCreatesNewTrackerKeepsOld]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testRedeliveryAfterWithdrawalCreatesNewTrackerKeepsOld]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testRedeliverySameItemIdRecreatesCard]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testRedeliverySameItemIdRecreatesCard]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testRejectedDeliveryWritesNothing]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testRejectedDeliveryWritesNothing]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSameDeliveryTwiceCreatesOneTracker]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSameDeliveryTwiceCreatesOneTracker]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSameItemIdSameRevisionNoSecondTracker]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSameItemIdSameRevisionNoSecondTracker]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSameItemIdTwiceInOneDeliveryCreatesOne]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSameItemIdTwiceInOneDeliveryCreatesOne]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSaveFailureRollsBackAndRejects]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSaveFailureRollsBackAndRejects]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSchlafCheckBeispieldateiWirdZuKartenTracker]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testSchlafCheckBeispieldateiWirdZuKartenTracker]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testStoreApplyRejectsUnknownOwnTrackerForGoalStage]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testStoreApplyRejectsUnknownOwnTrackerForGoalStage]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testStoreApplyResolvesExistingOwnTrackerForGoalStage]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testStoreApplyResolvesExistingOwnTrackerForGoalStage]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testTrackerWithoutGatewayRejected]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testTrackerWithoutGatewayRejected]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testWithdrawalKeepsAllLogsAndTracker]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testWithdrawalKeepsAllLogsAndTracker]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testWithdrawalOnlyTrackerIsApplied]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testWithdrawalOnlyTrackerIsApplied]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testWithdrawalReleasesCard]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerAnnahmeTests testWithdrawalReleasesCard]' passed (0.008 seconds).
+	 Executed 35 tests, with 0 failures (0 unexpected) in 1.133 (1.141) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testDayStartHourVerschiebtDenTag]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testDayStartHourVerschiebtDenTag]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testEnteredGleichFehlendeFulfilledRegel]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testEnteredGleichFehlendeFulfilledRegel]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerAendertStreakBeiGleichenEintraegen]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerAendertStreakBeiGleichenEintraegen]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerVorratBegrenztDasHeilen]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerVorratBegrenztDasHeilen]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testPaketRuecknahmeNimmtKarteUndTrackerZurueck]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testPaketRuecknahmeNimmtKarteUndTrackerZurueck]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testTypWirdAusDerLieferungUebernommen]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testTypWirdAusDerLieferungUebernommen]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testWirkungDerMittlerenStufeAendertDieSerie]' started.
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testWirkungDerMittlerenStufeAendertDieSerie]' passed (0.015 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.072 (0.074) seconds
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_boolean_showsCheckmark]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_boolean_showsCheckmark]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_counter_nilValueCountsAsOne]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_counter_nilValueCountsAsOne]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_counter_sumsValuesOfDay]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_counter_sumsValuesOfDay]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_counter_withDailyGoal_showsSumOfGoal]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_counter_withDailyGoal_showsSumOfGoal]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_cutoff18_logAfterMidnight_shiftedOnlyOnce]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_cutoff18_logAfterMidnight_shiftedOnlyOnce]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_cutoff18_logAt17_belongsToPreviousDay]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_cutoff18_logAt17_belongsToPreviousDay]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_cutoff18_logAt18_belongsToSameDay]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_cutoff18_logAt18_belongsToSameDay]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_dayWithOneLog_inResult]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_dayWithOneLog_inResult]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_dayWithoutAnyLog_notInResult]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_dayWithoutAnyLog_notInResult]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_emptyOrMissingNote_isNil]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_emptyOrMissingNote_isNil]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_hasActivity_existingConditionsUnchanged]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_hasActivity_existingConditionsUnchanged]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_hasActivity_nothing_false]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_hasActivity_nothing_false]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_hasActivity_onlyTrackerEntries_true]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_hasActivity_onlyTrackerEntries_true]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_inactiveTracker_notIncluded]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_inactiveTracker_notIncluded]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_levelTracker_noteEqualToLevelLabel_isNotShownAsNote]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_levelTracker_noteEqualToLevelLabel_isNotShownAsNote]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_levelTracker_showsLocalizedLevelLabel]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_levelTracker_showsLocalizedLevelLabel]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_levelTracker_unknownLevelId_showsNumber]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_levelTracker_unknownLevelId_showsNumber]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_localization_habitsAndNoEntry_DEandEN]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_localization_habitsAndNoEntry_DEandEN]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noAlcOnlyDay_notInResult]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noAlcOnlyDay_notInResult]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noAlcTracker_excluded]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noAlcTracker_excluded]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noteAndLatestTime_ofLatestLog]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noteAndLatestTime_ofLatestLog]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noTrackers_emptyResult]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_noTrackers_emptyResult]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_rowsSortedByDisplayOrder]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_rowsSortedByDisplayOrder]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_timestampAssignment_logAt17_belongsToSameDay]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_timestampAssignment_logAt17_belongsToSameDay]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_trackerWithoutLog_emptyRowWhenOtherTrackerHasEntry]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests test_trackerWithoutLog_emptyRowWhenOtherTrackerHasEntry]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testMoodDisplayUnchanged]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testMoodDisplayUnchanged]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupAcrossMonthBoundary]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupAcrossMonthBoundary]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupNilOnImpulseDay]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupNilOnImpulseDay]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupNilOutsideRange]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupNilOutsideRange]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupNilWithoutFrame]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupNilWithoutFrame]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupReturnsTextOnQuestionDay]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testQuestionLookupReturnsTextOnQuestionDay]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testRowCarriesChallengeItemId]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testRowCarriesChallengeItemId]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteDisplaysNOfFive]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteDisplaysNOfFive]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteLatestLogOfDayWins]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteLatestLogOfDayWins]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteNoteIsFreeNote]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteNoteIsFreeNote]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteWithoutNoteHasNoNote]' started.
+Test Case '-[LeanHealthTimerTests.TrackerDayEntriesTests testSkalaKarteWithoutNoteHasNoNote]' passed (0.006 seconds).
+	 Executed 36 tests, with 0 failures (0 unexpected) in 0.106 (0.112) seconds
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakConsecutiveDays]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakConsecutiveDays]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakNoLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakNoLogs]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakWithTodayLog]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakWithTodayLog]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAllPresetsExist]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAllPresetsExist]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAnlegenIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAnlegenIstSofortGespeichert]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakAfterRelapse]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakAfterRelapse]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakNoLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakNoLogs]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateSaboteurTracker]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateSaboteurTracker]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateTracker]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateTracker]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAfterCutoff]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAfterCutoff]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAtCutoff]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAtCutoff]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourBeforeCutoff]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourBeforeCutoff]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentTimestamp]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentTimestamp]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDeleteTrackerCascadesLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDeleteTrackerCascadesLogs]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLoeschenIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLoeschenIstSofortGespeichert]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntry]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntry]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryDefaultsToNow]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryDefaultsToNow]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryWithCustomTimestamp]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryWithCustomTimestamp]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithNote]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithNote]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithTrigger]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithTrigger]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionInvalid]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionInvalid]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionToLevelId]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionToLevelId]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMoodPresetExists]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMoodPresetExists]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcLabelsLocalized]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcLabelsLocalized]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcTrackerCanLogAllLevels]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcTrackerCanLogAllLevels]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testPresetCreation]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testPresetCreation]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueEasy]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueEasy]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueFallbackNoLevels]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueFallbackNoLevels]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueSteady]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueSteady]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueWild]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueWild]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeSetToMidnight]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeSetToMidnight]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDisplayOrderCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDisplayOrderCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerEffectiveDayAssignmentParsesCorrectly]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerEffectiveDayAssignmentParsesCorrectly]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasDisplayOrderProperty]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasDisplayOrderProperty]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasLogLevelMethod]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasLogLevelMethod]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeDisabled]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeDisabled]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueEasy]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueEasy]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueSteady]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueSteady]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueWild]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueWild]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelsCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelsCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerCreateFromPreset]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerCreateFromPreset]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerIsLoggedToday]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerIsLoggedToday]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerQuickLog]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerQuickLog]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerTodayLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerTodayLogs]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackersSortByDisplayOrder]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackersSortByDisplayOrder]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerTodayLogProperty]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerTodayLogProperty]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' passed (0.005 seconds).
+	 Executed 50 tests, with 0 failures (0 unexpected) in 0.116 (0.124) seconds
+	 Executed 141 tests, with 0 failures (0 unexpected) in 1.450 (1.478) seconds
+	 Executed 141 tests, with 0 failures (0 unexpected) in 1.450 (1.478) seconds
+** TEST SUCCEEDED **

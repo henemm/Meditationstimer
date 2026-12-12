@@ -17,6 +17,7 @@ struct TranscriptInput {
     var log: [ClaudeApplyLogEntry] = []
     var diary: [SessionDiaryEntry] = []
     var streaks = TranscriptStreaks(meditation: .init(current: 0, longest: 0), workout: .init(current: 0, longest: 0))
+    var reminders: [SmartReminder]?   // #262: nil, wenn die Liste nicht lesbar war; blockiert die Abschrift nicht
     var unreadable = false
 }
 
@@ -52,7 +53,13 @@ enum TranscriptBuilder {
                                         workout: readStreak(StreakManager.workoutStreakKey, defaults))
         return TranscriptInput(sets: sets.list, presets: presets.list, claudeExercises: state.state.exercises,
                                log: state.state.log, diary: SessionDiary(defaults: defaults).entries(), streaks: streaks,
-                               unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+                               reminders: readReminders(defaults), unreadable: sets.unreadable || presets.unreadable || state.unreadable)
+    }
+
+    /// #262: fehlend oder leer ergibt `[]` (wie `SmartReminderEngine`), unlesbar nil.
+    private static func readReminders(_ defaults: UserDefaults) -> [SmartReminder]? {
+        guard let data = defaults.data(forKey: ClaudeStore.smartRemindersKey), !data.isEmpty else { return [] }
+        return try? JSONDecoder().decode([SmartReminder].self, from: data)
     }
 
     /// R22: fehlend oder unlesbar ergibt 0/0 und blockiert nicht.
@@ -74,8 +81,8 @@ enum TranscriptBuilder {
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
                       trackers: [Tracker]? = nil, challenges: [ClaudeStoredChallenge]? = nil, ended: [ClaudeEndedChallenge] = [],
-                      minutes: HabitSourceLoader.Minutes? = nil,
-                      withoutHabits: Bool = false, calendar: Calendar = .current, now: Date) -> Data {
+                      minutes: HabitSourceLoader.Minutes? = nil, withoutHabits: Bool = false, reminders: [SmartReminder]? = nil,
+                      calendar: Calendar = .current, now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -94,7 +101,10 @@ enum TranscriptBuilder {
             "history": ["sessions": sessions(diary, programs: ids(programs), breaths: ids(breaths), now: now),
                         "streaks": ["meditation": streak(streaks.meditation), "workout": streak(streaks.workout)]],
         ]
-        guard let trackers else { return encode(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
+        // #262: Erinnerungen haengen nicht an den Gewohnheiten; diese sagen nur, wie die Karte heisst, an die erinnert wird.
+        let known = ReminderTranscript.Known(programs: ids(programs), breaths: ids(breaths), trackers: trackers ?? [])
+        root["reminders"] = reminders.map { ReminderTranscript.items($0, known: known, calendar: calendar) }
+        guard let trackers else { return encodeLast(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
         let plans = HabitTranscript.reportable(challenges ?? [], now: now, calendar: calendar)
         let listed = HabitTranscript.challenges(plans, ended: ended, trackers: trackers, minutes: minutes, now: now, calendar: calendar)
         func items(_ window: Int) -> [Item] {
@@ -114,7 +124,13 @@ enum TranscriptBuilder {
         root["trackers"] = nil   // passt es auch ohne Tage nicht, gehen Meditation und Workout allein hinaus
         root["challenges"] = nil
         root["shortened"] = shortened(items(0).isEmpty ? nil : "trackers", listed.isEmpty ? nil : "challenges")
-        return encode(root)
+        return encodeLast(root)
+    }
+
+    /// Letzte Stufe (#262): Ist es auch ohne Gewohnheiten und Plaene zu gross, entfallen die Erinnerungen.
+    private static func encodeLast(_ root: Item) -> Data {
+        let data = encode(root)
+        return data.count < maxBytes ? data : encode(root.filter { $0.key != "reminders" })
     }
 
     /// #267 AC-19: Vermerk, der genau das Fehlende nennt; nil = ungekuerzt.

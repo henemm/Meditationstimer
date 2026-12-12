@@ -170,3 +170,26 @@ Spec `docs/specs/fast/feat-262-kettenprobe-abschluss.md` automatisch freigegeben
 - **Simulator-Speicher:** `~/Library/Developer/CoreSimulator/Devices/<UDID>/data/Library/Application Support/PRBPosterExtensionDataStore`, am 2026-12-11 1,5 GB.
 - **`Tests/release/*.sh` laufen nicht in der automatischen Prüfung**, nur von Hand; neue Testdateien in die Liste von `test-234-sprache.sh` eintragen. Dort darf das Wort für den Einspeiseweg auch in Kommentaren nicht stehen.
 - **An den Tech Lead:** Feste Testzahl möglichst früh ausliefern, weil #267 (iMac, w6F) darauf aufsetzt.
+
+### Funde der Proben Erinnerungen und Paare (2026-12-11, nicht behoben, Entscheidung beim PO)
+1. **Erinnerungsschalter auf frischem Gerät gesperrt:** `SmartRemindersView.swift:58` sperrt den Schalter, bis alle Rechte da sind; die App fragt nach Mitteilungen aber erst nach dem Umlegen (`:60-63`, `:295`). Am Code belegt, nicht nachgestellt. Die Probe löst die Frage über `uitest-notifications-diag` aus; AC-5 belegt den Weg nach einer Neuinstallation also nicht (Abkürzung, gehört in den Abschlusskommentar).
+2. **30-Tage-Plan macht „Heute“ breiter als der Bildschirm:** Die Punktereihe (`ChallengeTodayCard.swift:390-395`) bricht nicht um. Beleg: `kettenprobe-paare-bilder.png`, obere Reihe, 6. Bild.
+3. **Falscher Text bei Erinnerungen an eine Karte:** „Schlaf-Check“ zeigt „… keine Meditation“ (`SmartReminder.description` kennt nur Meditation, Workout, NoAlc). Beleg: dieselbe Tafel, 3. Bild.
+4. **AC-17, Erinnerungen fehlen in der Abschrift:** Die Form ist freigegeben (`openspec/specs/integrations/claude-erinnerung.md`, Abschnitt 3), der Dienst nimmt sie an, die App schickte sie nie. #267 hatte sie ausdrücklich hierher verwiesen; in #262 ergänzt (`ReminderTranscript.swift`). Stufenpläne meldet die App seit #267 D3 (932e7cd); die Probe prüft sie in `show` und `overview` (Lesen-Klasse, 63094035). Selbstfüllende Karten folgen mit #267 D4.
+
+### Vorgabe Tech Lead (2026-12-11, nach 11:47 MEZ)
+- #267 D2 ist auf main (0a2602d), D3 folgt. Die zwei vollen Läufe auf 0017996 nicht neu beginnen, zu Ende bringen, im Abschluss den Stand nennen, ausliefern.
+- #230 bleibt offen, bis ein vollständiger Lauf aller Klassen (heute sieben) auf dem gemeinsamen Endstand nach #262 und #267 D3 grün ist; Bescheid kommt vom Tech Lead. Derselbe Lauf ist Eingangsbedingung von S14 (#241).
+
+### Volle Läufe auf 0017996 (2026-12-11): Lauf 1 grün (40/40), Lauf 2 rot (39/40)
+- Rot: `KettenprobePaareUITests/testAC09_Meditationen`, „s4-zazen-25.json: Info-Knopf fehlt“. Kein App-Fehler: Das Video zeigt „Zazen 25“ ganz unten, der Info-Knopf liegt unter der Reiterleiste. `scrollTo` (`KetteMeditationHilfe.swift:273`) wischt dann mit vollem Schwung nach oben, überspringt die Zeile und sucht nur in eine Richtung weiter bis zum Listenende. Ob es trifft, hängt vom Schwung ab, deshalb nur im zweiten Lauf.
+- Folge: Helfer der Probe robust machen, Hauptstand (#267 D2) zusammenführen, danach zwei neue volle Läufe hintereinander (AC-9b).
+- Absprache mit dem Tech Lead (2026-12-11, gegen 17 Uhr MEZ): Mit den zwei neuen Durchgängen auf #267 D3 warten, längstens bis 19:30 Uhr MEZ, sonst ohne D3 starten. Laufen beide auf dem Stand mit D3 über alle Klassen einschließlich Rückweg (`RueckwegGewohnheitenUITests`), zählen sie zugleich als Abschlusslauf von #230. Zwischen den Klassen Sperren kurz freigeben (Restock).
+
+
+### Reparatur und D3 (2026-12-11, gegen 19 Uhr MEZ)
+- Roll-Helfer: `override func scrollTo` in `KettenprobeUITestCase.swift` (cd620ce0), dosierte Schritte mit `.slow`, sucht in beide Richtungen; rot/grün in `docs/artifacts/s13-kettenprobe-abschluss-262/test-red-scroll.txt` und `green-scroll.txt`; `testAC09_Meditationen` dreimal grün.
+- #267 D3 zusammengeführt (6b09100c): `reminders` geht auch ohne Gewohnheiten und in der Nachsendung nach 400 mit; bei Platzmangel fallen zuerst Gewohnheiten und Pläne (mit `shortened`), erst danach die Erinnerungen.
+- `kettenprobe.sh` wartet `KETTE_LUECKE_S` (60 s) zwischen zwei Klassen, damit andere Projekte die Sperren bekommen (9f6b53aa). `RueckwegGewohnheitenUITests` (8) läuft nur mit Angabe; die vollen Durchgänge hängen sie ausdrücklich an.
+- Tech Lead: #267 bekommt noch D4 (selbstfüllende Karten, ändert App-Code). Die zwei Durchgänge gelten für #262; ob sie zugleich Abschlusslauf von #230 sind, entscheidet der Tech Lead nach D4. #230 nur auf seinen Bescheid schließen.
+- Geänderte Erinnerungen lösen kein eigenes Senden aus, sie gehen beim nächsten Anlass mit (App-Start, Vordergrund). Nicht gebaut.

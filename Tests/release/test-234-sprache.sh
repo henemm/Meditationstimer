@@ -33,6 +33,11 @@ FILES=(
   KettenprobeMeditationUITests.swift
   KettenprobeWorkoutUITests.swift
   KettenprobeGewohnheitenUITests.swift
+  # #262: Schnitt 4 der Kettenprobe
+  KettenprobeErinnerungenUITests.swift
+  KettenprobePaareUITests.swift
+  KettenprobeLesenUITests.swift
+  KettenprobeLoeschenUITests.swift
   # #229 Runde 3 (AC-17): die fünf dort genannten Dateien
   ChallengeQuelleUITests.swift
   MeditationSatzUITests.swift

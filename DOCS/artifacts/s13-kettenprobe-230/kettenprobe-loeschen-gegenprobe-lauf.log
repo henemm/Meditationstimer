@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobeLoeschenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-11 04:54:54 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 04:54:54 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+   → Mitteilungsdienst bereit nach 15 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteGewohnheitenBleibenWeg]' started.
+2026-12-11 05:55:19.038 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:56:22.301 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLoeschenUITests.swift:127: error: -[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteGewohnheitenBleibenWeg] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Wie erholt bist du aufgewacht?")") - challengeQuestionText an challengeCard_card-claude.schlaf-check-vvzdq5
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteGewohnheitenBleibenWeg]' failed (124.754 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteMeditationBleibtWeg]' started.
+2026-12-11 05:57:23.608 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:58:25.334 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLoeschenUITests.swift:68: error: -[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteMeditationBleibtWeg] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.")") - Beschreibung
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteMeditationBleibtWeg]' failed (97.301 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschtesProgrammBleibtWeg]' started.
+2026-12-11 05:59:00.908 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:00:02.875 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:00:37.133 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLoeschenUITests.swift:98: error: -[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschtesProgrammBleibtWeg] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Kraft ohne Geräte in drei Teilen.")") - Beschreibung
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschtesProgrammBleibtWeg]' failed (130.636 seconds).
+Test Suite 'KettenprobeLoeschenUITests' failed at 2026-12-11 06:01:11.526.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 06:01:11.526.
+Test Suite 'Selected tests' failed at 2026-12-11 06:01:11.527.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-11 05:55:19.038 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:56:22.301 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLoeschenUITests.swift:127: error: -[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteGewohnheitenBleibenWeg] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Wie erholt bist du aufgewacht?")") - challengeQuestionText an challengeCard_card-claude.schlaf-check-vvzdq5
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteGewohnheitenBleibenWeg]' failed (124.754 seconds).
+2026-12-11 05:57:23.608 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:58:25.334 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLoeschenUITests.swift:68: error: -[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteMeditationBleibtWeg] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.")") - Beschreibung
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschteMeditationBleibtWeg]' failed (97.301 seconds).
+2026-12-11 05:59:00.908 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:00:02.875 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:00:37.133 xcodebuild[82634:80612825] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeLoeschenUITests.swift:98: error: -[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschtesProgrammBleibtWeg] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Kraft ohne Geräte in drei Teilen.")") - Beschreibung
+Test Case '-[LeanHealthTimerUITests.KettenprobeLoeschenUITests testN4_GeloeschtesProgrammBleibtWeg]' failed (130.636 seconds).
+Test Suite 'KettenprobeLoeschenUITests' failed at 2026-12-11 06:01:11.526.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 06:01:11.526.
+Test Suite 'Selected tests' failed at 2026-12-11 06:01:11.527.
+
