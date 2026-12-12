@@ -1,6 +1,7 @@
 # Plan des Gerätelaufs (#241, S14)
 
-Spec: `DOCS/specs/features/feature-241-probe-im-betrieb.md` (AC-3, AC-4, AC-5, AC-8). Protokoll nach
+Spec: `DOCS/specs/features/feature-241-probe-im-betrieb.md` (AC-3, AC-4, AC-5, AC-8), Nachträge
+`DOCS/specs/fast/feat-241-nachtraege.md` (AC-5, AC-6). Protokoll nach
 `DOCS/probe/protokoll-vorlage.md`. Sätze nach `DOCS/probe/auftragsliste.md`.
 
 Harte Grenzen (gelten für jeden Schritt):
@@ -21,6 +22,16 @@ Tech Lead (D14) – #267 D4“ an #267. Diese Punkte sind erwartete Ergebnisse b
 3. **Nachholen nach Netzfehler erst beim nächsten Anstoß oder Öffnen der App:** Schlägt eine Meldung wegen fehlenden Netzes fehl, ist sie erst nach dem nächsten Anstoß oder dem nächsten Öffnen der App am Dienst; bisher nur Unit-geprüft. Bis dahin fehlt sie erwartet in `history`.
 4. **Health bisher nur im Simulator belegt:** verweigerte Berechtigung und echte Gerätedaten sind ungeprüft, darum im Lauf ausdrücklich mit ansehen (Schritt „Health am Gerät“). Aus der Gegenprüfung (nur gelesen, ungeprüft): Liefert Health bei verweigerter Berechtigung leere Ergebnisse statt eines Fehlers, würde vermutlich 0 statt „unbekannt“ gemeldet.
 
+## Vorbedingungen
+
+Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 07:59 CET auf Code 055aad25388d46bc4b58bdefc1cbd1738ea5db4c, mit D4 (27f2286); ohne Gerät und ohne
+Hennings Konto, am Betrieb nur `GET /health`. Ergebnis: mindestens eine offen.
+
+- **Apple-Konto in Xcode:** Apple-Konto in Xcode fehlt (offene Vorbedingung; Xcode > Einstellungen > Accounts, nur Henning)
+- **Archiv für das Gerät:** nicht signierbar: kein passendes Profil lokal, neue Profile holt Xcode nur mit Apple-Konto (Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the HealthKit capability. (in target 'Lean Health Timer' from project 'Meditationstimer'); Protokoll build/probe/archiv.log)
+- **Dienst im Betrieb:** `GET https://habits.henemm.com/health` → Status 200
+- **Anmeldung an der Verbindung:** beschrieben (Abschnitt „Anmeldung an der Verbindung“)
+
 ## Eingangsprüfung
 
 Alle Punkte müssen erfüllt sein, bevor Henning gefragt wird. Fehlt einer, bleibt der Lauf bei „vorbereitet, wartet“.
@@ -31,7 +42,10 @@ Alle Punkte müssen erfüllt sein, bevor Henning gefragt wird. Fehlt einer, blei
    - voller Lauf aller Kettenprobe-Klassen (`Scripts/kettenprobe.sh` ohne Angabe) auf dem Stand mit D4 grün.
 2. Lokaler Lauf `Scripts/probe-auftraege.sh` liegt vor: jeder Satz der Auftragsliste mit Aufruf und Ergebnis im Protokoll, Budget-Satz als erwartete Ablehnung (AC-2).
 3. Dienst-Stand: `/health` antwortet, Image-Kennzeichen notiert. Direkt vor dem Lauf erneut prüfen (der Dienst kann mit D4/D5 neu ausgerollt sein).
-4. Gerätebuild gebaut und Signatur geprüft (vor Hennings Wort, ohne Gerät). Installation folgt erst nach seinem Wort.
+   Die Stand-Zeile des lokalen Protokolls (`DOCS/probe/protokoll-lokal.md`, erste Zeile nach dem Titel) nennt den Fingerabdruck,
+   gegen den Schritt 1 den Betrieb prüft.
+4. Gerätebuild gebaut und Signatur geprüft (vor Hennings Wort, ohne Gerät): `Scripts/probe-vorbedingungen.sh`, Ergebnis im
+   Abschnitt Vorbedingungen. Installation folgt erst nach seinem Wort.
 5. Connector vorbereitet: `claude mcp add --transport http healthy-habits https://habits.henemm.com/mcp` (Anmeldung erst im Lauf).
 6. Sperren: `Scripts/probe-auftraege.sh` und `Scripts/kettenprobe.sh` nehmen die rechnerweiten Sperren `/tmp/heavy-build.lock` und `/tmp/loose-ends-testlauf.lock` selbst und lösen sie am Ende; dort nichts von Hand nehmen. Nur schwere Schritte ohne eigenes Skript (Gerätebuild mit `xcodebuild`) nehmen beide Sperren vorher von Hand per `mkdir` und lösen sie danach per `rmdir`, nachrangig hinter #267.
 
@@ -50,13 +64,51 @@ Alles andere ist nach der Rücknahme weg: Meditation, Workout, Übung und Erinne
 
 Budget vorher prüfen: `overview` im Betrieb lesen; höchstens 6 aktive Claude-Erinnerungen (harte Sperre), höchstens 2 Gewohnheiten im Aufbau (Hinweis). Liegt der Bestand an der Grenze, die Satzauswahl zuschneiden.
 
+## Handgriffe
+
+Was Henning im Lauf selbst tut (alles andere macht Claude Code):
+
+1. Das Wort „jetzt ist ein Test möglich“ geben und das iPhone entsperrt, mit Ton (Stummschalter aus, Lautstärke mittel) und Kopfhörer ab bereitlegen.
+2. Sign in with Apple im Browser zweimal bestätigen: für das Lesen der Werkzeugliste (Schritt 1) und für Claude Code (siehe Anmeldung an der Verbindung).
+3. Die Installation des Gerätebuilds am iPhone zulassen (nur falls iOS danach fragt).
+4. Die Mitteilung der Probe-Erinnerung abwarten, ein Bildschirmfoto des Sperrbildschirms machen und die Mitteilung antippen.
+5. Die Meditation bei gesperrtem Bildschirm laufen lassen, dabei ein Bildschirmfoto des Sperrbildschirms machen und sagen, ob Glocke am Anfang und Schlussgong zu hören waren.
+6. Das Workout der Probe abspielen (1 bis 2 Minuten).
+7. Die Probe-Karte beantworten und die App sofort verlassen.
+8. Am Ende das Ende des Laufs bestätigen (Reste wie in der Vorabliste).
+
+Gesamtdauer: etwa 35 Minuten, davon etwa 20 Minuten mit dem iPhone in der Hand (Wartezeit bis zur Mitteilung höchstens 10 Minuten).
+
+## Kriterien
+
+Messbar, je Kriterium ein Beleg im Protokoll; ein verfehltes Kriterium ist ein Befund:
+
+- **Fingerabdruck:** der im Betrieb gelesene Fingerabdruck (Schritt 1) ist Zeichen für Zeichen gleich dem der Stand-Zeile von `DOCS/probe/protokoll-lokal.md`.
+- **Mitteilung:** erscheint zur gesetzten Uhrzeit ± 1 Minute (Zeit der Mitteilung im Bildschirmfoto gegen die Uhrzeit im Aufruf) und öffnet beim Antippen genau die Meditation der Probe.
+- **Sperrbildschirm:** zeigt während der Meditation Abschnitt und Restzeit (Titel des laufenden Abschnitts und die ablaufende Restzeit im Bildschirmfoto).
+- **Ton:** Glocke am Anfang und Schlussgong hörbar (Henning bestätigt beides; fehlt eins, ist das ein Befund).
+
+## Anmeldung an der Verbindung
+
+`/mcp` im Betrieb verlangt eine Anmeldung (Bearer aus OAuth, `server/src/auth.ts`); ohne sie ist weder die Werkzeugliste noch ein Werkzeug lesbar.
+
+1. Werkzeugliste für den Fingerabdruck: MCP Inspector (`npx @modelcontextprotocol/inspector`, Transport Streamable HTTP, Adresse
+   `https://habits.henemm.com/mcp`) verbinden; die Anmeldung öffnet den Browser, Henning bestätigt Sign in with Apple. Danach
+   `tools/list` abrufen und die Antwort mit den `instructions` aus der Initialisierung als `{"instructions": "…", "tools": […]}` in
+   eine Datei außerhalb des Repos sichern (keine Zugangsdaten darin), dann `node server/test/probe/fingerabdruck.ts <datei>`.
+2. Claude Code: Connector `healthy-habits` (siehe Eingangsprüfung 5) mit `/mcp` anmelden; der Browser öffnet die Anmeldung des
+   Dienstes, Henning bestätigt Sign in with Apple. Erfolgreich, wenn `overview` antwortet.
+3. Keine Zugangsdaten, Kennungen von Konto oder Gerät notieren. Beide Anmeldungen bleiben bestehen und sind widerrufbar.
+4. Scheitert die Anmeldung: Alternative aus der Spec (Lieferung per Skript wie in S13); AC-4 entfällt dann für den Teil
+   „Modell baut den Aufruf im Betrieb“ und wird im Protokoll so vermerkt. Ohne gelesene Werkzeugliste gilt Schritt 1 als Abweichung.
+
 ## Schritte
 
 Alle Zeiten in Ortszeit mit Zone ins Protokoll. Installation und erster Satz folgen in derselben Nachricht nach Hennings Wort.
 
-1. `overview` lesen und als **Stand vorher** sichern (Zahlen je Art und Herkunft).
-2. Gerätebuild installieren.
-3. Claude Code mit dem Connector anmelden (Sign in with Apple durch Henning). Scheitert die Anmeldung: Alternative aus der Spec (Lieferung per Skript wie in S13); AC-4 entfällt dann für den Teil „Modell baut den Aufruf im Betrieb“ und wird im Protokoll so vermerkt.
+1. Vergleich des Fingerabdrucks (vor allem anderen, direkt nach der Anmeldung an der Verbindung): Werkzeugliste und INSTRUCTIONS im Betrieb lesen, Fingerabdruck mit `server/test/probe/fingerabdruck.ts` bilden und mit der Stand-Zeile von `DOCS/probe/protokoll-lokal.md` vergleichen; bei Abweichung Abbruch des Laufs (nichts installieren, nichts liefern; Befund mit beiden Werten).
+2. `overview` lesen und als **Stand vorher** sichern (Zahlen je Art und Herkunft).
+3. Gerätebuild installieren (das Archiv aus den Vorbedingungen).
 4. Die 4 bis 5 Sätze in Alltagssprache an Claude Code geben, alle in **einem Paket**:
    - Meditation: kurze Morgenmeditation mit Leitsatz, 1 bis 2 Minuten (wie Satz 1).
    - Workout: kurzes Programm mit eigener Übung, 1 bis 2 Minuten (wie Satz 3).
