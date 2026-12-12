@@ -210,7 +210,8 @@ Protokoll (Vorlage `DOCS/probe/protokoll-vorlage.md`) samt Stand-Zeile (Code, `s
 Dienstbeschreibung); nimmt und löst die rechnerweiten Sperren selbst.
 `Scripts/probe-vorbedingungen.sh` prüft ohne Gerät und ohne Hennings Konto die Vorbedingungen des Gerätelaufs
 (Apple-Konto in Xcode, signierbares Archiv, `GET /health` im Betrieb, Anmeldung beschrieben) und schreibt das Ergebnis
-in den Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` (#241).
+in den Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` (#241); mit `PROBE_BAU_RECHNER` und `PROBE_BAU_QUELLE`
+(beide) gelten Konto und Archiv als vom Bau-Rechner bestätigt, lokal wird dann nichts gebaut.
 `Scripts/release-test-lauf.sh <Release-Shelltest>` führt einen Test aus `Tests/release/` aus und hängt eine
 Zeile `Executed N tests, with M failures` an, damit das Qualitätstor die Ausgabe erkennt (#241).
 
