@@ -1,0 +1,30 @@
+│ OK   Selbsttest: vollständige Liste wird angenommen
+│ OK   Selbsttest: fehlende Pflichtart wird abgelehnt (karte-note genannt)
+│ OK   Selbsttest: nicht existierendes Quellpaar wird abgelehnt
+│ OK   Selbsttest: fehlende Liste wird abgelehnt
+│ OK   Auftragsliste DOCS/probe/auftragsliste.md vollständig, alle Quellpaare vorhanden
+│   14 Sätze, 14 von 14 Pflicht-Lieferarten
+│ OK   Protokollvorlage: Feld Satz
+│ OK   Protokollvorlage: Feld Gebauter Aufruf
+│ OK   Protokollvorlage: Feld Ergebnis
+│ OK   Protokollvorlage: Feld Zeitpunkt
+│ OK   Protokollvorlage: Feld Wirkung
+│ OK   Protokollvorlage: Feld Beleg
+│ OK   Protokollvorlage: Feld Befund
+│ OK   Protokollvorlage: Zeitpunkt in Ortszeit mit Zone
+│ OK   Gerätelauf: Abschnitt ## Eingangsprüfung
+│ OK   Gerätelauf: Abschnitt ## Vorabliste
+│ OK   Gerätelauf: Abschnitt ## Schritte
+│ OK   Gerätelauf: Abschnitt ## Zusatzprüfungen
+│ OK   Gerätelauf: Abschnitt ## Rücknahme
+│ OK   Gerätelauf: Abschnitt ## Vergleich overview
+│ OK   Prüfskript ausführbar
+│ OK   Prüfskript: mkdir /tmp/heavy-build.lock
+│ OK   Prüfskript: rmdir /tmp/heavy-build.lock
+│ OK   Prüfskript: mkdir /tmp/loose-ends-testlauf.lock
+│ OK   Prüfskript: rmdir /tmp/loose-ends-testlauf.lock
+│ OK   Prüfskript: Versand per /test/tool
+│ ALLE PRÜFUNGEN BESTANDEN
+
+Zusammenfassung (Tests/release/test-241-probe.sh, Exit 0): 25 OK, 0 FAIL
+Executed 25 tests, with 0 failures

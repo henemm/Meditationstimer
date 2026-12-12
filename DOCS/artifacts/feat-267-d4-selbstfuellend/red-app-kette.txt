@@ -1,0 +1,84 @@
+#267 D4, rote Kettenproben, 11.12.2026, iPhone 17 Pro, iOS 27.2, je ein Einzellauf ueber Scripts/kettenprobe.sh ohne Wiederholung
+Wegwerf-Kopie des Worktrees: App 2c1a0de mit leeren Platzhaltern der Schnittstelle (ohne Wirkung), Dienst 2c1a0de (ohne goalsMissing). Gefiltert, lange Zeilen gekuerzt.
+
+=== testSelbstfuellendeKarteStehtOhneNeustartImRueckblick (19:11 CET) ===
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSelbstfuellendeKarteStehtOhneNeustartImRueckblick]' started.
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:727: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSelbstfuellendeKarteStehtOhneNeustartImRueckblick] : failed - Vor der Einheit zeigt der Rueckblick die Karte nicht leer mit 0 von 3:
+history.trackers hat keine Zeile claude.minute-stille-rueckweg-7c6kem, vorhanden: []
+history.trackers: Optional(<__NSArray0 0x2222a37a0>(
+
+)
+)
+    t =   173.46s Tear Down
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSelbstfuellendeKarteStehtOhneNeustartImRueckblick]' failed (192.598 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 192.598 (192.600) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 192.598 (192.600) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 192.598 (192.609) seconds
+** TEST FAILED **
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Exit 1
+
+=== testAbschlussMitZielStufeAmEndeUndOhneErledigung (19:17 CET) ===
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAbschlussMitZielStufeAmEndeUndOhneErledigung]' started.
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:805: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAbschlussMitZielStufeAmEndeUndOhneErledigung] : failed - history zeigt den Abschluss nicht wie erwartet:
+Plan A, Tag 1: Ziel-Stufe noch nicht begonnen (AC-24):
+claude.feldweg-mit-ziel-mypwq8.goalsMissing: fehlt (erwartet [["stage": 1, "reason": "notStarted"]])
+history.challenges: Optional(<__NSArrayI 0x10a71bf00>(
+{
+    completed = 1;
+    counts =     {
+        done = 1;
+        "made_up" = 0;
+        open = 0;
+        skipped = 0;
+    };
+    day = 2;
+    extendedBy = 0;
+    goals =     (
+                {
+            met = 1;
+            of = 1;
+            stage = 1;
+        }
+    );
+    id = "claude.feldweg-mit-ziel-mypwq8";
+    notes =     (
+                {
+            date = "2026-12-11";
+            impulse = "Geh heute den langen Weg am Feld entlang.";
+            note = "Ganz hinten am Zaun";
+        }
+    );
+    startDate = "2026-12-11";
+    title = "Feldweg mit Ziel";
+    totalDays = 2;
+},
+{
+    completed = 1;
+    counts =     {
+        done = 0;
+        "made_up" = 0;
+        open = 0;
+        skipped = 2;
+    };
+    day = 2;
+    extendedBy = 0;
+    id = "claude.feldweg-ohne-erledigung-5mgx7h";
+    notes =     (
+    );
+    startDate = "2026-12-11";
+    title = "Feldweg ohne Erledigung";
+    totalDays = 2;
+}
+)
+)
+    t =   248.05s Tear Down
+Test Case '-[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAbschlussMitZielStufeAmEndeUndOhneErledigung]' failed (261.863 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 261.863 (261.865) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 261.863 (261.865) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 261.863 (261.866) seconds
+** TEST FAILED **
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Exit 1

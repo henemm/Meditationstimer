@@ -1,0 +1,5 @@
+Stand: 9d94560e8a1f3f88e4d79beaff20146d785eabca (Zweig feat/267-d4-selbstfuellend, inhaltsgleich mit main 27f22863fcb817d97f978d07e37977965b708a02 = ausgelieferter Stand #267 D4); voller Lauf 2026-12-11 23:28:56 bis 2026-12-12 01:56:09 MEZ, iMac, iPhone 17 Pro iOS 27.2; Klasse KettenprobeWorkoutUITests; Datei kettenprobe-workout-dienst.log (Rohprotokoll, unverändert ab Zeile 2)
+Postgres on 127.0.0.1:58325, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.S7f0iQRpyZ
+2026-12-11T23:47:12.028Z listening
+2026-12-11T23:47:12.054Z migrated
+KETTE_URL=http://127.0.0.1:58326

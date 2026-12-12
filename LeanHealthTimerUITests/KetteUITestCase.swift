@@ -107,7 +107,8 @@ class KetteUITestCase: XCTestCase {
     }
 
     /// #233 (AC-G-39): Aufbau raeumt alle Paar-Kennungen auf (eine Ruecknahme aus den Paaren, frischer Speicher), damit ein
-    /// abgebrochener Lauf den naechsten nicht rot faerbt (Challenge-Rahmen ueberstehen `uitest-reset-store`).
+    /// abgebrochener Lauf den naechsten nicht rot faerbt. `uitest-reset-store` leert auch die UserDefaults mit den Lieferungen (#229
+    /// Runde 4); die Ruecknahme belegt den Weg ueber eine Lieferung und plant dabei gelieferte Erinnerungen ab.
     func withdrawAllPairs() {
         let json = ChainDelivery.withdrawalOfAllPairsJSON()
         guard !json.isEmpty else { return XCTFail("Ruecknahme aller Paare laesst sich nicht bauen") }
@@ -132,9 +133,9 @@ class KetteUITestCase: XCTestCase {
 
     override func tearDown() {
         // Wegwerf-Speicher leeren, damit keine Karte in spaetere Tests (anderer Klassen mit uitest-disk-store) ragt.
-        // Challenge-Rahmen liegen nicht im Wegwerf-Speicher (Ablage `claudeChallenges`, uebersteht `uitest-reset-store`); die Paare
-        // tragen feste itemIds, und dieselbe Fassung noch einmal waere "ohne Wirkung". Deshalb nimmt der Abbau jede in diesem Test
-        // gelieferte Challenge zurueck (Muster wie ChallengeStufenUITests), sonst haengt jeder Test am Vortest.
+        // Challenge-Rahmen liegen nicht im Wegwerf-Speicher, sondern in den UserDefaults (Ablage `claudeChallenges`); seit #229
+        // Runde 4 leert `uitest-reset-store` auch diese. Die Ruecknahme jeder in diesem Test gelieferten Challenge bleibt, weil
+        // nicht jede spaetere Klasse mit `uitest-reset-store` startet (Muster wie ChallengeStufenUITests).
         withdrawDelivered(always: true)
         if healthGrantedInThisTest {
             app.resetAuthorizationStatus(for: .health)

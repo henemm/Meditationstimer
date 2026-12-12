@@ -271,4 +271,55 @@ final class ClaudeWiringTests: XCTestCase {
             }
         }
     }
+
+    // MARK: Zuruecksetzen vor einem UI-Test (#229 Runde 4, AC-2)
+
+    /// Verhalten: `uitest-reset-store` leert die UserDefaults nur im Debug-Bau und nur zusammen mit `enable-testing`, mit und ohne
+    /// Kettenprobe; in jeder anderen Kombination bleibt alles unveraendert. Der Schluesselbund-Eintrag wird nur in der Kettenprobe
+    /// angefasst (geloescht), nie der echte.
+    func testZuruecksetzenNurImTestmodusUndSchluesselbundNurInDerProbe() throws {
+        let umgebungen: [(name: String, env: [String: String], gueltig: Bool)] = [
+            ("Probe-Adresse", umgebung(probe), true), ("fremde Adresse", umgebung("https://habits.henemm.com"), false),
+            ("ohne Adresse", [:], false),
+        ]
+        for debugBuild in [true, false] {
+            for test in [true, false] {
+                for reset in [true, false] {
+                    for dienst in [true, false] {
+                        for (name, env, gueltig) in umgebungen {
+                            let arguments = ["app"] + (test ? ["enable-testing"] : []) + (reset ? ["uitest-reset-store"] : [])
+                                + (dienst ? ["uitest-service"] : [])
+                            let fall = "\(arguments), \(name), Debug-Bau \(debugBuild)"
+                            let defaults = freshDefaults()
+                            let domain = try XCTUnwrap(suiteNames.last)
+                            defaults.set("Rest", forKey: "claudeChallenges")
+                            defaults.set(7, forKey: "eigeneEinstellung")
+                            let schluesselbund = FakeKeychain.inMemory()
+
+                            ClaudeWiring.resetTestStateIfAsked(
+                                arguments: arguments, environment: env, defaults: defaults, domain: domain,
+                                probeStore: KeychainSessionStore(operations: schluesselbund, entry: KeychainSessionStore.probeEntry),
+                                debugBuild: debugBuild)
+
+                            let leer = debugBuild && test && reset
+                            XCTAssertEqual(defaults.string(forKey: "claudeChallenges"), leer ? nil : "Rest", fall)
+                            XCTAssertEqual(defaults.integer(forKey: "eigeneEinstellung"), leer ? 0 : 7, fall)
+                            XCTAssertEqual(schluesselbund.ops, leer && dienst && gueltig ? ["delete"] : [], fall)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Verhalten: Ohne Angabe gilt das Zuruecksetzen den UserDefaults der App und ihrer Kennung; geprueft wird nur, dass ein Aufruf
+    /// ohne `uitest-reset-store` dort nichts anfasst (der Test-Host ist die App selbst).
+    func testVorgabeFasstOhneZuruecksetzenNichtsAn() {
+        let key = "ClaudeWiringTests.vorgabe"
+        UserDefaults.standard.set("da", forKey: key)
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        ClaudeWiring.resetTestStateIfAsked(arguments: beide, environment: umgebung(probe))
+        ClaudeWiring.resetTestStateIfAsked(arguments: ["uitest-reset-store", "uitest-service"], environment: umgebung(probe))
+        XCTAssertEqual(UserDefaults.standard.string(forKey: key), "da")
+    }
 }

@@ -36,7 +36,7 @@ struct Meditationstimer_iOSApp: App {
 
     init() {
         #if DEBUG
-        ClaudeWiring.resetTestServiceIfAsked(arguments: CommandLine.arguments, environment: ProcessInfo.processInfo.environment)
+        ClaudeWiring.resetTestStateIfAsked(arguments: CommandLine.arguments, environment: ProcessInfo.processInfo.environment)
         #endif
         modelContainer = Self.makeModelContainer()
         Self.sharedModelContainer = modelContainer
@@ -58,7 +58,7 @@ struct Meditationstimer_iOSApp: App {
 
     /// Builds the SwiftData container. DEBUG-only UI-test switches:
     /// `uitest-disk-store` (separate on-disk store, wins over in-memory of `enable-testing`),
-    /// `uitest-reset-store` (deletes that store's files before opening).
+    /// `uitest-reset-store` (deletes that store's files before opening; UserDefaults: `ClaudeWiring.resetTestStateIfAsked`).
     private static func makeModelContainer() -> ModelContainer {
         #if DEBUG
         let args = CommandLine.arguments

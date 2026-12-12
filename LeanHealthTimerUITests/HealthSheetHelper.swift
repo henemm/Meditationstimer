@@ -6,9 +6,12 @@ extension XCUIApplication {
     /// Tracker-Eintraege liegen in SwiftData. Mehrfach pruefen, weil je HealthKit-Typ ein eigenes Blatt kommen kann.
     /// Aufruf direkt nach `launch()`.
     /// `until`: kehrt sofort zurueck, sobald dieses Element existiert (z. B. der Countdown eines Programms, das nach
-    /// dem Blatt startet). Ohne diese Angabe wartet die letzte Runde ~20 s auf ein weiteres Blatt, und ein
-    /// 20-s-Countdown laeuft in dieser Zeit ab (#122).
-    func dismissHealthSheetIfAny(until: XCUIElement? = nil) {
+    /// dem Blatt startet), und tippt ohne das Warten auf das Ende der App-Animationen (`tapWithoutIdleWait`, #229). Ohne diese
+    /// Angabe wartet die letzte Runde ~20 s auf ein weiteres Blatt, und ein 20-s-Countdown laeuft in dieser Zeit ab (#122).
+    /// Ergebnis nur mit `until`: Beginn des letzten Tipps, `nil` ohne Tipp.
+    @discardableResult
+    func dismissHealthSheetIfAny(until: XCUIElement? = nil) -> Date? {
+        if let until { return dismissHealthSheets(until: until) }
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let denyPredicate = NSPredicate(
             format: "identifier == 'UIA.Health.DoNotAllow.Button' OR label == 'Nicht erlauben' OR label == 'Don’t Allow' OR label == \"Don't Allow\""
@@ -28,7 +31,6 @@ extension XCUIApplication {
                 .withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
         }
         for _ in 0..<8 {
-            if let until, until.exists { return }
             var handled = false
             for host in hosts {
                 let ok = host.buttons["OK"]
@@ -61,6 +63,92 @@ extension XCUIApplication {
             }
             break
         }
+        return nil
+    }
+
+    /// #229 Runde 4 (AC-8): Fuehrt `body` aus, ohne dass XCUITest vor und nach einem Tipp auf das Ende aller Animationen der App
+    /// wartet (hoechstens 60 s je Tipp). Ein laufender Countdown startet jede Sekunde eine neue Animation, ein gewoehnlicher Tipp
+    /// kann ihn deshalb verschlafen. Nur fuer Tipps, nach denen oder waehrend derer ein Countdown laeuft.
+    /// XCTest bietet dafuer keinen oeffentlichen Schalter; `idleAnimationWaitEnabled` ist eine undokumentierte Eigenschaft von
+    /// `XCUIApplication`. Fehlt sie in einer spaeteren Fassung, bleibt es beim Warten. Der Umweg ueber eine Koordinate des
+    /// Startbildschirms geht nicht: XCUITest haelt den Alert der App dann fuer eine Stoerung und drueckt "Abbrechen".
+    private func withoutAnimationWait(_ body: () -> Void) {
+        let key = "idleAnimationWaitEnabled"
+        let known = responds(to: NSSelectorFromString("setIdleAnimationWaitEnabled:"))
+        if known { setValue(false, forKey: key) } else { print("[withoutAnimationWait] \(key) fehlt, Tipps warten auf Animationen") }
+        defer { if known { setValue(true, forKey: key) } }
+        body()
+    }
+
+    /// Tipp auf ein Element der App ohne das Warten auf das Ende der Animationen (`withoutAnimationWait`).
+    func tapWithoutIdleWait(_ element: XCUIElement) { withoutAnimationWait { element.tap() } }
+
+    /// Tippt `element` (Knopf eines Alerts oder Blatts) ohne Animationswarten an. Ein Tipp waehrend des Einblendens kann ins Leere
+    /// gehen, deshalb bis zu zwei Wiederholungen, solange der Knopf stehen bleibt und `target` fehlt. `onSheet`: Knopf eines
+    /// Health-Blatts, per Bildschirmkoordinate und nur, wenn er ruhig steht (`standsStill`). Ergebnis: ob getippt wurde.
+    @discardableResult
+    private func tapAway(_ element: XCUIElement, target: XCUIElement, onSheet: Bool = false) -> Bool {
+        var tapped = false
+        for _ in 0..<3 {
+            if onSheet {
+                guard standsStill(element) else { return tapped }
+                withoutAnimationWait { tapByCoordinate(element) }
+            } else {
+                withoutAnimationWait { element.tap() }
+            }
+            tapped = true
+            let end = Date().addingTimeInterval(2)
+            while Date() < end { if target.exists || !element.exists { return true } }
+        }
+        return tapped
+    }
+
+    /// Der Knopf steht in zwei Abfragen im Abstand von 0,2 s an derselben Stelle, das Blatt oeffnet oder schliesst also nicht gerade.
+    /// Nur zum Vergleichen: `snapshot()` liefert fuer den Health-Dienst-Prozess andere Masse als `frame`, getippt wird nach `frame`.
+    private func standsStill(_ element: XCUIElement) -> Bool {
+        guard element.exists, let first = try? element.snapshot().frame, !first.isEmpty else { return false }
+        _ = XCTWaiter().wait(for: [XCTestExpectation(description: "Blatt steht")], timeout: 0.2)
+        guard element.exists, let second = try? element.snapshot().frame else { return false }
+        return first == second
+    }
+
+    /// `dismissHealthSheetIfAny(until:)` mit Ziel: fragt Ziel, "OK" und "Nicht erlauben" im Wechsel ab, statt je Knopf zu warten.
+    /// Endet, sobald `target` steht oder 15 s lang kein Blatt zu bedienen war.
+    private func dismissHealthSheets(until target: XCUIElement) -> Date? {
+        let deny = NSPredicate(format: """
+            identifier == 'UIA.Health.DoNotAllow.Button' OR label == 'Nicht erlauben' OR label == 'Don’t Allow' OR label == "Don't Allow"
+            """)
+        let sheetBar = NSPredicate(format: """
+            identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' OR identifier == 'Health Access' \
+            OR label == 'Health Access' OR identifier == 'HKHealthPrivacyHostAuthorizationView'
+            """)
+        var lastTap: Date?
+        var actions = 0
+        var end = Date().addingTimeInterval(15)
+        while Date() < end, actions < 10 {
+            if target.exists { return lastTap }
+            let hosts = healthSheetHosts.filter { $0.state != .notRunning }   // eine Abfrage an eine beendete App kostet 2 s
+            let denyButtons = hosts.map { $0.buttons.matching(deny).firstMatch }
+            if let ok = hosts.map({ $0.buttons["OK"] }).first(where: \.exists) {
+                let begin = Date()
+                guard tapAway(ok, target: target, onSheet: true) else { continue }
+                lastTap = begin
+                // Nach "OK" schliesst das Blatt; seine Knoepfe stehen noch kurz im Baum und duerfen keinen Tipp mehr bekommen.
+                let closing = Date().addingTimeInterval(3)
+                while Date() < closing, !target.exists, denyButtons.contains(where: \.exists) {}
+            } else if let button = denyButtons.first(where: \.exists) {
+                let begin = Date()
+                guard tapAway(button, target: target, onSheet: true) else { continue }
+                lastTap = begin
+            } else if navigationBars.matching(sheetBar).firstMatch.exists, tables.firstMatch.exists {
+                tables.firstMatch.swipeUp()   // langes Blatt: "Nicht erlauben" liegt unterhalb des sichtbaren Bereichs
+            } else {
+                continue
+            }
+            actions += 1
+            end = Date().addingTimeInterval(15)
+        }
+        return lastTap
     }
 }
 
@@ -277,22 +365,28 @@ extension XCUIApplication {
     /// Bedient nach dem Tipp auf "Start" optional den Alert "Health Access" ("Allow"; danach Blatt ablehnen,
     /// das Programm startet trotzdem) oder die Rueckfrage "Training wird nicht gespeichert" ("Start Anyway").
     /// Ohne Alert kehrt die Funktion nach kurzer Wartezeit zurueck.
-    func handleProgramStartHealthPrompts() {
+    /// `until` (#229 Runde 4): das Element, das nach dem Start erscheint (z. B. der Countdown). Dann endet die Suche, sobald es
+    /// steht, und die Tipps gehen ueber `tapWithoutIdleWait`. Ergebnis nur mit `until`: Beginn des letzten Tipps, `nil` ohne Tipp.
+    @discardableResult
+    func handleProgramStartHealthPrompts(until target: XCUIElement? = nil) -> Date? {
         let allow = alerts.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
         let startAnyway = alerts.buttons.matching(NSPredicate(format: "label == 'Start Anyway' OR label == 'Trotzdem starten'")).firstMatch
-        let deadline = Date().addingTimeInterval(2)
+        let deadline = Date().addingTimeInterval(target == nil ? 2 : 8)   // mit Ziel ohne das Warten nach dem Start-Tipp
         while Date() < deadline {
+            if let target, target.exists { return nil }
             if startAnyway.exists {
-                startAnyway.tap()
-                return
+                let tapped = Date()
+                if let target { tapAway(startAnyway, target: target) } else { startAnyway.tap() }
+                return tapped
             }
             if allow.exists {
-                allow.tap()
-                dismissHealthSheetIfAny()
-                return
+                let tapped = Date()
+                if let target { tapAway(allow, target: target) } else { allow.tap() }
+                return dismissHealthSheetIfAny(until: target) ?? tapped
             }
             _ = allow.waitForExistence(timeout: 0.3)
         }
+        return nil
     }
 
     /// #122: Endet ein Programm nach der Mindestdauer ohne Health-Freigabe, erscheint "Nicht in Health gespeichert";

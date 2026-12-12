@@ -21,7 +21,7 @@ final class AtemKreisUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing", "uitest-reset-store", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
         dismissSystemAlertsIfAny()
     }

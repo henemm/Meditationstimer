@@ -321,7 +321,7 @@ final class KarteWocheUITests: XCTestCase {
         XCTAssertEqual(dots.count, 7, "Sieben Tagespunkte erwartet, war '\(dots)'")
         XCTAssertEqual(dots.filter { $0 == "o" }.count, 1, "Genau ein Punkt (heute) offen: '\(dots)'")
         XCTAssertEqual(dots.filter { $0 == "x" }.count, 0, "Kein Tag erfuellt: '\(dots)'")
-        XCTAssertFalse(el(dayLabelId).exists, "Wochenkarte hat kein \(dayLabelId) (taeglich)")
+        XCTAssertFalse(inCard(kraft, dayLabelId).exists, "Wochenkarte hat kein \(dayLabelId) (taeglich)")
         assertNoInput(kraft)
     }
 
@@ -487,7 +487,7 @@ final class KarteWocheUITests: XCTestCase {
         waitForCard(woche)
         XCTAssertTrue(weekLine(woche).waitForExistence(timeout: 15), "Wochenzeile fehlt bei Rhythmus")
         XCTAssertTrue(weekDots(woche).exists, "Tagespunkte fehlen bei Rhythmus")
-        XCTAssertFalse(el(dayLabelId).exists, "Bei Rhythmus darf \(dayLabelId) nicht stehen")
+        XCTAssertFalse(inCard(woche, dayLabelId).exists, "Bei Rhythmus darf \(dayLabelId) nicht stehen")
         app.terminate()
 
         let taeglich = try pair.variant("ohne-rhythmus")

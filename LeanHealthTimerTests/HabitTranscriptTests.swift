@@ -11,6 +11,10 @@
 //    TranscriptBuilder.build(sets:presets:claudeExercises:log:diary:streaks:trackers:calendar:now:)
 //        trackers nil = Schluessel fehlt (alte Goldendateien bleiben gleich), [] = leere Liste
 //
+//  D4 (selbstfuellende Karten, AC-1, 2, 10, 16, 25; Schnittstelle DOCS/context/feat-267-schnittstelle-d4.md):
+//    HabitTranscript.items(_:plans:minutes:now:calendar:window:)     minutes nil = nicht lesbar, leer = nichts getan
+//    HabitTranscript.firstMinuteDay(_:now:calendar:) -> Date?        Beginn der Woche des ersten gezeigten Tages, nil = kein Bedarf
+//
 //  Feste Uhr und fester Kalender (Europe/Berlin, Wochenbeginn Montag) ueberall, nie die echte Zeit.
 //  Beispielpaare unter Contracts/transcript/rueckweg/<art>.json schreibt der Dienst-Agent; hier werden sie nur gelesen.
 //
@@ -32,9 +36,6 @@ private let keineSerien = TranscriptStreaks(meditation: .init(current: 0, longes
 final class HabitTranscriptTests: XCTestCase {
 
     private typealias Json = [String: Any]
-
-    /// Arten, die der App-Test noch nicht prueft: nur noch selbstfuellende Karten (offen bis D4); Impuls, Frage und Ziel gehoeren seit D3 dazu.
-    private static let offenBisD4: Set<String> = ["auto"]
 
     private var container: ModelContainer!
     private var context: ModelContext!
@@ -98,11 +99,11 @@ final class HabitTranscriptTests: XCTestCase {
     }
 
     @discardableResult
-    private func nimmAn(_ items: [Json], now: String = "2026-12-05T10:00:00Z", file: StaticString = #filePath,
+    private func nimmAn(_ items: [Json], now: String = "2026-12-05T10:00:00Z", createdAt: String = "2026-12-05T09:00:00Z", file: StaticString = #filePath,
                         line: UInt = #line) throws -> ClaudeApplyResult {
         zaehler += 1
         let raw: Json = ["format": "hhhaven.delivery/2", "deliveryId": String(format: "00000000-0000-4000-8000-%012d", 7000 + zaehler),
-                         "source": "claude", "createdAt": "2026-12-05T09:00:00Z", "why": "Golden-Probe", "items": items]
+                         "source": "claude", "createdAt": createdAt, "why": "Golden-Probe", "items": items]
         let delivery = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw))
         let result = ClaudeStore.apply(delivery, in: defaults, lastSnapshotAt: nil, now: date(now), center: NotificationCenter(),
                                        trackerGateway: gateway)
@@ -149,13 +150,15 @@ final class HabitTranscriptTests: XCTestCase {
 
     // MARK: - Aufruf
 
-    private func items(_ trackers: [Tracker]? = nil, now: String, window: Int = 90, calendar: Calendar = berlin) -> [Json] {
-        HabitTranscript.items(trackers ?? alleTracker(), now: date(now), calendar: calendar, window: window)
+    private func items(_ trackers: [Tracker]? = nil, minutes: HabitSourceLoader.Minutes? = nil, now: String, window: Int = 90,
+                       calendar: Calendar = berlin) -> [Json] {
+        HabitTranscript.items(trackers ?? alleTracker(), minutes: minutes, now: date(now), calendar: calendar, window: window)
     }
 
-    private func baue(_ trackers: [Tracker]?, now: String, diary: [SessionDiaryEntry] = [], calendar: Calendar = berlin) -> Data {
+    private func baue(_ trackers: [Tracker]?, minutes: HabitSourceLoader.Minutes? = nil, now: String, diary: [SessionDiaryEntry] = [],
+                      calendar: Calendar = berlin) -> Data {
         TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: diary, streaks: keineSerien,
-                                trackers: trackers, calendar: calendar, now: date(now))
+                                trackers: trackers, minutes: minutes, calendar: calendar, now: date(now))
     }
 
     private func wurzel(_ d: Data) throws -> Json { try XCTUnwrap(try JSONSerialization.jsonObject(with: d) as? Json) }
@@ -228,7 +231,7 @@ final class HabitTranscriptTests: XCTestCase {
             let stufe = try XCTUnwrap(byName ?? value.flatMap { stufen.indices.contains($0) ? stufen[$0] : nil },
                                       "Antwort ohne passende Stufe: \(a)")
             logge(t, at, value: stufe.id)
-        default: XCTFail("Art \(art) ist in D1 nicht vorgesehen")
+        default: XCTFail("Art \(art) hat keinen Schreibweg im Test")
         }
     }
 
@@ -248,14 +251,25 @@ final class HabitTranscriptTests: XCTestCase {
         XCTAssertEqual(result, .applied, "\(art): Lieferung wird nicht angenommen")
         let id = try XCTUnwrap(((lieferung["items"] as? [Json])?.first)?["itemId"] as? String, "\(art): itemId fehlt")
         let t = try tracker(id)
-        for a in try XCTUnwrap(p["answers"] as? [Json], "\(art): answers fehlt") { try schreibe(art, t, a, cal) }
+        let antworten = try XCTUnwrap(p["answers"] as? [Json], "\(art): answers fehlt")
+        var minuten: HabitSourceLoader.Minutes?
+        if art == "auto" {   // D4: Antworten sind Minuten des Tages aus Health, kein Eintrag an der Karte
+            minuten = [:]
+            for a in antworten {
+                XCTAssertEqual(a["kind"] as? String, "meditation", "auto: nur Meditation vorgesehen")
+                let tag = cal.startOfDay(for: date(try XCTUnwrap(a["at"] as? String, "auto: answers[].at fehlt")))
+                minuten?[tag, default: .init()].meditation += try XCTUnwrap(a["minutes"] as? Int, "auto: answers[].minutes fehlt")
+            }
+        } else {
+            for a in antworten { try schreibe(art, t, a, cal) }
+        }
 
         let soll = try XCTUnwrap((p["transcript"] as? Json)?["trackers"], "\(art): transcript.trackers fehlt")
-        let direkt = HabitTranscript.items(alleTracker(), now: date(now), calendar: cal, window: 90)
+        let direkt = HabitTranscript.items(alleTracker(), minutes: minuten, now: date(now), calendar: cal, window: 90)
         XCTAssertEqual(unterschiede(normal(direkt), normal(soll)), [], "\(art): HabitTranscript.items weicht vom Paar ab")
 
         let data = TranscriptBuilder.build(sets: [], presets: [], claudeExercises: [], log: [], diary: [], streaks: keineSerien,
-                                           trackers: alleTracker(), calendar: cal, now: date(now))
+                                           trackers: alleTracker(), minutes: minuten, calendar: cal, now: date(now))
         XCTAssertEqual(unterschiede(try wurzel(data)["trackers"], normal(soll)), [],
                        "\(art): trackers der Abschrift weichen vom Paar ab")
     }
@@ -310,23 +324,22 @@ final class HabitTranscriptTests: XCTestCase {
 
     // MARK: - AC-1, AC-2: Paare und Vollstaendigkeit
 
-    /// Verhalten (AC-2): Je Art, die die App in D1 meldet, gibt es ein Paar aus Lieferung, Antworten und erwarteter Abschrift;
+    /// Verhalten (AC-2): Je Art des Liefer-Schemas (alle elf, seit D4 auch selbstfuellende Karten) gibt es ein Paar aus Lieferung, Antworten und erwarteter Abschrift;
     /// die App baut daraus Feld fuer Feld den erwarteten Eintrag.
     func testPaareJeArtErgebenErwarteteAbschrift() throws {
-        let arten = try artenAusSchema().subtracting(Self.offenBisD4)
-        XCTAssertFalse(arten.isEmpty, "Keine Arten aus dem Liefer-Schema gelesen")
+        let arten = try artenAusSchema()
+        XCTAssertEqual(arten.count, 11, "Arten aus dem Liefer-Schema: \(arten.sorted())")
         for art in arten.sorted() {
             try XCTContext.runActivity(named: "Art \(art)") { _ in try pruefePaar(art) }
         }
     }
 
-    /// Verhalten (AC-2): Die Liste der Arten kommt aus Liefer-Schema und `felder.json`; jede Art hat eine Paardatei, die
-    /// ausdrueckliche Liste `offenBisD4` nennt nur Arten, die es gibt; eine neue Art ohne Paar macht die Pruefung rot.
+    /// Verhalten (AC-2): Die Liste der Arten kommt aus Liefer-Schema und `felder.json`; jede Art hat eine Paardatei,
+    /// keine ist ausgenommen; eine neue Art ohne Paar macht die Pruefung rot.
     func testJedeArtDesSchemasHatEinPaar() throws {
         let arten = try artenAusSchema()
         XCTAssertEqual(arten, ["scale", "note", "auto", "counter", "yesNo", "levels", "awareness", "avoidance", "impulse", "question", "goal"],
                        "Arten im Liefer-Schema weichen von der Annahme ab (neue Art braucht ein Paar)")
-        XCTAssertTrue(Self.offenBisD4.isSubset(of: arten), "offenBisD4 nennt Arten, die es nicht gibt")
         let felder = try XCTUnwrap(try datei("../DOCS/vertrag/felder.json")["fields"] as? [Json], "felder.json: fields fehlt")
         let namen = Set(felder.compactMap { $0["name"] as? String })
         XCTAssertTrue(namen.isSuperset(of: ["answer", "kind", "rhythm"]), "felder.json kennt die Felder der Arten nicht: \(namen)")
@@ -737,18 +750,250 @@ final class HabitTranscriptTests: XCTestCase {
         XCTAssertEqual(eigeneNamen, (0..<46).map { String(format: "Eigene %02d", $0) }, "Rest nach displayOrder, die letzten fallen weg")
     }
 
-    // MARK: - Selbstfuellende Karten in D1
+    // MARK: - Selbstfuellende Karten (D4, AC-1, AC-2, AC-10, AC-16)
 
-    /// Verhalten: Selbstfuellende Karten (answer auto) fehlen in D1 ganz; die uebrigen Gewohnheiten kommen an.
-    func testSelbstfuellendeKartenFehlenInD1() throws {
-        try nimmAn([
-            item("claude.auto-kraft", "Kraft dreimal", symbol: "💪", ["answer": ["type": "auto", "goal": ["type": "workout", "minutes": 15] as Json] as Json,
-                                                                   "rhythm": ["unit": "week", "times": 3] as Json]),
-            skala("claude.skala-neben"),
-        ])
-        XCTAssertEqual(alleTracker().count, 2)
-        let ids = items(now: "2026-12-08T09:00:00+01:00").compactMap { $0["id"] as? String }
-        XCTAssertEqual(ids, ["claude.skala-neben"], "auto entfaellt in D1")
+    private func auto(_ id: String, _ name: String = "Zehn Minuten still", goal: Json, mal: Int = 3, rev: Int = 1) -> Json {
+        item(id, name, rev: rev, symbol: "🧘", ["answer": ["type": "auto", "goal": goal] as Json, "rhythm": ["unit": "week", "times": mal] as Json])
+    }
+
+    private func stille(_ minuten: Int = 10) -> Json { ["type": "meditation", "minutes": minuten] }
+
+    /// Karte liefern; Ankunft = `am` (Zeitpunkt der Lieferung und Anlage in der App).
+    @discardableResult
+    private func liefere(_ karte: Json, am: String, file: StaticString = #filePath, line: UInt = #line) throws -> Tracker {
+        try nimmAn([karte], now: am, createdAt: am, file: file, line: line)
+        let t = try tracker(try XCTUnwrap(karte["itemId"] as? String), file: file, line: line)
+        t.createdAt = date(am)   // die Anlage traegt sonst die echte Uhr
+        return t
+    }
+
+    private func meditation(_ tage: [String: Int], calendar: Calendar = berlin) -> HabitSourceLoader.Minutes {
+        Dictionary(uniqueKeysWithValues: tage.map { (TranscriptTestSupport.tagesbeginn($0.key, calendar: calendar), .init(meditation: $0.value, workout: 0)) })
+    }
+
+    private func woche(_ e: Json) -> Json? { (e["progress"] as? Json)?["week"] as? Json }
+
+    private func daten(_ e: Json) -> [String] { tage(e).compactMap { $0["date"] as? String } }
+
+    /// Was der Reiter fuer die laufende Woche zeigt: dieselbe Regel `WeekRhythm.sourceDays`.
+    private func reiter(_ goal: ClaudeChallenge.Impulse.Goal, _ minutes: HabitSourceLoader.Minutes, gelungen: Set<Date> = [], now: String,
+                        calendar: Calendar = berlin) -> Int {
+        WeekRhythm.sourceDays(goal: goal, minutes: minutes, trackerSuccessDays: gelungen, today: date(now), calendar: calendar).count
+    }
+
+    /// Verhalten (AC-1, AC-2): Eine Karte, die sich nach einem Workout selbst fuellt, steht in der Abschrift mit Ziel und Rhythmus, ohne `text`
+    /// und ohne `fulfilled`; nur Workout-Minuten zaehlen, ein Tag hat weder Wert noch Notiz; andere Karten kommen unveraendert an.
+    func testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift() throws {
+        try nimmAn([auto("claude.auto-kraft", "Kraft dreimal", goal: ["type": "workout", "minutes": 15]), skala("claude.skala-neben")])
+        let m: HabitSourceLoader.Minutes = [TranscriptTestSupport.tagesbeginn("2026-12-07"): .init(meditation: 0, workout: 15),
+                                            TranscriptTestSupport.tagesbeginn("2026-12-08"): .init(meditation: 40, workout: 14)]
+        let liste = items(minutes: m, now: "2026-12-08T20:00:00+01:00")
+        XCTAssertEqual(Set(liste.compactMap { $0["id"] as? String }), ["claude.auto-kraft", "claude.skala-neben"])
+        let soll: Json = ["id": "claude.auto-kraft", "name": "Kraft dreimal", "symbol": "🧘", "type": "good", "origin": "claude", "revision": 1,
+                          "state": "active", "deliveredAt": "2026-12-05T09:00:00Z",
+                          "card": ["answer": ["type": "auto", "goal": ["type": "workout", "minutes": 15] as Json] as Json,
+                                   "rhythm": ["unit": "week", "times": 3] as Json] as Json,
+                          "progress": ["days": [["date": "2026-12-07", "fulfilled": true] as Json],
+                                       "week": ["start": "2026-12-07", "met": 1, "of": 3] as Json] as Json]
+        XCTAssertEqual(unterschiede(normal(eintrag(liste, "claude.auto-kraft")), normal(soll)), [])
+        XCTAssertNotNil((eintrag(liste, "claude.skala-neben")["card"] as? Json)?["text"], "die Skala behaelt ihren Text")
+    }
+
+    /// Verhalten (AC-1): Kommt die Karte mitten in der Woche an, stehen nur Tage ab der Ankunft da; der Wochenstand zaehlt die ganze Woche
+    /// ab Montag, also dieselbe Zahl wie im Reiter. Gegenprobe: Eine Minute weniger als das Ziel zaehlt nicht.
+    func testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter() throws {
+        try liefere(auto("claude.auto-mitte", goal: stille(), mal: 5), am: "2026-11-25T10:00:00Z")   // Mittwoch
+        let m = meditation(["2026-11-22": 30, "2026-11-23": 12, "2026-11-24": 10, "2026-11-25": 11, "2026-11-26": 9, "2026-11-27": 10])
+        let freitag = "2026-11-27T20:00:00+01:00"
+        let e = eintrag(items(minutes: m, now: freitag), "claude.auto-mitte")
+        XCTAssertEqual(daten(e), ["2026-11-25", "2026-11-27"], "Tage ab Ankunft, der 26. mit 9 Minuten fehlt")
+        XCTAssertTrue(tage(e).allSatisfy { Set($0.keys) == ["date", "fulfilled"] && $0["fulfilled"] as? Bool == true })
+        XCTAssertEqual(woche(e)?["start"] as? String, "2026-11-23")
+        XCTAssertEqual(woche(e)?["met"] as? Int, 4, "Montag und Dienstag vor der Ankunft zaehlen im Wochenstand")
+        XCTAssertEqual(woche(e)?["met"] as? Int, reiter(.init(source: .meditation, minutes: 10), m, now: freitag), "gleich dem Reiter")
+        XCTAssertEqual(woche(e)?["of"] as? Int, 5)
+
+        let naechste = eintrag(items(minutes: m, now: "2026-11-30T08:00:00+01:00"), "claude.auto-mitte")
+        XCTAssertEqual(daten(naechste), ["2026-11-25", "2026-11-27"], "die Tage der Vorwoche bleiben")
+        XCTAssertEqual(woche(naechste)?["met"] as? Int, 0, "neue Woche beginnt bei 0")
+        XCTAssertEqual(woche(naechste)?["start"] as? String, "2026-11-30")
+    }
+
+    /// Verhalten (AC-1): Mehr erfuellte Tage als verlangt ergeben hoechstens `of` (der Dienst lehnt `met` groesser `of` ab).
+    func testWochenstandHoechstensDasVerlangte() throws {
+        try liefere(auto("claude.auto-viel", goal: stille(), mal: 2), am: "2026-11-23T07:00:00Z")
+        let m = meditation(["2026-11-23": 10, "2026-11-24": 10, "2026-11-25": 10])
+        let e = eintrag(items(minutes: m, now: "2026-11-25T20:00:00+01:00"), "claude.auto-viel")
+        XCTAssertEqual(tage(e).count, 3, "alle drei Tage stehen da")
+        XCTAssertEqual(woche(e)?["met"] as? Int, 2)
+        XCTAssertEqual(woche(e)?["of"] as? Int, 2)
+    }
+
+    /// Verhalten (AC-1): Aendert Claude die Karte, bleibt die Ankunft der fruehere Zeitpunkt; Tage vor der Aenderung bleiben stehen.
+    func testAendernDerKarteBehaeltTageVorDerAenderung() throws {
+        try liefere(auto("claude.auto-neu", goal: stille()), am: "2026-11-23T07:00:00Z")
+        try nimmAn([auto("claude.auto-neu", "Still am Abend", goal: stille(), rev: 2)], now: "2026-11-25T10:00:00Z", createdAt: "2026-11-25T10:00:00Z")
+        let e = eintrag(items(minutes: meditation(["2026-11-22": 20, "2026-11-23": 10, "2026-11-25": 10]), now: "2026-11-25T20:00:00+01:00"), "claude.auto-neu")
+        XCTAssertEqual(e["name"] as? String, "Still am Abend")
+        XCTAssertEqual(daten(e), ["2026-11-23", "2026-11-25"])
+    }
+
+    /// Verhalten (AC-16): Minuten nicht lesbar: `progress` fehlt ganz, die Karte selbst steht da. Lesbar und leer: leere Tage und 0 von 3.
+    /// Dasselbe in der ganzen Abschrift.
+    func testMinutenNichtLesbarOhneProgressLeerMitNull() throws {
+        try liefere(auto("claude.auto-health", goal: stille()), am: "2026-12-07T07:00:00Z")
+        let jetzt = "2026-12-09T20:00:00+01:00"
+        for (woher, liste) in [("items", items(minutes: nil, now: jetzt)), ("Abschrift", try eintraege(baue(alleTracker(), minutes: nil, now: jetzt)))] {
+            let e = eintrag(liste, "claude.auto-health")
+            XCTAssertNotNil(e["card"], "\(woher): die Karte steht trotzdem da")
+            XCTAssertNil(e["progress"], "\(woher): nicht lesbar heisst unbekannt, nie 0")
+        }
+        for (woher, liste) in [("items", items(minutes: [:], now: jetzt)), ("Abschrift", try eintraege(baue(alleTracker(), minutes: [:], now: jetzt)))] {
+            let e = eintrag(liste, "claude.auto-health")
+            XCTAssertEqual(unterschiede(normal(e["progress"] ?? "fehlt"), normal(["days": [] as [Json], "week": ["start": "2026-12-07", "met": 0, "of": 3] as Json] as Json)), [],
+                           "\(woher): lesbar und leer")
+        }
+    }
+
+    private static let dehnenId = "own.00000000-0000-4000-8000-0000000000c1"
+
+    private func dehnen(_ name: String = "Dehnen") -> Tracker {
+        eigener(name, icon: "🤸", mode: .yesNo, id: UUID(uuidString: "00000000-0000-4000-8000-0000000000C1")!, order: 5)
+    }
+
+    /// Verhalten (AC-1, AC-16): Ein Ziel auf eine Gewohnheit haengt nicht an Health: auch ohne lesbare Minuten stehen die gelungenen Tage ab
+    /// der Ankunft da, der Wochenstand zaehlt die ganze Woche wie im Reiter; im Ziel steht nur die Kennung.
+    func testGewohnheitsZielAuchOhneLesbareMinuten() throws {
+        let t = dehnen()
+        for tag in ["2026-11-20", "2026-11-23", "2026-11-25", "2026-11-26"] { logge(t, "\(tag)T08:00:00+01:00") }
+        try liefere(auto("claude.auto-dehnen", "Dehnen fuellt sich", goal: ["type": "tracker", "trackerId": Self.dehnenId]), am: "2026-11-25T07:00:00Z")
+        let jetzt = "2026-11-26T20:00:00+01:00"
+        for m in [nil, [:], meditation(["2026-11-24": 60])] as [HabitSourceLoader.Minutes?] {
+            let e = eintrag(items(minutes: m, now: jetzt), "claude.auto-dehnen")
+            XCTAssertEqual(unterschiede(normal(e["card"] ?? "fehlt"), normal(["answer": ["type": "auto", "goal": ["type": "tracker", "trackerId": Self.dehnenId] as Json] as Json,
+                                                                              "rhythm": ["unit": "week", "times": 3] as Json] as Json)), [])
+            XCTAssertEqual(daten(e), ["2026-11-25", "2026-11-26"], "gelungene Tage ab Ankunft")
+            XCTAssertEqual(woche(e)?["met"] as? Int, 3, "Montag vor der Ankunft zaehlt in der Woche mit")
+        }
+        let gelungen = t.successDays(from: TranscriptTestSupport.tagesbeginn("2026-11-23"), to: date(jetzt), calendar: Self.berlin)
+        XCTAssertEqual(reiter(.init(source: .tracker, minutes: nil, trackerId: Self.dehnenId), [:], gelungen: gelungen, now: jetzt), 3, "der Reiter zeigt dieselbe Zahl")
+    }
+
+    /// Verhalten (AC-16): Ist die Ziel-Gewohnheit geloescht, fehlt `progress` ganz, auch wenn Minuten lesbar sind; die Karte bleibt.
+    func testGeloeschteZielGewohnheitOhneProgress() throws {
+        let t = dehnen()
+        logge(t, "2026-11-25T08:00:00+01:00")
+        try liefere(auto("claude.auto-weg", goal: ["type": "tracker", "trackerId": Self.dehnenId]), am: "2026-11-25T07:00:00Z")
+        let jetzt = "2026-11-26T20:00:00+01:00"
+        XCTAssertEqual(daten(eintrag(items(minutes: [:], now: jetzt), "claude.auto-weg")), ["2026-11-25"], "Voraussetzung: mit Ziel gibt es einen Tag")
+        context.delete(t)
+        try context.save()
+        let e = eintrag(items(minutes: [:], now: jetzt), "claude.auto-weg")
+        XCTAssertNotNil(e["card"])
+        XCTAssertNil(e["progress"], "geloeschtes Ziel heisst unbekannt, nie 0")
+    }
+
+    /// Verhalten (AC-1, AC-12): Hoechstens die letzten 90 Tage, auch wenn die Karte laenger da ist; das kuerzere Fenster kuerzt nur die Tage,
+    /// der Wochenstand bleibt.
+    func testHoechstensNeunzigTageUndFenster() throws {
+        try liefere(auto("claude.auto-alt", goal: stille(), mal: 7), am: "2026-07-01T07:00:00Z")
+        let heute = TranscriptTestSupport.tagesbeginn("2026-12-09")
+        var m: HabitSourceLoader.Minutes = [:]
+        for k in 0..<120 { m[Self.berlin.startOfDay(for: Self.berlin.date(byAdding: .day, value: -k, to: heute)!)] = .init(meditation: 10, workout: 0) }
+        func e(_ fenster: Int) -> Json { eintrag(items(minutes: m, now: "2026-12-09T12:00:00+01:00", window: fenster), "claude.auto-alt") }
+        XCTAssertEqual(daten(e(90)).count, 90)
+        XCTAssertEqual(daten(e(90)).first, "2026-09-11"); XCTAssertEqual(daten(e(90)).last, "2026-12-09")
+        XCTAssertEqual(daten(e(7)).count, 7)
+        XCTAssertEqual(daten(e(0)), [])
+        for fenster in [90, 7, 0] { XCTAssertEqual(woche(e(fenster))?["met"] as? Int, 3, "Fenster \(fenster): Montag bis Mittwoch") }
+    }
+
+    /// Verhalten (AC-10): Die Abschrift nennt bei einer selbstfuellenden Karte weder Minuten aus Health noch den bei der Lieferung abgelegten
+    /// Namen, noch den Namen der Ziel-Gewohnheit. Gegenprobe: Karte und Tage stehen nachweislich drin.
+    func testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen() throws {
+        let t = dehnen("Geheimname-QX")
+        logge(t, "2026-12-08T08:17:43+01:00", note: "Geheimnotiz-QX")
+        try liefere(auto("claude.auto-stille", "Still bleiben", goal: stille(10)), am: "2026-12-07T07:00:00Z")
+        let ziel = try liefere(auto("claude.auto-ziel", "Dehnen automatisch", goal: ["type": "tracker", "trackerId": Self.dehnenId]), am: "2026-12-07T07:00:00Z")
+        var herkunft = try XCTUnwrap(ziel.claudeOrigin)
+        herkunft.card?.text = "Ablagetext-QX"                       // intern, gehoert nie in die Abschrift
+        herkunft.card?.answer.goal?.trackerName = "Geheimname-QX"
+        ziel.claudeOrigin = herkunft
+        t.name = "Dehnen"                                          // die eigene Gewohnheit selbst geht mit ihrem heutigen Namen mit
+        let data = baue(alleTracker(), minutes: meditation(["2026-12-07": 4711, "2026-12-08": 7]), now: "2026-12-08T20:00:00+01:00")
+        let text = String(decoding: data, as: UTF8.self), liste = try eintraege(data)
+        for verboten in ["QX", "4711", "\"meditation\" : 7", ":17:43"] { XCTAssertFalse(text.contains(verboten), "'\(verboten)' steht in der Abschrift") }
+        for (id, tag) in [("claude.auto-stille", "2026-12-07"), ("claude.auto-ziel", "2026-12-08")] {
+            let e = eintrag(liste, id), karte = e["card"] as? Json ?? [:]
+            XCTAssertEqual(Set(karte.keys), ["answer", "rhythm"], "\(id): nur Antwort und Rhythmus")
+            XCTAssertEqual(unterschiede(normal(tage(e)), normal([["date": tag, "fulfilled": true] as Json])), [], "\(id): nur Datum und erfuellt")
+        }
+    }
+
+    /// Verhalten (AC-1): Faellt der Wochenbeginn in die Sommerzeit-Luecke der Azoren (Mitternacht am 29.03. gibt es nicht), zaehlt dieser Tag
+    /// in der Woche mit; die Tage ab Ankunft stimmen.
+    func testSelbstfuellendeKarteUeberDieSommerzeitLuecke() throws {
+        var cal = Self.azoren
+        cal.firstWeekday = 1
+        try liefere(auto("claude.auto-azoren", goal: stille()), am: "2026-03-30T10:00:00Z")
+        let e = eintrag(items(minutes: meditation(["2026-03-29": 10, "2026-03-30": 10, "2026-03-31": 10], calendar: cal), now: "2026-03-31T20:00:00Z", calendar: cal),
+                        "claude.auto-azoren")
+        XCTAssertEqual(daten(e), ["2026-03-30", "2026-03-31"])
+        XCTAssertEqual(woche(e)?["start"] as? String, "2026-03-29")
+        XCTAssertEqual(woche(e)?["met"] as? Int, 3)
+    }
+
+    // MARK: - Bedarf an Minuten (D4, AC-16, AC-22)
+
+    private func bedarf(_ now: String, calendar: Calendar = berlin) -> Date? {
+        HabitTranscript.firstMinuteDay(alleTracker(), now: date(now), calendar: calendar)
+    }
+
+    /// Verhalten (AC-22): Ohne aktive Karte von Claude mit Minuten-Ziel besteht kein Bedarf: leerer Bestand, Skala, Ziel auf eine Gewohnheit,
+    /// eigene Gewohnheit, stillgelegte und zurueckgenommene Karte. Gegenprobe: Solange sie aktiv ist, besteht Bedarf.
+    func testFirstMinuteDayNilOhneAktiveKarteMitMinutenZiel() throws {
+        let jetzt = "2026-12-09T20:00:00+01:00", montag = TranscriptTestSupport.tagesbeginn("2026-12-07")
+        XCTAssertNil(bedarf(jetzt), "leerer Bestand")
+        _ = dehnen()
+        try liefere(skala("claude.b-skala"), am: "2026-12-07T07:00:00Z")
+        try liefere(auto("claude.b-ziel", goal: ["type": "tracker", "trackerId": Self.dehnenId]), am: "2026-12-07T07:00:00Z")
+        XCTAssertNil(bedarf(jetzt), "Skala, Gewohnheits-Ziel und eigene Gewohnheit brauchen kein Health")
+
+        let still = try liefere(auto("claude.b-still", goal: stille()), am: "2026-12-07T07:00:00Z")
+        XCTAssertEqual(bedarf(jetzt), montag, "Gegenprobe: aktive Karte")
+        still.isActive = false
+        XCTAssertNil(bedarf(jetzt), "stillgelegt")
+        still.isActive = true
+        _ = try nimmAn([["kind": "withdrawal", "itemId": "claude.b-still"]], now: "2026-12-09T10:00:00Z")
+        XCTAssertNil(bedarf(jetzt), "zurueckgenommen: nicht mehr von Claude")
+    }
+
+    /// Verhalten (AC-16): Der Bedarf beginnt mit der Woche der Ankunft (der Wochenstand zaehlt auch Tage davor); Meditation und Workout gelten
+    /// beide, die frueheste Karte entscheidet.
+    func testFirstMinuteDayIstDerBeginnDerAnkunftswocheDerFruehestenKarte() throws {
+        try liefere(auto("claude.b-spaet", goal: stille()), am: "2026-12-09T10:00:00Z")
+        XCTAssertEqual(bedarf("2026-12-09T20:00:00+01:00"), TranscriptTestSupport.tagesbeginn("2026-12-07"), "Mittwoch: ab Montag")
+        try liefere(auto("claude.b-frueh", goal: ["type": "workout", "minutes": 15]), am: "2026-11-26T10:00:00Z")
+        XCTAssertEqual(bedarf("2026-12-09T20:00:00+01:00"), TranscriptTestSupport.tagesbeginn("2026-11-23"), "die fruehere Karte entscheidet")
+    }
+
+    /// Verhalten (AC-16): Eine alte Karte braucht hoechstens 90 Tage, dann ab Beginn der Woche des ersten gezeigten Tages.
+    func testFirstMinuteDayHoechstensNeunzigTageZurueck() throws {
+        try liefere(auto("claude.b-alt", goal: stille()), am: "2026-03-02T10:00:00Z")
+        XCTAssertEqual(bedarf("2026-12-08T20:00:00+01:00"), TranscriptTestSupport.tagesbeginn("2026-09-07"),
+                       "erster gezeigter Tag ist Donnerstag, der 10.9., seine Woche beginnt am 7.9.")
+    }
+
+    /// Verhalten (AC-16): Ueber die Zeitumstellung hinweg bleibt es der Tagesbeginn des Wochentags (Herbst in Berlin; Fruehjahr auf den Azoren,
+    /// wo es die Mitternacht des Wochenbeginns nicht gibt).
+    func testFirstMinuteDayUeberDieZeitumstellung() throws {
+        try liefere(auto("claude.b-herbst", goal: stille()), am: "2026-10-25T12:00:00Z")
+        XCTAssertEqual(bedarf("2026-10-28T20:00:00+01:00"), date("2026-10-19T00:00:00+02:00"))
+        try neueUmgebung()
+        var cal = Self.azoren
+        cal.firstWeekday = 1
+        try liefere(auto("claude.b-fruehjahr", goal: stille()), am: "2026-03-30T10:00:00Z")
+        XCTAssertEqual(bedarf("2026-03-31T20:00:00Z", calendar: cal), date("2026-03-29T01:00:00Z"), "00:00 gibt es an diesem Tag nicht")
     }
 
     // MARK: - AC-7: aeltere Abschrift
@@ -873,5 +1118,59 @@ final class HabitTranscriptTests: XCTestCase {
         let root = try wurzel(data)
         XCTAssertNil(root["trackers"], "Schluessel trackers muss ganz fehlen, wenn auch Fenster 0 nicht passt")
         XCTAssertEqual(((root["history"] as? Json)?["sessions"] as? [Json])?.count, 1000, "Sitzungen bleiben alle")
+    }
+
+    // MARK: - D4, AC-25: gekuerzte Abschriften der App (Goldendateien, die der Dienst-Test ueber die echte Route sendet)
+
+    private static let gekuerztJetzt = "2026-12-08T12:00:00+01:00"
+
+    /// Fester Bestand: `anzahl` Karten von Claude mit einer Antwort an jedem der letzten 90 Tage, dazu ein Zaehler. Die Notizen sind 300
+    /// Zeichen aus vier Byte lang, damit wenige Karten die Grenze reissen. Ohne selbstfuellende Karte, damit die Dateien vor und nach D4 gleich sind.
+    private func gekuerztBestand(karten anzahl: Int) throws {
+        try neueUmgebung()
+        for anfang in stride(from: 0, to: anzahl, by: 10) {
+            try nimmAn((anfang..<min(anfang + 10, anzahl)).map { skala(String(format: "claude.kurz-%02d", $0), String(format: "Abend-Check %02d", $0)) })
+        }
+        try nimmAn([item("claude.kurz-zaehler", "Wasser", symbol: "💧", ["mode": "counter", "dailyGoal": 4])])
+        let heute = date(Self.gekuerztJetzt)
+        for t in alleTracker() {
+            let id = try XCTUnwrap(t.claudeOrigin?.itemId), istZaehler = id == "claude.kurz-zaehler"
+            let nummer = Int(id.suffix(2)) ?? 0
+            t.displayOrder = istZaehler ? 99 : nummer + 1
+            for zurueck in 0..<90 {
+                roh(t, Self.berlin.date(byAdding: .day, value: -zurueck, to: heute)!, value: 1 + (zurueck + nummer) % 5,
+                    note: istZaehler ? nil : String(repeating: ["🌙", "🌿", "🔔"][zurueck % 3], count: 300))
+            }
+        }
+    }
+
+    private func goldenBytes(_ name: String) throws -> Data {
+        try Data(contentsOf: Self.vertragsordner.appendingPathComponent("transcript/app-generated/\(name)"))
+    }
+
+    /// Verhalten (AC-25): Passen 90 und 30 Tage nicht unter die Grenze, baut die App Byte fuer Byte habits-gekuerzt-ab-tag.json: die letzten
+    /// 7 Tage jeder Gewohnheit und der Vermerk `trackersFrom`.
+    func testGekuerzteAbschriftAbTagGleichGoldendatei() throws {
+        try gekuerztBestand(karten: 8)
+        let data = baue(alleTracker(), now: Self.gekuerztJetzt)
+        let root = try wurzel(data)
+        XCTAssertEqual(unterschiede(root["shortened"], ["trackersFrom": "2026-12-02"] as Json), [], "Vermerk: heute minus 6 Tage")
+        let liste = try eintraege(data)
+        XCTAssertEqual(liste.count, 9)
+        XCTAssertTrue(liste.allSatisfy { tage($0).count == 7 }, "je Gewohnheit die letzten 7 Tage")
+        XCTAssertTrue(data == (try goldenBytes("habits-gekuerzt-ab-tag.json")), "Bytes weichen von habits-gekuerzt-ab-tag.json ab")
+    }
+
+    /// Verhalten (AC-25): Passen auch 7 Tage nicht, baut die App Byte fuer Byte habits-gekuerzt-ohne-tage.json: alle Gewohnheiten ohne Tage
+    /// und der Vermerk `omitted` mit `trackerDays`.
+    func testGekuerzteAbschriftOhneTageGleichGoldendatei() throws {
+        try gekuerztBestand(karten: 30)
+        let data = baue(alleTracker(), now: Self.gekuerztJetzt)
+        let root = try wurzel(data)
+        XCTAssertEqual(unterschiede(root["shortened"], ["omitted": ["trackerDays"]] as Json), [])
+        let liste = try eintraege(data)
+        XCTAssertEqual(liste.count, 31)
+        XCTAssertTrue(liste.allSatisfy { ($0["progress"] as? Json)?["days"] is [Any] && tage($0).isEmpty }, "Gewohnheiten da, aber ganz ohne Tage")
+        XCTAssertTrue(data == (try goldenBytes("habits-gekuerzt-ohne-tage.json")), "Bytes weichen von habits-gekuerzt-ohne-tage.json ab")
     }
 }

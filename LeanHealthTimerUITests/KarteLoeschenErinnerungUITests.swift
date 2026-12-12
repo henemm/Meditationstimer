@@ -17,7 +17,7 @@ final class KarteLoeschenErinnerungUITests: KetteUITestCase {
 
     override func tearDown() {
         if app.state != .notRunning { app.terminate() }
-        withdrawAllPairs()   // die Erinnerung uebersteht `uitest-reset-store`
+        withdrawAllPairs()   // Ruecknahme und Zuruecksetzen: weder Erinnerung noch geplante Mitteilung bleibt liegen
         super.tearDown()
     }
 

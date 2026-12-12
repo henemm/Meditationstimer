@@ -1351,6 +1351,246 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertEqual(abfrage.aufrufe.first?.from, start, "ab dem Starttag 23.11. des Plans mit Minuten-Ziel")
     }
 
+    // MARK: #267 D4: Minuten fuer selbstfuellende Karten (AC-1, AC-16, AC-22)
+
+    private func tagesbeginn(_ text: String) -> Date { Stufen.tagesbeginn(text, calendar: .current) }
+
+    private func wochenbeginn(_ zeitpunkt: String) -> Date {
+        let kalender = Calendar.current
+        return kalender.startOfDay(for: kalender.dateInterval(of: .weekOfYear, for: iso(zeitpunkt))!.start)
+    }
+
+    /// Selbstfuellende Karte ueber den echten Annahme-Weg; Ankunft = `am`.
+    @discardableResult
+    private func liefereAuto(_ id: String, ziel: Json = ["type": "meditation", "minutes": 10], am: String, in context: ModelContext,
+                             file: StaticString = #filePath, line: UInt = #line) throws -> Tracker {
+        let karte: Json = ["kind": "tracker", "itemId": id, "revision": 1, "name": "Still \(id.suffix(4))", "symbol": "🧘", "type": "good",
+                           "answer": ["type": "auto", "goal": ziel] as Json, "rhythm": ["unit": "week", "times": 3] as Json]
+        let raw: Json = ["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(), "source": "claude", "createdAt": am,
+                         "why": "Probe", "items": [karte]]
+        let name = "ClaudeSyncTests.auto.\(UUID().uuidString)"
+        let ablage = UserDefaults(suiteName: name)!
+        defer { ablage.removePersistentDomain(forName: name) }
+        let ergebnis = ClaudeStore.apply(try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: raw)), in: ablage, lastSnapshotAt: nil,
+                                         now: iso(am), center: NotificationCenter(), trackerGateway: ClaudeTrackerGateway(context: context))
+        XCTAssertEqual(ergebnis, .applied, file: file, line: line)
+        let t = try XCTUnwrap(try context.fetch(FetchDescriptor<Tracker>()).first { $0.claudeOrigin?.itemId == id }, file: file, line: line)
+        t.createdAt = iso(am)
+        try context.save()
+        return t
+    }
+
+    private func gewohnheit(_ koerper: Json?, _ id: String) -> Json? { (koerper?["trackers"] as? [Json])?.first { $0["id"] as? String == id } }
+
+    private func tageTexte(_ e: Json?) -> [String]? { ((e?["progress"] as? Json)?["days"] as? [Json])?.compactMap { $0["date"] as? String } }
+
+    /// Verhalten (AC-1, AC-16, AC-22): Eine Karte mit Minuten-Ziel genuegt, auch ohne gespeicherten Stufenplan: genau eine Abfrage ab Beginn
+    /// der Woche ihrer Ankunft bis zum Beginn des Folgetags; die Minuten stehen als erfuellte Tage in der Abschrift, nie als Zahl.
+    func testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try liefereAuto("claude.auto-sync", am: "2026-11-19T10:00:00Z", in: context)   // Donnerstag der Vorwoche
+        let abfrage = Minutenabfrage()
+        abfrage.antwort = .success([tagesbeginn("2026-11-18"): .init(meditation: 40, workout: 0), tagesbeginn("2026-11-20"): .init(meditation: 9, workout: 0),
+                                    tagesbeginn("2026-11-23"): .init(meditation: 4711, workout: 0)])
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context), habitSource: abfrage.lader())
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        XCTAssertEqual(abfrage.aufrufe.count, 1, "genau eine Abfrage")
+        XCTAssertEqual(abfrage.aufrufe.first?.from, wochenbeginn("2026-11-19T10:00:00Z"), "ab Beginn der Woche der Ankunft")
+        XCTAssertEqual(abfrage.aufrufe.first?.to, tagesbeginn("2026-11-25"), "bis zum Beginn des Folgetags")
+        let roh = await wire.bodies("transcript")
+        XCTAssertEqual(roh.count, 1)
+        XCTAssertEqual(tageTexte(gewohnheit(roh.first.map(parse), "claude.auto-sync")), ["2026-11-23"])
+        XCTAssertFalse(String(decoding: roh.first ?? Data(), as: UTF8.self).contains("4711"), "Minuten gehen nie hinaus")
+    }
+
+    /// Verhalten (AC-16): Brauchen Karte und Stufenplan Minuten, gibt es eine Abfrage ab dem frueheren der beiden Tage, in beiden
+    /// Richtungen; beide bekommen ihre Werte.
+    func testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag() async throws {
+        for (plan, karte, ab) in [("2026-11-10", "2026-11-19T10:00:00Z", tagesbeginn("2026-11-10")),
+                                  ("2026-11-23", "2026-11-05T10:00:00Z", wochenbeginn("2026-11-05T10:00:00Z"))] {
+            let context = ModelContext(try CardTestSupport.makeContainer())
+            try liefereAuto("claude.auto-beide", am: karte, in: context)
+            let abfrage = Minutenabfrage()
+            abfrage.antwort = .success([tagesbeginn("2026-11-23"): .init(meditation: 10, workout: 0)])
+            let wire = SyncWire(claim: [.answer(204, Data())])
+            let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context), habitSource: abfrage.lader())
+            try Stufen.lege([syncPlan("claude.plan-beide", start: plan, stages: [.meditation(days: 20, minutes: 10)])], in: rig.defaults)
+            _ = await rig.sync.run()
+            XCTAssertEqual(abfrage.aufrufe.count, 1, "Plan ab \(plan): genau eine Abfrage")
+            XCTAssertEqual(abfrage.aufrufe.first?.from, ab, "Plan ab \(plan), Karte seit \(karte): der fruehere Tag")
+            let koerper = await gesendet(wire)
+            XCTAssertEqual(tageTexte(gewohnheit(koerper.first, "claude.auto-beide")), ["2026-11-23"], "Plan ab \(plan): die Karte bekommt ihre Minuten")
+            let summen = (((koerper.first?["challenges"] as? [Json])?.first?["progress"] as? Json)?["goals"] as? [Json]) ?? []
+            XCTAssertEqual(summen.first?["met"] as? Int, 1, "Plan ab \(plan): der Stufenplan bekommt seine Minuten")
+        }
+    }
+
+    /// Verhalten (AC-22): Karten ohne Minuten-Ziel (Skala, Ziel auf eine Gewohnheit) loesen keine Abfrage aus; die Karte mit
+    /// Gewohnheits-Ziel steht trotzdem mit ihren Tagen in der Abschrift. Gegenprobe: eine Karte mit Minuten-Ziel dazu ergibt eine Abfrage.
+    func testKarteOhneMinutenZielFragtNicht() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let dehnen = Tracker(id: UUID(uuidString: "00000000-0000-4000-8000-0000000000A2")!, name: "Dehnen", icon: "🤸", type: .good,
+                             trackingMode: .yesNo, displayOrder: 5)
+        context.insert(dehnen)
+        _ = TrackerManager.shared.logEntry(for: dehnen, value: nil, note: nil, trigger: nil, location: nil,
+                                           timestamp: iso("2026-11-24T09:00:00Z"), in: context)
+        try liefereAuto("claude.auto-ziel", ziel: ["type": "tracker", "trackerId": "own.00000000-0000-4000-8000-0000000000a2"],
+                        am: "2026-11-23T10:00:00Z", in: context)
+        let abfrage = Minutenabfrage()
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway, habitSource: abfrage.lader())
+        _ = await rig.sync.run()
+        XCTAssertEqual(abfrage.aufrufe.count, 0, "ohne Minuten-Ziel nie nach Health fragen")
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(tageTexte(gewohnheit(koerper.first, "claude.auto-ziel")), ["2026-11-24"])
+
+        try liefereAuto("claude.auto-dazu", am: "2026-11-23T10:00:00Z", in: context)
+        _ = await rig.sync.run()
+        XCTAssertEqual(abfrage.aufrufe.count, 1, "Gegenprobe: mit Minuten-Ziel genau eine Abfrage")
+    }
+
+    /// Verhalten (AC-16): Sind die Minuten nicht lesbar, geht die Abschrift trotzdem hinaus und die Karte steht ohne `progress` da.
+    func testLesefehlerLaesstNurDenFortschrittDerKarteWeg() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try liefereAuto("claude.auto-fehler", am: "2026-11-23T10:00:00Z", in: context)
+        let abfrage = Minutenabfrage()
+        abfrage.antwort = .failure(Minutenabfrage.Lesefehler())
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context), habitSource: abfrage.lader())
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        XCTAssertEqual(abfrage.aufrufe.count, 1)
+        let koerper = await gesendet(wire)
+        let e = try XCTUnwrap(gewohnheit(koerper.first, "claude.auto-fehler"), "die Karte steht trotzdem in der Abschrift")
+        XCTAssertNotNil(e["card"]); XCTAssertNil(e["progress"], "nicht lesbar: kein progress statt 0")
+    }
+
+    /// Verhalten (Ablauf eines Durchgangs): Wird die Karte waehrend des Minutenladens geloescht, stuerzt nichts ab, und die Abschrift zeigt
+    /// den Stand nach dem Laden (ohne die geloeschte, mit der uebrigen Karte).
+    func testKarteWaehrendDesMinutenladensGeloescht() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try liefereAuto("claude.auto-geht", am: "2026-11-23T10:00:00Z", in: context)
+        try liefereAuto("claude.auto-bleibt", am: "2026-11-23T10:00:00Z", in: context)
+        let abfrage = Minutenabfrage()
+        abfrage.waehrendDesLadens = {
+            let alle = (try? context.fetch(FetchDescriptor<Tracker>())) ?? []
+            alle.filter { $0.claudeOrigin?.itemId == "claude.auto-geht" }.forEach { context.delete($0) }
+            try? context.save()
+        }
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context), habitSource: abfrage.lader())
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        XCTAssertEqual(abfrage.aufrufe.count, 1)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual((koerper.first?["trackers"] as? [Json])?.compactMap { $0["id"] as? String }, ["claude.auto-bleibt"])
+    }
+
+    // MARK: #267 D4: Nachholen nach Netzfehler (AC-20)
+
+    /// Auslöser und Abgleich ueber einem Speicher; eine zweite Anlage auf demselben Speicher steht fuer einen neuen Start der App.
+    private func anlage(_ container: ModelContainer, _ wire: SyncWire, defaults: UserDefaults? = nil, pause: Duration = .milliseconds(50))
+        -> (context: ModelContext, rig: Rig, trigger: ClaudeSyncTrigger, ablauf: () -> Void) {
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let gateway = ClaudeTrackerGateway(context: context)
+        let rig = defaults.map { Rig(defaults: $0, wire: wire, token: "T1", trackerGateway: gateway) } ?? makeRig(wire, trackerGateway: gateway)
+        var abgelaufen: (@MainActor () -> Void)?
+        let trigger = ClaudeSyncTrigger(context: context, pause: pause, beginBackground: { abgelaufen = $0; return {} },
+                                        run: { _ = await rig.sync.run() })
+        return (context, rig, trigger, { abgelaufen?() })
+    }
+
+    /// Eine Antwort auf die Skala-Karte, gegeben am 24.11. (Stand der Uhr des Abgleichs) ueber den Schreibweg der Karte.
+    private func gibAntwort(_ context: ModelContext, file: StaticString = #filePath, line: UInt = #line) throws {
+        let t = try XCTUnwrap(try context.fetch(FetchDescriptor<Tracker>()).first, file: file, line: line)
+        XCTAssertTrue(CardAnswerWriter(context: context).answer(tracker: t, level: 4, note: "Ohne Netz gegeben", now: iso("2026-11-24T09:00:00Z"), calendar: .current),
+                      "Antwort wird nicht gespeichert", file: file, line: line)
+    }
+
+    /// Abweichungen der Tage der einzigen Gewohnheit von genau dieser einen Antwort (leer = Antwort steht da).
+    private func antwortFehlt(_ koerper: Json?, wert: Int = 4) -> [String] {
+        let tage = (((koerper?["trackers"] as? [Json])?.first?["progress"] as? Json)?["days"] as? [Json])?.map { tag in tag.filter { $0.key != "fulfilled" } }
+        return Stufen.unterschiede(Stufen.normal(tage ?? "fehlt"), Stufen.normal([["date": "2026-11-24", "value": wert, "note": "Ohne Netz gegeben"] as Json]))
+    }
+
+    private func warteAufSendungen(_ wire: SyncWire, _ anzahl: Int) async -> [Json] {
+        let ende = ContinuousClock.now + .seconds(5)
+        while await wire.bodies("transcript").count < anzahl, ContinuousClock.now < ende { try? await Task.sleep(for: .milliseconds(20)) }
+        try? await Task.sleep(for: .milliseconds(300))   // Platz fuer eine faelschliche weitere Sendung
+        return await gesendet(wire)
+    }
+
+    /// Verhalten (AC-20): Eine Antwort ohne Netz, das Senden scheitert; von selbst folgt nichts. Der naechste Anstoss mit Netz bringt genau
+    /// diese Antwort, ohne dass sie noch einmal gegeben wird. Gegenproben: Vor dem Anstoss ist nichts angekommen, ein falscher Wert faellt auf.
+    func testNachNetzfehlerBringtDerNaechsteAnstossDieAntwort() async throws {
+        let container = try CardTestSupport.makeContainer()
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: ModelContext(container))
+        let wire = SyncWire(claim: [.answer(204, Data())], transcript: [.offline, .answer(204, Data())])
+        let a = anlage(container, wire)
+        try gibAntwort(a.context)
+        let gescheitert = await warteAufSendungen(wire, 1)
+        XCTAssertEqual(gescheitert.count, 1, "Gegenprobe: ohne neuen Anstoss geht nichts weiter hinaus")
+        XCTAssertNil(a.rig.sync.lastSnapshotAt, "Gegenprobe: nichts gilt als angekommen")
+        a.trigger.request()
+        let danach = await warteAufSendungen(wire, 2)
+        XCTAssertEqual(danach.count, 2)
+        XCTAssertEqual(antwortFehlt(danach.last), [], "die Antwort steht in der nachgeholten Abschrift")
+        XCTAssertNotNil(a.rig.sync.lastSnapshotAt)
+        XCTAssertFalse(antwortFehlt(danach.last, wert: 3).isEmpty, "Gegenprobe: falscher Wert bleibt unbemerkt")
+    }
+
+    /// Verhalten (AC-20): Dasselbe nach einem neuen Start: Auslöser und Abgleich werden neu angelegt, nur der Speicher bleibt; das Oeffnen
+    /// (Anstoss ohne Sammelpause) bringt die Antwort.
+    func testNachNetzfehlerUndNeustartBringtDasOeffnenDieAntwort() async throws {
+        let container = try CardTestSupport.makeContainer()
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: ModelContext(container))
+        let ohneNetz = SyncWire(claim: [.offline], transcript: [.offline])
+        var alt: (context: ModelContext, rig: Rig, trigger: ClaudeSyncTrigger, ablauf: () -> Void)? = anlage(container, ohneNetz)
+        let ablage = try XCTUnwrap(alt?.rig.defaults)
+        try gibAntwort(try XCTUnwrap(alt?.context))
+        let ende = ContinuousClock.now + .seconds(5)
+        while await ohneNetz.paths.isEmpty, ContinuousClock.now < ende { try await Task.sleep(for: .milliseconds(20)) }
+        let versucht = await ohneNetz.paths
+        XCTAssertEqual(versucht, ["claim"], "Voraussetzung: der Versuch ohne Netz fand statt und scheiterte")
+        XCTAssertNil(alt?.rig.sync.lastSnapshotAt)
+        alt = nil
+
+        let mitNetz = SyncWire(claim: [.answer(204, Data())])
+        let neu = anlage(container, mitNetz, defaults: ablage)
+        let davor = await mitNetz.bodies("transcript").count
+        XCTAssertEqual(davor, 0, "Gegenprobe: vor dem Oeffnen ist nichts da")
+        neu.trigger.request(immediately: true)
+        let danach = await warteAufSendungen(mitNetz, 1)
+        XCTAssertEqual(danach.count, 1)
+        XCTAssertEqual(antwortFehlt(danach.first), [], "die Antwort steht nach dem Neustart in der Abschrift")
+        XCTAssertFalse(antwortFehlt(danach.first, wert: 3).isEmpty, "Gegenprobe: falscher Wert bleibt unbemerkt")
+    }
+
+    /// Verhalten (AC-20): Die Hintergrundzeit endet vor dem Senden. Wird die App spaeter geoeffnet, im selben Prozess oder neu gestartet,
+    /// steht die Antwort in der Abschrift.
+    func testAbgelaufeneHintergrundzeitSpaeteresOeffnenBringtDieAntwort() async throws {
+        for neuGestartet in [false, true] {
+            let container = try CardTestSupport.makeContainer()
+            try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: ModelContext(container))
+            let wire = SyncWire(claim: [.answer(204, Data())])
+            let alt = anlage(container, wire, pause: .seconds(60))   // die Sammelpause laeuft noch, als das System die Zeit beendet
+            try gibAntwort(alt.context)
+            alt.ablauf()
+            let davor = await warteAufSendungen(wire, 0)
+            XCTAssertEqual(davor.count, 0, "Gegenprobe: vor dem Ablauf ging nichts hinaus")
+
+            let neu = neuGestartet ? anlage(container, wire, defaults: alt.rig.defaults) : alt
+            neu.trigger.request(immediately: true)
+            let danach = await warteAufSendungen(wire, 1)
+            XCTAssertEqual(danach.count, 1, "neu gestartet: \(neuGestartet)")
+            XCTAssertEqual(antwortFehlt(danach.first), [], "neu gestartet: \(neuGestartet)")
+            XCTAssertFalse(antwortFehlt(danach.first, wert: 3).isEmpty, "Gegenprobe: falscher Wert bleibt unbemerkt")
+        }
+    }
+
     // MARK: AC-19
 
     /// Verhalten: Der Abgleich ist unter Tests stumm: wahr bei Startargument `enable-testing` oder gesetztem
