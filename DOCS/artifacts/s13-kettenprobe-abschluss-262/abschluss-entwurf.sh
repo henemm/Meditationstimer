@@ -23,7 +23,7 @@ Von Claude lieferbar: ja. Jedes Paar aus \`Contracts/deliveries/vertrag/\` geht 
 - **D14 Gegenprüfung:** beim Tech Lead (Nachricht nach dem Merge).
 
 ### Stand der Läufe (Vorbehalt F001)
-Die zwei vollen Läufe nach AC-9b (je 40/40 in 7 Klassen plus Rückweg 8/8, \`voll-lauf1.txt\`, \`voll-lauf2.txt\`) liefen auf \`42a9989e\`, **vor #267 D4/D5**. Danach liefen nur Lesen, Gewohnheiten und Rückweg neu (12/12 auf \`6eac49b1\` mit D5, \`green-kette-d4.txt\`, \`green-kette-d5.txt\`), Unit 1390 + 1, Dienst 1532. Der Tech Lead hat diese Reihenfolge freigegeben. Ein vollständiger Lauf aller Klassen auf dem gemeinsamen Endstand nach #267 D5b steht aus; #230 bleibt bis dahin offen.
+Die zwei vollen Läufe nach AC-9b (je 40/40 in 7 Klassen plus Rückweg 8/8, \`voll-lauf1.txt\`, \`voll-lauf2.txt\`, ungekürzt \`voll-lauf1-roh.txt\`, \`voll-lauf2-roh.txt\`; Einzelprotokolle von Lauf 1 von Lauf 2 überschrieben) liefen auf \`42a9989e\`, **vor #267 D4/D5**. Danach liefen nur Lesen, Gewohnheiten und Rückweg neu (12/12 auf \`6eac49b1\` mit D5, \`green-kette-d4.txt\`, \`green-kette-d5.txt\`), Unit 1390 + 1, Dienst 1532. Der Tech Lead hat diese Reihenfolge freigegeben. Ein vollständiger Lauf aller Klassen auf dem gemeinsamen Endstand nach #267 D5b steht aus; #230 bleibt bis dahin offen.
 
 ### Abkürzungen der Probe (Verbleib: #241, Probe im Betrieb)
 - Apples Anmeldefenster wird nicht durchlaufen (Probe-Sitzung im eigenen Schlüsselbund-Eintrag).
