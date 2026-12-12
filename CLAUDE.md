@@ -179,6 +179,18 @@ Simulator iOS 27.2. Die UI-Test-Sperrdatei gilt je Rechner; dieselbe Aufgabe nie
 Immer per **Name + OS** adressieren, nie per fester UDID — die ändert sich mit jedem
 Runtime-Update (#19). `run-uitests.sh` löst die UDID zur Laufzeit selbst auf.
 
+**Eigener Simulator und Poster-Speicher (#229):** `run-uitests.sh` und `kettenprobe.sh` nehmen den Gerätenamen aus
+`SIMULATOR_NAME` (Vorgabe „iPhone 17 Pro“), z. B. `SIMULATOR_NAME=feat229-runde5 ./Scripts/run-uitests.sh Klasse/`.
+Vor dem Booten prüft `poster_speicher_pruefen` (`Scripts/lib/poster-speicher.sh`) den Poster-Speicher des aufgelösten
+Geräts (`data/Library/Application Support/PRBPosterExtensionDataStore`, `du -sk`): über der Grenze (1 GB,
+`POSTER_GRENZE_KB` überschreibbar) folgen `simctl shutdown` und `simctl erase` nur dieses Geräts, ohne aufgelöste UDID
+nie; je Lauf eine Zeile „Poster-Speicher …“ (`kettenprobe.sh` einmal vor der ersten Klasse). Ursache: Der
+PosterBoard-Dienst des Simulators legt unter `PRBPosterExtensionDataStore` bei jedem Start neue Poster-Beschreibungen ab
+und räumt sie nie weg, sodass Hunderte Neustarts durch UI-Läufe den Ordner in zwei Tagen auf 7,8 GB treiben (nach
+`erase` 184 MB), bis PosterBoard beim Laden in einer Absturzschleife hängt. Achtung: Mit der Vorgabe würde ein Lauf den
+gemeinsamen Simulator leeren, wenn er über der Grenze liegt; eigene Läufe daher auf eigenem Gerät. Prüfung:
+`Tests/release/test-229-5-poster.sh`.
+
 ### ⛔ Einzeltest IMMER als `Klasse/Methode` aufrufen
 
 Ohne Schrägstrich baut das Skript den Filter `LeanHealthTimerUITests/LeanHealthTimerUITests/<methode>`

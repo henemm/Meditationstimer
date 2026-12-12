@@ -1,0 +1,60 @@
+PASS: Datei Scripts/lib/poster-speicher.sh vorhanden
+PASS: gültige Syntax Scripts/lib/poster-speicher.sh
+PASS: gültige Syntax Scripts/run-uitests.sh
+PASS: groß: xcrun-Aufruf „simctl shutdown BBBBBBBB-0000-0000-0000-00000000000B“
+PASS: groß: xcrun-Aufruf „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“
+PASS: groß: „simctl shutdown BBBBBBBB-0000-0000-0000-00000000000B“ vor „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“
+PASS: groß: genau ein erase, nur für dieses Gerät
+PASS: groß: genau eine Zeile „Poster-Speicher“
+PASS: groß: Poster-Zeile nennt „erase“
+PASS: groß: Poster-Zeile nennt die Größe
+PASS: groß: genau eine Ausgabezeile mit „erase“
+PASS: klein: Funktion vorhanden
+PASS: klein: kein xcrun-Aufruf „simctl shutdown“
+PASS: klein: kein xcrun-Aufruf „simctl erase“
+PASS: klein: genau eine Zeile „Poster-Speicher“
+PASS: klein: Poster-Zeile nennt „unter Grenze“
+PASS: fehlend: Rückgabewert 0
+PASS: fehlend: kein xcrun-Aufruf „simctl shutdown“
+PASS: fehlend: kein xcrun-Aufruf „simctl erase“
+PASS: fehlend: genau eine Zeile „Poster-Speicher“
+PASS: fehlend: Poster-Zeile nennt „Ordner fehlt“
+PASS: Gerät nicht gefunden: Rückgabewert ungleich 0
+PASS: Gerät nicht gefunden: kein einziger xcrun-Aufruf
+PASS: Gerät nicht gefunden: genau eine Zeile „Poster-Speicher“
+PASS: Gerät nicht gefunden: Poster-Zeile nennt „Gerät nicht gefunden“
+PASS: Quelltext: Scripts/lib/poster-speicher.sh prüft die UDID auf leer vor dem erase
+PASS: überschriebener Name: xcrun-Aufruf „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“
+PASS: überschriebener Name: kein xcrun-Aufruf „simctl erase AAAAAAAA-0000-0000-0000-00000000000A“
+PASS: überschriebener Name: kein xcrun-Aufruf „simctl shutdown AAAAAAAA-0000-0000-0000-00000000000A“
+PASS: überschriebener Name: xcrun-Aufruf „simctl boot BBBBBBBB-0000-0000-0000-00000000000B“
+PASS: überschriebener Name: „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“ vor „simctl boot BBBBBBBB-0000-0000-0000-00000000000B“
+PASS: überschriebener Name: Ausgabe hat die Poster-Zeile
+PASS: Quelltext: Scripts/run-uitests.sh Name per SIMULATOR_NAME überschreibbar
+PASS: Quelltext: Scripts/run-uitests.sh ohne festen SIMULATOR_NAME
+PASS: Quelltext: Scripts/run-uitests.sh bindet lib/poster-speicher.sh ein
+PASS: Quelltext: Scripts/run-uitests.sh ruft poster_speicher_pruefen "$SIMULATOR_ID"
+PASS: Quelltext: Scripts/kettenprobe.sh nutzt SIMULATOR_NAME
+PASS: Quelltext: Scripts/kettenprobe.sh ohne fest verdrahtetes „iPhone 17 Pro (“
+PASS: Quelltext: Scripts/kettenprobe.sh bindet lib/poster-speicher.sh ein
+PASS: Quelltext: Scripts/kettenprobe.sh ruft poster_speicher_pruefen genau einmal
+PASS: Quelltext: Scripts/kettenprobe.sh prüft vor der ersten Zeile, die run-uitests.sh startet
+PASS: Doku: DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md enthält „höchstens 60 (Sicherheitsabstand zur Grenze 64)“
+PASS: Doku: DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md ohne „4 Reserve“
+PASS: Doku: DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md ohne „höchstens 64 mit Reserve“
+PASS: Doku: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md enthält „Abweichung vom Wortlaut“
+PASS: Doku: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md enthält „wiederholende vor Leiter-Stufen“
+PASS: Doku: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md enthält „Alternative“
+PASS: Doku: DOCS/vertrag/lieferformat.md enthält „Abweichung vom Wortlaut“
+PASS: Doku: DOCS/vertrag/lieferformat.md enthält „wiederholende vor Leiter-Stufen“
+PASS: Doku: DOCS/vertrag/lieferformat.md enthält „Alternative“
+PASS: Doku: CLAUDE.md enthält „PRBPosterExtensionDataStore“
+PASS: Doku: CLAUDE.md enthält „räumt sie nie weg“
+PASS: Doku: CLAUDE.md enthält „POSTER_GRENZE_KB“
+PASS: Doku: CLAUDE.md enthält „SIMULATOR_NAME“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „PRBPosterExtensionDataStore“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „räumt sie nie weg“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „POSTER_GRENZE_KB“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „SIMULATOR_NAME“
+---
+Executed 58 checks, 58 passed, 0 failed
