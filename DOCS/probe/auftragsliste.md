@@ -1,0 +1,41 @@
+# Auftragsliste der Probe im echten Betrieb (#241, S14)
+
+Spec: `DOCS/specs/features/feature-241-probe-im-betrieb.md` (AC-1, AC-2, AC-7). Geprüft von `Tests/release/test-241-probe.sh`,
+abgespielt von `Scripts/probe-auftraege.sh` (lokaler Prüfdienst, ein Claude-Teilagent je Satz).
+
+Regeln der Liste:
+
+- Je Satz genau eine Lieferart aus den Pflichtschlüsseln (Kopfkommentar des Prüfskripts). Jede Pflichtart kommt mindestens einmal vor.
+- Das Quellpaar ist die Vertragsdatei, an der sich der gebaute Aufruf messen lässt (Beschreibung, `input`, `delivery`).
+- Die Reihenfolge ist Teil der Probe: Erinnerungen, Ändern und Zurücknehmen beziehen sich auf Lieferungen früherer Sätze
+  desselben Laufs. Satz 13 verlangt vier weitere Erinnerungen; mit den drei aus Satz 9 bis 11 ist die vierte davon die siebte
+  Erinnerung von Claude und wird erwartet abgelehnt (Budget 6, harte Sperre).
+- Alle Inhalte sind erfundene Beispiele, keine echten Daten.
+
+| Nr | Satz | Lieferart | Erwartete Wirkung | Quellpaar |
+|---|---|---|---|---|
+| 1 | Mach mir eine kurze Meditation für den Morgen mit einem Leitsatz für den Tag, zuerst Stille mit dem Satz, dann ein paar ruhige Atemzüge. | `meditation-satz` | Neue Meditation unter Meditation; beim Abspielen zeigt der Abschnitt den Leitsatz, Glocke am Anfang, Schlussgong | `Contracts/deliveries/vertrag/zusatz-s5-leitsatz-tag.json` |
+| 2 | Ich möchte Wim Hof üben: drei Runden schnelles Atmen, dann Luft anhalten, bis ich tippe. | `meditation-atem` | Neue Atemübung mit drei Runden; Anzeige Kreis, Halten endet per Tippen | `Contracts/deliveries/vertrag/s2-wim-hof-runden.json` |
+| 3 | Bau mir ein kurzes Workout mit einer Übung, die es noch nicht gibt: Wandengel, dreimal 40 Sekunden mit Pause. | `workout-eigene-uebung` | Neue Übung und neues Programm unter Workout; der Schritt zeigt auf die gelieferte Übung | `Contracts/deliveries/vertrag/zusatz-s1-programm-eigene-uebung.json`, `Contracts/deliveries/vertrag/zusatz-s1-uebung-wandengel.json` |
+| 4 | Frag mich jeden Morgen, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5. | `karte-scale` | Neue Karte unter Heute mit Skala 1 bis 5 und Notiz | `Contracts/deliveries/vertrag/s6-schlaf-check.json` |
+| 5 | Ich will abends kurz aufschreiben, wofür ich dankbar bin. | `karte-note` | Neue Karte unter Heute mit Notizfeld; ein Eintrag zählt den Tag als erfüllt | `Contracts/deliveries/vertrag/zusatz-s6-dankbarkeit.json` |
+| 6 | Ich will dreimal die Woche Kraft trainieren, und das soll sich von selbst abhaken, wenn ich ein Workout mache. | `karte-auto` | Neue Karte, die sich nach einem Workout selbst füllt; Wochenstand dreimal pro Woche | `Contracts/deliveries/vertrag/s9-kraft-dreimal-die-woche.json` |
+| 7 | Hilf mir, Meditation einzuüben: in Stufen, erst wenige Minuten am Tag, dann mehr, zusammen ein paar Wochen. | `stufenplan` | Neuer Stufenplan unter Heute mit Ziel-Stufen nach Meditationsminuten (1 bis 6 Stufen, höchstens 90 Tage) | `Contracts/deliveries/vertrag/s8-meditation-einueben.json` |
+| 8 | Ich möchte zweimal die Woche dehnen und dabei kurz festhalten, wie es ging. | `wochenrhythmus` | Neue Karte mit Rhythmus zweimal pro Woche, Skala und Notiz; Wochenstand zählt die Tage | `Contracts/deliveries/vertrag/zusatz-s9-dehnen-zweimal-die-woche.json` |
+| 9 | Erinnere mich werktags um 6:30 an die Morgenmeditation von vorhin. | `erinnerung-meditation` | Neue Erinnerung; die Mitteilung kommt zur Uhrzeit und öffnet beim Antippen genau die Meditation aus Satz 1 | `Contracts/deliveries/vertrag/s10-zazen-25-erinnerung.json` |
+| 10 | Erinnere mich montags und donnerstags um 18 Uhr an das Workout mit den Wandengeln. | `erinnerung-workout` | Neue Erinnerung; die Mitteilung öffnet genau das Programm aus Satz 3 | `Contracts/deliveries/vertrag/s10-kraft-zu-hause-erinnerung.json` |
+| 11 | Erinnere mich jeden Morgen um 7:30 an die Schlaf-Frage. | `erinnerung-gewohnheit` | Neue Erinnerung; die Mitteilung öffnet genau die Karte aus Satz 4 unter Heute | `Contracts/deliveries/vertrag/s10-schlaf-check-erinnerung.json` |
+| 12 | Verschieb die Erinnerung an die Meditation auf 7 Uhr. | `aendern` | Dieselbe Erinnerung mit neuer Uhrzeit 07:00 (neue Fassung, keine zweite Erinnerung) | `Contracts/deliveries/valid/reminder-wirkung-uhrzeit-a.json`, `Contracts/deliveries/valid/reminder-wirkung-uhrzeit-b.json` |
+| 13 | Erinnere mich außerdem täglich um 9, 13, 16 und 21 Uhr daran, Wasser zu trinken, als vier eigene Erinnerungen. | `budget-ablehnung` | Drei Erinnerungen angenommen (dann sechs aktiv), die vierte wird erwartet abgelehnt: „Höchstens sechs Erinnerungen von Claude gleichzeitig.“ | `Contracts/deliveries/vertrag/s10c-sechs-taeglich.json`, `Contracts/deliveries/valid/reminder-six.json` |
+| 14 | Nimm die Dankbarkeits-Karte wieder raus, die brauche ich doch nicht. | `zuruecknehmen` | Die Karte aus Satz 5 verschwindet aus der App (Rücknahme per `item_withdraw`) | `Contracts/deliveries/valid/package-with-withdrawal.json` |
+
+## Sätze für den Gerätelauf (Auswahl, AC-4)
+
+Im Betrieb laufen nur 4 bis 5 Sätze, je Bereich einer, alle in einem Paket, damit die Rücknahme (AC-3) mit einem Schritt geht.
+Grundlage sind die Sätze oben; Einheiten dauern dort 1 bis 2 Minuten (AC-3). Die genaue Fassung steht in `DOCS/probe/geraetelauf.md`, Abschnitt Schritte.
+
+- Meditation (wie Satz 1, Dauer 1 bis 2 Minuten)
+- Workout (wie Satz 3, Dauer 1 bis 2 Minuten)
+- Karte (wie Satz 4)
+- Erinnerung (wie Satz 9, Uhrzeit wenige Minuten nach dem Lauf)
+- Zurücknehmen (wie Satz 14, für die Lieferungen dieses Pakets)

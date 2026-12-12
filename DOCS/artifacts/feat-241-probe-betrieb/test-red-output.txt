@@ -1,0 +1,10 @@
+OK   Selbsttest: vollständige Liste wird angenommen
+OK   Selbsttest: fehlende Pflichtart wird abgelehnt (karte-note genannt)
+OK   Selbsttest: nicht existierendes Quellpaar wird abgelehnt
+OK   Selbsttest: fehlende Liste wird abgelehnt
+FAIL Auftragsliste DOCS/probe/auftragsliste.md
+  Auftragsliste fehlt: DOCS/probe/auftragsliste.md
+FAIL Protokollvorlage DOCS/probe/protokoll-vorlage.md fehlt
+FAIL Plan des Gerätelaufs DOCS/probe/geraetelauf.md fehlt
+FAIL Prüfskript Scripts/probe-auftraege.sh fehlt
+4 Prüfung(en) fehlgeschlagen

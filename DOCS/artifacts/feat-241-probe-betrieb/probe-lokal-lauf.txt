@@ -1,0 +1,19 @@
+Probe: auftragsliste.md gegen den lokalen Prüfdienst, Protokoll /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/DOCS/probe/protokoll-lokal.md
+Postgres on 127.0.0.1:61412, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.RX4dmXC5jT
+2026-12-12T00:59:28.859Z listening
+2026-12-12T00:59:28.881Z migrated
+Satz 1 (meditation-satz): wie erwartet
+Satz 2 (meditation-atem): wie erwartet
+Satz 3 (workout-eigene-uebung): wie erwartet
+Satz 4 (karte-scale): wie erwartet
+Satz 5 (karte-note): wie erwartet
+Satz 6 (karte-auto): wie erwartet
+Satz 7 (stufenplan): wie erwartet
+Satz 8 (wochenrhythmus): wie erwartet
+Satz 9 (erinnerung-meditation): wie erwartet
+Satz 10 (erinnerung-workout): wie erwartet
+Satz 11 (erinnerung-gewohnheit): wie erwartet
+Satz 12 (aendern): wie erwartet
+Satz 13 (budget-ablehnung): wie erwartet
+Satz 14 (zuruecknehmen): wie erwartet
+Ergebnis: BESTANDEN (jeder Satz wie erwartet)
