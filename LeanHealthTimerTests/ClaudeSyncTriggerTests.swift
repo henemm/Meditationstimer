@@ -12,6 +12,7 @@
 //           run: @escaping @MainActor () async -> Void)
 //      request(immediately: Bool = false)   // Start und Vordergrund: ohne Sammelpause
 //      enterBackground()                    // speichert Offenes sofort; Offenes wird ohne Rest der Sammelpause gesendet
+//    D4 (AC-21): beobachtet auch Notification.Name.healthSessionSaved (Services/HealthKitManager.swift), auch von fremden Threads.
 //    `beginBackground` fordert Hintergrundzeit an und liefert die Funktion, die sie beendet.
 //
 
@@ -99,6 +100,136 @@ final class ClaudeSyncTriggerTests: XCTestCase {
         addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
         SessionDiary(defaults: defaults).record(kind: .breath, programId: "claude.x", startedAt: Date(), durationSeconds: 60, completed: true)
         await warte("Das Sitzungsende loest keinen Abgleich aus") { z.laeufe == 1 }
+    }
+
+    /// Verhalten (AC-21, D4): Die Meldung nach dem Schreiben nach Health stoesst allein, ohne Tagebuch und ohne Speichern, genau einen Durchlauf an.
+    func testHealthMeldungAlleinLoestGenauEinenDurchlaufAus() async throws {
+        let (_, z) = baue(try kontext())
+        NotificationCenter.default.post(name: .healthSessionSaved, object: nil)
+        await warte("Die Einheit in Health loest keinen Abgleich aus") { z.laeufe == 1 }
+        await ruhe()
+        XCTAssertEqual(z.laeufe, 1, "Eine Einheit ergibt genau einen Durchlauf")
+        XCTAssertEqual(z.ereignisse, ["begin", "lauf", "end"])
+    }
+
+    /// Verhalten (AC-21, D4): Health antwortet auf einem fremden Thread; auch dann genau ein Durchlauf, auf dem Hauptthread.
+    func testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus() async throws {
+        let (_, z) = baue(try kontext())
+        var aufHauptthread: Bool?
+        z.imLauf = { _ in aufHauptthread = pthread_main_np() != 0 }
+        await withCheckedContinuation { (fertig: CheckedContinuation<Void, Never>) in
+            DispatchQueue.global().async {
+                XCTAssertFalse(Thread.isMainThread, "Voraussetzung: fremder Thread")
+                NotificationCenter.default.post(name: .healthSessionSaved, object: nil)
+                fertig.resume()
+            }
+        }
+        await warte("Die Einheit in Health loest keinen Abgleich aus") { z.laeufe == 1 }
+        await ruhe()
+        XCTAssertEqual(z.laeufe, 1)
+        XCTAssertEqual(aufHauptthread, true)
+    }
+
+    /// Verhalten (AC-21, D4): Tagebuch und kurz darauf Health: Kommt die Meldung waehrend des Durchlaufs, der die Minuten schon gelesen hat,
+    /// folgt genau ein weiterer, und danach ist Ruhe.
+    func testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren() async throws {
+        let (trigger, z) = baue(try kontext())
+        z.imLauf = { if $0 == 1 { NotificationCenter.default.post(name: .healthSessionSaved, object: nil) } }
+        trigger.request()
+        await warte("kein Folgedurchlauf nach der Meldung") { z.laeufe == 2 }
+        await ruhe()
+        XCTAssertEqual(z.laeufe, 2)
+    }
+
+    /// Verhalten (AC-21, D4): Die Meldung folgt dem Ergebnis des Schreibens: bei Fehler keine, bei Erfolg genau eine, fuer Meditation und Workout.
+    /// Ohne Schreibrecht (frischer Simulator) prueft der Test nur den Fehlerfall; den Erfolg belegen die Tests zu `HealthKitManager.announcing`.
+    /// Die Einheiten liegen im Jahr 2001, damit sie keinen anderen Test beruehren.
+    func testHealthMeldungFolgtDemErgebnisDesSchreibens() async throws {
+        final class Zahl: @unchecked Sendable { let sperre = NSLock(); var n = 0; func plus() { sperre.withLock { n += 1 } } }
+        let start = Date(timeIntervalSinceReferenceDate: 43_200), ende = start.addingTimeInterval(120)
+        let schreiben: [(String, () async throws -> Void)] = [
+            ("logMindfulness", { try await HealthKitManager.shared.logMindfulness(start: start, end: ende) }),
+            ("logWorkout", { try await HealthKitManager.shared.logWorkout(start: start, end: ende) }),
+        ]
+        for (name, schreibe) in schreiben {
+            let zahl = Zahl()
+            let beobachter = NotificationCenter.default.addObserver(forName: .healthSessionSaved, object: nil, queue: nil) { _ in zahl.plus() }
+            defer { NotificationCenter.default.removeObserver(beobachter) }
+            var gelungen = true
+            do { try await schreibe() } catch { gelungen = false }
+            await ruhe()
+            print("[healthSessionSaved] \(name): Schreiben \(gelungen ? "gelungen" : "gescheitert"), Meldungen \(zahl.n)")
+            XCTAssertEqual(zahl.n, gelungen ? 1 : 0, "\(name): Schreiben \(gelungen ? "gelungen, genau eine Meldung" : "gescheitert, keine Meldung")")
+        }
+    }
+
+    /// Zaehlt `.healthSessionSaved`, auch von fremden Threads.
+    private final class Meldungen: @unchecked Sendable {
+        private let sperre = NSLock()
+        private var zahl = 0
+        private var beobachter: NSObjectProtocol?
+        var n: Int { sperre.withLock { zahl } }
+        init() {
+            beobachter = NotificationCenter.default.addObserver(forName: .healthSessionSaved, object: nil, queue: nil) { [weak self] _ in
+                guard let self else { return }
+                self.sperre.withLock { self.zahl += 1 }
+            }
+        }
+        deinit { beobachter.map(NotificationCenter.default.removeObserver) }
+    }
+
+    private struct Schreibfehler: Error, Equatable { let nummer: Int }
+
+    /// Verhalten (AC-21, D4): Gelingt das Schreiben, kommt genau eine Meldung, erst nach seinem Ende; das Ergebnis wird durchgereicht.
+    func testAnnouncingMeldetGenauEinmalNachErfolgreichemSchreiben() async throws {
+        let meldungen = Meldungen()
+        var waehrend: [Int] = []
+        let ergebnis = try await HealthKitManager.announcing { () async throws -> String in
+            waehrend.append(meldungen.n)
+            try await Task.sleep(for: .milliseconds(100))
+            waehrend.append(meldungen.n)
+            return "Einheit 7"
+        }
+        await ruhe()
+        XCTAssertEqual(waehrend, [0, 0], "Solange geschrieben wird, darf keine Meldung kommen")
+        XCTAssertEqual(ergebnis, "Einheit 7", "Das Ergebnis des Schreibens kommt unveraendert zurueck")
+        XCTAssertEqual(meldungen.n, 1, "Genau eine Meldung nach dem Schreiben")
+    }
+
+    /// Verhalten (AC-21, D4): Scheitert das Schreiben, kommt keine Meldung und genau dieser Fehler beim Aufrufer an. Gegenprobe: ein
+    /// gelungenes Schreiben danach meldet sich.
+    func testAnnouncingMeldetNichtBeiFehlerUndReichtIhnDurch() async throws {
+        let meldungen = Meldungen()
+        do {
+            try await HealthKitManager.announcing { () async throws -> Void in
+                try await Task.sleep(for: .milliseconds(20))
+                throw Schreibfehler(nummer: 7)
+            }
+            XCTFail("Der Fehler des Schreibens wurde verschluckt")
+        } catch {
+            XCTAssertEqual(error as? Schreibfehler, Schreibfehler(nummer: 7))
+        }
+        await ruhe()
+        XCTAssertEqual(meldungen.n, 0, "Nach einem Fehler darf keine Meldung kommen")
+        await HealthKitManager.announcing {}
+        await ruhe()
+        XCTAssertEqual(meldungen.n, 1, "Gegenprobe: gelungenes Schreiben meldet sich")
+    }
+
+    /// Verhalten (AC-21, D4): Ein gelungenes Schreiben ergibt zusammen mit dem Ausloeser genau einen Durchlauf, erst nach dem Schreiben;
+    /// ein gescheitertes davor ergibt keinen.
+    func testAnnouncingStoesstGenauEinenDurchlaufAn() async throws {
+        let (_, z) = baue(try kontext())
+        try? await HealthKitManager.announcing { () async throws -> Void in throw Schreibfehler(nummer: 1) }
+        await ruhe()
+        XCTAssertEqual(z.laeufe, 0, "Gescheitertes Schreiben stoesst nichts an")
+        try await HealthKitManager.announcing {
+            try await Task.sleep(for: .milliseconds(200))   // laenger als die Sammelpause
+            XCTAssertEqual(z.laeufe, 0, "Durchlauf schon waehrend des Schreibens")
+        }
+        await warte("Gelungenes Schreiben loest keinen Abgleich aus") { z.laeufe == 1 }
+        await ruhe()
+        XCTAssertEqual(z.laeufe, 1, "Eine Einheit ergibt genau einen Durchlauf")
     }
 
     /// Verhalten: Speichern in einem fremden Container geht den Abgleich nichts an.

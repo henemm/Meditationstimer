@@ -112,6 +112,10 @@ Form in der Abschrift: `claude-gewohnheit-stufenplan.md` Abschnitt 3. Beispiele 
   und `done` oder `made_up` trägt. Endet der Plan mit einer Ziel-Stufe (nur
   Summen), gilt der letzte Tag als erledigt, wenn `met` und `of` der letzten Stufe gleich ihrer Tageszahl sind und der Plan nicht
   verlängert ist; sonst ist `completed` erst am Folgetag wahr.
+- **`challenges[].goals` und `goalsMissing`** (AC-24): `goals` sind die Summen der Ziel-Stufen `{stage, met, of}`, unverändert aus der
+  Abschrift; `stage` zählt ab 0, `of` sind die vergangenen Tage der Stufe mit heute. Hat eine Ziel-Stufe dort keinen Eintrag, nennt
+  `goalsMissing` sie aufsteigend als `{stage, reason}`: `notStarted`, wenn ihr erster Tag nach demselben „heute“ liegt, mit dem `day`
+  und `completed` rechnen, sonst `unknown` (Health nicht lesbar oder Ziel gelöscht), nie „nicht geschafft“. Fehlt keine, fehlt der Schlüssel.
 - **`challenges[].notes`**: zu einem Impuls `{date, impulse, note}`, zu einer Frage (`kind: "question"`) `{date, question, note}`.
 - **`shortened`** (Vermerk bei Kürzung, AC-19): Die App kürzt ihre Abschrift wegen der Größe oder sendet nach einer Ablehnung ohne
   Gewohnheiten und Stufenpläne nach. Dann trägt die Abschrift (nur Fassung 2) an der Wurzel `shortened`, sonst fehlt der Schlüssel. Er

@@ -38,6 +38,20 @@ import HealthKit
 import UIKit
 #endif
 
+extension Notification.Name {
+    /// #267: genau einmal nach jedem erfolgreichen Schreiben einer Einheit, nie bei Fehler; kommt auch von fremden Threads.
+    static let healthSessionSaved = Notification.Name("HealthKitManager.sessionSaved")
+}
+
+extension HealthKitManager {
+    /// Einziger Weg der Meldung: führt `write` aus und meldet danach genau einmal; wirft `write`, kommt keine Meldung.
+    static func announcing<T>(_ write: () async throws -> T) async rethrows -> T {
+        let result = try await write()
+        NotificationCenter.default.post(name: .healthSessionSaved, object: nil)
+        return result
+    }
+}
+
 /// Kapselt HealthKit für das Schreiben von Achtsamkeits‑Sitzungen (Mindful Minutes).
 final class HealthKitManager {
     static let shared = HealthKitManager()
@@ -150,14 +164,16 @@ final class HealthKitManager {
         let value = HKCategoryValue.notApplicable.rawValue
         let sample = HKCategorySample(type: mindfulType, value: value, start: start, end: end)
 
-        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
-            self.healthStore.save(sample) { success, error in
-                if let error = error {
-                    cont.resume(throwing: error)
-                } else if success {
-                    cont.resume()
-                } else {
-                    cont.resume(throwing: HealthKitError.saveFailed)
+        try await Self.announcing {
+            try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+                self.healthStore.save(sample) { success, error in
+                    if let error = error {
+                        cont.resume(throwing: error)
+                    } else if success {
+                        cont.resume()
+                    } else {
+                        cont.resume(throwing: HealthKitError.saveFailed)
+                    }
                 }
             }
         }
@@ -175,6 +191,21 @@ final class HealthKitManager {
     @discardableResult
     func logWorkout(start: Date, end: Date, activity: HKWorkoutActivityType = .highIntensityIntervalTraining, pauses: [DateInterval] = []) async throws -> HKWorkout? {
         #if os(iOS)
+        let workout = try await Self.announcing {
+            try await self.writeWorkout(start: start, end: end, activity: activity, pauses: pauses)
+        }
+
+        // Reverse Smart Reminders: Cancel matching reminders after successful log
+        SmartReminderEngine.shared.cancelMatchingReminders(for: .workout, completedAt: end)
+        return workout
+        #else
+        throw HealthKitError.healthDataUnavailable
+        #endif
+    }
+    
+    #if os(iOS)
+    /// Das ganze Schreiben eines Workouts bis nach `finishWorkout`; nur über `logWorkout` aufrufen (Meldung, #267).
+    private func writeWorkout(start: Date, end: Date, activity: HKWorkoutActivityType, pauses: [DateInterval]) async throws -> HKWorkout? {
         // Kalorien aus aktiven Sekunden (Pausen nicht eingerechnet)
         let span = DateInterval(start: start, end: max(start, end))
         let pausedSeconds = Self.clampedPauses(pauses, in: span).reduce(0) { $0 + $1.duration }
@@ -221,17 +252,9 @@ final class HealthKitManager {
         try await builder.addSamples([energySample])
 
         // Finalize workout (saves to HealthKit automatically)
-        let workout = try await builder.finishWorkout()
-
-        // Reverse Smart Reminders: Cancel matching reminders after successful log
-        SmartReminderEngine.shared.cancelMatchingReminders(for: .workout, completedAt: end)
-        return workout
-        #else
-        throw HealthKitError.healthDataUnavailable
-        #endif
+        return try await builder.finishWorkout()
     }
-    
-    #if os(iOS)
+
     /// Kalorienschaetzung je Aktivitaet (HIIT 12, Yoga 4, sonst 8 kcal/min) aus aktiven Sekunden.
     static func estimatedCalories(activity: HKWorkoutActivityType, activeSeconds: TimeInterval) -> Double {
         let perMinute: Double

@@ -17,8 +17,9 @@ enum HabitTranscript {
     private static let neutralSymbol = "⭐️"
 
     /// Hoechstens 50 Gewohnheiten: von Claude, dann Ziele der `plans`, dann NoAlc, dann der Rest, je Gruppe in Anzeigereihenfolge.
-    /// `window` = Tage einschliesslich heute; 0 = `progress.days` ist leer.
-    static func items(_ trackers: [Tracker], plans: [ClaudeStoredChallenge] = [], now: Date, calendar: Calendar, window: Int) -> [[String: Any]] {
+    /// `window` = Tage einschliesslich heute; 0 = `progress.days` ist leer. `minutes` fuer selbstfuellende Karten, nil = nicht lesbar.
+    static func items(_ trackers: [Tracker], plans: [ClaudeStoredChallenge] = [], minutes: HabitSourceLoader.Minutes? = nil,
+                      now: Date, calendar: Calendar, window: Int) -> [[String: Any]] {
         let goalIds = Set(plans.flatMap(\.impulses).compactMap(\.goal?.trackerId))
         let goals = Set(goalIds.compactMap { HabitSourceLoader.goalTracker($0, in: trackers)?.id })
         let ranked = trackers.filter { $0.isActive && $0.challengeItemId == nil }.map { t in
@@ -28,8 +29,22 @@ enum HabitTranscript {
         let sorted = ranked.sorted {
             $0.rank != $1.rank ? $0.rank < $1.rank : TrackerDayEntries.isOrderedBefore($0.tracker, $1.tracker)
         }
-        let items = sorted.compactMap { item($0.tracker, $0.origin, now: now, calendar: calendar, window: window) }
+        let items = sorted.compactMap { entry -> Item? in
+            var built = item(entry.tracker, entry.origin, now: now, calendar: calendar, window: window)
+            if let origin = entry.origin, let goal = autoGoal(origin) {
+                built?["progress"] = autoProgress(entry.tracker, origin, goal, trackers, minutes, now: now, calendar: calendar, window: window)
+            }
+            return built
+        }
         return Array(Rules.unique(items).prefix(maxItems))
+    }
+
+    /// D4: Fruehester Tag, ab dem selbstfuellende Karten Minuten brauchen: Wochenbeginn ihres ersten gezeigten Tages; nil = kein Minuten-Ziel.
+    static func firstMinuteDay(_ trackers: [Tracker], now: Date, calendar: Calendar) -> Date? {
+        trackers.filter { $0.isActive && $0.challengeItemId == nil }.compactMap { t in
+            guard let origin = t.claudeOrigin, let goal = autoGoal(origin), goal.source != .tracker else { return nil }
+            return WeekRhythm.weekDays(today: firstAutoDay(t, origin, now: now, calendar: calendar), calendar: calendar).first
+        }.min()
     }
 
     // MARK: - Stufenplaene von Claude (D3)
@@ -84,7 +99,10 @@ enum HabitTranscript {
 
     /// Ziel ohne den Namen der Gewohnheit (AC-10).
     private static func goal(_ i: ClaudeChallenge.Impulse) -> [String: AnyHashable]? {
-        guard i.kind == .goal, let g = i.goal else { return nil }
+        i.kind == .goal ? i.goal.flatMap(goal) : nil
+    }
+
+    private static func goal(_ g: ClaudeChallenge.Impulse.Goal) -> [String: AnyHashable]? {
         if g.source == .tracker { return g.trackerId.flatMap(Rules.validId).map { ["type": "tracker", "trackerId": $0] } }
         return g.minutes.map { ["type": g.source.rawValue, "minutes": Rules.clamp($0, 1, 180)] }
     }
@@ -103,10 +121,9 @@ enum HabitTranscript {
 
     // MARK: - Baustein
 
-    /// nil = dieser Eintrag entfaellt (AC-11); selbstfuellende Karten folgen erst in D4.
+    /// nil = dieser Eintrag entfaellt (AC-11); `progress` einer selbstfuellenden Karte setzt `items`.
     private static func item(_ t: Tracker, _ origin: ClaudeOrigin?, now: Date, calendar: Calendar, window: Int) -> Item? {
-        guard origin?.card?.answer.type != .auto, let name = Rules.clean(t.name, 40),
-              var item = identity(t, origin) else { return nil }
+        guard let name = Rules.clean(t.name, 40), var item = identity(t, origin) else { return nil }
         item.merge(["name": name, "symbol": symbol(t.icon), "type": t.type.rawValue]) { $1 }
         if let card = origin?.card {
             guard let described = describe(card) else { return nil }
@@ -115,7 +132,7 @@ enum HabitTranscript {
             guard let settings = settings(t, fromClaude: origin != nil) else { return nil }
             item.merge(settings) { $1 }
         }
-        if let origin { item["progress"] = progress(t, origin, now: now, calendar: calendar, window: window) }
+        if let origin, autoGoal(origin) == nil { item["progress"] = progress(t, origin, now: now, calendar: calendar, window: window) }
         return item
     }
 
@@ -155,11 +172,15 @@ enum HabitTranscript {
     }
 
     private static func describe(_ card: ClaudeCard) -> Item? {
+        if card.answer.type == .auto {   // ohne Text: gespeichert ist dort nur der Name
+            guard let goal = card.answer.goal.flatMap(goal), let rhythm = card.rhythm else { return nil }
+            return ["answer": ["type": "auto", "goal": goal] as Item, "rhythm": describe(rhythm)]
+        }
         guard let text = Rules.clean(card.text, 300, lines: true) else { return nil }
         let isScale = card.answer.type == .scale
         var item: Item = ["text": text, "answer": Rules.compact(["type": card.answer.type.rawValue,
                                                                  "note": isScale ? card.answer.note : nil])]
-        if let rhythm = card.rhythm { item["rhythm"] = ["unit": "week", "times": Rules.clamp(rhythm.times, 1, 7)] }
+        if let rhythm = card.rhythm { item["rhythm"] = describe(rhythm) }
         if let fulfilled = card.fulfilled {
             let limit = fulfilled.rule == .entered ? nil : fulfilled.value.map { Rules.clamp($0, 1, 5) }
             if fulfilled.rule == .entered || limit != nil {
@@ -167,6 +188,38 @@ enum HabitTranscript {
             }
         }
         return item
+    }
+
+    private static func describe(_ rhythm: ClaudeCard.Rhythm) -> Item { ["unit": "week", "times": Rules.clamp(rhythm.times, 1, 7)] }
+
+    // MARK: - Selbstfuellende Karten (D4)
+
+    /// Ziel einer selbstfuellenden Karte, sonst nil.
+    private static func autoGoal(_ origin: ClaudeOrigin) -> ClaudeChallenge.Impulse.Goal? {
+        origin.card.flatMap { $0.answer.type == .auto ? $0.answer.goal : nil }
+    }
+
+    /// Erster gezeigter Tag: Ankunft, hoechstens heute minus 89 und nie nach heute.
+    private static func firstAutoDay(_ t: Tracker, _ origin: ClaudeOrigin, now: Date, calendar: Calendar) -> Date {
+        let today = calendar.startOfDay(for: now), arrival = calendar.startOfDay(for: min(origin.deliveredAt, t.createdAt))
+        return min(max(arrival, lastDays(90, until: today, calendar: calendar).first ?? today), today)
+    }
+
+    /// Erfuellte Tage ab Ankunft und Stand der ganzen Woche, beides nach der Regel des Reiters (`WeekRhythm.sourceDays`);
+    /// nil = unbekannt (AC-16): Minuten nicht lesbar oder Ziel-Gewohnheit nicht mehr da.
+    private static func autoProgress(_ t: Tracker, _ origin: ClaudeOrigin, _ goal: ClaudeChallenge.Impulse.Goal, _ trackers: [Tracker],
+                                     _ minutes: HabitSourceLoader.Minutes?, now: Date, calendar: Calendar, window: Int) -> Item? {
+        let target = goal.trackerId.flatMap { HabitSourceLoader.goalTracker($0, in: trackers) }
+        let today = calendar.startOfDay(for: now), first = firstAutoDay(t, origin, now: now, calendar: calendar)
+        guard goal.source == .tracker ? target != nil : minutes != nil, let rhythm = origin.card?.rhythm,
+              let from = WeekRhythm.weekDays(today: first, calendar: calendar).first else { return nil }
+        let success = target?.successDays(from: from, to: today, calendar: calendar) ?? []
+        func fulfilled(until day: Date) -> Set<Date> {
+            WeekRhythm.sourceDays(goal: goal, minutes: minutes ?? [:], trackerSuccessDays: success, today: day, calendar: calendar)
+        }
+        let days = lastDays(window, until: today, calendar: calendar).filter { $0 >= first && fulfilled(until: $0).contains($0) }
+        return Rules.compact(["days": days.map { ["date": dayText($0, calendar), "fulfilled": true] as Item },
+                              "week": week(fulfilled(until: today), times: Rules.clamp(rhythm.times, 1, 7), today: today, calendar: calendar)])
     }
 
     // MARK: - Antworten (nur Gewohnheiten von Claude)
