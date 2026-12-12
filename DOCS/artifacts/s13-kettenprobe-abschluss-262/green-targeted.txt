@@ -1,0 +1,54 @@
+# green-targeted #262, Stand 6eac49b1 (2026-12-12 08:03:17 CET)
+## Zwei volle Durchgänge (AC-9b) auf 42a9989e, vor #267 D4/D5
+voll-lauf1.txt:Lauf 1 über alle Klassen auf 42a9989e, Beginn 2026-12-11 20:06:08 CET
+voll-lauf1.txt:Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Gesamtergebnis: BESTANDEN
+voll-lauf1.txt:Lauf 1: Rückweg (#267), Beginn 2026-12-11 23:44:11 CET
+voll-lauf1.txt:Executed 8 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf1.txt:Lauf 1 Exit 0 Ende 2026-12-12 00:16:22 CET
+voll-lauf2.txt:Lauf 2 über alle Klassen auf 42a9989e, Beginn 2026-12-12 00:18:31 CET
+voll-lauf2.txt:Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Gesamtergebnis: BESTANDEN
+voll-lauf2.txt:Lauf 2: Rückweg (#267), Beginn 2026-12-12 03:55:45 CET
+voll-lauf2.txt:Executed 8 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+voll-lauf2.txt:Lauf 2 Exit 0 Ende 2026-12-12 04:27:34 CET
+## Nach #267 D4 (b761ee66)
+	 Executed 1365 tests, with 1 test skipped and 0 failures (0 unexpected) in 52.877 (53.140) seconds
+ℹ pass 1517
+ℹ fail 0
+== KettenprobeLesenUITests
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+== KettenprobeGewohnheitenUITests
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+== RueckwegGewohnheitenUITests
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+## Nach #267 D5 (6eac49b1, Teilagent)
+Unit LeanHealthTimerTests: 1390 Tests, 1 übersprungen, 0 Fehler; test-vertrag 8/8; Dienst 1532/1532
+## Zusammenfassung kettenprobe.sh
+== KettenprobeLesenUITests/ Exit 0
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+== KettenprobeGewohnheitenUITests/ Exit 0
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+== RueckwegGewohnheitenUITests/ Exit 0
+Executed 12 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+== ALLES FERTIG
+## Prüfskripte
+58 Paare, 40 Proben in 7 Klassen; 0 Befunde
+Executed 103 checks, 103 passed, 0 failed
+ALLE PRÜFUNGEN BESTANDEN
+ALLE PRÜFUNGEN BESTANDEN
