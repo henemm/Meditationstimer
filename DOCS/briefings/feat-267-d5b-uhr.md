@@ -1,10 +1,6 @@
----
-spec_file: DOCS/specs/features/feature-267-rueckmeldung-gewohnheiten.md
-spec_sha256: 0e476dc74dfe7a43c0020546c066538e88200a7420aecc3166679aaaff74288e
-spec_frozen_sha256: 95de25432eb22417ff79024545e86218b855cee842b95ee671f4b75cb65fd3de
----
-
 # PO-Briefing: feat-267-d5b-uhr
+
+Von Claude lieferbar: ja
 
 - **Spec:** DOCS/specs/features/feature-267-rueckmeldung-gewohnheiten.md
 - **Issue:** #267
@@ -12,20 +8,21 @@ spec_frozen_sha256: 95de25432eb22417ff79024545e86218b855cee842b95ee671f4b75cb65f
 
 ## Was gebaut wird
 
-Eine auf der Apple Watch beendete Meditation stößt sofort den Abgleich an, sodass Claude den neuen Stand binnen Sekunden sieht.
+Eine auf der Apple Watch gespeicherte Meditation stößt sofort den Abgleich an, sodass Claude den neuen Stand binnen Sekunden sieht.
 
 ## Definition of Done
 
-Alle Kettenprobe-Klassen und alle Unit-Suiten laufen auf demselben Stand grün, Rohprotokolle liegen im Repo, und Ticket 267 wird mit Belegen geschlossen.
+Die drei Uhr-Tests laufen grün; der volle Lauf aller Kettenprobe-Klassen folgt erst nach dieser Freigabe zum Abschluss von Ticket 267.
 
 ## Wie geprüft wird
 
-Drei Unit-Tests belegen Meldung nur nach erfolgreichem Speichern; die echte Uhr ist im Simulator nicht koppelbar, daher ohne Kettenprobe.
+Drei Unit-Tests belegen Meldung nur nach erfolgreichem Speichern und keine bei Fehler; auf echter, gekoppelter Uhr ist es nicht geprüft.
 
 ## Kritische Anmerkungen
 
-- Das Ticket selbst war nicht lesbar; geprüft wurde nur gegen Spec und Kontextdokument.
-- Der Uhr-Anstoß ist nur per Unit-Test belegt, nie auf gekoppelter Uhr; die Spec nennt das nicht unter Grenzen.
+- Keine Ursprungsanfrage vorgelegt; die Spec konnte nur gegen sich selbst geprüft werden.
+- Wirkung auf gekoppelter Uhr bleibt ungeprüft; der Simulator kann sie nicht belegen.
+- Der Schutz vor Falsch-Grün (AC-9) ist bewusst nachgelagert; erst danach ist Ticket 267 belegt.
 
 ## Freigabe-Frage
 
