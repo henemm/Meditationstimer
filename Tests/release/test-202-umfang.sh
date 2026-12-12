@@ -11,7 +11,11 @@
 # Tests, Contracts, server, DOCS und CLAUDE.md zählen nicht als App-Code.
 set -u
 cd "$(dirname "$0")/../.."
-BASE="${BASE:-origin/main}"
+# Fest auf die Auslieferung von #202 (83d13d8e, PR #231) bezogen, damit spätere Schritte die Prüfung nicht rot färben
+# (Gegenprüfung #262). ZIEL= (leer) vergleicht wie früher den Arbeitsstand mit BASE.
+BASE="${BASE:-83d13d8e^1}"
+ZIEL="${ZIEL-83d13d8e}"
+unversioniert() { [ -z "$ZIEL" ] && git ls-files --others --exclude-standard -- "$@"; return 0; }
 LIMIT=250
 FAILED=0
 
@@ -19,6 +23,7 @@ fail() { echo "FAIL $1"; FAILED=$((FAILED + 1)); }
 ok() { echo "ok   $1"; }
 
 git rev-parse --verify --quiet "$BASE" >/dev/null || { echo "FAIL Basis $BASE unbekannt"; exit 1; }
+[ -z "$ZIEL" ] || git rev-parse --verify --quiet "$ZIEL" >/dev/null || { echo "FAIL Ziel $ZIEL unbekannt"; exit 1; }
 
 SCOPE=(
   "Meditationstimer iOS/Models/FlowSpec.swift"
@@ -41,14 +46,14 @@ UNCHANGED=(
 
 # --- AC-4 / AC-5: byte-gleich zu BASE (auch keine unversionierten Zusätze) ---
 for f in "${UNCHANGED[@]}"; do
-  changed="$(git diff --name-only "$BASE" -- "$f")"
-  untracked="$(git ls-files --others --exclude-standard -- "$f")"
+  changed="$(git diff --name-only "$BASE" ${ZIEL:+"$ZIEL"} -- "$f")"
+  untracked="$(unversioniert "$f")"
   if [ -n "$changed$untracked" ]; then fail "geändert, muss byte-gleich bleiben: $f"; else ok "unverändert: $f"; fi
 done
 
 # --- Geänderte und neue Dateien gegenüber BASE ---
-CHANGED="$( { git diff --name-only "$BASE"; git ls-files --others --exclude-standard; } | sort -u)"
-ADDED="$( { git diff --name-only --diff-filter=A "$BASE"; git ls-files --others --exclude-standard; } | sort -u)"
+CHANGED="$( { git diff --name-only "$BASE" ${ZIEL:+"$ZIEL"}; unversioniert; } | sort -u)"
+ADDED="$( { git diff --name-only --diff-filter=A "$BASE" ${ZIEL:+"$ZIEL"}; unversioniert; } | sort -u)"
 
 is_app() {
   case "$1" in
@@ -72,7 +77,7 @@ settings="$(printf '%s\n' "$CHANGED" | grep -E 'Settings[^/]*\.swift$' || true)"
 if [ -n "$settings" ]; then fail "Einstellungs-Datei geändert: $(echo $settings)"; else ok "keine *Settings*.swift geändert"; fi
 
 # --- AC-8: kein hinzugefügtes @AppStorage im App-Code ---
-appstorage="$(git diff "$BASE" -- 'Meditationstimer iOS/*.swift' 'MeditationstimerWidget/*.swift' | grep -E '^\+[^+].*@AppStorage' || true)"
+appstorage="$(git diff "$BASE" ${ZIEL:+"$ZIEL"} -- 'Meditationstimer iOS/*.swift' 'MeditationstimerWidget/*.swift' | grep -E '^\+[^+].*@AppStorage' || true)"
 if [ -n "$appstorage" ]; then fail "hinzugefügtes @AppStorage: $appstorage"; else ok "kein hinzugefügtes @AppStorage"; fi
 
 # --- AC-9: App-Code nur in den vier Scope-Dateien ---
@@ -86,7 +91,7 @@ if [ -n "$outside" ]; then fail "App-Code außerhalb der Scope-Tabelle: $outside
 # --- AC-9: Zeilen (Zugänge + Abgänge) über die Scope-Dateien ---
 total=0
 for f in "${SCOPE[@]}"; do
-  read -r a d _ < <(git diff --numstat "$BASE" -- "$f" | head -1; echo "0 0 -")
+  read -r a d _ < <(git diff --numstat "$BASE" ${ZIEL:+"$ZIEL"} -- "$f" | head -1; echo "0 0 -")
   n=$(( ${a:-0} + ${d:-0} ))
   echo "     $n  $f"
   total=$((total + n))

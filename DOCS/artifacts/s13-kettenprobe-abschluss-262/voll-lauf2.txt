@@ -1,0 +1,61 @@
+Lauf 2 über alle Klassen auf 42a9989e, Beginn 2026-12-12 00:18:31 CET
+Simulator geleert: Hintergrundbild-Speicher war 2158 MB groß (Grenze 2048 MB).
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:49911, höchstens 150 Minuten
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 774 MB → 22 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:52951, höchstens 150 Minuten
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 2539 MB → 31 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+Kettenprobe: KettenprobeLesenUITests/ gegen http://127.0.0.1:56695, höchstens 150 Minuten
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 595 MB → 11 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-*.log
+Kettenprobe: KettenprobeLoeschenUITests/ gegen http://127.0.0.1:57784, höchstens 150 Minuten
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 703 MB → 11 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen-*.log
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:59171, höchstens 150 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 751 MB → 22 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:62415, höchstens 150 Minuten
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 2279 MB → 51 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare-*.log
+Kettenprobe: KettenprobeWorkoutUITests/ gegen http://127.0.0.1:49745, höchstens 150 Minuten
+Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 860 MB → 14 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout-*.log
+Übersicht:
+  KettenprobeErinnerungenUITests: BESTANDEN
+  KettenprobeGewohnheitenUITests: BESTANDEN
+  KettenprobeLesenUITests: BESTANDEN
+  KettenprobeLoeschenUITests: BESTANDEN
+  KettenprobeMeditationUITests: BESTANDEN
+  KettenprobePaareUITests: BESTANDEN
+  KettenprobeWorkoutUITests: BESTANDEN
+Gesamtergebnis: BESTANDEN
+Lauf 2: Rückweg (#267), Beginn 2026-12-12 03:55:45 CET
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:52638, höchstens 150 Minuten
+Executed 8 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 503 MB → 13 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Lauf 2 Exit 0 Ende 2026-12-12 04:27:34 CET
