@@ -6,6 +6,7 @@
 # Aufruf:
 #   Tests/release/test-241-probe.sh               Selbsttest UND echte Prüfung (Standard)
 #   Tests/release/test-241-probe.sh --selbsttest  nur Selbsttest des Listenprüfers
+#   Tests/release/test-241-probe.sh --nur-liste   nur die Auftragsliste (Vorprüfung in Scripts/probe-auftraege.sh)
 #   PROBE_LISTE=<pfad> Tests/release/test-241-probe.sh   prüft statt DOCS/probe/auftragsliste.md die genannte Datei
 #
 # ---------------------------------------------------------------------------------------------------------------------
@@ -61,6 +62,19 @@
 #      eine Zeile mit „mkdir“ und „/tmp/heavy-build.lock“, eine mit „mkdir“ und „/tmp/loose-ends-testlauf.lock“,
 #      eine mit „rmdir“ und „/tmp/heavy-build.lock“, eine mit „rmdir“ und „/tmp/loose-ends-testlauf.lock“.
 #    Der Text „/test/tool“ kommt vor (Versand an den lokalen Prüfdienst).
+#
+# 5) Nachträge 1–6 (DOCS/specs/fast/feat-241-nachtraege.md, AC-1, AC-5, AC-6, AC-7)
+#    AC-1  DOCS/probe/protokoll-lokal.md: erste Zeile nach dem Titel „- Stand: Code <SHA HEAD> …, server/ <SHA>, Fingerabdruck
+#          <sha256>“; server/test/probe/auftraege.ts liest PROBE_STAND_CODE/PROBE_STAND_SERVER, Scripts/probe-auftraege.sh setzt sie
+#          (mit „ungesicherte Änderungen“).
+#    AC-5  DOCS/probe/geraetelauf.md: „## Handgriffe“ mit 1 bis 8 nummerierten Punkten, „Gesamtdauer“ in Minuten, Kriterien
+#          „± 1 Minute“, „Abschnitt und Restzeit“, „Glocke am Anfang“ und „Schlussgong hörbar“; Schritt 1 unter „## Schritte“ ist
+#          der Vergleich des Fingerabdrucks mit Abbruch bei Abweichung.
+#    AC-6  Scripts/probe-vorbedingungen.sh: ausführbar, nimmt und löst beide Sperren, nur GET /health, Meldung „Apple-Konto in
+#          Xcode fehlt“, keine Installation, kein -allowProvisioningUpdates; Plan mit „## Vorbedingungen“ (Archiv, Apple-Konto,
+#          Dienst, Anmeldung) und „## Anmeldung an der Verbindung“.
+#    AC-7  „bereits bestätigt“ fehlt in auftraege.ts; Rückfrage-Pfad (BESTAETIGUNG „Ja, so liefern.“, Zug „Rückfrage“);
+#          Protokoll mit „- **Rückfrage:**“ je Satz und Kopfzeile „Nachfragen laut INSTRUCTIONS“; Vorlage mit Stand und Rückfrage.
 # ---------------------------------------------------------------------------------------------------------------------
 set -u
 cd "$(dirname "$0")/../.." || exit 1
@@ -281,10 +295,106 @@ echte_pruefung() {
   fi
 }
 
+# Nur die Auftragsliste (für die Vorprüfung in Scripts/probe-auftraege.sh; Protokoll und Plan entstehen erst im Lauf).
+nur_liste() {
+  local liste="${PROBE_LISTE:-DOCS/probe/auftragsliste.md}" out
+  if out="$(check_liste "$liste" 2>&1)"; then ok "Auftragsliste $liste vollständig"; else fail "Auftragsliste $liste"; fi
+  echo "$out"
+}
+
+# Text eines Abschnitts „## <Titel>…“ bis zum nächsten „## “.
+abschnitt() { awk -v k="## $1" 'index($0, k) == 1 { f = 1; next } /^## / { f = 0 } f' "$2"; }
+# Prüft, ob ein fester Text (grep -F) in einer Datei bzw. Eingabe vorkommt.
+hat() { if grep -qF -- "$2" "$3"; then ok "$1"; else fail "$1"; fi; }
+hat_nicht() { if grep -qF -- "$2" "$3"; then fail "$1"; else ok "$1"; fi; }
+
+nachtrag_stand() {
+  local protokoll="DOCS/probe/protokoll-lokal.md" zeile
+  zeile="$(grep -v '^#' "$protokoll" 2>/dev/null | grep -v '^[[:space:]]*$' | head -n 1)"
+  if printf '%s\n' "$zeile" | grep -Eq '^- Stand: Code [0-9a-f]{40}( \(ungesicherte Änderungen\))?, server/ [0-9a-f]{40}( \(ungesicherte Änderungen\))?, Fingerabdruck [0-9a-f]{64}$'; then
+    ok "AC-1: Protokoll beginnt mit der Stand-Zeile (Code, server/, Fingerabdruck)"
+  else
+    fail "AC-1: Protokoll beginnt nicht mit der Stand-Zeile: ${zeile:-leer}"
+  fi
+  hat "AC-1: auftraege.ts liest PROBE_STAND_CODE" "PROBE_STAND_CODE" server/test/probe/auftraege.ts
+  hat "AC-1: auftraege.ts liest PROBE_STAND_SERVER" "PROBE_STAND_SERVER" server/test/probe/auftraege.ts
+  hat "AC-1: auftraege.ts rechnet den Fingerabdruck" "fingerabdruck(" server/test/probe/auftraege.ts
+  hat "AC-1: probe-auftraege.sh übergibt den Stand" "PROBE_STAND_SERVER=" Scripts/probe-auftraege.sh
+  hat "AC-1: probe-auftraege.sh vermerkt ungesicherte Änderungen" "ungesicherte Änderungen" Scripts/probe-auftraege.sh
+  hat "AC-1: Code-Stand von server/ per git log" "git log -1 --format=%H -- server/" Scripts/probe-auftraege.sh
+}
+
+nachtrag_plan() {
+  local plan="DOCS/probe/geraetelauf.md" griffe n erster
+  griffe="$(abschnitt Handgriffe "$plan")"
+  n="$(printf '%s\n' "$griffe" | grep -cE '^[0-9]+\. ')"
+  if [ "$n" -ge 1 ] && [ "$n" -le 8 ]; then ok "AC-5: Handgriffe als nummerierte Liste ($n, höchstens 8)"; else fail "AC-5: Handgriffe: $n nummerierte Punkte (erwartet 1 bis 8)"; fi
+  if printf '%s\n' "$griffe" | grep -Eq 'Gesamtdauer[^0-9]*[0-9]+ Minuten'; then ok "AC-5: Gesamtdauer in Minuten"; else fail "AC-5: Gesamtdauer in Minuten fehlt"; fi
+  for k in "± 1 Minute" "Abschnitt und Restzeit" "Glocke am Anfang" "Schlussgong hörbar"; do
+    if abschnitt Kriterien "$plan" | grep -qF -- "$k"; then ok "AC-5: Kriterium „${k}“"; else fail "AC-5: Kriterium „${k}“ fehlt unter ## Kriterien"; fi
+  done
+  erster="$(abschnitt Schritte "$plan" | grep -E '^[0-9]+\. ' | head -n 1)"
+  if printf '%s\n' "$erster" | grep -q '^1\. ' && printf '%s\n' "$erster" | grep -q 'Fingerabdruck' && printf '%s\n' "$erster" | grep -q 'Abbruch'; then
+    ok "AC-5: erster Schritt vergleicht den Fingerabdruck, Abbruch bei Abweichung"
+  else
+    fail "AC-5: erster Schritt ist nicht der Fingerabdruck-Vergleich: ${erster:-leer}"
+  fi
+}
+
+nachtrag_vorbedingungen() {
+  local s="Scripts/probe-vorbedingungen.sh" plan="DOCS/probe/geraetelauf.md" lock befehl k
+  if [ ! -f "$s" ]; then fail "AC-6: $s fehlt"; return; fi
+  if [ -x "$s" ]; then ok "AC-6: $s ausführbar"; else fail "AC-6: $s nicht ausführbar"; fi
+  for lock in /tmp/heavy-build.lock /tmp/loose-ends-testlauf.lock; do
+    for befehl in mkdir rmdir; do
+      if grep "$befehl" "$s" | grep -qF "$lock"; then ok "AC-6: $befehl $lock"; else fail "AC-6: $befehl $lock fehlt"; fi
+    done
+  done
+  hat "AC-6: Dienst nur per GET /health" "/health" "$s"
+  hat "AC-6: Meldung „Apple-Konto in Xcode fehlt“" "Apple-Konto in Xcode fehlt" "$s"
+  hat "AC-6: Archiv per xcodebuild archive" "archive" "$s"
+  hat "AC-6: wartet auf laufende xcodebuild (genau der Prozessname)" "pgrep -x xcodebuild" "$s"
+  hat_nicht "AC-6: kein pgrep -f xcodebuild (träfe fremde Befehlszeilen)" "pgrep -f xcodebuild" "$s"
+  hat "AC-6: Stand mit Vermerk „ungesicherte Änderungen“" "ungesicherte Änderungen" "$s"
+  # Nur Befehle zählen, nicht Kommentare (der Kopf erklärt, warum die Option fehlt).
+  grep -v '^[[:space:]]*#' "$s" >"${TMPDIR:-/tmp}/test-241-befehle.$$"
+  hat_nicht "AC-6: kein -allowProvisioningUpdates (nichts gegen Hennings Konto)" "allowProvisioningUpdates" "${TMPDIR:-/tmp}/test-241-befehle.$$"
+  hat_nicht "AC-6: keine Installation auf Geräten (devicectl)" "devicectl" "${TMPDIR:-/tmp}/test-241-befehle.$$"
+  hat_nicht "AC-6: am Betrieb nur GET (kein POST/PUT/DELETE)" "-X " "${TMPDIR:-/tmp}/test-241-befehle.$$"
+  rm -f "${TMPDIR:-/tmp}/test-241-befehle.$$"
+  if grep -q '^## Anmeldung an der Verbindung' "$plan"; then ok "AC-6: Plan beschreibt die Anmeldung"; else fail "AC-6: ## Anmeldung an der Verbindung fehlt"; fi
+  if grep -q '^## Vorbedingungen' "$plan"; then ok "AC-6: Abschnitt ## Vorbedingungen"; else fail "AC-6: Abschnitt ## Vorbedingungen fehlt"; fi
+  for k in "Apple-Konto" "Archiv" "Dienst" "Anmeldung"; do
+    if abschnitt Vorbedingungen "$plan" | grep -q "^- \*\*$k"; then ok "AC-6: Vorbedingung $k mit Ergebnis"; else fail "AC-6: Vorbedingung $k fehlt"; fi
+  done
+}
+
+nachtrag_rueckfrage() {
+  local a="server/test/probe/auftraege.ts" i="server/test/probe/inhalt.ts" p="DOCS/probe/protokoll-lokal.md" saetze fragen
+  hat_nicht "AC-7: Aufforderung ohne „bereits bestätigt“" "bereits bestätigt" "$a"
+  hat "AC-7: Rückfrage-Pfad in inhalt.ts" '"rueckfrage"' "$i"
+  hat "AC-7: Bestätigung „Ja, so liefern.“" 'BESTAETIGUNG = "Ja, so liefern."' "$i"
+  hat "AC-7: auftraege.ts antwortet mit der Bestätigung" "BESTAETIGUNG" "$a"
+  hat "AC-7: auftraege.ts zählt den Zug „Rückfrage“" "Rückfrage" "$a"
+  hat "AC-7: Protokollkopf nennt Nachfragen laut INSTRUCTIONS" "- Nachfragen laut INSTRUCTIONS:" "$p"
+  saetze="$(grep -c '^### Satz ' "$p")"
+  fragen="$(grep -c '^- \*\*Rückfrage:\*\* ' "$p")"
+  if [ "$saetze" -ge 1 ] && [ "$saetze" -eq "$fragen" ]; then ok "AC-7: Rückfrage-Vermerk je Satz ($fragen von $saetze)"; else fail "AC-7: Rückfrage-Vermerk je Satz ($fragen von $saetze)"; fi
+  for k in "- Stand:" "- **Rückfrage:**"; do hat "AC-1/AC-7: Vorlage nennt „${k}“" "$k" DOCS/probe/protokoll-vorlage.md; done
+}
+
+nachtraege() {
+  nachtrag_stand
+  nachtrag_plan
+  nachtrag_vorbedingungen
+  nachtrag_rueckfrage
+}
+
 case "${1:-}" in
   --selbsttest) selbsttest ;;
-  "") selbsttest; echte_pruefung ;;
-  *) echo "Unbekannte Option: $1 (erlaubt: --selbsttest)"; exit 2 ;;
+  --nur-liste) nur_liste ;;
+  "") selbsttest; echte_pruefung; nachtraege ;;
+  *) echo "Unbekannte Option: $1 (erlaubt: --selbsttest, --nur-liste)"; exit 2 ;;
 esac
 
 if [ "$FAILED" -eq 0 ]; then
