@@ -1,0 +1,32 @@
+Stand: 989cddeb4efff995744dfdc0cf5e7c8e16cc923c (plus ungespeicherte rote Tests)
+✔ testAnswerMinAusPaarSchlafCheckNullUndZweiWerdenAbgelehnt (129.082375ms)
+✔ testAnswerMaxAusPaarSchlafCheckSiebenUndVierWerdenAbgelehnt (84.867959ms)
+✔ testJokerEarnEveryDaysAusPaarBestandStufenNullUndEinunddreissigWerdenAbgelehnt (113.62225ms)
+✔ testReminderOhneWhyWirdAbgelehnt (58.691291ms)
+✔ testUebungOhneWhyWirdAbgelehnt (48.969ms)
+✔ accepts zazen target and schlaf-check card (111.114625ms)
+✔ rejects target without stock with path and remedy (58.054625ms)
+✔ rejects card target on tracker without card (23.808625ms)
+✔ rejects seventh reminder (27.103084ms)
+✔ rejects itemId together with breathId (32.37725ms)
+✔ wirkung pairs differ only in one field (0.682583ms)
+✔ delivery is built from input (106.038625ms)
+✔ valid copy equals delivery (1.334417ms)
+✔ old app does not get new targets (33.605083ms)
+✔ new app gets it as /2 (25.482375ms)
+✔ legacy reminder stays /1 (24.076916ms)
+✔ item_update and item_withdraw work on reminder (24.745709ms)
+✔ s10b pairs: delivery is built from input (284.536417ms)
+✔ s10c pairs: delivery is built from input (42.59475ms)
+✔ s10b pairs: update of the Lieferprobe is built by item_update (23.051375ms)
+✔ s10b: reminder-wirkung pairs equal valid copy (0.653ms)
+✔ card target uses only highest revision (22.809584ms)
+✔ reminder with card in highest revision still accepted (23.158167ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1086.076708

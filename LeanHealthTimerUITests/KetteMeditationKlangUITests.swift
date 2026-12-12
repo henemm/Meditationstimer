@@ -108,4 +108,31 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
         XCTAssertEqual(last, expected, "Klangprotokoll nach Ablauf soll alle Glocken in Reihenfolge nennen")
         app.terminate()
     }
+
+    /// Pruefwert `gong=<n>` (Runde 7, breath.endGong): Anzahl der gespielten Schlussgongs am Ende des Ablaufs, zuletzt gelesener Wert
+    /// vor dem Schliessen der Sitzung; nil, wenn das Feld nie im Pruefelement stand. (Neu fuer die gruene Phase: `gong=` am Wert von
+    /// `atem.session.liveStep`, 0 oder 1, bleibt bis zum Schliessen stehen; kein Ton wird gemessen, belegt ist der Aufruf.)
+    private func lastGongField(_ item: ChainDelivery.Item) throws -> String? {
+        deliverFresh(item)
+        try start(try itemName(item))
+        let deadline = Date().addingTimeInterval(TimeInterval(silenceSeconds(try content(item)) + 30))
+        var last: String?
+        while Date() < deadline, liveStep.exists {
+            if let gong = liveFields()?["gong"] { last = gong }
+            pause(0.5)
+        }
+        app.terminate()
+        return last
+    }
+
+    /// Verhalten (Runde 7, breath.endGong): `zusatz-s4-stille-kurz` spielt am Ende einen Schlussgong (`gong=1`), die Variante
+    /// `endgong-false` keinen (`gong=0`); Basis und Variante im selben Test, nur `endGong` unterscheidet sie.
+    func testSchlussgongImKlangprotokoll() throws {
+        let pair = try ChainDelivery("zusatz-s4-stille-kurz.json")
+        let base = try pair.base(), variant = try pair.variant("endgong-false")
+        XCTAssertNil(try content(base)["endGong"], "Paar: Basis traegt endGong")
+        XCTAssertEqual(try content(variant)["endGong"] as? Bool, false, "Paar: endgong-false ohne endGong false")
+        XCTAssertEqual(try lastGongField(base), "1", "Basis: Schlussgong am Ende (Pruefwert gong=1 fehlt oder ist 0)")
+        XCTAssertEqual(try lastGongField(variant), "0", "endgong-false: kein Schlussgong (Pruefwert gong=0 fehlt oder ist 1)")
+    }
 }

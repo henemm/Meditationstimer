@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import type pg from "pg";
 import { migrate } from "../src/migrate.ts";
 import { appRoutes } from "../src/app-routes.ts";
@@ -325,6 +326,31 @@ test("s10b pairs: delivery is built from input", async (t) => {
     assert.equal(doc.source, pair.delivery.source);
     assert.equal(doc.why, pair.delivery.why, `${file}: why`);
     assert.deepEqual(withoutId(doc.items[0]), withoutId(reminderItem(pair.delivery)), `${file}: Erinnerung weicht von der delivery ab`);
+  }
+});
+
+// S10c (#243, Runde 7 AC-48/AC-4a): auch die beiden Leiter-Paare werden aus ihrem input erzeugt und mit der delivery verglichen.
+const S10C_PAIRS: string[] = ["s10c-abendruhe-taeglich.json", "s10c-sechs-taeglich.json"];
+
+test("s10c pairs: delivery is built from input", async (t) => {
+  for (const file of S10C_PAIRS) {
+    const pool = await migrated(t);
+    const pair = vertrag(file);
+    assert.ok(pair.delivery, `${file}: delivery fehlt`);
+    await withStock(pool, HENNING, pair.delivery);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", pair.input);
+    assert.equal(isError, false, `${file}: input abgelehnt: ${text}`);
+    const doc = (await stored(pool, JSON.parse(text).deliveryId)).delivery as Doc;
+    assert.equal(doc.items.length, 1, `${file}: reminder_create liefert nur die Erinnerung`);
+    assert.equal(doc.format, pair.delivery.format, `${file}: Fassung`);
+    assert.equal(doc.source, pair.delivery.source);
+    assert.equal(doc.why, pair.delivery.why, `${file}: why`);
+    // Die delivery darf mehrere Erinnerungen tragen (Bestand bis zur Grenze): genau eine muss dem input entsprechen.
+    const asInput = (item: Doc): Doc => { const { kind, itemId, revision, ...fields } = item; return { ...fields, why: pair.delivery.why }; };
+    const matching = (pair.delivery.items as Doc[]).filter((i) => i.kind === "reminder" && isDeepStrictEqual(asInput(i), pair.input));
+    assert.equal(matching.length, 1, `${file}: genau eine Erinnerung der delivery muss dem input entsprechen, gefunden ${matching.length}`);
+    assert.deepEqual(withoutId(doc.items[0]), withoutId(matching[0]), `${file}: Erinnerung weicht von der delivery ab`);
+    assert.deepEqual(pair.input, asInput(matching[0]), `${file}: input ist nicht die Werkzeug-Eingabe der delivery`);
   }
 });
 
