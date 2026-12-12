@@ -3,8 +3,9 @@
 // catalog des Prüfdienstes; der Versand geht über die Testtür (PROBE_VERSAND, /test/tool), das Protokoll folgt
 // DOCS/probe/protokoll-vorlage.md. Start nur über das Skript (server/scripts/test-local.sh setzt DATABASE_URL).
 // Nachträge (DOCS/specs/fast/feat-241-nachtraege.md): Stand-Zeile aus PROBE_STAND_CODE, PROBE_STAND_SERVER und dem Fingerabdruck
-// der Beschreibung (AC-1); Inhaltsprüfung in inhalt.ts (AC-3); fragt der Teilagent zurück, antwortet die Probe mit
-// BESTAETIGUNG und führt weiter (Zug „Rückfrage“, AC-7).
+// der Beschreibung (AC-1); Inhaltsprüfung in inhalt.ts (AC-3); fragt der Teilagent zurück, antwortet die Probe nach der Regel
+// rueckfrageAntwort (inhalt.ts; BESTAETIGUNG oder GENAU) und führt weiter (Zug „Rückfrage“, AC-7); die gegebene Antwort steht
+// je Rückfrage wörtlich im Protokoll (DOCS/specs/fast/feat-241-geraetelauf-bereit.md, AC-7).
 //
 // Aufruf: node test/probe/auftraege.ts <auftragsliste.md> <protokoll.md>
 // Exit 0: jeder Satz hat Aufruf und erwartetes Ergebnis (Budget-Satz: erwartete Ablehnung). 1: Abweichung. 2: Aufbau gescheitert.
@@ -16,7 +17,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { mcpHandler } from "../../src/mcp.ts";
 import { startKettendienst } from "../kettendienst.ts";
 import { fingerabdruck } from "./fingerabdruck.ts";
-import { antwortLesen, BESTAETIGUNG, inhaltPruefen, nachfrageVerlangt, type Angenommen, type Antwort, type Aufruf, type Doc, type Register } from "./inhalt.ts";
+import { antwortLesen, inhaltPruefen, nachfrageVerlangt, rueckfrageAntwort, type Angenommen, type Antwort, type Aufruf, type Doc, type Register } from "./inhalt.ts";
 
 type Satz = { nr: string; satz: string; art: string; wirkung: string };
 type DienstAntwort = { status: number; isError: boolean; text: string; data: unknown };
@@ -168,15 +169,16 @@ async function aufrufSenden(satz: Satz, aufruf: Aufruf, u: Umgebung, l: Lauf): P
 }
 
 // Züge wie im Connector: nach jedem Zug sieht der Teilagent die Antworten und darf nachreichen ([] = fertig). Eine Rückfrage
-// (AC-7) beantwortet die Probe mit BESTAETIGUNG; sie zählt nicht als Zug.
+// (AC-7) beantwortet die Probe nach rueckfrageAntwort; sie zählt nicht als Zug.
 async function satzSpielen(satz: Satz, u: Umgebung): Promise<Lauf> {
   const l: Lauf = { aufrufe: null, roh: "", zuege: [], fragen: [], ergebnisse: [], wirkungen: [], belege: [], angenommene: [], angenommen: 0, abgelehnt: 0, budget: 0, geliefert: 0 };
   for (let zug = 1; zug <= ZUEGE;) {
     const { antwort, roh } = await teilagent(auftrag(satz, u.kontext, u.bisher.text, zug), zug > 1);
     if (antwort.art === "rueckfrage" && l.fragen.length < FRAGEN) {
-      l.fragen.push(`vor Zug ${zug}: „${antwort.frage}“`);
-      l.zuege.push(`Rückfrage vor Zug ${zug}, Antwort der Probe „${BESTAETIGUNG}“`);
-      u.bisher.text += `- Satz ${satz.nr}: Rückfrage an Henning: ${antwort.frage} → Henning: ${BESTAETIGUNG}\n`;
+      const gegeben = rueckfrageAntwort(antwort.frage);
+      l.fragen.push(`vor Zug ${zug}: „${antwort.frage}“ → Antwort der Probe: „${gegeben}“`);
+      l.zuege.push(`Rückfrage vor Zug ${zug}, Antwort der Probe „${gegeben}“`);
+      u.bisher.text += `- Satz ${satz.nr}: Rückfrage an Henning: ${antwort.frage} → Henning: ${gegeben}\n`;
       continue;
     }
     if (antwort.art !== "aufrufe") {
@@ -203,7 +205,7 @@ function satzBlock(satz: Satz, l: Lauf, register: Register): { erwartet: boolean
   const befund = l.aufrufe === null ? "Abweichung: Der Teilagent hat keinen lesbaren Aufruf gebaut."
     : erwartet ? (satz.art === "budget-ablehnung" ? `erwartet: ${l.angenommen} angenommen, ${l.budget} erwartete Ablehnung (Budget 6), kein Fehler` : "erwartet")
     : `Abweichung: ${[...(zahlen ? [] : [`${l.angenommen} angenommen (${l.geliefert} mit Lieferung oder Rücknahme), ${l.abgelehnt} abgelehnt`]), ...inhalt].join("; ")}; erwartet war: ${satz.wirkung}`;
-  const rueckfrage = l.fragen.length === 0 ? "nein" : `ja (${l.fragen.join("; ")}); Antwort der Probe: „${BESTAETIGUNG}“`;
+  const rueckfrage = l.fragen.length === 0 ? "nein" : `ja (${l.fragen.join("; ")})`;
   return {
     erwartet,
     zeilen: [

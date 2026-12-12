@@ -5,6 +5,7 @@
 # VERWENDUNG:
 #   ./Scripts/probe-vorbedingungen.sh
 #   PROBE_WARTEN_MIN=60 ./Scripts/probe-vorbedingungen.sh
+#   PROBE_BAU_RECHNER="MacBook Pro" PROBE_BAU_QUELLE="<Fundstelle der Bestätigung>" ./Scripts/probe-vorbedingungen.sh
 #
 # Prüft, ohne Gerät und ohne Hennings Konto:
 #   1. Apple-Konto in Xcode (nur die lokale Liste der Konten in den Xcode-Einstellungen, Anzahl; nichts wird ausgegeben oder angefragt).
@@ -14,6 +15,9 @@
 #   4. Der Plan beschreibt die Anmeldung an der Verbindung (Abschnitt in DOCS/probe/geraetelauf.md).
 # Ergebnis als Abschnitt „## Vorbedingungen“ in DOCS/probe/geraetelauf.md (ersetzt den bisherigen Abschnitt).
 # Fehlt das Apple-Konto, meldet das Skript „Apple-Konto in Xcode fehlt“ als offene Vorbedingung und läuft weiter.
+# Bau-Rechner (#241 Gerätelauf startklar, AC-1): Sind PROBE_BAU_RECHNER und PROBE_BAU_QUELLE beide gesetzt, gelten Apple-Konto
+# und Archiv als „vom Bau-Rechner <Rechner> bestätigt (Quelle <Fundstelle>)“; dann wird lokal weder das Konto gelesen noch ein
+# Archiv gebaut (keine Sperren nötig). Ohne beide Angaben bleibt die lokale Prüfung (1., 2.) wie bisher. Kein Fernzugriff.
 # Die rechnerweiten Sperren nimmt das Skript selbst (vor xcodebuild) und löst nur die eigenen; läuft schon ein xcodebuild,
 # wartet es (fremde Läufe werden nie beendet).
 #
@@ -114,11 +118,16 @@ main() {
   # Wie Scripts/probe-auftraege.sh: Vermerk, wenn Dateien (ohne .claude/) vom Commit abweichen.
   if [ -n "$(git status --porcelain -- . ':(exclude).claude' 2>/dev/null)" ]; then sha="$sha (ungesicherte Änderungen)"; fi
   if git merge-base --is-ancestor "$D4" HEAD 2>/dev/null; then mit_d4="mit D4 ($D4)"; else mit_d4="OHNE D4 ($D4 fehlt)"; offen=1; fi
-  k="$(konto)"; case "$k" in vorhanden*) ;; *) offen=1 ;; esac
-  sperren_nehmen || exit 2
-  echo "Archiv für das Gerät wird gebaut (Protokoll $LOG) …"
-  a="$(archiv)" || offen=1
-  freigeben
+  if [ -n "${PROBE_BAU_RECHNER:-}" ] && [ -n "${PROBE_BAU_QUELLE:-}" ]; then
+    k="vom Bau-Rechner $PROBE_BAU_RECHNER bestätigt (Quelle $PROBE_BAU_QUELLE); lokal nicht geprüft"
+    a="vom Bau-Rechner $PROBE_BAU_RECHNER bestätigt (Quelle $PROBE_BAU_QUELLE); kein lokales Archiv"
+  else
+    k="$(konto)"; case "$k" in vorhanden*) ;; *) offen=1 ;; esac
+    sperren_nehmen || exit 2
+    echo "Archiv für das Gerät wird gebaut (Protokoll $LOG) …"
+    a="$(archiv)" || offen=1
+    freigeben
+  fi
   s="$(dienst)"; [ "$s" = 200 ] || offen=1
   if grep -q '^## Anmeldung an der Verbindung' "$PLAN"; then anm="beschrieben (Abschnitt „Anmeldung an der Verbindung“)"; else anm="fehlt im Plan"; offen=1; fi
   tmp="$(mktemp "${TMPDIR:-/tmp}/vorbedingungen.XXXXXX")" || exit 2
