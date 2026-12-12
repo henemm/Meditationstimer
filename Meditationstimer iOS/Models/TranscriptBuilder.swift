@@ -80,9 +80,9 @@ enum TranscriptBuilder {
 
     static func build(sets: [WorkoutSet], presets: [AtemView.Preset], claudeExercises: [ClaudeStoredExercise],
                       log: [ClaudeApplyLogEntry], diary: [SessionDiaryEntry], streaks: TranscriptStreaks,
-                      trackers: [Tracker]? = nil, challenges: [ClaudeStoredChallenge]? = nil, minutes: HabitSourceLoader.Minutes? = nil,
-                      withoutHabits: Bool = false, reminders: [SmartReminder]? = nil, calendar: Calendar = .current,
-                      now: Date) -> Data {
+                      trackers: [Tracker]? = nil, challenges: [ClaudeStoredChallenge]? = nil, ended: [ClaudeEndedChallenge] = [],
+                      minutes: HabitSourceLoader.Minutes? = nil, withoutHabits: Bool = false, reminders: [SmartReminder]? = nil,
+                      calendar: Calendar = .current, now: Date) -> Data {
         let catalog = ExerciseDatabase.catalog.map {
             ["id": $0.id, "name": $0.name, "category": "\($0.category)", "origin": "builtin"] as Item
         }
@@ -106,7 +106,7 @@ enum TranscriptBuilder {
         root["reminders"] = reminders.map { ReminderTranscript.items($0, known: known, calendar: calendar) }
         guard let trackers else { return encodeLast(root) }   // #267: ohne Zugang zu den Gewohnheiten fehlt der Schluessel
         let plans = HabitTranscript.reportable(challenges ?? [], now: now, calendar: calendar)
-        let listed = HabitTranscript.challenges(plans, trackers: trackers, minutes: minutes, now: now, calendar: calendar)
+        let listed = HabitTranscript.challenges(plans, ended: ended, trackers: trackers, minutes: minutes, now: now, calendar: calendar)
         func items(_ window: Int) -> [Item] {
             HabitTranscript.items(trackers, plans: plans, minutes: minutes, now: now, calendar: calendar, window: window)
         }

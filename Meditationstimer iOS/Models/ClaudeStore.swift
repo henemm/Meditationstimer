@@ -12,6 +12,12 @@ extension Notification.Name {
     static let claudeStoreDidChange = Notification.Name("ClaudeStore.didChange")
 }
 
+/// #267 D5: Vorzeitig beendeter Stufenplan mit dem Tag des Beendens (JJJJ-MM-TT Ortszeit); der Reiter zeigt ihn nicht mehr.
+struct ClaudeEndedChallenge: Codable, Equatable {
+    var challenge: ClaudeStoredChallenge
+    var ended: String
+}
+
 enum ClaudeListState: Equatable { case missing, stored, unreadable }
 
 /// Inhalt von `claudeState`: nur das Gedaechtnis, nicht die Listen (die liegen unter ihren eigenen Keys).
@@ -43,6 +49,7 @@ enum ClaudeStore {
     static let stateKey = "claudeState"
     static let smartRemindersKey = "smartReminders"
     static let challengesKey = "claudeChallenges"
+    static let endedChallengesKey = "claudeEndedChallenges"   // #267 D5: beendete Plaene, nur fuer die Abschrift
     static let stateBackupPrefix = "claudeStateBackup."
 
     /// #51 2b-2: Unveraendert -> nil (nichts schreiben), ausser `isNew` (ueber die Neu-Karte angelegt, AC-14). Sonst `modifiedAt = now`, per id ersetzen, sonst anhaengen.
@@ -137,14 +144,50 @@ enum ClaudeStore {
     }
 
     /// #210: Beendet eine Challenge: entfernt nur ihren Rahmen; Tracker und Eintraege bleiben (Kalender unveraendert).
+    /// #267 D5: legt den Rahmen mit dem Tag des Beendens (Ortszeit) zusaetzlich in die Liste der beendeten Plaene (nur fuer die Abschrift).
     /// Unlesbarer Speicher oder unbekannte Kennung: nichts schreiben, nichts melden.
     static func endChallenge(itemId: String, in defaults: UserDefaults = .standard,
-                             center: NotificationCenter? = .default) {
+                             center: NotificationCenter? = .default, now: Date = AppClock.now, calendar: Calendar = .current) {
         guard let challenges = readChallenges(from: defaults) else { return }
         let remaining = challenges.filter { $0.claude.itemId != itemId }
         guard remaining.count != challenges.count, let data = try? JSONEncoder().encode(remaining) else { return }
         defaults.set(data, forKey: challengesKey)
+        let ended = HabitTranscript.dayText(now, calendar)
+        if let plan = challenges.last(where: { $0.claude.itemId == itemId }), ended >= plan.startDate {   // nie begonnen: nichts zu berichten
+            storeEnded(ClaudeEndedChallenge(challenge: plan, ended: ended), in: defaults, now: now, calendar: calendar)
+        }
         center?.post(name: .claudeStoreDidChange, object: nil)
+    }
+
+    /// #267 D5: Beendete Plaene; fehlend oder unlesbar -> leere Liste, ohne Schreiben.
+    static func loadEndedChallenges(from defaults: UserDefaults) -> [ClaudeEndedChallenge] {
+        guard let data = defaults.data(forKey: endedChallengesKey) else { return [] }
+        return (try? JSONDecoder().decode([ClaudeEndedChallenge].self, from: data)) ?? []
+    }
+
+    /// Ruecknahme durch Claude entfernt auch beendete Plaene (Kennung oder Paket); true = Liste geaendert.
+    private static func withdrawEnded(_ delivery: ClaudeDelivery, in defaults: UserDefaults) -> Bool {
+        let withdrawals = delivery.items.compactMap { if case .withdrawal(let w) = $0 { return w } else { return nil } }
+        let all = loadEndedChallenges(from: defaults)
+        let kept = all.filter { e in
+            !withdrawals.contains { ($0.itemId != nil && $0.itemId == e.challenge.claude.itemId) || ($0.packageId != nil && $0.packageId == e.challenge.claude.packageId) }
+        }
+        guard kept.count != all.count, let data = try? JSONEncoder().encode(kept) else { return false }
+        defaults.set(data, forKey: endedChallengesKey)
+        return true
+    }
+
+    /// Gleiche Kennung ersetzt den alten Eintrag; abgelaufene (letzter Tag + 90 Tage vor heute) fallen weg; hoechstens 20, der neue bleibt.
+    private static func storeEnded(_ entry: ClaudeEndedChallenge, in defaults: UserDefaults, now: Date, calendar: Calendar) {
+        let today = calendar.startOfDay(for: now)
+        let kept = loadEndedChallenges(from: defaults).filter { old in
+            guard old.challenge.claude.itemId != entry.challenge.claude.itemId,
+                  let start = ChallengeProgress.startDay(from: old.challenge.startDate, calendar: calendar),
+                  let limit = calendar.date(byAdding: .day, value: old.challenge.impulses.count - 1 + 90, to: start) else { return false }
+            return limit >= today
+        }
+        guard let data = try? JSONEncoder().encode(Array((kept + [entry]).suffix(20))) else { return }
+        defaults.set(data, forKey: endedChallengesKey)
     }
 
     static let trackerStoreUnavailable = ClaudeApplyResult.rejected(
@@ -196,7 +239,8 @@ enum ClaudeStore {
         }
         let newStored = ClaudeStoredState(exercises: new.exercises, log: new.log)
         if newStored != old, let data = try? JSONEncoder().encode(newStored) { defaults.set(data, forKey: stateKey) }
-        if wroteLists { center?.post(name: .claudeStoreDidChange, object: nil) }
+        let droppedEnded = isNew && [.applied, .noEffect].contains(result) && withdrawEnded(delivery, in: defaults)   // #267 D5
+        if wroteLists || droppedEnded { center?.post(name: .claudeStoreDidChange, object: nil) }
         return result
     }
 }

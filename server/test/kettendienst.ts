@@ -2,6 +2,8 @@
 // Nur Prüfwerkzeug: liegt unter test/ und kommt nie ins Image. Hört nur auf 127.0.0.1; nichts hier spricht mit Apple oder dem Betrieb.
 // Schnittstelle: DOCS/context/s13-kettenprobe-230.md, „Schnittstelle des Prüfdienstes“. Aufruf: scripts/test-local.sh node test/kettendienst.ts
 import { generateKeyPairSync, randomBytes, randomUUID, sign } from "node:crypto";
+import http, { type IncomingMessage, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { type AuthInfo, OAuthError, OAuthErrorCode, type OAuthTokenVerifier } from "@modelcontextprotocol/server";
@@ -188,6 +190,49 @@ function testRoutes({ pool, attrappe, subs, tokenFor, base, gegenprobe }: Deps):
   };
 }
 
+/** Störschalter (D5, AC-20 in der Kette): ein dünner Vorsatz vor dem echten Dienst. An: POST /app/transcript bekommt 503 und wird gezählt. */
+function stoerungVorsatz(inner: Running, port: number): Promise<Running> {
+  const target = new URL(inner.url);
+  let an = false;
+  let abgelehnt = 0;
+  const state = (res: ServerResponse) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify({ an, abgelehnt })); };
+  const answer = (res: ServerResponse, status: number, text: string, headers: Record<string, string> = {}) => { res.writeHead(status, headers); res.end(text); };
+  const schalter = async (req: IncomingMessage, res: ServerResponse) => {
+    if (req.method === "GET") return state(res);
+    if (req.method !== "POST") return answer(res, 405, "", { allow: "GET, POST" });
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(chunk as Buffer);
+    let body: Doc | null = null;
+    try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { /* 400 unten */ }
+    if (typeof body?.an !== "boolean") return answer(res, 400, "erwartet {an: true|false}");
+    an = body.an;
+    return state(res);
+  };
+  const server = http.createServer((req, res) => {
+    const path = (req.url ?? "/").split("?")[0];
+    if (path === "/test/stoerung") return void schalter(req, res);
+    if (an && path === "/app/transcript" && req.method === "POST") {
+      abgelehnt += 1;
+      req.resume();
+      return answer(res, 503, "Prüfdienst: Störung an");
+    }
+    const upstream = http.request({ host: target.hostname, port: target.port, path: req.url, method: req.method, headers: req.headers }, (back) => {
+      res.writeHead(back.statusCode ?? 502, back.headers);
+      back.pipe(res);
+    });
+    upstream.on("error", () => answer(res, 502, "Prüfdienst: innerer Dienst nicht erreichbar"));
+    req.pipe(upstream);
+  });
+  return new Promise((done, fail) => {
+    server.once("error", fail);
+    server.listen(port, "127.0.0.1", () => done({
+      url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+      ready: inner.ready,
+      close: async () => { server.closeAllConnections(); await new Promise<void>((closed) => server.close(() => closed())); await inner.close(); },
+    }));
+  });
+}
+
 type Options = { databaseUrl: string; port?: number; now?: () => number; gegenprobe?: boolean };
 
 export async function startKettendienst(options: Options): Promise<Running> {
@@ -197,14 +242,14 @@ export async function startKettendienst(options: Options): Promise<Running> {
   const subs = new Set(Array.from({ length: ACCOUNTS }, () => `001234.${randomBytes(16).toString("hex")}.0042`));
   let base = "";
   const running = await start({
-    databaseUrl, port, host: "127.0.0.1", now, migrationsDir: join(import.meta.dirname, "../migrations"),
+    databaseUrl, port: 0, host: "127.0.0.1", now, migrationsDir: join(import.meta.dirname, "../migrations"),
     retryMs: 500, maxAttempts: 20, applicationName: "kettenprobe",
     auth: { config: attrappe.config, fetch: attrappe.fetch, allowedSubs: subs },
     oauth: { publicUrl: PUBLIC_URL, verifier: tokens.verifier, fetch: attrappe.fetch },
     extraRoutes: (pool) => testRoutes({ pool, attrappe, subs, tokenFor: tokens.issue, base: () => base, gegenprobe }),
   });
   base = running.url;
-  return running;
+  return stoerungVorsatz(running, port);
 }
 
 async function main(): Promise<void> {

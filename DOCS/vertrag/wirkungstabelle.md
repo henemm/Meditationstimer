@@ -136,6 +136,8 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 
 Keine neue Angabe im Lieferformat, daher keine Zeile der Form Angabe → Wirkung. Je Art belegt ein Paar unter `Contracts/transcript/rueckweg/`, dass die Antwort im Rückblick (`history`) ankommt. Im Dienst prüft `server/test/rueckweg.test.ts` alle elf Arten (Annahme der Abschrift, Zeile Feld für Feld, Gegenprobe mit falschem Wert) und dass keine Art ohne Paar bleibt. In der App prüft `testPaareJeArtErgebenErwarteteAbschrift` dieselben elf Arten; für selbstfüllende Karten dazu `testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift`, `testGewohnheitsZielAuchOhneLesbareMinuten` und `testMinutenNichtLesbarOhneProgressLeerMitNull`.
 
+Vorzeitig beendeter Stufenplan (D5, Teil von #267): `challenges[].ended` steht nur in der Abschrift und im Rückblick, nicht im Lieferformat; Regeln in `openspec/specs/integrations/claude-rueckblick.md` Abschnitt 3a. In der App prüft `HabitTranscriptEndedTests` (Tag des Beendens, eingefrorener Stand, Rücknahme, Goldendatei), `testAbschriftTraegtBeendetenPlanMitEndeUndEingefrorenemStand` die Abschrift und `testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick` den Weg bis in den Rückblick.
+
 | Art | Paar | Im Rückblick |
 |---|---|---|
 | Skala | `scale.json` | Wert, Notiz, Wochenstand |
