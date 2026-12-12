@@ -100,7 +100,8 @@ Messbar, je Kriterium ein Beleg im Protokoll; ein verfehltes Kriterium ist ein B
    wörtlich in dieser Folge, vom Repo-Wurzelordner aus; `<ordner>` liegt außerhalb des Repos, `<datei>` ist `<ordner>/beschreibung.json`:
 
    ```bash
-   I="npx -y @modelcontextprotocol/inspector@2.19.0 --cli https://habits.henemm.com/mcp --transport http"
+   export MCP_AUTO_OPEN_ENABLED=true   # ohne Terminal öffnet der Inspector die Anmeldung sonst nicht (#294)
+   I="npx -y @modelcontextprotocol/inspector@2.19.0 --cli https://habits.henemm.com/mcp --transport http --client-metadata-url https://claude.ai/oauth/claude-code-client-metadata --callback-url http://localhost:6276/callback"
    $I --method initialize --output <ordner>/init.json     # erster Aufruf öffnet die Anmeldung im Browser (Sign in with Apple, Henning)
    $I --method tools/list --output <ordner>/tools.json    # nutzt die gespeicherte Anmeldung
    jq -s '{instructions: .[0].instructions, tools: .[1].tools}' <ordner>/init.json <ordner>/tools.json > <datei>
@@ -114,6 +115,12 @@ Messbar, je Kriterium ein Beleg im Protokoll; ein verfehltes Kriterium ist ein B
    statt der Browser-Anmeldung ein Prüf-Token per `--header "Authorization: Bearer …"`, sonst genau diese Befehle): beide Aufrufe
    Exit 0, 15 Werkzeuge, INSTRUCTIONS 2539 Zeichen, Vergleich „gleich: d965f18c7b9ff5d4a412e58a97f34c1f9844bfe20d0b5c055ab051b265e9322e“ (Exit 0), kein Token in den Dateien.
    Nicht geprobt: die Anmeldung im Browser selbst (geht nur mit Hennings Konto, erst im Lauf).
+   Ohne `--client-metadata-url` scheitert der Inspector („does not support dynamic client registration“, der Dienst kennt nur
+   Client-ID-Metadaten-Dokumente); die Rücksprungadresse mit freiem Port nimmt der Dienst seit #294 an. Geprobt am 2026-12-12
+   im Betrieb ohne Konto (`DOCS/artifacts/feat-294-anmeldung-loopback/betrieb-nachweis.md`): Inspector und echtes Claude Code
+   (`claude mcp login`, sendet `http://localhost:<freier Port>/callback`) erreichen die Anmeldeseite von Apple. Vor jedem Lauf
+   prüft `Scripts/probe-vorbedingungen.sh` `/oauth/auth` ohne Konto (freier Port → 303, Gegenproben → 400). Grenze: Die
+   Anmeldung bei Apple selbst (Eingabe, Rückkehr in den Dienst, Konto) bleibt bis zum Gerätelauf ungeprüft.
 2. Claude Code: Connector `healthy-habits` (siehe Eingangsprüfung 5) mit `/mcp` anmelden; der Browser öffnet die Anmeldung des
    Dienstes, Henning bestätigt Sign in with Apple. Erfolgreich, wenn `overview` antwortet.
 3. Keine Zugangsdaten, Kennungen von Konto oder Gerät notieren. Beide Anmeldungen bleiben bestehen und sind widerrufbar.
