@@ -12,7 +12,7 @@ export type HistorySession = {
 };
 export type Stage = { days: number; content: { type: "impulses" | "goal"; goal?: { type: string; trackerId?: string } } };
 export type ChallengeEntry = {
-  id: string; startDate: string; stages: Stage[]; deliveredAt?: string;
+  id: string; startDate: string; ended?: string; stages: Stage[]; deliveredAt?: string;
   progress: { days: { date: string; status: string; note?: string }[]; goals?: { stage: number; met: number; of: number }[]; extendedBy: number };
 };
 export type TrackerDay = { date: string; fulfilled: boolean; value?: number; level?: string; note?: string };
@@ -108,6 +108,7 @@ function calendarProblem(doc: Transcript): string | undefined {
   }
   for (const [index, c] of (doc.challenges ?? []).entries()) {
     if (!realDate(c.startDate)) return `/challenges/${index}/startDate: kein echtes Kalenderdatum`;
+    if (c.ended !== undefined && !realDate(c.ended)) return `/challenges/${index}/ended: kein echtes Kalenderdatum`;
     for (const [at, d] of c.progress.days.entries()) {
       if (!realDate(d.date)) return `/challenges/${index}/progress/days/${at}/date: kein echtes Kalenderdatum`;
     }
@@ -199,6 +200,16 @@ function challengeDaysProblem(c: ChallengeEntry, base: string, latest: number): 
   return undefined;
 }
 
+// Vorzeitig beendet (#267 D5): ended nicht vor startDate, höchstens einen Tag nach dem UTC-Tag von generatedAt, kein gemeldeter Tag danach.
+function challengeEndedProblem(c: ChallengeEntry, base: string, latest: number): string | undefined {
+  if (c.ended === undefined) return undefined;
+  const ended = dayNumber(c.ended);
+  if (ended < dayNumber(c.startDate)) return `${base}/ended: liegt vor startDate`;
+  if (ended > latest) return `${base}/ended: liegt mehr als einen Tag nach dem Tag von generatedAt`;
+  const after = c.progress.days.findIndex((d) => dayNumber(d.date) > ended);
+  return after === -1 ? undefined : `${base}/progress/days/${after}/date: liegt nach ended`;
+}
+
 // Summen der Ziel-Stufen: je Ziel-Stufe höchstens ein Eintrag, 0 <= met <= of <= Tage der Stufe. Ein Tracker-Ziel darf auf eine Gewohnheit zeigen,
 // die es in der App nicht mehr gibt (#267).
 function challengeGoalsProblem(c: ChallengeEntry, base: string): string | undefined {
@@ -221,7 +232,7 @@ function challengeProblem(doc: Transcript): string | undefined {
     if (seen.has(c.id)) return `/challenges/${index}/id: Kennung kommt in der Liste mehrfach vor`;
     seen.add(c.id);
     const base = `/challenges/${index}`;
-    const problem = challengeDaysProblem(c, base, latestDay(doc)) ?? challengeGoalsProblem(c, base);
+    const problem = challengeDaysProblem(c, base, latestDay(doc)) ?? challengeEndedProblem(c, base, latestDay(doc)) ?? challengeGoalsProblem(c, base);
     if (problem !== undefined) return problem;
   }
   return undefined;

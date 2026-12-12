@@ -1,0 +1,7 @@
+Kettenprobe: RueckwegGewohnheitenUITests/testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick gegen http://127.0.0.1:55758, höchstens 90 Minuten
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 48 MB → 1 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+exit 0

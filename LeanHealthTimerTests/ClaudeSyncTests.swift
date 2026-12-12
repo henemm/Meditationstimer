@@ -1112,7 +1112,8 @@ final class ClaudeSyncTests: XCTestCase {
         try Stufen.lege([laufend], in: rig.defaults)
         rig.defaults.set(try JSONEncoder().encode([ClaudeEndedChallenge(challenge: beendet, ended: "2026-11-25")]), forKey: ClaudeStore.endedChallengesKey)
         Stufen.antworte(beendet, at: iso("2026-11-24T09:00:00Z"), note: "Erste Notiz", context: context)
-        Stufen.antworte(beendet, at: iso("2026-12-01T09:00:00Z"), note: "Zu spaet", context: context)
+        // Der Tag muss nach dem Ende (2026-11-25), aber noch im Plan liegen (letzter Plantag 2026-11-27); sonst lehnt die App die Antwort ab.
+        Stufen.antworte(beendet, at: iso("2026-11-26T09:00:00Z"), note: "Zu spaet", context: context)
         let ende = await rig.sync.run()
         XCTAssertEqual(ende, .done)
         let koerper = await gesendet(wire)

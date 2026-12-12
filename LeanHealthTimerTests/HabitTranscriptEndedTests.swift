@@ -273,4 +273,76 @@ final class HabitTranscriptEndedTests: XCTestCase {
         anders["challenges"] = liste
         XCTAssertFalse(S.unterschiede(S.normal(golden), S.normal(anders)).isEmpty, "anderer Tag bleibt unbemerkt")
     }
+
+    // MARK: - Unabhaengige Pruefung (Adversary F001 bis F003)
+
+    /// Verhalten (AC-23, Adversary F001): Wird ein Plan beendet, der noch nicht begonnen hat (Tag des Beendens vor dem Starttag), steht er
+    /// danach nicht in der Liste der beendeten Plaene (nie begonnen = nichts zu berichten, der Dienst lehnte die Abschrift sonst ab);
+    /// der Rahmen ist trotzdem aus den laufenden entfernt. Rot heute: der Eintrag wird abgelegt.
+    func testBeendenVorDemStarttagLegtKeinenEintragAb() throws {
+        let a = plan("claude.spaet", start: "2026-12-10"), b = plan("claude.bleibt", start: "2026-12-05")
+        try S.lege([a, b], in: defaults)
+        beende("claude.spaet", am: "2026-12-08")
+        XCTAssertEqual(ClaudeStore.loadChallenges(from: defaults).map(\.claude.itemId), ["claude.bleibt"], "Rahmen ist aus den laufenden entfernt")
+        XCTAssertEqual(ClaudeStore.loadEndedChallenges(from: defaults), [], "nie begonnen: kein Eintrag bei den beendeten")
+    }
+
+    /// Verhalten (AC-23, Adversary F001): Grenzfall: Beenden am Starttag selbst ist gueltig und legt den Eintrag ab (Gegenprobe zu oben).
+    func testBeendenAmStarttagLegtEintragAb() throws {
+        let a = plan("claude.starttag", start: "2026-12-08")
+        try S.lege([a], in: defaults)
+        beende("claude.starttag", am: "2026-12-08")
+        XCTAssertEqual(ClaudeStore.loadEndedChallenges(from: defaults), [ClaudeEndedChallenge(challenge: a, ended: "2026-12-08")])
+    }
+
+    /// Verhalten (AC-23, Adversary F002): `endChallenge` ohne `now:` nimmt die App-Uhr `AppClock.now`, nicht `Date()`; sonst ginge der
+    /// Tag des Beendens in UI-Tests mit fester Uhr falsch. Ein Unit-Test kann die App-Uhr nicht ohne Startargumente verstellen
+    /// (sie folgt ohne `uitest-now` der echten Zeit, beide Wege waeren ununterscheidbar); deshalb statische Pruefung des Quelltexts
+    /// von ClaudeStore.swift auf den Vorgabewert `now: Date = AppClock.now` in der Signatur von `endChallenge` (Leerraum egal).
+    func testEndChallengeNimmtVorgabeUhrAppClock() throws {
+        let quelle = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Meditationstimer iOS/Models/ClaudeStore.swift")
+        let text = try String(contentsOf: quelle, encoding: .utf8)
+        let muster = #"func\s+endChallenge\s*\([^)]*\bnow\s*:\s*Date\s*=\s*AppClock\.now\b"#
+        XCTAssertNotNil(text.range(of: muster, options: .regularExpression), "endChallenge braucht den Vorgabewert now: Date = AppClock.now")
+    }
+
+    private func nimmZurueck(_ id: String, _ nummer: String) throws {
+        let json: Json = ["format": "hhhaven.delivery/1", "deliveryId": nummer, "source": "claude", "createdAt": "2026-12-09T10:15:00Z",
+                          "why": "Zurueck.", "items": [["kind": "withdrawal", "itemId": id] as Json]]
+        let d = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: json))
+        _ = ClaudeStore.apply(d, in: defaults, lastSnapshotAt: nil, now: date(jetzt), center: NotificationCenter())
+    }
+
+    /// Verhalten (AC-23, Adversary F003a): Nimmt Claude einen bereits beendeten Plan zurueck, verschwindet sein Eintrag aus der Liste
+    /// der beendeten Plaene, und die Abschrift fuehrt ihn nicht mehr. Ein anderer beendeter Plan bleibt. Rot heute: Eintrag bleibt.
+    func testRuecknahmeEntferntBeendetenPlanAusListeUndAbschrift() throws {
+        let a = plan("claude.weg", start: "2026-12-05"), b = plan("claude.anderer", start: "2026-12-05"), rest = plan("claude.rest", start: "2026-12-05")
+        try S.lege([a, b, rest], in: defaults)
+        beende("claude.weg", am: "2026-12-07")
+        beende("claude.anderer", am: "2026-12-07")
+        XCTAssertEqual(ClaudeStore.loadEndedChallenges(from: defaults).count, 2, "Voraussetzung: beide beendet")
+        try nimmZurueck("claude.weg", "w-ended-1")
+        XCTAssertEqual(ClaudeStore.loadEndedChallenges(from: defaults).map(\.challenge.claude.itemId), ["claude.anderer"])
+        let laufend = ClaudeStore.loadChallenges(from: defaults)
+        let l = HabitTranscript.challenges(laufend, ended: ClaudeStore.loadEndedChallenges(from: defaults), trackers: alleTracker(), minutes: nil,
+                                           now: date(jetzt), calendar: S.berlin)
+        XCTAssertFalse(ids(l).contains("claude.weg"), "zurueckgenommener Plan nicht mehr in der Abschrift")
+        XCTAssertTrue(ids(l).contains("claude.anderer"))
+    }
+
+    /// Verhalten (AC-23, Adversary F003b): Beendet, dann derselbe Plan neu geliefert (laufend), dann zurueckgenommen: weder laufend noch
+    /// beendet, die Abschrift fuehrt ihn gar nicht. Rot heute: der alte beendete Eintrag taucht nach der Ruecknahme wieder auf.
+    func testRuecknahmeNachNeulieferungLaesstPlanGanzVerschwinden() throws {
+        let a = plan("claude.neu", start: "2026-12-05"), rest = plan("claude.rest", start: "2026-12-05")
+        try S.lege([a, rest], in: defaults)
+        beende("claude.neu", am: "2026-12-07")
+        try S.lege([a, rest], in: defaults)   // Neulieferung stellt den laufenden Rahmen wieder her (#210)
+        try nimmZurueck("claude.neu", "w-ended-2")
+        XCTAssertEqual(ClaudeStore.loadChallenges(from: defaults).map(\.claude.itemId), ["claude.rest"], "nicht mehr laufend")
+        XCTAssertEqual(ClaudeStore.loadEndedChallenges(from: defaults).map(\.challenge.claude.itemId), [], "und nicht beendet")
+        let l = HabitTranscript.challenges(ClaudeStore.loadChallenges(from: defaults), ended: ClaudeStore.loadEndedChallenges(from: defaults),
+                                           trackers: alleTracker(), minutes: nil, now: date(jetzt), calendar: S.berlin)
+        XCTAssertFalse(ids(l).contains("claude.neu"))
+    }
 }
