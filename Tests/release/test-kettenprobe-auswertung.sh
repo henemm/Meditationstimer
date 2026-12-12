@@ -261,6 +261,12 @@ ist=$(grep -cE '^[[:space:]]*func test' "LeanHealthTimerUITests/$k.swift"); soll
 [ -n "$soll" ] && [ "$soll" = "$ist" ]; check "Soll von $k entspricht der Datei" $? "Soll „${soll}“, in der Datei $ist"
 erwarte "Rückweg: eine Prüfung weniger als in der Datei" 1 "Testzahl von $k: Soll $ist, Ist $((ist-1))" "$(zahl_log $((ist-1)))" "" "$k/"
 
+# --- Gegenprüfung #262, Punkt 1: jedes Protokoll trägt den geprüften Stand (Commit) ---
+st=$(stand_kennung 2>/dev/null); kurz=$(git rev-parse --short=8 HEAD)
+[ "${st%%+*}" = "$kurz" ]; check "stand_kennung nennt den Commit ($kurz)" $? "Ausgabe „${st}“"
+n=$(grep -cE 'Stand: \$\(stand_kennung\)|Stand: \$stand' "$SCRIPT"); [ "$n" -ge 3 ]
+check "Stand steht in Konsole, Lauf- und xcuitest-Protokoll" $? "nur $n Stellen schreiben den Stand"
+
 echo "---"
 echo "Executed $((PASS+FAIL)) checks, $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

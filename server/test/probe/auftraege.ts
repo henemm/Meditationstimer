@@ -2,6 +2,9 @@
 // Je Satz baut ein Claude-Teilagent (Sonnet, ohne Werkzeuge) den Werkzeugaufruf nur aus Werkzeugliste, INSTRUCTIONS, forms und
 // catalog des Prüfdienstes; der Versand geht über die Testtür (PROBE_VERSAND, /test/tool), das Protokoll folgt
 // DOCS/probe/protokoll-vorlage.md. Start nur über das Skript (server/scripts/test-local.sh setzt DATABASE_URL).
+// Nachträge (DOCS/specs/fast/feat-241-nachtraege.md): Stand-Zeile aus PROBE_STAND_CODE, PROBE_STAND_SERVER und dem Fingerabdruck
+// der Beschreibung (AC-1); Inhaltsprüfung in inhalt.ts (AC-3); fragt der Teilagent zurück, antwortet die Probe mit
+// BESTAETIGUNG und führt weiter (Zug „Rückfrage“, AC-7).
 //
 // Aufruf: node test/probe/auftraege.ts <auftragsliste.md> <protokoll.md>
 // Exit 0: jeder Satz hat Aufruf und erwartetes Ergebnis (Budget-Satz: erwartete Ablehnung). 1: Abweichung. 2: Aufbau gescheitert.
@@ -12,11 +15,11 @@ import pg from "pg";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { mcpHandler } from "../../src/mcp.ts";
 import { startKettendienst } from "../kettendienst.ts";
+import { fingerabdruck } from "./fingerabdruck.ts";
+import { antwortLesen, BESTAETIGUNG, inhaltPruefen, nachfrageVerlangt, type Angenommen, type Antwort, type Aufruf, type Doc, type Register } from "./inhalt.ts";
 
-type Doc = Record<string, any>;
 type Satz = { nr: string; satz: string; art: string; wirkung: string };
-type Aufruf = { name: string; arguments: Doc };
-type Antwort = { status: number; isError: boolean; text: string; data: unknown };
+type DienstAntwort = { status: number; isError: boolean; text: string; data: unknown };
 
 const KINDS = ["exercise", "program", "breath", "reminder", "challenge", "tracker"];
 const BUDGET = "Höchstens sechs Erinnerungen von Claude gleichzeitig";
@@ -54,7 +57,7 @@ async function konto(url: string): Promise<string> {
   return konto;
 }
 
-async function werkzeug(url: string, konto: string, aufruf: Aufruf): Promise<Antwort> {
+async function werkzeug(url: string, konto: string, aufruf: Aufruf): Promise<DienstAntwort> {
   const res = await post(`${url}${versand}`, { konto, name: aufruf.name, arguments: aufruf.arguments });
   if (res.status !== 200) return { status: res.status, isError: true, text: await res.text(), data: null };
   const body = (await res.json()) as Doc;
@@ -79,13 +82,18 @@ async function beschreibung(databaseUrl: string): Promise<{ werkzeuge: Doc[]; in
   }
 }
 
-const ZUEGE = 3;
 
-function auftrag(satz: Satz, kontext: { werkzeuge: Doc[]; instructions: string; forms: string; catalog: string }, bisher: string, zug: number): string {
+const ZUEGE = 3;
+// Rückfragen zählen nicht als Zug; höchstens so viele je Satz, danach gilt die Antwort als unlesbar.
+const FRAGEN = 2;
+type Kontext = { werkzeuge: Doc[]; instructions: string; forms: string; catalog: string };
+
+function auftrag(satz: Satz, kontext: Kontext, bisher: string, zug: number): string {
   return [
-    "Du bist Claude und sprichst über den Connector „healthy-habits“ mit Henning. Henning hat den folgenden Satz gesagt und die Lieferung bereits bestätigt.",
-    "Baue daraus die Werkzeugaufrufe. Lesewerkzeuge sind schon gelesen (unten); rufe sie nicht erneut auf.",
-    "Antworte NUR mit einem JSON-Array von Aufrufen in Reihenfolge, ohne Text davor oder danach: [{\"name\": \"<werkzeug>\", \"arguments\": {…}}].",
+    "Du bist Claude und sprichst über den Connector „healthy-habits“ mit Henning. Henning hat den folgenden Satz gesagt.",
+    "Baue daraus die Werkzeugaufrufe und halte dich an die INSTRUCTIONS des Dienstes. Lesewerkzeuge sind schon gelesen (unten); rufe sie nicht erneut auf.",
+    "Antworte NUR mit JSON, ohne Text davor oder danach: entweder ein Array von Aufrufen in Reihenfolge [{\"name\": \"<werkzeug>\", \"arguments\": {…}}],",
+    "oder, wenn du Henning vor dem Liefern etwas fragen oder dir etwas bestätigen lassen willst, nur {\"rueckfrage\": \"<deine Frage an Henning>\"}; seine Antwort steht danach unter „Bisher in diesem Lauf“.",
     "Kennungen früherer Lieferungen dieses Laufs stehen unter „Bisher in diesem Lauf“.",
     `Du arbeitest in Zügen wie im echten Connector (höchstens ${ZUEGE}). Kennungen neuer Bausteine vergibt der Dienst erst in der Antwort; braucht ein Aufruf die Kennung aus der Antwort eines anderen, liefere in diesem Zug nur den anderen. Danach bekommst du die Antworten unter „Bisher in diesem Lauf“ und reichst die weiteren Aufrufe nach.`,
     zug === 1 ? "Dies ist Zug 1 für diesen Satz." : `Dies ist Zug ${zug} für diesen Satz. Die Antworten deiner bisherigen Aufrufe zu diesem Satz stehen unter „Bisher in diesem Lauf“. Ist der Satz damit vollständig erfüllt, antworte mit [].`,
@@ -98,10 +106,10 @@ function auftrag(satz: Satz, kontext: { werkzeuge: Doc[]; instructions: string; 
   ].join("\n");
 }
 
-// Ein Claude-Teilagent je Satz: kein Werkzeug, keine Sitzung auf Platte, keine MCP-Server; nur Text hinein, JSON heraus.
+// Ein Claude-Teilagent je Zug: kein Werkzeug, keine Sitzung auf Platte, keine MCP-Server; nur Text hinein, JSON heraus.
 // Asynchron, nicht spawnSync: Prüfdienst und Versand laufen im selben Prozess. Ein blockierter Prozess lässt die Keep-Alive-
 // Verbindung des Dienstes ablaufen, der nächste fetch trifft sie geschlossen (ECONNRESET, „fetch failed“).
-async function teilagent(prompt: string, leerErlaubt = false): Promise<{ aufrufe: Aufruf[] | null; roh: string }> {
+async function teilagent(prompt: string, leerErlaubt = false): Promise<{ antwort: Antwort; roh: string }> {
   const lauf = await new Promise<{ status: number | null; stdout: string; stderr: string }>((resolve) => {
     const kind = spawn("claude", ["-p", "--model", modell, "--output-format", "text", "--tools", "", "--strict-mcp-config", "--no-session-persistence"],
       { stdio: ["pipe", "pipe", "pipe"], timeout: 600_000 });
@@ -113,85 +121,7 @@ async function teilagent(prompt: string, leerErlaubt = false): Promise<{ aufrufe
     kind.stdin.end(prompt);
   });
   const roh = `${lauf.stdout}${lauf.status === 0 ? "" : `\n[Teilagent Exit ${lauf.status}] ${lauf.stderr}`}`.trim();
-  const von = roh.indexOf("["), bis = roh.lastIndexOf("]");
-  if (von < 0 || bis < von) return { aufrufe: null, roh };
-  try {
-    const liste = JSON.parse(roh.slice(von, bis + 1));
-    if (!Array.isArray(liste) || (liste.length === 0 && !leerErlaubt) || !liste.every((a) => typeof a?.name === "string" && typeof a.arguments === "object")) return { aufrufe: null, roh };
-    return { aufrufe: liste as Aufruf[], roh };
-  } catch {
-    return { aufrufe: null, roh };
-  }
-}
-
-// Inhaltliche Erwartung je Lieferart (F001): Werkzeug, Form und Ziel gegen die Auftragsliste. Bezüge auf frühere Sätze
-// laufen über die Lieferart, nicht über die Nummer: Ändern betrifft die Erinnerung an die Meditation, Zurücknehmen die
-// Notiz-Karte (so steht es in DOCS/probe/auftragsliste.md, Satz 12 und 14).
-type Angenommen = { name: string; args: Doc; itemId?: string };
-type Register = Map<string, Angenommen[]>;
-const BEZUG: Record<string, { arten: string[]; werkzeug: string }> = {
-  "erinnerung-meditation": { arten: ["meditation-satz", "meditation-atem"], werkzeug: "breath_create" },
-  "erinnerung-workout": { arten: ["workout-eigene-uebung"], werkzeug: "program_create" },
-  "erinnerung-gewohnheit": { arten: ["karte-scale", "karte-note", "karte-auto", "wochenrhythmus"], werkzeug: "tracker_create" },
-  aendern: { arten: ["erinnerung-meditation"], werkzeug: "reminder_create" },
-  zuruecknehmen: { arten: ["karte-note"], werkzeug: "tracker_create" },
-};
-const WERKZEUGE: Record<string, string[]> = {
-  "meditation-satz": ["breath_create"], "meditation-atem": ["breath_create"],
-  "workout-eigene-uebung": ["exercise_define", "program_create"],
-  "karte-scale": ["tracker_create"], "karte-note": ["tracker_create"], "karte-auto": ["tracker_create"], wochenrhythmus: ["tracker_create"],
-  stufenplan: ["challenge_create"],
-  "erinnerung-meditation": ["reminder_create"], "erinnerung-workout": ["reminder_create"], "erinnerung-gewohnheit": ["reminder_create"],
-  aendern: ["item_update"], zuruecknehmen: ["item_withdraw"], "budget-ablehnung": ["reminder_create"],
-};
-
-function kennungen(register: Register, bezug: { arten: string[]; werkzeug: string }): string[] {
-  return bezug.arten.flatMap((art) => register.get(art) ?? []).filter((a) => a.name === bezug.werkzeug && a.itemId).map((a) => a.itemId as string);
-}
-
-function inhaltPruefen(art: string, aufrufe: Aufruf[], angenommen: Angenommen[], register: Register): string[] {
-  const befunde: string[] = [];
-  const erlaubt = WERKZEUGE[art] ?? [];
-  for (const a of aufrufe) if (!erlaubt.includes(a.name)) befunde.push(`Werkzeug ${a.name} passt nicht zu ${art} (erwartet: ${erlaubt.join(", ")})`);
-  const mit = (name: string) => angenommen.filter((a) => a.name === name);
-  const sections = (a: Angenommen): Doc[] => (Array.isArray(a.args.sections) ? a.args.sections : []);
-  const karte = (pruef: (args: Doc) => boolean, text: string) => {
-    if (!mit("tracker_create").some((a) => pruef(a.args))) befunde.push(`keine angenommene Karte mit ${text}`);
-  };
-  const bezug = BEZUG[art];
-  const ziele = bezug ? kennungen(register, bezug) : [];
-  switch (art) {
-    case "meditation-satz":
-      if (!mit("breath_create").some((a) => sections(a).some((x) => typeof x.text === "string" && x.text.trim() !== ""))) befunde.push("keine angenommene Meditation mit Satz in einem Abschnitt");
-      break;
-    case "meditation-atem":
-      if (!mit("breath_create").some((a) => sections(a).some((x) => typeof x.inhaleSeconds === "number"))) befunde.push("keine angenommene Meditation mit Atemabschnitt (inhaleSeconds)");
-      break;
-    case "workout-eigene-uebung": {
-      const uebungen = mit("exercise_define").map((a) => a.itemId).filter((x): x is string => typeof x === "string");
-      if (uebungen.length === 0) befunde.push("keine angenommene eigene Übung (exercise_define)");
-      else if (!mit("program_create").some((a) => uebungen.some((u) => JSON.stringify(a.args).includes(`"${u}"`)))) befunde.push(`kein angenommenes Programm, das die eigene Übung ${uebungen.join(", ")} verwendet`);
-      break;
-    }
-    case "karte-scale": karte((x) => x.answer?.type === "scale", "Antwortart scale"); break;
-    case "karte-note": karte((x) => x.answer?.type === "note", "Antwortart note"); break;
-    case "karte-auto": karte((x) => x.answer?.type === "auto", "Antwortart auto"); break;
-    case "wochenrhythmus": karte((x) => x.rhythm?.unit === "week", "Rhythmus unit week"); break;
-    case "stufenplan":
-      if (!mit("challenge_create").some((a) => Array.isArray(a.args.stages) && a.args.stages.length >= 1)) befunde.push("kein angenommener Stufenplan mit Stufen");
-      break;
-    case "erinnerung-meditation": case "erinnerung-workout": case "erinnerung-gewohnheit":
-      if (!mit("reminder_create").some((a) => ziele.includes(a.args.target?.itemId))) befunde.push(`keine angenommene Erinnerung mit Ziel aus ${bezug.arten.join("/")} (erwartet: ${ziele.join(", ") || "keine Kennung im Lauf"})`);
-      break;
-    case "aendern":
-      if (!mit("item_update").some((a) => ziele.includes(a.args.itemId))) befunde.push(`keine angenommene Änderung an der Erinnerung aus erinnerung-meditation (erwartet: ${ziele.join(", ") || "keine Kennung im Lauf"})`);
-      break;
-    case "zuruecknehmen":
-      if (!mit("item_withdraw").some((a) => ziele.includes(a.args.itemId))) befunde.push(`keine angenommene Rücknahme der Karte aus karte-note (erwartet: ${ziele.join(", ") || "keine Kennung im Lauf"})`);
-      for (const a of mit("item_withdraw")) if (!ziele.includes(a.args.itemId)) befunde.push(`Rücknahme eines anderen Bausteins: ${a.args.itemId}`);
-      break;
-  }
-  return befunde;
+  return { antwort: antwortLesen(lauf.stdout, lauf.status === 0, leerErlaubt), roh };
 }
 
 const zeit = () => {
@@ -201,6 +131,135 @@ const zeit = () => {
   return `${text} (${zone})`;
 };
 const block = (s: string) => "\n\n```json\n" + s + "\n```";
+
+// Ergebnis eines Satzes über alle Züge.
+type Lauf = {
+  aufrufe: Aufruf[] | null; roh: string; zuege: string[]; fragen: string[]; ergebnisse: string[]; wirkungen: string[]; belege: string[];
+  angenommene: Angenommen[]; angenommen: number; abgelehnt: number; budget: number; geliefert: number;
+};
+type Umgebung = { url: string; id: string; kontext: Kontext; bisher: { text: string } };
+
+async function aufrufSenden(satz: Satz, aufruf: Aufruf, u: Umgebung, l: Lauf): Promise<void> {
+  const antwort = await werkzeug(u.url, u.id, aufruf);
+  const data = (antwort.data ?? {}) as Doc;
+  if (antwort.isError) {
+    l.abgelehnt += 1;
+    if (antwort.text.includes(BUDGET)) l.budget += 1;
+    l.ergebnisse.push(`\`${aufruf.name}\` abgelehnt: ${antwort.text}`);
+  } else {
+    l.angenommen += 1;
+    l.angenommene.push({ name: aufruf.name, args: aufruf.arguments, itemId: typeof data.itemId === "string" ? data.itemId : undefined });
+    l.ergebnisse.push(`\`${aufruf.name}\` angenommen: ${antwort.text}`);
+    if (typeof data.deliveryId === "string") {
+      l.geliefert += 1;
+      const status = await werkzeug(u.url, u.id, { name: "delivery_status", arguments: { deliveryId: data.deliveryId } });
+      l.belege.push(`delivery_status ${data.deliveryId}: ${status.text}`);
+      // AC-5 lokal: ohne App holt niemand ab, der Prüfdienst kennt keine Bestätigung.
+      l.wirkungen.push(`${aufruf.name}: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)`);
+    }
+    // Rücknahme einer noch nicht abgeholten Lieferung: der Dienst zieht sie direkt zurück, ohne neue Lieferung.
+    if (data.state === "withdrawn" && Array.isArray(data.superseded) && data.superseded.length > 0) {
+      l.geliefert += 1;
+      l.wirkungen.push(`${aufruf.name}: Lieferung ${data.superseded.join(", ")} vor der Abholung zurückgezogen (state withdrawn)`);
+      l.belege.push(`${aufruf.name}: ${antwort.text}`);
+    }
+  }
+  u.bisher.text += `- Satz ${satz.nr}: ${JSON.stringify(aufruf)} → ${antwort.isError ? "abgelehnt" : "angenommen"}: ${antwort.text}\n`;
+}
+
+// Züge wie im Connector: nach jedem Zug sieht der Teilagent die Antworten und darf nachreichen ([] = fertig). Eine Rückfrage
+// (AC-7) beantwortet die Probe mit BESTAETIGUNG; sie zählt nicht als Zug.
+async function satzSpielen(satz: Satz, u: Umgebung): Promise<Lauf> {
+  const l: Lauf = { aufrufe: null, roh: "", zuege: [], fragen: [], ergebnisse: [], wirkungen: [], belege: [], angenommene: [], angenommen: 0, abgelehnt: 0, budget: 0, geliefert: 0 };
+  for (let zug = 1; zug <= ZUEGE;) {
+    const { antwort, roh } = await teilagent(auftrag(satz, u.kontext, u.bisher.text, zug), zug > 1);
+    if (antwort.art === "rueckfrage" && l.fragen.length < FRAGEN) {
+      l.fragen.push(`vor Zug ${zug}: „${antwort.frage}“`);
+      l.zuege.push(`Rückfrage vor Zug ${zug}, Antwort der Probe „${BESTAETIGUNG}“`);
+      u.bisher.text += `- Satz ${satz.nr}: Rückfrage an Henning: ${antwort.frage} → Henning: ${BESTAETIGUNG}\n`;
+      continue;
+    }
+    if (antwort.art !== "aufrufe") {
+      if (l.aufrufe === null) l.roh = roh;
+      else l.zuege.push(`Zug ${zug}: kein lesbarer Aufruf (${roh.slice(0, 300)})`);
+      break;
+    }
+    if (antwort.aufrufe.length === 0) { l.zuege.push(`Zug ${zug}: fertig ([])`); break; }
+    l.zuege.push(`Zug ${zug}: ${antwort.aufrufe.map((a) => a.name).join(", ")}`);
+    l.aufrufe = [...(l.aufrufe ?? []), ...antwort.aufrufe];
+    for (const aufruf of antwort.aufrufe) await aufrufSenden(satz, aufruf, u, l);
+    zug += 1;
+  }
+  return l;
+}
+
+// Bewertet einen Satz und schreibt seinen Block nach der Vorlage; ein Satz mit Rückfrage und richtigem Aufruf ist „wie erwartet“.
+function satzBlock(satz: Satz, l: Lauf, register: Register): { erwartet: boolean; zeilen: string[] } {
+  const inhalt = l.aufrufe === null ? [] : inhaltPruefen(satz.art, l.aufrufe, l.angenommene, register);
+  const zahlen = l.aufrufe === null ? false
+    : satz.art === "budget-ablehnung" ? l.budget >= 1 && l.abgelehnt === l.budget
+    : l.abgelehnt === 0 && l.geliefert >= 1;
+  const erwartet = zahlen && inhalt.length === 0;
+  const befund = l.aufrufe === null ? "Abweichung: Der Teilagent hat keinen lesbaren Aufruf gebaut."
+    : erwartet ? (satz.art === "budget-ablehnung" ? `erwartet: ${l.angenommen} angenommen, ${l.budget} erwartete Ablehnung (Budget 6), kein Fehler` : "erwartet")
+    : `Abweichung: ${[...(zahlen ? [] : [`${l.angenommen} angenommen (${l.geliefert} mit Lieferung oder Rücknahme), ${l.abgelehnt} abgelehnt`]), ...inhalt].join("; ")}; erwartet war: ${satz.wirkung}`;
+  const rueckfrage = l.fragen.length === 0 ? "nein" : `ja (${l.fragen.join("; ")}); Antwort der Probe: „${BESTAETIGUNG}“`;
+  return {
+    erwartet,
+    zeilen: [
+      "", `### Satz ${satz.nr}: ${satz.art}`, "",
+      `- **Satz:** ${satz.satz}`,
+      `- **Rückfrage:** ${rueckfrage}`,
+      `- **Gebauter Aufruf:** ${l.zuege.join("; ") || "Zug 1: kein lesbarer Aufruf"}${block(l.aufrufe === null ? l.roh : JSON.stringify(l.aufrufe, null, 2))}`,
+      `- **Ergebnis:** ${l.ergebnisse.join("; ") || "kein Aufruf"}`,
+      `- **Zeitpunkt:** Ortszeit mit Zone ${zeit()}`,
+      `- **Wirkung:** ${l.wirkungen.join("; ") || (l.aufrufe === null ? "keine" : "keine neue Lieferung")}`,
+      `- **Beleg:** Statusantwort ${l.belege.join("; ") || l.ergebnisse.join("; ") || "keine"}`,
+      `- **Befund:** ${befund}`,
+    ],
+  };
+}
+
+// Protokollkopf: zuerst die Stand-Zeile (AC-1), dann Lauf, Modell, Beginn, Werkzeuge und ob die INSTRUCTIONS Nachfragen verlangen (AC-7).
+function kopf(werkzeuge: Doc[], instructions: string): string[] {
+  const code = process.env.PROBE_STAND_CODE || "unbekannt";
+  const server = process.env.PROBE_STAND_SERVER || "unbekannt";
+  return [
+    "# Protokoll des lokalen Laufs (#241, S14)", "",
+    `- Stand: Code ${code}, server/ ${server}, Fingerabdruck ${fingerabdruck({ instructions, werkzeuge: werkzeuge as { name: string }[] })}`, "",
+    "Vorlage: `DOCS/probe/protokoll-vorlage.md`. Erzeugt von `Scripts/probe-auftraege.sh`.", "",
+    "- Lauf: lokal (Prüfdienst `server/test/kettendienst.ts`, Wegwerf-Datenbank, erfundenes Testkonto)",
+    `- Modell: Claude-Teilagent (${modell}), je Zug ein eigener Aufruf ohne Werkzeuge`,
+    `- Beginn: ${zeit()}`,
+    `- Werkzeuge: ${werkzeuge.map((w) => w.name).join(", ")}`,
+    `- Nachfragen laut INSTRUCTIONS: ${nachfrageVerlangt(instructions)}`,
+  ];
+}
+
+async function alleSaetze(alle: Satz[], url: string, databaseUrl: string, teile: string[]): Promise<number> {
+  const id = await konto(url);
+  const { werkzeuge, instructions } = await beschreibung(databaseUrl);
+  const forms = (await werkzeug(url, id, { name: "forms", arguments: {} })).text;
+  teile.push(...kopf(werkzeuge, instructions));
+  const bisher = { text: "" };
+  const register: Register = new Map();
+  const abschluss: string[] = [];
+  let code = 0;
+  for (const satz of alle) {
+    const catalog = (await Promise.all(KINDS.map(async (kind) => `### ${kind}\n${(await werkzeug(url, id, { name: "catalog", arguments: { kind } })).text}`))).join("\n");
+    const l = await satzSpielen(satz, { url, id, kontext: { werkzeuge, instructions, forms, catalog }, bisher });
+    register.set(satz.art, [...(register.get(satz.art) ?? []), ...l.angenommene]);
+    const { erwartet, zeilen } = satzBlock(satz, l, register);
+    if (!erwartet) code = 1;
+    teile.push(...zeilen);
+    const gefragt = l.fragen.length > 0 ? ", mit Rückfrage" : "";
+    abschluss.push(`- Satz ${satz.nr} (${satz.art}): ${erwartet ? "wie erwartet" : "Abweichung"}${gefragt}; Beleg: Block Satz ${satz.nr}`);
+    console.error(`Satz ${satz.nr} (${satz.art}): ${erwartet ? "wie erwartet" : "ABWEICHUNG"}${gefragt}`);
+  }
+  teile.push("", "## Abschluss", "", `- Ende: ${zeit()}`, ...abschluss,
+    "- Offen und nicht belegbar: #267 D5 (abgebrochener Stufenplan ohne Vermerk im Rückblick), „ist in der App“ und Wirkung am Gerät (erst im Gerätelauf).");
+  return code;
+}
 
 async function main(): Promise<number> {
   const [liste, protokoll] = process.argv.slice(2);
@@ -212,94 +271,10 @@ async function main(): Promise<number> {
   const alle = saetze(liste);
   const running = await startKettendienst({ databaseUrl });
   await running.ready;
-  const url = running.url;
-  let code = 0;
   const teile: string[] = [];
-  const abschluss: string[] = [];
+  let code: number;
   try {
-    const id = await konto(url);
-    const { werkzeuge, instructions } = await beschreibung(databaseUrl);
-    const forms = (await werkzeug(url, id, { name: "forms", arguments: {} })).text;
-    teile.push(
-      "# Protokoll des lokalen Laufs (#241, S14)", "",
-      "Vorlage: `DOCS/probe/protokoll-vorlage.md`. Erzeugt von `Scripts/probe-auftraege.sh`.", "",
-      "- Lauf: lokal (Prüfdienst `server/test/kettendienst.ts`, Wegwerf-Datenbank, erfundenes Testkonto)",
-      `- Modell: Claude-Teilagent (${modell}), je Satz ein eigener Aufruf ohne Werkzeuge`,
-      `- Beginn: ${zeit()}`,
-      `- Werkzeuge: ${werkzeuge.map((w) => w.name).join(", ")}`,
-    );
-    let bisher = "";
-    const register: Register = new Map();
-    for (const satz of alle) {
-      const catalog = (await Promise.all(KINDS.map(async (kind) => `### ${kind}\n${(await werkzeug(url, id, { name: "catalog", arguments: { kind } })).text}`))).join("\n");
-      const ergebnisse: string[] = [], wirkungen: string[] = [], belege: string[] = [], zuege: string[] = [];
-      let angenommen = 0, abgelehnt = 0, budget = 0, geliefert = 0;
-      const angenommene: Angenommen[] = [];
-      let aufrufe: Aufruf[] | null = null, roh = "";
-      // Züge wie im Connector: nach jedem Zug sieht der Teilagent die Antworten und darf nachreichen ([] = fertig).
-      for (let zug = 1; zug <= ZUEGE; zug++) {
-        const antwortZug = await teilagent(auftrag(satz, { werkzeuge, instructions, forms, catalog }, bisher, zug), zug > 1);
-        if (antwortZug.aufrufe === null) {
-          if (zug === 1) roh = antwortZug.roh;
-          else zuege.push(`Zug ${zug}: kein lesbarer Aufruf (${antwortZug.roh.slice(0, 300)})`);
-          break;
-        }
-        if (antwortZug.aufrufe.length === 0) { zuege.push(`Zug ${zug}: fertig ([])`); break; }
-        zuege.push(`Zug ${zug}: ${antwortZug.aufrufe.map((a) => a.name).join(", ")}`);
-        aufrufe = [...(aufrufe ?? []), ...antwortZug.aufrufe];
-      for (const aufruf of antwortZug.aufrufe) {
-        const antwort = await werkzeug(url, id, aufruf);
-        const data = (antwort.data ?? {}) as Doc;
-        if (antwort.isError) {
-          abgelehnt += 1;
-          if (antwort.text.includes(BUDGET)) budget += 1;
-          ergebnisse.push(`\`${aufruf.name}\` abgelehnt: ${antwort.text}`);
-        } else {
-          angenommen += 1;
-          angenommene.push({ name: aufruf.name, args: aufruf.arguments, itemId: typeof data.itemId === "string" ? data.itemId : undefined });
-          ergebnisse.push(`\`${aufruf.name}\` angenommen: ${antwort.text}`);
-          if (typeof data.deliveryId === "string") {
-            geliefert += 1;
-            const status = await werkzeug(url, id, { name: "delivery_status", arguments: { deliveryId: data.deliveryId } });
-            belege.push(`delivery_status ${data.deliveryId}: ${status.text}`);
-            // AC-5 lokal: ohne App holt niemand ab, der Prüfdienst kennt keine Bestätigung.
-            wirkungen.push(`${aufruf.name}: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)`);
-          }
-          // Rücknahme einer noch nicht abgeholten Lieferung: der Dienst zieht sie direkt zurück, ohne neue Lieferung.
-          if (data.state === "withdrawn" && Array.isArray(data.superseded) && data.superseded.length > 0) {
-            geliefert += 1;
-            wirkungen.push(`${aufruf.name}: Lieferung ${data.superseded.join(", ")} vor der Abholung zurückgezogen (state withdrawn)`);
-            belege.push(`${aufruf.name}: ${antwort.text}`);
-          }
-        }
-        bisher += `- Satz ${satz.nr}: ${JSON.stringify(aufruf)} → ${antwort.isError ? "abgelehnt" : "angenommen"}: ${antwort.text}\n`;
-      }
-      }
-      register.set(satz.art, [...(register.get(satz.art) ?? []), ...angenommene]);
-      const inhalt = aufrufe === null ? [] : inhaltPruefen(satz.art, aufrufe, angenommene, register);
-      const zahlen = aufrufe === null ? false
-        : satz.art === "budget-ablehnung" ? budget >= 1 && abgelehnt === budget
-        : abgelehnt === 0 && geliefert >= 1;
-      const erwartet = zahlen && inhalt.length === 0;
-      const befund = aufrufe === null ? "Abweichung: Der Teilagent hat keinen lesbaren Aufruf gebaut."
-        : erwartet ? (satz.art === "budget-ablehnung" ? `erwartet: ${angenommen} angenommen, ${budget} erwartete Ablehnung (Budget 6), kein Fehler` : "erwartet")
-        : `Abweichung: ${[...(zahlen ? [] : [`${angenommen} angenommen (${geliefert} mit Lieferung oder Rücknahme), ${abgelehnt} abgelehnt`]), ...inhalt].join("; ")}; erwartet war: ${satz.wirkung}`;
-      if (!erwartet) code = 1;
-      teile.push(
-        "", `### Satz ${satz.nr}: ${satz.art}`, "",
-        `- **Satz:** ${satz.satz}`,
-        `- **Gebauter Aufruf:** ${zuege.join("; ") || "Zug 1: kein lesbarer Aufruf"}${block(aufrufe === null ? roh : JSON.stringify(aufrufe, null, 2))}`,
-        `- **Ergebnis:** ${ergebnisse.join("; ") || "kein Aufruf"}`,
-        `- **Zeitpunkt:** Ortszeit mit Zone ${zeit()}`,
-        `- **Wirkung:** ${wirkungen.join("; ") || (aufrufe === null ? "keine" : "keine neue Lieferung")}`,
-        `- **Beleg:** Statusantwort ${belege.join("; ") || ergebnisse.join("; ") || "keine"}`,
-        `- **Befund:** ${befund}`,
-      );
-      abschluss.push(`- Satz ${satz.nr} (${satz.art}): ${erwartet ? "wie erwartet" : "Abweichung"}; Beleg: Block Satz ${satz.nr}`);
-      console.error(`Satz ${satz.nr} (${satz.art}): ${erwartet ? "wie erwartet" : "ABWEICHUNG"}`);
-    }
-    teile.push("", "## Abschluss", "", `- Ende: ${zeit()}`, ...abschluss,
-      "- Offen und nicht belegbar: #267 D5 (abgebrochener Stufenplan ohne Vermerk im Rückblick), „ist in der App“ und Wirkung am Gerät (erst im Gerätelauf).");
+    code = await alleSaetze(alle, running.url, databaseUrl, teile);
   } catch (error) {
     const ursache = (error as Error & { cause?: Error & { code?: string } }).cause;
     teile.push("", `Abbruch: ${(error as Error).message}${ursache ? ` (Ursache: ${ursache.code ?? ""} ${ursache.message})` : ""}`);

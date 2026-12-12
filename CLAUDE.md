@@ -206,7 +206,11 @@ vorbereitet, noch nicht hochgeladen. Statische Prüfung: `Tests/release/test-tes
 
 `Scripts/probe-auftraege.sh` fährt die lokale Probe im Betrieb (#241): leeres Wegwerf-Postgres plus Prüfdienst
 (nur 127.0.0.1, erfundenes Testkonto), je Satz aus `DOCS/probe/auftragsliste.md` ein Werkzeugaufruf, Ergebnis im
-Protokoll (Vorlage `DOCS/probe/protokoll-vorlage.md`); nimmt und löst die rechnerweiten Sperren selbst.
+Protokoll (Vorlage `DOCS/probe/protokoll-vorlage.md`) samt Stand-Zeile (Code, `server/`, Fingerabdruck der
+Dienstbeschreibung); nimmt und löst die rechnerweiten Sperren selbst.
+`Scripts/probe-vorbedingungen.sh` prüft ohne Gerät und ohne Hennings Konto die Vorbedingungen des Gerätelaufs
+(Apple-Konto in Xcode, signierbares Archiv, `GET /health` im Betrieb, Anmeldung beschrieben) und schreibt das Ergebnis
+in den Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` (#241).
 `Scripts/release-test-lauf.sh <Release-Shelltest>` führt einen Test aus `Tests/release/` aus und hängt eine
 Zeile `Executed N tests, with M failures` an, damit das Qualitätstor die Ausgabe erkennt (#241).
 

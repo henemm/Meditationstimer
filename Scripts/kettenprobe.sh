@@ -153,6 +153,12 @@ beleg_name() {
 }
 
 # belege_loeschen <pfad/name>: Video und Protokolle genau dieses Belegs, nicht die der Gegenprobe mit längerem Namen.
+# stand_kennung: geprüfter Stand für jedes Protokoll (Gegenprüfung #262); „+lokal“, wenn außerhalb der Belege etwas offen ist.
+stand_kennung() {
+  local k; k=$(git rev-parse --short=8 HEAD 2>/dev/null) || { echo unbekannt; return 0; }
+  git diff --quiet HEAD -- . ':(exclude)DOCS/artifacts' ':(exclude)docs/artifacts' 2>/dev/null || k="$k+lokal"
+  echo "$k"
+}
 belege_loeschen() { rm -f "$1.mp4" "$1-dienst.log" "$1-lauf.log" "$1-video.log" "$1-xcuitest.log"; }
 
 # code_ohne_video <filter> <bisheriger Code>: Nur eine ganze, sonst grüne Klasse scheitert am fehlenden Video.
@@ -347,7 +353,7 @@ zahl() { case "$1" in '' | *[!0-9]* | 0) echo "Abbruch: $2 muss eine Zahl ab 1 s
 # fahrt_ablauf <filter>: ein Lauf mit eigenem Dienst, Video und Belegen; räumt nicht auf (das macht eine_fahrt).
 fahrt_ablauf() {
   local filter="$1" grenze="${KETTE_ZEITGRENZE_MIN:-90}" warten="${KETTE_WARTEN_MIN:-60}"
-  local name ziel="DOCS/artifacts/s13-kettenprobe-230" udid video ende zeit=ok code=0
+  local name ziel="DOCS/artifacts/s13-kettenprobe-230" udid video ende zeit=ok code=0 stand
   name=$(beleg_name "$filter")
   mkdir -p "$ziel"
   video="$ziel/$name.mp4"
@@ -365,14 +371,16 @@ fahrt_ablauf() {
   mv -f "$ziel/$name-dienst.neu" "$ziel/$name-dienst.log"   # der Dienst schreibt in dieselbe Datei weiter
 
   if gegenprobe; then echo "Gegenprobe: Der Prüfdienst verfälscht jede Lieferung, rote Proben sind das Ziel."; fi
-  echo "Kettenprobe: $filter gegen $KETTE_URL, höchstens $grenze Minuten"
+  stand=$(stand_kennung)
+  echo "Kettenprobe: $filter gegen $KETTE_URL, höchstens $grenze Minuten, Stand: $stand"
+  echo "Stand: $stand" >"$ziel/$name-lauf.log"
   UITEST_NO_RETRY=1 UITEST_ITERATIONS=1 TEST_RUNNER_KETTE_URL="$KETTE_URL" \
-    Scripts/run-uitests.sh "$filter" >"$ziel/$name-lauf.log" 2>&1 &
+    Scripts/run-uitests.sh "$filter" >>"$ziel/$name-lauf.log" 2>&1 &
   lauf_pid=$!
   lauf_begleiten "$ziel/$name-lauf.log" "$video" "$udid" "$ende" || zeit=abgelaufen
   beenden "$video_pid" INT 30; video_pid=""
   beenden "$lauf_pid" TERM 20 gruppe; lauf_pid=""
-  cp "$XCUITEST_LOG" "$ziel/$name-xcuitest.log" 2>/dev/null || true
+  [ -f "$XCUITEST_LOG" ] && { echo "Stand: $stand"; cat "$XCUITEST_LOG"; } >"$ziel/$name-xcuitest.log" 2>/dev/null
 
   LC_ALL=C grep -aE ': error: ' "$XCUITEST_LOG" 2>/dev/null | cut -c1-300 | head -20
   if gegenprobe; then auswerten_gegenprobe "$XCUITEST_LOG" "$ziel/$name-lauf.log" "$filter" || code=1

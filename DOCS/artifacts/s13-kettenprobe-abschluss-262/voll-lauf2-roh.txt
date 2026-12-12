@@ -1,0 +1,109 @@
+# Rohausgabe Lauf 2 auf 42a9989e (Konsole von Scripts/kettenprobe.sh, ungekürzt; Klassenprotokolle in a9620a65 unter DOCS/artifacts/s13-kettenprobe-230/)
+Lauf 2 über alle Klassen auf 42a9989e, Beginn 2026-12-12 00:18:31 CET
+Scripts/kettenprobe.sh: child setpgid (82448 to 82448): Operation not permitted
+Simulator geleert: Hintergrundbild-Speicher war 2158 MB groß (Grenze 2048 MB).
+Scripts/kettenprobe.sh: child setpgid (82528 to 82528): Operation not permitted
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:49911, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (86802 to 86802): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (9920 to 9920): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (13434 to 13434): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (13545 to 13545): Operation not permitted
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 774 MB → 22 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+Scripts/kettenprobe.sh: child setpgid (14681 to 14681): Operation not permitted
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:52951, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (29274 to 29274): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (35762 to 35762): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (48091 to 48091): Operation not permitted
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 2539 MB → 31 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+Kettenprobe: KettenprobeLesenUITests/ gegen http://127.0.0.1:56695, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (62960 to 62960): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (65703 to 65703): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (65855 to 65855): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (70315 to 70315): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (70657 to 70657): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (71132 to 71132): Operation not permitted
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 595 MB → 11 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-*.log
+Scripts/kettenprobe.sh: child setpgid (71862 to 71862): Operation not permitted
+Kettenprobe: KettenprobeLoeschenUITests/ gegen http://127.0.0.1:57784, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (81243 to 81243): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (85514 to 85514): Operation not permitted
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 703 MB → 11 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen-*.log
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:59171, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (89810 to 89810): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (99312 to 99312): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (1749 to 1749): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (5608 to 5608): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (7615 to 7615): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (10970 to 10970): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (14031 to 14031): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (14498 to 14498): Operation not permitted
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 751 MB → 22 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:62415, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (24428 to 24428): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (25801 to 25801): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (27405 to 27405): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (31192 to 31192): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (31687 to 31687): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (41529 to 41529): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (44281 to 44281): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (50222 to 50222): Operation not permitted
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 2279 MB → 51 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare-*.log
+Scripts/kettenprobe.sh: child setpgid (62577 to 62577): Operation not permitted
+Kettenprobe: KettenprobeWorkoutUITests/ gegen http://127.0.0.1:49745, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (63650 to 63650): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (65242 to 65242): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (69318 to 69318): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (69345 to 69345): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (81037 to 81037): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (84321 to 84321): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (91513 to 91513): Operation not permitted
+Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 860 MB → 14 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout-*.log
+Übersicht:
+  KettenprobeErinnerungenUITests: BESTANDEN
+  KettenprobeGewohnheitenUITests: BESTANDEN
+  KettenprobeLesenUITests: BESTANDEN
+  KettenprobeLoeschenUITests: BESTANDEN
+  KettenprobeMeditationUITests: BESTANDEN
+  KettenprobePaareUITests: BESTANDEN
+  KettenprobeWorkoutUITests: BESTANDEN
+Gesamtergebnis: BESTANDEN
+Lauf 2: Rückweg (#267), Beginn 2026-12-12 03:55:45 CET
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:52638, höchstens 150 Minuten
+Scripts/kettenprobe.sh: child setpgid (12450 to 12450): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (13187 to 13187): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (14847 to 14847): Operation not permitted
+Scripts/kettenprobe.sh: child setpgid (19975 to 19975): Operation not permitted
+Executed 8 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 503 MB → 13 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+Lauf 2 Exit 0 Ende 2026-12-12 04:27:34 CET

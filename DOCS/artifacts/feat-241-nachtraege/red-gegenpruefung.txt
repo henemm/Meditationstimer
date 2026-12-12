@@ -1,0 +1,207 @@
+✔ AC-4: richtige Aufrufe je Lieferart ergeben keinen Befund (1.582417ms)
+✔ AC-3/AC-4: Verfälschung „falsches Werkzeug“ (meditation-satz) ergibt genau einen Befund (0.1015ms)
+✔ AC-3/AC-4: Verfälschung „falsche Antwortart (note statt scale)“ (karte-scale) ergibt genau einen Befund (0.042875ms)
+✔ AC-3/AC-4: Verfälschung „falsche Antwortart (scale statt note)“ (karte-note) ergibt genau einen Befund (0.034875ms)
+✔ AC-3/AC-4: Verfälschung „falsche Antwortart (scale statt auto)“ (karte-auto) ergibt genau einen Befund (0.04175ms)
+✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Workout statt Meditation)“ (erinnerung-meditation) ergibt genau einen Befund (0.04125ms)
+✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Meditation statt Workout)“ (erinnerung-workout) ergibt genau einen Befund (0.03475ms)
+✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Dankbarkeit statt Schlaf)“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.032667ms)
+✔ AC-3/AC-4: Verfälschung „Änderung an einem fremden Baustein“ (aendern) ergibt genau einen Befund (0.054459ms)
+✔ AC-3/AC-4: Verfälschung „Rücknahme eines fremden Bausteins“ (zuruecknehmen) ergibt genau einen Befund (0.06525ms)
+✔ AC-3/AC-4: Verfälschung „Rücknahme zusätzlich eines fremden Bausteins“ (zuruecknehmen) ergibt genau einen Befund (0.047833ms)
+✔ AC-3/AC-4: Verfälschung „Wim Hof 4 statt 3 Runden“ (meditation-atem) ergibt genau einen Befund (0.05975ms)
+✔ AC-3/AC-4: Verfälschung „Wim Hof zweimal Atmen und Halten hintereinander“ (meditation-atem) ergibt genau einen Befund (0.05025ms)
+✔ AC-3/AC-4: Verfälschung „Wim Hof ohne Rundenzahl“ (meditation-atem) ergibt genau einen Befund (0.028375ms)
+✔ AC-3/AC-4: Verfälschung „Wandengel 30 statt 40 s“ (workout-eigene-uebung) ergibt genau einen Befund (0.035792ms)
+✔ AC-3/AC-4: Verfälschung „Wandengel 2 statt 3 Sätze“ (workout-eigene-uebung) ergibt genau einen Befund (0.038ms)
+✔ AC-3/AC-4: Verfälschung „Skala 0 bis 10“ (karte-scale) ergibt genau einen Befund (0.036417ms)
+✔ AC-3/AC-4: Verfälschung „Kraft 2 statt 3 pro Woche“ (karte-auto) ergibt genau einen Befund (0.028917ms)
+✔ AC-3/AC-4: Verfälschung „Dehnen 3 statt 2 pro Woche“ (wochenrhythmus) ergibt genau einen Befund (0.03ms)
+✔ AC-3/AC-4: Verfälschung „Meditation 06:00 statt 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.026125ms)
+✔ AC-3/AC-4: Verfälschung „Meditation auch samstags“ (erinnerung-meditation) ergibt genau einen Befund (0.056042ms)
+✔ AC-3/AC-4: Verfälschung „Workout 19:00 statt 18:00“ (erinnerung-workout) ergibt genau einen Befund (0.035833ms)
+✔ AC-3/AC-4: Verfälschung „Workout Mo und Fr statt Mo und Do“ (erinnerung-workout) ergibt genau einen Befund (0.037666ms)
+✔ AC-3/AC-4: Verfälschung „Schlaf-Frage 08:00 statt 07:30“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.027375ms)
+✔ AC-3/AC-4: Verfälschung „Schlaf-Frage nur werktags statt täglich“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.021792ms)
+✔ AC-3/AC-4: Verfälschung „Änderung auf 07:30 statt 07:00“ (aendern) ergibt genau einen Befund (0.020542ms)
+✔ AC-3/AC-4: Verfälschung „Budget 4 angenommen, 0 abgelehnt“ (budget-ablehnung) ergibt genau einen Befund (0.035291ms)
+✔ AC-3/AC-4: Verfälschung „Budget 2 angenommen, 2 abgelehnt“ (budget-ablehnung) ergibt genau einen Befund (0.021ms)
+✖ AC-3/AC-4: Verfälschung „zweite Atemübung mit 9 Runden neben der mit 3“ (meditation-atem) ergibt genau einen Befund (0.355875ms)
+✖ AC-3/AC-4: Verfälschung „zweite Skala-Karte 0 bis 10 neben der mit 1 bis 5“ (karte-scale) ergibt genau einen Befund (0.074583ms)
+✖ AC-3/AC-4: Verfälschung „zweite Erinnerung 22:00 neben der um 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.059959ms)
+✔ AC-3/AC-4: Verfälschung „Stufenplan mit 7 Stufen“ (stufenplan) ergibt genau einen Befund (0.029458ms)
+✔ AC-3: drei Runden als dreimal Atmen und Halten hintereinander und Ziel in Bestandsform (breathId) sind richtig (0.051458ms)
+✔ AC-7: Antwort des Teilagenten wird als Aufrufe, Rückfrage oder unlesbar erkannt (0.263458ms)
+✖ AC-7 (F002): Text ohne gültiges Aufruf-Array ist Rückfrage, auch mit Klammern; nur ein kaputter Aufrufversuch ist unlesbar (0.244667ms)
+✔ AC-7: Fundstelle in den INSTRUCTIONS, ob vor dem Liefern nachgefragt werden soll (0.0805ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 32
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.443417
+
+✖ failing tests:
+
+test at test/probe-inhalt.test.ts:111:3
+✖ AC-3/AC-4: Verfälschung „zweite Atemübung mit 9 Runden neben der mit 3“ (meditation-atem) ergibt genau einen Befund (0.355875ms)
+  AssertionError [ERR_ASSERTION]: erwartet genau einen Befund, bekommen: []
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe-inhalt.test.ts:115:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/probe-inhalt.test.ts:111:3
+✖ AC-3/AC-4: Verfälschung „zweite Skala-Karte 0 bis 10 neben der mit 1 bis 5“ (karte-scale) ergibt genau einen Befund (0.074583ms)
+  AssertionError [ERR_ASSERTION]: erwartet genau einen Befund, bekommen: []
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe-inhalt.test.ts:115:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/probe-inhalt.test.ts:111:3
+✖ AC-3/AC-4: Verfälschung „zweite Erinnerung 22:00 neben der um 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.059959ms)
+  AssertionError [ERR_ASSERTION]: erwartet genau einen Befund, bekommen: []
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe-inhalt.test.ts:115:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/probe-inhalt.test.ts:143:1
+✖ AC-7 (F002): Text ohne gültiges Aufruf-Array ist Rückfrage, auch mit Klammern; nur ein kaputter Aufrufversuch ist unlesbar (0.244667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   art: 'unlesbar'
+  -   art: 'rueckfrage',
+  -   frage: 'Soll ich [Meditation] liefern?'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe-inhalt.test.ts:144:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { art: 'unlesbar' },
+    expected: { art: 'rueckfrage', frage: 'Soll ich [Meditation] liefern?' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+exit 1
+OK   Selbsttest: vollständige Liste wird angenommen
+OK   Selbsttest: fehlende Pflichtart wird abgelehnt (karte-note genannt)
+OK   Selbsttest: nicht existierendes Quellpaar wird abgelehnt
+OK   Selbsttest: fehlende Liste wird abgelehnt
+OK   Auftragsliste DOCS/probe/auftragsliste.md vollständig, alle Quellpaare vorhanden
+  14 Sätze, 14 von 14 Pflicht-Lieferarten
+OK   Protokollvorlage: Feld Satz
+OK   Protokollvorlage: Feld Gebauter Aufruf
+OK   Protokollvorlage: Feld Ergebnis
+OK   Protokollvorlage: Feld Zeitpunkt
+OK   Protokollvorlage: Feld Wirkung
+OK   Protokollvorlage: Feld Beleg
+OK   Protokollvorlage: Feld Befund
+OK   Protokollvorlage: Zeitpunkt in Ortszeit mit Zone
+OK   Gerätelauf: Abschnitt ## Eingangsprüfung
+OK   Gerätelauf: Abschnitt ## Vorabliste
+OK   Gerätelauf: Abschnitt ## Schritte
+OK   Gerätelauf: Abschnitt ## Zusatzprüfungen
+OK   Gerätelauf: Abschnitt ## Rücknahme
+OK   Gerätelauf: Abschnitt ## Vergleich overview
+OK   Prüfskript ausführbar
+OK   Prüfskript: mkdir /tmp/heavy-build.lock
+OK   Prüfskript: rmdir /tmp/heavy-build.lock
+OK   Prüfskript: mkdir /tmp/loose-ends-testlauf.lock
+OK   Prüfskript: rmdir /tmp/loose-ends-testlauf.lock
+OK   Prüfskript: Versand per /test/tool
+OK   AC-1: Protokoll beginnt mit der Stand-Zeile (Code, server/, Fingerabdruck)
+OK   AC-1: auftraege.ts liest PROBE_STAND_CODE
+OK   AC-1: auftraege.ts liest PROBE_STAND_SERVER
+OK   AC-1: auftraege.ts rechnet den Fingerabdruck
+OK   AC-1: probe-auftraege.sh übergibt den Stand
+OK   AC-1: probe-auftraege.sh vermerkt ungesicherte Änderungen
+OK   AC-1: Code-Stand von server/ per git log
+OK   AC-5: Handgriffe als nummerierte Liste (8, höchstens 8)
+OK   AC-5: Gesamtdauer in Minuten
+OK   AC-5: Kriterium „± 1 Minute“
+OK   AC-5: Kriterium „Abschnitt und Restzeit“
+OK   AC-5: Kriterium „Glocke am Anfang“
+OK   AC-5: Kriterium „Schlussgong hörbar“
+OK   AC-5: erster Schritt vergleicht den Fingerabdruck, Abbruch bei Abweichung
+OK   AC-6: Scripts/probe-vorbedingungen.sh ausführbar
+OK   AC-6: mkdir /tmp/heavy-build.lock
+OK   AC-6: rmdir /tmp/heavy-build.lock
+OK   AC-6: mkdir /tmp/loose-ends-testlauf.lock
+OK   AC-6: rmdir /tmp/loose-ends-testlauf.lock
+OK   AC-6: Dienst nur per GET /health
+OK   AC-6: Meldung „Apple-Konto in Xcode fehlt“
+OK   AC-6: Archiv per xcodebuild archive
+FAIL AC-6: wartet auf laufende xcodebuild (genau der Prozessname)
+FAIL AC-6: kein pgrep -f xcodebuild (träfe fremde Befehlszeilen)
+FAIL AC-6: Stand mit Vermerk „ungesicherte Änderungen“
+OK   AC-6: kein -allowProvisioningUpdates (nichts gegen Hennings Konto)
+OK   AC-6: keine Installation auf Geräten (devicectl)
+OK   AC-6: am Betrieb nur GET (kein POST/PUT/DELETE)
+OK   AC-6: Plan beschreibt die Anmeldung
+OK   AC-6: Abschnitt ## Vorbedingungen
+OK   AC-6: Vorbedingung Apple-Konto mit Ergebnis
+OK   AC-6: Vorbedingung Archiv mit Ergebnis
+OK   AC-6: Vorbedingung Dienst mit Ergebnis
+OK   AC-6: Vorbedingung Anmeldung mit Ergebnis
+OK   AC-7: Aufforderung ohne „bereits bestätigt“
+OK   AC-7: Rückfrage-Pfad in inhalt.ts
+OK   AC-7: Bestätigung „Ja, so liefern.“
+OK   AC-7: auftraege.ts antwortet mit der Bestätigung
+OK   AC-7: auftraege.ts zählt den Zug „Rückfrage“
+OK   AC-7: Protokollkopf nennt Nachfragen laut INSTRUCTIONS
+OK   AC-7: Rückfrage-Vermerk je Satz (14 von 14)
+OK   AC-1/AC-7: Vorlage nennt „- Stand:“
+OK   AC-1/AC-7: Vorlage nennt „- **Rückfrage:**“
+3 Prüfung(en) fehlgeschlagen
+exit 1
