@@ -24,7 +24,7 @@ Tech Lead (D14) – #267 D4“ an #267. Diese Punkte sind erwartete Ergebnisse b
 
 ## Vorbedingungen
 
-Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 07:59 CET auf Code 055aad25388d46bc4b58bdefc1cbd1738ea5db4c, mit D4 (27f2286); ohne Gerät und ohne
+Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 08:22 CET auf Code 6b91c4ea436b3455b4176054ded6867f7fb9f0f3, mit D4 (27f2286); ohne Gerät und ohne
 Hennings Konto, am Betrieb nur `GET /health`. Ergebnis: mindestens eine offen.
 
 - **Apple-Konto in Xcode:** Apple-Konto in Xcode fehlt (offene Vorbedingung; Xcode > Einstellungen > Accounts, nur Henning)
