@@ -17,6 +17,13 @@ import Foundation
 import WatchConnectivity
 import HealthKit
 
+/// Speichert ein Health-Objekt; im Betrieb HKHealthStore, im Test eine Attrappe.
+protocol MindfulSampleSaving {
+    func save(_ object: HKObject, withCompletion completion: @escaping (Bool, Error?) -> Void)
+}
+
+extension HKHealthStore: MindfulSampleSaving {}
+
 /// Läuft in der iPhone‑App und speichert Mindfulness‑Sessions,
 /// die von der Watch (Start/Ende) gemeldet werden.
 /// – Hält WCSession aktiv
@@ -24,12 +31,16 @@ import HealthKit
 /// – Speichert ausschließlich .mindfulSession (nur Phase 1; Phase-Logik macht die Watch)
 final class PhoneMindfulnessReceiver: NSObject, WCSessionDelegate {
 
-    private let store = HKHealthStore()
+    private let store: MindfulSampleSaving
+    private let center: NotificationCenter
 
     // MARK: - Lifecycle
 
-    override init() {
+    init(saver: MindfulSampleSaving = HKHealthStore(), center: NotificationCenter = .default, activate: Bool = true) {
+        self.store = saver
+        self.center = center
         super.init()
+        guard activate else { return }
         activateWCSession()
         requestHealthAuthorization()
     }
@@ -38,6 +49,7 @@ final class PhoneMindfulnessReceiver: NSObject, WCSessionDelegate {
 
     private func requestHealthAuthorization() {
         guard HKHealthStore.isHealthDataAvailable(),
+              let store = store as? HKHealthStore,
               let mindful = HKObjectType.categoryType(forIdentifier: .mindfulSession)
         else { return }
 
@@ -46,7 +58,7 @@ final class PhoneMindfulnessReceiver: NSObject, WCSessionDelegate {
         }
     }
 
-    private func saveMindful(start: Date, end: Date) {
+    func saveMindful(start: Date, end: Date) {
         guard let mindful = HKObjectType.categoryType(forIdentifier: .mindfulSession),
               end > start
         else { return }
@@ -56,9 +68,9 @@ final class PhoneMindfulnessReceiver: NSObject, WCSessionDelegate {
                                       start: start,
                                       end: end)
 
-        store.save(sample) { _, _ in
-            // optional: Logging / Debug
-            // print("Saved mindful session \(start) - \(end)")
+        store.save(sample) { [center] ok, error in
+            guard ok, error == nil else { return }
+            center.post(name: .healthSessionSaved, object: nil)
         }
     }
 
