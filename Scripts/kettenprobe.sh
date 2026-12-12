@@ -7,13 +7,20 @@
 #   ./Scripts/kettenprobe.sh Klasse/                             # eine ganze Klasse (Schrägstrich am Ende)
 #   ./Scripts/kettenprobe.sh Klasse/testMethode                  # einzelner Test
 #   KETTE_ZEITGRENZE_MIN=120 KETTE_WARTEN_MIN=30 ./Scripts/kettenprobe.sh
+#   KETTE_GEGENPROBE=1 ./Scripts/kettenprobe.sh Klasse/          # Gegenprobe (#262): Der Prüfdienst verfälscht jede Lieferung, jede
+#                                                                # Probe muss rot sein, außer den in DOCS/vertrag/kettenprobe-tabelle.md
+#                                                                # mit Grund genannten; eigene Belege mit dem Zusatz „-gegenprobe“
 #
 # Startet ein leeres Wegwerf-Postgres und den Prüfdienst (server/test/kettendienst.ts, nur 127.0.0.1), ruft run-uitests.sh ohne
 # Wiederholungen auf, nimmt ein Video auf und räumt am Ende alles auf. Die rechnerweiten Sperren nimmt das Skript selbst:
 # der Aufrufer nimmt sie NICHT. Zeitgrenze und Wartezeit gelten je Klasse; zwischen zwei Klassen sind die Sperren frei.
+# KETTE_LUECKE_S (60): so viele Sekunden bleiben sie zwischen zwei Klassen frei, damit andere Projekte drankommen.
 # Belege unter DOCS/artifacts/s13-kettenprobe-230: je Klasse „kettenprobe-<bereich>“, Einzeltest „kettenprobe-teil“.
 #
-# Exit 0: mindestens ein Test, bei ganzer Klasse genau die Zahl aus soll_tests, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, bei ganzer Klasse mit Video.
+# Vor jedem Lauf, unter den Sperren: Ab 2 GB Hintergrundbild-Speicher leert das Skript den Simulator ganz (AC-28).
+#
+# Exit 0: mindestens ein Test, keiner übersprungen, keiner rot, keine Wiederholung nach „Code=64“, bei ganzer Klasse mit Video und genau
+#         der Testzahl aus soll_tests. Gegenprobe: dasselbe, nur ist jede Probe ohne genannten Grund rot.
 # Exit 1: Tests nicht bestanden. 2: falscher Aufruf oder Aufbau gescheitert. 3: Tests grün, aber das Video fehlt.
 # Ohne Angabe: 0 nur, wenn jede Klasse besteht; sonst der schwerste Befund (1 vor 2 vor 3).
 set -uo pipefail
@@ -22,6 +29,8 @@ TESTORDNER="LeanHealthTimerUITests"
 SPERREN="/tmp/heavy-build.lock /tmp/loose-ends-testlauf.lock /tmp/meditationstimer-uitest.lock"
 XCUITEST_LOG="/tmp/xcuitest_output.log"   # schreibt run-uitests.sh
 VIDEO_MIN_BYTES=100000                    # ein abgerissenes Video hat nur ein paar Kilobyte
+GEGENPROBEN="DOCS/vertrag/kettenprobe-tabelle.md"
+SPEICHER_GRENZE_KB=2097152                # 2 GB; bei 7,8 GB stürzte der Startbildschirm des Simulators in Schleife ab (#261)
 
 genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
 
@@ -31,18 +40,35 @@ genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
 # Wer einen Test ergänzt oder streicht, ändert hier die Zahl (Prüfung: Tests/release/test-kettenprobe-auswertung.sh).
 soll_tests() {
   case "$1" in
+    KettenprobeErinnerungenUITests) echo 5 ;;
     KettenprobeGewohnheitenUITests) echo 9 ;;
+    KettenprobeLesenUITests) echo 2 ;;
+    KettenprobeLoeschenUITests) echo 3 ;;
     KettenprobeMeditationUITests) echo 10 ;;
-    KettenprobeWorkoutUITests) echo 4 ;;
+    KettenprobePaareUITests) echo 5 ;;
+    KettenprobeWorkoutUITests) echo 6 ;;
     RueckwegGewohnheitenUITests) echo 12 ;;
     *) return 1 ;;
   esac
 }
 
+# testzahl_befund <filter> <ausgeführt>: Befund bei einer ganzen Klasse („Klasse/“), deren Testzahl nicht stimmt; sonst leer.
+testzahl_befund() {
+  local klasse="${1%/}" soll
+  case "$1" in */) ;; *) return 0 ;; esac
+  if ! soll=$(soll_tests "$klasse"); then echo "Befund: Für $klasse ist keine Testzahl hinterlegt (soll_tests in kettenprobe.sh)."
+  elif [ "$2" -ne "$soll" ]; then echo "Befund: Testzahl von $klasse: Soll $soll, Ist $2."; fi
+}
+
+# still_wiederholt <xcuitest-log> [<ausgabe von run-uitests.sh>]: 0, wenn run-uitests.sh nach „Code=64“ neu gestartet hat.
+still_wiederholt() {
+  LC_ALL=C grep -aqF 'Code=64' "$1" || { [ -f "${2:-}" ] && LC_ALL=C grep -aqE 'Code=64|VERSUCH 2/2' "$2"; }
+}
+
 # auswerten <xcuitest-log> [<ausgabe von run-uitests.sh> [<filter>]] → 0 nur bei vollem Grün, bei „Klasse/“ nur mit der Sollzahl.
 # Die zweite Datei ist nötig, weil run-uitests.sh nach „Code=64“ neu startet und dabei das erste Protokoll überschreibt.
 auswerten() {
-  local log="$1" ausgabe="${2:-}" klasse="${3:-}" zeile="" n=0 s=0 f=0 gruen=nein code64=nein urteil=0 soll="" zahl_befund=""
+  local log="$1" ausgabe="${2:-}" zeile="" n=0 s=0 f=0 gruen=nein code64=nein urteil=0 zahl_befund=""
   if [ ! -f "$log" ]; then
     echo "Ergebnis: NICHT BESTANDEN, kein Testprotokoll ($log)"
     return 1
@@ -52,16 +78,10 @@ auswerten() {
   s=$(printf '%s\n' "$zeile" | sed -nE 's/.*[^0-9]([0-9]+) tests? skipped.*/\1/p'); s=${s:-0}
   f=$(printf '%s\n' "$zeile" | sed -nE 's/.*[^0-9]([0-9]+) failures?.*/\1/p'); f=${f:-0}
   if LC_ALL=C grep -aqF 'TEST SUCCEEDED' "$log" && ! LC_ALL=C grep -aqF 'TEST FAILED' "$log"; then gruen=ja; fi
-  if LC_ALL=C grep -aqF 'Code=64' "$log"; then code64=ja; fi
-  if [ -n "$ausgabe" ] && [ -f "$ausgabe" ] && LC_ALL=C grep -aqE 'Code=64|VERSUCH 2/2' "$ausgabe"; then code64=ja; fi
+  if still_wiederholt "$log" "$ausgabe"; then code64=ja; fi
 
   [ "$n" -ge 1 ] && [ "$s" -eq 0 ] && [ "$f" -eq 0 ] && [ "$gruen" = ja ] && [ "$code64" = nein ] || urteil=1
-  case "$klasse" in
-    */)
-      klasse="${klasse%/}"
-      if ! soll=$(soll_tests "$klasse"); then zahl_befund="Befund: Für $klasse ist keine Testzahl hinterlegt (soll_tests in kettenprobe.sh)."
-      elif [ "$n" -ne "$soll" ]; then zahl_befund="Befund: Testzahl von $klasse: Soll $soll, Ist $n."; fi ;;
-  esac
+  zahl_befund=$(testzahl_befund "${3:-}" "$n")
   [ -z "$zahl_befund" ] || urteil=1
   echo "Executed $n tests, $s übersprungen, $f fehlgeschlagen; TEST SUCCEEDED: $gruen; Code=64: $code64"
   [ "$n" -ge 1 ] || echo "Befund: Es lief kein einziger Test (Filter oder Start prüfen)."
@@ -72,11 +92,57 @@ auswerten() {
   return "$urteil"
 }
 
+# --- Gegenprobe (#262, N3) ---------------------------------------------------------------------------------------------
+
+gegenprobe() { [ "${KETTE_GEGENPROBE:-0}" = 1 ]; }
+
+# gegenprobe_grund <Klasse/testMethode> <tabelle>: der Grund aus „| `Probe` | grün: Grund |“; 1, wenn keiner dasteht.
+gegenprobe_grund() {
+  sed -nE "s#^\| \`$1\` \| grün: *([^ |][^|]*[^ |]) *\|.*#\1#p" "$2" 2>/dev/null | head -1 | grep .
+}
+
+# auswerten_gegenprobe <xcuitest-log> <ausgabe von run-uitests.sh> <filter> [<tabelle>] → 0 nur, wenn jede Probe rot ist oder in der
+# Tabelle mit Grund grün sein darf. Nennt beide Listen; hinter jeder roten Probe steht ihr erster Befund, denn rot soll sie wegen des
+# verfälschten Inhalts sein und nicht wegen einer Störung.
+auswerten_gegenprobe() {
+  local log="$1" ausgabe="${2:-}" filter="${3:-}" tabelle="${4:-$GEGENPROBEN}" probe wie grund n=0 rot=0 urteil=0 befunde=""
+  if [ ! -f "$log" ]; then
+    echo "Ergebnis: NICHT BESTANDEN, kein Testprotokoll ($log)"
+    return 1
+  fi
+  while read -r probe wie; do
+    [ -n "$probe" ] || continue
+    n=$((n + 1))
+    case "$wie" in
+      failed)
+        rot=$((rot + 1))
+        grund=$(LC_ALL=C grep -aF ': error: -[' "$log" | LC_ALL=C grep -aF " ${probe#*/}] : " | head -1 | LC_ALL=C sed 's/.*\] : //')
+        echo "rot: $probe (${grund:-ohne Fehlerzeile, Protokoll ansehen})" ;;
+      passed)
+        if grund=$(gegenprobe_grund "$probe" "$tabelle"); then echo "grün mit Grund: $probe ($grund)"
+        else echo "GRÜN OHNE GRUND: $probe"; urteil=1; fi ;;
+      *) befunde="${befunde}Befund: $probe wurde übersprungen.
+" ;;
+    esac
+  done <<<"$(LC_ALL=C sed -nE "s/.*Test Case '-\[[A-Za-z0-9_]+\.([A-Za-z0-9_]+) (test[A-Za-z0-9_]+)\]' (passed|failed|skipped) .*/\1\/\2 \3/p" "$log")"
+  [ "$n" -ge 1 ] || befunde="${befunde}Befund: Es lief kein einziger Test (Filter oder Start prüfen).
+"
+  if still_wiederholt "$log" "$ausgabe"; then befunde="${befunde}Befund: „Code=64“, run-uitests.sh hat den Lauf still wiederholt.
+"; fi
+  befunde="$befunde$(testzahl_befund "$filter" "$n")"
+  [ -z "$befunde" ] || { printf '%s\n' "$befunde"; urteil=1; }
+  echo "Gegenprobe: $n Proben, davon $rot rot"
+  if [ "$urteil" -eq 0 ]; then echo "Ergebnis: BESTANDEN"; else echo "Ergebnis: NICHT BESTANDEN"; fi
+  return "$urteil"
+}
+
 # --- Klassen und Belege (ebenfalls ohne Simulator prüfbar) -------------------------------------------------------------
 
 # beleg_name <filter>: Name der Belege. Ein Einzeltest überschreibt nie den Beleg einer ganzen Klasse, keine Klasse den einer anderen.
+# Die Gegenprobe trägt den Zusatz „-gegenprobe“ und lässt die grünen Belege stehen.
 beleg_name() {
   local klasse="${1%/}" bereich
+  if gegenprobe; then echo "$(KETTE_GEGENPROBE=0 beleg_name "$1")-gegenprobe"; return; fi
   case "$1" in */) ;; *) echo "kettenprobe-teil"; return ;; esac
   bereich="${klasse#Kettenprobe}"; bereich="${bereich%UITests}"
   if [ "$klasse" = "Kettenprobe${bereich}UITests" ] && [ -n "$bereich" ] && [ "$bereich" != Teil ]; then
@@ -85,6 +151,9 @@ beleg_name() {
     echo "klasse-$klasse"
   fi
 }
+
+# belege_loeschen <pfad/name>: Video und Protokolle genau dieses Belegs, nicht die der Gegenprobe mit längerem Namen.
+belege_loeschen() { rm -f "$1.mp4" "$1-dienst.log" "$1-lauf.log" "$1-video.log" "$1-xcuitest.log"; }
 
 # code_ohne_video <filter> <bisheriger Code>: Nur eine ganze, sonst grüne Klasse scheitert am fehlenden Video.
 code_ohne_video() {
@@ -104,13 +173,14 @@ testklassen() {
 
 # alle_fahren [<ordner>]: jede Klasse, auch nach einem Fehlschlag; 0 nur, wenn jede besteht.
 alle_fahren() {
-  local klassen klasse code gesamt=0 uebersicht=""
+  local klassen klasse code gesamt=0 uebersicht="" luecke=""
   if ! klassen=$(testklassen "${1:-$TESTORDNER}"); then
     echo "Abbruch: keine Testklasse Kettenprobe*UITests in ${1:-$TESTORDNER}" >&2
     return 2
   fi
   for klasse in $klassen; do
-    code=0
+    [ -z "$luecke" ] || sleep "$luecke"
+    luecke="${KETTE_LUECKE_S:-60}"; code=0
     eine_fahrt "$klasse/" || code=$?
     if [ "$code" -eq 0 ]; then uebersicht="$uebersicht  $klasse: BESTANDEN
 "; continue; fi
@@ -186,10 +256,28 @@ simulator_id() {
     | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' | head -1
 }
 
+# simulator_speicher <udid>: leert genau diesen Simulator, wenn sein Hintergrundbild-Speicher 2 GB erreicht, und meldet es; darunter
+# geschieht nichts. Nur unter den Sperren aufrufen. 1, wenn das Leeren scheitert.
+simulator_speicher() {
+  local udid="$1" ordner kb
+  [ -n "$udid" ] || return 1
+  ordner="$HOME/Library/Developer/CoreSimulator/Devices/$udid/data/Library/Application Support/PRBPosterExtensionDataStore"
+  [ -d "$ordner" ] || return 0
+  kb=$(du -sk "$ordner" 2>/dev/null | cut -f1)
+  case "$kb" in '' | *[!0-9]*) echo "Befund: Größe von $ordner nicht lesbar, Simulator nicht geleert."; return 0 ;; esac
+  [ "$kb" -ge "$SPEICHER_GRENZE_KB" ] || return 0
+  xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true   # scheitert, wenn er schon aus ist
+  if ! xcrun simctl erase "$udid"; then
+    echo "Abbruch: Simulator $udid lässt sich nicht leeren (Hintergrundbild-Speicher $((kb / 1024)) MB)" >&2
+    return 1
+  fi
+  echo "Simulator geleert: Hintergrundbild-Speicher war $((kb / 1024)) MB groß (Grenze $((SPEICHER_GRENZE_KB / 1024)) MB)."
+}
+
 # Startet Datenbank und Prüfdienst und setzt KETTE_URL. Höchstens 5 Minuten (der erste Lauf installiert die Pakete).
 dienst_starten() {
   local log="$1" ende=$((SECONDS + 300))
-  PORT=0 server/scripts/test-local.sh node test/kettendienst.ts >"$log" 2>&1 &
+  KETTE_GEGENPROBE="${KETTE_GEGENPROBE:-0}" PORT=0 server/scripts/test-local.sh node test/kettendienst.ts >"$log" 2>&1 &
   dienst_pid=$!
   while [ "$SECONDS" -lt "$ende" ]; do
     KETTE_URL=$(sed -nE 's#^KETTE_URL=(http://127\.0\.0\.1:[0-9]+)$#\1#p' "$log")
@@ -267,14 +355,16 @@ fahrt_ablauf() {
   udid=$(simulator_id)
   if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „iPhone 17 Pro“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
   sperren_nehmen "$warten" || return 2
+  simulator_speicher "$udid" || return 2
   ende=$((SECONDS + grenze * 60))
   # Scheitert der Aufbau, bleiben die Belege des letzten Laufs unberührt; das Protokoll dazu steht dann in „…-dienst.neu“.
   dienst_starten "$ziel/$name-dienst.neu" || return 2
   # Nie alte Belege auswerten.
-  rm -f "$XCUITEST_LOG" "$video" "$ziel/$name"-*.log
+  rm -f "$XCUITEST_LOG"; belege_loeschen "$ziel/$name"
   if [ -e "$XCUITEST_LOG" ]; then echo "Abbruch: altes Protokoll $XCUITEST_LOG lässt sich nicht löschen" >&2; return 2; fi
   mv -f "$ziel/$name-dienst.neu" "$ziel/$name-dienst.log"   # der Dienst schreibt in dieselbe Datei weiter
 
+  if gegenprobe; then echo "Gegenprobe: Der Prüfdienst verfälscht jede Lieferung, rote Proben sind das Ziel."; fi
   echo "Kettenprobe: $filter gegen $KETTE_URL, höchstens $grenze Minuten"
   UITEST_NO_RETRY=1 UITEST_ITERATIONS=1 TEST_RUNNER_KETTE_URL="$KETTE_URL" \
     Scripts/run-uitests.sh "$filter" >"$ziel/$name-lauf.log" 2>&1 &
@@ -285,7 +375,8 @@ fahrt_ablauf() {
   cp "$XCUITEST_LOG" "$ziel/$name-xcuitest.log" 2>/dev/null || true
 
   LC_ALL=C grep -aE ': error: ' "$XCUITEST_LOG" 2>/dev/null | cut -c1-300 | head -20
-  auswerten "$XCUITEST_LOG" "$ziel/$name-lauf.log" "$filter" || code=1
+  if gegenprobe; then auswerten_gegenprobe "$XCUITEST_LOG" "$ziel/$name-lauf.log" "$filter" || code=1
+  else auswerten "$XCUITEST_LOG" "$ziel/$name-lauf.log" "$filter" || code=1; fi
   if [ "$zeit" != ok ]; then echo "Befund: Zeitgrenze von $grenze Minuten überschritten, Lauf abgebrochen."; code=1; fi
   if ! kill -0 "$dienst_pid" 2>/dev/null; then echo "Befund: Der Prüfdienst ist während des Laufs ausgestiegen."; code=1; fi
   if video_pruefen "$video"; then video_verkleinern "$video"; echo "Video: $video"
@@ -313,6 +404,7 @@ main() {
     */*) ;;
     *) echo "Aufruf: $0 [Klasse/[testMethode]] (Schrägstrich fehlt in „${filter}“)" >&2; return 2 ;;
   esac
+  case "${KETTE_GEGENPROBE:-0}" in 0 | 1) ;; *) echo "Abbruch: KETTE_GEGENPROBE muss 0 oder 1 sein (ist „${KETTE_GEGENPROBE}“)" >&2; return 2 ;; esac
   zahl "${KETTE_ZEITGRENZE_MIN:-90}" KETTE_ZEITGRENZE_MIN && zahl "${KETTE_WARTEN_MIN:-60}" KETTE_WARTEN_MIN || return 2
   cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 2
 

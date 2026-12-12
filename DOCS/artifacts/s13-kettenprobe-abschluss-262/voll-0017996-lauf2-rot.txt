@@ -1,0 +1,55 @@
+Lauf 2 über alle Klassen auf 0017996, Beginn 2026-12-11 13:13:11 CET
+Simulator geleert: Hintergrundbild-Speicher war 2166 MB groß (Grenze 2048 MB).
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:63977, höchstens 150 Minuten
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 960 MB → 18 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:51638, höchstens 150 Minuten
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 2620 MB → 29 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+Kettenprobe: KettenprobeLesenUITests/ gegen http://127.0.0.1:57693, höchstens 150 Minuten
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 585 MB → 8 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-*.log
+Kettenprobe: KettenprobeLoeschenUITests/ gegen http://127.0.0.1:58546, höchstens 150 Minuten
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 729 MB → 9 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen-*.log
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:59540, höchstens 150 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 720 MB → 15 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:61461, höchstens 150 Minuten
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:118: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen] : XCTAssertTrue failed - s4-zazen-25.json: Info-Knopf fehlt
+Executed 5 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 1730 MB → 27 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare-*.log
+Kettenprobe: KettenprobeWorkoutUITests/ gegen http://127.0.0.1:63116, höchstens 150 Minuten
+Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 819 MB → 12 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout-*.log
+Übersicht:
+  KettenprobeErinnerungenUITests: BESTANDEN
+  KettenprobeGewohnheitenUITests: BESTANDEN
+  KettenprobeLesenUITests: BESTANDEN
+  KettenprobeLoeschenUITests: BESTANDEN
+  KettenprobeMeditationUITests: BESTANDEN
+  KettenprobePaareUITests: NICHT BESTANDEN (Exit 1)
+  KettenprobeWorkoutUITests: BESTANDEN
+Gesamtergebnis: NICHT BESTANDEN
+Lauf 2 Exit 1 Ende 2026-12-11 16:42:36 CET

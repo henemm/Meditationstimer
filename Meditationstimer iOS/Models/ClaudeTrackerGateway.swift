@@ -75,7 +75,7 @@ struct ClaudeTrackerGateway {
             for t in try claudeTrackers() where t.claudeOrigin?.itemId == itemId { t.claudeOriginData = nil }
         case .upsert(let c, let origin):
             guard let t = try claudeTrackers().first(where: { $0.claudeOrigin?.itemId == c.itemId }) else {
-                return TrackerManager.shared.createTracker(Self.makeTracker(c, origin), in: context)
+                return TrackerManager.shared.createTracker(Self.makeTracker(c, origin), in: context, save: false)
             }
             guard t.claudeOrigin?.card?.answer.type == c.card?.answer.type else { throw AnswerTypeChanged(name: t.name) }   // #173
             t.name = c.name   // Festlegung 3: nur Name, Symbol, Tagesziel; Typ und Modus bleiben

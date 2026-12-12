@@ -1,0 +1,89 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobePaareUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-11 18:21:50 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 18:21:50 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-11 18:21:51 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:02.
+	Finished
+
+   → Mitteilungsdienst bereit nach 15 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Erinnerungen]' started.
+2026-12-11 19:22:19.108 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:22:33.222 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:23:44.701 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:298: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Erinnerungen] : XCTAssertEqual failed: ("["friday 19:00 Falscher Text breath:claude.zazen-25-jm2hhw 2026-12-18 19:00", "monday 19:00 Falscher Text breath:claude.zazen-25-jm2hhw 2026-12-14 19:00", "wednesday 19:00 Falscher Text breath:claude.zazen-25-jm2hhw 2026-12-16 19:00"]") is not equal to ("["friday 07:00 Zeit für einen ruhigen Moment. breath:claude.zazen-25-jm2hhw 2026-12-18 07:00", "monday 07:00 Zeit für einen ruhigen Moment. breath:claude.zazen-25-jm2hhw 2026-12-14 07:00", "wednesday 07:00 Zeit für einen ruhigen Moment. breath:claude.zazen-25-jm2hhw 2026-12-16 07:00"]") - reminder-wirkung-text-a.json: angemeldete Mitteilungen nach dem Abholen
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Erinnerungen]' failed (182.273 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Gewohnheiten]' started.
+2026-12-11 19:25:21.244 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:26:32.015 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:273: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Gewohnheiten] : XCTAssertTrue failed - zusatz-s6-bestand-ja-nein.json: Symbol 🥦 fehlt
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Gewohnheiten]' failed (135.468 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_KeinPaarOhneGruppe]' started.
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_KeinPaarOhneGruppe]' passed (0.049 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen]' started.
+2026-12-11 19:27:36.757 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:28:47.627 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:117: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen] : XCTAssertEqual failed: ("Optional("🧩")") is not equal to ("Optional("🫁")") - s11-wim-hof-sperrbildschirm.json: Symbol
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen]' failed (115.074 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Workouts]' started.
+2026-12-11 19:29:31.835 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:30:42.928 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:178: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Workouts] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Eine Runde Wandengel, vier Sekunden.")") - zusatz-s1-programm-eigene-uebung.json: Beschreibung
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Workouts]' failed (126.275 seconds).
+Test Suite 'KettenprobePaareUITests' failed at 2026-12-11 19:31:38.081.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 19:31:38.082.
+Test Suite 'Selected tests' failed at 2026-12-11 19:31:38.082.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-11 19:22:19.108 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:22:33.222 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:23:44.701 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:298: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Erinnerungen] : XCTAssertEqual failed: ("["friday 19:00 Falscher Text breath:claude.zazen-25-jm2hhw 2026-12-18 19:00", "monday 19:00 Falscher Text breath:claude.zazen-25-jm2hhw 2026-12-14 19:00", "wednesday 19:00 Falscher Text breath:claude.zazen-25-jm2hhw 2026-12-16 19:00"]") is not equal to ("["friday 07:00 Zeit für einen ruhigen Moment. breath:claude.zazen-25-jm2hhw 2026-12-18 07:00", "monday 07:00 Zeit für einen ruhigen Moment. breath:claude.zazen-25-jm2hhw 2026-12-14 07:00", "wednesday 07:00 Zeit für einen ruhigen Moment. breath:claude.zazen-25-jm2hhw 2026-12-16 07:00"]") - reminder-wirkung-text-a.json: angemeldete Mitteilungen nach dem Abholen
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Erinnerungen]' failed (182.273 seconds).
+2026-12-11 19:25:21.244 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:26:32.015 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:273: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Gewohnheiten] : XCTAssertTrue failed - zusatz-s6-bestand-ja-nein.json: Symbol 🥦 fehlt
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Gewohnheiten]' failed (135.468 seconds).
+2026-12-11 19:27:36.757 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:28:47.627 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:117: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen] : XCTAssertEqual failed: ("Optional("🧩")") is not equal to ("Optional("🫁")") - s11-wim-hof-sperrbildschirm.json: Symbol
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen]' failed (115.074 seconds).
+2026-12-11 19:29:31.835 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 19:30:42.928 xcodebuild[20381:88654370] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobePaareUITests.swift:178: error: -[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Workouts] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Eine Runde Wandengel, vier Sekunden.")") - zusatz-s1-programm-eigene-uebung.json: Beschreibung
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Workouts]' failed (126.275 seconds).
+Test Suite 'KettenprobePaareUITests' failed at 2026-12-11 19:31:38.081.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 19:31:38.082.
+Test Suite 'Selected tests' failed at 2026-12-11 19:31:38.082.
+

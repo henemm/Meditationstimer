@@ -2,7 +2,7 @@
   🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
 ═══════════════════════════════════════════════════════════════════════
 
-📋 Einzelner Test: KettenprobeMeditationUITests/testAC10c_SperrbildschirmHaeltGemeldetenZustand
+📋 Einzelner Test: KettenprobePaareUITests/testAC09_Meditationen
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   VERSUCH 1/2
@@ -14,14 +14,103 @@
    → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
    → Warte auf Simulator...
 Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
-[2026-12-10 09:18:09 +0000] Status=2, isTerminal=NO, Elapsed=00:00.
+[2026-12-11 16:47:19 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-11 16:47:20 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
 	Waiting on Data Migration
 		Reason:(null)
 		Migration Elapsed:00:00 seconds
 
-[2026-12-10 09:18:10 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+[2026-12-11 16:47:20 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:Gathering plugins
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 16:47:21 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:01 seconds
+
+[2026-12-11 16:47:22 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:02 seconds
+
+[2026-12-11 16:47:23 +0000] Status=2, isTerminal=NO, Elapsed=00:05.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:03 seconds
+
+[2026-12-11 16:47:24 +0000] Status=2, isTerminal=NO, Elapsed=00:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:04 seconds
+
+[2026-12-11 16:47:25 +0000] Status=2, isTerminal=NO, Elapsed=00:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:05 seconds
+
+[2026-12-11 16:47:26 +0000] Status=2, isTerminal=NO, Elapsed=00:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:06 seconds
+
+[2026-12-11 16:47:27 +0000] Status=2, isTerminal=NO, Elapsed=00:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:07 seconds
+
+[2026-12-11 16:47:28 +0000] Status=2, isTerminal=NO, Elapsed=00:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:08 seconds
+
+[2026-12-11 16:47:29 +0000] Status=2, isTerminal=NO, Elapsed=00:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:09 seconds
+
+[2026-12-11 16:47:30 +0000] Status=2, isTerminal=NO, Elapsed=00:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:10 seconds
+
+[2026-12-11 16:47:31 +0000] Status=2, isTerminal=NO, Elapsed=00:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:11 seconds
+
+[2026-12-11 16:47:32 +0000] Status=2, isTerminal=NO, Elapsed=00:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:12 seconds
+
+[2026-12-11 16:47:33 +0000] Status=2, isTerminal=NO, Elapsed=00:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator) (Concurrent: Running plugin com.apple.accounts.migrator (Accounts.migrator, concurrent after com.apple.appleaccount.migrator))
+		Migration Elapsed:00:13 seconds
+
+[2026-12-11 16:47:34 +0000] Status=2, isTerminal=NO, Elapsed=00:16.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:14 seconds
+
+[2026-12-11 16:47:35 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.message.LegacyAccountsMigrator (LegacyMessageAccountsMigrator.migrator)
+		Migration Elapsed:00:15 seconds
+
+[2026-12-11 16:47:36 +0000] Status=2, isTerminal=NO, Elapsed=00:18.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.coreaudio.HAENDataMigrator (HAENDataMigrator.migrator)
+		Migration Elapsed:00:16 seconds
+
+[2026-12-11 16:47:37 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:19.
 	Finished
 
+   → Mitteilungsdienst bereit nach 11 s (Aufzeichnungen: 0 hängend, 0 ungültig)
 
 ✅ Simulator bereit!
 
@@ -29,13 +118,15 @@ Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
   🧪 Tests ausführen
 ═══════════════════════════════════════════════════════════════════════
 
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' started.
-2026-12-10 10:18:24.359 xcodebuild[4619:71521975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-10 10:19:28.138 xcodebuild[4619:71521975] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' passed (224.493 seconds).
-Test Suite 'KettenprobeMeditationUITests' passed at 2026-12-10 10:22:08.583.
-Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-10 10:22:08.584.
-Test Suite 'Selected tests' passed at 2026-12-10 10:22:08.584.
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen]' started.
+2026-12-11 17:48:08.354 xcodebuild[52150:87655775] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 17:49:31.126 xcodebuild[52150:87655775] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 17:55:45.512 xcodebuild[52150:87655775] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 17:56:53.378 xcodebuild[52150:87655775] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobePaareUITests testAC09_Meditationen]' passed (668.143 seconds).
+Test Suite 'KettenprobePaareUITests' passed at 2026-12-11 17:59:15.972.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-11 17:59:15.973.
+Test Suite 'Selected tests' passed at 2026-12-11 17:59:15.973.
 ** TEST SUCCEEDED **
 
 ═══════════════════════════════════════════════════════════════════════

@@ -74,7 +74,7 @@ import SwiftData
         func transcript(withoutHabits: Bool) -> Data {
             TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises, log: input.log,
                                     diary: input.diary, streaks: input.streaks, trackers: habits, challenges: plans,
-                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, now: stamp)
+                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, reminders: input.reminders, now: stamp)
         }
         let first = transcript(withoutHabits: false), bare = transcript(withoutHabits: true)   // beide vor der Pause beim Senden
         do {

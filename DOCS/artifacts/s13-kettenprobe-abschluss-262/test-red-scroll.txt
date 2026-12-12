@@ -1,0 +1,168 @@
+Wegwerf-Nachweis Roll-Helfer (#262), ALTER Weg aus KetteMeditationHilfe.swift:273. Ausgangslage: Info-Knopf von Zazen 25 hinter der Reiterleiste, fünf Zeilen darunter.
+Mit normalem Schwung trifft der alte Weg diese Lage (681 pt je Wischer, Landung bei y 142); mit mehr Schwung und bei jeder Zeile oberhalb verfehlt er.
+
+Kettenprobe: ScrollNachweisUITests/testAlterWeg gegen http://127.0.0.1:49631, höchstens 90 Minuten
+LeanHealthTimerUITests/ScrollNachweisUITests.swift:33: error: -[LeanHealthTimerUITests.ScrollNachweisUITests testAlterWeg] : XCTAssertTrue failed - alt, normaler Schwung, weit oberhalb: Info-Knopf fehlt
+LeanHealthTimerUITests/ScrollNachweisUITests.swift:33: error: -[LeanHealthTimerUITests.ScrollNachweisUITests testAlterWeg] : XCTAssertTrue failed - alt, mehr Schwung, unter der Reiterleiste 1: Info-Knopf fe
+LeanHealthTimerUITests/ScrollNachweisUITests.swift:33: error: -[LeanHealthTimerUITests.ScrollNachweisUITests testAlterWeg] : XCTAssertTrue failed - alt, mehr Schwung, unter der Reiterleiste 2: Info-Knopf fe
+LeanHealthTimerUITests/ScrollNachweisUITests.swift:33: error: -[LeanHealthTimerUITests.ScrollNachweisUITests testAlterWeg] : XCTAssertTrue failed - alt, mehr Schwung, weit oberhalb: Info-Knopf fehlt
+Executed 1 tests, 0 übersprungen, 4 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 495 MB → 5 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+== Exit 1
+
+Test Case '-[LeanHealthTimerUITests.ScrollNachweisUITests testAlterWeg]' started.
+NACHWEIS Lage: Knopf (293.0, 823.6666666666666, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS alt, normaler Schwung, unter der Reiterleiste 1: getroffen nach 6 s, Rahmen (293.0, 142.66666666666674, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS alt, normaler Schwung, unter der Reiterleiste 2: getroffen nach 6 s, Rahmen (293.0, 142.33333333333326, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.6666666666666, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS alt, normaler Schwung, unter der Reiterleiste 3: getroffen nach 6 s, Rahmen (293.0, 142.66666666666674, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS alt, normaler Schwung, unter der Reiterleiste 4: getroffen nach 6 s, Rahmen (293.0, 142.33333333333326, 18.0, 18.0)
+NACHWEIS alt, normaler Schwung, weit oberhalb: VERFEHLT nach 18 s, Rahmen (293.0, -414.0, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS alt, mehr Schwung, unter der Reiterleiste 1: VERFEHLT nach 16 s, Rahmen (293.0, -414.0, 18.0, 18.0)
+NACHWEIS Lage: Knopf (293.0, 823.3333333333334, 18.0, 18.0), Leiste (0.0, 791.0, 402.0, 83.0), antippbar false
+NACHWEIS alt, mehr Schwung, unter der Reiterleiste 2: VERFEHLT nach 16 s, Rahmen (293.0, -414.0, 18.0, 18.0)
+NACHWEIS alt, mehr Schwung, weit oberhalb: VERFEHLT nach 15 s, Rahmen (293.0, -414.0, 18.0, 18.0)
+Test Case '-[LeanHealthTimerUITests.ScrollNachweisUITests testAlterWeg]' failed (275.232 seconds).
+	 Executed 1 test, with 4 failures (0 unexpected) in 275.232 (275.235) seconds
+	 Executed 1 test, with 4 failures (0 unexpected) in 275.232 (275.236) seconds
+	 Executed 1 test, with 4 failures (0 unexpected) in 275.232 (275.237) seconds
+
+Messung der Gesten (Soll und Ist in Punkten):
+NACHWEIS Geste 500/0.2: Soll 100, Ist 316, 2.7 s
+NACHWEIS Geste 500/0.2: Soll -100, Ist -316, 2.7 s
+NACHWEIS Geste 500/0.2: Soll 300, Ist 457, 2.9 s
+NACHWEIS Geste 500/0.2: Soll -300, Ist -453, 2.9 s
+NACHWEIS Geste 500/0.2: Soll 400, Ist 546, 3.1 s
+NACHWEIS Geste 500/0.2: Soll -400, Ist -545, 3.1 s
+NACHWEIS Geste 500/1: Soll 100, Ist 316, 3.5 s
+NACHWEIS Geste 500/1: Soll -100, Ist -316, 3.5 s
+NACHWEIS Geste 500/1: Soll 300, Ist 451, 3.7 s
+NACHWEIS Geste 500/1: Soll -300, Ist -455, 3.7 s
+NACHWEIS Geste 500/1: Soll 400, Ist 545, 3.9 s
+NACHWEIS Geste 500/1: Soll -400, Ist -545, 3.9 s
+NACHWEIS Geste slow/0.3: Soll 100, Ist 90, 1.2 s
+NACHWEIS Geste slow/0.3: Soll -100, Ist -90, 1.2 s
+NACHWEIS Geste slow/0.3: Soll 300, Ist 290, 2.0 s
+NACHWEIS Geste slow/0.3: Soll -300, Ist -290, 2.0 s
+NACHWEIS Geste slow/0.3: Soll 400, Ist 390, 2.4 s
+NACHWEIS Geste slow/0.3: Soll -400, Ist -390, 2.4 s
+NACHWEIS Geste slow/1: Soll 100, Ist 90, 1.9 s
+NACHWEIS Geste slow/1: Soll -100, Ist -90, 1.9 s
+NACHWEIS Geste slow/1: Soll 300, Ist 290, 2.7 s
+NACHWEIS Geste slow/1: Soll -300, Ist -290, 2.7 s
+NACHWEIS Geste slow/1: Soll 400, Ist 390, 3.2 s
+NACHWEIS Geste slow/1: Soll -400, Ist -390, 3.2 s
+NACHWEIS Geste 200/0.5: Soll 100, Ist 90, 1.5 s
+NACHWEIS Geste 200/0.5: Soll -100, Ist -90, 1.5 s
+NACHWEIS Geste 200/0.5: Soll 300, Ist 290, 2.5 s
+NACHWEIS Geste 200/0.5: Soll -300, Ist -290, 2.5 s
+NACHWEIS Geste 200/0.5: Soll 400, Ist 390, 3.0 s
+NACHWEIS Geste 200/0.5: Soll -400, Ist -390, 3.0 s
+NACHWEIS Geste 1000/1: Soll 100, Ist 616, 3.8 s
+NACHWEIS Geste 1000/1: Soll -100, Ist -617, 3.6 s
+NACHWEIS Geste 1000/1: Soll 300, Ist 701, 3.9 s
+NACHWEIS Geste 1000/1: Soll -300, Ist -701, 3.9 s
+NACHWEIS Geste 1000/1: Soll 400, Ist 767, 4.1 s
+NACHWEIS Geste 1000/1: Soll -400, Ist -767, 3.7 s
+
+--- Quelltext des Wegwerf-Tests ---
+//  Wegwerf-Nachweis (#262) fuer den Roll-Helfer der Kettenprobe; wird nicht eingecheckt.
+import XCTest
+
+final class ScrollNachweisUITests: KettenprobeUITestCase {
+    /// Zieht langsam und haelt am Ende an (kein Schwung); positiv = weiter nach unten in der Liste.
+    private func schiebe(_ strecke: CGFloat) {
+        let o = app.coordinate(withNormalizedOffset: .zero), mitte = app.frame.midY
+        o.withOffset(CGVector(dx: 10, dy: mitte + strecke / 2))
+            .press(forDuration: 0.05, thenDragTo: o.withOffset(CGVector(dx: 10, dy: mitte - strecke / 2)), withVelocity: .slow, thenHoldForDuration: 0.3)
+    }
+
+    /// Legt die Zeile so hin, dass ihr Info-Knopf mitten hinter der Reiterleiste liegt.
+    private func legeHinterLeiste(_ knopf: XCUIElement) {
+        let leiste = app.tabBars.firstMatch.frame
+        for _ in 0..<25 where abs(knopf.frame.midY - leiste.midY) > 12 {
+            let d = knopf.frame.midY - leiste.midY
+            schiebe(max(-300, min(300, d + (d > 0 ? 10 : -10))))
+        }
+        print("NACHWEIS Lage: Knopf \(knopf.frame), Leiste \(leiste), antippbar \(knopf.isHittable)")
+        XCTAssertLessThan(abs(knopf.frame.midY - leiste.midY), 25, "Aufbau: Knopf liegt nicht hinter der Leiste")
+    }
+
+    /// Wort fuer Wort der alte Weg (KetteMeditationHilfe.swift:273), nur der Schwung ist waehlbar.
+    private func alt(_ element: XCUIElement, schwung: XCUIGestureVelocity) -> Bool {
+        _ = element.waitForExistence(timeout: 3)
+        for _ in 0..<12 where !(element.exists && element.isHittable) { app.swipeUp(velocity: schwung) }
+        return element.exists && element.isHittable
+    }
+
+    private func versuche(_ was: String, _ knopf: XCUIElement, _ weg: (XCUIElement) -> Bool) {
+        let beginn = Date(), treffer = weg(knopf)
+        print("NACHWEIS \(was): \(treffer ? "getroffen" : "VERFEHLT") nach \(Int(Date().timeIntervalSince(beginn))) s, Rahmen \(knopf.exists ? "\(knopf.frame)" : "-")")
+        XCTAssertTrue(treffer, "\(was): Info-Knopf fehlt")
+    }
+
+    private func baueAuf() throws -> String {
+        continueAfterFailure = true
+        let zazen = try KettenprobePaar("s4-zazen-25.json")
+        try anmelden()
+        var alle = [try liefere(zazen)]
+        for i in 1...5 {   // Zeilen unter Zazen, damit die Liste dort nicht endet
+            var eingabe = zazen.input
+            eingabe["name"] = "Weitere \(i)"
+            alle.append(try bestelle(zazen.tool, eingabe))
+        }
+        try holeAb(alle: alle)
+        oeffneReiter(0)
+        XCTAssertTrue(rowInfo(zazen.input["name"] as? String ?? "").waitForExistence(timeout: 20))
+        return try zazen.name()
+    }
+
+    private func pruefe(_ was: String, _ name: String, mal: Int, _ weg: (XCUIElement) -> Bool) {
+        for i in 1...mal {
+            legeHinterLeiste(rowInfo(name))
+            versuche("\(was), unter der Reiterleiste \(i)", rowInfo(name), weg)
+        }
+        for _ in 0..<6 { app.swipeUp() }
+        versuche("\(was), weit oberhalb", rowInfo(name), weg)
+    }
+
+    func testAlterWeg() throws {
+        let name = try baueAuf()
+        pruefe("alt, normaler Schwung", name, mal: 4) { self.alt($0, schwung: .default) }
+        pruefe("alt, mehr Schwung", name, mal: 2) { self.alt($0, schwung: 4000) }
+    }
+
+    func testNeuerWeg() throws {
+        let name = try baueAuf()
+        pruefe("neu", name, mal: 6) { self.scrollTo($0, timeout: 3) }
+        XCTAssertFalse(scrollTo(rowInfo("Gibt es nicht"), timeout: 1), "Was fehlt, darf nicht gefunden werden")
+        print("NACHWEIS neu: fehlende Meditation wird nicht gefunden")
+        let programme = oeffneProgramme()
+        for _ in 0..<6 { app.swipeUp() }
+        versuche("neu, Programm weit oberhalb", karte(programme.first ?? "", "info")) { self.scrollTo($0, timeout: 3) }
+        XCTAssertFalse(scrollTo(karte("Gibt es nicht", "info"), timeout: 1), "Programm, das fehlt")
+        print("NACHWEIS neu: fehlendes Programm wird nicht gefunden")
+    }
+
+    func testMessen() throws {
+        let name = try baueAuf(), knopf = rowInfo(name)
+        let o = app.coordinate(withNormalizedOffset: .zero)
+        let wege: [(String, XCUIGestureVelocity, TimeInterval)] = [("500/0.2", 500, 0.2), ("500/1", 500, 1), ("slow/0.3", .slow, 0.3), ("slow/1", .slow, 1),
+                                                                   ("200/0.5", 200, 0.5), ("1000/1", 1000, 1)]
+        for (text, v, halt) in wege {
+            for soll in [100.0, -100, 300, -300, 400, -400] as [CGFloat] {
+                let vor = knopf.frame.minY, beginn = Date()
+                o.withOffset(CGVector(dx: 10, dy: 450 + soll / 2))
+                    .press(forDuration: 0.05, thenDragTo: o.withOffset(CGVector(dx: 10, dy: 450 - soll / 2)), withVelocity: v, thenHoldForDuration: halt)
+                let dauer = Date().timeIntervalSince(beginn)
+                print("NACHWEIS Geste \(text): Soll \(Int(soll)), Ist \(Int(vor - knopf.frame.minY)), \(String(format: "%.1f", dauer)) s")
+            }
+        }
+    }
+}

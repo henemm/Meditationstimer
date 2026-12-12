@@ -107,11 +107,45 @@ async function callTool(base: string, token: string, name: string, args: Doc): P
   }
 }
 
+// --- Gegenprobe (#262, N3): Mit KETTE_GEGENPROBE=1 verändert der Prüfdienst jeden Aufruf eines schreibenden Werkzeugs, bevor er den Dienst
+// erreicht. Eine Probe, die den gelieferten Inhalt wirklich prüft, muss dann rot sein. Namen, Kennungen und feste Werte bleiben, damit die
+// Probe den Inhalt findet; jeder Wert bleibt in den Grenzen des Lieferformats und wird eher kleiner, damit keine Gesamtdauer reißt.
+const READ_TOOLS = new Set(["overview", "catalog", "show", "forms", "delivery_status", "history"]);
+const TEXTS = new Set(["description", "hint", "text", "message", "effect", "instructions", "notes", "why", "context"]);
+const NUMBERS = new Set([
+  "inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds", "workSeconds", "restSeconds", "rounds", "reps", "minutes", "everyMinutes",
+  "times", "dailyGoal",
+]);
+
+/** Ein Wert; `parent` ist das Feld, in dem sein Objekt steht (bei Listen das Feld der Liste). */
+function falsifyValue(key: string, value: unknown, parent: string): unknown {
+  if (typeof value === "object" && value !== null) return falsifyNode(value, key);
+  if (typeof value === "string") {
+    const [hour, minute] = value.split(":");
+    if (key === "time" && minute !== undefined) return `${String((Number(hour) + 12) % 24).padStart(2, "0")}:${minute}`;
+    if (key === "symbol") return value === "🧩" ? "🎲" : "🧩";
+    // `effect` einer Stufe ist ein fester Wert, `title` nur am Abschnitt ein Text (an Erinnerung und Stufenplan der Name).
+    if ((TEXTS.has(key) && parent !== "levels") || (key === "title" && parent === "sections")) return "Falscher Text";
+  }
+  if (typeof value === "number") {
+    if (key === "seconds") return value > 60 ? value - 60 : value > 1 ? Math.floor(value / 2) : value + 1;
+    if (NUMBERS.has(key)) return value > 1 ? value - 1 : value + 1;
+  }
+  return value;
+}
+function falsifyNode(node: object, parent: string): unknown {
+  if (Array.isArray(node)) return node.map((part) => falsifyValue(parent, part, parent));
+  return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, falsifyValue(key, value, parent)]));
+}
+
+/** Die verfälschte Eingabe eines Werkzeugaufrufs; Lesewerkzeuge bleiben unverändert. */
+export const verfaelscht = (name: string, args: Doc): Doc => (READ_TOOLS.has(name) ? args : (falsifyNode(args, "") as Doc));
+
 const failure = (status: number, text: string) => new Response(text, { status });
 
-type Deps = { pool: pg.Pool; attrappe: AppleAttrappe; subs: ReadonlySet<string>; tokenFor: (account: string) => string; base: () => string };
+type Deps = { pool: pg.Pool; attrappe: AppleAttrappe; subs: ReadonlySet<string>; tokenFor: (account: string) => string; base: () => string; gegenprobe: boolean };
 
-function testRoutes({ pool, attrappe, subs, tokenFor, base }: Deps): Record<string, Route> {
+function testRoutes({ pool, attrappe, subs, tokenFor, base, gegenprobe }: Deps): Record<string, Route> {
   const free = [...subs];
   const only = (method: string, route: Route): Route =>
     async (request) => (request.method === method ? route(request) : new Response(null, { status: 405, headers: { allow: method } }));
@@ -134,15 +168,20 @@ function testRoutes({ pool, attrappe, subs, tokenFor, base }: Deps): Record<stri
       const found = await pool.query(
         "SELECT count(*)::int AS n FROM sessions s JOIN accounts a ON a.id = s.account_id WHERE a.apple_sub = $1", [konto],
       );
-      return Response.json({ sitzungen: found.rows[0].n });
+      // Kein Werkzeug liest Wünsche zurück: der Beleg, dass wish_report gespeichert hat, kommt aus der Tabelle (#262, AC-17).
+      const wishes = await pool.query(
+        "SELECT count(*)::int AS n FROM wishes w JOIN accounts a ON a.id = w.account_id WHERE a.apple_sub = $1", [konto],
+      );
+      return Response.json({ sitzungen: found.rows[0].n, wuensche: wishes.rows[0].n });
     }),
     "/test/tool": only("POST", async (request) => {
       const body = (await request.json().catch(() => null)) as Doc | null;
       if (typeof body?.konto !== "string" || typeof body.name !== "string") return failure(400, "erwartet {konto, name, arguments}");
       const found = await pool.query("SELECT id FROM accounts WHERE apple_sub = $1", [body.konto]);
       if (found.rowCount !== 1) return failure(404, "unbekanntes oder nie angemeldetes Konto");
+      const args = body.arguments ?? {};
       try {
-        return Response.json(await callTool(base(), tokenFor(found.rows[0].id), body.name, body.arguments ?? {}));
+        return Response.json(await callTool(base(), tokenFor(found.rows[0].id), body.name, gegenprobe ? verfaelscht(body.name, args) : args));
       } catch (error) {
         // Keine Ablehnung des Werkzeugs, sondern ein Fehler der Verbindung oder ein unbekanntes Werkzeug: der Test soll laut scheitern.
         return failure(502, `MCP-Aufruf gescheitert: ${(error as Error).message}`);
@@ -194,8 +233,10 @@ function stoerungVorsatz(inner: Running, port: number): Promise<Running> {
   });
 }
 
-export async function startKettendienst(options: { databaseUrl: string; port?: number; now?: () => number }): Promise<Running> {
-  const { databaseUrl, port = 0, now } = options;
+type Options = { databaseUrl: string; port?: number; now?: () => number; gegenprobe?: boolean };
+
+export async function startKettendienst(options: Options): Promise<Running> {
+  const { databaseUrl, port = 0, now, gegenprobe = false } = options;
   const attrappe = createAppleAttrappe({ now });
   const tokens = createTokens();
   const subs = new Set(Array.from({ length: ACCOUNTS }, () => `001234.${randomBytes(16).toString("hex")}.0042`));
@@ -205,7 +246,7 @@ export async function startKettendienst(options: { databaseUrl: string; port?: n
     retryMs: 500, maxAttempts: 20, applicationName: "kettenprobe",
     auth: { config: attrappe.config, fetch: attrappe.fetch, allowedSubs: subs },
     oauth: { publicUrl: PUBLIC_URL, verifier: tokens.verifier, fetch: attrappe.fetch },
-    extraRoutes: (pool) => testRoutes({ pool, attrappe, subs, tokenFor: tokens.issue, base: () => base }),
+    extraRoutes: (pool) => testRoutes({ pool, attrappe, subs, tokenFor: tokens.issue, base: () => base, gegenprobe }),
   });
   base = running.url;
   return stoerungVorsatz(running, port);
@@ -216,7 +257,9 @@ async function main(): Promise<void> {
   console.log = console.error;
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error("DATABASE_URL fehlt");
-  const running = await startKettendienst({ databaseUrl, port: Number(process.env.PORT || 0) });
+  const gegenprobe = process.env.KETTE_GEGENPROBE === "1";
+  if (gegenprobe) console.error("Gegenprobe: Der Prüfdienst verfälscht jeden Aufruf eines schreibenden Werkzeugs.");
+  const running = await startKettendienst({ databaseUrl, port: Number(process.env.PORT || 0), gegenprobe });
   const stop = () => void running.close().then(() => process.exit(0));
   process.once("SIGTERM", stop);
   process.once("SIGINT", stop);

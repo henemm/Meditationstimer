@@ -103,10 +103,6 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
 
     // MARK: - Training beobachten
 
-    private func training(_ teil: String) -> XCUIElement { app.meditationElement("workout.training.\(teil)") }
-
-    private func zahlen(_ text: String) -> [Int] { text.split { !$0.isASCII || !$0.isNumber }.compactMap { Int($0) } }
-
     /// Elemente der Trainingsansicht aus einem Schnappschuss, Schluessel ohne „workout.training."; nil, wenn er nicht lesbar war.
     private func trainingselemente() -> [String: XCUIElementSnapshot]? {
         guard let wurzel = try? app.snapshot() else { return nil }
@@ -157,71 +153,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         return protokoll
     }
 
-    /// Wartet, bis das Training zu und die Karte wieder bedienbar ist. Quittiert nur, was nach dem Ende kommt (Hinweis „nicht in
-    /// Health gespeichert" oder Anstrengungsblatt), und tippt nie auf „Schliessen".
-    private func warteBisGeschlossen(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let ueberspringen = app.meditationElement("workout.effort.skip"), start = karte(name, "start")
-        let ende = Date().addingTimeInterval(60)
-        while Date() < ende {
-            if !training("close").exists, start.exists, start.isHittable { return }
-            if ueberspringen.exists, ueberspringen.isHittable { ueberspringen.tap() } else { app.acknowledgeWriteFailedAlertIfAny() }
-        }
-        XCTFail("Training schliesst sich nach dem Ende nicht", file: file, line: line)
-    }
-
-    private func schliesse(_ name: String) {
-        training("close").tap()
-        warteBisGeschlossen(name)
-    }
-
-    // MARK: - Karten
-
-    private func karte(_ name: String, _ teil: String) -> XCUIElement { app.meditationElement("workout.programRow.\(name).\(teil)") }
-
-    /// Namen aller Programmkarten (auch der nicht sichtbaren; die Liste ist nicht verzoegert aufgebaut).
-    private func kartenNamen() -> [String] {
-        let vorn = "workout.programRow.", hinten = ".start"
-        return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND identifier ENDSWITH %@", vorn, hinten))
-            .allElementsBoundByIndex.map { String($0.identifier.dropFirst(vorn.count).dropLast(hinten.count)) }.sorted()
-    }
-
-    /// Oeffnet den Workout-Reiter und gibt die Namen der Karten zurueck.
-    @discardableResult
-    private func oeffneProgramme(file: StaticString = #filePath, line: UInt = #line) -> [String] {
-        app.tabBars.buttons.element(boundBy: 1).tap()
-        XCTAssertNotNil(measure(timeout: 20) { !kartenNamen().isEmpty }, "Keine Programmkarte sichtbar", file: file, line: line)
-        return kartenNamen()
-    }
-
-    private func pruefeKarten(_ erwartet: [String], _ wann: String, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneProgramme(file: file, line: line)
-        _ = measure(timeout: 15) { kartenNamen() == erwartet.sorted() }
-        XCTAssertEqual(kartenNamen(), erwartet.sorted(), "Programmkarten \(wann)", file: file, line: line)
-    }
-
-    private func tippeStart(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let start = karte(name, "start")
-        XCTAssertTrue(scrollTo(start), "Karte '\(name)' laesst sich nicht starten", file: file, line: line)
-        start.tap()
-        app.handleProgramStartHealthPrompts()
-    }
-
-    private func starteTraining(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        tippeStart(name, file: file, line: line)
-        app.dismissHealthSheetIfAny(until: training("roundLabel"))
-        XCTAssertTrue(training("roundLabel").waitForExistence(timeout: 60), "Training startet nicht", file: file, line: line)
-    }
-
     // MARK: - Dienst
-
-    /// Anmelden und einmal abholen; gibt die Karten ohne jede Lieferung zurueck und laesst die App beendet.
-    private func anmeldenUndKartenLesen() throws -> [String] {
-        try anmelden()
-        try holeAb()
-        let namen = oeffneProgramme()
-        app.terminate()
-        return namen
-    }
 
     private func einheiten() throws -> [KetteJson] { try gelesen("history")["sessions"] as? [KetteJson] ?? [] }
 
@@ -238,41 +170,25 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         let bestellung = try liefere(paar)
         try holeAb(bestellung.deliveryId)
 
-        pruefeKarten(vorher + [name], "nach dem Abholen")
-        starteTraining(name)
-        let erste = try XCTUnwrap(try sollfolge(paar.input).first)
-        let runde = try XCTUnwrap(currentLabel(training("roundLabel")))
-        XCTAssertTrue(runde.contains(erste.teil ?? "-") && runde.hasSuffix("\(erste.runde) / \(erste.runden)"), "Rundenzeile: \(runde)")
-        schliesse(name)
+        pruefeProgramme(vorher + [name], "nach dem Abholen")
+        try pruefeStart(paar)
 
         let gezeigt = try gelesen("show", ["id": bestellung.itemId])
         XCTAssertEqual(gezeigt["kind"] as? String, "program", "Abschrift der App: \(gezeigt)")
         XCTAssertEqual((gezeigt["item"] as? KetteJson)?["name"] as? String, name, "Abschrift der App: \(gezeigt)")
     }
 
-    // MARK: - AC-11: eigene Uebung
-
-    /// Spielt das nur Sekunden lange Programm und liest den Namen der laufenden Uebung. Beim ersten Start kann die Health-Abfrage den
-    /// ganzen Durchgang verdecken; dann folgt genau ein zweiter. Gibt die Zahl der Starts zurueck, jeder zaehlt im Rueckblick.
-    private func spieleKurzes(_ name: String) -> (starts: Int, uebung: String?) {
-        func gezeigteUebung(_ timeout: TimeInterval) -> String? {
-            var text: String?
-            _ = measure(timeout: timeout) { text = currentLabel(training("exerciseName")); return text != nil }
-            return text
-        }
-        for start in 1...2 {
-            tippeStart(name)
-            var uebung = gezeigteUebung(5)
-            if uebung == nil {
-                app.dismissHealthSheetIfAny(until: training("roundLabel"))
-                uebung = gezeigteUebung(2)
-            }
-            warteBisGeschlossen(name)
-            print("Kettenprobe '\(name)', Start \(start): Uebung \(uebung ?? "nicht gesehen")")
-            if uebung != nil { return (start, uebung) }
-        }
-        return (2, nil)
+    /// Startet das Programm, vergleicht die Rundenzeile mit dem ersten Schritt des Paars und schliesst es wieder.
+    private func pruefeStart(_ paar: KettenprobePaar, file: StaticString = #filePath, line: UInt = #line) throws {
+        starteTraining(try paar.name(), file: file, line: line)
+        let erste = try XCTUnwrap(try sollfolge(paar.input).first)
+        let runde = try XCTUnwrap(currentLabel(training("roundLabel")), file: file, line: line)
+        XCTAssertTrue(runde.contains(erste.teil ?? runde) && runde.hasSuffix("\(erste.runde) / \(erste.runden)"), "Rundenzeile: \(runde)",
+                      file: file, line: line)
+        schliesse(try paar.name())
     }
+
+    // MARK: - AC-11: eigene Uebung
 
     /// Verhalten: Given „Schultern kurz" verweist auf eine Uebung, die der Dienst nicht kennt, Then lehnt er mit Feldpfad und Ausweg ab
     /// und nichts wartet; When Claude erst die Uebung, dann das Programm mit ihrer vergebenen Kennung liefert und beides in einem
@@ -301,7 +217,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         try holeAb(zweiteLieferung.deliveryId)
         try warteAufAngenommen(ersteLieferung.deliveryId)
 
-        pruefeKarten(vorher + [name], "nach dem Abholen")
+        pruefeProgramme(vorher + [name], "nach dem Abholen")
         let gespielt = spieleKurzes(name)
         XCTAssertEqual(gespielt.uebung, try uebung.name(), "Name der eigenen Uebung im Training")
 
@@ -310,15 +226,20 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         XCTAssertEqual(gefunden.count, gespielt.starts, "Rueckblick soll je Start eine Einheit zeigen: \(gefunden)")
         for einheit in gefunden { pruefeEinheit(einheit, bestellung: zweiteLieferung, name: name) }
 
-        oeffneProgramme()
-        XCTAssertTrue(scrollTo(karte(name, "info")), "Info-Knopf der Karte fehlt")
-        karte(name, "info").tap()
+        oeffneUebungsblatt(name)
+        XCTAssertEqual(currentLabel(app.meditationElement("exerciseDetail.effect")), wirkung, "Wirkung im Uebungs-Blatt")
+    }
+
+    /// Oeffnet ueber das Info-Blatt der Karte das Blatt der ersten Uebung.
+    private func oeffneUebungsblatt(_ programm: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneProgramme(file: file, line: line)
+        XCTAssertTrue(scrollTo(karte(programm, "info")), "Info-Knopf der Karte fehlt", file: file, line: line)
+        karte(programm, "info").tap()
         let knopf = app.meditationElement("workout.programInfo.exerciseInfo.0")
-        XCTAssertTrue(wartetAntippbar(knopf, timeout: 15), "Info-Knopf des ersten Schritts fehlt")
+        XCTAssertTrue(wartetAntippbar(knopf, timeout: 15), "Info-Knopf des ersten Schritts fehlt", file: file, line: line)
         knopf.tap()
-        let text = app.meditationElement("exerciseDetail.effect")
-        XCTAssertTrue(text.waitForExistence(timeout: 15), "Uebungs-Blatt oeffnet nicht")
-        XCTAssertEqual(currentLabel(text), wirkung, "Wirkung im Uebungs-Blatt")
+        XCTAssertTrue(app.meditationElement("exerciseDetail.effect").waitForExistence(timeout: 15), "Uebungs-Blatt oeffnet nicht",
+                      file: file, line: line)
     }
 
     private func pruefeEinheit(_ einheit: KetteJson, bestellung: Bestellung, name: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -365,7 +286,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         let vorher = try anmeldenUndKartenLesen()
         let bestellung = try liefere(paar)
         try holeAb(bestellung.deliveryId)
-        pruefeKarten(vorher + [name], "nach der Lieferung")
+        pruefeProgramme(vorher + [name], "nach der Lieferung")
         XCTAssertEqual(currentLabel(karte(name, "symbol")), symbol)
         app.terminate()
 
@@ -373,7 +294,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         let zweite = try bestelle("item_update", aenderung)
         XCTAssertEqual(zweite.itemId, bestellung.itemId)
         try holeAb(zweite.deliveryId)
-        pruefeKarten(vorher + [neuerName], "nach der Aenderung")
+        pruefeProgramme(vorher + [neuerName], "nach der Aenderung")
         XCTAssertEqual(currentLabel(karte(neuerName, "symbol")), neuesSymbol, "Symbol nach der Aenderung")
         starteTraining(neuerName)
         let gemessen = try gemesseneSekundenErsterSchritt(felder)
@@ -386,7 +307,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         let dritte = try XCTUnwrap(try gelesen("item_withdraw", ruecknahme)["deliveryId"] as? String, "item_withdraw ohne deliveryId")
         try pruefeWartet(dritte)
         try holeAb(dritte)
-        pruefeKarten(vorher, "nach der Ruecknahme")
+        pruefeProgramme(vorher, "nach der Ruecknahme")
     }
 
     // MARK: - AC-15, AC-22: bis zum Ende, Neustart, Rueckblick
@@ -404,7 +325,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         let bestellung = try liefere(paar)
         try holeAb(bestellung.deliveryId)
         XCTAssertEqual(try einheiten().count, 0, "Vor dem Training darf der Rueckblick leer sein")
-        pruefeKarten(vorher + [name], "nach dem Abholen")
+        pruefeProgramme(vorher + [name], "nach dem Abholen")
 
         let beginn = Date()
         starteTraining(name)
@@ -417,7 +338,7 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         vergleiche(gesehen, folge)
 
         try holeAb()
-        pruefeKarten(vorher + [name], "nach dem Neustart")
+        pruefeProgramme(vorher + [name], "nach dem Neustart")
         XCTAssertTrue(scrollTo(karte(name, "start")), "Karte nach dem Neustart nicht bedienbar")
         bild("Kraft zu Hause: Karte nach dem Neustart")
         let gefunden = try einheiten()
@@ -427,5 +348,88 @@ final class KettenprobeWorkoutUITests: KettenprobeUITestCase {
         let sekunden = try XCTUnwrap(einheit["durationSeconds"] as? Int)
         XCTAssertGreaterThanOrEqual(sekunden, mindestens, "Dauer unter der Summe der Zeitschritte und Pausen")
         XCTAssertLessThanOrEqual(TimeInterval(sekunden), vergangen + 1, "Dauer laenger als das beobachtete Training")
+    }
+
+    // MARK: - AC-16: aeltere App
+
+    /// Verhalten: Given die App meldet Fassung 1, Then bekommt sie nur das Programm ohne neue Angaben; Programme mit Teilen,
+    /// Wiederholungen und Seitenwechsel warten mit Hinweis. Mit der neuen Fassung kommen alle an und laufen.
+    func testAC16_AeltereAppLaesstNeueProgrammeWarten() throws {
+        let alt = try KettenprobePaar("zusatz-s1-tabata-klassisch.json")
+        let neue = try ["s1-kraft-zu-hause.json", "zusatz-s1-huefte-oeffnen.json"].map { try KettenprobePaar($0) }
+        XCTAssertNotNil(neue[0].input["parts"], "Paar soll Teile haben")
+        let folge = try sollfolge(neue[0].input)
+        XCTAssertTrue(folge.contains { $0.reps != nil } && folge.contains { $0.art == .wechsel }, "Paar soll Wiederholungen und Seitenwechsel haben")
+        try anmelden(fassungen: "1")
+        try holeAb(fassungen: "1")
+        let vorher = oeffneProgramme()
+        app.terminate()
+        let wartende = try neue.map { try liefere($0) }
+        let altB = try liefere(alt)
+
+        try holeAb(fassungen: "1")
+        try warteAufAngenommen(altB.deliveryId)
+        pruefeProgramme(vorher + [try alt.name()], "in der aelteren App")
+        bild("Aeltere App: nur das Programm ohne neue Angaben")
+        try pruefeStart(alt)
+        for (paar, b) in zip(neue, wartende) {
+            let eintrag = try lieferstatus(b.deliveryId)
+            XCTAssertEqual(eintrag["state"] as? String, "waiting", "\(paar.datei): aeltere App darf sie nicht bekommen")
+            XCTAssertTrue((eintrag["note"] as? String ?? "").contains("Fassung 2"), "\(paar.datei): Hinweis fehlt: \(eintrag)")
+        }
+
+        try holeAb()
+        for (paar, b) in zip(neue, wartende) {
+            try warteAufAngenommen(b.deliveryId)
+            XCTAssertNil(try lieferstatus(b.deliveryId)["note"], "\(paar.datei): angenommene Lieferung braucht keinen Hinweis")
+        }
+        pruefeProgramme(vorher + (try ([alt] + neue).map { try $0.name() }), "in der neuen App")
+        for paar in neue { XCTAssertTrue(sichtbar(karte(try paar.name(), "start")), "\(paar.datei): nicht zu sehen") }
+        bild("Neue App: alle Programme")
+        try pruefeStart(neue[0])
+    }
+
+    // MARK: - N5: Uebungsfelder und Hinweis
+
+    /// Verhalten: Given Claude liefert eine Uebung mit englischem Namen, Kategorie, Anleitung und Notizen und ein Programm mit Hinweis je
+    /// Schritt, das sie als ersten Schritt nennt, Then zeigt das Training ihren Namen in der Sprache des Simulators und den Hinweis,
+    /// und das Uebungs-Blatt zeigt Kategorie, Wirkung, Anleitung und Notizen.
+    func testN5_UebungsfelderUndHinweisSindSichtbar() throws {
+        let uebung = try KettenprobePaar("zusatz-s1-uebung-wandengel.json"), programm = try KettenprobePaar("zusatz-s1-physio-ruecken.json")
+        let felder = try uebung.eingabe(mit: ["name-en", "notizen"]), name = try programm.name()
+        var eingabe = programm.input
+        var teile = try XCTUnwrap(eingabe["parts"] as? [KetteJson]), schritte = try XCTUnwrap(teile[0]["steps"] as? [KetteJson])
+        let hinweise = schritte.compactMap { $0["hint"] as? String }, reps = try XCTUnwrap(schritte[0]["reps"] as? Int)
+        XCTAssertEqual(Set(hinweise).count, 2, "Die ersten beiden Schritte sollen verschiedene Hinweise tragen")
+        try anmelden()
+        let uebungB = try bestelle(uebung.tool, felder)
+        schritte[0]["exerciseId"] = uebungB.itemId  // einzige Aenderung: die vom Dienst vergebene Kennung
+        teile[0]["steps"] = schritte
+        eingabe["parts"] = teile
+        let programmB = try bestelle(programm.tool, eingabe)
+        try holeAb()
+        for b in [uebungB, programmB] { try warteAufAngenommen(b.deliveryId) }
+
+        oeffneProgramme()
+        starteTraining(name)  // der erste Schritt zaehlt Wiederholungen und wartet auf „Fertig", nichts laeuft weg
+        let nameFeld = UITestCatalog.language == "en" ? "nameEn" : "name"
+        XCTAssertEqual(currentLabel(training("exerciseName")), try XCTUnwrap(felder[nameFeld] as? String), "Name im Training (\(nameFeld))")
+        XCTAssertEqual(currentLabel(training("hint")), hinweise[0], "Hinweis im ersten Schritt")
+        XCTAssertEqual(currentLabel(training("repsCount")).map(zahlen)?.first, reps, "Wiederholungen")
+        bild("Training: Name und Hinweis")
+        training("doneButton").tap()
+        let pause = try XCTUnwrap(schritte[0]["restSeconds"] as? Int)
+        _ = measure(timeout: TimeInterval(pause + 15)) { currentLabel(training("hint")) == hinweise[1] }
+        XCTAssertEqual(currentLabel(training("hint")), hinweise[1], "Hinweis im zweiten Schritt")
+        schliesse(name)
+
+        oeffneUebungsblatt(name)
+        let kategorien = try gelesen("forms", ["kind": "exercise"])["categories"] as? [KetteJson] ?? []
+        let kategorie = try XCTUnwrap(kategorien.first { $0["id"] as? String == felder["category"] as? String }?["name"] as? String)
+        XCTAssertEqual(currentLabel(app.meditationElement("exerciseDetail.category")), kategorie, "Kategorie im Uebungs-Blatt")
+        for feld in ["effect", "instructions", "notes"] {
+            XCTAssertEqual(currentLabel(app.meditationElement("exerciseDetail.\(feld)")), try XCTUnwrap(felder[feld] as? String), feld)
+        }
+        bild("Uebungs-Blatt mit Kategorie, Anleitung und Notizen")
     }
 }

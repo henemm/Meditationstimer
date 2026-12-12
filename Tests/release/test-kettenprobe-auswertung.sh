@@ -6,6 +6,7 @@
 set -u
 cd "$(dirname "$0")/../.."
 SCRIPT="Scripts/kettenprobe.sh"
+export KETTE_LUECKE_S=0   # keine echte Wartezeit zwischen den Klassen
 PASS=0; FAIL=0
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 
@@ -128,6 +129,19 @@ gesamt "nur ein Video fehlt" 3 "0 3 0" "KettenprobeBUITests: NICHT BESTANDEN (Ex
 gesamt "rote Tests wiegen mehr als Video und Aufbau" 1 "3 1 2" "KettenprobeBUITests: NICHT BESTANDEN (Exit 1)"
 alle_fahren "$TMP/leer" >/dev/null 2>&1; [ $? -eq 2 ]; check "keine gefundene Klasse endet mit 2" $? "anderer Exit-Code"
 
+# luecke_ist <name> <KETTE_LUECKE_S, leer = nicht gesetzt> <erwartete Pause>: sleep und eine_fahrt sind Attrappen, die ihren Aufruf notieren.
+luecke_ist() {
+  local ist soll="KettenprobeAUITests/ Pause $3 KettenprobeBUITests/ Pause $3 KettenprobeCUITests/"
+  ist=$(
+    eine_fahrt() { echo "$1" >>"$TMP/ablauf"; }; sleep() { echo "Pause $1" >>"$TMP/ablauf"; }
+    if [ -n "$2" ]; then KETTE_LUECKE_S="$2"; else unset KETTE_LUECKE_S; fi
+    : >"$TMP/ablauf"; alle_fahren "$TMP/klassen" >/dev/null 2>&1; paste -sd' ' "$TMP/ablauf"
+  )
+  [ "$ist" = "$soll" ]; check "$1" $? "Ablauf: $ist"
+}
+luecke_ist "Lücke genau zwischen zwei Klassen, nicht davor und nicht danach" 7 7
+luecke_ist "Lücke ohne Vorgabe 60 s" "" 60
+
 # Nach jeder Fahrt sind Prozesse und Sperren frei: sonst hielte die nächste Klasse die eigene Sperre für eine fremde.
 aufraeumen_ist() {
   (
@@ -139,6 +153,102 @@ aufraeumen_ist() {
   ) >/dev/null 2>&1
 }
 aufraeumen_ist; check "Sperren und Prozesse sind nach jeder Fahrt frei, der Exit-Code bleibt" $? "Reste nach der Fahrt"
+
+# --- #262 AC-28: Hintergrundbild-Speicher des Simulators. xcrun und du sind Attrappen, kein echter Simulator wird angefasst. ---
+# speicher_ist <name> <größe in KB, leer = Ordner fehlt> <erwarteter Exit> <erwartete Aufrufe von xcrun> <erwarteter Text> [<Exit von erase>]
+speicher_ist() {
+  local heim="$TMP/heim" ordner out ist aufrufe
+  ordner="$heim/Library/Developer/CoreSimulator/Devices/PRUEF-UDID/data/Library/Application Support/PRBPosterExtensionDataStore"
+  rm -rf "$heim"; [ -z "$2" ] || mkdir -p "$ordner"
+  : >"$TMP/xcrun"; : >"$TMP/du"
+  out=$(
+    HOME="$heim"; KB="$2"; ERASE="${6:-0}"
+    xcrun() { echo "$*" >>"$TMP/xcrun"; [ "$2" != erase ] || return "$ERASE"; }
+    du() { echo "$*" >>"$TMP/du"; printf '%s\t%s\n' "$KB" "$ordner"; }
+    simulator_speicher PRUEF-UDID 2>&1
+  ); ist=$?
+  aufrufe=$(tr '\n' ';' <"$TMP/xcrun")
+  [ "$ist" -eq "$3" ] && [ "$aufrufe" = "$4" ]; check "Simulator-Speicher, $1" $? "Exit $ist, xcrun: „${aufrufe}“, Ausgabe: $out"
+  if [ -z "$5" ]; then [ -z "$out" ]; else printf '%s' "$out" | grep -qF -- "$5"; fi
+  check "Simulator-Speicher, $1: Meldung" $? "„${5}“ erwartet, Ausgabe: $out"
+  [ -z "$2" ] || grep -qF "$ordner" "$TMP/du"; check "Simulator-Speicher, $1: gemessen wird der richtige Ordner" $? "$(cat "$TMP/du")"
+}
+LEEREN="simctl shutdown PRUEF-UDID;simctl erase PRUEF-UDID;"
+speicher_ist "knapp unter 2 GB bleibt" 2097151 0 "" ""
+speicher_ist "ab 2 GB wird geleert" 2097152 0 "$LEEREN" "Simulator geleert"
+speicher_ist "7,8 GB werden geleert" 8178892 0 "$LEEREN" "7987 MB"
+speicher_ist "ohne Ordner geschieht nichts" "" 0 "" ""
+speicher_ist "misslungenes Leeren bricht ab" 2097152 1 "$LEEREN" "lässt sich nicht leeren" 149
+out=$(xcrun() { echo "$*"; }; simulator_speicher "" 2>&1); [ $? -ne 0 ] && ! printf '%s' "$out" | grep -q simctl
+check "Simulator-Speicher, ohne Kennung wird nie geleert" $? "$out"
+
+# In der Fahrt: erst die Sperren, dann der Speicher, dann der Dienst; scheitert das Leeren, startet nichts.
+# reihenfolge <Exit von simulator_speicher> <erwartete Schritte>
+reihenfolge() {
+  local ist
+  : >"$TMP/schritte"
+  ( cd "$TMP" || exit 9
+    simulator_id() { echo PRUEF-UDID; }
+    sperren_nehmen() { echo sperren >>"$TMP/schritte"; }
+    simulator_speicher() { echo "speicher $1" >>"$TMP/schritte"; return "$SPEICHER"; }
+    dienst_starten() { echo dienst >>"$TMP/schritte"; return 1; }
+    SPEICHER="$1"; fahrt_ablauf A/ ) >/dev/null 2>&1; ist=$?
+  [ "$ist" -eq 2 ] && [ "$(tr '\n' ';' <"$TMP/schritte")" = "$2" ]
+  check "Fahrt bei Speicher-Exit $1: $2" $? "Exit $ist, Schritte: $(tr '\n' ';' <"$TMP/schritte")"
+}
+reihenfolge 0 "sperren;speicher PRUEF-UDID;dienst;"
+reihenfolge 1 "sperren;speicher PRUEF-UDID;"
+
+# --- #262 N3: Gegenprobe. Dort ist eine rote Probe das Ziel, eine grüne braucht in der Tabelle einen Grund. ---
+G="KettenprobeWorkoutUITests"
+TABELLE=$(log tabelle "| Probe | Gegenprobe |\n|---|---|\n| \`$G/testEins\` | rot |\n| \`$G/testZwei\` | grün: vergleicht nur Namen |\n| \`$G/testLeer\` | grün: |\n")
+# gegen_log <name> <test:ergebnis>...: Protokoll mit diesen Ergebnissen (passed, failed, skipped)
+gegen_log() {
+  local name="$1" t n=0 f=0 text="" faelle=""; shift
+  for t in "$@"; do
+    text="-[LeanHealthTimerUITests.$G ${t%%:*}]"; n=$((n+1))
+    if [ "${t##*:}" = failed ]; then f=$((f+1)); faelle="$faelle/x/Probe.swift:12: error: $text : XCTAssertEqual failed: 13 statt 12\n"; fi
+    faelle="${faelle}Test Case '$text' ${t##*:} (1.000 seconds).\n"
+  done
+  log "$name" "$faelle\t Executed $n tests, with $f failures (0 unexpected) in 9.0 (9.1) seconds\n** TEST $([ "$f" -gt 0 ] && echo FAILED || echo SUCCEEDED) **\n"
+}
+# gegen <name> <exit> <text> <filter> <log> [<ausgabe von run-uitests.sh>]: ganze Klassen haben hier ein Soll von 2
+gegen() {
+  local out ist
+  out=$(soll_tests() { [ "$1" != "$G" ] || echo 2; }; auswerten_gegenprobe "$5" "${6:-}" "$4" "$TABELLE" 2>&1); ist=$?
+  [ "$ist" -eq "$2" ] && printf '%s' "$out" | grep -qF -- "$3"
+  check "Gegenprobe, $1" $? "Exit $ist statt $2 oder „${3}“ fehlt in: $out"
+}
+ROT=$(gegen_log g1 testEins:failed testDrei:failed)
+gegen "alle rot" 0 "Ergebnis: BESTANDEN" "$G/" "$ROT"
+gegen "alle rot, die Liste nennt Probe und Befund" 0 "rot: $G/testEins (XCTAssertEqual failed: 13 statt 12)" "$G/" "$ROT"
+MIT_GRUND=$(gegen_log g2 testEins:failed testZwei:passed)
+gegen "grün mit Grund" 0 "grün mit Grund: $G/testZwei (vergleicht nur Namen)" "$G/" "$MIT_GRUND"
+gegen "grün mit Grund, die rote Liste steht daneben" 0 "rot: $G/testEins" "$G/" "$MIT_GRUND"
+gegen "grün, laut Tabelle aber rot" 1 "GRÜN OHNE GRUND: $G/testEins" "$G/" "$(gegen_log g3 testEins:passed testDrei:failed)"
+gegen "grün und nicht in der Tabelle" 1 "GRÜN OHNE GRUND: $G/testDrei" "$G/" "$(gegen_log g4 testEins:failed testDrei:passed)"
+gegen "grün mit leerem Grund" 1 "GRÜN OHNE GRUND: $G/testLeer" "$G/" "$(gegen_log g5 testEins:failed testLeer:passed)"
+gegen "weniger Tests als Soll" 1 "Soll 2, Ist 1" "$G/" "$(gegen_log g6 testEins:failed)"
+gegen "Einzeltest rot, ohne Soll" 0 "Ergebnis: BESTANDEN" "$G/testEins" "$(gegen_log g6 testEins:failed)"
+gegen "übersprungener Test" 1 "übersprungen" "$G/" "$(gegen_log g7 testEins:failed testDrei:skipped)"
+gegen "kein einziger Test" 1 "kein einziger Test" "$G/testEins" "$(log g8 "** TEST FAILED **\n")"
+gegen "stille Wiederholung" 1 "still wiederholt" "$G/" "$ROT" "$(log g9 "VERSUCH 2/2\n")"
+gegen "fehlendes Protokoll" 1 "kein Testprotokoll" "$G/" "$TMP/gibt-es-nicht"
+
+# Eigene Belege: Eine Gegenprobe überschreibt nie einen grünen Beleg, ein grüner Lauf löscht nie den einer Gegenprobe.
+for paar in "$G/:kettenprobe-workout-gegenprobe" "$G/testEins:kettenprobe-teil-gegenprobe"; do
+  ist=$(KETTE_GEGENPROBE=1 beleg_name "${paar%%:*}"); [ "$ist" = "${paar##*:}" ]; check "Belegname der Gegenprobe von „${paar%%:*}“" $? "ist „${ist}“"
+done
+ist=$(KETTE_GEGENPROBE=0 beleg_name "$G/"); [ "$ist" = kettenprobe-workout ]; check "Belegname ohne Gegenprobe bleibt" $? "ist „${ist}“"
+mkdir -p "$TMP/belege"
+for b in kettenprobe-workout kettenprobe-workout-gegenprobe; do for e in -dienst.log -lauf.log -xcuitest.log -video.log .mp4 -bilder.png; do : >"$TMP/belege/$b$e"; done; done
+belege_loeschen "$TMP/belege/kettenprobe-workout"
+ist=$(cd "$TMP/belege" && ls | tr '\n' ' ')
+[ "$ist" = "kettenprobe-workout-bilder.png kettenprobe-workout-gegenprobe-bilder.png kettenprobe-workout-gegenprobe-dienst.log kettenprobe-workout-gegenprobe-lauf.log kettenprobe-workout-gegenprobe-video.log kettenprobe-workout-gegenprobe-xcuitest.log kettenprobe-workout-gegenprobe.mp4 " ]
+check "ein neuer Lauf löscht nur die eigenen Protokolle" $? "übrig: $ist"
+# KETTE_WARTEN_MIN=0 ist selbst ungültig: So startet hier nie ein echter Lauf, auch wenn die Prüfung des Schalters fehlt.
+out=$(KETTE_WARTEN_MIN=0 KETTE_GEGENPROBE=ja "$SCRIPT" "$G/" 2>&1); [ $? -eq 2 ] && printf '%s' "$out" | grep -qF "KETTE_GEGENPROBE muss"
+check "unbekannter Wert von KETTE_GEGENPROBE endet mit 2" $? "$out"
 
 # Aufrufe, die 0 Tests ausführen würden, scheitern vor jeder Sperre und jedem Simulator.
 for aufruf in KettenprobeMeditationUITests test_ohne_klasse A/b/c; do
