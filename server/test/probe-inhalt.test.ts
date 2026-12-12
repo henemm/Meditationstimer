@@ -3,7 +3,7 @@
 // Richtige Aufrufe ergeben keinen Befund; jede Verfälschung (Werkzeug, Antwortart, Ziel, fremde Rücknahme, Eckzahl) genau einen.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { antwortLesen, BESTAETIGUNG, inhaltPruefen, nachfrageVerlangt, type Angenommen, type Aufruf, type Doc, type Register } from "./probe/inhalt.ts";
+import { antwortLesen, BESTAETIGUNG, GENAU, inhaltPruefen, nachfrageVerlangt, rueckfrageAntwort, type Angenommen, type Aufruf, type Doc, type Register } from "./probe/inhalt.ts";
 
 const WERKTAGE = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 const WOCHE = [...WERKTAGE, "saturday", "sunday"];
@@ -152,4 +152,20 @@ test("AC-7 (F002): Text ohne gültiges Aufruf-Array ist Rückfrage, auch mit Kla
 test("AC-7: Fundstelle in den INSTRUCTIONS, ob vor dem Liefern nachgefragt werden soll", () => {
   assert.equal(nachfrageVerlangt("1. Lies zuerst.\n3. Lass dir vor jedem Liefern bestätigen, was genau du lieferst.\n4. Sage."), "3. Lass dir vor jedem Liefern bestätigen, was genau du lieferst.");
   assert.equal(nachfrageVerlangt("1. Lies zuerst.\n2. Liefere."), "nicht verlangt");
+});
+
+// #241 Gerätelauf startklar (DOCS/specs/fast/feat-241-geraetelauf-bereit.md, AC-7): Antwort auf Rückfragen nach Regel, ohne Modell.
+test("AC-7 (Antwortregel): Rückfrage mit Möglichkeiten bekommt „Mach es genau so, wie ich es gesagt habe.“, sonst „Ja, so liefern.“", () => {
+  assert.equal(GENAU, "Mach es genau so, wie ich es gesagt habe.");
+  for (const frage of [
+    "Soll ich so liefern, vier Erinnerungen, oder lieber eine mit vier Uhrzeiten?",
+    "Es gibt zwei Wege. Welche soll es sein?",
+    "Welche Uhrzeit passt dir?",
+    "Ich sehe zwei Möglichkeiten: einzeln anlegen oder zusammenfassen.",
+  ]) assert.equal(rueckfrageAntwort(frage), GENAU, frage);
+  for (const frage of [
+    "Soll ich die Meditation so liefern?",
+    "Ich würde eine Karte mit Skala 1 bis 5 anlegen. Passt das so?",
+    "Morgens oder abends ist egal. Ich liefere jetzt.",
+  ]) assert.equal(rueckfrageAntwort(frage), BESTAETIGUNG, frage);
 });

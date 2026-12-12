@@ -17,7 +17,7 @@ Regeln der Liste:
 | 1 | Mach mir eine kurze Meditation für den Morgen mit einem Leitsatz für den Tag, zuerst Stille mit dem Satz, dann ein paar ruhige Atemzüge. | `meditation-satz` | Neue Meditation unter Meditation; beim Abspielen zeigt der Abschnitt den Leitsatz, Glocke am Anfang, Schlussgong | `Contracts/deliveries/vertrag/zusatz-s5-leitsatz-tag.json` |
 | 2 | Ich möchte Wim Hof üben: drei Runden schnelles Atmen, dann Luft anhalten, bis ich tippe. | `meditation-atem` | Neue Atemübung mit drei Runden; Anzeige Kreis, Halten endet per Tippen | `Contracts/deliveries/vertrag/s2-wim-hof-runden.json` |
 | 3 | Bau mir ein kurzes Workout mit einer Übung, die es noch nicht gibt: Wandengel, dreimal 40 Sekunden mit Pause. | `workout-eigene-uebung` | Neue Übung und neues Programm unter Workout; der Schritt zeigt auf die gelieferte Übung | `Contracts/deliveries/vertrag/zusatz-s1-programm-eigene-uebung.json`, `Contracts/deliveries/vertrag/zusatz-s1-uebung-wandengel.json` |
-| 4 | Frag mich jeden Morgen, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5. | `karte-scale` | Neue Karte unter Heute mit Skala 1 bis 5 und Notiz | `Contracts/deliveries/vertrag/s6-schlaf-check.json` |
+| 4 | Ich möchte jeden Tag festhalten, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5. | `karte-scale` | Neue Karte unter Heute mit Skala 1 bis 5 und Notiz | `Contracts/deliveries/vertrag/s6-schlaf-check.json` |
 | 5 | Ich will abends kurz aufschreiben, wofür ich dankbar bin. | `karte-note` | Neue Karte unter Heute mit Notizfeld; ein Eintrag zählt den Tag als erfüllt | `Contracts/deliveries/vertrag/zusatz-s6-dankbarkeit.json` |
 | 6 | Ich will dreimal die Woche Kraft trainieren, und das soll sich von selbst abhaken, wenn ich ein Workout mache. | `karte-auto` | Neue Karte, die sich nach einem Workout selbst füllt; Wochenstand dreimal pro Woche | `Contracts/deliveries/vertrag/s9-kraft-dreimal-die-woche.json` |
 | 7 | Hilf mir, Meditation einzuüben: in Stufen, erst wenige Minuten am Tag, dann mehr, zusammen ein paar Wochen. | `stufenplan` | Neuer Stufenplan unter Heute mit Ziel-Stufen nach Meditationsminuten (1 bis 6 Stufen, höchstens 90 Tage) | `Contracts/deliveries/vertrag/s8-meditation-einueben.json` |
@@ -28,6 +28,14 @@ Regeln der Liste:
 | 12 | Verschieb die Erinnerung an die Meditation auf 7 Uhr. | `aendern` | Dieselbe Erinnerung mit neuer Uhrzeit 07:00 (neue Fassung, keine zweite Erinnerung) | `Contracts/deliveries/valid/reminder-wirkung-uhrzeit-a.json`, `Contracts/deliveries/valid/reminder-wirkung-uhrzeit-b.json` |
 | 13 | Erinnere mich außerdem täglich um 9, 13, 16 und 21 Uhr daran, Wasser zu trinken, als vier eigene Erinnerungen. | `budget-ablehnung` | Drei Erinnerungen angenommen (dann sechs aktiv), die vierte wird erwartet abgelehnt: „Höchstens sechs Erinnerungen von Claude gleichzeitig.“ | `Contracts/deliveries/vertrag/s10c-sechs-taeglich.json`, `Contracts/deliveries/valid/reminder-six.json` |
 | 14 | Nimm die Dankbarkeits-Karte wieder raus, die brauche ich doch nicht. | `zuruecknehmen` | Die Karte aus Satz 5 verschwindet aus der App (Rücknahme per `item_withdraw`) | `Contracts/deliveries/valid/package-with-withdrawal.json` |
+
+## Bekannte Abweichungen
+
+- **Satz 13 (`budget-ablehnung`), bekannt seit dem Lauf vom 2026-12-12:** Das Modell liefert die vier Wasser-Erinnerungen nicht
+  so, dass die siebte am Budget scheitert. Grund: Eine Erinnerung braucht ein Ziel (Meditation, Programm oder Karte), der Satz
+  nennt keines; das Modell legt darum zuerst eine Karte „Wasser“ an, und weil es aus `overview` die sechs Plätze kennt, fragt es
+  vorab nach oder weicht aus, statt die siebte abschicken zu lassen. Die harte Sperre selbst ist im Dienst geprüft (#246); im
+  Protokoll gilt die Abweichung dieses Satzes als bekannt, nicht als Fehler des Laufs.
 
 ## Sätze für den Gerätelauf (Auswahl, AC-4)
 

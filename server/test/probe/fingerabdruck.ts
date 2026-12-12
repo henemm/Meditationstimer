@@ -2,7 +2,10 @@
 // {instructions, werkzeuge: [{name, description, inputSchema}] nach Name sortiert}. Dieselbe Rechnung für die lokale Beschreibung
 // (server/test/probe/auftraege.ts, Stand-Zeile des Protokolls) und für die im Gerätelauf über die Verbindung gelesene Liste.
 //
-// Aufruf: node server/test/probe/fingerabdruck.ts <datei.json>
+// Aufruf: node server/test/probe/fingerabdruck.ts <datei.json> [--vergleich [<wert>]]
+//   Ohne --vergleich: Ausgabe des Fingerabdrucks. Mit --vergleich (#241 Gerätelauf startklar, AC-2 bis AC-4): Vergleich mit <wert>
+//   bzw. ohne Wert mit dem Fingerabdruck der Stand-Zeile von DOCS/probe/protokoll-lokal.md. Exit 0 gleich („gleich: <wert>“),
+//   1 abweichend (beide Werte), 2 kaputte Eingabe (Datei fehlt, kein JSON, instructions/tools fehlen, keine Stand-Zeile, Wert kein sha256-Hex).
 //   Datei in der Form der Antwort von tools/list plus instructions: {"instructions": "…", "tools": [{name, description, inputSchema, …}]}
 //   (statt "tools" auch "werkzeuge"; weitere Felder der Werkzeuge zählen nicht). Ausgabe: der Fingerabdruck (64 Zeichen Hex).
 import { createHash } from "node:crypto";
@@ -41,11 +44,43 @@ export function beschreibungAusDatei(pfad: string): Beschreibung {
   return beschreibungAusJson(JSON.parse(readFileSync(pfad, "utf8")));
 }
 
+export const PROTOKOLL = resolve(import.meta.dirname, "../../../DOCS/probe/protokoll-lokal.md");
+const HEX = /^[0-9a-f]{64}$/;
+
+// Fingerabdruck aus der Stand-Zeile („- Stand: Code …, server/ …, Fingerabdruck <sha256>“) eines Protokolls.
+export function standWert(protokoll: string): string {
+  const zeile = protokoll.split("\n").find((z) => z.startsWith("- Stand:"));
+  const wert = zeile?.match(/Fingerabdruck ([0-9a-f]{64})\s*$/)?.[1];
+  if (!wert) throw new Error("keine Stand-Zeile mit Fingerabdruck im Protokoll");
+  return wert;
+}
+
+export type Vergleich = { code: 0 | 1 | 2; ausgabe: string };
+
+export function vergleichen(datei: string, wert?: string, protokoll = PROTOKOLL): Vergleich {
+  let soll: string, ist: string;
+  try {
+    soll = wert ?? standWert(readFileSync(protokoll, "utf8"));
+    if (!HEX.test(soll)) throw new Error(`Vergleichswert ist kein sha256 (64 Zeichen Hex): ${soll}`);
+    ist = fingerabdruck(beschreibungAusDatei(datei));
+  } catch (e) {
+    return { code: 2, ausgabe: `kaputte Eingabe: ${(e as Error).message}` };
+  }
+  if (ist === soll) return { code: 0, ausgabe: `gleich: ${ist}` };
+  return { code: 1, ausgabe: `abweichend: Datei ${ist}, erwartet ${soll}` };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
-  const datei = process.argv[2];
-  if (!datei) {
-    console.error("Aufruf: node server/test/probe/fingerabdruck.ts <datei.json>");
+  const [datei, schalter, wert] = process.argv.slice(2);
+  if (!datei || (schalter !== undefined && schalter !== "--vergleich")) {
+    console.error("Aufruf: node server/test/probe/fingerabdruck.ts <datei.json> [--vergleich [<wert>]]");
     process.exit(2);
   }
-  console.log(fingerabdruck(beschreibungAusDatei(datei)));
+  if (schalter === undefined) {
+    console.log(fingerabdruck(beschreibungAusDatei(datei)));
+  } else {
+    const { code, ausgabe } = vergleichen(datei, wert);
+    (code === 0 ? console.log : console.error)(ausgabe);
+    process.exit(code);
+  }
 }
