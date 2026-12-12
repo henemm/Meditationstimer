@@ -25,13 +25,13 @@ Tech Lead (D14) – #267 D4“ an #267. Diese Punkte sind erwartete Ergebnisse b
 
 ## Vorbedingungen
 
-Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 19:56 CET auf Code 544b885e93d0917462c87e0b17147eb422005c1f (ungesicherte Änderungen), mit D4 (27f2286); ohne Gerät und ohne
+Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 21:56 CET auf Code 91970e0006a67a53db57d57e06f34cb85ad60cc5, mit D4 (27f2286); ohne Gerät und ohne
 Hennings Konto, am Betrieb nur `GET /health` und `GET /oauth/auth` ohne Anmeldung. Ergebnis: alle erfüllt.
 
-- **Apple-Konto in Xcode:** vom Bau-Rechner MacBook Pro bestätigt (Quelle https://github.com/henemm/Meditationstimer/issues/241#issuecomment-7648424038, Archiv auf Stand 5a4966ae; seither App-Änderung D5b, Neubau vor dem Lauf); lokal nicht geprüft
-- **Archiv für das Gerät:** vom Bau-Rechner MacBook Pro bestätigt (Quelle https://github.com/henemm/Meditationstimer/issues/241#issuecomment-7648424038, Archiv auf Stand 5a4966ae; seither App-Änderung D5b, Neubau vor dem Lauf); kein lokales Archiv
+- **Apple-Konto in Xcode:** vom Bau-Rechner MacBook Pro bestätigt (Quelle Tech Lead, Archiv 3.2.0 (5) auf Stand 91970e00 neu gebaut am 2026-12-12 21:54 MEZ (ARCHIVE SUCCEEDED, enthält D5b und #294-Stand des Plans)); lokal nicht geprüft
+- **Archiv für das Gerät:** vom Bau-Rechner MacBook Pro bestätigt (Quelle Tech Lead, Archiv 3.2.0 (5) auf Stand 91970e00 neu gebaut am 2026-12-12 21:54 MEZ (ARCHIVE SUCCEEDED, enthält D5b und #294-Stand des Plans)); kein lokales Archiv
 - **Dienst im Betrieb:** `GET https://habits.henemm.com/health` → Status 200
-- **Anmeldung im Betrieb:** `GET https://habits.henemm.com/oauth/auth` ohne Konto → erfüllt: freier Port 61015 auf localhost und 127.0.0.1 → 303, vier Gegenproben → 400
+- **Anmeldung im Betrieb:** `GET https://habits.henemm.com/oauth/auth` ohne Konto → erfüllt: freier Port 55372 auf localhost und 127.0.0.1 → 303, vier Gegenproben → 400
 - **Anmeldung an der Verbindung:** beschrieben (Abschnitt „Anmeldung an der Verbindung“)
 
 ## Eingangsprüfung
