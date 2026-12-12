@@ -124,3 +124,4 @@ UI-Test: keine; es gibt keine sichtbare App-Änderung. Unit-Test: keiner, kein A
 ## Changelog
 
 - 2026-12-11: Initial spec created (Entscheidungen aus Analyse, PO-Entscheidung „Reste bleiben stehen“).
+- 2026-12-12: Hinweis zu Scope: `git diff 9528deb HEAD -- server/src` ist inzwischen nicht mehr leer (#274, #275 aus #267); dieser Workflow selbst ändert weder `server/src` noch den App-Ordner (nur `server/test/probe/`). Der Gerätelauf läuft auf dem dann ausgelieferten Stand.
