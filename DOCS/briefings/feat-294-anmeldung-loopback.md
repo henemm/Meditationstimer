@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/infra/dienst-anmeldung-loopback.md
-spec_sha256: 80ef8010cfe40bb4c8087876947f0350be6ba41c38864c70de41efe81068f0a3
-spec_frozen_sha256: b323a1fee58ea741c519bec9e621ffca914aeee5056298d577f54f3e36ea82e4
+spec_sha256: 3c4ed0fab11b1d9386725683cdf1f57105e6b2a630e0e3d693309a33c9b3beb0
+spec_frozen_sha256: ed49084713e9609c819c6279b92b24715c5ae585d1b26d53271aa81ec0aa3499
 ---
 
 # PO-Briefing: feat-294-anmeldung-loopback
@@ -12,11 +12,11 @@ spec_frozen_sha256: b323a1fee58ea741c519bec9e621ffca914aeee5056298d577f54f3e36ea
 
 ## Was gebaut wird
 
-Claude Code und Inspector können sich am Dienst anmelden, auch wenn sie einen freien lokalen Port für den Rücksprung nutzen.
+Claude Code und Inspector können sich am Dienst anmelden, auch wenn sie einen freien lokalen Port für den Rückweg nutzen.
 
 ## Definition of Done
 
-Im Betrieb liefert die Anmeldung mit freiem Port ohne Konto 303, Fremdadressen 400, und Inspector sowie Claude Code erreichen die Apple-Seite.
+Im Betrieb nimmt der Dienst den Rückweg ohne Konto an (303), lehnt Fremdadressen ab (400), und beide Programme erreichen die Apple-Seite.
 
 ## Wie geprüft wird
 
@@ -24,8 +24,8 @@ Automatische Tests und eine Messung im Betrieb belegen Annahme und Ablehnung; di
 
 ## Kritische Anmerkungen
 
-- Die beiden Praxisläufe (Inspector, Claude Code) sind nur manuell belegt; Claude Code könnte einen anderen Host senden.
-- Apple-Anmeldung bleibt ungeprüft; der Gerätelauf kann trotz Erfolg hier noch scheitern.
+- Betriebsmessung, Praxisläufe und Doku folgen erst nach der Übernahme; sie halten den Abschluss auf, nicht die Freigabe.
+- Claude Code könnte einen anderen Host senden; das zeigt erst der Praxislauf.
 
 ## Freigabe-Frage
 
