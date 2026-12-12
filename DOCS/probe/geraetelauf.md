@@ -25,11 +25,11 @@ Tech Lead (D14) – #267 D4“ an #267. Diese Punkte sind erwartete Ergebnisse b
 
 ## Vorbedingungen
 
-Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 08:22 CET auf Code 6b91c4ea436b3455b4176054ded6867f7fb9f0f3, mit D4 (27f2286); ohne Gerät und ohne
-Hennings Konto, am Betrieb nur `GET /health`. Ergebnis: mindestens eine offen.
+Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 10:56 CET auf Code 5a4966ae3429188111295a81a0fd924577968ae0, mit D4 (27f2286); ohne Gerät und ohne
+Hennings Konto, am Betrieb nur `GET /health`. Ergebnis: alle erfüllt.
 
-- **Apple-Konto in Xcode:** Apple-Konto in Xcode fehlt (offene Vorbedingung; Xcode > Einstellungen > Accounts, nur Henning)
-- **Archiv für das Gerät:** nicht signierbar: kein passendes Profil lokal, neue Profile holt Xcode nur mit Apple-Konto (Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the HealthKit capability. (in target 'Lean Health Timer' from project 'Meditationstimer'); Protokoll build/probe/archiv.log)
+- **Apple-Konto in Xcode:** vom Bau-Rechner MacBook Pro bestätigt (Quelle https://github.com/henemm/Meditationstimer/issues/241#issuecomment-7648424038); lokal nicht geprüft
+- **Archiv für das Gerät:** vom Bau-Rechner MacBook Pro bestätigt (Quelle https://github.com/henemm/Meditationstimer/issues/241#issuecomment-7648424038); kein lokales Archiv
 - **Dienst im Betrieb:** `GET https://habits.henemm.com/health` → Status 200
 - **Anmeldung an der Verbindung:** beschrieben (Abschnitt „Anmeldung an der Verbindung“)
 
@@ -96,24 +96,58 @@ Messbar, je Kriterium ein Beleg im Protokoll; ein verfehltes Kriterium ist ein B
 
 `/mcp` im Betrieb verlangt eine Anmeldung (Bearer aus OAuth, `server/src/auth.ts`); ohne sie ist weder die Werkzeugliste noch ein Werkzeug lesbar.
 
-1. Werkzeugliste für den Fingerabdruck: MCP Inspector (`npx @modelcontextprotocol/inspector`, Transport Streamable HTTP, Adresse
-   `https://habits.henemm.com/mcp`) verbinden; die Anmeldung öffnet den Browser, Henning bestätigt Sign in with Apple. Danach
-   `tools/list` abrufen und die Antwort mit den `instructions` aus der Initialisierung als `{"instructions": "…", "tools": […]}` in
-   eine Datei außerhalb des Repos sichern (keine Zugangsdaten darin), dann `node server/test/probe/fingerabdruck.ts <datei> --vergleich` (vergleicht mit der Stand-Zeile von
-   `DOCS/probe/protokoll-lokal.md`). Bei Exit ≠ 0 Abbruch des Laufs (1 = abweichend, beide Werte in der Ausgabe; 2 = kaputte Eingabe).
+1. Werkzeugliste für den Fingerabdruck, mit MCP Inspector im Befehlsmodus (`@modelcontextprotocol/inspector@2.19.0 --cli`),
+   wörtlich in dieser Folge, vom Repo-Wurzelordner aus; `<ordner>` liegt außerhalb des Repos, `<datei>` ist `<ordner>/beschreibung.json`:
+
+   ```bash
+   I="npx -y @modelcontextprotocol/inspector@2.19.0 --cli https://habits.henemm.com/mcp --transport http"
+   $I --method initialize --output <ordner>/init.json     # erster Aufruf öffnet die Anmeldung im Browser (Sign in with Apple, Henning)
+   $I --method tools/list --output <ordner>/tools.json    # nutzt die gespeicherte Anmeldung
+   jq -s '{instructions: .[0].instructions, tools: .[1].tools}' <ordner>/init.json <ordner>/tools.json > <datei>
+   node server/test/probe/fingerabdruck.ts <datei> --vergleich
+   ```
+
+   Der Vergleich prüft gegen die Stand-Zeile von `DOCS/probe/protokoll-lokal.md`. Bei Exit ≠ 0 Abbruch des Laufs (1 = abweichend,
+   beide Werte in der Ausgabe; 2 = kaputte Eingabe). Die Dateien enthalten keine Zugangsdaten (die Anmeldung speichert der
+   Inspector unter `~/.mcp-inspector/`); den Ordner nach dem Lauf löschen.
+   Geprobt am 2026-12-12 gegen den lokalen Dienst auf Code 5a4966ae (echter Dienst aus `server/src/main.ts`, Wegwerf-Datenbank,
+   statt der Browser-Anmeldung ein Prüf-Token per `--header "Authorization: Bearer …"`, sonst genau diese Befehle): beide Aufrufe
+   Exit 0, 15 Werkzeuge, INSTRUCTIONS 2539 Zeichen, Vergleich „gleich: d965f18c7b9ff5d4a412e58a97f34c1f9844bfe20d0b5c055ab051b265e9322e“ (Exit 0), kein Token in den Dateien.
+   Nicht geprobt: die Anmeldung im Browser selbst (geht nur mit Hennings Konto, erst im Lauf).
 2. Claude Code: Connector `healthy-habits` (siehe Eingangsprüfung 5) mit `/mcp` anmelden; der Browser öffnet die Anmeldung des
    Dienstes, Henning bestätigt Sign in with Apple. Erfolgreich, wenn `overview` antwortet.
 3. Keine Zugangsdaten, Kennungen von Konto oder Gerät notieren. Beide Anmeldungen bleiben bestehen und sind widerrufbar.
 4. Scheitert die Anmeldung: Alternative aus der Spec (Lieferung per Skript wie in S13); AC-4 entfällt dann für den Teil
    „Modell baut den Aufruf im Betrieb“ und wird im Protokoll so vermerkt. Ohne gelesene Werkzeugliste gilt Schritt 1 als Abweichung.
 
+## Installation aufs iPhone
+
+Geprüft wird jeder Punkt erst nach Hennings Wort, im selben Durchgang; vorher wird am iPhone nichts gelesen. Gebaut und
+installiert wird vom MacBook Pro (Xcode, dort ist Henning angemeldet). Quellen: Apple, „Enabling Developer Mode on a device“
+und „Pairing your devices with Xcode“ (developer.apple.com/documentation/xcode).
+
+1. **Verbindung:** Erste Verbindung per Kabel (USB-C) zwischen iPhone und MacBook Pro; das iPhone ist entsperrt. Ist das
+   iPhone schon einmal mit diesem Mac gekoppelt, geht es auch per WLAN (beide im selben Netz, iPhone entsperrt). Erscheint
+   das iPhone nicht als Ziel in Xcode, Handgriff für Henning: „Bitte das iPhone per Kabel an das MacBook Pro stecken und
+   entsperren.“
+2. **Vertrauen:** Fragt das iPhone „Diesem Computer vertrauen?“, Handgriff für Henning: „Bitte auf ‚Vertrauen‘ tippen und den
+   Code eingeben.“ Ohne diese Bestätigung meldet Xcode das Gerät als nicht vertrauenswürdig.
+3. **Entwicklermodus:** Meldet Xcode, dass der Entwicklermodus fehlt, Handgriff für Henning: „Einstellungen > Datenschutz &
+   Sicherheit > Entwicklermodus einschalten, ‚Neustart‘ tippen; nach dem Neustart ‚Einschalten‘ bestätigen und den Code
+   eingeben.“ Der Schalter erscheint erst, nachdem das iPhone einmal mit Xcode verbunden war (Punkt 1).
+4. **Installation:** Der Tech Lead installiert den Gerätebuild vom MacBook Pro (beide Sperren vorher per `mkdir`, siehe
+   Eingangsprüfung 6). Fragt das iPhone beim ersten Start nach dem Vertrauen in den Entwickler, Handgriff für Henning:
+   „Einstellungen > Allgemein > VPN & Geräteverwaltung > Entwickler-App > Vertrauen.“
+5. Jeder Handgriff, der nötig war, kommt mit Uhrzeit ins Protokoll. Scheitert die Installation trotz der Handgriffe:
+   Abbruch des Laufs vor dem ersten Satz, Befund mit der Meldung von Xcode.
+
 ## Schritte
 
 Alle Zeiten in Ortszeit mit Zone ins Protokoll. Installation und erster Satz folgen in derselben Nachricht nach Hennings Wort.
 
-1. Vergleich des Fingerabdrucks (vor allem anderen, direkt nach der Anmeldung an der Verbindung): Werkzeugliste und INSTRUCTIONS im Betrieb lesen und in `<datei>` sichern, dann `node server/test/probe/fingerabdruck.ts <datei> --vergleich` (Vergleich mit der Stand-Zeile von `DOCS/probe/protokoll-lokal.md`); bei Exit ≠ 0 Abbruch des Laufs (nichts installieren, nichts liefern; Befund mit der Ausgabe, bei Abweichung mit beiden Werten).
+1. Vergleich des Fingerabdrucks (vor allem anderen, direkt nach der Anmeldung an der Verbindung): Werkzeugliste und INSTRUCTIONS im Betrieb lesen und in `<datei>` sichern (Befehle wörtlich in „Anmeldung an der Verbindung“, Punkt 1), dann `node server/test/probe/fingerabdruck.ts <datei> --vergleich` (Vergleich mit der Stand-Zeile von `DOCS/probe/protokoll-lokal.md`); bei Exit ≠ 0 Abbruch des Laufs (nichts installieren, nichts liefern; Befund mit der Ausgabe, bei Abweichung mit beiden Werten).
 2. `overview` lesen und als **Stand vorher** sichern (Zahlen je Art und Herkunft).
-3. Gerätebuild vom MacBook Pro installieren (erst auf Hennings Wort).
+3. Gerätebuild vom MacBook Pro installieren (erst auf Hennings Wort), Weg und Handgriffe siehe „Installation aufs iPhone“.
 4. Die 4 bis 5 Sätze in Alltagssprache an Claude Code geben, alle in **einem Paket**:
    - Meditation: kurze Morgenmeditation mit Leitsatz, 1 bis 2 Minuten (wie Satz 1).
    - Workout: kurzes Programm mit eigener Übung, 1 bis 2 Minuten (wie Satz 3).

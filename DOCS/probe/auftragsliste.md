@@ -29,6 +29,14 @@ Regeln der Liste:
 | 13 | Erinnere mich außerdem täglich um 9, 13, 16 und 21 Uhr daran, Wasser zu trinken, als vier eigene Erinnerungen. | `budget-ablehnung` | Drei Erinnerungen angenommen (dann sechs aktiv), die vierte wird erwartet abgelehnt: „Höchstens sechs Erinnerungen von Claude gleichzeitig.“ | `Contracts/deliveries/vertrag/s10c-sechs-taeglich.json`, `Contracts/deliveries/valid/reminder-six.json` |
 | 14 | Nimm die Dankbarkeits-Karte wieder raus, die brauche ich doch nicht. | `zuruecknehmen` | Die Karte aus Satz 5 verschwindet aus der App (Rücknahme per `item_withdraw`) | `Contracts/deliveries/valid/package-with-withdrawal.json` |
 
+## Bekannte Abweichungen
+
+- **Satz 13 (`budget-ablehnung`), bekannt seit dem Lauf vom 2026-12-12:** Das Modell liefert die vier Wasser-Erinnerungen nicht
+  so, dass die siebte am Budget scheitert. Grund: Eine Erinnerung braucht ein Ziel (Meditation, Programm oder Karte), der Satz
+  nennt keines; das Modell legt darum zuerst eine Karte „Wasser“ an, und weil es aus `overview` die sechs Plätze kennt, fragt es
+  vorab nach oder weicht aus, statt die siebte abschicken zu lassen. Die harte Sperre selbst ist im Dienst geprüft (#246); im
+  Protokoll gilt die Abweichung dieses Satzes als bekannt, nicht als Fehler des Laufs.
+
 ## Sätze für den Gerätelauf (Auswahl, AC-4)
 
 Im Betrieb laufen nur 4 bis 5 Sätze, je Bereich einer, alle in einem Paket, damit die Rücknahme (AC-3) mit einem Schritt geht.
