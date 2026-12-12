@@ -152,7 +152,7 @@ Workflows als individuelle JSON-Dateien in `.claude/workflows/`.
 
 ### Sprache in UI-Tests (#229, AC-17)
 
-UI-Tests erzwingen keine Sprache und suchen nie über festen Text (Prüfung `Tests/release/test-234-sprache.sh`). Knöpfe findet man über Kennungen (z. B. `atem.row.<Name>.start`, `atem.session.end`, `atem.editor.save|cancel|delete|deleteConfirm`, `workout.setEditor.delete|deleteConfirm`, `reminder.delete|deleteConfirm`). Wird ein sichtbarer Text selbst geprüft, kommt der erwartete Wortlaut aus `UITestCatalog.text(<Schlüssel>, …)` (liest `Localizable.xcstrings` in der Sprache des Simulators, scheitert bei fehlender Übersetzung).
+UI-Tests erzwingen keine Sprache und suchen nie über festen Text (Prüfung `Tests/release/test-234-sprache.sh`). Knöpfe findet man über Kennungen (z. B. `atem.row.<Name>.start`, `atem.session.end`, `atem.editor.save|cancel|delete|deleteConfirm`, `workout.setEditor.delete|deleteConfirm`, `reminder.delete|deleteConfirm`). Wird ein sichtbarer Text selbst geprüft, kommt der erwartete Wortlaut aus `UITestCatalog.text(<Schlüssel>, …)` (liest `Localizable.xcstrings` in der Sprache des Simulators, scheitert bei fehlender Übersetzung). Das Skript erkennt auch `label IN` als Text-Prädikat. Handgeschriebene Lieferungen in `ClaudeSpeichernUITests.swift` und `KetteMeditationHilfe.swift` meldet `Tests/release/test-229-6-paare.sh` (nur namentliche Ausnahmen mit Grund); Beispielpaare aus `Contracts/deliveries/` sind der Normalfall (#229 Runde 6).
 
 ### Health-Fenster in UI-Tests
 
