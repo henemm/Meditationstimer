@@ -1,7 +1,8 @@
 # Plan des Gerätelaufs (#241, S14)
 
 Spec: `DOCS/specs/features/feature-241-probe-im-betrieb.md` (AC-3, AC-4, AC-5, AC-8), Nachträge
-`DOCS/specs/fast/feat-241-nachtraege.md` (AC-5, AC-6). Protokoll nach
+`DOCS/specs/fast/feat-241-nachtraege.md` (AC-5, AC-6), Gerätelauf startklar `DOCS/specs/fast/feat-241-geraetelauf-bereit.md`
+(AC-1, AC-5, AC-6). Protokoll nach
 `DOCS/probe/protokoll-vorlage.md`. Sätze nach `DOCS/probe/auftragsliste.md`.
 
 Harte Grenzen (gelten für jeden Schritt):
@@ -43,9 +44,12 @@ Alle Punkte müssen erfüllt sein, bevor Henning gefragt wird. Fehlt einer, blei
 2. Lokaler Lauf `Scripts/probe-auftraege.sh` liegt vor: jeder Satz der Auftragsliste mit Aufruf und Ergebnis im Protokoll, Budget-Satz als erwartete Ablehnung (AC-2).
 3. Dienst-Stand: `/health` antwortet, Image-Kennzeichen notiert. Direkt vor dem Lauf erneut prüfen (der Dienst kann mit D4/D5 neu ausgerollt sein).
    Die Stand-Zeile des lokalen Protokolls (`DOCS/probe/protokoll-lokal.md`, erste Zeile nach dem Titel) nennt den Fingerabdruck,
-   gegen den Schritt 1 den Betrieb prüft.
-4. Gerätebuild gebaut und Signatur geprüft (vor Hennings Wort, ohne Gerät): `Scripts/probe-vorbedingungen.sh`, Ergebnis im
-   Abschnitt Vorbedingungen. Installation folgt erst nach seinem Wort.
+   gegen den Schritt 1 den Betrieb prüft. Ein Stand: Stand = letzter Commit mit Code; ein Doku-Commit darauf ohne Codeänderung ist
+   derselbe Stand. Stand-Zeile und Abschnitt Vorbedingungen nennen denselben Code-Commit (geprüft in `Tests/release/test-241-probe.sh`).
+4. Bau und Installation des Gerätebuilds vom MacBook Pro, die Installation erst auf Hennings Wort (dort ist Henning in Xcode
+   angemeldet, der Probebau des Tech Leads ist dort gelungen). Die Vorbedingungen prüft der iMac mit
+   `PROBE_BAU_RECHNER="MacBook Pro" PROBE_BAU_QUELLE="<Fundstelle der Bestätigung>" Scripts/probe-vorbedingungen.sh`
+   (Apple-Konto und Archiv „vom Bau-Rechner bestätigt“, kein lokales Archiv), Ergebnis im Abschnitt Vorbedingungen.
 5. Connector vorbereitet: `claude mcp add --transport http healthy-habits https://habits.henemm.com/mcp` (Anmeldung erst im Lauf).
 6. Sperren: `Scripts/probe-auftraege.sh` und `Scripts/kettenprobe.sh` nehmen die rechnerweiten Sperren `/tmp/heavy-build.lock` und `/tmp/loose-ends-testlauf.lock` selbst und lösen sie am Ende; dort nichts von Hand nehmen. Nur schwere Schritte ohne eigenes Skript (Gerätebuild mit `xcodebuild`) nehmen beide Sperren vorher von Hand per `mkdir` und lösen sie danach per `rmdir`, nachrangig hinter #267.
 
@@ -95,7 +99,8 @@ Messbar, je Kriterium ein Beleg im Protokoll; ein verfehltes Kriterium ist ein B
 1. Werkzeugliste für den Fingerabdruck: MCP Inspector (`npx @modelcontextprotocol/inspector`, Transport Streamable HTTP, Adresse
    `https://habits.henemm.com/mcp`) verbinden; die Anmeldung öffnet den Browser, Henning bestätigt Sign in with Apple. Danach
    `tools/list` abrufen und die Antwort mit den `instructions` aus der Initialisierung als `{"instructions": "…", "tools": […]}` in
-   eine Datei außerhalb des Repos sichern (keine Zugangsdaten darin), dann `node server/test/probe/fingerabdruck.ts <datei>`.
+   eine Datei außerhalb des Repos sichern (keine Zugangsdaten darin), dann `node server/test/probe/fingerabdruck.ts <datei> --vergleich` (vergleicht mit der Stand-Zeile von
+   `DOCS/probe/protokoll-lokal.md`). Bei Exit ≠ 0 Abbruch des Laufs (1 = abweichend, beide Werte in der Ausgabe; 2 = kaputte Eingabe).
 2. Claude Code: Connector `healthy-habits` (siehe Eingangsprüfung 5) mit `/mcp` anmelden; der Browser öffnet die Anmeldung des
    Dienstes, Henning bestätigt Sign in with Apple. Erfolgreich, wenn `overview` antwortet.
 3. Keine Zugangsdaten, Kennungen von Konto oder Gerät notieren. Beide Anmeldungen bleiben bestehen und sind widerrufbar.
@@ -106,13 +111,13 @@ Messbar, je Kriterium ein Beleg im Protokoll; ein verfehltes Kriterium ist ein B
 
 Alle Zeiten in Ortszeit mit Zone ins Protokoll. Installation und erster Satz folgen in derselben Nachricht nach Hennings Wort.
 
-1. Vergleich des Fingerabdrucks (vor allem anderen, direkt nach der Anmeldung an der Verbindung): Werkzeugliste und INSTRUCTIONS im Betrieb lesen, Fingerabdruck mit `server/test/probe/fingerabdruck.ts` bilden und mit der Stand-Zeile von `DOCS/probe/protokoll-lokal.md` vergleichen; bei Abweichung Abbruch des Laufs (nichts installieren, nichts liefern; Befund mit beiden Werten).
+1. Vergleich des Fingerabdrucks (vor allem anderen, direkt nach der Anmeldung an der Verbindung): Werkzeugliste und INSTRUCTIONS im Betrieb lesen und in `<datei>` sichern, dann `node server/test/probe/fingerabdruck.ts <datei> --vergleich` (Vergleich mit der Stand-Zeile von `DOCS/probe/protokoll-lokal.md`); bei Exit ≠ 0 Abbruch des Laufs (nichts installieren, nichts liefern; Befund mit der Ausgabe, bei Abweichung mit beiden Werten).
 2. `overview` lesen und als **Stand vorher** sichern (Zahlen je Art und Herkunft).
-3. Gerätebuild installieren (das Archiv aus den Vorbedingungen).
+3. Gerätebuild vom MacBook Pro installieren (erst auf Hennings Wort).
 4. Die 4 bis 5 Sätze in Alltagssprache an Claude Code geben, alle in **einem Paket**:
    - Meditation: kurze Morgenmeditation mit Leitsatz, 1 bis 2 Minuten (wie Satz 1).
    - Workout: kurzes Programm mit eigener Übung, 1 bis 2 Minuten (wie Satz 3).
-   - Karte: Schlaf-Frage mit Skala 1 bis 5 (wie Satz 4).
+   - Karte: „Ich möchte jeden Tag festhalten, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5.“ (Satz 4).
    - Erinnerung: an die Meditation, Uhrzeit wenige Minuten nach dem Lauf (wie Satz 9).
    - Zurücknehmen: kommt als letzter Satz in der Rücknahme (siehe Rücknahme).
 5. Je Lieferung `delivery_status` bis „ist in der App“ (AC-5); die Lieferungen erscheinen ohne Zutun.

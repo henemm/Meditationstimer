@@ -75,6 +75,16 @@
 #          Dienst, Anmeldung) und „## Anmeldung an der Verbindung“.
 #    AC-7  „bereits bestätigt“ fehlt in auftraege.ts; Rückfrage-Pfad (BESTAETIGUNG „Ja, so liefern.“, Zug „Rückfrage“);
 #          Protokoll mit „- **Rückfrage:**“ je Satz und Kopfzeile „Nachfragen laut INSTRUCTIONS“; Vorlage mit Stand und Rückfrage.
+#
+# 6) Gerätelauf startklar (DOCS/specs/fast/feat-241-geraetelauf-bereit.md, AC-1, AC-5, AC-6, AC-9)
+#    AC-1  Scripts/probe-vorbedingungen.sh mit PROBE_BAU_RECHNER/PROBE_BAU_QUELLE (Attrappe: Kopie in einem Wegwerf-Repo, curl,
+#          xcodebuild, defaults als Attrappen im PATH, kein Netz, kein Bau): Apple-Konto und Archiv „vom Bau-Rechner … bestätigt
+#          (Quelle …)“, kein xcodebuild; Plan nennt Bau und Installation vom MacBook Pro, Installation erst auf Hennings Wort.
+#    AC-5  Schritt 1 und „## Anmeldung an der Verbindung“ nennen `node server/test/probe/fingerabdruck.ts <datei> --vergleich`
+#          wörtlich mit Abbruch bei Exit ≠ 0.
+#    AC-6  Satz 4 neu in Auftragsliste und Plan; alter Wortlaut nur noch in alten Protokollen, Specs, Kontext, Artefakten.
+#    AC-9  Stand-Zeile und Vorbedingungen nennen denselben Code-Commit C, zwischen C und HEAD nur DOCS/probe/. Pflicht, sobald
+#          die Vorbedingungen „vom Bau-Rechner“ nennen (Nachlieferung) oder PROBE_EIN_STAND=pflicht; vorher nur HINWEIS.
 # ---------------------------------------------------------------------------------------------------------------------
 set -u
 cd "$(dirname "$0")/../.." || exit 1
@@ -374,7 +384,7 @@ nachtrag_rueckfrage() {
   hat_nicht "AC-7: Aufforderung ohne „bereits bestätigt“" "bereits bestätigt" "$a"
   hat "AC-7: Rückfrage-Pfad in inhalt.ts" '"rueckfrage"' "$i"
   hat "AC-7: Bestätigung „Ja, so liefern.“" 'BESTAETIGUNG = "Ja, so liefern."' "$i"
-  hat "AC-7: auftraege.ts antwortet mit der Bestätigung" "BESTAETIGUNG" "$a"
+  hat "AC-7: auftraege.ts antwortet nach der Antwortregel" "rueckfrageAntwort(" "$a"
   hat "AC-7: auftraege.ts zählt den Zug „Rückfrage“" "Rückfrage" "$a"
   hat "AC-7: Protokollkopf nennt Nachfragen laut INSTRUCTIONS" "- Nachfragen laut INSTRUCTIONS:" "$p"
   saetze="$(grep -c '^### Satz ' "$p")"
@@ -383,11 +393,97 @@ nachtrag_rueckfrage() {
   for k in "- Stand:" "- **Rückfrage:**"; do hat "AC-1/AC-7: Vorlage nennt „${k}“" "$k" DOCS/probe/protokoll-vorlage.md; done
 }
 
+# AC-1: Vorbedingungen mit Bau-Rechner in einer Attrappe (Wegwerf-Repo, Attrappen für curl, xcodebuild, defaults; kein Netz).
+bereit_bau_rechner() {
+  local tmp out teil
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/test-241-bau.XXXXXX")" || { fail "AC-1: Wegwerf-Ordner"; return; }
+  mkdir -p "$tmp/repo/Scripts" "$tmp/repo/DOCS/probe" "$tmp/bin"
+  cp Scripts/probe-vorbedingungen.sh "$tmp/repo/Scripts/"
+  cp DOCS/probe/geraetelauf.md "$tmp/repo/DOCS/probe/"
+  printf '#!/bin/sh\nprintf 200\n' >"$tmp/bin/curl"
+  printf '#!/bin/sh\ntouch "%s/xcodebuild-gerufen"\nexit 1\n' "$tmp" >"$tmp/bin/xcodebuild"
+  printf '#!/bin/sh\ntouch "%s/defaults-gerufen"\nexit 1\n' "$tmp" >"$tmp/bin/defaults"
+  chmod +x "$tmp/bin/"*
+  (cd "$tmp/repo" && git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm t) >/dev/null 2>&1
+  out="$(PATH="$tmp/bin:$PATH" PROBE_BAU_RECHNER="MacBook Pro" PROBE_BAU_QUELLE="Issue-Kommentar #241" bash "$tmp/repo/Scripts/probe-vorbedingungen.sh" 2>&1)"
+  teil="$(abschnitt Vorbedingungen "$tmp/repo/DOCS/probe/geraetelauf.md")"
+  for k in "Apple-Konto" "Archiv"; do
+    if printf '%s\n' "$teil" | grep "^- \*\*$k" | grep -qF "vom Bau-Rechner MacBook Pro bestätigt (Quelle Issue-Kommentar #241)"; then
+      ok "AC-1: $k vom Bau-Rechner bestätigt, mit Quelle"
+    else
+      fail "AC-1: $k nicht als vom Bau-Rechner bestätigt: $(printf '%s\n' "$teil" | grep "^- \*\*$k")"
+    fi
+    if printf '%s\n' "$teil" | grep "^- \*\*$k" | grep -qE "fehlt|offen|nicht signierbar|nicht gebaut"; then fail "AC-1: $k gilt als offen"; else ok "AC-1: $k nicht offen"; fi
+  done
+  if [ -e "$tmp/xcodebuild-gerufen" ]; then fail "AC-1: mit Bau-Rechner wurde xcodebuild gerufen"; else ok "AC-1: mit Bau-Rechner kein lokales Archiv"; fi
+  if [ -e "$tmp/defaults-gerufen" ]; then fail "AC-1: mit Bau-Rechner wurde das lokale Konto gelesen"; else ok "AC-1: mit Bau-Rechner keine lokale Kontoprüfung"; fi
+  [ -n "$teil" ] || echo "  Ausgabe: $out"
+  rm -rf "$tmp"
+  hat "AC-1: ohne Angabe bleibt die lokale Prüfung (Konto)" "Apple-Konto in Xcode fehlt" Scripts/probe-vorbedingungen.sh
+  hat "AC-1: ohne Angabe bleibt die lokale Prüfung (Archiv)" "xcodebuild -project" Scripts/probe-vorbedingungen.sh
+  if abschnitt Eingangsprüfung DOCS/probe/geraetelauf.md | grep -F "MacBook Pro" | grep -F "Installation" | grep -qF "erst auf Hennings Wort"; then
+    ok "AC-1: Plan nennt Bau und Installation vom MacBook Pro, Installation erst auf Hennings Wort"
+  else
+    fail "AC-1: Eingangsprüfung nennt Bau und Installation vom MacBook Pro (Installation erst auf Hennings Wort) nicht"
+  fi
+}
+
+# AC-5: Schritt 1 und Anmeldung nennen den Vergleichsbefehl wörtlich, mit Abbruch bei Exit ≠ 0.
+bereit_vergleich() {
+  local plan="DOCS/probe/geraetelauf.md" befehl='node server/test/probe/fingerabdruck.ts <datei> --vergleich' erster anm
+  erster="$(abschnitt Schritte "$plan" | grep -E '^1\. ' | head -n 1)"
+  anm="$(abschnitt "Anmeldung an der Verbindung" "$plan")"
+  for teil in "Schritt 1:$erster" "Anmeldung:$anm"; do
+    if printf '%s\n' "${teil#*:}" | grep -qF -- "$befehl" && printf '%s\n' "${teil#*:}" | grep -qF "Exit ≠ 0" && printf '%s\n' "${teil#*:}" | grep -qF "Abbruch"; then
+      ok "AC-5: ${teil%%:*} ruft den Vergleichsbefehl, Abbruch bei Exit ≠ 0"
+    else
+      fail "AC-5: ${teil%%:*} nennt \`$befehl\` mit Abbruch bei Exit ≠ 0 nicht"
+    fi
+  done
+}
+
+# AC-6: Satz 4 neu; der alte Wortlaut (hier zerlegt, damit diese Datei ihn nicht enthält) nur in alten Protokollen/Specs.
+bereit_satz4() {
+  local neu="Ich möchte jeden Tag festhalten, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5." alt treffer
+  alt="Frag mich jeden Morgen, wie gut ich"" geschlafen habe"
+  if grep -qF "| 4 | $neu |" DOCS/probe/auftragsliste.md; then ok "AC-6: Satz 4 neu in der Auftragsliste"; else fail "AC-6: Satz 4 neu fehlt in der Auftragsliste"; fi
+  hat "AC-6: Satz 4 neu im Geräteplan" "$neu" DOCS/probe/geraetelauf.md
+  treffer="$(git grep -lF --untracked -- "$alt" -- . ':(exclude)DOCS/specs' ':(exclude)DOCS/context' ':(exclude)DOCS/briefings' \
+    ':(exclude)DOCS/artifacts' ':(exclude)DOCS/probe/protokoll-lokal.md' ':(exclude).claude' 2>/dev/null)"
+  if [ -z "$treffer" ]; then ok "AC-6: alter Wortlaut von Satz 4 nur in alten Protokollen und Specs"; else fail "AC-6: alter Wortlaut von Satz 4 noch in: $(echo $treffer)"; fi
+}
+
+# AC-9: ein Stand. Vor der Nachlieferung nur Hinweis (keine OK/FAIL-Zeile), danach Pflicht.
+bereit_ein_stand() {
+  local plan="DOCS/probe/geraetelauf.md" stand vor pflicht=nein grund="" fremd
+  abschnitt Vorbedingungen "$plan" | grep -qF "vom Bau-Rechner" && pflicht=ja
+  [ "${PROBE_EIN_STAND:-}" = pflicht ] && pflicht=ja
+  stand="$(grep -m 1 '^- Stand: Code ' DOCS/probe/protokoll-lokal.md | grep -oE '[0-9a-f]{40}' | head -n 1)"
+  vor="$(abschnitt Vorbedingungen "$plan" | grep -oE 'auf Code [0-9a-f]{40}' | head -n 1 | cut -c10-)"
+  if [ -z "$stand" ] || [ -z "$vor" ]; then grund="Stand-Zeile (${stand:-fehlt}) oder Vorbedingungen (${vor:-fehlt}) ohne Code-Commit"
+  elif [ "$stand" != "$vor" ]; then grund="Stand-Zeile nennt $stand, Vorbedingungen nennen $vor"
+  elif ! fremd="$(git diff --name-only "$stand" HEAD 2>/dev/null)"; then grund="Code-Commit $stand nicht im Repo"
+  elif [ -n "$(printf '%s\n' "$fremd" | grep -v '^$' | grep -v '^DOCS/probe/')" ]; then
+    grund="zwischen $stand und HEAD auch außerhalb DOCS/probe/: $(printf '%s\n' "$fremd" | grep -v '^DOCS/probe/' | head -n 5 | tr '\n' ' ')"
+  fi
+  if [ -z "$grund" ]; then ok "AC-9: ein Stand ($stand), danach nur DOCS/probe/"
+  elif [ "$pflicht" = ja ]; then fail "AC-9: kein einheitlicher Stand: $grund"
+  else echo "HINWEIS AC-9 (Pflicht erst nach der Nachlieferung): $grund"; fi
+}
+
+geraetelauf_bereit() {
+  bereit_bau_rechner
+  bereit_vergleich
+  bereit_satz4
+  bereit_ein_stand
+}
+
 nachtraege() {
   nachtrag_stand
   nachtrag_plan
   nachtrag_vorbedingungen
   nachtrag_rueckfrage
+  geraetelauf_bereit
 }
 
 case "${1:-}" in

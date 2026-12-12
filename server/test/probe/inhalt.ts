@@ -174,6 +174,13 @@ function workoutEckzahlen(angenommen: Angenommen[]): string[] {
 // oder einem offensichtlichen, aber kaputten Aufrufversuch (beginnt mit „[{“ bzw. „[]“, auch im Codeblock, oder enthält "arguments":).
 export type Antwort = { art: "aufrufe"; aufrufe: Aufruf[] } | { art: "rueckfrage"; frage: string } | { art: "unlesbar" };
 export const BESTAETIGUNG = "Ja, so liefern.";
+// Antwort der Probe auf eine Rückfrage (#241 Gerätelauf startklar, AC-7), nach Regel, ohne Modell: bietet die Frage Möglichkeiten
+// an („ oder “ zusammen mit „?“, oder „Welche“, oder „Möglichkeit“), dann GENAU, sonst BESTAETIGUNG.
+export const GENAU = "Mach es genau so, wie ich es gesagt habe.";
+export function rueckfrageAntwort(frage: string): string {
+  const auswahl = (frage.includes(" oder ") && frage.includes("?")) || frage.includes("Welche") || frage.includes("Möglichkeit");
+  return auswahl ? GENAU : BESTAETIGUNG;
+}
 const VERSUCH = [/^(```(?:json)?\s*)?\[\s*[{\]]/, /"arguments"\s*:/];
 
 export function antwortLesen(roh: string, ok: boolean, leerErlaubt: boolean): Antwort {
