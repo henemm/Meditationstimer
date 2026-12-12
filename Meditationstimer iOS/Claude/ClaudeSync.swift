@@ -70,10 +70,11 @@ import SwiftData
         let input = TranscriptBuilder.readCurrent(defaults: defaults)
         guard !input.unreadable else { return .done }
         let habits = trackers(), plans = ClaudeStore.loadChallenges(from: defaults), stamp = nextStamp(now)
+        let ended = ClaudeStore.loadEndedChallenges(from: defaults)   // #267 D5: beendete Plaene
         func transcript(withoutHabits: Bool) -> Data {
             TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises, log: input.log,
                                     diary: input.diary, streaks: input.streaks, trackers: habits, challenges: plans,
-                                    minutes: minutes, withoutHabits: withoutHabits, now: stamp)
+                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, now: stamp)
         }
         let first = transcript(withoutHabits: false), bare = transcript(withoutHabits: true)   // beide vor der Pause beim Senden
         do {
@@ -111,7 +112,8 @@ import SwiftData
 
     /// Fruehester Tag aus Stufenplaenen und Karten; ohne Pause und nur als Wert, damit kein `Tracker` das Laden ueberdauert.
     private func firstMinuteDay(now: Date, calendar: Calendar) -> Date? {
-        let plans = HabitTranscript.reportable(ClaudeStore.loadChallenges(from: defaults), now: now, calendar: calendar)
+        let ended = ClaudeStore.loadEndedChallenges(from: defaults).map(\.challenge)   // D5: auch beendete Plaene brauchen Minuten
+        let plans = HabitTranscript.reportable(ClaudeStore.loadChallenges(from: defaults) + ended, now: now, calendar: calendar)
         return [HabitSourceLoader.firstMinuteDay(plans, today: now, calendar: calendar),
                 HabitTranscript.firstMinuteDay(trackers() ?? [], now: now, calendar: calendar)].compactMap { $0 }.min()
     }
