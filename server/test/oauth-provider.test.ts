@@ -635,3 +635,115 @@ test("oauth-provider: abhaengigkeit exakt gepinnt", () => {
   assert.equal(manifest.devDependencies?.["@types/oidc-provider"], "9.13.1");
   assert.equal(manifest.dependencies?.["@types/oidc-provider"], undefined, "Typen nur als Dev-Abhängigkeit");
 });
+
+// #294: Claude Code and the MCP Inspector listen on a free loopback port; their documents list the address without a port
+// and name no application_type. Such pure loopback clients count as native (RFC 8252 §7.3), so only the port is ignored.
+const CC = "https://claude.ai/oauth/claude-code-client-metadata";
+const V6 = "https://claude.ai/oauth/loopback-v6";
+const MIXED = "https://claude.ai/oauth/loopback-gemischt";
+const WEB = "https://claude.ai/oauth/loopback-web";
+const NATIVE = { grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], token_endpoint_auth_method: "none" };
+const loopbackDocs = () => cimd({
+  [CC]: { client_id: CC, client_name: "Claude Code", client_uri: "https://claude.ai",
+    redirect_uris: ["http://localhost/callback", "http://127.0.0.1/callback"], ...NATIVE },
+  [V6]: { client_id: V6, redirect_uris: ["http://[::1]/callback"], ...NATIVE },
+  [MIXED]: { client_id: MIXED, redirect_uris: ["https://evil.example/cb", "http://localhost/cb"], ...NATIVE },
+  [WEB]: { client_id: WEB, application_type: "web", redirect_uris: ["http://localhost/callback"], ...NATIVE },
+});
+const freePort = () => 20000 + Math.floor(Math.random() * 40000);
+const summary = (trail: Trail) => trail.steps.map((s) => `${s.status} ${s.headers.location ?? s.body.slice(0, 120)}`).join(" | ");
+
+// Accepted: the flow leaves the service towards the login (303) and in the end returns to exactly this address.
+async function assertAccepted(url: string, clientId: string, redirect: string, name: string) {
+  const { challenge } = pkce();
+  const trail = await drive(url, authQuery({ client_id: clientId, redirect_uri: redirect, code_challenge: challenge }));
+  assert.doesNotMatch(trail.last.body, /invalid_redirect_uri/, `${name}: ${summary(trail)}`);
+  assert.equal(trail.steps[0].status, 303, `${name}: erster Schritt ${summary(trail)}`);
+  assert.ok(trail.callback?.href.startsWith(redirect), `${name}: kein Rücksprung an ${redirect}: ${summary(trail)}`);
+  assert.ok(trail.callback!.searchParams.get("code"), `${name}: kein Code: ${trail.callback?.href}`);
+}
+async function assertRefused(url: string, clientId: string, redirect: string, name: string) {
+  const { challenge } = pkce();
+  const trail = await drive(url, authQuery({ client_id: clientId, redirect_uri: redirect, code_challenge: challenge }));
+  assert.equal(trail.callback, undefined, `${name}: Rücksprung nach ${trail.callback?.href}`);
+  assert.equal(trail.last.status, 400, `${name}: ${summary(trail)}`);
+  assert.match(trail.last.body, /invalid_redirect_uri/, `${name}: ${trail.last.body.slice(0, 160)}`);
+}
+
+test("oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1])", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  await assertAccepted(running.url, CC, `http://localhost:${freePort()}/callback`, "localhost");
+  await assertAccepted(running.url, CC, `http://127.0.0.1:${freePort()}/callback`, "127.0.0.1");
+  await assertAccepted(running.url, V6, `http://[::1]:${freePort()}/callback`, "[::1]");
+  await assertAccepted(running.url, CC, "http://127.0.0.1/callback", "ohne Port wie registriert");
+});
+
+test("oauth-provider: loopback-port gegenproben abgelehnt", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  const port = freePort();
+  const cases: [string, string][] = [
+    ["anderer Pfad", `http://127.0.0.1:${port}/anders`],
+    ["Pfad mit Zusatz", `http://127.0.0.1:${port}/callback/x`],
+    ["Fremdhost https", "https://evil.example/callback"],
+    ["localhost.evil.example", `http://localhost.evil.example:${port}/callback`],
+    ["Userinfo vor Fremdhost", `http://127.0.0.1@evil.example:${port}/callback`],
+    ["https auf Loopback", `https://127.0.0.1:${port}/callback`],
+    ["Query angehängt", `http://127.0.0.1:${port}/callback?x=1`],
+    ["anderer Loopback-Host als registriert", `http://[::1]:${port}/callback`],
+  ];
+  for (const [name, redirect] of cases) await assertRefused(running.url, CC, redirect, name);
+});
+
+test("oauth-provider: loopback-port gemischtes dokument bleibt web", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  await assertRefused(running.url, MIXED, `http://localhost:${freePort()}/cb`, "gemischt mit Port");
+  await assertAccepted(running.url, MIXED, "http://localhost/cb", "gemischt exakt");
+});
+
+test("oauth-provider: loopback-port claude.ai-web-client unverändert", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  await assertAccepted(running.url, CID, CB, "claude.ai");
+  await assertRefused(running.url, CID, "https://claude.ai:8443/api/mcp/auth_callback", "claude.ai mit Port");
+});
+
+test("oauth-provider: loopback-port ausdrückliches web nicht überschrieben", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  await assertRefused(running.url, WEB, `http://localhost:${freePort()}/callback`, "web mit Port");
+  await assertAccepted(running.url, WEB, "http://localhost/callback", "web exakt");
+});
+
+test("oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  const redirect = `http://127.0.0.1:${freePort()}/callback`;
+  const jar = new Map<string, string>();
+  const first = pkce();
+  const trail = await drive(running.url, authQuery({ client_id: CC, redirect_uri: redirect, code_challenge: first.challenge }), jar);
+  const code = trail.callback?.searchParams.get("code");
+  assert.ok(code && trail.callback!.href.startsWith(redirect), `kein Code an ${redirect}: ${summary(trail)}`);
+  const token = await tokenCall(running.url, { grant_type: "authorization_code", code, redirect_uri: redirect, client_id: CC,
+    code_verifier: first.verifier, resource: RESOURCE });
+  assert.equal(token.status, 200, JSON.stringify(token.body));
+  assert.ok(token.body.access_token, "kein access_token");
+  await deliver(running.pool, running.flow.state.account!);
+  await getNow(t, running.url, token.body.access_token);
+  // Signed in with a grant: a web client would get the code at once; native always asks again (native_client_prompt).
+  const second = pkce();
+  const again = await drive(running.url, authQuery({ client_id: CC, redirect_uri: redirect, code_challenge: second.challenge, state: "s2" }), jar);
+  assert.ok(again.steps.some((s) => String(s.headers.location ?? "").includes("/oauth/interaction/")),
+    `zweite Anmeldung ohne Interaktion: ${summary(again)}`);
+});
+
+test("oauth-provider: loopback-port token-tausch mit anderem port scheitert", async (t) => {
+  const running = await issuer(t, { cimd: loopbackDocs() });
+  const portA = freePort();
+  const { verifier, challenge } = pkce();
+  const trail = await drive(running.url, authQuery({ client_id: CC, redirect_uri: `http://127.0.0.1:${portA}/callback`, code_challenge: challenge }));
+  const code = trail.callback?.searchParams.get("code");
+  assert.ok(code, `kein Code: ${summary(trail)}`);
+  const token = await tokenCall(running.url, { grant_type: "authorization_code", code, redirect_uri: `http://127.0.0.1:${portA + 1}/callback`,
+    client_id: CC, code_verifier: verifier, resource: RESOURCE });
+  assert.equal(token.status, 400, JSON.stringify(token.body));
+  assert.equal(token.body.error, "invalid_grant");
+  assert.equal(token.body.access_token, undefined, "Token trotz anderem Port");
+  assert.equal((await rows(running.pool, "AccessToken")).length, 0, "AccessToken-Zeile trotz anderem Port");
+});

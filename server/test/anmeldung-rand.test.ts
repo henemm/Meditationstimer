@@ -88,11 +88,14 @@ test("mcp revisionen: initialize wird in allen drei Revisionen beantwortet", asy
   }
 });
 
-// Nr. 13: Claude Code ruft mit einem Loopback-Rücksprung samt Port zurück; sein Dokument hat kein application_type: native.
-// Das ist wie in Loose Ends nicht unterstützt. Der Test hält fest, dass der Dienst dann nicht zum Loopback weiterleitet.
-test("claude code: loopback-ruecksprung mit port wird abgelehnt, ohne weiterleitung", async (t) => {
+// Nr. 13: Claude Code ruft mit einem Loopback-Rücksprung samt freiem Port zurück; sein Dokument nennt kein application_type.
+// Seit #294 gilt ein reiner Loopback-Client als native (RFC 8252 §7.3): nur der Port fällt weg, der Pfad muss gleich sein.
+test("claude code: loopback-ruecksprung mit freiem port wird angenommen, anderer pfad abgelehnt", async (t) => {
   const running = await service(t);
-  const refused = await raw(running.url, authorize(CODE_CID, "http://localhost:51234/callback"), { headers: PROXY });
+  const accepted = await raw(running.url, authorize(CODE_CID, "http://localhost:51234/callback"), { headers: PROXY });
+  assert.equal(accepted.status, 303, accepted.body);
+  assert.match(String(accepted.headers.location), /^\/oauth\/interaction\/[\w-]+$/, "Weiterleitung zur Anmeldung, nicht zum Loopback");
+  const refused = await raw(running.url, authorize(CODE_CID, "http://localhost:51234/other"), { headers: PROXY });
   assert.equal(refused.status, 400);
   assert.match(refused.body, /invalid_redirect_uri/);
   assert.equal(refused.headers.location, undefined, "Weiterleitung zum Loopback");

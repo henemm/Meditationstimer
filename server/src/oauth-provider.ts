@@ -70,6 +70,28 @@ function findAccount(pool: pg.Pool) {
   };
 }
 
+// A loopback-only document without application_type counts as native, so oidc-provider ignores the port (RFC 8252 7.3).
+// The comparison itself stays the library's (stripLoopbackPort); https or any other host keeps the client web.
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+function isLoopback(uri: unknown): boolean {
+  const url = typeof uri === "string" ? URL.parse(uri) : null;
+  return url !== null && url.protocol === "http:" && LOOPBACK_HOSTS.has(url.hostname);
+}
+
+// The property is an artifice: the library calls the validator once per listed property, present or not, before
+// its own checks. clientDefaults sets application_type to null (the config merge drops undefined), so an absent
+// value is still visible here; the validator then sets it, "web" (the library default) unless all URIs are loopback.
+const extraClientMetadata: Configuration["extraClientMetadata"] = {
+  properties: ["x_loopback_native"],
+  validator: (_ctx, _key, _value, metadata) => {
+    if (metadata.application_type != null) return;
+    const uris = metadata.redirect_uris;
+    const loopback = Array.isArray(uris) && uris.length > 0 && uris.every(isLoopback);
+    metadata.application_type = loopback ? "native" : "web";
+  },
+};
+
 function configuration({ publicUrl, pool, now, fetch, keys }: ProviderOptions): Configuration {
   return {
     adapter: (name: string) => new PgAdapter(pool, name, now),
@@ -80,7 +102,9 @@ function configuration({ publicUrl, pool, now, fetch, keys }: ProviderOptions): 
     jwks: { keys: [keys.signingJwk as JWK] },
     clientAuthMethods: ["none"],
     // The default RS256 has no key here; a client would be refused as invalid metadata.
-    clientDefaults: { id_token_signed_response_alg: "ES256" },
+    // application_type null instead of "web": extraClientMetadata below can tell an absent value from an explicit one.
+    clientDefaults: { id_token_signed_response_alg: "ES256", application_type: null as unknown as undefined },
+    extraClientMetadata,
     pkce: { required: () => true },
     rotateRefreshToken: true,
     issueRefreshToken: async (_ctx, client) => client.grantTypeAllowed("refresh_token") && client.clientAuthMethod === "none",
