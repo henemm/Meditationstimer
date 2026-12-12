@@ -1,0 +1,31 @@
+Postgres on 127.0.0.1:52651, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.1jOluRaDjL
+2026-12-12T12:25:07.773Z listening
+2026-12-12T12:25:07.800Z migrated
+✔ oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1]) (103.214625ms)
+2026-12-12T12:25:07.870Z listening
+2026-12-12T12:25:07.891Z migrated
+✔ oauth-provider: loopback-port gegenproben abgelehnt (39.081458ms)
+2026-12-12T12:25:07.906Z listening
+2026-12-12T12:25:07.925Z migrated
+✔ oauth-provider: loopback-port gemischtes dokument bleibt web (41.311708ms)
+2026-12-12T12:25:07.948Z listening
+2026-12-12T12:25:07.969Z migrated
+✔ oauth-provider: loopback-port claude.ai-web-client unverändert (52.469709ms)
+2026-12-12T12:25:08.001Z listening
+2026-12-12T12:25:08.025Z migrated
+✔ oauth-provider: loopback-port ausdrückliches web nicht überschrieben (50.201167ms)
+2026-12-12T12:25:08.051Z listening
+2026-12-12T12:25:08.093Z migrated
+✔ oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen (179.199708ms)
+2026-12-12T12:25:08.232Z listening
+2026-12-12T12:25:08.250Z migrated
+✔ oauth-provider: loopback-port token-tausch mit anderem port scheitert (44.173792ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 871.051583
+Executed 7 tests, with 0 failures

@@ -1,0 +1,79 @@
+Postgres on 127.0.0.1:52309, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.x5517M3V9K
+2026-12-12T12:21:35.358Z listening
+2026-12-12T12:21:35.379Z migrated
+✖ oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1]) (46.73725ms)
+2026-12-12T12:21:35.397Z listening
+2026-12-12T12:21:35.412Z migrated
+✔ oauth-provider: loopback-port gegenproben abgelehnt (27.981833ms)
+2026-12-12T12:21:35.425Z listening
+2026-12-12T12:21:35.439Z migrated
+✔ oauth-provider: loopback-port gemischtes dokument bleibt web (32.886625ms)
+2026-12-12T12:21:35.458Z listening
+2026-12-12T12:21:35.472Z migrated
+✔ oauth-provider: loopback-port claude.ai-web-client unverändert (29.178917ms)
+2026-12-12T12:21:35.487Z listening
+2026-12-12T12:21:35.501Z migrated
+✔ oauth-provider: loopback-port ausdrückliches web nicht überschrieben (28.786209ms)
+2026-12-12T12:21:35.516Z listening
+2026-12-12T12:21:35.534Z migrated
+✖ oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen (25.489625ms)
+2026-12-12T12:21:35.542Z listening
+2026-12-12T12:21:35.557Z migrated
+✖ oauth-provider: loopback-port token-tausch mit anderem port scheitert (22.951584ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.685375
+
+✖ failing tests:
+
+test at test/oauth-provider.test.ts:673:1
+✖ oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1]) (46.73725ms)
+  AssertionError [ERR_ASSERTION]: localhost: 400 <!DOCTYPE html><title>error</title><p>invalid_redirect_uri</p>
+      at assertAccepted (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-294-anmeldung/server/test/oauth-provider.test.ts:660:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-294-anmeldung/server/test/oauth-provider.test.ts:675:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '<!DOCTYPE html><title>error</title><p>invalid_redirect_uri</p>',
+    expected: /invalid_redirect_uri/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:715:1
+✖ oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen (25.489625ms)
+  AssertionError [ERR_ASSERTION]: kein Code an http://127.0.0.1:35277/callback: 400 <!DOCTYPE html><title>error</title><p>invalid_redirect_uri</p>
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-294-anmeldung/server/test/oauth-provider.test.ts:722:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:736:1
+✖ oauth-provider: loopback-port token-tausch mit anderem port scheitert (22.951584ms)
+  AssertionError [ERR_ASSERTION]: kein Code: 400 <!DOCTYPE html><title>error</title><p>invalid_redirect_uri</p>
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-294-anmeldung/server/test/oauth-provider.test.ts:742:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+Executed 7 tests, with 3 failures
