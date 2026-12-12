@@ -1,0 +1,19 @@
+Stand c07a76666df5e70fcc07cd1548f61eb89fa52056 Beginn 2026-12-12 17:49:46 CET MacBook Pro
+Poster-Speicher 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B: 2067064 KB über Grenze (1048576 KB), erase ausgeführt
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:53261, höchstens 90 Minuten, Stand: c07a7666
+./Scripts/kettenprobe.sh: child setpgid (92637 to 92637): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (96027 to 96027): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (12077 to 12077): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (15148 to 15148): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (25113 to 25113): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (26334 to 26334): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (27019 to 27019): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (28051 to 28051): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (28706 to 28706): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (29675 to 29675): Operation not permitted
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 783 MB → 23 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+EXIT=0 Ende 18:23:39 CET
