@@ -60,22 +60,11 @@ final class ClaudeSyncTriggerD5Tests: XCTestCase {
         XCTAssertEqual(z.laeufe, 1, "Eine Meldung ergibt genau einen Durchlauf")
     }
 
-    /// Verhalten (AC-21): Auch von einem fremden Thread genau ein Durchlauf, auf dem Hauptthread.
-    func testClaudeStoreMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus() async throws {
-        let (_, z) = try baue()
-        var aufHauptthread: Bool?
-        z.imLauf = { _ in aufHauptthread = pthread_main_np() != 0 }
-        await withCheckedContinuation { (fertig: CheckedContinuation<Void, Never>) in
-            DispatchQueue.global().async {
-                NotificationCenter.default.post(name: .claudeStoreDidChange, object: nil)
-                fertig.resume()
-            }
-        }
-        await warte("Das Beenden loest keinen Abgleich aus") { z.laeufe == 1 }
-        await ruhe()
-        XCTAssertEqual(z.laeufe, 1)
-        XCTAssertEqual(aufHauptthread, true)
-    }
+    // Kein Fremd-Thread-Test fuer `.claudeStoreDidChange` (CI-Befund PR #280): Die App sendet diese Meldung immer auf dem Hauptthread
+    // (ChallengeTodayCard -> ClaudeStore.endChallenge, ClaudeSync ist @MainActor). Vom fremden Thread gesendet, empfangen sie auch die
+    // `.onReceive`-Beobachter der Test-Host-App (TrackerTab, WorkoutTab, MeditationTab) dort ("Publishing changes from background threads"),
+    // was den Hauptthread im CI-Simulator blockierte. Der Fremd-Thread-Weg des Ausloesers (`onMain`) ist fuer alle Meldungen derselbe
+    // und belegt in ClaudeSyncTriggerTests (D4, `.healthSessionSaved`).
 
     /// Verhalten (AC-21, keine Schleife): Spielt ein Durchlauf selbst eine Lieferung ein (meldet dabei `claudeStoreDidChange`, auch mehrfach),
     /// folgt genau ein weiterer Durchlauf; der Folgedurchlauf ohne Lieferung endet, danach ist Ruhe.
