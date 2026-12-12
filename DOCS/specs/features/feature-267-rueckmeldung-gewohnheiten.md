@@ -250,36 +250,36 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 
 ### Automated Tests (TDD RED)
 
-- [ ] Kettenprobe D1 (AC-3, AC-8, AC-9): GIVEN neue Karte über das Werkzeug WHEN an drei Tagen einer Woche beantwortet THEN zeigt `history` drei Tage mit Werten, Notiz und 3 von 3; Gegenprobe mit falschem Wert scheitert.
-- [ ] Kettenprobe D1 (AC-5): GIVEN beantwortete Karte WHEN geändert, danach zurückgenommen THEN Verlauf erhalten, danach nicht mehr im Rückblick.
-- [ ] Kettenprobe D2 (AC-4, AC-14, AC-15): GIVEN geöffnete App WHEN Karte, Zähler, Stufe, Sitzung und „antworten und verlassen“ THEN Stand am Dienst innerhalb der Frist ohne Neustart.
-- [ ] App-Unit D2 (AC-15): GIVEN gezählte Begin- und Ende-Aufrufe WHEN Anstoß, Durchlauf und vorzeitiges Ablaufen THEN je Begin genau ein Ende; ohne vorzeitiges Ablaufen kommt es erst nach dem letzten Durchlauf.
-- [ ] App-Unit D2 (AC-18): GIVEN ein Dienst, der `trackers` mit 400 ablehnt WHEN abgeglichen wird THEN genau zwei Sendungen, die zweite ohne `trackers` und sonst gleich; bei 401, 5xx und ohne Netz genau eine.
-- [ ] Skriptprüfung D2 (AC-17): GIVEN grüne Beispielprotokolle mit zu wenigen, genau richtigen und zu vielen Tests WHEN ausgewertet THEN nur die richtige Zahl besteht.
-- [ ] Kettenprobe D3 (AC-3, AC-9): GIVEN Stufenplan mit Impuls-, Frage- und Ziel-Tagen WHEN bis zum letzten Tag erledigt THEN alle Tage, Notizen, Summen und `completed` im Rückblick; Gegenprobe mit falschem Wert scheitert.
-- [ ] Dienst D3 (AC-19): GIVEN Abschriften mit gültigem, widersprüchlichem und ohne Vermerk WHEN geprüft und im Rückblick gelesen THEN erscheint der Vermerk unverändert, wird mit Pfad abgelehnt oder fehlt.
-- [ ] App-Unit D3 (AC-12, AC-18, AC-19): GIVEN zu großer Inhalt oder Ablehnung mit 400 WHEN gekürzt oder nachgesendet wird THEN nennt der Vermerk genau das Fehlende; ungekürzt fehlt er.
-- [ ] App-Unit D3 (AC-16, AC-22): GIVEN lesbare, leere und nicht lesbare Minuten WHEN der Lader rechnet THEN Summe, 0 oder kein Eintrag, Gewohnheits-Ziele immer gewertet, keine Abfrage ohne Minuten-Ziel.
-- [ ] Kettenprobe D4 (AC-3): GIVEN neue selbstfüllende Karte mit Wochenrhythmus, Einheiten der Woche gelöscht, App neu gestartet, Rückblick nachweislich leer WHEN eine echte Stille-Einheit über eine Minute endet THEN stehen Tag und Wochenstand 1 von n binnen 30 Sekunden im Rückblick ohne Neustart; Gegenprobe mit falschem Wert scheitert.
-- [ ] Kettenprobe D4 (AC-26): GIVEN Plan mit Ziel-Stufe am Ende und Plan ohne Erledigung WHEN letzter Tag und Folgetag kommen THEN `completed` wie in AC-26.
-- [ ] App-Unit D4 (AC-21): GIVEN Auslöser ohne Tagebuch-Meldung WHEN die Meldung nach dem Schreiben nach Health kommt THEN genau ein Durchlauf. Die Kettenprobe allein belegt das nicht, weil das Tagebuch kurz vorher anstößt.
-- [ ] App-Unit D4 (AC-1, AC-2, AC-16): GIVEN Karte mit Minuten-Ziel und mit Gewohnheits-Ziel, Ankunft mitten in der Woche, lesbare, leere und nicht lesbare Minuten, gelöschtes Ziel WHEN die Abschrift gebaut wird THEN Tage ab Ankunft, Wochenstand gleich dem Reiter, leer oder kein `progress`.
-- [ ] App-Unit D4 (AC-16, AC-22): GIVEN kein Stufenplan, aber eine Karte mit Minuten-Ziel WHEN abgeglichen wird THEN genau eine Abfrage ab dem richtigen Tag; ohne Minuten-Ziel keine.
-- [ ] App-Unit D4 (AC-20): GIVEN Senden scheitert ohne Netz WHEN danach ein Anstoß mit Netz kommt, im selben Lauf und nach neuem Start THEN enthält die Abschrift die Antwort. Voraussichtlich schon vor der Umsetzung grün; das wird ausgewiesen.
-- [ ] App-Unit und Dienst D4 (AC-25): GIVEN Goldendateien mit `trackersFrom` und mit `trackerDays` WHEN die App sie baut und der Dienst sie über die echte Route bekommt THEN gleich, angenommen, Vermerk im Rückblick.
-- [ ] Dienst D4 (AC-24): GIVEN Pläne vor, in und nach der Ziel-Stufe, mit und ohne Summe WHEN `history` gelesen wird THEN `goalsMissing` je Fall, Wortlaut der Beschreibung.
-- [ ] Kettenprobe D5 (AC-21, AC-23): GIVEN begonnener Plan, der nachweislich im Rückblick steht WHEN er beendet wird THEN zeigt eine jüngere Abschrift ihn binnen 30 Sekunden mit `ended` und Stand.
-- [ ] App-Unit und Dienst D5 (AC-23): GIVEN beendete, neu gelieferte, abgelaufene und schon abgeschlossene Pläne WHEN gebaut und gelesen wird THEN wie in AC-23; Goldendatei vom Dienst angenommen.
-- [ ] App-Unit D5 (AC-23): GIVEN beendeter Plan, danach neue Einträge im versteckten Tracker WHEN die Abschrift Tage später gebaut wird THEN Tage und Summen wie am Tag des Beendens; gleiche Kennung laufend und beendet → nur der laufende; zwei beendete → der jüngste; Liste nach dem Schreiben ohne Abgelaufene und höchstens 20.
-- [ ] App-Unit D5 (AC-21): GIVEN Auslöser WHEN `.claudeStoreDidChange` kommt THEN genau ein Durchlauf; ein Durchlauf, der selbst eine Lieferung einspielt, zieht höchstens einen weiteren nach sich. GIVEN Uhr-Empfänger WHEN Speichern gelingt THEN eine Meldung, WHEN es scheitert THEN keine.
-- [ ] Dienst D5 (AC-23): GIVEN Abschriften mit `ended` vor `startDate`, nach `generatedAt` + 1, mit Tagen nach `ended` WHEN geprüft THEN Ablehnung mit Pfad; gültig mit `ended` → Rückblick zeigt `ended`, `completed` und `day` mit diesem Tag.
-- [ ] Kettenprobe D5 (AC-20): GIVEN Störschalter an WHEN eine Karte beantwortet wird, der Schalter aus geht und eine zweite Antwort anstößt THEN zeigt der Rückblick beide.
-- [ ] App-Unit D5b (AC-21), `PhoneMindfulnessReceiverD5bTests`, eigenes `NotificationCenter` statt `.default`: `testUhrMeldetNachErfolgreichemSpeichern` (GIVEN Uhr-Empfänger ohne Aktivierung WHEN Speichern gelingt THEN eine Einheit gespeichert und genau eine `.healthSessionSaved`), `testUhrMeldetNichtWennSpeichernScheitert` (WHEN Speichern scheitert THEN keine Meldung), `testUhrIgnoriertUngueltigeEinheit` (GIVEN Ende vor Beginn THEN nichts gespeichert, keine Meldung).
-- [ ] Voller Lauf D5 (AC-9): alle Kettenprobe-Klassen auf demselben ausgelieferten Stand, Rohprotokolle je Klasse mit Stand-Zeile und SHA im Repo; ganze Unit-Suite von App und Dienst am Ende.
-- [ ] App-Unit (AC-1, AC-2, AC-6, AC-10, AC-11, AC-12, AC-16): GIVEN Paare je Art und Grenzfälle WHEN die Abschrift gebaut wird THEN entspricht sie Feld für Feld der Erwartung; erzeugte Dateien werden vom Dienst-Test geprüft.
-- [ ] App-Unit (AC-14): GIVEN laufender Abgleich WHEN drei Anstöße kommen THEN genau ein weiterer Durchlauf und aufsteigende Zeitpunkte.
-- [ ] Dienst (AC-1, AC-2, AC-6, AC-7, AC-13): GIVEN gültige und ungültige Beispiele WHEN geprüft und im Rückblick gelesen THEN erwartete Zeile bzw. Ablehnung nur mit Pfad.
-- [ ] Dienst (AC-10): GIVEN Zustimmungsseite THEN enthält sie die neuen Sätze wörtlich und den alten Satz nicht mehr.
+- [x] Kettenprobe D1 (AC-3, AC-8, AC-9): GIVEN neue Karte über das Werkzeug WHEN an drei Tagen einer Woche beantwortet THEN zeigt `history` drei Tage mit Werten, Notiz und 3 von 3; Gegenprobe mit falschem Wert scheitert.
+- [x] Kettenprobe D1 (AC-5): GIVEN beantwortete Karte WHEN geändert, danach zurückgenommen THEN Verlauf erhalten, danach nicht mehr im Rückblick.
+- [x] Kettenprobe D2 (AC-4, AC-14, AC-15): GIVEN geöffnete App WHEN Karte, Zähler, Stufe, Sitzung und „antworten und verlassen“ THEN Stand am Dienst innerhalb der Frist ohne Neustart.
+- [x] App-Unit D2 (AC-15): GIVEN gezählte Begin- und Ende-Aufrufe WHEN Anstoß, Durchlauf und vorzeitiges Ablaufen THEN je Begin genau ein Ende; ohne vorzeitiges Ablaufen kommt es erst nach dem letzten Durchlauf.
+- [x] App-Unit D2 (AC-18): GIVEN ein Dienst, der `trackers` mit 400 ablehnt WHEN abgeglichen wird THEN genau zwei Sendungen, die zweite ohne `trackers` und sonst gleich; bei 401, 5xx und ohne Netz genau eine.
+- [x] Skriptprüfung D2 (AC-17): GIVEN grüne Beispielprotokolle mit zu wenigen, genau richtigen und zu vielen Tests WHEN ausgewertet THEN nur die richtige Zahl besteht.
+- [x] Kettenprobe D3 (AC-3, AC-9): GIVEN Stufenplan mit Impuls-, Frage- und Ziel-Tagen WHEN bis zum letzten Tag erledigt THEN alle Tage, Notizen, Summen und `completed` im Rückblick; Gegenprobe mit falschem Wert scheitert.
+- [x] Dienst D3 (AC-19): GIVEN Abschriften mit gültigem, widersprüchlichem und ohne Vermerk WHEN geprüft und im Rückblick gelesen THEN erscheint der Vermerk unverändert, wird mit Pfad abgelehnt oder fehlt.
+- [x] App-Unit D3 (AC-12, AC-18, AC-19): GIVEN zu großer Inhalt oder Ablehnung mit 400 WHEN gekürzt oder nachgesendet wird THEN nennt der Vermerk genau das Fehlende; ungekürzt fehlt er.
+- [x] App-Unit D3 (AC-16, AC-22): GIVEN lesbare, leere und nicht lesbare Minuten WHEN der Lader rechnet THEN Summe, 0 oder kein Eintrag, Gewohnheits-Ziele immer gewertet, keine Abfrage ohne Minuten-Ziel.
+- [x] Kettenprobe D4 (AC-3): GIVEN neue selbstfüllende Karte mit Wochenrhythmus, Einheiten der Woche gelöscht, App neu gestartet, Rückblick nachweislich leer WHEN eine echte Stille-Einheit über eine Minute endet THEN stehen Tag und Wochenstand 1 von n binnen 30 Sekunden im Rückblick ohne Neustart; Gegenprobe mit falschem Wert scheitert.
+- [x] Kettenprobe D4 (AC-26): GIVEN Plan mit Ziel-Stufe am Ende und Plan ohne Erledigung WHEN letzter Tag und Folgetag kommen THEN `completed` wie in AC-26.
+- [x] App-Unit D4 (AC-21): GIVEN Auslöser ohne Tagebuch-Meldung WHEN die Meldung nach dem Schreiben nach Health kommt THEN genau ein Durchlauf. Die Kettenprobe allein belegt das nicht, weil das Tagebuch kurz vorher anstößt.
+- [x] App-Unit D4 (AC-1, AC-2, AC-16): GIVEN Karte mit Minuten-Ziel und mit Gewohnheits-Ziel, Ankunft mitten in der Woche, lesbare, leere und nicht lesbare Minuten, gelöschtes Ziel WHEN die Abschrift gebaut wird THEN Tage ab Ankunft, Wochenstand gleich dem Reiter, leer oder kein `progress`.
+- [x] App-Unit D4 (AC-16, AC-22): GIVEN kein Stufenplan, aber eine Karte mit Minuten-Ziel WHEN abgeglichen wird THEN genau eine Abfrage ab dem richtigen Tag; ohne Minuten-Ziel keine.
+- [x] App-Unit D4 (AC-20): GIVEN Senden scheitert ohne Netz WHEN danach ein Anstoß mit Netz kommt, im selben Lauf und nach neuem Start THEN enthält die Abschrift die Antwort. Voraussichtlich schon vor der Umsetzung grün; das wird ausgewiesen.
+- [x] App-Unit und Dienst D4 (AC-25): GIVEN Goldendateien mit `trackersFrom` und mit `trackerDays` WHEN die App sie baut und der Dienst sie über die echte Route bekommt THEN gleich, angenommen, Vermerk im Rückblick.
+- [x] Dienst D4 (AC-24): GIVEN Pläne vor, in und nach der Ziel-Stufe, mit und ohne Summe WHEN `history` gelesen wird THEN `goalsMissing` je Fall, Wortlaut der Beschreibung.
+- [x] Kettenprobe D5 (AC-21, AC-23): GIVEN begonnener Plan, der nachweislich im Rückblick steht WHEN er beendet wird THEN zeigt eine jüngere Abschrift ihn binnen 30 Sekunden mit `ended` und Stand.
+- [x] App-Unit und Dienst D5 (AC-23): GIVEN beendete, neu gelieferte, abgelaufene und schon abgeschlossene Pläne WHEN gebaut und gelesen wird THEN wie in AC-23; Goldendatei vom Dienst angenommen.
+- [x] App-Unit D5 (AC-23): GIVEN beendeter Plan, danach neue Einträge im versteckten Tracker WHEN die Abschrift Tage später gebaut wird THEN Tage und Summen wie am Tag des Beendens; gleiche Kennung laufend und beendet → nur der laufende; zwei beendete → der jüngste; Liste nach dem Schreiben ohne Abgelaufene und höchstens 20.
+- [x] App-Unit D5 (AC-21): GIVEN Auslöser WHEN `.claudeStoreDidChange` kommt THEN genau ein Durchlauf; ein Durchlauf, der selbst eine Lieferung einspielt, zieht höchstens einen weiteren nach sich. GIVEN Uhr-Empfänger WHEN Speichern gelingt THEN eine Meldung, WHEN es scheitert THEN keine.
+- [x] Dienst D5 (AC-23): GIVEN Abschriften mit `ended` vor `startDate`, nach `generatedAt` + 1, mit Tagen nach `ended` WHEN geprüft THEN Ablehnung mit Pfad; gültig mit `ended` → Rückblick zeigt `ended`, `completed` und `day` mit diesem Tag.
+- [x] Kettenprobe D5 (AC-20): GIVEN Störschalter an WHEN eine Karte beantwortet wird, der Schalter aus geht und eine zweite Antwort anstößt THEN zeigt der Rückblick beide.
+- [x] App-Unit D5b (AC-21), `PhoneMindfulnessReceiverD5bTests`, eigenes `NotificationCenter` statt `.default`: `testUhrMeldetNachErfolgreichemSpeichern` (GIVEN Uhr-Empfänger ohne Aktivierung WHEN Speichern gelingt THEN eine Einheit gespeichert und genau eine `.healthSessionSaved`), `testUhrMeldetNichtWennSpeichernScheitert` (WHEN Speichern scheitert THEN keine Meldung), `testUhrIgnoriertUngueltigeEinheit` (GIVEN Ende vor Beginn THEN nichts gespeichert, keine Meldung).
+- [x] Voller Lauf D5 (AC-9): alle Kettenprobe-Klassen auf demselben ausgelieferten Stand, Rohprotokolle je Klasse mit Stand-Zeile und SHA im Repo; ganze Unit-Suite von App und Dienst am Ende.
+- [x] App-Unit (AC-1, AC-2, AC-6, AC-10, AC-11, AC-12, AC-16): GIVEN Paare je Art und Grenzfälle WHEN die Abschrift gebaut wird THEN entspricht sie Feld für Feld der Erwartung; erzeugte Dateien werden vom Dienst-Test geprüft.
+- [x] App-Unit (AC-14): GIVEN laufender Abgleich WHEN drei Anstöße kommen THEN genau ein weiterer Durchlauf und aufsteigende Zeitpunkte.
+- [x] Dienst (AC-1, AC-2, AC-6, AC-7, AC-13): GIVEN gültige und ungültige Beispiele WHEN geprüft und im Rückblick gelesen THEN erwartete Zeile bzw. Ablehnung nur mit Pfad.
+- [x] Dienst (AC-10): GIVEN Zustimmungsseite THEN enthält sie die neuen Sätze wörtlich und den alten Satz nicht mehr.
 
 ## Definition of Done
 

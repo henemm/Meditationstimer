@@ -1,0 +1,111 @@
+Stand: b31dcc1d6d9243ee98bdb0b69216a135b4aefb41
+Stand: b31dcc1d
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobeGewohnheitenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-12 10:00:08 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 10:00:08 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-12 10:00:09 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-12 10:00:10 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-12 10:00:11 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 48 s (Aufzeichnungen: 6 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC04_15_22_EchteSitzungFuelltKarte]' started.
+2026-12-12 11:01:13.182 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:01:50.528 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:02:17.217 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:03:26.159 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:07:11.538 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC04_15_22_EchteSitzungFuelltKarte]' passed (426.339 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC04_FrageKommtAnUndWirdBeantwortet]' started.
+2026-12-12 11:08:19.225 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:09:39.511 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:10:18.278 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:12:08.493 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC04_FrageKommtAnUndWirdBeantwortet]' passed (319.461 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC08_12_ZielStufeAufGelieferteGewohnheit]' started.
+2026-12-12 11:13:38.656 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:14:47.728 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:16:03.892 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC08_12_ZielStufeAufGelieferteGewohnheit]' passed (200.435 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_22_StufenplanBisZumEnde]' started.
+2026-12-12 11:16:59.088 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:18:07.844 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:19:18.312 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:20:11.294 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:21:05.778 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:21:59.464 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:22:53.591 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:23:46.561 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:24:37.695 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_22_StufenplanBisZumEnde]' passed (509.458 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_JedeAntwortartWirdEingetragen]' started.
+2026-12-12 11:25:28.555 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:26:37.150 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:27:43.296 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:29:23.679 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_JedeAntwortartWirdEingetragen]' passed (363.291 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_WochenrhythmusWirdErreicht]' started.
+2026-12-12 11:31:31.862 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:32:05.796 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:32:32.145 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:33:40.341 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:34:31.827 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:35:11.693 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC12_WochenrhythmusWirdErreicht]' passed (260.709 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC14_AendernUndZuruecknehmen]' started.
+2026-12-12 11:35:52.562 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:37:12.527 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:38:11.659 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:39:14.541 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC14_AendernUndZuruecknehmen]' passed (259.893 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC16_AeltereAppBekommtNurFassungEins]' started.
+2026-12-12 11:40:12.480 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:41:20.777 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:42:11.508 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC16_AeltereAppBekommtNurFassungEins]' passed (198.914 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC22_TageswechselUmMitternacht]' started.
+2026-12-12 11:43:31.357 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:44:39.212 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:45:02.992 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 11:45:43.092 xcodebuild[53878:183418898] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeGewohnheitenUITests testAC22_TageswechselUmMitternacht]' passed (172.316 seconds).
+Test Suite 'KettenprobeGewohnheitenUITests' passed at 2026-12-12 11:46:23.637.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 11:46:23.648.
+Test Suite 'Selected tests' passed at 2026-12-12 11:46:23.648.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

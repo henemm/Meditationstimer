@@ -1,0 +1,6 @@
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:50253, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 12 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 858 MB → 16 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log

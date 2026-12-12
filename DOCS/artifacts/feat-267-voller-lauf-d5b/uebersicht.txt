@@ -1,0 +1,43 @@
+Stand: b31dcc1d6d9243ee98bdb0b69216a135b4aefb41 (Zweig feat/267-d5b-uhr, enthält main 933ef530f46039f8fee060bf8720c3848c43d8d4); iMac, iPhone 17 Pro iOS 27.2; Beginn 2026-12-12 10:16:30 CET
+Unit-Suite: Executed 1395 tests, 1394 bestanden, 0 fehlgeschlagen, 1 übersprungen; ** TEST SUCCEEDED **
+Kettenprobe 7 Klassen: EXIT=1
+Rückweg: EXIT=0
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:54691, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:60910, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Kettenprobe: KettenprobeLesenUITests/ gegen http://127.0.0.1:63682, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Kettenprobe: KettenprobeLoeschenUITests/ gegen http://127.0.0.1:64472, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:65246, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:51438, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 0 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Kettenprobe: KettenprobeWorkoutUITests/ gegen http://127.0.0.1:64703, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+  KettenprobeErinnerungenUITests: BESTANDEN
+  KettenprobeGewohnheitenUITests: BESTANDEN
+  KettenprobeLesenUITests: BESTANDEN
+  KettenprobeLoeschenUITests: BESTANDEN
+  KettenprobeMeditationUITests: BESTANDEN
+  KettenprobePaareUITests: NICHT BESTANDEN (Exit 1)
+  KettenprobeWorkoutUITests: BESTANDEN
+Gesamtergebnis: NICHT BESTANDEN
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:50253, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 12 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Ende 2026-12-12 16:03:14 CET
+Paare Lauf 2: Beginn 2026-12-12 16:03:15 CET Stand b31dcc1d6d9243ee98bdb0b69216a135b4aefb41
+Paare Lauf 2: EXIT=0, Dauer 45 min
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:52417, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Ende Lauf 2 2026-12-12 16:48:43 CET

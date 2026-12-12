@@ -1,4 +1,4 @@
-Postgres on 127.0.0.1:49910, data in /var/folders/dk/p4qd3_xx6ls6_xybmqzfgs1h0000gn/T/tmp.aqdMMSNn03
-2026-12-11T23:18:34.236Z listening
-2026-12-11T23:18:34.260Z migrated
-KETTE_URL=http://127.0.0.1:49911
+Postgres on 127.0.0.1:54689, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.RqbzeRf7dQ
+2026-12-12T09:22:22.847Z listening
+2026-12-12T09:22:22.878Z migrated
+KETTE_URL=http://127.0.0.1:54691

@@ -1,0 +1,6 @@
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:52417, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 1791 MB → 31 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare-*.log
