@@ -1,0 +1,63 @@
+│ OK   AC-1 Rückgabewert 0 (ist 0)
+│ OK   AC-1 während des Laufs: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.shFSMw/heavy.lock/probe1 vorhanden
+│ OK   AC-1 während des Laufs: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//test-281.shFSMw/loose.lock/probe1 vorhanden
+│ OK   AC-1 danach beide Sperrordner weg
+│ OK   AC-2 exit 3 -> 3 (ist 3)
+│ OK   AC-2 nach exit 3 beide Sperrordner weg
+│ OK   AC-2 Befehl fehlt -> 127 (ist 127)
+│ OK   AC-2 nach fehlendem Befehl beide Sperrordner weg
+│ OK   AC-3 TERM -> 143 (ist 143)
+│ OK   AC-3 TERM: Kindprozess beendet
+│ OK   AC-3 TERM: beide Sperrordner weg
+│ OK   AC-3 INT -> 130 (ist 130)
+│ OK   AC-3 INT: Kindprozess beendet
+│ OK   AC-3 INT: beide Sperrordner weg
+│ OK   AC-3 HUP -> 129 (ist 129)
+│ OK   AC-3 HUP: Kindprozess beendet
+│ OK   AC-3 HUP: beide Sperrordner weg
+│ OK   AC-4 Befehl lief nicht, solange die fremde Sperre liegt
+│ OK   AC-4 fremde Sperre samt Unterordner unverändert
+│ OK   AC-4 Wartemeldung genau einmal
+│ OK   AC-4 nach Freigabe: Befehl lief, Rückgabewert 0 (ist 0)
+│ OK   AC-4 danach beide Sperrordner weg
+│ OK   AC-5 TERM beim Warten -> 143 (ist 143)
+│ OK   AC-5 fremde Sperre samt Unterordner unverändert
+│ OK   AC-5 eigene schon genommene Sperre weg
+│ OK   AC-5 Befehl lief nie
+│ OK   AC-6 äußerer Lauf endet ohne Hängen, Rückgabewert 0 (ist 0)
+│ OK   AC-6 innerer Aufruf -> 2
+│ OK   AC-6 innerer Befehl lief nicht
+│ OK   AC-6 äußere Sperren nach innerem Aufruf unverändert
+│ OK   AC-6 danach beide Sperrordner weg
+│ OK   AC-7 ohne Befehl -> 2 (ist 2)
+│ OK   AC-7 Aufrufmeldung ausgegeben
+│ OK   AC-7 keine Sperre genommen
+│ OK   F001 TERM -> 143 (ist 143)
+│ OK   F001 Enkelprozess beendet
+│ OK   F001 beide Sperrordner weg
+│ OK   F002 echo hallo | mit-sperren.sh cat -> hallo
+│ OK   F002 danach beide Sperrordner weg
+│ OK   F003 TERM trotz TERM-taubem Kind -> 143 (ist 143)
+│ OK   F003 TERM-taubes Kind beendet
+│ OK   F003 beide Sperrordner weg
+│ OK   F004 Unterordner scheitert -> 2 (ist 2)
+│ OK   F004 Befehl lief nicht
+│ OK   F004 Meldung ausgegeben
+│ OK   F004 beide Sperrordner weg
+│ FAIL F007 SPERR_FRIST=abc -> 2 (ist 0)
+│ FAIL F007 SPERR_FRIST=abc: Befehl lief nicht
+│ OK   F007 SPERR_FRIST=abc: keine Sperre genommen
+│ FAIL F007 SPERR_FRIST=1.5 -> 2 (ist 0)
+│ FAIL F007 SPERR_FRIST=1.5: Befehl lief nicht
+│ OK   F007 SPERR_FRIST=1.5: keine Sperre genommen
+│ FAIL F007 SPERR_TAKT=abc -> 2 (ist 0)
+│ FAIL F007 SPERR_TAKT=abc: Befehl lief nicht
+│ OK   F007 SPERR_TAKT=abc: keine Sperre genommen
+│ OK   F006 TERM -> 143 (ist 143)
+│ FAIL F006 kein Prozess des Baums überlebt (13 PIDs)
+│ OK   F006 beide Sperrordner weg
+│ 
+│ 7 PRÜFUNG(EN) FEHLGESCHLAGEN
+
+Zusammenfassung (Tests/release/test-281-sperren.sh, Exit 1): 51 OK, 7 FAIL
+Executed 58 tests, with 7 failures
