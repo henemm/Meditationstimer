@@ -7,16 +7,19 @@ Zusatzprüfung (AC-8, Rückweg AC-5, Vergleich `overview` AC-3). Kein Feld bleib
 
 ## Kopf des Protokolls
 
+- Stand: Code <SHA von HEAD, mit „(ungesicherte Änderungen)“, wenn der Arbeitsstand abweicht>, server/ <`git log -1 --format=%H -- server/`>, Fingerabdruck <sha256 der Beschreibung, `server/test/probe/fingerabdruck.ts`> (erste Zeile nach dem Titel; im Gerätelauf zusätzlich der Fingerabdruck des Betriebs und „gleich“ oder „Abweichung, Abbruch“)
 - Lauf: lokal (Prüfdienst `server/test/kettendienst.ts`) oder Gerätelauf (Betrieb `https://habits.henemm.com`)
 - Dienst-Stand: Image-Kennzeichen und Antwort von `/health` (nur im Gerätelauf; Datenbank und Umgebung des Betriebs werden nie gelesen)
 - Modell: Teilagent (lokal) bzw. Claude Code mit Connector (Gerätelauf)
 - Beginn und Ende: Ortszeit mit Zone
+- Nachfragen laut INSTRUCTIONS: Fundstelle (Wortlaut der Regel, die vor dem Liefern eine Bestätigung verlangt) oder „nicht verlangt“
 
 ## Block je Satz
 
 ### Satz <Nr>: <Lieferart>
 
 - **Satz:** wörtlich aus `DOCS/probe/auftragsliste.md`
+- **Rückfrage:** nein, oder ja mit Wortlaut der Frage und der Antwort („Ja, so liefern.“); eine Rückfrage mit danach richtigem Aufruf ist kein Fehler
 - **Gebauter Aufruf:** Werkzeugname und Argumente als JSON, wie vom Modell gebaut (bei mehreren Aufrufen alle, in Reihenfolge)
 - **Ergebnis:** angenommen (mit `deliveryId`) oder abgelehnt, jeweils mit Wortlaut der Antwort des Dienstes
 - **Zeitpunkt:** Ortszeit mit Zone, z. B. 2026-12-11 21:40:05 MEZ (Europe/Berlin)

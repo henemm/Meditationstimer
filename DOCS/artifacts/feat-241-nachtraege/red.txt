@@ -1,0 +1,121 @@
+== node --test (Selbsttest AC-2/3/4/7)
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe/fingerabdruck.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe-fingerabdruck.test.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:616:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe/fingerabdruck.ts'
+}
+
+Node.js v26.14.0
+✖ test/probe-fingerabdruck.test.ts (138.049875ms)
+node:internal/modules/esm/resolve:989
+    throw error;
+    ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe/inhalt.ts' imported from /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe-inhalt.test.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:328:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:626:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:616:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-241-probe-betrieb/server/test/probe/inhalt.ts'
+}
+
+Node.js v26.14.0
+✖ test/probe-inhalt.test.ts (157.46325ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.460167
+
+✖ failing tests:
+
+test at test/probe-fingerabdruck.test.ts:1:1
+✖ test/probe-fingerabdruck.test.ts (138.049875ms)
+  'test failed'
+
+test at test/probe-inhalt.test.ts:1:1
+✖ test/probe-inhalt.test.ts (157.46325ms)
+  'test failed'
+exit 1
+
+== release-test-lauf test-241-probe.sh (AC-1/5/6/7)
+│ OK   Selbsttest: vollständige Liste wird angenommen
+│ OK   Selbsttest: fehlende Pflichtart wird abgelehnt (karte-note genannt)
+│ OK   Selbsttest: nicht existierendes Quellpaar wird abgelehnt
+│ OK   Selbsttest: fehlende Liste wird abgelehnt
+│ OK   Auftragsliste DOCS/probe/auftragsliste.md vollständig, alle Quellpaare vorhanden
+│   14 Sätze, 14 von 14 Pflicht-Lieferarten
+│ OK   Protokollvorlage: Feld Satz
+│ OK   Protokollvorlage: Feld Gebauter Aufruf
+│ OK   Protokollvorlage: Feld Ergebnis
+│ OK   Protokollvorlage: Feld Zeitpunkt
+│ OK   Protokollvorlage: Feld Wirkung
+│ OK   Protokollvorlage: Feld Beleg
+│ OK   Protokollvorlage: Feld Befund
+│ OK   Protokollvorlage: Zeitpunkt in Ortszeit mit Zone
+│ OK   Gerätelauf: Abschnitt ## Eingangsprüfung
+│ OK   Gerätelauf: Abschnitt ## Vorabliste
+│ OK   Gerätelauf: Abschnitt ## Schritte
+│ OK   Gerätelauf: Abschnitt ## Zusatzprüfungen
+│ OK   Gerätelauf: Abschnitt ## Rücknahme
+│ OK   Gerätelauf: Abschnitt ## Vergleich overview
+│ OK   Prüfskript ausführbar
+│ OK   Prüfskript: mkdir /tmp/heavy-build.lock
+│ OK   Prüfskript: rmdir /tmp/heavy-build.lock
+│ OK   Prüfskript: mkdir /tmp/loose-ends-testlauf.lock
+│ OK   Prüfskript: rmdir /tmp/loose-ends-testlauf.lock
+│ OK   Prüfskript: Versand per /test/tool
+│ FAIL AC-1: Protokoll beginnt nicht mit der Stand-Zeile: Vorlage: `DOCS/probe/protokoll-vorlage.md`. Erzeugt von `Scripts/probe-auftraege.sh`.
+│ FAIL AC-1: auftraege.ts liest PROBE_STAND_CODE
+│ FAIL AC-1: auftraege.ts liest PROBE_STAND_SERVER
+│ FAIL AC-1: auftraege.ts rechnet den Fingerabdruck
+│ FAIL AC-1: probe-auftraege.sh übergibt den Stand
+│ FAIL AC-1: probe-auftraege.sh vermerkt ungesicherte Änderungen
+│ FAIL AC-1: Code-Stand von server/ per git log
+│ FAIL AC-5: Handgriffe: 0 nummerierte Punkte (erwartet 1 bis 8)
+│ FAIL AC-5: Gesamtdauer in Minuten fehlt
+│ FAIL AC-5: Kriterium „± 1 Minute“ fehlt unter ## Kriterien
+│ FAIL AC-5: Kriterium „Abschnitt und Restzeit“ fehlt unter ## Kriterien
+│ FAIL AC-5: Kriterium „Glocke am Anfang“ fehlt unter ## Kriterien
+│ FAIL AC-5: Kriterium „Schlussgong hörbar“ fehlt unter ## Kriterien
+│ FAIL AC-5: erster Schritt ist nicht der Fingerabdruck-Vergleich: 1. `overview` lesen und als **Stand vorher** sichern (Zahlen je Art und Herkunft).
+│ FAIL AC-6: Scripts/probe-vorbedingungen.sh fehlt
+│ FAIL AC-7: Aufforderung ohne „bereits bestätigt“
+│ grep: server/test/probe/inhalt.ts: No such file or directory
+│ FAIL AC-7: Rückfrage-Pfad in inhalt.ts
+│ grep: server/test/probe/inhalt.ts: No such file or directory
+│ FAIL AC-7: Bestätigung „Ja, so liefern.“
+│ FAIL AC-7: auftraege.ts antwortet mit der Bestätigung
+│ FAIL AC-7: auftraege.ts zählt den Zug „Rückfrage“
+│ FAIL AC-7: Protokollkopf nennt Nachfragen laut INSTRUCTIONS
+│ FAIL AC-7: Rückfrage-Vermerk je Satz (0 von 14)
+│ FAIL AC-1/AC-7: Vorlage nennt „- Stand:“
+│ FAIL AC-1/AC-7: Vorlage nennt „- **Rückfrage:**“
+│ 24 Prüfung(en) fehlgeschlagen
+
+Zusammenfassung (Tests/release/test-241-probe.sh, Exit 1): 25 OK, 24 FAIL
+Executed 49 tests, with 24 failures
+exit 1

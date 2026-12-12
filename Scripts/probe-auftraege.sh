@@ -13,6 +13,8 @@
 # oder Ablehnung und Wortlaut ins Protokoll (Vorlage DOCS/probe/protokoll-vorlage.md). Kein Gerät, kein Betrieb, keine Secrets.
 # Die rechnerweiten Sperren nimmt das Skript selbst und löst sie am Ende; der Aufrufer nimmt sie NICHT.
 # Freigabe bei jedem Ende außer SIGKILL (normal, Fehler, INT/TERM/HUP auch beim Warten), nur der eigenen Sperren.
+# Stand (Nachtrag AC-1): Code-SHA von HEAD und Code-Stand von server/ gehen per PROBE_STAND_CODE / PROBE_STAND_SERVER an den
+# Hilfsteil; weicht der Arbeitsstand ab, steht „ungesicherte Änderungen“ dahinter. Den Fingerabdruck rechnet der Hilfsteil.
 # Nur für den Selbsttest der Freigabe: PROBE_SPERRE_HEAVY, PROBE_SPERRE_LOOSE (eigene Sperrpfade), PROBE_HILFSTEIL (Ersatzbefehl).
 #
 # Exit 0: jeder Satz mit Aufruf und erwartetem Ergebnis. 1: Abweichung (siehe Protokoll). 2: Sperren oder Aufbau gescheitert.
@@ -71,16 +73,26 @@ sperren_nehmen() {
 
 if [ ! -f "$LISTE" ]; then echo "Abbruch: Auftragsliste fehlt: $LISTE" >&2; exit 2; fi
 if ! command -v claude >/dev/null 2>&1; then echo "Abbruch: claude (Claude Code) nicht gefunden" >&2; exit 2; fi
-if ! PROBE_LISTE="$LISTE" bash Tests/release/test-241-probe.sh >/dev/null; then
+if ! PROBE_LISTE="$LISTE" bash Tests/release/test-241-probe.sh --nur-liste >/dev/null; then
   echo "Abbruch: Auftragsliste unvollständig (Tests/release/test-241-probe.sh)" >&2; exit 2
 fi
+
+# Stand des Arbeitsordners: SHA, mit Vermerk, wenn Dateien (ohne .claude/) vom Commit abweichen.
+stand() {
+  local sha
+  sha="$1"
+  if [ -n "$(git status --porcelain -- "$2" ':(exclude).claude' 2>/dev/null)" ]; then sha="$sha (ungesicherte Änderungen)"; fi
+  printf '%s' "$sha"
+}
+STAND_CODE="$(stand "$(git rev-parse HEAD)" .)"
+STAND_SERVER="$(stand "$(git log -1 --format=%H -- server/)" server/)"
 
 sperren_nehmen || exit 2
 mkdir -p "$(dirname "$PROTOKOLL")"
 echo "Probe: $(basename "$LISTE") gegen den lokalen Prüfdienst, Protokoll $PROTOKOLL"
 code=0
 # Im Hintergrund mit wait, damit ein Signal von außen sofort greift (ende beendet den Hilfsteil und löst die Sperren).
-PROBE_VERSAND=/test/tool PROBE_MODELL="${PROBE_MODELL:-sonnet}" \
+PROBE_VERSAND=/test/tool PROBE_MODELL="${PROBE_MODELL:-sonnet}" PROBE_STAND_CODE="$STAND_CODE" PROBE_STAND_SERVER="$STAND_SERVER" \
   ${PROBE_HILFSTEIL:-server/scripts/test-local.sh node test/probe/auftraege.ts} "$LISTE" "$PROTOKOLL" &
 kind=$!
 wait "$kind" || code=$?
