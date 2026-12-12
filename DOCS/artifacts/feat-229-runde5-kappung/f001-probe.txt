@@ -1,0 +1,22 @@
+F001/F003-Probe Sa. 12 Dez. 2026 04:00:06 CET (Attrappe xcrun im PATH, Wegwerf-HOME, Skript: scratchpad/f001-probe.sh)
+== F001: nicht numerisch ==
+POSTER_GRENZE_KB=„abc“, Ordner 0 KB, erwartet ungueltig: Rückgabe 3; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: ungültige Grenze/Größe (Grenze „abc“, Größe „0“), keine Löschung; xcrun: 
+  PASS
+POSTER_GRENZE_KB=„1e3“, Ordner 0 KB, erwartet ungueltig: Rückgabe 3; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: ungültige Grenze/Größe (Grenze „1e3“, Größe „0“), keine Löschung; xcrun: 
+  PASS
+POSTER_GRENZE_KB=„-5“, Ordner 0 KB, erwartet ungueltig: Rückgabe 3; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: ungültige Grenze/Größe (Grenze „-5“, Größe „0“), keine Löschung; xcrun: 
+  PASS
+POSTER_GRENZE_KB=„10 KB“, Ordner 0 KB, erwartet ungueltig: Rückgabe 3; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: ungültige Grenze/Größe (Grenze „10 KB“, Größe „0“), keine Löschung; xcrun: 
+  PASS
+== F003: Überlauf, führende Nullen, 0, Leerzeichen, echte Löschung ==
+POSTER_GRENZE_KB=„99999999999999999999“, Ordner 0 KB, erwartet ungueltig: Rückgabe 3; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: ungültige Grenze/Größe (Grenze „99999999999999999999“, Größe „0“), keine Löschung; xcrun: 
+  PASS
+POSTER_GRENZE_KB=„0008“, Ordner 0 KB, erwartet unter: Rückgabe 0; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: 0 KB, unter Grenze (0008 KB); xcrun: 
+  PASS
+POSTER_GRENZE_KB=„0“, Ordner 0 KB, erwartet unter: Rückgabe 0; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: 0 KB, unter Grenze (0 KB); xcrun: 
+  PASS
+POSTER_GRENZE_KB=„ “, Ordner 0 KB, erwartet ungueltig: Rückgabe 3; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: ungültige Grenze/Größe (Grenze „ “, Größe „0“), keine Löschung; xcrun: 
+  PASS
+POSTER_GRENZE_KB=„1“, Ordner 300 KB, erwartet erase: Rückgabe 0; Ausgabe: Poster-Speicher BBBBBBBB-0000-0000-0000-00000000000B: 300 KB über Grenze (1 KB), erase ausgeführt; xcrun: simctl shutdown BBBBBBBB-0000-0000-0000-00000000000B;simctl erase BBBBBBBB-0000-0000-0000-00000000000B;
+  PASS
+Ergebnis: alle PASS

@@ -1,0 +1,383 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,name=feat229-runde5" -parallel-testing-enabled NO "-only-testing:LeanHealthTimerTests/ReminderCenterTests" "-only-testing:LeanHealthTimerTests/ReminderCapTests" "-only-testing:LeanHealthTimerTests/ReminderLeiterTests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 9d597d270b59af8ee4ec04986defc9a4
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/XCBuildData/9d597d270b59af8ee4ec04986defc9a4.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer-iOS-Info.plist (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer-iOS-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/MeditationstimerWidgetExtension.appex -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/LeanHealthTimerTests --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Extensions --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftUI.framework --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/WidgetKit.framework --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/LeanHealthTimerUITests --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+2026-12-12 08:22:12.751516+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:12.754620+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 1 smart reminders
+2026-12-12 08:22:12.755108+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 1 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:12.755146+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:12.755251+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 1, Enabled: 0, Disabled: 1
+2026-12-12 08:22:12.770394+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 0 planned request(s)...
+2026-12-12 08:22:12.770642+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+🔔 TwoPhaseTimerEngine: App termination detection enabled
+[TrackerMigration] Trackers already exist (2), skipping default creation
+2026-12-12 08:22:13.058091+0100 Lean Health Timer[42839:182398478] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-12 08:22:13.062544+0100 Lean Health Timer[42839:182398478] [WC] WCSession is not paired
+2026-12-12 08:22:13.062811+0100 Lean Health Timer[42839:182398467] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-12 08:22:13.063040+0100 Lean Health Timer[42839:182398467] [WC] WCSession is not paired
+2026-12-12 08:22:13.063184+0100 Lean Health Timer[42839:182398467] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-12 08:22:13.063397+0100 Lean Health Timer[42839:182398467] [WC] WCSession is not paired
+2026-12-12 08:22:13.063506+0100 Lean Health Timer[42839:182398478] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-12 08:22:13.063652+0100 Lean Health Timer[42839:182398478] [WC] WCSession is not paired
+2026-12-12 08:22:13.256366+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.256445+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.256579+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.256636+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.256666+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.264635+0100 Lean Health Timer[42839:182397439] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-12 08:22:13.267001+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.268134+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.268184+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.268214+0100 Lean Health Timer[42839:182397439] [API] cannot add handler to 0 from 0 - dropping
+2026-12-12 08:22:13.294587+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 1 smart reminders
+2026-12-12 08:22:13.294637+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:13.294669+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 1, Enabled: 0, Disabled: 1
+2026-12-12 08:22:13.295346+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 0 planned request(s)...
+Test Suite 'Selected tests' started at 2026-12-12 08:22:13.591.
+Test Suite 'LeanHealthTimerTests.xctest' started at 2026-12-12 08:22:13.591.
+Test Suite 'ReminderCapTests' started at 2026-12-12 08:22:13.591.
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapOneShotWeekOneBeforeLaterRepeatingSameWeekday_tieRepeatingFirst]' started.
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapOneShotWeekOneBeforeLaterRepeatingSameWeekday_tieRepeatingFirst]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapOverSixtyRepeatingDropsFarthestWeekdays]' started.
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapOverSixtyRepeatingDropsFarthestWeekdays]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapTieRepeatingBeforeOneShotThenOriginalOrder]' started.
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapTieRepeatingBeforeOneShotThenOriginalOrder]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapUnderBudgetReturnsInputUnchanged]' started.
+Test Case '-[LeanHealthTimerTests.ReminderCapTests testCapUnderBudgetReturnsInputUnchanged]' passed (0.000 seconds).
+Test Suite 'ReminderCapTests' passed at 2026-12-12 08:22:13.601.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.009) seconds
+Test Suite 'ReminderCenterTests' started at 2026-12-12 08:22:13.601.
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_addError_runStillEnds_nextTriggerStartsNewRun]' started.
+2026-12-12 08:22:13.603474+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:13.603813+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 0 smart reminders
+2026-12-12 08:22:13.603864+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 0 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:13.603885+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:13.603913+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 0, Enabled: 0, Disabled: 0
+2026-12-12 08:22:13.603945+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 0 planned request(s)...
+2026-12-12 08:22:13.604235+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:13.604280+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:13.899223+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:13.899611+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:13.906314+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 2 smart reminders
+2026-12-12 08:22:13.906377+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:13.906414+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 2, Enabled: 2, Disabled: 0
+2026-12-12 08:22:13.906838+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 14 planned request(s)...
+2026-12-12 08:22:13.909945+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910073+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910178+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910245+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910349+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910443+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910540+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910609+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910678+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910729+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910782+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910854+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910911+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.910958+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:13.911022+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+Error updating streaks: Error Domain=com.apple.healthkit Code=5 "Authorization not determined" UserInfo={NSLocalizedDescription=Authorization not determined}
+2026-12-12 08:22:14.213758+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 2 smart reminders
+2026-12-12 08:22:14.213797+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.213833+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 2, Enabled: 2, Disabled: 0
+2026-12-12 08:22:14.214011+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 14 planned request(s)...
+2026-12-12 08:22:14.214127+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214205+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214261+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214332+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214382+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214436+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214481+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 0': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214528+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214595+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214640+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214684+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214729+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214772+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+2026-12-12 08:22:14.214813+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ❌ Failed to schedule 'Eigene 1': Der Vorgang konnte nicht abgeschlossen werden. (FakeReminderCenter-Fehler 1.)
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_addError_runStillEnds_nextTriggerStartsNewRun]' passed (0.614 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_capAtCenter_sixClaudePlusFourOwnDaily_atMostSixtyAddsAndPending]' started.
+2026-12-12 08:22:14.221651+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:14.222148+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 10 smart reminders
+2026-12-12 08:22:14.222212+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 10 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:14.222240+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.222272+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 10, Enabled: 10, Disabled: 0
+2026-12-12 08:22:14.223950+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:14.224328+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:14.224375+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:14.224556+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_capAtCenter_sixClaudePlusFourOwnDaily_atMostSixtyAddsAndPending]' passed (0.311 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_defaultInit_withoutReminderCenter_usesRealCenter]' started.
+2026-12-12 08:22:14.527518+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:14.528154+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 0 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:14.528189+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.528216+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 0, Enabled: 0, Disabled: 0
+2026-12-12 08:22:14.528253+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 0 planned request(s)...
+2026-12-12 08:22:14.528297+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_defaultInit_withoutReminderCenter_usesRealCenter]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_followUp_threeTriggersDuringRun_exactlyOneFollowUpWithNewestPlan]' started.
+2026-12-12 08:22:14.530137+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:14.530460+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 0 smart reminders
+2026-12-12 08:22:14.530509+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 0 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:14.530531+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.530559+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 0, Enabled: 0, Disabled: 0
+2026-12-12 08:22:14.530588+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 0 planned request(s)...
+2026-12-12 08:22:14.530623+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:14.530654+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:14.530682+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:14.833042+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 3 smart reminders
+2026-12-12 08:22:14.833096+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.833133+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 3, Enabled: 3, Disabled: 0
+2026-12-12 08:22:14.833358+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 21 planned request(s)...
+2026-12-12 08:22:14.833937+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 3 smart reminders
+2026-12-12 08:22:14.833968+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.833993+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 3, Enabled: 3, Disabled: 0
+2026-12-12 08:22:14.834191+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 21 planned request(s)...
+2026-12-12 08:22:14.834696+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 3 smart reminders
+2026-12-12 08:22:14.834721+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.834744+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 3, Enabled: 3, Disabled: 0
+2026-12-12 08:22:14.834938+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 21 planned request(s)...
+2026-12-12 08:22:14.835374+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 3 smart reminders
+2026-12-12 08:22:14.835398+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:14.835422+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 3, Enabled: 3, Disabled: 0
+2026-12-12 08:22:14.835615+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 21 planned request(s)...
+2026-12-12 08:22:15.135937+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:15.438227+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_followUp_threeTriggersDuringRun_exactlyOneFollowUpWithNewestPlan]' passed (1.210 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_hangingPendingQuery_runEndsAfterTimeout_nextTriggerAppliesNewest_lateAnswerIgnored]' started.
+2026-12-12 08:22:15.741658+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:15.742096+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 2 smart reminders
+2026-12-12 08:22:15.742162+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 2 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:15.742195+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:15.742229+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 2, Enabled: 2, Disabled: 0
+2026-12-12 08:22:15.742401+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 14 planned request(s)...
+2026-12-12 08:22:15.742439+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:15.743091+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 2 smart reminders
+2026-12-12 08:22:15.743130+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:15.743160+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 2, Enabled: 2, Disabled: 0
+2026-12-12 08:22:15.743342+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 14 planned request(s)...
+2026-12-12 08:22:16.243285+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:16.243484+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_hangingPendingQuery_runEndsAfterTimeout_nextTriggerAppliesNewest_lateAnswerIgnored]' passed (1.108 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_race_secondPlanDuringPendingQuery_neverAboveSixty_endsWithNewestPlan]' started.
+2026-12-12 08:22:16.850123+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:16.850453+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 0 smart reminders
+2026-12-12 08:22:16.850509+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 0 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:16.850530+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:16.850558+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 0, Enabled: 0, Disabled: 0
+2026-12-12 08:22:16.850586+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 0 planned request(s)...
+2026-12-12 08:22:16.850621+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:16.850654+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:17.153051+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 9 smart reminders
+2026-12-12 08:22:17.153102+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:17.153141+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 9, Enabled: 9, Disabled: 0
+2026-12-12 08:22:17.154257+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:17.155077+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 9 smart reminders
+2026-12-12 08:22:17.155108+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:17.155137+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 9, Enabled: 9, Disabled: 0
+2026-12-12 08:22:17.156255+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:17.757248+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+2026-12-12 08:22:18.058844+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ Smart reminder scheduling complete
+Test Case '-[LeanHealthTimerTests.ReminderCenterTests test_race_secondPlanDuringPendingQuery_neverAboveSixty_endsWithNewestPlan]' passed (1.513 seconds).
+Test Suite 'ReminderCenterTests' passed at 2026-12-12 08:22:18.362.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 4.759 (4.761) seconds
+Test Suite 'ReminderLeiterTests' started at 2026-12-12 08:22:18.362.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testCapKeepsAllRepeatingBeforeAnyLadderStep]' started.
+2026-12-12 08:22:18.367999+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.369634+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 9 smart reminders
+2026-12-12 08:22:18.369886+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 9 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:18.370021+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.370143+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 9, Enabled: 9, Disabled: 0
+2026-12-12 08:22:18.373264+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:18.373669+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:18.373881+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.374071+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 9, Enabled: 9, Disabled: 0
+2026-12-12 08:22:18.378764+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testCapKeepsAllRepeatingBeforeAnyLadderStep]' passed (0.018 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testCapKeepsNearerFireDatesFirst]' started.
+2026-12-12 08:22:18.386160+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.387448+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 9 smart reminders
+2026-12-12 08:22:18.387549+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 9 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:18.387593+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.387703+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 9, Enabled: 9, Disabled: 0
+2026-12-12 08:22:18.390732+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:18.390840+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:18.390941+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.391201+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 9, Enabled: 9, Disabled: 0
+2026-12-12 08:22:18.394317+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testCapKeepsNearerFireDatesFirst]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testDstMarchKeepsLocalTime]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testDstMarchKeepsLocalTime]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testDstOctoberKeepsLocalTime]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testDstOctoberKeepsLocalTime]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testEngineSchedulesLadderButPlannedStaysOnePerWeekday]' started.
+2026-12-12 08:22:18.408923+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.410492+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 1 smart reminders
+2026-12-12 08:22:18.410676+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 1 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:18.410799+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.449775+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 1, Enabled: 1, Disabled: 0
+2026-12-12 08:22:18.450050+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 58 planned request(s)...
+2026-12-12 08:22:18.450225+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:18.450327+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.450454+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 1, Enabled: 1, Disabled: 0
+2026-12-12 08:22:18.451101+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 58 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testEngineSchedulesLadderButPlannedStaysOnePerWeekday]' passed (0.049 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testIdentifiersToRemoveDropsCappedIdentifiers]' started.
+2026-12-12 08:22:18.571535+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.572101+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 10 smart reminders
+2026-12-12 08:22:18.572151+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 10 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:18.572178+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.572205+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 10, Enabled: 10, Disabled: 0
+2026-12-12 08:22:18.573552+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:18.573650+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:18.573690+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.578532+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 10, Enabled: 10, Disabled: 0
+2026-12-12 08:22:18.581829+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testIdentifiersToRemoveDropsCappedIdentifiers]' passed (0.130 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testIdentifiersToRemoveDropsOrphanLadderIdentifiers]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testIdentifiersToRemoveDropsOrphanLadderIdentifiers]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testKFormula]' started.
+2026-12-12 08:22:18.594468+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.595482+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 18 smart reminders
+2026-12-12 08:22:18.613776+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 18 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:18.613855+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.613898+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 18, Enabled: 18, Disabled: 0
+2026-12-12 08:22:18.615222+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:18.615326+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:18.615485+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.615578+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 18, Enabled: 18, Disabled: 0
+2026-12-12 08:22:18.621605+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testKFormula]' passed (0.035 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testLadderOrderIsStable]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testLadderOrderIsStable]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testMondayDoneYieldsMondaysInOneTwoThreeAndEightWeeks]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testMondayDoneYieldsMondaysInOneTwoThreeAndEightWeeks]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testNoDuplicateFireDatePerReminderAndDay]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testNoDuplicateFireDatePerReminderAndDay]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testNoDuplicateIdentifiers]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testNoDuplicateIdentifiers]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testSixClaudePlusFourOwnDailyAllDoneCappedTo60]' started.
+2026-12-12 08:22:18.873343+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.874608+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 10 smart reminders
+2026-12-12 08:22:18.874840+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 10 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:18.874976+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.875113+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 10, Enabled: 10, Disabled: 0
+2026-12-12 08:22:18.878398+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:18.878782+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:18.878993+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:18.879213+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 10, Enabled: 10, Disabled: 0
+2026-12-12 08:22:18.984748+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testSixClaudePlusFourOwnDailyAllDoneCappedTo60]' passed (0.118 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testSixClaudePlusOwnDailyAllDoneStaysWithinBudget]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testSixClaudePlusOwnDailyAllDoneStaysWithinBudget]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testSixClaudePlusTenOwnDailyAllDoneCappedTo60]' started.
+2026-12-12 08:22:18.996668+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🚀 SmartReminderEngine initializing...
+2026-12-12 08:22:18.997899+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] Loaded 16 smart reminders
+2026-12-12 08:22:18.998072+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 State after load: 16 reminders, 0 cancelled, isPaused: false
+2026-12-12 08:22:19.168343+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:19.168464+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 16, Enabled: 16, Disabled: 0
+2026-12-12 08:22:19.173323+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+2026-12-12 08:22:19.173508+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] ✅ SmartReminderEngine initialization complete
+2026-12-12 08:22:19.173618+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📅 Scheduling smart reminders...
+2026-12-12 08:22:19.173743+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 📊 Total reminders: 16, Enabled: 16, Disabled: 0
+2026-12-12 08:22:19.178670+0100 Lean Health Timer[42839:182397439] [SmartReminderEngine] 🔄 Scheduling 60 planned request(s)...
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testSixClaudePlusTenOwnDailyAllDoneCappedTo60]' passed (0.201 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testTodayStaysCancelledInLadder]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testTodayStaysCancelledInLadder]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testYearEndKeepsLocalTime]' started.
+Test Case '-[LeanHealthTimerTests.ReminderLeiterTests testYearEndKeepsLocalTime]' passed (0.002 seconds).
+Test Suite 'ReminderLeiterTests' passed at 2026-12-12 08:22:19.196.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.591 (0.834) seconds
+Test Suite 'LeanHealthTimerTests.xctest' passed at 2026-12-12 08:22:19.196.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 5.356 (5.605) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 08:22:19.197.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 5.356 (5.606) seconds
+2026-12-12 08:22:19.742 xcodebuild[42313:182394356] [MT] IDETestOperationsObserverDebug: 28.832 elapsed -- Testing started completed.
+2026-12-12 08:22:19.742 xcodebuild[42313:182394356] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 08:22:19.742 xcodebuild[42313:182394356] [MT] IDETestOperationsObserverDebug: 28.832 sec, +28.832 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Logs/Test/Test-Lean Health Timer-2026.12.12_08-21-49-+0100.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

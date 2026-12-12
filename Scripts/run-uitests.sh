@@ -21,7 +21,8 @@
 # Runtime-Update (siehe #19). Die UDID wird zur Laufzeit aufgelöst, weil
 # simctl boot/bootstatus/erase eine UDID brauchen. Laufzeit per Umgebungsvariable
 # überschreibbar, z. B. SIMULATOR_OS=27.0 ./Scripts/run-uitests.sh (#74).
-SIMULATOR_NAME="iPhone 17 Pro"
+# Gerätename ebenso, z. B. SIMULATOR_NAME=feat229-runde5 (#229 Runde 5; Vorgabe „iPhone 17 Pro“).
+SIMULATOR_NAME="${SIMULATOR_NAME:-iPhone 17 Pro}"
 SIMULATOR_OS="${SIMULATOR_OS:-27.2}"
 SIMULATOR_ID=$(xcrun simctl list devices available "iOS $SIMULATOR_OS" \
     | grep "^    $SIMULATOR_NAME (" \
@@ -40,6 +41,8 @@ DERIVED_DATA="$HOME/Library/Developer/Xcode/DerivedData"
 LOG_VERSUCH_1="/tmp/xcuitest_output-versuch1.log"   # nur nach Code 64: Protokoll des ersten Versuchs
 # shellcheck source=lib/uitest-auswertung.sh
 . "$(dirname "$0")/lib/uitest-auswertung.sh" || exit 1
+# shellcheck source=lib/poster-speicher.sh
+. "$(dirname "$0")/lib/poster-speicher.sh" || exit 1
 
 # ============================================
 # FUNKTIONEN
@@ -57,6 +60,9 @@ prepare_simulator() {
     echo "   → Starte CoreSimulator Service neu..."
     launchctl kickstart -k system/com.apple.coresimulatorservice 2>/dev/null || true
     sleep 3
+
+    # Aufgeblähter Poster-Speicher treibt PosterBoard in eine Absturzschleife: über der Grenze vor dem Booten leeren (#229)
+    poster_speicher_pruefen "$SIMULATOR_ID" || true
 
     # Ziel-Simulator booten
     echo "   → Boote Simulator $SIMULATOR_NAME (iOS $SIMULATOR_OS, $SIMULATOR_ID)..."

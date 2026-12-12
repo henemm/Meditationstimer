@@ -14,6 +14,27 @@ struct CancelledNotification: Codable, Equatable {
     let cancelledUntil: Date  // Next natural trigger time - auto-expires after this
 }
 
+/// #229 Runde 5: schmale Schnittstelle zum Mitteilungs-Center (Tests speisen ein Fake ein, die App nutzt das echte).
+protocol ReminderNotificationCenter: AnyObject {
+    func pendingIdentifiers(_ completion: @escaping ([String]) -> Void)
+    func removePending(identifiers: [String])
+    func add(_ request: UNNotificationRequest, completion: @escaping (Error?) -> Void)
+}
+
+extension UNUserNotificationCenter: ReminderNotificationCenter {
+    func pendingIdentifiers(_ completion: @escaping ([String]) -> Void) {
+        getPendingNotificationRequests { completion($0.map(\.identifier)) }
+    }
+
+    func removePending(identifiers: [String]) {
+        removePendingNotificationRequests(withIdentifiers: identifiers)
+    }
+
+    func add(_ request: UNNotificationRequest, completion: @escaping (Error?) -> Void) {
+        add(request, withCompletionHandler: completion)
+    }
+}
+
 /// Engine für Smart Reminders: Lädt/Speichert Reminders, triggert Notifications, und cancelled sie basierend auf Aktivität.
 public final class SmartReminderEngine {
     public static let shared = SmartReminderEngine()
@@ -33,12 +54,31 @@ public final class SmartReminderEngine {
     /// #243: tatsaechlich angemeldete Anfragen (Woche 1 plus Leiter aus `expandedRequests`), synchron gesetzt.
     private(set) var lastScheduledRequests: [PlannedReminderRequest] = []
     private(set) var planRunCount = 0
+    /// #229 Runde 5: Center fuer das Anwenden; Anwenden serialisiert auf dem Hauptthread (nur dort gelesen und gesetzt).
+    private let reminderCenter: ReminderNotificationCenter
+    /// Neuester Plan (Anfragen und Erinnerungen dazu); ein vorgemerkter Folgelauf nimmt ihn.
+    private var latestPlan: (requests: [PlannedReminderRequest], reminders: [SmartReminder])?
+    private var applyRunning = false
+    private var applyFollowUp = false
+    /// F008: Der laufende Lauf ist der eine Wiederholversuch nach einem Wachhund-Ende (danach keiner mehr).
+    private var applyIsRetry = false
+    /// F005/F007: Zeitgrenze der Bestandsabfrage; die Schreibphase hat eine eigene Grenze von 6 x applyTimeout.
+    private let applyTimeout: TimeInterval
+    /// Laufnummer (Hauptthread) und der Lauf, dessen Center-Rueckmeldungen noch gelten, samt Schreibphase (unter `activeLock`,
+    /// nur kurz zum Lesen/Setzen, nie ueber Center-Aufrufe gehalten, F006).
+    private var applyGeneration = 0
+    private let activeLock = NSLock()
+    private var activeGeneration: Int?
+    private var activeWriting = false
 
     init(nowProvider: @escaping () -> Date = Date.init, defaults: UserDefaults = .standard,
-         notificationCenter: NotificationCenter = .default, contextProvider: (() -> ReminderPlanContext)? = nil) {
+         notificationCenter: NotificationCenter = .default, contextProvider: (() -> ReminderPlanContext)? = nil,
+         reminderCenter: ReminderNotificationCenter = UNUserNotificationCenter.current(), applyTimeout: TimeInterval = 10) {
         self.nowProvider = nowProvider
         self.defaults = defaults
         self.contextProvider = contextProvider
+        self.reminderCenter = reminderCenter
+        self.applyTimeout = applyTimeout
         logger.info("🚀 SmartReminderEngine initializing...")
         #if DEBUG
         seedOwnRemindersForUITests()
@@ -421,26 +461,100 @@ public final class SmartReminderEngine {
         let requests = Self.cappedRequests(Self.expandedRequests(lastPlannedRequests, now: now, calendar: .current),
                                            now: now, calendar: .current)
         lastScheduledRequests = requests
-        let snapshot = reminders
-        let planned = requests.map { Self.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday, week: $0.week) }
         logger.info("🔄 Scheduling \(requests.count) planned request(s)...")
+        // 3. #229 Runde 5: Anwenden serialisiert (nie zwei Laeufe zugleich am Center)
+        enqueueApply((requests, reminders))
+    }
 
-        // 3. Idempotent: nur nicht mehr geplante Kennungen entfernen, der Rest wird per `add` (gleiche Kennung) ersetzt
-        let center = UNUserNotificationCenter.current()
-        center.getPendingNotificationRequests { pending in
-            let stale = Self.identifiersToRemove(pending: pending.map(\.identifier), planned: planned)
-            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
-            for request in requests {
-                guard let reminder = snapshot.first(where: { $0.id == request.reminderId }) else { continue }
-                self.schedule(request, for: reminder)
-            }
-            self.logger.info("✅ Smart reminder scheduling complete")
+    /// Merkt den neuesten Plan (Hauptthread). Laeuft schon ein Anwenden, wird genau ein Folgelauf vorgemerkt.
+    private func enqueueApply(_ plan: (requests: [PlannedReminderRequest], reminders: [SmartReminder])) {
+        guard Thread.isMainThread else {
+            DispatchQueue.main.async { self.enqueueApply(plan) }
+            return
+        }
+        latestPlan = plan
+        if applyRunning { applyFollowUp = true } else { applyPlan() }
+    }
+
+    /// Wendet `latestPlan` an: Idempotent nur nicht mehr geplante Kennungen entfernen, der Rest wird per `add` (gleiche
+    /// Kennung) ersetzt. Der Lauf endet, wenn alle `add`-Rueckmeldungen da sind (auch bei Fehler) oder per Wachhund
+    /// (`applyWatchdog`); danach verfallen seine spaeten Rueckmeldungen.
+    private func applyPlan(retry: Bool = false) {
+        guard let plan = latestPlan else { return }
+        applyGeneration += 1
+        let generation = applyGeneration
+        applyRunning = true
+        applyFollowUp = false
+        applyIsRetry = retry
+        activeLock.lock(); activeGeneration = generation; activeWriting = false; activeLock.unlock()
+        DispatchQueue.main.asyncAfter(deadline: .now() + applyTimeout) { [weak self] in
+            self?.applyWatchdog(generation)
+        }
+        reminderCenter.pendingIdentifiers { pending in
+            self.write(plan, pending: pending, generation: generation)
+        }
+    }
+
+    /// F005/F007 (Hauptthread): Haengt noch die Bestandsabfrage, endet der Lauf. Schreibt er schon, endet er mit den
+    /// add-Rueckmeldungen oder spaetestens nach 6 x applyTimeout; haengt ein add des Centers dauerhaft, kann sich ein Folgelauf
+    /// danach mit dessen spaeten Rueckmeldungen ueberschneiden, diesen Restfall bei defektem Center nehmen wir bewusst hin.
+    private func applyWatchdog(_ generation: Int) {
+        activeLock.lock()
+        let current = activeGeneration == generation
+        let writing = activeWriting
+        if current && !writing { activeGeneration = nil }
+        activeLock.unlock()
+        guard current else { return }
+        guard writing else { return finishApply(generation, timedOut: true) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + applyTimeout * 5) { [weak self] in
+            self?.finishApply(generation, timedOut: true)
+        }
+    }
+
+    /// Center-Aufrufe im Thread der Rueckmeldung (nicht auf main); nur, solange der Lauf noch gilt. Der Lauf wird unter
+    /// Lock als schreibend markiert, die Center-Aufrufe selbst laufen ohne Lock (F006).
+    private func write(_ plan: (requests: [PlannedReminderRequest], reminders: [SmartReminder]), pending: [String],
+                       generation: Int) {
+        activeLock.lock()
+        let current = activeGeneration == generation
+        if current { activeWriting = true }
+        activeLock.unlock()
+        guard current else { return }   // verspaetet: verwerfen
+        let planned = plan.requests.map {
+            Self.notificationIdentifier(reminderId: $0.reminderId, weekday: $0.weekday, week: $0.week)
+        }
+        let stale = Self.identifiersToRemove(pending: pending, planned: planned)
+        if !stale.isEmpty { reminderCenter.removePending(identifiers: stale) }
+        let group = DispatchGroup()
+        for request in plan.requests {
+            guard let reminder = plan.reminders.first(where: { $0.id == request.reminderId }) else { continue }
+            group.enter()
+            schedule(request, for: reminder) { group.leave() }
+        }
+        group.notify(queue: .main) { self.finishApply(generation) }
+    }
+
+    /// Ende eines Laufs (Hauptthread, nur der laufende): vorgemerkten Folgelauf mit dem dann neuesten Plan starten; ohne
+    /// Folgelauf nach Wachhund-Ende genau ein Wiederholversuch desselben Plans (F008).
+    private func finishApply(_ generation: Int, timedOut: Bool = false) {
+        guard applyRunning, generation == applyGeneration else { return }
+        activeLock.lock(); activeGeneration = nil; activeLock.unlock()
+        if timedOut {
+            logger.warning("⚠️ Smart reminder apply run timed out")
+        } else {
+            logger.info("✅ Smart reminder scheduling complete")
+        }
+        applyRunning = false
+        if applyFollowUp {
+            applyPlan()
+        } else if timedOut && !applyIsRetry {
+            applyPlan(retry: true)
         }
     }
 
     /// Eine Mitteilung je Erinnerung und Wochentag (Kennung `activity-reminder-<uuid>-<weekday>`): wiederholend, oder
     /// mit `oneShotDate` einmalig am selben Wochentag der Folgewoche (#238).
-    private func schedule(_ planned: PlannedReminderRequest, for reminder: SmartReminder) {
+    private func schedule(_ planned: PlannedReminderRequest, for reminder: SmartReminder, done: @escaping () -> Void) {
         let content = UNMutableNotificationContent()
         content.title = planned.title
         content.body = planned.body
@@ -453,8 +567,9 @@ public final class SmartReminderEngine {
         let request = UNNotificationRequest(identifier: identifier, content: content,
                                             trigger: UNCalendarNotificationTrigger(dateMatching: when,
                                                                                    repeats: planned.oneShotDate == nil))
-        UNUserNotificationCenter.current().add(request) { error in
+        reminderCenter.add(request) { error in
             if let error { self.logger.error("❌ Failed to schedule '\(reminder.title)': \(error.localizedDescription)") }
+            done()
         }
     }
     #endif

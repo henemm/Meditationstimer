@@ -31,6 +31,10 @@ XCUITEST_LOG="/tmp/xcuitest_output.log"   # schreibt run-uitests.sh
 VIDEO_MIN_BYTES=100000                    # ein abgerissenes Video hat nur ein paar Kilobyte
 GEGENPROBEN="DOCS/vertrag/kettenprobe-tabelle.md"
 SPEICHER_GRENZE_KB=2097152                # 2 GB; bei 7,8 GB stürzte der Startbildschirm des Simulators in Schleife ab (#261)
+export SIMULATOR_NAME="${SIMULATOR_NAME:-iPhone 17 Pro}"   # per Umgebung überschreibbar (#229 Runde 5), gilt auch für run-uitests.sh
+# shellcheck source=lib/poster-speicher.sh
+. "$(dirname "${BASH_SOURCE[0]}")/lib/poster-speicher.sh" || exit 2
+poster_geprueft=""                         # Poster-Speicher nur einmal, vor der ersten Klasse
 
 genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
 
@@ -258,7 +262,7 @@ sperren_nehmen() {
 # --- Aufbau ------------------------------------------------------------------------------------------------------------
 
 simulator_id() {
-  xcrun simctl list devices available "iOS ${SIMULATOR_OS:-27.2}" | grep "^    iPhone 17 Pro (" \
+  xcrun simctl list devices available "iOS ${SIMULATOR_OS:-27.2}" | grep "^    $SIMULATOR_NAME (" \
     | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' | head -1
 }
 
@@ -359,9 +363,10 @@ fahrt_ablauf() {
   video="$ziel/$name.mp4"
 
   udid=$(simulator_id)
-  if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „iPhone 17 Pro“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
+  if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „${SIMULATOR_NAME}“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
   sperren_nehmen "$warten" || return 2
   simulator_speicher "$udid" || return 2
+  if [ -z "$poster_geprueft" ]; then poster_speicher_pruefen "$udid" || return 2; poster_geprueft=ja; fi
   ende=$((SECONDS + grenze * 60))
   # Scheitert der Aufbau, bleiben die Belege des letzten Laufs unberührt; das Protokoll dazu steht dann in „…-dienst.neu“.
   dienst_starten "$ziel/$name-dienst.neu" || return 2
