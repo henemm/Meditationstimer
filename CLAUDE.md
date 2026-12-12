@@ -204,6 +204,12 @@ Entwickler-Werkzeug, kein Teil der App.
 Apple-Konto (Cloud-Signierung); ohne Konto bricht es mit „No Accounts“ ab. Stand 2026-12-05: Build-Nummer 5
 vorbereitet, noch nicht hochgeladen. Statische Prüfung: `Tests/release/test-testflight-config.sh`.
 
+`Scripts/probe-auftraege.sh` fährt die lokale Probe im Betrieb (#241): leeres Wegwerf-Postgres plus Prüfdienst
+(nur 127.0.0.1, erfundenes Testkonto), je Satz aus `DOCS/probe/auftragsliste.md` ein Werkzeugaufruf, Ergebnis im
+Protokoll (Vorlage `DOCS/probe/protokoll-vorlage.md`); nimmt und löst die rechnerweiten Sperren selbst.
+`Scripts/release-test-lauf.sh <Release-Shelltest>` führt einen Test aus `Tests/release/` aus und hängt eine
+Zeile `Executed N tests, with M failures` an, damit das Qualitätstor die Ausgabe erkennt (#241).
+
 ---
 
 ## Project Overview
