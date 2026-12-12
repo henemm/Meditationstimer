@@ -12,6 +12,10 @@
 # 3. Bei Exit Code 64: Löscht DerivedData und versucht erneut
 # 4. Zeigt Ergebnis an
 #
+# Exit 0: alle Tests grün. Exit 1: rot (oder abgebrochen). Exit 3: wacklig, also kein dauerhaftes Rot, aber mindestens ein Test war
+# im selben Aufruf rot und grün (Wiederholung, feste Durchläufe, zweiter Versuch); jeder steht als „WACKLIG: …“ in Ausgabe und
+# Protokoll (#229). Auswertung: Scripts/lib/uitest-auswertung.sh, Prüfung: Tests/release/test-229-4-wacklig.sh.
+#
 
 # Simulator per Name + OS statt fester UDID — UDIDs ändern sich mit jedem
 # Runtime-Update (siehe #19). Die UDID wird zur Laufzeit aufgelöst, weil
@@ -33,6 +37,9 @@ PROJECT="Meditationstimer.xcodeproj"
 SCHEME="Lean Health Timer"
 UITEST_TARGET="LeanHealthTimerUITests"
 DERIVED_DATA="$HOME/Library/Developer/Xcode/DerivedData"
+LOG_VERSUCH_1="/tmp/xcuitest_output-versuch1.log"   # nur nach Code 64: Protokoll des ersten Versuchs
+# shellcheck source=lib/uitest-auswertung.sh
+. "$(dirname "$0")/lib/uitest-auswertung.sh" || exit 1
 
 # ============================================
 # FUNKTIONEN
@@ -161,9 +168,13 @@ run_tests "$TEST_FILTER"
 TEST_EXIT_CODE=$?
 
 # Prüfe auf Exit Code 64 (Simulator Launch Failure)
+rm -f "$LOG_VERSUCH_1"
 if grep -q "Code=64" /tmp/xcuitest_output.log 2>/dev/null; then
     echo ""
     echo "⚠️  Exit Code 64 erkannt - Simulator konnte App nicht starten"
+
+    # Der zweite Versuch überschreibt das Protokoll; ein Rot aus dem ersten darf nicht verschwinden (#229).
+    cp /tmp/xcuitest_output.log "$LOG_VERSUCH_1"
 
     # ============================================
     # VERSUCH 2: Nach DerivedData-Cleanup
@@ -183,21 +194,12 @@ fi
 # ============================================
 # ERGEBNIS
 # ============================================
-echo ""
-echo "═══════════════════════════════════════════════════════════════════════"
+LOGS=(/tmp/xcuitest_output.log)
+[ -f "$LOG_VERSUCH_1" ] && LOGS+=("$LOG_VERSUCH_1")
+uitest_abschluss "${LOGS[@]}"
+ERGEBNIS=$?
 
-if grep -q "TEST SUCCEEDED" /tmp/xcuitest_output.log; then
-    echo "  ✅ ALLE TESTS BESTANDEN"
-    echo "═══════════════════════════════════════════════════════════════════════"
-    exit 0
-else
-    echo "  ❌ TESTS FEHLGESCHLAGEN"
-    echo "═══════════════════════════════════════════════════════════════════════"
-    echo ""
-    echo "Fehlgeschlagene Tests:"
-    grep "failed" /tmp/xcuitest_output.log 2>/dev/null || echo "  (keine Details verfügbar)"
-    echo ""
-
+if [ "$ERGEBNIS" -eq 1 ]; then
     # Hinweis bei Exit Code 64 nach beiden Versuchen
     if grep -q "Code=64" /tmp/xcuitest_output.log 2>/dev/null; then
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -212,6 +214,5 @@ else
         echo "     xcrun simctl create '$SIMULATOR_NAME' '$SIMULATOR_NAME' 'iOS $SIMULATOR_OS'"
         echo ""
     fi
-
-    exit 1
 fi
+exit "$ERGEBNIS"

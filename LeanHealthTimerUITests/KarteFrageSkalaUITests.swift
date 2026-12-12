@@ -267,7 +267,7 @@ final class KarteFrageSkalaUITests: KetteUITestCase {
     /// Verhalten (AC-8): Menue "…" -> Loeschen -> Rueckfrage -> Loeschen entfernt Karte und Abschnitt "Heute".
     func testKarteLoeschenEntferntKarteAusHeute() throws {
         let d = try startSchlafCheck()
-        deleteCardViaMenu(d)
+        deleteCardViaMenu(d)   // prueft zuerst, dass die eigene Karte weg ist; der Abschnitt ist leer, weil der Start zuruecksetzt
         XCTAssertTrue(waitUntilGone(el(todaySectionId)), "Ohne Karte kein Abschnitt Heute (\(todaySectionId))")
     }
 

@@ -24,7 +24,7 @@ final class AtemSectionsUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing", "uitest-reset-store", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
         dismissSystemAlertsIfAny()
     }
@@ -182,7 +182,9 @@ final class AtemSectionsUITests: XCTestCase {
         XCTAssertTrue(add.exists, "Zeile '＋ Abschnitt hinzufügen' fehlt")
         XCTAssertFalse(element("atem.editor.sections.header").exists, "Ueberschrift 'Abschnitte' darf bei einem Muster nicht da sein")
         XCTAssertFalse(element("atem.editor.section.1").exists, "Abschnittszeile 1 darf bei einem Muster nicht da sein")
-        XCTAssertTrue(element("atem.editor.totalDuration").exists, "Gesamtdauer fehlt im Editor")
+        // Die Gesamtdauer liegt im Formular unter "Abschnitt hinzufügen" und steht erst im Baum, wenn bis zu ihr gescrollt ist.
+        let total = element("atem.editor.totalDuration")
+        scrollUntilHittable(total)
     }
 
     // MARK: - AC-10: Editor mit Abschnitten
