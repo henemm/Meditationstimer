@@ -1,0 +1,17 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Lauf: SIMULATOR_NAME=feat229-runde7 UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh KarteWocheUITests/
+Start: Sa. 12 Dez. 2026 22:30:01 CET  Ende: Sa. 12 Dez. 2026 22:49:43 CET  Exit: 1
+ABGEBROCHEN um 22:49 (eigener Lauf, SIGTERM an xcodebuild): Hochrechnung ~3 min je Test, die ganze Klasse hätte über 00:00 MEZ gereicht. Kein Beleg für AC-8; Neustart nach Mitternacht.
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testAktualisierungDreiAufZweiMalZeigtVonZwei]' passed (70.904 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitNachMitternachtZaehltFuerHeute]' passed (75.038 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag]' passed (75.527 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragDrei]' passed (166.702 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragZwei]' passed (132.083 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteHatKeinenRhythmusEditor]' passed (42.137 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteLaesstSichLoeschenUndVerschwindet]' passed (40.222 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' passed (33.783 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungenKommenAusDenPaaren]' passed (6.111 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (88.516 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMeditationVonZwanzigMinutenAendertWorkoutKarteNicht]' passed (97.722 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMinutenFuenfzehnGegenZwanzig]' passed (141.254 seconds).
+Aus /tmp/xcuitest_output.log:

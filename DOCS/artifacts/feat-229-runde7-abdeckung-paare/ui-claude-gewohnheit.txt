@@ -1,0 +1,18 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Lauf: SIMULATOR_NAME=feat229-runde7 UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh ClaudeGewohnheitUITests/
+Start: Sa. 12 Dez. 2026 22:51:57 CET  Ende: Sa. 12 Dez. 2026 23:03:41 CET  Exit: 0
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandBewusstseinZeigtStatus]' passed (45.343 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandJaNeinZeigtStatus]' passed (43.653 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZahlZeigtAnzahl]' passed (75.583 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandStufenZeigtStatus]' passed (43.395 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandTagesZielZeigtZaehlerStand]' passed (43.779 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testBestandVermeidenZeigtStatus]' passed (44.100 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGelieferteGewohnheitErscheintOhneKennzeichen]' passed (44.430 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testGewohnheitBleibtNachRuecknahmeSichtbar]' passed (72.799 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testModusBestimmtDieStatusanzeigeDerZeile]' passed (75.254 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testStufenIconAendertDenKnopfDerZeile]' passed (75.358 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeGewohnheitUITests testVarianteDailyGoalAendertZaehlerStand]' passed (75.264 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+Aus /tmp/xcuitest_output.log:
+	 Executed 11 tests, with 0 failures (0 unexpected) in 638.959 (638.975) seconds

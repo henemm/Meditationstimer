@@ -1,0 +1,6 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Lauf: SIMULATOR_NAME=feat229-runde7 UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh ReminderLieferungUITests/testKraftFolgewocheStehtNachErledigtInDerDiagnose
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testKraftFolgewocheStehtNachErledigtInDerDiagnose]' started.
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testKraftFolgewocheStehtNachErledigtInDerDiagnose]' passed (115.718 seconds).
+** TEST SUCCEEDED **
+	 Executed 1 test, with 0 failures (0 unexpected) in 115.718 (115.722) seconds
