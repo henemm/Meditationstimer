@@ -169,7 +169,7 @@ test("testKetteVariantenErzeugenDeliveryBestandZaehler", async (t) => {
 });
 test("testKetteVariantenErzeugenDeliveryBestandStufen", async (t) => {
   await variantsGiveDelivery(t, "tracker_create", BESTAND_STUFEN, ["stufen-vier", "typ-saboteur", "mit-joker", "tagesstart-vier",
-    "stufe-umbenannt", "mit-joker-mittlere-erfolg", "mit-joker-mittlere-bricht", "mit-joker-vorrat-eins"]);
+    "stufe-umbenannt", "mit-joker-mittlere-erfolg", "mit-joker-mittlere-bricht", "mit-joker-vorrat-eins", "stufen-icon-anders", "joker-alle-14-tage"]);
 });
 /** Alle Angaben eines Werts als „Pfad = Wert“, Listen mit Index. */
 function leaves(value: unknown, path = ""): string[] {
@@ -199,7 +199,7 @@ test("testVariantenUnterscheidenSichVonIhrerBasisInEinerAngabe", () => {
   }
 });
 test("testKetteVariantenErzeugenDeliveryBestandBewusstsein", async (t) => {
-  await variantsGiveDelivery(t, "tracker_create", BESTAND_BEWUSSTSEIN, ["name-andere"]);
+  await variantsGiveDelivery(t, "tracker_create", BESTAND_BEWUSSTSEIN, ["name-andere", "modus-vermeiden"]);
 });
 test("testKetteVariantenErzeugenDeliveryZielStufeAufClaudeTracker", async (t) => {
   await variantsGiveDelivery(t, "challenge_create", TRACKER_CLAUDE, ["quelle-noalc"]); // builtin.noalc braucht keinen gelieferten Tracker

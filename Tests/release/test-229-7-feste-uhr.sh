@@ -19,6 +19,13 @@ DIR="LeanHealthTimerUITests"
 FAILED=0
 
 EXEMPT=(
+  # Runde 7 (grüne Phase): namentlich ausgenommen, je mit Grund.
+  "KettenprobeUITestCase.swift:date:Kettenprobe gegen den echten Dienst; der Stichtag ist bei fester Uhr deren Tag und nur in echteZeit() (echte Sitzung, wartet über Mitternacht) der echte Tag"
+  "KetteUITestCase.swift:date:Rückfall referenzZeit ?? Date() gilt nur für Tests ohne feste App-Uhr, deren App dann selbst mit der echten Uhr rechnet; mit fester Uhr gilt referenzZeit"
+  "ReminderLieferungUITests.swift:seed:Mitteilungen plant iOS (UNCalendarNotificationTrigger) nach der echten Systemuhr; die feste App-Uhr verschiebt das Mitteilungszentrum nicht, next= in reminder.diag.pending ist echte Zeit"
+  "ReminderLieferungUITests.swift:date:Erwartetes next= der geplanten Mitteilung rechnet iOS ab der echten Systemuhr (nextDate(after: Date())), nicht ab der App-Uhr"
+  "RueckwegGewohnheitenUITests.swift:seed:Rückweg zum Dienst: Einheiten gehen mit der echten Uhr nach Health, der Dienst verwirft ältere Abschriften; der Leerlauf-Seed löscht nur eigene Einheiten"
+  "RueckwegGewohnheitenUITests.swift:date:Stufenplan-Start am echten Tag, weil Lieferungen über das Werkzeug des Dienstes laufen (Startdatum ab dem echten Heute) und die Antworten in history am Dienst ankommen"
 )
 
 fail() { echo "FAIL $1"; FAILED=$((FAILED + 1)); }

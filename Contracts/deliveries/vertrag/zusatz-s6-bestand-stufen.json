@@ -450,6 +450,95 @@
           }
         ]
       }
+    },
+    {
+      "name": "stufen-icon-anders",
+      "change": {
+        "path": "levels.0.icon",
+        "value": "😴"
+      },
+      "delivery": {
+        "why": "Jeden Morgen festhalten, wie das Einschlafen war.",
+        "items": [
+          {
+            "kind": "tracker",
+            "mode": "levels",
+            "name": "Einschlafen",
+            "type": "good",
+            "itemId": "claude.einschlafen-s6s3l5",
+            "levels": [
+              {
+                "icon": "😴",
+                "name": "Ruhig",
+                "effect": "success"
+              },
+              {
+                "icon": "⚠️",
+                "name": "Unruhig",
+                "effect": "needsGrace"
+              },
+              {
+                "icon": "🔥",
+                "name": "Schwer",
+                "effect": "breaksStreak"
+              }
+            ],
+            "symbol": "🌙",
+            "revision": 1
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c03"
+      }
+    },
+    {
+      "name": "joker-alle-14-tage",
+      "base": "mit-joker",
+      "change": {
+        "path": "joker.earnEveryDays",
+        "value": 14
+      },
+      "delivery": {
+        "why": "Jeden Morgen festhalten, wie das Einschlafen war.",
+        "items": [
+          {
+            "kind": "tracker",
+            "mode": "levels",
+            "name": "Einschlafen",
+            "type": "good",
+            "joker": {
+              "maxOnHand": 3,
+              "earnEveryDays": 14
+            },
+            "itemId": "claude.einschlafen-s6s3l5",
+            "levels": [
+              {
+                "icon": "✅",
+                "name": "Ruhig",
+                "effect": "success"
+              },
+              {
+                "icon": "⚠️",
+                "name": "Unruhig",
+                "effect": "needsGrace"
+              },
+              {
+                "icon": "🔥",
+                "name": "Schwer",
+                "effect": "breaksStreak"
+              }
+            ],
+            "symbol": "🌙",
+            "revision": 1
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c03"
+      }
     }
   ]
 }

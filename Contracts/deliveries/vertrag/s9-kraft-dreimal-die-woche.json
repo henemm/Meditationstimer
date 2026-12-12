@@ -159,6 +159,86 @@
           }
         ]
       }
+    },
+    {
+      "name": "mal-zwei",
+      "change": {
+        "path": "rhythm.times",
+        "value": 2
+      },
+      "delivery": {
+        "why": "Drei Einheiten pro Woche; der Tag füllt sich nach einem Workout ab 15 Minuten.",
+        "items": [
+          {
+            "kind": "tracker",
+            "name": "Kraft dreimal die Woche",
+            "type": "good",
+            "answer": {
+              "goal": {
+                "type": "workout",
+                "minutes": 15
+              },
+              "type": "auto"
+            },
+            "itemId": "claude.kraft-woche-s9k1a2",
+            "rhythm": {
+              "unit": "week",
+              "times": 2
+            },
+            "symbol": "💪",
+            "revision": 1
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-06T16:00:00Z",
+        "deliveryId": "a1c3e5f7-2b4d-4f61-8a3c-5e7092b4d6f8"
+      }
+    },
+    {
+      "name": "quelle-tracker-claude",
+      "base": "quelle-tracker",
+      "change": {
+        "path": "answer.goal.trackerId",
+        "value": "claude.gemuese-zum-abendessen-s6j2n4"
+      },
+      "delivery": {
+        "why": "Drei Einheiten pro Woche; der Tag füllt sich nach einem Workout ab 15 Minuten.",
+        "items": [
+          {
+            "kind": "tracker",
+            "name": "Kraft dreimal die Woche",
+            "type": "good",
+            "answer": {
+              "goal": {
+                "type": "tracker",
+                "trackerId": "claude.gemuese-zum-abendessen-s6j2n4"
+              },
+              "type": "auto"
+            },
+            "itemId": "claude.kraft-woche-s9k1a2",
+            "rhythm": {
+              "unit": "week",
+              "times": 3
+            },
+            "symbol": "💪",
+            "revision": 1
+          },
+          {
+            "kind": "tracker",
+            "itemId": "claude.gemuese-zum-abendessen-s6j2n4",
+            "revision": 1,
+            "name": "Gemüse zum Abendessen",
+            "symbol": "🥦",
+            "type": "good",
+            "mode": "yesNo"
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-06T16:00:00Z",
+        "deliveryId": "a1c3e5f7-2b4d-4f61-8a3c-5e7092b4d6f8"
+      }
     }
   ],
   "update": {

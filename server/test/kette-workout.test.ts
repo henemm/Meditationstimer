@@ -91,7 +91,8 @@ test("testKetteVariantenTabataErzeugenDelivery: zehn Varianten, je genau ein cha
   await variantsChain(t, TABATA_FILE, ["symbol", "beschreibung", "hinweis", "uebung", "arbeit-kurz", "pause-kurz", "runden-2", "seiten-an", "seiten-aus", "kurz"]);
 });
 test("testKetteVariantenKraftErzeugenDelivery: teil-name, teil-runden-2 und die Varianten aus #247 (AC-8)", async (t) => {
-  await variantsChain(t, KRAFT_FILE, ["teil-name", "teil-runden-2", "reihenfolge-teile", "reihenfolge-schritte", "programm-name", "why"]);
+  await variantsChain(t, KRAFT_FILE, ["teil-name", "teil-runden-2", "reihenfolge-teile", "reihenfolge-schritte", "programm-name", "why",
+    "teil-uebung", "teil-arbeit", "teil-pause", "teil-seiten"]);
 });
 
 // #247 AC-8 (Lieferprobe D1): reihenfolge-teile vertauscht die ersten beiden Teile, sonst nichts.

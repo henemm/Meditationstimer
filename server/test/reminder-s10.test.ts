@@ -369,6 +369,43 @@ test("s10b pairs: update of the Lieferprobe is built by item_update", async (t) 
   assert.deepEqual(withoutId(doc.items[0]), withoutId(reminderItem(pair.update.delivery)), "update: Erinnerung weicht ab");
 });
 
+// #229 Runde 7 (AC-47, AC-2): Varianten und Rücknahme der Lieferprobe s10b-zazen-25-2000 kommen aus dem Dienst. Je Variante ergibt
+// reminder_create mit der geänderten Eingabe genau die Erinnerung der Varianten-delivery; die Varianten-delivery trägt wie die Basis
+// den Inhalt (Zazen 25) mit. item_withdraw einer angenommenen Erinnerung ergibt withdraw.delivery.
+test("s10b pairs: variants and withdraw of the Lieferprobe are built by the service", async (t) => {
+  const file = "s10b-zazen-25-2000.json";
+  const pair = vertrag(file);
+  const variants = (pair.variants ?? []) as Doc[];
+  assert.deepEqual(variants.map((v) => v.name), ["titel-anders", "lookback-kurz", "ziel-ohne"], `${file}: Varianten`);
+  for (const v of variants) {
+    const pool = await migrated(t);
+    await withStock(pool, HENNING, pair.delivery);
+    const input = structuredClone(pair.input);
+    input[v.change.path] = structuredClone(v.change.value);
+    const { text, isError } = await call(await connect(t, pool, HENNING), "reminder_create", input);
+    assert.equal(isError, false, `${file} / ${v.name}: ${text}`);
+    const doc = (await stored(pool, JSON.parse(text).deliveryId)).delivery as Doc;
+    assert.deepEqual(withoutId(doc.items[0]), withoutId(reminderItem(v.delivery)), `${file} / ${v.name}: Erinnerung weicht ab`);
+    assert.notDeepEqual(withoutId(reminderItem(v.delivery)), withoutId(reminderItem(pair.delivery)), `${file} / ${v.name}: gleich der Basis`);
+    const content = (d: Doc) => (d.items as Doc[]).filter((i) => i.kind !== "reminder");
+    assert.deepEqual(content(v.delivery), content(pair.delivery), `${file} / ${v.name}: Inhalt der Lieferung geändert`);
+  }
+  assert.ok(pair.withdraw?.input && pair.withdraw?.delivery, `${file}: withdraw fehlt`);
+  const pool = await migrated(t);
+  await withStock(pool, HENNING, pair.delivery);
+  const client = await connect(t, pool, HENNING);
+  const first = await json(client, "reminder_create", pair.input);
+  const { kind: _k, itemId: _i, target, ...fields } = reminderItem(pair.delivery);
+  const active = { ...fields, id: first.itemId, origin: "claude", state: "active", enabled: true, target: { type: "breath", breathId: target.itemId } };
+  await withStock(pool, HENNING, pair.delivery, [active]);
+  const withdrawn = await json(client, "item_withdraw", { itemId: first.itemId, ...pair.withdraw.input });
+  const doc = (await stored(pool, withdrawn.deliveryId)).delivery as Doc;
+  assert.equal(doc.format, pair.withdraw.delivery.format);
+  assert.equal(doc.why, pair.withdraw.delivery.why);
+  assert.deepEqual(doc.items.map((i: Doc) => i.kind), ["withdrawal"]);
+  assert.deepEqual(pair.withdraw.delivery.items, [{ kind: "withdrawal", itemId: reminderItem(pair.delivery).itemId }], `${file}: withdraw zeigt nicht auf die Erinnerung`);
+});
+
 test("s10b: reminder-wirkung pairs equal valid copy", () => {
   for (const file of S10B_PAIRS.filter((f) => f.startsWith("reminder-wirkung-"))) {
     const pair = vertrag(file);
