@@ -1,0 +1,11 @@
+Archiv für das Gerät wird gebaut (Protokoll build/probe/archiv.log) …
+## Vorbedingungen
+
+Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-12 08:22 CET auf Code 6b91c4ea436b3455b4176054ded6867f7fb9f0f3, mit D4 (27f2286); ohne Gerät und ohne
+Hennings Konto, am Betrieb nur `GET /health`. Ergebnis: mindestens eine offen.
+
+- **Apple-Konto in Xcode:** Apple-Konto in Xcode fehlt (offene Vorbedingung; Xcode > Einstellungen > Accounts, nur Henning)
+- **Archiv für das Gerät:** nicht signierbar: kein passendes Profil lokal, neue Profile holt Xcode nur mit Apple-Konto (Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the HealthKit capability. (in target 'Lean Health Timer' from project 'Meditationstimer'); Protokoll build/probe/archiv.log)
+- **Dienst im Betrieb:** `GET https://habits.henemm.com/health` → Status 200
+- **Anmeldung an der Verbindung:** beschrieben (Abschnitt „Anmeldung an der Verbindung“)
+exit 3

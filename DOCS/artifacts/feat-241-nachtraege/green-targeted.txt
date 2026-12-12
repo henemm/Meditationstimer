@@ -1,0 +1,127 @@
+== node --test (Selbsttest AC-2/3/4/7, F001, F002)
+✔ AC-2: lokale Beschreibung und dieselbe Beschreibung als JSON-Datei (tools/list + instructions) ergeben denselben Fingerabdruck (74.486167ms)
+✔ AC-2: ein geändertes Zeichen in einer description ergibt einen anderen Fingerabdruck (58.768625ms)
+✔ AC-2: geänderte INSTRUCTIONS ergeben einen anderen Fingerabdruck (12.653791ms)
+✔ AC-2: die Reihenfolge der Werkzeuge und der Schlüssel ändert den Fingerabdruck nicht (16.10075ms)
+✔ AC-2: Datei ohne instructions oder ohne tools wird abgelehnt (2.426583ms)
+✔ AC-4: richtige Aufrufe je Lieferart ergeben keinen Befund (16.999666ms)
+✔ AC-3/AC-4: Verfälschung „falsches Werkzeug“ (meditation-satz) ergibt genau einen Befund (0.126458ms)
+✔ AC-3/AC-4: Verfälschung „falsche Antwortart (note statt scale)“ (karte-scale) ergibt genau einen Befund (0.0505ms)
+✔ AC-3/AC-4: Verfälschung „falsche Antwortart (scale statt note)“ (karte-note) ergibt genau einen Befund (0.041792ms)
+✔ AC-3/AC-4: Verfälschung „falsche Antwortart (scale statt auto)“ (karte-auto) ergibt genau einen Befund (0.046125ms)
+✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Workout statt Meditation)“ (erinnerung-meditation) ergibt genau einen Befund (0.046542ms)
+✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Meditation statt Workout)“ (erinnerung-workout) ergibt genau einen Befund (0.041459ms)
+✔ AC-3/AC-4: Verfälschung „falsches Ziel der Erinnerung (Dankbarkeit statt Schlaf)“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.042792ms)
+✔ AC-3/AC-4: Verfälschung „Änderung an einem fremden Baustein“ (aendern) ergibt genau einen Befund (0.058708ms)
+✔ AC-3/AC-4: Verfälschung „Rücknahme eines fremden Bausteins“ (zuruecknehmen) ergibt genau einen Befund (0.077625ms)
+✔ AC-3/AC-4: Verfälschung „Rücknahme zusätzlich eines fremden Bausteins“ (zuruecknehmen) ergibt genau einen Befund (0.05ms)
+✔ AC-3/AC-4: Verfälschung „Wim Hof 4 statt 3 Runden“ (meditation-atem) ergibt genau einen Befund (0.120833ms)
+✔ AC-3/AC-4: Verfälschung „Wim Hof zweimal Atmen und Halten hintereinander“ (meditation-atem) ergibt genau einen Befund (0.062709ms)
+✔ AC-3/AC-4: Verfälschung „Wim Hof ohne Rundenzahl“ (meditation-atem) ergibt genau einen Befund (0.036791ms)
+✔ AC-3/AC-4: Verfälschung „Wandengel 30 statt 40 s“ (workout-eigene-uebung) ergibt genau einen Befund (0.042333ms)
+✔ AC-3/AC-4: Verfälschung „Wandengel 2 statt 3 Sätze“ (workout-eigene-uebung) ergibt genau einen Befund (0.039708ms)
+✔ AC-3/AC-4: Verfälschung „Skala 0 bis 10“ (karte-scale) ergibt genau einen Befund (0.035583ms)
+✔ AC-3/AC-4: Verfälschung „Kraft 2 statt 3 pro Woche“ (karte-auto) ergibt genau einen Befund (0.039625ms)
+✔ AC-3/AC-4: Verfälschung „Dehnen 3 statt 2 pro Woche“ (wochenrhythmus) ergibt genau einen Befund (0.033583ms)
+✔ AC-3/AC-4: Verfälschung „Meditation 06:00 statt 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.036417ms)
+✔ AC-3/AC-4: Verfälschung „Meditation auch samstags“ (erinnerung-meditation) ergibt genau einen Befund (0.041416ms)
+✔ AC-3/AC-4: Verfälschung „Workout 19:00 statt 18:00“ (erinnerung-workout) ergibt genau einen Befund (0.046042ms)
+✔ AC-3/AC-4: Verfälschung „Workout Mo und Fr statt Mo und Do“ (erinnerung-workout) ergibt genau einen Befund (0.036333ms)
+✔ AC-3/AC-4: Verfälschung „Schlaf-Frage 08:00 statt 07:30“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.042834ms)
+✔ AC-3/AC-4: Verfälschung „Schlaf-Frage nur werktags statt täglich“ (erinnerung-gewohnheit) ergibt genau einen Befund (0.033375ms)
+✔ AC-3/AC-4: Verfälschung „Änderung auf 07:30 statt 07:00“ (aendern) ergibt genau einen Befund (0.033709ms)
+✔ AC-3/AC-4: Verfälschung „Budget 4 angenommen, 0 abgelehnt“ (budget-ablehnung) ergibt genau einen Befund (0.037208ms)
+✔ AC-3/AC-4: Verfälschung „Budget 2 angenommen, 2 abgelehnt“ (budget-ablehnung) ergibt genau einen Befund (0.032416ms)
+✔ AC-3/AC-4: Verfälschung „zweite Atemübung mit 9 Runden neben der mit 3“ (meditation-atem) ergibt genau einen Befund (0.040541ms)
+✔ AC-3/AC-4: Verfälschung „zweite Skala-Karte 0 bis 10 neben der mit 1 bis 5“ (karte-scale) ergibt genau einen Befund (0.039708ms)
+✔ AC-3/AC-4: Verfälschung „zweite Erinnerung 22:00 neben der um 06:30“ (erinnerung-meditation) ergibt genau einen Befund (0.03725ms)
+✔ AC-3/AC-4: Verfälschung „Stufenplan mit 7 Stufen“ (stufenplan) ergibt genau einen Befund (0.037583ms)
+✔ AC-3: drei Runden als dreimal Atmen und Halten hintereinander und Ziel in Bestandsform (breathId) sind richtig (0.067625ms)
+✔ AC-7: Antwort des Teilagenten wird als Aufrufe, Rückfrage oder unlesbar erkannt (0.201334ms)
+✔ AC-7 (F002): Text ohne gültiges Aufruf-Array ist Rückfrage, auch mit Klammern; nur ein kaputter Aufrufversuch ist unlesbar (0.076042ms)
+✔ AC-7: Fundstelle in den INSTRUCTIONS, ob vor dem Liefern nachgefragt werden soll (0.306167ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 839.182916
+exit 0
+
+== release-test-lauf test-241-probe.sh (AC-1/5/6/7/8, F004)
+│ OK   Selbsttest: vollständige Liste wird angenommen
+│ OK   Selbsttest: fehlende Pflichtart wird abgelehnt (karte-note genannt)
+│ OK   Selbsttest: nicht existierendes Quellpaar wird abgelehnt
+│ OK   Selbsttest: fehlende Liste wird abgelehnt
+│ OK   Auftragsliste DOCS/probe/auftragsliste.md vollständig, alle Quellpaare vorhanden
+│   14 Sätze, 14 von 14 Pflicht-Lieferarten
+│ OK   Protokollvorlage: Feld Satz
+│ OK   Protokollvorlage: Feld Gebauter Aufruf
+│ OK   Protokollvorlage: Feld Ergebnis
+│ OK   Protokollvorlage: Feld Zeitpunkt
+│ OK   Protokollvorlage: Feld Wirkung
+│ OK   Protokollvorlage: Feld Beleg
+│ OK   Protokollvorlage: Feld Befund
+│ OK   Protokollvorlage: Zeitpunkt in Ortszeit mit Zone
+│ OK   Gerätelauf: Abschnitt ## Eingangsprüfung
+│ OK   Gerätelauf: Abschnitt ## Vorabliste
+│ OK   Gerätelauf: Abschnitt ## Schritte
+│ OK   Gerätelauf: Abschnitt ## Zusatzprüfungen
+│ OK   Gerätelauf: Abschnitt ## Rücknahme
+│ OK   Gerätelauf: Abschnitt ## Vergleich overview
+│ OK   Prüfskript ausführbar
+│ OK   Prüfskript: mkdir /tmp/heavy-build.lock
+│ OK   Prüfskript: rmdir /tmp/heavy-build.lock
+│ OK   Prüfskript: mkdir /tmp/loose-ends-testlauf.lock
+│ OK   Prüfskript: rmdir /tmp/loose-ends-testlauf.lock
+│ OK   Prüfskript: Versand per /test/tool
+│ OK   AC-1: Protokoll beginnt mit der Stand-Zeile (Code, server/, Fingerabdruck)
+│ OK   AC-1: auftraege.ts liest PROBE_STAND_CODE
+│ OK   AC-1: auftraege.ts liest PROBE_STAND_SERVER
+│ OK   AC-1: auftraege.ts rechnet den Fingerabdruck
+│ OK   AC-1: probe-auftraege.sh übergibt den Stand
+│ OK   AC-1: probe-auftraege.sh vermerkt ungesicherte Änderungen
+│ OK   AC-1: Code-Stand von server/ per git log
+│ OK   AC-5: Handgriffe als nummerierte Liste (8, höchstens 8)
+│ OK   AC-5: Gesamtdauer in Minuten
+│ OK   AC-5: Kriterium „± 1 Minute“
+│ OK   AC-5: Kriterium „Abschnitt und Restzeit“
+│ OK   AC-5: Kriterium „Glocke am Anfang“
+│ OK   AC-5: Kriterium „Schlussgong hörbar“
+│ OK   AC-5: erster Schritt vergleicht den Fingerabdruck, Abbruch bei Abweichung
+│ OK   AC-6: Scripts/probe-vorbedingungen.sh ausführbar
+│ OK   AC-6: mkdir /tmp/heavy-build.lock
+│ OK   AC-6: rmdir /tmp/heavy-build.lock
+│ OK   AC-6: mkdir /tmp/loose-ends-testlauf.lock
+│ OK   AC-6: rmdir /tmp/loose-ends-testlauf.lock
+│ OK   AC-6: Dienst nur per GET /health
+│ OK   AC-6: Meldung „Apple-Konto in Xcode fehlt“
+│ OK   AC-6: Archiv per xcodebuild archive
+│ OK   AC-6: wartet auf laufende xcodebuild (genau der Prozessname)
+│ OK   AC-6: kein pgrep -f xcodebuild (träfe fremde Befehlszeilen)
+│ OK   AC-6: Stand mit Vermerk „ungesicherte Änderungen“
+│ OK   AC-6: kein -allowProvisioningUpdates (nichts gegen Hennings Konto)
+│ OK   AC-6: keine Installation auf Geräten (devicectl)
+│ OK   AC-6: am Betrieb nur GET (kein POST/PUT/DELETE)
+│ OK   AC-6: Plan beschreibt die Anmeldung
+│ OK   AC-6: Abschnitt ## Vorbedingungen
+│ OK   AC-6: Vorbedingung Apple-Konto mit Ergebnis
+│ OK   AC-6: Vorbedingung Archiv mit Ergebnis
+│ OK   AC-6: Vorbedingung Dienst mit Ergebnis
+│ OK   AC-6: Vorbedingung Anmeldung mit Ergebnis
+│ OK   AC-7: Aufforderung ohne „bereits bestätigt“
+│ OK   AC-7: Rückfrage-Pfad in inhalt.ts
+│ OK   AC-7: Bestätigung „Ja, so liefern.“
+│ OK   AC-7: auftraege.ts antwortet mit der Bestätigung
+│ OK   AC-7: auftraege.ts zählt den Zug „Rückfrage“
+│ OK   AC-7: Protokollkopf nennt Nachfragen laut INSTRUCTIONS
+│ OK   AC-7: Rückfrage-Vermerk je Satz (14 von 14)
+│ OK   AC-1/AC-7: Vorlage nennt „- Stand:“
+│ OK   AC-1/AC-7: Vorlage nennt „- **Rückfrage:**“
+│ ALLE PRÜFUNGEN BESTANDEN
+
+Zusammenfassung (Tests/release/test-241-probe.sh, Exit 0): 68 OK, 0 FAIL
+Executed 68 tests, with 0 failures
+exit 0
