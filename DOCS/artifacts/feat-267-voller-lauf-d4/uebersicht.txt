@@ -1,0 +1,36 @@
+Stand: 9d94560e8a1f3f88e4d79beaff20146d785eabca (Zweig feat/267-d4-selbstfuellend, inhaltsgleich mit main 27f22863fcb817d97f978d07e37977965b708a02 = ausgelieferter Stand #267 D4); voller Lauf 2026-12-11 23:28:56 bis 2026-12-12 01:56:09 MEZ, iMac, iPhone 17 Pro iOS 27.2
+Sollzahlen (Scripts/kettenprobe.sh soll_tests): Gewohnheiten 9, Meditation 10, Workout 4, Rückweg 10 = 33
+
+start 2026-12-11 23:28:56 CET stand 9d94560e8a1f3f88e4d79beaff20146d785eabca
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:55196, höchstens 90 Minuten
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 1919 MB → 24 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:57054, höchstens 90 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 631 MB → 14 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Kettenprobe: KettenprobeWorkoutUITests/ gegen http://127.0.0.1:58326, höchstens 90 Minuten
+Executed 4 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 423 MB → 7 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout-*.log
+Übersicht:
+  KettenprobeGewohnheitenUITests: BESTANDEN
+  KettenprobeMeditationUITests: BESTANDEN
+  KettenprobeWorkoutUITests: BESTANDEN
+Gesamtergebnis: BESTANDEN
+ALLE_EXIT=0
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:59237, höchstens 90 Minuten
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 619 MB → 13 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+RUECKWEG_EXIT=0
+ende 2026-12-12 01:56:09 CET

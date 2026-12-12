@@ -1,0 +1,95 @@
+Stand: 9d94560e8a1f3f88e4d79beaff20146d785eabca (Zweig feat/267-d4-selbstfuellend, inhaltsgleich mit main 27f22863fcb817d97f978d07e37977965b708a02 = ausgelieferter Stand #267 D4); voller Lauf 2026-12-11 23:28:56 bis 2026-12-12 01:56:09 MEZ, iMac, iPhone 17 Pro iOS 27.2; Klasse KettenprobeMeditationUITests; Datei kettenprobe-meditation-lauf.log (Rohprotokoll, unverändert ab Zeile 2)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobeMeditationUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-11 23:14:37 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 23:14:38 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-11 23:14:38 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-11 23:14:39 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 33 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' started.
+2026-12-12 00:15:28.225 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:16:33.369 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' passed (143.320 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' started.
+2026-12-12 00:17:51.026 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:18:53.571 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:19:23.191 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' passed (146.604 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' started.
+2026-12-12 00:20:17.632 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:21:20.262 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:21:57.990 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:22:46.199 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' passed (188.848 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' started.
+2026-12-12 00:23:26.476 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:24:29.524 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:24:59.058 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' passed (145.345 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' started.
+2026-12-12 00:25:51.821 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:26:54.551 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:27:24.084 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' passed (135.091 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' started.
+2026-12-12 00:28:06.912 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:29:09.400 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' passed (115.294 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' started.
+2026-12-12 00:30:02.204 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:31:04.742 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' passed (239.194 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' started.
+2026-12-12 00:34:01.405 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:35:04.228 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' passed (238.599 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' started.
+2026-12-12 00:38:00.000 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:39:02.494 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:41:05.008 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' passed (239.769 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' started.
+2026-12-12 00:41:59.815 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:43:02.642 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:43:38.938 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 00:44:58.328 xcodebuild[21988:179570524] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' passed (231.093 seconds).
+Test Suite 'KettenprobeMeditationUITests' passed at 2026-12-12 00:45:50.831.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 00:45:50.837.
+Test Suite 'Selected tests' passed at 2026-12-12 00:45:50.838.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
