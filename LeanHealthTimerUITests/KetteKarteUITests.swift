@@ -509,9 +509,9 @@ final class KetteKarteUITests: KetteUITestCase {
 
     // MARK: - AC-G-39 Aufraeumen im Aufbau
 
-    /// Verhalten: Bleibt nach einem abgebrochenen Lauf eine Challenge aus einem Paar liegen (Lieferung ohne Abbau; der
-    /// Challenge-Rahmen uebersteht `uitest-reset-store`), raeumt der Aufbau des naechsten Tests sie ab: Der naechste Start
-    /// ohne Lieferung zeigt die Karte nicht mehr.
+    /// Verhalten: Bleibt nach einem abgebrochenen Lauf eine Challenge aus einem Paar liegen (Lieferung ohne Abbau), raeumt der
+    /// Aufbau des naechsten Tests sie ab (Ruecknahme und seit #229 Runde 4 auch `uitest-reset-store`): Der naechste Start ohne
+    /// Lieferung zeigt die Karte nicht mehr.
     /// Der abgebrochene Lauf wird nachgestellt, indem die Lieferung am Abbau-Merker der Klasse vorbei gestartet wird.
     /// Damit ein roter Lauf nichts liegen laesst, nimmt der Test die Challenge am Ende selbst zurueck (`withdraw.delivery`
     /// des Paares) und wertet erst danach aus.

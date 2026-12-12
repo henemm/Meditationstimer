@@ -114,13 +114,19 @@ extension ClaudeWiring {
         return url
     }
 
-    /// `uitest-reset-store` in der Kettenprobe: leert UserDefaults der App (dort liegen Lieferungen) und die Probe-Sitzung.
-    /// Läuft vor dem Lesen von Konto und Einstellungen.
-    static func resetTestServiceIfAsked(arguments: [String], environment: [String: String]) {
-        guard usesTestService(arguments: arguments, environment: environment), arguments.contains("uitest-reset-store") else { return }
-        if let domain = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: domain) }
+    /// `uitest-reset-store` mit `enable-testing`: leert die UserDefaults der App (dort liegen Lieferungen), damit kein Rest in den
+    /// nächsten UI-Test ragt (#229); in der Kettenprobe zusätzlich die Probe-Sitzung. Läuft vor dem Lesen von Konto und Einstellungen.
+    static func resetTestStateIfAsked(
+        arguments: [String], environment: [String: String],
+        defaults: UserDefaults = .standard, domain: String? = Bundle.main.bundleIdentifier,
+        probeStore: KeychainSessionStore = KeychainSessionStore(entry: KeychainSessionStore.probeEntry),
+        debugBuild: Bool = ClaudeWiring.debugBuild
+    ) {
+        guard debugBuild, arguments.contains("enable-testing"), arguments.contains("uitest-reset-store") else { return }
+        if let domain { defaults.removePersistentDomain(forName: domain) }
+        guard usesTestService(arguments: arguments, environment: environment, debugBuild: debugBuild) else { return }
         do {
-            try KeychainSessionStore(entry: KeychainSessionStore.probeEntry).clear()
+            try probeStore.clear()
         } catch {
             fatalError("Kettenprobe: Probe-Eintrag im Schlüsselbund nicht löschbar: \(error)")
         }

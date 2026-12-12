@@ -66,19 +66,43 @@ final class WorkoutCountdownUITests: XCTestCase {
         let bar = app.tabBars.firstMatch
         XCTAssertTrue(bar.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         app.tabBars.buttons.element(boundBy: 1).tap()
-    }
-
-    private func startPreset() {
+        // Auf einem fabrikneuen Geraet kann das Health-Blatt des App-Starts erst nach der Suche in `setUp` kommen (gemessen: 25 s nach
+        // dem Start) und diesen Tipp schlucken: dann ablehnen und genau einmal neu tippen.
         let start = element("workout.programRow.\(presetName).start")
-        XCTAssertTrue(start.waitForExistence(timeout: 20), "Start-Knopf von \(presetName) fehlt")
-        // Kein Alert-Abfangen nach dem Tippen: Schnappschuesse waehrend des laufenden Countdowns
-        // sind langsam und wuerden den kurzen Countdown aufbrauchen. Nur der optionale Health-Alert
-        // des Programmstarts (#122, AC-9) wird kurz bedient; der Countdown ist 20 s lang.
-        start.tap()
-        app.handleProgramStartHealthPrompts()
+        let deadline = Date().addingTimeInterval(20)
+        while Date() < deadline, !start.waitForExistence(timeout: 1) {
+            guard app.healthSheetCoversApp else { continue }
+            app.dismissHealthSheetIfAny()
+            app.tabBars.buttons.element(boundBy: 1).tap()
+            return
+        }
     }
 
     private var countdownText: XCUIElement { element("countdown.text") }
+
+    /// #229 Runde 4 (AC-8): gemessene Sekunden je Teil bis zum gefundenen Countdown. Gewertet wird ab dem Beginn des letzten Tipps
+    /// (Start samt Health-Abfrage), denn dann laeuft der Countdown los; ab "Start" zaehlt das Bedienen der Health-Blaetter mit.
+    private var messungen: [(abStart: TimeInterval, abLetztemTipp: TimeInterval)] = []
+
+    /// Startet das Programm, bedient die Health-Abfrage des Programmstarts (#122, AC-9) und wartet auf den Countdown von 20 s.
+    /// Alle Tipps ohne Warten auf das Ende der App-Animationen: Der Countdown animiert ununterbrochen und waere sonst vorbei.
+    private func startPreset() {
+        let start = element("workout.programRow.\(presetName).start")
+        XCTAssertTrue(start.waitForExistence(timeout: 20), "Start-Knopf von \(presetName) fehlt")
+        for _ in 0..<10 where !start.isHittable { app.swipeUp() }
+        XCTAssertTrue(start.isHittable, "Start-Knopf von \(presetName) nicht antippbar")
+
+        let vorher = Date()
+        app.tapWithoutIdleWait(start)
+        let letzterTipp = app.handleProgramStartHealthPrompts(until: countdownText) ?? vorher
+        XCTAssertTrue(countdownText.waitForExistence(timeout: 10), "Countdown erscheint nicht")
+        let messung = (abStart: Date().timeIntervalSince(vorher), abLetztemTipp: Date().timeIntervalSince(letzterTipp))
+        messungen.append(messung)
+        let zeile = String(format: "MESSUNG Teil %d: Countdown gefunden %.1f s nach Start, %.1f s nach dem letzten Tipp",
+                           messungen.count, messung.abStart, messung.abLetztemTipp)
+        print(zeile)
+        XCTContext.runActivity(named: zeile) { _ in }
+    }
 
     /// Rundenzeile "Runde 1 / N" (Kennung, Ziffern im Text).
     private var roundLabel: XCUIElement { element("workout.training.roundLabel") }
@@ -106,10 +130,9 @@ final class WorkoutCountdownUITests: XCTestCase {
 
         // Teil 1: Abbruch im Countdown schliesst die Karte ohne Abschluss-Sheet.
         startPreset()
-        XCTAssertTrue(countdownText.waitForExistence(timeout: 10), "Countdown erscheint nicht")
         let cancel = element("countdown.cancel")
         XCTAssertTrue(cancel.waitForExistence(timeout: 5), "Abbrechen im Countdown fehlt")
-        cancel.tap()
+        app.tapWithoutIdleWait(cancel)
         XCTAssertTrue(element("workout.programRow.\(presetName).start").waitForExistence(timeout: 10),
                       "Nach Abbruch muss die Programmliste wieder da sein")
         XCTAssertFalse(countdownText.exists, "Countdown steht nach Abbruch noch")
@@ -117,7 +140,6 @@ final class WorkoutCountdownUITests: XCTestCase {
 
         // Teil 2: Waehrend des Countdowns keine Rundenanzeige, danach Uebung 1 / Runde 1.
         startPreset()
-        XCTAssertTrue(countdownText.waitForExistence(timeout: 10), "Countdown erscheint nicht")
         XCTAssertFalse(roundLabel.exists && roundLabel.isHittable,
                        "Waehrend des Countdowns darf die Rundenanzeige der Karte nicht sichtbar sein")
         XCTAssertFalse(exerciseLabel.exists && exerciseLabel.isHittable,
@@ -136,5 +158,11 @@ final class WorkoutCountdownUITests: XCTestCase {
                       + "die Uhr lief schon waehrend des Countdowns, die Karte steht in der Pause")
 
         endTrainingIfRunning()
+
+        // #229 Runde 4 (AC-8): Erst am Ende gewertet, damit ein Lauf beide Teile misst.
+        XCTAssertEqual(messungen.count, 2, "Beide Teile muessen gemessen sein")
+        for (index, messung) in messungen.enumerated() {
+            XCTAssertLessThanOrEqual(messung.abLetztemTipp, 10, "Teil \(index + 1): zu lange vom letzten Tipp des Starts bis zum gefundenen Countdown")
+        }
     }
 }
