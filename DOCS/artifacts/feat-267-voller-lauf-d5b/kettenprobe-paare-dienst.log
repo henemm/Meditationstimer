@@ -1,0 +1,5 @@
+Stand: b31dcc1d6d9243ee98bdb0b69216a135b4aefb41
+Postgres on 127.0.0.1:51436, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.zJb9MM1nuR
+2026-12-12T12:03:23.297Z listening
+2026-12-12T12:03:23.326Z migrated
+KETTE_URL=http://127.0.0.1:51438

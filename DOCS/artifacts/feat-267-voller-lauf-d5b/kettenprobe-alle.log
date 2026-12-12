@@ -1,0 +1,55 @@
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:54691, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 697 MB → 17 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:60910, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 1953 MB → 24 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+Kettenprobe: KettenprobeLesenUITests/ gegen http://127.0.0.1:63682, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 498 MB → 7 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-*.log
+Kettenprobe: KettenprobeLoeschenUITests/ gegen http://127.0.0.1:64472, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 591 MB → 8 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen-*.log
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:65246, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 653 MB → 14 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+Kettenprobe: KettenprobePaareUITests/ gegen http://127.0.0.1:51438, höchstens 90 Minuten, Stand: b31dcc1d
+[2]+  Terminated: 15          UITEST_NO_RETRY=1 UITEST_ITERATIONS=1 TEST_RUNNER_KETTE_URL="$KETTE_URL" Scripts/run-uitests.sh "$filter" >> "$ziel/$name-lauf.log" 2>&1
+Executed 0 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Befund: Es lief kein einziger Test (Filter oder Start prüfen).
+Befund: Testzahl von KettenprobePaareUITests: Soll 5, Ist 0.
+Ergebnis: NICHT BESTANDEN
+Befund: Zeitgrenze von 90 Minuten überschritten, Lauf abgebrochen.
+Video verkleinert: 798 MB → 18 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-paare-*.log
+Kettenprobe: KettenprobeWorkoutUITests/ gegen http://127.0.0.1:64703, höchstens 90 Minuten, Stand: b31dcc1d
+Executed 6 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 756 MB → 11 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-workout-*.log
+Übersicht:
+  KettenprobeErinnerungenUITests: BESTANDEN
+  KettenprobeGewohnheitenUITests: BESTANDEN
+  KettenprobeLesenUITests: BESTANDEN
+  KettenprobeLoeschenUITests: BESTANDEN
+  KettenprobeMeditationUITests: BESTANDEN
+  KettenprobePaareUITests: NICHT BESTANDEN (Exit 1)
+  KettenprobeWorkoutUITests: BESTANDEN
+Gesamtergebnis: NICHT BESTANDEN
