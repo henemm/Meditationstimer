@@ -874,19 +874,12 @@ final class ReminderLieferungUITests: XCTestCase {
         guard row.waitForExistence(timeout: 5) else { return false }
         for _ in 0..<8 where !row.isHittable { app.swipeDown() }
         row.swipeLeft()
-        let deleteLabels = ["Delete", "Löschen"]
-        let swipeDelete = app.buttons.matching(NSPredicate(format: "label IN %@", deleteLabels)).firstMatch
+        // #229 Runde 6 (F001): Wisch-Aktion und Rueckfrage ueber ihre Kennungen, nie ueber Text.
+        let swipeDelete = element("reminder.delete")
         guard swipeDelete.waitForExistence(timeout: 5) else { return false }
-        let formFrame = swipeDelete.frame
         swipeDelete.tap()
-        var confirm: XCUIElement?
-        let deadline = Date().addingTimeInterval(10)
-        while confirm == nil, Date() < deadline {
-            confirm = deleteLabels.lazy.compactMap { self.app.questionButton($0, excluding: formFrame) }
-                .first { $0.exists && $0.frame != formFrame }
-            if confirm == nil { pause(0.5) }
-        }
-        guard let confirm else { return false }
+        let confirm = element("reminder.deleteConfirm")
+        guard confirm.waitForExistence(timeout: 10) else { return false }
         confirm.tap()
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: row)
         return XCTWaiter().wait(for: [gone], timeout: 15) == .completed
@@ -1013,22 +1006,15 @@ final class ReminderLieferungUITests: XCTestCase {
             .min { abs($0.frame.midY - title.frame.midY) < abs($1.frame.midY - title.frame.midY) }
         XCTAssertNotNil(edit, "Bearbeiten-Knopf in der Zeile von \(name) fehlt")
         edit?.tap()
-        // Keine Kennung fuer Loeschen: beide Sprachen ("Delete"/"Löschen"); Rueckfrage ueber den zweiten Knopf dieses Namens.
-        let deleteLabels = ["Delete", "Löschen"]
-        let delete = app.buttons.matching(NSPredicate(format: "label IN %@", deleteLabels)).firstMatch
+        // #229 Runde 6 (F001): Loeschen und Rueckfrage ueber die Kennungen des Editors, nie ueber Text.
+        let delete = element("atem.editor.delete")
         XCTAssertTrue(delete.waitForExistence(timeout: 10), "Loeschen fehlt (Menue bzw. Editor)")
         for _ in 0..<8 where !(delete.exists && delete.isHittable) { app.swipeUp() }
         XCTAssertTrue(delete.exists && delete.isHittable, "Delete fehlt im Editor")
-        let formFrame = delete.frame
         delete.tap()
-        var confirm: XCUIElement?
-        let deadline = Date().addingTimeInterval(10)
-        while confirm == nil, Date() < deadline {
-            confirm = deleteLabels.lazy.compactMap { self.app.questionButton($0, excluding: formFrame) }
-                .first { $0.exists && $0.frame != formFrame }
-            if confirm == nil { pause(0.5) }
-        }
-        try XCTUnwrap(confirm, "Rueckfrage zum Loeschen von \(name) fehlt").tap()
+        let confirm = element("atem.editor.deleteConfirm")
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "Rueckfrage zum Loeschen von \(name) fehlt")
+        confirm.tap()
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element("atem.row.\(name).info"))
         XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 15), .completed, "Preset nach dem Loeschen noch da")
 
@@ -1071,11 +1057,10 @@ final class ReminderLieferungUITests: XCTestCase {
         let row = element("atem.row.\(p.contentName).info")
         XCTAssertTrue(row.waitForExistence(timeout: 30), "Gelieferte Meditation fehlt in der Liste")
         for _ in 0..<10 where !row.isHittable { app.swipeUp() }
-        let rowY = row.frame.midY
-        // Start-Knopf ohne Kennung: Beschriftung in beiden Sprachen, Zeile ueber die Kennung der Info-Taste
-        let start = app.buttons.matching(NSPredicate(format: "label IN %@", ["Start", "Starten"])).allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 120 }
-        try XCTUnwrap(start, "Start-Knopf neben der Meditation fehlt").tap()
+        // #229 Runde 6 (F001): Start-Knopf ueber seine Kennung `atem.row.<Name>.start`.
+        let start = element("atem.row.\(p.contentName).start")
+        XCTAssertTrue(start.waitForExistence(timeout: 10), "Start-Knopf neben der Meditation fehlt")
+        app.meditationTap(start.frame)
         app.handleProgramStartHealthPrompts()
         let section = element("atem.session.sectionLabel")
         XCTAssertTrue(section.waitForExistence(timeout: 20), "Sitzung startet nicht")

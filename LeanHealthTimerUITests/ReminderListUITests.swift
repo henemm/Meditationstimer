@@ -27,7 +27,6 @@ final class ReminderListUITests: XCTestCase {
 
     private let zazen2000 = "vertrag/s10b-zazen-25-2000.json"
     private let schlafCheck = "vertrag/s10b-schlaf-check-taeglich.json"
-    private let deleteLabels = ["Delete", "Löschen"]
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -218,18 +217,12 @@ final class ReminderListUITests: XCTestCase {
         let r = row(itemId)
         guard r.waitForExistence(timeout: 5) else { return false }
         r.swipeLeft()
-        let swipeDelete = app.buttons.matching(NSPredicate(format: "label IN %@", deleteLabels)).firstMatch
+        // #229 Runde 6 (F001): Wisch-Aktion und Rueckfrage ueber ihre Kennungen, nie ueber Text.
+        let swipeDelete = element("reminder.delete")
         guard swipeDelete.waitForExistence(timeout: 5) else { return false }
-        let formFrame = swipeDelete.frame
         swipeDelete.tap()
-        var confirm: XCUIElement?
-        let deadline = Date().addingTimeInterval(10)
-        while confirm == nil, Date() < deadline {
-            confirm = deleteLabels.lazy.compactMap { self.app.questionButton($0, excluding: formFrame) }
-                .first { $0.exists && $0.frame != formFrame }
-            if confirm == nil { pause(0.5) }
-        }
-        guard let confirm else { return false }
+        let confirm = element("reminder.deleteConfirm")
+        guard confirm.waitForExistence(timeout: 10) else { return false }
         confirm.tap()
         return waitGone(r, timeout: 15)
     }
@@ -361,8 +354,8 @@ final class ReminderListUITests: XCTestCase {
         let activity = element("reminder.editor.activity")
         scrollUntilHittable(activity, "Picker reminder.editor.activity")
         activity.tap()
-        // Auswahl "Workout" (Beschriftung in beiden Sprachen gleich)
-        let workout = app.buttons.matching(NSPredicate(format: "label IN %@", ["Workout"])).firstMatch
+        // #229 Runde 6 (F001): Auswahl "Workout" ueber ihre Kennung.
+        let workout = element("reminder.editor.activity.workout")
         XCTAssertTrue(workout.waitForExistence(timeout: 5), "Auswahl Workout fehlt")
         workout.tap()
         save()

@@ -1,0 +1,52 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ReminderLieferungUITests/testPlayedZazenSessionCancelsTodaysNotification
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627: 984696 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde6 (iOS 27.2, 4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde6 (4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627).
+[2026-12-12 18:39:16 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-12 18:39:17 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-12 18:39:17 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-12 18:39:18 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 39 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' started.
+2026-12-12 19:40:11.602 xcodebuild[17120:186768165] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:41:28.212 xcodebuild[17120:186768165] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 19:42:12.806 xcodebuild[17120:186768165] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' passed (150.373 seconds).
+Test Suite 'ReminderLieferungUITests' passed at 2026-12-12 19:42:41.726.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 19:42:41.726.
+Test Suite 'Selected tests' passed at 2026-12-12 19:42:41.726.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════

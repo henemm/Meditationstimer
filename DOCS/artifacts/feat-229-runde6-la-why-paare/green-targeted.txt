@@ -78,4 +78,24 @@ test-wirkungstabelle.sh: ALLE PRÜFUNGEN BESTANDEN
 test-vertrag.sh: Checks: 8 passed
 server kette-meditation.test.ts: ℹ tests 56 ℹ pass 56 ℹ fail 0 
 
-Executed 40 tests, with 0 failures (0 unexpected) — Summe der UI-Läufe oben (10+3+1+1+6+10+5+3+1)
+
+== Nachbesserung F001 (5 Stellen mit label IN auf Kennungen umgestellt, LABEL_IN_EXEMPT entfernt)
+== green-f001-ReminderListUITests.txt
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (106.750 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (136.530 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' passed (160.609 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (91.794 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed (71.730 seconds).
+UI-Klasse: Executed 5 tests, with 0 failures (0 unexpected) in 567.412 (567.424) seconds
+== green-f001-ReminderLieferungUITests_testDeletingZazenInAppRemovesPlannedRequestWithoutRestart.txt
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletingZazenInAppRemovesPlannedRequestWithoutRestart]' passed (111.025 seconds).
+UI-Klasse: Executed 1 test, with 0 failures (0 unexpected) in 111.025 (111.029) seconds
+== green-f001-ReminderLieferungUITests_testPlayedZazenSessionCancelsTodaysNotification.txt
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' passed (150.373 seconds).
+UI-Klasse: Executed 1 test, with 0 failures (0 unexpected) in 150.373 (150.379) seconds
+== green-f001-ReminderLieferungUITests_testLadderFollowsUpdateWithdrawAndDelete.txt
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' passed (292.551 seconds).
+UI-Klasse: Executed 1 test, with 0 failures (0 unexpected) in 292.551 (292.553) seconds
+test-234-sprache.sh (ohne LABEL_IN_EXEMPT, green-f001-test-234-sprache.txt): ALLE PRÜFUNGEN BESTANDEN
+
+Executed 48 tests, with 0 failures (0 unexpected) — Summe der UI-Läufe oben (10+3+1+1+6+10+5+3+1 + F001: 5+1+1+1)
