@@ -1,0 +1,60 @@
+FAIL: Datei Scripts/lib/poster-speicher.sh vorhanden — fehlt
+PASS: gültige Syntax Scripts/run-uitests.sh
+FAIL: groß: xcrun-Aufruf „simctl shutdown BBBBBBBB-0000-0000-0000-00000000000B“ — Protokoll: 
+FAIL: groß: xcrun-Aufruf „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“ — Protokoll: 
+FAIL: groß: „simctl shutdown BBBBBBBB-0000-0000-0000-00000000000B“ vor „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“ — Zeilen fehlt / fehlt
+FAIL: groß: genau ein erase, nur für dieses Gerät — 0 erase, davon 0 für BBBBBBBB-0000-0000-0000-00000000000B
+FAIL: groß: genau eine Zeile „Poster-Speicher“ — 0 Zeilen; Ausgabe: (Scripts/lib/poster-speicher.sh fehlt)
+FAIL: groß: Poster-Zeile nennt „erase“ — Zeile: „“
+FAIL: groß: Poster-Zeile nennt die Größe — Zeile: „“
+FAIL: groß: genau eine Ausgabezeile mit „erase“ — 0 Zeilen
+FAIL: klein: Funktion vorhanden — (Scripts/lib/poster-speicher.sh fehlt)
+PASS: klein: kein xcrun-Aufruf „simctl shutdown“
+PASS: klein: kein xcrun-Aufruf „simctl erase“
+FAIL: klein: genau eine Zeile „Poster-Speicher“ — 0 Zeilen; Ausgabe: (Scripts/lib/poster-speicher.sh fehlt)
+FAIL: klein: Poster-Zeile nennt „unter Grenze“ — Zeile: „“
+FAIL: fehlend: Rückgabewert 0 — war 127; Ausgabe: (Scripts/lib/poster-speicher.sh fehlt)
+PASS: fehlend: kein xcrun-Aufruf „simctl shutdown“
+PASS: fehlend: kein xcrun-Aufruf „simctl erase“
+FAIL: fehlend: genau eine Zeile „Poster-Speicher“ — 0 Zeilen; Ausgabe: (Scripts/lib/poster-speicher.sh fehlt)
+FAIL: fehlend: Poster-Zeile nennt „Ordner fehlt“ — Zeile: „“
+FAIL: Gerät nicht gefunden: Rückgabewert ungleich 0 — war 127; Ausgabe: (Scripts/lib/poster-speicher.sh fehlt)
+PASS: Gerät nicht gefunden: kein einziger xcrun-Aufruf
+FAIL: Gerät nicht gefunden: genau eine Zeile „Poster-Speicher“ — 0 Zeilen; Ausgabe: (Scripts/lib/poster-speicher.sh fehlt)
+FAIL: Gerät nicht gefunden: Poster-Zeile nennt „Gerät nicht gefunden“ — Zeile: „“
+FAIL: Quelltext: Scripts/lib/poster-speicher.sh prüft die UDID auf leer vor dem erase — Datei fehlt
+FAIL: überschriebener Name: xcrun-Aufruf „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“ — Protokoll: simctl list devices available iOS 27.2;simctl shutdown all;simctl boot AAAAAAAA-0000-0000-0000-00000000000A;simctl bootstatus AAAAAAAA-0000-0000-0000-00000000000A -b;
+PASS: überschriebener Name: kein xcrun-Aufruf „simctl erase AAAAAAAA-0000-0000-0000-00000000000A“
+PASS: überschriebener Name: kein xcrun-Aufruf „simctl shutdown AAAAAAAA-0000-0000-0000-00000000000A“
+FAIL: überschriebener Name: xcrun-Aufruf „simctl boot BBBBBBBB-0000-0000-0000-00000000000B“ — Protokoll: simctl list devices available iOS 27.2;simctl shutdown all;simctl boot AAAAAAAA-0000-0000-0000-00000000000A;simctl bootstatus AAAAAAAA-0000-0000-0000-00000000000A -b;
+FAIL: überschriebener Name: „simctl erase BBBBBBBB-0000-0000-0000-00000000000B“ vor „simctl boot BBBBBBBB-0000-0000-0000-00000000000B“ — Zeilen fehlt / fehlt
+FAIL: überschriebener Name: Ausgabe hat die Poster-Zeile — fehlt
+FAIL: Quelltext: Scripts/run-uitests.sh Name per SIMULATOR_NAME überschreibbar — fehlt
+FAIL: Quelltext: Scripts/run-uitests.sh ohne festen SIMULATOR_NAME — steht noch da
+FAIL: Quelltext: Scripts/run-uitests.sh bindet lib/poster-speicher.sh ein — fehlt
+FAIL: Quelltext: Scripts/run-uitests.sh ruft poster_speicher_pruefen "$SIMULATOR_ID" — fehlt
+FAIL: Quelltext: Scripts/kettenprobe.sh nutzt SIMULATOR_NAME — fehlt
+FAIL: Quelltext: Scripts/kettenprobe.sh ohne fest verdrahtetes „iPhone 17 Pro (“ — steht da: 185:  xcrun simctl list devices available "iOS ${SIMULATOR_OS:-27.2}" | grep "^    iPhone 17 Pro (" \
+FAIL: Quelltext: Scripts/kettenprobe.sh bindet lib/poster-speicher.sh ein — fehlt
+FAIL: Quelltext: Scripts/kettenprobe.sh ruft poster_speicher_pruefen genau einmal — 0 Aufrufe
+FAIL: Quelltext: Scripts/kettenprobe.sh prüft vor der ersten Zeile, die run-uitests.sh startet — Aufruf Zeile fehlt, Start Zeile 280
+FAIL: Doku: DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md enthält „höchstens 60 (Sicherheitsabstand zur Grenze 64)“ — fehlt
+FAIL: Doku: DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md ohne „4 Reserve“ — steht da: 66:4. **Budget.** Konstante Budget = 60 (Sicherheitsabstand zur Systemgrenze 64; Nachtrag #246: die frühere Begründung "4 Reserve für Phasenende" entfällt, die iPhone-App plant diese Mitteilung nicht). R = Zahl der wiederholenden Anfragen, n = Zahl der Anfragen mit `oneShotDate`. **K = clamp(⌊(60 - R) / n⌋, 1, 52)**; bei n = 0 keine Leiter. Ist 60 - R < n, dann K = 1. Liegt die Summe danach über 60, kappt die App seit #246 auf 60 nach Vorrang "nähere Auslösung zuerst" (wiederholend vor einmalig); die frühere Altgrenze entfällt. Die Obergrenze 52 (`maxWeeks`) deckt ein Jahr ohne App-Start ab.
+129:- [ ] **AC-3 (Budget, Unit):** `testSixClaudePlusOwnDailyAllDoneStaysWithinBudget`: GIVEN sechs Claude-Erinnerungen täglich plus eigene tägliche Erinnerungen, alle erledigt, WHEN `expandedRequests`, THEN höchstens 60 Anfragen und zusammen mit 4 Reserve höchstens 64; zusätzlich `testKFormula` (R, n, erwartetes K für R=0/n=1 -> 52, R=0/n=7 -> 8, R=0/n=42 -> 1, R=59/n=7 -> 1 (Altgrenze), n=0 -> keine Leiter), `testLadderOrderIsStable`. (Nachtrag #246: Reserve-Satz entfällt, Prüfung `count <= 60` als Sicherheitsabstand.)
+FAIL: Doku: DOCS/specs/features/feature-243-s10c-erinnerung-dauerhaft.md ohne „höchstens 64 mit Reserve“ — steht da: 144:- **AC-3 (Budget):** Bei sechs Claude-Erinnerungen plus eigenen täglichen, alle erledigt, bleibt die Planung bei höchstens 60 Anfragen (höchstens 64 mit Reserve).
+FAIL: Doku: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md enthält „Abweichung vom Wortlaut“ — fehlt
+FAIL: Doku: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md enthält „wiederholende vor Leiter-Stufen“ — fehlt
+FAIL: Doku: DOCS/specs/features/feature-246-s12d-erinnerung-systemgrenze.md enthält „Alternative“ — fehlt
+FAIL: Doku: DOCS/vertrag/lieferformat.md enthält „Abweichung vom Wortlaut“ — fehlt
+FAIL: Doku: DOCS/vertrag/lieferformat.md enthält „wiederholende vor Leiter-Stufen“ — fehlt
+FAIL: Doku: DOCS/vertrag/lieferformat.md enthält „Alternative“ — fehlt
+FAIL: Doku: CLAUDE.md enthält „PRBPosterExtensionDataStore“ — fehlt
+FAIL: Doku: CLAUDE.md enthält „räumt sie nie weg“ — fehlt
+FAIL: Doku: CLAUDE.md enthält „POSTER_GRENZE_KB“ — fehlt
+FAIL: Doku: CLAUDE.md enthält „SIMULATOR_NAME“ — fehlt
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „PRBPosterExtensionDataStore“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „räumt sie nie weg“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „POSTER_GRENZE_KB“
+PASS: Doku: DOCS/specs/features/feature-229-7-kappung-poster.md enthält „SIMULATOR_NAME“
+---
+Executed 57 checks, 12 passed, 45 failed

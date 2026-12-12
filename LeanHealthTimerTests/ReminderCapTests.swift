@@ -101,4 +101,30 @@ final class ReminderCapTests: XCTestCase {
         let latestKept = result.map(next).max()!
         XCTAssertTrue(dropped.allSatisfy { next($0) >= latestKept }, "jede behaltene Ausloesung <= jeder gekappten")
     }
+
+    // MARK: - #229 Runde 5, AC-13 (Issue AC-36)
+
+    /// Verhalten (#229 Runde 5, Spec feature-229-7-kappung-poster.md AC-13, Entscheidung 2): Die bestehende Regel bleibt,
+    /// naechste Ausloesung zuerst. Eine Einmal-Anfrage der Woche 1 (heute erledigt, also gleicher Wochentag der Folgewoche,
+    /// Montag 14.12. 08:00) liegt vor einer wiederholenden desselben Wochentags mit spaeterer Uhrzeit (Montag 10:00; heute
+    /// schon vorbei, also 14.12. 10:00): Bei Budget 1 bleibt die Einmal-Anfrage. Bei Gleichstand der Ausloesung (beide
+    /// 14.12. 10:00) steht die wiederholende vor der einmaligen.
+    /// Dieser Test belegt bestehendes Verhalten (#246) und darf schon vor der Umsetzung gruen sein.
+    func testCapOneShotWeekOneBeforeLaterRepeatingSameWeekday_tieRepeatingFirst() {
+        let monday14At8 = cal.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 8))!
+        let monday14At10 = cal.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 10))!
+        XCTAssertEqual(cal.nextDate(after: now, matching: DateComponents(hour: 10, minute: 0, weekday: 2), matchingPolicy: .nextTime),
+                       monday14At10, "Aufbau: wiederholend Montag 10:00 loest erst am 14.12. aus (heute 10:00 ist vorbei)")
+
+        // Naehere Einmal-Anfrage vor fernerer wiederholender, auch wenn die wiederholende in der Eingabe vorn steht.
+        let repeating = request(.monday, hour: 10)
+        let oneShotEarlier = request(.monday, hour: 8, oneShot: monday14At8)
+        XCTAssertEqual(ids(capped([repeating, oneShotEarlier], budget: 1)), ids([oneShotEarlier]),
+                       "Einmal-Anfrage der Woche 1 (14.12. 08:00) vor wiederholender (14.12. 10:00)")
+
+        // Gleichstand: wiederholend vor einmalig, auch wenn die einmalige in der Eingabe vorn steht.
+        let oneShotTie = request(.monday, hour: 10, oneShot: monday14At10)
+        XCTAssertEqual(ids(capped([oneShotTie, repeating], budget: 1)), ids([repeating]),
+                       "Gleichstand 14.12. 10:00: wiederholend vor einmalig")
+    }
 }
