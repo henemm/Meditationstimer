@@ -10,7 +10,7 @@ import { CONTRACTS_DIR } from './helpers.ts';
 
 const SCHEMA_PATH = join(CONTRACTS_DIR, 'transcript', 'transcript-v2.schema.json');
 const GOLDEN_DIR = join(CONTRACTS_DIR, 'transcript', 'app-generated');
-const REQUIRED = ['empty.json', 'full.json', 'limits.json', 'habits.json', 'habits-defekt.json', 'habits-geaendert.json'];
+const REQUIRED = ['empty.json', 'full.json', 'limits.json', 'habits.json', 'habits-defekt.json', 'habits-geaendert.json', 'reminders.json'];
 
 const ajv = new Ajv2020({ allErrors: false, strict: true, strictRequired: false });
 const validate = ajv.compile(JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')));

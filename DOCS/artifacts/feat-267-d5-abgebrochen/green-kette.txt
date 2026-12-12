@@ -1,0 +1,17 @@
+=== testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick
+Kettenprobe: RueckwegGewohnheitenUITests/testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick gegen http://127.0.0.1:55313, höchstens 90 Minuten
+./Scripts/kettenprobe.sh: child setpgid (67025 to 67025): Operation not permitted
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 49 MB → 0 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+exit 0
+=== testAntwortWaehrendStoerungWirdNachgeholt
+Kettenprobe: RueckwegGewohnheitenUITests/testAntwortWaehrendStoerungWirdNachgeholt gegen http://127.0.0.1:55435, höchstens 90 Minuten
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 39 MB → 0 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+exit 0

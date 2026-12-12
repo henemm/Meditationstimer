@@ -1,0 +1,32 @@
+Stand: 526ce79 + ungespeicherte RED-Tests; Unit-Testdatei HabitTranscriptEndedTests für diesen Lauf beiseitegelegt (übersetzt ohne neue API nicht)
+=== testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick
+Kettenprobe: RueckwegGewohnheitenUITests/testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick gegen http://127.0.0.1:49607, höchstens 90 Minuten
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:881: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick] : XCTAssertFalse fail
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 17 MB → 0 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+exit 1
+=== testAntwortWaehrendStoerungWirdNachgeholt
+Kettenprobe: RueckwegGewohnheitenUITests/testAntwortWaehrendStoerungWirdNachgeholt gegen http://127.0.0.1:49805, höchstens 90 Minuten
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 42 MB → 0 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+exit 0
+
+=== Wiederholung testPlanVorzeitigBeenden… nach Testkorrektur (Startdatum = heute echte Zeit, Dienst prüft startDate gegen echte Uhr)
+Kettenprobe: RueckwegGewohnheitenUITests/testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick gegen http://127.0.0.1:50380, höchstens 90 Minuten
+./Scripts/kettenprobe.sh: child setpgid (95410 to 95410): Operation not permitted
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:893: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick] : failed - Das Beende
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 49 MB → 1 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:893: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick] : failed - Das Beenden kam nicht ohne Neustart im Rueckblick an (Frist 30 s):
+claude.fuenf-abende-ende-52vfs1.ended: fehlt (erwartet 2026-12-12)
+history.challenges: Optional(<__NSSingleObjectArrayI 0x103aa2f90>(
+Hinweis: testAntwortWaehrendStoerungWirdNachgeholt ist erwartbar schon grün: Nachholen nach Störung ist laut Spec Entscheidung 6 reiner Testnachweis ohne App-Änderung (AC-20).

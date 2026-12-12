@@ -1,0 +1,41 @@
+Postgres on 127.0.0.1:63875, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.RQS93mpnej
+2026-12-12T01:28:18.523Z listening
+2026-12-12T01:28:18.543Z migrated
+✔ Störschalter: an = Abschriften bekommen 503 und werden gezählt, aus = angenommen (265.3655ms)
+2026-12-12T01:28:18.617Z listening
+2026-12-12T01:28:18.634Z migrated
+✔ Störschalter: betrifft nur Abschriften, nicht /health, nicht den Rückblick; falsche Methode und falscher Inhalt werden abgewiesen (92.6905ms)
+✔ note: wartende Lieferung der Fassung 2 nennt, dass eine ältere App sie nicht bekommt (65.662208ms)
+✔ note: von zwei wartenden Lieferungen trägt nur die der Fassung 2 den Hinweis (28.830667ms)
+✔ note: der Hinweis steht nur, solange die Lieferung wartet; abgeholt und angenommen fehlt er (33.369917ms)
+2026-12-12T01:28:18.656Z listening
+2026-12-12T01:28:18.673Z migrated
+✔ kette: Anmeldung, Werkzeug über HTTP, Abholen, Rückmeldung, Abschrift, Rückblick (149.902583ms)
+2026-12-12T01:28:18.739Z listening
+2026-12-12T01:28:18.754Z migrated
+✔ kette: eine App mit Fassung 1 bekommt die Körperreise nicht, mit 1,2 schon (AC-7) (54.178ms)
+2026-12-12T01:28:18.811Z listening
+2026-12-12T01:28:18.826Z migrated
+✔ kette: ein ungültiger Aufruf nennt Feldpfad und Ausweg, nichts liegt bereit (AC-8) (68.451334ms)
+2026-12-12T01:28:18.873Z listening
+2026-12-12T01:28:18.889Z migrated
+✔ anmeldung: falsche Nonce, fremder, erfundener und verbrauchter Code geben 401, es entsteht keine Sitzung (59.20775ms)
+✔ attrappe: jede unbekannte Adresse ist ein Fehler, nie ein Durchgriff ins Netz (23.7415ms)
+2026-12-12T01:28:18.943Z listening
+2026-12-12T01:28:18.959Z migrated
+✔ konten: zwei Aufrufe von /test/neu geben verschiedene Konten, ihre Lieferungen bleiben getrennt (48.1645ms)
+2026-12-12T01:28:19.003Z listening
+2026-12-12T01:28:19.018Z migrated
+✔ konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am Werkzeug (48.170667ms)
+2026-12-12T01:28:19.051Z listening
+2026-12-12T01:28:19.075Z migrated
+✔ werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App (73.004792ms)
+✔ programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Adresse und endet auf SIGTERM mit 0 (361.010625ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1244.652333

@@ -1,0 +1,109 @@
+PASS: Selbstprobe, vollständiger Ordner
+PASS: Selbstprobe, Paar ohne Probe
+PASS: Selbstprobe, Paar mit erfundener Probe
+PASS: Selbstprobe, Paar mit leerer Begründung
+PASS: Selbstprobe, Paar ohne Datei
+PASS: Selbstprobe, Probe ohne Gegenprobe
+PASS: Selbstprobe, grüne Gegenprobe ohne Grund
+PASS: Selbstprobe, Gegenprobe ohne Probe
+PASS: Selbstprobe, doppelte Zeile
+PASS: Selbstprobe, fehlendes Bild
+PASS: Selbstprobe, Video nicht versioniert
+PASS: Selbstprobe, leeres Protokoll
+FAIL: echter Stand — Paar reminder-wirkung-text-a.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-text-b.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-uhrzeit-a.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-uhrzeit-b.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-wochentage-a.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-wochentage-b.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-ziel-atem.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-ziel-karte.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-ziel-meditation.json fehlt in der Tabelle
+FAIL: echter Stand — Paar reminder-wirkung-ziel-workout.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s1-kraft-zu-hause.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10-kraft-zu-hause-erinnerung.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10-schlaf-check-erinnerung.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10-wenn-dann-anker.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10-zazen-25-erinnerung.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10b-kraft-zu-hause-folgewoche.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10b-schlaf-check-taeglich.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10b-zazen-25-2000.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10c-abendruhe-taeglich.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s10c-sechs-taeglich.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s11-wim-hof-sperrbildschirm.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s2-wim-hof-runden.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s3-handy-beim-essen-weg.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s4-zazen-25.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s5-koerperreise-am-abend.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s6-schlaf-check.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s7-dehnen-einfuehren.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s8-meditation-einueben.json fehlt in der Tabelle
+FAIL: echter Stand — Paar s9-kraft-dreimal-die-woche.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s1-huefte-oeffnen.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s1-physio-ruecken.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s1-programm-eigene-uebung.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s1-tabata-klassisch.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s1-uebung-wandengel.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s2-abendatem-kreis.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s2-anhalte-tabelle.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s2-kreis-flach.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s4-einschlafen-still.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s4-gehmeditation.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s4-sitzen-ausklang.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s4-stille-kurz.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s5-leitsatz-tag.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s5-metta.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s5-muskelentspannung.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-abendrueckblick.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-bestand-bewusstsein.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-bestand-ja-nein.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-bestand-stufen.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-bestand-vermeiden.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-bestand-zaehler.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s6-dankbarkeit.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s7-abendroutine.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s7-meditation-einueben.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s8-bewegung-am-tag.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s8-noalc.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s8-tracker-claude.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s9-dehnen-zweimal-die-woche.json fehlt in der Tabelle
+FAIL: echter Stand — Paar zusatz-s9-wochenrueckblick-sonntag.json fehlt in der Tabelle
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC04_15_22_EchteSitzungFuelltKarte fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC04_FrageKommtAnUndWirdBeantwortet fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC08_12_ZielStufeAufGelieferteGewohnheit fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC12_22_StufenplanBisZumEnde fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC12_JedeAntwortartWirdEingetragen fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC12_WochenrhythmusWirdErreicht fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC14_AendernUndZuruecknehmen fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC16_AeltereAppBekommtNurFassungEins fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeGewohnheitenUITests/testAC22_TageswechselUmMitternacht fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeLesenUITests/testAC17_LesewerkzeugePassenZumStand fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeLesenUITests/testAC23_ToterDienstVerliertInKeinemBereichEtwas fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeLoeschenUITests/testN4_GeloeschteGewohnheitenBleibenWeg fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeLoeschenUITests/testN4_GeloeschteMeditationBleibtWeg fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeLoeschenUITests/testN4_GeloeschtesProgrammBleibtWeg fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC02_ZazenKommtAnUndIstStartbar fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC06_14_AendernUndZuruecknehmen fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC08_UngueltigeLieferungAendertNichts fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC10a_SatzJeAbschnittErscheint fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC10b_HaltenBisTippenFuehrtWeiter fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC10c_SperrbildschirmHaeltGemeldetenZustand fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC15_22_BisZumEndeNeustartUndRueckblick fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeMeditationUITests/testAC23_ToterDienstVerliertNichts fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeWorkoutUITests/testAC03_KraftZuHauseKommtAnUndIstStartbar fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeWorkoutUITests/testAC11_EigeneUebungLaeuftImProgramm fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeWorkoutUITests/testAC14_AendernUndZuruecknehmen fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeWorkoutUITests/testAC15_22_BisZumEndeNeustartUndRueckblick fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeWorkoutUITests/testAC16_AeltereAppLaesstNeueProgrammeWarten fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Probe KettenprobeWorkoutUITests/testN5_UebungsfelderUndHinweisSindSichtbar fehlt in der Gegenprobenspalte
+FAIL: echter Stand — Gegenprobenspalte nennt x, die Probe gibt es nicht
+FAIL: echter Stand — Beleg DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen.mp4 von KettenprobeLesenUITests ist nicht versioniert
+FAIL: echter Stand — Beleg DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-bilder.png von KettenprobeLesenUITests ist nicht versioniert
+FAIL: echter Stand — Beleg DOCS/artifacts/s13-kettenprobe-230/kettenprobe-lesen-xcuitest.log von KettenprobeLesenUITests ist nicht versioniert
+FAIL: echter Stand — Beleg DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen.mp4 von KettenprobeLoeschenUITests ist nicht versioniert
+FAIL: echter Stand — Beleg DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen-bilder.png von KettenprobeLoeschenUITests ist nicht versioniert
+FAIL: echter Stand — Beleg DOCS/artifacts/s13-kettenprobe-230/kettenprobe-loeschen-xcuitest.log von KettenprobeLoeschenUITests ist nicht versioniert
+---
+58 Paare, 30 Proben in 5 Klassen; 95 Befunde

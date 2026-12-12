@@ -303,6 +303,39 @@ final class TrackerModelTests: XCTestCase {
         XCTAssertEqual(try gespeicherteWerte(), [5], "Ohne Eintrag heute wird nichts geloescht")
     }
 
+    // MARK: - #262 (N4): Anlegen und Loeschen sind sofort gespeichert
+
+    /// Namen aller gespeicherten Tracker, gelesen in einem zweiten Kontext (sieht nur Gespeichertes, wie ein Neustart).
+    private func gespeicherteTracker() throws -> [String] {
+        try ModelContext(container).fetch(FetchDescriptor<Tracker>(sortBy: [SortDescriptor(\.name)])).map(\.name)
+    }
+
+    /// Verhalten: When eine eigene Gewohnheit oder eine Vorlage ohne weiteres Speichern des Aufrufers angelegt wird, Then steht sie
+    /// in einem zweiten Kontext desselben Containers.
+    func testAnlegenIstSofortGespeichert() throws {
+        TrackerManager.shared.createTracker(Tracker(name: "Gemüse", icon: "🥦", type: .good, trackingMode: .yesNo), in: context)
+        XCTAssertEqual(try gespeicherteTracker(), ["Gemüse"])
+
+        let vorlage = try XCTUnwrap(TrackerPreset.all.first)
+        _ = TrackerManager.shared.createFromPreset(vorlage, in: context)
+        XCTAssertEqual(try gespeicherteTracker(), ["Gemüse", vorlage.name].sorted())
+    }
+
+    /// Verhalten: When ein gespeicherter Tracker ohne weiteres Speichern des Aufrufers geloescht wird, Then fehlen er und seine
+    /// Eintraege im zweiten Kontext, andere Tracker bleiben.
+    func testLoeschenIstSofortGespeichert() throws {
+        let weg = Tracker(name: "Gemüse", icon: "🥦", type: .good, trackingMode: .yesNo)
+        context.insert(weg)
+        context.insert(Tracker(name: "Obst", icon: "🍎", type: .good, trackingMode: .yesNo))
+        try context.save()
+        _ = TrackerManager.shared.logEntry(for: weg, value: 1, in: context)
+
+        TrackerManager.shared.deleteTracker(weg, from: context)
+
+        XCTAssertEqual(try gespeicherteTracker(), ["Obst"])
+        XCTAssertEqual(try gespeicherteWerte(), [])
+    }
+
     func testTrackerManagerTodayLogs() {
         // Given
         let tracker = Tracker(

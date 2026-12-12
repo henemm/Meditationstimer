@@ -1,0 +1,481 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2" "-only-testing:LeanHealthTimerTests/ClaudeStoreTests" "-only-testing:LeanHealthTimerTests/ClaudeApplyTests" "-only-testing:LeanHealthTimerTests/ClaudeChallengeBeendenTests" "-only-testing:LeanHealthTimerTests/ClaudeChallengeAnnahmeTests" "-only-testing:LeanHealthTimerTests/ClaudeReminderApplyTests" "-only-testing:LeanHealthTimerTests/ClaudeTrackerWirkungTests" "-only-testing:LeanHealthTimerTests/ClaudeTrackerAnnahmeTests" "-only-testing:LeanHealthTimerTests/ClaudeDeliveryDecodingTests" "-only-testing:LeanHealthTimerTests/ClaudeSyncTests" "-only-testing:LeanHealthTimerTests/ClaudeSyncTriggerTests" "-only-testing:LeanHealthTimerTests/HabitTranscriptTests" "-only-testing:LeanHealthTimerTests/HabitTranscriptChallengeTests" "-only-testing:LeanHealthTimerTests/KarteWocheAnnahmeTests" "-only-testing:LeanHealthTimerTests/TranscriptBuilderTests"
+
+Testing started
+Test suite 'ClaudeSyncTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'ClaudeSyncTests.testAbgelaufeneHintergrundzeitSpaeteresOeffnenBringtDieAntwort()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (1.319 seconds)
+Test case 'ClaudeSyncTests.testAblaufReihenfolgeClaimResultClaimTranscript()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'ClaudeSyncTests.testAblehnungMitGewohnheitenUndPlaenenSendetEinmalOhneBeideNach()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.019 seconds)
+Test case 'ClaudeSyncTests.testAblehnungMitTrackersSendetEinmalOhneNach()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.012 seconds)
+Test case 'ClaudeSyncTests.testAblehnungNurMitPlaenenSendetNachOhneZugangNicht()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.012 seconds)
+Test case 'ClaudeSyncTests.testAbschriftEnthaeltTrackersMitGateway()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'ClaudeSyncTests.testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'ClaudeSyncTests.testAbschriftTraegtBeendetenPlanMitEndeUndEingefrorenemStand()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.025 seconds)
+Test case 'ClaudeSyncTests.testAbschriftTraegtStufenplanMitAntworten()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.012 seconds)
+Test case 'ClaudeSyncTests.testDoppellaufLiefertBusy()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test case 'ClaudeSyncTests.testDreiAntwortenImAbgleichErgebenEineWeitereAbschriftMitAllen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (4.092 seconds)
+Test case 'ClaudeSyncTests.testErgebnisKoerperAcceptedFuerAppliedUndNoEffect()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.011 seconds)
+Test case 'ClaudeSyncTests.testErgebnisKoerperGrenzenKlemmenKuerzenErsatzwert()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'ClaudeSyncTests.testErgebnisKoerperRejectedMitFehlerliste()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.006 seconds)
+Test case 'ClaudeSyncTests.testGeraeteKennungEinmalJeDurchlauf()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.015 seconds)
+Test case 'ClaudeSyncTests.testHoechstens15LieferungenDanachAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.018 seconds)
+Test case 'ClaudeSyncTests.testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.016 seconds)
+Test case 'ClaudeSyncTests.testKarteOhneMinutenZielFragtNicht()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.029 seconds)
+Test case 'ClaudeSyncTests.testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.028 seconds)
+Test case 'ClaudeSyncTests.testKarteWaehrendDesMinutenladensGeloescht()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.018 seconds)
+Test case 'ClaudeSyncTests.testKeineAbfrageOhneMinutenZiel()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.024 seconds)
+Test case 'ClaudeSyncTests.testKeinNachsendenOhneTrackersUndBeiAnderenFehlern()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.045 seconds)
+Test case 'ClaudeSyncTests.testKeinNachsendenWennTrackersWegenDerGroesseFehlt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.114 seconds)
+Test case 'ClaudeSyncTests.testKonflikt409BeimMeldenWirdVerworfen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.009 seconds)
+Test case 'ClaudeSyncTests.testLastSnapshotAtBeiFehlerUnveraendert()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.019 seconds)
+Test case 'ClaudeSyncTests.testLastSnapshotAtErstNachAbschrift204Gesetzt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test case 'ClaudeSyncTests.testLastSnapshotAtWirdAnApplyUebergeben()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.011 seconds)
+Test case 'ClaudeSyncTests.testLeere200BeimAbholenIstUngueltigeAntwort()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeSyncTests.testLesefehlerBrichtDenDurchlaufNichtAb()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.015 seconds)
+Test case 'ClaudeSyncTests.testLesefehlerLaesstNurDenFortschrittDerKarteWeg()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.012 seconds)
+Test case 'ClaudeSyncTests.testNachNetzfehlerBringtDerNaechsteAnstossDieAntwort()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.754 seconds)
+Test case 'ClaudeSyncTests.testNachNetzfehlerUndNeustartBringtDasOeffnenDieAntwort()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.407 seconds)
+Test case 'ClaudeSyncTests.testNichtsOffenBeendetSchleifeUndSendetAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.007 seconds)
+Test case 'ClaudeSyncTests.testOhneGatewayKeinStufenplanInDerAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.015 seconds)
+Test case 'ClaudeSyncTests.testOhneSitzungKeinNetzverkehr()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'ClaudeSyncTests.testPlanUndAntwortWaehrendDesMinutenladensStehenInDerselbenAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.015 seconds)
+Test case 'ClaudeSyncTests.testServiceClientLieferungsRouten()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeSyncTests.testSonstigerFehlerBeendetStillOhneAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.029 seconds)
+Test case 'ClaudeSyncTests.testUnauthorizedMeldetAbUeberWithSession()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'ClaudeSyncTests.testUnlesbarerBestandSendetKeineAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.023 seconds)
+Test case 'ClaudeSyncTests.testVeraltete401LoeschtKeineNeuereSitzung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeSyncTests.testWaechterIstStummUnterTests()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeSyncTests.testWithSessionTokenOhneSitzungUnd401()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeSyncTests.testZeitpunkteSteigenInDerselbenSekunde()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'ClaudeSyncTests.testZeitpunktNachVerstellterUhr()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.011 seconds)
+Test case 'ClaudeSyncTests.testZeitpunktSteigtAuchNachVerlorenerAntwort()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.006 seconds)
+Test case 'ClaudeSyncTests.testZweiteAblehnungEndetOhneWeiterenVersuch()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'ClaudeSyncTests.testZweiteAblehnungUndAndereFehlerOhnePlaeneNachsenden()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.068 seconds)
+Test case 'ClaudeSyncTests.testZweiterDurchlaufMitGleicherLieferungIstIdempotent()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test suite 'ClaudeReminderApplyTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'ClaudeReminderApplyTests.testAbbildungDerFelderJeZielart()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'ClaudeReminderApplyTests.testAbbildungUhrzeitRaender()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeReminderApplyTests.testAufIphoneGeaenderteErinnerungWirdNichtUeberschrieben()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test case 'ClaudeReminderApplyTests.testGleicheOderNiedrigereRevisionIstOhneWirkung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeReminderApplyTests.testGrenzeSechsGenauSechsErlaubtSiebteAbgelehnt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeReminderApplyTests.testGrenzeSechsLehntDieGanzeLieferungAb()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeReminderApplyTests.testGrenzeSechsZaehltNurAktiveClaudeErinnerungen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'ClaudeReminderApplyTests.testHoehereRevisionErsetztUndBehaeltIdUndSchalter()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeReminderApplyTests.testItemUpdateTimeChangesPlannedRequest()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeReminderApplyTests.testNeueErinnerungIstAktivMitHerkunft()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeReminderApplyTests.testRuecknahmeBeiGeaenderterErinnerungIstAllesOderNichts()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeReminderApplyTests.testRuecknahmeEinzelnPerItemId()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeReminderApplyTests.testRuecknahmeEntferntErinnerungenMitDemPaket()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeReminderApplyTests.testUnbekanntesOderFalschesZielIstTargetUnknown()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeReminderApplyTests.testWithdrawRemovesPlannedRequest()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeReminderApplyTests.testZielWirdUeberKennungAufgeloest()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test suite 'TranscriptBuilderTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'TranscriptBuilderTests.testAbbildungJeArtOhneUnerlaubteFelder()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'TranscriptBuilderTests.testAbschriftIstDeterministisch()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'TranscriptBuilderTests.testAC11_163_HoldSecondsNichtInDerAbschrift()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'TranscriptBuilderTests.testDatumsformatUtcUndEchteKalenderdaten()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test case 'TranscriptBuilderTests.testDauerWirdGeklemmt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testEinheitenOhneBausteinWerdenAusgelassen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.006 seconds)
+Test case 'TranscriptBuilderTests.testGoldendateiDecktFelderVonValidFullAb()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testGrenzfaelleGleichGoldendatei()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.187 seconds)
+Test case 'TranscriptBuilderTests.testHoechstzahlenWerdenEingehalten()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.225 seconds)
+Test case 'TranscriptBuilderTests.testHuelleUndSchluesselmengeFassung2()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.208 seconds)
+Test case 'TranscriptBuilderTests.testKategorienAbbildung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'TranscriptBuilderTests.testKeineDoppeltenKennungen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'TranscriptBuilderTests.testKennungenUndHerkunftsfelder()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testLeereAbschriftGleichGoldendatei()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testLeereOptionaleFelderEntfallen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'TranscriptBuilderTests.testLesenUndBauenSchreibenNichts()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.016 seconds)
+Test case 'TranscriptBuilderTests.testLieferergebnisseAbbildung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.011 seconds)
+Test case 'TranscriptBuilderTests.testReadCurrentFehlendZeigtVorgaben()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testReadCurrentLiestGespeicherteWerte()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'TranscriptBuilderTests.testReadCurrentTagebuchUndSerienFehlendLesbar()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.006 seconds)
+Test case 'TranscriptBuilderTests.testReadCurrentUnlesbaresTagebuchBlockiertNicht()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.010 seconds)
+Test case 'TranscriptBuilderTests.testReadCurrentUnlesbarIstLeerUndMarkiert()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'TranscriptBuilderTests.testReadStateUnterscheidetFehlendLesbarUnlesbar()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'TranscriptBuilderTests.testReihenfolgeIstFest()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testRueckmeldungNotizBereinigtUndLeerFaelltWeg()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'TranscriptBuilderTests.testSchritteWerdenAuf40GekuerztUndKleingeschrieben()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'TranscriptBuilderTests.testSerienWerdenGeklemmtUndSindKonsistent()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testSessionsAufsteigendUndHoechstens1000()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.272 seconds)
+Test case 'TranscriptBuilderTests.testTexteWerdenGekuerzt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testUnbekannteKategorieLaesstUebungAus()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testUngueltigeBausteineWerdenAusgelassen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testUngueltigePackageIdEntfaelltNurAlsFeld()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'TranscriptBuilderTests.testVerboteneZeichenWerdenEntfernt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'TranscriptBuilderTests.testVollstaendigeAbschriftGleichGoldendatei()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'TranscriptBuilderTests.testZahlenWerdenGeklemmt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testZeitfensterRelativZuGeneratedAt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'TranscriptBuilderTests.testZustandActiveUndAdapted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test suite 'ClaudeChallengeAnnahmeTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'ClaudeChallengeAnnahmeTests.testAbendrueckblickBeispieldateiHatVierzehnFragenAlsQuestion()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeAppendsNew()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeHigherRevisionReplaces()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeResolvesBuiltinOwnAndClaudeTracker()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeSameItemIdTwiceInOneDelivery()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeSameOrOlderRevisionNoEffect()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeUnknownTrackerIsTargetUnknown()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyKeepsStageDays()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testChallengeLeavesOtherListsUntouched()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testCoreChallengeIsPure()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testGoalStageAfterImpulseStageIsAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testGoalStageDaysAreLimitedLikeService()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testGoalStageWithZeroMinutesIsCannotRead()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testInvalidChallengeSamplesNeverCrashAndAreClassified()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.019 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindImpulseReadsAsImpulse()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindMissingReadsAsImpulse()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindNotAStringRejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindQuestionReadsAsQuestion()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionKindWithQuestionFieldRejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionText300Accepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionTextEmptyRejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionTextOver300Rejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testRasterMeditationUndAbendroutineAngenommen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeBrokenFieldsAreCannotRead()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeGoalMeditationIsAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeGoalNoalcIsAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeGoalWorkoutIsAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeImpulseStagesAreAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeKeepsStartDateAsCalendarDay()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeSingleStageSamples()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeSixStagesAndStagesPlanAreAccepted()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testRejectedDeliveryKeepsChallengesUntouched()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testSingleStageHasNoStageDays()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStageWithWrongImpulseCountIsCannotRead()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStartDateSurvivesStoreInAnyTimeZone()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.009 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoredChallengeWithoutGoalStillDecodes()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoredChallengeWithoutStageDaysStillDecodes()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoreDoesNotWriteOnNoEffectOrRejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.007 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoreUnreadableChallengesRejectsAndChangesNothing()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoreWithdrawalRemovesFromStore()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoreWritesChallengesOnApplied()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testUnknownKindRejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testUnknownStageContentTypeIsCannotRead()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalByItemIdRemovesChallenge()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalByPackageIdRemovesAllChallengesOfPackage()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalOnlyChallengeIsApplied()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalWithoutHitIsNoEffect()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test suite 'ClaudeChallengeBeendenTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'ClaudeChallengeBeendenTests.testEndChallengeKeepsTrackerAndLogs()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.012 seconds)
+Test case 'ClaudeChallengeBeendenTests.testEndChallengeRemovesOnlyThatFrame()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeChallengeBeendenTests.testEndChallengeUnknownItemIdWritesNothing()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeChallengeBeendenTests.testEndChallengeUnreadableStoreWritesNothing()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeChallengeBeendenTests.testNewStringsHaveGermanAndEnglish()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.008 seconds)
+Test case 'ClaudeChallengeBeendenTests.testRedeliveryAfterEndRestoresFrame()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.006 seconds)
+Test case 'ClaudeChallengeBeendenTests.testStateForServiceOmitsEndedChallenge()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.006 seconds)
+Test case 'ClaudeChallengeBeendenTests.testWithdrawalAfterEndIsNoEffect()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test suite 'ClaudeApplyTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'ClaudeApplyTests.testAblehnungLaesstBausteineUnveraendertChangedOnIphone()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testAblehnungLaesstBausteineUnveraendertUnbekannterBuiltinVerweis()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testAlleLesbarenBeispieleLassenSichAnwenden()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.053 seconds)
+Test case 'ClaudeApplyTests.testAlleNeunKategorienWerdenAbgebildet()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.005 seconds)
+Test case 'ClaudeApplyTests.testAltJsonWorkoutSetUndPresetLiestSichOhneNeueFelderUndRoundTrip()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testAnlegenAtemuebungAusBeispielsatz()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testAnlegenProgrammMitBuiltinAusBeispielsatz()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testAnlegenUebungUndProgrammAusBeispielsatz()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testApplyBeispielsatzMindestanzahl()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.043 seconds)
+Test case 'ClaudeApplyTests.testApplyDateiIstFoundationOnlyUndOhneSeiteneffekte()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testBuiltinVerweisNutztKatalogNamen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testChangedOnIphoneBeiModifiedAtNachAbschriftOderAbschriftNil()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeApplyTests.testClaudeVerweisNutztLieferungOderZustand()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testClaudeVerweisUnbekanntLehntAb()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testErsteAblehnendePositionBestimmtDenCode()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testGedaechtnisBehaelt50UndVerwirftAelteste()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.021 seconds)
+Test case 'ClaudeApplyTests.testGeloeschterBausteinWirdBeiGleicherFassungUndNeuerLieferungNeuAngelegt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testGeloeschterBausteinWirdBeiHoehererFassungNeuAngelegt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testGleicheOderNiedrigereRevisionOhneWirkungUndWirdGemerkt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testHoehereRevisionErsetztMitGleicherUUID()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testHoehereRevisionErsetztUebung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testModifiedAtVorOderGleichAbschriftOderNilBlockiertNicht()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.007 seconds)
+Test case 'ClaudeApplyTests.testOwnVerweisLoestNamenAusVorhandenerPhaseAuf()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testOwnVerweisOhnePhaseLehntMitExerciseUnknownAb()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testResultUndStateRoundTrip()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeApplyTests.testRuecknahmeEinzelnEntferntBaustein()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeApplyTests.testRuecknahmeEinzelnGeaendertesProgrammAbgelehnt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.011 seconds)
+Test case 'ClaudeApplyTests.testRuecknahmePaketEntferntAlleBausteine()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeApplyTests.testRuecknahmePaketMitGeaendertemBausteinAbgelehnt()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.004 seconds)
+Test case 'ClaudeApplyTests.testRuecknahmeUebungLaesstProgrammphasenStehen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testRuecknahmeUnbekannterKennungOhneWirkung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.003 seconds)
+Test case 'ClaudeApplyTests.testUebungGleicheOderNiedrigereRevisionOhneWirkung()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testUnbekannteKategorieLehntMitCategoryUnknownAb()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.002 seconds)
+Test case 'ClaudeApplyTests.testZweiteAnwendungEinerAbgelehntenLieferungLiefertGemerktesRejected()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test case 'ClaudeApplyTests.testZweiteAnwendungLiefertGemerktesErgebnisUndAendertNichts()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.001 seconds)
+Test suite 'ClaudeSyncTriggerTests' started on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)'
+Test case 'ClaudeSyncTriggerTests.testAnnouncingMeldetGenauEinmalNachErfolgreichemSchreiben()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.504 seconds)
+Test case 'ClaudeSyncTriggerTests.testAnnouncingMeldetNichtBeiFehlerUndReichtIhnDurch()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.833 seconds)
+Test case 'ClaudeSyncTriggerTests.testAnnouncingStoesstGenauEinenDurchlaufAn()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (1.075 seconds)
+Test case 'ClaudeSyncTriggerTests.testDreiAnstoesseImDurchlaufErgebenGenauEinenWeiteren()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.772 seconds)
+Test case 'ClaudeSyncTriggerTests.testFremderContainerLoestNichtsAus()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.472 seconds)
+Test case 'ClaudeSyncTriggerTests.testHealthMeldungAlleinLoestGenauEinenDurchlaufAus()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.468 seconds)
+Test suite 'ClaudeStoreTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'ClaudeStoreTests.testAbgelehnteLieferungSchreibtKeineErinnerung()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.031 seconds)
+Test case 'ClaudeStoreTests.testAC10_KeineMeldungBeiNoEffectAblehnungUndUnlesbar()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.018 seconds)
+Test case 'ClaudeStoreTests.testAC10_MeldungNachDemSchreibenGenauEinmal()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'ClaudeStoreTests.testAC15_TesteinstiegStehtNurInDebug()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.002 seconds)
+Test case 'ClaudeStoreTests.testAC17_ClaudeStoreImportiertNurFoundation()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.001 seconds)
+Test case 'ClaudeStoreTests.testAC1_FehlendeListenErgebenVorgabenPlusGeliefertes()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC2_GespeicherteListenBleibenErhalten()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC3_SchreibreihenfolgeUndInhaltVonClaudeState()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC4_AbgelehnteLieferungSchreibtListenNichtUndMeldetNichts()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'ClaudeStoreTests.testAC4_NoEffectSchreibtListenNichtUndMeldetNichts()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC5_IdempotenzUeberNeustart()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'ClaudeStoreTests.testAC6_UnlesbareAtemlisteLehntAb()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC6_UnlesbareProgrammlisteLehntAb()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC7_UnlesbarerClaudeStateWirdGesichert()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testAC8_SicherungUnlesbarerAtemlisteBeimLaden()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'ClaudeStoreTests.testApplySchreibtErinnerungenUnterSmartReminders()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testApplyZweimalDieselbeLieferungSchreibtEinmal()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeStoreTests.testErinnerungKetteVonLieferungBisMitteilungUndRuecknahme()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'ClaudeStoreTests.testLaderMitVorgabenMeldetFehlendGespeichertUnlesbar()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'ClaudeStoreTests.testLieferungOhneErinnerungSchreibtSmartRemindersNicht()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'ClaudeStoreTests.testUnlesbareErinnerungenGebenListUnreadable()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test suite 'HabitTranscriptChallengeTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'HabitTranscriptChallengeTests.testAuswahlUeberFuenfzigStelltZielGewohnheitVorNoAlc()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.050 seconds)
+Test case 'HabitTranscriptChallengeTests.testFelderEinesPlansNurDieVereinbarten()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'HabitTranscriptChallengeTests.testFesterBestandGleichGoldendateiStufenplaene()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.021 seconds)
+Test case 'HabitTranscriptChallengeTests.testGegenprobeVergleichMeldetAbweichungInDenBeispieldateien()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'HabitTranscriptChallengeTests.testGeloeschtesZielLaesstNurDieSummeWeg()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'HabitTranscriptChallengeTests.testGemeldetWerdenPlaeneBisNeunzigTageNachDemLetztenTag()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'HabitTranscriptChallengeTests.testHeuteOffenUndSpaetesterEintragZaehlt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'HabitTranscriptChallengeTests.testHoechstensZwanzigPlaeneMitDemSpaetestenStarttag()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'HabitTranscriptChallengeTests.testKeineMinutenKeinGewohnheitsnameKeineUhrzeitInDerAbschrift()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'HabitTranscriptChallengeTests.testNachsendenOhneGewohnheitenNenntDasFehlende()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.013 seconds)
+Test case 'HabitTranscriptChallengeTests.testNachsendungGleichGoldendateiGekuerzt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.012 seconds)
+Test case 'HabitTranscriptChallengeTests.testNichtLesbareMinutenLassenNurDieMinutenStufenWeg()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.007 seconds)
+Test case 'HabitTranscriptChallengeTests.testNochNichtBegonnenerPlanHatLeereTage()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'HabitTranscriptChallengeTests.testNullTageNennenTrackerDaysImVermerk()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (6.120 seconds)
+Test case 'HabitTranscriptChallengeTests.testOhnePlaeneNenntDerVermerkNurDasFenster()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.396 seconds)
+Test case 'HabitTranscriptChallengeTests.testPlaeneNurMitZugangZuDenAntworten()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'HabitTranscriptChallengeTests.testReihenfolgeNachStarttagDannKennungUndJedeKennungEinmal()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'HabitTranscriptChallengeTests.testSymbolUndLaengenWerdenBereinigt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'HabitTranscriptChallengeTests.testTageStatusUndNotizenAusDenAntworten()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'HabitTranscriptChallengeTests.testUngueltigePlaeneEntfallenEinzeln()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.014 seconds)
+Test case 'HabitTranscriptChallengeTests.testVerkleinernMitPlaenenNenntFensterImVermerk()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (2.925 seconds)
+Test case 'HabitTranscriptChallengeTests.testZeitumstellungAzorenSprungtagStehtGenauEinmal()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.046 seconds)
+Test case 'HabitTranscriptChallengeTests.testZeitumstellungBerlinTageLueckenlos()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'HabitTranscriptChallengeTests.testZielStufenMeldenNurSummen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.007 seconds)
+Test case 'HabitTranscriptChallengeTests.testZuGrossAuchOhnePlaeneLaesstGewohnheitenUndPlaeneWeg()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (3.035 seconds)
+Test case 'HabitTranscriptChallengeTests.testZuGrossePlaeneFehlenZuerstUndDasFensterBeginntNeuBeiNeunzig()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (6.552 seconds)
+Test suite 'ClaudeTrackerAnnahmeTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'ClaudeTrackerAnnahmeTests.testAllFiveExampleDeliveriesAreApplied()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.044 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testBeispieldateienAusValidLesbar()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testChallengeSingleStageAndStagePlanAreRead()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.002 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testChangingAnswerTypeIsRejected()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testChangingAnswerTypeIsRejectedWithOwnCode()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testChangingAnswerTypeRejectionNamesWayOut()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testClaudeOriginWithoutCardStillDecodes()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.000 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testCoreProducesOpsFromSnapshotsWithoutStore()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testCounterTrackerHasDailyGoalOnly()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testDankbarkeitBeispieldateiWirdZuJaNeinTracker()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testDeleteCardTrackerRemovesTrackerAndLogs()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.016 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testGatewayNeverDeletesAndCoreStaysFoundationOnly()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testHigherRevisionUpdatesNameSymbolGoalOnly()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testInvalidBeispieleWerdenAbgelehnt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testLegacyStoreOpensWithNewSchema()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.756 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testLevelsTrackerMappedLikeCustomSheet()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.007 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testOlderOrEqualRevisionHasNoEffect()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testPackageWithdrawalHitsReminderAndTracker()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.015 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testPresetsContainNoCheckIn()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.000 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testReadTrackerAllModes()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.022 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testReadTrackerInvalidIsRejected()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.001 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testRedeliveryAfterWithdrawalCreatesNewTrackerKeepsOld()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.030 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testRedeliverySameItemIdRecreatesCard()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.055 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testRejectedDeliveryWritesNothing()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.017 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testSameDeliveryTwiceCreatesOneTracker()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testSameItemIdSameRevisionNoSecondTracker()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testSameItemIdTwiceInOneDeliveryCreatesOne()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testSaveFailureRollsBackAndRejects()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testSchlafCheckBeispieldateiWirdZuKartenTracker()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.007 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testStoreApplyRejectsUnknownOwnTrackerForGoalStage()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testStoreApplyResolvesExistingOwnTrackerForGoalStage()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testTrackerWithoutGatewayRejected()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testWithdrawalKeepsAllLogsAndTracker()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.012 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testWithdrawalOnlyTrackerIsApplied()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.015 seconds)
+Test case 'ClaudeTrackerAnnahmeTests.testWithdrawalReleasesCard()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.026 seconds)
+Test suite 'KarteWocheAnnahmeTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'KarteWocheAnnahmeTests.testCardWithoutRhythmIsDaily()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'KarteWocheAnnahmeTests.testCardWithRhythmHasWeek()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'KarteWocheAnnahmeTests.testHigherRevisionReplacesRhythm()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.012 seconds)
+Test case 'KarteWocheAnnahmeTests.testReadCardDehnenIsAccepted()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'KarteWocheAnnahmeTests.testReadCardKraftDreimalIsAccepted()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'KarteWocheAnnahmeTests.testReadCardWochenrueckblickIsAccepted()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'KarteWocheAnnahmeTests.testReadChallengeWeekStillAccepted()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'KarteWocheAnnahmeTests.testReaderRejectsEveryInvalidS9File()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'KarteWocheAnnahmeTests.testSameOrLowerRevisionHasNoEffect()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'KarteWocheAnnahmeTests.testStoredCardWithoutRhythmStillDecodes()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'KarteWocheAnnahmeTests.testWithdrawalLeavesNoCardItem()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test suite 'ClaudeDeliveryDecodingTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'ClaudeDeliveryDecodingTests.testAlleLesbarenBeispieleWerdenGelesen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.059 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testBeispielsatzMindestanzahl()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testCreatedAtMitMillisekundenAufDieMillisekunde()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testCreatedAtOhneMillisekunden()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testFehlendesPflichtfeldIstAppCannotRead()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testFelderStimmenMitRohJsonUeberein()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.052 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testJedeArtMindestensEinmalGelesen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.050 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testKaputtesJsonIstAppCannotRead()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testModellImportiertNurFoundation()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.001 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testReminderBeispieleWerdenGelesen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.028 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testReminderUngueltigeZeitOderArtIstAppCannotRead()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testStoredImpulseUnknownKindFallsBackToImpulse()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.001 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testStoredImpulseWithoutKindDecodesAsImpulse()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.003 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testStoredQuestionKindRoundtrip()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.000 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testStufenplaeneUndZielStufenWerdenAngenommen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.016 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testUnbekannterZusatzschluesselWirdToleriert()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'ClaudeDeliveryDecodingTests.testWeiterhinUnlesbareZieleUndArtenLehnenGanzeLieferungAb()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.005 seconds)
+Test suite 'ClaudeTrackerWirkungTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'ClaudeTrackerWirkungTests.testDayStartHourVerschiebtDenTag()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.015 seconds)
+Test case 'ClaudeTrackerWirkungTests.testEnteredGleichFehlendeFulfilledRegel()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'ClaudeTrackerWirkungTests.testJokerAendertStreakBeiGleichenEintraegen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.013 seconds)
+Test case 'ClaudeTrackerWirkungTests.testJokerVorratBegrenztDasHeilen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.014 seconds)
+Test case 'ClaudeTrackerWirkungTests.testPaketRuecknahmeNimmtKarteUndTrackerZurueck()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.012 seconds)
+Test case 'ClaudeTrackerWirkungTests.testTypWirdAusDerLieferungUebernommen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.013 seconds)
+Test case 'ClaudeTrackerWirkungTests.testWirkungDerMittlerenStufeAendertDieSerie()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.019 seconds)
+Test suite 'HabitTranscriptTests' started on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)'
+Test case 'HabitTranscriptTests.testAendernBehaeltTageZuruecknehmenEntferntAntworten()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.028 seconds)
+Test case 'HabitTranscriptTests.testAendernDerKarteBehaeltTageVorDerAenderung()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.012 seconds)
+Test case 'HabitTranscriptTests.testAendernVonStufenArtUndRhythmusBehaeltDenVerlauf()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.031 seconds)
+Test case 'HabitTranscriptTests.testAnkunftMittenInDerWocheTageAbAnkunftWocheWieImReiter()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'HabitTranscriptTests.testAuswahlBeiMehrAlsFuenfzig()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.026 seconds)
+Test case 'HabitTranscriptTests.testEigeneUndEingebauteOhneEintraege()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.007 seconds)
+Test case 'HabitTranscriptTests.testEinzelheitenWerdenBereinigtOderNurDerEintragEntfaellt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'HabitTranscriptTests.testFensterNeunzigTageUndKuerzung()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.022 seconds)
+Test case 'HabitTranscriptTests.testFesterBestandGleichGoldendatei()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.041 seconds)
+Test case 'HabitTranscriptTests.testFirstMinuteDayHoechstensNeunzigTageZurueck()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'HabitTranscriptTests.testFirstMinuteDayIstDerBeginnDerAnkunftswocheDerFruehestenKarte()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.012 seconds)
+Test case 'HabitTranscriptTests.testFirstMinuteDayNilOhneAktiveKarteMitMinutenZiel()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.020 seconds)
+Test case 'HabitTranscriptTests.testFirstMinuteDayUeberDieZeitumstellung()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.018 seconds)
+Test case 'HabitTranscriptTests.testGegenprobeVergleichMeldetAbweichung()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.006 seconds)
+Test case 'HabitTranscriptTests.testGekuerzteAbschriftAbTagGleichGoldendatei()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.183 seconds)
+Test case 'HabitTranscriptTests.testGekuerzteAbschriftOhneTageGleichGoldendatei()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.815 seconds)
+Test case 'HabitTranscriptTests.testGeloeschteZielGewohnheitOhneProgress()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.022 seconds)
+Test case 'HabitTranscriptTests.testGewohnheitsZielAuchOhneLesbareMinuten()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.017 seconds)
+Test case 'HabitTranscriptTests.testGroessterInhaltBleibtUnterDerGrenzeSitzungenWerdenNieGekuerzt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.851 seconds)
+Test case 'HabitTranscriptTests.testHoechstensNeunzigTageUndFenster()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.030 seconds)
+Test case 'HabitTranscriptTests.testJedeArtDesSchemasHatEinPaar()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'HabitTranscriptTests.testKaputteGewohnheitNimmtDieMeditationNichtMit()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.016 seconds)
+Test case 'HabitTranscriptTests.testMinutenNichtLesbarOhneProgressLeerMitNull()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.011 seconds)
+Test case 'HabitTranscriptTests.testNachMitternachtDeutscherTagStehtEinenTagNachDemUtcTag()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'HabitTranscriptTests.testNichtKartenGebenKeineNotizenAuslöserOrtUhrzeit()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.019 seconds)
+Test case 'HabitTranscriptTests.testPaareJeArtErgebenErwarteteAbschrift()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.141 seconds)
+Test case 'HabitTranscriptTests.testSelbstfuellendeKarteMitMinutenZielStehtInDerAbschrift()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'HabitTranscriptTests.testSelbstfuellendeKarteUeberDieSommerzeitLuecke()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.007 seconds)
+Test case 'HabitTranscriptTests.testSelbstfuellendeKarteVerraetWederMinutenNochGewohnheitsnamen()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.014 seconds)
+Test case 'HabitTranscriptTests.testSommerzeitLueckeAzorenJaNeinJederTagErfuellt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.014 seconds)
+Test case 'HabitTranscriptTests.testSuccessDaysAzorenLieferStartOfDay()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'HabitTranscriptTests.testTagesbeginnOrdnetEintragVorDerStundeDemVortagZu()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.010 seconds)
+Test case 'HabitTranscriptTests.testTrackersFehltOhneParameterUndIstLeerMitLeererListe()' passed on 'Clone 22026-12-12 04:37:32.506 xcodebuild[93490:181234220]  iOSSimulator: C60F9978-C922-4BD4-81D3-85D1B53B156F: Failed to launch app with identifier: henemm.Meditationstimer-iOS and options: {
+    "activate_suspended" = 0;
+    arguments =     (
+    );
+    environment =     {
+        "APP_DISTRIBUTOR_ID_OVERRIDE" = "com.apple.AppStore";
+        "CA_ASSERT_MAIN_THREAD_TRANSACTIONS" = 0;
+        "CA_DEBUG_TRANSACTIONS" = 0;
+        "DYLD_FRAMEWORK_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator:/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks";
+        "DYLD_INSERT_LIBRARIES" = "/usr/lib/libRPAC.dylib:/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator/Lean Health Timer.app/Frameworks/libXCTestBundleInject.dylib:/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.19P9Mo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib";
+        "DYLD_LIBRARY_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator:/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib";
+        "IDE_CHOSEN_LOGGING_METHOD" = 1;
+        "LLVM_PROFILE_FILE" = "/var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/henemm.Meditationstimer-iOS/72616FDB-52C9-4588-BF06-FD1D9D0E8B84-93490-0000234C4B765693/6116F6E5-D8D5-423D-AE58-C493A483F164-%p%c.profraw";
+        NSApplicationQuitWithoutSuddenTermination = YES;
+        NSUnbufferedIO = YES;
+        "OS_ACTIVITY_DT_MODE" = YES;
+        "PERFC_ENABLE_EXTENDED_DIAGNOSTIC_FORMAT" = 1;
+        "PERFC_ENABLE_PROFILE_MODE" = 1;
+        "PERFC_RESET_INSERT_LIBRARIES" = 1;
+        "PERFC_SUPPRESS_SYSTEM_REPORTS" = 1;
+        "RUN_DESTINATION_DEVICE_NAME" = "Clone 5 of iPhone 17 Pro";
+        "RUN_DESTINATION_DEVICE_PLATFORM_IDENTIFIER" = "com.apple.platform.iphonesimulator";
+        "RUN_DESTINATION_DEVICE_UDID" = "C60F9978-C922-4BD4-81D3-85D1B53B156F";
+        "SQLITE_ENABLE_THREAD_ASSERTIONS" = 1;
+        "SWIFT_BACKTRACE" = "enable=no";
+        TERM = dumb;
+        XCInjectBundleInto = unused;
+        "XCODE_SCHEME_NAME" = "Lean Health Timer";
+        "XCODE_TEST_PLAN_NAME" = "Lean Health Timer";
+        XCTestBundleInjectPath = "/usr/lib/libRPAC.dylib:/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator/Lean Health Timer.app/Frameworks/libXCTestBundleInject.dylib:/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.19P9Mo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib";
+        XCTestBundlePath = "PlugIns/LeanHealthTimerTests.xctest";
+        XCTestConfigurationFilePath = "";
+        XCTestSessionIdentifier = "5F6FF6E1-928B-4AFA-8C76-B74816175409";
+        "__XCODE_BUILT_PRODUCTS_DIR_PATHS" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator";
+        "__XPC_DYLD_FRAMEWORK_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator";
+        "__XPC_DYLD_LIBRARY_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator";
+        "__XPC_LLVM_PROFILE_FILE" = "/var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/henemm.Meditationstimer-iOS/72616FDB-52C9-4588-BF06-FD1D9D0E8B84-93490-0000234C4B765693/6116F6E5-D8D5-423D-AE58-C493A483F164-%p%c.profraw";
+    };
+    stderr = "/dev/ttys013";
+    stdout = "/dev/ttys013";
+    "terminate_running_process" = 1;
+    "wait_for_debugger" = 1;
+} (error = Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={SimCallingSelector=launchApplicationWithID:options:pid:error:, NSLocalizedDescription=Simulator device failed to launch henemm.Meditationstimer-iOS., NSUnderlyingError=0x7ba35f8fc0 {Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={NSLocalizedDescription=Application launch for 'henemm.Meditationstimer-iOS' did not return a process handle nor launch error.}}})
+2026-12-12 04:37:38.978 xcodebuild[93490:181234221]  iOSSimulator: BCE78DE1-3A48-49ED-810C-F6ABECAE4C1A: Failed to launch app with identifier: henemm.Meditationstimer-iOS and options: {
+    "activate_suspended" = 0;
+    arguments =     (
+    );
+    environment =     {
+        "APP_DISTRIBUTOR_ID_OVERRIDE" = "com.apple.AppStore";
+        "CA_ASSERT_MAIN_THREAD_TRANSACTIONS" = 0;
+        "CA_DEBUG_TRANSACTIONS" = 0;
+        "DYLD_FRAMEWORK_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator:/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks";
+        "DYLD_INSERT_LIBRARIES" = "/usr/lib/libRPAC.dylib:/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator/Lean Health Timer.app/Frameworks/libXCTestBundleInject.dylib:/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.19P9Mo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib";
+        "DYLD_LIBRARY_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator:/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib";
+        "IDE_CHOSEN_LOGGING_METHOD" = 1;
+        "LLVM_PROFILE_FILE" = "/var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/henemm.Meditationstimer-iOS/2B4B5442-6297-4C68-AAD2-4D92A54FC244-93490-0000234C32385BF2/95B634D3-44E9-46A4-A46D-48C56919F470-%p%c.profraw";
+        NSApplicationQuitWithoutSuddenTermination = YES;
+        NSUnbufferedIO = YES;
+        "OS_ACTIVITY_DT_MODE" = YES;
+        "PERFC_ENABLE_EXTENDED_DIAGNOSTIC_FORMAT" = 1;
+        "PERFC_ENABLE_PROFILE_MODE" = 1;
+        "PERFC_RESET_INSERT_LIBRARIES" = 1;
+        "PERFC_SUPPRESS_SYSTEM_REPORTS" = 1;
+        "RUN_DESTINATION_DEVICE_NAME" = "Clone 4 of iPhone 17 Pro";
+        "RUN_DESTINATION_DEVICE_PLATFORM_IDENTIFIER" = "com.apple.platform.iphonesimulator";
+        "RUN_DESTINATION_DEVICE_UDID" = "BCE78DE1-3A48-49ED-810C-F6ABECAE4C1A";
+        "SQLITE_ENABLE_THREAD_ASSERTIONS" = 1;
+        "SWIFT_BACKTRACE" = "enable=no";
+        TERM = dumb;
+        XCInjectBundleInto = unused;
+        "XCODE_SCHEME_NAME" = "Lean Health Timer";
+        "XCODE_TEST_PLAN_NAME" = "Lean Health Timer";
+        XCTestBundleInjectPath = "/usr/lib/libRPAC.dylib:/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator/Lean Health Timer.app/Frameworks/libXCTestBundleInject.dylib:/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.19P9Mo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib";
+        XCTestBundlePath = "PlugIns/LeanHealthTimerTests.xctest";
+        XCTestConfigurationFilePath = "";
+        XCTestSessionIdentifier = "8FB2F924-60D2-422A-9217-59AC69FF1DE4";
+        "__XCODE_BUILT_PRODUCTS_DIR_PATHS" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator";
+        "__XPC_DYLD_FRAMEWORK_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator";
+        "__XPC_DYLD_LIBRARY_PATH" = "/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Build/Products/Debug-iphonesimulator";
+        "__XPC_LLVM_PROFILE_FILE" = "/var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/henemm.Meditationstimer-iOS/2B4B5442-6297-4C68-AAD2-4D92A54FC244-93490-0000234C32385BF2/95B634D3-44E9-46A4-A46D-48C56919F470-%p%c.profraw";
+    };
+    stderr = "/dev/ttys012";
+    stdout = "/dev/ttys012";
+    "terminate_running_process" = 1;
+    "wait_for_debugger" = 1;
+} (error = Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={SimCallingSelector=launchApplicationWithID:options:pid:error:, NSLocalizedDescription=Simulator device failed to launch henemm.Meditationstimer-iOS., NSUnderlyingError=0x7ba35f9c20 {Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={NSLocalizedDescription=Application launch for 'henemm.Meditationstimer-iOS' did not return a process handle nor launch error.}}})
+2026-12-12 04:39:27.961 xcodebuild[93490:181224241] [MT] IDETestOperationsObserverDebug: 267.661 elapsed -- Testing started completed.
+2026-12-12 04:39:27.962 xcodebuild[93490:181224241] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 04:39:27.962 xcodebuild[93490:181224241] [MT] IDETestOperationsObserverDebug: 267.661 sec, +267.661 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-bofhtzasnvojylgtjjbmehtyswjf/Logs/Test/Test-Lean Health Timer-2026.12.12_04-35-00-+0100.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+ of iPhone 17 Pro - Lean Health Timer (95693)' (0.004 seconds)
+Test case 'HabitTranscriptTests.testVergleichUnterscheidetWahrheitswertVonZahl()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.002 seconds)
+Test case 'HabitTranscriptTests.testWochenstandAzorenWochenbeginnAmSprungtag()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.013 seconds)
+Test case 'HabitTranscriptTests.testWochenstandHoechstensDasVerlangte()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.009 seconds)
+Test case 'HabitTranscriptTests.testZaehlerNaheIntMaxStuerztNichtUndKappt()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.008 seconds)
+Test case 'HabitTranscriptTests.testZuGrossAuchOhneTageLaesstTrackersWegSitzungenBleiben()' passed on 'Clone 2 of iPhone 17 Pro - Lean Health Timer (95693)' (0.153 seconds)
+Test case 'ClaudeSyncTriggerTests.testHealthMeldungFolgtDemErgebnisDesSchreibens()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (214.414 seconds)
+Test case 'ClaudeSyncTriggerTests.testHealthMeldungVonFremdemThreadLoestGenauEinenDurchlaufAus()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.482 seconds)
+Test case 'ClaudeSyncTriggerTests.testHealthMeldungWaehrendEinesDurchlaufsErgibtGenauEinenWeiteren()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.528 seconds)
+Test case 'ClaudeSyncTriggerTests.testHintergrundKuerztLaufendeSammelpause()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.823 seconds)
+Test case 'ClaudeSyncTriggerTests.testHintergrundOhneOffenesBleibtStill()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.410 seconds)
+Test case 'ClaudeSyncTriggerTests.testHintergrundSpeichertOffenesUndSendetSofort()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.017 seconds)
+Test case 'ClaudeSyncTriggerTests.testHintergrundzeitVomAnstossBisZumLetztenDurchlauf()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.521 seconds)
+Test case 'ClaudeSyncTriggerTests.testKeineSchleife()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.547 seconds)
+Test case 'ClaudeSyncTriggerTests.testSammelpauseFasstZusammen()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.462 seconds)
+Test case 'ClaudeSyncTriggerTests.testSelbsttaetigesSpeichernErreichtDenAusloeser()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.064 seconds)
+Test case 'ClaudeSyncTriggerTests.testSofortigerAnstossWartetNicht()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.015 seconds)
+Test case 'ClaudeSyncTriggerTests.testSpeichernLoestEinenDurchlaufAus()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.466 seconds)
+Test case 'ClaudeSyncTriggerTests.testTagebuchLoestAus()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.071 seconds)
+Test case 'ClaudeSyncTriggerTests.testVorzeitigesAblaufenEndetGenauEinmal()' passed on 'Clone 1 of iPhone 17 Pro - Lean Health Timer (94166)' (0.530 seconds)
+exit 0

@@ -1,0 +1,108 @@
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakConsecutiveDays]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakConsecutiveDays]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakNoLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakNoLogs]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakWithTodayLog]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testActiveStreakWithTodayLog]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAllPresetsExist]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAllPresetsExist]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAnlegenIstSofortGespeichert]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:317: error: -[LeanHealthTimerTests.TrackerModelTests testAnlegenIstSofortGespeichert] : XCTAssertEqual failed: ("[]") is not equal to ("["Gemüse"]")
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:321: error: -[LeanHealthTimerTests.TrackerModelTests testAnlegenIstSofortGespeichert] : XCTAssertEqual failed: ("[]") is not equal to ("["Gemüse", "Mood"]")
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAnlegenIstSofortGespeichert]' failed (0.432 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakAfterRelapse]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakAfterRelapse]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakNoLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testAvoidanceStreakNoLogs]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateSaboteurTracker]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateSaboteurTracker]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateTracker]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testCreateTracker]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAfterCutoff]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAfterCutoff]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAtCutoff]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourAtCutoff]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourBeforeCutoff]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentCutoffHourBeforeCutoff]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentTimestamp]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDayAssignmentTimestamp]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDeleteTrackerCascadesLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testDeleteTrackerCascadesLogs]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLoeschenIstSofortGespeichert]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:335: error: -[LeanHealthTimerTests.TrackerModelTests testLoeschenIstSofortGespeichert] : XCTAssertEqual failed: ("["Gemüse", "Obst"]") is not equal to ("["Obst"]")
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerTests/TrackerModelTests.swift:336: error: -[LeanHealthTimerTests.TrackerModelTests testLoeschenIstSofortGespeichert] : XCTAssertEqual failed: ("[Optional(1)]") is not equal to ("[]")
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLoeschenIstSofortGespeichert]' failed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntry]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntry]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryDefaultsToNow]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryDefaultsToNow]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryIstSofortGespeichert]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryWithCustomTimestamp]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogEntryWithCustomTimestamp]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithNote]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithNote]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithTrigger]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testLogWithTrigger]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionInvalid]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionInvalid]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionToLevelId]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMapNotificationActionToLevelId]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMoodPresetExists]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testMoodPresetExists]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcLabelsLocalized]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcLabelsLocalized]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcTrackerCanLogAllLevels]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testNoAlcTrackerCanLogAllLevels]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testPresetCreation]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testPresetCreation]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueEasy]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueEasy]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueFallbackNoLevels]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueFallbackNoLevels]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueSteady]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueSteady]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueWild]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testResolveHealthKitValueWild]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeModified]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeSetToMidnight]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDayBoundaryCanBeSetToMidnight]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDisplayOrderCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerDisplayOrderCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerEffectiveDayAssignmentParsesCorrectly]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerEffectiveDayAssignmentParsesCorrectly]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasDisplayOrderProperty]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasDisplayOrderProperty]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasLogLevelMethod]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerHasLogLevelMethod]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeDisabled]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeDisabled]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerJokerConfigCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueEasy]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueEasy]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueSteady]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueSteady]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueWild]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelHealthKitValueWild]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelsCanBeModified]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerLevelsCanBeModified]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerCreateFromPreset]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerCreateFromPreset]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerIsLoggedToday]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerIsLoggedToday]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerQuickLog]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerQuickLog]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerTodayLogs]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerManagerTodayLogs]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackersSortByDisplayOrder]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackersSortByDisplayOrder]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerTodayLogProperty]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testTrackerTodayLogProperty]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' started.
+Test Case '-[LeanHealthTimerTests.TrackerModelTests testZuruecknehmenAmZaehlerIstSofortGespeichert]' passed (0.004 seconds).
+	 Executed 50 tests, with 4 failures (0 unexpected) in 0.585 (0.596) seconds
+	 Executed 50 tests, with 4 failures (0 unexpected) in 0.585 (0.596) seconds
+	 Executed 50 tests, with 4 failures (0 unexpected) in 0.585 (0.597) seconds
+** TEST FAILED **

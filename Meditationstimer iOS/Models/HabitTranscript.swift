@@ -61,12 +61,24 @@ enum HabitTranscript {
             .filter { seen.insert($0.claude.itemId).inserted }.suffix(20)
     }
 
-    static func challenges(_ plans: [ClaudeStoredChallenge], trackers: [Tracker], minutes: HabitSourceLoader.Minutes?, now: Date, calendar: Calendar) -> [[String: Any]] {
-        reportable(plans, now: now, calendar: calendar).compactMap { plan in
-            let goals = HabitSourceLoader.stageSums(plan, minutes: minutes, trackers: trackers, today: now, calendar: calendar)
+    /// D5: Beendete Plaene stehen mit `ended` und eingefroren auf den Tag des Beendens da; laufender Plan gleicher Kennung hat Vorrang,
+    /// von zwei beendeten gilt der juengste. Frist und Hoechstzahl gelten fuer laufende und beendete zusammen.
+    static func challenges(_ plans: [ClaudeStoredChallenge], ended: [ClaudeEndedChallenge] = [], trackers: [Tracker],
+                           minutes: HabitSourceLoader.Minutes?, now: Date, calendar: Calendar) -> [[String: Any]] {
+        let running = Set(plans.map(\.claude.itemId))
+        var latest: [String: ClaudeEndedChallenge] = [:]
+        for entry in ended where !running.contains(entry.challenge.claude.itemId) {
+            let id = entry.challenge.claude.itemId
+            if latest[id].map({ $0.ended < entry.ended }) ?? true { latest[id] = entry }
+        }
+        return reportable(plans + latest.values.map(\.challenge), now: now, calendar: calendar).compactMap { plan in
+            let stop = latest[plan.claude.itemId]
+            let today = stop.flatMap { ChallengeProgress.startDay(from: $0.ended, calendar: calendar) } ?? now
+            let goals = HabitSourceLoader.stageSums(plan, minutes: minutes, trackers: trackers, today: today, calendar: calendar)
                 .map { ["stage": $0.stage, "met": $0.met, "of": $0.of] }
             var item = frame(plan)
-            item?["progress"] = Rules.compact(["days": days(plan, trackers, now: now, calendar: calendar),
+            item?["ended"] = stop?.ended
+            item?["progress"] = Rules.compact(["days": days(plan, trackers, now: today, calendar: calendar),
                                                "goals": goals.isEmpty ? nil : goals, "extendedBy": 0])
             return item
         }

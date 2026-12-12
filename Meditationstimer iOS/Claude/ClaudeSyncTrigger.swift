@@ -3,7 +3,7 @@ import Foundation
 import SwiftData
 import UIKit
 
-/// Der eine Auslöser des Abgleichs (#267): Start, Vordergrund, gespeicherte Gewohnheiten, Sitzungsende und nach Health geschriebene Einheiten laufen hier zusammen.
+/// Der eine Auslöser des Abgleichs (#267): Start, Vordergrund, gespeicherte Gewohnheiten, Sitzungsende, nach Health geschriebene Einheiten und Änderungen am Claude-Speicher laufen hier zusammen.
 /// Anstöße während Sammelpause oder Durchlauf ergeben zusammen genau einen weiteren Durchlauf; nie laufen zwei zugleich.
 @MainActor final class ClaudeSyncTrigger {
     typealias BeginBackground = (_ expired: @escaping @MainActor () -> Void) -> (@MainActor () -> Void)
@@ -30,7 +30,7 @@ import UIKit
             .filter { @Sendable note in (note.object as? ModelContext)?.container === container }
             .sink { @Sendable [weak self] _ in Self.onMain { self?.request() } }
             .store(in: &observers)
-        for name in [SessionDiary.didChange, .healthSessionSaved] {
+        for name in [SessionDiary.didChange, .healthSessionSaved, .claudeStoreDidChange] {   // D5: auch nach "Challenge beenden"
             NotificationCenter.default.publisher(for: name)
                 .sink { @Sendable [weak self] _ in Self.onMain { self?.request() } }
                 .store(in: &observers)

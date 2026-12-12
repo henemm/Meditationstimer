@@ -1,0 +1,99 @@
+PASS: Skript vorhanden, ausführbar, gültige Syntax
+PASS: voll grün
+PASS: ein einzelner Test (Einzahl)
+PASS: kein einziger Test trotz TEST SUCCEEDED
+PASS: keine Ergebniszeile trotz TEST SUCCEEDED
+PASS: übersprungene Tests (Mehrzahl)
+PASS: ein übersprungener Test (Einzahl)
+PASS: rote Tests
+PASS: die letzte Ergebniszeile zählt
+PASS: Abbruch ohne TEST SUCCEEDED
+PASS: Code=64 im Protokoll
+PASS: Code=64 nur noch in der Ausgabe von run-uitests.sh
+PASS: Ausgabe mit nur einem Versuch
+PASS: fehlendes Protokoll
+PASS: ganze Klasse mit genau der Sollzahl
+PASS: eine Prüfung weniger als Soll
+PASS: eine Prüfung mehr als Soll
+PASS: ganze Klasse ohne Soll
+PASS: Einzeltest hat kein Soll
+PASS: Soll von KettenprobeGewohnheitenUITests entspricht der Datei
+PASS: Soll von KettenprobeLesenUITests entspricht der Datei
+PASS: Soll von KettenprobeLoeschenUITests entspricht der Datei
+PASS: Soll von KettenprobeMeditationUITests entspricht der Datei
+PASS: Soll von KettenprobeWorkoutUITests entspricht der Datei
+PASS: Belegname von „KettenprobeMeditationUITests/“ ist kettenprobe-meditation
+PASS: Belegname von „KettenprobeWorkoutUITests/“ ist kettenprobe-workout
+PASS: Belegname von „KettenprobeWorkoutUITests/testEins“ ist kettenprobe-teil
+PASS: Belegname von „AndereUITests/testEins“ ist kettenprobe-teil
+PASS: Belegname von „AndereUITests/“ ist klasse-AndereUITests
+PASS: Belegname von „KettenprobeUITests/“ ist klasse-KettenprobeUITests
+PASS: Belegname von „KettenprobeTeilUITests/“ ist klasse-KettenprobeTeilUITests
+PASS: fehlendes Video bei „KettenprobeMeditationUITests/“ macht aus Exit 0 Exit 3
+PASS: fehlendes Video bei „KettenprobeWorkoutUITests/“ macht aus Exit 0 Exit 3
+PASS: fehlendes Video bei „KettenprobeWorkoutUITests/“ macht aus Exit 1 Exit 1
+PASS: fehlendes Video bei „KettenprobeWorkoutUITests/testEins“ macht aus Exit 0 Exit 0
+PASS: Klassenliste = alle Kettenprobe*UITests im Ordner
+PASS: Basisklasse steht nicht in der Klassenliste
+PASS: Klassenliste aus einem Beispielordner
+PASS: alle bestanden: Exit 0
+PASS: alle bestanden: jede ganze Klasse genau einmal gefahren
+PASS: alle bestanden: Übersicht nennt „KettenprobeCUITests: BESTANDEN“
+PASS: erste rot, übrige laufen weiter: Exit 1
+PASS: erste rot, übrige laufen weiter: jede ganze Klasse genau einmal gefahren
+PASS: erste rot, übrige laufen weiter: Übersicht nennt „KettenprobeAUITests: NICHT BESTANDEN (Exit 1)“
+PASS: letzte rot: Exit 1
+PASS: letzte rot: jede ganze Klasse genau einmal gefahren
+PASS: letzte rot: Übersicht nennt „KettenprobeCUITests: NICHT BESTANDEN (Exit 1)“
+PASS: Aufbau einer Klasse gescheitert: Exit 2
+PASS: Aufbau einer Klasse gescheitert: jede ganze Klasse genau einmal gefahren
+PASS: Aufbau einer Klasse gescheitert: Übersicht nennt „KettenprobeBUITests: NICHT BESTANDEN (Exit 2)“
+PASS: nur ein Video fehlt: Exit 3
+PASS: nur ein Video fehlt: jede ganze Klasse genau einmal gefahren
+PASS: nur ein Video fehlt: Übersicht nennt „KettenprobeBUITests: NICHT BESTANDEN (Exit 3)“
+PASS: rote Tests wiegen mehr als Video und Aufbau: Exit 1
+PASS: rote Tests wiegen mehr als Video und Aufbau: jede ganze Klasse genau einmal gefahren
+PASS: rote Tests wiegen mehr als Video und Aufbau: Übersicht nennt „KettenprobeBUITests: NICHT BESTANDEN (Exit 1)“
+PASS: keine gefundene Klasse endet mit 2
+PASS: Sperren und Prozesse sind nach jeder Fahrt frei, der Exit-Code bleibt
+PASS: Simulator-Speicher, knapp unter 2 GB bleibt
+PASS: Simulator-Speicher, knapp unter 2 GB bleibt: Meldung
+PASS: Simulator-Speicher, knapp unter 2 GB bleibt: gemessen wird der richtige Ordner
+PASS: Simulator-Speicher, ab 2 GB wird geleert
+PASS: Simulator-Speicher, ab 2 GB wird geleert: Meldung
+PASS: Simulator-Speicher, ab 2 GB wird geleert: gemessen wird der richtige Ordner
+PASS: Simulator-Speicher, 7,8 GB werden geleert
+PASS: Simulator-Speicher, 7,8 GB werden geleert: Meldung
+PASS: Simulator-Speicher, 7,8 GB werden geleert: gemessen wird der richtige Ordner
+PASS: Simulator-Speicher, ohne Ordner geschieht nichts
+PASS: Simulator-Speicher, ohne Ordner geschieht nichts: Meldung
+PASS: Simulator-Speicher, ohne Ordner geschieht nichts: gemessen wird der richtige Ordner
+PASS: Simulator-Speicher, misslungenes Leeren bricht ab
+PASS: Simulator-Speicher, misslungenes Leeren bricht ab: Meldung
+PASS: Simulator-Speicher, misslungenes Leeren bricht ab: gemessen wird der richtige Ordner
+PASS: Simulator-Speicher, ohne Kennung wird nie geleert
+PASS: Fahrt bei Speicher-Exit 0: sperren;speicher PRUEF-UDID;dienst;
+PASS: Fahrt bei Speicher-Exit 1: sperren;speicher PRUEF-UDID;
+PASS: Gegenprobe, alle rot
+PASS: Gegenprobe, alle rot, die Liste nennt Probe und Befund
+PASS: Gegenprobe, grün mit Grund
+PASS: Gegenprobe, grün mit Grund, die rote Liste steht daneben
+PASS: Gegenprobe, grün, laut Tabelle aber rot
+PASS: Gegenprobe, grün und nicht in der Tabelle
+PASS: Gegenprobe, grün mit leerem Grund
+PASS: Gegenprobe, weniger Tests als Soll
+PASS: Gegenprobe, Einzeltest rot, ohne Soll
+PASS: Gegenprobe, übersprungener Test
+PASS: Gegenprobe, kein einziger Test
+PASS: Gegenprobe, stille Wiederholung
+PASS: Gegenprobe, fehlendes Protokoll
+PASS: Belegname der Gegenprobe von „KettenprobeWorkoutUITests/“
+PASS: Belegname der Gegenprobe von „KettenprobeWorkoutUITests/testEins“
+PASS: Belegname ohne Gegenprobe bleibt
+PASS: ein neuer Lauf löscht nur die eigenen Protokolle
+PASS: unbekannter Wert von KETTE_GEGENPROBE endet mit 2
+PASS: falscher Aufruf „KettenprobeMeditationUITests“ endet mit 2
+PASS: falscher Aufruf „test_ohne_klasse“ endet mit 2
+PASS: falscher Aufruf „A/b/c“ endet mit 2
+---
+Executed 97 checks, 97 passed, 0 failed

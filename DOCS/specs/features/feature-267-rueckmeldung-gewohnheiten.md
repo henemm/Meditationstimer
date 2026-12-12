@@ -14,7 +14,7 @@ step: S13e (fünf Durchgänge)
 
 Von Claude lieferbar: ja, unverändert (Karten, Zähler, Stufenpläne gibt es). Neu ist nur der Rückweg: Claude sieht, was aus den eigenen Lieferungen wurde. In der App ändert sich nichts Sichtbares.
 
-Grundlage: `DOCS/context/feat-267-rueckmeldung-gewohnheiten.md`, Abschnitt Analysis; dort gilt „Nach der Gegenprüfung“ samt den drei Schnitten vor dem Text darüber. Für D3 gilt der Abschnitt Analysis in `DOCS/context/feat-267-d3-stufenplaene.md`, für D4 und D5 `DOCS/context/feat-267-d4-selbstfuellend.md`.
+Grundlage: `DOCS/context/feat-267-rueckmeldung-gewohnheiten.md`, Abschnitt Analysis; dort gilt „Nach der Gegenprüfung“ samt den drei Schnitten vor dem Text darüber. Für D3 gilt der Abschnitt Analysis in `DOCS/context/feat-267-d3-stufenplaene.md`, für D4 `DOCS/context/feat-267-d4-selbstfuellend.md`, für D5 der Abschnitt Analysis in `DOCS/context/feat-267-d5-abgebrochen.md` (Grundlage: „Entwurf AC-23 (D5)“ in der Datei zu D4).
 
 ## Approval
 
@@ -169,13 +169,14 @@ Fünf Durchgänge, je Durchgang ein eigener Workflow-Lauf mit höchstens 250 Zei
 | D2 | Auslöser nach Antwort und Sitzung, Folgedurchlauf, Hintergrundzeit, aufsteigende Zeit, Nachsenden ohne `trackers`; feste Testzahl der Kettenprobe; Kettenprobe ohne Neustart | 3 Dateien, ca. 115 |
 | D3 | Vermerk bei Kürzung und fehlendes `days` am Dienst; App sendet Stufenpläne mit Impuls-, Frage- und Ziel-Tagen, gemeinsamer Lader mit dem Reiter, AC-16 je Ziel-Stufe, AC-18 erweitert, AC-19, AC-22; Kettenprobe bis zum letzten Tag | 5 Dateien, ca. +200/-35 |
 | D4 | `goalsMissing` und Beschreibung am Dienst (AC-24); selbstfüllende Karten mit Wochenstand (AC-16), Anstoß nach dem Schreiben nach Health (AC-21), Nachholen nach Netzfehler (AC-20); Goldendateien mit Kürzung (AC-25); Kette bis zum Abschluss (AC-26) | 5 Dateien, ca. +75/-15 |
-| D5 | Vorzeitig beendeter Stufenplan im Rückblick (AC-23) samt Anstoß nach „Challenge beenden“ und nach Einheiten von der Uhr (AC-21); voller Lauf aller Kettenprobe-Klassen (AC-9) | 5 Dateien, ca. +60/-10 |
+| D5 | Vorzeitig beendeter Stufenplan im Rückblick (AC-23) samt Anstoß nach „Challenge beenden“ (AC-21); Nachholen nach Störung in der Kette (AC-20) | 5 Dateien (`ClaudeStore`, `HabitTranscript`, `TranscriptBuilder`, `ClaudeSync`, `ClaudeSyncTrigger`), ca. +70/-10 |
+| D5b | Anstoß nach Einheiten von der Uhr (AC-21, Rest); danach voller Lauf aller Kettenprobe-Klassen (AC-9) und Abschluss von #267 | 1 Datei (`PhoneMindfulnessReceiver`), ca. +25/-5 |
 
 ### Affected Files (App-Code)
 
 | File | Change Type | Description |
 |------|-------------|-------------|
-| `Meditationstimer iOS/Models/HabitTranscript.swift` | CREATE | Gewohnheiten und Stufenpläne der Abschrift, rein (D1, D3), selbstfüllende Karten (D4) |
+| `Meditationstimer iOS/Models/HabitTranscript.swift` | CREATE | Gewohnheiten und Stufenpläne der Abschrift, rein (D1, D3), selbstfüllende Karten (D4); beendete Pläne zusammenführen und mit eingefrorenem Tag bauen (D5) |
 | `Meditationstimer iOS/Models/TranscriptBuilder.swift` | MODIFY | neue Listen einhängen, Größengrenze, Hilfen teilen (D1); Stufenpläne, Vermerk bei Kürzung (D3); Minuten für Karten durchreichen (D4) |
 | `Meditationstimer iOS/Claude/ClaudeSync.swift` | MODIFY | Gewohnheiten lesen (D1), aufsteigende Zeit, Nachsenden ohne `trackers` (D2), Quellen laden, Stufenpläne, Nachsenden auch ohne `challenges` (D3); Minuten auch für Karten (D4); beendete Pläne (D5) |
 | `Meditationstimer iOS/Tracker/ChallengeTodayCard.swift` | MODIFY | `AppClock.now` statt echter Zeit (D1) |
@@ -185,7 +186,7 @@ Fünf Durchgänge, je Durchgang ein eigener Workflow-Lauf mit höchstens 250 Zei
 | `Meditationstimer iOS/Services/HabitSourceLoader.swift` | CREATE | Minuten und Ziel-Gewohnheiten laden, aus dem Reiter herausgezogen (D3) |
 | `Meditationstimer iOS/Tabs/TrackerTab.swift` | MODIFY | nutzt den gemeinsamen Lader (D3) |
 | `Services/HealthKitManager.swift` | MODIFY | Meldung nach erfolgreichem Schreiben (D4) |
-| `Meditationstimer iOS/Models/ClaudeStore.swift` | MODIFY | Beendete Pläne mit Tag aufheben (D5) |
+| `Meditationstimer iOS/Models/ClaudeStore.swift` | MODIFY | Beendete Pläne mit Tag in eigener Liste unter eigenem Schlüssel aufheben, eigener kleiner Typ (Plan plus `ended`), Aufräumen beim Schreiben (D5) |
 | `Meditationstimer iOS/PhoneMindfulnessReceiver.swift` | MODIFY | dieselbe Meldung nach dem Schreiben einer Einheit von der Uhr (D5) |
 
 ### Affected Files (Dienst, Vertrag, Tests; zählen nicht zur App-Grenze)
@@ -203,7 +204,10 @@ Fünf Durchgänge, je Durchgang ein eigener Workflow-Lauf mit höchstens 250 Zei
 | `LeanHealthTimerTests/ClaudeSyncTriggerTests.swift`, `LeanHealthTimerTests/ClaudeSyncTests.swift` | CREATE / MODIFY | Auslöser, aufsteigende Zeit, Nachsenden (D2) |
 | `Scripts/kettenprobe.sh`, `Tests/release/test-kettenprobe-auswertung.sh` | MODIFY | feste Testzahl je Klasse (D2, AC-17); Zahl der Rückweg-Klasse steigt mit den neuen Tests (D3, D4) |
 | `LeanHealthTimerTests/HabitSourceLoaderTests.swift` | CREATE | Lesbar, leer, nicht lesbar; Summe je Ziel-Stufe (D3) |
-| `Contracts/transcript/app-generated/` | MODIFY | Goldendateien mit Stufenplänen und mit Kürzung (D3) |
+| `Contracts/transcript/app-generated/` | MODIFY | Goldendateien mit Stufenplänen und mit Kürzung (D3); `habits-beendet.json` (D5) |
+| `Contracts/transcript/transcript-v2.schema.json`, `server/src/transcripts.ts`, `server/src/history.ts`, `server/src/mcp.ts`, `server/test/` | MODIFY | `ended` an `challenge` (Datum, freiwillig), Prüfung, Rückblick mit min(heute, `ended`), ein Satz in der Werkzeugbeschreibung (D5); keine Migration |
+| `server/test/kettendienst.ts` | MODIFY | Störschalter `/test/stoerung` (Abschriften bekommen 503, bis er aus ist), nur Prüfdienst (D5) |
+| `LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift`, `Scripts/kettenprobe.sh` | MODIFY | zwei neue Tests (Beenden, Nachholen nach Störung), Sollzahl 10 → 12 (D5) |
 
 ### Estimated Changes
 
@@ -230,7 +234,13 @@ App-Code rund 700 Zeilen in fünf Durchgängen, Dienst rund 150 Zeilen, je Durch
    - Minuten-Ziel ohne lesbare Minuten oder gelöschte Ziel-Gewohnheit: `progress` fehlt ganz. Lesbar und leer: leere `days`, `met` 0.
    - Der Bedarf an Minuten kommt aus Stufenplänen und Karten (je Karte ab Beginn der Woche ihres ersten gezeigten Tages), auch wenn gar kein Stufenplan gespeichert ist; er wird vor dem Laden als Wert bestimmt.
    - Die Meldung nach dem Schreiben nach Health kommt nur bei Erfolg und stößt immer an, ohne Vorprüfung.
-7. **Beendeter Stufenplan (D5):** „Challenge beenden“ legt den Plan mit Tag in eine eigene gespeicherte Liste, die nur die Abschrift liest. Ein laufender Plan mit derselben Kennung hat Vorrang. Höchstzahl und 90-Tage-Frist wie bei laufenden Plänen; aufgeräumt wird beim Schreiben. War der Plan am Tag des Beendens schon abgeschlossen, bleibt `completed` wahr.
+7. **Beendeter Stufenplan (D5):** „Challenge beenden“ legt den Plan mit Tag (`ended`, JJJJ-MM-TT Ortszeit) in eine eigene gespeicherte Liste unter eigenem Schlüssel, die nur die Abschrift liest; der Reiter bleibt unverändert, der versteckte Tracker und seine Einträge bleiben wie heute.
+   - **Eingefroren:** Ein beendeter Plan wird immer mit „heute“ = Tag des Beendens gebaut (Tage, Summen). Spätere Einträge im versteckten Tracker ändern ihn nicht. War er an diesem Tag schon abgeschlossen, bleibt `completed` wahr.
+   - **Vorrang:** gleiche Kennung laufend und beendet → nur der laufende; zwei beendete mit gleicher Kennung → der jüngste; erneut beendet ersetzt den alten Eintrag.
+   - **Frist und Zahl:** wie laufende Pläne (letzter Tag + 90 Tage, höchstens 20 gemeldet, zusammen mit laufenden). Beim Schreiben werden abgelaufene beendete Einträge entfernt; die Liste hält höchstens 20.
+   - **Anstoß:** `.claudeStoreDidChange` stößt den Abgleich an. Ein Durchlauf mit Lieferung zieht genau einen weiteren nach sich, der ohne Lieferung endet; keine Schleife. Die Uhr meldet `.healthSessionSaved` nach erfolgreichem Speichern einer Einheit, nur bei Erfolg.
+   - **Dienst:** `ended` ≥ `startDate`, höchstens UTC-Tag von `generatedAt` + 1, keine Tage nach `ended`; `completed`, `day` und `goalsMissing` rechnen mit min(heute, `ended`). Alte Abschriften ohne `ended` bleiben gültig.
+   - **Nachholen nach Störung (AC-20 in der Kette):** Störschalter im Prüfdienst; nur Testcode, keine App-Datei.
 8. **Testmodus:** Ohne `uitest-service` bleibt der Abgleich in Tests still wie heute; auch der neue Auslöser.
 9. **Kettenprobe mit mehreren Tagen:** je Tag ein App-Start mit `uitest-now`, gleicher Speicher (`uitest-disk-store`), kein Reset dazwischen.
 
@@ -260,6 +270,11 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - [ ] Dienst D4 (AC-24): GIVEN Pläne vor, in und nach der Ziel-Stufe, mit und ohne Summe WHEN `history` gelesen wird THEN `goalsMissing` je Fall, Wortlaut der Beschreibung.
 - [ ] Kettenprobe D5 (AC-21, AC-23): GIVEN begonnener Plan, der nachweislich im Rückblick steht WHEN er beendet wird THEN zeigt eine jüngere Abschrift ihn binnen 30 Sekunden mit `ended` und Stand.
 - [ ] App-Unit und Dienst D5 (AC-23): GIVEN beendete, neu gelieferte, abgelaufene und schon abgeschlossene Pläne WHEN gebaut und gelesen wird THEN wie in AC-23; Goldendatei vom Dienst angenommen.
+- [ ] App-Unit D5 (AC-23): GIVEN beendeter Plan, danach neue Einträge im versteckten Tracker WHEN die Abschrift Tage später gebaut wird THEN Tage und Summen wie am Tag des Beendens; gleiche Kennung laufend und beendet → nur der laufende; zwei beendete → der jüngste; Liste nach dem Schreiben ohne Abgelaufene und höchstens 20.
+- [ ] App-Unit D5 (AC-21): GIVEN Auslöser WHEN `.claudeStoreDidChange` kommt THEN genau ein Durchlauf; ein Durchlauf, der selbst eine Lieferung einspielt, zieht höchstens einen weiteren nach sich. GIVEN Uhr-Empfänger WHEN Speichern gelingt THEN eine Meldung, WHEN es scheitert THEN keine.
+- [ ] Dienst D5 (AC-23): GIVEN Abschriften mit `ended` vor `startDate`, nach `generatedAt` + 1, mit Tagen nach `ended` WHEN geprüft THEN Ablehnung mit Pfad; gültig mit `ended` → Rückblick zeigt `ended`, `completed` und `day` mit diesem Tag.
+- [ ] Kettenprobe D5 (AC-20): GIVEN Störschalter an WHEN eine Karte beantwortet wird, der Schalter aus geht und eine zweite Antwort anstößt THEN zeigt der Rückblick beide.
+- [ ] Voller Lauf D5 (AC-9): alle Kettenprobe-Klassen auf demselben ausgelieferten Stand, Rohprotokolle je Klasse mit Stand-Zeile und SHA im Repo; ganze Unit-Suite von App und Dienst am Ende.
 - [ ] App-Unit (AC-1, AC-2, AC-6, AC-10, AC-11, AC-12, AC-16): GIVEN Paare je Art und Grenzfälle WHEN die Abschrift gebaut wird THEN entspricht sie Feld für Feld der Erwartung; erzeugte Dateien werden vom Dienst-Test geprüft.
 - [ ] App-Unit (AC-14): GIVEN laufender Abgleich WHEN drei Anstöße kommen THEN genau ein weiterer Durchlauf und aufsteigende Zeitpunkte.
 - [ ] Dienst (AC-1, AC-2, AC-6, AC-7, AC-13): GIVEN gültige und ungültige Beispiele WHEN geprüft und im Rückblick gelesen THEN erwartete Zeile bzw. Ablehnung nur mit Pfad.
@@ -284,7 +299,8 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - Wer Claude schon verbunden hat, sieht die geänderte Zustimmungsseite erst bei einer neuen Verbindung.
 - Bei sehr vielen Antworten kann der Rückblick weniger als 90 Tage zeigen (AC-12).
 - Wochenstände vergangener Wochen werden nicht eigens gemeldet; sie ergeben sich aus den Tagen.
-- Bis D5 verschwindet ein beendeter Stufenplan ohne Vermerk aus dem Rückblick, und das Beenden sowie Einheiten von der Uhr kommen erst mit dem nächsten Anstoß an.
+- Ein beendeter Stufenplan bleibt in der App verschwunden; sichtbar ist er nur im Rückblick.
+- Verweigert Henning der App das Lesen aus Health, verrät Apple das absichtlich nicht: Einheiten anderer Apps fehlen dann und werden als 0 gemeldet, nicht als „unbekannt“; Einheiten dieser App zählen weiter. Nicht unterscheidbar, daher kein Test.
 - Minuten-Ziele laufen in der Kettenprobe nur an der selbstfüllenden Karte (echte Einheit); Ziel-Stufen auf Minuten sind per Unit-Test belegt, weil ein mehrtägiger Plan Health-Einheiten an künftigen Tagen bräuchte.
 - Eine Meditation, die als Yoga-Training nach Health geht, zählt wie in der App nicht für ein Meditations-Ziel.
 - Darf die App nicht nach Health schreiben, gibt es keine Minuten; der Rückblick zeigt dann dasselbe wie die App.
@@ -298,3 +314,5 @@ Lieferprobe zuerst: Der erste rote Test ist je Durchgang die Kettenprobe mit ein
 - 2026-12-10: für D2 fortgeschrieben: AC-17 (feste Testzahl) und AC-18 (Nachsenden ohne `trackers`) aus der Gegenprüfung von D1; Auslöser genauer beschrieben; zweiter Anstoß nach Health nach D3 verschoben
 - 2026-12-11: für D3 fortgeschrieben: alter D3 in D3 und D4 geteilt; AC-16 je Ziel-Stufe genauer, AC-18 um Stufenpläne erweitert; neu AC-19 (Kürzung sichtbar), AC-20 (Nachholen nach Netzfehler), AC-21 (Anstoß nach Health und Beenden), AC-22 (Reiter unverändert)
 - 2026-12-11: für D4 fortgeschrieben (Gegenprüfung von D3): D4 in D4 und D5 geteilt; neu AC-23 (vorzeitig beendet), AC-24 (Ziel-Stufen erklärt), AC-25 (gekürzte Abschrift der App am Dienst), AC-26 (Abschluss in der Kette); voller Lauf aller Klassen mit Rohprotokoll nach D5; selbstfüllende Karte genauer
+- 2026-12-12: für D5 fortgeschrieben: Entscheidungen zum beendeten Plan (eingefroren, Vorrang, Frist), Anstoß nach Beenden und Uhr, Dienstregeln zu `ended`, Nachholen nach Störung in der Kette, zwei neue Kettentests (Sollzahl 12), Grenze „Health verweigert“
+- 2026-12-12: D5 in D5 und D5b geteilt (Tech Lead in TDD RED): `TranscriptBuilder.build` muss die beendeten Pläne durchreichen, sonst wären es 6 App-Dateien; der Anstoß nach der Uhr (`PhoneMindfulnessReceiver`) und der volle Lauf folgen in D5b

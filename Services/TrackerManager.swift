@@ -22,20 +22,23 @@ final class TrackerManager {
 
     // MARK: - CRUD Operations
 
-    /// Create a new tracker
-    func createTracker(_ tracker: Tracker, in context: ModelContext) {
+    /// Create a new tracker. Saves at once (#262: otherwise it is lost when the app ends in the foreground);
+    /// `save: false` only for callers that save themselves and roll back on failure.
+    func createTracker(_ tracker: Tracker, in context: ModelContext, save: Bool = true) {
         context.insert(tracker)
+        if save { try? context.save() }
     }
 
-    /// Delete a tracker (cascade deletes logs)
+    /// Delete a tracker (cascade deletes logs). Saves at once (#262).
     func deleteTracker(_ tracker: Tracker, from context: ModelContext) {
         context.delete(tracker)
+        try? context.save()
     }
 
     /// Create a tracker from a preset
     func createFromPreset(_ preset: TrackerPreset, in context: ModelContext) -> Tracker {
         let tracker = preset.createTracker()
-        context.insert(tracker)
+        createTracker(tracker, in: context)
         return tracker
     }
 

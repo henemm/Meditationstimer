@@ -14,200 +14,11 @@ import XCTest
 
 final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
 
-    private var healthBenutzt = false
-
     /// Jeder Test laeuft an einem Stichtag, am Testanfang einmal festgelegt, mit der App-Uhr ab mittags. So kippt kein Ergebnis, wenn der
     /// Lauf ueber Mitternacht geht. Ausnahme: die echte Sitzung (`echteZeit`).
     override func setUpWithError() throws {
         try super.setUpWithError()
-        stichtag = Calendar.current.startOfDay(for: Date())
         uhr = mittags(0)
-    }
-
-    override func tearDown() {
-        if healthBenutzt { app.resetAuthorizationStatus(for: .health) }
-        super.tearDown()
-    }
-
-    // MARK: - Lieferung
-
-    /// Beginn des Stichtags in Ortszeit.
-    private var stichtag = Date()
-
-    private var heute: String {
-        let c = Calendar.current.dateComponents([.year, .month, .day], from: stichtag)
-        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
-    }
-
-    /// Uhrzeit (Ortszeit) `versatz` Tage nach dem Stichtag.
-    private func zeit(_ versatz: Int, _ stunde: Int, _ minute: Int) -> Date {
-        let cal = Calendar.current
-        return cal.date(bySettingHour: stunde, minute: minute, second: 0, of: cal.date(byAdding: .day, value: versatz, to: stichtag)!)!
-    }
-
-    private func mittags(_ versatz: Int) -> Date { zeit(versatz, 12, 0) }
-
-    private var gestelltUm = Date()
-
-    /// Die gestellte App-Uhr laeuft ueber Neustarts weiter. Finge sie je Start neu an, waere die naechste Abschrift fuer den Dienst nicht
-    /// juenger, und er verwuerfe sie (`putTranscript` in server/src/transcripts.ts).
-    override var uhr: Date? {
-        get { super.uhr?.addingTimeInterval(Date().timeIntervalSince(gestelltUm)) }
-        set {
-            super.uhr = newValue
-            gestelltUm = Date()
-        }
-    }
-
-    /// Nur fuer die echte Sitzung: App mit echter Uhr. Endet der Tag in weniger als zehn Minuten, beginnt der Test erst nach Mitternacht.
-    private func echteZeit() {
-        let warten = Self.wartezeit(ab: Date())
-        if warten > 0 {
-            XCTContext.runActivity(named: "Warte \(Int(warten)) s bis nach Mitternacht, der Test braucht einen ganzen Tag") { _ in pause(warten) }
-        }
-        stichtag = Calendar.current.startOfDay(for: Date())
-        uhr = nil
-    }
-
-    /// Sekunden bis kurz nach Mitternacht (Ortszeit), wenn weniger als `reserve` uebrig ist, sonst 0.
-    private static func wartezeit(ab jetzt: Date, reserve: TimeInterval = 600, kalender: Calendar = .current) -> TimeInterval {
-        let mitternacht = kalender.date(byAdding: .day, value: 1, to: kalender.startOfDay(for: jetzt))!
-        let rest = mitternacht.timeIntervalSince(jetzt)
-        return rest < reserve ? rest + 5 : 0
-    }
-
-    /// `input` des Paars; ein Startdatum wird auf den Stichtag gesetzt.
-    private func eingabeAbHeute(_ felder: KetteJson) throws -> KetteJson {
-        guard felder["startDate"] != nil else { return felder }
-        XCTAssertEqual(felder["startDate"] as? String, "+1", "Paar traegt kein Platzhalter-Datum mehr")
-        var eingabe = felder
-        eingabe["startDate"] = heute
-        return eingabe
-    }
-
-    private func liefereAbHeute(_ paar: KettenprobePaar) throws -> Bestellung { try bestelle(paar.tool, try eingabeAbHeute(paar.input)) }
-
-    private func stufen(_ eingabe: KetteJson) throws -> [KetteJson] { try XCTUnwrap(eingabe["stages"] as? [KetteJson], "Paar ohne stages") }
-
-    private func impulse(_ stufe: KetteJson) throws -> [String] {
-        let liste = try XCTUnwrap((stufe["content"] as? KetteJson)?["impulses"] as? [KetteJson], "Stufe ohne Impulse")
-        return liste.compactMap { $0["text"] as? String }
-    }
-
-    // MARK: - Karten unter „Heute"
-
-    /// Karten-Gewohnheiten (`tracker_create` mit `answer`) tragen `card-` vor der Kennung, Challenges nicht.
-    private func kartenId(_ b: Bestellung, gewohnheit: Bool) -> String { "challengeCard_" + (gewohnheit ? "card-" : "") + b.itemId }
-
-    private func karte(_ id: String) -> XCUIElement { app.meditationElement(id) }
-
-    private func in_(_ id: String, _ teil: String) -> XCUIElement {
-        karte(id).descendants(matching: .any).matching(identifier: teil).firstMatch
-    }
-
-    private func oeffneReiter(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
-        if app.healthSheetCoversApp { app.dismissHealthSheetIfAny() }
-        let reiter = app.tabBars.buttons.element(boundBy: index)
-        XCTAssertTrue(wartetAntippbar(reiter, timeout: 30), "Reiter \(index) nicht antippbar", file: file, line: line)
-        reiter.tap()
-    }
-
-    /// Oeffnet „Heute" und wartet, bis die Liste steht (der Knopf des mitgelieferten NoAlc ist immer da).
-    private func oeffneHeute(file: StaticString = #filePath, line: UInt = #line) {
-        oeffneReiter(2, file: file, line: line)
-        XCTAssertTrue(sichtbar(app.meditationElement("generic_💧")), "Tracker-Reiter ist nicht aufgebaut", file: file, line: line)
-        nachOben()
-    }
-
-    private func nachOben() { for _ in 0..<3 { app.swipeDown() } }
-
-    /// Holt ein Element in den antippbaren Bereich: erst ganz nach oben, dann schrittweise nach unten.
-    @discardableResult
-    private func sichtbar(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
-        _ = element.waitForExistence(timeout: timeout)
-        if element.exists, element.isHittable { return true }
-        nachOben()
-        for _ in 0..<10 where !(element.exists && element.isHittable) { app.swipeUp(velocity: .slow) }
-        return element.exists && element.isHittable
-    }
-
-    /// Kennungen aller Karten unter „Heute", jede so oft, wie sie dasteht (zwei Karten mit gleicher Kennung ergeben zwei Eintraege).
-    /// Die Liste baut sich beim Blaettern auf, deshalb einmal ganz durch; je Kennung zaehlt die groesste Anzahl in einer Ansicht.
-    private func alleKarten(file: StaticString = #filePath, line: UInt = #line) -> [String] {
-        nachOben()
-        var anzahl: [String: Int] = [:]
-        for _ in 0..<6 {
-            guard let baum = try? app.snapshot() else {
-                XCTFail("Ansicht nicht lesbar, Karten nicht gezaehlt", file: file, line: line)
-                return []
-            }
-            anzahl.merge(kartenIn(baum)) { max($0, $1) }
-            app.swipeUp()
-        }
-        nachOben()
-        return anzahl.flatMap { Array(repeating: $0.key, count: $0.value) }.sorted()
-    }
-
-    /// Anzahl je Kennung in einem Schnappschuss. Dieselbe Karte kann im Baum mehrfach stehen: ein Element innerhalb einer Karte gleicher
-    /// Kennung oder mit genau deren Rahmen zaehlt nicht noch einmal.
-    private func kartenIn(_ baum: any XCUIElementSnapshot) -> [String: Int] {
-        var rahmen: [String: [CGRect]] = [:]
-        func gehe(_ knoten: any XCUIElementSnapshot, in aeussere: Set<String>) {
-            let id = knoten.identifier
-            var innen = aeussere
-            if id.hasPrefix("challengeCard_"), innen.insert(id).inserted, !rahmen[id, default: []].contains(knoten.frame) {
-                rahmen[id, default: []].append(knoten.frame)
-            }
-            knoten.children.forEach { gehe($0, in: innen) }
-        }
-        gehe(baum, in: [])
-        return rahmen.mapValues(\.count)
-    }
-
-    /// Genau die erwarteten Karten stehen da, jede genau einmal.
-    private func pruefeKarten(_ erwartet: [String], _ wann: String, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneHeute(file: file, line: line)
-        for id in erwartet { XCTAssertTrue(sichtbar(karte(id), timeout: 20), "Karte \(id) fehlt \(wann)", file: file, line: line) }
-        XCTAssertEqual(alleKarten(file: file, line: line), erwartet.sorted(), "Karten \(wann)", file: file, line: line)
-    }
-
-    private func wert(_ element: XCUIElement) -> String? { (try? element.snapshot())?.value as? String }
-
-    /// Wartet auf einen Pruefwert. Nur mit `ausHealth`: Health kommt verzoegert an; bleibt der Wert aus, laedt ein Wechsel in den
-    /// Hintergrund einmal neu, im Protokoll sichtbar.
-    private func erwarteWert(_ id: String, _ teil: String, _ erwartet: String, ausHealth: Bool = false,
-                             file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(sichtbar(karte(id), timeout: 20), "Karte \(id) fehlt", file: file, line: line)
-        if measure(timeout: 10, { wert(in_(id, teil)) == erwartet }) == nil, ausHealth {
-            XCTContext.runActivity(named: "Ausweichstufe Health: \(teil) nach 10 s nicht '\(erwartet)', Wechsel in den Hintergrund") { _ in
-                XCUIDevice.shared.press(.home)
-                app.activate()
-                oeffneHeute(file: file, line: line)
-                sichtbar(karte(id), timeout: 20)
-                _ = measure(timeout: 20) { wert(in_(id, teil)) == erwartet }
-            }
-        }
-        XCTAssertEqual(wert(in_(id, teil)), erwartet, "Wert von \(teil) an \(id)", file: file, line: line)
-    }
-
-    private func pruefeText(_ id: String, _ teil: String, _ text: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(sichtbar(karte(id), timeout: 20), "Karte \(id) fehlt", file: file, line: line)
-        _ = measure(timeout: 10) { currentLabel(in_(id, teil)) == text }
-        XCTAssertEqual(currentLabel(in_(id, teil)), text, "\(teil) an \(id)", file: file, line: line)
-    }
-
-    /// Tippt die Notiz in das Feld der Karte und schliesst die Tastatur.
-    private func schreibe(_ text: String, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
-        let feld = in_(id, "challengeInlineNote")
-        XCTAssertTrue(sichtbar(feld), "Notizfeld fehlt an \(id)", file: file, line: line)
-        feld.tap()
-        feld.typeText(text + "\n")
-    }
-
-    private func schliesseAb(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
-        let knopf = in_(id, "challengeCompleteButton")
-        XCTAssertTrue(sichtbar(knopf), "Knopf zum Abschliessen fehlt an \(id)", file: file, line: line)
-        knopf.tap()
     }
 
     /// Schliesst einen Impuls-Tag ueber das Blatt ab. Nur ein verspaetetes Health-Blatt rechtfertigt einen zweiten Tipp.
@@ -224,27 +35,10 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertTrue(in_(id, "challengeDoneState").waitForExistence(timeout: 10), "Tag ist nicht erledigt", file: file, line: line)
     }
 
-    // MARK: - Tracker-Liste und Kalender
-
-    /// Zeile der Liste mit dem gelieferten Namen.
-    private func zeile(_ name: String) -> XCUIElement { app.cells.containing(.staticText, identifier: name).firstMatch }
-
-    private func inZeile(_ name: String, _ teil: String) -> XCUIElement {
-        zeile(name).descendants(matching: .any).matching(identifier: teil).firstMatch
-    }
-
-    private func tippe(_ name: String, _ teil: String, file: StaticString = #filePath, line: UInt = #line) {
-        let knopf = inZeile(name, teil)
-        XCTAssertTrue(sichtbar(knopf), "\(teil) fehlt in der Zeile '\(name)'", file: file, line: line)
-        knopf.tap()
-    }
-
     private func status(_ name: String, _ modus: String) -> String {
         sichtbar(zeile(name))
         return currentLabel(inZeile(name, "trackerStatus_\(modus)")) ?? ""
     }
-
-    private func zahlen(_ text: String) -> [Int] { text.split { !$0.isASCII || !$0.isNumber }.compactMap { Int($0) } }
 
     /// Oeffnet im Kalender das Tagesblatt des Stichtags.
     private func oeffneTagesblatt(file: StaticString = #filePath, line: UInt = #line) {
@@ -277,23 +71,6 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         let uuid = String(reihe.identifier.dropFirst(vorn.count))
         XCTAssertEqual(wert(app.meditationElement("dayDetail.habitValue.\(uuid)")), "filled", "'\(name)' ohne Eintrag im Tagesblatt",
                        file: file, line: line)
-    }
-
-    // MARK: - Health
-
-    /// Erlaubt Health frisch und loescht die eigenen Einheiten der laufenden Woche der App-Uhr. Danach fragt kein Start mehr, und keine
-    /// Einheit eines frueheren Laufs fuellt eine Karte. Zwei Starts, weil der Simulator zwei Blaetter nicht zugleich zeigt.
-    private func erlaubeHealth() {
-        healthBenutzt = true
-        app.resetAuthorizationStatus(for: .health)
-        for mitEinheiten in [false, true] {
-            app.launchArguments = ["enable-testing"] + (mitEinheiten ? ["uitest-seed-session"] : [])
-            app.launchEnvironment = mitEinheiten ? ["UITEST_SEED_KIND": "meditation", "UITEST_SEED_MINUTES": "", "UITEST_SEED_RESET": "1"] : [:]
-            FesteUhr.anwenden(auf: app, zeitpunkt: uhr)
-            app.launch()
-            XCTAssertTrue(app.allowAllHealthSheets(timeout: 30, quiet: 3), "Health-Blatt nicht erlaubt (mit Einheiten: \(mitEinheiten))")
-            app.terminate()
-        }
     }
 
     // MARK: - AC-4: Lieferprobe, Karten mit Frage

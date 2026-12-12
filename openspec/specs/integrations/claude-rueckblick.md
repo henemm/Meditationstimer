@@ -116,6 +116,11 @@ Form in der Abschrift: `claude-gewohnheit-stufenplan.md` Abschnitt 3. Beispiele 
   Abschrift; `stage` zählt ab 0, `of` sind die vergangenen Tage der Stufe mit heute. Hat eine Ziel-Stufe dort keinen Eintrag, nennt
   `goalsMissing` sie aufsteigend als `{stage, reason}`: `notStarted`, wenn ihr erster Tag nach demselben „heute“ liegt, mit dem `day`
   und `completed` rechnen, sonst `unknown` (Health nicht lesbar oder Ziel gelöscht), nie „nicht geschafft“. Fehlt keine, fehlt der Schlüssel.
+- **`challenges[].ended`** (AC-23, D5): Tag, an dem Henning den Plan vorzeitig beendet hat (JJJJ-MM-TT), unverändert aus der
+  Abschrift; fehlt bei laufenden Plänen. `day`, `completed` und `goalsMissing` rechnen dann mit dem früheren von „heute“ und `ended`;
+  der Stand ändert sich danach nicht mehr. Die Prüfung lehnt ab: `ended` vor `startDate`, nach dem UTC-Tag von `generatedAt` + 1,
+  kein echtes Datum, und gemeldete Tage nach `ended` (jeweils mit Pfad). Die App meldet einen beendeten Plan mit derselben Frist
+  und Höchstzahl wie laufende; liefert Claude denselben Plan neu, steht nur der neue da.
 - **`challenges[].notes`**: zu einem Impuls `{date, impulse, note}`, zu einer Frage (`kind: "question"`) `{date, question, note}`.
 - **`shortened`** (Vermerk bei Kürzung, AC-19): Die App kürzt ihre Abschrift wegen der Größe oder sendet nach einer Ablehnung ohne
   Gewohnheiten und Stufenpläne nach. Dann trägt die Abschrift (nur Fassung 2) an der Wurzel `shortened`, sonst fehlt der Schlüssel. Er

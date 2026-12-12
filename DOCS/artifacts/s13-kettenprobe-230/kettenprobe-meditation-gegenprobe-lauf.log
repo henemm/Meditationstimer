@@ -1,0 +1,139 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobeMeditationUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-11 07:54:22 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 07:54:22 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+   → Mitteilungsdienst bereit nach 7 s (Aufzeichnungen: 0 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' started.
+2026-12-11 08:54:44.235 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:55:48.236 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart]' passed (123.574 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' started.
+2026-12-11 08:56:47.494 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:57:49.386 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:58:18.062 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:79: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar] : XCTAssertTrue failed - Restzeit soll bei 1500 s beginnen, ist 1436 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' failed (134.496 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' started.
+2026-12-11 08:59:01.992 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:00:03.887 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:00:40.554 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:115: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen] : XCTAssertTrue failed - Restzeit soll bei 1200 s beginnen, ist 1136 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' failed (142.200 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' started.
+2026-12-11 09:01:24.190 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:02:26.064 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:02:54.670 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC07_16_AeltereAppLaesstLieferungMitHinweisWarten]' passed (126.189 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' started.
+2026-12-11 09:03:30.379 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:04:32.519 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:177: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts] : XCTAssertTrue failed - Antwort nennt den Feldpfad /items/0/sections/0/seconds nicht: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' failed (89.784 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' started.
+2026-12-11 09:05:00.166 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:06:02.186 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:197: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Spüre das Gewicht deiner Füße.")")
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' failed (102.211 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' started.
+2026-12-11 09:06:42.379 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:07:44.355 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:209: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter] : failed - Erster Abschnitt: erwartet [(key: "kind", value: "timed"), (key: "section", value: "1/9")], ist: kind=timed|section=1/6|total=open|ended=0|bells=
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' failed (111.097 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' started.
+2026-12-11 09:08:33.477 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:09:35.569 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:230: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand] : failed - Erster Abschnitt: erwartet [(key: "kind", value: "timed"), (key: "section", value: "1/9")], ist: kind=timed|section=1/6|total=open|ended=0|bells=
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' failed (111.679 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' started.
+2026-12-11 09:10:25.159 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:11:27.024 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:12:23.677 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:278: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick] : XCTAssertTrue failed - Dauer soll 80 s sein, ist 15 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' failed (154.059 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' started.
+2026-12-11 09:12:59.212 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:14:01.197 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:14:36.884 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:15:54.830 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC23_ToterDienstVerliertNichts]' passed (214.931 seconds).
+Test Suite 'KettenprobeMeditationUITests' failed at 2026-12-11 09:16:34.125.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 09:16:34.126.
+Test Suite 'Selected tests' failed at 2026-12-11 09:16:34.127.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-11 08:54:44.235 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:55:48.236 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:56:47.494 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:57:49.386 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 08:58:18.062 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:79: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar] : XCTAssertTrue failed - Restzeit soll bei 1500 s beginnen, ist 1436 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC02_ZazenKommtAnUndIstStartbar]' failed (134.496 seconds).
+2026-12-11 08:59:01.992 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:00:03.887 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:00:40.554 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:115: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen] : XCTAssertTrue failed - Restzeit soll bei 1200 s beginnen, ist 1136 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC06_14_AendernUndZuruecknehmen]' failed (142.200 seconds).
+2026-12-11 09:01:24.190 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:02:26.064 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:02:54.670 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:03:30.379 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:04:32.519 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:177: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts] : XCTAssertTrue failed - Antwort nennt den Feldpfad /items/0/sections/0/seconds nicht: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC08_UngueltigeLieferungAendertNichts]' failed (89.784 seconds).
+2026-12-11 09:05:00.166 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:06:02.186 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:197: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint] : XCTAssertEqual failed: ("Optional("Falscher Text")") is not equal to ("Optional("Spüre das Gewicht deiner Füße.")")
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10a_SatzJeAbschnittErscheint]' failed (102.211 seconds).
+2026-12-11 09:06:42.379 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:07:44.355 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:209: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter] : failed - Erster Abschnitt: erwartet [(key: "kind", value: "timed"), (key: "section", value: "1/9")], ist: kind=timed|section=1/6|total=open|ended=0|bells=
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10b_HaltenBisTippenFuehrtWeiter]' failed (111.097 seconds).
+2026-12-11 09:08:33.477 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:09:35.569 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:230: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand] : failed - Erster Abschnitt: erwartet [(key: "kind", value: "timed"), (key: "section", value: "1/9")], ist: kind=timed|section=1/6|total=open|ended=0|bells=
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC10c_SperrbildschirmHaeltGemeldetenZustand]' failed (111.679 seconds).
+2026-12-11 09:10:25.159 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:11:27.024 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:12:23.677 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeMeditationUITests.swift:278: error: -[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick] : XCTAssertTrue failed - Dauer soll 80 s sein, ist 15 s
+Test Case '-[LeanHealthTimerUITests.KettenprobeMeditationUITests testAC15_22_BisZumEndeNeustartUndRueckblick]' failed (154.059 seconds).
+2026-12-11 09:12:59.212 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:14:01.197 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:14:36.884 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 09:15:54.830 xcodebuild[32692:82957327] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'KettenprobeMeditationUITests' failed at 2026-12-11 09:16:34.125.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 09:16:34.126.
+Test Suite 'Selected tests' failed at 2026-12-11 09:16:34.127.
+

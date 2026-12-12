@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { networkInterfaces } from "node:os";
 import { join } from "node:path";
 import pg from "pg";
@@ -37,9 +37,9 @@ async function freshUrl(t: T): Promise<string> {
 }
 
 // Geladen erst im Test: fehlt der Prüfdienst, scheitert jeder Test einzeln und nicht die ganze Datei.
-async function service(t: T): Promise<string> {
+async function service(t: T, options: { gegenprobe?: boolean } = {}): Promise<string> {
   const { startKettendienst } = await import("./kettendienst.ts");
-  const running = await startKettendienst({ databaseUrl: await freshUrl(t) });
+  const running = await startKettendienst({ databaseUrl: await freshUrl(t), ...options });
   t.after(() => running.close());
   await running.ready;
   return running.url;
@@ -74,11 +74,12 @@ async function signIn(url: string, konto: string): Promise<string> {
   return sessionToken;
 }
 
-async function sessions(url: string, konto: string): Promise<number> {
+async function account(url: string, konto: string): Promise<Doc> {
   const res = await fetch(`${url}/test/konto?${new URLSearchParams({ konto })}`);
   assert.equal(res.status, 200, "/test/konto");
-  return ((await res.json()) as Doc).sitzungen;
+  return (await res.json()) as Doc;
 }
+const sessions = async (url: string, konto: string): Promise<number> => (await account(url, konto)).sitzungen;
 
 async function tool(url: string, konto: string, name: string, args: Doc = {}): Promise<Doc> {
   const res = await post(`${url}/test/tool`, { konto, name, arguments: args });
@@ -288,12 +289,146 @@ test("konten: ein unbekanntes Konto ist überall 404, ein nie angemeldetes am We
   assert.equal((await asked(await newAccount(url))).status, 404, "nie angemeldet");
 });
 
+// --- #262, AC-17: gespeicherte Wünsche zählen
+
+test("konto: zählt die gespeicherten Wünsche nur dieses Kontos, ein leerer Wunsch zählt nicht", async (t) => {
+  const url = await service(t);
+  const [anna, ben] = [await newAccount(url), await newAccount(url)];
+  assert.equal((await account(url, anna)).wuensche, 0, "vor der Anmeldung");
+  await signIn(url, anna);
+  await signIn(url, ben);
+  await data(url, anna, "wish_report", { text: "Ein Wunsch, den kein Werkzeug erfüllt." });
+  assert.equal((await tool(url, anna, "wish_report", { text: " " })).isError, true);
+  assert.deepEqual([(await account(url, anna)).wuensche, (await account(url, ben)).wuensche], [1, 0]);
+});
+
+// --- #262, N3: Gegenprobe. Der Prüfdienst verfälscht auf Wunsch jeden Werkzeugaufruf, bevor er den Dienst erreicht.
+
+const falsified = async (name: string, args: Doc): Promise<Doc> => (await import("./kettendienst.ts")).verfaelscht(name, args);
+const PAIRS = readdirSync(join(CONTRACTS, "deliveries", "vertrag")).filter((f) => f.endsWith(".json")).sort();
+
+test("gegenprobe: Texte, Sekunden, Wiederholungen, Runden, Minuten und Uhrzeit ändern sich, Namen und Kennungen nie", async () => {
+  assert.deepEqual(await falsified("program_create", {
+    name: "Kraft", symbol: "💪", description: "Echt", package: "Paket", why: "Grund",
+    parts: [{ name: "Aufwärmen", rounds: 3, steps: [{ exerciseId: "builtin.planke", reps: 12, restSeconds: 0, hint: "Ruhig", bothSides: true }] }],
+  }), {
+    name: "Kraft", symbol: "🧩", description: "Falscher Text", package: "Paket", why: "Falscher Text",
+    parts: [{ name: "Aufwärmen", rounds: 2, steps: [{ exerciseId: "builtin.planke", reps: 11, restSeconds: 1, hint: "Falscher Text", bothSides: true }] }],
+  });
+  assert.deepEqual(await falsified("breath_create", {
+    name: "Sitzen", rounds: 1, endGong: true,
+    sections: [{ type: "silence", seconds: 1500, title: "Ankommen", text: "Echt", bell: { everyMinutes: 5 } }, { type: "silence", seconds: 10 }, { untilTap: true }],
+  }), {
+    name: "Sitzen", rounds: 2, endGong: true,
+    sections: [{ type: "silence", seconds: 1440, title: "Falscher Text", text: "Falscher Text", bell: { everyMinutes: 4 } }, { type: "silence", seconds: 5 }, { untilTap: true }],
+  });
+  const target = { type: "meditation", itemId: "claude.zazen-25" };
+  const reminder = { title: "Zazen 25", message: "Echt", time: "20:45", weekdays: ["monday"], lookbackHours: 12, target };
+  const wrong = { ...reminder, message: "Falscher Text", time: "08:45" };
+  assert.deepEqual(await falsified("reminder_create", reminder), wrong);
+  assert.deepEqual(
+    await falsified("item_update", { itemId: "claude.x", basedOnRevision: 1, fields: reminder }), { itemId: "claude.x", basedOnRevision: 1, fields: wrong },
+  );
+  // Die Wirkung einer Stufe heißt wie die Wirkung einer Übung, ist aber kein Text, sondern ein fester Wert.
+  const levels = [{ name: "Ruhig", icon: "✅", effect: "success" }];
+  assert.deepEqual(await falsified("tracker_create", { levels }), { levels });
+});
+
+test("gegenprobe: Lesewerkzeuge bleiben unverändert, die Eingabe selbst auch", async () => {
+  for (const name of ["overview", "catalog", "show", "forms", "delivery_status", "history"]) {
+    const args = { text: "Echt", minutes: 5, time: "20:45" };
+    assert.deepEqual(await falsified(name, args), args, name);
+  }
+  const { input } = pair(ZAZEN);
+  await falsified("breath_create", input);
+  assert.deepEqual(input, pair(ZAZEN).input);
+});
+
+/** Liefert, worauf ein Paar verweist, und setzt die vergebene Kennung ein: feste Kennungen aus dem Paar kennt der Dienst nicht. */
+async function withReferences(url: string, konto: string, args: Doc): Promise<Doc> {
+  const create = async (file: string) => {
+    const { tool: name, input } = pair(file);
+    return (await data(url, konto, name, input)).itemId as string;
+  };
+  const CONTENT: Record<string, string> = { workout: "s1-kraft-zu-hause.json", card: "s6-schlaf-check.json", meditation: ZAZEN, breath: ZAZEN };
+  const resolve = async (node: any): Promise<any> => {
+    if (Array.isArray(node)) { const out = []; for (const part of node) out.push(await resolve(part)); return out; }
+    if (typeof node !== "object" || node === null) return node;
+    const out: Doc = {};
+    for (const [key, value] of Object.entries<any>(node)) {
+      if (key === "startDate") out[key] = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+      else if (typeof value !== "string" || !value.startsWith("claude.")) out[key] = await resolve(value);
+      else if (key === "itemId") out[key] = await create(CONTENT[node.type]!);
+      else out[key] = await create(key === "exerciseId" ? "zusatz-s1-uebung-wandengel.json" : "zusatz-s6-bestand-ja-nein.json");
+    }
+    return out;
+  };
+  return resolve(args);
+}
+
+test("gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und wird vom Dienst angenommen, auch als Änderung", async (t) => {
+  const url = await service(t, { gegenprobe: true });
+  assert.ok(PAIRS.length >= 58, `nur ${PAIRS.length} Paare`);
+  for (const file of PAIRS) {
+    const { tool: name, input, update } = pair(file);
+    // Die Begründung (why) zeigt die App nie: sie allein wäre keine Gegenprobe.
+    const { why: _w, ...shown } = input;
+    assert.notDeepEqual(await falsified(name, shown), shown, `${file}: unverändert`);
+    const konto = await newAccount(url);
+    const token = await signIn(url, konto);
+    const args = await withReferences(url, konto, input);
+    const made = await data(url, konto, name, args);
+    if (update !== undefined) {
+      assert.notDeepEqual(await falsified(name, update.input.fields), update.input.fields, `${file}: Änderung unverändert`);
+      const fields = await withReferences(url, konto, update.input.fields);
+      await data(url, konto, "item_update", { ...update.input, itemId: made.itemId, fields });
+      continue; // die erste Fassung ist damit überholt
+    }
+    // Beim Abholen kommt die verfälschte Lieferung an, nicht die des Paars.
+    const device = randomUUID();
+    let item: Doc | undefined;
+    while (item === undefined) {
+      const claimed = await claim(url, token, device, "1,2");
+      assert.equal(claimed.status, 200, `${file}: Lieferung fehlt`);
+      const { deliveryId, delivery } = (await claimed.json()) as Doc;
+      item = (delivery.items as Doc[]).find((i) => i.itemId === made.itemId);
+      await post(`${url}/app/deliveries/result`, { deliveryId, outcome: "accepted" }, { authorization: `Bearer ${token}`, "x-device": device });
+    }
+    const { why: _y, ...content } = await falsified(name, args);
+    assert.deepEqual(item, { ...content, kind: item.kind, itemId: made.itemId, revision: 1 }, file);
+  }
+});
+
 test("werkzeug: /mcp nimmt weder kein noch ein fremdes Token noch das Sitzungstoken der App", async (t) => {
   const url = await service(t);
   const token = await signIn(url, await newAccount(url));
   const body = { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} };
   for (const headers of [{}, { authorization: "Bearer fremd" }, { authorization: `Bearer ${token}` }] as Record<string, string>[]) {
     assert.equal((await post(`${url}/mcp`, body, { accept: "application/json, text/event-stream", ...headers })).status, 401);
+  }
+});
+
+test("programm: verfälscht nur mit KETTE_GEGENPROBE=1", async (t) => {
+  const { name, description } = pair(KOERPERREISE).input;
+  for (const [value, wanted] of [["1", "Falscher Text"], ["0", description], [undefined, description]] as const) {
+    const env = { ...process.env, NODE_TEST_CONTEXT: undefined, DATABASE_URL: await freshUrl(t), PORT: "0", KETTE_GEGENPROBE: value };
+    const proc = spawn(process.execPath, [PROGRAM], { env, stdio: ["ignore", "pipe", "ignore"], timeout: 30_000 });
+    t.after(() => { proc.kill("SIGKILL"); });
+    const exited = new Promise((done) => proc.once("exit", done));
+    let out = "";
+    await new Promise<void>((done) => {
+      proc.stdout.on("data", (chunk) => { out += chunk; if (out.includes("\n")) done(); });
+      void exited.then(() => done());
+    });
+    const url = /^KETTE_URL=(\S+)\n$/.exec(out)?.[1];
+    assert.ok(url, `stdout: ${JSON.stringify(out)}`);
+    const konto = await newAccount(url);
+    const token = await signIn(url, konto);
+    await data(url, konto, "breath_create", pair(KOERPERREISE).input);
+    const got = (await (await claim(url, token, randomUUID(), "1,2")).json()) as Doc;
+    assert.deepEqual([got.delivery.items[0].name, got.delivery.items[0].description], [name, wanted], `KETTE_GEGENPROBE=${value}`);
+    proc.kill("SIGTERM");
+    await exited;
   }
 });
 

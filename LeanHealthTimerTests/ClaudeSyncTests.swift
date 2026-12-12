@@ -253,7 +253,7 @@ final class ClaudeSyncTests: XCTestCase {
         let input = TranscriptBuilder.readCurrent(defaults: rig.defaults)
         let expected = TranscriptBuilder.build(sets: input.sets, presets: input.presets,
                                                claudeExercises: input.claudeExercises, log: input.log,
-                                               diary: input.diary, streaks: input.streaks, now: rig.clock.base)
+                                               diary: input.diary, streaks: input.streaks, reminders: input.reminders, now: rig.clock.base)
         let raw2 = await wire.bodies("transcript").first
         let sent = try XCTUnwrap(raw2)
         XCTAssertEqual(sent, expected, "gesendet wird genau, was TranscriptBuilder fuer diesen Bestand und dieses now baut")
@@ -874,6 +874,32 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertEqual((parse(try XCTUnwrap(rawLeer))["trackers"] as? [Any])?.count, 0, "Mit Gateway ohne Gewohnheiten: leere Liste")
     }
 
+    // MARK: #262: Erinnerungen in der Abschrift
+
+    /// Verhalten (#262 AC-17): Eine eben angenommene Erinnerung steht im selben Abgleich in der gesendeten Abschrift. Ist die
+    /// gespeicherte Liste unlesbar, fehlt nur der Schluessel `reminders`; die Abschrift geht trotzdem hinaus.
+    func testAbschriftEnthaeltErinnerungenUnlesbareListeBlockiertNicht() async throws {
+        let item: Json = ["kind": "reminder", "itemId": "claude.abend-sitzen", "revision": 1, "title": "Abends sitzen",
+                          "message": "Zehn Minuten.", "time": "20:30", "weekdays": ["monday", "friday"], "lookbackHours": 12,
+                          "target": ["type": "meditation"] as Json]
+        let wire = SyncWire(claim: [claimAnswer(uid(262), items: [item]), .answer(204, Data())])
+        let rig = makeRig(wire)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let raw = await wire.bodies("transcript").first
+        let reminders = try XCTUnwrap(parse(try XCTUnwrap(raw))["reminders"] as? [Json], "Die Abschrift muss reminders tragen")
+        XCTAssertEqual(reminders.compactMap { $0["id"] as? String }, ["claude.abend-sitzen"])
+        XCTAssertEqual(reminders.first?["message"] as? String, "Zehn Minuten.")
+        XCTAssertEqual(reminders.first?["time"] as? String, "20:30")
+
+        rig.defaults.set(Data("kaputt".utf8), forKey: ClaudeStore.smartRemindersKey)
+        let zweites = await rig.sync.run()
+        XCTAssertEqual(zweites, .done)
+        let alle = await wire.bodies("transcript")
+        XCTAssertEqual(alle.count, 2, "Die unlesbare Liste blockiert die Abschrift")
+        XCTAssertNil(parse(try XCTUnwrap(alle.last))["reminders"], "Unlesbare Liste: Schluessel fehlt")
+    }
+
     // MARK: #267 D2: aufsteigende Zeitpunkte (AC-14)
 
     /// Abgleich mit gestellter Uhr; `uhr` liefert je Durchlauf den naechsten Wert, der letzte bleibt stehen.
@@ -992,6 +1018,29 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertNotNil(danach.last?["trackers"], "der naechste Durchlauf versucht es wieder mit trackers")
     }
 
+    /// Verhalten (#262 und #267): Die Nachsendung nach 400 traegt weder `trackers` noch `challenges`, aber alle Erinnerungen, auch die an eine Karte.
+    func testNachsendungOhneGewohnheitenUndPlaeneBehaeltErinnerungen() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        let karte = try XCTUnwrap(try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context).claudeOrigin?.itemId)
+        func erinnerung(_ id: String, _ ziel: Json) -> Json {
+            ["kind": "reminder", "itemId": id, "revision": 1, "title": "Abends", "message": "Kurz.", "time": "20:30",
+             "weekdays": ["monday"], "lookbackHours": 12, "target": ziel]
+        }
+        let items = [erinnerung("claude.an-meditation", ["type": "meditation"]),
+                     erinnerung("claude.an-karte", ["type": "card", "itemId": karte])]
+        let wire = SyncWire(claim: [claimAnswer(uid(263), items: items), .answer(204, Data())],
+                            transcript: [.answer(400, Data()), .answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        try Stufen.lege([syncPlan()], in: rig.defaults)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.map { $0["trackers"] != nil }, [true, false])
+        XCTAssertEqual(koerper.map { $0["challenges"] != nil }, [true, false])
+        let ids = koerper.map { ($0["reminders"] as? [Json])?.compactMap { $0["id"] as? String }.sorted() }
+        XCTAssertEqual(ids, Array(repeating: ["claude.an-karte", "claude.an-meditation"], count: 2))
+    }
+
     /// Verhalten: Wird auch die zweite abgelehnt, endet der Durchlauf ohne weiteren Versuch.
     func testZweiteAblehnungEndetOhneWeiterenVersuch() async throws {
         let context = ModelContext(try CardTestSupport.makeContainer())
@@ -1099,6 +1148,31 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertEqual(tage.first?["note"] as? String, "Erste Notiz")
         XCTAssertEqual(e["deliveredAt"] as? String, "2026-11-23T09:00:00Z")
         XCTAssertNil(koerper.first?["shortened"], "ungekuerzt: kein Vermerk")
+    }
+
+    /// Verhalten (AC-23, D5): Ein beendeter Plan aus der eigenen Ablage steht in der Abschrift mit `ended` und seinem Stand bis zu diesem Tag;
+    /// die spaetere Antwort im versteckten Tracker zaehlt nicht. Laufende und beendete Plaene stehen zusammen da.
+    func testAbschriftTraegtBeendetenPlanMitEndeUndEingefrorenemStand() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let beendet = syncPlan("claude.sync-beendet", start: "2026-11-24", stages: [.impulses(["Eins", "Zwei", "Drei", "Vier"])])
+        let laufend = syncPlan("claude.sync-laufend", start: "2026-11-30")
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway)
+        try Stufen.lege([laufend], in: rig.defaults)
+        rig.defaults.set(try JSONEncoder().encode([ClaudeEndedChallenge(challenge: beendet, ended: "2026-11-25")]), forKey: ClaudeStore.endedChallengesKey)
+        Stufen.antworte(beendet, at: iso("2026-11-24T09:00:00Z"), note: "Erste Notiz", context: context)
+        // Der Tag muss nach dem Ende (2026-11-25), aber noch im Plan liegen (letzter Plantag 2026-11-27); sonst lehnt die App die Antwort ab.
+        Stufen.antworte(beendet, at: iso("2026-11-26T09:00:00Z"), note: "Zu spaet", context: context)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(kennungen(koerper.first), ["claude.sync-beendet", "claude.sync-laufend"], "beide stehen in der Abschrift, aufsteigend nach Start")
+        let e = try XCTUnwrap((koerper.first?["challenges"] as? [Json])?.first)
+        XCTAssertEqual(e["ended"] as? String, "2026-11-25")
+        let tage = ((e["progress"] as? Json)?["days"] as? [Json]) ?? []
+        XCTAssertEqual(tage.compactMap { $0["status"] as? String }, ["done", "open"], "Stand am Tag des Beendens")
+        XCTAssertEqual(tage.compactMap { $0["note"] as? String }, ["Erste Notiz"])
+        XCTAssertNil(((koerper.first?["challenges"] as? [Json])?.last)?["ended"], "der laufende Plan traegt kein ended")
     }
 
     /// Verhalten (AC-7): Ohne Zugang zu den Gewohnheiten steht kein Stufenplan in der Abschrift, auch wenn einer gespeichert ist;

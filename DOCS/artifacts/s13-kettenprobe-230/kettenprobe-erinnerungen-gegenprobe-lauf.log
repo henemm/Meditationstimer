@@ -1,0 +1,113 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KettenprobeErinnerungenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (9892DDA6-6C8E-4EF7-8C8E-59F2AB5BE34B).
+[2026-12-11 05:47:32 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-11 05:47:33 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:01.
+	Finished
+
+   → Mitteilungsdienst bereit nach 16 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC05_21_EchteMitteilungOeffnetDenInhalt]' started.
+2026-12-11 06:48:01.345 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:48:14.875 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:48:48.165 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:49:13.921 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:50:12.153 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:47: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC05_21_EchteMitteilungOeffnetDenInhalt] : XCTAssertTrue failed - Uhrzeit '06:54' fehlt in 'Zazen 25, Aktiv, Täglich um 18:54 wenn in den letzten 12 Stunden keine Meditation'
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC05_21_EchteMitteilungOeffnetDenInhalt]' failed (218.307 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_ErledigtEntfaellt]' started.
+2026-12-11 06:51:39.524 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:51:52.265 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:52:25.450 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:52:51.139 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:53:49.416 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:140: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_ErledigtEntfaellt] : XCTAssertEqual failed: ("["friday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-11 19:53", "monday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-14 19:53", "saturday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-12 19:53", "sunday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-13 19:53", "thursday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-17 19:53", "tuesday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-15 19:53", "wednesday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-16 19:53"]") is not equal to ("["friday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-11 07:53", "monday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-14 07:53", "saturday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-12 07:53", "sunday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-13 07:53", "thursday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-17 07:53", "tuesday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-15 07:53", "wednesday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-16 07:53"]") - s10-wenn-dann-anker.json: angemeldete Mitteilungen vor dem Ueben
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_ErledigtEntfaellt]' failed (212.716 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_JedesZielGeplantUndGeoeffnet]' started.
+2026-12-11 06:55:12.241 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:55:24.989 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:55:58.100 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:56:23.868 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:57:21.964 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:106: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_JedesZielGeplantUndGeoeffnet] : XCTAssertEqual failed: ("["friday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-11 18:30", "monday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-14 18:30", "thursday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-17 18:30", "tuesday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-15 18:30", "wednesday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-16 18:30"]") is not equal to ("["friday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-18 06:30", "monday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-14 06:30", "thursday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-17 06:30", "tuesday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-15 06:30", "wednesday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-16 06:30"]") - s10-zazen-25-erinnerung.json: angemeldete Mitteilungen nach dem Abholen
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_JedesZielGeplantUndGeoeffnet]' failed (212.688 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC14_AendernUndZuruecknehmen]' started.
+2026-12-11 06:58:44.928 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:58:57.691 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 07:00:06.725 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:211: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC14_AendernUndZuruecknehmen] : XCTAssertEqual failed: ("["friday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-11 08:00", "monday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-14 08:00", "saturday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-12 08:00", "sunday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-13 08:00", "thursday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-17 08:00", "tuesday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-15 08:00", "wednesday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-16 08:00"]") is not equal to ("["friday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-11 20:00", "monday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-14 20:00", "saturday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-12 20:00", "sunday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-13 20:00", "thursday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-17 20:00", "tuesday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-15 20:00", "wednesday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-16 20:00"]") - s10b-zazen-25-2000.json: angemeldete Mitteilungen nach der Lieferung
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC14_AendernUndZuruecknehmen]' failed (164.506 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC16_AeltereAppBekommtNeueZieleNicht]' started.
+2026-12-11 07:01:29.438 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 07:01:41.879 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 07:02:39.787 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:270: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC16_AeltereAppBekommtNeueZieleNicht] : XCTAssertEqual failed: ("["friday 06:30 Falscher Text workout 2026-12-18 06:30", "monday 06:30 Falscher Text workout 2026-12-14 06:30", "wednesday 06:30 Falscher Text workout 2026-12-16 06:30"]") is not equal to ("["friday 18:30 Zeit für Kraft zu Hause, falls heute noch kein Training war. workout 2026-12-11 18:30", "monday 18:30 Zeit für Kraft zu Hause, falls heute noch kein Training war. workout 2026-12-14 18:30", "wednesday 18:30 Zeit für Kraft zu Hause, falls heute noch kein Training war. workout 2026-12-16 18:30"]") - s10-kraft-zu-hause-erinnerung.json: angemeldete Mitteilungen in der aelteren App
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC16_AeltereAppBekommtNeueZieleNicht]' failed (159.930 seconds).
+Test Suite 'KettenprobeErinnerungenUITests' failed at 2026-12-11 07:04:09.351.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 07:04:09.351.
+Test Suite 'Selected tests' failed at 2026-12-11 07:04:09.351.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-11 06:48:01.345 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:48:14.875 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:48:48.165 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:49:13.921 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:50:12.153 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:47: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC05_21_EchteMitteilungOeffnetDenInhalt] : XCTAssertTrue failed - Uhrzeit '06:54' fehlt in 'Zazen 25, Aktiv, Täglich um 18:54 wenn in den letzten 12 Stunden keine Meditation'
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC05_21_EchteMitteilungOeffnetDenInhalt]' failed (218.307 seconds).
+2026-12-11 06:51:39.524 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:51:52.265 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:52:25.450 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:52:51.139 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:53:49.416 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:140: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_ErledigtEntfaellt] : XCTAssertEqual failed: ("["friday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-11 19:53", "monday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-14 19:53", "saturday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-12 19:53", "sunday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-13 19:53", "thursday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-17 19:53", "tuesday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-15 19:53", "wednesday 19:53 Falscher Text breath:claude.eine-minute-atmen-85netu 2026-12-16 19:53"]") is not equal to ("["friday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-11 07:53", "monday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-14 07:53", "saturday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-12 07:53", "sunday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-13 07:53", "thursday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-17 07:53", "tuesday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-15 07:53", "wednesday 07:53 Nach dem Zähneputzen eine Minute atmen breath:claude.eine-minute-atmen-85netu 2026-12-16 07:53"]") - s10-wenn-dann-anker.json: angemeldete Mitteilungen vor dem Ueben
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_ErledigtEntfaellt]' failed (212.716 seconds).
+2026-12-11 06:55:12.241 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:55:24.989 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:55:58.100 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:56:23.868 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:57:21.964 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:106: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_JedesZielGeplantUndGeoeffnet] : XCTAssertEqual failed: ("["friday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-11 18:30", "monday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-14 18:30", "thursday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-17 18:30", "tuesday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-15 18:30", "wednesday 18:30 Falscher Text breath:claude.zazen-25-s1myd6 2026-12-16 18:30"]") is not equal to ("["friday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-18 06:30", "monday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-14 06:30", "thursday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-17 06:30", "tuesday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-15 06:30", "wednesday 06:30 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-s1myd6 2026-12-16 06:30"]") - s10-zazen-25-erinnerung.json: angemeldete Mitteilungen nach dem Abholen
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC13_JedesZielGeplantUndGeoeffnet]' failed (212.688 seconds).
+2026-12-11 06:58:44.928 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 06:58:57.691 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 07:00:06.725 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:211: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC14_AendernUndZuruecknehmen] : XCTAssertEqual failed: ("["friday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-11 08:00", "monday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-14 08:00", "saturday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-12 08:00", "sunday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-13 08:00", "thursday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-17 08:00", "tuesday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-15 08:00", "wednesday 08:00 Falscher Text breath:claude.zazen-25-q3mu9f 2026-12-16 08:00"]") is not equal to ("["friday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-11 20:00", "monday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-14 20:00", "saturday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-12 20:00", "sunday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-13 20:00", "thursday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-17 20:00", "tuesday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-15 20:00", "wednesday 20:00 Zeit für Zazen 25. Ein ruhiger Moment wartet. breath:claude.zazen-25-q3mu9f 2026-12-16 20:00"]") - s10b-zazen-25-2000.json: angemeldete Mitteilungen nach der Lieferung
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC14_AendernUndZuruecknehmen]' failed (164.506 seconds).
+2026-12-11 07:01:29.438 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 07:01:41.879 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 07:02:39.787 xcodebuild[36511:80955025] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-230-kettenprobe/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:270: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC16_AeltereAppBekommtNeueZieleNicht] : XCTAssertEqual failed: ("["friday 06:30 Falscher Text workout 2026-12-18 06:30", "monday 06:30 Falscher Text workout 2026-12-14 06:30", "wednesday 06:30 Falscher Text workout 2026-12-16 06:30"]") is not equal to ("["friday 18:30 Zeit für Kraft zu Hause, falls heute noch kein Training war. workout 2026-12-11 18:30", "monday 18:30 Zeit für Kraft zu Hause, falls heute noch kein Training war. workout 2026-12-14 18:30", "wednesday 18:30 Zeit für Kraft zu Hause, falls heute noch kein Training war. workout 2026-12-16 18:30"]") - s10-kraft-zu-hause-erinnerung.json: angemeldete Mitteilungen in der aelteren App
+Test Case '-[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC16_AeltereAppBekommtNeueZieleNicht]' failed (159.930 seconds).
+Test Suite 'KettenprobeErinnerungenUITests' failed at 2026-12-11 07:04:09.351.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-11 07:04:09.351.
+Test Suite 'Selected tests' failed at 2026-12-11 07:04:09.351.
+
