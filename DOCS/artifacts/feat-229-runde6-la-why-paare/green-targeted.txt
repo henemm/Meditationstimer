@@ -1,0 +1,81 @@
+GRÜN #229 Runde 6 (feat-229-runde6-la-why-paare), Simulator feat229-runde6 (iOS 27.2), UITEST_NO_RETRY=1, je Lauf über Scripts/mit-sperren.sh
+
+== green-ClaudeSpeichernUITests.txt
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC11_GelieferteAtemuebungErscheintImSichtbarenMeditationTab]' passed (61.164 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC11_GeliefertesProgrammErscheintImSichtbarenWorkoutTab]' passed (66.452 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC12_GelieferteAtemuebungNachTabwechselUndSpeichernEinesAnderenEintrags]' passed (83.892 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC12_GeliefertesProgrammNachTabwechselUndSpeichernEinesAnderenEintrags]' passed (94.779 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC13_AC14_LieferungUebersteht_NeustartUndRuecknahmeRaeumtAuf]' passed (273.981 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testAC15_UnlesbareLieferungBrichtNichtsUndGueltigeWirkt]' passed (122.882 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testBearbeitetesClaudeProgrammBleibtBeiNeuerRevision]' passed (161.303 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testNeueAtemuebungOhneAenderungWirdAngelegt]' passed (83.141 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testSchrittEditorBehaeltClaudeUebung]' passed (148.470 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeSpeichernUITests testUnveraendertBestaetigtesClaudeProgrammWirdAktualisiert]' passed (104.785 seconds).
+UI-Klasse: Executed 10 tests, with 0 failures (0 unexpected) in 1200.848 (1200.866) seconds
+
+== green-LiveActivityHeldUITests.txt
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' passed (141.940 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' passed (56.790 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' passed (56.643 seconds).
+UI-Klasse: Executed 3 tests, with 0 failures (0 unexpected) in 255.374 (255.379) seconds
+
+== green-ClaudeFelderUITests.txt (Simulatorsprache de-DE)
+Test Case '-[LeanHealthTimerUITests.ClaudeFelderUITests testProgrammeUndAtemuebungenUeberstehenNeustart]' passed (259.840 seconds).
+UI-Klasse: Executed 1 test, with 0 failures (0 unexpected) in 259.840 (259.842) seconds
+
+== green-en-ClaudeFelderUITests.txt (Simulatorsprache en-US)
+Test Case '-[LeanHealthTimerUITests.ClaudeFelderUITests testProgrammeUndAtemuebungenUeberstehenNeustart]' passed (259.198 seconds).
+UI-Klasse: Executed 1 test, with 0 failures (0 unexpected) in 259.198 (259.201) seconds
+
+== green-KetteMeditationAnzeigeUITests.txt
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBegruendungImInfoBlatt]' passed (110.662 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testBeschreibungImInfoBlatt]' passed (96.776 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testDisplayKreisGegenRinge]' passed (92.279 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testJedePaarLieferungWirdAngenommen]' passed (542.221 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testSymbolErscheintInDerZeile]' passed (83.613 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAnzeigeUITests testTextImAtemAbschnitt]' passed (91.023 seconds).
+UI-Klasse: Executed 6 tests, with 0 failures (0 unexpected) in 1016.575 (1016.583) seconds
+
+== green-KetteMeditationAblaufUITests.txt
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testAbschnittsRoundsVerkuerztDenAbschnitt]' passed (114.714 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testAtemzeitenAendernDieAbschnittsrestzeit]' passed (110.655 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testFlacheRoundsEndeNachEinerRunde]' passed (143.186 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testFlacheZeitenAendernPhasenzeit]' passed (161.354 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testFolgeRoundsEineRundeEndetNachDerFolge]' passed (96.993 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testGlockenmarkenFolgenEveryMinutes]' passed (194.048 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testHaltenBisTippenGegenFestesHalten]' passed (97.043 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testStilleSekundenKurzerAblauf]' passed (192.287 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testTextInStilleErscheintUnterDemRing]' passed (293.399 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAblaufUITests testTitelErscheintInDerAbschnittszeile]' passed (289.787 seconds).
+UI-Klasse: Executed 10 tests, with 0 failures (0 unexpected) in 1693.466 (1693.558) seconds
+
+== green-KetteMeditationKlangUITests.txt
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (107.782 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (96.596 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (108.668 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (99.039 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (188.171 seconds).
+UI-Klasse: Executed 5 tests, with 0 failures (0 unexpected) in 600.255 (600.263) seconds
+
+== green-KetteMeditationAendernUITests.txt
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAendernUITests testAendernZeigtGeaenderteAngabe]' passed (372.119 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAendernUITests testNameAendernZeigtNeuenTitel]' passed (85.378 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationAendernUITests testZuruecknehmenEntferntMeditation]' passed (313.047 seconds).
+UI-Klasse: Executed 3 tests, with 0 failures (0 unexpected) in 770.544 (770.558) seconds
+
+== green-KetteMeditationNeustartUITests.txt
+Test Case '-[LeanHealthTimerUITests.KetteMeditationNeustartUITests testGespielteMeditationUeberstehtNeustart]' passed (191.989 seconds).
+UI-Klasse: Executed 1 test, with 0 failures (0 unexpected) in 191.989 (191.996) seconds
+
+== Unit-Suite
+Unit: Executed 1407 tests, with 0 failures (Unit-Suite LeanHealthTimerTests, Simulator feat229-runde6; aus xcresult: 1406 passed, 1 skipped, 0 failed; Protokoll green-UNIT.txt, ** TEST SUCCEEDED **)
+
+== Skripte
+test-229-6-paare.sh: │ ALLE PRÜFUNGEN BESTANDEN
+test-229-6-paare.sh: Executed 3 tests, with 0 failures
+test-234-sprache.sh: ALLE PRÜFUNGEN BESTANDEN
+test-wirkungstabelle.sh: ALLE PRÜFUNGEN BESTANDEN
+test-vertrag.sh: Checks: 8 passed
+server kette-meditation.test.ts: ℹ tests 56 ℹ pass 56 ℹ fail 0 
+
+Executed 40 tests, with 0 failures (0 unexpected) — Summe der UI-Läufe oben (10+3+1+1+6+10+5+3+1)

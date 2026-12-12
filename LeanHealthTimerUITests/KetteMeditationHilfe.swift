@@ -4,8 +4,8 @@
 //
 //  #235 (#229 Schnitt 3, Wirkungsnachweis Meditation). Spec: DOCS/specs/features/feature-229-3-wirkungsnachweis-meditation.md.
 //  Gemeinsame Hilfen der Klassen `KetteMeditation…UITests`: Lieferungen kommen nur aus den Paar-Dateien unter
-//  `Contracts/deliveries/vertrag/` (ueber `ChainDelivery`, unveraendert bis auf `deliveryId`); nur die Aufraeum-Ruecknahme
-//  (`kind: withdrawal`) wird hier gebaut. Keine Pruefung auf festen sichtbaren Text (CI laeuft englisch): nur Kennungen,
+//  `Contracts/deliveries/vertrag/` (ueber `ChainDelivery`, unveraendert bis auf `deliveryId`); nur die Sammel-Ruecknahme
+//  zum Aufraeumen mehrerer itemId (`withdraw`, Ausnahme in Tests/release/test-229-6-paare.sh) wird hier gebaut. Keine Pruefung auf festen sichtbaren Text (CI laeuft englisch): nur Kennungen,
 //  `accessibilityValue` und Werte aus den Paar-Dateien.
 //
 //  Start-Knopf der Zeile und "Beenden" der laufenden Sitzung werden ueber ihre Kennungen gefunden (#229 Runde 3b:
@@ -256,9 +256,12 @@ class KetteMeditationBasis: XCTestCase {
         app.tabBars.buttons.element(boundBy: 0).tap()
     }
 
-    /// Wie `deliver`, vorher wird dieselbe itemId zurueckgenommen (Basis und Variante teilen die itemId).
+    /// Wie `deliver`, vorher wird dieselbe itemId zurueckgenommen (Basis und Variante teilen die itemId). Die Ruecknahme kommt
+    /// aus dem Paar (`Item.withdrawalJSON`, #229 Runde 6, AC-42).
     func deliverFresh(_ item: ChainDelivery.Item, file: StaticString = #filePath, line: UInt = #line) {
-        withdraw([item.itemId])
+        launch(delivery: item.withdrawalJSON, dismissHealth: false)
+        _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
+        app.terminate()
         deliver(item, file: file, line: line)
     }
 
@@ -267,6 +270,8 @@ class KetteMeditationBasis: XCTestCase {
     func rowInfo(_ name: String) -> XCUIElement { app.meditationElement("atem.row.\(name).info") }
     func rowSymbol(_ name: String) -> XCUIElement { app.meditationElement("atem.row.\(name).symbol") }
     func rowInfoText(_ name: String) -> XCUIElement { app.meditationElement("atem.row.\(name).infoText") }
+    /// #229 Runde 6 (AC-41): Begruendung (`why`) im Info-Blatt unter "Empfohlene Anwendung".
+    func rowWhyText(_ name: String) -> XCUIElement { app.meditationElement("atem.row.\(name).whyText") }
 
     /// Blaettert, bis `element` existiert und antippbar ist.
     @discardableResult

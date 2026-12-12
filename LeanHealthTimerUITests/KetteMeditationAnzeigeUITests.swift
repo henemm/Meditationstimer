@@ -116,4 +116,29 @@ final class KetteMeditationAnzeigeUITests: KetteMeditationBasis {
         XCTAssertEqual(currentLabel(sectionText), sentence, "Satz unter dem Ring soll der gelieferte sein")
         app.terminate()
     }
+
+    /// Verhalten (#229 Runde 6, AC-41): `zusatz-s4-stille-kurz` Basis und Variante `why` (gleiche itemId, vorher Ruecknahme)
+    /// zeigen im Info-Blatt (`atem.row.<name>.whyText`) jeweils genau die gelieferte Begruendung; beide unterscheiden sich.
+    func testBegruendungImInfoBlatt() throws {
+        let pair = try ChainDelivery("zusatz-s4-stille-kurz.json")
+        let base = try pair.base(), variant = try pair.variant("why")
+        func why(_ item: ChainDelivery.Item) throws -> String {
+            let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? KetteJson)
+            return try XCTUnwrap(root["why"] as? String, "Lieferung ohne why")
+        }
+        let baseWhy = try why(base), variantWhy = try why(variant)
+        XCTAssertNotEqual(baseWhy, variantWhy, "Paar: Variante why traegt dieselbe Begruendung")
+        XCTAssertEqual(base.itemId, variant.itemId, "Paar: Variante why soll dieselbe itemId tragen")
+
+        for (item, expected, what) in [(base, baseWhy, "Basis"), (variant, variantWhy, "Variante why")] {
+            let name = try itemName(item)
+            deliverFresh(item)
+            XCTAssertTrue(scrollTo(rowInfo(name), timeout: 30), "\(what): Info-Knopf atem.row.\(name).info fehlt")
+            rowInfo(name).tap()
+            let text = rowWhyText(name)
+            XCTAssertTrue(text.waitForExistence(timeout: 10), "\(what): Begruendung atem.row.\(name).whyText fehlt im Info-Blatt")
+            XCTAssertEqual(currentLabel(text), expected, "\(what): Info-Blatt soll genau die gelieferte Begruendung zeigen")
+        }
+        app.terminate()
+    }
 }

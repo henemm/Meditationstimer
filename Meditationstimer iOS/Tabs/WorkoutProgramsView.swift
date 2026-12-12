@@ -1570,6 +1570,7 @@ enum WorkoutProgramsView {
                     .tint(.blue)
                     .clipShape(Circle())
                     .accessibilityLabel("Neues Workout-Set hinzufügen")
+                    .accessibilityIdentifier("workout.list.add")  // #229 Runde 6 (AC-43)
                     Spacer()
                 }
                 .frame(minHeight: 70)

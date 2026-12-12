@@ -13,7 +13,7 @@ Stand: `belegt` oder `offen, Runde 7`. Offen darf nur stehen, was AC-47 in #229 
 | `breath.name` | Titel der Zeile in der Liste | `testNameAendernZeigtNeuenTitel` | belegt |
 | `breath.symbol` | Symbol der Zeile | `testSymbolErscheintInDerZeile` | belegt |
 | `breath.description` | Text im Info-Blatt | `testBeschreibungImInfoBlatt` | belegt |
-| `breath.why` | Begründung im Info-Blatt | `testBreathRowHasNoBadgeAndInfoShowsWhy` | belegt |
+| `breath.why` | Begründung im Info-Blatt (Basis und Variante `why` aus `zusatz-s4-stille-kurz`) | `testBegruendungImInfoBlatt`, `testBreathRowHasNoBadgeAndInfoShowsWhy` | belegt |
 | `breath.inhaleSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | belegt |
 | `breath.holdInSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | offen, Runde 7 |
 | `breath.exhaleSeconds` | Dauer der Atemphase und Gesamtdauer (flache Form) | `testFlacheZeitenAendernFlowSpec`, `testFlacheZeitenAendernPhasenzeit` | offen, Runde 7 |

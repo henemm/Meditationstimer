@@ -235,7 +235,8 @@ final class LiveActivityController: ObservableObject {
 #if DEBUG
 /// #247 AC-3: Pruefelement `liveactivity.held` (nur DEBUG, nur mit `enable-testing`). Wert = Zustand, den ActivityKit
 /// wirklich haelt (`Activity<MeditationAttributes>.activities.first?.content.state`), Form
-/// `kind=<stepKind|->|label=<stepLabel|->|paused=<0|1>` oder `none`. Liest alle 0,3 s neu.
+/// `kind=<stepKind|->|label=<stepLabel|->|paused=<0|1>|end=<s>|phaseEnd=<s|->` oder `none`; `end`/`phaseEnd` = ganze Sekunden
+/// von jetzt bis `endDate` bzw. `phaseEndDate` (`-` ohne `phaseEndDate`, #229 Runde 6, AC-40). Liest alle 0,3 s neu.
 struct LiveHeldProbe: ViewModifier {
     @State private var held = "none"
 
@@ -258,7 +259,11 @@ struct LiveHeldProbe: ViewModifier {
 
     static func heldValue() -> String {
         guard let state = Activity<MeditationAttributes>.activities.first?.content.state else { return "none" }
+        let now = Date()
+        let end = Int(state.endDate.timeIntervalSince(now))
+        let phaseEnd = state.phaseEndDate.map { String(Int($0.timeIntervalSince(now))) } ?? "-"
         return "kind=\(state.stepKind ?? "-")|label=\(state.stepLabel ?? "-")|paused=\(state.isPaused ? 1 : 0)"
+            + "|end=\(end)|phaseEnd=\(phaseEnd)"
     }
 }
 

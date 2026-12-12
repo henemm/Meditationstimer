@@ -1,0 +1,7 @@
+│ OK   Ausnahme vorhanden: KetteMeditationHilfe.swift withdraw (Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown))
+│ OK   ClaudeSpeichernUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+│ OK   KetteMeditationHilfe.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+│ ALLE PRÜFUNGEN BESTANDEN
+
+Zusammenfassung (Tests/release/test-229-6-paare.sh, Exit 0): 3 OK, 0 FAIL
+Executed 3 tests, with 0 failures

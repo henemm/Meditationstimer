@@ -1,0 +1,8 @@
+ok   Tabelle DOCS/vertrag/wirkungstabelle.md vorhanden
+ok   geprüfte Angaben: 114 (108 Pfade aus Paaren, 73 Namen aus felder.json, 114 Zeilen)
+     offen (Runde 7): 36: breath.holdInSeconds, breath.exhaleSeconds, breath.holdOutSeconds, breath.endGong, breath.sections[].inhaleSeconds, breath.sections[].exhaleSeconds, breath.sections[].holdInSeconds, program.rounds, program.steps[].workSeconds, program.steps[].restSeconds, program.parts[].steps[].exerciseId, program.parts[].steps[].workSeconds, program.parts[].steps[].restSeconds, program.parts[].steps[].bothSides, exercise.nameEn, exercise.why, challenge.title, challenge.symbol, challenge.stages[].content.goal.minutes, challenge.stages[].content.goal.trackerId, tracker.mode, tracker.dailyGoal, tracker.levels[].icon, tracker.joker, tracker.joker.earnEveryDays, tracker.dayStartHour, tracker.answer.note, tracker.answer.min, tracker.answer.max, tracker.answer.goal.minutes, tracker.answer.goal.trackerId, tracker.rhythm.times, reminder.title, reminder.lookbackHours, reminder.target, reminder.why
+ok   Gegenprobe Zeile fehlt: tracker.levels[].effect: keine Zeile (kommt in einem Paar vor)
+ok   Gegenprobe Testname erfunden: tracker.levels[].effect: Test „testGibtEsNichtErfunden“ gibt es nicht
+ok   Gegenprobe Feld nur in felder.json: nurImVertrag: keine Zeile im Bereich habits (steht in felder.json)
+ok   Gegenprobe offen ohne AC-47: tracker.levels[].effect: offen, steht aber nicht in AC-47
+ALLE PRÜFUNGEN BESTANDEN

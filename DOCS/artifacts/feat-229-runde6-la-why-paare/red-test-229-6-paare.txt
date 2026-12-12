@@ -1,0 +1,11 @@
+│ OK   Ausnahme vorhanden: KetteMeditationHilfe.swift withdraw (Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown))
+│ FAIL ClaudeSpeichernUITests.swift: 4 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+│        ClaudeSpeichernUITests.swift:97 (func deliveryJSON): return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│        ClaudeSpeichernUITests.swift:104 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│        ClaudeSpeichernUITests.swift:396 (func programDelivery): return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│        ClaudeSpeichernUITests.swift:403 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+│ OK   KetteMeditationHilfe.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+│ 1 Prüfung(en) fehlgeschlagen
+
+Zusammenfassung (Tests/release/test-229-6-paare.sh, Exit 1): 2 OK, 1 FAIL
+Executed 3 tests, with 1 failures

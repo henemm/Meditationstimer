@@ -5,7 +5,8 @@
 #
 # Scheitert, wenn in den geprüften UI-Testdateien
 #   (a) `-AppleLanguages` oder `-AppleLocale` vorkommt,
-#   (b) ein Element über ein Text-Prädikat gesucht wird (`label ==`, `label CONTAINS`, `label BEGINSWITH`, `label MATCHES`),
+#   (b) ein Element über ein Text-Prädikat gesucht wird (`label ==`, `label CONTAINS`, `label BEGINSWITH`, `label MATCHES`,
+#       seit #229 Runde 6 auch `label IN`),
 #   (c) ein Element über einen festen Text angesprochen wird (`buttons["…"]`, `staticTexts["…"]`, `textFields["…"]` u. a.
 #       mit einem Literal, das keine Kennung mit Punkt ist, z. B. `workout.training.close`).
 # Erlaubt: Werte aus der Lieferung (Variablen, Interpolation), Ziffern, Kennungen. Kommentarzeilen zählen nicht.
@@ -48,6 +49,8 @@ FILES=(
   AtemLieferungUITests.swift
   LoeschenRueckfrageUITests.swift
   MeditationLieferungUITests.swift
+  # #229 Runde 6 (AC-43): Knöpfe nur über Kennungen
+  ClaudeFelderUITests.swift
 )
 
 # Feste Texte, die keine Sprache haben: Name des SF Symbols am Einstellungen-Knopf
@@ -62,6 +65,16 @@ EXEMPT=(
   "ClaudeKennzeichenUITests.swift:testBreathMinimalDeliveryStillHasInfoButton"
 )
 
+# #229 Runde 6 (AC-43): Stellen mit `label IN`, die vor dieser Runde schon bestanden und erst jetzt erkannt werden; nur diese
+# eine Prüfung (b) mit `label IN` ist für die Methode ausgenommen, alles andere gilt weiter. Datei:Methode:Grund.
+LABEL_IN_EXEMPT=(
+  "ReminderLieferungUITests.swift:deleteReminderViaUI:Löschen beim Wischen ohne Kennung; Runde 7 (#229)"
+  "ReminderLieferungUITests.swift:testDeletingZazenInAppRemovesPlannedRequestWithoutRestart:Löschen im Editor über Text; Runde 7 (#229)"
+  "ReminderLieferungUITests.swift:testPlayedZazenSessionCancelsTodaysNotification:Start-Knopf über Text; Runde 7 (#229)"
+  "ReminderListUITests.swift:deleteReminderViaUI:Löschen beim Wischen ohne Kennung; Runde 7 (#229)"
+  "ReminderListUITests.swift:testChangeKindInEditorDropsOldTarget:Auswahl Workout über Text; Runde 7 (#229)"
+)
+
 fail() { echo "FAIL $1"; FAILED=$((FAILED + 1)); }
 ok() { echo "ok   $1"; }
 
@@ -71,6 +84,14 @@ for entry in "${EXEMPT[@]}"; do
   else fail "Ausnahme $m fehlt in $f (Liste veraltet)"; fi
 done
 
+for entry in "${LABEL_IN_EXEMPT[@]}"; do
+  f="${entry%%:*}"; rest="${entry#*:}"; m="${rest%%:*}"
+  if awk -v m="$m" '/^    [^ \/}]/ { cur = ""; if (match($0, /func [A-Za-z0-9_]+/)) cur = substr($0, RSTART + 5, RLENGTH - 5) }
+       cur == m && $0 !~ /^[ \t]*\/\// && $0 ~ /label IN([^A-Za-z]|$)/ { found = 1 } END { exit found ? 0 : 1 }' "$DIR/$f" 2>/dev/null
+  then ok "label-IN-Ausnahme vorhanden: $f $m (${rest#*:})"
+  else fail "label-IN-Ausnahme $f:$m ohne Treffer (Liste veraltet)"; fi
+done
+
 for f in "${FILES[@]}"; do
   path="$DIR/$f"
   if [ ! -f "$path" ]; then fail "$f fehlt"; continue; fi
@@ -78,8 +99,14 @@ for f in "${FILES[@]}"; do
   for entry in "${EXEMPT[@]}"; do
     [ "${entry%%:*}" = "$f" ] && exempt_methods="$exempt_methods ${entry#*:}"
   done
-  hits="$(awk -v exempt="$exempt_methods" -v symbols="${NO_LANGUAGE[*]}" -v file="$f" '
+  labelin_methods=""
+  for entry in "${LABEL_IN_EXEMPT[@]}"; do
+    rest="${entry#*:}"
+    [ "${entry%%:*}" = "$f" ] && labelin_methods="$labelin_methods ${rest%%:*}"
+  done
+  hits="$(awk -v exempt="$exempt_methods" -v labelin="$labelin_methods" -v symbols="${NO_LANGUAGE[*]}" -v file="$f" '
     BEGIN { n = split(exempt, ex, " "); for (i = 1; i <= n; i++) skip[ex[i]] = 1; cur = ""
+            k = split(labelin, li, " "); for (i = 1; i <= k; i++) skipin[li[i]] = 1
             m = split(symbols, sy, " "); for (i = 1; i <= m; i++) symbol[sy[i]] = 1 }
     # Mitglieder auf Klassenebene (4 Leerzeichen): Methode merken, anderes Mitglied setzt zurück.
     /^    [^ \/}]/ {
@@ -90,7 +117,8 @@ for f in "${FILES[@]}"; do
       if (line ~ /^[ \t]*\/\//) next
       if (cur != "" && (cur in skip)) next
       if (line ~ /-Apple(Languages|Locale)/) { print file ":" NR ": (a) erzwungene Sprache: " line; next }
-      if (line ~ /label (==|CONTAINS|BEGINSWITH|MATCHES|ENDSWITH|LIKE)/) { print file ":" NR ": (b) Text-Praedikat: " line; next }
+      if (cur != "" && (cur in skipin) && line ~ /label IN([^A-Za-z]|$)/ && line !~ /label (==|CONTAINS|BEGINSWITH|MATCHES|ENDSWITH|LIKE)/) next
+      if (line ~ /label (==|CONTAINS|BEGINSWITH|MATCHES|ENDSWITH|LIKE|IN)([^A-Za-z]|$)/) { print file ":" NR ": (b) Text-Praedikat: " line; next }
       rest = line
       while (match(rest, /(buttons|staticTexts|textFields|otherElements|images|cells|switches|alerts|sheets|navigationBars|\.any\))\["[^"]*"\]/)) {
         token = substr(rest, RSTART, RLENGTH)

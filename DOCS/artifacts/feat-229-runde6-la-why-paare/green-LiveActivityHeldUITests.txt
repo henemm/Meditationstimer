@@ -1,0 +1,1084 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Meditationstimer.xcodeproj -scheme "Lean Health Timer" -destination "platform=iOS Simulator,id=4B9CD5EF-B9C3-4234-8AD4-0EB9D2DD6627" -parallel-testing-enabled NO "-only-testing:LeanHealthTimerUITests/LiveActivityHeldUITests"
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'LeanHealthTimerUITests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'LeanHealthTimerTests' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'Lean Health Timer' in project 'Meditationstimer'
+    Target 'Lean Health Timer' in project 'Meditationstimer'
+        ➜ Explicit dependency on target 'MeditationstimerWidgetExtension' in project 'Meditationstimer'
+    Target 'MeditationstimerWidgetExtension' in project 'Meditationstimer' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer iOS/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/xcstringstool compile --dry-run --output-directory /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean Health Timer.build /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer iOS/Localizable.xcstrings
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: a9a92135ecbbb23a43b8291a7fb16f04
+Build description path: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/XCBuildData/a9a92135ecbbb23a43b8291a7fb16f04.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/hem/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-cc78df9d8a9de6526dea716b1c70fd8e.sdkstatcache
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/MeditationstimerWidget/Info.plist (in target 'MeditationstimerWidgetExtension' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/MeditationstimerWidget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/MeditationstimerWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/MeditationstimerWidgetExtension.appex/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Lean\ Health\ Timer.debug.dylib --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer-iOS-Info.plist (in target 'Lean Health Timer' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/Meditationstimer-iOS-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/Lean\ Health\ Timer.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/MeditationstimerWidgetExtension.appex -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/Info.plist
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/empty-LeanHealthTimerTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/LeanHealthTimerTests --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Extensions --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/SwiftUI.framework --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/WidgetKit.framework --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/Lean\ Health\ Timer.app/PlugIns/LeanHealthTimerTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ProcessInfoPlistFile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-infoPlistUtility /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/empty-LeanHealthTimerUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest (in target 'LeanHealthTimerUITests' from project 'Meditationstimer')
+    cd /Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/LeanHealthTimerUITests --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Frameworks --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/PlugIns --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/SystemExtensions --scan-folder /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Products/Debug-iphonesimulator/LeanHealthTimerUITests-Runner.app/PlugIns/LeanHealthTimerUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/Meditationstimer.build/Debug-iphonesimulator/LeanHealthTimerUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/hem/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+2026-12-12 17:24:02.676946+0100 LeanHealthTimerUITests-Runner[60629:185787446] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-12 17:24:04.984.
+Test Suite 'LeanHealthTimerUITests.xctest' started at 2026-12-12 17:24:04.985.
+Test Suite 'LiveActivityHeldUITests' started at 2026-12-12 17:24:04.985.
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' started.
+    t =     0.00s Start Test at 2026-12-12 17:24:04.986
+objc[60629]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.19P9Mo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x104efc310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.19P9Mo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x104f30398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.15s Set Up
+    t =     0.15s Open henemm.Meditationstimer-iOS
+    t =     0.15s     Launch henemm.Meditationstimer-iOS
+2026-12-12 17:24:05.365 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 17:24:05.365 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.22s         Setting up automation session
+    t =     3.42s         Wait for henemm.Meditationstimer-iOS to idle
+    t =     5.36s Waiting 2.0s for "OK" Button to exist
+    t =     6.39s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     6.40s         Checking existence of `"OK" Button`
+    t =     6.63s         Capturing element debug description
+    t =     7.37s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     7.37s         Checking existence of `"OK" Button`
+    t =     7.42s         Capturing element debug description
+    t =     7.42s     Checking existence of `"OK" Button`
+    t =     7.46s Collecting debug information to assist test failure triage
+    t =     7.46s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =     7.53s Waiting 1.0s for "OK" Button to exist
+    t =     8.54s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     8.54s         Checking existence of `"OK" Button`
+    t =     8.54s         Capturing element debug description
+    t =     8.54s     Checking existence of `"OK" Button`
+    t =     9.55s     Checking existence of `"OK" Button` (retry 1)
+    t =    10.55s     Checking existence of `"OK" Button` (retry 2)
+    t =    10.55s Collecting debug information to assist test failure triage
+    t =    10.55s Waiting 1.0s for "OK" Button to exist
+    t =    11.56s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    11.56s         Checking existence of `"OK" Button`
+    t =    11.56s         Capturing element debug description
+    t =    11.56s     Checking existence of `"OK" Button`
+    t =    12.57s     Checking existence of `"OK" Button` (retry 1)
+    t =    13.58s     Checking existence of `"OK" Button` (retry 2)
+    t =    13.58s Collecting debug information to assist test failure triage
+    t =    13.58s Waiting 1.0s for "OK" Button to exist
+    t =    14.59s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    14.59s         Checking existence of `"OK" Button`
+    t =    14.67s         Capturing element debug description
+    t =    14.67s     Checking existence of `"OK" Button`
+    t =    14.68s Collecting debug information to assist test failure triage
+    t =    14.68s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    14.72s Waiting 3.0s for Button (First Match) to exist
+    t =    15.79s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.80s         Checking existence of `Button (First Match)`
+    t =    15.87s         Capturing element debug description
+    t =    16.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.72s         Checking existence of `Button (First Match)`
+    t =    16.80s         Capturing element debug description
+    t =    17.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.73s         Checking existence of `Button (First Match)`
+    t =    17.80s         Capturing element debug description
+    t =    17.80s     Checking existence of `Button (First Match)`
+    t =    17.86s Collecting debug information to assist test failure triage
+    t =    17.86s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    17.92s Waiting 1.0s for Button (First Match) to exist
+    t =    18.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    18.93s         Checking existence of `Button (First Match)`
+    t =    18.93s         Capturing element debug description
+    t =    18.93s     Checking existence of `Button (First Match)`
+    t =    19.94s     Checking existence of `Button (First Match)` (retry 1)
+    t =    20.94s     Checking existence of `Button (First Match)` (retry 2)
+    t =    20.95s Collecting debug information to assist test failure triage
+    t =    20.95s Waiting 1.0s for Button (First Match) to exist
+    t =    21.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    21.96s         Checking existence of `Button (First Match)`
+    t =    21.96s         Capturing element debug description
+    t =    21.96s     Checking existence of `Button (First Match)`
+    t =    22.97s     Checking existence of `Button (First Match)` (retry 1)
+    t =    23.99s     Checking existence of `Button (First Match)` (retry 2)
+    t =    23.99s Collecting debug information to assist test failure triage
+    t =    23.99s Waiting 1.0s for Button (First Match) to exist
+    t =    24.99s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    25.00s         Checking existence of `Button (First Match)`
+    t =    25.02s         Capturing element debug description
+    t =    25.02s     Checking existence of `Button (First Match)`
+    t =    25.04s Collecting debug information to assist test failure triage
+    t =    25.04s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    25.06s Checking existence of `NavigationBar (First Match)`
+    t =    25.11s Waiting 30.0s for TabBar (First Match) to exist
+    t =    26.18s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =    26.18s         Checking existence of `TabBar (First Match)`
+    t =    26.20s Tap Button (Element at index 1)
+    t =    26.20s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    26.20s     Find the Button (Element at index 1)
+    t =    26.24s     Check for interrupting elements affecting "flame" Button
+    t =    26.28s     Synthesize event
+    t =    26.69s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    28.62s Waiting 30.0s for "workout.programRow.Tabata klassisch.start" Any to exist
+    t =    29.66s     Checking `Expect predicate `existsNoRetry == 1` for object "workout.programRow.Tabata klassisch.start" Any`
+    t =    29.66s         Checking existence of `"workout.programRow.Tabata klassisch.start" Any`
+    t =    29.78s Find the "workout.programRow.Tabata klassisch.start" Any
+    t =    29.87s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    29.87s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    29.87s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    32.78s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    32.90s     Synthesize event
+    t =    33.31s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    35.45s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    35.56s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    35.56s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    35.56s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    35.66s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    35.77s     Synthesize event
+    t =    36.19s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    36.85s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    36.95s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.03s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.12s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.21s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.30s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.39s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.48s Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.57s Tap "workout.programRow.Tabata klassisch.start" Button
+    t =    37.57s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    37.57s     Find the "workout.programRow.Tabata klassisch.start" Button
+    t =    37.65s     Check for interrupting elements affecting "workout.programRow.Tabata klassisch.start" Button
+    t =    37.79s     Synthesize event
+    t =    38.08s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    39.10s Checking existence of `Button (First Match)`
+    t =    39.21s Checking existence of `Button (First Match)`
+    t =    39.23s Tap Button (First Match)
+    t =    39.23s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    39.47s     Find the Button (First Match)
+    t =    39.49s     Check for interrupting elements affecting "Erlauben" Button
+    t =    39.62s     Synthesize event
+    t =    39.90s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    40.86s Waiting 2.0s for "OK" Button to exist
+    t =    41.88s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    41.88s         Checking existence of `"OK" Button`
+    t =    42.02s         Capturing element debug description
+    t =    42.87s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    42.87s         Checking existence of `"OK" Button`
+    t =    43.18s         Capturing element debug description
+    t =    43.18s     Checking existence of `"OK" Button`
+    t =    44.11s Collecting debug information to assist test failure triage
+    t =    44.11s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    44.41s Waiting 1.0s for "OK" Button to exist
+    t =    45.42s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    45.42s         Checking existence of `"OK" Button`
+    t =    45.48s         Capturing element debug description
+    t =    45.49s     Checking existence of `"OK" Button`
+    t =    45.50s Collecting debug information to assist test failure triage
+    t =    45.50s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    45.54s Waiting 1.0s for "OK" Button to exist
+    t =    46.54s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    46.54s         Checking existence of `"OK" Button`
+    t =    46.55s         Capturing element debug description
+    t =    46.55s     Checking existence of `"OK" Button`
+    t =    47.55s     Checking existence of `"OK" Button` (retry 1)
+    t =    48.56s     Checking existence of `"OK" Button` (retry 2)
+    t =    48.56s Collecting debug information to assist test failure triage
+    t =    48.56s Waiting 1.0s for "OK" Button to exist
+    t =    49.57s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    49.57s         Checking existence of `"OK" Button`
+    t =    49.59s         Capturing element debug description
+    t =    49.59s     Checking existence of `"OK" Button`
+    t =    49.61s Collecting debug information to assist test failure triage
+    t =    49.61s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    49.63s Waiting 3.0s for Button (First Match) to exist
+    t =    50.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    50.66s         Checking existence of `Button (First Match)`
+    t =    50.79s         Capturing element debug description
+    t =    51.64s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    51.64s         Checking existence of `Button (First Match)`
+    t =    51.77s         Capturing element debug description
+    t =    52.64s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    52.64s         Checking existence of `Button (First Match)`
+    t =    52.78s         Capturing element debug description
+    t =    52.78s     Checking existence of `Button (First Match)`
+    t =    52.90s Collecting debug information to assist test failure triage
+    t =    52.90s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    53.18s Waiting 1.0s for Button (First Match) to exist
+    t =    54.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    54.18s         Checking existence of `Button (First Match)`
+    t =    54.21s         Capturing element debug description
+    t =    54.21s     Checking existence of `Button (First Match)`
+    t =    54.23s Collecting debug information to assist test failure triage
+    t =    54.23s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    54.27s Waiting 1.0s for Button (First Match) to exist
+    t =    55.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    55.27s         Checking existence of `Button (First Match)`
+    t =    55.27s         Capturing element debug description
+    t =    55.27s     Checking existence of `Button (First Match)`
+    t =    56.28s     Checking existence of `Button (First Match)` (retry 1)
+    t =    57.29s     Checking existence of `Button (First Match)` (retry 2)
+    t =    57.29s Collecting debug information to assist test failure triage
+    t =    57.29s Waiting 1.0s for Button (First Match) to exist
+    t =    58.30s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    58.30s         Checking existence of `Button (First Match)`
+    t =    58.31s         Capturing element debug description
+    t =    58.31s     Checking existence of `Button (First Match)`
+    t =    58.33s Collecting debug information to assist test failure triage
+    t =    58.33s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    58.35s Checking existence of `NavigationBar (First Match)`
+    t =    58.39s Checking existence of `Table (First Match)`
+    t =    58.50s Swipe up Table (First Match)
+    t =    58.50s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    58.50s     Find the Table (First Match)
+    t =    58.61s     Check for interrupting elements affecting Table
+    t =    58.74s     Synthesize event
+    t =    59.23s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    59.23s Waiting 2.0s for "OK" Button to exist
+    t =    60.28s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    60.28s         Checking existence of `"OK" Button`
+    t =    60.46s         Capturing element debug description
+    t =    61.24s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    61.24s         Checking existence of `"OK" Button`
+    t =    61.42s         Capturing element debug description
+    t =    61.42s     Checking existence of `"OK" Button`
+    t =    61.57s Collecting debug information to assist test failure triage
+    t =    61.57s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    61.85s Waiting 1.0s for "OK" Button to exist
+    t =    62.86s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    62.86s         Checking existence of `"OK" Button`
+    t =    62.88s         Capturing element debug description
+    t =    62.88s     Checking existence of `"OK" Button`
+    t =    62.90s Collecting debug information to assist test failure triage
+    t =    62.90s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    62.94s Waiting 1.0s for "OK" Button to exist
+    t =    63.94s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    63.95s         Checking existence of `"OK" Button`
+    t =    63.95s         Capturing element debug description
+    t =    63.95s     Checking existence of `"OK" Button`
+    t =    64.95s     Checking existence of `"OK" Button` (retry 1)
+    t =    65.96s     Checking existence of `"OK" Button` (retry 2)
+    t =    65.96s Collecting debug information to assist test failure triage
+    t =    65.96s Waiting 1.0s for "OK" Button to exist
+    t =    66.96s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    66.96s         Checking existence of `"OK" Button`
+    t =    66.98s         Capturing element debug description
+    t =    66.98s     Checking existence of `"OK" Button`
+    t =    66.99s Collecting debug information to assist test failure triage
+    t =    66.99s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    67.01s Waiting 3.0s for Button (First Match) to exist
+    t =    68.03s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    68.03s         Checking existence of `Button (First Match)`
+    t =    68.17s         Capturing element debug description
+    t =    69.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    69.02s         Checking existence of `Button (First Match)`
+    t =    69.16s         Capturing element debug description
+    t =    70.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    70.02s         Checking existence of `Button (First Match)`
+    t =    70.15s         Capturing element debug description
+    t =    70.15s     Checking existence of `Button (First Match)`
+    t =    70.27s Collecting debug information to assist test failure triage
+    t =    70.27s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    70.55s Waiting 1.0s for Button (First Match) to exist
+    t =    71.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    71.56s         Checking existence of `Button (First Match)`
+    t =    71.59s         Capturing element debug description
+    t =    71.59s     Checking existence of `Button (First Match)`
+    t =    71.61s Collecting debug information to assist test failure triage
+    t =    71.61s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    71.65s Waiting 1.0s for Button (First Match) to exist
+    t =    72.65s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    72.65s         Checking existence of `Button (First Match)`
+    t =    72.65s         Capturing element debug description
+    t =    72.65s     Checking existence of `Button (First Match)`
+    t =    73.66s     Checking existence of `Button (First Match)` (retry 1)
+    t =    74.67s     Checking existence of `Button (First Match)` (retry 2)
+    t =    74.67s Collecting debug information to assist test failure triage
+    t =    74.67s Waiting 1.0s for Button (First Match) to exist
+    t =    75.68s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    75.68s         Checking existence of `Button (First Match)`
+    t =    75.71s         Capturing element debug description
+    t =    75.71s     Checking existence of `Button (First Match)`
+    t =    75.72s Collecting debug information to assist test failure triage
+    t =    75.72s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    75.75s Checking existence of `NavigationBar (First Match)`
+    t =    75.79s Checking existence of `Table (First Match)`
+    t =    75.90s Swipe up Table (First Match)
+    t =    75.90s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    75.90s     Find the Table (First Match)
+    t =    76.01s     Check for interrupting elements affecting Table
+    t =    76.14s     Synthesize event
+    t =    76.63s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    76.64s Waiting 2.0s for "OK" Button to exist
+    t =    77.69s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    77.69s         Checking existence of `"OK" Button`
+    t =    77.85s         Capturing element debug description
+    t =    78.64s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    78.64s         Checking existence of `"OK" Button`
+    t =    78.79s         Capturing element debug description
+    t =    78.79s     Checking existence of `"OK" Button`
+    t =    78.94s Collecting debug information to assist test failure triage
+    t =    78.94s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    79.22s Waiting 1.0s for "OK" Button to exist
+    t =    80.22s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    80.22s         Checking existence of `"OK" Button`
+    t =    80.25s         Capturing element debug description
+    t =    80.25s     Checking existence of `"OK" Button`
+    t =    80.27s Collecting debug information to assist test failure triage
+    t =    80.27s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    80.31s Waiting 1.0s for "OK" Button to exist
+    t =    81.31s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    81.31s         Checking existence of `"OK" Button`
+    t =    81.31s         Capturing element debug description
+    t =    81.31s     Checking existence of `"OK" Button`
+    t =    82.32s     Checking existence of `"OK" Button` (retry 1)
+    t =    83.33s     Checking existence of `"OK" Button` (retry 2)
+    t =    83.33s Collecting debug information to assist test failure triage
+    t =    83.34s Waiting 1.0s for "OK" Button to exist
+    t =    84.34s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    84.35s         Checking existence of `"OK" Button`
+    t =    84.37s         Capturing element debug description
+    t =    84.37s     Checking existence of `"OK" Button`
+    t =    84.38s Collecting debug information to assist test failure triage
+    t =    84.38s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    84.41s Waiting 3.0s for Button (First Match) to exist
+    t =    85.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    85.42s         Checking existence of `Button (First Match)`
+    t =    85.55s Find the Button (First Match)
+    t =    85.67s Tap Target Application 'henemm.Meditationstimer-iOS'[0.00, 0.00] -> (201.0, 740.0)
+    t =    85.67s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    85.67s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    85.79s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    85.92s     Synthesize event
+    t =    85.93s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    86.04s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    86.16s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    86.56s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    86.56s Waiting 2.0s for "OK" Button to exist
+    t =    87.59s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    87.59s         Checking existence of `"OK" Button`
+    t =    87.74s Find the "OK" Button
+    t =    87.88s Tap Target Application 'henemm.Meditationstimer-iOS'[0.00, 0.00] -> (201.0, 507.0)
+    t =    87.88s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    87.88s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    87.98s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    88.11s     Synthesize event
+    t =    88.12s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    88.22s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    88.33s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    88.71s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    88.71s Waiting 2.0s for "OK" Button to exist
+    t =    89.73s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    89.73s         Checking existence of `"OK" Button`
+    t =    90.25s Ignoring failure to get hierarchy for remote element in process 61253 (Error getting element frame kAXErrorInvalidUIElement)
+    t =    90.25s         Capturing element debug description
+    t =    90.71s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    90.71s         Checking existence of `"OK" Button`
+    t =    90.85s         Capturing element debug description
+    t =    90.85s     Checking existence of `"OK" Button`
+    t =    90.98s Collecting debug information to assist test failure triage
+    t =    90.98s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    91.23s Waiting 1.0s for "OK" Button to exist
+    t =    92.23s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    92.23s         Checking existence of `"OK" Button`
+    t =    92.24s         Capturing element debug description
+    t =    92.24s     Checking existence of `"OK" Button`
+    t =    92.24s Collecting debug information to assist test failure triage
+    t =    92.24s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    92.24s Waiting 1.0s for "OK" Button to exist
+    t =    93.24s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    93.24s         Checking existence of `"OK" Button`
+    t =    93.25s         Capturing element debug description
+    t =    93.25s     Checking existence of `"OK" Button`
+    t =    94.26s     Checking existence of `"OK" Button` (retry 1)
+    t =    95.27s     Checking existence of `"OK" Button` (retry 2)
+    t =    95.27s Collecting debug information to assist test failure triage
+    t =    95.27s Waiting 1.0s for "OK" Button to exist
+    t =    96.28s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    96.28s         Checking existence of `"OK" Button`
+    t =    96.30s         Capturing element debug description
+    t =    96.30s     Checking existence of `"OK" Button`
+    t =    96.32s Collecting debug information to assist test failure triage
+    t =    96.32s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    96.34s Waiting 3.0s for Button (First Match) to exist
+    t =    97.34s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    97.34s         Checking existence of `Button (First Match)`
+    t =    97.44s         Capturing element debug description
+    t =    98.34s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    98.34s         Checking existence of `Button (First Match)`
+    t =    98.44s         Capturing element debug description
+    t =    99.34s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    99.34s         Checking existence of `Button (First Match)`
+    t =    99.44s         Capturing element debug description
+    t =    99.44s     Checking existence of `Button (First Match)`
+    t =    99.53s Collecting debug information to assist test failure triage
+    t =    99.53s     Requesting snapshot of accessibility hierarchy for app with pid 60719
+    t =    99.77s Waiting 1.0s for Button (First Match) to exist
+    t =   100.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   100.77s         Checking existence of `Button (First Match)`
+    t =   100.77s         Capturing element debug description
+    t =   100.77s     Checking existence of `Button (First Match)`
+    t =   100.78s Collecting debug information to assist test failure triage
+    t =   100.78s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =   100.78s Waiting 1.0s for Button (First Match) to exist
+    t =   101.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   101.78s         Checking existence of `Button (First Match)`
+    t =   101.79s         Capturing element debug description
+    t =   101.79s     Checking existence of `Button (First Match)`
+    t =   102.79s     Checking existence of `Button (First Match)` (retry 1)
+    t =   103.79s     Checking existence of `Button (First Match)` (retry 2)
+    t =   103.80s Collecting debug information to assist test failure triage
+    t =   103.80s Waiting 1.0s for Button (First Match) to exist
+    t =   104.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   104.80s         Checking existence of `Button (First Match)`
+    t =   104.83s         Capturing element debug description
+    t =   104.83s     Checking existence of `Button (First Match)`
+    t =   104.84s Collecting debug information to assist test failure triage
+    t =   104.84s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =   104.87s Checking existence of `NavigationBar (First Match)`
+    t =   104.95s Checking existence of `"workout.training.roundLabel" Any`
+    t =   104.98s Waiting 60.0s for "workout.training.roundLabel" Any to exist
+    t =   106.01s     Checking `Expect predicate `existsNoRetry == 1` for object "workout.training.roundLabel" Any`
+    t =   106.01s         Checking existence of `"workout.training.roundLabel" Any`
+    t =   106.05s Waiting 15.0s for "liveactivity.held" Any to exist
+    t =   107.08s     Checking `Expect predicate `existsNoRetry == 1` for object "liveactivity.held" Any`
+    t =   107.08s         Checking existence of `"liveactivity.held" Any`
+    t =   107.12s Find the "liveactivity.held" Any
+    t =   107.14s Find the "liveactivity.held" Any
+    t =   107.68s Find the "liveactivity.held" Any
+    t =   108.21s Find the "liveactivity.held" Any
+    t =   108.75s Find the "liveactivity.held" Any
+    t =   109.28s Find the "liveactivity.held" Any
+    t =   109.82s Find the "liveactivity.held" Any
+    t =   110.37s Find the "liveactivity.held" Any
+    t =   110.92s Find the "liveactivity.held" Any
+    t =   111.46s Find the "liveactivity.held" Any
+    t =   112.00s Find the "liveactivity.held" Any
+    t =   112.54s Find the "liveactivity.held" Any
+    t =   113.08s Find the "liveactivity.held" Any
+    t =   113.63s Find the "liveactivity.held" Any
+    t =   114.18s Find the "liveactivity.held" Any
+    t =   114.72s Find the "liveactivity.held" Any
+    t =   115.26s Find the "liveactivity.held" Any
+    t =   115.80s Find the "liveactivity.held" Any
+    t =   116.33s Find the "liveactivity.held" Any
+    t =   116.88s Find the "liveactivity.held" Any
+    t =   117.44s Find the "liveactivity.held" Any
+    t =   117.98s Find the "liveactivity.held" Any
+    t =   118.52s Find the "liveactivity.held" Any
+    t =   119.06s Find the "liveactivity.held" Any
+    t =   119.61s Find the "liveactivity.held" Any
+    t =   120.13s Find the "liveactivity.held" Any
+    t =   120.16s Tear Down
+    t =   120.16s     Terminate henemm.Meditationstimer-iOS:60719
+    t =   121.23s     Open henemm.Meditationstimer-iOS
+    t =   121.23s         Launch henemm.Meditationstimer-iOS
+2026-12-12 17:26:06.217 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 17:26:06.217 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   121.45s             Setting up automation session
+    t =   123.26s             Wait for henemm.Meditationstimer-iOS to idle
+    t =   125.06s     Waiting 2.0s for "OK" Button to exist
+    t =   126.09s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =   126.09s             Checking existence of `"OK" Button`
+    t =   126.32s             Capturing element debug description
+    t =   127.06s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =   127.06s             Checking existence of `"OK" Button`
+    t =   127.12s             Capturing element debug description
+    t =   127.12s         Checking existence of `"OK" Button`
+    t =   127.16s     Collecting debug information to assist test failure triage
+    t =   127.16s         Requesting snapshot of accessibility hierarchy for app with pid 62367
+    t =   127.22s     Waiting 1.0s for "OK" Button to exist
+    t =   128.23s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =   128.23s             Checking existence of `"OK" Button`
+    t =   128.23s             Capturing element debug description
+    t =   128.23s         Checking existence of `"OK" Button`
+    t =   128.23s     Collecting debug information to assist test failure triage
+    t =   128.23s         Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =   128.24s     Waiting 1.0s for "OK" Button to exist
+    t =   129.24s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =   129.24s             Checking existence of `"OK" Button`
+    t =   129.24s             Capturing element debug description
+    t =   129.25s         Checking existence of `"OK" Button`
+    t =   130.25s         Checking existence of `"OK" Button` (retry 1)
+    t =   131.26s         Checking existence of `"OK" Button` (retry 2)
+    t =   131.26s     Collecting debug information to assist test failure triage
+    t =   131.27s     Waiting 1.0s for "OK" Button to exist
+    t =   132.27s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =   132.27s             Checking existence of `"OK" Button`
+    t =   132.28s             Capturing element debug description
+    t =   132.28s         Checking existence of `"OK" Button`
+    t =   132.30s     Collecting debug information to assist test failure triage
+    t =   132.30s         Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =   132.32s     Waiting 3.0s for Button (First Match) to exist
+    t =   133.33s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   133.33s             Checking existence of `Button (First Match)`
+    t =   133.40s             Capturing element debug description
+    t =   134.33s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   134.33s             Checking existence of `Button (First Match)`
+    t =   134.40s             Capturing element debug description
+    t =   135.33s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   135.33s             Checking existence of `Button (First Match)`
+    t =   135.40s             Capturing element debug description
+    t =   135.40s         Checking existence of `Button (First Match)`
+    t =   135.46s     Collecting debug information to assist test failure triage
+    t =   135.46s         Requesting snapshot of accessibility hierarchy for app with pid 62367
+    t =   135.52s     Waiting 1.0s for Button (First Match) to exist
+    t =   136.53s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   136.53s             Checking existence of `Button (First Match)`
+    t =   136.53s             Capturing element debug description
+    t =   136.53s         Checking existence of `Button (First Match)`
+    t =   136.54s     Collecting debug information to assist test failure triage
+    t =   136.54s         Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =   136.54s     Waiting 1.0s for Button (First Match) to exist
+    t =   137.54s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   137.55s             Checking existence of `Button (First Match)`
+    t =   137.55s             Capturing element debug description
+    t =   137.55s         Checking existence of `Button (First Match)`
+    t =   138.55s         Checking existence of `Button (First Match)` (retry 1)
+    t =   139.56s         Checking existence of `Button (First Match)` (retry 2)
+    t =   139.56s     Collecting debug information to assist test failure triage
+    t =   139.56s     Waiting 1.0s for Button (First Match) to exist
+    t =   140.57s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   140.57s             Checking existence of `Button (First Match)`
+    t =   140.59s             Capturing element debug description
+    t =   140.60s         Checking existence of `Button (First Match)`
+    t =   140.61s     Collecting debug information to assist test failure triage
+    t =   140.61s         Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =   140.64s     Checking existence of `NavigationBar (First Match)`
+    t =   140.69s     Terminate henemm.Meditationstimer-iOS:62367
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' passed (141.940 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' started.
+    t =     0.00s Start Test at 2026-12-12 17:26:26.928
+    t =     0.01s Set Up
+    t =     0.01s Open henemm.Meditationstimer-iOS
+    t =     0.01s     Launch henemm.Meditationstimer-iOS
+2026-12-12 17:26:26.944 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 17:26:26.944 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.22s         Setting up automation session
+    t =     2.07s         Wait for henemm.Meditationstimer-iOS to idle
+    t =     3.96s Waiting 2.0s for "OK" Button to exist
+    t =     4.99s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     4.99s         Checking existence of `"OK" Button`
+    t =     5.20s         Capturing element debug description
+    t =     5.97s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     5.97s         Checking existence of `"OK" Button`
+    t =     6.02s         Capturing element debug description
+    t =     6.02s     Checking existence of `"OK" Button`
+    t =     6.07s Collecting debug information to assist test failure triage
+    t =     6.07s     Requesting snapshot of accessibility hierarchy for app with pid 62666
+    t =     6.13s Waiting 1.0s for "OK" Button to exist
+    t =     7.14s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     7.14s         Checking existence of `"OK" Button`
+    t =     7.14s         Capturing element debug description
+    t =     7.14s     Checking existence of `"OK" Button`
+    t =     7.14s Collecting debug information to assist test failure triage
+    t =     7.14s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =     7.15s Waiting 1.0s for "OK" Button to exist
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     8.15s         Checking existence of `"OK" Button`
+    t =     8.15s         Capturing element debug description
+    t =     8.15s     Checking existence of `"OK" Button`
+    t =     9.15s     Checking existence of `"OK" Button` (retry 1)
+    t =    10.16s     Checking existence of `"OK" Button` (retry 2)
+    t =    10.16s Collecting debug information to assist test failure triage
+    t =    10.16s Waiting 1.0s for "OK" Button to exist
+    t =    11.17s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    11.17s         Checking existence of `"OK" Button`
+    t =    11.20s         Capturing element debug description
+    t =    11.20s     Checking existence of `"OK" Button`
+    t =    11.22s Collecting debug information to assist test failure triage
+    t =    11.22s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    11.24s Waiting 3.0s for Button (First Match) to exist
+    t =    12.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    12.25s         Checking existence of `Button (First Match)`
+    t =    12.35s         Capturing element debug description
+    t =    13.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.25s         Checking existence of `Button (First Match)`
+    t =    13.35s         Capturing element debug description
+    t =    14.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.25s         Checking existence of `Button (First Match)`
+    t =    14.34s         Capturing element debug description
+    t =    14.34s     Checking existence of `Button (First Match)`
+    t =    14.41s Collecting debug information to assist test failure triage
+    t =    14.41s     Requesting snapshot of accessibility hierarchy for app with pid 62666
+    t =    14.47s Waiting 1.0s for Button (First Match) to exist
+    t =    15.48s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.48s         Checking existence of `Button (First Match)`
+    t =    15.49s         Capturing element debug description
+    t =    15.49s     Checking existence of `Button (First Match)`
+    t =    15.49s Collecting debug information to assist test failure triage
+    t =    15.49s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    15.50s Waiting 1.0s for Button (First Match) to exist
+    t =    16.50s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.50s         Checking existence of `Button (First Match)`
+    t =    16.50s         Capturing element debug description
+    t =    16.50s     Checking existence of `Button (First Match)`
+    t =    17.51s     Checking existence of `Button (First Match)` (retry 1)
+    t =    18.52s     Checking existence of `Button (First Match)` (retry 2)
+    t =    18.52s Collecting debug information to assist test failure triage
+    t =    18.52s Waiting 1.0s for Button (First Match) to exist
+    t =    19.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    19.52s         Checking existence of `Button (First Match)`
+    t =    19.54s         Capturing element debug description
+    t =    19.54s     Checking existence of `Button (First Match)`
+    t =    19.56s Collecting debug information to assist test failure triage
+    t =    19.56s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    19.58s Checking existence of `NavigationBar (First Match)`
+    t =    19.64s Waiting 30.0s for TabBar (First Match) to exist
+    t =    20.65s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =    20.65s         Checking existence of `TabBar (First Match)`
+    t =    20.68s Tap Button (Element at index 0)
+    t =    20.68s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    20.68s     Find the Button (Element at index 0)
+    t =    20.72s     Check for interrupting elements affecting "figure.mind.and.body" Button
+    t =    20.76s     Synthesize event
+    t =    21.05s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    22.73s Waiting 30.0s for "atem.row.Wim-Hof-Runden.start" Any to exist
+    t =    23.75s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.row.Wim-Hof-Runden.start" Any`
+    t =    23.75s         Checking existence of `"atem.row.Wim-Hof-Runden.start" Any`
+    t =    23.86s Find the "atem.row.Wim-Hof-Runden.start" Any
+    t =    23.96s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    23.96s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    23.96s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    23.99s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    24.03s     Synthesize event
+    t =    24.45s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    26.55s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    26.68s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    26.68s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    26.68s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    26.71s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    26.74s     Synthesize event
+    t =    27.17s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    29.27s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.38s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.48s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.58s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.68s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.78s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.88s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    29.98s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    30.08s Find the "atem.row.Wim-Hof-Runden.start" Button
+    t =    30.17s Tap Target Application 'henemm.Meditationstimer-iOS'[0.00, 0.00] -> (338.0, 533.0)
+    t =    30.17s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    30.17s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    30.20s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    30.24s     Synthesize event
+    t =    30.24s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    30.27s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    30.30s         Find the Target Application 'henemm.Meditationstimer-iOS'
+<unknown>:0: warning: -[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    30.61s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    30.74s Checking existence of `Button (First Match)`
+    t =    30.80s Checking existence of `Button (First Match)`
+    t =    30.86s Waiting 0.3s for Button (First Match) to exist
+    t =    31.17s     Checking existence of `Button (First Match)`
+    t =    31.22s Collecting debug information to assist test failure triage
+    t =    31.22s     Requesting snapshot of accessibility hierarchy for app with pid 62666
+    t =    31.28s Checking existence of `Button (First Match)`
+    t =    31.32s Checking existence of `Button (First Match)`
+    t =    31.37s Waiting 0.3s for Button (First Match) to exist
+    t =    31.68s     Checking existence of `Button (First Match)`
+    t =    31.73s Collecting debug information to assist test failure triage
+    t =    31.73s     Requesting snapshot of accessibility hierarchy for app with pid 62666
+    t =    31.79s Checking existence of `Button (First Match)`
+    t =    31.84s Checking existence of `Button (First Match)`
+    t =    31.89s Waiting 0.3s for Button (First Match) to exist
+    t =    32.19s     Checking existence of `Button (First Match)`
+    t =    32.25s Collecting debug information to assist test failure triage
+    t =    32.25s     Requesting snapshot of accessibility hierarchy for app with pid 62666
+    t =    32.30s Checking existence of `Button (First Match)`
+    t =    32.34s Checking existence of `Button (First Match)`
+    t =    32.39s Waiting 0.3s for Button (First Match) to exist
+<unknown>:0: warning: -[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende] : This method can lead to UI unresponsiveness if called on the main thread while the audio session is active.
+    t =    32.69s     Checking existence of `Button (First Match)`
+    t =    32.74s Collecting debug information to assist test failure triage
+    t =    32.74s     Requesting snapshot of accessibility hierarchy for app with pid 62666
+    t =    32.79s Checking existence of `"atem.session.liveStep" Any`
+    t =    32.82s Waiting 30.0s for "atem.session.liveStep" Any to exist
+    t =    33.87s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.liveStep" Any`
+    t =    33.87s         Checking existence of `"atem.session.liveStep" Any`
+    t =    33.91s Waiting 15.0s for "liveactivity.held" Any to exist
+    t =    34.95s     Checking `Expect predicate `existsNoRetry == 1` for object "liveactivity.held" Any`
+    t =    34.95s         Checking existence of `"liveactivity.held" Any`
+    t =    34.99s Find the "liveactivity.held" Any
+    t =    35.02s Tear Down
+    t =    35.02s     Terminate henemm.Meditationstimer-iOS:62666
+    t =    36.08s     Open henemm.Meditationstimer-iOS
+    t =    36.08s         Launch henemm.Meditationstimer-iOS
+2026-12-12 17:27:03.023 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 17:27:03.023 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    36.31s             Setting up automation session
+    t =    38.16s             Wait for henemm.Meditationstimer-iOS to idle
+    t =    39.97s     Waiting 2.0s for "OK" Button to exist
+    t =    41.00s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    41.00s             Checking existence of `"OK" Button`
+    t =    41.24s             Capturing element debug description
+    t =    41.97s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    41.97s             Checking existence of `"OK" Button`
+    t =    42.03s             Capturing element debug description
+    t =    42.03s         Checking existence of `"OK" Button`
+    t =    42.07s     Collecting debug information to assist test failure triage
+    t =    42.07s         Requesting snapshot of accessibility hierarchy for app with pid 63129
+    t =    42.13s     Waiting 1.0s for "OK" Button to exist
+    t =    43.14s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    43.14s             Checking existence of `"OK" Button`
+    t =    43.14s             Capturing element debug description
+    t =    43.14s         Checking existence of `"OK" Button`
+    t =    43.15s     Collecting debug information to assist test failure triage
+    t =    43.15s         Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    43.15s     Waiting 1.0s for "OK" Button to exist
+    t =    44.16s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    44.16s             Checking existence of `"OK" Button`
+    t =    44.16s             Capturing element debug description
+    t =    44.16s         Checking existence of `"OK" Button`
+    t =    45.17s         Checking existence of `"OK" Button` (retry 1)
+    t =    46.17s         Checking existence of `"OK" Button` (retry 2)
+    t =    46.18s     Collecting debug information to assist test failure triage
+    t =    46.18s     Waiting 1.0s for "OK" Button to exist
+    t =    47.19s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    47.19s             Checking existence of `"OK" Button`
+    t =    47.20s             Capturing element debug description
+    t =    47.20s         Checking existence of `"OK" Button`
+    t =    47.21s     Collecting debug information to assist test failure triage
+    t =    47.21s         Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    47.24s     Waiting 3.0s for Button (First Match) to exist
+    t =    48.27s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    48.27s             Checking existence of `Button (First Match)`
+    t =    48.34s             Capturing element debug description
+    t =    49.27s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    49.28s             Checking existence of `Button (First Match)`
+    t =    49.34s             Capturing element debug description
+    t =    50.24s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    50.24s             Checking existence of `Button (First Match)`
+    t =    50.32s             Capturing element debug description
+    t =    50.32s         Checking existence of `Button (First Match)`
+    t =    50.37s     Collecting debug information to assist test failure triage
+    t =    50.38s         Requesting snapshot of accessibility hierarchy for app with pid 63129
+    t =    50.44s     Waiting 1.0s for Button (First Match) to exist
+    t =    51.44s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    51.44s             Checking existence of `Button (First Match)`
+    t =    51.45s             Capturing element debug description
+    t =    51.45s         Checking existence of `Button (First Match)`
+    t =    51.46s     Collecting debug information to assist test failure triage
+    t =    51.46s         Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    51.46s     Waiting 1.0s for Button (First Match) to exist
+    t =    52.47s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    52.47s             Checking existence of `Button (First Match)`
+    t =    52.47s             Capturing element debug description
+    t =    52.47s         Checking existence of `Button (First Match)`
+    t =    53.48s         Checking existence of `Button (First Match)` (retry 1)
+    t =    54.48s         Checking existence of `Button (First Match)` (retry 2)
+    t =    54.48s     Collecting debug information to assist test failure triage
+    t =    54.49s     Waiting 1.0s for Button (First Match) to exist
+    t =    55.50s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    55.50s             Checking existence of `Button (First Match)`
+    t =    55.53s             Capturing element debug description
+    t =    55.53s         Checking existence of `Button (First Match)`
+    t =    55.54s     Collecting debug information to assist test failure triage
+    t =    55.54s         Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    55.57s     Checking existence of `NavigationBar (First Match)`
+    t =    55.62s     Terminate henemm.Meditationstimer-iOS:63129
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' passed (56.790 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' started.
+    t =     0.00s Start Test at 2026-12-12 17:27:23.719
+    t =     0.01s Set Up
+    t =     0.02s Open henemm.Meditationstimer-iOS
+    t =     0.02s     Launch henemm.Meditationstimer-iOS
+2026-12-12 17:27:23.737 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 17:27:23.737 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.23s         Setting up automation session
+    t =     2.02s         Wait for henemm.Meditationstimer-iOS to idle
+    t =     3.87s Waiting 2.0s for "OK" Button to exist
+    t =     4.88s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     4.88s         Checking existence of `"OK" Button`
+    t =     5.10s         Capturing element debug description
+    t =     5.88s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     5.88s         Checking existence of `"OK" Button`
+    t =     5.93s         Capturing element debug description
+    t =     5.93s     Checking existence of `"OK" Button`
+    t =     5.98s Collecting debug information to assist test failure triage
+    t =     5.98s     Requesting snapshot of accessibility hierarchy for app with pid 63394
+    t =     6.04s Waiting 1.0s for "OK" Button to exist
+    t =     7.05s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     7.05s         Checking existence of `"OK" Button`
+    t =     7.06s         Capturing element debug description
+    t =     7.06s     Checking existence of `"OK" Button`
+    t =     7.06s Collecting debug information to assist test failure triage
+    t =     7.06s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =     7.07s Waiting 1.0s for "OK" Button to exist
+    t =     8.08s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =     8.08s         Checking existence of `"OK" Button`
+    t =     8.08s         Capturing element debug description
+    t =     8.08s     Checking existence of `"OK" Button`
+    t =     9.09s     Checking existence of `"OK" Button` (retry 1)
+    t =    10.10s     Checking existence of `"OK" Button` (retry 2)
+    t =    10.10s Collecting debug information to assist test failure triage
+    t =    10.10s Waiting 1.0s for "OK" Button to exist
+    t =    11.11s     Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    11.11s         Checking existence of `"OK" Button`
+    t =    11.14s         Capturing element debug description
+    t =    11.14s     Checking existence of `"OK" Button`
+    t =    11.15s Collecting debug information to assist test failure triage
+    t =    11.15s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    11.18s Waiting 3.0s for Button (First Match) to exist
+    t =    12.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    12.21s         Checking existence of `Button (First Match)`
+    t =    12.29s         Capturing element debug description
+    t =    13.21s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.21s         Checking existence of `Button (First Match)`
+    t =    13.29s         Capturing element debug description
+    t =    14.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.18s         Checking existence of `Button (First Match)`
+    t =    14.25s         Capturing element debug description
+    t =    14.25s     Checking existence of `Button (First Match)`
+    t =    14.31s Collecting debug information to assist test failure triage
+    t =    14.31s     Requesting snapshot of accessibility hierarchy for app with pid 63394
+    t =    14.38s Waiting 1.0s for Button (First Match) to exist
+    t =    15.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.38s         Checking existence of `Button (First Match)`
+    t =    15.39s         Capturing element debug description
+    t =    15.39s     Checking existence of `Button (First Match)`
+    t =    15.39s Collecting debug information to assist test failure triage
+    t =    15.39s     Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    15.40s Waiting 1.0s for Button (First Match) to exist
+    t =    16.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.40s         Checking existence of `Button (First Match)`
+    t =    16.40s         Capturing element debug description
+    t =    16.40s     Checking existence of `Button (First Match)`
+    t =    17.41s     Checking existence of `Button (First Match)` (retry 1)
+    t =    18.42s     Checking existence of `Button (First Match)` (retry 2)
+    t =    18.42s Collecting debug information to assist test failure triage
+    t =    18.42s Waiting 1.0s for Button (First Match) to exist
+    t =    19.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    19.42s         Checking existence of `Button (First Match)`
+    t =    19.46s         Capturing element debug description
+    t =    19.46s     Checking existence of `Button (First Match)`
+    t =    19.48s Collecting debug information to assist test failure triage
+    t =    19.48s     Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    19.51s Checking existence of `NavigationBar (First Match)`
+    t =    19.57s Waiting 30.0s for TabBar (First Match) to exist
+    t =    20.60s     Checking `Expect predicate `existsNoRetry == 1` for object TabBar (First Match)`
+    t =    20.60s         Checking existence of `TabBar (First Match)`
+    t =    20.63s Tap Button (Element at index 0)
+    t =    20.63s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    20.63s     Find the Button (Element at index 0)
+    t =    20.67s     Check for interrupting elements affecting "figure.mind.and.body" Button
+    t =    20.70s     Synthesize event
+    t =    20.99s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    22.69s Waiting 30.0s for "atem.row.Kurze Stille.start" Any to exist
+    t =    23.73s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.row.Kurze Stille.start" Any`
+    t =    23.73s         Checking existence of `"atem.row.Kurze Stille.start" Any`
+    t =    23.83s Find the "atem.row.Kurze Stille.start" Any
+    t =    23.94s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    23.94s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    23.94s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    23.97s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    24.00s     Synthesize event
+    t =    24.43s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    26.53s Find the "atem.row.Kurze Stille.start" Button
+    t =    26.64s Swipe up Target Application 'henemm.Meditationstimer-iOS'
+    t =    26.64s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    26.64s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    26.67s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    26.71s     Synthesize event
+    t =    27.13s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    29.23s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.34s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.44s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.53s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.63s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.73s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.82s Find the "atem.row.Kurze Stille.start" Button
+    t =    29.92s Find the "atem.row.Kurze Stille.start" Button
+    t =    30.02s Find the "atem.row.Kurze Stille.start" Button
+    t =    30.11s Tap Target Application 'henemm.Meditationstimer-iOS'[0.00, 0.00] -> (338.0, 533.0)
+    t =    30.11s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    30.11s     Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    30.14s     Check for interrupting elements affecting "Healthy Habits" Application
+    t =    30.17s     Synthesize event
+    t =    30.17s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    30.20s         Find the Target Application 'henemm.Meditationstimer-iOS'
+    t =    30.23s         Find the Target Application 'henemm.Meditationstimer-iOS'
+<unknown>:0: warning: -[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    30.55s     Wait for henemm.Meditationstimer-iOS to idle
+    t =    30.58s Checking existence of `Button (First Match)`
+    t =    30.64s Checking existence of `Button (First Match)`
+    t =    30.69s Waiting 0.3s for Button (First Match) to exist
+    t =    31.01s     Checking existence of `Button (First Match)`
+    t =    31.05s Collecting debug information to assist test failure triage
+    t =    31.05s     Requesting snapshot of accessibility hierarchy for app with pid 63394
+    t =    31.11s Checking existence of `Button (First Match)`
+    t =    31.15s Checking existence of `Button (First Match)`
+    t =    31.20s Waiting 0.3s for Button (First Match) to exist
+    t =    31.50s     Checking existence of `Button (First Match)`
+    t =    31.57s Collecting debug information to assist test failure triage
+    t =    31.57s     Requesting snapshot of accessibility hierarchy for app with pid 63394
+    t =    31.62s Checking existence of `Button (First Match)`
+    t =    31.66s Checking existence of `Button (First Match)`
+    t =    31.71s Waiting 0.3s for Button (First Match) to exist
+    t =    32.01s     Checking existence of `Button (First Match)`
+    t =    32.07s Collecting debug information to assist test failure triage
+    t =    32.07s     Requesting snapshot of accessibility hierarchy for app with pid 63394
+    t =    32.12s Checking existence of `Button (First Match)`
+    t =    32.17s Checking existence of `Button (First Match)`
+    t =    32.21s Waiting 0.3s for Button (First Match) to exist
+    t =    32.51s     Checking existence of `Button (First Match)`
+    t =    32.56s Collecting debug information to assist test failure triage
+    t =    32.56s     Requesting snapshot of accessibility hierarchy for app with pid 63394
+    t =    32.62s Checking existence of `"atem.session.liveStep" Any`
+    t =    32.64s Waiting 30.0s for "atem.session.liveStep" Any to exist
+    t =    33.68s     Checking `Expect predicate `existsNoRetry == 1` for object "atem.session.liveStep" Any`
+    t =    33.68s         Checking existence of `"atem.session.liveStep" Any`
+    t =    33.72s Waiting 15.0s for "liveactivity.held" Any to exist
+    t =    34.76s     Checking `Expect predicate `existsNoRetry == 1` for object "liveactivity.held" Any`
+    t =    34.76s         Checking existence of `"liveactivity.held" Any`
+    t =    34.79s Find the "liveactivity.held" Any
+    t =    34.82s Tear Down
+    t =    34.82s     Terminate henemm.Meditationstimer-iOS:63394
+    t =    35.88s     Open henemm.Meditationstimer-iOS
+    t =    35.88s         Launch henemm.Meditationstimer-iOS
+2026-12-12 17:27:59.602 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-12 17:27:59.602 xcodebuild[60421:185785865] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    36.09s             Setting up automation session
+    t =    38.01s             Wait for henemm.Meditationstimer-iOS to idle
+    t =    39.86s     Waiting 2.0s for "OK" Button to exist
+    t =    40.88s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    40.88s             Checking existence of `"OK" Button`
+    t =    41.12s             Capturing element debug description
+    t =    41.86s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    41.86s             Checking existence of `"OK" Button`
+    t =    41.91s             Capturing element debug description
+    t =    41.91s         Checking existence of `"OK" Button`
+    t =    41.95s     Collecting debug information to assist test failure triage
+    t =    41.95s         Requesting snapshot of accessibility hierarchy for app with pid 63881
+    t =    42.01s     Waiting 1.0s for "OK" Button to exist
+    t =    43.01s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    43.01s             Checking existence of `"OK" Button`
+    t =    43.02s             Capturing element debug description
+    t =    43.02s         Checking existence of `"OK" Button`
+    t =    43.02s     Collecting debug information to assist test failure triage
+    t =    43.02s         Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    43.03s     Waiting 1.0s for "OK" Button to exist
+    t =    44.03s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    44.03s             Checking existence of `"OK" Button`
+    t =    44.03s             Capturing element debug description
+    t =    44.04s         Checking existence of `"OK" Button`
+    t =    45.04s         Checking existence of `"OK" Button` (retry 1)
+    t =    46.05s         Checking existence of `"OK" Button` (retry 2)
+    t =    46.05s     Collecting debug information to assist test failure triage
+    t =    46.05s     Waiting 1.0s for "OK" Button to exist
+    t =    47.06s         Checking `Expect predicate `existsNoRetry == 1` for object "OK" Button`
+    t =    47.06s             Checking existence of `"OK" Button`
+    t =    47.08s             Capturing element debug description
+    t =    47.08s         Checking existence of `"OK" Button`
+    t =    47.10s     Collecting debug information to assist test failure triage
+    t =    47.10s         Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    47.12s     Waiting 3.0s for Button (First Match) to exist
+    t =    48.16s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    48.16s             Checking existence of `Button (First Match)`
+    t =    48.23s             Capturing element debug description
+    t =    49.17s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    49.17s             Checking existence of `Button (First Match)`
+    t =    49.28s             Capturing element debug description
+    t =    50.13s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    50.13s             Checking existence of `Button (First Match)`
+    t =    50.19s             Capturing element debug description
+    t =    50.19s         Checking existence of `Button (First Match)`
+    t =    50.25s     Collecting debug information to assist test failure triage
+    t =    50.25s         Requesting snapshot of accessibility hierarchy for app with pid 63881
+    t =    50.31s     Waiting 1.0s for Button (First Match) to exist
+    t =    51.32s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    51.32s             Checking existence of `Button (First Match)`
+    t =    51.32s             Capturing element debug description
+    t =    51.32s         Checking existence of `Button (First Match)`
+    t =    51.33s     Collecting debug information to assist test failure triage
+    t =    51.33s         Requesting snapshot of accessibility hierarchy for app with pid 61253
+    t =    51.33s     Waiting 1.0s for Button (First Match) to exist
+    t =    52.33s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    52.33s             Checking existence of `Button (First Match)`
+    t =    52.33s             Capturing element debug description
+    t =    52.33s         Checking existence of `Button (First Match)`
+    t =    53.34s         Checking existence of `Button (First Match)` (retry 1)
+    t =    54.34s         Checking existence of `Button (First Match)` (retry 2)
+    t =    54.34s     Collecting debug information to assist test failure triage
+    t =    54.35s     Waiting 1.0s for Button (First Match) to exist
+    t =    55.35s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    55.35s             Checking existence of `Button (First Match)`
+    t =    55.38s             Capturing element debug description
+    t =    55.38s         Checking existence of `Button (First Match)`
+    t =    55.39s     Collecting debug information to assist test failure triage
+    t =    55.40s         Requesting snapshot of accessibility hierarchy for app with pid 59537
+    t =    55.42s     Checking existence of `NavigationBar (First Match)`
+    t =    55.47s     Terminate henemm.Meditationstimer-iOS:63881
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' passed (56.643 seconds).
+Test Suite 'LiveActivityHeldUITests' passed at 2026-12-12 17:28:20.362.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 255.374 (255.378) seconds
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 17:28:20.363.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 255.374 (255.378) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 17:28:20.364.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 255.374 (255.379) seconds
+2026-12-12 17:28:36.865 xcodebuild[60421:185785865] [MT] IDETestOperationsObserverDebug: 280.247 elapsed -- Testing started completed.
+2026-12-12 17:28:36.865 xcodebuild[60421:185785865] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 17:28:36.865 xcodebuild[60421:185785865] [MT] IDETestOperationsObserverDebug: 280.247 sec, +280.247 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Logs/Test/Test-Lean Health Timer-2026.12.12_17-23-53-+0100.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
