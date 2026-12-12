@@ -1,0 +1,352 @@
+Postgres on 127.0.0.1:63737, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.g7vEIjkrwj
+✔ Goldendateien der App sind vorhanden und Fassung 2 (4.241791ms)
+✔ Dienst nimmt empty.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (3.641917ms)
+✔ Dienst nimmt full.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.800042ms)
+✔ Dienst nimmt limits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (2.107459ms)
+✔ Dienst nimmt habits.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.749458ms)
+✔ Dienst nimmt habits-defekt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.25425ms)
+✔ Dienst nimmt habits-geaendert.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.285666ms)
+✔ Dienst nimmt habits-stufenplaene.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (1.115792ms)
+✔ Dienst nimmt habits-gekuerzt.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.25ms)
+✔ Dienst nimmt habits-gekuerzt-ab-tag.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.59725ms)
+✔ Dienst nimmt habits-gekuerzt-ohne-tage.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.57225ms)
+✖ Dienst nimmt habits-beendet.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.618042ms)
+✔ Dienst lehnt veränderte Kopien von full.json je mit Begründung ab (1.497417ms)
+✖ ended: Kontrolle, ein beendeter Plan mit gültigem ended wird angenommen (1.806208ms)
+✖ ended vor startDate wird mit Pfad abgelehnt (0.221292ms)
+✖ ended nach UTC-Tag von generatedAt + 1 wird mit Pfad abgelehnt; genau + 1 und der Starttag selbst sind gültig (0.088459ms)
+✖ Tage nach ended werden mit Pfad abgelehnt (0.074333ms)
+✖ ended, das kein Datum JJJJ-MM-TT ist, wird abgelehnt (0.068041ms)
+✔ Alte Abschriften ohne ended bleiben gültig (Gegenprobe) (1.592167ms)
+✖ history: ended wird unverändert gezeigt, completed ist falsch und day rechnet mit ended statt mit heute (0.142708ms)
+✔ history: Gegenprobe, derselbe Plan ohne ended ist heute abgeschlossen und trägt kein ended (2.012709ms)
+✖ history: war der Plan am Tag des Beendens schon abgeschlossen (letzter Tag erledigt), bleibt completed wahr (0.136959ms)
+✖ history: goalsMissing rechnet mit min(heute, ended): vor dem Beenden nicht begonnene Ziel-Stufe ist notStarted, nicht unknown (0.107208ms)
+✖ Beschreibung von history nennt ended und was es für Claude heißt (85.966666ms)
+2026-12-12T01:27:50.279Z listening
+2026-12-12T01:27:50.308Z migrated
+✖ habits-beendet.json: über die echte Route angenommen, history zeigt den beendeten Plan mit ended, completed falsch und eingefrorenem Stand (126.93825ms)
+2026-12-12T01:27:50.260Z listening
+2026-12-12T01:27:50.279Z migrated
+✖ Störschalter: an = Abschriften bekommen 503 und werden gezählt, aus = angenommen (384.558291ms)
+2026-12-12T01:27:50.346Z listening
+2026-12-12T01:27:50.360Z migrated
+✖ Störschalter: betrifft nur Abschriften, nicht /health, nicht den Rückblick; falsche Methode und falscher Inhalt werden abgewiesen (62.947333ms)
+✔ v2-Beispiele: es gibt gültige und ungültige Dateien (28.292792ms)
+✖ v2-Beispiele: checkTranscript nimmt genau an, was expected.accepted erlaubt (9.891709ms)
+✔ v1-Beispiele: bleiben wie bisher (gültige angenommen, ungültige abgelehnt) (5.039084ms)
+✔ Ablage v2: wird gespeichert und unverändert zurückgelesen (44.686666ms)
+✔ Ablage: Fassung 2 löst Fassung 1 ab, wenn generatedAt neuer ist (25.253375ms)
+✔ Ablage: Fassung 1 löst Fassung 2 ab, wenn generatedAt neuer ist (46.400208ms)
+✔ Ablage: ältere Fassung 1 ersetzt keine neuere Fassung 2 (stale) (25.84775ms)
+✔ Datenschutz DB: history ist in Fassung 2 erlaubt, in Fassung 1 nicht (26.167667ms)
+✔ Datenschutz DB: trackers als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (23.250375ms)
+✔ Datenschutz DB: reminders als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (27.052958ms)
+✔ Datenschutz DB: challenges als oberstes Feld ist in Fassung 2 erlaubt, in Fassung 1 nicht (23514) (30.673416ms)
+✔ Kalenderdatum: generatedAt 30. Februar 2026 wird in Fassung 1 und 2 abgelehnt (0.5ms)
+✔ Kalenderdatum: generatedAt 29. Februar 2027 (kein Schaltjahr) wird in Fassung 1 und 2 abgelehnt (0.185833ms)
+✔ Kalenderdatum: Gegenprobe, 29. Februar 2028 (Schaltjahr) bleibt als generatedAt gültig (0.121875ms)
+✔ Kalenderdatum: startedAt am 31. April wird in Fassung 2 abgelehnt (0.104417ms)
+✔ Kalenderdatum: deliveredAt am 30. Februar an einem Claude-Baustein wird in Fassung 1 abgelehnt (0.47025ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 29
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 586.911125
+
+✖ failing tests:
+
+test at test/app-generated.test.ts:29:3
+✖ Dienst nimmt habits-beendet.json an (Schema, Zeitfenster, Bausteinbezug, current <= longest) (0.618042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/app-generated.test.ts:32:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:55:1
+✖ ended: Kontrolle, ein beendeter Plan mit gültigem ended wird angenommen (1.806208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:56:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:68:1
+✖ ended vor startDate wird mit Pfad abgelehnt (0.221292ms)
+  AssertionError [ERR_ASSERTION]: Kontrolle mit gültigem ended wird noch nicht angenommen
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at lehntAb (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:62:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:69:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:72:1
+✖ ended nach UTC-Tag von generatedAt + 1 wird mit Pfad abgelehnt; genau + 1 und der Starttag selbst sind gültig (0.088459ms)
+  AssertionError [ERR_ASSERTION]: Kontrolle mit gültigem ended wird noch nicht angenommen
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at lehntAb (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:62:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:73:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:78:1
+✖ Tage nach ended werden mit Pfad abgelehnt (0.074333ms)
+  AssertionError [ERR_ASSERTION]: Kontrolle mit gültigem ended wird noch nicht angenommen
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at lehntAb (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:62:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:79:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:82:1
+✖ ended, das kein Datum JJJJ-MM-TT ist, wird abgelehnt (0.068041ms)
+  AssertionError [ERR_ASSERTION]: Kontrolle mit gültigem ended wird noch nicht angenommen
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at lehntAb (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:62:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:83:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:93:1
+✖ history: ended wird unverändert gezeigt, completed ist falsch und day rechnet mit ended statt mit heute (0.142708ms)
+  AssertionError [ERR_ASSERTION]: Testaufbau muss gültig sein
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at row (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:44:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:94:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:106:1
+✖ history: war der Plan am Tag des Beendens schon abgeschlossen (letzter Tag erledigt), bleibt completed wahr (0.136959ms)
+  AssertionError [ERR_ASSERTION]: Testaufbau muss gültig sein
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at row (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:44:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:108:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:113:1
+✖ history: goalsMissing rechnet mit min(heute, ended): vor dem Beenden nicht begonnene Ziel-Stufe ist notStarted, nicht unknown (0.107208ms)
+  AssertionError [ERR_ASSERTION]: Testaufbau muss gültig sein
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at row (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:44:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:115:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:124:1
+✖ Beschreibung von history nennt ended und was es für Claude heißt (85.966666ms)
+  AssertionError [ERR_ASSERTION]: Beschreibung von history nennt `ended` nicht
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:129:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/beendet-d5.test.ts:152:1
+✖ habits-beendet.json: über die echte Route angenommen, history zeigt den beendeten Plan mit ended, completed falsch und eingefrorenem Stand (126.93825ms)
+  AssertionError [ERR_ASSERTION]: Dienst nimmt die Abschrift mit ended an
+  
+  400 !== 204
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/beendet-d5.test.ts:168:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 204,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kettendienst-stoerung.test.ts:53:1
+✖ Störschalter: an = Abschriften bekommen 503 und werden gezählt, aus = angenommen (384.558291ms)
+  SyntaxError [Error]: Unexpected end of JSON input
+      at JSON.parse (<anonymous>)
+      at parseJSONFromBytes (node:internal/deps/undici/undici:3240:19)
+      at successSteps (node:internal/deps/undici/undici:7204:27)
+      at readAllBytes (node:internal/deps/undici/undici:4696:13)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at test/kettendienst-stoerung.test.ts:66:1
+✖ Störschalter: betrifft nur Abschriften, nicht /health, nicht den Rückblick; falsche Methode und falscher Inhalt werden abgewiesen (62.947333ms)
+  AssertionError [ERR_ASSERTION]: POST /test/stoerung
+  
+  404 !== 200
+  
+      at stoerung (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/kettendienst-stoerung.test.ts:46:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/kettendienst-stoerung.test.ts:69:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/transcripts-v2.test.ts:53:1
+✖ v2-Beispiele: checkTranscript nimmt genau an, was expected.accepted erlaubt (9.891709ms)
+  AssertionError [ERR_ASSERTION]: v2/valid/challenge-ended-first-day.json muss angenommen werden
+  + actual - expected
+  
+  + '/challenges/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-267-rueckmeldung/server/test/transcripts-v2.test.ts:59:14)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '/challenges/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

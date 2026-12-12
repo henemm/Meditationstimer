@@ -34,7 +34,7 @@ soll_tests() {
     KettenprobeGewohnheitenUITests) echo 9 ;;
     KettenprobeMeditationUITests) echo 10 ;;
     KettenprobeWorkoutUITests) echo 4 ;;
-    RueckwegGewohnheitenUITests) echo 10 ;;
+    RueckwegGewohnheitenUITests) echo 12 ;;
     *) return 1 ;;
   esac
 }

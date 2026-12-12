@@ -815,4 +815,141 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
             XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(stand, id: id, erwartet: falsch), "Gegenprobe: falscher Wert (\(name)) wurde nicht bemerkt")
         }
     }
+
+    // MARK: - D5, AC-21, AC-23: Plan vorzeitig beenden, ohne Neustart
+
+    private let endeImpuls = "Spuer heute den Abendwind."
+
+    /// Eingabe von `challenge_create`: ein Stufenplan, den es so nie gab: fuenf Abende mit einem Impuls je Tag, Beginn am `start`.
+    private func endePlanEingabe(titel: String, start: String) -> KetteJson {
+        let impulse: [KetteJson] = (1...5).map { ["text": $0 == 1 ? endeImpuls : "Tag \($0): Hoer auf den Abend.", "moment": "evening"] }
+        return ["title": titel, "symbol": "🌙", "description": "Fuenf Abende zum Ankommen.", "startDate": start,
+                "stages": [["days": 5, "content": ["type": "impulses", "impulses": impulse] as KetteJson] as KetteJson],
+                "why": "Fuenf Abende, einer nach dem anderen."]
+    }
+
+    private func endePlanZeile(_ id: String, titel: String, tag: String, notiz: String, beendet: Bool) -> KetteJson {
+        var zeile: KetteJson = ["id": id, "title": titel, "startDate": tag, "totalDays": 5, "extendedBy": 0,
+                                "counts": ["done": 1, "made_up": 0, "skipped": 0, "open": 0] as KetteJson,
+                                "notes": [["date": tag, "impulse": endeImpuls, "note": notiz] as KetteJson], "completed": false]
+        if beendet { zeile["ended"] = tag }
+        return zeile
+    }
+
+    /// Fragt `history.challenges` bis zu `frist` Sekunden ab, bis die Zeile der Erwartung entspricht und `ended` genau dann steht, wenn erwartet.
+    private func warteAufPlan(_ id: String, _ erwartet: KetteJson, _ meldung: String, frist: TimeInterval = 30,
+                              file: StaticString = #filePath, line: UInt = #line) throws {
+        func befund(_ ist: KetteJson) -> String? {
+            if let a = RueckwegVergleich.challengeAbweichung(ist, id: id, erwartet: erwartet) { return a }
+            let zeile = (ist["challenges"] as? [KetteJson])?.first { $0["id"] as? String == id }
+            if erwartet["ended"] == nil, zeile?["ended"] != nil { return "\(id).ended: unerwartet \(String(describing: zeile?["ended"]))" }
+            return nil
+        }
+        let ende = Date().addingTimeInterval(frist)
+        var ist = try rueckblick()
+        while befund(ist) != nil, Date() < ende {
+            pause(0.5)
+            ist = try rueckblick()
+        }
+        if let a = befund(ist) { XCTFail("\(meldung) (Frist \(Int(frist)) s):\n\(a)\nhistory.challenges: \(String(describing: ist["challenges"]))", file: file, line: line) }
+    }
+
+    /// Menue der Karte, "Challenge beenden", rote Rueckfrage: Kennungen `challengeMenu_`, `challengeMenuEnd_`, `challengeEndConfirm_`.
+    private func beendePlan(_ itemId: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let menue = app.meditationElement("challengeMenu_\(itemId)")
+        XCTAssertTrue(menue.waitForExistence(timeout: 30), "challengeMenu_\(itemId) fehlt", file: file, line: line)
+        if !menue.isHittable { app.swipeUp() }
+        menue.tap()
+        let beenden = app.meditationElement("challengeMenuEnd_\(itemId)")
+        XCTAssertTrue(beenden.waitForExistence(timeout: 10), "challengeMenuEnd_\(itemId) fehlt", file: file, line: line)
+        beenden.tap()
+        let bestaetigen = app.meditationElement("challengeEndConfirm_\(itemId)")
+        XCTAssertTrue(bestaetigen.waitForExistence(timeout: 10), "challengeEndConfirm_\(itemId) fehlt", file: file, line: line)
+        bestaetigen.tap()
+    }
+
+    /// Verhalten (AC-21, AC-23, AC-9): Claude liefert ueber `challenge_create` einen Stufenplan (fuenf Abende); der erste Tag wird mit Notiz
+    /// erledigt und steht nachweislich im Rueckblick (ohne `ended`, `completed` falsch). Henning beendet den Plan ueber "Challenge beenden";
+    /// die App bleibt offen, und binnen 30 Sekunden zeigt eine juengere Abschrift ihn mit `ended` (Tag des Beendens), `completed` falsch und dem
+    /// Stand (ein erledigter Tag mit Notiz); die Karte ist in der App verschwunden. Auch nach einem Neustart an einem spaeteren Tag
+    /// bleibt das so. Gegenprobe: derselbe Vergleich gegen falsche Werte meldet je eine Abweichung.
+    func testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick() throws {
+        pruefeChallengeVergleicher()
+        let titel = "Fuenf Abende Ende", notiz = "Der Wind war sanft"
+        // Der Dienst prueft `startDate` gegen seine echte Uhr: Plan beginnt heute (echte Zeit), die App-Uhr folgt dem Plan.
+        let start = Self.berlin.startOfDay(for: Date()), tag = planTag(start, 0)
+        try meldeAn(planUhr(start, 0, stunde: 6))
+        let plan = try liefereAnApp("challenge_create", endePlanEingabe(titel: titel, start: tag))
+        try startUndSende(planUhr(start, 0, stunde: 8), lieferung: plan.deliveryId)
+        schliesseImpulsAb(plan.itemId, notiz: notiz)
+        try warteAufPlan(plan.itemId, endePlanZeile(plan.itemId, titel: titel, tag: tag, notiz: notiz, beendet: false),
+                         "Vor dem Beenden muss der Plan mit erledigtem Tag und Notiz im Rueckblick stehen")
+
+        let vorher = try abschriftZeit()
+        pause(1.1)   // `generatedAt` hat ganze Sekunden
+        beendePlan(plan.itemId)
+        let beendet = endePlanZeile(plan.itemId, titel: titel, tag: tag, notiz: notiz, beendet: true)
+        try warteAufPlan(plan.itemId, beendet, "Das Beenden kam nicht ohne Neustart im Rueckblick an")
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
+        XCTAssertNotEqual(try abschriftZeit(), vorher, "Es muss eine juengere Abschrift am Dienst sein")
+        XCTAssertTrue(measure(timeout: 10) { !self.app.meditationElement("challengeCard_\(plan.itemId)").exists } != nil,
+                      "In der App muss der Plan verschwunden sein")
+
+        try startUndSende(planUhr(start, 1, stunde: 10))   // spaeter Tag: der Stand bleibt unveraendert
+        try warteAufPlan(plan.itemId, beendet, "Am spaeteren Tag muss der beendete Plan unveraendert dastehen", frist: 5)
+
+        // Gegenprobe (AC-9): derselbe Vergleich gegen absichtlich falsche Werte muss je eine Abweichung melden.
+        let ist = try rueckblick()
+        var anderesEnde = beendet; anderesEnde["ended"] = planTag(start, 1)
+        var abgeschlossen = beendet; abgeschlossen["completed"] = true
+        var zweiTage = beendet; zweiTage["counts"] = ["done": 2, "made_up": 0, "skipped": 0, "open": 0] as KetteJson
+        for (name, falsch) in [("ended", anderesEnde), ("completed", abgeschlossen), ("erledigte Tage", zweiTage)] {
+            XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(ist, id: plan.itemId, erwartet: falsch), "Gegenprobe: falscher Wert (\(name)) wurde nicht bemerkt")
+        }
+    }
+
+    // MARK: - D5, AC-20: Nachholen nach Stoerung, ohne Neustart
+
+    /// Setzt den Stoerschalter des Pruefdienstes (`POST /test/stoerung`) und liefert die Zahl der bisher abgelehnten Abschriften.
+    @discardableResult
+    private func stoerung(_ an: Bool, file: StaticString = #filePath, line: UInt = #line) throws -> Int {
+        let antwort = try http("POST", "test/stoerung", body: ["an": an])
+        XCTAssertEqual(antwort.status, 200, "POST /test/stoerung: \(antwort.json)", file: file, line: line)
+        XCTAssertEqual(antwort.json["an"] as? Bool, an, "Stoerschalter steht nicht auf \(an): \(antwort.json)", file: file, line: line)
+        return try XCTUnwrap(antwort.json["abgelehnt"] as? Int, "abgelehnt fehlt: \(antwort.json)", file: file, line: line)
+    }
+
+    /// Verhalten (AC-20, AC-9): Mit Stoerung am Dienst wird eine Karte beantwortet; der Dienst weist die Abschrift ab (503), der Rueckblick zeigt
+    /// die Antwort nicht. Nach dem Ende der Stoerung genuegt eine zweite Antwort (anderer Karte): ohne Neustart zeigt der Rueckblick binnen 30
+    /// Sekunden beide. Gegenprobe: derselbe Vergleich gegen einen falschen Wert meldet eine Abweichung.
+    func testAntwortWaehrendStoerungWirdNachgeholt() throws {
+        let erste = "Abend-Check Eins", zweite = "Abend-Check Zwei"
+        try meldeAn("\(dienstag)T06:00:00+01:00")
+        let a = try liefereAnApp("tracker_create", karte(name: erste))
+        let b = try liefereAnApp("tracker_create", karte(name: zweite))
+        try startUndSende("\(dienstag)T08:00:00+01:00", lieferung: a.deliveryId)
+        try warteAufAngenommen(b.deliveryId)
+        oeffneTracker()
+        try pruefeNochLeer(a.itemId)
+        try pruefeNochLeer(b.itemId)
+
+        let vorher = try stoerung(true)
+        beantworte(a.itemId, wert: 4, notiz: "Waehrend der Stoerung")
+        let ende = Date().addingTimeInterval(30)
+        while try stoerung(true) <= vorher, Date() < ende { pause(0.5) }
+        XCTAssertGreaterThan(try stoerung(true), vorher, "Die App hat die Abschrift waehrend der Stoerung nie zu senden versucht")
+        try pruefeNochLeer(a.itemId)   // abgewiesen: die Antwort steht nicht am Dienst
+
+        try stoerung(false)
+        beantworte(b.itemId, wert: 5, notiz: "Nach der Stoerung")
+        let erwartetA = erwarteteZeile(a.itemId, name: erste, tage: [tag(dienstag, 4, "Waehrend der Stoerung")])
+        let erwartetB = erwarteteZeile(b.itemId, name: zweite, tage: [tag(dienstag, 5, "Nach der Stoerung")])
+        try warteAufZeile(a.itemId, erwartetA, "Die Antwort aus der Stoerung wurde nicht nachgeholt")
+        try warteAufZeile(b.itemId, erwartetB, "Die zweite Antwort kam nicht an")
+        XCTAssertEqual(app.state, .runningForeground, "Die App muss dabei offen geblieben sein")
+        var falsch = erwartetA
+        falsch["days"] = [tag(dienstag, 3, "Waehrend der Stoerung")]
+        XCTAssertNotNil(RueckwegVergleich.abweichung(try rueckblick(), id: a.itemId, erwartet: falsch), "Gegenprobe: der falsche Wert wurde nicht bemerkt")
+    }
 }

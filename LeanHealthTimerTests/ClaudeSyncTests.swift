@@ -1101,6 +1101,30 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertNil(koerper.first?["shortened"], "ungekuerzt: kein Vermerk")
     }
 
+    /// Verhalten (AC-23, D5): Ein beendeter Plan aus der eigenen Ablage steht in der Abschrift mit `ended` und seinem Stand bis zu diesem Tag;
+    /// die spaetere Antwort im versteckten Tracker zaehlt nicht. Laufende und beendete Plaene stehen zusammen da.
+    func testAbschriftTraegtBeendetenPlanMitEndeUndEingefrorenemStand() async throws {
+        let (context, gateway) = try karteMitGateway()
+        let beendet = syncPlan("claude.sync-beendet", start: "2026-11-24", stages: [.impulses(["Eins", "Zwei", "Drei", "Vier"])])
+        let laufend = syncPlan("claude.sync-laufend", start: "2026-11-30")
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: gateway)
+        try Stufen.lege([laufend], in: rig.defaults)
+        rig.defaults.set(try JSONEncoder().encode([ClaudeEndedChallenge(challenge: beendet, ended: "2026-11-25")]), forKey: ClaudeStore.endedChallengesKey)
+        Stufen.antworte(beendet, at: iso("2026-11-24T09:00:00Z"), note: "Erste Notiz", context: context)
+        Stufen.antworte(beendet, at: iso("2026-12-01T09:00:00Z"), note: "Zu spaet", context: context)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(kennungen(koerper.first), ["claude.sync-beendet", "claude.sync-laufend"], "beide stehen in der Abschrift, aufsteigend nach Start")
+        let e = try XCTUnwrap((koerper.first?["challenges"] as? [Json])?.first)
+        XCTAssertEqual(e["ended"] as? String, "2026-11-25")
+        let tage = ((e["progress"] as? Json)?["days"] as? [Json]) ?? []
+        XCTAssertEqual(tage.compactMap { $0["status"] as? String }, ["done", "open"], "Stand am Tag des Beendens")
+        XCTAssertEqual(tage.compactMap { $0["note"] as? String }, ["Erste Notiz"])
+        XCTAssertNil(((koerper.first?["challenges"] as? [Json])?.last)?["ended"], "der laufende Plan traegt kein ended")
+    }
+
     /// Verhalten (AC-7): Ohne Zugang zu den Gewohnheiten steht kein Stufenplan in der Abschrift, auch wenn einer gespeichert ist;
     /// ohne gespeicherte Plaene fehlt der Schluessel.
     func testOhneGatewayKeinStufenplanInDerAbschrift() async throws {
