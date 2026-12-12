@@ -10,10 +10,12 @@
 //    PhoneMindfulnessReceiver.init(saver: MindfulSampleSaving = HKHealthStore(), center: NotificationCenter = .default, activate: Bool = true)
 //      (`activate: false` = weder WCSession noch Health-Freigabe anfassen)
 //    PhoneMindfulnessReceiver.saveMindful(start:end:) ist nicht mehr private; meldet nach erfolgreichem Speichern `.healthSessionSaved` auf `center`.
+//  Verdrahtungstests (Nachtrag Gegenprüfung Tech Lead D5b): Einheit von der Uhr -> echter ClaudeSyncTrigger fordert genau einen Abgleich an (Standard-Center).
 //
 
 import XCTest
 import HealthKit
+import SwiftData
 @testable import Lean_Health_Timer
 
 @MainActor
@@ -85,6 +87,48 @@ final class PhoneMindfulnessReceiverD5bTests: XCTestCase {
         await ruhe()
         XCTAssertEqual(ablage.gespeichert.count, 0)
         XCTAssertEqual(meldungen.n, 0)
+    }
+
+    // MARK: Verdrahtung Uhr → Abgleich
+
+    private final class Durchlaeufe: @unchecked Sendable { var n = 0 }
+
+    private var triggerHalter: ClaudeSyncTrigger?
+
+    override func tearDown() async throws {
+        triggerHalter = nil
+        try await super.tearDown()
+    }
+
+    private func baueTrigger() throws -> Durchlaeufe {
+        let zaehler = Durchlaeufe()
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        triggerHalter = ClaudeSyncTrigger(context: context, pause: .milliseconds(50),
+                                          beginBackground: { _ in { } },
+                                          run: { zaehler.n += 1 })
+        return zaehler
+    }
+
+    /// Verhalten (AC-21): Eine angenommene Einheit von der Uhr stoesst genau einen Abgleich an.
+    func testAngenommeneUhrEinheitFordertAbgleichAn() async throws {
+        let durchlaeufe = try baueTrigger()
+        let ablage = Ablage((true, nil))
+        let empfaenger = PhoneMindfulnessReceiver(saver: ablage, activate: false)
+        empfaenger.saveMindful(start: Date(timeIntervalSince1970: 1_000), end: Date(timeIntervalSince1970: 1_300))
+        await warte("kein Abgleich nach angenommener Einheit") { durchlaeufe.n == 1 }
+        await ruhe()
+        XCTAssertEqual(durchlaeufe.n, 1, "genau ein Durchlauf")
+    }
+
+    /// Verhalten (AC-21): Eine abgelehnte Einheit von der Uhr stoesst keinen Abgleich an.
+    func testAbgelehnteUhrEinheitFordertKeinenAbgleichAn() async throws {
+        let durchlaeufe = try baueTrigger()
+        let ablage = Ablage((false, Fehler()))
+        let empfaenger = PhoneMindfulnessReceiver(saver: ablage, activate: false)
+        empfaenger.saveMindful(start: Date(timeIntervalSince1970: 1_000), end: Date(timeIntervalSince1970: 1_300))
+        await warte("Speichern wurde nicht versucht") { ablage.gespeichert.count == 1 }
+        await ruhe()
+        XCTAssertEqual(durchlaeufe.n, 0)
     }
 
     // MARK: Helfer
