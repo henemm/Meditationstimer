@@ -1115,6 +1115,8 @@ enum AtemView {
             print("[AtemView] liveActivity.end(immediate: true) called")
             #if DEBUG
             liveProbe = liveProbe.replacingOccurrences(of: "ended=0", with: "ended=1")
+            // #229 Runde 7: Ohne Halt schliesst die Sitzung Bruchteile einer Sekunde nach `gongProbe`; der UI-Test liest alle ~0,5 s
+            if !manual, ProcessInfo.processInfo.arguments.contains("enable-testing") { try? await Task.sleep(for: .seconds(3)) }
             #endif
 
             // 5. Schließe die View
