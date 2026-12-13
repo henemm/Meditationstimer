@@ -363,7 +363,8 @@ test("rueckweg: apple-fehler ergibt ticket access_denied", async (t) => {
   const running = await withApple(t, apple);
   for (const error of ["user_cancelled_authorize", "beliebiger_text_4711"]) {
     const { at, answer } = await through(running, apple, [["error", error]]);
-    note(error);
+    // #307: user_cancelled_authorize ist ein fester Grund der Liste und darf im Protokoll stehen (AC-1); nur Freitext ist ein Geheimnis.
+    if (error !== "user_cancelled_authorize") note(error);
     const row = await ticketRow(running.pool, ticketOf(answer, at, error));
     assert.deepEqual(row.payload, { uid: at.uid, error: "access_denied" });
     assert.equal(row.account_id, null);
