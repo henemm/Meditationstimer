@@ -1,0 +1,19 @@
+     0  Meditationstimer iOS/Models/ClaudeDelivery.swift
+     0  Meditationstimer iOS/Models/ClaudeApply.swift
+     0  Meditationstimer iOS/SmartReminderEngine.swift
+     0  Meditationstimer iOS/Models/SessionDiary.swift
+     0  Meditationstimer iOS/Models/ReminderRoute.swift
+     0  Meditationstimer iOS/Models/SmartReminder.swift
+     0  Meditationstimer iOS/ContentView.swift
+     0  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+     0  Meditationstimer iOS/SmartRemindersView.swift
+     0  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+     App-Code gesamt: 0 hinzugefügte Zeilen (Grenze 250)
+FAIL kein App-Code geändert (Feature fehlt noch)
+ok   Umfang höchstens 250 Zeilen
+ok   Auswahlliste entfernt
+ok   unverändert: Services/TrackerSchema.swift
+ok   unverändert: Services/TrackerModels.swift
+ok   unverändert: Meditationstimer iOS/Models/FlowSpec.swift
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+1 Prüfung(en) fehlgeschlagen

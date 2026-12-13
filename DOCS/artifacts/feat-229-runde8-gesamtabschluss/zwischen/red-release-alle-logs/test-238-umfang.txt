@@ -1,0 +1,15 @@
+     0  Meditationstimer iOS/SmartReminderEngine.swift
+     0  Meditationstimer iOS/SmartRemindersView.swift
+     App-Code gesamt: 0 hinzugefügte Zeilen (Grenze 250)
+FAIL kein App-Code geändert (Feature fehlt noch)
+ok   Umfang höchstens 250 Zeilen
+ok   unverändert: Services/TrackerSchema.swift
+ok   unverändert: Meditationstimer-iOS-Info.plist
+ok   unverändert: Meditationstimer iOS/Localizable.xcstrings
+ok   kein XCTSkip in ReminderLieferungUITests.swift
+ok   ReminderLieferungUITests.swift: lädt Paare aus vertrag/
+ok   ReminderListUITests.swift: lädt Paare aus vertrag/
+ok   ReminderTapUITests.swift: lädt Paare aus vertrag/
+ok   13 Paare unter Contracts/deliveries/vertrag/ geprüft
+ok   lieferformat.md: Folgewoche-Absatz
+1 Prüfung(en) fehlgeschlagen

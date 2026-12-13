@@ -1,0 +1,19 @@
+Stand: 7dbefc63 2026-12-13 05:54:49 +0100 (Arbeitsbaum mit Änderungen)
+ok   test-202-umfang.sh (Exit 0)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+übersprungen test-229-8-abschluss.sh (ALLE_AUSSCHLUSS)
+ok   test-234-sprache.sh (Exit 0)
+übersprungen test-241-probe.sh (ALLE_AUSSCHLUSS)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: DOCS/artifacts/feat-229-runde8-gesamtabschluss/zwischen/gegenprobe-release-alle-logs
+Alle 11 Skripte grün
+Executed 11 tests, with 0 failures
+Exit 0

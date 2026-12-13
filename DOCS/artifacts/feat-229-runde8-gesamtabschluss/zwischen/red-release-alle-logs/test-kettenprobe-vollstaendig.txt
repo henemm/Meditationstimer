@@ -1,0 +1,15 @@
+PASS: Selbstprobe, vollständiger Ordner
+PASS: Selbstprobe, Paar ohne Probe
+PASS: Selbstprobe, Paar mit erfundener Probe
+PASS: Selbstprobe, Paar mit leerer Begründung
+PASS: Selbstprobe, Paar ohne Datei
+PASS: Selbstprobe, Probe ohne Gegenprobe
+PASS: Selbstprobe, grüne Gegenprobe ohne Grund
+PASS: Selbstprobe, Gegenprobe ohne Probe
+PASS: Selbstprobe, doppelte Zeile
+PASS: Selbstprobe, fehlendes Bild
+PASS: Selbstprobe, Video nicht versioniert
+PASS: Selbstprobe, leeres Protokoll
+PASS: echter Stand: 58 Paare, 40 Proben in 7 Klassen
+---
+58 Paare, 40 Proben in 7 Klassen; 0 Befunde

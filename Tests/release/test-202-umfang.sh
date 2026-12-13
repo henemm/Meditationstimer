@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prüfskript für #202 (S11 Sperrbildschirm für jede Meditation), AC-4, AC-5, AC-8, AC-9.
-# Spec: DOCS/specs/features/feature-202-sperrbildschirm.md. Muster: Tests/release/test-213-umfang.sh.
+# Spec: DOCS/specs/features/feature-202-sperrbildschirm.md. Muster: Tests/release/test-229-7-feste-uhr.sh (test-213-umfang.sh ist seit #229 Runde 8 entfernt).
 # Vergleicht den Arbeitsstand (versioniert und unversioniert) mit BASE (Standard origin/main):
 #   AC-4  Beispieldateien, Lieferprobe, server/, felder.json und beide MeditationActivityAttributes byte-gleich;
 #         Scripts/test-vertrag.sh grün.

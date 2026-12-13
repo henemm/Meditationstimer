@@ -1,0 +1,10 @@
+ok   Tabelle DOCS/vertrag/wirkungstabelle.md vorhanden
+ok   geprüfte Angaben: 115 (108 Pfade aus Paaren, 73 Namen aus felder.json, 115 Zeilen)
+     offen: 0
+ok   Gegenprobe Zeile fehlt: tracker.levels[].effect: keine Zeile (kommt in einem Paar vor)
+ok   Gegenprobe Testname erfunden: tracker.levels[].effect: Test „testGibtEsNichtErfunden“ gibt es nicht
+ok   Gegenprobe Feld nur in felder.json: nurImVertrag: keine Zeile im Bereich habits (steht in felder.json)
+ok   Gegenprobe offen (nicht mehr zulässig): tracker.levels[].effect: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+ok   Gegenprobe belegt ohne Variante: tracker.dailyGoal: belegt, aber keine Variante mit change.path tracker.dailyGoal (reminder.withdraw: Paar mit withdraw)
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+ALLE PRÜFUNGEN BESTANDEN

@@ -1,0 +1,25 @@
+OK   Ausnahme vorhanden: KetteMeditationHilfe.swift withdraw (Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown))
+OK   Ausnahme vorhanden: ClaudeUebungsauswahlUITests.swift delivery (Paket aus eigener Übung und Programm mit Zufallskennung je Lauf für die Menü-Fälle; kein Paar trägt ein Paket (Kopfkommentar der Datei, #247))
+OK   Ausnahme vorhanden: ClaudeUebungsauswahlUITests.swift withdrawalJSON (Rücknahme des Pakets bzw. der Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown))
+OK   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift envelope (Paket-Umschlag um Einträge mit Zufallskennung je Lauf; kein Paar trägt ein Paket)
+OK   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift withdrawalJSON (Rücknahme von Paket oder Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown))
+OK   Ausnahme vorhanden: MeditationSperrbildschirmUITests.swift withdrawalJSON (Sammel-Aufräumen mehrerer itemId des Laufs inkl. Zazen-Kurz-Kennung (Teardown))
+OK   Ausnahme vorhanden: WorkoutTeileUITests.swift withdrawalJSON (Sammel-Aufräumen mehrerer itemId des Laufs (Teardown))
+OK   Ausnahme vorhanden: LoeschenRueckfrageUITests.swift tearDown (Sammel-Aufräumen aller itemId des Laufs in einer Rücknahme (Teardown))
+OK   Ausnahme vorhanden: LoeschenRueckfrageUITests.swift withdrawalJSON (Rücknahme des Pakets mit Zufallskennung des Laufs (Aufräumen))
+OK   Ausnahme vorhanden: LoeschenRueckfrageUITests.swift sampleDelivery (Umschlag aus valid/breath.json für ein Paket mit Zufallskennungen je Lauf (Löschen-Rückfrage, Bestandstest S3); kein Paar trägt ein Paket)
+OK   ClaudeSpeichernUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KetteMeditationHilfe.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeHeuteKarteUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeGewohnheitUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeUebungsauswahlUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeKennzeichenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   MeditationSperrbildschirmUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   WorkoutTeileUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ReminderLieferungUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   LoeschenRueckfrageUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeStufenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeQuelleUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeBeendenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KarteFrageSkalaUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+ALLE PRÜFUNGEN BESTANDEN

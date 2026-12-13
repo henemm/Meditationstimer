@@ -1,0 +1,18 @@
+     0  Meditationstimer iOS/Models/ClaudeDelivery.swift
+     0  Meditationstimer iOS/Models/ClaudeApply.swift
+     0  Meditationstimer iOS/Models/ClaudeStore.swift
+     0  Meditationstimer iOS/Models/ClaudeTrackerGateway.swift
+     0  Services/ChallengeProgress.swift
+     0  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+     0  Meditationstimer iOS/Tabs/TrackerTab.swift
+     0  Services/TrackerModels.swift
+     0  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+     App-Code gesamt: 0 Zeilen (Grenze 250)
+ok   ChallengeSource in Services/ChallengeProgress.swift
+FAIL kein App-Code geändert (Feature fehlt noch)
+ok   Umfang höchstens 250 Zeilen
+ok   unverändert: Services/TrackerSchema.swift
+ok   unverändert: Meditationstimer iOS/Tracker/ChallengeCompleteSheet.swift
+ok   unverändert: Services/TrackerDayEntries.swift
+ok   unverändert: Services/ChallengeStages.swift
+1 Prüfung(en) fehlgeschlagen

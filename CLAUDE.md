@@ -228,6 +228,9 @@ in den Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` (#241); mi
 (beide) gelten Konto und Archiv als vom Bau-Rechner bestätigt, lokal wird dann nichts gebaut.
 `Scripts/release-test-lauf.sh <Release-Shelltest>` führt einen Test aus `Tests/release/` aus und hängt eine
 Zeile `Executed N tests, with M failures` an, damit das Qualitätstor die Ausgabe erkennt (#241).
+`Tests/release/alle.sh` fährt alle `Tests/release/test-*.sh` einzeln (Zeile `ok|FAIL <name> (Exit n)` je Skript, am Ende
+`Executed N tests, with M failures`, N = Zahl der Skripte) und ist rot, sobald eines rot ist (#229 AC-52;
+`ALLE_AUSSCHLUSS` nur für Gegenproben).
 
 ---
 
