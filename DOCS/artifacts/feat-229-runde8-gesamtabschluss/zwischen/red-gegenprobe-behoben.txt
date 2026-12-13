@@ -1,0 +1,34 @@
+Stand: 7cb11733 2026-12-13 21:51:23 +0100 (Arbeitsbaum mit Änderungen)
+Vorlage vollständig: Exit 0 (Executed 178 checks, 178 passed, 0 failed)
+rot wie erwartet: AC-17 fehlt (FAIL AC-17: genau eine Zeile — 0 Zeilen)
+rot wie erwartet: AC-5 ohne gültigen Stand (FAIL AC-5: Stand und Beleg — Zeile: | AC-5 | offen | Test X |)
+rot wie erwartet: AC-9 ohne Beleg (FAIL AC-9: Stand und Beleg — Zeile: | AC-9 | erfüllt |  |)
+rot wie erwartet: Workout D7 fehlt (FAIL Workout D7: genau eine Zeile — 0 Zeilen)
+rot wie erwartet: Erinnerung D14 fehlt (FAIL Erinnerung D14: genau eine Zeile — 0 Zeilen)
+rot wie erwartet: Angabe breath.name fehlt (FAIL Wirkungstabelle: alle 115 Angaben stehen im Dokument — fehlen: `breath.name`)
+rot wie erwartet: XCTSkip-Datei fehlt (FAIL XCTSkip LeanHealthTimerUITests/BackgroundMeditationUITests.swift: genau eine Zeile in der Liste — 0 Zeilen)
+rot wie erwartet: XCTSkip falsche Zahl (FAIL XCTSkip LeanHealthTimerTests/TrackerSchemaMigrationTests.swift: 1 Stelle(n) mit Grund und Verbleib — Zeile: | XCTSkip | LeanHealthTimerTests/TrackerSchemaMigrationTests.swift | 2 | Grund | #248 |)
+rot wie erwartet: XCTSkip ohne Verbleib (FAIL XCTSkip LeanHealthTimerTests/TrackerSchemaMigrationTests.swift: 1 Stelle(n) mit Grund und Verbleib — Zeile: | XCTSkip | LeanHealthTimerTests/TrackerSchemaMigrationTests.swift | 1 | Grund | später |)
+rot wie erwartet: UI-Klasse ohne Ergebnis (FAIL UI HabitStripUITests: Ergebnis aus dem Gesamtlauf — keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“)
+rot wie erwartet: UI rot ohne Verbleib (FAIL UI HabitStripUITests: Executed 3 tests, with 1 failures — rot ohne Verbleib (Issue #N oder behoben: <Pfad>))
+rot wie erwartet: UI N = 0 (FAIL UI HabitStripUITests: Executed 0 tests, with 0 failures — N < 1)
+rot wie erwartet: UI Protokoll fehlt (FAIL UI HabitStripUITests: Executed 3 tests, with 0 failures — Protokoll fehlt: /nicht/da.txt)
+grün wie erwartet: UI mit übersprungenen Tests
+grün wie erwartet: UI mit 1 übersprungenem Test, rot mit Issue
+rot wie erwartet: UI mit Skips rot ohne Verbleib (FAIL UI LeanHealthTimerUITests: Executed 77 tests, with 19 tests skipped and 14 failures — rot ohne Verbleib (Issue #N oder behoben: <Pfad>))
+rot wie erwartet: UI mit Skips N = 0 (FAIL UI LeanHealthTimerUITests: Executed 0 tests, with 19 tests skipped and 0 failures — N < 1)
+rot wie erwartet: UI Skip-Form verstümmelt (FAIL UI LeanHealthTimerUITests: Ergebnis aus dem Gesamtlauf — keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“)
+grün wie erwartet: UI rot, behoben mit grünem Neulauf
+grün wie erwartet: UI rot, behoben mit grünem Neulauf (mit Skips)
+NICHT ROT: UI rot, behoben-Pfad fehlt (Exit 0)
+NICHT ROT: UI rot, Neulauf selbst rot (Exit 0)
+NICHT ROT: UI rot, Neulauf ohne Tests (Exit 0)
+rot wie erwartet: UI rot, behoben ohne Pfad (FAIL UI HabitStripUITests: Executed 3 tests, with 1 failures — rot ohne Verbleib (Issue #N oder behoben: <Pfad>))
+rot wie erwartet: Protokoll uncommitted (FAIL AC-14c: test-run-output.txt Zeile 1 mit Stand (Commit, Zeit, sauber) — Zeile 1: „Stand: 88bf1275 2026-12-13 05:00:00 +0100 (uncommitted)“)
+rot wie erwartet: Protokoll ohne Stand (FAIL AC-14c: qa-gate-console.txt Zeile 1 mit Stand (Commit, Zeit, sauber) — Zeile 1: „kein Stand“)
+rot wie erwartet: kein Protokoll (FAIL AC-14c: mindestens ein Protokoll direkt in /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/abschluss.6T8x/prot4 — keins gefunden)
+rot wie erwartet: vertrag.test.ts mit skip (FAIL AC-2: /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/abschluss.6T8x/vertrag.test.ts ohne skip/todo — 1: test.skip("x", () => {}))
+rot wie erwartet: vertrag.test.ts mit todo (FAIL AC-2: /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/abschluss.6T8x/vertrag.test.ts ohne skip/todo — 1: test.todo("x"))
+rot wie erwartet: Dokument fehlt
+Gegenprobe: FEHLER
+Exit 1
