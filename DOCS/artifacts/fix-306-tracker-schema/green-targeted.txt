@@ -1,0 +1,14 @@
+✔ AC-1: tracker_create deklariert text (string) sowie answer, fulfilled, rhythm (object) mit Beschreibung (54.171292ms)
+✔ AC-2: jede Vertragseigenschaft jeder Art ist im Eingabeschema ihres Lieferwerkzeugs deklariert (24.496125ms)
+✔ AC-3: s6-schlaf-check.json wird mit Objektwerten angenommen und landet unverändert als Lieferung (27.04075ms)
+✔ AC-3: zusatz-s9-dehnen-zweimal-die-woche.json wird mit Objektwerten angenommen und landet unverändert als Lieferung (24.134375ms)
+✔ AC-3: s9-kraft-dreimal-die-woche.json wird mit Objektwerten angenommen und landet unverändert als Lieferung (23.696083ms)
+✔ AC-4: answer als Text lehnt der Dienst mit dem Grund aus validateDelivery ab, nicht mit Werkzeug-Schemafehler (21.066833ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 411.287541

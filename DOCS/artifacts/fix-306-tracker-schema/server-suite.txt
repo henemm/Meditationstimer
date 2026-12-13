@@ -1,0 +1,10 @@
+npm test (server/), DATABASE_URL Wegwerf-Postgres :54361
+ℹ tests 1598
+ℹ suites 0
+ℹ pass 1598
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25000.342666
+npm run typecheck: ok (tsc --noEmit ohne Befund)
