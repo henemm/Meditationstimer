@@ -1,0 +1,61 @@
+Stand: 156d33c5 2026-12-13 20:59:30 +0100 (Arbeitsbaum mit Änderungen)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LeanHealthTimerUITests/testWorkoutCloseButtonEndsSession
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 734900 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 19:59:37 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-13 19:59:37 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 19:59:37 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 19:59:38 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 19:59:39 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-13 19:59:40 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 28 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutCloseButtonEndsSession]' started.
+2026-12-13 21:00:23.578 xcodebuild[16808:198878862] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutCloseButtonEndsSession]' passed (45.026 seconds).
+Test Suite 'LeanHealthTimerUITests' passed at 2026-12-13 21:01:08.009.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 21:01:08.009.
+Test Suite 'Selected tests' passed at 2026-12-13 21:01:08.009.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- aus /tmp/xcuitest_output.log:
+	 Executed 1 test, with 0 failures (0 unexpected) in 45.026 (45.038) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 45.026 (45.039) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 45.026 (45.039) seconds
+Exit 0
+xcresult: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Logs/Test/Test-Lean Health Timer-2026.12.13_21-00-10-+0100.xcresult

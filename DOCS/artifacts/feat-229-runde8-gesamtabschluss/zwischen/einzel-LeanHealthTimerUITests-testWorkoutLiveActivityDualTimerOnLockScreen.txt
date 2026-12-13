@@ -1,0 +1,58 @@
+Stand: 156d33c5 2026-12-13 21:05:29 +0100 (Arbeitsbaum mit Änderungen)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LeanHealthTimerUITests/testWorkoutLiveActivityDualTimerOnLockScreen
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 744224 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 20:05:35 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-13 20:05:36 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 20:05:36 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 20:05:37 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 20:05:38 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 28 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDualTimerOnLockScreen]' started.
+2026-12-13 21:06:24.224 xcodebuild[24546:198927158] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDualTimerOnLockScreen]' passed (61.350 seconds).
+Test Suite 'LeanHealthTimerUITests' passed at 2026-12-13 21:07:24.943.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 21:07:24.943.
+Test Suite 'Selected tests' passed at 2026-12-13 21:07:24.944.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- aus /tmp/xcuitest_output.log:
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.350 (61.353) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.350 (61.353) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.350 (61.354) seconds
+Exit 0
+xcresult: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Logs/Test/Test-Lean Health Timer-2026.12.13_21-06-08-+0100.xcresult

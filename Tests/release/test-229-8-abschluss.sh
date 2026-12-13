@@ -20,6 +20,7 @@
 #          (`#<n>`) oder beginnt mit „bleibt bedingt, weil“.
 #   (ui)   Je UI-Testklasse (Klasse in LeanHealthTimerUITests/*.swift mit mindestens einer Methode `func test…`) mindestens
 #          eine Zeile  | <Klasse> | Executed <N> tests, with <M> failures | <Protokollpfad> | [<Verbleib>] |
+#          (mit übersprungenen Tests wie xcodebuild: „Executed <N> tests, with <K> tests skipped and <M> failures“)
 #          N >= 1; der Protokollpfad (ab Repo-Stamm oder absolut) existiert. Bei M > 0 nennt der Verbleib
 #          `Issue #<n>` oder `behoben: <Pfad des grünen Neulaufs>`.
 #   (ac2)  server/test/vertrag.test.ts enthält kein `skip` und kein `todo` (AC-19 von #229).
@@ -168,7 +169,7 @@ for path in sorted(glob.glob(f"{UI}/*.swift")):
             klassen[cur] += 1
 mit_tests = sorted(k for k, n in klassen.items() if n > 0)
 check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine gefunden (Leser kaputt)")
-ERG = re.compile(r"^Executed ([0-9]+) tests?, with ([0-9]+) failures?$")
+ERG = re.compile(r"^Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?$")
 for k in mit_tests:
     hit = [r for r in R if len(r) >= 3 and r[0] == k and ERG.match(r[1])]
     if not hit:

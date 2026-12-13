@@ -69,8 +69,8 @@ final class SessionFeedbackUITests: XCTestCase {
         if handlePrompts { app.handleProgramStartHealthPrompts() }
     }
 
-    /// Abbruch-Knopf der Karte (Kennung `xmark`, Beschriftung "Schliessen").
-    private var closeButton: XCUIElement { app.buttons["xmark"].firstMatch }
+    /// Abbruch-Knopf der Karte (Kennung `workout.training.close` seit #234, Beschriftung "Schliessen").
+    private var closeButton: XCUIElement { app.buttons["workout.training.close"].firstMatch }
 
     private var sheetTitle: XCUIElement { app.staticTexts["Wie anstrengend war das?"] }
     private var fitQuestion: XCUIElement { app.staticTexts["Passte das Programm?"] }

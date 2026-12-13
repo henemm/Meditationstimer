@@ -1,0 +1,68 @@
+Stand: 156d33c5 2026-12-13 21:12:25 +0100 (Arbeitsbaum mit Änderungen)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: BackgroundMeditationUITests/test_explicitStop_endsSession
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 753548 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 20:12:31 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 20:12:31 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-13 20:12:31 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 20:12:32 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 34 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' started.
+2026-12-13 21:13:24.771 xcodebuild[33366:198981686] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:491: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (87.548 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-12-13 21:14:50.766.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 21:14:50.766.
+Test Suite 'Selected tests' failed at 2026-12-13 21:14:50.766.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-13 21:13:24.771 xcodebuild[33366:198981686] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:491: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' failed (87.548 seconds).
+Test Suite 'BackgroundMeditationUITests' failed at 2026-12-13 21:14:50.766.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 21:14:50.766.
+Test Suite 'Selected tests' failed at 2026-12-13 21:14:50.766.
+
+--- aus /tmp/xcuitest_output.log:
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/BackgroundMeditationUITests.swift:491: error: -[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - Der Abbruch hat die Sitzung nicht beendet: 15s nach dem Antippen des Abbruch-Knopfes 'xmark' steht die Sitzungskarte immer noch (Abbruch-Knopf sichtbar = true, Fortschrittszähler = ["Übung 1 / 8", "Runde 1 / 1"]).
+	 Executed 1 test, with 1 failure (0 unexpected) in 87.548 (87.571) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 87.548 (87.572) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 87.548 (87.573) seconds
+Exit 1
+xcresult: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Logs/Test/Test-Lean Health Timer-2026.12.13_21-13-08-+0100.xcresult
