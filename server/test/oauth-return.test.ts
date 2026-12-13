@@ -149,7 +149,13 @@ before(() => {
     restore.push(() => { (stream as Doc).write = write; });
   }
 });
-const EVENT = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z (account refused|oauth return refused|oauth return store failed|oauth interaction refused|oauth interaction store failed|oauth server error|oauth error|apple revoke skipped|apple revoke failed|pool error|pool end failed|mcp close failed|listening|migrated)$/;
+// #307: every refusal of the Rückweg names one reason from a closed list, never a value (feste Listen, kein Freitext).
+const APPLE_ERRORS = ["invalid_request", "invalid_client", "invalid_grant", "unauthorized_client", "unsupported_grant_type", "invalid_scope"];
+const DENIED_REASON = `(apple_error=(user_cancelled_authorize|other)|no_web_client|redeem=(unavailable|apple:(${APPLE_ERRORS.join("|")})|apple_status|malformed_response|other)`
+  + "|token=(malformed|alg|unknown_kid|keys_unavailable|signature|iss|aud|expired|iat|nonce|other)|store_gone)";
+const EVENT = new RegExp("^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z (account refused|oauth return refused|oauth return store failed|oauth interaction refused"
+  + "|oauth interaction store failed|oauth server error|oauth error|apple revoke skipped|apple revoke failed|pool error|pool end failed|mcp close failed"
+  + `|listening|migrated|oauth consent declined|oauth return denied: ${DENIED_REASON})$`);
 function assertQuiet() {
   for (const line of lines) {
     assert.match(line, EVENT, `kein festes Ereignis: ${line.slice(0, 160)}`);
@@ -554,6 +560,7 @@ test("rueckweg: fremde sub ergibt access_denied ohne konto und ohne token", asyn
   assert.equal(apple.revokes, 0);
   const login = (await running.pool.query("SELECT consumed_at FROM oauth_records WHERE model = 'AppleLogin' AND id_hash = $1", [sha(at.state)])).rows[0];
   assert.ok(login?.consumed_at, "state nicht verbraucht");
+  // #307 AC-10: the door's refusal stays the single line, no second "oauth return denied".
   assert.deepEqual(lines.slice(from).map((line) => line.slice(25)), ["account refused"]);
   assertQuiet();
 });
@@ -591,7 +598,8 @@ test("rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id"
   assert.ok(!JSON.stringify(row).includes(accountId), "Konto-ID in der Ablage");
   assert.equal(await countOf(running.pool, "apple_tokens"), 0);
   assert.equal(await countOf(running.pool, "accounts"), 0);
-  assert.deepEqual(logged, []);
+  // #307 AC-9: the refusal names its reason, never the account.
+  assert.deepEqual(logged, ["oauth return denied: store_gone"]);
   for (const value of [accountId, REFRESH]) assert.ok(!answer.body.includes(value) && !JSON.stringify(answer.headers).includes(value), "Wert in der Antwort");
 });
 
@@ -846,7 +854,12 @@ test("zustimmung: ablehnen endet mit access_denied ohne recht und ohne code", as
   const apple = fakeApple();
   const running = await withApple(t, apple);
   const c = await atConsent(running, apple);
-  const answer = await raw(running.url, `${c.path}/abort`, { method: "POST", headers: { cookie: c.cookie, ...OWN } });
+  // #307 AC-11: the form's fields and free text never reach the log, only the fixed line.
+  const FIELD = "FORMULAR-FREITEXT-4711";
+  note(FIELD);
+  const from = lines.length;
+  const answer = await raw(running.url, `${c.path}/abort`, { method: "POST", headers: { cookie: c.cookie, ...OWN, ...FORM },
+    body: form([["notiz", FIELD], ["grund", "Gut geschlafen 4711"]]) });
   assert.equal(answer.status, 303);
   const { next } = await resume(running, answer, c.cookie);
   const back = new URL(String(next.headers.location));
@@ -856,6 +869,10 @@ test("zustimmung: ablehnen endet mit access_denied ohne recht und ohne code", as
   assert.equal(back.searchParams.get("code"), null);
   assert.equal(await grantsOf(running.pool), 0);
   assert.equal(await codesOf(running.pool), 0);
+  const logged = lines.slice(from);
+  for (const line of logged) assert.ok(!line.includes(FIELD) && !line.includes("Gut geschlafen") && !line.includes(c.uid), `Formular im Log: ${line.slice(0, 160)}`);
+  assert.deepEqual(logged.map((line) => line.slice(25)), ["oauth consent declined"]);
+  assertQuiet();
 });
 
 test("zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts", async (t) => {
@@ -1151,6 +1168,111 @@ test("rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg", async (t)
   const second = await through(running, apple);
   ticketOf(second.answer, second.at);
   assert.equal(apple.keyCalls, 1, "mehr als eine JWKS-Instanz");
+});
+
+// #307 (DOCS/specs/infra/oauth-ablehnung-protokoll.md): every refusal of the Rückweg writes exactly one line
+// "oauth return denied: <grund>" with a reason from a closed list; tickets and answers stay as they were.
+const logVia = (t: T, apple: Apple, logged: string[], config = withWeb) => withApple(t, apple, { ret: (pool: () => pg.Pool) =>
+  async (req: any, res: any) => (await returnModule()).appleReturn({ pool: pool(), config, publicUrl: ORIGIN, now: () => new Date(),
+    fetch: apple.fetch, keys: createJwks({ fetch: apple.fetch, now: Date.now }).keys, log: (event: string) => logged.push(event) })(req, res) });
+// The current attempt's identity token with another header or other claims, signed with Apple's key.
+function reSigned(apple: Apple, header: Doc, over: Doc = {}): string {
+  const claims = { ...JSON.parse(Buffer.from(apple.id().split(".")[1], "base64url").toString("utf8")), ...over };
+  const data = `${seg(header)}.${seg(claims)}`;
+  return `${data}.${sign("sha256", Buffer.from(data), rsa.privateKey).toString("base64url")}`;
+}
+// One Rückweg with Apple answering via token; the single log line and the ticket's error.
+async function deniedLine(t: T, name: string, arrange: (apple: Apple) => void, error = "access_denied", extra?: [string, string][], config = withWeb) {
+  const apple = fakeApple();
+  const logged: string[] = [];
+  arrange(apple);
+  const running = await logVia(t, apple, logged, config);
+  const { at, answer } = await through(running, apple, extra);
+  await denied(running, answer, at, error, name);
+  assert.equal(await countOf(running.pool, "accounts"), 0, `${name}: Konto`);
+  assert.equal(await countOf(running.pool, "apple_tokens"), 0, `${name}: Apple-Token`);
+  for (const line of logged) for (const value of [CODE, REFRESH, at.uid, at.state, "apple-sub-1"]) assert.ok(!line.includes(value), `${name}: Wert im Log`);
+  return { apple, logged };
+}
+
+test("rueckweg protokoll: apple-abbruch nennt apple_error=user_cancelled_authorize (AC-1)", async (t) => {
+  const { apple, logged } = await deniedLine(t, "abbruch", () => {}, "access_denied", [["error", "user_cancelled_authorize"]]);
+  assert.equal(apple.forms.length, 0, "Aufruf an Apple");
+  assert.deepEqual(logged, ["oauth return denied: apple_error=user_cancelled_authorize"]);
+});
+
+test("rueckweg protokoll: freitext-fehler von apple wird zu apple_error=other ohne wert (AC-2)", async (t) => {
+  const { apple, logged } = await deniedLine(t, "freitext", () => {}, "access_denied", [["error", "bogus 4711"]]);
+  assert.equal(apple.forms.length, 0, "Aufruf an Apple");
+  for (const line of logged) assert.ok(!line.includes("4711") && !line.includes("bogus"), `Apple-Text im Log: ${line}`);
+  assert.deepEqual(logged, ["oauth return denied: apple_error=other"]);
+});
+
+test("rueckweg protokoll: ohne web-id nennt no_web_client und fragt apple nicht (AC-3)", async (t) => {
+  const { apple, logged } = await deniedLine(t, "ohne web-id", () => {}, "access_denied", undefined, appOnly);
+  assert.equal(apple.forms.length, 0, "Aufruf an Apple");
+  assert.deepEqual(logged, ["oauth return denied: no_web_client"]);
+});
+
+for (const name of APPLE_ERRORS) {
+  test(`rueckweg protokoll: einloesung abgelehnt mit ${name} nennt redeem=apple:${name} (AC-4)`, async (t) => {
+    const { apple, logged } = await deniedLine(t, name, (a) => { a.token = () => Response.json({ error: name }, { status: 400 }); });
+    assert.equal(apple.forms.length, 1, "Einlösung nicht genau einmal");
+    assert.deepEqual(logged, [`oauth return denied: redeem=apple:${name}`]);
+  });
+}
+
+note("fremder_fehler_4711", "kaputt-4711");
+{
+  const cases: [string, (a: Apple) => (f: URLSearchParams) => Response, string][] = [
+    ["status 500", () => () => new Response("kaputt-4711", { status: 500 }), "redeem=apple_status"],
+    ["status 503", () => () => new Response("", { status: 503 }), "redeem=apple_status"],
+    // apple-client maps an unknown error name to apple_status (apple-client.test.ts, Fallliste STATUS)
+    ["fremder fehlername", () => () => Response.json({ error: "fremder_fehler_4711" }, { status: 400 }), "redeem=apple_status"],
+    ["kaputtes json", () => () => new Response("{kaputt-4711", { status: 200 }), "redeem=malformed_response"],
+    ["ohne refresh_token", (a) => () => Response.json({ id_token: a.id() }), "redeem=malformed_response"],
+    ["aud app", (a) => () => Response.json({ refresh_token: REFRESH, id_token: a.id({ aud: APP }) }), "redeem=malformed_response"],
+  ];
+  for (const [name, answer, reason] of cases) {
+    test(`rueckweg protokoll: einloesung scheitert mit ${name} und nennt nur ${reason} (AC-5)`, async (t) => {
+      const { logged } = await deniedLine(t, name, (a) => { a.token = answer(a); });
+      for (const line of logged) assert.ok(!line.includes("4711"), `${name}: Wert aus Apples Antwort im Log: ${line}`);
+      assert.deepEqual(logged, [`oauth return denied: ${reason}`], name);
+    });
+  }
+}
+
+for (const [name, fail] of [
+  ["netzfehler", () => Promise.reject(new Error("netz-4711"))],
+  ["zeitueberschreitung", () => Promise.reject(new DOMException("zeit", "TimeoutError"))],
+] as [string, () => Promise<Response>][]) {
+  test(`rueckweg protokoll: apple nicht erreichbar (${name}) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6)`, async (t) => {
+    const { logged } = await deniedLine(t, name, (a) => { a.token = fail as never; }, "temporarily_unavailable");
+    for (const line of logged) assert.ok(!line.includes("4711"), `${name}: Fehlertext im Log`);
+    assert.deepEqual(logged, ["oauth return denied: redeem=unavailable"], name);
+  });
+}
+
+// Token reasons the Rückweg can reach: iss and aud are already refused by the redemption (redeem=malformed_response, AC-5).
+const TOKEN_CASES: [string, (a: Apple) => string][] = [
+  ["malformed", (a) => { const [, p, s] = a.id().split("."); return `${seg([1])}.${p}.${s}`; }],
+  ["alg", (a) => a.id({ alg: "HS256" })],
+  ["unknown_kid", (a) => reSigned(a, { alg: "RS256", kid: "K9" })],
+  ["signature", (a) => a.id({ key: foreign.privateKey })],
+  ["expired", (a) => a.id({ exp: Math.floor(Date.now() / 1000) - 3600 })],
+  ["iat", (a) => reSigned(a, { alg: "RS256", kid: "R1" }, { iat: Math.floor(Date.now() / 1000) + 86_400 })],
+  ["nonce", (a) => a.id({ nonce: shaHex("nonce-eines-anderen-versuchs") })],
+];
+for (const [reason, id] of TOKEN_CASES) {
+  test(`rueckweg protokoll: identity-token scheitert an ${reason} und nennt token=${reason} (AC-7)`, async (t) => {
+    const { logged } = await deniedLine(t, reason, (a) => { a.token = () => Response.json({ refresh_token: REFRESH, id_token: id(a) }); });
+    assert.deepEqual(logged, [`oauth return denied: token=${reason}`]);
+  });
+}
+
+test("rueckweg protokoll: schluesselsatz nicht abrufbar nennt token=keys_unavailable, ticket bleibt temporarily_unavailable (AC-8)", async (t) => {
+  const { logged } = await deniedLine(t, "schluesselsatz", (a) => { a.keysDown = true; }, "temporarily_unavailable");
+  assert.deepEqual(logged, ["oauth return denied: token=keys_unavailable"]);
 });
 
 test("rueckweg: protokoll nur feste ereignisse ohne werte", () => {
