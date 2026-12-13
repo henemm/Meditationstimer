@@ -61,6 +61,7 @@ const Writes = { readOnlyHint: false, destructiveHint: false, idempotentHint: fa
 // Eingabeschemas der Lieferwerkzeuge: Felder für Claude beschrieben, aber jeder Wert und jedes weitere Feld geht durch (passthrough, unknown);
 // die eigentliche Prüfung macht validateDelivery, damit Claude dieselben Gründe und Auswege bekommt wie die App (genaue Grenzen: `forms`).
 const field = (text: string) => z.unknown().optional().describe(text);
+const typed = (type: "string" | "object", text: string) => z.unknown().optional().meta({ type, description: text });
 const WHY = field("Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile");
 const PACKAGE = field("Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können");
 const NAME = field("Pflicht: Name, höchstens 40 Zeichen");
@@ -114,6 +115,11 @@ const TRACKER_FIELDS = {
   levels: field("Pflicht bei levels, sonst verboten: 2 bis 5 Stufen {name 1-20, icon (Emoji), effect success|needsGrace|breaksStreak}, mindestens eine success"),
   joker: field("Optional, nur bei levels: {earnEveryDays 1-30, maxOnHand 1-10}"),
   dayStartHour: field("Optional, nur bei levels: Tageswechsel als Stunde 0 bis 23"),
+  // Typ nur als Angabe im Werkzeugschema (#306), damit Clients Objekte als Objekte schicken; geprüft wird weiter in validateDelivery.
+  text: typed("string", "Karte mit Frage: Pflicht bei answer scale oder note, sonst verboten: die Frage, 1 bis 300 Zeichen"),
+  answer: typed("object", "Karte mit Frage (dann ohne mode, dailyGoal, levels, joker, dayStartHour): {type: \"scale\", note?: true|false} (Skala 1 bis 5, optional mit Notiz), {type: \"note\"} (nur Notiz) oder {type: \"auto\", goal} (füllt sich selbst, ohne text, immer mit rhythm); goal {type: meditation|workout, minutes 1-180} oder {type: tracker, trackerId}"),
+  fulfilled: typed("object", "Optional, nur mit answer: wann der Tag erfüllt ist, {rule: \"entered\"} (ein Eintrag zählt) oder {rule: \"atLeast\"|\"atMost\", value 1-5} (nur bei scale)"),
+  rhythm: typed("object", "Optional, nur mit answer (bei auto Pflicht): einige Male pro Woche statt täglich, {unit: \"week\", times 1-7}"),
 };
 
 // Zustandslos: für jede Anfrage ein frischer Server mit den Lesewerkzeugen, nichts wird zwischengespeichert.
