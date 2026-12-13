@@ -118,7 +118,7 @@ Stand: `belegt` oder `Vermerk: <Grund>` (#229 Runde 7; `offen` ist nicht mehr zu
 | `tracker.dayStartHour` | Tagesgrenze des Eintrags | `testDayStartHourVerschiebtDenTag` | belegt |
 | `tracker.answer` | Karte mit Antwort statt Zeile | `testSchlafCheckZeigtNotizfeld` | belegt |
 | `tracker.answer.type` | Skala, Notiz oder aus der Quelle | `testVarianteArtNotizZeigtKeineSkala`, `testKraftDreimalDieWocheZeigtNullVonDrei` | belegt |
-| `tracker.answer.note` | freiwilliges Notizfeld an der Skala | `testSchlafCheckZeigtNotizfeld`, `testVarianteNoteFalseZeigtKeinNotizfeld` | belegt |
+| `tracker.answer.note` | freiwilliges Notizfeld an der Skala | `testNoteBestimmtDasNotizfeldBeiGleicherSkala` | belegt |
 | `tracker.answer.min` | nur 1 erlaubt, sonst Ablehnung | `testAnswerMinAusPaarSchlafCheckNullUndZweiWerdenAbgelehnt` | belegt |
 | `tracker.answer.max` | nur 5 erlaubt, sonst Ablehnung | `testAnswerMaxAusPaarSchlafCheckSiebenUndVierWerdenAbgelehnt` | belegt |
 | `tracker.answer.goal` | Karte füllt sich aus der Quelle | `testQuelleWorkoutGegenMeditation` | belegt |

@@ -81,6 +81,29 @@ final class KetteKarteUITests: KetteUITestCase {
         XCTAssertFalse(inCard(d, noteId).exists, "\(noteId) darf bei `note: false` nicht stehen")
     }
 
+    /// Verhalten (Runde 7, tracker.answer.note): Bei gleicher Skala bestimmt allein `answer.note` das Notizfeld: die Grundfassung
+    /// des Schlaf-Checks zeigt es, die Variante `note-false` nicht; die Zahlenreihe bleibt in beiden.
+    func testNoteBestimmtDasNotizfeldBeiGleicherSkala() throws {
+        let pair = try ChainDelivery(schlaf, startDaysAgo: 0)
+        let basis = try pair.base()
+        let variante = try pair.variant("note-false")
+        XCTAssertTrue(hasNote(basis), "Paar: Grundfassung ohne `answer.note` true")
+        XCTAssertFalse(hasNote(variante), "Paar: `note-false` ohne `answer.note` false")
+
+        start(basis)
+        waitForCard(basis)
+        XCTAssertTrue(inCard(basis, questionId).waitForExistence(timeout: 10), "Karte der Grundfassung nicht geladen")
+        XCTAssertTrue(inCard(basis, "\(checkinScalePrefix)1").exists, "Grundfassung: Zahlenreihe fehlt")
+        XCTAssertTrue(inCard(basis, noteId).exists, "Grundfassung: \(noteId) fehlt")
+        app.terminate()
+
+        start(variante, reset: true)
+        waitForCard(variante)
+        XCTAssertTrue(inCard(variante, questionId).waitForExistence(timeout: 10), "Karte der Variante nicht geladen")
+        XCTAssertTrue(inCard(variante, "\(checkinScalePrefix)1").exists, "Variante: Zahlenreihe fehlt")
+        XCTAssertFalse(inCard(variante, noteId).exists, "Variante: \(noteId) darf bei `note: false` nicht stehen")
+    }
+
     /// Verhalten: `answer.type note` (Dankbarkeit) zeigt die Notiz-Karte: Frage wie geliefert, Notizfeld, keine Zahlenreihe.
     func testDankbarkeitKarteMitNotiz() throws {
         let d = try ChainDelivery(dankbar, startDaysAgo: 0).base()

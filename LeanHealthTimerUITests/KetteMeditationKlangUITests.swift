@@ -130,7 +130,7 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
     func testSchlussgongImKlangprotokoll() throws {
         let pair = try ChainDelivery("zusatz-s4-stille-kurz.json")
         let base = try pair.base(), variant = try pair.variant("endgong-false")
-        XCTAssertNil(try content(base)["endGong"], "Paar: Basis traegt endGong")
+        XCTAssertEqual(try content(base)["endGong"] as? Bool, true, "Paar: Basis ohne endGong true")
         XCTAssertEqual(try content(variant)["endGong"] as? Bool, false, "Paar: endgong-false ohne endGong false")
         XCTAssertEqual(try lastGongField(base), "1", "Basis: Schlussgong am Ende (Pruefwert gong=1 fehlt oder ist 0)")
         XCTAssertEqual(try lastGongField(variant), "0", "endgong-false: kein Schlussgong (Pruefwert gong=0 fehlt oder ist 1)")

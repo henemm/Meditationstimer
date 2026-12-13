@@ -87,20 +87,28 @@ final class WirkungRunde7WorkoutTests: XCTestCase {
         XCTAssertEqual(base.set.totalSeconds - variant.set.totalSeconds, (a - b) * base.set.repetitions, "Gesamtdauer folgt der Pause")
     }
 
-    /// Verhalten (Runde 7, program.parts[].steps[].exerciseId): Die Uebung des ersten Schritts im Hauptteil (Phase 2) kommt aus
-    /// dem Katalog; eine andere Kennung ergibt einen anderen Namen, alle anderen Phasen behalten ihre Uebung.
+    /// Verhalten (Runde 7, program.parts[].steps[].exerciseId): Die Uebung des ersten Schritts im Hauptteil kommt aus dem Katalog.
+    /// Der Hauptteil hat drei Runden zu je drei Schritten; die geaenderte Uebung gilt deshalb in jeder Runde (Phasen 2, 5 und 8),
+    /// alle anderen Phasen behalten ihre Uebung.
     func testTeilUebungKommtAusDemKatalog() throws {
         let base = try applied(), variant = try applied("teil-uebung")
         let a = try XCTUnwrap(try step(base, part: 1, step: 0)["exerciseId"] as? String)
         let b = try XCTUnwrap(try step(variant, part: 1, step: 0)["exerciseId"] as? String)
         XCTAssertNotEqual(a, b, "Paar: teil-uebung ohne andere Uebung")
-        XCTAssertEqual(base.set.phases[2].exerciseId, a)
-        XCTAssertEqual(variant.set.phases[2].exerciseId, b)
-        XCTAssertEqual(variant.set.phases[2].name, try XCTUnwrap(ExerciseDatabase.info(forId: b), "Katalog kennt \(b) nicht").name)
-        XCTAssertNotEqual(base.set.phases[2].name, variant.set.phases[2].name, "Andere Uebung, gleicher Name")
-        XCTAssertEqual(base.set.phases.map(\.exerciseId).enumerated().filter { $0.offset != 2 }.map(\.element),
-                       variant.set.phases.map(\.exerciseId).enumerated().filter { $0.offset != 2 }.map(\.element),
-                       "nur Phase 2 darf eine andere Uebung haben")
+        let name = try XCTUnwrap(ExerciseDatabase.info(forId: b), "Katalog kennt \(b) nicht").name
+        XCTAssertEqual(base.set.phases.count, variant.set.phases.count, "gleiche Zahl an Phasen")
+        let changed = [2, 5, 8]
+        for index in changed {
+            XCTAssertEqual(base.set.phases[index].exerciseId, a, "Basis Phase \(index)")
+            XCTAssertEqual(variant.set.phases[index].exerciseId, b, "teil-uebung Phase \(index)")
+            XCTAssertEqual(variant.set.phases[index].name, name, "Name aus dem Katalog in Phase \(index)")
+            XCTAssertNotEqual(base.set.phases[index].name, variant.set.phases[index].name, "Andere Uebung, gleicher Name in Phase \(index)")
+        }
+        let others = base.set.phases.indices.filter { !changed.contains($0) }
+        for index in others {
+            XCTAssertEqual(base.set.phases[index].exerciseId, variant.set.phases[index].exerciseId, "Phase \(index) darf sich nicht aendern")
+            XCTAssertEqual(base.set.phases[index].name, variant.set.phases[index].name, "Phase \(index) darf ihren Namen nicht aendern")
+        }
     }
 
     /// Verhalten (Runde 7, program.parts[].steps[].bothSides): Das umgekehrte Rudern im Hauptteil hat mit `bothSides: true` zwei Seiten

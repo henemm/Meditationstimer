@@ -1,0 +1,227 @@
+Stand: 37bcb260f8dfa66cb3a020a814ff040c8f8e93ee + uncommitted
+=== KetteMeditationKlangUITests/testSchlussgongImKlangprotokoll
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationKlangUITests/testSchlussgongImKlangprotokoll
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 761E09D0-9C98-44B0-B6CC-ACF62FB8C954: 188764 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde7 (iOS 27.2, 761E09D0-9C98-44B0-B6CC-ACF62FB8C954)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde7 (761E09D0-9C98-44B0-B6CC-ACF62FB8C954).
+[2026-12-13 00:53:27 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-13 00:53:27 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-13 00:53:27 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 00:53:28 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 00:53:29 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-13 00:53:30 +0000] Status=4, isTerminal=NO, Elapsed=00:05.
+	Waiting on System App
+
+[2026-12-13 00:53:31 +0000] Status=4, isTerminal=NO, Elapsed=00:06.
+	Waiting on System App
+
+[2026-12-13 00:53:32 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:07.
+	Finished
+
+   → Mitteilungsdienst bereit nach 38 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' started.
+2026-12-13 01:54:25.760 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:54:33.363 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:54:39.566 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:135: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("1")") - Basis: Schlussgong am Ende (Pruefwert gong=1 fehlt oder ist 0)
+2026-12-13 01:56:36.994 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' failed (138.017 seconds).
+Test Suite 'KetteMeditationKlangUITests' failed at 2026-12-13 01:56:43.249.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 01:56:43.249.
+Test Suite 'Selected tests' failed at 2026-12-13 01:56:43.250.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-13 01:54:25.760 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:54:33.363 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:54:39.566 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:135: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("1")") - Basis: Schlussgong am Ende (Pruefwert gong=1 fehlt oder ist 0)
+2026-12-13 01:56:36.994 xcodebuild[78515:189133998] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' failed (138.017 seconds).
+Test Suite 'KetteMeditationKlangUITests' failed at 2026-12-13 01:56:43.249.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 01:56:43.249.
+Test Suite 'Selected tests' failed at 2026-12-13 01:56:43.250.
+
+exit 1
+=== KetteKarteUITests/testNoteBestimmtDasNotizfeldBeiGleicherSkala
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteKarteUITests/testNoteBestimmtDasNotizfeldBeiGleicherSkala
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 761E09D0-9C98-44B0-B6CC-ACF62FB8C954: 333720 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde7 (iOS 27.2, 761E09D0-9C98-44B0-B6CC-ACF62FB8C954)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde7 (761E09D0-9C98-44B0-B6CC-ACF62FB8C954).
+[2026-12-13 00:57:07 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 00:57:07 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-13 00:57:08 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 00:57:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 37 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testNoteBestimmtDasNotizfeldBeiGleicherSkala]' started.
+2026-12-13 01:58:01.293 xcodebuild[81127:189157092] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:58:08.407 xcodebuild[81127:189157092] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:58:39.400 xcodebuild[81127:189157092] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 01:59:09.733 xcodebuild[81127:189157092] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteKarteUITests testNoteBestimmtDasNotizfeldBeiGleicherSkala]' passed (74.872 seconds).
+Test Suite 'KetteKarteUITests' passed at 2026-12-13 01:59:15.940.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 01:59:15.940.
+Test Suite 'Selected tests' passed at 2026-12-13 01:59:15.940.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+exit 0
+=== LoeschenRueckfrageUITests/testDeleteDeliveredZazenReminderRemovesItAndNotification
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LoeschenRueckfrageUITests/testDeleteDeliveredZazenReminderRemovesItAndNotification
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 761E09D0-9C98-44B0-B6CC-ACF62FB8C954: 490956 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde7 (iOS 27.2, 761E09D0-9C98-44B0-B6CC-ACF62FB8C954)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde7 (761E09D0-9C98-44B0-B6CC-ACF62FB8C954).
+[2026-12-13 00:59:23 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 00:59:23 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-13 00:59:24 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 00:59:25 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 35 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' started.
+2026-12-13 02:00:14.951 xcodebuild[82971:189172891] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 02:00:45.067 xcodebuild[82971:189172891] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 02:01:14.072 xcodebuild[82971:189172891] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' passed (65.446 seconds).
+Test Suite 'LoeschenRueckfrageUITests' passed at 2026-12-13 02:01:20.217.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 02:01:20.217.
+Test Suite 'Selected tests' passed at 2026-12-13 02:01:20.218.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+exit 0
+=== Tests/release/test-229-6-paare.sh
+OK   Ausnahme vorhanden: KetteMeditationHilfe.swift withdraw (Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown))
+OK   Ausnahme vorhanden: ClaudeUebungsauswahlUITests.swift delivery (Paket aus eigener Übung und Programm mit Zufallskennung je Lauf für die Menü-Fälle; kein Paar trägt ein Paket (Kopfkommentar der Datei, #247))
+OK   Ausnahme vorhanden: ClaudeUebungsauswahlUITests.swift withdrawalJSON (Rücknahme des Pakets bzw. der Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown))
+OK   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift envelope (Paket-Umschlag um Einträge mit Zufallskennung je Lauf; kein Paar trägt ein Paket)
+OK   Ausnahme vorhanden: ClaudeKennzeichenUITests.swift withdrawalJSON (Rücknahme von Paket oder Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown))
+OK   Ausnahme vorhanden: MeditationSperrbildschirmUITests.swift withdrawalJSON (Sammel-Aufräumen mehrerer itemId des Laufs inkl. Zazen-Kurz-Kennung (Teardown))
+OK   Ausnahme vorhanden: WorkoutTeileUITests.swift withdrawalJSON (Sammel-Aufräumen mehrerer itemId des Laufs (Teardown))
+OK   Ausnahme vorhanden: LoeschenRueckfrageUITests.swift tearDown (Sammel-Aufräumen aller itemId des Laufs in einer Rücknahme (Teardown))
+OK   Ausnahme vorhanden: LoeschenRueckfrageUITests.swift withdrawalJSON (Rücknahme des Pakets mit Zufallskennung des Laufs (Aufräumen))
+OK   Ausnahme vorhanden: LoeschenRueckfrageUITests.swift sampleDelivery (Umschlag aus valid/breath.json für ein Paket mit Zufallskennungen je Lauf (Löschen-Rückfrage, Bestandstest S3); kein Paar trägt ein Paket)
+OK   ClaudeSpeichernUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KetteMeditationHilfe.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeHeuteKarteUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeGewohnheitUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeUebungsauswahlUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeKennzeichenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   MeditationSperrbildschirmUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   WorkoutTeileUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ReminderLieferungUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   LoeschenRueckfrageUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeStufenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeQuelleUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeBeendenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KarteFrageSkalaUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+ALLE PRÜFUNGEN BESTANDEN
+exit 0
+=== Tests/release/test-wirkungstabelle.sh
+ok   Tabelle DOCS/vertrag/wirkungstabelle.md vorhanden
+ok   geprüfte Angaben: 115 (108 Pfade aus Paaren, 73 Namen aus felder.json, 115 Zeilen)
+     offen: 0
+ok   Gegenprobe Zeile fehlt: tracker.levels[].effect: keine Zeile (kommt in einem Paar vor)
+ok   Gegenprobe Testname erfunden: tracker.levels[].effect: Test „testGibtEsNichtErfunden“ gibt es nicht
+ok   Gegenprobe Feld nur in felder.json: nurImVertrag: keine Zeile im Bereich habits (steht in felder.json)
+ok   Gegenprobe offen (nicht mehr zulässig): tracker.levels[].effect: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+ok   Gegenprobe belegt ohne Variante: tracker.dailyGoal: belegt, aber keine Variante mit change.path tracker.dailyGoal (reminder.withdraw: Paar mit withdraw)
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+ALLE PRÜFUNGEN BESTANDEN
+exit 0
