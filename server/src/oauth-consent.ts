@@ -91,6 +91,7 @@ export async function decideConsent(
   }
   try {
     if (answer === "abort") {
+      deps.log("oauth consent declined");
       return await provider.interactionFinished(req, res, { error: "access_denied" }, { mergeWithLastSubmission: false });
     }
     const accountId = details.session?.accountId;

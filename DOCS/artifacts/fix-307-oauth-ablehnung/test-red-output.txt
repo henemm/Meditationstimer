@@ -1,0 +1,1027 @@
+Postgres on 127.0.0.1:59037, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.bqIULr6fbH
+✔ protokoll: pruefer laesst nur feste ereignisse durch (0.520875ms)
+2026-12-13T21:21:15.605Z listening
+2026-12-13T21:21:15.641Z migrated
+✔ hinweg: login leitet mit allen parametern zu apple (62.762125ms)
+2026-12-13T21:21:15.660Z listening
+2026-12-13T21:21:15.683Z migrated
+✔ hinweg: zustand gehasht, mit ablauf, einmal einlösbar (36.716417ms)
+2026-12-13T21:21:15.697Z listening
+2026-12-13T21:21:15.717Z migrated
+2026-12-13T21:21:15.724Z oauth interaction refused
+✔ hinweg: ttl folgt der restlaufzeit (34.032125ms)
+2026-12-13T21:21:15.731Z listening
+2026-12-13T21:21:15.748Z migrated
+✔ hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil (220.967167ms)
+ℹ MESSUNG oauth ttl: Durchläufe=200 größter Abstand interaktion−zeile=1749 ms, kleinster=749 ms, Schranke=2000 ms
+2026-12-13T21:21:15.952Z listening
+2026-12-13T21:21:15.972Z migrated
+✔ hinweg: state und nonce je versuch verschieden (33.10525ms)
+2026-12-13T21:21:15.985Z listening
+2026-12-13T21:21:15.999Z migrated
+✔ hinweg: consent bleibt feste 501 (28.126417ms)
+2026-12-13T21:21:16.013Z listening
+2026-12-13T21:21:16.028Z migrated
+2026-12-13T21:21:16.035Z listening
+2026-12-13T21:21:16.056Z migrated
+✔ hinweg: ohne apple-konfiguration oder web-id feste 501 (57.633375ms)
+2026-12-13T21:21:16.071Z listening
+2026-12-13T21:21:16.091Z migrated
+2026-12-13T21:21:16.093Z oauth interaction refused
+2026-12-13T21:21:16.094Z oauth interaction refused
+2026-12-13T21:21:16.094Z oauth interaction refused
+✔ hinweg: ohne passendes cookie feste 400 (31.707459ms)
+2026-12-13T21:21:16.106Z listening
+2026-12-13T21:21:16.126Z migrated
+✔ hinweg: ablagefehler ergibt 400 ohne weiterleitung (31.847708ms)
+2026-12-13T21:21:16.135Z listening
+2026-12-13T21:21:16.159Z migrated
+✔ hinweg: protokoll ohne werte (38.870083ms)
+2026-12-13T21:21:16.174Z listening
+2026-12-13T21:21:16.195Z migrated
+2026-12-13T21:21:16.220Z oauth error
+2026-12-13T21:21:16.220Z oauth error
+2026-12-13T21:21:16.220Z oauth error
+2026-12-13T21:21:16.220Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.221Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.222Z oauth error
+2026-12-13T21:21:16.223Z oauth error
+2026-12-13T21:21:16.223Z oauth error
+✔ hinweg: fehlerfenster unberuehrt (56.718042ms)
+2026-12-13T21:21:16.231Z listening
+2026-12-13T21:21:16.255Z migrated
+✔ einhaengen: gesetzte interaktion hat vorrang (35.323667ms)
+2026-12-13T21:21:16.265Z listening
+2026-12-13T21:21:16.287Z migrated
+✔ einhaengen: eine jwks-instanz je start (42.039292ms)
+2026-12-13T21:21:15.605Z listening
+2026-12-13T21:21:15.626Z migrated
+✔ rueckweg: erfolg ergibt 303 auf finish mit ticket und legt konto an (57.32275ms)
+2026-12-13T21:21:15.654Z listening
+2026-12-13T21:21:15.669Z migrated
+✔ rueckweg: ticket gehasht, gebunden, 60 sekunden, einmalig (35.18875ms)
+2026-12-13T21:21:15.689Z listening
+2026-12-13T21:21:15.704Z migrated
+2026-12-13T21:21:15.711Z oauth return refused
+✔ rueckweg: replay desselben state wird abgelehnt (29.487708ms)
+2026-12-13T21:21:15.719Z listening
+2026-12-13T21:21:15.734Z migrated
+2026-12-13T21:21:15.742Z oauth return refused
+2026-12-13T21:21:15.743Z oauth return refused
+2026-12-13T21:21:15.744Z oauth return refused
+✔ rueckweg: unbekanntes fremdes oder abgelaufenes state wird abgelehnt (32.802292ms)
+2026-12-13T21:21:15.752Z listening
+2026-12-13T21:21:15.770Z migrated
+2026-12-13T21:21:15.776Z oauth return refused
+✔ rueckweg: uebergroesse wird beim lesen gezaehlt abgelehnt (36.53525ms)
+2026-12-13T21:21:15.788Z listening
+2026-12-13T21:21:15.803Z migrated
+✔ rueckweg: falsche methode und falscher inhaltstyp (29.797334ms)
+2026-12-13T21:21:15.818Z listening
+2026-12-13T21:21:15.833Z migrated
+2026-12-13T21:21:15.839Z oauth return refused
+2026-12-13T21:21:15.839Z oauth return refused
+2026-12-13T21:21:15.839Z oauth return refused
+2026-12-13T21:21:15.839Z oauth return refused
+2026-12-13T21:21:15.839Z oauth return refused
+2026-12-13T21:21:15.839Z oauth return refused
+2026-12-13T21:21:15.840Z oauth return refused
+2026-12-13T21:21:15.840Z oauth return refused
+✔ rueckweg: fehlende und doppelte felder ergeben 400 (31.032083ms)
+2026-12-13T21:21:15.849Z listening
+2026-12-13T21:21:15.864Z migrated
+✔ rueckweg: feld user wird ignoriert (33.504542ms)
+2026-12-13T21:21:15.882Z listening
+2026-12-13T21:21:15.897Z migrated
+✔ rueckweg: apple-fehler ergibt ticket access_denied (29.075833ms)
+2026-12-13T21:21:15.912Z listening
+2026-12-13T21:21:15.926Z migrated
+✔ rueckweg: abgelehnte einloesung ergibt access_denied (34.173041ms)
+2026-12-13T21:21:15.945Z listening
+2026-12-13T21:21:15.960Z migrated
+✔ rueckweg: ungueltiges identity-token ergibt access_denied (40.202625ms)
+2026-12-13T21:21:15.986Z listening
+2026-12-13T21:21:16.012Z migrated
+✔ rueckweg: apple nicht erreichbar ergibt temporarily_unavailable (40.934584ms)
+2026-12-13T21:21:16.027Z listening
+2026-12-13T21:21:16.043Z migrated
+✔ rueckweg: geloeschtes konto ergibt 400 und raeumt tickets mit ab (38.071208ms)
+2026-12-13T21:21:16.065Z listening
+2026-12-13T21:21:16.078Z migrated
+✔ rueckweg: web-token wird verschluesselt mit webClientId abgelegt (27.977833ms)
+2026-12-13T21:21:16.093Z listening
+2026-12-13T21:21:16.113Z migrated
+✔ rueckweg: app-zeile desselben kontos bleibt neben der web-zeile (33.6995ms)
+2026-12-13T21:21:16.126Z listening
+2026-12-13T21:21:16.142Z migrated
+✔ rueckweg: zweite anmeldung ersetzt die web-zeile (37.488041ms)
+2026-12-13T21:21:16.165Z listening
+2026-12-13T21:21:16.182Z migrated
+2026-12-13T21:21:16.190Z account refused
+✔ rueckweg: fremde sub ergibt access_denied ohne konto und ohne token (34.0225ms)
+2026-12-13T21:21:16.198Z listening
+2026-12-13T21:21:16.213Z migrated
+✔ rueckweg: fremde sub auf der liste kommt bis zum ticket mit konto und web-token (31.690083ms)
+2026-12-13T21:21:16.230Z listening
+2026-12-13T21:21:16.243Z migrated
+✖ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (29.86275ms)
+2026-12-13T21:21:16.260Z listening
+2026-12-13T21:21:16.274Z migrated
+✔ rueckweg: datenbankfehler beim ablegen ergibt feste 400 ohne ticket (27.707417ms)
+2026-12-13T21:21:16.288Z listening
+2026-12-13T21:21:16.302Z migrated
+✔ rueckweg: loeschen widerruft das abgelegte web-token mit der web-id (38.782084ms)
+2026-12-13T21:21:16.326Z listening
+2026-12-13T21:21:16.341Z migrated
+2026-12-13T21:21:16.346Z listening
+2026-12-13T21:21:16.360Z migrated
+2026-12-13T21:21:16.364Z listening
+2026-12-13T21:21:16.377Z migrated
+2026-12-13T21:21:16.381Z listening
+2026-12-13T21:21:16.394Z migrated
+✔ rueckweg: ohne rueckweg und bei fremden pfaden 404 des ausstellers (85.455041ms)
+2026-12-13T21:21:16.412Z listening
+2026-12-13T21:21:16.425Z migrated
+✔ finish: erfolg legt sitzung des kontos an und endet bei der zustimmung (29.012083ms)
+2026-12-13T21:21:16.441Z listening
+2026-12-13T21:21:16.454Z migrated
+✔ zustimmung: die seite nennt den client, sagt was geht und was nicht, und hat die schutzkoepfe (27.600208ms)
+2026-12-13T21:21:16.468Z listening
+2026-12-13T21:21:16.481Z migrated
+✔ zustimmung: nennt die gelesenen Gewohnheiten wörtlich und behauptet nicht mehr, Tracker-Einträge seien unlesbar (26.010167ms)
+2026-12-13T21:21:16.494Z listening
+2026-12-13T21:21:16.507Z migrated
+✔ zustimmung: nennt den host der client_id, nie den selbst gewaehlten client_name (26.020125ms)
+2026-12-13T21:21:16.521Z listening
+2026-12-13T21:21:16.533Z migrated
+✔ zustimmung: zulassen erteilt das recht und fuehrt mit code zu claude zurueck (28.758334ms)
+2026-12-13T21:21:16.549Z listening
+2026-12-13T21:21:16.562Z migrated
+✖ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (28.247292ms)
+2026-12-13T21:21:16.578Z listening
+2026-12-13T21:21:16.591Z migrated
+2026-12-13T21:21:16.602Z oauth interaction refused
+2026-12-13T21:21:16.602Z oauth interaction refused
+2026-12-13T21:21:16.603Z oauth interaction refused
+2026-12-13T21:21:16.603Z oauth interaction refused
+2026-12-13T21:21:16.603Z oauth interaction refused
+2026-12-13T21:21:16.603Z oauth interaction refused
+2026-12-13T21:21:16.603Z oauth interaction refused
+2026-12-13T21:21:16.604Z oauth interaction refused
+✔ zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts (33.116667ms)
+2026-12-13T21:21:16.610Z listening
+2026-12-13T21:21:16.624Z migrated
+2026-12-13T21:21:16.631Z oauth interaction refused
+2026-12-13T21:21:16.631Z oauth interaction refused
+✔ zustimmung: confirm und abort gelten nur im prompt consent (27.004917ms)
+2026-12-13T21:21:16.637Z listening
+2026-12-13T21:21:16.650Z migrated
+✔ zustimmung: abgeschaltet sind userinfo und die abmeldeseite, jwks und token-weg bleiben (20.236542ms)
+2026-12-13T21:21:16.658Z listening
+2026-12-13T21:21:16.671Z migrated
+✔ finish: fehler-tickets enden als oauth-fehler beim client ohne beschreibung (29.103ms)
+2026-12-13T21:21:16.687Z listening
+2026-12-13T21:21:16.702Z migrated
+2026-12-13T21:21:16.710Z oauth interaction refused
+2026-12-13T21:21:16.711Z oauth interaction refused
+2026-12-13T21:21:16.711Z oauth interaction refused
+✔ finish: ohne cookie und mit fremdem cookie 400 und ticket bleibt (31.277208ms)
+2026-12-13T21:21:16.718Z listening
+2026-12-13T21:21:16.732Z migrated
+2026-12-13T21:21:16.739Z oauth interaction refused
+2026-12-13T21:21:16.740Z oauth interaction refused
+✔ finish: ticket einer anderen interaktion 400 und ticket bleibt (28.679083ms)
+2026-12-13T21:21:16.747Z listening
+2026-12-13T21:21:16.762Z migrated
+2026-12-13T21:21:16.769Z oauth interaction refused
+2026-12-13T21:21:16.773Z oauth interaction refused
+2026-12-13T21:21:16.775Z oauth interaction refused
+2026-12-13T21:21:16.776Z oauth interaction refused
+✔ finish: replay abgelaufen unbekannt und fremdes modell 400 (35.510042ms)
+2026-12-13T21:21:16.783Z listening
+2026-12-13T21:21:16.796Z migrated
+2026-12-13T21:21:16.802Z oauth interaction refused
+2026-12-13T21:21:16.802Z oauth interaction refused
+2026-12-13T21:21:16.803Z oauth interaction refused
+2026-12-13T21:21:16.803Z oauth interaction refused
+✔ finish: ticket genau einmal und nicht leer (27.216708ms)
+2026-12-13T21:21:16.810Z listening
+2026-12-13T21:21:16.824Z migrated
+2026-12-13T21:21:16.829Z oauth interaction refused
+2026-12-13T21:21:16.830Z oauth interaction refused
+2026-12-13T21:21:16.830Z oauth interaction refused
+2026-12-13T21:21:16.831Z oauth interaction refused
+2026-12-13T21:21:16.831Z oauth interaction refused
+2026-12-13T21:21:16.832Z oauth interaction refused
+✔ finish: ticket in falscher form wird abgelehnt und nicht verbraucht (28.055541ms)
+2026-12-13T21:21:16.838Z listening
+2026-12-13T21:21:16.851Z migrated
+2026-12-13T21:21:16.856Z oauth interaction refused
+2026-12-13T21:21:16.857Z oauth interaction refused
+2026-12-13T21:21:16.857Z oauth interaction refused
+2026-12-13T21:21:16.857Z oauth interaction refused
+2026-12-13T21:21:16.857Z oauth interaction refused
+2026-12-13T21:21:16.858Z oauth interaction refused
+2026-12-13T21:21:16.858Z oauth interaction refused
+2026-12-13T21:21:16.858Z oauth interaction refused
+2026-12-13T21:21:16.860Z oauth interaction refused
+✔ finish: anderer pfadrest falsche methode und anderer prompt 400 (29.043ms)
+2026-12-13T21:21:16.867Z listening
+2026-12-13T21:21:16.880Z migrated
+2026-12-13T21:21:16.887Z oauth interaction refused
+✔ finish: geloeschtes konto raeumt das ticket ab und ergibt 400 (26.587459ms)
+2026-12-13T21:21:16.894Z listening
+2026-12-13T21:21:16.908Z migrated
+✔ finish: speicherfehler 400 store failed ohne werte (32.846334ms)
+2026-12-13T21:21:16.927Z listening
+2026-12-13T21:21:16.940Z migrated
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.956Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.957Z oauth interaction refused
+2026-12-13T21:21:16.961Z listening
+2026-12-13T21:21:16.975Z migrated
+2026-12-13T21:21:16.975Z oauth error
+2026-12-13T21:21:16.975Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.976Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+2026-12-13T21:21:16.977Z oauth error
+✔ finish: fehlerfenster zaehlt weder 400 noch 303 (61.681625ms)
+2026-12-13T21:21:16.988Z listening
+2026-12-13T21:21:17.001Z migrated
+2026-12-13T21:21:17.025Z oauth return refused
+2026-12-13T21:21:17.025Z oauth return refused
+2026-12-13T21:21:17.025Z oauth return refused
+2026-12-13T21:21:17.025Z oauth return refused
+2026-12-13T21:21:17.025Z oauth return refused
+2026-12-13T21:21:17.028Z listening
+2026-12-13T21:21:17.042Z migrated
+2026-12-13T21:21:17.042Z oauth error
+2026-12-13T21:21:17.042Z oauth error
+2026-12-13T21:21:17.042Z oauth error
+2026-12-13T21:21:17.042Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.043Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+2026-12-13T21:21:17.044Z oauth error
+✔ rueckweg: fehlerfenster zaehlt 5xx und nicht die 303 (66.349375ms)
+2026-12-13T21:21:17.055Z listening
+2026-12-13T21:21:17.067Z migrated
+✔ rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg (29.839875ms)
+2026-12-13T21:21:17.085Z listening
+2026-12-13T21:21:17.099Z migrated
+✖ rueckweg protokoll: apple-abbruch nennt apple_error=user_cancelled_authorize (AC-1) (25.298708ms)
+2026-12-13T21:21:17.110Z listening
+2026-12-13T21:21:17.123Z migrated
+✖ rueckweg protokoll: freitext-fehler von apple wird zu apple_error=other ohne wert (AC-2) (24.29475ms)
+2026-12-13T21:21:17.134Z listening
+2026-12-13T21:21:17.148Z migrated
+✖ rueckweg protokoll: ohne web-id nennt no_web_client und fragt apple nicht (AC-3) (24.045292ms)
+2026-12-13T21:21:17.158Z listening
+2026-12-13T21:21:17.171Z migrated
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_request nennt redeem=apple:invalid_request (AC-4) (26.655541ms)
+2026-12-13T21:21:17.185Z listening
+2026-12-13T21:21:17.200Z migrated
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_client nennt redeem=apple:invalid_client (AC-4) (27.46725ms)
+2026-12-13T21:21:17.213Z listening
+2026-12-13T21:21:17.227Z migrated
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_grant nennt redeem=apple:invalid_grant (AC-4) (25.773875ms)
+2026-12-13T21:21:17.238Z listening
+2026-12-13T21:21:17.251Z migrated
+✖ rueckweg protokoll: einloesung abgelehnt mit unauthorized_client nennt redeem=apple:unauthorized_client (AC-4) (25.527709ms)
+2026-12-13T21:21:17.264Z listening
+2026-12-13T21:21:17.278Z migrated
+✖ rueckweg protokoll: einloesung abgelehnt mit unsupported_grant_type nennt redeem=apple:unsupported_grant_type (AC-4) (26.016917ms)
+2026-12-13T21:21:17.290Z listening
+2026-12-13T21:21:17.305Z migrated
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_scope nennt redeem=apple:invalid_scope (AC-4) (26.4975ms)
+2026-12-13T21:21:17.316Z listening
+2026-12-13T21:21:17.330Z migrated
+✖ rueckweg protokoll: einloesung scheitert mit status 500 und nennt nur redeem=apple_status (AC-5) (25.751291ms)
+2026-12-13T21:21:17.342Z listening
+2026-12-13T21:21:17.361Z migrated
+✖ rueckweg protokoll: einloesung scheitert mit status 503 und nennt nur redeem=apple_status (AC-5) (29.535792ms)
+2026-12-13T21:21:17.372Z listening
+2026-12-13T21:21:17.386Z migrated
+✖ rueckweg protokoll: einloesung scheitert mit fremder fehlername und nennt nur redeem=apple_status (AC-5) (25.712042ms)
+2026-12-13T21:21:17.397Z listening
+2026-12-13T21:21:17.412Z migrated
+✖ rueckweg protokoll: einloesung scheitert mit kaputtes json und nennt nur redeem=malformed_response (AC-5) (25.392291ms)
+2026-12-13T21:21:17.423Z listening
+2026-12-13T21:21:17.439Z migrated
+✖ rueckweg protokoll: einloesung scheitert mit ohne refresh_token und nennt nur redeem=malformed_response (AC-5) (28.819125ms)
+2026-12-13T21:21:17.452Z listening
+2026-12-13T21:21:17.467Z migrated
+✖ rueckweg protokoll: einloesung scheitert mit aud app und nennt nur redeem=malformed_response (AC-5) (26.307708ms)
+2026-12-13T21:21:17.478Z listening
+2026-12-13T21:21:17.492Z migrated
+✖ rueckweg protokoll: apple nicht erreichbar (netzfehler) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (25.957792ms)
+2026-12-13T21:21:17.504Z listening
+2026-12-13T21:21:17.518Z migrated
+✖ rueckweg protokoll: apple nicht erreichbar (zeitueberschreitung) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (25.131083ms)
+2026-12-13T21:21:17.529Z listening
+2026-12-13T21:21:17.543Z migrated
+✖ rueckweg protokoll: identity-token scheitert an malformed und nennt token=malformed (AC-7) (26.129708ms)
+2026-12-13T21:21:17.555Z listening
+2026-12-13T21:21:17.569Z migrated
+✖ rueckweg protokoll: identity-token scheitert an alg und nennt token=alg (AC-7) (25.771959ms)
+2026-12-13T21:21:17.581Z listening
+2026-12-13T21:21:17.594Z migrated
+✖ rueckweg protokoll: identity-token scheitert an unknown_kid und nennt token=unknown_kid (AC-7) (24.44325ms)
+2026-12-13T21:21:17.606Z listening
+2026-12-13T21:21:17.619Z migrated
+✖ rueckweg protokoll: identity-token scheitert an signature und nennt token=signature (AC-7) (26.1215ms)
+2026-12-13T21:21:17.632Z listening
+2026-12-13T21:21:17.645Z migrated
+✖ rueckweg protokoll: identity-token scheitert an expired und nennt token=expired (AC-7) (24.767875ms)
+2026-12-13T21:21:17.656Z listening
+2026-12-13T21:21:17.670Z migrated
+✖ rueckweg protokoll: identity-token scheitert an iat und nennt token=iat (AC-7) (25.006333ms)
+2026-12-13T21:21:17.682Z listening
+2026-12-13T21:21:17.696Z migrated
+✖ rueckweg protokoll: identity-token scheitert an nonce und nennt token=nonce (AC-7) (26.276375ms)
+2026-12-13T21:21:17.708Z listening
+2026-12-13T21:21:17.723Z migrated
+✖ rueckweg protokoll: schluesselsatz nicht abrufbar nennt token=keys_unavailable, ticket bleibt temporarily_unavailable (AC-8) (26.759041ms)
+✔ rueckweg: protokoll nur feste ereignisse ohne werte (2.1735ms)
+✔ finish: protokoll nur feste ereignisse ohne werte (1.971209ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 57
+ℹ fail 27
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2565.696458
+
+✖ failing tests:
+
+test at test/oauth-return.test.ts:583:1
+✖ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (29.86275ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: store_gone'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:603:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: store_gone' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:854:1
+✖ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (28.247292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth consent declined'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:875:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth consent declined' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1199:1
+✖ rueckweg protokoll: apple-abbruch nennt apple_error=user_cancelled_authorize (AC-1) (25.298708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: apple_error=user_cancelled_authorize'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1202:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: apple_error=user_cancelled_authorize' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1205:1
+✖ rueckweg protokoll: freitext-fehler von apple wird zu apple_error=other ohne wert (AC-2) (24.29475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: apple_error=other'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1209:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: apple_error=other' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1212:1
+✖ rueckweg protokoll: ohne web-id nennt no_web_client und fragt apple nicht (AC-3) (24.045292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: no_web_client'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1215:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: no_web_client' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1219:3
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_request nennt redeem=apple:invalid_request (AC-4) (26.655541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple:invalid_request'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1222:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple:invalid_request' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1219:3
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_client nennt redeem=apple:invalid_client (AC-4) (27.46725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple:invalid_client'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1222:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple:invalid_client' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1219:3
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_grant nennt redeem=apple:invalid_grant (AC-4) (25.773875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple:invalid_grant'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1222:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple:invalid_grant' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1219:3
+✖ rueckweg protokoll: einloesung abgelehnt mit unauthorized_client nennt redeem=apple:unauthorized_client (AC-4) (25.527709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple:unauthorized_client'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1222:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple:unauthorized_client' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1219:3
+✖ rueckweg protokoll: einloesung abgelehnt mit unsupported_grant_type nennt redeem=apple:unsupported_grant_type (AC-4) (26.016917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple:unsupported_grant_type'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1222:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple:unsupported_grant_type' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1219:3
+✖ rueckweg protokoll: einloesung abgelehnt mit invalid_scope nennt redeem=apple:invalid_scope (AC-4) (26.4975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple:invalid_scope'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1222:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple:invalid_scope' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1238:5
+✖ rueckweg protokoll: einloesung scheitert mit status 500 und nennt nur redeem=apple_status (AC-5) (25.751291ms)
+  AssertionError [ERR_ASSERTION]: status 500
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple_status'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1241:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple_status' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1238:5
+✖ rueckweg protokoll: einloesung scheitert mit status 503 und nennt nur redeem=apple_status (AC-5) (29.535792ms)
+  AssertionError [ERR_ASSERTION]: status 503
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple_status'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1241:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple_status' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1238:5
+✖ rueckweg protokoll: einloesung scheitert mit fremder fehlername und nennt nur redeem=apple_status (AC-5) (25.712042ms)
+  AssertionError [ERR_ASSERTION]: fremder fehlername
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=apple_status'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1241:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=apple_status' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1238:5
+✖ rueckweg protokoll: einloesung scheitert mit kaputtes json und nennt nur redeem=malformed_response (AC-5) (25.392291ms)
+  AssertionError [ERR_ASSERTION]: kaputtes json
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=malformed_response'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1241:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=malformed_response' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1238:5
+✖ rueckweg protokoll: einloesung scheitert mit ohne refresh_token und nennt nur redeem=malformed_response (AC-5) (28.819125ms)
+  AssertionError [ERR_ASSERTION]: ohne refresh_token
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=malformed_response'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1241:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=malformed_response' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1238:5
+✖ rueckweg protokoll: einloesung scheitert mit aud app und nennt nur redeem=malformed_response (AC-5) (26.307708ms)
+  AssertionError [ERR_ASSERTION]: aud app
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=malformed_response'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1241:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=malformed_response' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1250:3
+✖ rueckweg protokoll: apple nicht erreichbar (netzfehler) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (25.957792ms)
+  AssertionError [ERR_ASSERTION]: netzfehler
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=unavailable'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1253:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=unavailable' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1250:3
+✖ rueckweg protokoll: apple nicht erreichbar (zeitueberschreitung) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (25.131083ms)
+  AssertionError [ERR_ASSERTION]: zeitueberschreitung
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: redeem=unavailable'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1253:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: redeem=unavailable' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an malformed und nennt token=malformed (AC-7) (26.129708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=malformed'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=malformed' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an alg und nennt token=alg (AC-7) (25.771959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=alg'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=alg' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an unknown_kid und nennt token=unknown_kid (AC-7) (24.44325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=unknown_kid'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=unknown_kid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an signature und nennt token=signature (AC-7) (26.1215ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=signature'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=signature' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an expired und nennt token=expired (AC-7) (24.767875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=expired'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=expired' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an iat und nennt token=iat (AC-7) (25.006333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=iat'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=iat' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1268:3
+✖ rueckweg protokoll: identity-token scheitert an nonce und nennt token=nonce (AC-7) (26.276375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=nonce'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1270:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=nonce' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:1274:1
+✖ rueckweg protokoll: schluesselsatz nicht abrufbar nennt token=keys_unavailable, ticket bleibt temporarily_unavailable (AC-8) (26.759041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'oauth return denied: token=keys_unavailable'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-oauth-ablehnung/server/test/oauth-return.test.ts:1276:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'oauth return denied: token=keys_unavailable' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Executed 84 tests, with 27 failures
