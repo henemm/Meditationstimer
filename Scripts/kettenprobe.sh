@@ -30,11 +30,9 @@ SPERREN="/tmp/heavy-build.lock /tmp/loose-ends-testlauf.lock /tmp/meditationstim
 XCUITEST_LOG="/tmp/xcuitest_output.log"   # schreibt run-uitests.sh
 VIDEO_MIN_BYTES=100000                    # ein abgerissenes Video hat nur ein paar Kilobyte
 GEGENPROBEN="DOCS/vertrag/kettenprobe-tabelle.md"
-SPEICHER_GRENZE_KB=2097152                # 2 GB; bei 7,8 GB stürzte der Startbildschirm des Simulators in Schleife ab (#261)
 export SIMULATOR_NAME="${SIMULATOR_NAME:-iPhone 17 Pro}"   # per Umgebung überschreibbar (#229 Runde 5), gilt auch für run-uitests.sh
 # shellcheck source=lib/poster-speicher.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/poster-speicher.sh" || exit 2
-poster_geprueft=""                         # Poster-Speicher nur einmal, vor der ersten Klasse
 
 genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
 
@@ -266,24 +264,6 @@ simulator_id() {
     | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}' | head -1
 }
 
-# simulator_speicher <udid>: leert genau diesen Simulator, wenn sein Hintergrundbild-Speicher 2 GB erreicht, und meldet es; darunter
-# geschieht nichts. Nur unter den Sperren aufrufen. 1, wenn das Leeren scheitert.
-simulator_speicher() {
-  local udid="$1" ordner kb
-  [ -n "$udid" ] || return 1
-  ordner="$HOME/Library/Developer/CoreSimulator/Devices/$udid/data/Library/Application Support/PRBPosterExtensionDataStore"
-  [ -d "$ordner" ] || return 0
-  kb=$(du -sk "$ordner" 2>/dev/null | cut -f1)
-  case "$kb" in '' | *[!0-9]*) echo "Befund: Größe von $ordner nicht lesbar, Simulator nicht geleert."; return 0 ;; esac
-  [ "$kb" -ge "$SPEICHER_GRENZE_KB" ] || return 0
-  xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true   # scheitert, wenn er schon aus ist
-  if ! xcrun simctl erase "$udid"; then
-    echo "Abbruch: Simulator $udid lässt sich nicht leeren (Hintergrundbild-Speicher $((kb / 1024)) MB)" >&2
-    return 1
-  fi
-  echo "Simulator geleert: Hintergrundbild-Speicher war $((kb / 1024)) MB groß (Grenze $((SPEICHER_GRENZE_KB / 1024)) MB)."
-}
-
 # Startet Datenbank und Prüfdienst und setzt KETTE_URL. Höchstens 5 Minuten (der erste Lauf installiert die Pakete).
 dienst_starten() {
   local log="$1" ende=$((SECONDS + 300))
@@ -365,8 +345,8 @@ fahrt_ablauf() {
   udid=$(simulator_id)
   if [ -z "$udid" ]; then echo "Abbruch: kein Simulator „${SIMULATOR_NAME}“ mit iOS ${SIMULATOR_OS:-27.2}" >&2; return 2; fi
   sperren_nehmen "$warten" || return 2
-  simulator_speicher "$udid" || return 2
-  if [ -z "$poster_geprueft" ]; then poster_speicher_pruefen "$udid" || return 2; poster_geprueft=ja; fi
+  # Poster-Speicher vor jeder Klasse genau einmal (Grenze POSTER_GRENZE_KB, 1 GB; #229 Runde 8 AC-12 ersetzt die 2-GB-Prüfung #262).
+  poster_speicher_pruefen "$udid" || return 2
   ende=$((SECONDS + grenze * 60))
   # Scheitert der Aufbau, bleiben die Belege des letzten Laufs unberührt; das Protokoll dazu steht dann in „…-dienst.neu“.
   dienst_starten "$ziel/$name-dienst.neu" || return 2

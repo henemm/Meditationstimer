@@ -20,6 +20,12 @@ final class DayDetailHabitsUITests: KetteUITestCase {
     private let stufen = "zusatz-s6-bestand-stufen.json"
     private let bewusstsein = "zusatz-s6-bestand-bewusstsein.json"
 
+    /// #229 Runde 8 (AC-8): feste App-Uhr am Tag mitten im Monat, damit `otherDayOffset` nie ins Vormonatsraster zeigt.
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        festeUhr = FesteUhr.monatsmitte1000
+    }
+
     // MARK: - Helfer
 
     /// Liefert die Stufen-Gewohnheit und die Bewusstseins-Gewohnheit (bleibt leer) und traegt bei der ersten heute die erste

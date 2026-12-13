@@ -186,7 +186,7 @@ Runtime-Update (#19). `run-uitests.sh` löst die UDID zur Laufzeit selbst auf.
 Vor dem Booten prüft `poster_speicher_pruefen` (`Scripts/lib/poster-speicher.sh`) den Poster-Speicher des aufgelösten
 Geräts (`data/Library/Application Support/PRBPosterExtensionDataStore`, `du -sk`): über der Grenze (1 GB,
 `POSTER_GRENZE_KB` überschreibbar) folgen `simctl shutdown` und `simctl erase` nur dieses Geräts, ohne aufgelöste UDID
-nie; je Lauf eine Zeile „Poster-Speicher …“ (`kettenprobe.sh` einmal vor der ersten Klasse). Ursache: Der
+nie; je Lauf eine Zeile „Poster-Speicher …“ (`kettenprobe.sh` vor jeder Klasse genau einmal, #229 Runde 8). Ursache: Der
 PosterBoard-Dienst des Simulators legt unter `PRBPosterExtensionDataStore` bei jedem Start neue Poster-Beschreibungen ab
 und räumt sie nie weg, sodass Hunderte Neustarts durch UI-Läufe den Ordner in zwei Tagen auf 7,8 GB treiben (nach
 `erase` 184 MB), bis PosterBoard beim Laden in einer Absturzschleife hängt. Achtung: Mit der Vorgabe würde ein Lauf den

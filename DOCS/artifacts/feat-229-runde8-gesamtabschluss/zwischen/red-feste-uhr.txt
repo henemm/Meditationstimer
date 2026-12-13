@@ -1,0 +1,17 @@
+Stand: 88bf1275 2026-12-13 05:24:28 +0100 (Arbeitsbaum mit Änderungen)
+OK   KarteWocheUITests.swift: Start mit uitest-seed-session wendet die feste Uhr an
+OK   KarteWocheUITests.swift: kein Date() für den Tagesindex
+OK   KettenprobeUITestCase.swift: Start mit uitest-seed-session wendet die feste Uhr an
+OK   KettenprobeUITestCase.swift: Ausnahme date (Kettenprobe gegen den echten Dienst; der Stichtag ist bei fester Uhr deren Tag und nur in echteZeit() (echte Sitzung, wartet über Mitternacht) der echte Tag)
+OK   KetteUITestCase.swift: Start mit uitest-seed-session wendet die feste Uhr an
+OK   KetteUITestCase.swift: Ausnahme date (Rückfall referenzZeit ?? Date() gilt nur für Tests ohne feste App-Uhr, deren App dann selbst mit der echten Uhr rechnet; mit fester Uhr gilt referenzZeit)
+OK   ReminderLieferungUITests.swift: Ausnahme seed (Mitteilungen plant iOS (UNCalendarNotificationTrigger) nach der echten Systemuhr; die feste App-Uhr verschiebt das Mitteilungszentrum nicht, next= in reminder.diag.pending ist echte Zeit)
+OK   ReminderLieferungUITests.swift: Ausnahme date (Erwartetes next= der geplanten Mitteilung rechnet iOS ab der echten Systemuhr (nextDate(after: Date())), nicht ab der App-Uhr)
+OK   RueckwegGewohnheitenUITests.swift: Ausnahme seed (Rückweg zum Dienst: Einheiten gehen mit der echten Uhr nach Health, der Dienst verwirft ältere Abschriften; der Leerlauf-Seed löscht nur eigene Einheiten)
+OK   RueckwegGewohnheitenUITests.swift: Ausnahme date (Stufenplan-Start am echten Tag, weil Lieferungen über das Werkzeug des Dienstes laufen (Startdatum ab dem echten Heute) und die Antworten in history am Dienst ankommen)
+OK   KarteWocheUITests.swift: kein producibleDays
+OK   KarteWocheUITests.swift: festeUhr nie nil
+FAIL DayDetailHabitsUITests.swift: startet ohne FesteUhr (festeUhr = FesteUhr.monatsmitte… fehlt; otherDayOffset setzt den 15. voraus)
+FAIL HabitStripUITests.swift: startet ohne FesteUhr (festeUhr = FesteUhr.monatsmitte… fehlt; otherDayOffset setzt den 15. voraus)
+2 Prüfung(en) fehlgeschlagen
+Exit 1

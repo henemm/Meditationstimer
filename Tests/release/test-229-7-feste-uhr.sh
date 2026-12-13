@@ -115,6 +115,17 @@ if [ -f "$DIR/KarteWocheUITests.swift" ]; then
     ok "KarteWocheUITests.swift: festeUhr nie nil"
   fi
 fi
+# #229 Runde 8 (AC-8, F002 Runde 2): Klassen mit `otherDayOffset` (rechnet ab `FesteUhr.tagImMonat`) starten auf fester
+# App-Uhr am Tag mitten im Monat, sonst zeigt "gestern" am Monatsersten ins Vormonatsraster. Verlangt wird
+# `festeUhr = FesteUhr.<Konstante>` außerhalb einer Kommentarzeile.
+for f in DayDetailHabitsUITests.swift HabitStripUITests.swift; do
+  if [ ! -f "$DIR/$f" ]; then fail "$f fehlt"; continue; fi
+  if code_lines "$DIR/$f" | grep -Eq 'festeUhr *= *FesteUhr\.monatsmitte'; then
+    ok "$f: startet mit fester App-Uhr (FesteUhr.monatsmitte…)"
+  else
+    fail "$f: startet ohne FesteUhr (festeUhr = FesteUhr.monatsmitte… fehlt; otherDayOffset setzt den 15. voraus)"
+  fi
+done
 [ "$checked" -ge 1 ] || fail "keine Datei mit uitest-seed-session oder todayIndex gefunden (Suche kaputt)"
 
 [ "$FAILED" -eq 0 ] && { echo "ALLE PRÜFUNGEN BESTANDEN"; exit 0; }

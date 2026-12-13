@@ -517,6 +517,27 @@ final class ClaudeChallengeAnnahmeTests: XCTestCase {
         XCTAssertTrue(state.challenges.isEmpty)
     }
 
+    /// Verhalten (#229 Runde 8 AC-10, F001 Runde 7): Challenge mit Ziel-Stufe auf einen Claude-Tracker und dieser Tracker in
+    /// EINER Lieferung werden angenommen, gleich in welcher Reihenfolge (Tracker nach der Challenge und davor); die Stufe zeigt
+    /// auf den Tracker und traegt seinen Namen.
+    func testChallengeUndTrackerInEinerLieferungInBeidenReihenfolgen() throws {
+        let trackerId = "claude.wasser-r8c4k2"
+        var challenge = challengeItem("claude.ziel-r8")
+        challenge["stages"] = [["days": 2, "content": ["type": "goal", "goal": ["type": "tracker", "trackerId": trackerId]]]]
+        let tracker = trackerItem(trackerId)
+        for (name, items) in [("Tracker nach der Challenge", [challenge, tracker]),
+                              ("Tracker vor der Challenge", [tracker, challenge])] {
+            let (state, result) = run(try delivery("paar-\(name.count)", items: items), empty())
+            XCTAssertEqual(result, .applied, name)
+            XCTAssertEqual(state.challenges.count, 1, "\(name): Challenge angenommen")
+            XCTAssertTrue(state.trackers.contains { $0.itemId == trackerId }, "\(name): Tracker angenommen")
+            let goal = state.challenges.first?.impulses.first?.goal
+            XCTAssertEqual(goal?.source, .tracker, name)
+            XCTAssertEqual(goal?.trackerId, trackerId, "\(name): Stufe zeigt auf den Tracker")
+            XCTAssertEqual(goal?.trackerName, "Wasser", "\(name): Stufe traegt den gelieferten Namen")
+        }
+    }
+
     /// Verhalten (S8 AC-6): Gespeicherte Rahmen ohne `goal` und ohne `kind` (Altdaten) lesen sich weiter als Impulse; ein Ziel ueberlebt Speichern.
     func testStoredChallengeWithoutGoalStillDecodes() throws {
         let origin = ClaudeOrigin(itemId: "claude.alt-aaaaaa", revision: 1, why: "", packageId: nil, packageName: nil,

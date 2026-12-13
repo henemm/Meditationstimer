@@ -56,18 +56,30 @@ final class AppClockGateTests: XCTestCase {
         XCTAssertNotEqual(v, 0)
     }
 
-    /// Verhalten (AC-4): Die Uhr läuft weiter: 90 Sekunden später liest sie das Ziel plus 90 Sekunden.
+    /// Verhalten (AC-4, #229 Runde 8 AC-9): Die Uhr läuft weiter: 90 Sekunden später liest `AppClock.now(realNow:offset:)`
+    /// das Ziel plus 90 Sekunden (dieselbe Funktion, auf die `AppClock.now` zurückgreift).
     func testUhrLaeuftNachDemStartWeiter() {
         let v = versatz(["enable-testing", "uitest-now"], ["UITEST_NOW": ziel])
-        let t0 = realNow.addingTimeInterval(v)
-        let t1 = realNow.addingTimeInterval(90).addingTimeInterval(v)
+        let t0 = AppClock.now(realNow: realNow, offset: v)
+        let t1 = AppClock.now(realNow: realNow.addingTimeInterval(90), offset: v)
         XCTAssertEqual(t1.timeIntervalSince(t0), 90, accuracy: 0.001)
         XCTAssertEqual(t0.timeIntervalSince(zielDatum()), 0, accuracy: 0.001)
     }
 
-    /// Verhalten (AC-1): `AppClock.now` liegt ohne Testmodus bei der echten Zeit (der Testlauf selbst hat kein `uitest-now`).
+    /// Verhalten (#229 Runde 8 AC-9): `now(realNow:offset:)` mit festem `realNow`: positiver Versatz verschiebt nach vorn,
+    /// Versatz null lässt die echte Zeit, ein ungültiger Start ergibt Versatz 0 und damit die echte Zeit.
+    func testNowMitFestemRealNowUndVersatz() {
+        XCTAssertEqual(AppClock.now(realNow: realNow, offset: 3_600), realNow.addingTimeInterval(3_600))
+        XCTAssertEqual(AppClock.now(realNow: realNow, offset: 0), realNow)
+        let ungueltig = versatz(["enable-testing", "uitest-now"], ["UITEST_NOW": "morgen früh"])
+        XCTAssertEqual(ungueltig, 0)
+        XCTAssertEqual(AppClock.now(realNow: realNow, offset: ungueltig), realNow)
+    }
+
+    /// Verhalten (AC-1, #229 Runde 8 AC-9): `AppClock.now` weicht ohne `uitest-now` (der Testlauf hat es nicht) höchstens 1 s
+    /// von `Date()` ab.
     func testNowEntsprichtEchterZeitOhneTestmodus() {
-        XCTAssertEqual(AppClock.now.timeIntervalSinceNow, 0, accuracy: 2)
+        XCTAssertEqual(AppClock.now.timeIntervalSince(Date()), 0, accuracy: 1)
     }
 
     // MARK: #267 D1 (AC-8): Die neuen Uhr-Stellen laufen ueber `AppClock.now`

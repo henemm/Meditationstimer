@@ -1,0 +1,95 @@
+Stand: 88bf1275 2026-12-13 05:51:39 +0100 (Arbeitsbaum mit Änderungen)
+===== green-unit.txt
+Test case 'ClaudeChallengeAnnahmeTests.testAbendrueckblickBeispieldateiHatVierzehnFragenAlsQuestion()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer 
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeAppendsNew()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.004 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeHigherRevisionReplaces()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.003 seco
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeResolvesBuiltinOwnAndClaudeTracker()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)'
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeSameItemIdTwiceInOneDelivery()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.00
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeSameOrOlderRevisionNoEffect()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.004
+Test case 'ClaudeChallengeAnnahmeTests.testApplyChallengeUnknownTrackerIsTargetUnknown()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.0
+Test case 'ClaudeChallengeAnnahmeTests.testApplyKeepsStageDays()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.002 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testChallengeLeavesOtherListsUntouched()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.004 second
+Test case 'ClaudeChallengeAnnahmeTests.testChallengeUndTrackerInEinerLieferungInBeidenReihenfolgen()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (
+Test case 'ClaudeChallengeAnnahmeTests.testCoreChallengeIsPure()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.004 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testGoalStageAfterImpulseStageIsAccepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.002 seco
+Test case 'ClaudeChallengeAnnahmeTests.testGoalStageDaysAreLimitedLikeService()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 second
+Test case 'ClaudeChallengeAnnahmeTests.testGoalStageWithZeroMinutesIsCannotRead()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seco
+Test case 'ClaudeChallengeAnnahmeTests.testInvalidChallengeSamplesNeverCrashAndAreClassified()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)
+Test case 'ClaudeChallengeAnnahmeTests.testKindImpulseReadsAsImpulse()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindMissingReadsAsImpulse()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindNotAStringRejected()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testKindQuestionReadsAsQuestion()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionKindWithQuestionFieldRejected()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 sec
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionText300Accepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionTextEmptyRejected()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testQuestionTextOver300Rejected()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testRasterMeditationUndAbendroutineAngenommen()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.002
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeBrokenFieldsAreCannotRead()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.003 se
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeGoalMeditationIsAccepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 sec
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeGoalNoalcIsAccepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeGoalWorkoutIsAccepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 second
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeImpulseStagesAreAccepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 sec
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeKeepsStartDateAsCalendarDay()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeSingleStageSamples()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.005 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testReadChallengeSixStagesAndStagesPlanAreAccepted()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (
+Test case 'ClaudeChallengeAnnahmeTests.testRejectedDeliveryKeepsChallengesUntouched()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 
+Test case 'ClaudeChallengeAnnahmeTests.testSingleStageHasNoStageDays()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStageWithWrongImpulseCountIsCannotRead()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 se
+Test case 'ClaudeChallengeAnnahmeTests.testStartDateSurvivesStoreInAnyTimeZone()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.020 secon
+Test case 'ClaudeChallengeAnnahmeTests.testStoredChallengeWithoutGoalStillDecodes()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.005 se
+Test case 'ClaudeChallengeAnnahmeTests.testStoredChallengeWithoutStageDaysStillDecodes()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.0
+Test case 'ClaudeChallengeAnnahmeTests.testStoreDoesNotWriteOnNoEffectOrRejected()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.015 sec
+Test case 'ClaudeChallengeAnnahmeTests.testStoreUnreadableChallengesRejectsAndChangesNothing()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)
+Test case 'ClaudeChallengeAnnahmeTests.testStoreWithdrawalRemovesFromStore()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.013 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testStoreWritesChallengesOnApplied()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.007 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testUnknownKindRejected()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testUnknownStageContentTypeIsCannotRead()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 secon
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalByItemIdRemovesChallenge()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.004 second
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalByPackageIdRemovesAllChallengesOfPackage()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalOnlyChallengeIsApplied()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.005 seconds)
+Test case 'ClaudeChallengeAnnahmeTests.testWithdrawalWithoutHitIsNoEffect()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.006 seconds)
+Test case 'AppClockGateTests.testEnableTestingOhneUitestNowVersatzNull()' passed on 'Clone 1 2026-12-13 05:26:22.279 xcodebuild[26880:190245785] [MT] IDETestOpe
+** TEST SUCCEEDED **
+Test case 'AppClockGateTests.testGueltigerVersatzIstZielMinusEchteZeit()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'AppClockGateTests.testNowEntsprichtEchterZeitOhneTestmodus()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seconds)
+Test case 'AppClockGateTests.testNowMitFestemRealNowUndVersatz()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seconds)
+Test case 'AppClockGateTests.testOhneArgumenteVersatzNull()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.000 seconds)
+Test case 'AppClockGateTests.testSchreibstellenUndAbgleichNutzenAppClock()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.003 seconds)
+Test case 'AppClockGateTests.testTagesabfragenUndStufenAuswahlNutzenAppClock()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.003 seconds
+Test case 'AppClockGateTests.testUhrLaeuftNachDemStartWeiter()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowFehlendVersatzNull()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowLeerVersatzNull()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowOhneEnableTestingVersatzNull()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowOhneZeitzoneVersatzNull()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Test case 'AppClockGateTests.testUitestNowUngueltigVersatzNull()' passed on 'Clone 1 of feat229-runde8 - Lean Health Timer (27679)' (0.001 seconds)
+Exit 0
+===== green-test-229-5-poster.txt
+Executed 61 checks, 61 passed, 0 failed
+Exit 0
+===== green-test-kettenprobe-auswertung.txt
+PASS: kein einziger Test trotz TEST SUCCEEDED
+PASS: keine Ergebniszeile trotz TEST SUCCEEDED
+PASS: Abbruch ohne TEST SUCCEEDED
+PASS: alle bestanden: Übersicht nennt „KettenprobeCUITests: BESTANDEN“
+PASS: erste rot, übrige laufen weiter: Übersicht nennt „KettenprobeAUITests: NICHT BESTANDEN (Exit 1)“
+PASS: letzte rot: Übersicht nennt „KettenprobeCUITests: NICHT BESTANDEN (Exit 1)“
+PASS: Aufbau einer Klasse gescheitert: Übersicht nennt „KettenprobeBUITests: NICHT BESTANDEN (Exit 2)“
+PASS: nur ein Video fehlt: Übersicht nennt „KettenprobeBUITests: NICHT BESTANDEN (Exit 3)“
+PASS: rote Tests wiegen mehr als Video und Aufbau: Übersicht nennt „KettenprobeBUITests: NICHT BESTANDEN (Exit 1)“
+Executed 91 checks, 91 passed, 0 failed
+Exit 0
+===== green-test-kettenprobe-vollstaendig.txt
+Exit 0
+===== green-test-229-7-feste-uhr.txt
+ALLE PRÜFUNGEN BESTANDEN
+Exit 0
+===== green-ui-DayDetailHabitsUITests.txt
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+Exit 0
+	 Executed 3 tests, with 0 failures (0 unexpected) in 431.713 (431.719) seconds
+===== green-ui-HabitStripUITests.txt
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+	 Executed 5 tests, with 0 failures (0 unexpected) in 678.945 (678.951) seconds
+Exit 0
