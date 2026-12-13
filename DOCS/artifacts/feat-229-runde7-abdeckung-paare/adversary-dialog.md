@@ -71,3 +71,16 @@ Skripte: 5/5 grün selbst ausgeführt; UI-/Unit-Läufe nur aus Protokollen beleg
 - blob:fb9b4d31d837e04f0c4719c4abcb72161251b5fe  Meditationstimer iOS/Tabs/AtemView.swift
 - fp:63c929806b57d6b9b2895751b46504ba31e8d0abcdcd34023129170d9c1b5a2d  Meditationstimer iOS/Models/ClaudeApply.swift
 - fp:0d33c13b83d63b24b44768b3cb0829018e7f85d976394ab7932f8e0603ab9d25  Meditationstimer iOS/Tabs/AtemView.swift
+
+## Geprüfte Dateien
+
+- sha256:447a7565779728e5d6e88771c68d4fccbf552c1edd98fe544f1daef9d3930916  Meditationstimer iOS/Models/ClaudeApply.swift
+- sha256:57d1e865f3cdeedfabf63ace4948a8716b7304e06732b8d17a940ca3fa69664e  Meditationstimer iOS/Tabs/AtemView.swift
+
+## Prüfbasis
+
+- base: 18a0d0905a787ca848ab58424d23c5786fae6e6b
+- blob:9f93aa07fb7ffabee95f0718cc6108a4312053d2  Meditationstimer iOS/Models/ClaudeApply.swift
+- blob:fb9b4d31d837e04f0c4719c4abcb72161251b5fe  Meditationstimer iOS/Tabs/AtemView.swift
+- fp:63c929806b57d6b9b2895751b46504ba31e8d0abcdcd34023129170d9c1b5a2d  Meditationstimer iOS/Models/ClaudeApply.swift
+- fp:0d33c13b83d63b24b44768b3cb0829018e7f85d976394ab7932f8e0603ab9d25  Meditationstimer iOS/Tabs/AtemView.swift
