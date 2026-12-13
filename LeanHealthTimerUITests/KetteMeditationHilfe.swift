@@ -193,10 +193,11 @@ class KetteMeditationBasis: XCTestCase {
 
     // MARK: Glocken (erwartet laut Paar-Datei)
 
-    /// Glocken am Anfang eines Abschnitts: `bell.atStart` true -> ein `takt` (soft oder normal), sonst keine.
-    func expectedStartBells(_ section: KetteJson) -> [String] {
+    /// Glocken am Anfang eines Abschnitts: `bell.atStart` true -> eine Glocke (soft oder normal), sonst keine. #308: Ist es die
+    /// allererste Glocke der Sitzung (`first`: erster Abschnitt, erste Runde), ist es der Startgong `gong-ende`, sonst `takt`.
+    func expectedStartBells(_ section: KetteJson, first: Bool = false) -> [String] {
         guard let bell = section["bell"] as? KetteJson, bell["atStart"] as? Bool == true else { return [] }
-        return [bell["soft"] as? Bool == true ? "takt:soft" : "takt:normal"]
+        return [(first ? "gong-ende:" : "takt:") + (bell["soft"] as? Bool == true ? "soft" : "normal")]
     }
 
     /// Zahl der Intervallglocken eines Stille-Abschnitts: k * everyMinutes * 60 < seconds, k >= 1.
@@ -206,13 +207,17 @@ class KetteMeditationBasis: XCTestCase {
         return max(0, Int(ceil(Double(seconds) / Double(every * 60))) - 1)
     }
 
-    /// Alle Glocken eines vollstaendigen Ablaufs in Reihenfolge.
+    /// Alle Glocken eines vollstaendigen Ablaufs in Reihenfolge (Abschnitte x Folge-`rounds`). #308: nur die erste Anfangsglocke
+    /// der Sitzung (Abschnitt 0, Runde 1) ist `gong-ende:*`; Abschnitt 0 in Folgerunden, spaetere Abschnitte und Intervallglocken
+    /// bleiben `takt:*`.
     func expectedAllBells(_ c: KetteJson) -> [String] {
         var out: [String] = []
-        for section in sections(c) {
-            out += expectedStartBells(section)
-            let soft = (section["bell"] as? KetteJson)?["soft"] as? Bool == true
-            out += Array(repeating: soft ? "takt:soft" : "takt:normal", count: intervalBellCount(section))
+        for round in 0..<max((c["rounds"] as? Int) ?? 1, 1) {
+            for (index, section) in sections(c).enumerated() {
+                out += expectedStartBells(section, first: round == 0 && index == 0)
+                let soft = (section["bell"] as? KetteJson)?["soft"] as? Bool == true
+                out += Array(repeating: soft ? "takt:soft" : "takt:normal", count: intervalBellCount(section))
+            }
         }
         return out
     }

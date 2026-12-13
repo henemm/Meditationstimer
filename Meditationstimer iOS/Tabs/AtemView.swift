@@ -196,8 +196,9 @@ enum AtemView {
     }
 
     /// #235: Klang einer Glocke fuers Klangprotokoll: `takt:soft` (leise) oder `takt:normal`.
-    static func bellSound(soft: Bool?) -> String {
-        soft == true ? "takt:soft" : "takt:normal"
+    /// #308: Die allererste Glocke der Sitzung ist der grosse Gong (`gong-ende:soft`/`gong-ende:normal`).
+    static func bellSound(soft: Bool?, first: Bool = false) -> String {
+        (first ? "gong-ende" : "takt") + (soft == true ? ":soft" : ":normal")
     }
 
     /// #202: Abschnittszeile "Abschnitt x von y · Name" (Abspieler und Sperrbildschirm). Name: Halten, Titel, Stille, Muster (#211).
@@ -639,11 +640,11 @@ enum AtemView {
             return live
         }
 
-        /// Spielt eine Glocke "takt" und vermerkt sie im Klangprotokoll (#211, #235).
-        private func playBell(soft: Bool?) {
-            gong.play(named: "takt", soft: soft == true)
+        /// Spielt eine Glocke "takt" (erste Glocke der Sitzung: "gong-ende", #308) und vermerkt sie im Klangprotokoll (#211, #235).
+        private func playBell(soft: Bool?, first: Bool = false) {
+            gong.play(named: first ? "gong-ende" : "takt", soft: soft == true)
             #if DEBUG
-            bellProbe.append(AtemView.bellSound(soft: soft))
+            bellProbe.append(AtemView.bellSound(soft: soft, first: first))
             #endif
         }
 
@@ -653,7 +654,7 @@ enum AtemView {
             cursor = FlowCursor(section: 0, round: 0, step: 0)
             var step = cursor.step(in: spec)
             if step.cue == .bell, let next = cursor.next(in: spec) {  // #211: Glocke am Anfang, dann Stille
-                playBell(soft: step.soft)
+                playBell(soft: step.soft, first: true)
                 cursor = next
                 step = next.step(in: spec)
             }
@@ -690,7 +691,7 @@ enum AtemView {
                 VStack(spacing: 12) {
                     if !finished {
                         Text(preset.name).font(.headline)
-                        PhaseProgressView(preset: preset, cursor: $cursor, phaseEndFired: $phaseEndFired, finished: $finished, holds: $holds, phaseStart: $phaseStart, phaseDuration: $phaseDuration, gong: gong, soundTheme: soundTheme, sessionStart: sessionStart, sessionTotal: sessionTotal, onPhaseChanged: onPhaseChanged, playBell: playBell)
+                        PhaseProgressView(preset: preset, cursor: $cursor, phaseEndFired: $phaseEndFired, finished: $finished, holds: $holds, phaseStart: $phaseStart, phaseDuration: $phaseDuration, gong: gong, soundTheme: soundTheme, sessionStart: sessionStart, sessionTotal: sessionTotal, onPhaseChanged: onPhaseChanged, playBell: { playBell(soft: $0) })
                     } else {
                         VStack {
                             Image(systemName: "checkmark.circle.fill").font(.system(size: 40))

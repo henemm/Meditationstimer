@@ -1,0 +1,127 @@
+{
+  "description": "Rasterbeispiel aus valid/breath-startgong-runden.json: Startgong in Runden: zwei Stille-Abschnitte à 6 s mit Anfangsglocke, zwei Runden; die erste Glocke der Sitzung ist der große Gong, Folgerunden und spätere Abschnitte bleiben Takt (S5, #308).",
+  "formatVersion": 2,
+  "step": "S5",
+  "area": "meditation",
+  "tool": "breath_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Startgong in Runden",
+    "symbol": "🔔",
+    "description": "Zwei Runden Stille, die erste Glocke ist der große Gong.",
+    "endGong": true,
+    "rounds": 2,
+    "sections": [
+      {
+        "type": "silence",
+        "title": "Ankommen",
+        "text": "Setz dich hin und komm an.",
+        "seconds": 6,
+        "bell": {
+          "atStart": true,
+          "soft": true
+        }
+      },
+      {
+        "type": "silence",
+        "title": "Sitzen",
+        "text": "Sitz still.",
+        "seconds": 6,
+        "bell": {
+          "atStart": true
+        }
+      }
+    ],
+    "why": "Zweimal ankommen und sitzen, mit Gong zum Beginn."
+  },
+  "delivery": {
+    "why": "Zweimal ankommen und sitzen, mit Gong zum Beginn.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Startgong in Runden",
+        "itemId": "claude.zusatz-s5-startgong-runden",
+        "rounds": 2,
+        "symbol": "🔔",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Ankommen",
+            "text": "Setz dich hin und komm an.",
+            "seconds": 6,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "text": "Sitz still.",
+            "seconds": 6,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ],
+        "description": "Zwei Runden Stille, die erste Glocke ist der große Gong."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-13T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000308001"
+  },
+  "variants": [
+    {
+      "name": "bell-soft-false",
+      "change": {
+        "path": "sections.0.bell.soft",
+        "value": false
+      },
+      "delivery": {
+        "why": "Zweimal ankommen und sitzen, mit Gong zum Beginn.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Startgong in Runden",
+            "itemId": "claude.zusatz-s5-startgong-runden",
+            "rounds": 2,
+            "symbol": "🔔",
+            "endGong": true,
+            "revision": 1,
+            "sections": [
+              {
+                "type": "silence",
+                "title": "Ankommen",
+                "text": "Setz dich hin und komm an.",
+                "seconds": 6,
+                "bell": {
+                  "atStart": true,
+                  "soft": false
+                }
+              },
+              {
+                "type": "silence",
+                "title": "Sitzen",
+                "text": "Sitz still.",
+                "seconds": 6,
+                "bell": {
+                  "atStart": true
+                }
+              }
+            ],
+            "description": "Zwei Runden Stille, die erste Glocke ist der große Gong."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-13T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000308001"
+      }
+    }
+  ]
+}
