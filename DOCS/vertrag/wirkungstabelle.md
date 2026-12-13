@@ -32,9 +32,9 @@ Stand: `belegt` oder `Vermerk: <Grund>` (#229 Runde 7; `offen` ist nicht mehr zu
 | `breath.sections[].rounds` | Atemzüge des Abschnitts | `testAbschnittsRoundsVerkuerztDenAbschnitt` | belegt |
 | `breath.sections[].untilTap` | Halten bis zum Tippen, ohne feste Dauer | `testHaltenBisTippenGegenFestesHalten`, `testUntilTapFlowStepHatKeineDauer` | belegt |
 | `breath.sections[].bell` | Glocken im Abschnitt; leer wirkt wie fehlend | `testGlockeAmAbschnittsanfang` | belegt |
-| `breath.sections[].bell.atStart` | Glocke am Anfang oder keine | `testGlockeAmAbschnittsanfang`, `testAtStartFalseOhneAnfangsglocke` | belegt |
+| `breath.sections[].bell.atStart` | Glocke am Anfang oder keine | `testGlockeAmAbschnittsanfang`, `testAtStartFalseOhneAnfangsglocke`, `KetteMeditationKlangUITests/testStartgongErsteGlockeUndFolgerunden` | belegt |
 | `breath.sections[].bell.everyMinutes` | Zahl und Lage der Zwischenglocken | `testGlockenmarkenFolgenEveryMinutes`, `testEveryMinutesBellOffsets` | belegt |
-| `breath.sections[].bell.soft` | leise statt normale Glocke | `testLeiseGlockeImKlangprotokoll`, `testKlangEntscheidungSoft` | belegt |
+| `breath.sections[].bell.soft` | leise statt normale Glocke | `testLeiseGlockeImKlangprotokoll`, `testKlangEntscheidungSoft`, `KetteMeditationKlangUITests/testStartgongErsteGlockeUndFolgerunden` | belegt |
 
 ## Workout: Programm (`program_create`)
 

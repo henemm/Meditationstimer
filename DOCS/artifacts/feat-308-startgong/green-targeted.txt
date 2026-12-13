@@ -1,0 +1,73 @@
+# feat-308-startgong GREEN, gezielte Laeufe (2026-12-13 22:42)
+# Hinweis: xcodebuild (Xcode dieser Version) druckt keine Zeile 'Executed N tests'; Anzahl unten als gezaehlte passed-Zeilen.
+
+## 1. Unit: xcodebuild test -only-testing:LeanHealthTimerTests/KetteMeditationUnitTests (iPhone 17 Pro, iOS 27.2), exit=0
+Test case 'KetteMeditationUnitTests.testAbschnittsAtemzeitenWirkenEinzeln()' passed (0.007 seconds)
+Test case 'KetteMeditationUnitTests.testAbschnittsHaltenWirktEinzeln()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testAtemzeitenAendernSchrittdauer()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testAtStartFalseOhneGlockenschritt()' passed (0.004 seconds)
+Test case 'KetteMeditationUnitTests.testBellSoundErsteGlocke()' passed (0.000 seconds)
+Test case 'KetteMeditationUnitTests.testEveryMinutesBellOffsets()' passed (0.003 seconds)
+Test case 'KetteMeditationUnitTests.testFlacheEinzelzeitenWirkenEinzeln()' passed (0.007 seconds)
+Test case 'KetteMeditationUnitTests.testFlacheRoundsAendernFlowSpec()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testFlacheZeitenAendernFlowSpec()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testFolgeRoundsAendertSchrittzahl()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testKlangEntscheidungSoft()' passed (0.003 seconds)
+Test case 'KetteMeditationUnitTests.testLeeresBellWirktWieImCode()' passed (0.005 seconds)
+Test case 'KetteMeditationUnitTests.testManuellBeendenOhneSchlussgong()' passed (0.000 seconds)
+Test case 'KetteMeditationUnitTests.testSchlussgongEntscheidungFlach()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testSchlussgongEntscheidungMitAbschnitten()' passed (0.004 seconds)
+Test case 'KetteMeditationUnitTests.testStilleSecondsAendernGesamtdauer()' passed (0.003 seconds)
+Test case 'KetteMeditationUnitTests.testTypeBreathErgibtGleicheFolge()' passed (0.002 seconds)
+Test case 'KetteMeditationUnitTests.testUntilTapFlowStepHatKeineDauer()' passed (0.002 seconds)
+18 passed-Zeilen gezaehlt, 0 failed-Zeilen (keine Executed-Zeile vom Werkzeug)
+** TEST SUCCEEDED **
+
+## 2. UI: ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh KetteMeditationKlangUITests/, exit=0
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (109.025 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (97.221 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (108.688 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (99.365 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (188.718 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' passed (257.787 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' passed (146.202 seconds).
+Test Suite 'KetteMeditationKlangUITests' passed at 2026-12-13 22:41:31.823.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 22:41:31.831.
+Test Suite 'Selected tests' passed at 2026-12-13 22:41:31.831.
+7 passed-Zeilen gezaehlt, 0 failed-Zeilen (keine Executed-Zeile vom Werkzeug)
+** TEST SUCCEEDED **
+
+## 3. Vertrag und Pruefskripte
+--- test-vertrag.sh exit=0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
+--- test-wirkungstabelle.sh exit=0
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+ALLE PRÜFUNGEN BESTANDEN
+--- test-229-6-paare.sh exit=0
+OK   KarteFrageSkalaUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+ALLE PRÜFUNGEN BESTANDEN
+
+## 4. Nachtrag: Server npm test (Postgres auf 127.0.0.1:54329), exit=0
+# Hinweis: eigener initdb-Server konnte 54329 nicht binden (Port belegt von bereits laufendem postgres, PID 19629); npm test lief gegen diesen.
+✔ testKetteJedesPaarInputErzeugtDelivery: alle 15 Meditations-Paare ergeben ihr delivery (2031.34775ms)
+ℹ tests 1602
+ℹ pass 1602
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+
+## 5. Nachtrag F001: UI einzeln (mit-sperren, run-uitests.sh)
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' passed (181.468 seconds).
+** TEST SUCCEEDED **
+1 passed-Zeilen gezaehlt, 0 failed-Zeilen
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' passed (159.136 seconds).
+** TEST SUCCEEDED **
+1 passed-Zeilen gezaehlt, 0 failed-Zeilen
+
+## 6. server npm test auf frischer Wegwerf-Datenbank (Port 54377), exit=0
+▶ testKetteJedesPaarInputErzeugtDelivery: alle 15 Meditations-Paare ergeben ihr delivery
+✔ testKetteJedesPaarInputErzeugtDelivery: alle 15 Meditations-Paare ergeben ihr delivery (2138.477167ms)
+ℹ tests 1602
+ℹ pass 1602
+ℹ fail 0

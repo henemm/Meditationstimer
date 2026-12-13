@@ -33,7 +33,7 @@ const KREIS_FLACH = "zusatz-s2-kreis-flach.json";
 const EINSCHLAFEN = "zusatz-s4-einschlafen-still.json";
 const STILLE_KURZ = "zusatz-s4-stille-kurz.json";
 
-/** Die 14 Paare laut Spec „Paar-Dateien“ mit ihren Variantennamen (Reihenfolge wie in der Spec).
+/** Die 15 Paare laut Spec „Paar-Dateien“ mit ihren Variantennamen (Reihenfolge wie in der Spec).
  * Getauscht nach Spec-Regel (Rasterbeispiel trägt die Variante nicht, Dienst-Beleg im Bericht #235):
  * muskelentspannung bell-soft-true -> bell-soft-false (soft ist schon true), leitsatz-tag endgong-true -> endgong-false
  * (endGong ist schon true); type-breath kann die flache Übung nicht tragen (Dienst: items[0].type nicht vorgesehen),
@@ -54,6 +54,7 @@ const PAIRS: Record<string, string[]> = {
   "zusatz-s5-metta.json": ["text-fehlt", "bell-soft-false"],
   "zusatz-s5-muskelentspannung.json": ["titel-fehlt", "bell-soft-false"],
   "zusatz-s5-leitsatz-tag.json": ["text-anders", "endgong-false"],
+  "zusatz-s5-startgong-runden.json": ["bell-soft-false"],
 };
 const FILES = Object.keys(PAIRS);
 /** Je Schritt genau ein Paar mit update und withdraw. */
@@ -92,9 +93,9 @@ const withoutDisplay = (input: Doc): Doc => applyChange(input, { path: "display"
 
 // ---------- 1. Kette: input -> Dienst -> delivery je Paar (AC-S3-1) ----------
 
-test("testKetteJedesPaarInputErzeugtDelivery: alle 14 Meditations-Paare ergeben ihr delivery", async (t) => {
+test("testKetteJedesPaarInputErzeugtDelivery: alle 15 Meditations-Paare ergeben ihr delivery", async (t) => {
   const onDisk = readdirSync(VERTRAG_DIR).filter((f) => f.endsWith(".json") && pair(f).tool === TOOL).sort();
-  assert.deepEqual(onDisk, [...FILES].sort(), "Paar-Dateien mit breath_create weichen von den 14 der Spec ab");
+  assert.deepEqual(onDisk, [...FILES].sort(), "Paar-Dateien mit breath_create weichen von den 15 der Spec ab");
   for (const file of FILES) {
     await t.test(file, async (st) => {
       const probe = pair(file);
