@@ -321,4 +321,56 @@ final class KetteMeditationUnitTests: XCTestCase {
             XCTAssertNotEqual(a, b, "\(file) \(name): Klang der Glocken muss sich unterscheiden")
         }
     }
+
+    // MARK: - Runde 7 (AC-47): jede Atemzeit einzeln, Basis und Variante im selben Test
+
+    private static let anhalteTabelle = "zusatz-s2-anhalte-tabelle.json"
+
+    /// Indizes, an denen sich zwei Schrittdauer-Listen unterscheiden.
+    private func differingIndices(_ a: [Int], _ b: [Int]) -> [Int] {
+        XCTAssertEqual(a.count, b.count, "Schrittzahl darf sich bei einer Zeitaenderung nicht aendern")
+        return zip(a, b).enumerated().filter { $0.element.0 != $0.element.1 }.map(\.offset)
+    }
+
+    private func firstSectionSeconds(_ spec: FlowSpec) -> [Int] { spec.sections.first?.steps.map { Int($0.seconds) } ?? [] }
+
+    /// Verhalten (Runde 7, breath.holdInSeconds / exhaleSeconds / holdOutSeconds, flache Form): Jede der drei Angaben aendert
+    /// fuer sich genau ihren Schritt der Runde (Reihenfolge Einatmen, Halten, Ausatmen, Halten) und die Gesamtdauer; die anderen
+    /// Schritte bleiben. Varianten in `zusatz-s2-kreis-flach.json`: `halten-ein-flach` (holdInSeconds), `ausatmen-flach`
+    /// (exhaleSeconds), `halten-aus-flach` (holdOutSeconds).
+    func testFlacheEinzelzeitenWirkenEinzeln() throws {
+        let a = FlowSpec(try base(Self.kreisFlach))
+        let basis = firstSectionSeconds(a)
+        XCTAssertEqual(basis.count, 4, "Basis Box: vier Schritte je Runde (Einatmen, Halten, Ausatmen, Halten)")
+        for (name, index) in [("halten-ein-flach", 1), ("ausatmen-flach", 2), ("halten-aus-flach", 3)] {
+            let b = FlowSpec(try variant(Self.kreisFlach, name))
+            XCTAssertEqual(differingIndices(basis, firstSectionSeconds(b)), [index], "\(name): genau Schritt \(index) aendert sich")
+            XCTAssertNotEqual(a.totalSeconds, b.totalSeconds, "\(name): Gesamtdauer muss sich aendern")
+        }
+    }
+
+    /// Verhalten (Runde 7, breath.sections[].inhaleSeconds / exhaleSeconds): Im Abschnitt aendert jede der beiden Angaben fuer
+    /// sich genau ihren Schritt. Varianten in `zusatz-s2-abendatem-kreis.json`: `einatmen-laenger` (sections.0.inhaleSeconds),
+    /// `exhale-laenger` (sections.0.exhaleSeconds, gibt es).
+    func testAbschnittsAtemzeitenWirkenEinzeln() throws {
+        let a = FlowSpec(try base(Self.abendatem))
+        let basis = firstSectionSeconds(a)
+        for (name, index) in [("einatmen-laenger", 0), ("exhale-laenger", 1)] {
+            let b = FlowSpec(try variant(Self.abendatem, name))
+            XCTAssertEqual(differingIndices(basis, firstSectionSeconds(b)), [index], "\(name): genau Schritt \(index) aendert sich")
+            XCTAssertGreaterThan(b.totalSeconds, a.totalSeconds, "\(name): laengere Zeit, laengere Sitzung")
+        }
+    }
+
+    /// Verhalten (Runde 7, breath.sections[].holdInSeconds): Das Halten nach dem Einatmen im Abschnitt (Variante
+    /// `halten-laenger` in `zusatz-s2-anhalte-tabelle.json`, sections.0.holdInSeconds) aendert genau den Halten-Schritt
+    /// (Einatmen, Halten, Ausatmen) und die Gesamtdauer um Unterschied mal Runden des Abschnitts.
+    func testAbschnittsHaltenWirktEinzeln() throws {
+        let a = FlowSpec(try base(Self.anhalteTabelle)), b = FlowSpec(try variant(Self.anhalteTabelle, "halten-laenger"))
+        XCTAssertEqual(differingIndices(firstSectionSeconds(a), firstSectionSeconds(b)), [1], "genau der Halten-Schritt aendert sich")
+        let rounds = max(a.sections[0].rounds, 1)
+        let delta = firstSectionSeconds(b)[1] - firstSectionSeconds(a)[1]
+        XCTAssertNotEqual(delta, 0)
+        XCTAssertEqual(Int(b.totalSeconds - a.totalSeconds), delta * rounds, "Gesamtdauer folgt dem Halten mal Runden")
+    }
 }

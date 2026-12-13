@@ -190,7 +190,7 @@ test("Paar-Dateien: S9 hat drei Paare (Kraft, Wochenrückblick, Dehnen), Kraft m
     assert.ok("delivery" in (parsed().find((e) => e.file === f) as { data: Doc }).data, `${f}: kein delivery`);
   }
   const k = (parsed().find((e) => e.file === "s9-kraft-dreimal-die-woche.json") as { data: Doc }).data;
-  assert.deepEqual((k.variants as Doc[]).map((v) => v.name), ["quelle-meditation", "minuten-20", "quelle-tracker"]);
+  assert.deepEqual((k.variants as Doc[]).map((v) => v.name), ["quelle-meditation", "minuten-20", "quelle-tracker", "mal-zwei", "quelle-tracker-claude"]);
   assert.ok(k.update && k.withdraw, "Kraft: update oder withdraw fehlt");
 });
 

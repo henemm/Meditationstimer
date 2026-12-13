@@ -163,4 +163,40 @@ final class ClaudeGewohnheitUITests: KetteUITestCase {
         XCTAssertTrue(found.contains(zielVariante), "Variante: Tagesziel \(zielVariante) fehlt in der Statusanzeige: '\(statusVariante.text)'")
         XCTAssertFalse(found.contains(zielBasis), "Variante zeigt noch das Tagesziel der Grundfassung: '\(statusVariante.text)'")
     }
+
+    // MARK: - Runde 7 (AC-47)
+
+    /// Verhalten (Runde 7, tracker.levels[].icon): Das Zeichen einer Stufe steht auf ihrem Knopf `generic_<icon>`. Grundfassung und
+    /// Variante `stufen-icon-anders` (Paar `zusatz-s6-bestand-stufen`, change.path levels.0.icon) haben gleich viele Stufen mit
+    /// gleichen Namen; der Knopf der ersten Stufe traegt in jeder Lieferung nur ihr eigenes Zeichen.
+    func testStufenIconAendertDenKnopfDerZeile() throws {
+        let pair = try ChainDelivery(stufen)
+        let basis = try pair.base(), variante = try pair.variant("stufen-icon-anders")
+        let a = deliveredLevels(basis), b = deliveredLevels(variante)
+        XCTAssertEqual(a.map(\.name), b.map(\.name), "nur das Zeichen darf sich aendern")
+        XCTAssertNotEqual(a[0].icon, b[0].icon, "Paar: stufen-icon-anders ohne anderes Zeichen")
+
+        _ = try deliverAndReadStatus(basis)
+        XCTAssertTrue(inTrackerRow(basis, levelButtonPrefix + a[0].icon).exists, "Grundfassung: Knopf mit Zeichen \(a[0].icon) fehlt")
+        XCTAssertFalse(inTrackerRow(basis, levelButtonPrefix + b[0].icon).exists, "Grundfassung zeigt schon das Zeichen der Variante")
+        app.terminate()
+
+        _ = try deliverAndReadStatus(variante)
+        XCTAssertTrue(inTrackerRow(variante, levelButtonPrefix + b[0].icon).exists, "Variante: Knopf mit Zeichen \(b[0].icon) fehlt")
+        XCTAssertFalse(inTrackerRow(variante, levelButtonPrefix + a[0].icon).exists, "Variante zeigt noch das Zeichen der Grundfassung")
+    }
+
+    /// Verhalten (Runde 7, tracker.mode): Die Art der Gewohnheit bestimmt die Statusanzeige der Zeile. Grundfassung (`awareness`)
+    /// zeigt `trackerStatus_awareness`, die Variante `modus-vermeiden` (Paar `zusatz-s6-bestand-bewusstsein`, change.path mode,
+    /// Wert `avoidance`) `trackerStatus_avoidance`.
+    func testModusBestimmtDieStatusanzeigeDerZeile() throws {
+        let pair = try ChainDelivery(bewusstsein)
+        let basis = try pair.base(), variante = try pair.variant("modus-vermeiden")
+        XCTAssertEqual(delivered(basis, "mode"), "awareness", "Paar: Grundfassung nicht awareness")
+        XCTAssertEqual(delivered(variante, "mode"), "avoidance", "Paar: modus-vermeiden nicht avoidance")
+
+        XCTAssertEqual(try deliverAndReadStatus(basis).identifier, "trackerStatus_awareness", "Grundfassung: Statusanzeige")
+        app.terminate()
+        XCTAssertEqual(try deliverAndReadStatus(variante).identifier, "trackerStatus_avoidance", "Variante: Statusanzeige")
+    }
 }

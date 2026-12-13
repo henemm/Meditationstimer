@@ -140,5 +140,224 @@
         }
       ]
     }
+  },
+  "variants": [
+    {
+      "name": "titel-anders",
+      "change": {
+        "path": "title",
+        "value": "Abends sitzen"
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "5b1d0e2a-8c3f-4a7e-9b2d-238000000001",
+        "source": "claude",
+        "createdAt": "2026-12-07T09:00:00Z",
+        "why": "Erinnerung an die Meditation Zazen 25.",
+        "items": [
+          {
+            "kind": "breath",
+            "itemId": "claude.zazen-25",
+            "revision": 1,
+            "name": "Zazen 25",
+            "symbol": "🧘",
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+            "endGong": true,
+            "sections": [
+              {
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500,
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                }
+              },
+              {
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120,
+                "bell": {
+                  "atStart": true
+                }
+              }
+            ]
+          },
+          {
+            "kind": "reminder",
+            "time": "20:00",
+            "title": "Abends sitzen",
+            "itemId": "claude.zazen-25-abends",
+            "target": {
+              "type": "meditation",
+              "itemId": "claude.zazen-25"
+            },
+            "message": "Zeit für Zazen 25. Ein ruhiger Moment wartet.",
+            "revision": 1,
+            "weekdays": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ],
+            "lookbackHours": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "lookback-kurz",
+      "change": {
+        "path": "lookbackHours",
+        "value": 2
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "5b1d0e2a-8c3f-4a7e-9b2d-238000000001",
+        "source": "claude",
+        "createdAt": "2026-12-07T09:00:00Z",
+        "why": "Erinnerung an die Meditation Zazen 25.",
+        "items": [
+          {
+            "kind": "breath",
+            "itemId": "claude.zazen-25",
+            "revision": 1,
+            "name": "Zazen 25",
+            "symbol": "🧘",
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+            "endGong": true,
+            "sections": [
+              {
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500,
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                }
+              },
+              {
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120,
+                "bell": {
+                  "atStart": true
+                }
+              }
+            ]
+          },
+          {
+            "kind": "reminder",
+            "time": "20:00",
+            "title": "Zazen 25",
+            "itemId": "claude.zazen-25-abends",
+            "target": {
+              "type": "meditation",
+              "itemId": "claude.zazen-25"
+            },
+            "message": "Zeit für Zazen 25. Ein ruhiger Moment wartet.",
+            "revision": 1,
+            "weekdays": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ],
+            "lookbackHours": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "ziel-ohne",
+      "change": {
+        "path": "target",
+        "value": {
+          "type": "noalc"
+        }
+      },
+      "delivery": {
+        "format": "hhhaven.delivery/2",
+        "deliveryId": "5b1d0e2a-8c3f-4a7e-9b2d-238000000001",
+        "source": "claude",
+        "createdAt": "2026-12-07T09:00:00Z",
+        "why": "Erinnerung an die Meditation Zazen 25.",
+        "items": [
+          {
+            "kind": "breath",
+            "itemId": "claude.zazen-25",
+            "revision": 1,
+            "name": "Zazen 25",
+            "symbol": "🧘",
+            "description": "Fünfundzwanzig Minuten sitzen, danach zwei Minuten Ausklang.",
+            "endGong": true,
+            "sections": [
+              {
+                "type": "silence",
+                "title": "Sitzen",
+                "seconds": 1500,
+                "bell": {
+                  "atStart": true,
+                  "everyMinutes": 5
+                }
+              },
+              {
+                "type": "silence",
+                "title": "Ausklang",
+                "seconds": 120,
+                "bell": {
+                  "atStart": true
+                }
+              }
+            ]
+          },
+          {
+            "kind": "reminder",
+            "time": "20:00",
+            "title": "Zazen 25",
+            "itemId": "claude.zazen-25-abends",
+            "target": {
+              "type": "noalc"
+            },
+            "message": "Zeit für Zazen 25. Ein ruhiger Moment wartet.",
+            "revision": 1,
+            "weekdays": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ],
+            "lookbackHours": 12
+          }
+        ]
+      }
+    }
+  ],
+  "withdraw": {
+    "input": {
+      "why": "Die Erinnerung an Zazen 25 ist nicht mehr nötig."
+    },
+    "delivery": {
+      "why": "Die Erinnerung an Zazen 25 ist nicht mehr nötig.",
+      "items": [
+        {
+          "kind": "withdrawal",
+          "itemId": "claude.zazen-25-abends"
+        }
+      ],
+      "format": "hhhaven.delivery/1",
+      "source": "claude",
+      "createdAt": "2026-12-07T09:10:00Z",
+      "deliveryId": "5b1d0e2a-8c3f-4a7e-9b2d-238000000010"
+    }
   }
 }

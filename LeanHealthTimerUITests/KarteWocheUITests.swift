@@ -27,8 +27,12 @@ final class KarteWocheUITests: XCTestCase {
     var app: XCUIApplication!
     /// Health wurde in diesem Test schon frisch zurueckgesetzt und erlaubt (wie ChallengeQuelleUITests).
     private var healthGrantedInThisTest = false
-    /// #229 AC-33: fester Zeitpunkt der App-Uhr (`uitest-now`); `nil` = echte Uhr. `todayIndex()` rechnet von hier.
-    private var festeUhr: Date?
+    /// #229 AC-33, Runde 7 (AC-6): fester Zeitpunkt der App-Uhr (`uitest-now`) fuer jeden Test dieser Klasse, nie die echte Uhr.
+    /// Standard ist die Wochenmitte der Vorwoche um 20:00 (Tagesindex 2, drei herstellbare Tage); Faelle, die einen anderen
+    /// Zeitpunkt brauchen, setzen ihn selbst. `todayIndex()` rechnet nur von hier.
+    private var festeUhr: Date = FesteUhr.wochenmitte2000
+    /// Tagesindex der Standard-Uhr (Wochenmitte = dritter Tag der Woche, unabhaengig vom Wochenbeginn des Geraets).
+    private let heute = 2
 
     private let cardPrefix = "challengeCard_card-"
     private let weekLinePrefix = "challengeWeekLine_card-"
@@ -46,12 +50,11 @@ final class KarteWocheUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        festeUhr = nil
+        festeUhr = FesteUhr.wochenmitte2000
     }
 
     override func tearDown() {
         // Wegwerf-Speicher leeren, damit keine Karte in spaetere Tests (anderer Klassen mit uitest-disk-store) ragt.
-        festeUhr = nil
         if app.state != .notRunning { app.terminate() }
         launch(delivery: nil, seed: nil, reset: true)
         _ = app.tabBars.firstMatch.waitForExistence(timeout: 30)
@@ -71,21 +74,11 @@ final class KarteWocheUITests: XCTestCase {
         var daysAgo: String? = nil  // #229 AC-14: je Eintrag Tage zurueck, parallel zu minutes ("0,1,2")
     }
 
-    /// #229 AC-14, Rueckfall (Spec Entscheidung 7): Das Startargument `-AppleFirstWeekday "{gregorian = N;}"` uebernimmt
-    /// `Calendar.current` nicht (gemessen 2026-12-07: Wochenstand blieb 1/3, auf macOS bleibt `firstWeekday` trotz
-    /// Argument unveraendert). Deshalb zaehlt der Test die in der laufenden Woche herstellbaren Tage:
-    /// `min(wanted, Tage seit Wochenbeginn + 1)`. Am ersten Tag der Woche ist nur heute herstellbar; "Soll erreicht"
-    /// belegen dann die Unit-Tests `testWeekWithThreeFulfilledDaysIsReached` und `testTimesTwoReachedAfterTwoDaysThreeNot`.
-    private func producibleDays(_ wanted: Int) -> Int { min(wanted, todayIndex() + 1) }
-
     /// Seed mit je einer Workout-Sitzung von 15 Minuten an den letzten `k` Tagen (heute, gestern, ...).
     private func workoutSeed(days k: Int) -> Seed {
         Seed(kind: "workout", minutes: Array(repeating: "15", count: k).joined(separator: ","),
              daysAgo: (0..<k).map(String.init).joined(separator: ","))
     }
-
-    /// Indizes der letzten `k` Tage bis heute in der Kalenderreihenfolge.
-    private func lastDays(_ k: Int) -> Set<Int> { Set((todayIndex() - k + 1)...todayIndex()) }
 
     private func launch(delivery: String?, seed: Seed?, reset: Bool, extraArguments: [String] = [], delay: Int? = nil) {
         app.launchArguments = ["enable-testing", "uitest-disk-store"] + extraArguments
@@ -228,10 +221,10 @@ final class KarteWocheUITests: XCTestCase {
     // MARK: - Tagespunkte
 
     /// Index des heutigen Tages in der Kalenderreihenfolge des Geraets (Wochenbeginn nach firstWeekday).
-    /// Rechnet vom festen Zeitpunkt der App-Uhr, wenn einer gesetzt ist (#229 AC-33).
+    /// Rechnet nur vom festen Zeitpunkt der App-Uhr (#229 AC-33, Runde 7 AC-6), nie von der echten Uhr.
     private func todayIndex() -> Int {
         let cal = Calendar.current
-        return (cal.component(.weekday, from: festeUhr ?? Date()) - cal.firstWeekday + 7) % 7
+        return (cal.component(.weekday, from: festeUhr) - cal.firstWeekday + 7) % 7
     }
 
     private func dotsValue(_ d: ChainDelivery.Item) -> String {
@@ -333,7 +326,7 @@ final class KarteWocheUITests: XCTestCase {
         let kraft = try ChainDelivery(ChainDelivery.kraft).base()
         start(kraft, seed: Seed(kind: "workout", minutes: "15"))
         expectWeek(kraft, "1/3")
-        assertDots(kraft, done: [todayIndex()])
+        assertDots(kraft, done: [heute])
         assertNoInput(kraft)
     }
 
@@ -391,7 +384,7 @@ final class KarteWocheUITests: XCTestCase {
         XCTAssertTrue(waitUntilGone(inCard(rueckblick, inlineNoteId)), "Notizfeld muss bei erreichtem Soll weg sein")
         XCTAssertTrue(waitUntilGone(inCard(rueckblick, completeButtonId)), "Abschliessen muss bei erreichtem Soll weg sein")
         XCTAssertEqual(anyScale(rueckblick).count, 0, "Keine Skala bei erreichtem Soll")
-        assertDots(rueckblick, done: [todayIndex()])
+        assertDots(rueckblick, done: [heute])
     }
 
     // MARK: - AC-8 Kein Editor, Loeschen
@@ -464,7 +457,8 @@ final class KarteWocheUITests: XCTestCase {
     // MARK: - AC-10 Wirkung je Angabe (zwei Lieferungen, nur eine Angabe verschieden)
 
     /// Verhalten (AC-10, rhythm.times 2 gegen 3): Dasselbe Workout von 15 Minuten ergibt bei 3-mal "1/3", bei 2-mal "1/2".
-    /// Zwei Laeufe mit frischem Speicher: Kraft `delivery` (3) gegen `update.delivery` (2).
+    /// Zwei Laeufe mit frischem Speicher: Kraft `delivery` (3) gegen die Variante `mal-zwei` (Runde 7: change.path rhythm.times,
+    /// Wert 2; fehlt bis zur gruenen Phase im Paar `s9-kraft-dreimal-die-woche.json`).
     func testZweiGegenDreiMalZeigtVonZweiGegenVonDrei() throws {
         let pair = try ChainDelivery(ChainDelivery.kraft)
         let drei = try pair.base()
@@ -472,10 +466,10 @@ final class KarteWocheUITests: XCTestCase {
         expectWeek(drei, "1/3")
         app.terminate()
 
-        let zwei = try pair.update()
+        let zwei = try pair.variant("mal-zwei")
         start(zwei, seed: Seed(kind: "workout", minutes: "15"), reset: true)
         expectWeek(zwei, "1/2")
-        assertDots(zwei, done: [todayIndex()])
+        assertDots(zwei, done: [heute])
     }
 
     /// Verhalten (AC-10, Rhythmus ja/nein): Dehnen mit Rhythmus zeigt Wochenzeile und Punkte und kein "taeglich";
@@ -546,17 +540,39 @@ final class KarteWocheUITests: XCTestCase {
         }
     }
 
+    /// Verhalten (Runde 7, tracker.answer.goal.trackerId): Die Quelle der Karte ist genau der gelieferte Tracker. Mit `builtin.noalc`
+    /// (Variante `quelle-tracker`) fuellt ein NoAlc-Eintrag die Karte (1/3, Punkt heute); mit einem anderen Tracker (Variante
+    /// `quelle-tracker-claude`: `base` quelle-tracker, change.path answer.goal.trackerId, `claude.<id>` eines in derselben Lieferung
+    /// mitgelieferten Trackers, Runde 7, fehlt bis zur gruenen Phase) bleibt dieselbe Karte nach demselben Eintrag bei 0/3.
+    func testQuelleTrackerAndererTrackerZaehltNoAlcNicht() throws {
+        let pair = try ChainDelivery(ChainDelivery.kraft)
+        let noalc = try pair.variant("quelle-tracker")
+        start(noalc)
+        waitForCard(noalc)
+        tapNoAlcSteady()
+        expectWeek(noalc, "1/3")
+        assertDots(noalc, done: [heute])
+        app.terminate()
+
+        let andere = try pair.variant("quelle-tracker-claude")
+        start(andere, reset: true)
+        waitForCard(andere)
+        tapNoAlcSteady()
+        expectWeekStays(andere, "0/3")
+        assertDots(andere, done: [])
+    }
+
     /// Verhalten (#229 AC-33): App-Uhr Wochenmitte 10:00 (vor 18 Uhr): der NoAlc-Tag zaehlt fuer gestern, 1/3 mit Punkt gestern.
     func testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern() throws {
         festeUhr = FesteUhr.wochenmitte1000
         XCTAssertGreaterThan(todayIndex(), 0, "Wochenmitte darf nicht der Wochenbeginn sein")
-        try pruefeQuelleTracker(erwartetPunkt: todayIndex() - 1)
+        try pruefeQuelleTracker(erwartetPunkt: 1)
     }
 
     /// Verhalten (#229 AC-33): App-Uhr Wochenmitte 20:00 (ab 18 Uhr): der NoAlc-Tag zaehlt fuer heute, 1/3 mit Punkt heute.
     func testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute() throws {
         festeUhr = FesteUhr.wochenmitte2000
-        try pruefeQuelleTracker(erwartetPunkt: todayIndex())
+        try pruefeQuelleTracker(erwartetPunkt: heute)
     }
 
     /// Verhalten (#229 AC-33): App-Uhr Wochenbeginn-Tag 10:00: der NoAlc-Tag zaehlt fuer gestern = Vorwoche, Stand 0/3.
@@ -593,7 +609,7 @@ final class KarteWocheUITests: XCTestCase {
             assertDots(d, done: [])
         } else {
             expectWeek(d, expected)
-            assertDots(d, done: [todayIndex()])
+            assertDots(d, done: [heute])
         }
         app.terminate()
     }
@@ -616,28 +632,57 @@ final class KarteWocheUITests: XCTestCase {
 
     // MARK: - #229 Schnitt 0: Wochenstand ueber mehrere Tage (AC-14), Lieferung im offenen Reiter (AC-16)
 
-    /// Verhalten (S0-11, AC-14): Je eine Workout-Sitzung von 15 Minuten an drei verschiedenen Tagen derselben Woche
-    /// (echte Health-Eintraege ueber `uitest-seed-session` mit Tagesangabe) ergibt "3/3"; die drei Punkte bis heute sind
-    /// erfuellt und die Eingabe ist weg. Rueckfall (Spec Entscheidung 7): sind in der laufenden Woche erst k < 3 Tage
-    /// herstellbar, wird "k/3" mit k erfuellten Punkten erwartet (Soll nur bei 3 erreicht).
+    /// Verhalten (S0-11, AC-14, Runde 7 AC-6): Je eine Workout-Sitzung von 15 Minuten an drei verschiedenen Tagen derselben Woche
+    /// (echte Health-Eintraege ueber `uitest-seed-session` mit Tagesangabe) ergibt auf der festen App-Uhr (Wochenmitte, Index 2)
+    /// immer "3/3"; die drei Punkte 0, 1, 2 sind erfuellt und die Eingabe ist weg. Kein Rueckfall auf weniger Tage.
     func testWocheErreichtNachDreiTagenAufEchtemWeg() throws {
         let kraft = try ChainDelivery(ChainDelivery.kraft).base()
-        let k = producibleDays(3)
-        start(kraft, seed: workoutSeed(days: k))
-        expectWeek(kraft, "\(k)/3")
-        assertDots(kraft, done: lastDays(k))
+        start(kraft, seed: workoutSeed(days: 3))
+        expectWeek(kraft, "3/3")
+        assertDots(kraft, done: [0, 1, 2])
         assertNoInput(kraft)
     }
 
-    /// Verhalten (S0-11, AC-14): "zweimal" (`update.delivery`) ist nach zwei Tagen (heute und gestern) mit "2/2" erreicht.
-    /// Rueckfall wie oben: am ersten Tag der Woche "1/2".
+    /// Verhalten (S0-11, AC-14, Runde 7 AC-6): "zweimal" (`update.delivery`) ist nach zwei Tagen (heute und gestern, Index 2 und 1)
+    /// auf der festen App-Uhr immer mit "2/2" erreicht.
     func testZweiMalErreichtNachZweiTagenAufEchtemWeg() throws {
         let zwei = try ChainDelivery(ChainDelivery.kraft).update()
-        let k = producibleDays(2)
-        start(zwei, seed: workoutSeed(days: k))
-        expectWeek(zwei, "\(k)/2")
-        assertDots(zwei, done: lastDays(k))
+        start(zwei, seed: workoutSeed(days: 2))
+        expectWeek(zwei, "2/2")
+        assertDots(zwei, done: [1, 2])
         assertNoInput(zwei)
+    }
+
+    // MARK: - Tageswechsel (Runde 7, AC-7)
+
+    /// Wochenmitte der Vorwoche um `stunde`:`minute` Uhr Ortszeit (derselbe Kalendertag wie `FesteUhr.wochenmitte2000`).
+    private func wochenmitte(stunde: Int, minute: Int) -> Date {
+        Calendar.current.date(bySettingHour: stunde, minute: minute, second: 0, of: FesteUhr.wochenmitte2000)!
+    }
+
+    /// Verhalten (AC-7): Kurz nach Mitternacht (App-Uhr 00:05) beginnt die Seed-Einheit von 15 Minuten um 23:49 am Vortag.
+    /// Die App ordnet Einheiten dem Tag ihres Beginns zu: der Punkt des Vortags (Index 1) ist erfuellt, heute (Index 2) bleibt
+    /// offen. Wochenstand 1/3.
+    func testEinheitVorMitternachtZaehltFuerDenVortag() throws {
+        festeUhr = wochenmitte(stunde: 0, minute: 5)
+        XCTAssertEqual(todayIndex(), heute, "00:05 liegt am selben Kalendertag der Wochenmitte")
+        let kraft = try ChainDelivery(ChainDelivery.kraft).base()
+        start(kraft, seed: Seed(kind: "workout", minutes: "15"))
+        expectWeek(kraft, "1/3")
+        assertDots(kraft, done: [1])
+        XCTAssertEqual(dotsValue(kraft), "-xo----", "Vortag erfuellt, heute offen, Rest grau")
+    }
+
+    /// Gegenprobe (AC-7): App-Uhr 00:30, dieselbe Einheit beginnt um 00:14 am selben Tag: heute (Index 2) ist erfuellt, der
+    /// Vortag bleibt grau. Wochenstand 1/3.
+    func testEinheitNachMitternachtZaehltFuerHeute() throws {
+        festeUhr = wochenmitte(stunde: 0, minute: 30)
+        XCTAssertEqual(todayIndex(), heute, "00:30 liegt am selben Kalendertag der Wochenmitte")
+        let kraft = try ChainDelivery(ChainDelivery.kraft).base()
+        start(kraft, seed: Seed(kind: "workout", minutes: "15"))
+        expectWeek(kraft, "1/3")
+        assertDots(kraft, done: [heute])
+        XCTAssertEqual(dotsValue(kraft), "--x----", "Heute erfuellt, Vortag grau")
     }
 
     /// Verhalten (S0-13, AC-16): Eine Wochenkarte mit Selbstfuellung, die geliefert wird, waehrend "Heute" offen ist,
@@ -700,7 +745,7 @@ final class KarteWocheUITests: XCTestCase {
         openTab(2) // Health bleibt erlaubt; ein Blatt wird abgelehnt/uebergangen
         waitForCard(kraft)
         expectWeek(kraft, "1/3")
-        assertDots(kraft, done: [todayIndex()])
+        assertDots(kraft, done: [heute])
     }
 
     /// Verhalten (AC-12): Ein Skala-Eintrag ueber die echte Oberflaeche ("Abschliessen") ergibt 1/2 und uebersteht

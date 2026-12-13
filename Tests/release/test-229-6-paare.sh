@@ -3,7 +3,8 @@
 # geprüften UI-Testdateien kommen aus den Paaren unter Contracts/deliveries/vertrag/ (`ChainDelivery`), nicht von Hand.
 #
 # Scheitert, wenn in einer geprüften Datei
-#   (a) eine handgeschriebene Lieferung steht (Literal `"hhhaven.delivery/` außerhalb einer Kommentarzeile), deren
+#   (a) eine handgeschriebene Lieferung steht (Literal `"hhhaven.delivery/` oder ein Pfad aus Contracts/deliveries/valid/
+#       (`deliveries/valid`, `"valid/`) außerhalb einer Kommentarzeile, wie Handtext behandelt), deren
 #       umschließende Funktion nicht namentlich mit Grund in der Ausnahmeliste steht,
 #   (b) eine Ausnahme veraltet ist: Datei fehlt, Funktion fehlt in der Datei oder enthält kein solches Literal mehr.
 # Umschließende Funktion = die letzte Zeile mit `func <name>` vor dem Literal.
@@ -16,11 +17,38 @@ FAILED=0
 FILES=(
   ClaudeSpeichernUITests.swift
   KetteMeditationHilfe.swift
+  # Runde 7 (AC-5, AC-48): die sieben Dateien mit Handtext-Stellen ...
+  ChallengeHeuteKarteUITests.swift
+  ClaudeGewohnheitUITests.swift
+  ClaudeUebungsauswahlUITests.swift
+  ClaudeKennzeichenUITests.swift
+  MeditationSperrbildschirmUITests.swift
+  WorkoutTeileUITests.swift
+  ReminderLieferungUITests.swift
+  # Lesen ebenfalls aus valid/ (bei der Suche in der roten Phase gefunden, nicht in der Spec genannt).
+  LoeschenRueckfrageUITests.swift
+  # ... und die vier Klassen, die früher Dateien aus Contracts/deliveries/valid/ lasen.
+  ChallengeStufenUITests.swift
+  ChallengeQuelleUITests.swift
+  ChallengeBeendenUITests.swift
+  KarteFrageSkalaUITests.swift
 )
 
 # Datei:Funktion:Grund. Nur Paket-Rücknahme oder Sammel-Aufräumen mehrerer itemId (inkl. Altkennungen).
+# Runde 7: weitere Ausnahmen nur namentlich mit Grund; die rote Phase führt keine neuen (Entscheidung der grünen Phase).
 EXEMPT=(
   "KetteMeditationHilfe.swift:withdraw:Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown)"
+  # Runde 7 (grüne Phase, AC-5): Rücknahmen und Paket-Umschläge; kein Paar trägt ein Paket, und die Rücknahme gilt der Kennung
+  # mit Zufallsendung des jeweiligen Laufs (Paket oder mehrere itemId im Teardown).
+  "ClaudeUebungsauswahlUITests.swift:delivery:Paket aus eigener Übung und Programm mit Zufallskennung je Lauf für die Menü-Fälle; kein Paar trägt ein Paket (Kopfkommentar der Datei, #247)"
+  "ClaudeUebungsauswahlUITests.swift:withdrawalJSON:Rücknahme des Pakets bzw. der Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown)"
+  "ClaudeKennzeichenUITests.swift:envelope:Paket-Umschlag um Einträge mit Zufallskennung je Lauf; kein Paar trägt ein Paket"
+  "ClaudeKennzeichenUITests.swift:withdrawalJSON:Rücknahme von Paket oder Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown)"
+  "MeditationSperrbildschirmUITests.swift:withdrawalJSON:Sammel-Aufräumen mehrerer itemId des Laufs inkl. Zazen-Kurz-Kennung (Teardown)"
+  "WorkoutTeileUITests.swift:withdrawalJSON:Sammel-Aufräumen mehrerer itemId des Laufs (Teardown)"
+  "LoeschenRueckfrageUITests.swift:tearDown:Sammel-Aufräumen aller itemId des Laufs in einer Rücknahme (Teardown)"
+  "LoeschenRueckfrageUITests.swift:withdrawalJSON:Rücknahme des Pakets mit Zufallskennung des Laufs (Aufräumen)"
+  "LoeschenRueckfrageUITests.swift:sampleDelivery:Umschlag aus valid/breath.json für ein Paket mit Zufallskennungen je Lauf (Löschen-Rückfrage, Bestandstest S3); kein Paar trägt ein Paket"
 )
 
 fail() { echo "FAIL $1"; FAILED=$((FAILED + 1)); }
@@ -31,7 +59,7 @@ literals() {
   awk '
     { if (match($0, /func [A-Za-z0-9_]+/)) cur = substr($0, RSTART + 5, RLENGTH - 5) }
     /^[ \t]*\/\// { next }
-    index($0, "\"hhhaven.delivery/") > 0 { line = $0; sub(/^[ \t]+/, "", line); print NR "\t" (cur == "" ? "-" : cur) "\t" line }
+    index($0, "\"hhhaven.delivery/") > 0 || index($0, "deliveries/valid") > 0 || index($0, "\"valid/") > 0 { line = $0; sub(/^[ \t]+/, "", line); print NR "\t" (cur == "" ? "-" : cur) "\t" line }
   ' "$1"
 }
 
@@ -47,6 +75,7 @@ for entry in "${EXEMPT[@]}"; do
 done
 
 for f in "${FILES[@]}"; do
+  case "$f" in "#"*) continue ;; esac
   path="$DIR/$f"
   if [ ! -f "$path" ]; then fail "$f fehlt"; continue; fi
   hits=""

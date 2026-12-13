@@ -78,6 +78,7 @@ final class ReminderLieferungUITests: XCTestCase {
     private let schlafCheck = "vertrag/s10-schlaf-check-erinnerung.json"
     private let wennDann = "vertrag/s10-wenn-dann-anker.json"
     private let abendruhe = "vertrag/s10c-abendruhe-taeglich.json"
+    private let kraftFolgewoche = "vertrag/s10b-kraft-zu-hause-folgewoche.json"
     private let sechsTaeglich = "vertrag/s10c-sechs-taeglich.json"
     private let cal = Calendar.current
 
@@ -917,6 +918,60 @@ final class ReminderLieferungUITests: XCTestCase {
         assertSelectedTab(0, "Laufende App: Tipp muss Meditation oeffnen",
                           timeout: max(5, launchedAt.addingTimeInterval(TimeInterval(delay) + 20).timeIntervalSinceNow))
         assertOnlyHighlighted(target.rowId, row: target.row, "Laufende App Zazen 25")
+    }
+
+    // MARK: - Runde 7 (AC-48, AC-4b): Folgewoche des Paars s10b-kraft-zu-hause-folgewoche
+
+    /// Verhalten (Runde 7, AC-4b): Das Paar `s10b-kraft-zu-hause-folgewoche` (Workout-Programm samt Erinnerung, drei Wochentage)
+    /// wird eingespeist (Uhrzeit heute bevorstehend, heutiger Wochentag gehoert zu den Tagen, Kennungen mit Suffix). Vorher steht
+    /// in `reminder.diag.pending` je Wochentag eine Woche-1-Zeile mit Ziel dieses Programms und der heutigen Ausloesung als
+    /// `next=`. Nach der Einheit des Programms von heute ist die Anfrage des heutigen Wochentags die Folgewoche (`next=` sieben
+    /// Tage spaeter), die anderen Tage bleiben wiederholend.
+    func testKraftFolgewocheStehtNachErledigtInDerDiagnose() throws {
+        let pair = try file(kraftFolgewoche)
+        let s = try slot(try XCTUnwrap(try reminderItem(pair)["time"] as? String), lookbackHours: try lookbackHours(pair))
+        let today = dayName(s.occ)
+        var delivery = suffixed(pair, String(UUID().uuidString.prefix(6)).lowercased()) { _ in s.time }
+        delivery["items"] = items(delivery).map { item -> Json in
+            var i = item
+            if item["kind"] as? String == "reminder" {
+                var days = (item["weekdays"] as? [String]) ?? []
+                if !days.contains(today) { days.append(today) }
+                i["weekdays"] = days
+            }
+            return i
+        }
+        let r = try info(delivery)
+        func nextOccurrence(_ weekday: String) -> Date? {
+            guard let n = Self.dayNames.firstIndex(of: weekday) else { return nil }
+            return cal.nextDate(after: Date(), matching: DateComponents(hour: s.hour, minute: s.minute, weekday: n + 1), matchingPolicy: .nextTime)
+        }
+
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: true, resetStore: true)
+        openSmartRemindersDiag()
+        let before = waitForDiag("Vorher: je Wochentag genau eine Woche-1-Zeile, heute mit next=\(s.occ)") { lines in
+            let mine = lines.filter { $0.itemId == r.itemId && $0.week == 1 }
+            return mine.count == r.weekdays.count && Set(mine.map(\.weekday)) == Set(r.weekdays)
+                && mine.allSatisfy { self.same($0.next, nextOccurrence($0.weekday)) }
+        }
+        XCTAssertTrue(before.filter { $0.itemId == r.itemId }.allSatisfy { $0.target?.hasSuffix(":\(r.targetItemId)") == true },
+                      "Ziel der Anfragen ist das gelieferte Programm \(r.targetItemId): \(before)")
+        app.terminate()
+
+        launch(diag: true, diskStore: true, seedItem: r.targetItemId)
+        openSmartRemindersDiag()
+        guard s.occIsToday else {
+            waitForDiag("Ausloesung morgen: keine Folgewoche") { $0.filter { $0.itemId == r.itemId }.allSatisfy { $0.week == 1 } }
+            return
+        }
+        let folgewoche = cal.date(byAdding: .day, value: 7, to: s.occ)
+        waitForDiag("Nach der Einheit: \(today) mit next=\(String(describing: folgewoche)), andere Tage wiederholend") { lines in
+            let mine = lines.filter { $0.itemId == r.itemId && $0.week == 1 }
+            guard mine.count == r.weekdays.count else { return false }
+            return mine.allSatisfy { line in
+                line.weekday == today ? self.same(line.next, folgewoche) : self.same(line.next, nextOccurrence(line.weekday))
+            }
+        }
     }
 
     // MARK: - AC-2 Raster

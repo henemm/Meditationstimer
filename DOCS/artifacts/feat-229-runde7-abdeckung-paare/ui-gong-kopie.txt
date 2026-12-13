@@ -1,0 +1,13 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Gegenprobe in Wegwerf-Kopie (git archive HEAD nach /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/04a96a9e-34fe-42f3-b48a-844a8330006e/scratchpad/gong): nur Zeile 133 der Vorbedingung geändert
+  vorher: XCTAssertNil(try content(base)["endGong"], "Paar: Basis traegt endGong")   (Paar zusatz-s4-stille-kurz trägt endGong true in input und delivery)
+  Kopie:  XCTAssertNotEqual(try content(base)["endGong"] as? Bool, false, ...)
+Der übrige Test (gong=1 Basis, gong=0 endgong-false) unverändert. Lauf 23:17-23:23 auf feat229-runde7, UITEST_NO_RETRY=1:
+Sa. 12 Dez. 2026 23:17:25 CET
+exit 0
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' started.
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' passed (261.446 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 261.446 (261.453) seconds
+Sa. 12 Dez. 2026 23:23:27 CET
+
+[exited with code 0]

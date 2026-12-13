@@ -393,12 +393,13 @@ func applyChallenge(_ c: ClaudeChallenge, from d: ClaudeDelivery, to state: inou
 }
 
 /// #213: Name des Ziel-Trackers; nil = unbekannt. `builtin.noalc` immer, `own.<uuid>` ueber `knownTrackers`,
-/// `claude.<id>` bei angenommener Tracker-Lieferung (Name aus dieser Lieferung, sonst leer und in der Anzeige nachgeschlagen).
+/// `claude.<id>` im Bestand oder in derselben Lieferung, gleich an welcher Stelle (Name aus dieser Lieferung, sonst leer und in der Anzeige nachgeschlagen).
 private func challengeTrackerName(_ id: String, _ d: ClaudeDelivery, _ state: ClaudeApplyState) -> String? {
     if id == "builtin.noalc" { return "NoAlc" }
     if let name = state.knownTrackers[id] { return name }
-    guard id.hasPrefix("claude."), state.trackers.contains(where: { $0.itemId == id }) else { return nil }
-    for case .tracker(let t) in d.items where t.itemId == id { return t.name }
+    guard id.hasPrefix("claude.") else { return nil }
+    for case .tracker(let t) in d.items where t.itemId == id { return t.name }   // Runde 7: auch nach der Karte geliefert
+    guard state.trackers.contains(where: { $0.itemId == id }) else { return nil }
     for case .upsert(let t, _) in state.trackerOps where t.itemId == id { return t.name }
     return ""
 }

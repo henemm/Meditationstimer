@@ -578,6 +578,7 @@ enum AtemView {
         #if DEBUG
         @State private var liveProbe = ""  // #202: zuletzt an die Live Activity gesendete Felder (nur UI-Test)
         @State private var bellProbe: [String] = []  // #235: Klangprotokoll, alle gespielten Glocken der Sitzung
+        @State private var gongProbe: Int?  // #229 Runde 7: Zahl der Schlussgongs am Ende (0 oder 1), bleibt bis zum Schliessen
         #endif
 
         // GongPlayer instance
@@ -722,7 +723,7 @@ enum AtemView {
                     Color.clear.frame(width: 1, height: 1)
                         .accessibilityElement()
                         .accessibilityIdentifier("atem.session.liveStep")
-                        .accessibilityValue(liveProbe + "|bells=" + bellProbe.joined(separator: ","))
+                        .accessibilityValue(liveProbe + "|bells=" + bellProbe.joined(separator: ",") + (gongProbe.map { "|gong=\($0)" } ?? ""))
                 }
                 #endif
             }
@@ -1069,6 +1070,10 @@ enum AtemView {
 
             // 1. Re-enable idle timer
             setIdleTimer(false)
+            let endGongPlays = AtemView.endGongPlays(manual: manual, endGong: preset.endGong)  // #211: endGong false = endet still
+            #if DEBUG
+            gongProbe = endGongPlays ? 1 : 0
+            #endif
 
             // 2. HealthKit Logging, wenn Session > 3s
             let endDate = Date()
@@ -1089,7 +1094,7 @@ enum AtemView {
 
             // 3. End-Gong nur bei natürlichem Ende (nicht beim manuellen Abbrechen)
             // IMPORTANT: Use completion handler + delayed audio stop (exactly like OffenView)
-            if AtemView.endGongPlays(manual: manual, endGong: preset.endGong) {  // #211: endGong false = endet still
+            if endGongPlays {
                 gong.play(named: "gong-ende") {
                     // Completion handler: called after gong finishes playing
                     self.pendingEndStop?.cancel()
@@ -1110,6 +1115,8 @@ enum AtemView {
             print("[AtemView] liveActivity.end(immediate: true) called")
             #if DEBUG
             liveProbe = liveProbe.replacingOccurrences(of: "ended=0", with: "ended=1")
+            // #229 Runde 7: Ohne Halt schliesst die Sitzung Bruchteile einer Sekunde nach `gongProbe`; der UI-Test liest alle ~0,5 s
+            if !manual, ProcessInfo.processInfo.arguments.contains("enable-testing") { try? await Task.sleep(for: .seconds(3)) }
             #endif
 
             // 5. Schließe die View

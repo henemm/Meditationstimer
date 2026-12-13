@@ -206,6 +206,62 @@
         "createdAt": "2026-12-07T10:00:00Z",
         "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235004"
       }
+    },
+    {
+      "name": "halten-laenger",
+      "change": {
+        "path": "sections.0.holdInSeconds",
+        "value": 12
+      },
+      "delivery": {
+        "why": "Anhalte-Training in Stufen, wie besprochen.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Anhalte-Tabelle",
+            "itemId": "claude.zusatz-s2-anhalte-tabelle",
+            "symbol": "⏱️",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 4,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 12,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 3,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 15,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 3,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 20,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 2,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 25,
+                "inhaleSeconds": 4
+              },
+              {
+                "rounds": 2,
+                "exhaleSeconds": 6,
+                "holdInSeconds": 30,
+                "inhaleSeconds": 4
+              }
+            ],
+            "description": "Fünf Abschnitte, das Halten nach dem Einatmen wird länger."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235004"
+      }
     }
   ]
 }

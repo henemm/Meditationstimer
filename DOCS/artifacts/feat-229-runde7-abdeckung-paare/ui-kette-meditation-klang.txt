@@ -1,0 +1,15 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Lauf: SIMULATOR_NAME=feat229-runde7 UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh KetteMeditationKlangUITests/
+Start: Sa. 12 Dez. 2026 23:05:48 CET  Ende: Sa. 12 Dez. 2026 23:17:08 CET  Exit: 1
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (107.152 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (96.788 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (109.023 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (98.727 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (188.059 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:133: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll] : XCTAssertNil failed: "1" - Paar: Basis traegt endGong
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' failed (0.221 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:133: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll] : XCTAssertNil failed: "1" - Paar: Basis traegt endGong
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' failed (0.221 seconds).
+Aus /tmp/xcuitest_output.log:
+	 Executed 6 tests, with 1 failure (0 unexpected) in 599.970 (599.974) seconds

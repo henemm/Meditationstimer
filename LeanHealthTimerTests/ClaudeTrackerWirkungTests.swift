@@ -150,6 +150,38 @@ final class ClaudeTrackerWirkungTests: XCTestCase {
         }
     }
 
+    /// Verhalten (Runde 7, tracker.joker.earnEveryDays): Gleiche Eintraege wie oben, anderer Streak je nach Abstand, in dem ein Joker
+    /// verdient wird. Variante `mit-joker` (alle 7 Tage) heilt die Gnade-Stufe nach sieben Erfolgstagen (Streak 9); die Variante
+    /// `joker-alle-14-tage` (Paar `zusatz-s6-bestand-stufen`, `base` mit-joker, change.path joker.earnEveryDays, Wert 14) hat den Joker
+    /// nach sieben Tagen noch nicht verdient, die Serie reisst an der Gnade-Stufe (Streak 1). Die Ablehnung von 0 und 31 belegen die
+    /// Diensttests in `server/test/abdeckung-runde7.test.ts`.
+    func testJokerEarnEveryDaysAendertDenStreakBeiGleichenEintraegen() throws {
+        let sieben = try pairTracker(variant: "mit-joker", itemId: "claude.wirkung-joker-sieben")
+        let vierzehn = try pairTracker(variant: "joker-alle-14-tage", itemId: "claude.wirkung-joker-vierzehn")
+        let joker = try XCTUnwrap(try pairItem(variant: "joker-alle-14-tage")["joker"] as? [String: Int], "Variante ohne joker")
+        XCTAssertEqual(joker["earnEveryDays"], 14, "Paar: Variante joker-alle-14-tage ohne earnEveryDays 14")
+        XCTAssertEqual(try XCTUnwrap(sieben.rewardConfig).earnEveryDays, 7)
+        XCTAssertEqual(try XCTUnwrap(vierzehn.rewardConfig, "Der gelieferte joker kommt nicht am Tracker an").earnEveryDays, 14)
+        XCTAssertEqual(try XCTUnwrap(vierzehn.rewardConfig).maxOnHand, try XCTUnwrap(sieben.rewardConfig).maxOnHand,
+                       "nur earnEveryDays darf sich unterscheiden")
+
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        func noon(_ daysAgo: Int) -> Date {
+            let day = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
+            return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day)!
+        }
+        let entries: [(daysAgo: Int, level: Int)] = (2...8).map { ($0, 0) } + [(1, 1), (0, 0)]   // 0 = Erfolg, 1 = Gnade
+        func streak(_ t: Tracker) -> Int {
+            let logs = entries.map { TrackerLog(timestamp: noon($0.daysAgo), value: $0.level, tracker: t) }
+            return StreakCalculator(calendar: calendar).calculate(
+                logs: logs, valueType: t.effectiveValueType, successCondition: t.effectiveSuccessCondition,
+                dayAssignment: t.effectiveDayAssignment, rewardConfig: t.rewardConfig).currentStreak
+        }
+        XCTAssertEqual(streak(sieben), 9, "alle 7 Tage: der verdiente Joker heilt die Gnade-Stufe")
+        XCTAssertEqual(streak(vierzehn), 1, "alle 14 Tage: nach sieben Tagen noch kein Joker, die Serie reisst")
+    }
+
     // MARK: - dayStartHour
 
     /// Verhalten (AC-G17): Lieferungen: Grundfassung und Variante `tagesstart-vier` des Paares `zusatz-s6-bestand-stufen`.

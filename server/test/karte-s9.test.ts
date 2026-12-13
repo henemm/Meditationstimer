@@ -12,7 +12,8 @@ import { claimDelivery, listDeliveries } from "../src/deliveries.ts";
 import { validateDelivery } from "../../Contracts/validator/src/index.ts";
 import { freshPool } from "./db.ts";
 import { call, connect, type Doc, type T } from "./mcp-client.ts";
-import { applyChange, challengeInputFrom, chainOf, deep, normalized, pair, read, trackerInputFrom } from "./kette.ts";
+import { applyChange, challengeInputFrom, chainOf, deep, inputOfVariant, normalized, pair, read, trackerInputFrom } from "./kette.ts";
+import { withStock } from "./s10-stock.ts";
 
 const migrations = join(import.meta.dirname, "..", "migrations");
 const HENNING = "henning";
@@ -239,11 +240,17 @@ test("testKetteVariantenErzeugenDelivery: jede Variante der Paare wird angenomme
     assert.ok(Array.isArray(variants) && variants.length > 0, `${file}: keine variants`);
     for (const v of variants) {
       const account = `variante-${n++}`;
-      const answer = await createFrom(t, pool, applyChange(probe.input, v.change), account);
-      assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId, account)), normalized(v.delivery), `${file} / ${v.name}`);
+      // Runde 7 (#229): Eine Variante mit `base` baut auf der genannten Variante auf. Zeigt die Quelle auf einen Claude-Tracker,
+      // trägt das Paar ihn als weiteren Eintrag mit (wie zusatz-s8-tracker-claude); er ist dann Bestand, der Dienst liefert die Karte allein.
+      const expected = deep(v.delivery);
+      const extra = (expected.items as Doc[]).slice(1);
+      if (extra.length > 0) await withStock(pool, account, { ...expected, items: extra });
+      expected.items = (expected.items as Doc[]).slice(0, 1);
+      const answer = await createFrom(t, pool, inputOfVariant(probe, v.name as string), account);
+      assert.deepEqual(normalized(await storedDoc(pool, answer.deliveryId, account)), normalized(expected), `${file} / ${v.name}`);
     }
   }
-  assert.equal(n, 6, "drei Varianten bei Kraft, drei bei Dehnen");
+  assert.equal(n, 8, "fünf Varianten bei Kraft, drei bei Dehnen");
 });
 
 test("testKetteUpdateKraftErzeugtDelivery: item_update mit update.input ergibt update.delivery (Revision 2)", async (t) => {

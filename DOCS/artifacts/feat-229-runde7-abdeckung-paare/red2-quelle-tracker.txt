@@ -1,0 +1,66 @@
+Stand: 37bcb260f8dfa66cb3a020a814ff040c8f8e93ee + uncommitted
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KarteWocheUITests/testQuelleTrackerAndererTrackerZaehltNoAlcNicht
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 761E09D0-9C98-44B0-B6CC-ACF62FB8C954: 648168 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde7 (iOS 27.2, 761E09D0-9C98-44B0-B6CC-ACF62FB8C954)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde7 (761E09D0-9C98-44B0-B6CC-ACF62FB8C954).
+[2026-12-13 01:03:15 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 01:03:15 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
+	Waiting on System App
+
+[2026-12-13 01:03:16 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 01:03:17 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 36 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht]' started.
+2026-12-13 02:04:06.564 xcodebuild[85730:189196119] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 02:06:02.154 xcodebuild[85730:189196119] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:171: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-13 02:06:50.535 xcodebuild[85730:189196119] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht]' failed (170.203 seconds).
+Test Suite 'KarteWocheUITests' failed at 2026-12-13 02:06:56.560.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 02:06:56.561.
+Test Suite 'Selected tests' failed at 2026-12-13 02:06:56.561.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-13 02:04:06.564 xcodebuild[85730:189196119] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 02:06:02.154 xcodebuild[85730:189196119] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:171: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+2026-12-13 02:06:50.535 xcodebuild[85730:189196119] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht]' failed (170.203 seconds).
+Test Suite 'KarteWocheUITests' failed at 2026-12-13 02:06:56.560.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 02:06:56.561.
+Test Suite 'Selected tests' failed at 2026-12-13 02:06:56.561.
+
+exit 1

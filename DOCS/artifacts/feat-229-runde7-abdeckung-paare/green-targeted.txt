@@ -1,0 +1,75 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Lauf: mit-sperren xcodebuild test -only-testing ClaudeTrackerWirkungTests KetteMeditationUnitTests ReminderWirkungRunde7Tests WirkungRunde7WorkoutTests KetteWorkoutTests DisplayNameZwischenspeicherTests ReminderDoneTests (Exit 65)
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testDayStartHourVerschiebtDenTag]' passed (0.050 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testEnteredGleichFehlendeFulfilledRegel]' passed (0.024 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerAendertStreakBeiGleichenEintraegen]' passed (0.019 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerEarnEveryDaysAendertDenStreakBeiGleichenEintraegen]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testJokerVorratBegrenztDasHeilen]' passed (0.017 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testPaketRuecknahmeNimmtKarteUndTrackerZurueck]' passed (0.014 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testTypWirdAusDerLieferungUebernommen]' passed (0.019 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeTrackerWirkungTests testWirkungDerMittlerenStufeAendertDieSerie]' passed (0.023 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.181 (0.184) seconds
+Test Case '-[LeanHealthTimerTests.DisplayNameZwischenspeicherTests testSchreibenMachtZwischenspeicherUngueltig]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.DisplayNameZwischenspeicherTests testZweiAufrufeOhneSchreibenLesenHoechstensEinmal]' passed (0.006 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAbschnittsAtemzeitenWirkenEinzeln]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAbschnittsHaltenWirktEinzeln]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAtemzeitenAendernSchrittdauer]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAtStartFalseOhneGlockenschritt]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testEveryMinutesBellOffsets]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheEinzelzeitenWirkenEinzeln]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheRoundsAendernFlowSpec]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheZeitenAendernFlowSpec]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFolgeRoundsAendertSchrittzahl]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testLeeresBellWirktWieImCode]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testManuellBeendenOhneSchlussgong]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testSchlussgongEntscheidungFlach]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testSchlussgongEntscheidungMitAbschnitten]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testStilleSecondsAendernGesamtdauer]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testTypeBreathErgibtGleicheFolge]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testUntilTapFlowStepHatKeineDauer]' passed (0.002 seconds).
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.043 (0.047) seconds
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testArbeitszeitWirkt]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testNameEnWirktBeiEnglischerSprache]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testPauseWirkt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testRundenWirken]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testSeitenAusGleichtOhneAngabe]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testTeilRundenRollenAus]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testUebungsnameKommtAusDemKatalog]' passed (0.002 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.024 (0.025) seconds
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testCardEntryTodayCancelsCardReminder]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testCardEntryYesterdayDoesNotCancel]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testDeletedTargetLeavesNothingPlanned]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testDiaryFindsOnlySameIdInWindow]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testNoSessionKeepsTodaysReminder]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testOtherMeditationDoesNotCancelItemReminder]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testOtherProgramDoesNotCancel]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testPlannedRequestBodyIsExactWennDannText]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testPlannedRequestCarriesTimeTextAndTarget]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testPlannedTriggerMatchesDeliveredTimeAndWeekdays]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testReplanAfterRestartKeepsTodayCancelled]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testReplanAfterRestartSchedulesTomorrow]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testSameProgramCancels]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testSeedItemWritesDiaryEntryWithProgramId]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testSessionBefore2000CancelsTodaysReminder]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testSessionOutsideLookbackDoesNotCancel]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testSessionWithSameItemIdCancelsToday]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testTextDifferenceChangesRequestBody]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testTimeDifferenceChangesPlannedTrigger]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderDoneTests testWeekdaysDifferenceChangesPlannedRequests]' passed (0.002 seconds).
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.038 (0.041) seconds
+Test Case '-[LeanHealthTimerTests.ReminderWirkungRunde7Tests testRueckblickFensterEntscheidetUeberErledigt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderWirkungRunde7Tests testRuecknahmeNimmtDieErinnerungZurueck]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderWirkungRunde7Tests testTitelWirktAufDieMitteilung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderWirkungRunde7Tests testZielOhneIstNoAlcUndOhneInhalt]' passed (0.002 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Case '-[LeanHealthTimerTests.WirkungRunde7WorkoutTests testTeilArbeitszeitWirkt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.WirkungRunde7WorkoutTests testTeilPauseWirkt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.WirkungRunde7WorkoutTests testTeilSeitenwechselWirkt]' passed (0.002 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerTests/WirkungRunde7WorkoutTests.swift:101: error: -[LeanHealthTimerTests.WirkungRunde7WorkoutTests testTeilUebungKommtAusDemKatalog] : XCTAssertEqual failed: ("[Optional("builtin.hampelmaenner"), Optional("builtin.hueftkreisen"), Optional("builtin.kniebeugen"), Optional("builtin.umgekehrtes-rudern"), Optional("builtin.liegestuetze"), Optional("builtin.kniebeugen"), Optional("builtin.umgekehrtes-rudern"), Optional("builtin.liegestuetze"), Optional("builtin.kniebeugen"), Optional("builtin.umgekehrtes-rudern"), Optional("builtin.kindspose")]") is not equal to ("[Optional("builtin.hampelmaenner"), Optional("builtin.hueftkreisen"), Optional("builtin.kniebeugen"), Optional("builtin.umgekehrtes-rudern"), Optional("builtin.wandliegestuetze"), Optional("builtin.kniebeugen"), Optional("builtin.umgekehrtes-rudern"), Optional("builtin.wandliegestuetze"), Optional("builtin.kniebeugen"), Optional("builtin.umgekehrtes-rudern"), Optional("builtin.kindspose")]") - nur Phase 2 darf eine andere Uebung haben
+Test Case '-[LeanHealthTimerTests.WirkungRunde7WorkoutTests testTeilUebungKommtAusDemKatalog]' failed (0.212 seconds).
+	 Executed 4 tests, with 1 failure (0 unexpected) in 0.217 (0.218) seconds
+	 Executed 62 tests, with 1 failure (0 unexpected) in 0.529 (0.544) seconds
+	 Executed 62 tests, with 1 failure (0 unexpected) in 0.529 (0.544) seconds
+** TEST FAILED **

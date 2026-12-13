@@ -1,0 +1,37 @@
+Stand: f25279e975cc1c325614018bd30f2663b210da12
+Lauf: SIMULATOR_NAME=feat229-runde7 UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh KarteWocheUITests/
+Start: So. 13 Dez. 2026 00:01:21 CET  Ende: So. 13 Dez. 2026 00:52:07 CET  Exit: 1
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testAktualisierungDreiAufZweiMalZeigtVonZwei]' passed (73.369 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitNachMitternachtZaehltFuerHeute]' passed (75.650 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag]' passed (77.238 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragDrei]' passed (168.414 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragZwei]' passed (132.012 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteHatKeinenRhythmusEditor]' passed (42.074 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteLaesstSichLoeschenUndVerschwindet]' passed (40.058 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' passed (33.827 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungenKommenAusDenPaaren]' passed (6.081 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (88.341 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMeditationVonZwanzigMinutenAendertWorkoutKarteNicht]' passed (97.717 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMinutenFuenfzehnGegenZwanzig]' passed (141.198 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche]' passed (311.888 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:171: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht]' failed (150.997 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute]' passed (232.096 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern]' passed (232.054 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleWorkoutGegenMeditation]' passed (184.161 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testRuecknahmeEntferntKarteAusHeute]' passed (67.558 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testSkalaEintragUeberstehtNeustart]' passed (68.659 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWocheErreichtNachDreiTagenAufEchtemWeg]' passed (74.427 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenrueckblickErfuelltSollUndKarteWirdRuhig]' passed (53.977 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenrueckblickUndDehnenZeigenWochenstand]' passed (61.094 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenstandUeberstehtNeustart]' passed (102.761 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenzeileGegenTaeglich]' passed (70.432 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWorkoutVonFuenfzehnMinutenErgibtEinsVonDrei]' passed (74.374 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWorkoutVonVierzehnMinutenAendertNichts]' passed (97.342 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiGegenDreiMalZeigtVonZweiGegenVonDrei]' passed (117.751 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiMalErreichtNachZweiTagenAufEchtemWeg]' passed (74.499 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:171: error: -[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht] : XCTAssertTrue failed - Karte challengeCard_card-claude.kraft-woche-s9k1a2 fehlt (Lieferung angenommen? heute APP_CANNOT_READ)
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAndererTrackerZaehltNoAlcNicht]' failed (150.997 seconds).
+Aus /tmp/xcuitest_output.log:
+	 Executed 28 tests, with 1 failure (0 unexpected) in 2950.051 (2950.074) seconds

@@ -1,0 +1,8 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Lauf: SIMULATOR_NAME=feat229-runde7 UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh KetteMeditationKlangUITests/testSchlussgongImKlangprotokoll
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' started.
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:133: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll] : XCTAssertNil failed: "1" - Paar: Basis traegt endGong
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' failed (10.138 seconds).
+** TEST FAILED **
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:133: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll] : XCTAssertNil failed: "1" - Paar: Basis traegt endGong
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' failed (10.138 seconds).

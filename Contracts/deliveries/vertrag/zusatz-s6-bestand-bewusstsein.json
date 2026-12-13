@@ -56,6 +56,31 @@
           }
         ]
       }
+    },
+    {
+      "name": "modus-vermeiden",
+      "change": {
+        "path": "mode",
+        "value": "avoidance"
+      },
+      "delivery": {
+        "why": "Bemerken, wann das endlose Scrollen anfängt.",
+        "items": [
+          {
+            "kind": "tracker",
+            "mode": "avoidance",
+            "name": "Doomscrolling",
+            "type": "saboteur",
+            "itemId": "claude.doomscrolling-s6b4w6",
+            "symbol": "📱",
+            "revision": 1
+          }
+        ],
+        "format": "hhhaven.delivery/1",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "e1a3c5e7-1b3d-4f50-8a1c-3e5f7a9b1c04"
+      }
     }
   ]
 }

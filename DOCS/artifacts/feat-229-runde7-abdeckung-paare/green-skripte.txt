@@ -1,0 +1,26 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+=== Tests/release/test-wirkungstabelle.sh
+ok   Gegenprobe belegt ohne Variante: tracker.dailyGoal: belegt, aber keine Variante mit change.path tracker.dailyGoal (reminder.withdraw: Paar mit withdraw)
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+=== Tests/release/test-229-6-paare.sh
+OK   ChallengeBeendenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KarteFrageSkalaUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+=== Tests/release/test-229-7-feste-uhr.sh
+OK   KarteWocheUITests.swift: kein producibleDays
+OK   KarteWocheUITests.swift: festeUhr nie nil
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+=== Tests/release/test-234-sprache.sh
+ok   KettenprobeUITestCase.swift ohne uitest-claude-apply
+ok   KettenprobeWorkoutUITests.swift ohne uitest-claude-apply
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+=== Scripts/test-vertrag.sh
+    Gegenprobe 7 (unveränderter Baum): Exit 0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
+Exit: 0

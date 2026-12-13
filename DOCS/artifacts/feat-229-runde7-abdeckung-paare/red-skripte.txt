@@ -1,0 +1,105 @@
+Stand: 989cddeb4efff995744dfdc0cf5e7c8e16cc923c
+
+=== Tests/release/test-wirkungstabelle.sh
+ok   Tabelle DOCS/vertrag/wirkungstabelle.md vorhanden
+FAIL breath.holdInSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL breath.exhaleSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL breath.holdOutSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL breath.endGong: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL breath.sections[].inhaleSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL breath.sections[].exhaleSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL breath.sections[].holdInSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.rounds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.steps[].workSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.steps[].restSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.parts[].steps[].exerciseId: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.parts[].steps[].workSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.parts[].steps[].restSeconds: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL program.parts[].steps[].bothSides: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL exercise.nameEn: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL exercise.why: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL challenge.title: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL challenge.symbol: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL challenge.stages[].content.goal.minutes: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL challenge.stages[].content.goal.trackerId: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.mode: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.dailyGoal: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.levels[].icon: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.joker: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.joker.earnEveryDays: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.dayStartHour: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.answer.note: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.answer.min: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.answer.max: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.answer.goal.minutes: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.answer.goal.trackerId: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL tracker.rhythm.times: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL reminder.title: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL reminder.lookbackHours: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL reminder.target: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL reminder.why: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+FAIL reminder.withdraw: keine Zeile (AC-47 verlangt sie)
+ok   geprüfte Angaben: 114 (108 Pfade aus Paaren, 73 Namen aus felder.json, 114 Zeilen)
+     offen: 36: breath.holdInSeconds, breath.exhaleSeconds, breath.holdOutSeconds, breath.endGong, breath.sections[].inhaleSeconds, breath.sections[].exhaleSeconds, breath.sections[].holdInSeconds, program.rounds, program.steps[].workSeconds, program.steps[].restSeconds, program.parts[].steps[].exerciseId, program.parts[].steps[].workSeconds, program.parts[].steps[].restSeconds, program.parts[].steps[].bothSides, exercise.nameEn, exercise.why, challenge.title, challenge.symbol, challenge.stages[].content.goal.minutes, challenge.stages[].content.goal.trackerId, tracker.mode, tracker.dailyGoal, tracker.levels[].icon, tracker.joker, tracker.joker.earnEveryDays, tracker.dayStartHour, tracker.answer.note, tracker.answer.min, tracker.answer.max, tracker.answer.goal.minutes, tracker.answer.goal.trackerId, tracker.rhythm.times, reminder.title, reminder.lookbackHours, reminder.target, reminder.why
+ok   Gegenprobe Zeile fehlt: tracker.levels[].effect: keine Zeile (kommt in einem Paar vor)
+ok   Gegenprobe Testname erfunden: tracker.levels[].effect: Test „testGibtEsNichtErfunden“ gibt es nicht
+ok   Gegenprobe Feld nur in felder.json: nurImVertrag: keine Zeile im Bereich habits (steht in felder.json)
+ok   Gegenprobe offen (nicht mehr zulässig): tracker.levels[].effect: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+ok   Gegenprobe belegt ohne Variante: tracker.dailyGoal: belegt, aber keine Variante mit change.path tracker.dailyGoal (reminder.withdraw: Paar mit withdraw)
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+37 Prüfung(en) fehlgeschlagen
+Exit: 1
+
+=== Tests/release/test-229-6-paare.sh
+OK   Ausnahme vorhanden: KetteMeditationHilfe.swift withdraw (Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown))
+OK   ClaudeSpeichernUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KetteMeditationHilfe.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeHeuteKarteUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ClaudeGewohnheitUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+FAIL ClaudeUebungsauswahlUITests.swift: 3 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+       ClaudeUebungsauswahlUITests.swift:139 (func delivery): return json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+       ClaudeUebungsauswahlUITests.swift:146 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+       ClaudeUebungsauswahlUITests.swift:152 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+FAIL ClaudeKennzeichenUITests.swift: 2 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+       ClaudeKennzeichenUITests.swift:87 (func envelope): var object: [String: Any] = ["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(),
+       ClaudeKennzeichenUITests.swift:94 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+FAIL MeditationSperrbildschirmUITests.swift: 1 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+       MeditationSperrbildschirmUITests.swift:145 (func withdrawalJSON): text(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+FAIL WorkoutTeileUITests.swift: 1 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+       WorkoutTeileUITests.swift:88 (func withdrawalJSON): text(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+OK   ReminderLieferungUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+FAIL LoeschenRueckfrageUITests.swift: 4 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+       LoeschenRueckfrageUITests.swift:50 (func tearDown): launch(delivery: json(["format": "hhhaven.delivery/2", "deliveryId": UUID().uuidString.lowercased(),
+       LoeschenRueckfrageUITests.swift:86 (func sampleDelivery): .appendingPathComponent("../Contracts/deliveries/valid/\(name)").standardized
+       LoeschenRueckfrageUITests.swift:136 (func withdrawalJSON): json(["format": "hhhaven.delivery/1", "deliveryId": UUID().uuidString.lowercased(), "source": "claude",
+       LoeschenRueckfrageUITests.swift:442 (func testDeleteDeliveredZazenReminderRemovesItAndNotification): let path = "valid/reminder-zazen-25.json"
+OK   ChallengeStufenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeQuelleUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   ChallengeBeendenUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+OK   KarteFrageSkalaUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+5 Prüfung(en) fehlgeschlagen
+Exit: 1
+
+=== Tests/release/test-229-7-feste-uhr.sh
+OK   KarteWocheUITests.swift: Start mit uitest-seed-session wendet die feste Uhr an
+OK   KarteWocheUITests.swift: kein Date() für den Tagesindex
+OK   KettenprobeUITestCase.swift: Start mit uitest-seed-session wendet die feste Uhr an
+FAIL KettenprobeUITestCase.swift: Date() für den Tagesindex außerhalb von FesteUhr
+       KettenprobeUITestCase.swift:104 (func setUpWithError): stichtag = Calendar.current.startOfDay(for: Date())
+       KettenprobeUITestCase.swift:438 (func echteZeit): stichtag = Calendar.current.startOfDay(for: Date())
+OK   KetteUITestCase.swift: Start mit uitest-seed-session wendet die feste Uhr an
+FAIL KetteUITestCase.swift: Date() für den Tagesindex außerhalb von FesteUhr
+       KetteUITestCase.swift:153 (func dayString): let d = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: ChainDelivery.referenzZeit ?? Date()))!
+FAIL ReminderLieferungUITests.swift: Start mit uitest-seed-session ohne FesteUhr.anwenden (feste App-Uhr fehlt, Erwartung hängt am echten Kalendertag)
+FAIL ReminderLieferungUITests.swift: Date() für den Tagesindex außerhalb von FesteUhr
+       ReminderLieferungUITests.swift:454 (func occurrence): return cal.nextDate(after: Date(), matching: DateComponents(hour: p.hour, minute: p.minute, weekday: n + 1),
+       ReminderLieferungUITests.swift:947 (func nextOccurrence): return cal.nextDate(after: Date(), matching: DateComponents(hour: s.hour, minute: s.minute, weekday: n + 1), matchingPolicy: .nextTime)
+FAIL RueckwegGewohnheitenUITests.swift: Start mit uitest-seed-session ohne FesteUhr.anwenden (feste App-Uhr fehlt, Erwartung hängt am echten Kalendertag)
+FAIL RueckwegGewohnheitenUITests.swift: Date() für den Tagesindex außerhalb von FesteUhr
+       RueckwegGewohnheitenUITests.swift:633 (func testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss): let start = Self.berlin.startOfDay(for: Date())
+       RueckwegGewohnheitenUITests.swift:755 (func testAbschlussMitZielStufeAmEndeUndOhneErledigung): let start = Self.berlin.startOfDay(for: Date()), zielName = "Dehnrunden Abschluss"
+       RueckwegGewohnheitenUITests.swift:881 (func testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick): let start = Self.berlin.startOfDay(for: Date()), tag = planTag(start, 0)
+OK   KarteWocheUITests.swift: kein producibleDays
+OK   KarteWocheUITests.swift: festeUhr nie nil
+6 Prüfung(en) fehlgeschlagen
+Exit: 1

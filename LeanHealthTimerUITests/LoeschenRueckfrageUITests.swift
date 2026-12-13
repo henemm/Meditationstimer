@@ -439,11 +439,8 @@ final class LoeschenRueckfrageUITests: XCTestCase {
     /// danach ist sie aus der Liste weg, fuer sie ist keine Mitteilung mehr geplant (`reminder.diag.pending`), und
     /// "Zazen 25" steht weiter in der Liste der Meditationen.
     func testDeleteDeliveredZazenReminderRemovesItAndNotification() throws {
-        let path = "valid/reminder-zazen-25.json"
-        let url = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent()
-            .appendingPathComponent("../Contracts/deliveries").standardized.appendingPathComponent(path)
-        let root = try XCTUnwrap(try JSONSerialization.jsonObject(with: try Data(contentsOf: url)) as? [String: Any])
-        var d = try XCTUnwrap(root["delivery"] as? [String: Any], "delivery fehlt")
+        let pair = try ChainDelivery("s10b-zazen-25-2000.json").base()
+        var d = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(pair.json.utf8)) as? [String: Any], "Lieferung des Paars unlesbar")
         d["deliveryId"] = UUID().uuidString.lowercased()
         let list = (d["items"] as? [[String: Any]]) ?? []
         let reminder = try XCTUnwrap(list.first { $0["kind"] as? String == "reminder" })

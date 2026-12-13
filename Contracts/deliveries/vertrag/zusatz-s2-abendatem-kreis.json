@@ -166,6 +166,43 @@
         "createdAt": "2026-12-07T10:00:00Z",
         "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235005"
       }
+    },
+    {
+      "name": "einatmen-laenger",
+      "change": {
+        "path": "sections.0.inhaleSeconds",
+        "value": 5
+      },
+      "delivery": {
+        "why": "Zum Runterkommen am Abend.",
+        "items": [
+          {
+            "kind": "breath",
+            "name": "Ruhiger Abendatem mit Kreis",
+            "itemId": "claude.zusatz-s2-abendatem-kreis",
+            "symbol": "🌙",
+            "display": "circle",
+            "revision": 1,
+            "sections": [
+              {
+                "rounds": 6,
+                "exhaleSeconds": 6,
+                "inhaleSeconds": 5
+              },
+              {
+                "rounds": 6,
+                "exhaleSeconds": 8,
+                "inhaleSeconds": 4
+              }
+            ],
+            "description": "Langes Ausatmen, ruhig werden für die Nacht."
+          }
+        ],
+        "format": "hhhaven.delivery/2",
+        "source": "claude",
+        "createdAt": "2026-12-07T10:00:00Z",
+        "deliveryId": "3e5a7c90-2350-4d35-8a35-000000235005"
+      }
     }
   ]
 }

@@ -1,0 +1,53 @@
+Stand: 0f7cd96f1e8888d052c85cc1a122a89be04ad8eb
+Gegenproben in Wegwerf-Kopien (git archive HEAD nach /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/04a96a9e-34fe-42f3-b48a-844a8330006e/scratchpad/gp), je Kopie genau ein Fehler eingebaut; erwartet: Skript scheitert (Exit 1) und nennt die Stelle.
+
+=== Ausgangsstand (unverändert): alle drei Skripte
+--- test-wirkungstabelle.sh unverändert
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+--- test-229-6-paare.sh unverändert
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+--- test-229-7-feste-uhr.sh unverändert
+ALLE PRÜFUNGEN BESTANDEN
+Exit: 0
+
+=== AC-1 test-wirkungstabelle.sh
+--- (a) Zeile tracker.mode auf offen, Runde 7
+FAIL tracker.mode: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+--- (b) Variante mal-zwei (rhythm.times) aus dem Paar entfernt, Zeile bleibt belegt
+FAIL tracker.rhythm.times: belegt, aber keine Variante mit change.path tracker.rhythm.times (reminder.withdraw: Paar mit withdraw)
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+--- (c) exercise.why: Vermerk ohne Grund ("Vermerk: kurz")
+FAIL exercise.why: Vermerk braucht einen Grund von mindestens 20 Zeichen
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+
+=== AC-5 test-229-6-paare.sh
+--- (a) Handtext-Lieferung in ClaudeGewohnheitUITests.swift eingefügt
+FAIL ClaudeGewohnheitUITests.swift: 1 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+--- (b) valid/-Pfad in ChallengeQuelleUITests.swift eingefügt
+FAIL ChallengeQuelleUITests.swift: 1 handgeschriebene Lieferung(en) außerhalb der Ausnahmeliste
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+
+=== AC-6 test-229-7-feste-uhr.sh
+--- (a) neue Klasse mit Seed-Start ohne FesteUhr.anwenden
+FAIL GegenprobeSeedUITests.swift: Start mit uitest-seed-session ohne FesteUhr.anwenden (feste App-Uhr fehlt, Erwartung hängt am echten Kalendertag)
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+--- (b) KarteWocheUITests mit festeUhr = nil (AC-7-Kopie)
+FAIL KarteWocheUITests.swift: festeUhr darf nie nil sein (jeder Test startet auf fester App-Uhr, Standard FesteUhr.wochenmitte2000)
+1 Prüfung(en) fehlgeschlagen
+Exit: 1
+
+=== AC-7 Tageswechsel ohne feste Uhr (Begründung, kein UI-Lauf der Kopie)
+Mit festeUhr = nil rechnet die App mit der echten Uhr: Die Seed-Einheit (15 min, endet 1 min vor jetzt) beginnt nur zwischen 00:00 und 00:16
+Ortszeit am Vortag. Ob der Fall rot oder grün ist, hängt also von der Startzeit des Laufs ab (nicht deterministisch); zu jeder
+anderen Zeit zeigt die Kopie den Fehler nicht. Die festen Zeitpunkte 00:05 (Beginn 23:49 Vortag) und 00:30 (Beginn 00:14 heute)
+machen beide Fälle unabhängig von der echten Uhr. Die Kopie mit festeUhr = nil weist das Prüfskript oben (AC-6 b) ab.
