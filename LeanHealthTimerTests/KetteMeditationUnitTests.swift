@@ -14,6 +14,8 @@
 //  Neue API (baut der Developer):
 //   - `AtemView.endGongPlays(manual: Bool, endGong: Bool?) -> Bool` (static)
 //   - `AtemView.bellSound(soft: Bool?) -> String` (static): true -> "takt:soft", false/nil -> "takt:normal"
+//   - #308: `AtemView.bellSound(soft: Bool?, first: Bool = false)`: first -> "gong-ende:soft"/"gong-ende:normal". Solange `first:`
+//     fehlt, scheitert die Unit-Suite schon am Kompilieren (erwarteter RED-Zustand fuer die neue Signatur).
 //
 
 import XCTest
@@ -320,6 +322,17 @@ final class KetteMeditationUnitTests: XCTestCase {
             XCTAssertTrue(b.contains(variantSound), "\(file) \(name): \(b)")
             XCTAssertNotEqual(a, b, "\(file) \(name): Klang der Glocken muss sich unterscheiden")
         }
+    }
+
+    /// Verhalten (#308, AC-5): Die erste Glocke der Sitzung klingt als `gong-ende` (leise mit `soft`), jede andere als `takt`.
+    func testBellSoundErsteGlocke() {
+        XCTAssertEqual(AtemView.bellSound(soft: true, first: true), "gong-ende:soft")
+        XCTAssertEqual(AtemView.bellSound(soft: false, first: true), "gong-ende:normal")
+        XCTAssertEqual(AtemView.bellSound(soft: nil, first: true), "gong-ende:normal")
+        XCTAssertEqual(AtemView.bellSound(soft: true, first: false), "takt:soft")
+        XCTAssertEqual(AtemView.bellSound(soft: false, first: false), "takt:normal")
+        XCTAssertEqual(AtemView.bellSound(soft: nil, first: false), "takt:normal")
+        XCTAssertEqual(AtemView.bellSound(soft: true), "takt:soft", "Standard first: false")
     }
 
     // MARK: - Runde 7 (AC-47): jede Atemzeit einzeln, Basis und Variante im selben Test

@@ -1,0 +1,46 @@
+{
+  "description": "Startgong in Runden: zwei Stille-Abschnitte mit Anfangsglocke, zwei Runden, 12 s je Runde (S5, #308).",
+  "delivery": {
+    "why": "Zweimal ankommen und sitzen, mit Gong zum Beginn.",
+    "items": [
+      {
+        "kind": "breath",
+        "name": "Startgong in Runden",
+        "itemId": "claude.zusatz-s5-startgong-runden",
+        "rounds": 2,
+        "symbol": "🔔",
+        "endGong": true,
+        "revision": 1,
+        "sections": [
+          {
+            "type": "silence",
+            "title": "Ankommen",
+            "text": "Setz dich hin und komm an.",
+            "seconds": 6,
+            "bell": {
+              "atStart": true,
+              "soft": true
+            }
+          },
+          {
+            "type": "silence",
+            "title": "Sitzen",
+            "text": "Sitz still.",
+            "seconds": 6,
+            "bell": {
+              "atStart": true
+            }
+          }
+        ],
+        "description": "Zwei Runden Stille, die erste Glocke ist der große Gong."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-13T10:00:00Z",
+    "deliveryId": "3e5a7c90-2350-4d35-8a35-000000308001"
+  },
+  "expected": {
+    "valid": true
+  }
+}

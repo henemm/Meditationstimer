@@ -1,0 +1,16 @@
+== Lieferprobe (UI) ==
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (72.306 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (72.392 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (96.568 seconds).
+== Unit (Kompilierfehler neue Signatur) ==
+    |                                                               `- error: extra argument 'first' in call
+    |                                                              `- error: extra argument 'first' in call
+    |                                                             `- error: extra argument 'first' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerTests/KetteMeditationUnitTests.swift:329:62: error: extra argument 'first' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerTests/KetteMeditationUnitTests.swift:330:63: error: extra argument 'first' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerTests/KetteMeditationUnitTests.swift:331:61: error: extra argument 'first' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerTests/KetteMeditationUnitTests.swift:332:62: error: extra argument 'first' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerTests/KetteMeditationUnitTests.swift:333:63: error: extra argument 'first' in call
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerTests/KetteMeditationUnitTests.swift:334:61: error: extra argument 'first' in call
+** TEST BUILD FAILED **

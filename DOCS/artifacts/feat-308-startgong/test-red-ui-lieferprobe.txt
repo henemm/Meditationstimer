@@ -1,0 +1,93 @@
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationKlangUITests/testStartgongErsteGlockeUndFolgerunden
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 188720 KB, unter Grenze (1048576 KB)
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-13 21:14:05 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 21:14:05 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 21:14:05 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 21:14:06 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 21:14:07 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 35 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' started (Iteration 1 of 3).
+2026-12-13 22:15:25.646 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:15:34.941 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:15:42.026 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+2026-12-13 22:16:54.963 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (96.568 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' started (Iteration 2 of 3).
+2026-12-13 22:17:01.675 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:17:07.738 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+2026-12-13 22:18:07.829 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (72.306 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' started (Iteration 3 of 3).
+2026-12-13 22:18:13.949 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:18:20.004 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+2026-12-13 22:19:20.242 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (72.392 seconds).
+Test Suite 'KetteMeditationKlangUITests' failed at 2026-12-13 22:19:26.326.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 22:19:26.333.
+Test Suite 'Selected tests' failed at 2026-12-13 22:19:26.333.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-13 22:15:25.646 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:15:34.941 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:15:42.026 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+2026-12-13 22:16:54.963 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (96.568 seconds).
+2026-12-13 22:17:01.675 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:17:07.738 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+2026-12-13 22:18:07.829 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (72.306 seconds).
+2026-12-13 22:18:13.949 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 22:18:20.004 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-308-startgong/LeanHealthTimerUITests/KetteMeditationKlangUITests.swift:144: error: -[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden] : XCTAssertEqual failed: ("["takt:soft", "takt:normal", "takt:soft", "takt:normal"]") is not equal to ("["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"]") - erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)
+2026-12-13 22:19:20.242 xcodebuild[52874:199545934] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' failed (72.392 seconds).
+Test Suite 'KetteMeditationKlangUITests' failed at 2026-12-13 22:19:26.326.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 22:19:26.333.
+Test Suite 'Selected tests' failed at 2026-12-13 22:19:26.333.
+
