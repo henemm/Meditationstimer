@@ -1,0 +1,74 @@
+Stand: 7dbefc63 2026-12-13 07:49 CET sauberer Arbeitsbaum (0 Änderungen), Klasse ClaudeEinstellungenUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ClaudeEinstellungenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 490856 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 06:49:31 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 06:49:31 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 06:49:31 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 06:49:32 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 35 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAbmeldenZeigtWiederNichtAngemeldet]' started.
+2026-12-13 07:50:28.941 xcodebuild[3819:191226682] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAbmeldenZeigtWiederNichtAngemeldet]' passed (53.514 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAnmeldenMitStandInZeigtAngemeldetUndNochNichtAbgeglichen]' started.
+2026-12-13 07:51:22.952 xcodebuild[3819:191226682] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAnmeldenMitStandInZeigtAngemeldetUndNochNichtAbgeglichen]' passed (45.498 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testNichtZugelassenZeigtHinweisUndErlaubtNeuenVersuch]' started.
+2026-12-13 07:52:08.449 xcodebuild[3819:191226682] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testNichtZugelassenZeigtHinweisUndErlaubtNeuenVersuch]' passed (41.768 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testSpaeterErneutZeigtHinweis]' started.
+2026-12-13 07:52:50.220 xcodebuild[3819:191226682] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testSpaeterErneutZeigtHinweis]' passed (41.772 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testTrennenFragtNachAbbrechenBehaeltBestaetigenTrennt]' started.
+2026-12-13 07:53:32.016 xcodebuild[3819:191226682] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testTrennenFragtNachAbbrechenBehaeltBestaetigenTrennt]' passed (62.912 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testZeileClaudeVerbindungSichtbarNichtAngemeldet]' started.
+2026-12-13 07:54:34.932 xcodebuild[3819:191226682] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testZeileClaudeVerbindungSichtbarNichtAngemeldet]' passed (33.419 seconds).
+Test Suite 'ClaudeEinstellungenUITests' passed at 2026-12-13 07:55:07.255.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 07:55:07.256.
+Test Suite 'Selected tests' passed at 2026-12-13 07:55:07.256.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAbmeldenZeigtWiederNichtAngemeldet]' passed (53.514 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAnmeldenMitStandInZeigtAngemeldetUndNochNichtAbgeglichen]' passed (45.498 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testNichtZugelassenZeigtHinweisUndErlaubtNeuenVersuch]' passed (41.768 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testSpaeterErneutZeigtHinweis]' passed (41.772 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testTrennenFragtNachAbbrechenBehaeltBestaetigenTrennt]' passed (62.912 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testZeileClaudeVerbindungSichtbarNichtAngemeldet]' passed (33.419 seconds).
+Executed 6 tests, with 0 failures

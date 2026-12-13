@@ -1,0 +1,74 @@
+Stand: 7dbefc63 2026-12-13 17:03 CET sauberer Arbeitsbaum (0 Änderungen), Klasse ProgrammFreigabeUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ProgrammFreigabeUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 685172 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 16:03:52 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-13 16:03:53 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 16:03:53 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 16:03:53 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 16:03:54 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-13 16:03:55 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 25 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' started.
+2026-12-13 17:04:39.427 xcodebuild[59798:197385619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' passed (97.083 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' started.
+2026-12-13 17:06:17.069 xcodebuild[59798:197385619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' passed (82.626 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' started.
+2026-12-13 17:07:39.642 xcodebuild[59798:197385619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' passed (73.441 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' started.
+2026-12-13 17:08:53.072 xcodebuild[59798:197385619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' passed (100.864 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' started.
+2026-12-13 17:10:33.973 xcodebuild[59798:197385619] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' passed (78.533 seconds).
+Test Suite 'ProgrammFreigabeUITests' passed at 2026-12-13 17:11:51.399.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 17:11:51.405.
+Test Suite 'Selected tests' passed at 2026-12-13 17:11:51.406.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' passed (97.083 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' passed (82.626 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' passed (73.441 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' passed (100.864 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' passed (78.533 seconds).
+Executed 5 tests, with 0 failures

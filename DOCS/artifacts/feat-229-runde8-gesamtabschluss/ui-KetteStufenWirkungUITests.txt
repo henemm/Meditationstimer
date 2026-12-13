@@ -1,0 +1,52 @@
+Stand: 7dbefc63 2026-12-13 12:46 CET sauberer Arbeitsbaum (0 Änderungen), Klasse KetteStufenWirkungUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteStufenWirkungUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 333656 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+Device already booted, nothing to do.
+
+   → Mitteilungsdienst bereit nach 32 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufennameErscheintImTagesblatt]' started.
+2026-12-13 12:46:59.660 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 12:47:06.894 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 12:49:30.548 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 12:50:38.823 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufennameErscheintImTagesblatt]' passed (225.780 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufenwirkungAendertDieSerieNachDemAntippen]' started.
+2026-12-13 12:50:45.017 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 12:50:50.920 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 12:51:59.351 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 12:53:08.229 xcodebuild[42626:194260378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufenwirkungAendertDieSerieNachDemAntippen]' passed (149.541 seconds).
+Test Suite 'KetteStufenWirkungUITests' passed at 2026-12-13 12:53:14.526.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 12:53:14.533.
+Test Suite 'Selected tests' passed at 2026-12-13 12:53:14.533.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufennameErscheintImTagesblatt]' passed (225.780 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteStufenWirkungUITests testStufenwirkungAendertDieSerieNachDemAntippen]' passed (149.541 seconds).
+Executed 2 tests, with 0 failures

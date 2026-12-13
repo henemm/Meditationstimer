@@ -1,0 +1,19 @@
+Stand: 46b3fb5d 2026-12-13 21:43 CET sauberer Arbeitsbaum, Tests/release/alle.sh
+ok   test-202-umfang.sh (Exit 0)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+FAIL test-229-8-abschluss.sh (Exit 1)
+ok   test-234-sprache.sh (Exit 0)
+FAIL test-241-probe.sh (Exit 1)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T//release-alle.SIyoWI
+2 von 13 Skripten rot: test-229-8-abschluss.sh test-241-probe.sh
+Executed 13 tests, with 2 failures
+--- Exit 1

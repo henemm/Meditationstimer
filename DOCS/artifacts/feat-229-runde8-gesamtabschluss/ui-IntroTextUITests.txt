@@ -1,0 +1,85 @@
+Stand: 7dbefc63 2026-12-13 09:31 CET sauberer Arbeitsbaum (0 Änderungen), Klasse IntroTextUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: IntroTextUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 805628 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 08:31:35 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-13 08:31:36 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 08:31:36 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 08:31:36 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 41 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testClosingPhaseShowsClosingTitle]' started.
+2026-12-13 09:32:37.009 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testClosingPhaseShowsClosingTitle]' passed (90.955 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testEditingReplacesSentence]' started.
+2026-12-13 09:34:08.617 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testEditingReplacesSentence]' passed (44.652 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' started.
+2026-12-13 09:34:53.255 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' passed (28.934 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testPrefilledSentenceShownAndStartVisible]' started.
+2026-12-13 09:35:22.189 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testPrefilledSentenceShownAndStartVisible]' passed (27.904 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionShowsSentenceInsteadOfTitle]' started.
+2026-12-13 09:35:50.087 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionShowsSentenceInsteadOfTitle]' passed (34.588 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionWithoutTextShowsMeditationTitle]' started.
+2026-12-13 09:36:24.688 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionWithoutTextShowsMeditationTitle]' passed (35.634 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testSentencePersistsAfterRelaunch]' started.
+2026-12-13 09:37:00.308 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:37:42.258 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testSentencePersistsAfterRelaunch]' passed (68.541 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testTypingAndDoneSavesSentence]' started.
+2026-12-13 09:38:08.873 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testTypingAndDoneSavesSentence]' passed (43.348 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testWhitespaceOnlyKeepsHint]' started.
+2026-12-13 09:38:52.204 xcodebuild[5292:192550949] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testWhitespaceOnlyKeepsHint]' passed (43.151 seconds).
+Test Suite 'IntroTextUITests' passed at 2026-12-13 09:39:34.270.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 09:39:34.275.
+Test Suite 'Selected tests' passed at 2026-12-13 09:39:34.276.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testClosingPhaseShowsClosingTitle]' passed (90.955 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testEditingReplacesSentence]' passed (44.652 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testHintShownWithoutText]' passed (28.934 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testPrefilledSentenceShownAndStartVisible]' passed (27.904 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionShowsSentenceInsteadOfTitle]' passed (34.588 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionWithoutTextShowsMeditationTitle]' passed (35.634 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testSentencePersistsAfterRelaunch]' passed (68.541 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testTypingAndDoneSavesSentence]' passed (43.348 seconds).
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testWhitespaceOnlyKeepsHint]' passed (43.151 seconds).
+Executed 9 tests, with 0 failures

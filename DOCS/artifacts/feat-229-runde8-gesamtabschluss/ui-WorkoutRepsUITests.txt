@@ -1,0 +1,70 @@
+Stand: 7dbefc63 2026-12-13 19:38 CET sauberer Arbeitsbaum (0 Änderungen), Klasse WorkoutRepsUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutRepsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 713144 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 18:39:03 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 18:39:03 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 18:39:04 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 18:39:05 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 43 s (Aufzeichnungen: 5 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' started.
+2026-12-13 19:40:02.882 xcodebuild[28758:198371324] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' passed (202.836 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' started.
+2026-12-13 19:43:25.299 xcodebuild[28758:198371324] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' passed (198.901 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' started.
+2026-12-13 19:46:44.165 xcodebuild[28758:198371324] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' passed (243.139 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' started.
+2026-12-13 19:50:47.392 xcodebuild[28758:198371324] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' passed (141.598 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' started.
+2026-12-13 19:53:08.899 xcodebuild[28758:198371324] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' passed (169.296 seconds).
+Test Suite 'WorkoutRepsUITests' passed at 2026-12-13 19:55:57.105.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 19:55:57.109.
+Test Suite 'Selected tests' passed at 2026-12-13 19:55:57.109.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigBeendetWiederholungsuebungUndGehtWeiter]' passed (202.836 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testFertigWaehrendPauseGesperrt]' passed (198.901 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testPauseInFruehererUebungSperrtFertigSpaeterNicht]' passed (243.139 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testWiederholungsuebungAnlegenZeigt12x]' passed (141.598 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutRepsUITests testZeitUebungZeigtKeinFertig]' passed (169.296 seconds).
+Executed 5 tests, with 0 failures

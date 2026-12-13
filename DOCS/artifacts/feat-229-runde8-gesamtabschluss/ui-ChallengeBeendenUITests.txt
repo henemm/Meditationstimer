@@ -1,0 +1,85 @@
+Stand: 7dbefc63 2026-12-13 07:00 CET sauberer Arbeitsbaum (0 Änderungen), Klasse ChallengeBeendenUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeBeendenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 962840 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 06:00:50 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 06:00:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 06:00:51 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 06:00:52 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 06:00:53 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 37 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' started.
+2026-12-13 07:01:46.279 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:01:53.854 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:02:55.548 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:03:30.017 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' passed (110.445 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' started.
+2026-12-13 07:03:36.306 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:03:42.319 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:04:22.113 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' passed (52.466 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' started.
+2026-12-13 07:04:28.775 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:04:35.434 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:05:14.484 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' passed (51.744 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' started.
+2026-12-13 07:05:20.523 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:05:26.650 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:06:05.671 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:06:34.803 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' passed (80.457 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' started.
+2026-12-13 07:06:40.980 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:06:47.035 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 07:08:03.085 xcodebuild[49283:190871286] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' passed (94.386 seconds).
+Test Suite 'ChallengeBeendenUITests' passed at 2026-12-13 07:08:15.326.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 07:08:15.328.
+Test Suite 'Selected tests' passed at 2026-12-13 07:08:15.329.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testChallengeBeendenUndNeustart]' passed (110.445 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testKarteHatNurBeendenImMenue]' passed (52.466 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testMenuAuchBeiAngekuendigterChallenge]' passed (51.744 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testRueckfrageAbbrechenLaesstKarteStehen]' passed (80.457 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBeendenUITests testVergangenerTagBleibtImKalenderNachBeenden]' passed (94.386 seconds).
+Executed 5 tests, with 0 failures

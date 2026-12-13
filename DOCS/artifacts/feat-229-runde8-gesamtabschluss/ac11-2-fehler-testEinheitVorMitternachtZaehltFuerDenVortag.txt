@@ -1,0 +1,67 @@
+Stand: 156d33c5 2026-12-13 16:20 MEZ Wegwerf-Kopie (git archive), Änderungen nur in der Kopie: KarteWocheUITests.swift (echteUhr-Schalter, neue Methode testEinheitZaehltFuerDenTagIhresBeginnsEchteUhr); Services/HealthKitManager.swift:687 Fehler eingebaut (fetchDailyMinutesFiltered ordnet Workouts nach endDate statt startDate zu)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KarteWocheUITests/testEinheitVorMitternachtZaehltFuerDenVortag
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 672740 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 15:20:46 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-13 15:20:46 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 15:20:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 32 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag]' started.
+2026-12-13 16:21:59.919 xcodebuild[8910:197091256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:22:35.952 xcodebuild[8910:197091256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/ac11-kopie/LeanHealthTimerUITests/KarteWocheUITests.swift:674: error: -[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag] : XCTAssertEqual failed: ("--x----") is not equal to ("-xo----") - Tagespunkte (Kalenderreihenfolge, heute = Index 2)
+2026-12-13 16:23:11.634 xcodebuild[8910:197091256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag]' failed (97.951 seconds).
+Test Suite 'KarteWocheUITests' failed at 2026-12-13 16:23:37.201.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 16:23:37.201.
+Test Suite 'Selected tests' failed at 2026-12-13 16:23:37.201.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-13 16:21:59.919 xcodebuild[8910:197091256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:22:35.952 xcodebuild[8910:197091256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/ac11-kopie/LeanHealthTimerUITests/KarteWocheUITests.swift:674: error: -[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag] : XCTAssertEqual failed: ("--x----") is not equal to ("-xo----") - Tagespunkte (Kalenderreihenfolge, heute = Index 2)
+2026-12-13 16:23:11.634 xcodebuild[8910:197091256] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitVorMitternachtZaehltFuerDenVortag]' failed (97.951 seconds).
+Test Suite 'KarteWocheUITests' failed at 2026-12-13 16:23:37.201.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 16:23:37.201.
+Test Suite 'Selected tests' failed at 2026-12-13 16:23:37.201.
+
+--- aus /tmp/xcuitest_output.log:
+	 Executed 1 test, with 1 failure (0 unexpected) in 97.951 (97.960) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 97.951 (97.960) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 97.951 (97.961) seconds
+Exit 1

@@ -1,0 +1,87 @@
+Stand: 7dbefc63 2026-12-13 09:20 CET sauberer Arbeitsbaum (0 Änderungen), Klasse IntervalBellsUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: IntervalBellsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 648068 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 08:20:07 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 08:20:07 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 08:20:08 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 08:20:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 52 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' started.
+2026-12-13 09:21:22.359 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' passed (41.504 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' started.
+2026-12-13 09:22:04.420 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:22:35.817 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' passed (65.323 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' started.
+2026-12-13 09:23:09.718 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:23:45.394 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' passed (70.666 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' started.
+2026-12-13 09:24:20.413 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:24:54.724 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' passed (68.961 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' started.
+2026-12-13 09:25:29.367 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' passed (148.030 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' started.
+2026-12-13 09:27:57.384 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' passed (41.615 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' started.
+2026-12-13 09:28:39.015 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' passed (26.947 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' started.
+2026-12-13 09:29:05.951 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' passed (36.315 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' started.
+2026-12-13 09:29:42.273 xcodebuild[75945:192355842] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' passed (88.828 seconds).
+Test Suite 'IntervalBellsUITests' passed at 2026-12-13 09:31:10.013.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 09:31:10.016.
+Test Suite 'Selected tests' passed at 2026-12-13 09:31:10.017.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' passed (41.504 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' passed (65.323 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' passed (70.666 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' passed (68.961 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' passed (148.030 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' passed (41.615 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' passed (26.947 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' passed (36.315 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' passed (88.828 seconds).
+Executed 9 tests, with 0 failures

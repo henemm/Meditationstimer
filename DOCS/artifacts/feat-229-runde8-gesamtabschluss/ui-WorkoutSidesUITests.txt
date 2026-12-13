@@ -1,0 +1,76 @@
+Stand: 7dbefc63 2026-12-13 19:55 CET sauberer Arbeitsbaum (0 Änderungen), Klasse WorkoutSidesUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutSidesUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 716252 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 18:56:06 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 18:56:06 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 18:56:06 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 18:56:07 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 18:56:08 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-13 18:56:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 28 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testBeideSeitenAnlegenZeigtJeSeite]' started.
+2026-12-13 19:56:56.485 xcodebuild[46729:198475544] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testBeideSeitenAnlegenZeigtJeSeite]' passed (119.727 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testEinseitigeUebungZeigtKeineSeite]' started.
+2026-12-13 19:58:56.734 xcodebuild[46729:198475544] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testEinseitigeUebungZeigtKeineSeite]' passed (156.870 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testPauseWaehrendWechselzeit]' started.
+2026-12-13 20:01:33.617 xcodebuild[46729:198475544] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testPauseWaehrendWechselzeit]' passed (200.508 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testWiederholungenFertigRechtsWechselFertigLinks]' started.
+2026-12-13 20:04:54.150 xcodebuild[46729:198475544] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testWiederholungenFertigRechtsWechselFertigLinks]' passed (206.031 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testZeitUebungRechtsWechselLinks]' started.
+2026-12-13 20:08:20.141 xcodebuild[46729:198475544] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testZeitUebungRechtsWechselLinks]' passed (263.748 seconds).
+Test Suite 'WorkoutSidesUITests' passed at 2026-12-13 20:12:42.806.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 20:12:42.812.
+Test Suite 'Selected tests' passed at 2026-12-13 20:12:42.813.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testBeideSeitenAnlegenZeigtJeSeite]' passed (119.727 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testEinseitigeUebungZeigtKeineSeite]' passed (156.870 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testPauseWaehrendWechselzeit]' passed (200.508 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testWiederholungenFertigRechtsWechselFertigLinks]' passed (206.031 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testZeitUebungRechtsWechselLinks]' passed (263.748 seconds).
+Executed 5 tests, with 0 failures

@@ -1,0 +1,76 @@
+Stand: 7dbefc63 2026-12-13 16:50 CET sauberer Arbeitsbaum (0 Änderungen), Klasse MeditationSperrbildschirmUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: MeditationSperrbildschirmUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 682064 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 15:50:41 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-13 15:50:42 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 15:50:42 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 15:50:43 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-13 15:50:44 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 27 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' started.
+2026-12-13 16:51:29.783 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:51:57.930 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:53:00.884 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' passed (141.035 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' started.
+2026-12-13 16:53:50.276 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' passed (83.337 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' started.
+2026-12-13 16:55:14.657 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:58:21.958 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' passed (239.254 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' started.
+2026-12-13 16:59:12.870 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 17:00:39.708 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' passed (138.423 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' started.
+2026-12-13 17:01:31.430 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 17:02:36.673 xcodebuild[45445:197300180] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' passed (111.666 seconds).
+Test Suite 'MeditationSperrbildschirmUITests' passed at 2026-12-13 17:03:22.913.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 17:03:22.916.
+Test Suite 'Selected tests' passed at 2026-12-13 17:03:22.916.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBeendenBeendetLiveActivity]' passed (141.035 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testBoxBreathingZeigtNeueAngaben]' passed (83.337 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testLieferprobeWimHofMeldetAbschnittUndHalten]' passed (239.254 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenGekuerztWechseltImHintergrundAufAbschnitt2]' passed (138.423 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSperrbildschirmUITests testZazenMeldetAbschnittOhneHalten]' passed (111.666 seconds).
+Executed 5 tests, with 0 failures

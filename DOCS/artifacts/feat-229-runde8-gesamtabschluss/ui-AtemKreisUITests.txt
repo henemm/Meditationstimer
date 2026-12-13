@@ -1,0 +1,78 @@
+Stand: 7dbefc63 2026-12-13 05:53 CET sauberer Arbeitsbaum (0 Änderungen), Klasse AtemKreisUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: AtemKreisUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 333620 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 04:53:27 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 04:53:28 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 04:53:28 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 04:53:29 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 04:53:30 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 38 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' started.
+2026-12-13 05:54:49.816 xcodebuild[69789:190455493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' passed (74.578 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenUndAusatmen]' started.
+2026-12-13 05:56:05.025 xcodebuild[69789:190455493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenUndAusatmen]' passed (84.969 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' started.
+2026-12-13 05:57:30.021 xcodebuild[69789:190455493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' passed (160.117 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' started.
+2026-12-13 06:00:10.092 xcodebuild[69789:190455493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' passed (43.956 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' started.
+2026-12-13 06:00:54.057 xcodebuild[69789:190455493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' passed (59.151 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' started.
+2026-12-13 06:01:53.205 xcodebuild[69789:190455493] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' passed (75.421 seconds).
+Test Suite 'AtemKreisUITests' passed at 2026-12-13 06:03:07.545.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 06:03:07.552.
+Test Suite 'Selected tests' passed at 2026-12-13 06:03:07.553.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC10_sitzungRingeZeigtPhasenringUndPfeilOhneKreis]' passed (74.578 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC11_kreismitteZeigtEinatmenUndAusatmen]' passed (84.969 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC14_kreisMitHaltenBisTippen]' passed (160.117 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC7_editorZeigtDarstellungMitRingeVorgewaehlt]' passed (43.956 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt]' passed (59.151 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemKreisUITests test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil]' passed (75.421 seconds).
+Executed 6 tests, with 0 failures

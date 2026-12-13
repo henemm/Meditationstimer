@@ -1,0 +1,63 @@
+Stand: 156d33c5 2026-12-13 05:59 MEZ Wegwerf-Kopie (git archive), Änderungen nur in der Kopie: KarteWocheUITests.swift (echteUhr-Schalter, neue Methode testEinheitZaehltFuerDenTagIhresBeginnsEchteUhr)
+mit-sperren.sh: warte auf /tmp/heavy-build.lock (belegt von: feat-229.65661 )
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KarteWocheUITests/testEinheitZaehltFuerDenTagIhresBeginnsEchteUhr
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 654092 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 13:56:40 +0000] Status=1, isTerminal=NO, Elapsed=00:03.
+	Waiting on BackBoard
+
+[2026-12-13 13:56:41 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 13:56:42 +0000] Status=4, isTerminal=NO, Elapsed=00:05.
+	Waiting on System App
+
+[2026-12-13 13:56:43 +0000] Status=4, isTerminal=NO, Elapsed=00:06.
+	Waiting on System App
+
+[2026-12-13 13:56:44 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:07.
+	Finished
+
+   → Mitteilungsdienst bereit nach 60 s (Aufzeichnungen: 6 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitZaehltFuerDenTagIhresBeginnsEchteUhr]' started.
+2026-12-13 14:58:52.286 xcodebuild[87928:196318837] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 14:59:33.199 xcodebuild[87928:196318837] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 15:00:12.009 xcodebuild[87928:196318837] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testEinheitZaehltFuerDenTagIhresBeginnsEchteUhr]' passed (112.334 seconds).
+Test Suite 'KarteWocheUITests' passed at 2026-12-13 15:00:43.426.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 15:00:43.429.
+Test Suite 'Selected tests' passed at 2026-12-13 15:00:43.430.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- aus /tmp/xcuitest_output.log:
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.334 (112.337) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.334 (112.340) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.334 (112.343) seconds
+Exit 0

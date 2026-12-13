@@ -1,0 +1,85 @@
+Stand: 7dbefc63 2026-12-13 09:07 CET sauberer Arbeitsbaum (0 Änderungen), Klasse HabitStripUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: HabitStripUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 490856 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 08:07:12 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 08:07:12 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 08:07:12 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 08:07:13 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 08:07:14 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 43 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' started.
+2026-12-13 09:08:19.384 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:08:28.729 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:10:18.822 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' passed (127.412 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' started.
+2026-12-13 09:10:26.275 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:10:32.421 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:12:16.318 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' passed (117.813 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' started.
+2026-12-13 09:12:24.097 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:12:30.473 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:13:00.402 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:14:59.833 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' passed (165.216 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' started.
+2026-12-13 09:15:09.344 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:15:15.538 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:17:04.774 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' passed (123.396 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' started.
+2026-12-13 09:17:12.708 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:17:18.983 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:17:48.939 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:19:50.420 xcodebuild[34914:192106322] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' passed (165.450 seconds).
+Test Suite 'HabitStripUITests' passed at 2026-12-13 09:19:58.120.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 09:19:58.130.
+Test Suite 'Selected tests' passed at 2026-12-13 09:19:58.131.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' passed (127.412 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' passed (117.813 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' passed (165.216 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' passed (123.396 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' passed (165.450 seconds).
+Executed 5 tests, with 0 failures
