@@ -1,0 +1,475 @@
+Postgres on 127.0.0.1:59513, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.G00TE02Lz4
+✔ protokoll: pruefer laesst nur feste ereignisse durch (0.471166ms)
+2026-12-13T21:21:47.022Z listening
+2026-12-13T21:21:47.043Z migrated
+✔ hinweg: login leitet mit allen parametern zu apple (47.306708ms)
+2026-12-13T21:21:47.062Z listening
+2026-12-13T21:21:47.081Z migrated
+✔ hinweg: zustand gehasht, mit ablauf, einmal einlösbar (32.723583ms)
+2026-12-13T21:21:47.094Z listening
+2026-12-13T21:21:47.109Z migrated
+2026-12-13T21:21:47.116Z oauth interaction refused
+✔ hinweg: ttl folgt der restlaufzeit (29.239292ms)
+2026-12-13T21:21:47.124Z listening
+2026-12-13T21:21:47.149Z migrated
+✔ hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil (296.433ms)
+ℹ MESSUNG oauth ttl: Durchläufe=200 größter Abstand interaktion−zeile=1151 ms, kleinster=151 ms, Schranke=2000 ms
+2026-12-13T21:21:47.420Z listening
+2026-12-13T21:21:47.444Z migrated
+✔ hinweg: state und nonce je versuch verschieden (37.8425ms)
+2026-12-13T21:21:47.458Z listening
+2026-12-13T21:21:47.480Z migrated
+✔ hinweg: consent bleibt feste 501 (38.108833ms)
+2026-12-13T21:21:47.496Z listening
+2026-12-13T21:21:47.524Z migrated
+2026-12-13T21:21:47.532Z listening
+2026-12-13T21:21:47.562Z migrated
+✔ hinweg: ohne apple-konfiguration oder web-id feste 501 (81.079083ms)
+2026-12-13T21:21:47.577Z listening
+2026-12-13T21:21:47.599Z migrated
+2026-12-13T21:21:47.601Z oauth interaction refused
+2026-12-13T21:21:47.602Z oauth interaction refused
+2026-12-13T21:21:47.602Z oauth interaction refused
+✔ hinweg: ohne passendes cookie feste 400 (36.89625ms)
+2026-12-13T21:21:47.614Z listening
+2026-12-13T21:21:47.630Z migrated
+✔ hinweg: ablagefehler ergibt 400 ohne weiterleitung (25.069708ms)
+2026-12-13T21:21:47.639Z listening
+2026-12-13T21:21:47.659Z migrated
+✔ hinweg: protokoll ohne werte (30.160541ms)
+2026-12-13T21:21:47.669Z listening
+2026-12-13T21:21:47.689Z migrated
+2026-12-13T21:21:47.713Z oauth error
+2026-12-13T21:21:47.713Z oauth error
+2026-12-13T21:21:47.713Z oauth error
+2026-12-13T21:21:47.713Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.714Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.715Z oauth error
+2026-12-13T21:21:47.716Z oauth error
+2026-12-13T21:21:47.716Z oauth error
+2026-12-13T21:21:47.716Z oauth error
+2026-12-13T21:21:47.716Z oauth error
+2026-12-13T21:21:47.716Z oauth error
+✔ hinweg: fehlerfenster unberuehrt (53.883667ms)
+2026-12-13T21:21:47.723Z listening
+2026-12-13T21:21:47.749Z migrated
+✔ einhaengen: gesetzte interaktion hat vorrang (35.887667ms)
+2026-12-13T21:21:47.759Z listening
+2026-12-13T21:21:47.779Z migrated
+✔ einhaengen: eine jwks-instanz je start (43.525958ms)
+2026-12-13T21:21:47.072Z listening
+2026-12-13T21:21:47.094Z migrated
+✔ rueckweg: erfolg ergibt 303 auf finish mit ticket und legt konto an (58.526167ms)
+2026-12-13T21:21:47.121Z listening
+2026-12-13T21:21:47.135Z migrated
+✔ rueckweg: ticket gehasht, gebunden, 60 sekunden, einmalig (34.75475ms)
+2026-12-13T21:21:47.156Z listening
+2026-12-13T21:21:47.171Z migrated
+2026-12-13T21:21:47.189Z oauth return refused
+✔ rueckweg: replay desselben state wird abgelehnt (41.207666ms)
+2026-12-13T21:21:47.197Z listening
+2026-12-13T21:21:47.220Z migrated
+2026-12-13T21:21:47.228Z oauth return refused
+2026-12-13T21:21:47.228Z oauth return refused
+2026-12-13T21:21:47.229Z oauth return refused
+✔ rueckweg: unbekanntes fremdes oder abgelaufenes state wird abgelehnt (39.76975ms)
+2026-12-13T21:21:47.237Z listening
+2026-12-13T21:21:47.252Z migrated
+2026-12-13T21:21:47.259Z oauth return refused
+✔ rueckweg: uebergroesse wird beim lesen gezaehlt abgelehnt (33.335541ms)
+2026-12-13T21:21:47.270Z listening
+2026-12-13T21:21:47.285Z migrated
+✔ rueckweg: falsche methode und falscher inhaltstyp (29.785458ms)
+2026-12-13T21:21:47.306Z listening
+2026-12-13T21:21:47.322Z migrated
+2026-12-13T21:21:47.327Z oauth return refused
+2026-12-13T21:21:47.327Z oauth return refused
+2026-12-13T21:21:47.327Z oauth return refused
+2026-12-13T21:21:47.327Z oauth return refused
+2026-12-13T21:21:47.327Z oauth return refused
+2026-12-13T21:21:47.328Z oauth return refused
+2026-12-13T21:21:47.328Z oauth return refused
+2026-12-13T21:21:47.328Z oauth return refused
+✔ rueckweg: fehlende und doppelte felder ergeben 400 (38.489042ms)
+2026-12-13T21:21:47.339Z listening
+2026-12-13T21:21:47.365Z migrated
+✔ rueckweg: feld user wird ignoriert (49.958167ms)
+2026-12-13T21:21:47.389Z listening
+2026-12-13T21:21:47.404Z migrated
+2026-12-13T21:21:47.409Z oauth return denied: apple_error=user_cancelled_authorize
+2026-12-13T21:21:47.411Z oauth return denied: apple_error=other
+✔ rueckweg: apple-fehler ergibt ticket access_denied (29.896ms)
+2026-12-13T21:21:47.419Z listening
+2026-12-13T21:21:47.432Z migrated
+2026-12-13T21:21:47.437Z oauth return denied: redeem=apple:invalid_grant
+2026-12-13T21:21:47.439Z oauth return denied: redeem=apple:invalid_client
+2026-12-13T21:21:47.441Z oauth return denied: redeem=apple_status
+2026-12-13T21:21:47.443Z oauth return denied: redeem=malformed_response
+2026-12-13T21:21:47.445Z oauth return denied: redeem=malformed_response
+✔ rueckweg: abgelehnte einloesung ergibt access_denied (34.899125ms)
+2026-12-13T21:21:47.453Z listening
+2026-12-13T21:21:47.467Z migrated
+2026-12-13T21:21:47.472Z oauth return denied: token=nonce
+2026-12-13T21:21:47.475Z oauth return denied: redeem=malformed_response
+2026-12-13T21:21:47.477Z oauth return denied: token=signature
+2026-12-13T21:21:47.480Z oauth return denied: token=expired
+2026-12-13T21:21:47.483Z oauth return denied: token=alg
+2026-12-13T21:21:47.485Z oauth return denied: redeem=malformed_response
+2026-12-13T21:21:47.487Z oauth return denied: redeem=malformed_response
+✔ rueckweg: ungueltiges identity-token ergibt access_denied (41.704875ms)
+2026-12-13T21:21:47.495Z listening
+2026-12-13T21:21:47.510Z migrated
+2026-12-13T21:21:47.515Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:47.517Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:47.519Z oauth return denied: token=keys_unavailable
+✔ rueckweg: apple nicht erreichbar ergibt temporarily_unavailable (31.389708ms)
+2026-12-13T21:21:47.527Z listening
+2026-12-13T21:21:47.543Z migrated
+✔ rueckweg: geloeschtes konto ergibt 400 und raeumt tickets mit ab (44.802083ms)
+2026-12-13T21:21:47.571Z listening
+2026-12-13T21:21:47.586Z migrated
+✔ rueckweg: web-token wird verschluesselt mit webClientId abgelegt (29.753708ms)
+2026-12-13T21:21:47.601Z listening
+2026-12-13T21:21:47.618Z migrated
+✔ rueckweg: app-zeile desselben kontos bleibt neben der web-zeile (31.180833ms)
+2026-12-13T21:21:47.632Z listening
+2026-12-13T21:21:47.647Z migrated
+✔ rueckweg: zweite anmeldung ersetzt die web-zeile (31.100875ms)
+2026-12-13T21:21:47.663Z listening
+2026-12-13T21:21:47.677Z migrated
+2026-12-13T21:21:47.685Z account refused
+✔ rueckweg: fremde sub ergibt access_denied ohne konto und ohne token (28.827333ms)
+2026-12-13T21:21:47.692Z listening
+2026-12-13T21:21:47.706Z migrated
+✔ rueckweg: fremde sub auf der liste kommt bis zum ticket mit konto und web-token (30.293541ms)
+2026-12-13T21:21:47.723Z listening
+2026-12-13T21:21:47.737Z migrated
+✔ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (30.984041ms)
+2026-12-13T21:21:47.753Z listening
+2026-12-13T21:21:47.767Z migrated
+✔ rueckweg: datenbankfehler beim ablegen ergibt feste 400 ohne ticket (26.777834ms)
+2026-12-13T21:21:47.780Z listening
+2026-12-13T21:21:47.797Z migrated
+✔ rueckweg: loeschen widerruft das abgelegte web-token mit der web-id (48.095125ms)
+2026-12-13T21:21:47.829Z listening
+2026-12-13T21:21:47.842Z migrated
+2026-12-13T21:21:47.847Z listening
+2026-12-13T21:21:47.860Z migrated
+2026-12-13T21:21:47.865Z listening
+2026-12-13T21:21:47.878Z migrated
+2026-12-13T21:21:47.882Z listening
+2026-12-13T21:21:47.895Z migrated
+✔ rueckweg: ohne rueckweg und bei fremden pfaden 404 des ausstellers (84.593166ms)
+2026-12-13T21:21:47.913Z listening
+2026-12-13T21:21:47.926Z migrated
+✔ finish: erfolg legt sitzung des kontos an und endet bei der zustimmung (28.716125ms)
+2026-12-13T21:21:47.942Z listening
+2026-12-13T21:21:47.954Z migrated
+✔ zustimmung: die seite nennt den client, sagt was geht und was nicht, und hat die schutzkoepfe (26.693ms)
+2026-12-13T21:21:47.968Z listening
+2026-12-13T21:21:47.981Z migrated
+✔ zustimmung: nennt die gelesenen Gewohnheiten wörtlich und behauptet nicht mehr, Tracker-Einträge seien unlesbar (26.712791ms)
+2026-12-13T21:21:47.995Z listening
+2026-12-13T21:21:48.009Z migrated
+✔ zustimmung: nennt den host der client_id, nie den selbst gewaehlten client_name (33.0275ms)
+2026-12-13T21:21:48.028Z listening
+2026-12-13T21:21:48.043Z migrated
+✔ zustimmung: zulassen erteilt das recht und fuehrt mit code zu claude zurueck (29.945375ms)
+2026-12-13T21:21:48.058Z listening
+2026-12-13T21:21:48.071Z migrated
+2026-12-13T21:21:48.078Z oauth consent declined
+✔ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (27.850834ms)
+2026-12-13T21:21:48.086Z listening
+2026-12-13T21:21:48.098Z migrated
+2026-12-13T21:21:48.110Z oauth interaction refused
+2026-12-13T21:21:48.110Z oauth interaction refused
+2026-12-13T21:21:48.110Z oauth interaction refused
+2026-12-13T21:21:48.110Z oauth interaction refused
+2026-12-13T21:21:48.110Z oauth interaction refused
+2026-12-13T21:21:48.111Z oauth interaction refused
+2026-12-13T21:21:48.111Z oauth interaction refused
+2026-12-13T21:21:48.111Z oauth interaction refused
+✔ zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts (32.078833ms)
+2026-12-13T21:21:48.118Z listening
+2026-12-13T21:21:48.131Z migrated
+2026-12-13T21:21:48.137Z oauth interaction refused
+2026-12-13T21:21:48.137Z oauth interaction refused
+✔ zustimmung: confirm und abort gelten nur im prompt consent (25.473083ms)
+2026-12-13T21:21:48.144Z listening
+2026-12-13T21:21:48.156Z migrated
+✔ zustimmung: abgeschaltet sind userinfo und die abmeldeseite, jwks und token-weg bleiben (19.254ms)
+2026-12-13T21:21:48.163Z listening
+2026-12-13T21:21:48.176Z migrated
+2026-12-13T21:21:48.180Z oauth return denied: apple_error=user_cancelled_authorize
+2026-12-13T21:21:48.183Z oauth return denied: redeem=unavailable
+✔ finish: fehler-tickets enden als oauth-fehler beim client ohne beschreibung (28.20075ms)
+2026-12-13T21:21:48.191Z listening
+2026-12-13T21:21:48.204Z migrated
+2026-12-13T21:21:48.212Z oauth interaction refused
+2026-12-13T21:21:48.212Z oauth interaction refused
+2026-12-13T21:21:48.213Z oauth interaction refused
+✔ finish: ohne cookie und mit fremdem cookie 400 und ticket bleibt (28.217709ms)
+2026-12-13T21:21:48.219Z listening
+2026-12-13T21:21:48.232Z migrated
+2026-12-13T21:21:48.239Z oauth interaction refused
+2026-12-13T21:21:48.240Z oauth interaction refused
+✔ finish: ticket einer anderen interaktion 400 und ticket bleibt (27.939958ms)
+2026-12-13T21:21:48.247Z listening
+2026-12-13T21:21:48.260Z migrated
+2026-12-13T21:21:48.267Z oauth interaction refused
+2026-12-13T21:21:48.271Z oauth interaction refused
+2026-12-13T21:21:48.274Z oauth interaction refused
+2026-12-13T21:21:48.276Z oauth interaction refused
+✔ finish: replay abgelaufen unbekannt und fremdes modell 400 (35.471625ms)
+2026-12-13T21:21:48.283Z listening
+2026-12-13T21:21:48.296Z migrated
+2026-12-13T21:21:48.302Z oauth interaction refused
+2026-12-13T21:21:48.302Z oauth interaction refused
+2026-12-13T21:21:48.302Z oauth interaction refused
+2026-12-13T21:21:48.303Z oauth interaction refused
+✔ finish: ticket genau einmal und nicht leer (26.48225ms)
+2026-12-13T21:21:48.309Z listening
+2026-12-13T21:21:48.324Z migrated
+2026-12-13T21:21:48.329Z oauth interaction refused
+2026-12-13T21:21:48.329Z oauth interaction refused
+2026-12-13T21:21:48.330Z oauth interaction refused
+2026-12-13T21:21:48.330Z oauth interaction refused
+2026-12-13T21:21:48.331Z oauth interaction refused
+2026-12-13T21:21:48.331Z oauth interaction refused
+✔ finish: ticket in falscher form wird abgelehnt und nicht verbraucht (27.9265ms)
+2026-12-13T21:21:48.337Z listening
+2026-12-13T21:21:48.349Z migrated
+2026-12-13T21:21:48.355Z oauth interaction refused
+2026-12-13T21:21:48.355Z oauth interaction refused
+2026-12-13T21:21:48.355Z oauth interaction refused
+2026-12-13T21:21:48.355Z oauth interaction refused
+2026-12-13T21:21:48.356Z oauth interaction refused
+2026-12-13T21:21:48.356Z oauth interaction refused
+2026-12-13T21:21:48.356Z oauth interaction refused
+2026-12-13T21:21:48.356Z oauth interaction refused
+2026-12-13T21:21:48.358Z oauth interaction refused
+✔ finish: anderer pfadrest falsche methode und anderer prompt 400 (28.497917ms)
+2026-12-13T21:21:48.366Z listening
+2026-12-13T21:21:48.395Z migrated
+2026-12-13T21:21:48.417Z oauth interaction refused
+✔ finish: geloeschtes konto raeumt das ticket ab und ergibt 400 (61.012875ms)
+2026-12-13T21:21:48.428Z listening
+2026-12-13T21:21:48.444Z migrated
+✔ finish: speicherfehler 400 store failed ohne werte (38.21975ms)
+2026-12-13T21:21:48.466Z listening
+2026-12-13T21:21:48.479Z migrated
+2026-12-13T21:21:48.488Z oauth return denied: token=nonce
+2026-12-13T21:21:48.490Z oauth return denied: token=nonce
+2026-12-13T21:21:48.492Z oauth return denied: token=nonce
+2026-12-13T21:21:48.493Z oauth return denied: token=nonce
+2026-12-13T21:21:48.497Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.498Z oauth interaction refused
+2026-12-13T21:21:48.499Z oauth interaction refused
+2026-12-13T21:21:48.499Z oauth interaction refused
+2026-12-13T21:21:48.499Z oauth interaction refused
+2026-12-13T21:21:48.500Z oauth interaction refused
+2026-12-13T21:21:48.500Z oauth interaction refused
+2026-12-13T21:21:48.500Z oauth interaction refused
+2026-12-13T21:21:48.500Z oauth interaction refused
+2026-12-13T21:21:48.501Z oauth interaction refused
+2026-12-13T21:21:48.501Z oauth interaction refused
+2026-12-13T21:21:48.501Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.502Z oauth interaction refused
+2026-12-13T21:21:48.507Z listening
+2026-12-13T21:21:48.523Z migrated
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.524Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.525Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+2026-12-13T21:21:48.526Z oauth error
+✔ finish: fehlerfenster zaehlt weder 400 noch 303 (73.629042ms)
+2026-12-13T21:21:48.539Z listening
+2026-12-13T21:21:48.554Z migrated
+2026-12-13T21:21:48.574Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.574Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.575Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.575Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.576Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.576Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.576Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.577Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.577Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.578Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.579Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.580Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.580Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.581Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.581Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.581Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.582Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.582Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.582Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.583Z oauth return denied: redeem=unavailable
+2026-12-13T21:21:48.583Z oauth return refused
+2026-12-13T21:21:48.583Z oauth return refused
+2026-12-13T21:21:48.583Z oauth return refused
+2026-12-13T21:21:48.583Z oauth return refused
+2026-12-13T21:21:48.583Z oauth return refused
+2026-12-13T21:21:48.586Z listening
+2026-12-13T21:21:48.600Z migrated
+2026-12-13T21:21:48.600Z oauth error
+2026-12-13T21:21:48.600Z oauth error
+2026-12-13T21:21:48.600Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.601Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+2026-12-13T21:21:48.602Z oauth error
+✔ rueckweg: fehlerfenster zaehlt 5xx und nicht die 303 (73.376291ms)
+2026-12-13T21:21:48.612Z listening
+2026-12-13T21:21:48.626Z migrated
+✔ rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg (30.216375ms)
+2026-12-13T21:21:48.643Z listening
+2026-12-13T21:21:48.656Z migrated
+✔ rueckweg protokoll: apple-abbruch nennt apple_error=user_cancelled_authorize (AC-1) (24.796625ms)
+2026-12-13T21:21:48.667Z listening
+2026-12-13T21:21:48.680Z migrated
+✔ rueckweg protokoll: freitext-fehler von apple wird zu apple_error=other ohne wert (AC-2) (23.293208ms)
+2026-12-13T21:21:48.690Z listening
+2026-12-13T21:21:48.704Z migrated
+✔ rueckweg protokoll: ohne web-id nennt no_web_client und fragt apple nicht (AC-3) (24.379333ms)
+2026-12-13T21:21:48.715Z listening
+2026-12-13T21:21:48.728Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_request nennt redeem=apple:invalid_request (AC-4) (23.268792ms)
+2026-12-13T21:21:48.738Z listening
+2026-12-13T21:21:48.751Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_client nennt redeem=apple:invalid_client (AC-4) (23.179583ms)
+2026-12-13T21:21:48.761Z listening
+2026-12-13T21:21:48.774Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_grant nennt redeem=apple:invalid_grant (AC-4) (22.934584ms)
+2026-12-13T21:21:48.784Z listening
+2026-12-13T21:21:48.797Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit unauthorized_client nennt redeem=apple:unauthorized_client (AC-4) (23.047958ms)
+2026-12-13T21:21:48.807Z listening
+2026-12-13T21:21:48.820Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit unsupported_grant_type nennt redeem=apple:unsupported_grant_type (AC-4) (23.235792ms)
+2026-12-13T21:21:48.831Z listening
+2026-12-13T21:21:48.847Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_scope nennt redeem=apple:invalid_scope (AC-4) (29.386375ms)
+2026-12-13T21:21:48.861Z listening
+2026-12-13T21:21:48.876Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit status 500 und nennt nur redeem=apple_status (AC-5) (27.769375ms)
+2026-12-13T21:21:48.888Z listening
+2026-12-13T21:21:48.906Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit status 503 und nennt nur redeem=apple_status (AC-5) (29.056541ms)
+2026-12-13T21:21:48.917Z listening
+2026-12-13T21:21:48.930Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit fremder fehlername und nennt nur redeem=apple_status (AC-5) (24.479791ms)
+2026-12-13T21:21:48.941Z listening
+2026-12-13T21:21:48.954Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit kaputtes json und nennt nur redeem=malformed_response (AC-5) (23.632333ms)
+2026-12-13T21:21:48.965Z listening
+2026-12-13T21:21:48.979Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit ohne refresh_token und nennt nur redeem=malformed_response (AC-5) (25.274166ms)
+2026-12-13T21:21:48.991Z listening
+2026-12-13T21:21:49.004Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit aud app und nennt nur redeem=malformed_response (AC-5) (26.062209ms)
+2026-12-13T21:21:49.017Z listening
+2026-12-13T21:21:49.031Z migrated
+✔ rueckweg protokoll: apple nicht erreichbar (netzfehler) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (25.571542ms)
+2026-12-13T21:21:49.042Z listening
+2026-12-13T21:21:49.056Z migrated
+✔ rueckweg protokoll: apple nicht erreichbar (zeitueberschreitung) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (25.065708ms)
+2026-12-13T21:21:49.067Z listening
+2026-12-13T21:21:49.081Z migrated
+✔ rueckweg protokoll: identity-token scheitert an malformed und nennt token=malformed (AC-7) (26.070083ms)
+2026-12-13T21:21:49.093Z listening
+2026-12-13T21:21:49.110Z migrated
+✔ rueckweg protokoll: identity-token scheitert an alg und nennt token=alg (AC-7) (28.692083ms)
+2026-12-13T21:21:49.122Z listening
+2026-12-13T21:21:49.136Z migrated
+✔ rueckweg protokoll: identity-token scheitert an unknown_kid und nennt token=unknown_kid (AC-7) (26.833958ms)
+2026-12-13T21:21:49.149Z listening
+2026-12-13T21:21:49.164Z migrated
+✔ rueckweg protokoll: identity-token scheitert an signature und nennt token=signature (AC-7) (26.352667ms)
+2026-12-13T21:21:49.176Z listening
+2026-12-13T21:21:49.190Z migrated
+✔ rueckweg protokoll: identity-token scheitert an expired und nennt token=expired (AC-7) (26.79025ms)
+2026-12-13T21:21:49.202Z listening
+2026-12-13T21:21:49.217Z migrated
+✔ rueckweg protokoll: identity-token scheitert an iat und nennt token=iat (AC-7) (27.63ms)
+2026-12-13T21:21:49.230Z listening
+2026-12-13T21:21:49.244Z migrated
+✔ rueckweg protokoll: identity-token scheitert an nonce und nennt token=nonce (AC-7) (26.241584ms)
+2026-12-13T21:21:49.256Z listening
+2026-12-13T21:21:49.270Z migrated
+✔ rueckweg protokoll: schluesselsatz nicht abrufbar nennt token=keys_unavailable, ticket bleibt temporarily_unavailable (AC-8) (26.083625ms)
+✔ rueckweg: protokoll nur feste ereignisse ohne werte (2.755791ms)
+✔ finish: protokoll nur feste ereignisse ohne werte (2.620541ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2666.226666
+Executed 84 tests, with 0 failures

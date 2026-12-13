@@ -81,17 +81,41 @@ async function redeemState(deps: AppleReturnDeps, state: string): Promise<{ uid:
   return { uid: found.uid, nonce: found.nonce };
 }
 
+// #307: every refusal names its reason in one fixed line; each value is checked against a closed list, anything else is "other".
+const DENIED = "oauth return denied: ";
+const APPLE_ERROR_REASONS = new Set(["user_cancelled_authorize"]);
+const REDEEM_REASONS = new Set(["unavailable", "apple_status", "malformed_response", "apple:invalid_request", "apple:invalid_client",
+  "apple:invalid_grant", "apple:unauthorized_client", "apple:unsupported_grant_type", "apple:invalid_scope"]);
+const TOKEN_REASONS = new Set(["malformed", "alg", "unknown_kid", "keys_unavailable", "signature", "iss", "aud", "expired", "iat", "nonce"]);
+
+function denied(deps: AppleReturnDeps, kind: string, value: string, known: ReadonlySet<string>): void {
+  deps.log(`${DENIED}${kind}=${known.has(value) ? value : "other"}`);
+}
+
 // Apple's error, a refused redemption or token → access_denied; Apple unreachable → temporarily_unavailable.
 // Refused by the door (admit) or an account deleted during the sign-in → access_denied; the web token is stored under webClientId (S4c-2).
 async function outcome(deps: AppleReturnDeps, fields: Fields, uid: string, nonce: string): Promise<Ticket> {
   const { config, fetch, publicUrl } = deps;
   const webClientId = config.webClientId;
-  if (fields.code === undefined || webClientId === undefined) return { uid, error: "access_denied" };
+  if (fields.code === undefined) {
+    denied(deps, "apple_error", fields.error ?? "", APPLE_ERROR_REASONS);
+    return { uid, error: "access_denied" };
+  }
+  if (webClientId === undefined) {
+    deps.log(`${DENIED}no_web_client`);
+    return { uid, error: "access_denied" };
+  }
   const now = () => deps.now().getTime();
   const redeemed = await redeemCode(fields.code, webClientId, { config, fetch, now, redirectUri: appleReturnUrl(publicUrl) });
-  if (!redeemed.ok) return { uid, error: redeemed.reason === "unavailable" ? "temporarily_unavailable" : "access_denied" };
+  if (!redeemed.ok) {
+    denied(deps, "redeem", redeemed.reason, REDEEM_REASONS);
+    return { uid, error: redeemed.reason === "unavailable" ? "temporarily_unavailable" : "access_denied" };
+  }
   const verdict = await verifyIdentityToken(redeemed.idToken, nonce, { config, keys: deps.keys, now: now(), audiences: [webClientId] });
-  if (!verdict.ok) return { uid, error: verdict.reason === "keys_unavailable" ? "temporarily_unavailable" : "access_denied" };
+  if (!verdict.ok) {
+    denied(deps, "token", verdict.reason, TOKEN_REASONS);
+    return { uid, error: verdict.reason === "keys_unavailable" ? "temporarily_unavailable" : "access_denied" };
+  }
   const accountId = await admit(deps.pool, verdict.sub, deps.allowedSubs);
   if (accountId === null) {
     deps.log("account refused");
@@ -99,7 +123,10 @@ async function outcome(deps: AppleReturnDeps, fields: Fields, uid: string, nonce
   }
   const blob = encryptToken(config.tokenKey, accountId, redeemed.refreshToken);
   // false: the account was deleted meanwhile; no ticket that names it.
-  if (!(await storeRefreshToken(deps.pool, accountId, blob, webClientId))) return { uid, error: "access_denied" };
+  if (!(await storeRefreshToken(deps.pool, accountId, blob, webClientId))) {
+    deps.log(`${DENIED}store_gone`);
+    return { uid, error: "access_denied" };
+  }
   return { uid, accountId };
 }
 

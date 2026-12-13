@@ -174,10 +174,16 @@ before(() => {
 });
 // The fixed events this file may print (AC-15 of S4b-2b): anything else, a lower-case error text too, fails.
 const EVENTS = ["oauth interaction refused", "oauth interaction store failed", "oauth server error", "oauth error",
-  "oauth return refused", "oauth return store failed", "listening", "migrated", "pool error", "pool end failed", "mcp close failed"];
+  "oauth return refused", "oauth return store failed", "listening", "migrated", "pool error", "pool end failed", "mcp close failed",
+  "oauth consent declined", "account refused"];
+// #307: a refusal of the Rückweg names one reason from closed lists only (no free text, no .+ or \w+ for reasons).
+const APPLE_ERRORS = ["invalid_request", "invalid_client", "invalid_grant", "unauthorized_client", "unsupported_grant_type", "invalid_scope"];
+const TOKEN_REASONS = ["malformed", "alg", "unknown_kid", "keys_unavailable", "signature", "iss", "aud", "expired", "iat", "nonce", "other"];
+const DENIED = new RegExp(`^oauth return denied: (apple_error=(user_cancelled_authorize|other)|no_web_client`
+  + `|redeem=(unavailable|apple:(${APPLE_ERRORS.join("|")})|apple_status|malformed_response|other)|token=(${TOKEN_REASONS.join("|")})|store_gone)$`);
 function fixedEvent(line: string): boolean {
   const event = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z (.+)$/.exec(line)?.[1];
-  return event !== undefined && (EVENTS.includes(event) || /^migrate failed, retrying \(\d+\/\d+\)$/.test(event));
+  return event !== undefined && (EVENTS.includes(event) || /^migrate failed, retrying \(\d+\/\d+\)$/.test(event) || DENIED.test(event));
 }
 after(() => {
   for (const undo of restore.reverse()) undo();
@@ -194,6 +200,14 @@ test("protokoll: pruefer laesst nur feste ereignisse durch", () => {
   assert.equal(fixedEvent(`${at} invalid input syntax for type uuid`), false, "freier Kleinbuchstabentext");
   assert.equal(fixedEvent(`${at} oauth interaction refused 4711`), false, "Ereignis mit Wert");
   assert.equal(fixedEvent("oauth interaction refused"), false, "ohne Zeit");
+  // #307 AC-13: the new lines only with a reason from the closed lists.
+  assert.equal(fixedEvent(`${at} oauth return denied: redeem=apple:invalid_client`), true);
+  assert.equal(fixedEvent(`${at} oauth consent declined`), true);
+  assert.equal(fixedEvent(`${at} account refused`), true);
+  assert.equal(fixedEvent(`${at} oauth return denied: redeem=apple:invalid_client 4711`), false, "Grund mit Wert");
+  assert.equal(fixedEvent(`${at} oauth return denied: token=`), false, "token ohne Grund");
+  assert.equal(fixedEvent(`${at} oauth return denied: frei erfunden`), false, "freier Grund");
+  assert.equal(fixedEvent(`${at} oauth consent declined 4711`), false, "Zustimmung mit Wert");
 });
 function remember(answer: Raw, at?: { uid?: string; cookie?: string }) {
   for (const value of [at?.uid, ...(at?.cookie ?? "").split("; ").map((pair) => pair.split("=")[1])]) if (value) secrets.add(value);
