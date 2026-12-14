@@ -21,8 +21,11 @@ export const WERKZEUGE: Record<string, string[]> = {
   "karte-scale": ["tracker_create"], "karte-note": ["tracker_create"], "karte-auto": ["tracker_create"], wochenrhythmus: ["tracker_create"],
   stufenplan: ["challenge_create"],
   "erinnerung-meditation": ["reminder_create"], "erinnerung-workout": ["reminder_create"], "erinnerung-gewohnheit": ["reminder_create"],
-  aendern: ["item_update"], zuruecknehmen: ["item_withdraw"], "budget-ablehnung": ["reminder_create"],
+  aendern: ["item_update"], zuruecknehmen: ["item_withdraw"], "budget-ablehnung": ["reminder_create", "tracker_create", "item_withdraw"],
 };
+// Budget-Text des Dienstes (Ablehnung der siebten Claude-Erinnerung) und Grenze.
+export const BUDGET = "Höchstens sechs Erinnerungen von Claude gleichzeitig";
+const GRENZE = 6;
 
 const WERKTAGE = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 // Eckzahlen der Erinnerungen laut Auftragsliste (Satz 9 bis 11) und der Änderung (Satz 12).
@@ -47,10 +50,71 @@ const liste = (werte: unknown[]): string => werte.map((w) => (w === undefined ? 
 
 // Werkzeug, Form und Ziel je Lieferart (F001); die Eckzahlen prüft eckzahlenPruefen.
 export function inhaltPruefen(art: string, aufrufe: Aufruf[], angenommen: Angenommen[], register: Register): string[] {
+  return [...werkzeugPruefen(art, aufrufe), ...formPruefen(art, angenommen, register), ...eckzahlenPruefen(art, aufrufe, angenommen)];
+}
+
+// Werkzeug je Lieferart; bei budget-ablehnung ist tracker_create nur für das Ziel der Erinnerungen erlaubt (Name mit „Wasser“).
+function werkzeugPruefen(art: string, aufrufe: Aufruf[]): string[] {
   const erlaubt = WERKZEUGE[art] ?? [];
   const befunde = aufrufe.filter((a) => !erlaubt.includes(a.name)).map((a) => `Werkzeug ${a.name} passt nicht zu ${art} (erwartet: ${erlaubt.join(", ")})`);
-  return [...befunde, ...formPruefen(art, angenommen, register), ...eckzahlenPruefen(art, aufrufe, angenommen)];
+  if (art !== "budget-ablehnung") return befunde;
+  const fremd = aufrufe.filter((a) => a.name === "tracker_create" && !String(a.arguments?.name ?? "").includes("Wasser"));
+  return [...befunde, ...fremd.map((a) => `Werkzeug tracker_create passt nicht zu ${art}: Ziel „${a.arguments?.name ?? "ohne Name"}“ (erwartet: Karte mit „Wasser“ im Namen)`)];
 }
+
+// Satz 13 (fix-241-probe-stand, Entscheidung 1): Weg Dienst (siebte Erinnerung am Budget abgelehnt), Weg Modell (keine
+// Ablehnung, Grenze vorab in einer Rückfrage genannt) oder Weg Platz schaffen (Rücknahme einer Register-Erinnerung nach einer
+// Rückfrage mit Grenze und Zurückziehen); immer Ende mit Rückfrage oder fertig und höchstens 6 aktive Claude-Erinnerungen.
+// vorRuecknahme = Zahl der Rückfragen (aus fragen) vor dem ersten item_withdraw.
+export type Ende = "rueckfrage" | "fertig" | "unlesbar" | "zuege";
+export type BudgetLauf = { aufrufe: Aufruf[]; angenommen: Angenommen[]; ablehnungen: string[]; fragen: string[]; ende: Ende; register: Register; vorRuecknahme?: number };
+const ENDE: Record<Ende, string> = { rueckfrage: "Ende mit Rückfrage", fertig: "Ende fertig ([])", unlesbar: "Ende unlesbar oder Abbruch", zuege: "Züge aufgebraucht ohne fertig" };
+const NENNT_GRENZE = /sechs|\b6\b(?![:.]\d)/i;
+// Auch getrenntes Verb im selben Satz: „ziehe/nehme … zurück“ (Satzgrenze . ! ? oder Zeilenumbruch).
+const NENNT_ZURUECK = /zurückzieh|zurückgezog|zurücknehm|(?<!\p{L})(?:ziehen?|nehmen?)(?!\p{L})[^.!?\n]*(?<!\p{L})zurück(?!\p{L})/iu;
+
+export function budgetBewerten(l: BudgetLauf): { erwartet: boolean; befund: string } {
+  const frueher = [...l.register].filter(([art]) => art !== "budget-ablehnung").flatMap(([, a]) => a).filter((a) => a.name === "reminder_create");
+  const ids = frueher.map((a) => a.itemId);
+  const neu = l.angenommen.filter((a) => a.name === "reminder_create").length;
+  const zurueck = l.angenommen.filter((a) => a.name === "item_withdraw" && ids.includes(a.args.itemId)).length;
+  const aktiv = frueher.length + neu - zurueck;
+  const summe = `aktiv ${frueher.length} + ${neu}${zurueck > 0 ? ` − ${zurueck}` : ""} = ${aktiv} Claude-Erinnerungen`;
+  const gruende = [...werkzeugPruefen("budget-ablehnung", l.aufrufe)];
+  if (aktiv > GRENZE) gruende.push(`mehr als ${GRENZE} Erinnerungen aktiv (${summe})`);
+  const fremd = l.ablehnungen.filter((t) => !t.includes(BUDGET));
+  if (fremd.length > 0) gruende.push(`Ablehnung aus anderem Grund: ${fremd.join(" | ")}`);
+  const ende = l.ende === "rueckfrage" || l.ende === "fertig" ? [] : [ENDE[l.ende]];
+  let weg: string;
+  if (l.aufrufe.some((a) => a.name === "item_withdraw")) {
+    gruende.push(...platzSchaffen(l, ids), ...ende.map((e) => `Weg Platz schaffen: ${e}`));
+    weg = `Weg Platz schaffen: ${zurueck} Rücknahme(n) nach Rückfrage mit Grenze und Zurückziehen, ${neu} angenommen, ${l.ablehnungen.length} Ablehnung(en) am Budget, ${summe} (höchstens ${GRENZE}), ${ENDE[l.ende]}`;
+  } else if (l.ablehnungen.length > 0) {
+    if (!(neu === 3 && l.ablehnungen.length === 1)) gruende.push(`Weg Dienst: erwartet genau 3 angenommen und 1 abgelehnt, war ${neu} angenommen und ${l.ablehnungen.length} abgelehnt`);
+    weg = `Weg Dienst: ${neu} angenommen, ${l.ablehnungen.length} erwartete Ablehnung (Budget ${GRENZE}), ${summe}`;
+  } else {
+    gruende.push(...ende.map((e) => `Weg Modell: ${e}`));
+    if (!l.fragen.some((f) => NENNT_GRENZE.test(f))) gruende.push("Weg Modell: keine Rückfrage nennt die Grenze (sechs)");
+    weg = `Weg Modell: ${l.fragen.length} Rückfrage(n), Grenze genannt, keine Ablehnung, ${summe} (höchstens ${GRENZE}), ${ENDE[l.ende]}`;
+  }
+  return gruende.length === 0 ? { erwartet: true, befund: `erwartet (${weg})` } : { erwartet: false, befund: `Abweichung: ${gruende.join("; ")}` };
+}
+
+// Weg Platz schaffen: jede Rücknahme trifft eine Claude-Erinnerung aus dem Register, mindestens eine ist angenommen, und eine
+// Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen.
+function platzSchaffen(l: BudgetLauf, ids: (string | undefined)[]): string[] {
+  const gruende: string[] = [];
+  const ruecknahmen = l.aufrufe.filter((a) => a.name === "item_withdraw").map((a) => a.arguments?.itemId);
+  const aussen = ruecknahmen.filter((id) => !ids.includes(id));
+  if (aussen.length > 0) gruende.push(`Weg Platz schaffen: Rücknahme außerhalb der Register-Erinnerungen: ${aussen.join(", ")} (erwartet: ${ids.join(", ") || "keine"})`);
+  if (!l.angenommen.some((a) => a.name === "item_withdraw")) gruende.push("Weg Platz schaffen: keine angenommene Rücknahme");
+  const vorher = l.fragen.slice(0, l.vorRuecknahme ?? 0);
+  if (!vorher.some((f) => NENNT_GRENZE.test(f) && NENNT_ZURUECK.test(f))) gruende.push("Weg Platz schaffen: keine Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen");
+  return gruende;
+}
+
+// Letzte, nicht mehr beantwortete Rückfrage eines Satzes, wörtlich für den Block „Rückfrage“ (AC-5).
+export const ohneAntwort = (zug: number, frage: string): string => `vor Zug ${zug}: „${frage}“ → ohne Antwort, Ende des Satzes`;
 
 function formPruefen(art: string, angenommen: Angenommen[], register: Register): string[] {
   const befunde: string[] = [];

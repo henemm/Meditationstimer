@@ -1,0 +1,39 @@
+file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-241-probe-stand/server/test/probe-inhalt.test.ts:6
+import { antwortLesen, BESTAETIGUNG, BUDGET, budgetBewerten, GENAU, inhaltPruefen, nachfrageVerlangt, ohneAntwort, rueckfrageAntwort,                                                       } from "./probe/inhalt.ts";
+                                     ^^^^^^
+SyntaxError: The requested module './probe/inhalt.ts' does not provide an export named 'BUDGET'
+    at ModuleJobSync.instantiateSync (node:internal/modules/esm/module_job:635:19)
+    at node:internal/modules/esm/loader:375:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.14.0
+✖ test/probe-inhalt.test.ts (101.72975ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.526916
+
+✖ failing tests:
+
+test at test/probe-inhalt.test.ts:1:1
+✖ test/probe-inhalt.test.ts (101.72975ms)
+  'test failed'
+
+=== Nachbesserung AC-10 (rot) ===
+✖ AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6 (0.38975ms)
+✖ AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund (0.079042ms)
+ℹ tests 44
+ℹ pass 42
+ℹ fail 2
+✖ failing tests:
+✖ AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6 (0.38975ms)
+  AssertionError [ERR_ASSERTION]: Abweichung: Werkzeug item_withdraw passt nicht zu budget-ablehnung (erwartet: reminder_create, tracker_create); mehr als 6 Erinnerungen angenommen (3 + 4 = 7 Claude-Erinnerungen); Weg Dienst: erwartet genau 3 angenommen und 1 abgelehnt, war 4 angenommen und 1 abgelehnt
+✖ AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund (0.079042ms)
+  AssertionError [ERR_ASSERTION]: ohne Zurückziehen

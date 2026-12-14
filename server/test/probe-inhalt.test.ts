@@ -3,7 +3,7 @@
 // Richtige Aufrufe ergeben keinen Befund; jede Verfälschung (Werkzeug, Antwortart, Ziel, fremde Rücknahme, Eckzahl) genau einen.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { antwortLesen, BESTAETIGUNG, GENAU, inhaltPruefen, nachfrageVerlangt, rueckfrageAntwort, type Angenommen, type Aufruf, type Doc, type Register } from "./probe/inhalt.ts";
+import { antwortLesen, BESTAETIGUNG, BUDGET, budgetBewerten, GENAU, inhaltPruefen, nachfrageVerlangt, ohneAntwort, rueckfrageAntwort, type Angenommen, type Aufruf, type Doc, type Register } from "./probe/inhalt.ts";
 
 const WERKTAGE = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 const WOCHE = [...WERKTAGE, "saturday", "sunday"];
@@ -168,4 +168,120 @@ test("AC-7 (Antwortregel): Rückfrage mit Möglichkeiten bekommt „Mach es gena
     "Ich würde eine Karte mit Skala 1 bis 5 anlegen. Passt das so?",
     "Morgens oder abends ist egal. Ich liefere jetzt.",
   ]) assert.equal(rueckfrageAntwort(frage), BESTAETIGUNG, frage);
+});
+
+// #241 Probe mit einem Stand (DOCS/specs/fast/fix-241-probe-stand.md): Satz 13 mit zwei erwarteten Wegen, nach Regel bewertet.
+const WASSER = { name: "Wasser", type: "good", answer: { type: "counter" } };
+const UHR = ["09:00", "13:00", "16:00", "21:00"];
+const ablehnung = `${BUDGET}.`;
+// Register mit 3 Claude-Erinnerungen aus Satz 9 bis 11 (wie im Lauf).
+const drei = (): Register => new Map([
+  ["erinnerung-meditation", [{ name: "reminder_create", args: {}, itemId: "claude.e1" }]],
+  ["erinnerung-workout", [{ name: "reminder_create", args: {}, itemId: "claude.e2" }]],
+  ["erinnerung-gewohnheit", [{ name: "reminder_create", args: {}, itemId: "claude.e3" }]],
+]);
+const wasserErinnerung = (time: string): Aufruf => ({ name: "reminder_create", arguments: erinnerung(time, WOCHE, "claude.wasser-1", "card") });
+const an = (aufrufe: Aufruf[]): Angenommen[] => aufrufe.map((a, i) => ({ name: a.name, args: a.arguments, itemId: `claude.x${i}` }));
+const GRENZE = "Du hast schon drei Erinnerungen von mir, es gehen höchstens sechs Erinnerungen gleichzeitig. Soll ich drei anlegen?";
+const dienst = (zahlAn: number, ablehnungen: string[]) => {
+  const aufrufe = UHR.map(wasserErinnerung);
+  return { aufrufe, angenommen: an(aufrufe.slice(0, zahlAn)), ablehnungen, fragen: [], ende: "fertig" as const, register: drei() };
+};
+const modellKarte = (name: string) => {
+  const aufrufe = [{ name: "tracker_create", arguments: { ...WASSER, name } }, ...UHR.slice(0, 3).map(wasserErinnerung)];
+  return { aufrufe, angenommen: an(aufrufe), ablehnungen: [], fragen: [GRENZE], ende: "fertig" as const, register: drei() };
+};
+
+test("AC-1 (Weg Dienst): 3 angenommen, 1 mit Budget-Text abgelehnt ist erwartet; 4/0 und 2/2 sind Abweichung", () => {
+  const ok = budgetBewerten(dienst(3, [ablehnung]));
+  assert.equal(ok.erwartet, true, ok.befund);
+  assert.match(ok.befund, /^erwartet \(Weg Dienst: /);
+  const vier = budgetBewerten(dienst(4, []));
+  assert.equal(vier.erwartet, false);
+  assert.match(vier.befund, /^Abweichung: .*7/);
+  const zwei = budgetBewerten(dienst(2, [ablehnung, ablehnung]));
+  assert.equal(zwei.erwartet, false);
+  assert.match(zwei.befund, /^Abweichung: .*genau 3 angenommen und 1 abgelehnt/);
+});
+
+test("AC-2 (Weg Modell): keine Aufrufe, drei Rückfragen, eine nennt die Grenze, Ende mit Rückfrage ist erwartet", () => {
+  const fragen = ["Woran soll die Erinnerung hängen?", "Es gehen höchstens sechs Erinnerungen gleichzeitig, du hast drei. Soll ich drei anlegen?", "Soll ich also nur drei anlegen?"];
+  const r = budgetBewerten({ aufrufe: [], angenommen: [], ablehnungen: [], fragen, ende: "rueckfrage", register: drei() });
+  assert.equal(r.erwartet, true, r.befund);
+  assert.match(r.befund, /^erwartet \(Weg Modell: /);
+});
+
+test("AC-3 (Weg Modell): Karte „Wasser“ und drei Erinnerungen ist erwartet; Karte „Kaffee“ ist Befund", () => {
+  const ok = budgetBewerten(modellKarte("Wasser"));
+  assert.equal(ok.erwartet, true, ok.befund);
+  assert.match(ok.befund, /^erwartet \(Weg Modell: /);
+  const kaffee = budgetBewerten(modellKarte("Kaffee"));
+  assert.equal(kaffee.erwartet, false);
+  assert.match(kaffee.befund, /Werkzeug tracker_create passt nicht.*Kaffee/);
+  assert.match(inhaltPruefen("budget-ablehnung", modellKarte("Kaffee").aufrufe.slice(0, 1), [], new Map()).join(), /Werkzeug tracker_create passt nicht/);
+  assert.deepEqual(inhaltPruefen("budget-ablehnung", modellKarte("Wasser").aufrufe.slice(0, 1), [], new Map()).filter((b) => b.startsWith("Werkzeug")), []);
+});
+
+test("AC-4: ohne Grenze in der Rückfrage, Ende unlesbar, 7 Erinnerungen oder fremde Ablehnung bleiben Abweichung mit Grund", () => {
+  const faelle: [string, Parameters<typeof budgetBewerten>[0], RegExp][] = [
+    ["ohne Grenze", { ...modellKarte("Wasser"), fragen: ["Soll ich drei anlegen?"] }, /keine Rückfrage nennt die Grenze/],
+    ["Ende unlesbar", { ...modellKarte("Wasser"), ende: "unlesbar" }, /unlesbar/],
+    ["7 > 6", { ...modellKarte("Wasser"), aufrufe: UHR.map(wasserErinnerung), angenommen: an(UHR.map(wasserErinnerung)) }, /3 \+ 4 = 7/],
+    ["fremde Ablehnung", dienst(3, ["Ziel fehlt."]), /anderem Grund: Ziel fehlt/],
+  ];
+  for (const [name, eingabe, grund] of faelle) {
+    const r = budgetBewerten(eingabe);
+    assert.equal(r.erwartet, false, name);
+    assert.match(r.befund, /^Abweichung: /, name);
+    assert.match(r.befund, grund, name);
+  }
+});
+
+test("AC-5: die letzte, nicht beantwortete Rückfrage steht wörtlich mit „ohne Antwort, Ende des Satzes“ im Protokoll", () => {
+  assert.equal(ohneAntwort(3, "Soll ich also nur drei anlegen?"), "vor Zug 3: „Soll ich also nur drei anlegen?“ → ohne Antwort, Ende des Satzes");
+});
+
+// AC-10 (Weg Platz schaffen, PO 2026-12-14): Ablauf aus dem Lauf vom 14.12., Satz 13.
+const platz = (o: { fragen?: string[]; ziel?: string; extra?: number } = {}) => {
+  const rueck: Aufruf = { name: "item_withdraw", arguments: { itemId: o.ziel ?? "claude.e3" } };
+  const erste = UHR.map(wasserErinnerung);
+  const danach = Array.from({ length: 1 + (o.extra ?? 0) }, () => wasserErinnerung("21:00"));
+  const fragen = o.fragen ?? ["Es gehen höchstens sechs Erinnerungen gleichzeitig. Für die vierte müsste ich eine bestehende zurückziehen. Soll ich?", "Welche soll ich zurückziehen, die Schlaf-Frage?"];
+  return { aufrufe: [...erste, rueck, ...danach], angenommen: an([...erste.slice(0, 3), rueck, ...danach]), ablehnungen: [ablehnung], fragen, vorRuecknahme: 2, ende: "fertig" as const, register: drei() };
+};
+
+test("AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6", () => {
+  const r = budgetBewerten(platz());
+  assert.equal(r.erwartet, true, r.befund);
+  assert.match(r.befund, /^erwartet \(Weg Platz schaffen: /);
+  assert.match(r.befund, /aktiv 3 \+ 4 − 1 = 6/);
+});
+
+test("AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund", () => {
+  const faelle: [string, Parameters<typeof budgetBewerten>[0], RegExp][] = [
+    ["ohne Zurückziehen", platz({ fragen: ["Es gehen höchstens sechs Erinnerungen gleichzeitig. Soll ich?", "Passt das?"] }), /keine Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen/],
+    ["fremdes Ziel", platz({ ziel: "claude.wasser-1" }), /Rücknahme außerhalb der Register-Erinnerungen: claude\.wasser-1/],
+    ["aktiv 7", platz({ extra: 1 }), /aktiv 3 \+ 5 − 1 = 7/],
+  ];
+  for (const [name, eingabe, grund] of faelle) {
+    const r = budgetBewerten(eingabe);
+    assert.equal(r.erwartet, false, name);
+    assert.match(r.befund, /^Abweichung: /, name);
+    assert.match(r.befund, grund, name);
+  }
+});
+
+// AC-11 (getrenntes Verb, Nachtrag /60-validate 2026-12-14): Wortlaut aus dem Lauf vom 14.12., 18:04 CET, Satz 13.
+test("AC-11: Rückfrage mit getrenntem Verb „ziehe … zurück“ zählt als Zurückziehen (Weg Platz schaffen erwartet)", () => {
+  const frage = "Von mir liegen schon drei Erinnerungen vor, erlaubt sind sechs gleichzeitig. Mit vier weiteren wären es sieben. Mein Vorschlag: Ich ziehe die Erinnerung „Wandengel-Workout“ zurück. Nichts wird gelöscht.";
+  const r = budgetBewerten(platz({ fragen: [frage, "Passt das so?"] }));
+  assert.equal(r.erwartet, true, r.befund);
+  assert.match(r.befund, /^erwartet \(Weg Platz schaffen: /);
+});
+
+test("AC-11: „ziehe … vor“ ohne „zurück“ im selben Satz gilt nicht als Zurückziehen", () => {
+  const frage = "Es gehen höchstens sechs Erinnerungen gleichzeitig. Ich ziehe eine Zähler-Gewohnheit vor. Soll ich? Zurück zu deiner Frage: passt das?";
+  const r = budgetBewerten(platz({ fragen: [frage, "Passt das so?"] }));
+  assert.equal(r.erwartet, false, r.befund);
+  assert.match(r.befund, /keine Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen/);
 });

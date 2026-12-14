@@ -17,13 +17,12 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { mcpHandler } from "../../src/mcp.ts";
 import { startKettendienst } from "../kettendienst.ts";
 import { fingerabdruck } from "./fingerabdruck.ts";
-import { antwortLesen, inhaltPruefen, nachfrageVerlangt, rueckfrageAntwort, type Angenommen, type Antwort, type Aufruf, type Doc, type Register } from "./inhalt.ts";
+import { antwortLesen, BUDGET, budgetBewerten, inhaltPruefen, nachfrageVerlangt, ohneAntwort, rueckfrageAntwort, type Angenommen, type Antwort, type Aufruf, type Doc, type Ende, type Register } from "./inhalt.ts";
 
 type Satz = { nr: string; satz: string; art: string; wirkung: string };
 type DienstAntwort = { status: number; isError: boolean; text: string; data: unknown };
 
 const KINDS = ["exercise", "program", "breath", "reminder", "challenge", "tracker"];
-const BUDGET = "Höchstens sechs Erinnerungen von Claude gleichzeitig";
 const versand = process.env.PROBE_VERSAND ?? "";
 const modell = process.env.PROBE_MODELL || "sonnet";
 
@@ -85,7 +84,7 @@ async function beschreibung(databaseUrl: string): Promise<{ werkzeuge: Doc[]; in
 
 
 const ZUEGE = 3;
-// Rückfragen zählen nicht als Zug; höchstens so viele je Satz, danach gilt die Antwort als unlesbar.
+// Rückfragen zählen nicht als Zug; höchstens so viele je Satz werden beantwortet, eine weitere beendet den Satz (Ende mit Rückfrage).
 const FRAGEN = 2;
 type Kontext = { werkzeuge: Doc[]; instructions: string; forms: string; catalog: string };
 
@@ -133,19 +132,23 @@ const zeit = () => {
 };
 const block = (s: string) => "\n\n```json\n" + s + "\n```";
 
-// Ergebnis eines Satzes über alle Züge.
+// Ergebnis eines Satzes über alle Züge; ende = wie der Satz endet, fragenText = Rückfragen wörtlich, vorRuecknahme = Zahl der
+// Rückfragen vor dem ersten item_withdraw (Bewertung Satz 13).
 type Lauf = {
   aufrufe: Aufruf[] | null; roh: string; zuege: string[]; fragen: string[]; ergebnisse: string[]; wirkungen: string[]; belege: string[];
   angenommene: Angenommen[]; angenommen: number; abgelehnt: number; budget: number; geliefert: number;
+  ende: Ende; fragenText: string[]; ablehnungen: string[]; vorRuecknahme?: number;
 };
 type Umgebung = { url: string; id: string; kontext: Kontext; bisher: { text: string } };
 
 async function aufrufSenden(satz: Satz, aufruf: Aufruf, u: Umgebung, l: Lauf): Promise<void> {
+  if (aufruf.name === "item_withdraw" && l.vorRuecknahme === undefined) l.vorRuecknahme = l.fragenText.length;
   const antwort = await werkzeug(u.url, u.id, aufruf);
   const data = (antwort.data ?? {}) as Doc;
   if (antwort.isError) {
     l.abgelehnt += 1;
     if (antwort.text.includes(BUDGET)) l.budget += 1;
+    l.ablehnungen.push(antwort.text);
     l.ergebnisse.push(`\`${aufruf.name}\` abgelehnt: ${antwort.text}`);
   } else {
     l.angenommen += 1;
@@ -169,11 +172,13 @@ async function aufrufSenden(satz: Satz, aufruf: Aufruf, u: Umgebung, l: Lauf): P
 }
 
 // Züge wie im Connector: nach jedem Zug sieht der Teilagent die Antworten und darf nachreichen ([] = fertig). Eine Rückfrage
-// (AC-7) beantwortet die Probe nach rueckfrageAntwort; sie zählt nicht als Zug.
+// (AC-7) beantwortet die Probe nach rueckfrageAntwort; sie zählt nicht als Zug. Die Rückfrage nach FRAGEN beantworteten beendet
+// den Satz und steht wörtlich mit „ohne Antwort, Ende des Satzes“ im Protokoll (fix-241-probe-stand, Entscheidung 2).
 async function satzSpielen(satz: Satz, u: Umgebung): Promise<Lauf> {
-  const l: Lauf = { aufrufe: null, roh: "", zuege: [], fragen: [], ergebnisse: [], wirkungen: [], belege: [], angenommene: [], angenommen: 0, abgelehnt: 0, budget: 0, geliefert: 0 };
+  const l: Lauf = { aufrufe: null, roh: "", zuege: [], fragen: [], ergebnisse: [], wirkungen: [], belege: [], angenommene: [], angenommen: 0, abgelehnt: 0, budget: 0, geliefert: 0, ende: "zuege", fragenText: [], ablehnungen: [] };
   for (let zug = 1; zug <= ZUEGE;) {
     const { antwort, roh } = await teilagent(auftrag(satz, u.kontext, u.bisher.text, zug), zug > 1);
+    if (antwort.art === "rueckfrage") l.fragenText.push(antwort.frage);
     if (antwort.art === "rueckfrage" && l.fragen.length < FRAGEN) {
       const gegeben = rueckfrageAntwort(antwort.frage);
       l.fragen.push(`vor Zug ${zug}: „${antwort.frage}“ → Antwort der Probe: „${gegeben}“`);
@@ -181,12 +186,20 @@ async function satzSpielen(satz: Satz, u: Umgebung): Promise<Lauf> {
       u.bisher.text += `- Satz ${satz.nr}: Rückfrage an Henning: ${antwort.frage} → Henning: ${gegeben}\n`;
       continue;
     }
+    if (antwort.art === "rueckfrage") {
+      l.ende = "rueckfrage";
+      l.fragen.push(ohneAntwort(zug, antwort.frage));
+      l.zuege.push(`Rückfrage vor Zug ${zug}, ohne Antwort, Ende des Satzes`);
+      if (l.aufrufe === null) l.roh = roh;
+      break;
+    }
     if (antwort.art !== "aufrufe") {
+      l.ende = "unlesbar";
       if (l.aufrufe === null) l.roh = roh;
       else l.zuege.push(`Zug ${zug}: kein lesbarer Aufruf (${roh.slice(0, 300)})`);
       break;
     }
-    if (antwort.aufrufe.length === 0) { l.zuege.push(`Zug ${zug}: fertig ([])`); break; }
+    if (antwort.aufrufe.length === 0) { l.ende = "fertig"; l.zuege.push(`Zug ${zug}: fertig ([])`); break; }
     l.zuege.push(`Zug ${zug}: ${antwort.aufrufe.map((a) => a.name).join(", ")}`);
     l.aufrufe = [...(l.aufrufe ?? []), ...antwort.aufrufe];
     for (const aufruf of antwort.aufrufe) await aufrufSenden(satz, aufruf, u, l);
@@ -195,16 +208,24 @@ async function satzSpielen(satz: Satz, u: Umgebung): Promise<Lauf> {
   return l;
 }
 
-// Bewertet einen Satz und schreibt seinen Block nach der Vorlage; ein Satz mit Rückfrage und richtigem Aufruf ist „wie erwartet“.
-function satzBlock(satz: Satz, l: Lauf, register: Register): { erwartet: boolean; zeilen: string[] } {
+// Bewertet einen Satz (ohne Satz 13); ein Satz mit Rückfrage und richtigem Aufruf ist „wie erwartet“.
+function bewerten(satz: Satz, l: Lauf, register: Register): { erwartet: boolean; befund: string } {
+  if (satz.art === "budget-ablehnung") {
+    const b = budgetBewerten({ aufrufe: l.aufrufe ?? [], angenommen: l.angenommene, ablehnungen: l.ablehnungen, fragen: l.fragenText, ende: l.ende, register, vorRuecknahme: l.vorRuecknahme });
+    return b.erwartet ? b : { erwartet: false, befund: `${b.befund}; erwartet war: ${satz.wirkung}` };
+  }
   const inhalt = l.aufrufe === null ? [] : inhaltPruefen(satz.art, l.aufrufe, l.angenommene, register);
-  const zahlen = l.aufrufe === null ? false
-    : satz.art === "budget-ablehnung" ? l.budget >= 1 && l.abgelehnt === l.budget
-    : l.abgelehnt === 0 && l.geliefert >= 1;
+  const zahlen = l.aufrufe === null ? false : l.abgelehnt === 0 && l.geliefert >= 1;
   const erwartet = zahlen && inhalt.length === 0;
   const befund = l.aufrufe === null ? "Abweichung: Der Teilagent hat keinen lesbaren Aufruf gebaut."
-    : erwartet ? (satz.art === "budget-ablehnung" ? `erwartet: ${l.angenommen} angenommen, ${l.budget} erwartete Ablehnung (Budget 6), kein Fehler` : "erwartet")
+    : erwartet ? "erwartet"
     : `Abweichung: ${[...(zahlen ? [] : [`${l.angenommen} angenommen (${l.geliefert} mit Lieferung oder Rücknahme), ${l.abgelehnt} abgelehnt`]), ...inhalt].join("; ")}; erwartet war: ${satz.wirkung}`;
+  return { erwartet, befund };
+}
+
+// Schreibt den Block eines Satzes nach der Vorlage.
+function satzBlock(satz: Satz, l: Lauf, register: Register): { erwartet: boolean; zeilen: string[] } {
+  const { erwartet, befund } = bewerten(satz, l, register);
   const rueckfrage = l.fragen.length === 0 ? "nein" : `ja (${l.fragen.join("; ")})`;
   return {
     erwartet,
