@@ -95,3 +95,6 @@ Neuer UI-Test auf frischem Simulator (`Scripts/uitest-neuer-simulator.sh`), ohne
 Schalter `isEnabled`, Antippen → Systemfrage → Erlauben → Schalter bleibt an; danach Claude-Erinnerung über
 `uitest-claude-apply` geliefert und in `reminder.diag.pending` angemeldet. Bestehende UI-Tests mit
 `uitest-reminders-list` bleiben gültig.
+
+### PO-Entscheidung (2026-12-14)
+Variante A gewählt (AskUserQuestion). B und C verworfen. Texte siehe Issue-Kommentar.
