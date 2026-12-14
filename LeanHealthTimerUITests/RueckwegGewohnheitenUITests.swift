@@ -180,8 +180,8 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertTrue(zeile.exists, "Zeile '\(name)' steht nicht in der Tracker-Liste", file: file, line: line)
         let knopf = zeile.descendants(matching: .any)["generic_\(symbol)"].firstMatch
         XCTAssertTrue(knopf.waitForExistence(timeout: 10), "generic_\(symbol) fehlt in der Zeile", file: file, line: line)
-        wischen = 0
-        while !knopf.isHittable, wischen < 5 { app.swipeUp(); wischen += 1 }
+        // #229 Runde 8: dosiert frei hinlegen (#262) statt isHittable direkt nach swipeUp (ungueltiger Aktivierungspunkt).
+        XCTAssertTrue(scrollTo(knopf), "generic_\(symbol) laesst sich nicht frei hinlegen", file: file, line: line)
         knopf.tap()
         app.dismissHealthSheetIfAny()
     }
@@ -365,8 +365,8 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         while !zeile.waitForExistence(timeout: wischen == 0 ? 20 : 2), wischen < 5 { app.swipeUp(); wischen += 1 }
         let knopf = zeile.buttons["plus.circle.fill"].firstMatch
         XCTAssertTrue(knopf.waitForExistence(timeout: 10), "Plus-Knopf fehlt in der Zeile '\(name)'", file: file, line: line)
-        wischen = 0
-        while !knopf.isHittable, wischen < 5 { app.swipeUp(); wischen += 1 }
+        // #229 Runde 8: dosiert frei hinlegen (#262) statt isHittable direkt nach swipeUp (ungueltiger Aktivierungspunkt).
+        XCTAssertTrue(scrollTo(knopf), "Plus-Knopf in der Zeile '\(name)' laesst sich nicht frei hinlegen", file: file, line: line)
         for _ in 0..<anzahl { knopf.tap() }
     }
 
