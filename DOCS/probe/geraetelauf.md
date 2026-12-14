@@ -25,13 +25,13 @@ Tech Lead (D14) – #267 D4“ an #267. Diese Punkte sind erwartete Ergebnisse b
 
 ## Vorbedingungen
 
-Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-14 17:35 CET auf Code dc975bd009ab3a70f621ecc377efec85ccbd2ce3 (ungesicherte Änderungen), mit D4 (27f2286); ohne Gerät und ohne
+Geprüft von `Scripts/probe-vorbedingungen.sh` am 2026-12-14 18:23 CET auf Code 58b80611861b1f1efe0480d291b15dbab722efaa (ungesicherte Änderungen), mit D4 (27f2286); ohne Gerät und ohne
 Hennings Konto, am Betrieb nur `GET /health` und `GET /oauth/auth` ohne Anmeldung. Ergebnis: alle erfüllt.
 
-- **Apple-Konto in Xcode:** vom Bau-Rechner MacBook Pro bestätigt (Quelle Tech Lead, Archiv 3.2.0 (5) zuletzt auf Stand 91970e00 gebaut am 2026-12-12 21:54 MEZ; Neubau auf Stand dc975bd0 vor dem Gerätelauf beim Tech Lead); lokal nicht geprüft
-- **Archiv für das Gerät:** vom Bau-Rechner MacBook Pro bestätigt (Quelle Tech Lead, Archiv 3.2.0 (5) zuletzt auf Stand 91970e00 gebaut am 2026-12-12 21:54 MEZ; Neubau auf Stand dc975bd0 vor dem Gerätelauf beim Tech Lead); kein lokales Archiv
+- **Apple-Konto in Xcode:** vom Bau-Rechner MacBook Pro bestätigt (Quelle Tech Lead, Archiv 3.2.0 (5) zuletzt auf Stand 91970e00 gebaut am 2026-12-12 21:54 MEZ; Neubau auf Stand 58b80611 vor dem Gerätelauf beim Tech Lead); lokal nicht geprüft
+- **Archiv für das Gerät:** vom Bau-Rechner MacBook Pro bestätigt (Quelle Tech Lead, Archiv 3.2.0 (5) zuletzt auf Stand 91970e00 gebaut am 2026-12-12 21:54 MEZ; Neubau auf Stand 58b80611 vor dem Gerätelauf beim Tech Lead); kein lokales Archiv
 - **Dienst im Betrieb:** `GET https://habits.henemm.com/health` → Status 200
-- **Anmeldung im Betrieb:** `GET https://habits.henemm.com/oauth/auth` ohne Konto → erfüllt: freier Port 49843 auf localhost und 127.0.0.1 → 303, vier Gegenproben → 400
+- **Anmeldung im Betrieb:** `GET https://habits.henemm.com/oauth/auth` ohne Konto → erfüllt: freier Port 59649 auf localhost und 127.0.0.1 → 303, vier Gegenproben → 400
 - **Anmeldung an der Verbindung:** beschrieben (Abschnitt „Anmeldung an der Verbindung“)
 
 ## Eingangsprüfung
