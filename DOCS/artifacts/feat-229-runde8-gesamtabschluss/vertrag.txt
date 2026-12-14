@@ -1,4 +1,4 @@
-Stand: 04c2775c 2026-12-14 13:58 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/test-vertrag.sh
+Stand: b247e845 2026-12-14 16:24 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/test-vertrag.sh
 ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
 ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
 ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
