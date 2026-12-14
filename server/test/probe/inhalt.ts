@@ -70,7 +70,8 @@ export type Ende = "rueckfrage" | "fertig" | "unlesbar" | "zuege";
 export type BudgetLauf = { aufrufe: Aufruf[]; angenommen: Angenommen[]; ablehnungen: string[]; fragen: string[]; ende: Ende; register: Register; vorRuecknahme?: number };
 const ENDE: Record<Ende, string> = { rueckfrage: "Ende mit Rückfrage", fertig: "Ende fertig ([])", unlesbar: "Ende unlesbar oder Abbruch", zuege: "Züge aufgebraucht ohne fertig" };
 const NENNT_GRENZE = /sechs|\b6\b(?![:.]\d)/i;
-const NENNT_ZURUECK = /zurückzieh|zurückgezog|zurücknehm/i;
+// Auch getrenntes Verb im selben Satz: „ziehe/nehme … zurück“ (Satzgrenze . ! ? oder Zeilenumbruch).
+const NENNT_ZURUECK = /zurückzieh|zurückgezog|zurücknehm|(?<!\p{L})(?:ziehen?|nehmen?)(?!\p{L})[^.!?\n]*(?<!\p{L})zurück(?!\p{L})/iu;
 
 export function budgetBewerten(l: BudgetLauf): { erwartet: boolean; befund: string } {
   const frueher = [...l.register].filter(([art]) => art !== "budget-ablehnung").flatMap(([, a]) => a).filter((a) => a.name === "reminder_create");
