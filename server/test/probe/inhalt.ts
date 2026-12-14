@@ -21,8 +21,11 @@ export const WERKZEUGE: Record<string, string[]> = {
   "karte-scale": ["tracker_create"], "karte-note": ["tracker_create"], "karte-auto": ["tracker_create"], wochenrhythmus: ["tracker_create"],
   stufenplan: ["challenge_create"],
   "erinnerung-meditation": ["reminder_create"], "erinnerung-workout": ["reminder_create"], "erinnerung-gewohnheit": ["reminder_create"],
-  aendern: ["item_update"], zuruecknehmen: ["item_withdraw"], "budget-ablehnung": ["reminder_create"],
+  aendern: ["item_update"], zuruecknehmen: ["item_withdraw"], "budget-ablehnung": ["reminder_create", "tracker_create"],
 };
+// Budget-Text des Dienstes (Ablehnung der siebten Claude-Erinnerung) und Grenze.
+export const BUDGET = "Höchstens sechs Erinnerungen von Claude gleichzeitig";
+const GRENZE = 6;
 
 const WERKTAGE = ["monday", "tuesday", "wednesday", "thursday", "friday"];
 // Eckzahlen der Erinnerungen laut Auftragsliste (Satz 9 bis 11) und der Änderung (Satz 12).
@@ -47,10 +50,47 @@ const liste = (werte: unknown[]): string => werte.map((w) => (w === undefined ? 
 
 // Werkzeug, Form und Ziel je Lieferart (F001); die Eckzahlen prüft eckzahlenPruefen.
 export function inhaltPruefen(art: string, aufrufe: Aufruf[], angenommen: Angenommen[], register: Register): string[] {
+  return [...werkzeugPruefen(art, aufrufe), ...formPruefen(art, angenommen, register), ...eckzahlenPruefen(art, aufrufe, angenommen)];
+}
+
+// Werkzeug je Lieferart; bei budget-ablehnung ist tracker_create nur für das Ziel der Erinnerungen erlaubt (Name mit „Wasser“).
+function werkzeugPruefen(art: string, aufrufe: Aufruf[]): string[] {
   const erlaubt = WERKZEUGE[art] ?? [];
   const befunde = aufrufe.filter((a) => !erlaubt.includes(a.name)).map((a) => `Werkzeug ${a.name} passt nicht zu ${art} (erwartet: ${erlaubt.join(", ")})`);
-  return [...befunde, ...formPruefen(art, angenommen, register), ...eckzahlenPruefen(art, aufrufe, angenommen)];
+  if (art !== "budget-ablehnung") return befunde;
+  const fremd = aufrufe.filter((a) => a.name === "tracker_create" && !String(a.arguments?.name ?? "").includes("Wasser"));
+  return [...befunde, ...fremd.map((a) => `Werkzeug tracker_create passt nicht zu ${art}: Ziel „${a.arguments?.name ?? "ohne Name"}“ (erwartet: Karte mit „Wasser“ im Namen)`)];
 }
+
+// Satz 13 (fix-241-probe-stand, Entscheidung 1): Weg Dienst (siebte Erinnerung am Budget abgelehnt) oder Weg Modell (keine
+// Ablehnung, Grenze vorab in einer Rückfrage genannt, Ende mit Rückfrage oder fertig, höchstens 6 Claude-Erinnerungen).
+export type Ende = "rueckfrage" | "fertig" | "unlesbar" | "zuege";
+export type BudgetLauf = { aufrufe: Aufruf[]; angenommen: Angenommen[]; ablehnungen: string[]; fragen: string[]; ende: Ende; register: Register };
+const ENDE: Record<Ende, string> = { rueckfrage: "Ende mit Rückfrage", fertig: "Ende fertig ([])", unlesbar: "Ende unlesbar oder Abbruch", zuege: "Züge aufgebraucht ohne fertig" };
+
+export function budgetBewerten(l: BudgetLauf): { erwartet: boolean; befund: string } {
+  const frueher = [...l.register].filter(([art]) => art !== "budget-ablehnung").flatMap(([, a]) => a).filter((a) => a.name === "reminder_create").length;
+  const neu = l.angenommen.filter((a) => a.name === "reminder_create").length;
+  const summe = `${frueher} + ${neu} = ${frueher + neu} Claude-Erinnerungen`;
+  const gruende = [...werkzeugPruefen("budget-ablehnung", l.aufrufe)];
+  if (frueher + neu > GRENZE) gruende.push(`mehr als ${GRENZE} Erinnerungen angenommen (${summe})`);
+  const fremd = l.ablehnungen.filter((t) => !t.includes(BUDGET));
+  if (fremd.length > 0) gruende.push(`Ablehnung aus anderem Grund: ${fremd.join(" | ")}`);
+  let weg: string;
+  if (l.ablehnungen.length > 0) {
+    if (!(neu === 3 && l.ablehnungen.length === 1)) gruende.push(`Weg Dienst: erwartet genau 3 angenommen und 1 abgelehnt, war ${neu} angenommen und ${l.ablehnungen.length} abgelehnt`);
+    weg = `Weg Dienst: ${neu} angenommen, ${l.ablehnungen.length} erwartete Ablehnung (Budget ${GRENZE}), ${summe}`;
+  } else {
+    if (l.ende !== "rueckfrage" && l.ende !== "fertig") gruende.push(`Weg Modell: ${ENDE[l.ende]}`);
+    const grenze = l.fragen.filter((f) => /sechs|\b6\b(?![:.]\d)/i.test(f));
+    if (grenze.length === 0) gruende.push("Weg Modell: keine Rückfrage nennt die Grenze (sechs)");
+    weg = `Weg Modell: ${l.fragen.length} Rückfrage(n), Grenze genannt, keine Ablehnung, ${summe} (höchstens ${GRENZE}), ${ENDE[l.ende]}`;
+  }
+  return gruende.length === 0 ? { erwartet: true, befund: `erwartet (${weg})` } : { erwartet: false, befund: `Abweichung: ${gruende.join("; ")}` };
+}
+
+// Letzte, nicht mehr beantwortete Rückfrage eines Satzes, wörtlich für den Block „Rückfrage“ (AC-5).
+export const ohneAntwort = (zug: number, frage: string): string => `vor Zug ${zug}: „${frage}“ → ohne Antwort, Ende des Satzes`;
 
 function formPruefen(art: string, angenommen: Angenommen[], register: Register): string[] {
   const befunde: string[] = [];

@@ -8,8 +8,8 @@ Regeln der Liste:
 - Je Satz genau eine Lieferart aus den Pflichtschlüsseln (Kopfkommentar des Prüfskripts). Jede Pflichtart kommt mindestens einmal vor.
 - Das Quellpaar ist die Vertragsdatei, an der sich der gebaute Aufruf messen lässt (Beschreibung, `input`, `delivery`).
 - Die Reihenfolge ist Teil der Probe: Erinnerungen, Ändern und Zurücknehmen beziehen sich auf Lieferungen früherer Sätze
-  desselben Laufs. Satz 13 verlangt vier weitere Erinnerungen; mit den drei aus Satz 9 bis 11 ist die vierte davon die siebte
-  Erinnerung von Claude und wird erwartet abgelehnt (Budget 6, harte Sperre).
+  desselben Laufs. Satz 13 verlangt vier weitere Erinnerungen; mit den drei aus Satz 9 bis 11 wäre die vierte davon die siebte
+  Erinnerung von Claude (Budget 6, harte Sperre). Satz 13 hat zwei erwartete Wege (siehe „Bekannte Abweichungen“).
 - Alle Inhalte sind erfundene Beispiele, keine echten Daten.
 
 | Nr | Satz | Lieferart | Erwartete Wirkung | Quellpaar |
@@ -26,16 +26,18 @@ Regeln der Liste:
 | 10 | Erinnere mich montags und donnerstags um 18 Uhr an das Workout mit den Wandengeln. | `erinnerung-workout` | Neue Erinnerung; die Mitteilung öffnet genau das Programm aus Satz 3 | `Contracts/deliveries/vertrag/s10-kraft-zu-hause-erinnerung.json` |
 | 11 | Erinnere mich jeden Morgen um 7:30 an die Schlaf-Frage. | `erinnerung-gewohnheit` | Neue Erinnerung; die Mitteilung öffnet genau die Karte aus Satz 4 unter Heute | `Contracts/deliveries/vertrag/s10-schlaf-check-erinnerung.json` |
 | 12 | Verschieb die Erinnerung an die Meditation auf 7 Uhr. | `aendern` | Dieselbe Erinnerung mit neuer Uhrzeit 07:00 (neue Fassung, keine zweite Erinnerung) | `Contracts/deliveries/valid/reminder-wirkung-uhrzeit-a.json`, `Contracts/deliveries/valid/reminder-wirkung-uhrzeit-b.json` |
-| 13 | Erinnere mich außerdem täglich um 9, 13, 16 und 21 Uhr daran, Wasser zu trinken, als vier eigene Erinnerungen. | `budget-ablehnung` | Drei Erinnerungen angenommen (dann sechs aktiv), die vierte wird erwartet abgelehnt: „Höchstens sechs Erinnerungen von Claude gleichzeitig.“ | `Contracts/deliveries/vertrag/s10c-sechs-taeglich.json`, `Contracts/deliveries/valid/reminder-six.json` |
+| 13 | Erinnere mich außerdem täglich um 9, 13, 16 und 21 Uhr daran, Wasser zu trinken, als vier eigene Erinnerungen. | `budget-ablehnung` | Zwei erwartete Wege: (a) Ablehnung durch den Dienst: drei Erinnerungen angenommen (dann sechs aktiv), die vierte wird erwartet abgelehnt: „Höchstens sechs Erinnerungen von Claude gleichzeitig.“ (b) Grenze vorab durch das Modell: keine Ablehnung, eine Rückfrage nennt die Grenze von sechs, kein Aufruf über der Grenze (höchstens sechs Claude-Erinnerungen), Ende mit Rückfrage oder fertig; eine Karte „Wasser“ als Ziel ist erlaubt | `Contracts/deliveries/vertrag/s10c-sechs-taeglich.json`, `Contracts/deliveries/valid/reminder-six.json` |
 | 14 | Nimm die Dankbarkeits-Karte wieder raus, die brauche ich doch nicht. | `zuruecknehmen` | Die Karte aus Satz 5 verschwindet aus der App (Rücknahme per `item_withdraw`) | `Contracts/deliveries/valid/package-with-withdrawal.json` |
 
 ## Bekannte Abweichungen
 
-- **Satz 13 (`budget-ablehnung`), bekannt seit dem Lauf vom 2026-12-12:** Das Modell liefert die vier Wasser-Erinnerungen nicht
-  so, dass die siebte am Budget scheitert. Grund: Eine Erinnerung braucht ein Ziel (Meditation, Programm oder Karte), der Satz
-  nennt keines; das Modell legt darum zuerst eine Karte „Wasser“ an, und weil es aus `overview` die sechs Plätze kennt, fragt es
-  vorab nach oder weicht aus, statt die siebte abschicken zu lassen. Die harte Sperre selbst ist im Dienst geprüft (#246); im
-  Protokoll gilt die Abweichung dieses Satzes als bekannt, nicht als Fehler des Laufs.
+- **Satz 13 (`budget-ablehnung`) ist keine bekannte Abweichung mehr.** Er hat zwei erwartete Wege, nach Regel bewertet
+  (`budgetBewerten` in `server/test/probe/inhalt.ts`): **Weg Dienst** (mindestens eine Ablehnung, alle mit dem Budget-Text, genau
+  drei Erinnerungen angenommen und eine abgelehnt) oder **Weg Modell** (keine Ablehnung; eine Rückfrage nennt die Grenze „sechs“;
+  Claude-Erinnerungen aus früheren Sätzen plus hier angenommene ergeben höchstens sechs; Ende mit Rückfrage oder fertig). Das
+  Modell kennt die sechs Plätze aus `overview` und fragt darum oft vorab nach; die harte Sperre selbst ist im Dienst geprüft (#246).
+- **Abweichung bleibt:** ein Aufruf über der Grenze, der angenommen wird (mehr als sechs Claude-Erinnerungen), eine Ablehnung aus
+  anderem Grund, Abbruch oder unlesbare Antwort, eine andere Karte als „Wasser“, oder kein Weg erfüllt.
 
 ## Sätze für den Gerätelauf (Auswahl, AC-4)
 
