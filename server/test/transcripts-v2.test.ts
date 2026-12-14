@@ -202,3 +202,16 @@ test("Kalenderdatum: deliveredAt am 30. Februar an einem Claude-Baustein wird in
   block.deliveredAt = "2026-02-30T18:00:00Z";
   rejected(checkTranscript(bad), "deliveredAt 30. Februar");
 });
+
+// #302 AC-9 (Absicherung, der Dienst ändert sich nicht): Eine abgelehnte Erinnerung (doppelte Kennung) blockiert die ganze Abschrift;
+// dieselbe Abschrift ohne `reminders` wird angenommen. Das ist die Grundlage der dritten Stufe der Nachsendung in der App.
+test("#302 Absicherung: doppelte Erinnerungskennung lehnt die Abschrift ab, ohne reminders wird sie angenommen", () => {
+  const reminder = {
+    id: "claude.abend-sitzen", title: "Abends", message: "Zehn Minuten.", time: "20:30", weekdays: ["monday"],
+    lookbackHours: 12, enabled: true, target: { type: "meditation" }, origin: "claude", revision: 1,
+  };
+  const withDuplicate = doc(2, "2026-12-14T10:00:00Z", { reminders: [reminder, { ...reminder }] });
+  rejected(checkTranscript(withDuplicate), "doppelte Erinnerungskennung");
+  const { reminders: _dropped, ...without } = withDuplicate;
+  assert.equal(checkTranscript(without), undefined, "ohne reminders wird sie angenommen");
+});
