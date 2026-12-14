@@ -67,6 +67,9 @@ Stand: `erfüllt`, `Issue #N` (Verbleib in einem anderen Issue) oder `verworfen:
 | AC-51 | erfüllt | Poster-Speicher vor jedem Lauf: Runde 5 ([Kommentar 7649222139](https://github.com/henemm/Meditationstimer/issues/229#issuecomment-7649222139)), `Scripts/lib/poster-speicher.sh`, `test-229-5-poster.sh`; doppelte Prüfung `simulator_speicher` in Runde 8 entfernt (Abschnitt 8.3); `test-229-5-poster.sh` grün in `release-alle.txt` |
 | AC-52 | erfüllt | Kommentar [Kommentar 7602731200](https://github.com/henemm/Meditationstimer/issues/229#issuecomment-7602731200): alle `Tests/release/*.sh` grün oder entfernt, Sammelaufruf `Tests/release/alle.sh` (`release-alle.txt`). Neun alte Umfangsskripte entfernt (`test-175`, `-177`, `-178`, `-213`, `-229-0`, `-229-3`, `-233`, `-238`, `-243-umfang.sh`), weil sie nur den Unterschied gegen `origin/main` verglichen und am Endstand nichts mehr prüfen konnten. Ausnahme: `test-241-probe.sh` bleibt rot, Verbleib #241 ([#241 Kommentar 7666285062](https://github.com/henemm/Meditationstimer/issues/241#issuecomment-7666285062)) |
 
+
+> Hinweis zu Ständen: Die Protokolle nennen die Commits zur Laufzeit (`7dbefc63`, `46b3fb5d`, `04c2775c`). Der Zweig wurde danach zweimal auf den Hauptstand umgesetzt (#309, #308/#310/#312, #313); diese Hashes sind darum keine Vorfahren des Endstands mehr. Inhaltlich sind App-, Test-, Skript- und Server-Pfade zwischen `04c2775c` und dem Endstand gleich; geändert haben sich danach nur Dokumentation, Protokolle, das Abschluss-Prüfskript und `DOCS/vertrag/kettenprobe-tabelle.md`. Zeile 1 einiger Protokolle vermerkt, dass der Lauf-Arbeitsbaum von früheren Kettenprobe-Läufen überschriebene, versionierte Protokolle unter `DOCS/artifacts/s13-kettenprobe-230` enthielt (`kettenprobe.sh` schreibt dorthin); Code und Tests waren unverändert.
+
 ## 2. D1 bis D14 je Bereich
 
 Bedeutung (Epic #160, „Definition of Done für jeden Schritt“, verbindlich seit 2026-12-06):
@@ -415,7 +418,7 @@ Alle Korrekturen sind reiner Testcode (`46b3fb5d`: 5 Dateien, +45/−25 Zeilen; 
 | Unit `LeanHealthTimerTests` (Stand `04c2775c`) | 1421 Tests, 1 übersprungen (Fixture-Generator), 0 Fehler | `DOCS/artifacts/feat-229-runde8-gesamtabschluss/unit-suite.txt` |
 | Dienst `server/` (`node --test`, Postgres nur TCP, Stand `04c2775c`) | 1633 bestanden, 0 Fehler, 0 übersprungen, 0 todo | `DOCS/artifacts/feat-229-runde8-gesamtabschluss/dienst-tests.txt` |
 | Vertrag `Scripts/test-vertrag.sh` (Stand `04c2775c`) | 8 von 8 Prüfungen | `DOCS/artifacts/feat-229-runde8-gesamtabschluss/vertrag.txt` |
-| `Tests/release/alle.sh` (Stand `b247e845`) | 13 Skripte, 12 grün; rot nur `test-241-probe.sh` (Verbleib #241: Stand-Prüfung wird mit jedem Code-Commit nach dem Probe-Stand rot) | `DOCS/artifacts/feat-229-runde8-gesamtabschluss/release-alle.txt` |
+| `Tests/release/alle.sh` (Stand `b247e845`) | 13 Skripte, 12 grün; rot nur `test-241-probe.sh` (Verbleib #241: AC-9 von #241 meldet „kein einheitlicher Stand“, weil die Stand-Zeile in `DOCS/probe/protokoll-lokal.md` 17963505 nennt, die Vorbedingungen in `DOCS/probe/geraetelauf.md` aber 91970e00; `DOCS/probe/` ist in Runde 8 unverändert, die Vorbedingungen sind im Rahmen von #241 neu zu erzeugen) | `DOCS/artifacts/feat-229-runde8-gesamtabschluss/release-alle.txt` |
 
 ## 7. AC-11: Gegenprobe ohne feste Uhr
 
