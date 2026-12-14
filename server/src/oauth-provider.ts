@@ -129,6 +129,15 @@ export function createProvider(options: ProviderOptions): Provider {
   const handle = options.interaction ?? productInteraction;
   // The interaction writes to the raw response; a throw goes to Koa (status text only, "error" event, no value).
   provider.use(async (ctx, next) => {
+    // #307: Claude Code and Inspector send no scope; without one the grant stays empty (access_denied). Only a plain
+    // GET on exactly the authorization path with a missing or blank scope gets "habits"; a given list stays as sent.
+    if (ctx.method === "GET" && ctx.path === ROUTES.authorization) {
+      const params = new URLSearchParams(ctx.querystring);
+      if (params.getAll("scope").every((scope) => scope.trim() === "")) {
+        params.set("scope", "habits");
+        ctx.querystring = params.toString();
+      }
+    }
     // Apple's way back (S4b-2a): exactly this path, only with a handler; without one the issuer's 404 stays.
     if (ctx.path === RETURN_PATH && options.appleReturn !== undefined) {
       ctx.respond = false;
