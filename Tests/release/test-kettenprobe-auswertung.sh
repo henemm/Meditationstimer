@@ -154,50 +154,27 @@ aufraeumen_ist() {
 }
 aufraeumen_ist; check "Sperren und Prozesse sind nach jeder Fahrt frei, der Exit-Code bleibt" $? "Reste nach der Fahrt"
 
-# --- #262 AC-28: Hintergrundbild-Speicher des Simulators. xcrun und du sind Attrappen, kein echter Simulator wird angefasst. ---
-# speicher_ist <name> <größe in KB, leer = Ordner fehlt> <erwarteter Exit> <erwartete Aufrufe von xcrun> <erwarteter Text> [<Exit von erase>]
-speicher_ist() {
-  local heim="$TMP/heim" ordner out ist aufrufe
-  ordner="$heim/Library/Developer/CoreSimulator/Devices/PRUEF-UDID/data/Library/Application Support/PRBPosterExtensionDataStore"
-  rm -rf "$heim"; [ -z "$2" ] || mkdir -p "$ordner"
-  : >"$TMP/xcrun"; : >"$TMP/du"
-  out=$(
-    HOME="$heim"; KB="$2"; ERASE="${6:-0}"
-    xcrun() { echo "$*" >>"$TMP/xcrun"; [ "$2" != erase ] || return "$ERASE"; }
-    du() { echo "$*" >>"$TMP/du"; printf '%s\t%s\n' "$KB" "$ordner"; }
-    simulator_speicher PRUEF-UDID 2>&1
-  ); ist=$?
-  aufrufe=$(tr '\n' ';' <"$TMP/xcrun")
-  [ "$ist" -eq "$3" ] && [ "$aufrufe" = "$4" ]; check "Simulator-Speicher, $1" $? "Exit $ist, xcrun: „${aufrufe}“, Ausgabe: $out"
-  if [ -z "$5" ]; then [ -z "$out" ]; else printf '%s' "$out" | grep -qF -- "$5"; fi
-  check "Simulator-Speicher, $1: Meldung" $? "„${5}“ erwartet, Ausgabe: $out"
-  [ -z "$2" ] || grep -qF "$ordner" "$TMP/du"; check "Simulator-Speicher, $1: gemessen wird der richtige Ordner" $? "$(cat "$TMP/du")"
-}
-LEEREN="simctl shutdown PRUEF-UDID;simctl erase PRUEF-UDID;"
-speicher_ist "knapp unter 2 GB bleibt" 2097151 0 "" ""
-speicher_ist "ab 2 GB wird geleert" 2097152 0 "$LEEREN" "Simulator geleert"
-speicher_ist "7,8 GB werden geleert" 8178892 0 "$LEEREN" "7987 MB"
-speicher_ist "ohne Ordner geschieht nichts" "" 0 "" ""
-speicher_ist "misslungenes Leeren bricht ab" 2097152 1 "$LEEREN" "lässt sich nicht leeren" 149
-out=$(xcrun() { echo "$*"; }; simulator_speicher "" 2>&1); [ $? -ne 0 ] && ! printf '%s' "$out" | grep -q simctl
-check "Simulator-Speicher, ohne Kennung wird nie geleert" $? "$out"
+# --- #262 AC-28, #229 Runde 8 AC-12: Speicherprüfung vor jeder Klasse genau einmal über poster_speicher_pruefen
+# (lib/poster-speicher.sh, Grenze POSTER_GRENZE_KB, eigene Fälle in test-229-5-poster.sh); simulator_speicher ist entfallen.
+type simulator_speicher >/dev/null 2>&1; [ $? -ne 0 ]; check "simulator_speicher gibt es nicht mehr (AC-12)" $? "noch definiert"
 
-# In der Fahrt: erst die Sperren, dann der Speicher, dann der Dienst; scheitert das Leeren, startet nichts.
-# reihenfolge <Exit von simulator_speicher> <erwartete Schritte>
+# In der Fahrt: erst die Sperren, dann der Poster-Speicher, dann der Dienst; scheitert die Prüfung, startet nichts.
+# reihenfolge <Exit von poster_speicher_pruefen> <Anzahl Klassen> <erwartete Schritte>
 reihenfolge() {
   local ist
   : >"$TMP/schritte"
   ( cd "$TMP" || exit 9
     simulator_id() { echo PRUEF-UDID; }
     sperren_nehmen() { echo sperren >>"$TMP/schritte"; }
-    simulator_speicher() { echo "speicher $1" >>"$TMP/schritte"; return "$SPEICHER"; }
+    poster_speicher_pruefen() { echo "poster $1" >>"$TMP/schritte"; return "$SPEICHER"; }
     dienst_starten() { echo dienst >>"$TMP/schritte"; return 1; }
-    SPEICHER="$1"; fahrt_ablauf A/ ) >/dev/null 2>&1; ist=$?
-  [ "$ist" -eq 2 ] && [ "$(tr '\n' ';' <"$TMP/schritte")" = "$2" ]
-  check "Fahrt bei Speicher-Exit $1: $2" $? "Exit $ist, Schritte: $(tr '\n' ';' <"$TMP/schritte")"
+    SPEICHER="$1"; i=0; e=9; while [ "$i" -lt "$2" ]; do fahrt_ablauf A/; e=$?; i=$((i + 1)); done; exit "$e" ) >/dev/null 2>&1; ist=$?
+  [ "$ist" -eq 2 ] && [ "$(tr '\n' ';' <"$TMP/schritte")" = "$3" ]
+  check "Fahrt bei Poster-Exit $1, $2 Klasse(n): $3" $? "Exit $ist, Schritte: $(tr '\n' ';' <"$TMP/schritte")"
 }
-reihenfolge 0 "sperren;speicher PRUEF-UDID;dienst;"
-reihenfolge 1 "sperren;speicher PRUEF-UDID;"
+reihenfolge 0 1 "sperren;poster PRUEF-UDID;dienst;"
+reihenfolge 1 1 "sperren;poster PRUEF-UDID;"
+reihenfolge 0 2 "sperren;poster PRUEF-UDID;dienst;sperren;poster PRUEF-UDID;dienst;"
 
 # --- #262 N3: Gegenprobe. Dort ist eine rote Probe das Ziel, eine grüne braucht in der Tabelle einen Grund. ---
 G="KettenprobeWorkoutUITests"

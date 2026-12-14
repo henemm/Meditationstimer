@@ -1,0 +1,15 @@
+Stand: 46b3fb5d 2026-12-14 12:35 CET Arbeitsbaum ohne Code- oder Teständerung (35 von früheren Kettenprobe-Läufen überschriebene Protokolle unter DOCS/artifacts/s13-kettenprobe-230), Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/, SIMULATOR_NAME=feat229-runde8
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 828140 KB, unter Grenze (1048576 KB)
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:56378, höchstens 90 Minuten, Stand: 46b3fb5d
+./Scripts/kettenprobe.sh: child setpgid (31602 to 31602): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (52026 to 52026): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (60145 to 60145): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (8189 to 8189): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (91421 to 91421): Operation not permitted
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:369: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAntwortUndSo
+Executed 12 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Video verkleinert: 994 MB → 18 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+--- Exit 1

@@ -30,7 +30,10 @@ enum AppClock {
                                                         environment: ProcessInfo.processInfo.environment,
                                                         realNow: Date())
 
-    nonisolated static var now: Date { Date().addingTimeInterval(startOffset) }
+    /// Reine Rechnung der App-Uhr (#229 Runde 8, AC-9): echte Zeit plus Versatz aus dem Start.
+    nonisolated static func now(realNow: Date, offset: TimeInterval) -> Date { realNow.addingTimeInterval(offset) }
+
+    nonisolated static var now: Date { now(realNow: Date(), offset: startOffset) }
 }
 
 extension View {

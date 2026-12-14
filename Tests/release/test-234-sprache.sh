@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prüfskript für #234 (S12 Schnitt 2, Wirkungsnachweis Workout), D9: Workout-UI-Tests ohne erzwungene Sprache und ohne
 # Textsuche. Spec: DOCS/specs/fast/feat-234-wirkungsnachweis-workout.md, Abschnitt 8 ("Automatischer Nachweis für D9").
-# Muster: Tests/release/test-178-umfang.sh.
+# Muster: Tests/release/test-229-7-feste-uhr.sh (test-178-umfang.sh ist seit #229 Runde 8 entfernt).
 #
 # Scheitert, wenn in den geprüften UI-Testdateien
 #   (a) `-AppleLanguages` oder `-AppleLocale` vorkommt,

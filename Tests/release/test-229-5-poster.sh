@@ -161,6 +161,11 @@ ohne_kommentar "$K" | grep -q 'SIMULATOR_NAME'; check "Quelltext: $K nutzt SIMUL
 ohne_kommentar "$K" | grep -qE '(\.|source) .*lib/poster-speicher\.sh'; check "Quelltext: $K bindet lib/poster-speicher.sh ein" $? "fehlt"
 aufrufe=$(ohne_kommentar "$K" | grep -c 'poster_speicher_pruefen')
 [ "$aufrufe" -eq 1 ]; check "Quelltext: $K ruft poster_speicher_pruefen genau einmal" $? "$aufrufe Aufrufe"
+# #229 Runde 8 (AC-12): eine Speicherprüfung je Klasse, nur poster_speicher_pruefen; die alte 2-GB-Prüfung kommt nie zurück.
+! ohne_kommentar "$K" | grep -q 'simulator_speicher'; check "Quelltext: $K ohne simulator_speicher (zusammengelegt, AC-12)" $? \
+  "steht da: $(ohne_kommentar "$K" | grep 'simulator_speicher' | head -2)"
+! ohne_kommentar "$K" | grep -q 'SPEICHER_GRENZE_KB'; check "Quelltext: $K ohne SPEICHER_GRENZE_KB (Grenze nur POSTER_GRENZE_KB)" $? "steht noch da"
+! ohne_kommentar "$K" | grep -q 'poster_geprueft'; check "Quelltext: $K prüft vor jeder Klasse, nicht nur vor der ersten" $? "poster_geprueft steht noch da"
 aufruf=$(ohne_kommentar "$K" | grep 'poster_speicher_pruefen' | head -1 | cut -d: -f1)
 lauf=$(ohne_kommentar "$K" | grep -F 'Scripts/run-uitests.sh "' | head -1 | cut -d: -f1)
 [ -n "$aufruf" ] && [ -n "$lauf" ] && [ "$aufruf" -lt "$lauf" ]

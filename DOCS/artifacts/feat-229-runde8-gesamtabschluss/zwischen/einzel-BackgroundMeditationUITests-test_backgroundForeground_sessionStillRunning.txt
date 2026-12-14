@@ -1,0 +1,60 @@
+Stand: 156d33c5 2026-12-13 21:10:05 +0100 (Arbeitsbaum mit Änderungen)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: BackgroundMeditationUITests/test_backgroundForeground_sessionStillRunning
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 750440 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 20:10:12 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 20:10:12 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 20:10:12 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 20:10:13 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-13 20:10:14 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 26 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' started.
+2026-12-13 21:10:58.765 xcodebuild[30362:198963172] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' passed (85.849 seconds).
+Test Suite 'BackgroundMeditationUITests' passed at 2026-12-13 21:12:24.034.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 21:12:24.035.
+Test Suite 'Selected tests' passed at 2026-12-13 21:12:24.035.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- aus /tmp/xcuitest_output.log:
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.849 (85.851) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.849 (85.852) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.849 (85.852) seconds
+Exit 0
+xcresult: /Users/hem/Library/Developer/Xcode/DerivedData/Meditationstimer-afqnkdwoydrzgnbubskyfslfmpit/Logs/Test/Test-Lean Health Timer-2026.12.13_21-10-42-+0100.xcresult

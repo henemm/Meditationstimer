@@ -1,0 +1,81 @@
+Stand: 88bf1275 2026-12-13 05:39:06 +0100 (Arbeitsbaum mit Änderungen)
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: HabitStripUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 188720 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 04:39:12 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 04:39:12 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 04:39:12 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 04:39:13 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 04:39:14 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 38 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' started.
+2026-12-13 05:40:10.653 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:40:18.669 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:42:07.670 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_dayTap_stillOpensDetailSheet_withSelection]' passed (123.644 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' started.
+2026-12-13 05:42:13.855 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:42:19.736 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:44:02.641 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOff_noStrip]' passed (114.869 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' started.
+2026-12-13 05:44:08.714 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:44:14.626 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:44:43.773 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:46:40.940 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_switchOn_cardVisible]' passed (158.466 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' started.
+2026-12-13 05:46:47.193 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:46:53.207 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:48:41.239 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCard_marksDayWithEntry_notOtherDay]' passed (120.294 seconds).
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' started.
+2026-12-13 05:48:47.474 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:48:53.509 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:49:22.774 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 05:51:23.008 xcodebuild[49706:190361583] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.HabitStripUITests test_tapCardAgain_removesMarking]' passed (161.672 seconds).
+Test Suite 'HabitStripUITests' passed at 2026-12-13 05:51:29.125.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 05:51:29.126.
+Test Suite 'Selected tests' passed at 2026-12-13 05:51:29.126.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- aus /tmp/xcuitest_output.log:
+	 Executed 5 tests, with 0 failures (0 unexpected) in 678.945 (678.951) seconds
+Exit 0

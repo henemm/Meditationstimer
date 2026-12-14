@@ -1,0 +1,20 @@
+PASS: AC-1 Build-Nummer 5 in allen 12 Konfigurationen
+PASS: AC-1 Marketing-Version der App 3.2.0 (oder dokumentiert 3.2.1)
+PASS: AC-2 ITSAppUsesNonExemptEncryption = false
+PASS: AC-3 ExportOptions ist gültige plist
+PASS: AC-3 ExportOptions method = app-store-connect
+PASS: AC-3 ExportOptions destination = upload
+PASS: AC-3 ExportOptions teamID = XK87E2B3VR
+PASS: AC-3 ExportOptions signingStyle = automatic
+PASS: AC-3 Upload-Skript ausführbar
+PASS: AC-3 Upload-Skript besteht bash -n
+PASS: AC-3 Upload-Skript bricht bei Fehlern ab (set -e)
+PASS: AC-3 Schema "Lean Health Timer"
+PASS: AC-3 Konfiguration Release
+PASS: AC-3 Ziel generic/platform=iOS
+PASS: AC-3 -allowProvisioningUpdates
+PASS: AC-3 archiviert
+PASS: AC-3 exportiert/lädt hoch (-exportArchive)
+PASS: AC-3 nutzt ExportOptions-testflight.plist
+---
+Executed 18 checks, 18 passed, 0 failed

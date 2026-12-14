@@ -1,0 +1,78 @@
+Stand: 7dbefc63 2026-12-13 16:38 CET sauberer Arbeitsbaum (0 Änderungen), Klasse MeditationSatzUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: MeditationSatzUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 678956 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 15:38:32 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-13 15:38:33 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 15:38:33 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 15:38:33 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 15:38:34 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 28 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' started.
+2026-12-13 16:39:21.809 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:39:49.721 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:40:31.621 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' passed (120.191 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' started.
+2026-12-13 16:41:21.449 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:42:24.052 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' passed (113.948 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' started.
+2026-12-13 16:43:15.384 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:44:17.470 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' passed (113.643 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' started.
+2026-12-13 16:45:09.024 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:46:10.039 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:47:11.419 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' passed (168.478 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' started.
+2026-12-13 16:47:57.504 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 16:49:21.470 xcodebuild[32177:197220267] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' passed (136.441 seconds).
+Test Suite 'MeditationSatzUITests' passed at 2026-12-13 16:50:13.918.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 16:50:13.923.
+Test Suite 'Selected tests' passed at 2026-12-13 16:50:13.923.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' passed (120.191 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' passed (113.948 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' passed (113.643 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' passed (168.478 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' passed (136.441 seconds).
+Executed 5 tests, with 0 failures

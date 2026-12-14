@@ -52,6 +52,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `zusatz-s5-leitsatz-tag.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
 | `zusatz-s5-metta.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
 | `zusatz-s5-muskelentspannung.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
+| `zusatz-s5-startgong-runden.json` | `KettenprobePaareUITests/testAC09_Meditationen` |
 | `zusatz-s6-abendrueckblick.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten` |
 | `zusatz-s6-bestand-bewusstsein.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten`, `KettenprobeGewohnheitenUITests/testAC12_JedeAntwortartWirdEingetragen` |
 | `zusatz-s6-bestand-ja-nein.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten`, `KettenprobeGewohnheitenUITests/testAC12_JedeAntwortartWirdEingetragen`, `KettenprobeGewohnheitenUITests/testAC08_12_ZielStufeAufGelieferteGewohnheit` |

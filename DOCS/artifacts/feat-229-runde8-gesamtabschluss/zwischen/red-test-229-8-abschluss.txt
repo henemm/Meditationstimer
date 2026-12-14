@@ -1,0 +1,7 @@
+Stand: 88bf1275 2026-12-13 05:34:40 +0100 (Arbeitsbaum mit Änderungen)
+OK   AC-2: server/test/vertrag.test.ts ohne skip/todo
+FAIL AC-14c: mindestens ein Protokoll direkt in DOCS/artifacts/feat-229-runde8-gesamtabschluss — keins gefunden
+FAIL AC-1: DOCS/abschluss/229-gesamtabschluss.md existiert — fehlt
+---
+Executed 3 checks, 1 passed, 2 failed
+Exit 1

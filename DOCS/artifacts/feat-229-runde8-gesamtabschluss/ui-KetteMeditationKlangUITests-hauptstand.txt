@@ -1,0 +1,122 @@
+Stand: 04c2775c 2026-12-14 15:11 CET Arbeitsbaum ohne Code- oder Teständerung (40 von früheren Kettenprobe-Läufen überschriebene Protokolle unter DOCS/artifacts/s13-kettenprobe-230), Lauf ganze Klasse KetteMeditationKlangUITests auf Hauptstand nach #308 (AtemView), UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationKlangUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 834356 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-14 14:11:43 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-14 14:11:44 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 14:11:45 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 14:11:45 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-14 14:11:46 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 69 s (Aufzeichnungen: 9 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' started.
+2026-12-14 15:13:26.982 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:13:38.260 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:13:46.513 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:14:33.167 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:14:41.937 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:15:24.124 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (148.297 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' started.
+2026-12-14 15:15:54.727 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:16:00.967 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:16:41.904 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:16:48.215 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:17:29.875 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (125.722 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' started.
+2026-12-14 15:18:00.309 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:18:06.700 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:19:45.903 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (131.036 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' started.
+2026-12-14 15:20:11.317 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:20:17.454 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:20:59.685 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:21:05.913 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:21:47.692 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (125.883 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' started.
+2026-12-14 15:22:17.224 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:22:23.418 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:23:04.519 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:23:10.833 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:23:51.155 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:23:58.114 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:24:39.173 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:24:45.599 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:25:26.492 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (215.419 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' started.
+2026-12-14 15:25:52.627 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:25:58.834 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:28:36.709 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' passed (197.575 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' started.
+2026-12-14 15:29:10.198 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:29:16.320 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:31:19.009 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:31:27.616 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:33:28.208 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' passed (281.191 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' started.
+2026-12-14 15:33:51.394 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:33:57.599 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:36:17.363 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' passed (173.754 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' started.
+2026-12-14 15:36:45.148 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:36:51.421 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:37:58.899 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:38:06.216 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 15:39:16.520 xcodebuild[45992:206682157] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' passed (186.388 seconds).
+Test Suite 'KetteMeditationKlangUITests' passed at 2026-12-14 15:39:51.482.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 15:39:51.491.
+Test Suite 'Selected tests' passed at 2026-12-14 15:39:51.491.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (148.297 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (125.722 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (131.036 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (125.883 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (215.419 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' passed (197.575 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' passed (281.191 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' passed (173.754 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' passed (186.388 seconds).
+Executed 9 tests, with 0 failures

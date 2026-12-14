@@ -1,0 +1,85 @@
+Stand: 7dbefc63 2026-12-13 20:15 CET sauberer Arbeitsbaum (0 Änderungen), Klasse WorkoutTeileUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: WorkoutTeileUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 722468 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 19:15:34 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 19:15:35 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 19:15:35 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 19:15:35 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 19:15:36 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 32 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' started.
+2026-12-13 20:16:26.316 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:16:53.602 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:18:37.503 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' passed (171.390 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testHuefteOeffnenLaeuftBisZumEndeMitHinweis]' started.
+2026-12-13 20:19:17.159 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:27:54.280 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testHuefteOeffnenLaeuftBisZumEndeMitHinweis]' passed (558.051 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testLieferprobeKraftZuHauseLaeuftOhneZutun]' started.
+2026-12-13 20:28:35.209 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:40:17.147 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testLieferprobeKraftZuHauseLaeuftOhneZutun]' passed (740.524 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testPhysioLaeuftBisZumEndeMitHinweis]' started.
+2026-12-13 20:40:55.737 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:48:14.206 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testPhysioLaeuftBisZumEndeMitHinweis]' passed (483.709 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testProgrammOhneTeileZeigtBisherigeRundenzeile]' started.
+2026-12-13 20:48:59.447 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:50:02.724 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testProgrammOhneTeileZeigtBisherigeRundenzeile]' passed (105.917 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' started.
+2026-12-13 20:50:45.337 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:51:14.803 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 20:51:48.204 xcodebuild[68332:198602184] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' passed (103.186 seconds).
+Test Suite 'WorkoutTeileUITests' passed at 2026-12-13 20:52:28.500.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 20:52:28.504.
+Test Suite 'Selected tests' passed at 2026-12-13 20:52:28.505.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testEditorZeigtAusgerollteSchritteUndBehaeltTeile]' passed (171.390 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testHuefteOeffnenLaeuftBisZumEndeMitHinweis]' passed (558.051 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testLieferprobeKraftZuHauseLaeuftOhneZutun]' passed (740.524 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testPhysioLaeuftBisZumEndeMitHinweis]' passed (483.709 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testProgrammOhneTeileZeigtBisherigeRundenzeile]' passed (105.917 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutTeileUITests testRuecknahmeEntferntProgramm]' passed (103.186 seconds).
+Executed 6 tests, with 0 failures

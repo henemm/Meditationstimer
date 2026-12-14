@@ -1,0 +1,8 @@
+Stand: 156d33c5 2026-12-13 21:40:59 +0100 (Arbeitsbaum mit Änderungen)
+Auszug UI-Baum nach dem Tipp auf workout.training.close (xcresult Test-Lean Health Timer-2026.12.13_21-38-36, Anhang 64C4BF97…, App UI hierarchy):
+                                          Button, 0x108fdf340, {{342.0, 70.0}, {52.0, 42.0}}, identifier: 'workout.training.close', label: 'Schließen' 
+                                          StaticText, 0x108fdfac0, {{166.3, 584.3}, {69.3, 15.7}}, identifier: 'workout.training.exerciseCounter', label: 'Übung 1 / 8' 
+                                          StaticText, 0x108fdfc00, {{168.3, 602.0}, {65.3, 15.7}}, identifier: 'workout.training.roundLabel', label: 'Runde 1 / 1' 
+              StaticText, 0x108fe5400, {{96.0, 215.5}, {210.0, 20.3}}, label: 'Wie anstrengend war das?' 
+              StaticText, 0x108fe5b80, {{109.8, 467.8}, {182.3, 20.3}}, label: 'Passte das Programm?' 
+              Button, 0x108fe6300, {{154.3, 672.7}, {93.3, 18.0}}, identifier: 'workout.effort.skip', label: 'Überspringen' 

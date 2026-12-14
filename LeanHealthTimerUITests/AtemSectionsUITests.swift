@@ -483,6 +483,9 @@ final class AtemSectionsUITests: XCTestCase {
         let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element("atem.session.holdTap"))
         XCTAssertEqual(XCTWaiter().wait(for: [closed], timeout: 10), .completed, "Uebung schliesst nach dem Tipp nicht")
         XCTAssertFalse(element("atem.session.heldLabel").exists, "Keine Ergebnisanzeige nach dem letzten Tipp erwartet")
-        XCTAssertFalse(app.buttons["Beenden"].exists, "Sitzungskarte muss nach dem Tipp weg sein")
+        // #229 Runde 8: Im Testmodus haelt die App die Sitzung nach dem automatischen Ende noch 3 s offen (Runde 7,
+        // AtemView.swift `Task.sleep(for: .seconds(3))`); deshalb auf das Verschwinden der Sitzungskarte warten.
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element("atem.session.end"))
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 8), .completed, "Sitzungskarte muss nach dem Tipp weg sein")
     }
 }

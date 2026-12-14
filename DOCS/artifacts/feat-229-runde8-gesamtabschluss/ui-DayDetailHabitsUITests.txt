@@ -1,0 +1,71 @@
+Stand: 7dbefc63 2026-12-13 08:58 CET sauberer Arbeitsbaum (0 Änderungen), Klasse DayDetailHabitsUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: DayDetailHabitsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 333620 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 07:58:42 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 07:58:42 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 07:58:42 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 07:58:43 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
+	Finished
+
+   → Mitteilungsdienst bereit nach 42 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' started.
+2026-12-13 08:59:43.561 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 08:59:51.419 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:00:21.487 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:02:47.102 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' passed (190.548 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' started.
+2026-12-13 09:02:53.728 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:03:00.039 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:03:25.580 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:04:50.364 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' passed (123.554 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' started.
+2026-12-13 09:04:57.290 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:05:04.189 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:05:30.058 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 09:06:58.711 xcodebuild[16191:191987453] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' passed (127.601 seconds).
+Test Suite 'DayDetailHabitsUITests' passed at 2026-12-13 09:07:04.846.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 09:07:04.857.
+Test Suite 'Selected tests' passed at 2026-12-13 09:07:04.858.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet]' passed (190.548 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyEmptyTrackers_doesNotOpenSheet]' passed (123.554 seconds).
+Test Case '-[LeanHealthTimerUITests.DayDetailHabitsUITests test_dayWithOnlyTrackerEntry_opensSheet_showsFilledAndEmptyRow]' passed (127.601 seconds).
+Executed 3 tests, with 0 failures

@@ -1,0 +1,99 @@
+Stand: 7dbefc63 2026-12-13 18:59 CET sauberer Arbeitsbaum (0 Änderungen), Klasse SessionFeedbackUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: SessionFeedbackUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 700712 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 17:59:13 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 17:59:13 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 17:59:13 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 17:59:14 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 17:59:15 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 32 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' started.
+2026-12-13 19:00:04.739 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:01:10.897 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' failed (126.579 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' started.
+2026-12-13 19:02:11.788 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:03:14.925 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' passed (362.132 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' started.
+2026-12-13 19:08:13.871 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:09:18.459 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' failed (136.789 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' started.
+2026-12-13 19:10:30.696 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:11:33.467 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' failed (134.598 seconds).
+Test Suite 'SessionFeedbackUITests' failed at 2026-12-13 19:12:44.201.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 19:12:44.203.
+Test Suite 'Selected tests' failed at 2026-12-13 19:12:44.203.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-13 19:00:04.739 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:01:10.897 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' failed (126.579 seconds).
+2026-12-13 19:02:11.788 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:03:14.925 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:08:13.871 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:09:18.459 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' failed (136.789 seconds).
+2026-12-13 19:10:30.696 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 19:11:33.467 xcodebuild[84237:198112609] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' failed (134.598 seconds).
+Test Suite 'SessionFeedbackUITests' failed at 2026-12-13 19:12:44.201.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-13 19:12:44.203.
+Test Suite 'Selected tests' failed at 2026-12-13 19:12:44.203.
+
+--- Exit 1
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' failed (126.579 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' passed (362.132 seconds).
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' failed (136.789 seconds).
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/SessionFeedbackUITests.swift:83: error: -[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer] : XCTAssertTrue failed - X-Knopf der Programmkarte fehlt
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' failed (134.598 seconds).
+Executed 4 tests, with 3 failures

@@ -1,0 +1,71 @@
+Stand: 46b3fb5d 2026-12-14 06:41 CET sauberer Arbeitsbaum (0 Änderungen), Neulauf ganze Klasse SessionFeedbackUITests nach Testkorrektur, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: SessionFeedbackUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 800168 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-14 05:41:35 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-14 05:41:36 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 05:41:36 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 05:41:36 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 05:41:37 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 33 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' started.
+2026-12-14 06:42:30.666 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 06:43:37.235 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' passed (140.461 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' started.
+2026-12-14 06:44:50.676 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 06:45:53.764 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' passed (361.753 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' started.
+2026-12-14 06:50:52.465 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 06:51:58.919 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' passed (134.908 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' started.
+2026-12-14 06:53:07.328 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 06:54:10.648 xcodebuild[79401:201616130] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' passed (126.989 seconds).
+Test Suite 'SessionFeedbackUITests' passed at 2026-12-14 06:55:13.201.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 06:55:13.207.
+Test Suite 'Selected tests' passed at 2026-12-14 06:55:13.207.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testBlattZeigtRueckmeldungOhneVorauswahl]' passed (140.461 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testNatuerlichesEndeIstBeendet]' passed (361.753 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testSpeichernSchreibtRueckmeldungInsTagebuch]' passed (134.908 seconds).
+Test Case '-[LeanHealthTimerUITests.SessionFeedbackUITests testUeberspringenLaesstRueckmeldungLeer]' passed (126.989 seconds).
+Executed 4 tests, with 0 failures

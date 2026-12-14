@@ -62,14 +62,15 @@ final class BackgroundMeditationUITests: XCTestCase {
 
     // MARK: - Merkmale der Sitzungskarte (gemessen, nicht angenommen)
 
-    /// Abbruch-Knopf der Sitzungskarte — stabile Kennung `xmark`, Beschriftung "Schließen".
+    /// Abbruch-Knopf der Sitzungskarte — Kennung `workout.training.close` (seit #234; vorher Bildkennung `xmark`),
+    /// Beschriftung "Schließen".
     ///
     /// Warum dieses Merkmal und nicht der Pause-Knopf: `xmark` ist in BEIDEN Zuständen der
     /// Karte vorhanden (laufend und pausiert) und fehlt, solange keine Sitzung läuft.
     /// Gemessene Zustandstabelle:
     /// `DOCS/artifacts/bug-25d-hintergrund-meditation/baum-laufende-sitzung.txt`.
     private var sessionCloseButton: XCUIElement {
-        app.buttons["xmark"].firstMatch
+        app.buttons["workout.training.close"].firstMatch
     }
 
     /// Fortschrittszähler der Sitzungskarte — "Übung n / m" und "Runde n / m"
@@ -133,7 +134,7 @@ final class BackgroundMeditationUITests: XCTestCase {
         return cg.cropping(to: rect).flatMap { UIImage(cgImage: $0).pngData() }
     }
 
-    /// Startet ein freies Workout (Workout-Tab → play.circle.fill).
+    /// Startet ein freies Workout (Workout-Tab → `workout.free.start`).
     /// Gibt true zurück wenn die Session läuft (Pause-Button vorhanden).
     @discardableResult
     private func startFreeWorkout() -> Bool {
@@ -144,7 +145,7 @@ final class BackgroundMeditationUITests: XCTestCase {
         }
         workoutTab.tap()
 
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         guard playButton.waitForExistence(timeout: 5) else {
             XCTFail("Play-Button nicht gefunden")
             return false
@@ -472,6 +473,10 @@ final class BackgroundMeditationUITests: XCTestCase {
         closeButton.tap()
         // #122: ohne Health-Freigabe meldet die App den Schreibfehler; die Karte schliesst nach "OK".
         app.acknowledgeWriteFailedAlertIfAny()
+        // #229 Runde 8: Nach "Schließen" (laenger als 3 s gelaufen) fragt die App gewollt "Wie anstrengend war das?"
+        // (#49, Blatt mit `workout.effort.skip`); die Karte bleibt darunter, bis das Blatt ueberspringen wird.
+        let skipFeedback = app.buttons["workout.effort.skip"]
+        if skipFeedback.waitForExistence(timeout: 5) { skipFeedback.tap() }
 
         // Assert: Die Sitzungskarte verschwindet vollständig.
         //

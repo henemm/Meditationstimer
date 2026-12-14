@@ -1,0 +1,106 @@
+Stand: 7dbefc63 2026-12-13 18:31 CET sauberer Arbeitsbaum (0 Änderungen), Klasse ReminderTapUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ReminderTapUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 694496 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-13 17:31:36 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-13 17:31:36 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 17:31:36 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-13 17:31:37 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-13 17:31:38 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 31 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testAtemuebungsZielKaltstart]' started.
+2026-12-13 18:32:25.917 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:32:53.793 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testAtemuebungsZielKaltstart]' passed (74.022 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testKartenZielKaltstart]' started.
+2026-12-13 18:33:39.454 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:34:05.029 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testKartenZielKaltstart]' passed (72.564 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testLaufendeEinheitWirdNichtUnterbrochen]' started.
+2026-12-13 18:34:52.019 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:35:15.356 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:38:08.411 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testLaufendeEinheitWirdNichtUnterbrochen]' passed (237.819 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testNurTabOhneRahmen]' started.
+2026-12-13 18:38:49.840 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:39:12.863 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:39:39.772 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:40:05.982 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testNurTabOhneRahmen]' passed (124.946 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testOhneZielBleibtAlles]' started.
+2026-12-13 18:40:55.840 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:41:27.275 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:41:58.722 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testOhneZielBleibtAlles]' passed (106.534 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testProgrammZielWarmstart]' started.
+2026-12-13 18:42:42.372 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:43:39.528 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testProgrammZielWarmstart]' passed (103.654 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenBleibtStehen]' started.
+2026-12-13 18:44:24.979 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:44:58.921 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenBleibtStehen]' passed (80.632 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenVerschwindetBeimNaechstenTipp]' started.
+2026-12-13 18:45:45.610 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:46:08.797 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:46:39.244 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:47:15.725 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenVerschwindetBeimNaechstenTipp]' passed (137.735 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testUnbekanntesZielNurTab]' started.
+2026-12-13 18:48:03.346 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:48:36.248 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:49:02.765 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-13 18:49:34.723 xcodebuild[53981:197937008] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testUnbekanntesZielNurTab]' passed (136.174 seconds).
+Test Suite 'ReminderTapUITests' passed at 2026-12-13 18:50:19.497.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-13 18:50:19.510.
+Test Suite 'Selected tests' passed at 2026-12-13 18:50:19.510.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testAtemuebungsZielKaltstart]' passed (74.022 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testKartenZielKaltstart]' passed (72.564 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testLaufendeEinheitWirdNichtUnterbrochen]' passed (237.819 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testNurTabOhneRahmen]' passed (124.946 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testOhneZielBleibtAlles]' passed (106.534 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testProgrammZielWarmstart]' passed (103.654 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenBleibtStehen]' passed (80.632 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenVerschwindetBeimNaechstenTipp]' passed (137.735 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testUnbekanntesZielNurTab]' passed (136.174 seconds).
+Executed 9 tests, with 0 failures

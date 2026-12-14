@@ -1,0 +1,354 @@
+Stand: 46b3fb5d 2026-12-14 06:55 CET sauberer Arbeitsbaum (0 Änderungen), Neulauf ganze Klasse LeanHealthTimerUITests nach Testkorrektur, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-runde8
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LeanHealthTimerUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 803276 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-runde8 (iOS 27.2, E8171681-0DA0-4EB5-83B9-22B7FE56FB60)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-runde8 (E8171681-0DA0-4EB5-83B9-22B7FE56FB60).
+[2026-12-14 05:55:22 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-14 05:55:22 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-14 05:55:22 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-14 05:55:23 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 05:55:24 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-14 05:55:25 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 44 s (Aufzeichnungen: 5 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabBar_hasExactlyFourTabsWithDistinctLabels]' started.
+2026-12-14 06:56:28.182 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabBar_hasExactlyFourTabsWithDistinctLabels]' passed (28.024 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabIndex3_onEnglish_isAchievements]' started.
+2026-12-14 06:56:56.696 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabIndex3_onEnglish_isAchievements]' passed (27.333 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabIndex3_onGerman_isErfolge]' started.
+2026-12-14 06:57:24.030 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabIndex3_onGerman_isErfolge]' passed (23.746 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testAddTrackerShowsNoAlcPreset]' started.
+2026-12-14 06:57:47.746 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testAddTrackerShowsNoAlcPreset]' passed (72.299 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testAllFourTabsExist]' started.
+2026-12-14 06:59:00.048 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testAllFourTabsExist]' passed (29.050 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testCounterTrackerShowsCorrectCountFormat]' started.
+2026-12-14 06:59:29.113 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testCounterTrackerShowsCorrectCountFormat]' passed (62.123 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testCustomTrackerShowsLevelsMode]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testCustomTrackerShowsLevelsMode]' skipped (25.454 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testDatePickerButtonOpensLevelSelectionViewWithDatePicker]' started.
+2026-12-14 07:00:56.697 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testDatePickerButtonOpensLevelSelectionViewWithDatePicker]' passed (56.113 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testDatePickerSheetCloseDoesNotShowCompactSheet]' started.
+2026-12-14 07:01:52.796 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testDatePickerSheetCloseDoesNotShowCompactSheet]' passed (54.213 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditButtonOpensTrackerEditorSheet]' started.
+2026-12-14 07:02:46.997 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditButtonOpensTrackerEditorSheet]' passed (35.139 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHealthKitToggleForCompatibleTracker]' started.
+2026-12-14 07:03:22.128 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHealthKitToggleForCompatibleTracker]' passed (69.117 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink]' started.
+2026-12-14 07:04:31.231 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink]' passed (60.791 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsIntegrationToggles]' started.
+2026-12-14 07:05:32.048 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsIntegrationToggles]' passed (53.516 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabHasCleanLayoutWithoutSheetNavigation]' started.
+2026-12-14 07:06:25.532 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabHasCleanLayoutWithoutSheetNavigation]' passed (35.075 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabShowsContent]' started.
+2026-12-14 07:07:00.629 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabShowsContent]' passed (26.446 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabShowsEmbeddedCalendar]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabShowsEmbeddedCalendar]' skipped (25.601 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFeelingsTrackerOpensFeelingsSelectionSheet]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFeelingsTrackerOpensFeelingsSelectionSheet]' skipped (0.197 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutHeaderIsAboveCardContent]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutHeaderIsAboveCardContent]' skipped (0.220 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutHeaderStyle]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutHeaderStyle]' skipped (0.046 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutReachesRestPhaseForRoundAnnouncement]' started.
+2026-12-14 07:07:53.131 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutReachesRestPhaseForRoundAnnouncement]' passed (46.118 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGenericNoAlcTrackerAllLevelsDisplayInErfolge]' started.
+2026-12-14 07:08:39.270 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+    t =    42.24s                 Retrying failed scroll-to-visible with containing cell Cell
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGenericNoAlcTrackerAllLevelsDisplayInErfolge]' passed (180.463 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGratitudeTrackerOpensGratitudeLogSheet]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGratitudeTrackerOpensGratitudeLogSheet]' skipped (25.585 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGuidedWorkoutPauseButtonIsBelowProgressRing]' started.
+2026-12-14 07:12:05.381 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGuidedWorkoutPauseButtonIsBelowProgressRing]' skipped (47.099 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testInfoSheetOpensAndShowsContent]' started.
+2026-12-14 07:12:52.429 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testInfoSheetOpensAndShowsContent]' passed (33.289 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLaunchPerformance]' started.
+2026-12-14 07:13:26.128 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 07:13:32.160 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 07:13:37.727 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 07:13:43.395 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 07:13:48.939 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 07:13:54.595 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/8f87ab22-5d84-4e62-b02f-88343d899b21/scratchpad/wt-ui/LeanHealthTimerUITests/LeanHealthTimerUITests.swift:1343: Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLaunchPerformance]' measured [Duration (AppLaunch), s] average: 2.446, relative standard deviation: 1.361%, values: [2.388353, 2.429247, 2.481330, 2.464835, 2.464269], performanceMetricID:com.apple.dt.XCTMetric_ApplicationLaunch-AppLaunch.duration, baselineName: "", baselineAverage: , polarity: prefers smaller, maxPercentRegression: 10.000%, maxPercentRelativeStandardDeviation: 10.000%, maxRegression: 0.000, maxStandardDeviation: 0.000
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLaunchPerformance]' passed (59.416 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLegacyJokerDisplayRemoved]' started.
+2026-12-14 07:14:25.134 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLegacyJokerDisplayRemoved]' passed (34.189 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelSelectionViewShowsAdvancedButton]' started.
+2026-12-14 07:14:59.329 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelSelectionViewShowsAdvancedButton]' passed (39.058 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelsModeShowsEditorSections]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelsModeShowsEditorSections]' skipped (25.282 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsDatePickerButton]' started.
+2026-12-14 07:16:03.629 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsDatePickerButton]' passed (56.230 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsInlineButtons]' started.
+2026-12-14 07:16:59.896 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsInlineButtons]' passed (75.270 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsLargeIconsInSeparateRow]' started.
+2026-12-14 07:18:15.183 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsLargeIconsInSeparateRow]' passed (57.578 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsStreakInfo]' started.
+2026-12-14 07:19:12.760 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsStreakInfo]' passed (32.461 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testManualTrackerTabVisualInspection]' started.
+2026-12-14 07:19:45.162 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testManualTrackerTabVisualInspection]' passed (45.451 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationEndButtonStopsSession]' started.
+2026-12-14 07:20:30.647 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationEndButtonStopsSession]' passed (34.937 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationLabelsNotUppercase]' started.
+2026-12-14 07:21:05.579 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationLabelsNotUppercase]' passed (35.134 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationPlayButtonStartsSession]' started.
+2026-12-14 07:21:40.697 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationPlayButtonStartsSession]' passed (33.698 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabIsDefaultSelected]' started.
+2026-12-14 07:22:14.430 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabIsDefaultSelected]' passed (29.161 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabScrollsToAllPresets]' started.
+2026-12-14 07:22:43.563 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabScrollsToAllPresets]' passed (32.126 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabShowsAllCardsFlat]' started.
+2026-12-14 07:23:15.701 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabShowsAllCardsFlat]' passed (34.097 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabShowsTimerUI]' started.
+2026-12-14 07:23:49.797 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabShowsTimerUI]' passed (26.966 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabToolbarHasOnlySettings]' started.
+2026-12-14 07:24:16.763 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabToolbarHasOnlySettings]' passed (29.284 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsAusklangLabelInGerman]' started.
+2026-12-14 07:24:46.047 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsAusklangLabelInGerman]' passed (31.780 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsClosingLabelInEnglish]' started.
+2026-12-14 07:25:17.830 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsClosingLabelInEnglish]' passed (33.463 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsDauerLabelInGerman]' started.
+2026-12-14 07:25:51.296 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsDauerLabelInGerman]' passed (30.308 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsDurationLabelInEnglish]' started.
+2026-12-14 07:26:21.614 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsDurationLabelInEnglish]' passed (32.224 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMoodSelectionIsSingleSelect]' started.
+2026-12-14 07:26:53.830 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMoodSelectionIsSingleSelect]' passed (33.699 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMoodTrackerOpensMoodSelectionSheet]' started.
+2026-12-14 07:27:27.514 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMoodTrackerOpensMoodSelectionSheet]' passed (37.471 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcButtonShowsFeedbackAfterTap]' started.
+2026-12-14 07:28:05.014 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcButtonShowsFeedbackAfterTap]' passed (35.822 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcCardShowsJokerIcons]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcCardShowsJokerIcons]' skipped (0.047 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcHistoryButtonOpensHistorySheet]' started.
+2026-12-14 07:28:40.872 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcHistoryButtonOpensHistorySheet]' passed (61.722 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcLevelButtonsHaveIdentifiers]' started.
+2026-12-14 07:29:42.564 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcLevelButtonsHaveIdentifiers]' passed (31.538 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcQuickLogButtonsExist]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcQuickLogButtonsExist]' skipped (0.045 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOnlyOneNoAlcTrackerVisible]' started.
+2026-12-14 07:30:14.164 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOnlyOneNoAlcTrackerVisible]' passed (11.131 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOpenMeditationHeaderIsAboveCardContent]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOpenMeditationHeaderIsAboveCardContent]' skipped (0.045 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOpenMeditationHeaderStyle]' started.
+2026-12-14 07:30:25.348 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOpenMeditationHeaderStyle]' passed (17.547 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testPresetTapCreatesVisibleTracker]' started.
+2026-12-14 07:30:42.930 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testPresetTapCreatesVisibleTracker]' passed (32.727 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTabSwitching]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTabSwitching]' skipped (0.058 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTabSwitchingPreservesState]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTabSwitchingPreservesState]' skipped (0.043 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerCreationFromPresetPersistsAfterRestart]' started.
+2026-12-14 07:31:15.731 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 07:31:37.534 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerCreationFromPresetPersistsAfterRestart]' passed (40.021 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerHeaderNotUppercase]' started.
+2026-12-14 07:31:55.754 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerHeaderNotUppercase]' passed (26.759 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerListShowsGermanPresetNames]' started.
+2026-12-14 07:32:22.529 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerListShowsGermanPresetNames]' passed (44.506 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerShowsStreakBadgeAfterLogging]' started.
+2026-12-14 07:33:07.016 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerShowsStreakBadgeAfterLogging]' passed (33.527 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabEditButtonVisibility]' started.
+2026-12-14 07:33:40.549 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabEditButtonVisibility]' passed (28.784 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabNoHorizontalWobbleDuringVerticalScroll]' started.
+2026-12-14 07:34:09.332 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabNoHorizontalWobbleDuringVerticalScroll]' passed (31.613 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabShowsAddTrackerButton]' started.
+2026-12-14 07:34:40.964 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabShowsAddTrackerButton]' passed (29.889 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutCloseButtonEndsSession]' started.
+2026-12-14 07:35:10.831 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutCloseButtonEndsSession]' passed (35.125 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLabelsNotUppercase]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLabelsNotUppercase]' skipped (1.207 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDualTimerOnLockScreen]' started.
+2026-12-14 07:35:47.148 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDualTimerOnLockScreen]' passed (57.670 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDynamicIslandExpanded]' started.
+2026-12-14 07:36:44.830 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDynamicIslandExpanded]' passed (54.119 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutPlayButtonStartsSession]' started.
+2026-12-14 07:37:38.934 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutPlayButtonStartsSession]' passed (32.420 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutProgramShowsRoundCounter]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutProgramShowsRoundCounter]' skipped (0.050 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutShowsSetCounter]' started.
+2026-12-14 07:38:11.421 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutShowsSetCounter]' passed (40.475 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabScrollsToAllPrograms]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabScrollsToAllPrograms]' skipped (24.925 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsAllCardsFlat]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsAllCardsFlat]' skipped (0.188 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsFreeWorkoutTitle]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsFreeWorkoutTitle]' skipped (0.044 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsTimerUI]' started.
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsTimerUI]' skipped (0.035 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabToolbarHasOnlySettings]' started.
+2026-12-14 07:39:17.097 xcodebuild[91912:201687078] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabToolbarHasOnlySettings]' passed (28.407 seconds).
+Test Suite 'LeanHealthTimerUITests' passed at 2026-12-14 07:39:44.420.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 07:39:44.423.
+Test Suite 'Selected tests' passed at 2026-12-14 07:39:44.424.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabBar_hasExactlyFourTabsWithDistinctLabels]' passed (28.024 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabIndex3_onEnglish_isAchievements]' passed (27.333 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests test_tabIndex3_onGerman_isErfolge]' passed (23.746 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testAddTrackerShowsNoAlcPreset]' passed (72.299 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testAllFourTabsExist]' passed (29.050 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testCounterTrackerShowsCorrectCountFormat]' passed (62.123 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testCustomTrackerShowsLevelsMode]' skipped (25.454 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testDatePickerButtonOpensLevelSelectionViewWithDatePicker]' passed (56.113 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testDatePickerSheetCloseDoesNotShowCompactSheet]' passed (54.213 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditButtonOpensTrackerEditorSheet]' passed (35.139 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHealthKitToggleForCompatibleTracker]' passed (69.117 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsHistoryLink]' passed (60.791 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testEditorSheetShowsIntegrationToggles]' passed (53.516 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabHasCleanLayoutWithoutSheetNavigation]' passed (35.075 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabShowsContent]' passed (26.446 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testErfolgeTabShowsEmbeddedCalendar]' skipped (25.601 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFeelingsTrackerOpensFeelingsSelectionSheet]' skipped (0.197 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutHeaderIsAboveCardContent]' skipped (0.220 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutHeaderStyle]' skipped (0.046 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testFreeWorkoutReachesRestPhaseForRoundAnnouncement]' passed (46.118 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGenericNoAlcTrackerAllLevelsDisplayInErfolge]' passed (180.463 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGratitudeTrackerOpensGratitudeLogSheet]' skipped (25.585 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testGuidedWorkoutPauseButtonIsBelowProgressRing]' skipped (47.099 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testInfoSheetOpensAndShowsContent]' passed (33.289 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLaunchPerformance]' passed (59.416 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLegacyJokerDisplayRemoved]' passed (34.189 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelSelectionViewShowsAdvancedButton]' passed (39.058 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelsModeShowsEditorSections]' skipped (25.282 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsDatePickerButton]' passed (56.230 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsInlineButtons]' passed (75.270 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsLargeIconsInSeparateRow]' passed (57.578 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testLevelTrackerShowsStreakInfo]' passed (32.461 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testManualTrackerTabVisualInspection]' passed (45.451 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationEndButtonStopsSession]' passed (34.937 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationLabelsNotUppercase]' passed (35.134 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationPlayButtonStartsSession]' passed (33.698 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabIsDefaultSelected]' passed (29.161 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabScrollsToAllPresets]' passed (32.126 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabShowsAllCardsFlat]' passed (34.097 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabShowsTimerUI]' passed (26.966 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationTabToolbarHasOnlySettings]' passed (29.284 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsAusklangLabelInGerman]' passed (31.780 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsClosingLabelInEnglish]' passed (33.463 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsDauerLabelInGerman]' passed (30.308 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMeditationViewShowsDurationLabelInEnglish]' passed (32.224 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMoodSelectionIsSingleSelect]' passed (33.699 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testMoodTrackerOpensMoodSelectionSheet]' passed (37.471 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcButtonShowsFeedbackAfterTap]' passed (35.822 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcCardShowsJokerIcons]' skipped (0.047 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcHistoryButtonOpensHistorySheet]' passed (61.722 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcLevelButtonsHaveIdentifiers]' passed (31.538 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testNoAlcQuickLogButtonsExist]' skipped (0.045 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOnlyOneNoAlcTrackerVisible]' passed (11.131 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOpenMeditationHeaderIsAboveCardContent]' skipped (0.045 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testOpenMeditationHeaderStyle]' passed (17.547 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testPresetTapCreatesVisibleTracker]' passed (32.727 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTabSwitching]' skipped (0.058 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTabSwitchingPreservesState]' skipped (0.043 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerCreationFromPresetPersistsAfterRestart]' passed (40.021 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerHeaderNotUppercase]' passed (26.759 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerListShowsGermanPresetNames]' passed (44.506 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerShowsStreakBadgeAfterLogging]' passed (33.527 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabEditButtonVisibility]' passed (28.784 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabNoHorizontalWobbleDuringVerticalScroll]' passed (31.613 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testTrackerTabShowsAddTrackerButton]' passed (29.889 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutCloseButtonEndsSession]' passed (35.125 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLabelsNotUppercase]' skipped (1.207 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDualTimerOnLockScreen]' passed (57.670 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutLiveActivityDynamicIslandExpanded]' passed (54.119 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutPlayButtonStartsSession]' passed (32.420 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutProgramShowsRoundCounter]' skipped (0.050 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutShowsSetCounter]' passed (40.475 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabScrollsToAllPrograms]' skipped (24.925 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsAllCardsFlat]' skipped (0.188 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsFreeWorkoutTitle]' skipped (0.044 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabShowsTimerUI]' skipped (0.035 seconds).
+Test Case '-[LeanHealthTimerUITests.LeanHealthTimerUITests testWorkoutTabToolbarHasOnlySettings]' passed (28.407 seconds).
+Executed 77 tests, with 19 tests skipped and 0 failures

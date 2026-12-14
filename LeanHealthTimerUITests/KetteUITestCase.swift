@@ -71,6 +71,14 @@ enum FesteUhr {
     /// Ein fester Tag mitten im Monat (der 15.), unabhaengig vom echten Kalendertag.
     static let tagImMonat = 15
 
+    /// Der `tagImMonat` des Vormonats (immer vergangen) um 10:00 Ortszeit (#229 Runde 8, AC-8).
+    static let monatsmitte1000: Date = {
+        let cal = Calendar.current
+        let monatsBeginn = cal.dateInterval(of: .month, for: jetzt())!.start
+        let vormonat = cal.date(byAdding: .month, value: -1, to: monatsBeginn)!
+        return zeit(cal.date(byAdding: .day, value: tagImMonat - 1, to: vormonat)!, stunde: 10)
+    }()
+
     /// Hängt `uitest-now` und `UITEST_NOW` (ISO 8601 mit Zeitzone) an den Start; ohne Zeitpunkt bleibt alles wie es war.
     static func anwenden(auf app: XCUIApplication, zeitpunkt: Date?) {
         guard let zeitpunkt else { return }

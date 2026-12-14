@@ -705,6 +705,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -763,6 +764,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -1226,7 +1228,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         workoutTab.tap()
 
         // Tap play button
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         XCTAssertTrue(playButton.waitForExistence(timeout: 3))
         playButton.tap()
 
@@ -1247,7 +1249,7 @@ final class LeanHealthTimerUITests: XCTestCase {
 
         if pauseButton.waitForExistence(timeout: 8) || setLabel.waitForExistence(timeout: 1) {
             // Workout started - clean up
-            let closeButton = app.buttons["xmark"]
+            let closeButton = app.buttons["workout.free.close"]  // Kennung seit #234
             if closeButton.exists {
                 closeButton.tap()
             }
@@ -1269,7 +1271,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         workoutTab.tap()
 
         // Start workout
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         XCTAssertTrue(playButton.waitForExistence(timeout: 3))
         playButton.tap()
 
@@ -1287,7 +1289,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let pauseButton = app.buttons["Pause"]
         if pauseButton.waitForExistence(timeout: 5) {
             // Close workout with X button
-            let closeButton = app.buttons["xmark"]
+            let closeButton = app.buttons["workout.free.close"]  // Kennung seit #234
             XCTAssertTrue(closeButton.waitForExistence(timeout: 3))
             closeButton.tap()
 
@@ -1372,8 +1374,8 @@ final class LeanHealthTimerUITests: XCTestCase {
             sleep(1)
         }
 
-        // Look for the + button (AddPresetCard)
-        let addPresetButton = app.buttons["plus.circle.fill"]
+        // Look for the + button (AddPresetCard); Kennung seit #229 Runde 6 (AC-43)
+        let addPresetButton = app.buttons["atem.list.add"]
         XCTAssertTrue(addPresetButton.waitForExistence(timeout: 3), "Add Preset button should be visible after scrolling")
     }
 
@@ -1730,7 +1732,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         workoutTab.tap()
 
         // Start workout
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         XCTAssertTrue(playButton.waitForExistence(timeout: 3))
         playButton.tap()
 
@@ -1746,9 +1748,9 @@ final class LeanHealthTimerUITests: XCTestCase {
 
         // Wait for workout to start (Pause button appears)
         let pauseButton = app.buttons["Pause"]
+        // #229 Runde 8: kein stilles Gruen mehr, wenn das Workout nicht startet (frueher endete der Test hier mit return).
         guard pauseButton.waitForExistence(timeout: 5) else {
-            // HealthKit blocked - skip test gracefully
-            XCTAssertTrue(playButton.waitForExistence(timeout: 3), "Should remain on workout view")
+            XCTFail("Freies Workout startet nicht (Pause fehlt nach workout.free.start)")
             return
         }
 
@@ -1768,7 +1770,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         XCTAssertTrue(isStillRunning, "Workout should still be running after phase transition")
 
         // Clean up - close workout
-        let closeButton = app.buttons["xmark"]
+        let closeButton = app.buttons["workout.free.close"]  // Kennung seit #234
         if closeButton.exists {
             closeButton.tap()
         }
@@ -1787,7 +1789,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         workoutTab.tap()
 
         // Start workout
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         XCTAssertTrue(playButton.waitForExistence(timeout: 3))
         playButton.tap()
 
@@ -1803,8 +1805,9 @@ final class LeanHealthTimerUITests: XCTestCase {
 
         // Wait for workout to start
         let pauseButton = app.buttons["Pause"]
+        // #229 Runde 8: kein stilles Gruen mehr, wenn das Workout nicht startet.
         guard pauseButton.waitForExistence(timeout: 5) else {
-            XCTAssertTrue(playButton.waitForExistence(timeout: 3), "Should remain on workout view")
+            XCTFail("Freies Workout startet nicht (Pause fehlt nach workout.free.start)")
             return
         }
 
@@ -1819,7 +1822,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         XCTAssertTrue(containsNumber, "Set counter '\(labelText)' should contain a number")
 
         // Clean up
-        let closeButton = app.buttons["xmark"]
+        let closeButton = app.buttons["workout.free.close"]  // Kennung seit #234
         if closeButton.exists {
             closeButton.tap()
         }
@@ -1857,6 +1860,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -1931,6 +1935,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -2516,6 +2521,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -2552,6 +2558,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -2602,6 +2609,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         app.launch()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Start-Blatt nach Health-Reset der Kette-Klassen (#249)
 
         // Navigate to Tracker tab
         let trackerTab = app.tabBars.buttons["Tracker"]
@@ -2965,6 +2973,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         let erfolgeTab = tab(3, in: app)
         XCTAssertTrue(erfolgeTab.exists, "Erfolge tab should exist")
         erfolgeTab.tap()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Erfolge fragt beim Erscheinen nach Health (#24)
 
         // Wait for Erfolge content to load
         sleep(3)
@@ -3002,6 +3011,7 @@ final class LeanHealthTimerUITests: XCTestCase {
 
         // Navigate to Erfolge tab to verify
         erfolgeTab.tap()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Erfolge fragt beim Erscheinen nach Health (#24)
         sleep(3)
 
         // Take screenshot of Erfolge tab after Easy
@@ -3030,6 +3040,7 @@ final class LeanHealthTimerUITests: XCTestCase {
 
         // Navigate to Erfolge tab to verify
         erfolgeTab.tap()
+        app.dismissHealthSheetIfAny()  // #229 Runde 8: Erfolge fragt beim Erscheinen nach Health (#24)
         sleep(3)
 
         // Take screenshot of Erfolge tab after Wild
@@ -3168,7 +3179,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         workoutTab.tap()
 
         // Start free workout
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         XCTAssertTrue(playButton.waitForExistence(timeout: 3), "Play button should exist")
         playButton.tap()
 
@@ -3221,7 +3232,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         saveScreenshot(XCUIScreen.main.screenshot(), name: "WorkoutLiveActivity_AppForeground_Running")
 
         // Clean up - close workout
-        let closeButton = app.buttons["xmark"]
+        let closeButton = app.buttons["workout.free.close"]  // Kennung seit #234
         if closeButton.waitForExistence(timeout: 3) {
             closeButton.tap()
         }
@@ -3248,7 +3259,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         workoutTab.tap()
 
         // Start free workout
-        let playButton = app.buttons["play.circle.fill"]
+        let playButton = app.buttons["workout.free.start"]  // Kennung seit #234
         XCTAssertTrue(playButton.waitForExistence(timeout: 3), "Play button should exist")
         playButton.tap()
 
@@ -3294,7 +3305,7 @@ final class LeanHealthTimerUITests: XCTestCase {
         app.activate()
         sleep(2)
 
-        let closeButton = app.buttons["xmark"]
+        let closeButton = app.buttons["workout.free.close"]  // Kennung seit #234
         if closeButton.waitForExistence(timeout: 3) {
             closeButton.tap()
         }

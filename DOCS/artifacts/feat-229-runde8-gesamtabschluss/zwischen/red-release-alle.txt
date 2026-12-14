@@ -1,0 +1,28 @@
+Stand: 7dbefc63 2026-12-13 05:53:08 +0100 (Arbeitsbaum mit Änderungen)
+FAIL test-175-umfang.sh (Exit 1)
+FAIL test-177-umfang.sh (Exit 1)
+FAIL test-178-umfang.sh (Exit 1)
+ok   test-202-umfang.sh (Exit 0)
+FAIL test-213-umfang.sh (Exit 1)
+FAIL test-229-0-umfang.sh (Exit 1)
+FAIL test-229-3-umfang.sh (Exit 1)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+FAIL test-229-8-abschluss.sh (Exit 1)
+FAIL test-233-umfang.sh (Exit 1)
+ok   test-234-sprache.sh (Exit 0)
+FAIL test-238-umfang.sh (Exit 1)
+FAIL test-241-probe.sh (Exit 1)
+FAIL test-243-umfang.sh (Exit 1)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: DOCS/artifacts/feat-229-runde8-gesamtabschluss/zwischen/red-release-alle-logs
+11 von 22 Skripten rot: test-175-umfang.sh test-177-umfang.sh test-178-umfang.sh test-213-umfang.sh test-229-0-umfang.sh test-229-3-umfang.sh test-229-8-abschluss.sh test-233-umfang.sh test-238-umfang.sh test-241-probe.sh test-243-umfang.sh
+Executed 22 tests, with 11 failures
+Exit 1

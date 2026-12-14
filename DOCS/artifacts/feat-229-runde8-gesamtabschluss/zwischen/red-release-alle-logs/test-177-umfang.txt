@@ -1,0 +1,19 @@
+     0  Meditationstimer iOS/Models/ClaudeApply.swift
+     0  Meditationstimer iOS/Models/ClaudeDelivery.swift
+     0  Services/ChallengeProgress.swift
+     0  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
+     0  Meditationstimer iOS/Tabs/TrackerTab.swift
+     0  Meditationstimer iOS/Meditationstimer_iOSApp.swift
+     App-Code gesamt: 0 Zeilen (Grenze 250)
+ok   WeekRhythm in Services/ChallengeProgress.swift
+FAIL kein App-Code geändert (Feature fehlt noch)
+ok   Umfang höchstens 250 Zeilen
+     geänderte App-Dateien: 1 (Grenze 6)
+ok   höchstens 6 App-Dateien
+FAIL Dateien außerhalb der Scope-Tabelle:
+       Meditationstimer iOS/UI/TestProbe.swift
+ok   unverändert: Meditationstimer iOS/Models/ClaudeTrackerGateway.swift
+ok   unverändert: Services/HealthKitManager.swift
+ok   unverändert: Services/TrackerSchema.swift
+ok   unverändert: Services/TrackerDayEntries.swift
+2 Prüfung(en) fehlgeschlagen

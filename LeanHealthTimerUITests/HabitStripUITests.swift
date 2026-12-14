@@ -19,6 +19,12 @@ final class HabitStripUITests: KetteUITestCase {
 
     private let bewusstsein = "zusatz-s6-bestand-bewusstsein.json"
 
+    /// #229 Runde 8 (AC-8): feste App-Uhr am Tag mitten im Monat, damit `otherDayOffset` nie ins Vormonatsraster zeigt.
+    override func setUpWithError() throws {
+        try super.setUpWithError()
+        festeUhr = FesteUhr.monatsmitte1000
+    }
+
     // MARK: - Helfer
 
     /// Liefert die Gewohnheit aus dem Paar (frischer Speicher) und laesst die Tracker-Liste offen.
