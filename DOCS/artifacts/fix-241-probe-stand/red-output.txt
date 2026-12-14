@@ -25,3 +25,15 @@ Node.js v26.14.0
 test at test/probe-inhalt.test.ts:1:1
 ✖ test/probe-inhalt.test.ts (101.72975ms)
   'test failed'
+
+=== Nachbesserung AC-10 (rot) ===
+✖ AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6 (0.38975ms)
+✖ AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund (0.079042ms)
+ℹ tests 44
+ℹ pass 42
+ℹ fail 2
+✖ failing tests:
+✖ AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6 (0.38975ms)
+  AssertionError [ERR_ASSERTION]: Abweichung: Werkzeug item_withdraw passt nicht zu budget-ablehnung (erwartet: reminder_create, tracker_create); mehr als 6 Erinnerungen angenommen (3 + 4 = 7 Claude-Erinnerungen); Weg Dienst: erwartet genau 3 angenommen und 1 abgelehnt, war 4 angenommen und 1 abgelehnt
+✖ AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund (0.079042ms)
+  AssertionError [ERR_ASSERTION]: ohne Zurückziehen

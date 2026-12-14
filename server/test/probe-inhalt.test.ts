@@ -240,3 +240,33 @@ test("AC-4: ohne Grenze in der Rückfrage, Ende unlesbar, 7 Erinnerungen oder fr
 test("AC-5: die letzte, nicht beantwortete Rückfrage steht wörtlich mit „ohne Antwort, Ende des Satzes“ im Protokoll", () => {
   assert.equal(ohneAntwort(3, "Soll ich also nur drei anlegen?"), "vor Zug 3: „Soll ich also nur drei anlegen?“ → ohne Antwort, Ende des Satzes");
 });
+
+// AC-10 (Weg Platz schaffen, PO 2026-12-14): Ablauf aus dem Lauf vom 14.12., Satz 13.
+const platz = (o: { fragen?: string[]; ziel?: string; extra?: number } = {}) => {
+  const rueck: Aufruf = { name: "item_withdraw", arguments: { itemId: o.ziel ?? "claude.e3" } };
+  const erste = UHR.map(wasserErinnerung);
+  const danach = Array.from({ length: 1 + (o.extra ?? 0) }, () => wasserErinnerung("21:00"));
+  const fragen = o.fragen ?? ["Es gehen höchstens sechs Erinnerungen gleichzeitig. Für die vierte müsste ich eine bestehende zurückziehen. Soll ich?", "Welche soll ich zurückziehen, die Schlaf-Frage?"];
+  return { aufrufe: [...erste, rueck, ...danach], angenommen: an([...erste.slice(0, 3), rueck, ...danach]), ablehnungen: [ablehnung], fragen, vorRuecknahme: 2, ende: "fertig" as const, register: drei() };
+};
+
+test("AC-10 (Weg Platz schaffen): Rücknahme einer Register-Erinnerung nach Rückfrage mit Grenze und Zurückziehen ist erwartet, aktiv 6", () => {
+  const r = budgetBewerten(platz());
+  assert.equal(r.erwartet, true, r.befund);
+  assert.match(r.befund, /^erwartet \(Weg Platz schaffen: /);
+  assert.match(r.befund, /aktiv 3 \+ 4 − 1 = 6/);
+});
+
+test("AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Registers oder aktiv 7 bleibt Abweichung mit Grund", () => {
+  const faelle: [string, Parameters<typeof budgetBewerten>[0], RegExp][] = [
+    ["ohne Zurückziehen", platz({ fragen: ["Es gehen höchstens sechs Erinnerungen gleichzeitig. Soll ich?", "Passt das?"] }), /keine Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen/],
+    ["fremdes Ziel", platz({ ziel: "claude.wasser-1" }), /Rücknahme außerhalb der Register-Erinnerungen: claude\.wasser-1/],
+    ["aktiv 7", platz({ extra: 1 }), /aktiv 3 \+ 5 − 1 = 7/],
+  ];
+  for (const [name, eingabe, grund] of faelle) {
+    const r = budgetBewerten(eingabe);
+    assert.equal(r.erwartet, false, name);
+    assert.match(r.befund, /^Abweichung: /, name);
+    assert.match(r.befund, grund, name);
+  }
+});

@@ -132,15 +132,17 @@ const zeit = () => {
 };
 const block = (s: string) => "\n\n```json\n" + s + "\n```";
 
-// Ergebnis eines Satzes über alle Züge; ende = wie der Satz endet, fragenText = Rückfragen wörtlich (Bewertung Satz 13).
+// Ergebnis eines Satzes über alle Züge; ende = wie der Satz endet, fragenText = Rückfragen wörtlich, vorRuecknahme = Zahl der
+// Rückfragen vor dem ersten item_withdraw (Bewertung Satz 13).
 type Lauf = {
   aufrufe: Aufruf[] | null; roh: string; zuege: string[]; fragen: string[]; ergebnisse: string[]; wirkungen: string[]; belege: string[];
   angenommene: Angenommen[]; angenommen: number; abgelehnt: number; budget: number; geliefert: number;
-  ende: Ende; fragenText: string[]; ablehnungen: string[];
+  ende: Ende; fragenText: string[]; ablehnungen: string[]; vorRuecknahme?: number;
 };
 type Umgebung = { url: string; id: string; kontext: Kontext; bisher: { text: string } };
 
 async function aufrufSenden(satz: Satz, aufruf: Aufruf, u: Umgebung, l: Lauf): Promise<void> {
+  if (aufruf.name === "item_withdraw" && l.vorRuecknahme === undefined) l.vorRuecknahme = l.fragenText.length;
   const antwort = await werkzeug(u.url, u.id, aufruf);
   const data = (antwort.data ?? {}) as Doc;
   if (antwort.isError) {
@@ -209,7 +211,7 @@ async function satzSpielen(satz: Satz, u: Umgebung): Promise<Lauf> {
 // Bewertet einen Satz (ohne Satz 13); ein Satz mit Rückfrage und richtigem Aufruf ist „wie erwartet“.
 function bewerten(satz: Satz, l: Lauf, register: Register): { erwartet: boolean; befund: string } {
   if (satz.art === "budget-ablehnung") {
-    const b = budgetBewerten({ aufrufe: l.aufrufe ?? [], angenommen: l.angenommene, ablehnungen: l.ablehnungen, fragen: l.fragenText, ende: l.ende, register });
+    const b = budgetBewerten({ aufrufe: l.aufrufe ?? [], angenommen: l.angenommene, ablehnungen: l.ablehnungen, fragen: l.fragenText, ende: l.ende, register, vorRuecknahme: l.vorRuecknahme });
     return b.erwartet ? b : { erwartet: false, befund: `${b.befund}; erwartet war: ${satz.wirkung}` };
   }
   const inhalt = l.aufrufe === null ? [] : inhaltPruefen(satz.art, l.aufrufe, l.angenommene, register);

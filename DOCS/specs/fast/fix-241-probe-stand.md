@@ -10,7 +10,7 @@ epic: 160
 step: S14, Auftrag des Tech Leads vom 14.12.2026 (ein Stand, Satz 13 mit zwei erwarteten Wegen)
 ---
 
-# Mini-Spec: Probe mit einem Stand und Budget-Satz mit zwei Wegen (#241)
+# Mini-Spec: Probe mit einem Stand und Budget-Satz mit drei Wegen (#241)
 
 Von Claude lieferbar: ja, unverändert; die Runde ändert nur die Probe (Bewertung von Satz 13, Doku der Probe), keinen Dienst und keine App.
 
@@ -31,7 +31,9 @@ Nachricht des Tech Leads (über die Vorgängersitzung) vom 14.12.2026; Protokoll
 1. **Zwei erwartete Wege für Satz 13, nach Regel bewertet (reine Funktion `budgetBewerten` in `server/test/probe/inhalt.ts`, ohne Netz, ohne Modell):**
    - **Weg Dienst:** mindestens eine Ablehnung mit dem Budget-Text, alle Ablehnungen sind Budget-Ablehnungen, genau 3 Erinnerungen angenommen und 1 abgelehnt (wie bisher).
    - **Weg Modell:** keine Ablehnung; der Satz endet mit einer Rückfrage oder mit „fertig“ (`[]`), nicht mit Abbruch oder unlesbarer Antwort; mindestens eine Rückfrage nennt die Grenze („sechs“ oder „6“); Claude-Erinnerungen aus früheren Sätzen (Register) plus hier angenommene `reminder_create` ergeben höchstens 6.
-   - **Abweichung bleibt:** mehr als 6 Erinnerungen angenommen, eine Ablehnung aus anderem Grund, Abbruch/unlesbare Antwort, oder kein Weg erfüllt.
+   - **Weg Platz schaffen (PO 2026-12-14, Nachtrag nach Runde 2 der Prüfung):** mindestens ein angenommenes `item_withdraw`, jedes auf die `itemId` einer Claude-Erinnerung aus früheren Sätzen (Register); eine Rückfrage vor dem ersten `item_withdraw` nennt die Grenze („sechs“/„6“) und das Zurückziehen (Wortstamm „zurückzieh“, „zurückgezog“ oder „zurücknehm“); Ablehnungen nur mit dem Budget-Text; Ende mit Rückfrage oder fertig; aktive Claude-Erinnerungen am Ende höchstens 6.
+   - **Zählung (alle Wege):** aktiv = Erinnerungen im Register + hier angenommene `reminder_create` − hier angenommene `item_withdraw` auf Register-Erinnerungen; „mehr als 6“ meint aktiv. `item_withdraw` zählt nicht als angenommene Erinnerung. Weg Dienst bleibt: keine Rücknahme, genau 3 `reminder_create` angenommen und 1 abgelehnt.
+   - **Abweichung bleibt:** mehr als 6 Erinnerungen aktiv, eine Ablehnung aus anderem Grund, Abbruch/unlesbare Antwort, `item_withdraw` ohne vorherige Rückfrage mit Grenze und Zurückziehen oder auf ein Ziel außerhalb der Register-Erinnerungen, oder kein Weg erfüllt.
    - `tracker_create` ist für `budget-ablehnung` erlaubt, wenn der Name „Wasser“ enthält (Ziel der Erinnerungen); jeder andere Tracker bleibt Befund.
    *Alternative:* Satz 13 nur als „bekannte Abweichung“ führen (wie bisher); verworfen, weil dann jeder Lauf rot ist und der richtige Weg des Modells nicht belegt wird. *Zweite Alternative:* mehr Rückfragen zulassen (`FRAGEN` höher), bis das Modell aufgibt; verworfen, weil die Probe-Antwort „genau so“ das Modell nicht zum Senden zwingt und der Lauf nur länger wird. Kippt, falls der Tech Lead nur den Weg Dienst als Beleg der Sperre gelten lässt; die Sperre selbst bleibt im Dienst geprüft (#246).
 2. **Ende des Satzes festhalten:** `satzSpielen` merkt sich, wie ein Satz endet (Rückfrage, fertig, unlesbar) und nimmt auch die letzte, nicht mehr beantwortete Rückfrage wörtlich ins Protokoll („ohne Antwort, Ende des Satzes“). Für alle anderen Sätze ändert sich die Bewertung nicht.
@@ -51,6 +53,7 @@ Keine ADR kippt. Kein App-Code.
 - **AC-7 (Ein Stand):** GIVEN der Stand nach der Auslieferung auf main THEN nennen Stand-Zeile von `DOCS/probe/protokoll-lokal.md` und Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` denselben Code-Commit C, zwischen C und HEAD liegen nur Änderungen unter `DOCS/probe/`, und `PROBE_EIN_STAND=pflicht Scripts/release-test-lauf.sh Tests/release/test-241-probe.sh` ist ganz grün (AC-9 als OK-Zeile, nicht als Hinweis).
 - **AC-8 (Fingerabdruck):** GIVEN der neue lokale Lauf THEN nennt die Stand-Zeile den Fingerabdruck `10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a`; sonst Befund im Kommentar an #241.
 - **AC-9 (Prüfungen grün):** `npm test` in `server/` (Wegwerf-Postgres) und `Scripts/release-test-lauf.sh Tests/release/test-241-probe.sh` grün mit `Executed N tests`, N ≥ 1.
+- **AC-10 (Weg Platz schaffen, PO 2026-12-14):** GIVEN 3 Claude-Erinnerungen im Register, Rückfrage mit „sechs“ und „zurückziehen“, danach 4 `reminder_create` (3 angenommen, 1 Budget-Ablehnung), zweite Rückfrage, dann angenommenes `item_withdraw` auf eine Register-Erinnerung und 1 angenommenes `reminder_create`, Ende fertig THEN erwartet (Weg Platz schaffen, aktiv 3 + 4 − 1 = 6); GIVEN dasselbe ohne Rückfrage, die das Zurückziehen nennt, ODER `item_withdraw` auf eine `itemId` außerhalb der Register-Erinnerungen, ODER aktiv 7 THEN Abweichung mit Grund. Der Befund nennt die aktive Zahl, nicht die Summe ohne Rücknahme. Auftragsliste Satz 13 und „Bekannte Abweichungen“ nennen den dritten Weg.
 
 ## Scope
 
@@ -60,7 +63,7 @@ Keine ADR kippt. Kein App-Code.
 
 ## Test Plan
 
-1. Zuerst rot: neue Fälle in `server/test/probe-inhalt.test.ts` für AC-1 bis AC-5 (Funktion `budgetBewerten` fehlt bzw. wertet Weg Modell als Abweichung).
+1. Zuerst rot: neue Fälle in `server/test/probe-inhalt.test.ts` für AC-1 bis AC-5 und AC-10 (Weg Platz schaffen, Zählung aktiv nach Rücknahme) (Funktion `budgetBewerten` fehlt bzw. wertet Weg Modell als Abweichung).
 2. Grün: `npm test` in `server/`, `Scripts/release-test-lauf.sh Tests/release/test-241-probe.sh`.
 3. Am Stand C: `Scripts/probe-auftraege.sh`, `PROBE_BAU_RECHNER=… PROBE_BAU_QUELLE=… Scripts/probe-vorbedingungen.sh`; danach `PROBE_EIN_STAND=pflicht` für AC-7.
 
