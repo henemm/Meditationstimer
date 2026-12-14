@@ -1,4 +1,4 @@
-Stand: 46b3fb5d 2026-12-14 12:35 CET sauberer Arbeitsbaum (35 Änderungen), Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/, SIMULATOR_NAME=feat229-runde8
+Stand: 46b3fb5d 2026-12-14 12:35 CET Arbeitsbaum ohne Code- oder Teständerung (35 von früheren Kettenprobe-Läufen überschriebene Protokolle unter DOCS/artifacts/s13-kettenprobe-230), Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/, SIMULATOR_NAME=feat229-runde8
 Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 828140 KB, unter Grenze (1048576 KB)
 Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:56378, höchstens 90 Minuten, Stand: 46b3fb5d
 ./Scripts/kettenprobe.sh: child setpgid (31602 to 31602): Operation not permitted

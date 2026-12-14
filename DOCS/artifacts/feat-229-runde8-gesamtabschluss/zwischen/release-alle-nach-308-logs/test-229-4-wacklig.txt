@@ -1,0 +1,59 @@
+PASS: gültige Syntax
+PASS: rot, dann grün in der Wiederholung: Rückgabewert 3
+PASS: rot, dann grün in der Wiederholung: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: rot, dann grün in der Wiederholung: Protokoll nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: rot, dann grün in der Wiederholung: Ausgabe ohne „ALLE TESTS BESTANDEN“
+PASS: rot, dann grün in der Wiederholung: Ausgabe ohne „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testZwei“
+PASS: rot, dann grün in der Wiederholung: Abschlusszeile „KEIN GRÜN“
+PASS: zwei wacklige Tests: Rückgabewert 3
+PASS: zwei wacklige Tests: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: zwei wacklige Tests: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.AtemKreisUITests testDrei“
+PASS: zwei wacklige Tests: Abschlusszeile „KEIN GRÜN“
+PASS: erst Code 64 mit Rot, dann grün: Rückgabewert 3
+PASS: erst Code 64 mit Rot, dann grün: Ausgabe nennt „VERSUCH 2/2“
+PASS: erst Code 64 mit Rot, dann grün: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: erst Code 64 mit Rot, dann grün: Protokoll nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: erst Code 64 mit Rot, dann grün: Ausgabe ohne „ALLE TESTS BESTANDEN“
+PASS: erst Code 64 mit Rot, dann grün: Abschlusszeile „KEIN GRÜN“
+PASS: erst Code 64 ohne Test, dann grün: Rückgabewert 0
+PASS: erst Code 64 ohne Test, dann grün: Ausgabe ohne „WACKLIG“
+PASS: erst Code 64 ohne Test, dann grün: Abschlusszeile „ALLE TESTS BESTANDEN“
+PASS: im ersten Versuch rot, im zweiten kein Test: Rückgabewert 1
+PASS: im ersten Versuch rot, im zweiten kein Test: Ausgabe ohne „WACKLIG“
+PASS: im ersten Versuch rot, im zweiten kein Test: Ausgabe nennt „testEins]' failed“
+PASS: im ersten Versuch rot, im zweiten kein Test: Abschlusszeile „TESTS FEHLGESCHLAGEN“
+PASS: im ersten Versuch abgebrochen, im zweiten grün neben einem wackligen: Rückgabewert 3
+PASS: im ersten Versuch abgebrochen, im zweiten grün neben einem wackligen: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testZwei“
+PASS: im ersten Versuch abgebrochen, im zweiten grün neben einem wackligen: Ausgabe ohne „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: im ersten Versuch abgebrochen, im zweiten grün neben einem wackligen: Abschlusszeile „KEIN GRÜN“
+PASS: nur grün: Rückgabewert 0
+PASS: nur grün: Ausgabe ohne „WACKLIG“
+PASS: nur grün: Abschlusszeile „ALLE TESTS BESTANDEN“
+PASS: nur dauerhaft rot: Rückgabewert 1
+PASS: nur dauerhaft rot: Ausgabe ohne „WACKLIG“
+PASS: nur dauerhaft rot: Ausgabe nennt „Fehlgeschlagene Tests:“
+PASS: nur dauerhaft rot: Abschlusszeile „TESTS FEHLGESCHLAGEN“
+PASS: dauerhaft rot und daneben ein wackliger: Rückgabewert 1
+PASS: dauerhaft rot und daneben ein wackliger: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testZwei“
+PASS: dauerhaft rot und daneben ein wackliger: Ausgabe ohne „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: dauerhaft rot und daneben ein wackliger: Abschlusszeile „TESTS FEHLGESCHLAGEN“
+PASS: feste Durchläufe, einer rot: Rückgabewert 3
+PASS: feste Durchläufe, einer rot: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: feste Durchläufe, einer rot: Ausgabe ohne „ALLE TESTS BESTANDEN“
+PASS: feste Durchläufe, einer rot: Abschlusszeile „KEIN GRÜN“
+PASS: wackliger Test, danach Abbruch mitten im nächsten: Rückgabewert 1
+PASS: wackliger Test, danach Abbruch mitten im nächsten: Ausgabe nennt „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testEins“
+PASS: wackliger Test, danach Abbruch mitten im nächsten: Abschlusszeile „TESTS FEHLGESCHLAGEN“
+PASS: wackliger Test, Protokoll reißt ab: Rückgabewert 1
+PASS: wackliger Test, Protokoll reißt ab: Ausgabe ohne „ALLE TESTS BESTANDEN“
+PASS: wackliger Test, Protokoll reißt ab: Abschlusszeile „TESTS FEHLGESCHLAGEN“
+PASS: übersprungener Test neben einem wackligen: Rückgabewert 3
+PASS: übersprungener Test neben einem wackligen: Ausgabe ohne „WACKLIG: LeanHealthTimerUITests.KarteWocheUITests testZwei“
+PASS: übersprungener Test neben einem wackligen: Abschlusszeile „KEIN GRÜN“
+PASS: Bau gescheitert: Rückgabewert 1
+PASS: Bau gescheitert: Ausgabe ohne „WACKLIG“
+PASS: Bau gescheitert: Abschlusszeile „TESTS FEHLGESCHLAGEN“
+PASS: kein einziger Test: Rückgabewert 0
+PASS: kein einziger Test: Ausgabe ohne „WACKLIG“
+---
+Executed 57 checks, 57 passed, 0 failed

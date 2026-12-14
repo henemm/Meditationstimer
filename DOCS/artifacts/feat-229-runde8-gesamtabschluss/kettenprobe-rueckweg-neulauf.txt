@@ -1,0 +1,14 @@
+Stand: 04c2775c 2026-12-14 13:57 CET Arbeitsbaum ohne Code- oder Teständerung (40 von früheren Kettenprobe-Läufen überschriebene Protokolle unter DOCS/artifacts/s13-kettenprobe-230), Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/ (Neulauf ganze Klasse nach Testkorrektur), SIMULATOR_NAME=feat229-runde8
+Poster-Speicher E8171681-0DA0-4EB5-83B9-22B7FE56FB60: 831248 KB, unter Grenze (1048576 KB)
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:49661, höchstens 90 Minuten, Stand: 04c2775c
+./Scripts/kettenprobe.sh: child setpgid (47800 to 47800): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (91821 to 91821): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (93118 to 93118): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (21719 to 21719): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (28886 to 28886): Operation not permitted
+Executed 12 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 1042 MB → 17 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+--- Exit 0

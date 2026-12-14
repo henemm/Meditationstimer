@@ -24,7 +24,8 @@
 #          N >= 1; der Protokollpfad (ab Repo-Stamm oder absolut) existiert. Bei M > 0 nennt der Verbleib
 #          `Issue #<n>` oder `behoben: <Pfad des grünen Neulaufs>`; bei „behoben“ existiert die Datei und enthält eine Zeile
 #          „Executed <N> tests, with [<K> tests skipped and ]0 failures“ mit N >= 1 (ganzer Klassenlauf ohne Fehler);
-#          Pfad = erstes Wort nach „behoben: “, danach darf ein Grund folgen.
+#          Pfad = erstes Wort nach „behoben: “, danach darf ein Grund folgen. Neuläufe über kettenprobe.sh zählen mit
+#          „Executed <N> tests, <K> übersprungen, 0 fehlgeschlagen“ (N >= 1).
 #   (ac2)  server/test/vertrag.test.ts enthält kein `skip` und kein `todo` (AC-19 von #229).
 #   (stand) Jede Protokolldatei (*.txt, *.log) DIREKT in DOCS/artifacts/feat-229-runde8-gesamtabschluss/ (nicht in
 #          Unterordnern; zwischen/ hält die Rot-/Grün-Zwischenprotokolle mit geändertem Arbeitsbaum und ist ausgenommen)
@@ -171,7 +172,8 @@ for path in sorted(glob.glob(f"{UI}/*.swift")):
             klassen[cur] += 1
 mit_tests = sorted(k for k, n in klassen.items() if n > 0)
 check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine gefunden (Leser kaputt)")
-NEULAUF = re.compile(r"Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?0 failures?\b")
+# xcodebuild: „Executed N tests, with [K tests skipped and ]0 failures“; kettenprobe.sh: „Executed N tests, K übersprungen, 0 fehlgeschlagen“
+NEULAUF = re.compile(r"Executed ([0-9]+) tests?, (?:with (?:[0-9]+ tests? skipped and )?0 failures?\b|[0-9]+ übersprungen, 0 fehlgeschlagen\b)")
 ERG = re.compile(r"^Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?$")
 for k in mit_tests:
     hit = [r for r in R if len(r) >= 3 and r[0] == k and ERG.match(r[1])]

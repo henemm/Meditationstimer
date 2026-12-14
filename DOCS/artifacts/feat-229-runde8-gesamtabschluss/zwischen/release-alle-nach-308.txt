@@ -1,0 +1,19 @@
+Stand: 04c2775c 2026-12-14 16:24:11 +0100 (Arbeitsbaum mit Änderungen)
+ok   test-202-umfang.sh (Exit 0)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+ok   test-229-8-abschluss.sh (Exit 0)
+ok   test-234-sprache.sh (Exit 0)
+FAIL test-241-probe.sh (Exit 1)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: DOCS/artifacts/feat-229-runde8-gesamtabschluss/zwischen/release-alle-nach-308-logs
+1 von 13 Skripten rot: test-241-probe.sh
+Executed 13 tests, with 1 failures
+Exit 1
