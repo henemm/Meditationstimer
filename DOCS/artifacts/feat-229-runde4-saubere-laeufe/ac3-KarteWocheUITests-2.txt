@@ -1,0 +1,32 @@
+# ac3-KarteWocheUITests-2: KarteWocheUITests/ x1, 2026-12-11 00:06:15 CET, Rückgabe 1
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testAktualisierungDreiAufZweiMalZeigtVonZwei]' passed (84.010 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragDrei]' passed (176.702 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testErfuelltRegelBeiEintragZwei]' passed (156.152 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteHatKeinenRhythmusEditor]' passed (60.155 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKarteLaesstSichLoeschenUndVerschwindet]' passed (44.230 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testKraftDreimalDieWocheZeigtNullVonDrei]' passed (51.431 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungenKommenAusDenPaaren]' passed (24.874 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testLieferungImOffenenReiterZaehltQuelleSofort]' passed (97.813 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMeditationVonZwanzigMinutenAendertWorkoutKarteNicht]' passed (112.724 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testMinutenFuenfzehnGegenZwanzig]' passed (158.072 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerAmWochenbeginnVorAchtzehnUhrZaehltVorwoche]' passed (323.397 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteAbAchtzehnUhrZaehltHeute]' passed (249.420 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleTrackerWochenmitteVorAchtzehnUhrZaehltGestern]' passed (250.742 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testQuelleWorkoutGegenMeditation]' passed (197.916 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testRuecknahmeEntferntKarteAusHeute]' passed (91.305 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testSkalaEintragUeberstehtNeustart]' passed (83.636 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWocheErreichtNachDreiTagenAufEchtemWeg]' passed (85.947 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenrueckblickErfuelltSollUndKarteWirdRuhig]' passed (61.662 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenrueckblickUndDehnenZeigenWochenstand]' passed (72.984 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenstandUeberstehtNeustart]' passed (123.504 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWochenzeileGegenTaeglich]' passed (93.853 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWorkoutVonFuenfzehnMinutenErgibtEinsVonDrei]' passed (93.504 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testWorkoutVonVierzehnMinutenAendertNichts]' passed (108.040 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:478: error: -[LeanHealthTimerUITests.KarteWocheUITests testZweiGegenDreiMalZeigtVonZweiGegenVonDrei] : XCTAssertEqual failed: ("---xo--") is not equal to ("----x
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiGegenDreiMalZeigtVonZweiGegenVonDrei]' failed (134.331 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-229-abschluss/LeanHealthTimerUITests/KarteWocheUITests.swift:638: error: -[LeanHealthTimerUITests.KarteWocheUITests testZweiMalErreichtNachZweiTagenAufEchtemWeg] : XCTAssertEqual failed: ("Optional("1/2")") is not equal to
+Test Case '-[LeanHealthTimerUITests.KarteWocheUITests testZweiMalErreichtNachZweiTagenAufEchtemWeg]' failed (136.340 seconds).
+	 Executed 25 tests, with 2 failures (0 unexpected) in 3072.747 (3072.757) seconds
+	 Executed 25 tests, with 2 failures (0 unexpected) in 3072.747 (3072.763) seconds
+	 Executed 25 tests, with 2 failures (0 unexpected) in 3072.747 (3072.764) seconds
+** TEST FAILED **

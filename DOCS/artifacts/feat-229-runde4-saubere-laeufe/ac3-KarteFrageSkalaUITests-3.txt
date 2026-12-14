@@ -1,0 +1,19 @@
+# ac3-KarteFrageSkalaUITests-3: KarteFrageSkalaUITests/ x1, 2026-12-11 01:40:04 CET, Rückgabe 0
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testAbendrueckblickZeigtFrageDesTages]' passed (85.613 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testAntwortUeberstehtNeustart]' passed (89.796 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testAntwortVierOhneNotizUndNotizSpaeter]' passed (74.696 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testChallengeKarteMenueBleibtUnveraendert]' passed (64.194 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testCompleteDisabledWithoutScale]' passed (59.931 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testDankbarkeitMitNotizSchliesstAb]' passed (62.599 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testGeloeschteKarteHatKeineAntwortImTagesblatt]' passed (157.413 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testKarteLoeschenAbbrechenBehaeltKarte]' passed (68.945 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testKarteLoeschenEntferntKarteAusHeute]' passed (63.894 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testKeineVorlageCheckInUndKeinBearbeitenBlatt]' passed (63.784 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testSchlafCheckErscheintAlsKarteUnterHeute]' passed (61.378 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testSelectedScaleHasOnlyOneSelected]' passed (64.094 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testTagesblattZeigtNVonFuenfUndNotiz]' passed (92.308 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testWortlautKarteSkala]' passed (63.043 seconds).
+	 Executed 14 tests, with 0 failures (0 unexpected) in 1071.688 (1071.696) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 1071.688 (1071.706) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 1071.688 (1071.706) seconds
+** TEST SUCCEEDED **

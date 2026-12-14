@@ -1,0 +1,19 @@
+# ac3-KarteFrageSkalaUITests-1: KarteFrageSkalaUITests/ x1, 2026-12-10 23:13:21 CET, Rückgabe 0
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testAbendrueckblickZeigtFrageDesTages]' passed (82.085 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testAntwortUeberstehtNeustart]' passed (79.925 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testAntwortVierOhneNotizUndNotizSpaeter]' passed (65.446 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testChallengeKarteMenueBleibtUnveraendert]' passed (42.319 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testCompleteDisabledWithoutScale]' passed (50.617 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testDankbarkeitMitNotizSchliesstAb]' passed (59.206 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testGeloeschteKarteHatKeineAntwortImTagesblatt]' passed (150.240 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testKarteLoeschenAbbrechenBehaeltKarte]' passed (63.424 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testKarteLoeschenEntferntKarteAusHeute]' passed (62.341 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testKeineVorlageCheckInUndKeinBearbeitenBlatt]' passed (62.660 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testSchlafCheckErscheintAlsKarteUnterHeute]' passed (49.644 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testSelectedScaleHasOnlyOneSelected]' passed (43.763 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testTagesblattZeigtNVonFuenfUndNotiz]' passed (90.234 seconds).
+Test Case '-[LeanHealthTimerUITests.KarteFrageSkalaUITests testWortlautKarteSkala]' passed (43.601 seconds).
+	 Executed 14 tests, with 0 failures (0 unexpected) in 945.506 (945.514) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 945.506 (945.518) seconds
+	 Executed 14 tests, with 0 failures (0 unexpected) in 945.506 (945.519) seconds
+** TEST SUCCEEDED **
