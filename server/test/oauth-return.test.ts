@@ -155,7 +155,9 @@ const DENIED_REASON = `(apple_error=(user_cancelled_authorize|other)|no_web_clie
   + "|token=(malformed|alg|unknown_kid|keys_unavailable|signature|iss|aud|expired|iat|nonce|other)|store_gone)";
 const EVENT = new RegExp("^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z (account refused|oauth return refused|oauth return store failed|oauth interaction refused"
   + "|oauth interaction store failed|oauth server error|oauth error|apple revoke skipped|apple revoke failed|pool error|pool end failed|mcp close failed"
-  + `|listening|migrated|oauth consent declined|oauth return denied: ${DENIED_REASON})$`);
+  + `|listening|migrated|oauth consent declined|oauth return denied: ${DENIED_REASON}`
+  // #307 Runde 2: a refused authorization names one code from a closed list, anything else is "other".
+  + "|oauth authorization refused: (access_denied|invalid_request|invalid_scope|invalid_client|invalid_redirect_uri|invalid_target|login_required|consent_required|other))$");
 function assertQuiet() {
   for (const line of lines) {
     assert.match(line, EVENT, `kein festes Ereignis: ${line.slice(0, 160)}`);
@@ -872,7 +874,8 @@ test("zustimmung: ablehnen endet mit access_denied ohne recht und ohne code", as
   assert.equal(await codesOf(running.pool), 0);
   const logged = lines.slice(from);
   for (const line of logged) assert.ok(!line.includes(FIELD) && !line.includes("Gut geschlafen") && !line.includes(c.uid), `Formular im Log: ${line.slice(0, 160)}`);
-  assert.deepEqual(logged.map((line) => line.slice(25)), ["oauth consent declined"]);
+  // #307 Runde 2: the library's refusal that follows now logs its code as well.
+  assert.deepEqual(logged.map((line) => line.slice(25)), ["oauth consent declined", "oauth authorization refused: access_denied"]);
   assertQuiet();
 });
 

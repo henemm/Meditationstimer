@@ -174,6 +174,12 @@ function returnFor(options: StartOptions, pool: pg.Pool, now: () => Date, keys: 
 // The issuer gets the raw request (it reads the body itself); 503 without a body before migrate or without keys.
 // Its answers count in the error window, except the product interaction's deliberate 501. Library errors are logged
 // as fixed event names only: an error object can carry values (the FK detail names the account).
+const REFUSED_REASONS = ["access_denied", "invalid_request", "invalid_scope", "invalid_client", "invalid_redirect_uri",
+  "invalid_target", "login_required", "consent_required"];
+function refusedReason(code: unknown): string {
+  return typeof code === "string" && REFUSED_REASONS.includes(code) ? code : "other";
+}
+
 function mountIssuer(options: StartOptions, pool: pg.Pool, isReady: () => boolean, window: ErrorWindow, jwks: KeyLookup | undefined) {
   const { publicUrl, keys, fetch = globalThis.fetch } = options.oauth ?? {};
   if (keys === undefined || publicUrl === undefined) return { handle: unavailable, provider: undefined };
@@ -183,6 +189,8 @@ function mountIssuer(options: StartOptions, pool: pg.Pool, isReady: () => boolea
   const returnHandler = returnFor(options, pool, now, jwks);
   const provider = createProvider({ publicUrl, pool, now, fetch, keys, interaction, appleReturn: returnHandler });
   provider.on("server_error", () => logError("oauth server error"));
+  // #307: every refused authorization names only its code from a closed list; description, ids and values never.
+  provider.on("authorization.error", (_ctx: unknown, err: { error?: unknown }) => log(`oauth authorization refused: ${refusedReason(err?.error)}`));
   // Koa's own "error" event (missing from the provider's types); a listener replaces Koa's default console output.
   (provider as unknown as EventEmitter).on("error", () => logError("oauth error"));
   const callback = provider.callback();

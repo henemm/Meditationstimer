@@ -181,9 +181,11 @@ const APPLE_ERRORS = ["invalid_request", "invalid_client", "invalid_grant", "una
 const TOKEN_REASONS = ["malformed", "alg", "unknown_kid", "keys_unavailable", "signature", "iss", "aud", "expired", "iat", "nonce", "other"];
 const DENIED = new RegExp(`^oauth return denied: (apple_error=(user_cancelled_authorize|other)|no_web_client`
   + `|redeem=(unavailable|apple:(${APPLE_ERRORS.join("|")})|apple_status|malformed_response|other)|token=(${TOKEN_REASONS.join("|")})|store_gone)$`);
+// #307 Runde 2 (AC-9): a refused authorization names one code from a closed list, anything else is "other".
+const REFUSED = /^oauth authorization refused: (access_denied|invalid_request|invalid_scope|invalid_client|invalid_redirect_uri|invalid_target|login_required|consent_required|other)$/;
 function fixedEvent(line: string): boolean {
   const event = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z (.+)$/.exec(line)?.[1];
-  return event !== undefined && (EVENTS.includes(event) || /^migrate failed, retrying \(\d+\/\d+\)$/.test(event) || DENIED.test(event));
+  return event !== undefined && (EVENTS.includes(event) || /^migrate failed, retrying \(\d+\/\d+\)$/.test(event) || DENIED.test(event) || REFUSED.test(event));
 }
 after(() => {
   for (const undo of restore.reverse()) undo();
@@ -208,6 +210,14 @@ test("protokoll: pruefer laesst nur feste ereignisse durch", () => {
   assert.equal(fixedEvent(`${at} oauth return denied: token=`), false, "token ohne Grund");
   assert.equal(fixedEvent(`${at} oauth return denied: frei erfunden`), false, "freier Grund");
   assert.equal(fixedEvent(`${at} oauth consent declined 4711`), false, "Zustimmung mit Wert");
+  // #307 Runde 2 AC-9: refused authorization only with a code from the closed list.
+  assert.equal(fixedEvent(`${at} oauth authorization refused: access_denied`), true);
+  assert.equal(fixedEvent(`${at} oauth authorization refused: other`), true);
+  assert.equal(fixedEvent(`${at} oauth authorization refused: access_denied 4711`), false, "Grund mit Wert");
+  assert.equal(fixedEvent(`${at} oauth authorization refused: `), false, "ohne Grund");
+  assert.equal(fixedEvent(`${at} oauth authorization refused:`), false, "ohne Grund und Leerzeichen");
+  assert.equal(fixedEvent(`${at} oauth authorization refused: frei erfunden`), false, "freier Grund");
+  assert.equal(fixedEvent(`${at} oauth authorization refused: bogus`), false, "unbekannter Code statt other");
 });
 function remember(answer: Raw, at?: { uid?: string; cookie?: string }) {
   for (const value of [at?.uid, ...(at?.cookie ?? "").split("; ").map((pair) => pair.split("=")[1])]) if (value) secrets.add(value);

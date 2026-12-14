@@ -250,7 +250,9 @@ before(() => tapStreams(fileLines, (target, name, fn) => {
 }));
 after(() => {
   for (const undo of restore.reverse()) undo();
-  const event = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z [a-z][a-z ,]*(\(\d+\/\d+\))?$/;
+  // #307 Runde 2: plus the refused authorization with one code from a closed list (anything else is "other").
+  const event = new RegExp("^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z ([a-z][a-z ,]*(\\(\\d+\\/\\d+\\))?|oauth authorization refused: "
+    + "(access_denied|invalid_request|invalid_scope|invalid_client|invalid_redirect_uri|invalid_target|login_required|consent_required|other))$");
   assert.ok(fileLines.some((line) => line.endsWith(" listening")), "Mitschnitt hat nichts gesehen");
   for (const line of fileLines) assert.match(line, event, `kein festes Ereignis im Log: ${line.slice(0, 160)}`);
 });
