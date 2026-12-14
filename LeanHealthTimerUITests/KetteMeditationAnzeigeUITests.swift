@@ -14,12 +14,12 @@ import XCTest
 
 final class KetteMeditationAnzeigeUITests: KetteMeditationBasis {
 
-    /// Verhalten (AC-S3-1): Jede Meditations-Lieferung aus den Paar-Dateien (14 Paare: s2, s4, s5, s11 und zehn
+    /// Verhalten (AC-S3-1): Jede Meditations-Lieferung aus den Paar-Dateien (15 Paare: s2, s4, s5, s11 und elf
     /// `zusatz-…`) wird angenommen und erscheint in der Liste "Meditationen" (Zeile ueber ihre Kennung).
     func testJedePaarLieferungWirdAngenommen() throws {
         let meditation = Set(Self.meditationPairFiles())
         let files = ChainDelivery.allFiles.filter { meditation.contains($0) }
-        XCTAssertEqual(files.count, 14, "14 Meditations-Paare mit delivery erwartet, vorhanden: \(files)")
+        XCTAssertEqual(files.count, 15, "15 Meditations-Paare mit delivery erwartet, vorhanden: \(files)")
         XCTAssertEqual(Set(files), meditation, "Paar-Dateien der Meditation ohne delivery: \(meditation.subtracting(files).sorted())")
         for fileName in files {
             let item = try ChainDelivery(fileName).base()
