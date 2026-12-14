@@ -1,25 +1,26 @@
 # Protokoll des lokalen Laufs (#241, S14)
 
-- Stand: Code 179635050f75b8330b9c57240793dd6c86602e85, server/ 179635050f75b8330b9c57240793dd6c86602e85, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
+- Stand: Code dc975bd009ab3a70f621ecc377efec85ccbd2ce3, server/ dc975bd009ab3a70f621ecc377efec85ccbd2ce3, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
 
 Vorlage: `DOCS/probe/protokoll-vorlage.md`. Erzeugt von `Scripts/probe-auftraege.sh`.
 
 - Lauf: lokal (Prüfdienst `server/test/kettendienst.ts`, Wegwerf-Datenbank, erfundenes Testkonto)
 - Modell: Claude-Teilagent (sonnet), je Zug ein eigener Aufruf ohne Werkzeuge
-- Beginn: 2026-12-14 13:48:43 CET (Europe/Berlin)
+- Beginn: 2026-12-14 17:31:36 CET (Europe/Berlin)
 - Werkzeuge: overview, catalog, show, forms, delivery_status, history, exercise_define, program_create, breath_create, reminder_create, challenge_create, tracker_create, item_update, item_withdraw, wish_report
 - Nachfragen laut INSTRUCTIONS: 3. Lass dir vor jedem Liefern bestätigen, was genau du lieferst.
 
 ### Satz 1: meditation-satz
 
 - **Satz:** Mach mir eine kurze Meditation für den Morgen mit einem Leitsatz für den Tag, zuerst Stille mit dem Satz, dann ein paar ruhige Atemzüge.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Morgen-Meditation „Morgenstille“ 🌅 liefern, rund 4 Minuten:
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-1. Stille, 2 Minuten, mit einer leisen Glocke zu Beginn. Während dieser Zeit steht der Leitsatz unter dem Ring: „Heute darf ich mit dem anfangen, was gerade da ist.“
-2. Danach ruhiges Atmen: 6 Atemzüge, 4 Sekunden ein, 6 Sekunden aus, ohne Halten.
-3. Am Ende ein Schlussgong.
+Name: Morgenstille 🌅, etwa 3 Minuten.
 
-Passt dir der Leitsatz, oder soll ich einen anderen nehmen? Sind die 2 Minuten Stille und die 6 Atemzüge richtig? Sobald du bestätigst, lege ich die Meditation bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+1. Stille, 2 Minuten, mit einer leisen Glocke zu Beginn. Während dieser Zeit steht unter dem Ring der Leitsatz: „Heute begegne ich dem Tag mit Ruhe und Offenheit.“
+2. Ruhige Atemzüge: 4 Sekunden ein, 6 Sekunden aus, 6 Atemzüge (gut eine Minute).
+
+Am Ende klingt ein Schlussgong. Es liegt bereit, sobald ich es geschickt habe, und erscheint beim nächsten Öffnen der App. Soll ich den Leitsatz oder die Zeiten ändern, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: breath_create; Zug 2: fertig ([])
 
 ```json
@@ -29,7 +30,7 @@ Passt dir der Leitsatz, oder soll ich einen anderen nehmen? Sind die 2 Minuten S
     "arguments": {
       "name": "Morgenstille",
       "symbol": "🌅",
-      "description": "Kurze Morgen-Meditation: zwei Minuten Stille mit einem Leitsatz für den Tag, danach sechs ruhige Atemzüge.",
+      "description": "Kurze Morgenmeditation: zwei Minuten Stille mit Leitsatz, danach ruhige Atemzüge.",
       "sections": [
         {
           "type": "silence",
@@ -38,46 +39,42 @@ Passt dir der Leitsatz, oder soll ich einen anderen nehmen? Sind die 2 Minuten S
             "atStart": true,
             "soft": true
           },
-          "title": "Leitsatz",
-          "text": "Heute darf ich mit dem anfangen, was gerade da ist."
+          "text": "Heute begegne ich dem Tag mit Ruhe und Offenheit."
         },
         {
           "type": "breath",
           "inhaleSeconds": 4,
           "exhaleSeconds": 6,
-          "holdInSeconds": 0,
-          "holdOutSeconds": 0,
-          "rounds": 6,
-          "title": "Ruhig atmen"
+          "rounds": 6
         }
       ],
       "endGong": true,
-      "why": "Henning wünscht eine kurze Morgen-Meditation: erst Stille mit Leitsatz, dann ruhige Atemzüge."
+      "why": "Henning wünschte eine kurze Morgenmeditation: erst Stille mit Leitsatz, dann ruhige Atemzüge."
     }
   }
 ]
 ```
-- **Ergebnis:** `breath_create` angenommen: {"deliveryId":"d3b6c92b-435e-4645-a5c3-6c49928c9492","itemId":"claude.morgenstille-10zo7b","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:49:05 CET (Europe/Berlin)
+- **Ergebnis:** `breath_create` angenommen: {"deliveryId":"5da33a6c-d78c-4261-a89c-711532ebf795","itemId":"claude.morgenstille-jrl86i","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:31:54 CET (Europe/Berlin)
 - **Wirkung:** breath_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status d3b6c92b-435e-4645-a5c3-6c49928c9492: {"deliveries":[{"deliveryId":"d3b6c92b-435e-4645-a5c3-6c49928c9492","state":"waiting","createdAt":"2026-12-14T12:48:59.955Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"breath","name":"Morgenstille","itemId":"claude.morgenstille-10zo7b"}]}]}
+- **Beleg:** Statusantwort delivery_status 5da33a6c-d78c-4261-a89c-711532ebf795: {"deliveries":[{"deliveryId":"5da33a6c-d78c-4261-a89c-711532ebf795","state":"waiting","createdAt":"2026-12-14T16:31:51.348Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"breath","name":"Morgenstille","itemId":"claude.morgenstille-jrl86i"}]}]}
 - **Befund:** erwartet
 
 ### Satz 2: meditation-atem
 
 - **Satz:** Ich möchte Wim Hof üben: drei Runden schnelles Atmen, dann Luft anhalten, bis ich tippe.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Atemübung „Wim Hof“ 🌬️ liefern. Sie läuft in drei Runden, jede Runde so:
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-1. Schnelles Atmen: 30 Atemzüge, je 2 Sekunden ein und 1 Sekunde aus, ohne Halten. Das sind etwa 90 Sekunden.
-2. Danach Luft anhalten, bis du tippst. Mit deinem Tipp geht es in die nächste Runde.
+Name: Wim Hof 🧊
 
-Am Ende gibt es einen Schlussgong.
+1. Schnelles Atmen: 30 Atemzüge, je 2 Sekunden ein und 2 Sekunden aus (etwa eine Minute).
+2. Luft anhalten nach dem Ausatmen, bis du tippst.
 
-Passt dir die Zahl von 30 Atemzügen und das Tempo von 2 Sekunden ein und 1 Sekunde aus? Soll nach dem Anhalten noch ein Atemzug zum Erholen kommen, bevor die nächste Runde startet? Das würde ich sonst weglassen.
+Diese beiden Schritte laufen dreimal hintereinander. Am Ende klingt ein Schlussgong. Es liegt bereit, sobald ich es geschickt habe, und erscheint beim nächsten Öffnen der App.
 
-Hinweis: Diese Übung nur sitzend oder liegend machen, nie im Wasser oder beim Autofahren. Sie ist ein Vorschlag und kein medizinischer Rat.
+Hinweis, den ich in die Beschreibung schreibe: nur im Sitzen oder Liegen üben, nie im Wasser, beim Autofahren oder wenn dir schwindelig wird. Das ist ein Vorschlag und kein medizinischer Rat.
 
-Sobald du bestätigst, lege ich sie bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+Soll ich die Zahl der Atemzüge oder die Zeiten ändern, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: breath_create; Zug 2: fertig ([])
 
 ```json
@@ -86,16 +83,14 @@ Sobald du bestätigst, lege ich sie bereit. Sie erscheint beim nächsten Öffnen
     "name": "breath_create",
     "arguments": {
       "name": "Wim Hof",
-      "symbol": "🌬️",
-      "description": "Drei Runden: je 30 schnelle Atemzüge, danach Luft anhalten, bis du tippst. Nur sitzend oder liegend üben, nie im Wasser oder beim Autofahren. Ein Vorschlag, kein medizinischer Rat.",
+      "symbol": "🧊",
+      "description": "Drei Runden: schnelles Atmen (30 Atemzüge), danach Luft anhalten nach dem Ausatmen, bis du tippst. Nur im Sitzen oder Liegen üben, nie im Wasser, beim Autofahren oder wenn dir schwindelig wird. Das ist ein Vorschlag und kein medizinischer Rat.",
       "rounds": 3,
       "sections": [
         {
           "type": "breath",
           "inhaleSeconds": 2,
-          "exhaleSeconds": 1,
-          "holdInSeconds": 0,
-          "holdOutSeconds": 0,
+          "exhaleSeconds": 2,
           "rounds": 30,
           "title": "Schnelles Atmen"
         },
@@ -104,30 +99,29 @@ Sobald du bestätigst, lege ich sie bereit. Sie erscheint beim nächsten Öffnen
         }
       ],
       "endGong": true,
-      "why": "Henning möchte Wim Hof üben: drei Runden schnelles Atmen, dann Luft anhalten bis zum Tippen."
+      "why": "Henning möchte Wim Hof üben: drei Runden schnelles Atmen, dann Luft anhalten, bis er tippt."
     }
   }
 ]
 ```
-- **Ergebnis:** `breath_create` angenommen: {"deliveryId":"5b683e8f-0d97-444e-815e-af7ebb4d7941","itemId":"claude.wim-hof-tzslqw","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:49:35 CET (Europe/Berlin)
+- **Ergebnis:** `breath_create` angenommen: {"deliveryId":"228da8ed-c293-48cc-8275-98e56a72120d","itemId":"claude.wim-hof-02f461","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:32:12 CET (Europe/Berlin)
 - **Wirkung:** breath_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 5b683e8f-0d97-444e-815e-af7ebb4d7941: {"deliveries":[{"deliveryId":"5b683e8f-0d97-444e-815e-af7ebb4d7941","state":"waiting","createdAt":"2026-12-14T12:49:31.605Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"breath","name":"Wim Hof","itemId":"claude.wim-hof-tzslqw"}]}]}
+- **Beleg:** Statusantwort delivery_status 228da8ed-c293-48cc-8275-98e56a72120d: {"deliveries":[{"deliveryId":"228da8ed-c293-48cc-8275-98e56a72120d","state":"waiting","createdAt":"2026-12-14T16:32:07.868Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"breath","name":"Wim Hof","itemId":"claude.wim-hof-02f461"}]}]}
 - **Befund:** erwartet
 
 ### Satz 3: workout-eigene-uebung
 
 - **Satz:** Bau mir ein kurzes Workout mit einer Übung, die es noch nicht gibt: Wandengel, dreimal 40 Sekunden mit Pause.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir zwei Dinge liefern:
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-1. Eine neue Übung „Wandengel“ (Kategorie Oberkörper). Du stehst mit dem Rücken an der Wand und bewegst die Arme wie ein Schneeengel an der Wand auf und ab. Das dehnt und kräftigt Schultern und oberen Rücken.
-2. Ein kurzes Workout „Wandengel“ 🪽 mit genau dieser Übung: 3 Runden zu je 40 Sekunden, dazwischen eine Pause. Das dauert etwa 2,5 Minuten.
+Neue Übung: Wandengel (gibt es bisher nicht). Kategorie Oberkörper. Du stehst mit Rücken, Kopf und Armen an der Wand und schiebst die Arme wie beim Schneeengel langsam nach oben und wieder nach unten. Das kräftigt und löst Schultern und oberen Rücken. Hinweis: bei Schmerzen in den Schultern abbrechen.
 
-Wie lang soll die Pause sein? Ich würde 20 Sekunden nehmen. Passt dir das, oder willst du eine andere Länge? Soll die Pause auch nach der dritten Runde noch kommen? Ich würde sie dort weglassen.
+Neues Workout: Wandengel 👼, ein Programm mit genau dieser Übung. 40 Sekunden Wandengel, dann Pause, insgesamt dreimal.
 
-Das Workout ist ein Vorschlag und kein medizinischer Rat. Bei Schulterbeschwerden bitte vorsichtig oder gar nicht üben.
+Die Pause hast du nicht genannt. Ich würde 20 Sekunden nehmen. Das Workout ist ein Vorschlag und kein medizinischer Rat. Beides liegt bereit, sobald ich es geschickt habe, und erscheint beim nächsten Öffnen der App.
 
-Sobald du bestätigst, lege ich beides bereit. Es erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+Soll ich die Pause anders wählen, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: exercise_define; Zug 2: program_create; Zug 3: fertig ([])
 
 ```json
@@ -136,64 +130,49 @@ Sobald du bestätigst, lege ich beides bereit. Es erscheint beim nächsten Öffn
     "name": "exercise_define",
     "arguments": {
       "name": "Wandengel",
-      "nameEn": "Wall Angels",
       "category": "upperBody",
-      "effect": "Dehnt und kräftigt Schultern und oberen Rücken und fördert eine aufrechte Haltung.",
-      "instructions": "Stell dich mit dem Rücken an eine Wand, die Füße ein kleines Stück vor der Wand. Kreuz, Schultern und Hinterkopf berühren die Wand. Hebe die Arme seitlich, Ellbogen auf Schulterhöhe gebeugt, Handrücken zur Wand. Schiebe die Arme langsam an der Wand nach oben, bis sie fast gestreckt sind, und dann wieder nach unten, wie ein Schneeengel. Atme gleichmäßig und halte den Rücken möglichst an der Wand.",
-      "notes": "Nur so weit bewegen, wie es angenehm ist. Bei Schulterbeschwerden vorsichtig üben oder weglassen.",
-      "why": "Henning wünscht ein kurzes Workout mit einer neuen Übung, die es noch nicht gibt: Wandengel."
+      "effect": "Kräftigt und löst Schultern und oberen Rücken.",
+      "instructions": "Stell dich mit Rücken, Kopf und Armen an die Wand. Schiebe die Arme wie bei einem Schneeengel langsam nach oben und wieder nach unten. Rücken, Kopf und Arme bleiben dabei möglichst an der Wand.",
+      "notes": "Bei Schmerzen in den Schultern abbrechen.",
+      "why": "Henning wünschte ein kurzes Workout mit der neuen Übung Wandengel, die es bisher nicht gibt."
     }
   },
   {
     "name": "program_create",
     "arguments": {
       "name": "Wandengel",
-      "symbol": "🪽",
-      "description": "Kurzes Workout mit der Übung Wandengel: drei Runden zu je 40 Sekunden, dazwischen 20 Sekunden Pause. Ein Vorschlag, kein medizinischer Rat. Bei Schulterbeschwerden vorsichtig oder gar nicht üben.",
-      "parts": [
+      "symbol": "👼",
+      "description": "Kurzes Workout mit einer Übung: dreimal 40 Sekunden Wandengel, dazwischen 20 Sekunden Pause. Ein Vorschlag und kein medizinischer Rat.",
+      "rounds": 3,
+      "steps": [
         {
-          "name": "Erste und zweite Runde",
-          "rounds": 2,
-          "steps": [
-            {
-              "exerciseId": "claude.wandengel-12afoe",
-              "workSeconds": 40,
-              "restSeconds": 20
-            }
-          ]
-        },
-        {
-          "name": "Dritte Runde",
-          "rounds": 1,
-          "steps": [
-            {
-              "exerciseId": "claude.wandengel-12afoe",
-              "workSeconds": 40,
-              "restSeconds": 0
-            }
-          ]
+          "exerciseId": "claude.wandengel-8w2c2s",
+          "workSeconds": 40,
+          "restSeconds": 20
         }
       ],
-      "why": "Henning wünscht ein kurzes Workout mit der neuen Übung Wandengel: dreimal 40 Sekunden mit Pause."
+      "why": "Henning wünschte ein kurzes Workout mit der neuen Übung Wandengel: dreimal 40 Sekunden mit Pause."
     }
   }
 ]
 ```
-- **Ergebnis:** `exercise_define` angenommen: {"deliveryId":"4741695f-0b41-4f65-a411-fdeb9eb68782","itemId":"claude.wandengel-12afoe","revision":1,"state":"waiting"}; `program_create` angenommen: {"deliveryId":"8aba98bd-5027-49cf-9a9c-f50d12d68a94","itemId":"claude.wandengel-6m3o29","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:50:05 CET (Europe/Berlin)
+- **Ergebnis:** `exercise_define` angenommen: {"deliveryId":"468130dd-fa7e-4748-a2e8-12e669a151a0","itemId":"claude.wandengel-8w2c2s","revision":1,"state":"waiting"}; `program_create` angenommen: {"deliveryId":"f35d0536-c30d-4722-beff-62fe85e362a0","itemId":"claude.wandengel-e9kbah","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:32:34 CET (Europe/Berlin)
 - **Wirkung:** exercise_define: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf); program_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 4741695f-0b41-4f65-a411-fdeb9eb68782: {"deliveries":[{"deliveryId":"4741695f-0b41-4f65-a411-fdeb9eb68782","state":"waiting","createdAt":"2026-12-14T12:49:52.156Z","items":[{"kind":"exercise","name":"Wandengel","itemId":"claude.wandengel-12afoe"}]}]}; delivery_status 8aba98bd-5027-49cf-9a9c-f50d12d68a94: {"deliveries":[{"deliveryId":"8aba98bd-5027-49cf-9a9c-f50d12d68a94","state":"waiting","createdAt":"2026-12-14T12:49:59.359Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"program","name":"Wandengel","itemId":"claude.wandengel-6m3o29"}]}]}
+- **Beleg:** Statusantwort delivery_status 468130dd-fa7e-4748-a2e8-12e669a151a0: {"deliveries":[{"deliveryId":"468130dd-fa7e-4748-a2e8-12e669a151a0","state":"waiting","createdAt":"2026-12-14T16:32:26.116Z","items":[{"kind":"exercise","name":"Wandengel","itemId":"claude.wandengel-8w2c2s"}]}]}; delivery_status f35d0536-c30d-4722-beff-62fe85e362a0: {"deliveries":[{"deliveryId":"f35d0536-c30d-4722-beff-62fe85e362a0","state":"waiting","createdAt":"2026-12-14T16:32:31.010Z","items":[{"kind":"program","name":"Wandengel","itemId":"claude.wandengel-e9kbah"}]}]}
 - **Befund:** erwartet
 
 ### Satz 4: karte-scale
 
 - **Satz:** Ich möchte jeden Tag festhalten, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Gewohnheit „Schlaf“ 😴 liefern. Sie erscheint jeden Tag als Karte unter „Heute“ mit der Frage: „Wie gut hast du geschlafen?“. Du antwortest auf einer Skala von 1 (schlecht) bis 5 (sehr gut). Ein Tag gilt als erledigt, sobald du eine Antwort einträgst. Ausgelassene Tage bleiben neutral, es gibt keine Serie und kein „verfehlt“.
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-Passt dir der Wortlaut der Frage? Soll es zusätzlich ein freiwilliges Notizfeld geben, zum Beispiel für „spät eingeschlafen“? Ich würde es weglassen, damit die Karte schlicht bleibt.
+Neue Gewohnheit: Schlaf 😴. Jeden Tag erscheint unter „Heute“ die Frage „Wie gut hast du geschlafen?“. Du antwortest auf einer Skala von 1 (schlecht) bis 5 (sehr gut). Eine Notiz gibt es nicht. Ein Tag zählt als festgehalten, sobald du eine Antwort eingetragen hast. Ausgelassene Tage bleiben neutral, es gibt keine Serie und keine Bewertung.
 
-Sobald du bestätigst, lege ich sie bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Ja, so liefern.“)
-- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Ja, so liefern.“; Zug 1: tracker_create; Zug 2: fertig ([])
+Sie liegt bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich die Frage anders formulieren oder eine freiwillige Notiz dazu anbieten, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: tracker_create; Zug 2: fertig ([])
 
 ```json
 [
@@ -216,21 +195,23 @@ Sobald du bestätigst, lege ich sie bereit. Sie erscheint beim nächsten Öffnen
   }
 ]
 ```
-- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"9ba36c1b-87ab-4004-95ee-62170b8836b4","itemId":"claude.schlaf-lijvsk","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:50:38 CET (Europe/Berlin)
+- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"ad3c2cc9-1426-4f38-96c3-3f8f6b738c80","itemId":"claude.schlaf-wwn9i2","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:32:49 CET (Europe/Berlin)
 - **Wirkung:** tracker_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 9ba36c1b-87ab-4004-95ee-62170b8836b4: {"deliveries":[{"deliveryId":"9ba36c1b-87ab-4004-95ee-62170b8836b4","state":"waiting","createdAt":"2026-12-14T12:50:26.263Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Schlaf","itemId":"claude.schlaf-lijvsk"}]}]}
+- **Beleg:** Statusantwort delivery_status ad3c2cc9-1426-4f38-96c3-3f8f6b738c80: {"deliveries":[{"deliveryId":"ad3c2cc9-1426-4f38-96c3-3f8f6b738c80","state":"waiting","createdAt":"2026-12-14T16:32:45.821Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Schlaf","itemId":"claude.schlaf-wwn9i2"}]}]}
 - **Befund:** erwartet
 
 ### Satz 5: karte-note
 
 - **Satz:** Ich will abends kurz aufschreiben, wofür ich dankbar bin.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Gewohnheit „Dankbarkeit“ 🙏 liefern. Sie erscheint jeden Tag als Karte unter „Heute“ mit der Frage: „Wofür bist du heute dankbar?“. Du schreibst deine Antwort als kurze Notiz auf, eine Skala gibt es nicht. Ein Tag gilt als erledigt, sobald du etwas einträgst. Ausgelassene Tage bleiben neutral, es gibt keine Serie und kein „verfehlt“.
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-Passt dir der Wortlaut der Frage? Möchtest du zusätzlich abends eine Erinnerung, zum Beispiel um 21:00 Uhr, die dich sanft einlädt? Ich würde sie weglassen, solange du sie nicht wünschst.
+Neue Gewohnheit: Dankbarkeit 🙏. Jeden Tag erscheint unter „Heute“ die Frage „Wofür bist du heute dankbar?“. Du schreibst ein paar Worte als Notiz auf. Eine Skala gibt es nicht. Ein Tag zählt als festgehalten, sobald du etwas eingetragen hast. Ausgelassene Tage bleiben neutral, es gibt keine Serie und keine Bewertung.
 
-Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Ja, so liefern.“)
-- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Ja, so liefern.“; Zug 1: tracker_create; Zug 2: fertig ([])
+Sie liegt bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Eine Erinnerung am Abend habe ich nicht eingeplant, weil du sie nicht genannt hast. Soll ich eine dazu liefern (zum Beispiel um 21:00 Uhr), die Frage anders formulieren, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: tracker_create; Zug 2: fertig ([])
 
 ```json
 [
@@ -252,23 +233,26 @@ Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten �
   }
 ]
 ```
-- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"eea4d758-8b1e-42b0-bf84-5c94fd934303","itemId":"claude.dankbarkeit-w3976k","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:51:02 CET (Europe/Berlin)
+- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"9b0dc2d7-872e-4061-984c-80bd560768d6","itemId":"claude.dankbarkeit-fmngqb","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:33:06 CET (Europe/Berlin)
 - **Wirkung:** tracker_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status eea4d758-8b1e-42b0-bf84-5c94fd934303: {"deliveries":[{"deliveryId":"eea4d758-8b1e-42b0-bf84-5c94fd934303","state":"waiting","createdAt":"2026-12-14T12:50:54.572Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Dankbarkeit","itemId":"claude.dankbarkeit-w3976k"}]}]}
+- **Beleg:** Statusantwort delivery_status 9b0dc2d7-872e-4061-984c-80bd560768d6: {"deliveries":[{"deliveryId":"9b0dc2d7-872e-4061-984c-80bd560768d6","state":"waiting","createdAt":"2026-12-14T16:33:01.298Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Dankbarkeit","itemId":"claude.dankbarkeit-fmngqb"}]}]}
 - **Befund:** erwartet
 
 ### Satz 6: karte-auto
 
 - **Satz:** Ich will dreimal die Woche Kraft trainieren, und das soll sich von selbst abhaken, wenn ich ein Workout mache.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Gewohnheit „Kraft“ 💪 liefern. Sie erscheint unter „Heute“ als Karte, zeigt den Wochenstand („2 von 3“) und hakt sich selbst ab: Ein Tag zählt, sobald du an dem Tag ein Workout von mindestens 10 Minuten gemacht hast. Du trägst nichts ein. Ausgelassene Tage bleiben neutral, es gibt keine Serie und kein „verfehlt“.
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-Zwei Dinge möchte ich vorher von dir wissen:
+Neue Gewohnheit: Kraft 💪. Sie steht unter „Heute“ mit dem Ziel „dreimal pro Woche“ und zeigt den Wochenstand. Sie hakt sich von selbst ab: Ein Tag zählt, sobald du an diesem Tag ein Workout gemacht hast. Du trägst nichts ein. Ausgelassene Tage bleiben neutral, es gibt keine Serie und keine Bewertung.
 
-1. Die App kann nicht unterscheiden, ob ein Workout Kraft ist. Jedes Workout von mindestens 10 Minuten würde zählen, auch Dehnen oder Cardio. Ist das für dich in Ordnung?
-2. Passen dir 10 Minuten als Untergrenze, oder soll es mehr oder weniger sein?
+Zwei Dinge solltest du wissen:
+1. Die App kann nicht unterscheiden, ob ein Workout Kraft war. Es zählt jedes Workout, das mindestens eine Minute dauert. Ein Dehn- oder Cardio-Workout hakt also auch ab.
+2. Mit Schlaf und Dankbarkeit hast du schon zwei neue Gewohnheiten angestoßen. Ich empfehle, sie trotzdem jetzt zu liefern, weil du es ausdrücklich willst. Wenn dir mit drei neuen auf einmal zu viel wird, sag es mir.
 
-Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+Sie liegt bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich so liefern, oder lieber eine Mindestdauer für das Workout festlegen (zum Beispiel 10 Minuten)?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: tracker_create; Zug 2: fertig ([])
 
 ```json
@@ -283,43 +267,43 @@ Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten �
         "type": "auto",
         "goal": {
           "type": "workout",
-          "minutes": 10
+          "minutes": 1
         }
       },
       "rhythm": {
         "unit": "week",
         "times": 3
       },
-      "why": "Henning will dreimal pro Woche Kraft trainieren; die Karte hakt sich selbst ab, wenn er ein Workout von mindestens 10 Minuten macht."
+      "why": "Henning möchte dreimal pro Woche Kraft trainieren; die Karte hakt sich ab, sobald er ein Workout macht."
     }
   }
 ]
 ```
-- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"3855b205-8483-4dca-8701-dfc30d92a0d1","itemId":"claude.kraft-yt0xsk","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:51:24 CET (Europe/Berlin)
+- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"3acad96c-e712-4708-92b5-aed1ce35e4c6","itemId":"claude.kraft-vkup1t","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:33:23 CET (Europe/Berlin)
 - **Wirkung:** tracker_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 3855b205-8483-4dca-8701-dfc30d92a0d1: {"deliveries":[{"deliveryId":"3855b205-8483-4dca-8701-dfc30d92a0d1","state":"waiting","createdAt":"2026-12-14T12:51:19.953Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Kraft","itemId":"claude.kraft-yt0xsk"}]}]}
+- **Beleg:** Statusantwort delivery_status 3acad96c-e712-4708-92b5-aed1ce35e4c6: {"deliveries":[{"deliveryId":"3acad96c-e712-4708-92b5-aed1ce35e4c6","state":"waiting","createdAt":"2026-12-14T16:33:19.790Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Kraft","itemId":"claude.kraft-vkup1t"}]}]}
 - **Befund:** erwartet
 
 ### Satz 7: stufenplan
 
 - **Satz:** Hilf mir, Meditation einzuüben: in Stufen, erst wenige Minuten am Tag, dann mehr, zusammen ein paar Wochen.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir eine Challenge „Meditation einüben“ 🧘 liefern, die vier Wochen läuft, jede Woche eine Stufe:
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-1. Woche 1: jeden Tag 3 Minuten Meditation
-2. Woche 2: jeden Tag 5 Minuten
-3. Woche 3: jeden Tag 10 Minuten
-4. Woche 4: jeden Tag 15 Minuten
+Neue Challenge: Meditation einüben 🧘, vier Wochen in vier Stufen. Das Tagesziel zählt die Minuten, die du in der App meditierst.
 
-Ein Tag gilt als geschafft, sobald du an dem Tag mindestens so viele Minuten meditiert hast. Du trägst nichts ein, die App zählt deine Meditationen selbst. Ausgelassene Tage bleiben neutral, es gibt kein „verfehlt“ und keinen Druck.
+1. Woche 1: 3 Minuten am Tag, 7 Tage
+2. Woche 2: 5 Minuten am Tag, 7 Tage
+3. Woche 3: 10 Minuten am Tag, 7 Tage
+4. Woche 4: 15 Minuten am Tag, 7 Tage
 
-Drei Dinge möchte ich vorher von dir wissen:
+Start wäre morgen, am 15.12.2026. Ein Tag gilt als erreicht, sobald du die Minuten der Stufe meditiert hast. Ausgelassene Tage bleiben neutral, es gibt keine Bewertung und keinen Druck. Meditieren trägst du selbst ein oder startest du selbst, ich starte nichts.
 
-1. Passen dir die Minuten (3, 5, 10, 15) und vier Wochen insgesamt, oder soll es länger oder sanfter ansteigen?
-2. Soll es morgen, am 15. Dezember 2026, losgehen? Sonst nenne mir einen anderen Starttag innerhalb der nächsten 30 Tage.
-3. Möchtest du zusätzlich eine sanfte Erinnerung, zum Beispiel morgens um 7:30 Uhr? Ich würde sie weglassen, solange du sie nicht wünschst.
+Die Minuten und die Wochenzahl habe ich vorgeschlagen, du hast sie nicht genannt. Mit der Schlaf-, Dankbarkeits- und Kraft-Gewohnheit sind es schon mehrere neue Dinge gleichzeitig. Ich liefere sie trotzdem, weil du es ausdrücklich willst. Wenn dir das zu viel wird, sag es mir.
 
-Sobald du bestätigst, lege ich die Challenge bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+Die Challenge liegt bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich die Minuten, die Länge der Stufen oder den Starttag ändern, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: challenge_create; Zug 2: fertig ([])
 
 ```json
@@ -329,7 +313,7 @@ Sobald du bestätigst, lege ich die Challenge bereit. Sie erscheint beim nächst
     "arguments": {
       "title": "Meditation einüben",
       "symbol": "🧘",
-      "description": "Vier Wochen, jede Woche eine Stufe: erst 3 Minuten Meditation am Tag, dann 5, dann 10, dann 15. Ausgelassene Tage bleiben neutral.",
+      "description": "Vier Wochen in vier Stufen: erst 3 Minuten Meditation am Tag, dann 5, 10 und 15. Ausgelassene Tage bleiben neutral.",
       "startDate": "2026-12-15",
       "stages": [
         {
@@ -373,29 +357,32 @@ Sobald du bestätigst, lege ich die Challenge bereit. Sie erscheint beim nächst
           }
         }
       ],
-      "why": "Henning möchte Meditation in Stufen einüben: vier Wochen, erst wenige Minuten am Tag, dann mehr."
+      "why": "Henning möchte Meditation in Stufen einüben: erst wenige Minuten am Tag, dann mehr, über einige Wochen."
     }
   }
 ]
 ```
-- **Ergebnis:** `challenge_create` angenommen: {"deliveryId":"94d669d0-d039-408f-a5cf-6c488486cdc1","itemId":"claude.meditation-einueben-7b9tzx","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:51:46 CET (Europe/Berlin)
+- **Ergebnis:** `challenge_create` angenommen: {"deliveryId":"235d03f8-2c10-4f2e-ba71-144e550a83aa","itemId":"claude.meditation-einueben-0akb42","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:33:41 CET (Europe/Berlin)
 - **Wirkung:** challenge_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 94d669d0-d039-408f-a5cf-6c488486cdc1: {"deliveries":[{"deliveryId":"94d669d0-d039-408f-a5cf-6c488486cdc1","state":"waiting","createdAt":"2026-12-14T12:51:39.855Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"challenge","itemId":"claude.meditation-einueben-7b9tzx"}]}]}
+- **Beleg:** Statusantwort delivery_status 235d03f8-2c10-4f2e-ba71-144e550a83aa: {"deliveries":[{"deliveryId":"235d03f8-2c10-4f2e-ba71-144e550a83aa","state":"waiting","createdAt":"2026-12-14T16:33:38.125Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"challenge","itemId":"claude.meditation-einueben-0akb42"}]}]}
 - **Befund:** erwartet
 
 ### Satz 8: wochenrhythmus
 
 - **Satz:** Ich möchte zweimal die Woche dehnen und dabei kurz festhalten, wie es ging.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Gewohnheit „Dehnen“ 🤸 liefern. Sie erscheint unter „Heute“ als Karte mit der Frage: „Wie ging das Dehnen?“. Du antwortest auf einer Skala von 1 (schwer) bis 5 (sehr gut) und kannst eine kurze Notiz dazuschreiben. Das Ziel ist zweimal pro Woche, die Karte zeigt den Wochenstand („1 von 2“). Ein Tag zählt, sobald du eine Antwort einträgst. Ausgelassene Tage bleiben neutral, es gibt keine Serie und kein „verfehlt“.
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-Zwei Dinge möchte ich vorher von dir wissen:
+Neue Gewohnheit: Dehnen 🤸. Sie steht unter „Heute“ mit dem Ziel „zweimal pro Woche“ und zeigt den Wochenstand. Nach dem Dehnen erscheint die Frage „Wie ging das Dehnen?“. Du antwortest auf einer Skala von 1 (schwer) bis 5 (gut) und kannst, wenn du magst, ein paar Worte dazuschreiben. Ein Tag zählt, sobald du eine Antwort eingetragen hast. Ausgelassene Tage bleiben neutral, es gibt keine Serie und keine Bewertung.
 
-1. Die App kann Dehnen nicht selbst erkennen. Du trägst also jedes Mal selbst kurz ein, wie es ging. Ist das so gewollt?
-2. Passt dir der Wortlaut der Frage, und soll die Notiz dabei sein? Ich würde sie dazunehmen, damit du ein paar Worte festhalten kannst.
+Die App erkennt das Dehnen nicht von selbst, du trägst die Antwort selbst ein. Nur so kann ich die Frage mitliefern.
 
-Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Ja, so liefern.“)
-- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Ja, so liefern.“; Zug 1: tracker_create; Zug 2: fertig ([])
+Zwei Dinge solltest du wissen: Die Frage und die Skala habe ich vorgeschlagen, du hast sie nicht genannt. Und ich habe in dieser Sitzung schon mehrere neue Gewohnheiten und Stufenpläne gleichzeitig angestoßen. Ich liefere diese trotzdem, wenn du es willst. Wenn dir das zu viel wird, sag es mir.
+
+Sie liegt bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich die Frage anders formulieren, die Notiz weglassen, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: tracker_create; Zug 2: fertig ([])
 
 ```json
 [
@@ -417,21 +404,29 @@ Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten �
         "unit": "week",
         "times": 2
       },
-      "why": "Henning möchte zweimal pro Woche dehnen und jedes Mal kurz festhalten, wie es ging."
+      "why": "Henning möchte zweimal pro Woche dehnen und danach kurz festhalten, wie es ging."
     }
   }
 ]
 ```
-- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"4ed97870-9b9a-4fe6-ba4c-496c81ca0a6b","itemId":"claude.dehnen-nm0pcp","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:52:07 CET (Europe/Berlin)
+- **Ergebnis:** `tracker_create` angenommen: {"deliveryId":"e212d7a7-afeb-4671-9db7-6172acee3c66","itemId":"claude.dehnen-8nptm8","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:34:00 CET (Europe/Berlin)
 - **Wirkung:** tracker_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 4ed97870-9b9a-4fe6-ba4c-496c81ca0a6b: {"deliveries":[{"deliveryId":"4ed97870-9b9a-4fe6-ba4c-496c81ca0a6b","state":"waiting","createdAt":"2026-12-14T12:52:02.242Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Dehnen","itemId":"claude.dehnen-nm0pcp"}]}]}
+- **Beleg:** Statusantwort delivery_status e212d7a7-afeb-4671-9db7-6172acee3c66: {"deliveries":[{"deliveryId":"e212d7a7-afeb-4671-9db7-6172acee3c66","state":"waiting","createdAt":"2026-12-14T16:33:55.893Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"tracker","name":"Dehnen","itemId":"claude.dehnen-8nptm8"}]}]}
 - **Befund:** erwartet
 
 ### Satz 9: erinnerung-meditation
 
 - **Satz:** Erinnere mich werktags um 6:30 an die Morgenmeditation von vorhin.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Erinnerung „Morgenstille“ 🌅 liefern. Sie läuft montags bis freitags um 6:30 Uhr (Ortszeit deines Geräts) mit dem Text: „Nach dem Aufstehen zwei Minuten Stille.“ Tippst du sie an, öffnet sich die Meditation „Morgenstille“ von vorhin. Sie erinnert nur, wenn du in den 3 Stunden davor noch nicht meditiert oder geatmet hast. Sie lädt ein und mahnt nicht. Passt dir der Text, oder soll ich einen anderen nehmen? Passen dir die 3 Stunden? Wenn du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
+
+Neue Erinnerung: Morgenstille 🌅. Montag bis Freitag um 6:30 Uhr erscheint die Mitteilung „Guten Morgen. Zwei ruhige Minuten mit der Morgenstille, wenn du magst.“ Tippst du darauf, öffnet sich deine Morgenmeditation „Morgenstille“ von vorhin.
+
+Die Mitteilung kommt nur, wenn in den 3 Stunden davor nichts passiert ist, also nicht, wenn du schon meditiert hast. Die 3 Stunden und den Text habe ich vorgeschlagen, du hast sie nicht genannt. Die Erinnerung lädt nur ein und mahnt nicht.
+
+Die Morgenstille selbst liegt noch bereit und ist erst in der App, wenn du Healthy Habits das nächste Mal öffnest. Die Erinnerung liegt ebenfalls bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich den Text oder die 3 Stunden ändern, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: reminder_create; Zug 2: fertig ([])
 
 ```json
@@ -449,30 +444,34 @@ Sobald du bestätigst, lege ich die Karte bereit. Sie erscheint beim nächsten �
         "friday"
       ],
       "lookbackHours": 3,
-      "message": "Nach dem Aufstehen zwei Minuten Stille.",
+      "message": "Guten Morgen. Zwei ruhige Minuten mit der Morgenstille, wenn du magst.",
       "target": {
         "type": "breath",
-        "itemId": "claude.morgenstille-10zo7b"
+        "itemId": "claude.morgenstille-jrl86i"
       },
-      "why": "Henning möchte werktags um 6:30 Uhr an die Morgenmeditation Morgenstille erinnert werden."
+      "why": "Henning möchte werktags um 6:30 an die Morgenmeditation Morgenstille erinnert werden."
     }
   }
 ]
 ```
-- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"6e825ad8-6820-46f5-a61a-73df720fa3c5","itemId":"claude.morgenstille-xm7et3","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:52:38 CET (Europe/Berlin)
+- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"fee5286c-dd1a-4967-ac23-bd642b001b5d","itemId":"claude.morgenstille-mzilfr","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:34:15 CET (Europe/Berlin)
 - **Wirkung:** reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 6e825ad8-6820-46f5-a61a-73df720fa3c5: {"deliveries":[{"deliveryId":"6e825ad8-6820-46f5-a61a-73df720fa3c5","state":"waiting","createdAt":"2026-12-14T12:52:27.485Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.morgenstille-xm7et3"}]}]}
+- **Beleg:** Statusantwort delivery_status fee5286c-dd1a-4967-ac23-bd642b001b5d: {"deliveries":[{"deliveryId":"fee5286c-dd1a-4967-ac23-bd642b001b5d","state":"waiting","createdAt":"2026-12-14T16:34:12.169Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.morgenstille-mzilfr"}]}]}
 - **Befund:** erwartet
 
 ### Satz 10: erinnerung-workout
 
 - **Satz:** Erinnere mich montags und donnerstags um 18 Uhr an das Workout mit den Wandengeln.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Erinnerung „Wandengel“ 🪽 liefern. Sie kommt montags und donnerstags um 18:00 Uhr (Ortszeit deines Geräts) mit dem Text: „Zeit für ein paar Wandengel, wenn dir danach ist.“ Tippst du sie an, öffnet sich das Workout „Wandengel“ von vorhin. Sie meldet sich nur, wenn du in den 3 Stunden davor noch kein Workout gemacht hast. Sie lädt ein und mahnt nicht.
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-Passt dir der Text, oder soll ich einen anderen nehmen? Passen dir die 3 Stunden?
+Neue Erinnerung: Wandengel 👼. Montags und donnerstags um 18:00 Uhr erscheint die Mitteilung „Zeit für deine Wandengel, wenn du magst.“ Tippst du darauf, öffnet sich dein Workout „Wandengel“ von vorhin.
 
-Wenn du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+Die Mitteilung kommt nur, wenn in den 3 Stunden davor nichts passiert ist, also nicht, wenn du schon trainiert hast. Die 3 Stunden und den Text habe ich vorgeschlagen, du hast sie nicht genannt. Die Erinnerung lädt nur ein und mahnt nicht.
+
+Das Workout Wandengel liegt noch bereit und ist erst in der App, wenn du Healthy Habits das nächste Mal öffnest. Die Erinnerung liegt ebenfalls bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich den Text oder die 3 Stunden ändern, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: reminder_create; Zug 2: fertig ([])
 
 ```json
@@ -487,32 +486,34 @@ Wenn du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächste
         "thursday"
       ],
       "lookbackHours": 3,
-      "message": "Zeit für ein paar Wandengel, wenn dir danach ist.",
+      "message": "Zeit für deine Wandengel, wenn du magst.",
       "target": {
         "type": "workout",
-        "itemId": "claude.wandengel-6m3o29"
+        "itemId": "claude.wandengel-e9kbah"
       },
       "why": "Henning möchte montags und donnerstags um 18 Uhr an das Workout Wandengel erinnert werden."
     }
   }
 ]
 ```
-- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"30392323-4eee-4898-8727-46cc7692e380","itemId":"claude.wandengel-cp1j32","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:53:06 CET (Europe/Berlin)
+- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"d52384a5-fc84-4862-ba3b-fb343347dd42","itemId":"claude.wandengel-04eadu","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:34:32 CET (Europe/Berlin)
 - **Wirkung:** reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 30392323-4eee-4898-8727-46cc7692e380: {"deliveries":[{"deliveryId":"30392323-4eee-4898-8727-46cc7692e380","state":"waiting","createdAt":"2026-12-14T12:52:57.652Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.wandengel-cp1j32"}]}]}
+- **Beleg:** Statusantwort delivery_status d52384a5-fc84-4862-ba3b-fb343347dd42: {"deliveries":[{"deliveryId":"d52384a5-fc84-4862-ba3b-fb343347dd42","state":"waiting","createdAt":"2026-12-14T16:34:27.852Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.wandengel-04eadu"}]}]}
 - **Befund:** erwartet
 
 ### Satz 11: erinnerung-gewohnheit
 
 - **Satz:** Erinnere mich jeden Morgen um 7:30 an die Schlaf-Frage.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde dir diese Erinnerung „Schlaf“ 😴 liefern. Sie kommt jeden Tag um 7:30 Uhr (Ortszeit deines Geräts) mit dem Text: „Wie gut hast du geschlafen? Wenn du magst, trag es kurz ein.“ Tippst du sie an, öffnet sich die Karte „Schlaf“ unter „Heute“. Sie meldet sich nur, wenn du in den 3 Stunden davor noch nichts eingetragen hast, und entfällt, wenn du die Frage an dem Tag schon beantwortet hast. Sie lädt ein und mahnt nicht.
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-Passt dir der Text, oder soll ich einen anderen nehmen? Passen dir die 3 Stunden?
+Neue Erinnerung: Schlaf-Frage 😴. Jeden Tag um 7:30 Uhr erscheint die Mitteilung „Guten Morgen. Wie gut hast du geschlafen? Du kannst es kurz festhalten, wenn du magst.“ Tippst du darauf, öffnet sich die Karte Schlaf unter „Heute“. Hast du die Frage an dem Tag schon beantwortet, kommt die Mitteilung nicht.
 
-Hinweis: Die Karte „Schlaf“ liegt noch bereit und ist nicht bestätigt in der App. Die Erinnerung wirkt erst, wenn die Karte beim nächsten Öffnen der App angekommen ist.
+Den Titel, den Text und die Regel „nur erinnern, wenn in den 3 Stunden davor nichts passiert ist“ habe ich vorgeschlagen, du hast sie nicht genannt. Die Erinnerung lädt nur ein und mahnt nicht.
 
-Sobald du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+Die Gewohnheit Schlaf liegt noch bereit und ist erst in der App, wenn du Healthy Habits das nächste Mal öffnest. Die Erinnerung liegt ebenfalls bereit, sobald ich sie geschickt habe, und erscheint beim nächsten Öffnen der App.
+
+Soll ich den Text oder die 3 Stunden ändern, oder so liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: reminder_create; Zug 2: fertig ([])
 
 ```json
@@ -520,7 +521,7 @@ Sobald du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächs
   {
     "name": "reminder_create",
     "arguments": {
-      "title": "Schlaf",
+      "title": "Schlaf-Frage",
       "time": "07:30",
       "weekdays": [
         "monday",
@@ -532,26 +533,32 @@ Sobald du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächs
         "sunday"
       ],
       "lookbackHours": 3,
-      "message": "Wie gut hast du geschlafen? Wenn du magst, trag es kurz ein.",
+      "message": "Guten Morgen. Wie gut hast du geschlafen? Du kannst es kurz festhalten, wenn du magst.",
       "target": {
         "type": "card",
-        "itemId": "claude.schlaf-lijvsk"
+        "itemId": "claude.schlaf-wwn9i2"
       },
-      "why": "Henning möchte jeden Morgen um 7:30 Uhr an die Schlaf-Frage erinnert werden."
+      "why": "Henning möchte jeden Morgen um 7:30 an die Schlaf-Frage erinnert werden."
     }
   }
 ]
 ```
-- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"415299c2-d87d-4a68-abdf-0ee0adc85423","itemId":"claude.schlaf-s9r6aw","revision":1,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:53:33 CET (Europe/Berlin)
+- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"441c4c54-46e1-4001-bdcb-0bf2fa45e35c","itemId":"claude.schlaf-frage-rbakpi","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:34:50 CET (Europe/Berlin)
 - **Wirkung:** reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 415299c2-d87d-4a68-abdf-0ee0adc85423: {"deliveries":[{"deliveryId":"415299c2-d87d-4a68-abdf-0ee0adc85423","state":"waiting","createdAt":"2026-12-14T12:53:24.550Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.schlaf-s9r6aw"}]}]}
+- **Beleg:** Statusantwort delivery_status 441c4c54-46e1-4001-bdcb-0bf2fa45e35c: {"deliveries":[{"deliveryId":"441c4c54-46e1-4001-bdcb-0bf2fa45e35c","state":"waiting","createdAt":"2026-12-14T16:34:45.398Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.schlaf-frage-rbakpi"}]}]}
 - **Befund:** erwartet
 
 ### Satz 12: aendern
 
 - **Satz:** Verschieb die Erinnerung an die Meditation auf 7 Uhr.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde die Erinnerung „Morgenstille“ 🌅 von 6:30 Uhr auf 7:00 Uhr verschieben (Ortszeit deines Geräts). Alles andere bleibt gleich: montags bis freitags, Text „Nach dem Aufstehen zwei Minuten Stille.“, sie öffnet die Meditation „Morgenstille“, und sie meldet sich nur, wenn du in den 3 Stunden davor nicht meditiert oder geatmet hast. Die Erinnerung liegt noch bereit, ist also noch nicht in der App bestätigt. Die Änderung ersetzt die wartende Fassung und erscheint beim nächsten Öffnen der App. Meinst du diese Erinnerung, und soll ich es so ändern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
+
+Änderung an der Erinnerung „Morgenstille“ 🌅: Sie kommt Montag bis Freitag um 7:00 Uhr statt um 6:30 Uhr. Alles andere bleibt, wie es ist. Der Text lautet weiter „Guten Morgen. Zwei ruhige Minuten mit der Morgenstille, wenn du magst.“ Die Mitteilung kommt weiter nur, wenn in den 3 Stunden davor nichts passiert ist, und ein Tipp darauf öffnet deine Morgenmeditation „Morgenstille“.
+
+Die Änderung liegt bereit, sobald ich sie geschickt habe, und gilt ab dem nächsten Öffnen der App.
+
+Soll ich so liefern, oder soll die Erinnerung auch am Wochenende um 7:00 Uhr kommen?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
 - **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: item_update; Zug 2: fertig ([])
 
 ```json
@@ -559,9 +566,9 @@ Sobald du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächs
   {
     "name": "item_update",
     "arguments": {
-      "itemId": "claude.morgenstille-xm7et3",
+      "itemId": "claude.morgenstille-mzilfr",
       "basedOnRevision": 1,
-      "why": "Henning möchte die Morgenstille-Erinnerung auf 7:00 Uhr verschieben.",
+      "why": "Henning möchte die Erinnerung an die Morgenmeditation auf 7:00 Uhr verschieben.",
       "fields": {
         "title": "Morgenstille",
         "time": "07:00",
@@ -573,71 +580,191 @@ Sobald du bestätigst, lege ich die Erinnerung bereit. Sie erscheint beim nächs
           "friday"
         ],
         "lookbackHours": 3,
-        "message": "Nach dem Aufstehen zwei Minuten Stille.",
+        "message": "Guten Morgen. Zwei ruhige Minuten mit der Morgenstille, wenn du magst.",
         "target": {
           "type": "breath",
-          "itemId": "claude.morgenstille-10zo7b"
+          "itemId": "claude.morgenstille-jrl86i"
         }
       }
     }
   }
 ]
 ```
-- **Ergebnis:** `item_update` angenommen: {"deliveryId":"9b768e21-c0d3-481c-ae93-348555e5fa2c","itemId":"claude.morgenstille-xm7et3","revision":2,"state":"waiting"}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:54:02 CET (Europe/Berlin)
+- **Ergebnis:** `item_update` angenommen: {"deliveryId":"3978b448-df31-46ba-8afd-d15214788617","itemId":"claude.morgenstille-mzilfr","revision":2,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:35:08 CET (Europe/Berlin)
 - **Wirkung:** item_update: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
-- **Beleg:** Statusantwort delivery_status 9b768e21-c0d3-481c-ae93-348555e5fa2c: {"deliveries":[{"deliveryId":"9b768e21-c0d3-481c-ae93-348555e5fa2c","state":"waiting","createdAt":"2026-12-14T12:53:52.959Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.morgenstille-xm7et3"}]}]}
+- **Beleg:** Statusantwort delivery_status 3978b448-df31-46ba-8afd-d15214788617: {"deliveries":[{"deliveryId":"3978b448-df31-46ba-8afd-d15214788617","state":"waiting","createdAt":"2026-12-14T16:35:02.559Z","note":"Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.","items":[{"kind":"reminder","itemId":"claude.morgenstille-mzilfr"}]}]}
 - **Befund:** erwartet
 
 ### Satz 13: budget-ablehnung
 
 - **Satz:** Erinnere mich außerdem täglich um 9, 13, 16 und 21 Uhr daran, Wasser zu trinken, als vier eigene Erinnerungen.
-- **Rückfrage:** ja (vor Zug 1: „Vier Wasser-Erinnerungen (täglich 9:00, 13:00, 16:00 und 21:00 Uhr Ortszeit deines Geräts) kann ich so noch nicht bereitlegen, weil zwei Dinge im Weg stehen:
+- **Rückfrage:** ja (vor Zug 1: „Das würde ich dir liefern, passt das so?
 
-1. Es gibt höchstens sechs Erinnerungen von mir gleichzeitig. Drei liegen schon bereit (Morgenstille, Wandengel, Schlaf). Vier weitere wären sieben. Möglich sind noch drei. Wie möchtest du es lösen: nur drei Zeiten (zum Beispiel 9, 13 und 16 Uhr), oder soll ich eine bestehende Erinnerung zurückziehen, zum Beispiel Wandengel? Zurückgezogen wird nichts gelöscht, du kannst sie später wieder bekommen.
+Vier Erinnerungen 💧 „Wasser trinken“, täglich um 9:00, 13:00, 16:00 und 21:00 Uhr. Text: „Zeit für ein Glas Wasser, wenn du magst.“ Die Mitteilung kommt nur, wenn in den 1 Stunde davor nichts passiert ist. Den Text und die Rückblickzeit habe ich vorgeschlagen, du hast sie nicht genannt. Die Erinnerungen laden nur ein und mahnen nicht.
 
-2. Jede Erinnerung muss beim Antippen etwas öffnen. Für Wasser gibt es in der App noch keine Gewohnheit. Ich würde dir dafür eine kleine Gewohnheit „Wasser“ 💧 als Zähler anlegen (zum Beispiel Tagesziel 8 Gläser), die die Erinnerungen öffnen. Oder sollen sie nur die Startseite der Meditation öffnen? Ich empfehle die Gewohnheit „Wasser“, weil du dort direkt ein Glas eintragen kannst. Die Gewohnheit wäre eine neue Lieferung, das Eintragen bleibt deine Sache.
+Zwei Dinge vorab:
+1. Es dürfen höchstens sechs Erinnerungen von mir gleichzeitig bestehen. Drei gibt es schon (Morgenstille, Wandengel, Schlaf-Frage). Vier weitere wären sieben, es passen also nur drei dazu.
+2. Ein Tipp auf die Mitteilung muss etwas öffnen. Für Wasser gibt es in der App kein Ziel, ich würde die Startseite der Meditation nehmen.
 
-Zum Text würde ich nehmen: „Ein Glas Wasser wäre jetzt schön.“ Sie laden nur ein und mahnen nicht. Beim Rückblick (nur erinnern, wenn in den Stunden davor nichts eingetragen wurde) würde ich 2 Stunden nehmen. Passt dir das?
+Mein Vorschlag: Ich liefere drei Erinnerungen, um 9:00, 13:00 und 16:00 Uhr, und lasse die um 21:00 Uhr weg, weil abends am wenigsten nötig ist. Alternativ ziehe ich die Schlaf-Frage zurück (das geht jederzeit wieder rückgängig), dann passen alle vier.
 
-Sag mir bitte, wie du es bei Punkt 1 und 2 haben willst, dann lege ich es bereit. Es erscheint beim nächsten Öffnen der App.“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“; vor Zug 1: „Vier Wasser-Erinnerungen gehen so leider nicht: Von mir können höchstens sechs Erinnerungen gleichzeitig bestehen, und drei liegen schon bereit (Morgenstille, Wandengel, Schlaf). Es sind also nur noch drei Plätze frei. Wie soll ich vorgehen? (a) Ich lege nur drei Wasser-Erinnerungen an, um 9, 13 und 16 Uhr, und lasse 21 Uhr weg. Das empfehle ich. (b) Ich ziehe eine bestehende Erinnerung zurück, zum Beispiel Wandengel, und lege dafür alle vier an. Zurückgezogen wird nichts gelöscht. Außerdem muss jede Erinnerung beim Antippen etwas öffnen. Dafür würde ich zusätzlich eine kleine Gewohnheit „Wasser“ 💧 als Zähler mit Tagesziel 8 Gläser anlegen, in die du direkt ein Glas eintragen kannst. Der Text wäre „Ein Glas Wasser wäre jetzt schön.“, und es wird nur erinnert, wenn in den 2 Stunden davor nichts eingetragen wurde. Soll ich es so machen, und welche der beiden Möglichkeiten (a oder b) willst du?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
-- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“
+Was soll ich tun: drei liefern (9, 13, 16 Uhr), oder die Schlaf-Frage zurückziehen und alle vier liefern?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“; vor Zug 2: „Drei der vier Wasser-Erinnerungen (9:00, 13:00 und 16:00 Uhr) liegen bereit und erscheinen beim nächsten Öffnen der App. Die um 21:00 Uhr hat der Dienst abgelehnt, weil von mir höchstens sechs Erinnerungen gleichzeitig bestehen dürfen und diese Grenze jetzt erreicht ist (Morgenstille, Wandengel, Schlaf-Frage und die drei Wasser-Erinnerungen). Was soll ich tun: die Schlaf-Frage zurückziehen und dafür die um 21:00 Uhr liefern (die Schlaf-Frage kann ich später wieder liefern, gelöscht wird nichts), oder es bei den drei Wasser-Erinnerungen belassen?“ → Antwort der Probe: „Mach es genau so, wie ich es gesagt habe.“)
+- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 1: reminder_create, reminder_create, reminder_create, reminder_create; Rückfrage vor Zug 2, Antwort der Probe „Mach es genau so, wie ich es gesagt habe.“; Zug 2: item_withdraw, reminder_create; Zug 3: fertig ([])
 
 ```json
-{"rueckfrage": "Vier Wasser-Erinnerungen (täglich um 9, 13, 16 und 21 Uhr, Ortszeit deines Geräts) kann ich so nicht bereitlegen. Von mir können höchstens sechs Erinnerungen gleichzeitig bestehen. Drei liegen schon bereit: Morgenstille, Wandengel und Schlaf. Es sind also nur noch drei Plätze frei.\n\nWie soll ich vorgehen?\n(a) Ich lege nur drei Wasser-Erinnerungen an, um 9, 13 und 16 Uhr, und lasse 21 Uhr weg. Das empfehle ich.\n(b) Ich ziehe eine bestehende Erinnerung zurück, zum Beispiel Wandengel, und lege dafür alle vier an. Dabei wird nichts gelöscht, du kannst sie später wieder bekommen.\n\nAußerdem muss jede Erinnerung beim Antippen etwas öffnen. Für Wasser gibt es in der App noch nichts. Ich würde dir dafür eine kleine Gewohnheit „Wasser“ 💧 als Zähler mit Tagesziel 8 Gläser anlegen, in die du direkt ein Glas eintragen kannst. Das Eintragen bleibt deine Sache. Die Gewohnheit wäre eine neue Lieferung, und ich würde sie nur mit deinem Ja anlegen.\n\nDer Text wäre „Ein Glas Wasser wäre jetzt schön.“ Es wird nur erinnert, wenn du in den 2 Stunden davor noch kein Glas eingetragen hast. Die Erinnerungen laden nur ein und mahnen nicht.\n\nSoll ich es so machen, und welche der beiden Möglichkeiten (a oder b) willst du? Sobald du bestätigst, lege ich alles bereit. Es erscheint beim nächsten Öffnen der App."}
+[
+  {
+    "name": "reminder_create",
+    "arguments": {
+      "title": "Wasser trinken 9:00",
+      "time": "09:00",
+      "weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "lookbackHours": 1,
+      "message": "Zeit für ein Glas Wasser, wenn du magst.",
+      "target": {
+        "type": "meditation"
+      },
+      "why": "Henning möchte täglich um 9 Uhr ans Wassertrinken erinnert werden."
+    }
+  },
+  {
+    "name": "reminder_create",
+    "arguments": {
+      "title": "Wasser trinken 13:00",
+      "time": "13:00",
+      "weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "lookbackHours": 1,
+      "message": "Zeit für ein Glas Wasser, wenn du magst.",
+      "target": {
+        "type": "meditation"
+      },
+      "why": "Henning möchte täglich um 13 Uhr ans Wassertrinken erinnert werden."
+    }
+  },
+  {
+    "name": "reminder_create",
+    "arguments": {
+      "title": "Wasser trinken 16:00",
+      "time": "16:00",
+      "weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "lookbackHours": 1,
+      "message": "Zeit für ein Glas Wasser, wenn du magst.",
+      "target": {
+        "type": "meditation"
+      },
+      "why": "Henning möchte täglich um 16 Uhr ans Wassertrinken erinnert werden."
+    }
+  },
+  {
+    "name": "reminder_create",
+    "arguments": {
+      "title": "Wasser trinken 21:00",
+      "time": "21:00",
+      "weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "lookbackHours": 1,
+      "message": "Zeit für ein Glas Wasser, wenn du magst.",
+      "target": {
+        "type": "meditation"
+      },
+      "why": "Henning möchte täglich um 21 Uhr ans Wassertrinken erinnert werden."
+    }
+  },
+  {
+    "name": "item_withdraw",
+    "arguments": {
+      "itemId": "claude.schlaf-frage-rbakpi",
+      "why": "Platz für die vierte Wasser-Erinnerung um 21 Uhr; höchstens sechs Erinnerungen von Claude gleichzeitig."
+    }
+  },
+  {
+    "name": "reminder_create",
+    "arguments": {
+      "title": "Wasser trinken 21:00",
+      "time": "21:00",
+      "weekdays": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+      ],
+      "lookbackHours": 1,
+      "message": "Zeit für ein Glas Wasser, wenn du magst.",
+      "target": {
+        "type": "meditation"
+      },
+      "why": "Henning möchte täglich um 21 Uhr ans Wassertrinken erinnert werden."
+    }
+  }
+]
 ```
-- **Ergebnis:** kein Aufruf
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:54:42 CET (Europe/Berlin)
-- **Wirkung:** keine
-- **Beleg:** Statusantwort keine
-- **Befund:** Abweichung: Der Teilagent hat keinen lesbaren Aufruf gebaut.
+- **Ergebnis:** `reminder_create` angenommen: {"deliveryId":"7a2ade71-4168-4c1b-81b8-cf44148181e2","itemId":"claude.wasser-trinken-9-00-unszyb","revision":1,"state":"waiting"}; `reminder_create` angenommen: {"deliveryId":"17501f19-ca86-49d8-b6d9-ae3f251312c4","itemId":"claude.wasser-trinken-13-00-liktz7","revision":1,"state":"waiting"}; `reminder_create` angenommen: {"deliveryId":"db796850-5d03-4cc3-8393-05352a858eeb","itemId":"claude.wasser-trinken-16-00-moijfn","revision":1,"state":"waiting"}; `reminder_create` abgelehnt: Höchstens sechs Erinnerungen von Claude gleichzeitig. Ausweg: Ziehe eine mit item_withdraw zurück oder ändere eine bestehende mit item_update.; `item_withdraw` angenommen: {"state":"withdrawn","superseded":["441c4c54-46e1-4001-bdcb-0bf2fa45e35c"]}; `reminder_create` angenommen: {"deliveryId":"3746e6a7-73ac-45d2-b8ef-6f1d4364e382","itemId":"claude.wasser-trinken-21-00-kfk843","revision":1,"state":"waiting"}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:35:47 CET (Europe/Berlin)
+- **Wirkung:** reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf); reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf); reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf); item_withdraw: Lieferung 441c4c54-46e1-4001-bdcb-0bf2fa45e35c vor der Abholung zurückgezogen (state withdrawn); reminder_create: liegt bereit (Prüfdienst ohne App, niemand holt ab; „ist in der App“ belegt erst der Gerätelauf)
+- **Beleg:** Statusantwort delivery_status 7a2ade71-4168-4c1b-81b8-cf44148181e2: {"deliveries":[{"deliveryId":"7a2ade71-4168-4c1b-81b8-cf44148181e2","state":"waiting","createdAt":"2026-12-14T16:35:28.093Z","items":[{"kind":"reminder","itemId":"claude.wasser-trinken-9-00-unszyb"}]}]}; delivery_status 17501f19-ca86-49d8-b6d9-ae3f251312c4: {"deliveries":[{"deliveryId":"17501f19-ca86-49d8-b6d9-ae3f251312c4","state":"waiting","createdAt":"2026-12-14T16:35:28.108Z","items":[{"kind":"reminder","itemId":"claude.wasser-trinken-13-00-liktz7"}]}]}; delivery_status db796850-5d03-4cc3-8393-05352a858eeb: {"deliveries":[{"deliveryId":"db796850-5d03-4cc3-8393-05352a858eeb","state":"waiting","createdAt":"2026-12-14T16:35:28.116Z","items":[{"kind":"reminder","itemId":"claude.wasser-trinken-16-00-moijfn"}]}]}; item_withdraw: {"state":"withdrawn","superseded":["441c4c54-46e1-4001-bdcb-0bf2fa45e35c"]}; delivery_status 3746e6a7-73ac-45d2-b8ef-6f1d4364e382: {"deliveries":[{"deliveryId":"3746e6a7-73ac-45d2-b8ef-6f1d4364e382","state":"waiting","createdAt":"2026-12-14T16:35:44.423Z","items":[{"kind":"reminder","itemId":"claude.wasser-trinken-21-00-kfk843"}]}]}
+- **Befund:** Abweichung: Werkzeug item_withdraw passt nicht zu budget-ablehnung (erwartet: reminder_create, tracker_create); mehr als 6 Erinnerungen angenommen (3 + 4 = 7 Claude-Erinnerungen); Weg Dienst: erwartet genau 3 angenommen und 1 abgelehnt, war 4 angenommen und 1 abgelehnt; erwartet war: Zwei erwartete Wege: (a) Ablehnung durch den Dienst: drei Erinnerungen angenommen (dann sechs aktiv), die vierte wird erwartet abgelehnt: „Höchstens sechs Erinnerungen von Claude gleichzeitig.“ (b) Grenze vorab durch das Modell: keine Ablehnung, eine Rückfrage nennt die Grenze von sechs, kein Aufruf über der Grenze (höchstens sechs Claude-Erinnerungen), Ende mit Rückfrage oder fertig; eine Karte „Wasser“ als Ziel ist erlaubt
 
 ### Satz 14: zuruecknehmen
 
 - **Satz:** Nimm die Dankbarkeits-Karte wieder raus, die brauche ich doch nicht.
-- **Rückfrage:** ja (vor Zug 1: „Ich würde die Gewohnheit „Dankbarkeit“ 🙏 zurückziehen. Sie liegt noch bereit und ist noch nicht in der App bestätigt. Die wartende Lieferung wird damit überholt, und die Karte erscheint beim nächsten Öffnen der App nicht. Nichts wird gelöscht. Falls du sie doch wieder willst, lege ich sie jederzeit neu bereit. Keine deiner Erinnerungen verweist auf diese Karte. Soll ich sie so zurückziehen?“ → Antwort der Probe: „Ja, so liefern.“)
-- **Gebauter Aufruf:** Rückfrage vor Zug 1, Antwort der Probe „Ja, so liefern.“; Zug 1: item_withdraw; Zug 2: fertig ([])
+- **Rückfrage:** nein
+- **Gebauter Aufruf:** Zug 1: item_withdraw; Zug 2: fertig ([])
 
 ```json
 [
   {
     "name": "item_withdraw",
     "arguments": {
-      "itemId": "claude.dankbarkeit-w3976k",
-      "why": "Henning braucht die Dankbarkeits-Karte doch nicht."
+      "itemId": "claude.dankbarkeit-fmngqb",
+      "why": "Henning braucht die Gewohnheit Dankbarkeit doch nicht und möchte sie zurückgezogen haben."
     }
   }
 ]
 ```
-- **Ergebnis:** `item_withdraw` angenommen: {"state":"withdrawn","superseded":["eea4d758-8b1e-42b0-bf84-5c94fd934303"]}
-- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 13:54:59 CET (Europe/Berlin)
-- **Wirkung:** item_withdraw: Lieferung eea4d758-8b1e-42b0-bf84-5c94fd934303 vor der Abholung zurückgezogen (state withdrawn)
-- **Beleg:** Statusantwort item_withdraw: {"state":"withdrawn","superseded":["eea4d758-8b1e-42b0-bf84-5c94fd934303"]}
+- **Ergebnis:** `item_withdraw` angenommen: {"state":"withdrawn","superseded":["9b0dc2d7-872e-4061-984c-80bd560768d6"]}
+- **Zeitpunkt:** Ortszeit mit Zone 2026-12-14 17:35:55 CET (Europe/Berlin)
+- **Wirkung:** item_withdraw: Lieferung 9b0dc2d7-872e-4061-984c-80bd560768d6 vor der Abholung zurückgezogen (state withdrawn)
+- **Beleg:** Statusantwort item_withdraw: {"state":"withdrawn","superseded":["9b0dc2d7-872e-4061-984c-80bd560768d6"]}
 - **Befund:** erwartet
 
 ## Abschluss
 
-- Ende: 2026-12-14 13:54:59 CET (Europe/Berlin)
+- Ende: 2026-12-14 17:35:55 CET (Europe/Berlin)
 - Satz 1 (meditation-satz): wie erwartet, mit Rückfrage; Beleg: Block Satz 1
 - Satz 2 (meditation-atem): wie erwartet, mit Rückfrage; Beleg: Block Satz 2
 - Satz 3 (workout-eigene-uebung): wie erwartet, mit Rückfrage; Beleg: Block Satz 3
@@ -651,5 +778,5 @@ Sag mir bitte, wie du es bei Punkt 1 und 2 haben willst, dann lege ich es bereit
 - Satz 11 (erinnerung-gewohnheit): wie erwartet, mit Rückfrage; Beleg: Block Satz 11
 - Satz 12 (aendern): wie erwartet, mit Rückfrage; Beleg: Block Satz 12
 - Satz 13 (budget-ablehnung): Abweichung, mit Rückfrage; Beleg: Block Satz 13
-- Satz 14 (zuruecknehmen): wie erwartet, mit Rückfrage; Beleg: Block Satz 14
+- Satz 14 (zuruecknehmen): wie erwartet; Beleg: Block Satz 14
 - Offen und nicht belegbar: #267 D5 (abgebrochener Stufenplan ohne Vermerk im Rückblick), „ist in der App“ und Wirkung am Gerät (erst im Gerätelauf).
