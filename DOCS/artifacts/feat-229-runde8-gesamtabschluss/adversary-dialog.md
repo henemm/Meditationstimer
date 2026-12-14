@@ -121,3 +121,13 @@ Alle ACs belegt, AC-13 nach Auslieferung prüfbar. F001 (vorbestehendes Rot test
 - base: 0b39148181f52b3587875e784a1c387810fc7746
 - blob:be59aecc8cafe9ae2c4cd0d206f0b09c64fde771  Meditationstimer iOS/UI/TestProbe.swift
 - fp:25fd630380ecfa195399839aff7e49b08ab113470ca5873e54e36ff7c9780375  Meditationstimer iOS/UI/TestProbe.swift
+
+## Geprüfte Dateien
+
+- sha256:2a67c06fb141bce63726d7bc7f8cc7ab797ed197235a6b0af59b43f6924a65e8  Meditationstimer iOS/UI/TestProbe.swift
+
+## Prüfbasis
+
+- base: 0b39148181f52b3587875e784a1c387810fc7746
+- blob:be59aecc8cafe9ae2c4cd0d206f0b09c64fde771  Meditationstimer iOS/UI/TestProbe.swift
+- fp:25fd630380ecfa195399839aff7e49b08ab113470ca5873e54e36ff7c9780375  Meditationstimer iOS/UI/TestProbe.swift
