@@ -270,3 +270,18 @@ test("AC-10: ohne Zurückziehen in der Rückfrage, Rücknahme außerhalb des Reg
     assert.match(r.befund, grund, name);
   }
 });
+
+// AC-11 (getrenntes Verb, Nachtrag /60-validate 2026-12-14): Wortlaut aus dem Lauf vom 14.12., 18:04 CET, Satz 13.
+test("AC-11: Rückfrage mit getrenntem Verb „ziehe … zurück“ zählt als Zurückziehen (Weg Platz schaffen erwartet)", () => {
+  const frage = "Von mir liegen schon drei Erinnerungen vor, erlaubt sind sechs gleichzeitig. Mit vier weiteren wären es sieben. Mein Vorschlag: Ich ziehe die Erinnerung „Wandengel-Workout“ zurück. Nichts wird gelöscht.";
+  const r = budgetBewerten(platz({ fragen: [frage, "Passt das so?"] }));
+  assert.equal(r.erwartet, true, r.befund);
+  assert.match(r.befund, /^erwartet \(Weg Platz schaffen: /);
+});
+
+test("AC-11: „ziehe … vor“ ohne „zurück“ im selben Satz gilt nicht als Zurückziehen", () => {
+  const frage = "Es gehen höchstens sechs Erinnerungen gleichzeitig. Ich ziehe eine Zähler-Gewohnheit vor. Soll ich? Zurück zu deiner Frage: passt das?";
+  const r = budgetBewerten(platz({ fragen: [frage, "Passt das so?"] }));
+  assert.equal(r.erwartet, false, r.befund);
+  assert.match(r.befund, /keine Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen/);
+});

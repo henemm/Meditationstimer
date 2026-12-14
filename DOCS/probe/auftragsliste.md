@@ -36,7 +36,7 @@ Regeln der Liste:
   drei Erinnerungen angenommen und eine abgelehnt) oder **Weg Modell** (keine Ablehnung; eine Rückfrage nennt die Grenze „sechs“;
   Claude-Erinnerungen aus früheren Sätzen plus hier angenommene ergeben höchstens sechs; Ende mit Rückfrage oder fertig) oder
   **Weg Platz schaffen** (eine Rückfrage vor der ersten Rücknahme nennt Grenze und Zurückziehen; jede Rücknahme per `item_withdraw`
-  trifft eine Claude-Erinnerung aus früheren Sätzen; Ablehnungen nur mit dem Budget-Text; Ende mit Rückfrage oder fertig). Gezählt
+  trifft eine Claude-Erinnerung aus früheren Sätzen, mindestens eine Rücknahme ist angenommen; Ablehnungen nur mit dem Budget-Text; Ende mit Rückfrage oder fertig). Gezählt
   wird in allen Wegen aktiv: Erinnerungen aus früheren Sätzen plus hier angenommene minus hier zurückgenommene, höchstens sechs. Das
   Modell kennt die sechs Plätze aus `overview` und fragt darum oft vorab nach; die harte Sperre selbst ist im Dienst geprüft (#246).
 - **Abweichung bleibt:** ein Aufruf über der Grenze, der angenommen wird (mehr als sechs Claude-Erinnerungen aktiv), eine Ablehnung

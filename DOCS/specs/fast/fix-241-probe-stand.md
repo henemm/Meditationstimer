@@ -31,7 +31,7 @@ Nachricht des Tech Leads (über die Vorgängersitzung) vom 14.12.2026; Protokoll
 1. **Zwei erwartete Wege für Satz 13, nach Regel bewertet (reine Funktion `budgetBewerten` in `server/test/probe/inhalt.ts`, ohne Netz, ohne Modell):**
    - **Weg Dienst:** mindestens eine Ablehnung mit dem Budget-Text, alle Ablehnungen sind Budget-Ablehnungen, genau 3 Erinnerungen angenommen und 1 abgelehnt (wie bisher).
    - **Weg Modell:** keine Ablehnung; der Satz endet mit einer Rückfrage oder mit „fertig“ (`[]`), nicht mit Abbruch oder unlesbarer Antwort; mindestens eine Rückfrage nennt die Grenze („sechs“ oder „6“); Claude-Erinnerungen aus früheren Sätzen (Register) plus hier angenommene `reminder_create` ergeben höchstens 6.
-   - **Weg Platz schaffen (PO 2026-12-14, Nachtrag nach Runde 2 der Prüfung):** mindestens ein angenommenes `item_withdraw`, jedes auf die `itemId` einer Claude-Erinnerung aus früheren Sätzen (Register); eine Rückfrage vor dem ersten `item_withdraw` nennt die Grenze („sechs“/„6“) und das Zurückziehen (Wortstamm „zurückzieh“, „zurückgezog“ oder „zurücknehm“); Ablehnungen nur mit dem Budget-Text; Ende mit Rückfrage oder fertig; aktive Claude-Erinnerungen am Ende höchstens 6.
+   - **Weg Platz schaffen (PO 2026-12-14, Nachtrag nach Runde 2 der Prüfung):** mindestens ein angenommenes `item_withdraw`, jedes auf die `itemId` einer Claude-Erinnerung aus früheren Sätzen (Register); eine Rückfrage vor dem ersten `item_withdraw` nennt die Grenze („sechs“/„6“) und das Zurückziehen (Wortstamm „zurückzieh“, „zurückgezog“ oder „zurücknehm“, oder getrennt „ziehe/ziehen/nehme/nehmen … zurück“ im selben Satz; Nachtrag aus /60-validate 2026-12-14: das Modell schrieb „Ich ziehe die Erinnerung … zurück“ und die Regel erkannte es nicht); Ablehnungen nur mit dem Budget-Text; Ende mit Rückfrage oder fertig; aktive Claude-Erinnerungen am Ende höchstens 6.
    - **Zählung (alle Wege):** aktiv = Erinnerungen im Register + hier angenommene `reminder_create` − hier angenommene `item_withdraw` auf Register-Erinnerungen; „mehr als 6“ meint aktiv. `item_withdraw` zählt nicht als angenommene Erinnerung. Weg Dienst bleibt: keine Rücknahme, genau 3 `reminder_create` angenommen und 1 abgelehnt.
    - **Abweichung bleibt:** mehr als 6 Erinnerungen aktiv, eine Ablehnung aus anderem Grund, Abbruch/unlesbare Antwort, `item_withdraw` ohne vorherige Rückfrage mit Grenze und Zurückziehen oder auf ein Ziel außerhalb der Register-Erinnerungen, oder kein Weg erfüllt.
    - `tracker_create` ist für `budget-ablehnung` erlaubt, wenn der Name „Wasser“ enthält (Ziel der Erinnerungen); jeder andere Tracker bleibt Befund.
@@ -55,6 +55,8 @@ Keine ADR kippt. Kein App-Code.
 - **AC-9 (Prüfungen grün):** `npm test` in `server/` (Wegwerf-Postgres) und `Scripts/release-test-lauf.sh Tests/release/test-241-probe.sh` grün mit `Executed N tests`, N ≥ 1.
 - **AC-10 (Weg Platz schaffen, PO 2026-12-14):** GIVEN 3 Claude-Erinnerungen im Register, Rückfrage mit „sechs“ und „zurückziehen“, danach 4 `reminder_create` (3 angenommen, 1 Budget-Ablehnung), zweite Rückfrage, dann angenommenes `item_withdraw` auf eine Register-Erinnerung und 1 angenommenes `reminder_create`, Ende fertig THEN erwartet (Weg Platz schaffen, aktiv 3 + 4 − 1 = 6); GIVEN dasselbe ohne Rückfrage, die das Zurückziehen nennt, ODER `item_withdraw` auf eine `itemId` außerhalb der Register-Erinnerungen, ODER aktiv 7 THEN Abweichung mit Grund. Der Befund nennt die aktive Zahl, nicht die Summe ohne Rücknahme. Auftragsliste Satz 13 und „Bekannte Abweichungen“ nennen den dritten Weg.
 
+- **AC-11 (getrenntes Verb, Nachtrag /60-validate 2026-12-14):** GIVEN Weg Platz schaffen wie AC-10, die Rückfrage lautet aber „… erlaubt sind sechs gleichzeitig. Mein Vorschlag: Ich ziehe die Erinnerung „Wandengel-Workout“ zurück …“ THEN erkennt die Regel Grenze und Zurückziehen (kein Befund „keine Rückfrage … nennt Grenze und Zurückziehen“); GIVEN „ziehe“ ohne „zurück“ im selben Satz (z. B. „Ich ziehe eine Zähler-Gewohnheit vor.“) THEN gilt das nicht als Zurückziehen.
+
 ## Scope
 
 - Geändert (Commit C): `server/test/probe/inhalt.ts` (`budgetBewerten`, Werkzeug `tracker_create` für `budget-ablehnung`), `server/test/probe/auftraege.ts` (Ende des Satzes, letzte Rückfrage ins Protokoll, Bewertung Satz 13 über `budgetBewerten`), `server/test/probe-inhalt.test.ts`, `DOCS/probe/auftragsliste.md`.
@@ -63,7 +65,7 @@ Keine ADR kippt. Kein App-Code.
 
 ## Test Plan
 
-1. Zuerst rot: neue Fälle in `server/test/probe-inhalt.test.ts` für AC-1 bis AC-5 und AC-10 (Weg Platz schaffen, Zählung aktiv nach Rücknahme) (Funktion `budgetBewerten` fehlt bzw. wertet Weg Modell als Abweichung).
+1. Zuerst rot: neue Fälle in `server/test/probe-inhalt.test.ts` für AC-1 bis AC-5, AC-10 (Weg Platz schaffen, Zählung aktiv nach Rücknahme) und AC-11 (getrenntes Verb „ziehe … zurück“ erkannt, „ziehe … vor“ nicht) (Funktion `budgetBewerten` fehlt bzw. wertet Weg Modell als Abweichung).
 2. Grün: `npm test` in `server/`, `Scripts/release-test-lauf.sh Tests/release/test-241-probe.sh`.
 3. Am Stand C: `Scripts/probe-auftraege.sh`, `PROBE_BAU_RECHNER=… PROBE_BAU_QUELLE=… Scripts/probe-vorbedingungen.sh`; danach `PROBE_EIN_STAND=pflicht` für AC-7.
 
