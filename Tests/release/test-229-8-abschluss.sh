@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Prüfskript für #229 Runde 8 (AC-1, AC-2, AC-14c; Spec DOCS/specs/fast/feat-229-runde8-gesamtabschluss.md): Das
+# Prüfskript für #229 Runde 8 (AC-1, AC-2, AC-14c; Spec DOCS/specs/fast/feat-229-runde8-gesamtabschluss.md; Nachtrag
+# AC-2 bis AC-6, Spec DOCS/specs/fast/feat-229-runde8-nachtrag.md): Das
 # Abschlussdokument DOCS/abschluss/229-gesamtabschluss.md ist vollständig, und die Protokolle der Runde tragen einen
 # sauberen Stand.
 #
 # Format des Dokuments (maschinenlesbar; nur Tabellenzeilen zählen, Zellen werden getrimmt, Reihenfolge und
 # Überschriften sind frei, weiterer Text ist erlaubt):
 #   (ac)   Je AC-1 bis AC-51 genau eine Zeile          | AC-<n> | <Stand> | <Beleg> |
-#          Stand = `erfüllt`, `Issue #<Nummer>` oder `verworfen: <Grund>`; Beleg nicht leer (Test, Protokoll unter
-#          docs/artifacts/…, Kommentar-Link).
+#          Stand = `erfüllt`, `Issue #<Nummer>`, `verworfen: <Grund>` oder `nicht belegt: <Grund>` (Grund >= 3 Zeichen);
+#          Beleg nicht leer (Test, Protokoll unter docs/artifacts/…, Kommentar-Link).
 #   (d)    Je Bereich und D1 bis D14 genau eine Zeile  | <Bereich> | D<n> | <Stand> | <Beleg> |
 #          Bereich = Meditation, Workout, Gewohnheiten, Erinnerung; Stand und Beleg wie (ac).
 #   (wirk) Je Angabe aus DOCS/vertrag/wirkungstabelle.md (erste Spalte der Tabellen mit Kopf „| Angabe |“) eine Zeile
@@ -31,6 +32,20 @@
 #          Unterordnern; zwischen/ hält die Rot-/Grün-Zwischenprotokolle mit geändertem Arbeitsbaum und ist ausgenommen)
 #          hat als Zeile 1  `Stand: <Commit, 7 bis 40 Hex> <JJJJ-MM-TT> <HH:MM>…`  ohne „uncommitted“ und ohne
 #          „Arbeitsbaum mit Änderungen“; mindestens eine solche Datei liegt dort.
+#   (gate) <Protokollordner>/qa-gate-console.txt existiert, enthält nirgends „CHECKLIST FAILED“, und die letzte Zeile
+#          `--- Exit <n>` hat n = 0 (Nachtrag AC-3).
+#   (zahl) N aus der letzten Zeile „Executed N tests“ in <Protokollordner>/test-run-output.txt; die Tabellenzeile, deren
+#          erste Zelle mit „Unit `LeanHealthTimerTests`“ beginnt, nennt in Zelle 2 genau „<N> Tests“. Außerdem liegt
+#          <Protokollordner>/build-for-testing.txt vor (Stand-Zeile prüft (stand); Nachtrag AC-2).
+#   (endstand) Je Klasse aus KLASSEN_ENDSTAND (Liste der Nachtrags-Spec, Problem 3, plus jede Klasse, die per grep auf
+#          `atem.session`, `atem.row.<…>.start`, `liveactivity.held` oder über KetteMeditationHilfe eine Meditationssitzung
+#          öffnet) liegt <Protokollordner>/ui-<Klasse>-endstand.txt; der Commit der Stand-Zeile hat 9a24db22 (#311,
+#          Startgong) als Vorfahren (git merge-base --is-ancestor; unbekannter Commit = rot); kein „WACKLIG“; eine
+#          Ergebniszeile mit N >= 1 („Executed N tests, with [K tests skipped and ]M failures“ oder kettenprobe.sh
+#          „Executed N tests, K übersprungen, M fehlgeschlagen“; es zählt die letzte); bei M > 0 nennt eine Zeile der
+#          Klasse im Dokument den Verbleib wie (ui). Der Dateiname kommt im Dokument vor (Abschnitt 5; Nachtrag AC-4/AC-5).
+#   (doppel) Keine Tabellenzeile mit einer Zelle `erfüllt` enthält „Beleg fehlt“; die Zeile „**Kurzfazit:** …“ nennt
+#          „<X> von 51 ACs sind erfüllt“ mit X = Zahl der AC-Zeilen mit Stand `erfüllt` (Nachtrag AC-6).
 #
 # Für Gegenproben überschreibbar: ABSCHLUSS_DOK (Dokument), ABSCHLUSS_PROTOKOLLE (Protokollordner),
 # ABSCHLUSS_VERTRAG_TEST (Diensttest). Quellen der Sollmengen (Wirkungstabelle, Testordner) kommen immer aus dem Repo.
@@ -42,7 +57,7 @@ export ABSCHLUSS_PROTOKOLLE="${ABSCHLUSS_PROTOKOLLE:-DOCS/artifacts/feat-229-run
 export ABSCHLUSS_VERTRAG_TEST="${ABSCHLUSS_VERTRAG_TEST:-server/test/vertrag.test.ts}"
 
 python3 -I - <<'PY'
-import os, re, sys, glob
+import os, re, sys, glob, subprocess
 
 DOK = os.environ["ABSCHLUSS_DOK"]
 PROT = os.environ["ABSCHLUSS_PROTOKOLLE"]
@@ -50,8 +65,23 @@ VERTRAG = os.environ["ABSCHLUSS_VERTRAG_TEST"]
 WIRK = "DOCS/vertrag/wirkungstabelle.md"
 UNIT, UI = "LeanHealthTimerTests", "LeanHealthTimerUITests"
 BEREICHE = ["Meditation", "Workout", "Gewohnheiten", "Erinnerung"]
-STAND = re.compile(r"^(erfüllt|Issue #[0-9]+|verworfen: \S.{2,})$")
+STAND = re.compile(r"^(erfüllt|Issue #[0-9]+|verworfen: \S.{2,}|nicht belegt: \S.{2,})$")
+STARTGONG = "9a24db22"   # #311, Startgong in AtemView.swift
+# Spec-Liste (Problem 3) plus per grep gefundene Klassen, die eine Meditationssitzung öffnen (atem.session,
+# atem.row.<…>.start, liveactivity.held, KetteMeditationHilfe)
+KLASSEN_ENDSTAND = [
+    "AtemKreisUITests", "AtemLieferungUITests", "AtemSectionsUITests", "KetteMeditationAblaufUITests",
+    "KetteMeditationAendernUITests", "KetteMeditationAnzeigeUITests", "KetteMeditationKlangUITests",
+    "KetteMeditationNeustartUITests", "MeditationLieferungUITests", "MeditationSatzUITests",
+    "MeditationSperrbildschirmUITests", "LiveActivityHeldUITests", "LiveActivityStepUITests", "IntervalBellsUITests",
+    "IntroTextUITests", "ClaudeFelderUITests", "ResteZwischenTestsUITests", "ReminderLieferungUITests",
+    "KettenprobeMeditationUITests", "KettenprobeErinnerungenUITests",
+]
 LEER = {"", "-", "…", "..."}
+# xcodebuild: „Executed N tests, with [K tests skipped and ]0 failures“; kettenprobe.sh: „Executed N tests, K übersprungen, 0 fehlgeschlagen“
+NEULAUF = re.compile(r"Executed ([0-9]+) tests?, (?:with (?:[0-9]+ tests? skipped and )?0 failures?\b|[0-9]+ übersprungen, 0 fehlgeschlagen\b)")
+# Ergebniszeile im Protokoll (beide Formen, beliebiges M)
+ERG_PROT = re.compile(r"Executed ([0-9]+) tests?, (?:with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?\b|[0-9]+ übersprungen, ([0-9]+) fehlgeschlagen\b)")
 
 passed = failed = 0
 def check(ok, text, why=""):
@@ -74,6 +104,31 @@ def rows(text):
 def code_lines(path):
     with open(path, encoding="utf-8") as f:
         return [l for l in f.read().splitlines() if not re.match(r"^\s*//", l)]
+
+def lesen(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+def verbleib_ok(verbleib):
+    """Verbleib einer roten Klasse: `Issue #n` oder `behoben: <Pfad>` mit grünem ganzen Neulauf. → (ok, Grund)"""
+    if re.search(r"Issue #[0-9]+", verbleib):
+        return True, ""
+    if not verbleib.startswith("behoben: "):
+        return False, "rot ohne Verbleib (Issue #N oder behoben: <Pfad>)"
+    neu = (verbleib[len("behoben: "):].split() or [""])[0].strip("`")   # Pfad = erstes Wort, danach freier Text
+    if neu and os.path.isfile(neu):
+        for z in lesen(neu).splitlines():
+            g = NEULAUF.search(z)
+            if g and int(g.group(1)) >= 1:
+                return True, ""
+    return False, f"behoben ohne grünen Neulauf (Datei {neu or '(leer)'} fehlt oder ohne „Executed N tests, with … 0 failures“, N >= 1)"
+
+def ist_nachfahre(commit, vorfahr):
+    try:
+        r = subprocess.run(["git", "merge-base", "--is-ancestor", vorfahr, commit], capture_output=True)
+    except OSError:
+        return False
+    return r.returncode == 0
 
 def finish():
     print("---")
@@ -98,12 +153,47 @@ for p in protokolle:
     sauber = bool(STANDZEILE.match(first)) and "uncommitted" not in first.lower() and "Arbeitsbaum mit Änderungen" not in first
     check(sauber, f"AC-14c: {os.path.basename(p)} Zeile 1 mit Stand (Commit, Zeit, sauber)", f"Zeile 1: „{first[:120]}“")
 
+# --- (gate) Qualitätstor endet grün (Nachtrag AC-3) ------------------------------------------------------------------------
+GATE = os.path.join(PROT, "qa-gate-console.txt")
+if os.path.isfile(GATE):
+    gate = lesen(GATE)
+    check("CHECKLIST FAILED" not in gate, "Nachtrag AC-3: qa-gate-console.txt ohne „CHECKLIST FAILED“", "enthält „CHECKLIST FAILED“")
+    exits = re.findall(r"^--- Exit (-?[0-9]+)\s*$", gate, re.M)
+    check(bool(exits) and exits[-1] == "0", "Nachtrag AC-3: qa-gate-console.txt endet mit „--- Exit 0“",
+          f"letzte Exit-Zeile: {exits[-1] if exits else '(keine)'}")
+else:
+    check(False, "Nachtrag AC-3: qa-gate-console.txt liegt vor", f"fehlt: {GATE}")
+
+# --- (zahl) build-for-testing.txt liegt vor (Nachtrag AC-2) ----------------------------------------------------------------
+BFT = os.path.join(PROT, "build-for-testing.txt")
+check(os.path.isfile(BFT), "Nachtrag AC-2: build-for-testing.txt liegt vor", f"fehlt: {BFT}")
+
 # --- Dokument --------------------------------------------------------------------------------------------------------------
 if not os.path.isfile(DOK):
     check(False, f"AC-1: {DOK} existiert", "fehlt")
     finish()
 check(True, f"AC-1: {DOK} existiert")
-R = rows(open(DOK, encoding="utf-8").read())
+DOK_TEXT = lesen(DOK)
+R = rows(DOK_TEXT)
+
+# (zahl) Testzahl im Dokument = Zahl im Protokoll (Nachtrag AC-2)
+TRO = os.path.join(PROT, "test-run-output.txt")
+proto_n = re.findall(r"Executed ([0-9]+) tests?\b", lesen(TRO)) if os.path.isfile(TRO) else []
+unit = [r for r in R if r and r[0].startswith("Unit `LeanHealthTimerTests`")]
+dok_n = [m.group(1) for r in unit if len(r) >= 2 for m in [re.match(r"^([0-9]+) Tests\b", r[1])] if m]
+check(bool(proto_n) and len(unit) == 1 and dok_n == [proto_n[-1]],
+      f"Nachtrag AC-2: Unit-Testzahl im Dokument = test-run-output.txt",
+      f"Protokoll: {proto_n[-1] if proto_n else '(keine Zeile Executed N tests)'}; Dokument: {dok_n or '(keine Zeile Unit `LeanHealthTimerTests` | <N> Tests)'}")
+
+# (doppel) kein „erfüllt“ zusammen mit „Beleg fehlt“; Kurzfazit passt zur Zählung (Nachtrag AC-6)
+doppel = [r[0] + (" " + r[1] if len(r) > 1 and r[0] in BEREICHE else "")
+          for r in R if "erfüllt" in r and any("Beleg fehlt" in c for c in r)]
+check(not doppel, "Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich", "Zeilen: " + ", ".join(doppel))
+erfuellt = sum(1 for n in range(1, 52) for r in R if len(r) >= 2 and r[0] == f"AC-{n}" and r[1] == "erfüllt")
+fazit = [l for l in DOK_TEXT.splitlines() if l.startswith("**Kurzfazit:**")]
+m_f = re.search(r"([0-9]+) von 51 ACs sind erfüllt", fazit[0]) if len(fazit) == 1 else None
+check(bool(m_f) and int(m_f.group(1)) == erfuellt, f"Nachtrag AC-6: Kurzfazit nennt {erfuellt} von 51 ACs erfüllt",
+      f"Kurzfazit: {m_f.group(0) if m_f else '(keine Zeile **Kurzfazit:** mit „X von 51 ACs sind erfüllt“)'}")
 
 # (ac) AC-1 bis AC-51
 for n in range(1, 52):
@@ -172,8 +262,6 @@ for path in sorted(glob.glob(f"{UI}/*.swift")):
             klassen[cur] += 1
 mit_tests = sorted(k for k, n in klassen.items() if n > 0)
 check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine gefunden (Leser kaputt)")
-# xcodebuild: „Executed N tests, with [K tests skipped and ]0 failures“; kettenprobe.sh: „Executed N tests, K übersprungen, 0 fehlgeschlagen“
-NEULAUF = re.compile(r"Executed ([0-9]+) tests?, (?:with (?:[0-9]+ tests? skipped and )?0 failures?\b|[0-9]+ übersprungen, 0 fehlgeschlagen\b)")
 ERG = re.compile(r"^Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?$")
 for k in mit_tests:
     hit = [r for r in R if len(r) >= 3 and r[0] == k and ERG.match(r[1])]
@@ -186,20 +274,35 @@ for k in mit_tests:
         if n < 1: ok = False; why.append("N < 1")
         if not pfad or not os.path.isfile(pfad): ok = False; why.append(f"Protokoll fehlt: {pfad or '(leer)'}")
         if m > 0:
-            verbleib = r[3] if len(r) >= 4 else ""
-            if verbleib.startswith("behoben: ") and not re.search(r"Issue #[0-9]+", verbleib):
-                neu = (verbleib[len("behoben: "):].split() or [""])[0].strip("`")   # Pfad = erstes Wort, danach freier Text
-                gruen_neu = False
-                if neu and os.path.isfile(neu):
-                    for z in open(neu, encoding="utf-8", errors="replace"):
-                        g = NEULAUF.search(z)
-                        if g and int(g.group(1)) >= 1:
-                            gruen_neu = True; break
-                if not gruen_neu:
-                    ok = False; why.append(f"behoben ohne grünen Neulauf (Datei {neu or '(leer)'} fehlt oder ohne „Executed N tests, with … 0 failures“, N >= 1)")
-            elif not re.search(r"Issue #[0-9]+", verbleib):
-                ok = False; why.append("rot ohne Verbleib (Issue #N oder behoben: <Pfad>)")
+            v_ok, v_why = verbleib_ok(r[3] if len(r) >= 4 else "")
+            if not v_ok: ok = False; why.append(v_why)
         check(ok, f"UI {k}: {r[1]}", "; ".join(why))
+
+# (endstand) Meditations-UI am Stand nach #311 (Nachtrag AC-4/AC-5)
+for k in KLASSEN_ENDSTAND:
+    name = f"ui-{k}-endstand.txt"
+    pfad = os.path.join(PROT, name)
+    check(name in DOK_TEXT, f"Endstand {k}: {name} im Dokument genannt", "kein Verweis (Abschnitt 5)")
+    if not os.path.isfile(pfad):
+        check(False, f"Endstand {k}: {name} liegt vor", f"fehlt: {pfad}"); continue
+    text = lesen(pfad)
+    first = (text.splitlines() or [""])[0]
+    m_st = STANDZEILE.match(first)
+    commit = first.split()[1] if m_st else ""
+    check(bool(commit) and ist_nachfahre(commit, STARTGONG), f"Endstand {k}: Stand nach #311 ({STARTGONG})",
+          f"Zeile 1: „{first[:80]}“" + (f"; {commit} unbekannt oder vor {STARTGONG}" if commit else ""))
+    check("WACKLIG" not in text, f"Endstand {k}: ohne „WACKLIG“", "Protokoll meldet Wiederholung/Wackeln")
+    erg = [g for g in (ERG_PROT.search(z) for z in text.splitlines()) if g]
+    if not erg:
+        check(False, f"Endstand {k}: Ergebniszeile", "keine Zeile „Executed N tests, …“"); continue
+    g = erg[-1]
+    n, m = int(g.group(1)), int(g.group(2) if g.group(2) is not None else g.group(3))
+    ok, why = n >= 1, ([] if n >= 1 else ["N < 1"])
+    if m > 0:
+        zeilen = [r for r in R if r and r[0] == k]
+        if not any(verbleib_ok(c)[0] for r in zeilen for c in r[1:]):
+            ok = False; why.append(f"{m} Fehler ohne Verbleib in einer Zeile „| {k} | …“ (Issue #N oder behoben: <Pfad>)")
+    check(ok, f"Endstand {k}: Executed {n} tests, {m} Fehler", "; ".join(why))
 
 finish()
 PY
