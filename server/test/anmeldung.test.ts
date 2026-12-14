@@ -1,7 +1,7 @@
 // B2b Anmeldung (Issue #55): TDD RED. Spec: openspec/specs/integrations/claude-anmeldung.md Abschnitte 2, 3 und 5.
 // Der ganze Weg läuft durch den echten Dienst (start) gegen ein Wegwerf-Postgres; nur Apple und claude.ai sind durch ein
 // eingereichtes fetch ersetzt (Muster: oauth-return.test.ts und main.test.ts aus Loose Ends).
-import { test } from "node:test";
+import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash, generateKeyPairSync, randomBytes, randomUUID, sign } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -25,6 +25,9 @@ const ORIGIN = "https://hhhaven.test";
 const RESOURCE = `${ORIGIN}/mcp`;
 const CID = "https://claude.ai/oauth/mcp-oauth-client-metadata";
 const CB = "https://claude.ai/api/mcp/auth_callback";
+// #307 Runde 2: Claude Code meldet sich mit eigener Client-Metadaten-Adresse, Loopback-Rücksprung und ohne scope an.
+const CC_CID = "https://claude.ai/oauth/claude-code-client-metadata";
+const CC_CB = "http://localhost:33418/callback";
 const APP = "de.hhhaven.app";
 const WEB = "de.hhhaven.app.web";
 const KEYS_URL = "https://appleid.apple.com/auth/keys";
@@ -72,6 +75,11 @@ function fakeWorld() {
       }
       if (url === CID) {
         return Response.json({ client_id: CID, client_name: "Claude", redirect_uris: [CB], token_endpoint_auth_method: "none",
+          grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] });
+      }
+      // Wie Claude Code: Loopback-Rücksprung, application_type fehlt.
+      if (url === CC_CID) {
+        return Response.json({ client_id: CC_CID, client_name: "Claude Code", redirect_uris: [CC_CB], token_endpoint_auth_method: "none",
           grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] });
       }
       return new Response("not found", { status: 404 });
@@ -145,15 +153,37 @@ async function follow(running: Running, jar: Jar, first: Raw): Promise<{ page?: 
   throw new Error("zu viele Weiterleitungen");
 }
 
+// Wie die Anmeldeanfrage gebaut wird. scope: undefined = claude.ai-Vorgabe "habits offline_access", null = ohne scope.
+// extra wird roh an die Abfrage gehängt (z. B. "scope=%20%20"); method POST schickt die Parameter als Formular an /oauth/auth.
+type SignIn = { client?: string; redirect?: string; scope?: string | null; extra?: string; method?: "GET" | "POST";
+  resource?: string; prompt?: string; verifier?: string };
+function authQuery(options: SignIn, verifier: string): string {
+  const params: Record<string, string> = { client_id: options.client ?? CID, redirect_uri: options.redirect ?? CB, response_type: "code", state: "s1",
+    resource: options.resource ?? RESOURCE, code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256" };
+  const scope = options.scope === undefined ? "habits offline_access" : options.scope;
+  if (scope !== null) params.scope = scope;
+  if (options.prompt) params.prompt = options.prompt;
+  const query = new URLSearchParams(params).toString();
+  return options.extra ? `${query}&${options.extra}` : query;
+}
+// Nur der erste Schritt: GET (oder POST) auf /oauth/auth, die Antwort des Dienstes.
+async function authorize(running: Running, jar: Jar, options: SignIn = {}): Promise<Raw> {
+  const query = authQuery(options, options.verifier ?? randomBytes(32).toString("base64url"));
+  return options.method === "POST"
+    ? step(running, jar, "/oauth/auth", { method: "POST", headers: FORM, body: query })
+    : step(running, jar, `/oauth/auth?${query}`);
+}
+
 // Weg 2: Web-Anmeldung für Claude. Ergebnis ist Claudes Rücksprung (code oder error) und die Zustimmungsseite, falls sie kam.
-async function webSignIn(running: Running, world: World, sub: string): Promise<{ callback: URL; verifier: string; consent?: Raw }> {
+async function webSignIn(running: Running, world: World, sub: string, options: SignIn = {}): Promise<{ callback: URL; verifier: string; consent?: Raw; jar: Jar }> {
   world.sub = sub;
   const verifier = randomBytes(32).toString("base64url");
-  const query = new URLSearchParams({ client_id: CID, redirect_uri: CB, response_type: "code", scope: "habits offline_access", state: "s1",
-    resource: RESOURCE, code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256" });
   const jar: Jar = new Map();
-  const auth = await step(running, jar, `/oauth/auth?${query}`);
-  const interaction = new URL(String(auth.headers.location), ORIGIN).pathname;
+  const auth = await authorize(running, jar, { ...options, verifier });
+  const first = new URL(String(auth.headers.location), ORIGIN);
+  if (auth.headers.location !== undefined && first.origin !== ORIGIN) return { callback: first, verifier, jar };
+  assert.ok(first.pathname.startsWith("/oauth/interaction/"), `keine Interaktion: ${auth.status} ${auth.body.slice(0, 160)}`);
+  const interaction = first.pathname;
   const toApple = await step(running, jar, interaction);
   assert.equal(toApple.status, 303, `Hinweg: ${toApple.status} ${toApple.body.slice(0, 120)}`);
   const state = new URL(String(toApple.headers.location)).searchParams.get("state")!;
@@ -163,10 +193,10 @@ async function webSignIn(running: Running, world: World, sub: string): Promise<{
   assert.equal(back.status, 303, `Rückweg: ${back.status}`);
   const finish = new URL(String(back.headers.location));
   const done = await follow(running, jar, await step(running, jar, `${finish.pathname}${finish.search}`));
-  if (done.callback) return { callback: done.callback, verifier };
+  if (done.callback) return { callback: done.callback, verifier, jar };
   const consent = done.page!;
   assert.equal(consent.status, 200, `Zustimmungsseite: ${consent.status}`);
-  return { consent, verifier, ...(await confirm(running, jar, consent)) };
+  return { consent, verifier, jar, ...(await confirm(running, jar, consent)) };
 }
 // "Zulassen" auf der Seite: das Formular der Seite wird gesendet, mit Origin des Dienstes.
 async function confirm(running: Running, jar: Jar, consent: Raw): Promise<{ callback: URL }> {
@@ -176,11 +206,11 @@ async function confirm(running: Running, jar: Jar, consent: Raw): Promise<{ call
   assert.ok(done.callback, "kein Rücksprung zu Claude");
   return { callback: done.callback };
 }
-async function tokenFor(running: Running, callback: URL, verifier: string): Promise<Doc> {
+async function tokenFor(running: Running, callback: URL, verifier: string, client = CID, redirect = CB): Promise<Doc> {
   const code = callback.searchParams.get("code");
   assert.ok(code, `kein Code: ${callback.href}`);
   const answer = await raw(running.url, "/oauth/token", { method: "POST", headers: FORM, body: new URLSearchParams({
-    grant_type: "authorization_code", code, redirect_uri: CB, client_id: CID, code_verifier: verifier, resource: RESOURCE }).toString() });
+    grant_type: "authorization_code", code, redirect_uri: redirect, client_id: client, code_verifier: verifier, resource: RESOURCE }).toString() });
   assert.equal(answer.status, 200, answer.body);
   return JSON.parse(answer.body);
 }
@@ -377,4 +407,137 @@ test("claude aendert beantwortete gewohnheiten: die naechste abschrift wird ange
     ["Einschlafen neu", [{ date: "2026-12-06", fulfilled: false, level: "Unruhig" }, { date: "2026-12-07", fulfilled: true, level: "Ruhig" }]],
     ["Morgen-Check", [{ date: "2026-12-07", fulfilled: true, value: 4, note: "Montag gut" }, { date: "2026-12-08", fulfilled: true, value: 2 }]],
   ]);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// #307 Runde 2 (Spec DOCS/specs/infra/oauth-ohne-scope.md): Anmeldung ohne scope wie Claude Code und Inspector, Protokollzeile
+// `oauth authorization refused: <grund>` für jede Ablehnung der Autorisierung.
+
+// Abgriff von stdout und stderr über die ganze Datei; jeder Test liest nur die Zeilen ab seiner eigenen Marke.
+const lines: string[] = [];
+const restore: (() => void)[] = [];
+before(() => {
+  for (const stream of [process.stdout, process.stderr]) {
+    const write = stream.write.bind(stream);
+    (stream as Doc).write = (chunk: unknown, ...rest: any[]) => {
+      if (typeof chunk === "string") lines.push(...chunk.split("\n").filter(Boolean));
+      return write(chunk as never, ...rest);
+    };
+    restore.push(() => { (stream as Doc).write = write; });
+  }
+});
+after(() => { for (const undo of restore.reverse()) undo(); });
+const REFUSED = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z oauth authorization refused: (.*)$/;
+// Genau eine Zeile `<ISO-Zeit> oauth authorization refused: <reason>` ab der Marke, und keine Zeile ab der Marke nennt einen der Werte.
+function assertRefusedOnce(from: number, reason: string, values: string[], name: string) {
+  const seen = lines.slice(from);
+  const refused = seen.filter((line) => line.includes("oauth authorization refused"));
+  assert.equal(refused.length, 1, `${name}: erwartet genau eine Zeile "oauth authorization refused: ${reason}", gesehen: ${JSON.stringify(refused.map((l) => l.slice(0, 120)))}`);
+  assert.equal(REFUSED.exec(refused[0])?.[1], reason, `${name}: ${refused[0].slice(0, 160)}`);
+  for (const line of seen) for (const value of values.filter(Boolean)) assert.ok(!line.includes(value), `${name}: Wert im Protokoll: ${line.slice(0, 160)}`);
+}
+
+// AC-1 (erster roter Test): Claude Code schickt GET /oauth/auth ohne scope, mit resource, eigener Metadaten-Adresse als client_id,
+// Loopback-Rücksprung und PKCE S256. Nach Anmeldung und bestätigter Zustimmung kommt ein code, das Token gilt an /mcp.
+test("ohne scope wie claude code: zustimmung bestaetigt, code, token, mcp antwortet", async (t) => {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  const signIn = await webSignIn(running, world, HENNING, { client: CC_CID, redirect: CC_CB, scope: null });
+  assert.ok(signIn.consent, `keine Zustimmungsseite: ${signIn.callback.href}`);
+  assert.equal(`${signIn.callback.origin}${signIn.callback.pathname}`, CC_CB, "Rücksprung nicht zur Loopback-Adresse");
+  assert.equal(signIn.callback.searchParams.get("error"), null, `Rücksprung mit Fehler: ${signIn.callback.searchParams.get("error")}`);
+  assert.ok(signIn.callback.searchParams.get("code"), "Rücksprung ohne code");
+  const token = await tokenFor(running, signIn.callback, signIn.verifier, CC_CID, CC_CB);
+  assert.ok(token.access_token, "kein Zugriffstoken");
+  assert.equal(token.scope, "habits", "ohne scope gilt habits");
+  assert.equal((await mcpStatus(running, token.access_token)).status, 200, "/mcp mit dem Token");
+});
+
+// AC-4: leerer scope= und scope aus Leerzeichen gelten als fehlend und laufen wie AC-1 bis zum Token.
+test("leerer scope und scope aus leerzeichen laufen wie ohne scope", async (t) => {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  for (const extra of ["scope=", "scope=%20%20"]) {
+    const signIn = await webSignIn(running, world, HENNING, { client: CC_CID, redirect: CC_CB, scope: null, extra });
+    assert.equal(signIn.callback.searchParams.get("error"), null, `${extra}: Rücksprung mit Fehler: ${signIn.callback.searchParams.get("error")}`);
+    const token = await tokenFor(running, signIn.callback, signIn.verifier, CC_CID, CC_CB);
+    assert.equal(token.scope, "habits", extra);
+    assert.equal((await mcpStatus(running, token.access_token)).status, 200, `${extra}: /mcp mit dem Token`);
+  }
+});
+
+// AC-2 (Gegenprobe, heute grün): der claude.ai-Weg mit scope "habits offline_access" bleibt unverändert, mit Refresh-Token.
+test("claude.ai mit scope habits offline_access bleibt unveraendert", async (t) => {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  const from = lines.length;
+  const signIn = await webSignIn(running, world, HENNING);
+  assert.ok(signIn.consent, "Zustimmungsseite fehlt");
+  assert.equal(`${signIn.callback.origin}${signIn.callback.pathname}`, CB);
+  assert.equal(signIn.callback.searchParams.get("error"), null);
+  const token = await tokenFor(running, signIn.callback, signIn.verifier);
+  assert.equal(token.scope, "habits");
+  assert.ok(token.refresh_token, "Refresh-Token fehlt");
+  assert.equal((await mcpStatus(running, token.access_token)).status, 200);
+  assert.deepEqual(lines.slice(from).filter((line) => line.includes("oauth authorization refused")), [], "Ablehnung im Protokoll");
+});
+
+// AC-3 (Gegenprobe) und AC-6: ein angegebener fremder Scope wird nicht umgeschrieben und nicht um habits ergänzt. Die Bibliothek
+// verwirft den unbekannten Scope still (Stand vor der Änderung: die Anfrage geht in die Interaktion), nach bestätigter Zustimmung
+// bleibt der Grant ohne Scope und die Fortsetzung endet mit access_denied, ohne code. Bekäme foo still habits, käme ein code.
+// Genau diese Ablehnung schreibt genau eine Zeile `oauth authorization refused: access_denied`, ohne Werte (AC-6, AC-8).
+test("fremder scope foo wird nicht durch habits ersetzt: access_denied mit genau einer protokollzeile", async (t) => {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  const from = lines.length;
+  const signIn = await webSignIn(running, world, HENNING, { client: CC_CID, redirect: CC_CB, scope: "foo" });
+  assert.equal(`${signIn.callback.origin}${signIn.callback.pathname}`, CC_CB, signIn.callback.href);
+  assert.equal(signIn.callback.searchParams.get("code"), null, "scope=foo bekam einen code (habits ergänzt?)");
+  assert.equal(signIn.callback.searchParams.get("error"), "access_denied", "Client bekommt access_denied wie bisher");
+  const cookies = [...signIn.jar.values()];
+  assertRefusedOnce(from, "access_denied", [CC_CID, CC_CB, "s1", HENNING, signIn.callback.searchParams.get("error_description") ?? "", ...cookies], "scope=foo");
+});
+
+// AC-5 (Gegenprobe): POST auf /oauth/auth ohne scope wird nicht angefasst. Stand vor der Änderung: der Dienst nimmt POST auf
+// diesem Pfad nicht an (404, keine Weiterleitung); das bleibt so, die Vorgabe gilt nur für GET.
+test("post auf /oauth/auth ohne scope bleibt unveraendert", async (t) => {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  const answer = await authorize(running, new Map(), { client: CC_CID, redirect: CC_CB, scope: null, method: "POST" });
+  assert.equal(answer.status, 404, `${answer.status} ${answer.body.slice(0, 160)}`);
+  assert.equal(answer.headers.location, undefined, "POST ohne scope wird weitergeleitet");
+});
+
+// AC-7/AC-8: weitere Ablehnungen über die öffentliche Schnittstelle, je genau eine Zeile mit genau dem Code der Bibliothek.
+// Der Client bekommt jeweils einen Fehler (Rücksprung mit error oder Fehlerseite), nie einen code.
+// Nicht über die Schnittstelle erreichbar: ein unbekannter Code oder Freitext wie "bogus 4711" (-> other); die Bibliothek
+// liefert nur ihre eigenen Codes. Das deckt das Prüfmuster in oauth-interaction.test.ts ab (AC-9).
+test("ablehnungen der autorisierung: je genau eine zeile mit dem code, ohne werte", async (t) => {
+  const world = fakeWorld();
+  const running = await service(t, world, new Set([HENNING]));
+  const cases: [string, SignIn, string][] = [
+    ["fremder rücksprung", { client: CID, redirect: "https://fremd.test/cb" }, "invalid_redirect_uri"],
+    ["unbekannter client", { client: "https://claude.ai/oauth/unbekannt-4711", redirect: CB }, "invalid_client"],
+    ["prompt=none ohne sitzung", { client: CID, redirect: CB, prompt: "none" }, "login_required"],
+    ["fremde ressource", { client: CID, redirect: CB, resource: "https://fremd.test/mcp" }, "invalid_target"],
+  ];
+  const problems: string[] = [];
+  for (const [name, options, reason] of cases) {
+    const from = lines.length;
+    const answer = await authorize(running, new Map(), options);
+    const location = answer.headers.location;
+    (t as unknown as { diagnostic: (m: string) => void }).diagnostic(`${name}: ${answer.status} ${location ? new URL(String(location), ORIGIN).searchParams.get("error") : answer.body.slice(0, 80)}`);
+    try {
+      if (location !== undefined) {
+        const callback = new URL(String(location), ORIGIN);
+        assert.equal(callback.searchParams.get("code"), null, `${name}: code`);
+        assert.equal(callback.searchParams.get("error"), reason, `${name}: Fehler im Rücksprung`);
+      } else {
+        assert.ok(answer.status >= 400, `${name}: ${answer.status}`);
+      }
+      const description = location ? new URL(String(location), ORIGIN).searchParams.get("error_description") ?? "" : "";
+      assertRefusedOnce(from, reason, [String(options.client), String(options.redirect), "s1", "4711", description], name);
+    } catch (error) { problems.push((error as Error).message.split("\n")[0]); }
+  }
+  assert.deepEqual(problems, [], "Ablehnungen ohne passende Protokollzeile");
 });

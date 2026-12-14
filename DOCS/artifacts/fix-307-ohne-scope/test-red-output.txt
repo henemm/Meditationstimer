@@ -1,0 +1,215 @@
+Postgres on 127.0.0.1:53944, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.voez5FQhb0
+2026-12-14T07:27:48.501Z listening
+2026-12-14T07:27:48.535Z migrated
+2026-12-14T07:27:48.542Z account refused
+✔ tuer app: fremdes konto wird abgewiesen, nichts gespeichert (83.427583ms)
+2026-12-14T07:27:48.570Z listening
+2026-12-14T07:27:48.608Z migrated
+2026-12-14T07:27:48.638Z account refused
+✔ tuer web: fremdes konto wird abgewiesen, nichts gespeichert (132.352125ms)
+2026-12-14T07:27:48.702Z listening
+2026-12-14T07:27:48.741Z migrated
+2026-12-14T07:27:48.749Z account refused
+2026-12-14T07:27:48.756Z account refused
+✔ tuer ohne liste: erstes konto, danach nur noch dieses, ueber beide wege (86.832792ms)
+2026-12-14T07:27:48.789Z listening
+2026-12-14T07:27:48.811Z migrated
+✔ ende zu ende: dasselbe konto ueber app und web, claude liefert, app holt ab (109.539416ms)
+2026-12-14T07:27:48.898Z listening
+2026-12-14T07:27:48.923Z migrated
+✔ verbindung trennen: alles des kontos weg, 401 fuer sitzung und claude-token, anderes konto unberuehrt (114.699791ms)
+2026-12-14T07:27:49.017Z listening
+2026-12-14T07:27:49.046Z migrated
+✔ kaputte gewohnheit: die abschrift der app kommt an, meditation und gesunde gewohnheit stehen im rueckblick (81.0535ms)
+2026-12-14T07:27:49.094Z listening
+2026-12-14T07:27:49.113Z migrated
+✔ claude aendert beantwortete gewohnheiten: die naechste abschrift wird angenommen, der verlauf bleibt (56.821958ms)
+2026-12-14T07:27:49.151Z listening
+2026-12-14T07:27:49.169Z migrated
+✖ ohne scope wie claude code: zustimmung bestaetigt, code, token, mcp antwortet (42.319166ms)
+2026-12-14T07:27:49.194Z listening
+2026-12-14T07:27:49.211Z migrated
+✖ leerer scope und scope aus leerzeichen laufen wie ohne scope (40.424625ms)
+2026-12-14T07:27:49.234Z listening
+2026-12-14T07:27:49.254Z migrated
+✔ claude.ai mit scope habits offline_access bleibt unveraendert (49.372416ms)
+2026-12-14T07:27:49.283Z listening
+2026-12-14T07:27:49.317Z migrated
+✖ fremder scope foo wird nicht durch habits ersetzt: access_denied mit genau einer protokollzeile (66.2965ms)
+2026-12-14T07:27:49.350Z listening
+2026-12-14T07:27:49.381Z migrated
+✔ post auf /oauth/auth ohne scope bleibt unveraendert (40.925083ms)
+2026-12-14T07:27:49.391Z listening
+2026-12-14T07:27:49.420Z migrated
+✖ ablehnungen der autorisierung: je genau eine zeile mit dem code, ohne werte (45.314458ms)
+ℹ fremder rücksprung: 400 <!DOCTYPE html><title>error</title><p>invalid_redirect_uri</p>
+ℹ unbekannter client: 400 <!DOCTYPE html><title>error</title><p>invalid_client</p>
+ℹ prompt=none ohne sitzung: 303 login_required
+ℹ fremde ressource: 303 invalid_target
+✔ protokoll: pruefer laesst nur feste ereignisse durch (1.002292ms)
+2026-12-14T07:27:48.501Z listening
+2026-12-14T07:27:48.560Z migrated
+✔ hinweg: login leitet mit allen parametern zu apple (102.640792ms)
+2026-12-14T07:27:48.598Z listening
+2026-12-14T07:27:48.663Z migrated
+✔ hinweg: zustand gehasht, mit ablauf, einmal einlösbar (92.62175ms)
+2026-12-14T07:27:48.688Z listening
+2026-12-14T07:27:48.721Z migrated
+2026-12-14T07:27:48.737Z oauth interaction refused
+✔ hinweg: ttl folgt der restlaufzeit (61.1345ms)
+2026-12-14T07:27:48.746Z listening
+2026-12-14T07:27:48.765Z migrated
+✔ hinweg: ttl folgt der restlaufzeit, für jeden millisekunden-anteil (449.905167ms)
+ℹ MESSUNG oauth ttl: Durchläufe=200 größter Abstand interaktion−zeile=1773 ms, kleinster=189 ms, Schranke=2000 ms
+2026-12-14T07:27:49.196Z listening
+2026-12-14T07:27:49.228Z migrated
+✔ hinweg: state und nonce je versuch verschieden (47.718625ms)
+2026-12-14T07:27:49.245Z listening
+2026-12-14T07:27:49.268Z migrated
+✔ hinweg: consent bleibt feste 501 (51.4325ms)
+2026-12-14T07:27:49.297Z listening
+2026-12-14T07:27:49.339Z migrated
+2026-12-14T07:27:49.347Z listening
+2026-12-14T07:27:49.365Z migrated
+✔ hinweg: ohne apple-konfiguration oder web-id feste 501 (86.783ms)
+2026-12-14T07:27:49.382Z listening
+2026-12-14T07:27:49.399Z migrated
+2026-12-14T07:27:49.403Z oauth interaction refused
+2026-12-14T07:27:49.403Z oauth interaction refused
+2026-12-14T07:27:49.403Z oauth interaction refused
+✔ hinweg: ohne passendes cookie feste 400 (34.039542ms)
+2026-12-14T07:27:49.417Z listening
+2026-12-14T07:27:49.440Z migrated
+✔ hinweg: ablagefehler ergibt 400 ohne weiterleitung (37.498167ms)
+2026-12-14T07:27:49.453Z listening
+2026-12-14T07:27:49.471Z migrated
+✔ hinweg: protokoll ohne werte (32.388291ms)
+2026-12-14T07:27:49.486Z listening
+2026-12-14T07:27:49.508Z migrated
+2026-12-14T07:27:49.550Z oauth error
+2026-12-14T07:27:49.551Z oauth error
+2026-12-14T07:27:49.551Z oauth error
+2026-12-14T07:27:49.551Z oauth error
+2026-12-14T07:27:49.551Z oauth error
+2026-12-14T07:27:49.551Z oauth error
+2026-12-14T07:27:49.551Z oauth error
+2026-12-14T07:27:49.552Z oauth error
+2026-12-14T07:27:49.552Z oauth error
+2026-12-14T07:27:49.552Z oauth error
+2026-12-14T07:27:49.552Z oauth error
+2026-12-14T07:27:49.553Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.554Z oauth error
+2026-12-14T07:27:49.555Z oauth error
+2026-12-14T07:27:49.555Z oauth error
+2026-12-14T07:27:49.555Z oauth error
+2026-12-14T07:27:49.555Z oauth error
+2026-12-14T07:27:49.555Z oauth error
+✔ hinweg: fehlerfenster unberuehrt (77.694833ms)
+2026-12-14T07:27:49.564Z listening
+2026-12-14T07:27:49.590Z migrated
+✔ einhaengen: gesetzte interaktion hat vorrang (40.165208ms)
+2026-12-14T07:27:49.605Z listening
+2026-12-14T07:27:49.630Z migrated
+✔ einhaengen: eine jwks-instanz je start (57.068792ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 23
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1611.685791
+
+✖ failing tests:
+
+test at test/anmeldung.test.ts:442:1
+✖ ohne scope wie claude code: zustimmung bestaetigt, code, token, mcp antwortet (42.319166ms)
+  AssertionError [ERR_ASSERTION]: Rücksprung mit Fehler: access_denied
+  + actual - expected
+  
+  + 'access_denied'
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-access-denied/server/test/anmeldung.test.ts:448:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'access_denied',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/anmeldung.test.ts:457:1
+✖ leerer scope und scope aus leerzeichen laufen wie ohne scope (40.424625ms)
+  AssertionError [ERR_ASSERTION]: scope=: Rücksprung mit Fehler: access_denied
+  + actual - expected
+  
+  + 'access_denied'
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-access-denied/server/test/anmeldung.test.ts:462:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'access_denied',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/anmeldung.test.ts:489:1
+✖ fremder scope foo wird nicht durch habits ersetzt: access_denied mit genau einer protokollzeile (66.2965ms)
+  AssertionError [ERR_ASSERTION]: scope=foo: erwartet genau eine Zeile "oauth authorization refused: access_denied", gesehen: []
+  
+  0 !== 1
+  
+      at assertRefusedOnce (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-access-denied/server/test/anmeldung.test.ts:435:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-access-denied/server/test/anmeldung.test.ts:498:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/anmeldung.test.ts:515:1
+✖ ablehnungen der autorisierung: je genau eine zeile mit dem code, ohne werte (45.314458ms)
+  AssertionError [ERR_ASSERTION]: Ablehnungen ohne passende Protokollzeile
+  + actual - expected
+  
+  + [
+  +   'fremder rücksprung: erwartet genau eine Zeile "oauth authorization refused: invalid_redirect_uri", gesehen: []',
+  +   'unbekannter client: erwartet genau eine Zeile "oauth authorization refused: invalid_client", gesehen: []',
+  +   'prompt=none ohne sitzung: erwartet genau eine Zeile "oauth authorization refused: login_required", gesehen: []',
+  +   'fremde ressource: erwartet genau eine Zeile "oauth authorization refused: invalid_target", gesehen: []'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/fix-307-access-denied/server/test/anmeldung.test.ts:542:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'fremder rücksprung: erwartet genau eine Zeile "oauth authorization refused: invalid_redirect_uri", gesehen: []', 'unbekannter client: erwartet genau eine Zeile "oauth authorization refused: invalid_client", gesehen: []', 'prompt=none ohne sitzung: erwartet genau eine Zeile "oauth authorization refused: login_required", gesehen: []', 'fremde ressource: erwartet genau eine Zeile "oauth authorization refused: invalid_target", gesehen: []' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Executed 27 tests, with 4 failures
