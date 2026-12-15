@@ -52,9 +52,18 @@ final class ErinnerungSchalterNeuinstallationUITests: XCTestCase {
     }
 
     private func openSmartReminders() {
+        openSettings()
+        tapSmartRemindersRow()
+    }
+
+    private func openSettings() {
         let gear = app.buttons["gearshape"]
         XCTAssertTrue(gear.waitForExistence(timeout: 30), "Einstellungen-Knopf fehlt")
         gear.tap()
+    }
+
+    /// Zeile im bereits offenen Einstellungs-Blatt antippen (nicht ueber das Zahnrad dahinter).
+    private func tapSmartRemindersRow() {
         let link = element("settings.smartReminders")
         for _ in 0..<10 where !link.exists { app.swipeUp() }
         XCTAssertTrue(link.waitForExistence(timeout: 10), "Zeile settings.smartReminders fehlt")
@@ -70,6 +79,8 @@ final class ErinnerungSchalterNeuinstallationUITests: XCTestCase {
         XCTAssertTrue(alert.waitForExistence(timeout: 15), "Systemfrage fuer Mitteilungen erscheint nicht", file: file, line: line)
         XCTAssertEqual(alert.buttons.count, 2, "Systemfrage hat nicht zwei Knoepfe", file: file, line: line)
         alert.buttons.element(boundBy: allow ? 1 : 0).tap()
+        // AC-8: Nach der Antwort stellt die App die Health-Anfrage; das Blatt ablehnen, bevor weitergeprueft wird.
+        app.dismissHealthSheetIfAny()
     }
 
     private func waitValue(_ el: XCUIElement, _ expected: String, timeout: TimeInterval = 15) -> Bool {
@@ -81,7 +92,9 @@ final class ErinnerungSchalterNeuinstallationUITests: XCTestCase {
         XCTAssertTrue(toggle.waitForExistence(timeout: 15), "Schalter reminders.enableToggle fehlt", file: file, line: line)
         XCTAssertTrue(toggle.isEnabled, "Schalter ist gesperrt (AC-1)", file: file, line: line)
         XCTAssertEqual(toggle.value as? String, "0", "Schalter steht nicht auf aus (AC-1)", file: file, line: line)
-        toggle.tap()
+        // Der Tipp in die Mitte der Zeile schaltet nicht um; den inneren Schalter treffen.
+        let knopf = toggle.switches.firstMatch
+        (knopf.exists ? knopf : toggle).tap()
     }
 
     private func file(_ relativePath: String, file: StaticString = #filePath) throws -> Json {
@@ -125,10 +138,17 @@ final class ErinnerungSchalterNeuinstallationUITests: XCTestCase {
         XCTAssertTrue(waitValue(toggle, "1"), "Schalter bleibt nach Erlauben nicht an")
 
         // Neupruefung: Seite verlassen und neu oeffnen
+        // Das Einstellungs-Blatt bleibt nach "Zurueck" offen: Zeile dort wieder antippen, nicht das Zahnrad dahinter.
         app.navigationBars.buttons.firstMatch.tap()
-        openSmartReminders()
+        tapSmartRemindersRow()
         XCTAssertTrue(toggle.waitForExistence(timeout: 15), "Schalter fehlt nach Neuoeffnen")
         XCTAssertTrue(waitValue(toggle, "1"), "Schalter bleibt nach Neuoeffnen nicht an (AC-3)")
+
+        // AC-3: Die Liste der Erinnerungen ist sichtbar (keine Kennung vorhanden: Abschnittsueberschrift aus dem Katalog)
+        let listTitle = UITestCatalog.text("Reminders")
+        let listHeader = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", listTitle)).firstMatch
+        for _ in 0..<4 where !listHeader.exists { app.swipeUp() }
+        XCTAssertTrue(listHeader.waitForExistence(timeout: 10), "Liste der Erinnerungen '\(listTitle)' fehlt nach Neuoeffnen (AC-3)")
 
         let title = UITestCatalog.text("Permission notes")
         let banner = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", title)).firstMatch
