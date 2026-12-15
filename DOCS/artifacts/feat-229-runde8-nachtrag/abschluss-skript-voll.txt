@@ -1,4 +1,3 @@
-Stand: 93a1cca1 2026-12-15 14:06 CET sauberer Arbeitsbaum, bash Tests/release/test-229-8-abschluss.sh
 OK   AC-2: server/test/vertrag.test.ts ohne skip/todo
 OK   AC-14c: mindestens ein Protokoll direkt in DOCS/artifacts/feat-229-runde8-gesamtabschluss
 OK   AC-14c: ac11-1-echte-uhr-ohne-fehler.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
@@ -21,6 +20,7 @@ OK   AC-14c: ui-AtemSectionsUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit
 OK   AC-14c: ui-AtemSectionsUITests-hauptstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-AtemSectionsUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-AtemSectionsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-BackgroundMeditationUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-BackgroundMeditationUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-BackgroundMeditationUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-ChallengeBeendenUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
@@ -62,6 +62,7 @@ OK   AC-14c: ui-KetteStufenplanUITests.txt Zeile 1 mit Stand (Commit, Zeit, saub
 OK   AC-14c: ui-KetteWorkoutUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-KetteZielStufeUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-KettenprobeErinnerungenUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KettenprobeGewohnheitenUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-KettenprobeMeditationUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-LeanHealthTimerUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-LeanHealthTimerUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
@@ -83,6 +84,8 @@ OK   AC-14c: ui-ReminderListUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-ReminderTapUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-ResteZwischenTestsUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-ResteZwischenTestsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-RueckwegGewohnheitenUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-RueckwegGewohnheitenUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-SessionFeedbackUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-SessionFeedbackUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
 OK   AC-14c: ui-WorkoutCountdownUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
@@ -225,6 +228,7 @@ OK   UI AtemSectionsUITests: Executed 13 tests, with 0 failures
 OK   UI AtemSectionsUITests: Executed 13 tests, with 0 failures
 OK   UI AtemSectionsUITests: Executed 13 tests, with 0 failures
 OK   UI BackgroundMeditationUITests: Executed 5 tests, with 3 failures
+OK   UI BackgroundMeditationUITests: Executed 5 tests, with 0 failures
 OK   UI BackgroundMeditationUITests: Executed 5 tests, with 0 failures
 OK   UI ChallengeBeendenUITests: Executed 5 tests, with 0 failures
 OK   UI ChallengeHeuteKarteUITests: Executed 19 tests, with 0 failures
@@ -382,5 +386,17 @@ OK   Endstand KettenprobeErinnerungenUITests: ui-KettenprobeErinnerungenUITests-
 OK   Endstand KettenprobeErinnerungenUITests: Stand nach #311 (9a24db22)
 OK   Endstand KettenprobeErinnerungenUITests: ohne „WACKLIG“
 OK   Endstand KettenprobeErinnerungenUITests: Executed 5 tests, 0 Fehler
+OK   Endstand BackgroundMeditationUITests: ui-BackgroundMeditationUITests-endstand.txt im Dokument genannt
+OK   Endstand BackgroundMeditationUITests: Stand nach #311 (9a24db22)
+OK   Endstand BackgroundMeditationUITests: ohne „WACKLIG“
+OK   Endstand BackgroundMeditationUITests: Executed 5 tests, 0 Fehler
+OK   Endstand KettenprobeGewohnheitenUITests: ui-KettenprobeGewohnheitenUITests-endstand.txt im Dokument genannt
+OK   Endstand KettenprobeGewohnheitenUITests: Stand nach #311 (9a24db22)
+OK   Endstand KettenprobeGewohnheitenUITests: ohne „WACKLIG“
+OK   Endstand KettenprobeGewohnheitenUITests: Executed 9 tests, 0 Fehler
+OK   Endstand RueckwegGewohnheitenUITests: ui-RueckwegGewohnheitenUITests-endstand.txt im Dokument genannt
+OK   Endstand RueckwegGewohnheitenUITests: Stand nach #311 (9a24db22)
+OK   Endstand RueckwegGewohnheitenUITests: ohne „WACKLIG“
+OK   Endstand RueckwegGewohnheitenUITests: Executed 12 tests, 4 Fehler
 ---
-Executed 383 checks, 383 passed, 0 failed
+Executed 400 checks, 400 passed, 0 failed
