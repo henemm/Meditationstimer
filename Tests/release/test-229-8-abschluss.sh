@@ -68,7 +68,7 @@ BEREICHE = ["Meditation", "Workout", "Gewohnheiten", "Erinnerung"]
 STAND = re.compile(r"^(erfüllt|Issue #[0-9]+|verworfen: \S.{2,}|nicht belegt: \S.{2,})$")
 STARTGONG = "9a24db22"   # #311, Startgong in AtemView.swift
 # Spec-Liste (Problem 3) plus per grep gefundene Klassen, die eine Meditationssitzung öffnen (atem.session,
-# atem.row.<…>.start, liveactivity.held, KetteMeditationHilfe)
+# atem.row.<…>.start, liveactivity.held, Helfer start(…) aus KetteMeditationHilfe, Knopf-Beschriftung „Start“)
 KLASSEN_ENDSTAND = [
     "AtemKreisUITests", "AtemLieferungUITests", "AtemSectionsUITests", "KetteMeditationAblaufUITests",
     "KetteMeditationAendernUITests", "KetteMeditationAnzeigeUITests", "KetteMeditationKlangUITests",
@@ -76,6 +76,8 @@ KLASSEN_ENDSTAND = [
     "MeditationSperrbildschirmUITests", "LiveActivityHeldUITests", "LiveActivityStepUITests", "IntervalBellsUITests",
     "IntroTextUITests", "ClaudeFelderUITests", "ResteZwischenTestsUITests", "ReminderLieferungUITests",
     "KettenprobeMeditationUITests", "KettenprobeErinnerungenUITests",
+    "BackgroundMeditationUITests",   # startet „Box Breathing“ über die Knopf-Beschriftung, nicht über eine Kennung
+    "KettenprobeGewohnheitenUITests", "RueckwegGewohnheitenUITests",   # starten je eine Meditation über start(…)
 ]
 LEER = {"", "-", "…", "..."}
 # xcodebuild: „Executed N tests, with [K tests skipped and ]0 failures“; kettenprobe.sh: „Executed N tests, K übersprungen, 0 fehlgeschlagen“
