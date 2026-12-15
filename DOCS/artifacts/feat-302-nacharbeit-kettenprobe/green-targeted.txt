@@ -1,0 +1,37 @@
+Stand: dda81792 (+ Arbeitsstand, nicht committet), 2026-12-14 23:35 CET
+Geaendert:  4 files changed, 139 insertions(+), 35 deletions(-)
+
+=== Swift (mit-sperren.sh xcodebuild test, -parallel-testing-enabled NO) — Stand dda81792 + Arbeitsstand, 2026-12-15 01:54:35 CET ===
+Test Suite 'ClaudeSyncTests' passed at 2026-12-15 01:54:20.584.
+	 Executed 55 tests, with 0 failures (0 unexpected) in 7.507 (7.522) seconds
+}" UserInfo={HKErrorClass=HKStateMachine, HKErrorSelector=_handleEvent:date:error:completion:, HKErrorParameter=@"", NSLocalizedDescription=Unable to transition to the desired state from the Error(7) state (event 1). Allowed transitions from the current state are: {
+}" UserInfo={HKErrorClass=HKStateMachine, HKErrorSelector=_handleEvent:date:error:completion:, HKErrorParameter=@"", NSLocalizedDescription=Unable to transition to the desired state from the Error(7) state (event 4). Allowed transitions from the current state are: {
+Test Suite 'ClaudeSyncTriggerTests' passed at 2026-12-15 01:54:30.676.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 10.080 (10.089) seconds
+Test Suite 'ClaudeTrackerAnnahmeTests' passed at 2026-12-15 01:54:32.009.
+	 Executed 35 tests, with 0 failures (0 unexpected) in 1.326 (1.333) seconds
+Test Suite 'HabitTranscriptTests' passed at 2026-12-15 01:54:34.107.
+	 Executed 38 tests, with 0 failures (0 unexpected) in 2.090 (2.098) seconds
+Test Suite 'TrackerManagerSaveFailureTests' passed at 2026-12-15 01:54:34.133.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.024 (0.025) seconds
+Test Suite 'TrackerModelTests' passed at 2026-12-15 01:54:34.252.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 0.111 (0.119) seconds
+Test Suite 'LeanHealthTimerTests.xctest' passed at 2026-12-15 01:54:34.252.
+	 Executed 204 tests, with 0 failures (0 unexpected) in 21.139 (21.190) seconds
+Test Suite 'Selected tests' passed at 2026-12-15 01:54:34.252.
+	 Executed 204 tests, with 0 failures (0 unexpected) in 21.139 (21.192) seconds
+
+=== Server (node --test test/kettendienst.test.ts test/transcripts-v2.test.ts, Wegwerf-Postgres) ===
+✔ gegenprobe: Texte, Sekunden, Wiederholungen, Runden, Minuten und Uhrzeit ändern sich, Namen und Kennungen nie (0.949291ms)
+✔ gegenprobe: Lesewerkzeuge bleiben unverändert, die Eingabe selbst auch (1.008459ms)
+✔ gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und wird vom Dienst angenommen, auch als Änderung (2475.627209ms)
+✔ gegenprobe rückweg: Tage, Werte, Notizen, Ziele, completed und Sitzungen ändern sich, generatedAt bleibt (0.822916ms)
+✔ gegenprobe rückweg: die Eingabe bleibt unverändert, Kennungen und Namen bleiben (0.138167ms)
+✔ #302 Absicherung: doppelte Erinnerungskennung lehnt die Abschrift ab, ohne reminders wird sie angenommen (0.188583ms)
+ℹ tests 36
+ℹ pass 36
+ℹ fail 0
+Executed 36 tests, with 0 failures
+
+=== Shell (Tests/release/test-kettenprobe-auswertung.sh, ohne Simulator) ===
+Executed 91 checks, 91 passed, 0 failed

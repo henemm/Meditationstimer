@@ -141,6 +141,51 @@ function falsifyNode(node: object, parent: string): unknown {
 /** Die verfälschte Eingabe eines Werkzeugaufrufs; Lesewerkzeuge bleiben unverändert. */
 export const verfaelscht = (name: string, args: Doc): Doc => (READ_TOOLS.has(name) ? args : (falsifyNode(args, "") as Doc));
 
+// --- Gegenprobe Rückweg (#302, AC-11): Mit KETTE_GEGENPROBE=rueckweg verfälscht der Vorsatz den Body jeder Abschrift der App
+// (POST /app/transcript): Tage, Werte, Notizen, Antworten, Ziele, completed, Sitzungen. generatedAt, Kennungen und Namen bleiben,
+// Schreibwerkzeuge laufen echt. Die Werte bleiben möglichst in den Regeln des Dienstes, damit er die Abschrift annimmt.
+const anders = (n: number) => (n > 1 ? n - 1 : n + 1);
+const tagFrueher = (date: string) => new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+const stundeFrueher = (at: string) => new Date(Date.parse(at) - 3_600_000).toISOString().replace(/\.\d{3}Z$/, "Z");
+const FALSCH = "Falscher Text";
+
+function verfaelschteGewohnheit(t: Doc): void {
+  if (typeof t.dailyGoal === "number") t.dailyGoal = anders(t.dailyGoal);
+  if (typeof t.card?.answer?.goal?.minutes === "number") t.card.answer.goal.minutes = anders(t.card.answer.goal.minutes);
+  if (typeof t.card?.fulfilled?.value === "number") t.card.fulfilled.value = anders(t.card.fulfilled.value);
+  const levels: string[] = (t.levels ?? []).map((l: Doc) => l.name);
+  for (const d of t.progress?.days ?? []) {
+    d.date = tagFrueher(d.date);
+    if (typeof d.value === "number") d.value = anders(d.value);
+    if (typeof d.note === "string") d.note = FALSCH;
+    if (typeof d.level === "string") d.level = levels.find((name) => name !== d.level) ?? d.level;
+  }
+  const week = t.progress?.week;
+  if (week !== undefined) week.met = week.met > 0 ? week.met - 1 : Math.min(week.of, week.met + 1);
+}
+
+function verfaelschterPlan(c: Doc): void {
+  for (const d of c.progress?.days ?? []) {
+    if (d.status === "done" || d.status === "made_up") d.status = d.status === "done" ? "made_up" : "done";
+    if (typeof d.note === "string") d.note = FALSCH;
+  }
+  for (const g of c.progress?.goals ?? []) g.met = g.met > 0 ? g.met - 1 : Math.min(g.of, g.met + 1);
+}
+
+/** Die verfälschte Kopie einer Abschrift; die Eingabe bleibt unverändert. */
+export function verfaelschteAbschrift(body: Doc): Doc {
+  const copy: Doc = structuredClone(body);
+  for (const s of copy.history?.sessions ?? []) {
+    s.startedAt = stundeFrueher(s.startedAt);
+    s.durationSeconds = s.durationSeconds > 60 ? s.durationSeconds - 60 : s.durationSeconds + 1;
+    s.completed = !s.completed;
+    if (typeof s.feedback?.note === "string") s.feedback.note = FALSCH;
+  }
+  (copy.trackers ?? []).forEach(verfaelschteGewohnheit);
+  (copy.challenges ?? []).forEach(verfaelschterPlan);
+  return copy;
+}
+
 const failure = (status: number, text: string) => new Response(text, { status });
 
 type Deps = { pool: pg.Pool; attrappe: AppleAttrappe; subs: ReadonlySet<string>; tokenFor: (account: string) => string; base: () => string; gegenprobe: boolean };
@@ -191,7 +236,8 @@ function testRoutes({ pool, attrappe, subs, tokenFor, base, gegenprobe }: Deps):
 }
 
 /** Störschalter (D5, AC-20 in der Kette): ein dünner Vorsatz vor dem echten Dienst. An: POST /app/transcript bekommt 503 und wird gezählt. */
-function stoerungVorsatz(inner: Running, port: number): Promise<Running> {
+/** #302: Mit `rueckweg` geht der Body von POST /app/transcript verfälscht an den Dienst (`verfaelschteAbschrift`). */
+function stoerungVorsatz(inner: Running, port: number, rueckweg = false): Promise<Running> {
   const target = new URL(inner.url);
   let an = false;
   let abgelehnt = 0;
@@ -216,12 +262,23 @@ function stoerungVorsatz(inner: Running, port: number): Promise<Running> {
       req.resume();
       return answer(res, 503, "Prüfdienst: Störung an");
     }
-    const upstream = http.request({ host: target.hostname, port: target.port, path: req.url, method: req.method, headers: req.headers }, (back) => {
-      res.writeHead(back.statusCode ?? 502, back.headers);
-      back.pipe(res);
-    });
-    upstream.on("error", () => answer(res, 502, "Prüfdienst: innerer Dienst nicht erreichbar"));
-    req.pipe(upstream);
+    const forward = (headers: http.IncomingHttpHeaders, body?: Buffer) => {
+      const upstream = http.request({ host: target.hostname, port: target.port, path: req.url, method: req.method, headers }, (back) => {
+        res.writeHead(back.statusCode ?? 502, back.headers);
+        back.pipe(res);
+      });
+      upstream.on("error", () => answer(res, 502, "Prüfdienst: innerer Dienst nicht erreichbar"));
+      if (body === undefined) req.pipe(upstream); else upstream.end(body);
+    };
+    if (!(rueckweg && path === "/app/transcript" && req.method === "POST")) return forward(req.headers);
+    void (async () => {
+      const chunks: Buffer[] = [];
+      for await (const chunk of req) chunks.push(chunk as Buffer);
+      let body = Buffer.concat(chunks);
+      try { body = Buffer.from(JSON.stringify(verfaelschteAbschrift(JSON.parse(body.toString("utf8"))))); } catch { /* unverändert weiter */ }
+      const { "transfer-encoding": _chunked, ...headers } = req.headers;
+      forward({ ...headers, "content-length": String(body.length) }, body);
+    })();
   });
   return new Promise((done, fail) => {
     server.once("error", fail);
@@ -233,10 +290,10 @@ function stoerungVorsatz(inner: Running, port: number): Promise<Running> {
   });
 }
 
-type Options = { databaseUrl: string; port?: number; now?: () => number; gegenprobe?: boolean };
+type Options = { databaseUrl: string; port?: number; now?: () => number; gegenprobe?: boolean; rueckweg?: boolean };
 
 export async function startKettendienst(options: Options): Promise<Running> {
-  const { databaseUrl, port = 0, now, gegenprobe = false } = options;
+  const { databaseUrl, port = 0, now, gegenprobe = false, rueckweg = false } = options;
   const attrappe = createAppleAttrappe({ now });
   const tokens = createTokens();
   const subs = new Set(Array.from({ length: ACCOUNTS }, () => `001234.${randomBytes(16).toString("hex")}.0042`));
@@ -249,7 +306,7 @@ export async function startKettendienst(options: Options): Promise<Running> {
     extraRoutes: (pool) => testRoutes({ pool, attrappe, subs, tokenFor: tokens.issue, base: () => base, gegenprobe }),
   });
   base = running.url;
-  return stoerungVorsatz(running, port);
+  return stoerungVorsatz(running, port, rueckweg);
 }
 
 async function main(): Promise<void> {
@@ -259,7 +316,9 @@ async function main(): Promise<void> {
   if (!databaseUrl) throw new Error("DATABASE_URL fehlt");
   const gegenprobe = process.env.KETTE_GEGENPROBE === "1";
   if (gegenprobe) console.error("Gegenprobe: Der Prüfdienst verfälscht jeden Aufruf eines schreibenden Werkzeugs.");
-  const running = await startKettendienst({ databaseUrl, port: Number(process.env.PORT || 0), gegenprobe });
+  const rueckweg = process.env.KETTE_GEGENPROBE === "rueckweg";
+  if (rueckweg) console.error("Gegenprobe Rückweg: Der Prüfdienst verfälscht jede Abschrift der App (POST /app/transcript).");
+  const running = await startKettendienst({ databaseUrl, port: Number(process.env.PORT || 0), gegenprobe, rueckweg });
   const stop = () => void running.close().then(() => process.exit(0));
   process.once("SIGTERM", stop);
   process.once("SIGINT", stop);

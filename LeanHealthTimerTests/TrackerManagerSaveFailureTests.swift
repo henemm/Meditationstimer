@@ -163,8 +163,10 @@ final class TrackerManagerSaveFailureTests: XCTestCase {
         let context = try makeContext()
         let probe = Probe()
         let manager = probe.manager()
-        let tracker = Tracker(name: "Wasser", icon: "💧", type: .good, trackingMode: .counter, dailyGoal: 8)
-        manager.createTracker(tracker, in: context)
+        // Gewohnheit von Claude (Zaehler, ohne selbstfuellende Karte): nur deren Eintraege stehen als progress in der Abschrift.
+        let tracker = try CardTestSupport.applyExample("tracker-counter.json", context: context)
+        try context.save()
+        XCTAssertNotNil(tracker.claudeOrigin, "Voraussetzung: Claude-Herkunft")
         let vorher = try gewohnheiten(context)
 
         probe.failing = true
