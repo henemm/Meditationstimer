@@ -1,0 +1,70 @@
+Stand: 3fdba7c3 2026-12-15 14:10 CET sauberer Arbeitsbaum (0 Änderungen), Klasse BackgroundMeditationUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+mit-sperren.sh: warte auf /tmp/heavy-build.lock (belegt von: feat-229.2580 )
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: BackgroundMeditationUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 448240 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-15 13:18:53 +0000] Status=1, isTerminal=NO, Elapsed=00:03.
+	Waiting on BackBoard
+
+[2026-12-15 13:18:55 +0000] Status=2, isTerminal=NO, Elapsed=00:05.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-15 13:18:56 +0000] Status=4, isTerminal=NO, Elapsed=00:06.
+	Waiting on System App
+
+[2026-12-15 13:18:56 +0000] Status=4, isTerminal=NO, Elapsed=00:06.
+	Waiting on System App
+
+[2026-12-15 13:18:57 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:07.
+	Finished
+
+   → Mitteilungsdienst bereit nach 97 s (Aufzeichnungen: 4 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' started.
+2026-12-15 14:21:43.388 xcodebuild[83444:218862535] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_backgroundForeground_sessionStillRunning]' passed (130.883 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' started.
+2026-12-15 14:23:54.355 xcodebuild[83444:218862535] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_breathingExercise_backgroundForeground_sessionStillRunning]' passed (49.101 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' started.
+2026-12-15 14:24:43.445 xcodebuild[83444:218862535] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_explicitStop_endsSession]' passed (50.416 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' started.
+2026-12-15 14:25:33.688 xcodebuild[83444:218862535] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeMeditation_backgroundForeground_sessionStillRunning]' passed (52.267 seconds).
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning]' started.
+2026-12-15 14:26:26.020 xcodebuild[83444:218862535] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.BackgroundMeditationUITests test_freeWorkout_backgroundForeground_sessionStillRunning]' passed (45.435 seconds).
+Test Suite 'BackgroundMeditationUITests' passed at 2026-12-15 14:27:10.351.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-15 14:27:10.357.
+Test Suite 'Selected tests' passed at 2026-12-15 14:27:10.357.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Executed 5 tests, with 0 failures

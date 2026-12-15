@@ -1,0 +1,9 @@
+Stand: 459157d0 2026-12-15 07:47 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/kettenprobe.sh KettenprobeMeditationUITests/, SIMULATOR_NAME=feat229-nachtrag
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 805628 KB, unter Grenze (1048576 KB)
+Kettenprobe: KettenprobeMeditationUITests/ gegen http://127.0.0.1:64886, höchstens 90 Minuten, Stand: 459157d0
+Executed 10 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 614 MB → 15 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-meditation-*.log
+--- Exit 0

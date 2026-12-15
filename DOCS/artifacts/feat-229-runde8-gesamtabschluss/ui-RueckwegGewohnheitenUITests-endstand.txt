@@ -1,0 +1,17 @@
+Stand: 3fdba7c3 2026-12-15 15:24 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/, SIMULATOR_NAME=feat229-nachtrag
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 734780 KB, unter Grenze (1048576 KB)
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:59487, höchstens 90 Minuten, Stand: 3fdba7c3
+./Scripts/kettenprobe.sh: child setpgid (2874 to 2874): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (41824 to 41824): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (70237 to 70237): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (97038 to 97038): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (9551 to 9551): Operation not permitted
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/endstand/LeanHealthTimerUITests/KettenprobeUITestCase.swift:173: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSelbstfuellende
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/endstand/LeanHealthTimerUITests/KettenprobeUITestCase.swift:166: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSitzungStehtOhn
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/endstand/LeanHealthTimerUITests/KettenprobeUITestCase.swift:166: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testStufenplanBisZu
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/endstand/LeanHealthTimerUITests/KettenprobeUITestCase.swift:166: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testZaehlerUndStufe
+Executed 12 tests, 0 übersprungen, 4 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+Befund: Das Video fehlt oder ist leer (DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4).
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+--- Exit 1

@@ -1,0 +1,24 @@
+Gegenproben zu F001 bis F006 (Prüfdialog Nachtrag), 2026-12-15, Kopien von Dokument und Protokollen; erwartet je 1 FAIL außer bei „unverändert“
+=== unverändert
+Executed 402 checks, 402 passed, 0 failed
+=== F003 Endstand-Protokoll nicht sauber
+FAIL AC-14c: ui-IntroTextUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber) — Zeile 1: „Stand: 3377ca44 2026-12-14 22:07 CET Arbeitsbaum mit 7 geänderten Dateien, Klasse IntroTextUITests, UITEST_NO_RETRY=1, S“
+Executed 402 checks, 401 passed, 1 failed
+=== F003 Endprotokoll mit benannter Abweichung
+FAIL AC-14c: test-run-output.txt Zeile 1 mit Stand (Commit, Zeit, sauber) — Zeile 1: „Stand: 9bf0bdf7 2026-12-15 13:42 CET Arbeitsbaum ohne Code- oder Teständerung (3 Protokolle), qa_gate.py --run (test_com“
+Executed 402 checks, 401 passed, 1 failed
+=== F004 klein geschrieben, zwei Leerzeichen
+FAIL Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich — Zeilen: AC-37
+Executed 402 checks, 401 passed, 1 failed
+=== F006 Neulauf in der Kopie rot
+FAIL Endstand RueckwegGewohnheitenUITests: Executed 12 tests, 4 Fehler — 4 Fehler ohne Verbleib in der Zeile „| RueckwegGewohnheitenUITests | … | …/ui-RueckwegGewohnheitenUITests-endstand.txt | …“ (Issue #N oder behoben: <Pfad>)
+Executed 402 checks, 401 passed, 1 failed
+=== F006 Neulauf einer fremden Klasse
+FAIL Endstand RueckwegGewohnheitenUITests: Executed 12 tests, 4 Fehler — 4 Fehler ohne Verbleib in der Zeile „| RueckwegGewohnheitenUITests | … | …/ui-RueckwegGewohnheitenUITests-endstand.txt | …“ (Issue #N oder behoben: <Pfad>)
+Executed 402 checks, 401 passed, 1 failed
+=== F002 Ausnahme nicht begründet
+FAIL Endstand: Ausnahme LeanHealthTimerUITests im Dokument begründet — 0 Zeilen
+Executed 402 checks, 401 passed, 1 failed
+=== F001 Klasse aus der Liste genommen
+FAIL Endstand: alle 23 Klassen mit Sitzungsstart gelistet oder ausgenommen — nicht gelistet: BackgroundMeditationUITests
+Executed 398 checks, 397 passed, 1 failed
