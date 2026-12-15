@@ -1,0 +1,46 @@
+Gruener Lauf #286, 2026-12-15, ab 14:19 bis 17:52 MEZ (mit Wartezeit), Simulator feat286 (iPhone 17 Pro, iOS 27.2), UITEST_NO_RETRY=1
+Stand: 80b8b133 plus Aenderung an ChallengeTodayCard.swift
+
+== ChallengeBreiteUITests
+	 Executed 7 tests, with 0 failures (0 unexpected) in 307.556 (307.568) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 307.556 (307.569) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 307.556 (307.570) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm]' passed (45.890 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTagePruefwertJeTagUnveraendert]' passed (42.823 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageWaagerechtesWischenVerschiebtKarteNicht]' passed (46.226 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testFuenfundzwanzigTagePunkteInZweiZeilenKarteImBildschirm]' passed (43.213 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testNeunzigTageKarteImBildschirmPunkteInSechsZeilen]' passed (43.521 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testSiebenTagePunkteInEinerZeile]' passed (42.810 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testVierundzwanzigTagePunkteInEinerZeile]' passed (43.072 seconds).
+
+== KetteZielStufeUITests
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1744.251 (1744.282) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1744.251 (1744.288) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 1744.251 (1744.289) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagFuelltNachWorkout]' passed (162.181 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagMeditationZaehltNicht]' passed (109.113 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testBewegungAmTagVarianteMinutesAndereFuelltNichtBei20Minuten]' passed (160.430 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testGemischteStufenZeigenJeTagDieRichtigeZeile]' passed (83.173 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragAbAchtzehnUhrFuelltHeuteKarteErledigt]' passed (160.333 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcEintragVorAchtzehnUhrFuelltVortagKarteBleibtOffen]' passed (122.587 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcKarteIstQuelleTracker]' passed (39.789 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testNoalcQuelleMeditationFuelltNichtAusNoalc]' passed (182.012 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testSitzungFuelltTagDerZielStufe]' passed (80.821 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testUpdateAendertZielStufe]' passed (76.828 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testVarianteMinutesAendertSchwelle]' passed (156.629 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testWithdrawNimmtZielStufeAusHeute]' passed (74.821 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeAufClaudeTrackerZeigtTrackerName]' passed (121.987 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZielStufeUeberstehtNeustart]' passed (104.740 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteZielStufeUITests testZuWenigMinutenFuelltNicht]' passed (108.807 seconds).
+
+== ChallengeStufenUITests
+	 Executed 4 tests, with 0 failures (0 unexpected) in 218.171 (218.176) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 218.171 (218.177) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 218.171 (218.178) seconds
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testChallengeInStufeZweiBeenden]' passed (86.121 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testDehnenEinfuehrenZeigtStufeEinsVonDrei]' passed (53.093 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testMeditationEinuebenAmAchtenTag]' passed (39.499 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeStufenUITests testStufeZweiAmVierenTag]' passed (39.458 seconds).
