@@ -386,12 +386,29 @@ struct ChallengeTodayCard: View {
         if result.done { saved.toggle() }
     }
 
-    @ViewBuilder private var runningBody: some View {
-        HStack(spacing: 6) {
-            ForEach(Array(item.dots.enumerated()), id: \.offset) { _, dot in
+    /// Tagespunkte ab `start`, hoechstens `count`, in einer Zeile; einzige Stelle fuer Farbe, Groesse und Abstand.
+    private func dotLine(from start: Int, count: Int) -> some View {
+        let line: [ChallengeTodayItem.Dot] = Array(item.dots.dropFirst(start).prefix(count))
+        return HStack(spacing: 6) {
+            ForEach(Array(line.enumerated()), id: \.offset) { _, dot in
                 Circle().fill(dot == .done ? Color.green : dot == .today ? .blue : .gray.opacity(0.4))
                     .frame(width: 8, height: 8)
             }
+        }
+    }
+
+    /// #286: Passt der Plan nicht in eine Zeile, stehen die Tage linksbuendig in Zeilen zu 15.
+    private var dotLines: some View {
+        let starts: [Int] = Array(stride(from: 0, to: item.dots.count, by: 15))
+        return VStack(alignment: .leading, spacing: 6) {
+            ForEach(starts, id: \.self) { start in dotLine(from: start, count: 15) }
+        }
+    }
+
+    @ViewBuilder private var runningBody: some View {
+        ViewThatFits(in: .horizontal) {
+            dotLine(from: 0, count: item.dots.count)
+            dotLines
         }
         .accessibilityElement(children: .ignore).accessibilityIdentifier("challengeDots")   // #233: Wert je Tag x/o/-
         .testProbe(String(item.dots.map { $0 == .done ? "x" : $0 == .today ? "o" : "-" })).probeOnly()

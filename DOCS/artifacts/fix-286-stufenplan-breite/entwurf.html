@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lange Pläne auf „Heute“</title>
+<style>
+:root{--bg:#f2f2f7;--fg:#111;--mut:#5f5f66;--line:#c9c9cf;--acc:#0a6fe0}
+:root.dark{--bg:#111113;--fg:#f3f3f5;--mut:#a4a4ac;--line:#3a3a3f;--acc:#5aa9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:40px 32px}h1{font-size:32px;margin:0 0 8px}p{margin:0;max-width:75ch;color:var(--mut)}
+h2{font-size:22px;margin:36px 0 14px}.r{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}figure{margin:0}
+figcaption{margin-bottom:10px;min-height:76px}figcaption b{display:block;color:var(--fg)}figcaption span{color:var(--mut);font-size:15px}.v b{color:var(--acc)}
+img{width:100%;display:block;border:1px solid var(--line);border-radius:18px}:root:not(.dark) .d,:root.dark .l{display:none}
+@media(max-width:760px){.r{grid-template-columns:1fr}figcaption{min-height:0}}
+</style><script>if(location.hash==="#dunkel"||(location.hash!=="#hell"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")</script></head><body><main>
+<h1>Lange Pläne auf „Heute“</h1>
+<p>Aufnahmen aus der App im Simulator (iPhone 17 Pro), erfundene Daten. Grün: erledigt, Blau: heute, Grau: ausgelassen oder noch offen.</p>
+<h2>Plan über 30 Tage</h2><div class="r">
+<figure><figcaption><b>Heute</b><span>Die Seite ist breiter als der Bildschirm, links und rechts fehlt etwas.</span></figcaption><img class="l" src="heute-30-light.png" alt="Heute, 30 Tage, hell"><img class="d" src="heute-30-dark.png" alt="Heute, 30 Tage, dunkel"></figure>
+<figure class="v"><figcaption><b>Entwurf A: mehrere Zeilen (Vorschlag)</b><span>Punkte so groß wie bisher, 15 Tage je Zeile.</span></figcaption><img class="l" src="a-30-light.png" alt="Entwurf A, 30 Tage, hell"><img class="d" src="a-30-dark.png" alt="Entwurf A, 30 Tage, dunkel"></figure>
+<figure><figcaption><b>Entwurf B: kleinere Punkte</b><span>Immer eine Zeile, die Punkte schrumpfen.</span></figcaption><img class="l" src="b-30-light.png" alt="Entwurf B, 30 Tage, hell"><img class="d" src="b-30-dark.png" alt="Entwurf B, 30 Tage, dunkel"></figure></div>
+<h2>Plan über 90 Tage (längster erlaubter Plan)</h2><div class="r">
+<figure><figcaption><b>Heute</b><span>Titel und „Abschließen“ liegen außerhalb des Bildschirms.</span></figcaption><img class="l" src="heute-90-light.png" alt="Heute, 90 Tage, hell"><img class="d" src="heute-90-dark.png" alt="Heute, 90 Tage, dunkel"></figure>
+<figure class="v"><figcaption><b>Entwurf A: mehrere Zeilen (Vorschlag)</b><span>Sechs Zeilen, jeder Tag bleibt erkennbar.</span></figcaption><img class="l" src="a-90-light.png" alt="Entwurf A, 90 Tage, hell"><img class="d" src="a-90-dark.png" alt="Entwurf A, 90 Tage, dunkel"></figure>
+<figure><figcaption><b>Entwurf B: kleinere Punkte</b><span>Einzelne Tage sind kaum noch zu erkennen.</span></figcaption><img class="l" src="b-90-light.png" alt="Entwurf B, 90 Tage, hell"><img class="d" src="b-90-dark.png" alt="Entwurf B, 90 Tage, dunkel"></figure></div>
+</main></body></html>
