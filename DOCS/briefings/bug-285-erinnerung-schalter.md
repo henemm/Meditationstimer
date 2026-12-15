@@ -1,31 +1,31 @@
 ---
 spec_file: DOCS/specs/bugfix/erinnerung-schalter-neuinstallation.md
-spec_sha256: f022a97b44a6af9f6d62ede089bf9f5c17c75bbe0241691d72c88e5f17223bf6
-spec_frozen_sha256: 83c7189a95c237bd9efb6827456f2955d63e66fe4f30ffc5595589223157cafa
+spec_sha256: 106682b239195381468ddc83dd786ef679596df67a3e272c9735c7703a1bf47e
+spec_frozen_sha256: 1fdc6cf71a3101cb405211a8887eb0d650fee4bfd301abb2a19be2aa219fd420
 ---
 
 # PO-Briefing: bug-285-erinnerung-schalter
 
 - **Spec:** DOCS/specs/bugfix/erinnerung-schalter-neuinstallation.md
 - **Issue:** #285
-- **Erstellt:** 2026-12-14
+- **Erstellt:** 2026-12-15
 
 ## Was gebaut wird
 
-Nach Neuinstallation lässt sich der Erinnerungs-Schalter umlegen, fragt nach Mitteilungen und meldet danach Erinnerungen an.
+Nach Neuinstallation lässt sich der Erinnerungs-Schalter einschalten, fragt selbst nach Mitteilungen und plant danach Erinnerungen.
 
 ## Definition of Done
 
-Auf frischem Simulator Schalter umlegen, Mitteilungen erlauben: Schalter bleibt an und eine Claude-Erinnerung ist angemeldet.
+Auf frischem Simulator Schalter umlegen, Mitteilungen erlauben: Schalter bleibt an, Liste sichtbar, Claude-Erinnerung angemeldet; auch bei gespeichert eingeschaltetem Schalter fragt die Ansicht selbst.
 
 ## Wie geprüft wird
 
-Automatische Tests belegen Schalter, Systemfrage, Ablehnung, Hinweis, Claude-Erinnerung und die Abläufe; die Erinnerung wird erst nach App-Neustart im Diagnose-Modus nachgewiesen.
+Automatische Tests belegen Schalter, Systemfrage, Ablehnung, Hinweis, Claude-Erinnerung und Fragen beim Öffnen; ob die App sich insgesamt richtig anfühlt, zeigt nur Durchspielen.
 
 ## Kritische Anmerkungen
 
-- Hinweis-Banner wird umbenannt und neu formuliert; im Ticket nicht verlangt, aber Teil der gewählten Variante A.
-- Ohne Health-Recht fehlt nur die Absage "heute schon geübt"; die Erinnerung selbst kommt trotzdem.
+- AC-11 kam nach der ersten Freigabe hinzu, steht nicht im Ticket; PO hat "Beim Öffnen fragen" am 2026-12-15 entschieden.
+- Hinweis-Banner wird umbenannt; im Ticket nicht verlangt, aber Teil der freigegebenen Variante A.
 
 ## Freigabe-Frage
 

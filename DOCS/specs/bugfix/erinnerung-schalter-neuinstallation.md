@@ -148,6 +148,9 @@ Health-Startblatt über `HealthSheetHelper`.
       Systemrecht bleiben), jetzt mit `uitest-notifications-diag` (die Anfrage liefert ohne neue Frage `true` und plant
       neu); (4) `reminder.diag.pending` enthält die Kennung der Lieferung. Der Neustart ist nur das Mittel, die
       Diagnose zu zeigen; die Rechtefrage selbst kam in Schritt 2 aus dem Fix.
+- [ ] `testGespeichertAnOhneRechtFragtBeimOeffnen` (AC-11): Start mit `-smartRemindersEnabled YES` (stellt „gespeichert an“
+      nach), Seite öffnen, kein Tipp auf den Schalter: Systemfrage erscheint von selbst, nach „Erlauben“ Schalter Wert 1
+      und Liste sichtbar. Vor der Änderung rot (`test-red-ac11.txt`).
 - [ ] Bestehende Klassen mit `uitest-reminders-list` und `uitest-notifications-diag` laufen unverändert (AC-10),
       mindestens die Erinnerungs-Klassen über `Scripts/mit-sperren.sh ./Scripts/run-uitests.sh Klasse/`.
 
@@ -182,7 +185,7 @@ Jeder Lauf gilt nur mit `Executed N tests`, N >= 1. Danach die App im Simulator 
 - Höchstens 4 bis 5 App-Dateien, ±250 Zeilen App-Code; erwartet SmartRemindersView.swift, Localizable.xcstrings und
   evtl. eine kleine reine Hilfsdatei.
 - Nicht Teil dieses Tickets: Nebenbefund HealthKit-Prüfung `.sharingAuthorized` (Schreib- statt Leserecht,
-  Beschriftung „Read“); kein Umbau der Health-Anfrage; kein Frage-beim-Start (Variante C) und keine Sperre mit
+  Beschriftung „Read“); kein Umbau der Health-Anfrage; kein Frage-beim-Start der App (Variante C; AC-11 fragt nur beim Öffnen der Erinnerungsseite und nur bei gespeichert eingeschaltetem Schalter) und keine Sperre mit
   Knopf (Variante B, beide vom PO verworfen); keine Änderung an `SmartReminderEngine`, `BackgroundNotifier`
   (toter Code bleibt, kein Drive-by), `NotificationHelper`, Meditation/Workout/Kalender.
 - Keine neue Anlege- oder Bearbeiten-Oberfläche.
@@ -190,4 +193,4 @@ Jeder Lauf gilt nur mit `Executed N tests`, N >= 1. Danach die App im Simulator 
 ## Changelog
 
 - 2026-12-14: Initial spec created (PO-Entscheidung Variante A, Issue #285)
-- 2026-12-15: AC-11 ergänzt (Schalter gespeichert an, Mitteilungsrecht noch nie erfragt); vorher nicht geregelter Randfall
+- 2026-12-15: AC-11 ergänzt (Schalter gespeichert an, Mitteilungsrecht noch nie erfragt); vorher nicht geregelter Randfall. PO-Entscheidung 2026-12-15: „Beim Öffnen fragen“
