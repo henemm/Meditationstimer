@@ -1,0 +1,25 @@
+#287 gezielter Lauf, 2026-12-15, unter Scripts/mit-sperren.sh, Exit-Code 0
+== unit
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.011 (0.013) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.011 (0.014) seconds
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testAndereZieleBehaltenIhrenText]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testKartenBedingungWortlautJeSprache]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungMitWochentagenNenntKartenBedingung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungTaeglichNenntKartenBedingung]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testTrackerErinnerungBehaeltIhrenText]' passed (0.001 seconds).
+== ui-de
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.124 (74.126) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.124 (74.127) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.124 (74.129) seconds
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung]' passed (74.124 seconds).
+== ui-en
+	 Executed 1 test, with 0 failures (0 unexpected) in 73.772 (73.774) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 73.772 (73.775) seconds
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung]' passed (73.772 seconds).
+== statisch
+test-234-sprache.sh: ALLE PRÜFUNGEN BESTANDEN (Exit 0)
+test-229-6-paare.sh: 24 OK, 0 FAIL
+test-229-7-feste-uhr.sh: 14 OK, 0 FAIL
