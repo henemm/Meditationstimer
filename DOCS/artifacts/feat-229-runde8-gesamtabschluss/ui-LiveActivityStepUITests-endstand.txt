@@ -1,0 +1,57 @@
+Stand: 3377ca44 2026-12-14 21:59 CET sauberer Arbeitsbaum (0 Änderungen), Klasse LiveActivityStepUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LiveActivityStepUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 648068 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-14 20:59:44 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-14 20:59:46 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 20:59:46 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 20:59:46 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-14 20:59:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 44 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LiveActivityStepUITests testTimedProgramKeepsTimedStepKindOnly]' started.
+2026-12-14 22:01:21.920 xcodebuild[76725:209805007] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityStepUITests testTimedProgramKeepsTimedStepKindOnly]' passed (158.423 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityStepUITests testWorkoutRepsAndSidesRunWithLiveActivityUpdates]' started.
+2026-12-14 22:03:59.971 xcodebuild[76725:209805007] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityStepUITests testWorkoutRepsAndSidesRunWithLiveActivityUpdates]' passed (193.041 seconds).
+Test Suite 'LiveActivityStepUITests' passed at 2026-12-14 22:07:11.896.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 22:07:11.897.
+Test Suite 'Selected tests' passed at 2026-12-14 22:07:11.898.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Executed 2 tests, with 0 failures

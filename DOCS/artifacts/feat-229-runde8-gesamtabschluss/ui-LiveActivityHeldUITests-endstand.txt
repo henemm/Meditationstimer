@@ -1,0 +1,63 @@
+Stand: 3377ca44 2026-12-14 21:53 CET sauberer Arbeitsbaum (0 Änderungen), Klasse LiveActivityHeldUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: LiveActivityHeldUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 490896 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-14 20:53:18 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-14 20:53:19 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-14 20:53:19 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-14 20:53:19 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 20:53:20 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 48 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' started.
+2026-12-14 21:54:48.057 xcodebuild[67790:209755433] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:56:58.093 xcodebuild[67790:209755433] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testActivityKitHaeltStartUndSchrittwechsel]' passed (152.397 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' started.
+2026-12-14 21:57:19.978 xcodebuild[67790:209755433] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:57:57.171 xcodebuild[67790:209755433] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testAtemHaeltAbschnittsende]' passed (59.233 seconds).
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' started.
+2026-12-14 21:58:19.209 xcodebuild[67790:209755433] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:58:56.050 xcodebuild[67790:209755433] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.LiveActivityHeldUITests testMeditationHaeltEndeUndAbschnittsende]' passed (57.947 seconds).
+Test Suite 'LiveActivityHeldUITests' passed at 2026-12-14 21:59:17.119.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 21:59:17.126.
+Test Suite 'Selected tests' passed at 2026-12-14 21:59:17.126.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Executed 3 tests, with 0 failures
