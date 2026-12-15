@@ -1,0 +1,386 @@
+Stand: 93a1cca1 2026-12-15 14:06 CET sauberer Arbeitsbaum, bash Tests/release/test-229-8-abschluss.sh
+OK   AC-2: server/test/vertrag.test.ts ohne skip/todo
+OK   AC-14c: mindestens ein Protokoll direkt in DOCS/artifacts/feat-229-runde8-gesamtabschluss
+OK   AC-14c: ac11-1-echte-uhr-ohne-fehler.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ac11-2-fehler-testEinheitVorMitternachtZaehltFuerDenVortag.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ac11-2-fehler-testEinheitZaehltFuerDenTagIhresBeginnsEchteUhr.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: build-for-testing.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: dienst-tests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: kettenprobe-rueckweg-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: kettenprobe-rueckweg.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: kettenprobe.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: qa-gate-console.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: release-alle.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: test-run-output.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemKreisUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemKreisUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemLieferungUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemLieferungUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemLieferungUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemSectionsUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemSectionsUITests-hauptstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemSectionsUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-AtemSectionsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-BackgroundMeditationUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-BackgroundMeditationUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ChallengeBeendenUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ChallengeHeuteKarteUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ChallengeQuelleUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ChallengeStufenUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeEinstellungenUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeFelderUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeFelderUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeGewohnheitUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeKennzeichenUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeSpeichernUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ClaudeUebungsauswahlUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-DayDetailHabitsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-HabitStripUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-IntervalBellsUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-IntervalBellsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-IntroTextUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-IntroTextUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KarteFrageSkalaUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KarteLoeschenErinnerungUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KarteWocheUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteGeruestUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteKarteUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAblaufUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAblaufUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAendernUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAendernUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAnzeigeUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAnzeigeUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationAnzeigeUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationKlangUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationKlangUITests-hauptstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationKlangUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationNeustartUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteMeditationNeustartUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteStufenWirkungUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteStufenplanUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteWorkoutUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KetteZielStufeUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KettenprobeErinnerungenUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-KettenprobeMeditationUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LeanHealthTimerUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LeanHealthTimerUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LiveActivityHeldUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LiveActivityHeldUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LiveActivityStepUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LiveActivityStepUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-LoeschenRueckfrageUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-MeditationLieferungUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-MeditationLieferungUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-MeditationSatzUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-MeditationSatzUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-MeditationSperrbildschirmUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-MeditationSperrbildschirmUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ProgrammFreigabeUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ReminderLieferungUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ReminderLieferungUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ReminderListUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ReminderTapUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ResteZwischenTestsUITests-endstand.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-ResteZwischenTestsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-SessionFeedbackUITests-neulauf.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-SessionFeedbackUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutCountdownUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutHintUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutPauseTextUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutRepsUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutSidesUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutSoundUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: ui-WorkoutTeileUITests.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: unit-suite.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   AC-14c: vertrag.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   Nachtrag AC-3: qa-gate-console.txt ohne „CHECKLIST FAILED“
+OK   Nachtrag AC-3: qa-gate-console.txt endet mit „--- Exit 0“
+OK   Nachtrag AC-2: build-for-testing.txt liegt vor
+OK   AC-1: DOCS/abschluss/229-gesamtabschluss.md existiert
+OK   Nachtrag AC-2: Unit-Testzahl im Dokument = test-run-output.txt
+OK   Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich
+OK   Nachtrag AC-6: Kurzfazit nennt 49 von 51 ACs erfüllt
+OK   AC-1: Stand und Beleg
+OK   AC-2: Stand und Beleg
+OK   AC-3: Stand und Beleg
+OK   AC-4: Stand und Beleg
+OK   AC-5: Stand und Beleg
+OK   AC-6: Stand und Beleg
+OK   AC-7: Stand und Beleg
+OK   AC-8: Stand und Beleg
+OK   AC-9: Stand und Beleg
+OK   AC-10: Stand und Beleg
+OK   AC-11: Stand und Beleg
+OK   AC-12: Stand und Beleg
+OK   AC-13: Stand und Beleg
+OK   AC-14: Stand und Beleg
+OK   AC-15: Stand und Beleg
+OK   AC-16: Stand und Beleg
+OK   AC-17: Stand und Beleg
+OK   AC-18: Stand und Beleg
+OK   AC-19: Stand und Beleg
+OK   AC-20: Stand und Beleg
+OK   AC-21: Stand und Beleg
+OK   AC-22: Stand und Beleg
+OK   AC-23: Stand und Beleg
+OK   AC-24: Stand und Beleg
+OK   AC-25: Stand und Beleg
+OK   AC-26: Stand und Beleg
+OK   AC-27: Stand und Beleg
+OK   AC-28: Stand und Beleg
+OK   AC-29: Stand und Beleg
+OK   AC-30: Stand und Beleg
+OK   AC-31: Stand und Beleg
+OK   AC-32: Stand und Beleg
+OK   AC-33: Stand und Beleg
+OK   AC-34: Stand und Beleg
+OK   AC-35: Stand und Beleg
+OK   AC-36: Stand und Beleg
+OK   AC-37: Stand und Beleg
+OK   AC-38: Stand und Beleg
+OK   AC-39: Stand und Beleg
+OK   AC-40: Stand und Beleg
+OK   AC-41: Stand und Beleg
+OK   AC-42: Stand und Beleg
+OK   AC-43: Stand und Beleg
+OK   AC-44: Stand und Beleg
+OK   AC-45: Stand und Beleg
+OK   AC-46: Stand und Beleg
+OK   AC-47: Stand und Beleg
+OK   AC-48: Stand und Beleg
+OK   AC-49: Stand und Beleg
+OK   AC-50: Stand und Beleg
+OK   AC-51: Stand und Beleg
+OK   Meditation D1: Stand und Beleg
+OK   Meditation D2: Stand und Beleg
+OK   Meditation D3: Stand und Beleg
+OK   Meditation D4: Stand und Beleg
+OK   Meditation D5: Stand und Beleg
+OK   Meditation D6: Stand und Beleg
+OK   Meditation D7: Stand und Beleg
+OK   Meditation D8: Stand und Beleg
+OK   Meditation D9: Stand und Beleg
+OK   Meditation D10: Stand und Beleg
+OK   Meditation D11: Stand und Beleg
+OK   Meditation D12: Stand und Beleg
+OK   Meditation D13: Stand und Beleg
+OK   Meditation D14: Stand und Beleg
+OK   Workout D1: Stand und Beleg
+OK   Workout D2: Stand und Beleg
+OK   Workout D3: Stand und Beleg
+OK   Workout D4: Stand und Beleg
+OK   Workout D5: Stand und Beleg
+OK   Workout D6: Stand und Beleg
+OK   Workout D7: Stand und Beleg
+OK   Workout D8: Stand und Beleg
+OK   Workout D9: Stand und Beleg
+OK   Workout D10: Stand und Beleg
+OK   Workout D11: Stand und Beleg
+OK   Workout D12: Stand und Beleg
+OK   Workout D13: Stand und Beleg
+OK   Workout D14: Stand und Beleg
+OK   Gewohnheiten D1: Stand und Beleg
+OK   Gewohnheiten D2: Stand und Beleg
+OK   Gewohnheiten D3: Stand und Beleg
+OK   Gewohnheiten D4: Stand und Beleg
+OK   Gewohnheiten D5: Stand und Beleg
+OK   Gewohnheiten D6: Stand und Beleg
+OK   Gewohnheiten D7: Stand und Beleg
+OK   Gewohnheiten D8: Stand und Beleg
+OK   Gewohnheiten D9: Stand und Beleg
+OK   Gewohnheiten D10: Stand und Beleg
+OK   Gewohnheiten D11: Stand und Beleg
+OK   Gewohnheiten D12: Stand und Beleg
+OK   Gewohnheiten D13: Stand und Beleg
+OK   Gewohnheiten D14: Stand und Beleg
+OK   Erinnerung D1: Stand und Beleg
+OK   Erinnerung D2: Stand und Beleg
+OK   Erinnerung D3: Stand und Beleg
+OK   Erinnerung D4: Stand und Beleg
+OK   Erinnerung D5: Stand und Beleg
+OK   Erinnerung D6: Stand und Beleg
+OK   Erinnerung D7: Stand und Beleg
+OK   Erinnerung D8: Stand und Beleg
+OK   Erinnerung D9: Stand und Beleg
+OK   Erinnerung D10: Stand und Beleg
+OK   Erinnerung D11: Stand und Beleg
+OK   Erinnerung D12: Stand und Beleg
+OK   Erinnerung D13: Stand und Beleg
+OK   Erinnerung D14: Stand und Beleg
+OK   Wirkungstabelle: Angaben gelesen (115)
+OK   Wirkungstabelle: alle 115 Angaben stehen im Dokument
+OK   XCTSkip LeanHealthTimerTests/TrackerSchemaMigrationTests.swift: 1 Stelle(n) mit Grund und Verbleib
+OK   XCTSkip LeanHealthTimerUITests/BackgroundMeditationUITests.swift: 1 Stelle(n) mit Grund und Verbleib
+OK   XCTSkip LeanHealthTimerUITests/KettenprobeUITestCase.swift: 1 Stelle(n) mit Grund und Verbleib
+OK   XCTSkip LeanHealthTimerUITests/LeanHealthTimerUITests.swift: 21 Stelle(n) mit Grund und Verbleib
+OK   UI-Testklassen gelesen (60)
+OK   UI AtemKreisUITests: Executed 6 tests, with 0 failures
+OK   UI AtemKreisUITests: Executed 6 tests, with 0 failures
+OK   UI AtemLieferungUITests: Executed 6 tests, with 0 failures
+OK   UI AtemLieferungUITests: Executed 6 tests, with 1 failure
+OK   UI AtemLieferungUITests: Executed 6 tests, with 0 failures
+OK   UI AtemSectionsUITests: Executed 13 tests, with 1 failure
+OK   UI AtemSectionsUITests: Executed 13 tests, with 0 failures
+OK   UI AtemSectionsUITests: Executed 13 tests, with 0 failures
+OK   UI AtemSectionsUITests: Executed 13 tests, with 0 failures
+OK   UI BackgroundMeditationUITests: Executed 5 tests, with 3 failures
+OK   UI BackgroundMeditationUITests: Executed 5 tests, with 0 failures
+OK   UI ChallengeBeendenUITests: Executed 5 tests, with 0 failures
+OK   UI ChallengeHeuteKarteUITests: Executed 19 tests, with 0 failures
+OK   UI ChallengeQuelleUITests: Executed 8 tests, with 0 failures
+OK   UI ChallengeStufenUITests: Executed 4 tests, with 0 failures
+OK   UI ClaudeEinstellungenUITests: Executed 6 tests, with 0 failures
+OK   UI ClaudeFelderUITests: Executed 1 test, with 0 failures
+OK   UI ClaudeFelderUITests: Executed 1 test, with 0 failures
+OK   UI ClaudeGewohnheitUITests: Executed 11 tests, with 0 failures
+OK   UI ClaudeKennzeichenUITests: Executed 6 tests, with 0 failures
+OK   UI ClaudeSpeichernUITests: Executed 10 tests, with 0 failures
+OK   UI ClaudeUebungsauswahlUITests: Executed 6 tests, with 0 failures
+OK   UI DayDetailHabitsUITests: Executed 3 tests, with 0 failures
+OK   UI HabitStripUITests: Executed 5 tests, with 0 failures
+OK   UI IntervalBellsUITests: Executed 9 tests, with 0 failures
+OK   UI IntervalBellsUITests: Executed 9 tests, with 0 failures
+OK   UI IntroTextUITests: Executed 9 tests, with 0 failures
+OK   UI IntroTextUITests: Executed 9 tests, with 0 failures
+OK   UI KarteFrageSkalaUITests: Executed 14 tests, with 0 failures
+OK   UI KarteLoeschenErinnerungUITests: Executed 1 test, with 0 failures
+OK   UI KarteWocheUITests: Executed 28 tests, with 0 failures
+OK   UI KetteGeruestUITests: Executed 6 tests, with 0 failures
+OK   UI KetteKarteUITests: Executed 28 tests, with 0 failures
+OK   UI KetteMeditationAblaufUITests: Executed 10 tests, with 0 failures
+OK   UI KetteMeditationAblaufUITests: Executed 10 tests, with 0 failures
+OK   UI KetteMeditationAendernUITests: Executed 3 tests, with 0 failures
+OK   UI KetteMeditationAendernUITests: Executed 3 tests, with 0 failures
+OK   UI KetteMeditationAnzeigeUITests: Executed 6 tests, with 0 failures
+OK   UI KetteMeditationAnzeigeUITests: Executed 6 tests, with 1 failure
+OK   UI KetteMeditationAnzeigeUITests: Executed 6 tests, with 0 failures
+OK   UI KetteMeditationKlangUITests: Executed 6 tests, with 0 failures
+OK   UI KetteMeditationKlangUITests: Executed 9 tests, with 0 failures
+OK   UI KetteMeditationKlangUITests: Executed 9 tests, with 0 failures
+OK   UI KetteMeditationNeustartUITests: Executed 1 test, with 0 failures
+OK   UI KetteMeditationNeustartUITests: Executed 1 test, with 0 failures
+OK   UI KetteStufenWirkungUITests: Executed 2 tests, with 0 failures
+OK   UI KetteStufenplanUITests: Executed 10 tests, with 0 failures
+OK   UI KetteWorkoutUITests: Executed 22 tests, with 0 failures
+OK   UI KetteZielStufeUITests: Executed 15 tests, with 0 failures
+OK   UI KettenprobeErinnerungenUITests: Executed 5 tests, with 0 failures
+OK   UI KettenprobeGewohnheitenUITests: Executed 9 tests, with 0 failures
+OK   UI KettenprobeLesenUITests: Executed 2 tests, with 0 failures
+OK   UI KettenprobeLoeschenUITests: Executed 3 tests, with 0 failures
+OK   UI KettenprobeMeditationUITests: Executed 10 tests, with 0 failures
+OK   UI KettenprobePaareUITests: Executed 5 tests, with 0 failures
+OK   UI KettenprobeWorkoutUITests: Executed 6 tests, with 0 failures
+OK   UI LeanHealthTimerUITests: Executed 77 tests, with 19 tests skipped and 14 failures
+OK   UI LeanHealthTimerUITests: Executed 77 tests, with 19 tests skipped and 0 failures
+OK   UI LiveActivityHeldUITests: Executed 3 tests, with 0 failures
+OK   UI LiveActivityHeldUITests: Executed 3 tests, with 0 failures
+OK   UI LiveActivityStepUITests: Executed 2 tests, with 0 failures
+OK   UI LiveActivityStepUITests: Executed 2 tests, with 0 failures
+OK   UI LoeschenRueckfrageUITests: Executed 9 tests, with 0 failures
+OK   UI MeditationLieferungUITests: Executed 5 tests, with 0 failures
+OK   UI MeditationLieferungUITests: Executed 5 tests, with 0 failures
+OK   UI MeditationSatzUITests: Executed 5 tests, with 0 failures
+OK   UI MeditationSatzUITests: Executed 5 tests, with 0 failures
+OK   UI MeditationSperrbildschirmUITests: Executed 5 tests, with 0 failures
+OK   UI MeditationSperrbildschirmUITests: Executed 5 tests, with 0 failures
+OK   UI ProgrammFreigabeUITests: Executed 5 tests, with 0 failures
+OK   UI ReminderLieferungUITests: Executed 26 tests, with 0 failures
+OK   UI ReminderLieferungUITests: Executed 26 tests, with 0 failures
+OK   UI ReminderListUITests: Executed 5 tests, with 0 failures
+OK   UI ReminderTapUITests: Executed 9 tests, with 0 failures
+OK   UI ResteZwischenTestsUITests: Executed 2 tests, with 0 failures
+OK   UI ResteZwischenTestsUITests: Executed 2 tests, with 0 failures
+OK   UI RueckwegGewohnheitenUITests: Executed 12 tests, with 1 failure
+OK   UI RueckwegGewohnheitenUITests: Executed 12 tests, with 0 failures
+OK   UI SessionFeedbackUITests: Executed 4 tests, with 3 failures
+OK   UI SessionFeedbackUITests: Executed 4 tests, with 0 failures
+OK   UI WorkoutCountdownUITests: Executed 1 test, with 0 failures
+OK   UI WorkoutHintUITests: Executed 6 tests, with 0 failures
+OK   UI WorkoutPauseTextUITests: Executed 1 test, with 0 failures
+OK   UI WorkoutRepsUITests: Executed 5 tests, with 0 failures
+OK   UI WorkoutSidesUITests: Executed 5 tests, with 0 failures
+OK   UI WorkoutSoundUITests: Executed 2 tests, with 0 failures
+OK   UI WorkoutTeileUITests: Executed 6 tests, with 0 failures
+OK   Endstand AtemKreisUITests: ui-AtemKreisUITests-endstand.txt im Dokument genannt
+OK   Endstand AtemKreisUITests: Stand nach #311 (9a24db22)
+OK   Endstand AtemKreisUITests: ohne „WACKLIG“
+OK   Endstand AtemKreisUITests: Executed 6 tests, 0 Fehler
+OK   Endstand AtemLieferungUITests: ui-AtemLieferungUITests-endstand.txt im Dokument genannt
+OK   Endstand AtemLieferungUITests: Stand nach #311 (9a24db22)
+OK   Endstand AtemLieferungUITests: ohne „WACKLIG“
+OK   Endstand AtemLieferungUITests: Executed 6 tests, 1 Fehler
+OK   Endstand AtemSectionsUITests: ui-AtemSectionsUITests-endstand.txt im Dokument genannt
+OK   Endstand AtemSectionsUITests: Stand nach #311 (9a24db22)
+OK   Endstand AtemSectionsUITests: ohne „WACKLIG“
+OK   Endstand AtemSectionsUITests: Executed 13 tests, 0 Fehler
+OK   Endstand KetteMeditationAblaufUITests: ui-KetteMeditationAblaufUITests-endstand.txt im Dokument genannt
+OK   Endstand KetteMeditationAblaufUITests: Stand nach #311 (9a24db22)
+OK   Endstand KetteMeditationAblaufUITests: ohne „WACKLIG“
+OK   Endstand KetteMeditationAblaufUITests: Executed 10 tests, 0 Fehler
+OK   Endstand KetteMeditationAendernUITests: ui-KetteMeditationAendernUITests-endstand.txt im Dokument genannt
+OK   Endstand KetteMeditationAendernUITests: Stand nach #311 (9a24db22)
+OK   Endstand KetteMeditationAendernUITests: ohne „WACKLIG“
+OK   Endstand KetteMeditationAendernUITests: Executed 3 tests, 0 Fehler
+OK   Endstand KetteMeditationAnzeigeUITests: ui-KetteMeditationAnzeigeUITests-endstand.txt im Dokument genannt
+OK   Endstand KetteMeditationAnzeigeUITests: Stand nach #311 (9a24db22)
+OK   Endstand KetteMeditationAnzeigeUITests: ohne „WACKLIG“
+OK   Endstand KetteMeditationAnzeigeUITests: Executed 6 tests, 1 Fehler
+OK   Endstand KetteMeditationKlangUITests: ui-KetteMeditationKlangUITests-endstand.txt im Dokument genannt
+OK   Endstand KetteMeditationKlangUITests: Stand nach #311 (9a24db22)
+OK   Endstand KetteMeditationKlangUITests: ohne „WACKLIG“
+OK   Endstand KetteMeditationKlangUITests: Executed 9 tests, 0 Fehler
+OK   Endstand KetteMeditationNeustartUITests: ui-KetteMeditationNeustartUITests-endstand.txt im Dokument genannt
+OK   Endstand KetteMeditationNeustartUITests: Stand nach #311 (9a24db22)
+OK   Endstand KetteMeditationNeustartUITests: ohne „WACKLIG“
+OK   Endstand KetteMeditationNeustartUITests: Executed 1 tests, 0 Fehler
+OK   Endstand MeditationLieferungUITests: ui-MeditationLieferungUITests-endstand.txt im Dokument genannt
+OK   Endstand MeditationLieferungUITests: Stand nach #311 (9a24db22)
+OK   Endstand MeditationLieferungUITests: ohne „WACKLIG“
+OK   Endstand MeditationLieferungUITests: Executed 5 tests, 0 Fehler
+OK   Endstand MeditationSatzUITests: ui-MeditationSatzUITests-endstand.txt im Dokument genannt
+OK   Endstand MeditationSatzUITests: Stand nach #311 (9a24db22)
+OK   Endstand MeditationSatzUITests: ohne „WACKLIG“
+OK   Endstand MeditationSatzUITests: Executed 5 tests, 0 Fehler
+OK   Endstand MeditationSperrbildschirmUITests: ui-MeditationSperrbildschirmUITests-endstand.txt im Dokument genannt
+OK   Endstand MeditationSperrbildschirmUITests: Stand nach #311 (9a24db22)
+OK   Endstand MeditationSperrbildschirmUITests: ohne „WACKLIG“
+OK   Endstand MeditationSperrbildschirmUITests: Executed 5 tests, 0 Fehler
+OK   Endstand LiveActivityHeldUITests: ui-LiveActivityHeldUITests-endstand.txt im Dokument genannt
+OK   Endstand LiveActivityHeldUITests: Stand nach #311 (9a24db22)
+OK   Endstand LiveActivityHeldUITests: ohne „WACKLIG“
+OK   Endstand LiveActivityHeldUITests: Executed 3 tests, 0 Fehler
+OK   Endstand LiveActivityStepUITests: ui-LiveActivityStepUITests-endstand.txt im Dokument genannt
+OK   Endstand LiveActivityStepUITests: Stand nach #311 (9a24db22)
+OK   Endstand LiveActivityStepUITests: ohne „WACKLIG“
+OK   Endstand LiveActivityStepUITests: Executed 2 tests, 0 Fehler
+OK   Endstand IntervalBellsUITests: ui-IntervalBellsUITests-endstand.txt im Dokument genannt
+OK   Endstand IntervalBellsUITests: Stand nach #311 (9a24db22)
+OK   Endstand IntervalBellsUITests: ohne „WACKLIG“
+OK   Endstand IntervalBellsUITests: Executed 9 tests, 0 Fehler
+OK   Endstand IntroTextUITests: ui-IntroTextUITests-endstand.txt im Dokument genannt
+OK   Endstand IntroTextUITests: Stand nach #311 (9a24db22)
+OK   Endstand IntroTextUITests: ohne „WACKLIG“
+OK   Endstand IntroTextUITests: Executed 9 tests, 0 Fehler
+OK   Endstand ClaudeFelderUITests: ui-ClaudeFelderUITests-endstand.txt im Dokument genannt
+OK   Endstand ClaudeFelderUITests: Stand nach #311 (9a24db22)
+OK   Endstand ClaudeFelderUITests: ohne „WACKLIG“
+OK   Endstand ClaudeFelderUITests: Executed 1 tests, 0 Fehler
+OK   Endstand ResteZwischenTestsUITests: ui-ResteZwischenTestsUITests-endstand.txt im Dokument genannt
+OK   Endstand ResteZwischenTestsUITests: Stand nach #311 (9a24db22)
+OK   Endstand ResteZwischenTestsUITests: ohne „WACKLIG“
+OK   Endstand ResteZwischenTestsUITests: Executed 2 tests, 0 Fehler
+OK   Endstand ReminderLieferungUITests: ui-ReminderLieferungUITests-endstand.txt im Dokument genannt
+OK   Endstand ReminderLieferungUITests: Stand nach #311 (9a24db22)
+OK   Endstand ReminderLieferungUITests: ohne „WACKLIG“
+OK   Endstand ReminderLieferungUITests: Executed 26 tests, 0 Fehler
+OK   Endstand KettenprobeMeditationUITests: ui-KettenprobeMeditationUITests-endstand.txt im Dokument genannt
+OK   Endstand KettenprobeMeditationUITests: Stand nach #311 (9a24db22)
+OK   Endstand KettenprobeMeditationUITests: ohne „WACKLIG“
+OK   Endstand KettenprobeMeditationUITests: Executed 10 tests, 0 Fehler
+OK   Endstand KettenprobeErinnerungenUITests: ui-KettenprobeErinnerungenUITests-endstand.txt im Dokument genannt
+OK   Endstand KettenprobeErinnerungenUITests: Stand nach #311 (9a24db22)
+OK   Endstand KettenprobeErinnerungenUITests: ohne „WACKLIG“
+OK   Endstand KettenprobeErinnerungenUITests: Executed 5 tests, 0 Fehler
+---
+Executed 383 checks, 383 passed, 0 failed
