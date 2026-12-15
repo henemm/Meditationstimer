@@ -85,6 +85,8 @@ Spec: `DOCS/specs/features/feature-61-erinnerung-annehmen.md`. In dieser Runde n
   `TARGET_UNKNOWN`; höchstens sechs aktive Claude-Erinnerungen (`REMINDER_LIMIT`). Rücknahme per `itemId`/`packageId` entfernt sie mit.
 - **Planung:** `SmartReminderEngine` lädt nach `.claudeStoreDidChange` neu und plant die Mitteilung mit `userInfo["target"]`.
   Claude-Erinnerungen melden sich nur bei eingeschaltetem Schalter „Smart Reminders aktivieren“.
+  Seit #285 (2026-12-15) ist der Schalter nach Neuinstallation bedienbar und fragt das Mitteilungsrecht selbst ab; Health und
+  Hintergrundaktualisierung sind nur Hinweis. Spec: `DOCS/specs/bugfix/erinnerung-schalter-neuinstallation.md`.
 
 ## 5b. App-Seite (B4b, #61 Runde 61-2, Stand 2026-11-30)
 
