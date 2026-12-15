@@ -1,0 +1,355 @@
+mit-sperren.sh: warte auf /tmp/heavy-build.lock (belegt von: feat-229.22228 )
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ChallengeBreiteUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher F0E08F34-3906-4F3F-B4F2-A1772FDCDC52: Ordner fehlt, nichts zu tun
+   → Boote Simulator feat286 (iOS 27.2, F0E08F34-3906-4F3F-B4F2-A1772FDCDC52)...
+   → Warte auf Simulator...
+Monitoring boot status for feat286 (F0E08F34-3906-4F3F-B4F2-A1772FDCDC52).
+[2026-12-15 10:31:39 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-15 10:31:41 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-15 10:31:41 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:Gathering plugins
+		Migration Elapsed:00:00 seconds
+
+[2026-12-15 10:31:41 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:01 seconds
+
+[2026-12-15 10:31:42 +0000] Status=2, isTerminal=NO, Elapsed=00:05.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:02 seconds
+
+[2026-12-15 10:31:44 +0000] Status=2, isTerminal=NO, Elapsed=00:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:03 seconds
+
+[2026-12-15 10:31:45 +0000] Status=2, isTerminal=NO, Elapsed=00:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:04 seconds
+
+[2026-12-15 10:31:45 +0000] Status=2, isTerminal=NO, Elapsed=00:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:05 seconds
+
+[2026-12-15 10:31:46 +0000] Status=2, isTerminal=NO, Elapsed=00:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:06 seconds
+
+[2026-12-15 10:31:47 +0000] Status=2, isTerminal=NO, Elapsed=00:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:07 seconds
+
+[2026-12-15 10:31:49 +0000] Status=2, isTerminal=NO, Elapsed=00:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:08 seconds
+
+[2026-12-15 10:31:49 +0000] Status=2, isTerminal=NO, Elapsed=00:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:09 seconds
+
+[2026-12-15 10:31:50 +0000] Status=2, isTerminal=NO, Elapsed=00:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:10 seconds
+
+[2026-12-15 10:31:51 +0000] Status=2, isTerminal=NO, Elapsed=00:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:11 seconds
+
+[2026-12-15 10:31:52 +0000] Status=2, isTerminal=NO, Elapsed=00:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:12 seconds
+
+[2026-12-15 10:31:53 +0000] Status=2, isTerminal=NO, Elapsed=00:16.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:13 seconds
+
+[2026-12-15 10:31:54 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:14 seconds
+
+[2026-12-15 10:31:55 +0000] Status=2, isTerminal=NO, Elapsed=00:18.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:15 seconds
+
+[2026-12-15 10:31:56 +0000] Status=2, isTerminal=NO, Elapsed=00:19.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:16 seconds
+
+[2026-12-15 10:31:58 +0000] Status=2, isTerminal=NO, Elapsed=00:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:17 seconds
+
+[2026-12-15 10:31:58 +0000] Status=2, isTerminal=NO, Elapsed=00:21.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:18 seconds
+
+[2026-12-15 10:31:59 +0000] Status=2, isTerminal=NO, Elapsed=00:22.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:19 seconds
+
+[2026-12-15 10:32:00 +0000] Status=2, isTerminal=NO, Elapsed=00:23.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:20 seconds
+
+[2026-12-15 10:32:01 +0000] Status=2, isTerminal=NO, Elapsed=00:24.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:21 seconds
+
+[2026-12-15 10:32:02 +0000] Status=2, isTerminal=NO, Elapsed=00:25.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:22 seconds
+
+[2026-12-15 10:32:03 +0000] Status=2, isTerminal=NO, Elapsed=00:26.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:23 seconds
+
+[2026-12-15 10:32:04 +0000] Status=2, isTerminal=NO, Elapsed=00:27.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:24 seconds
+
+[2026-12-15 10:32:05 +0000] Status=2, isTerminal=NO, Elapsed=00:28.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:25 seconds
+
+[2026-12-15 10:32:06 +0000] Status=2, isTerminal=NO, Elapsed=00:29.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:26 seconds
+
+[2026-12-15 10:32:07 +0000] Status=2, isTerminal=NO, Elapsed=00:30.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:27 seconds
+
+[2026-12-15 10:32:08 +0000] Status=2, isTerminal=NO, Elapsed=00:31.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:28 seconds
+
+[2026-12-15 10:32:09 +0000] Status=2, isTerminal=NO, Elapsed=00:32.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:29 seconds
+
+[2026-12-15 10:32:10 +0000] Status=2, isTerminal=NO, Elapsed=00:33.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic) (Concurrent: Running plugin com.apple.appleaccount.mergebuddyprovisioningresponse.migrator (MergeBuddyProvisioningResponse.migrator, concurrent after com.apple.-0LaunchServicesMigrator))
+		Migration Elapsed:00:30 seconds
+
+[2026-12-15 10:32:11 +0000] Status=2, isTerminal=NO, Elapsed=00:34.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic) (Concurrent: Running plugin com.apple.appleaccount.mergebuddyprovisioningresponse.migrator (MergeBuddyProvisioningResponse.migrator, concurrent after com.apple.-0LaunchServicesMigrator))
+		Migration Elapsed:00:31 seconds
+
+[2026-12-15 10:32:12 +0000] Status=2, isTerminal=NO, Elapsed=00:35.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.appleaccount.migrator (AppleAccountMigrator.migrator, concurrent after com.apple.appleaccount.mergebuddyprovisioningresponse.migrator))
+		Migration Elapsed:00:32 seconds
+
+[2026-12-15 10:32:14 +0000] Status=2, isTerminal=NO, Elapsed=00:36.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.MobileSlideShow (MobileSlideShow.migrator, concurrent after com.apple.accounts.migrator))
+		Migration Elapsed:00:33 seconds
+
+[2026-12-15 10:32:14 +0000] Status=2, isTerminal=NO, Elapsed=00:37.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.MobileSlideShow (MobileSlideShow.migrator, concurrent after com.apple.accounts.migrator))
+		Migration Elapsed:00:34 seconds
+
+[2026-12-15 10:32:15 +0000] Status=2, isTerminal=NO, Elapsed=00:38.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.MobileSlideShow (MobileSlideShow.migrator, concurrent after com.apple.accounts.migrator))
+		Migration Elapsed:00:35 seconds
+
+[2026-12-15 10:32:16 +0000] Status=2, isTerminal=NO, Elapsed=00:39.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.WebBookmarks.migrator (WebBookmarks.migrator)
+		Migration Elapsed:00:36 seconds
+
+[2026-12-15 10:32:17 +0000] Status=2, isTerminal=NO, Elapsed=00:40.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.WebBookmarks.migrator (WebBookmarks.migrator)
+		Migration Elapsed:00:37 seconds
+
+[2026-12-15 10:32:18 +0000] Status=2, isTerminal=NO, Elapsed=00:41.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:38 seconds
+
+[2026-12-15 10:32:19 +0000] Status=2, isTerminal=NO, Elapsed=00:42.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:39 seconds
+
+[2026-12-15 10:32:20 +0000] Status=2, isTerminal=NO, Elapsed=00:43.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:40 seconds
+
+[2026-12-15 10:32:21 +0000] Status=2, isTerminal=NO, Elapsed=00:44.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:41 seconds
+
+[2026-12-15 10:32:23 +0000] Status=2, isTerminal=NO, Elapsed=00:45.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.keyboards.migrator (KeyboardMigrator.migrator)
+		Migration Elapsed:00:42 seconds
+
+[2026-12-15 10:32:23 +0000] Status=2, isTerminal=NO, Elapsed=00:46.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.keyboards.uimigrator (KeyboardUIMigrator.migrator)
+		Migration Elapsed:00:43 seconds
+
+[2026-12-15 10:32:24 +0000] Status=2, isTerminal=NO, Elapsed=00:47.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.PreferencesMigrator (PreferencesMigrator.migrator)
+		Migration Elapsed:00:44 seconds
+
+[2026-12-15 10:32:25 +0000] Status=2, isTerminal=NO, Elapsed=00:48.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.vibration.migrator (Vibrations.migrator)
+		Migration Elapsed:00:45 seconds
+
+[2026-12-15 10:32:26 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:49.
+	Finished
+
+   → Mitteilungsdienst bereit nach 43 s (Aufzeichnungen: 0 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm]' started.
+2026-12-15 11:35:17.840 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:35:32.815 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:83: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm] : XCTAssertTrue failed - Karte liegt nicht im Bildschirm: Rahmen (-22.0, 152.0, 446.0, 152.33333333333331), Fenster (0.0, 0.0, 402.0, 874.0)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:85: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm] : XCTAssertTrue failed - Punkte liegt nicht im Bildschirm: Rahmen (-6.0, 222.0, 414.0, 8.0), Fenster (0.0, 0.0, 402.0, 874.0)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:86: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm] : XCTAssertTrue failed - Menue liegt nicht im Bildschirm: Rahmen (364.0, 168.0, 44.0, 44.0), Fenster (0.0, 0.0, 402.0, 874.0)
+2026-12-15 11:36:16.312 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm]' failed (69.254 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTagePruefwertJeTagUnveraendert]' started.
+2026-12-15 11:36:26.273 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:36:32.779 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:01.260 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTagePruefwertJeTagUnveraendert]' passed (42.062 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageWaagerechtesWischenVerschiebtKarteNicht]' started.
+2026-12-15 11:37:08.152 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:15.876 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:44.447 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageWaagerechtesWischenVerschiebtKarteNicht]' passed (43.582 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testFuenfundzwanzigTagePunkteInZweiZeilenKarteImBildschirm]' started.
+2026-12-15 11:37:51.734 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:58.582 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:136: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testFuenfundzwanzigTagePunkteInZweiZeilenKarteImBildschirm] : XCTAssertEqualWithAccuracy failed: ("344.0") is not equal to ("204.0") +/- ("1.0") - Punktegruppe 25 Tage: Breite, Rahmen (29.0, 222.0, 344.0, 8.0)
+2026-12-15 11:38:27.272 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testFuenfundzwanzigTagePunkteInZweiZeilenKarteImBildschirm]' failed (45.643 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testNeunzigTageKarteImBildschirmPunkteInSechsZeilen]' started.
+2026-12-15 11:38:37.397 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:38:45.102 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:113: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testNeunzigTageKarteImBildschirmPunkteInSechsZeilen] : XCTAssertTrue failed - Karte liegt nicht im Bildschirm: Rahmen (-442.0, 152.0, 1286.0, 152.33333333333331), Fenster (0.0, 0.0, 402.0, 874.0)
+2026-12-15 11:39:12.488 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testNeunzigTageKarteImBildschirmPunkteInSechsZeilen]' failed (42.035 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testSiebenTagePunkteInEinerZeile]' started.
+2026-12-15 11:39:19.488 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:39:26.907 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:39:53.983 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testSiebenTagePunkteInEinerZeile]' passed (43.025 seconds).
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testVierundzwanzigTagePunkteInEinerZeile]' started.
+2026-12-15 11:40:02.424 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:40:10.436 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:40:37.565 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testVierundzwanzigTagePunkteInEinerZeile]' passed (41.958 seconds).
+Test Suite 'ChallengeBreiteUITests' failed at 2026-12-15 11:40:44.340.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-15 11:40:44.344.
+Test Suite 'Selected tests' failed at 2026-12-15 11:40:44.344.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-15 11:35:17.840 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:35:32.815 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:83: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm] : XCTAssertTrue failed - Karte liegt nicht im Bildschirm: Rahmen (-22.0, 152.0, 446.0, 152.33333333333331), Fenster (0.0, 0.0, 402.0, 874.0)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:85: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm] : XCTAssertTrue failed - Punkte liegt nicht im Bildschirm: Rahmen (-6.0, 222.0, 414.0, 8.0), Fenster (0.0, 0.0, 402.0, 874.0)
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:86: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm] : XCTAssertTrue failed - Menue liegt nicht im Bildschirm: Rahmen (364.0, 168.0, 44.0, 44.0), Fenster (0.0, 0.0, 402.0, 874.0)
+2026-12-15 11:36:16.312 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testDreissigTageKarteUndInhalteImBildschirm]' failed (69.254 seconds).
+2026-12-15 11:36:26.273 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:36:32.779 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:01.260 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:08.152 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:15.876 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:44.447 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:51.734 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:37:58.582 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:136: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testFuenfundzwanzigTagePunkteInZweiZeilenKarteImBildschirm] : XCTAssertEqualWithAccuracy failed: ("344.0") is not equal to ("204.0") +/- ("1.0") - Punktegruppe 25 Tage: Breite, Rahmen (29.0, 222.0, 344.0, 8.0)
+2026-12-15 11:38:27.272 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testFuenfundzwanzigTagePunkteInZweiZeilenKarteImBildschirm]' failed (45.643 seconds).
+2026-12-15 11:38:37.397 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:38:45.102 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-286/LeanHealthTimerUITests/ChallengeBreiteUITests.swift:113: error: -[LeanHealthTimerUITests.ChallengeBreiteUITests testNeunzigTageKarteImBildschirmPunkteInSechsZeilen] : XCTAssertTrue failed - Karte liegt nicht im Bildschirm: Rahmen (-442.0, 152.0, 1286.0, 152.33333333333331), Fenster (0.0, 0.0, 402.0, 874.0)
+2026-12-15 11:39:12.488 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ChallengeBreiteUITests testNeunzigTageKarteImBildschirmPunkteInSechsZeilen]' failed (42.035 seconds).
+2026-12-15 11:39:19.488 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:39:26.907 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:39:53.983 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:40:02.424 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:40:10.436 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-15 11:40:37.565 xcodebuild[42768:216601246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'ChallengeBreiteUITests' failed at 2026-12-15 11:40:44.340.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-15 11:40:44.344.
+Test Suite 'Selected tests' failed at 2026-12-15 11:40:44.344.
+
+
+Aus dem vollen xcodebuild-Protokoll desselben Laufs:
+	 Executed 7 tests, with 5 failures (0 unexpected) in 327.559 (327.581) seconds

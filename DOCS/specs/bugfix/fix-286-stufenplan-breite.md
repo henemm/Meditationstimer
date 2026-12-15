@@ -77,7 +77,7 @@ Die Wochenpunkte (`weekRow`, sieben Punkte), `TrackerTab` und die Berechnung der
 - **AC-1:** Given ein von Claude gelieferter Plan mit 30 Tagen in einer Stufe läuft / When Henning „Heute“ öffnet / Then liegen die Karte, ihr Titel, die Punkte und das Menü „…“ vollständig innerhalb der Bildschirmbreite.
   - Test: UI-Test speist das Paar `zusatz-s8-noalc` ein und vergleicht die Rahmen der Elemente mit dem Fensterrahmen; vor dem Fix rot.
 - **AC-2:** Given derselbe 30-Tage-Plan ist auf „Heute“ zu sehen / When Henning die Seite nach links und nach rechts wischt / Then bleibt die Karte seitlich an derselben Stelle, die Seite rollt nur senkrecht.
-  - Test: UI-Test wischt auf der Seite waagerecht und vergleicht die linke Kante der Karte vor und nach dem Wischen; vor dem Fix rot.
+  - Test: UI-Test wischt auf der Seite waagerecht und vergleicht die linke Kante der Karte vor und nach dem Wischen; Gegenprobe: derselbe Zug senkrecht bewegt die Karte. Schon vor dem Fix grün (siehe Befund des roten Laufs).
 - **AC-3:** Given ein gelieferter Plan mit 90 Tagen in einer Stufe, dem längsten erlaubten, läuft / When Henning „Heute“ öffnet / Then liegt die Karte vollständig innerhalb der Bildschirmbreite und die Punkte stehen in sechs Zeilen zu 15.
   - Test: UI-Test mit demselben Paar, dessen Stufe auf 90 Tage gesetzt ist; prüft Rahmen und Maße der Punktegruppe (204 × 78 pt, Toleranz 1 pt); vor dem Fix rot.
 - **AC-4:** Given ein Plan, dessen Punkte in eine Zeile passen (7 Tage, sowie 24 Tage auf dem iPhone 17 Pro) / When Henning „Heute“ öffnet / Then stehen die Punkte wie bisher in genau einer Zeile mit unveränderter Größe und unverändertem Abstand.
@@ -94,7 +94,7 @@ Neue Klasse `LeanHealthTimerUITests/ChallengeBreiteUITests.swift` (erbt von `Ket
 | Test | AC | vor dem Fix |
 |------|----|-------------|
 | 30 Tage: Karte und Inhalte im Bildschirm | AC-1 | rot |
-| 30 Tage: waagerechtes Wischen verschiebt nichts | AC-2 | rot |
+| 30 Tage: waagerechtes Wischen verschiebt nichts | AC-2 | grün (Bestand) |
 | 90 Tage: im Bildschirm, sechs Zeilen | AC-3 | rot |
 | 7 und 24 Tage: eine Zeile, Maße wie bisher | AC-4 | grün (Bestand) |
 | 25 Tage: zwei Zeilen, im Bildschirm | AC-5 | rot |
@@ -102,9 +102,11 @@ Neue Klasse `LeanHealthTimerUITests/ChallengeBreiteUITests.swift` (erbt von `Ket
 
 Läufe nur über `Scripts/mit-sperren.sh`, mit `UITEST_NO_RETRY=1`; gültig nur mit `Executed N tests`, N ≥ 1. Danach `KetteZielStufeUITests`, `ChallengeStufenUITests` und die Unit-Tests als Rückfallprüfung.
 
+**Befund des roten Laufs (2026-12-15):** 30 Tage: Karte von -22 bis 424 pt bei 402 pt Fensterbreite, 90 Tage: von -442 bis 844 pt. Die Seite ist also mittig zu breit und auf beiden Seiten abgeschnitten, rollt im Simulator aber nicht seitlich. Die Angabe „lässt sich seitlich verschieben“ im Issue stammt aus einem Standbild; AC-2 bleibt als Schutz.
+
 ## Definition of Done
 
-- [ ] Alle Tests aus dem Test Plan grün, die vier roten vorher nachweislich rot.
+- [ ] Alle Tests aus dem Test Plan grün, die drei roten vorher nachweislich rot.
 - [ ] Bestehende Unit-Tests, `KetteZielStufeUITests` und `ChallengeStufenUITests` grün.
 - [ ] Ablauf im Simulator mit dem ausgelieferten Stand durchgespielt, Bilder mit 30 und 90 Tagen (hell und dunkel) entsprechen Entwurf A.
 - [ ] Belegkommentar am Issue, Issue geschlossen.
@@ -120,4 +122,5 @@ Läufe nur über `Scripts/mit-sperren.sh`, mit `UITEST_NO_RETRY=1`; gültig nur 
 
 ## Changelog
 
+- 2026-12-15: Erwartung zu AC-2 nach dem roten Lauf berichtigt (schon vor dem Fix grün); Anforderungen unverändert.
 - 2026-12-15: Erste Fassung (#286).

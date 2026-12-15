@@ -86,7 +86,8 @@ final class ChallengeBreiteUITests: KetteUITestCase {
         imBildschirm(inCard(d, challengeMenuId(d)), "Menue")
     }
 
-    /// Verhalten (AC-2): Waagerechtes Wischen nach links und rechts verschiebt die Karte nicht.
+    /// Verhalten (AC-2): Waagerechtes Wischen nach links und rechts verschiebt die Karte nicht. Schon vor dem Fix gruen (die
+    /// Seite war mittig zu breit, rollte aber nicht seitlich); Gegenprobe: derselbe Zug senkrecht bewegt die Karte.
     func testDreissigTageWaagerechtesWischenVerschiebtKarteNicht() throws {
         let d = try zeige(tage: nil)
         if app.healthSheetCoversApp { app.dismissHealthSheetIfAny() }
@@ -104,6 +105,11 @@ final class ChallengeBreiteUITests: KetteUITestCase {
         zug(von: 0.2, nach: 0.8)
         let nachRechts = card(d).frame.minX
         XCTAssertEqual(nachRechts, vorher, accuracy: toleranzLage, "Karte wandert nach dem Wischen nach rechts: vorher \(vorher), nachher \(nachRechts)")
+        let oben = card(d).frame.minY
+        let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        start.press(forDuration: 0.1, thenDragTo: app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
+        let nachOben = card(d).frame.minY
+        XCTAssertLessThan(nachOben, oben - 20, "Gegenprobe: der Zug bewegt die Seite auch senkrecht nicht (\(oben) -> \(nachOben)), der Test misst nichts")
     }
 
     /// Verhalten (AC-3): 90 Tage: Karte im Bildschirm, Punkte in sechs Zeilen zu 15 (204 x 78 pt).
