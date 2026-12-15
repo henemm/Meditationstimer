@@ -421,6 +421,7 @@ Der Gesamtlauf oben lief vor #311 (Startgong, `AtemView.swift`). Der Nachtrag (S
 | AtemLieferungUITests | Executed 6 tests, with 1 failure | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-AtemLieferungUITests-endstand.txt | behoben: DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-AtemLieferungUITests-neulauf.txt (Testschuld, Bearbeiten-Knopf unter verdeckter letzter Karte) |
 | AtemLieferungUITests | Executed 6 tests, with 0 failures | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-AtemLieferungUITests-neulauf.txt | Neulauf der ganzen Klasse auf `3377ca44`, ohne Wiederholung: grün |
 | AtemSectionsUITests | Executed 13 tests, with 0 failures | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-AtemSectionsUITests-endstand.txt | grün (`9e526695`) |
+| BackgroundMeditationUITests | Executed 5 tests, with 0 failures | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-BackgroundMeditationUITests-endstand.txt | grün (`3fdba7c3`) |
 | ClaudeFelderUITests | Executed 1 test, with 0 failures | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-ClaudeFelderUITests-endstand.txt | grün (`3377ca44`) |
 | IntervalBellsUITests | Executed 9 tests, with 0 failures | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-IntervalBellsUITests-endstand.txt | grün (`3377ca44`) |
 | IntroTextUITests | Executed 9 tests, with 0 failures | DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-IntroTextUITests-endstand.txt | grün (`3377ca44`) |
