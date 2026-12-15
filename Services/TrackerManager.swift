@@ -10,6 +10,7 @@
 import Foundation
 import SwiftData
 import HealthKit
+import os
 
 /// Manages Custom Trackers and their logs
 final class TrackerManager {
@@ -18,7 +19,34 @@ final class TrackerManager {
     private let calendar = Calendar.current
     private let healthStore = HKHealthStore()
 
-    private init() {}
+    private static let logger = Logger(subsystem: "com.henemm.Meditationstimer", category: "tracker-manager")
+    private let saveContext: (ModelContext) throws -> Void
+    private let followUps: ((Tracker, TrackerLog) -> Void)?
+    private let report: (String) -> Void
+
+    /// #302: einspeisbares Speichern (Muster `ClaudeTrackerGateway`); `followUps` nil = HealthKit und Smart Reminders,
+    /// `report` nil = os Logger.
+    init(save: @escaping (ModelContext) throws -> Void = { try $0.save() },
+         followUps: ((Tracker, TrackerLog) -> Void)? = nil, report: ((String) -> Void)? = nil) {
+        self.saveContext = save
+        self.followUps = followUps
+        self.report = report ?? { Self.logger.error("\($0, privacy: .public)") }
+    }
+
+    /// #302: Speichert; bei Fehler `rollback()` und genau eine Zeile ohne Inhalt (kein Name, keine Notiz, keine Werte).
+    /// `beforeRollback` loest In-Memory-Beziehungen, die `rollback()` nicht auf jedem iOS-Stand zuruecksetzt.
+    @discardableResult
+    private func persist(_ context: ModelContext, _ action: String, beforeRollback: () -> Void = {}) -> Bool {
+        do {
+            try saveContext(context)
+            return true
+        } catch {
+            beforeRollback()
+            context.rollback()
+            report("tracker save failed: \(action), rolled back (\(type(of: error)))")
+            return false
+        }
+    }
 
     // MARK: - CRUD Operations
 
@@ -26,13 +54,13 @@ final class TrackerManager {
     /// `save: false` only for callers that save themselves and roll back on failure.
     func createTracker(_ tracker: Tracker, in context: ModelContext, save: Bool = true) {
         context.insert(tracker)
-        if save { try? context.save() }
+        if save { persist(context, "createTracker") }
     }
 
     /// Delete a tracker (cascade deletes logs). Saves at once (#262).
     func deleteTracker(_ tracker: Tracker, from context: ModelContext) {
         context.delete(tracker)
-        try? context.save()
+        persist(context, "deleteTracker")
     }
 
     /// Create a tracker from a preset
@@ -79,11 +107,18 @@ final class TrackerManager {
         )
         context.insert(log)
         tracker.logs.append(log)
-        if save { try? context.save() }
+        // #302: Folgen nur nach erfolgreichem Speichern. Log vor dem Rollback aus der Beziehung loesen:
+        // iOS 18-26 entfernt ihn sonst nicht aus `tracker.logs` (iOS 27 schon).
+        if save, !persist(context, "logEntry", beforeRollback: { tracker.logs.removeAll { $0 === log } }) { return log }
+        if let followUps { followUps(tracker, log) } else { runFollowUps(for: tracker, log: log, dayAssignmentOverride: dayAssignmentOverride) }
+        return log
+    }
 
+    /// HealthKit-Schreiben und Abbruch passender Smart Reminders nach einem Eintrag.
+    private func runFollowUps(for tracker: Tracker, log: TrackerLog, dayAssignmentOverride: DayAssignment?) {
         // HealthKit-Write (async, fire-and-forget)
         // Resolve all values on MainActor BEFORE Task boundary to avoid SwiftData actor-isolation issues
-        if tracker.saveToHealthKit, let logValue = value {
+        if tracker.saveToHealthKit, let logValue = log.value {
             let hkValue = resolveHealthKitValue(for: tracker, levelId: logValue)
             let hkTypeId = tracker.healthKitType
             let trackerName = tracker.name
@@ -105,8 +140,6 @@ final class TrackerManager {
             SmartReminderEngine.shared.cancelMatchingReminders(for: .noalc, completedAt: cancellationDate)
         }
         #endif
-
-        return log
     }
 
     // MARK: - HealthKit Integration
@@ -189,7 +222,7 @@ final class TrackerManager {
     func removeLastLogToday(for tracker: Tracker, in context: ModelContext) {
         guard let lastLog = todayLogs(for: tracker, in: context).last else { return }
         context.delete(lastLog)
-        try? context.save()
+        persist(context, "removeLastLogToday")
     }
 
     // MARK: - Queries

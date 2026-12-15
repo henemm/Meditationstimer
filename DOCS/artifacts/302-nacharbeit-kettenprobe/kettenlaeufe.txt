@@ -1,0 +1,57 @@
+### normal Mo. 14 Dez. 2026 23:40:26 CET
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 3076316 KB über Grenze (1048576 KB), erase ausgeführt
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:60922, höchstens 90 Minuten, Stand: dda81792+lokal
+./Scripts/kettenprobe.sh: child setpgid (63104 to 63104): Operation not permitted
+Executed 12 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 993 MB → 16 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+rc=0
+### rueckweg Di. 15 Dez. 2026 00:28:59 CET
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 188680 KB, unter Grenze (1048576 KB)
+Gegenprobe Rückweg: Der Prüfdienst verfälscht jede Abschrift der App, rote Proben sind das Ziel.
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:63110, höchstens 90 Minuten, Stand: dda81792+lokal
+./Scripts/kettenprobe.sh: child setpgid (29105 to 29105): Operation not permitted
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:805: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAbschlussMitZielStufeAmEndeUndOhneErledigung] : failed - history zeigt den Abschluss nicht 
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:289: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick] : failed - vor der Aenderung:
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:488: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAntwortUndSofortVerlassenKommtAn] : failed - Zaehler kam nach dem Verlassen nicht an (Frist
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:948: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testAntwortWaehrendStoerungWirdNachgeholt] : failed - Die Antwort aus der Stoerung wurde nicht 
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:330: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testEintragVorDemTagesbeginnGehoertZumVortag] : failed - Eintrag um 02:00 Uhr (Tagesbeginn 4 Uh
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:263: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteDreiTageEinerWocheZeigtSichImRueckblick] : failed - history zeigt nicht die drei beant
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:388: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testKarteStehtOhneNeustartImRueckblick] : failed - Antwort steht nicht ohne Neustart am Dienst 
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:886: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick] : failed - Vor dem Beenden muss d
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:727: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSelbstfuellendeKarteStehtOhneNeustartImRueckblick] : failed - Vor der Einheit zeigt der Rue
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:456: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testSitzungStehtOhneNeustartImRueckblick] : failed - Die Sitzung steht nicht wie erwartet ohne 
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:675: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss] : failed - history zeigt den 
+LeanHealthTimerUITests/RueckwegGewohnheitenUITests.swift:415: error: -[LeanHealthTimerUITests.RueckwegGewohnheitenUITests testZaehlerUndStufeStehenOhneNeustartImRueckblick] : failed - Zaehler steht nicht ohne Neustart
+rot: RueckwegGewohnheitenUITests/testAbschlussMitZielStufeAmEndeUndOhneErledigung (failed - history zeigt den Abschluss nicht wie erwartet:)
+rot: RueckwegGewohnheitenUITests/testAendernBehaeltTageZuruecknehmenEntferntSieAusDemRueckblick (failed - vor der Aenderung:)
+rot: RueckwegGewohnheitenUITests/testAntwortUndSofortVerlassenKommtAn (failed - Zaehler kam nach dem Verlassen nicht an (Frist 30 s):)
+rot: RueckwegGewohnheitenUITests/testAntwortWaehrendStoerungWirdNachgeholt (failed - Die Antwort aus der Stoerung wurde nicht nachgeholt (Frist 30 s):)
+rot: RueckwegGewohnheitenUITests/testEintragVorDemTagesbeginnGehoertZumVortag (failed - Eintrag um 02:00 Uhr (Tagesbeginn 4 Uhr) gehoert zum 7.12., nicht zum 8.12.:)
+rot: RueckwegGewohnheitenUITests/testKarteDreiTageEinerWocheZeigtSichImRueckblick (failed - history zeigt nicht die drei beantworteten Tage mit Notiz und 3 von 3:)
+rot: RueckwegGewohnheitenUITests/testKarteStehtOhneNeustartImRueckblick (failed - Antwort steht nicht ohne Neustart am Dienst (Frist 30 s):)
+rot: RueckwegGewohnheitenUITests/testPlanVorzeitigBeendenStehtOhneNeustartMitEndeImRueckblick (failed - Vor dem Beenden muss der Plan mit erledigtem Tag und Notiz im Rueckblick stehen (Frist 30 s):)
+rot: RueckwegGewohnheitenUITests/testSelbstfuellendeKarteStehtOhneNeustartImRueckblick (failed - Vor der Einheit zeigt der Rueckblick die Karte nicht leer mit 0 von 3:)
+rot: RueckwegGewohnheitenUITests/testSitzungStehtOhneNeustartImRueckblick (failed - Die Sitzung steht nicht wie erwartet ohne Neustart am Dienst: completed: Optional(true) statt false)
+rot: RueckwegGewohnheitenUITests/testStufenplanBisZumLetztenTagZeigtTageNotizenSummenUndAbschluss (failed - history zeigt den Stufenplan nicht wie erwartet:)
+rot: RueckwegGewohnheitenUITests/testZaehlerUndStufeStehenOhneNeustartImRueckblick (failed - Zaehler steht nicht ohne Neustart am Dienst (Frist 30 s):)
+Gegenprobe: 12 Proben, davon 12 rot
+12 von 12 bewertet
+Ergebnis: BESTANDEN
+Video verkleinert: 903 MB → 15 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-gegenprobe-rueckweg.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-gegenprobe-rueckweg-*.log
+rc=0
+### erinnerungen Di. 15 Dez. 2026 01:17:16 CET
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 333620 KB, unter Grenze (1048576 KB)
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:64855, höchstens 90 Minuten, Stand: dda81792+lokal
+./Scripts/kettenprobe.sh: child setpgid (68119 to 68119): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (85966 to 85966): Operation not permitted
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 915 MB → 17 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+rc=0

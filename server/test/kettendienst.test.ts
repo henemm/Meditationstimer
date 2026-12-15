@@ -458,3 +458,45 @@ test("programm: hört nur auf 127.0.0.1, schreibt genau eine Zeile mit seiner Ad
   assert.equal(await Promise.race([exited, late]), 0);
   assert.match(out.stdout, /^KETTE_URL=[^\n]+\n$/, "genau eine Zeile");
 });
+
+// --- #302 AC-11: Gegenprobe für den Rückweg. `verfaelschteAbschrift` verfälscht den Body der Abschrift der App
+// (Tage, Werte, Notizen, Antworten, Ziele, completed, Sitzungen), `generatedAt` bleibt, die Eingabe bleibt unverändert.
+
+const verfaelschteAbschrift = async (body: Doc): Promise<Doc> => ((await import("./kettendienst.ts")) as any).verfaelschteAbschrift(body);
+
+const ABSCHRIFT = (): Doc => ({
+  version: 2, generatedAt: "2026-12-14T10:00:00Z", exercises: [], programs: [], breaths: [], deliveries: [],
+  history: {
+    sessions: [{ startedAt: "2026-12-12T17:05:00Z", kind: "meditation", durationSeconds: 600, completed: true }],
+    streaks: { meditation: { current: 1, longest: 2 }, workout: { current: 0, longest: 0 } },
+  },
+  trackers: [
+    { id: "claude.wasser-n5r7t2", name: "Wasser", symbol: "💧", type: "good", mode: "counter", dailyGoal: 6, origin: "claude",
+      progress: { days: [{ date: "2026-12-12", fulfilled: true, value: 6 }, { date: "2026-12-13", fulfilled: false, value: 0 }] } },
+    { id: "claude.lichtblick-n1b3d5", name: "Lichtblick", symbol: "💡", type: "good", origin: "claude",
+      card: { text: "Was hat heute geklappt?", answer: { type: "note" } },
+      progress: { days: [{ date: "2026-12-12", fulfilled: true, note: "Der Zug kam pünktlich." }] } },
+  ],
+});
+
+test("gegenprobe rückweg: Tage, Werte, Notizen, Ziele, completed und Sitzungen ändern sich, generatedAt bleibt", async () => {
+  const echt = ABSCHRIFT();
+  const falsch = await verfaelschteAbschrift(echt);
+  assert.equal(falsch.generatedAt, echt.generatedAt, "generatedAt bleibt gleich");
+  assert.notDeepEqual(falsch, echt, "der Body ist verfälscht");
+  const [wasser, licht] = [falsch.trackers[0], falsch.trackers[1]];
+  assert.notDeepEqual(wasser.progress.days.map((d: Doc) => d.date), echt.trackers[0].progress.days.map((d: Doc) => d.date), "Tage");
+  assert.notEqual(wasser.progress.days[0].value, 6, "Werte");
+  assert.notEqual(wasser.dailyGoal, 6, "Ziele");
+  assert.notEqual(licht.progress.days[0].note, "Der Zug kam pünktlich.", "Notizen");
+  assert.notEqual(falsch.history.sessions[0].completed, true, "completed");
+  assert.notEqual(falsch.history.sessions[0].durationSeconds, 600, "Sitzungen");
+  assert.notEqual(falsch.history.sessions[0].startedAt, "2026-12-12T17:05:00Z", "Sitzungen: Zeitpunkt");
+});
+
+test("gegenprobe rückweg: die Eingabe bleibt unverändert, Kennungen und Namen bleiben", async () => {
+  const echt = ABSCHRIFT();
+  const falsch = await verfaelschteAbschrift(echt);
+  assert.deepEqual(echt, ABSCHRIFT(), "die Eingabe wird nicht verändert");
+  assert.deepEqual(falsch.trackers.map((t: Doc) => [t.id, t.name]), echt.trackers.map((t: Doc) => [t.id, t.name]));
+});
