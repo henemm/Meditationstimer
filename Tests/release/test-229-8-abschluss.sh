@@ -30,8 +30,8 @@
 #   (ac2)  server/test/vertrag.test.ts enthält kein `skip` und kein `todo` (AC-19 von #229).
 #   (stand) Jede Protokolldatei (*.txt, *.log) DIREKT in DOCS/artifacts/feat-229-runde8-gesamtabschluss/ (nicht in
 #          Unterordnern; zwischen/ hält die Rot-/Grün-Zwischenprotokolle mit geändertem Arbeitsbaum und ist ausgenommen)
-#          hat als Zeile 1  `Stand: <Commit, 7 bis 40 Hex> <JJJJ-MM-TT> <HH:MM>…`  ohne „uncommitted“ und ohne
-#          „Arbeitsbaum mit Änderungen“; mindestens eine solche Datei liegt dort.
+#          hat als Zeile 1  `Stand: <Commit, 7 bis 40 Hex> <JJJJ-MM-TT> <HH:MM>…`  mit „sauberer Arbeitsbaum (0 Änderungen)“;
+#          ältere Protokolle der Runde auch mit benannter Abweichung (BENANNT), Endprotokolle (STRENG) nicht; mindestens eine solche Datei liegt dort.
 #   (gate) <Protokollordner>/qa-gate-console.txt existiert, enthält nirgends „CHECKLIST FAILED“, und die letzte Zeile
 #          `--- Exit <n>` hat n = 0 (Nachtrag AC-3).
 #   (zahl) N aus der letzten Zeile „Executed N tests“ in <Protokollordner>/test-run-output.txt; die Tabellenzeile, deren
@@ -79,6 +79,9 @@ KLASSEN_ENDSTAND = [
     "BackgroundMeditationUITests",   # startet „Box Breathing“ über die Knopf-Beschriftung, nicht über eine Kennung
     "KettenprobeGewohnheitenUITests", "RueckwegGewohnheitenUITests",   # starten je eine Meditation über start(…)
 ]
+# Ausnahmen mit Grund; das Dokument führt je Ausnahme eine Zeile | Ausnahme Endstand | <Klasse> | <Grund> |
+AUSNAHMEN_ENDSTAND = {"LeanHealthTimerUITests"}   # nur freie Meditation (MeditationTab), kein AtemView
+SITZUNGSSTART = re.compile(r"""atem\.session|atem\.row\.[^"]*\.start|liveactivity\.held|\btry start\(|XCTUnwrap\(start\(|label == 'Start'|play\.circle\.fill|startOpenMeditation|buttons\["Start"\]""")
 LEER = {"", "-", "…", "..."}
 # xcodebuild: „Executed N tests, with [K tests skipped and ]0 failures“; kettenprobe.sh: „Executed N tests, K übersprungen, 0 fehlgeschlagen“
 NEULAUF = re.compile(r"Executed ([0-9]+) tests?, (?:with (?:[0-9]+ tests? skipped and )?0 failures?\b|[0-9]+ übersprungen, 0 fehlgeschlagen\b)")
@@ -111,15 +114,23 @@ def lesen(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         return f.read()
 
-def verbleib_ok(verbleib):
+def datei(pfad):
+    """Dokumentpfad in den Protokollordner auf PROT abbilden (Gegenproben an Kopien)."""
+    vorn = "DOCS/artifacts/feat-229-runde8-gesamtabschluss/"
+    return os.path.join(PROT, pfad[len(vorn):]) if pfad.startswith(vorn) else pfad
+
+def verbleib_ok(verbleib, klasse):
     """Verbleib einer roten Klasse: `Issue #n` oder `behoben: <Pfad>` mit grünem ganzen Neulauf. → (ok, Grund)"""
     if re.search(r"Issue #[0-9]+", verbleib):
         return True, ""
     if not verbleib.startswith("behoben: "):
         return False, "rot ohne Verbleib (Issue #N oder behoben: <Pfad>)"
     neu = (verbleib[len("behoben: "):].split() or [""])[0].strip("`")   # Pfad = erstes Wort, danach freier Text
-    if neu and os.path.isfile(neu):
-        for z in lesen(neu).splitlines():
+    if neu and os.path.isfile(datei(neu)):
+        inhalt = lesen(datei(neu))
+        if not re.search(rf"\b{klasse}\b", inhalt):
+            return False, f"Neulauf {neu} gehört nicht zur Klasse {klasse}"
+        for z in inhalt.splitlines():
             g = NEULAUF.search(z)
             if g and int(g.group(1)) >= 1:
                 return True, ""
@@ -147,12 +158,20 @@ else:
 
 # --- (stand) Protokolle mit sauberem Stand in Zeile 1 ---------------------------------------------------------------------
 STANDZEILE = re.compile(r"^Stand: [0-9a-f]{7,40} [0-9]{4}-[0-9]{2}-[0-9]{2}[ T][0-9]{2}:[0-9]{2}")
+SAUBER = "sauberer Arbeitsbaum (0 Änderungen)"
+# Endprotokolle des Nachtrags: nur SAUBER. Ältere Protokolle der Runde dürfen eine benannte Abweichung ohne Codeänderung am
+# Stand tragen (überschriebene Mitschnitte; Wegwerf-Kopie der AC-11-Gegenproben).
+STRENG = {"test-run-output.txt", "qa-gate-console.txt", "build-for-testing.txt", "ui-AtemLieferungUITests-neulauf.txt",
+          "ui-KetteMeditationAnzeigeUITests-neulauf.txt", "ui-RueckwegGewohnheitenUITests-neulauf.txt"}
+BENANNT = ("Arbeitsbaum ohne Code- oder Teständerung (", "Wegwerf-Kopie (git archive), Änderungen nur in der Kopie: ")
 protokolle = sorted(p for p in glob.glob(os.path.join(PROT, "*")) if os.path.isfile(p) and p.endswith((".txt", ".log")))
 check(len(protokolle) >= 1, f"AC-14c: mindestens ein Protokoll direkt in {PROT}", "keins gefunden")
 for p in protokolle:
     with open(p, encoding="utf-8", errors="replace") as f:
         first = f.readline().rstrip("\n")
-    sauber = bool(STANDZEILE.match(first)) and "uncommitted" not in first.lower() and "Arbeitsbaum mit Änderungen" not in first
+    name = os.path.basename(p)
+    streng = name.endswith("-endstand.txt") or name in STRENG
+    sauber = bool(STANDZEILE.match(first)) and (SAUBER in first or (not streng and any(f in first for f in BENANNT)))
     check(sauber, f"AC-14c: {os.path.basename(p)} Zeile 1 mit Stand (Commit, Zeit, sauber)", f"Zeile 1: „{first[:120]}“")
 
 # --- (gate) Qualitätstor endet grün (Nachtrag AC-3) ------------------------------------------------------------------------
@@ -189,7 +208,7 @@ check(bool(proto_n) and len(unit) == 1 and dok_n == [proto_n[-1]],
 
 # (doppel) kein „erfüllt“ zusammen mit „Beleg fehlt“; Kurzfazit passt zur Zählung (Nachtrag AC-6)
 doppel = [r[0] + (" " + r[1] if len(r) > 1 and r[0] in BEREICHE else "")
-          for r in R if "erfüllt" in r and any("Beleg fehlt" in c for c in r)]
+          for r in R if "erfüllt" in r and any(re.search(r"Beleg\s+fehlt", c, re.I) for c in r)]
 check(not doppel, "Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich", "Zeilen: " + ", ".join(doppel))
 erfuellt = sum(1 for n in range(1, 52) for r in R if len(r) >= 2 and r[0] == f"AC-{n}" and r[1] == "erfüllt")
 fazit = [l for l in DOK_TEXT.splitlines() if l.startswith("**Kurzfazit:**")]
@@ -274,15 +293,28 @@ for k in mit_tests:
         pfad = r[2].strip("`")
         ok, why = True, []
         if n < 1: ok = False; why.append("N < 1")
-        if not pfad or not os.path.isfile(pfad): ok = False; why.append(f"Protokoll fehlt: {pfad or '(leer)'}")
+        if not pfad or not os.path.isfile(datei(pfad)): ok = False; why.append(f"Protokoll fehlt: {pfad or '(leer)'}")
         if m > 0:
-            v_ok, v_why = verbleib_ok(r[3] if len(r) >= 4 else "")
+            v_ok, v_why = verbleib_ok(r[3] if len(r) >= 4 else "", k)
             if not v_ok: ok = False; why.append(v_why)
         check(ok, f"UI {k}: {r[1]}", "; ".join(why))
 
 # (endstand) Meditations-UI am Stand nach #311 (Nachtrag AC-4/AC-5)
 def pfad_dok(name):
     return f"DOCS/artifacts/feat-229-runde8-gesamtabschluss/{name}"
+starter = set()
+for path in sorted(glob.glob(f"{UI}/*.swift")):
+    cur = None
+    for l in code_lines(path):
+        m = re.match(r"^\s*(?:(?:final|open|public|internal|private|fileprivate|@\w+)\s+)*class\s+(\w+)\s*:", l)
+        if m: cur = m.group(1)
+        elif re.match(r"^extension\s", l): cur = None
+        if cur in mit_tests and SITZUNGSSTART.search(l): starter.add(cur)
+fremd = sorted(starter - set(KLASSEN_ENDSTAND) - AUSNAHMEN_ENDSTAND)
+check(len(starter) >= 1 and not fremd, f"Endstand: alle {len(starter)} Klassen mit Sitzungsstart gelistet oder ausgenommen", "nicht gelistet: " + ", ".join(fremd))
+for k in sorted(AUSNAHMEN_ENDSTAND):
+    hit = [r for r in R if len(r) >= 3 and r[0] == "Ausnahme Endstand" and r[1] == k and r[2] not in LEER]
+    check(len(hit) == 1, f"Endstand: Ausnahme {k} im Dokument begründet", f"{len(hit)} Zeilen")
 for k in KLASSEN_ENDSTAND:
     name = f"ui-{k}-endstand.txt"
     pfad = os.path.join(PROT, name)
@@ -304,7 +336,7 @@ for k in KLASSEN_ENDSTAND:
     ok, why = n >= 1, ([] if n >= 1 else ["N < 1"])
     if m > 0:
         zeilen = [r for r in R if r and r[0] == k and any(c.strip("`") == pfad_dok(name) for c in r[1:])]   # nur die Zeile dieses Laufs
-        if not any(verbleib_ok(c)[0] for r in zeilen for c in r[1:]):
+        if not any(verbleib_ok(c, k)[0] for r in zeilen for c in r[1:]):
             ok = False; why.append(f"{m} Fehler ohne Verbleib in der Zeile „| {k} | … | …/{name} | …“ (Issue #N oder behoben: <Pfad>)")
     check(ok, f"Endstand {k}: Executed {n} tests, {m} Fehler", "; ".join(why))
 

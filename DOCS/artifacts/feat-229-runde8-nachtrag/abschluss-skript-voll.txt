@@ -306,6 +306,8 @@ OK   UI WorkoutRepsUITests: Executed 5 tests, with 0 failures
 OK   UI WorkoutSidesUITests: Executed 5 tests, with 0 failures
 OK   UI WorkoutSoundUITests: Executed 2 tests, with 0 failures
 OK   UI WorkoutTeileUITests: Executed 6 tests, with 0 failures
+OK   Endstand: alle 23 Klassen mit Sitzungsstart gelistet oder ausgenommen
+OK   Endstand: Ausnahme LeanHealthTimerUITests im Dokument begründet
 OK   Endstand AtemKreisUITests: ui-AtemKreisUITests-endstand.txt im Dokument genannt
 OK   Endstand AtemKreisUITests: Stand nach #311 (9a24db22)
 OK   Endstand AtemKreisUITests: ohne „WACKLIG“
@@ -399,4 +401,4 @@ OK   Endstand RueckwegGewohnheitenUITests: Stand nach #311 (9a24db22)
 OK   Endstand RueckwegGewohnheitenUITests: ohne „WACKLIG“
 OK   Endstand RueckwegGewohnheitenUITests: Executed 12 tests, 4 Fehler
 ---
-Executed 400 checks, 400 passed, 0 failed
+Executed 402 checks, 402 passed, 0 failed
