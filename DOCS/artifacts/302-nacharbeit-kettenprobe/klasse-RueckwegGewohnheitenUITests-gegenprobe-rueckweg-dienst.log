@@ -1,0 +1,5 @@
+Postgres on 127.0.0.1:63108, data in <tmp>
+Gegenprobe Rückweg: Der Prüfdienst verfälscht jede Abschrift der App (POST /app/transcript).
+2026-12-14T23:29:00.961Z listening
+2026-12-14T23:29:00.987Z migrated
+KETTE_URL=http://127.0.0.1:63110

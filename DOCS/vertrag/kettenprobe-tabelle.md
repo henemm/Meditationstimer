@@ -74,6 +74,8 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 
 `rot` heißt: Die Probe muss dabei scheitern. `grün: Grund` heißt: Sie darf bestehen, weil sie keine verfälschten Angaben vergleicht. Bleibt eine andere Probe grün, ist der Lauf nicht bestanden. Der Lauf nennt zu jeder roten Probe den ersten Befund; er soll den falschen Inhalt nennen, keine Störung. Belege: `DOCS/artifacts/s13-kettenprobe-230/kettenprobe-<bereich>-gegenprobe-*`.
 
+**Gegenprobe Rückweg (#302):** `KETTE_GEGENPROBE=rueckweg Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/` verfälscht stattdessen den Body von `POST /app/transcript` (Tage, Werte, Notizen, Antworten, Ziele, `completed`, Sitzungen; `generatedAt` bleibt), Schreibwerkzeuge bleiben echt. Jede der 12 Proben ist rot oder steht hier mit Grund als grün. Im Lauf vom 15.12.2026 (Stand dda81792+lokal) waren alle 12 Proben rot, auch `testAntwortWaehrendStoerungWirdNachgeholt`, weil sie den nachgeholten Wert vergleicht; deshalb steht keine Rückweg-Probe mit Grund als grün in der Tabelle. Rohprotokolle liegen unter `DOCS/artifacts/302-nacharbeit-kettenprobe/`.
+
 | Probe | Gegenprobe |
 |---|---|
 | `KettenprobeMeditationUITests/testAC01_18_20_AnmeldungErreichtDienstUndUeberstehtNeustart` | grün: prüft nur die Anmeldung, es gibt keine Lieferung |
