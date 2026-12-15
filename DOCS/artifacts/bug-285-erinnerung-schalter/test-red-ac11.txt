@@ -1,0 +1,9 @@
+=== RED AC-11 vor der Aenderung (2026-12-15 19:50:43) exit 1 ===
+   → Mitteilungsdienst bereit nach 55 s (Aufzeichnungen: 6 hängend, 0 ungültig)
+== Durchlauf 1 (issue285-frisch, frisch geleert)
+	 Executed 1 test, with 1 failure (0 unexpected) in 62.950 (62.979) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 62.950 (62.980) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 62.950 (62.981) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:129: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testGespeichertAnOhneRechtFragtBeimOeffnen] : XCTAssertTrue failed - Systemfrage fuer Mitteilungen erscheint nicht
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testGespeichertAnOhneRechtFragtBeimOeffnen]' failed (62.950 seconds).
+Ablage: /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.2r9mG2k2ct/194710

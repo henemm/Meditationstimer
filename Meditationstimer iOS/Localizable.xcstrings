@@ -407,6 +407,40 @@
         }
       }
     },
+    "Permission notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise zu Berechtigungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permission notes"
+          }
+        }
+      }
+    },
+    "Reminders only need notifications. With Health and Background Refresh, they are skipped once you have already practiced." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen brauchen nur Mitteilungen. Mit Health und Hintergrundaktualisierung entfallen sie, wenn du schon geübt hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders only need notifications. With Health and Background Refresh, they are skipped once you have already practiced."
+          }
+        }
+      }
+    },
     "Seilspringen" : {
       "extractionState" : "manual",
       "localizations" : {

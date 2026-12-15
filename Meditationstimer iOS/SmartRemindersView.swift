@@ -52,23 +52,24 @@ struct SmartRemindersView: View {
 
     var body: some View {
         List {
-            // Toggle Section (disabled wenn Permissions fehlen)
+            // Toggle Section (#285: immer bedienbar, holt das Mitteilungsrecht selbst)
             Section {
                 Toggle("Enable Smart Reminders", isOn: $smartRemindersEnabled)
-                    .disabled(!allPermissionsGranted)
+                    .accessibilityIdentifier("reminders.enableToggle")
                     .help("Activates smart reminders that are automatically cancelled when you have already completed the activity.")
                     .onChange(of: smartRemindersEnabled) { _, newValue in
                         if newValue {
                             requestNotificationPermissions()
+                        } else {
+                            #if os(iOS)
+                            SmartReminderEngine.shared.scheduleNotifications()
+                            #endif
                         }
-                        #if os(iOS)
-                        SmartReminderEngine.shared.scheduleNotifications()
-                        #endif
                     }
             }
 
-            // Permission Warning Banner
-            if !allPermissionsGranted {
+            // Permission Hint Banner (#285: nur Hinweis, sperrt nichts)
+            if !(notificationsGranted && backgroundRefreshEnabled && healthKitGranted) {
                 Section {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(alignment: .top, spacing: 12) {
@@ -76,10 +77,10 @@ struct SmartRemindersView: View {
                                 .foregroundColor(.orange)
                                 .font(.title2)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Missing Permissions")
+                                Text("Permission notes")
                                     .font(.headline)
                                     .fontWeight(.semibold)
-                                Text("Smart Reminders require all of the following permissions:")
+                                Text("Reminders only need notifications. With Health and Background Refresh, they are skipped once you have already practiced.")
                                     .font(.subheadline)
                                     .foregroundColor(.secondary)
                             }
@@ -175,7 +176,12 @@ struct SmartRemindersView: View {
         } message: { _ in Text("Das lässt sich nicht rückgängig machen.") }
         .onAppear {
             loadReminders()
-            checkAllPermissions()
+            // AC-11 (#285): gespeichert an, Recht nie erfragt → hier fragen. wasOn von vor der Prüfung: Umschalten fragt selbst.
+            let wasOn = smartRemindersEnabled && !listUnlockedForUITest
+            Task {
+                let access = await refreshPermissions()
+                if wasOn && smartRemindersEnabled && access == .askable { requestNotificationPermissions() }
+            }
         }
         .onChange(of: scenePhase) { _, newPhase in
             // User kommt aus Settings zurück → Permissions neu prüfen
@@ -255,51 +261,65 @@ struct SmartRemindersView: View {
 
     // MARK: - Permission Checks
 
-    /// Prüft alle 3 erforderlichen Permissions
+    /// Prüft die Rechte; nur Mitteilungen sind Pflicht, Health und Hintergrund sind Hinweis (#285).
     private func checkAllPermissions() {
-        Task {
-            // 1. Notifications
-            let notificationSettings = await UNUserNotificationCenter.current().notificationSettings()
-            let notificationsOK = notificationSettings.authorizationStatus == .authorized
-
-            // 2. Background Refresh
-            #if os(iOS)
-            let backgroundOK = UIApplication.shared.backgroundRefreshStatus == .available
-            #else
-            let backgroundOK = true
-            #endif
-
-            // 3. HealthKit (Mindfulness Read)
-            let healthStore = HKHealthStore()
-            let mindfulnessType = HKObjectType.categoryType(forIdentifier: .mindfulSession)!
-            let healthOK = healthStore.authorizationStatus(for: mindfulnessType) == .sharingAuthorized
-
-            await MainActor.run {
-                notificationsGranted = notificationsOK
-                backgroundRefreshEnabled = backgroundOK
-                healthKitGranted = healthOK
-                allPermissionsGranted = notificationsOK && backgroundOK && healthOK
-
-                // Toggle automatisch ausschalten wenn Permissions fehlen
-                if !allPermissionsGranted && smartRemindersEnabled && !listUnlockedForUITest {
-                    smartRemindersEnabled = false
-                }
-            }
-        }
+        Task { await refreshPermissions() }
     }
 
+    @discardableResult
+    private func refreshPermissions() async -> NotificationAccess.Status {
+        // 1. Notifications
+        let notificationSettings = await UNUserNotificationCenter.current().notificationSettings()
+        let access = NotificationAccess.evaluate(notificationSettings.authorizationStatus)
+        let notificationsOK = access == .granted
+
+        // 2. Background Refresh
+        #if os(iOS)
+        let backgroundOK = UIApplication.shared.backgroundRefreshStatus == .available
+        #else
+        let backgroundOK = true
+        #endif
+
+        // 3. HealthKit (Mindfulness Read)
+        let healthStore = HKHealthStore()
+        let mindfulnessType = HKObjectType.categoryType(forIdentifier: .mindfulSession)!
+        let healthOK = healthStore.authorizationStatus(for: mindfulnessType) == .sharingAuthorized
+
+        await MainActor.run {
+            notificationsGranted = notificationsOK
+            backgroundRefreshEnabled = backgroundOK
+            healthKitGranted = healthOK
+            allPermissionsGranted = notificationsOK
+
+            // Toggle nur ausschalten, wenn Mitteilungen verweigert sind
+            if access == .denied && smartRemindersEnabled && !listUnlockedForUITest {
+                smartRemindersEnabled = false
+            }
+        }
+        return access
+    }
+
+    /// Mitteilungen (Frage nur bei notDetermined) und Health getrennt anfragen; danach immer Neuprüfung und Neuplanung.
     private func requestNotificationPermissions() {
         Task {
-            let helper = NotificationHelper()
-            do {
-                try await helper.requestAuthorization()
-                // HealthKit Authorization auch anfordern
-                try await HealthKitManager.shared.requestAuthorization()
-                // Neu checken nach Authorization
-                checkAllPermissions()
-            } catch {
-                print("Permission request failed: \(error.localizedDescription)")
-            }
+            await NotificationAccess.requestAll(
+                notifications: {
+                    let center = UNUserNotificationCenter.current()
+                    let status = await center.notificationSettings().authorizationStatus
+                    switch NotificationAccess.evaluate(status) {
+                    case .askable: return try await center.requestAuthorization(options: [.alert, .sound, .badge])
+                    case .granted: return true
+                    case .denied: return false
+                    }
+                },
+                health: { try await HealthKitManager.shared.requestAuthorization() },
+                recheck: { await refreshPermissions() },
+                reschedule: {
+                    #if os(iOS)
+                    await MainActor.run { SmartReminderEngine.shared.scheduleNotifications() }
+                    #endif
+                }
+            )
         }
     }
 

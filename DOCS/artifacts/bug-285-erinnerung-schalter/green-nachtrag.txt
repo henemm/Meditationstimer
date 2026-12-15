@@ -1,0 +1,42 @@
+Nachtrag zur unabhaengigen Pruefung: F001 (Vordergrund), F005 (uebrige Klassen). App-Code unveraendert seit 9bc284d2.
+=== testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 19:27:17) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 132.916 (132.919) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 132.916 (132.920) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' passed (132.916 seconds).
+=== KarteLoeschenErinnerungUITests (2026-12-15 19:30:56) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.KarteLoeschenErinnerungUITests testKarteLoeschenNimmtGeplanteMitteilungWeg]' passed (160.577 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== LoeschenRueckfrageUITests (2026-12-15 19:45:14) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungLoeschenFragtNach]' passed (94.405 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut]' passed (63.515 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' passed (68.457 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testErinnerungLoeschenFragtNach]' passed (57.861 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testGelieferteGleichnamigeBehaeltLoeschen]' passed (61.487 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen]' passed (50.952 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen]' passed (58.741 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach]' passed (128.093 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testRueckfrageAbbrechenBehaeltElement]' passed (208.139 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+
+=== Nach Zusammenfuehrung mit main (#287), App-Stand c05b91cf ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 111.456 (111.460) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 111.456 (111.461) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 111.456 (111.463) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testGespeichertAnOhneRechtFragtBeimOeffnen]' passed (111.456 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (112.584 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (140.874 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' failed (206.905 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung]' passed (73.989 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' failed (81.263 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (94.800 seconds).
+
+=== Hinweis: ReminderListUITests oben 2 rot, weil auf dem Simulator Erinnerungen der vorherigen Kettenprobe lagen (zweimal 'Kraft zu Hause', Video) und die gesuchte Zeile unter den sichtbaren Bereich schoben. Wiederholung auf geleertem Simulator (2026-12-15 23:00:57) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (111.278 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (125.353 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' passed (149.561 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung]' passed (64.555 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed (63.703 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (87.081 seconds).
+  ✅ ALLE TESTS BESTANDEN

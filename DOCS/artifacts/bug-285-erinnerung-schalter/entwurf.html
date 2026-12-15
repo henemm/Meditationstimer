@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#285 Erinnerungen nach Neuinstallation – Entwurf</title>
+<style>
+  :root{
+    --bg:#f2f2f7; --card:#fff; --text:#000; --sec:#8a8a8e; --sep:#c6c6c8;
+    --blue:#0a84ff; --green:#34c759; --red:#ff3b30; --orange:#ff9500; --off:#e9e9ea; --dis:.45;
+    --page:#fafafa; --pagetext:#1c1c1e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#000; --card:#1c1c1e; --text:#fff; --sec:#98989f; --sep:#38383a; --off:#39393d;
+      --page:#111; --pagetext:#eee; }
+  }
+  body{margin:0;padding:24px;background:var(--page);color:var(--pagetext);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,sans-serif}
+  h1{font-size:22px;margin:0 0 4px} .lead{color:var(--sec);margin:0 0 20px;max-width:1100px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .col{width:300px} .col h2{font-size:16px;margin:0 0 4px} .col p.note{font-size:13px;color:var(--sec);margin:0 0 10px;min-height:56px}
+  .phone{width:300px;height:620px;border-radius:40px;background:var(--bg);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid var(--sep)}
+  .phone img{width:100%;display:block}
+  .nav{height:96px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-weight:600;font-size:16px;color:var(--text);position:relative}
+  .back{position:absolute;left:14px;bottom:6px;width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text)}
+  .card{background:var(--card);border-radius:22px;margin:12px 12px;padding:12px 14px;color:var(--text)}
+  .toggle{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+  .sw{width:50px;height:30px;border-radius:15px;background:var(--off);position:relative}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .sw.on{background:var(--green)} .sw.on::after{left:22px}
+  .dis{opacity:var(--dis)}
+  .warn h3{margin:0;font-size:15px} .warn .sub{color:var(--sec);font-size:13px;margin:2px 0 8px}
+  .hint{display:flex;gap:10px} .hint .ico{font-size:20px;color:var(--orange)}
+  .perm{display:flex;justify-content:space-between;font-size:13px;margin:5px 0}
+  .ok{color:var(--green)} .no{color:var(--red)} .soft{color:var(--orange)}
+  .btn{margin-top:10px;background:var(--blue);color:#fff;border-radius:18px;padding:8px 12px;font-size:14px;font-weight:500;display:flex;justify-content:space-between}
+  .foot{color:var(--sec);font-size:11px;margin:0 22px}
+  .sect{color:var(--sec);font-size:12px;text-transform:uppercase;margin:16px 26px 0}
+  .alert{margin:14px 34px;background:rgba(120,120,128,.25);backdrop-filter:blur(20px);border-radius:16px;padding:12px;color:var(--text);text-align:center;font-size:13px}
+  .alert b{display:block;margin-bottom:4px} .alert .bt{display:flex;margin-top:10px;gap:6px} .alert .bt span{flex:1;background:var(--card);border-radius:10px;padding:6px;color:var(--blue)}
+  .new{outline:2px dashed var(--blue);outline-offset:3px}
+  .legend{font-size:12px;color:var(--sec);margin-top:18px}
+</style>
+</head>
+<body>
+<h1>#285 Erinnerungen nach Neuinstallation</h1>
+<p class="lead">Heute ist der Schalter nach einer frischen Installation gesperrt, und die App fragt nie nach Mitteilungen. Die Erinnerungen bleiben so für immer aus. Der Entwurf gibt den Schalter frei. Wer ihn antippt, bekommt die iOS-Frage nach Mitteilungen. Health und Hintergrundaktualisierung sind nur noch Hinweise, weil Erinnerungen auch ohne sie ankommen. Gestrichelt umrandet = neu oder geändert.</p>
+
+<div class="row">
+  <div class="col">
+    <h2>Heute (frischer Simulator)</h2>
+    <p class="note">Schalter grau, Antippen bewirkt nichts. „Einstellungen öffnen“ hilft nicht, denn iOS zeigt den Mitteilungs-Eintrag erst, nachdem die App gefragt hat.</p>
+    <div class="phone"><img src="heute-frisch.png" alt="Heute"></div>
+  </div>
+
+  <div class="col">
+    <h2>Entwurf A (empfohlen) · 1. Öffnen</h2>
+    <p class="note">Der Schalter ist bedienbar. Der Hinweis nennt fehlende Rechte, sperrt aber nichts.</p>
+    <div class="phone">
+      <div class="nav"><span class="back">‹</span>Smart Reminders</div>
+      <div class="card toggle new">Smart Reminders aktivieren <span class="sw"></span></div>
+      <div class="card warn">
+        <div class="hint"><span class="ico">ⓘ</span><div>
+          <h3 class="new">Hinweise zu Berechtigungen</h3>
+          <div class="sub new">Erinnerungen brauchen nur Mitteilungen. Mit Health und Hintergrundaktualisierung entfallen sie, wenn du schon geübt hast.</div>
+        </div></div>
+        <div class="perm"><span>🔔 Notifications</span><span class="no">✕</span></div>
+        <div class="perm"><span>↻ Background Refresh</span><span class="ok">✓</span></div>
+        <div class="perm"><span>♥ HealthKit (Read Mindfulness)</span><span class="no">✕</span></div>
+        <div class="btn">Einstellungen öffnen <span>↗</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>Entwurf A · 2. Schalter antippen</h2>
+    <p class="note">Es erscheint die iOS-Frage (Systemtext, nicht von uns). Nach „Erlauben“ bleibt der Schalter an, und die Liste erscheint.</p>
+    <div class="phone">
+      <div class="nav"><span class="back">‹</span>Smart Reminders</div>
+      <div class="card toggle">Smart Reminders aktivieren <span class="sw on"></span></div>
+      <div class="alert"><b>„Lean Health Timer“ möchte dir Mitteilungen senden</b>Mitteilungen können Hinweise, Töne und Kennzeichensymbole enthalten.<div class="bt"><span>Nicht erlauben</span><span>Erlauben</span></div></div>
+      <div class="sect">Reminders</div>
+      <div class="card" style="color:var(--sec);font-style:italic">No Smart Reminders configured</div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>Alternative B · Sperre bleibt</h2>
+    <p class="note">Ein neuer Knopf fragt nach Mitteilungen. Der Schalter bleibt aber gesperrt, solange Health fehlt. Wer Health abgelehnt hat, bleibt ausgesperrt.</p>
+    <div class="phone">
+      <div class="nav"><span class="back">‹</span>Smart Reminders</div>
+      <div class="card toggle dis">Smart Reminders aktivieren <span class="sw"></span></div>
+      <div class="card warn">
+        <div class="hint"><span class="ico">⚠</span><div>
+          <h3>Fehlende Berechtigungen</h3>
+          <div class="sub">Smart Reminders benötigen alle folgenden Berechtigungen:</div>
+        </div></div>
+        <div class="perm"><span>🔔 Notifications</span><span class="no">✕</span></div>
+        <div class="perm"><span>↻ Background Refresh</span><span class="ok">✓</span></div>
+        <div class="perm"><span>♥ HealthKit (Read Mindfulness)</span><span class="no">✕</span></div>
+        <div class="btn new">Mitteilungen erlauben <span>🔔</span></div>
+        <div class="btn">Einstellungen öffnen <span>↗</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="legend">Lehnt man in Entwurf A die Mitteilungen ab, springt der Schalter zurück auf aus. Der Hinweis zeigt dann Notifications ✕, und „Einstellungen öffnen“ führt jetzt wirklich zum Mitteilungs-Eintrag.</p>
+</body>
+</html>
