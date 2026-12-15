@@ -1,0 +1,10 @@
+Stand: 459157d0 2026-12-15 12:47 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/kettenprobe.sh KettenprobeErinnerungenUITests/, SIMULATOR_NAME=feat229-nachtrag
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 304984 KB, unter Grenze (1048576 KB)
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:63640, höchstens 90 Minuten, Stand: 459157d0
+./Scripts/kettenprobe.sh: child setpgid (84919 to 84919): Operation not permitted
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 894 MB → 18 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log
+--- Exit 0

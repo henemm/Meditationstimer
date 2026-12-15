@@ -1,0 +1,10 @@
+Stand: 3fdba7c3 2026-12-15 16:20 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/, SIMULATOR_NAME=feat229-nachtrag
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 877952 KB, unter Grenze (1048576 KB)
+Kettenprobe: RueckwegGewohnheitenUITests/ gegen http://127.0.0.1:63719, höchstens 90 Minuten, Stand: 3fdba7c3
+./Scripts/kettenprobe.sh: child setpgid (8835 to 8835): Operation not permitted
+Executed 12 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 1052 MB → 16 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-RueckwegGewohnheitenUITests-*.log
+--- Exit 0

@@ -134,8 +134,11 @@ public struct SmartReminder: Identifiable, Codable, Equatable {
         // Activity description
         let activityDescription: String
 
-        // Handle tracker reminders (generic tracker system)
-        if let name = trackerName {
+        // Card reminders depend on an entry for the same day, not on a lookback in hours (#287)
+        if case .card? = target {
+            activityDescription = NSLocalizedString("there is no entry for that day yet", comment: "Card reminder condition")
+        } else if let name = trackerName {
+            // Handle tracker reminders (generic tracker system)
             if hoursInactive == 1 {
                 activityDescription = String(format: NSLocalizedString("no %@ logged in the last hour", comment: "Tracker reminder condition singular"), name)
             } else {

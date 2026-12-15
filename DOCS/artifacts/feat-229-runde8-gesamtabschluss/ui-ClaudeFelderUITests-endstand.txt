@@ -1,0 +1,57 @@
+Stand: 3377ca44 2026-12-14 21:47 CET sauberer Arbeitsbaum (0 Änderungen), Klasse ClaudeFelderUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: ClaudeFelderUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 333620 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-14 20:47:16 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-14 20:47:17 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-14 20:47:18 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 20:47:18 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 20:47:19 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 49 s (Aufzeichnungen: 1 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.ClaudeFelderUITests testProgrammeUndAtemuebungenUeberstehenNeustart]' started.
+2026-12-14 21:48:34.891 xcodebuild[60523:209712595] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:50:31.922 xcodebuild[60523:209712595] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ClaudeFelderUITests testProgrammeUndAtemuebungenUeberstehenNeustart]' passed (276.169 seconds).
+Test Suite 'ClaudeFelderUITests' passed at 2026-12-14 21:53:10.276.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 21:53:10.279.
+Test Suite 'Selected tests' passed at 2026-12-14 21:53:10.280.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Executed 1 tests, with 0 failures

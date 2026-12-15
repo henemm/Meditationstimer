@@ -1,0 +1,224 @@
+Stand: 3377ca44 2026-12-14 21:16 CET sauberer Arbeitsbaum (0 Änderungen), Klasse KetteMeditationKlangUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: KetteMeditationKlangUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 1089252 KB über Grenze (1048576 KB), erase ausgeführt
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-14 20:16:22 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-14 20:16:24 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-14 20:16:24 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:Gathering plugins
+		Migration Elapsed:00:00 seconds
+
+[2026-12-14 20:16:24 +0000] Status=2, isTerminal=NO, Elapsed=00:04.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:01 seconds
+
+[2026-12-14 20:16:25 +0000] Status=2, isTerminal=NO, Elapsed=00:05.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:02 seconds
+
+[2026-12-14 20:16:26 +0000] Status=2, isTerminal=NO, Elapsed=00:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:03 seconds
+
+[2026-12-14 20:16:27 +0000] Status=2, isTerminal=NO, Elapsed=00:07.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:04 seconds
+
+[2026-12-14 20:16:28 +0000] Status=2, isTerminal=NO, Elapsed=00:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:05 seconds
+
+[2026-12-14 20:16:29 +0000] Status=2, isTerminal=NO, Elapsed=00:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:06 seconds
+
+[2026-12-14 20:16:30 +0000] Status=2, isTerminal=NO, Elapsed=00:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:07 seconds
+
+[2026-12-14 20:16:31 +0000] Status=2, isTerminal=NO, Elapsed=00:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:08 seconds
+
+[2026-12-14 20:16:32 +0000] Status=2, isTerminal=NO, Elapsed=00:12.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:09 seconds
+
+[2026-12-14 20:16:33 +0000] Status=2, isTerminal=NO, Elapsed=00:13.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:10 seconds
+
+[2026-12-14 20:16:34 +0000] Status=2, isTerminal=NO, Elapsed=00:14.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:11 seconds
+
+[2026-12-14 20:16:35 +0000] Status=2, isTerminal=NO, Elapsed=00:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:12 seconds
+
+[2026-12-14 20:16:36 +0000] Status=2, isTerminal=NO, Elapsed=00:16.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:13 seconds
+
+[2026-12-14 20:16:37 +0000] Status=2, isTerminal=NO, Elapsed=00:17.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:14 seconds
+
+[2026-12-14 20:16:38 +0000] Status=2, isTerminal=NO, Elapsed=00:18.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:15 seconds
+
+[2026-12-14 20:16:39 +0000] Status=2, isTerminal=NO, Elapsed=00:19.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:16 seconds
+
+[2026-12-14 20:16:40 +0000] Status=2, isTerminal=NO, Elapsed=00:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:00:17 seconds
+
+[2026-12-14 20:16:41 +0000] Status=2, isTerminal=NO, Elapsed=00:21.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic) (Concurrent: Running plugin com.apple.accounts.migrator (Accounts.migrator, concurrent after com.apple.appleaccount.migrator))
+		Migration Elapsed:00:18 seconds
+
+[2026-12-14 20:16:42 +0000] Status=2, isTerminal=NO, Elapsed=00:22.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:00:19 seconds
+
+[2026-12-14 20:16:43 +0000] Status=2, isTerminal=NO, Elapsed=00:23.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.WebBookmarks.migrator (WebBookmarks.migrator)
+		Migration Elapsed:00:20 seconds
+
+[2026-12-14 20:16:44 +0000] Status=2, isTerminal=NO, Elapsed=00:24.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:21 seconds
+
+[2026-12-14 20:16:45 +0000] Status=2, isTerminal=NO, Elapsed=00:25.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.MobileSafari.migrator (MobileSafari.migrator)
+		Migration Elapsed:00:22 seconds
+
+[2026-12-14 20:16:46 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:26.
+	Finished
+
+   → Mitteilungsdienst bereit nach 93 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' started.
+2026-12-14 21:19:06.634 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:19:33.384 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:19:44.227 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:20:43.353 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:20:54.357 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:21:31.911 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (152.876 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' started.
+2026-12-14 21:21:38.510 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:21:44.740 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:22:24.358 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:22:31.024 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:23:07.987 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (97.262 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' started.
+2026-12-14 21:23:15.736 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:23:22.024 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:24:54.986 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (106.798 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' started.
+2026-12-14 21:25:02.555 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:25:08.746 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:25:46.139 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:25:52.454 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:26:29.414 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (93.148 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' started.
+2026-12-14 21:26:35.685 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:26:41.874 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:27:18.161 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:27:25.124 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:28:02.480 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:28:10.423 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:28:48.576 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:28:55.240 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:29:31.865 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (182.811 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' started.
+2026-12-14 21:29:38.536 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:29:44.605 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:32:17.884 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' passed (168.297 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' started.
+2026-12-14 21:32:26.802 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:32:32.912 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:34:29.674 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:34:35.855 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:36:31.929 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' passed (251.357 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' started.
+2026-12-14 21:36:38.151 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:36:44.097 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:38:57.428 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' passed (150.367 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' started.
+2026-12-14 21:39:08.525 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:39:14.709 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:40:15.207 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:40:21.409 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 21:41:21.766 xcodebuild[22960:209508487] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' passed (139.960 seconds).
+Test Suite 'KetteMeditationKlangUITests' passed at 2026-12-14 21:41:28.468.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 21:41:28.475.
+Test Suite 'Selected tests' passed at 2026-12-14 21:41:28.475.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Executed 9 tests, with 0 failures

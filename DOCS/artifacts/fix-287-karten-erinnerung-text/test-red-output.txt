@@ -1,0 +1,32 @@
+Roter Lauf fix-287-karten-erinnerung-text, 2026-12-15, iMac, Simulatoren iOS 27.2 (deutsch, englisch), Stand: Tests ohne App-Änderung
+== unit
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testAndereZieleBehaltenIhrenText]' passed (0.007 seconds).
+LeanHealthTimerTests/ReminderKartenTextTests.swift:121: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenBedingungWortlautJeSprache] : XCTAssertEqual failed: ("§fehlt§") is not equal to ("an diesem Tag noch kein Eintrag da ist") - de: 'there is no entry for that day yet'
+LeanHealthTimerTests/ReminderKartenTextTests.swift:121: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenBedingungWortlautJeSprache] : XCTAssertEqual failed: ("§fehlt§") is not equal to ("there is no entry for that day yet") - en: 'there is no entry for that day yet'
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testKartenBedingungWortlautJeSprache]' failed (0.882 seconds).
+LeanHealthTimerTests/ReminderKartenTextTests.swift:68: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungMitWochentagenNenntKartenBedingung] : XCTAssertNotEqual failed: ("§fehlt§") is equal to ("§fehlt§") - Katalogeintrag 'there is no entry for that day yet' fehlt
+LeanHealthTimerTests/ReminderKartenTextTests.swift:72: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungMitWochentagenNenntKartenBedingung] : XCTAssertEqual failed: ("Mo, Mi um 21:30 wenn in der letzten Stunde keine Meditation") is not equal to ("Mo, Mi um 21:30 wenn §fehlt§") - Rueckblick 1 h
+LeanHealthTimerTests/ReminderKartenTextTests.swift:72: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungMitWochentagenNenntKartenBedingung] : XCTAssertEqual failed: ("Mo, Mi um 21:30 wenn in den letzten 12 Stunden keine Meditation") is not equal to ("Mo, Mi um 21:30 wenn §fehlt§") - Rueckblick 12 h
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungMitWochentagenNenntKartenBedingung]' failed (0.007 seconds).
+LeanHealthTimerTests/ReminderKartenTextTests.swift:58: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungTaeglichNenntKartenBedingung] : XCTAssertNotEqual failed: ("§fehlt§") is equal to ("§fehlt§") - Katalogeintrag 'there is no entry for that day yet' fehlt
+LeanHealthTimerTests/ReminderKartenTextTests.swift:61: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungTaeglichNenntKartenBedingung] : XCTAssertEqual failed: ("Täglich um 21:30 wenn in der letzten Stunde keine Meditation") is not equal to ("Täglich um 21:30 wenn §fehlt§") - Rueckblick 1 h
+LeanHealthTimerTests/ReminderKartenTextTests.swift:61: error: -[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungTaeglichNenntKartenBedingung] : XCTAssertEqual failed: ("Täglich um 21:30 wenn in den letzten 12 Stunden keine Meditation") is not equal to ("Täglich um 21:30 wenn §fehlt§") - Rueckblick 12 h
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testKartenErinnerungTaeglichNenntKartenBedingung]' failed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderKartenTextTests testTrackerErinnerungBehaeltIhrenText]' passed (0.001 seconds).
+	 Executed 5 tests, with 8 failures (0 unexpected) in 0.902 (0.905) seconds
+	 Executed 5 tests, with 8 failures (0 unexpected) in 0.902 (0.912) seconds
+** TEST EXECUTE FAILED **
+== ui-de
+LeanHealthTimerUITests/ReminderListUITests.swift:402: error: -[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung] : XCTAssertFalse failed - Karten-Erinnerung spricht von Meditation: Schlaf-Check, Aktiv, Täglich um 21:30 wenn in den letzten 12 Stunden keine Meditation
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung]' failed (94.289 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 94.289 (94.322) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 94.289 (94.332) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 94.289 (94.337) seconds
+** TEST EXECUTE FAILED **
+== ui-en
+LeanHealthTimerUITests/ReminderListUITests.swift:402: error: -[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung] : XCTAssertFalse failed - Karten-Erinnerung spricht von Meditation: Schlaf-Check, Active, Daily at 9:30 PM if no meditation in the last 12 hours
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testKartenErinnerungNenntKartenBedingung]' failed (91.815 seconds).
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.815 (91.821) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.815 (91.826) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 91.815 (91.827) seconds
+** TEST EXECUTE FAILED **

@@ -1,0 +1,16 @@
+Stand: 3fdba7c3 2026-12-15 14:27 CET sauberer Arbeitsbaum (0 Änderungen), Scripts/kettenprobe.sh KettenprobeGewohnheitenUITests/, SIMULATOR_NAME=feat229-nachtrag
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 591332 KB, unter Grenze (1048576 KB)
+Kettenprobe: KettenprobeGewohnheitenUITests/ gegen http://127.0.0.1:56082, höchstens 90 Minuten, Stand: 3fdba7c3
+./Scripts/kettenprobe.sh: child setpgid (55184 to 55184): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (91909 to 91909): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (2603 to 2603): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (70179 to 70179): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (28742 to 28742): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (89103 to 89103): Operation not permitted
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 1966 MB → 24 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-gewohnheiten-*.log
+./Scripts/kettenprobe.sh: child setpgid (88612 to 88612): Operation not permitted
+--- Exit 0

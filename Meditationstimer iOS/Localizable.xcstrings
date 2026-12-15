@@ -10456,6 +10456,24 @@
         }
       }
     },
+    "there is no entry for that day yet" : {
+      "comment" : "Card reminder condition",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "an diesem Tag noch kein Eintrag da ist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "there is no entry for that day yet"
+          }
+        }
+      }
+    },
     "This action cannot be undone. All logs will be deleted." : {
       "comment" : "Delete confirmation message",
       "extractionState" : "manual",

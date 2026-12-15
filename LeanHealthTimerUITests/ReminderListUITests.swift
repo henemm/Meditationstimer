@@ -380,4 +380,30 @@ final class ReminderListUITests: XCTestCase {
         XCTAssertEqual(toggle.value as? String, "1", "Schalter muss eingeschaltet bleiben")
         XCTAssertTrue(row(itemId).waitForExistence(timeout: 10), "Liste (Zeile reminder.row.\(itemId)) nicht sichtbar")
     }
+
+    // MARK: - #287: Karten-Erinnerung nennt ihre Bedingung
+
+    /// Verhalten (#287, AC-1): Die Zeile der Erinnerung an die Karte "Schlaf-Check" sagt, dass sie kommt, solange an dem Tag
+    /// noch kein Eintrag da ist, und nichts ueber Meditation.
+    func testKartenErinnerungNenntKartenBedingung() throws {
+        let (delivery, reminder) = try deliveryString(schlafCheck)
+        let itemId = try XCTUnwrap(reminder["itemId"] as? String)
+        launch(delivery: delivery)
+        openSmartReminders()
+        scrollUntilHittable(row(itemId), "Gelieferte Erinnerung")
+        // Bild zuerst, damit es auch bei Rot vorliegt.
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "erinnerungsliste-\(UITestCatalog.language)"
+        shot.lifetime = .keepAlways
+        add(shot)
+
+        let label = row(itemId).label
+        // Zuerst die falsche Aussage: Heute steht dort "keine Meditation".
+        XCTAssertFalse(label.contains(UITestCatalog.text("no meditation in the last %d hours", 12)),
+                       "Karten-Erinnerung spricht von Meditation: \(label)")
+        XCTAssertFalse(label.contains(UITestCatalog.text("no meditation in the last hour")),
+                       "Karten-Erinnerung spricht von Meditation: \(label)")
+        XCTAssertTrue(label.contains(UITestCatalog.text("there is no entry for that day yet")),
+                      "Karten-Bedingung fehlt in: \(label)")
+    }
 }

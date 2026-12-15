@@ -1,0 +1,11 @@
+Nachtrag /60-validate 2026-12-15 14:2x MEZ: AC-4 unvollständig. Drei Klassen starten eine Meditation, fehlten aber in KLASSEN_ENDSTAND:
+BackgroundMeditationUITests (Box Breathing über Knopf-Beschriftung), KettenprobeGewohnheitenUITests und RueckwegGewohnheitenUITests (Helfer start(…)).
+Prüfskript nach Ergänzung der Liste, vor den Läufen:
+OK   Nachtrag AC-3: qa-gate-console.txt ohne „CHECKLIST FAILED“
+FAIL Endstand BackgroundMeditationUITests: ui-BackgroundMeditationUITests-endstand.txt im Dokument genannt — kein Verweis (Abschnitt 5)
+FAIL Endstand BackgroundMeditationUITests: ui-BackgroundMeditationUITests-endstand.txt liegt vor — fehlt: DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-BackgroundMeditationUITests-endstand.txt
+FAIL Endstand KettenprobeGewohnheitenUITests: ui-KettenprobeGewohnheitenUITests-endstand.txt im Dokument genannt — kein Verweis (Abschnitt 5)
+FAIL Endstand KettenprobeGewohnheitenUITests: ui-KettenprobeGewohnheitenUITests-endstand.txt liegt vor — fehlt: DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-KettenprobeGewohnheitenUITests-endstand.txt
+FAIL Endstand RueckwegGewohnheitenUITests: ui-RueckwegGewohnheitenUITests-endstand.txt im Dokument genannt — kein Verweis (Abschnitt 5)
+FAIL Endstand RueckwegGewohnheitenUITests: ui-RueckwegGewohnheitenUITests-endstand.txt liegt vor — fehlt: DOCS/artifacts/feat-229-runde8-gesamtabschluss/ui-RueckwegGewohnheitenUITests-endstand.txt
+Executed 389 checks, 383 passed, 6 failed

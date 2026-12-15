@@ -1,0 +1,100 @@
+Gegenproben Nachtrag #229 Runde 8 (Wegwerfkopie: Dokument und Protokollordner; nur die betreffende Prüfzeile)
+
+=== gate ROT: Ist-Stand (CHECKLIST FAILED, Exit 1)
+OK   AC-14c: qa-gate-console.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+FAIL Nachtrag AC-3: qa-gate-console.txt ohne „CHECKLIST FAILED“ — enthält „CHECKLIST FAILED“
+FAIL Nachtrag AC-3: qa-gate-console.txt endet mit „--- Exit 0“ — letzte Exit-Zeile: 1
+
+=== gate ROT: ohne CHECKLIST FAILED, aber --- Exit 1
+OK   AC-14c: qa-gate-console.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   Nachtrag AC-3: qa-gate-console.txt ohne „CHECKLIST FAILED“
+FAIL Nachtrag AC-3: qa-gate-console.txt endet mit „--- Exit 0“ — letzte Exit-Zeile: 1
+
+=== gate ROT: Konsole fehlt
+FAIL Nachtrag AC-3: qa-gate-console.txt liegt vor — fehlt: /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/gegenprobe/prot/qa-gate-console.txt
+
+=== gate GRÜN: ohne CHECKLIST FAILED, endet --- Exit 0
+OK   AC-14c: qa-gate-console.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   Nachtrag AC-3: qa-gate-console.txt ohne „CHECKLIST FAILED“
+OK   Nachtrag AC-3: qa-gate-console.txt endet mit „--- Exit 0“
+
+=== zahl GRÜN: Dokument 1421 = Protokoll 1421
+OK   Nachtrag AC-2: Unit-Testzahl im Dokument = test-run-output.txt
+
+=== zahl ROT: Dokument nennt 1422 Tests
+FAIL Nachtrag AC-2: Unit-Testzahl im Dokument = test-run-output.txt — Protokoll: 1421; Dokument: ['1422']
+
+=== zahl ROT: build-for-testing.txt fehlt (Ist-Stand)
+FAIL Nachtrag AC-2: build-for-testing.txt liegt vor — fehlt: /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/gegenprobe/prot/build-for-testing.txt
+
+=== zahl GRÜN: build-for-testing.txt liegt vor
+OK   AC-14c: build-for-testing.txt Zeile 1 mit Stand (Commit, Zeit, sauber)
+OK   Nachtrag AC-2: build-for-testing.txt liegt vor
+
+=== endstand ROT: Protokoll fehlt, kein Verweis (Ist-Stand)
+FAIL Endstand AtemKreisUITests: ui-AtemKreisUITests-endstand.txt im Dokument genannt — kein Verweis (Abschnitt 5)
+FAIL Endstand AtemKreisUITests: ui-AtemKreisUITests-endstand.txt liegt vor — fehlt: /private/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/gegenprobe/prot/ui-AtemKreisUITests-endstand.txt
+
+=== endstand GRÜN: Protokoll am Stand nach #311, 0 Fehler, Verweis im Dokument
+OK   Endstand AtemKreisUITests: ui-AtemKreisUITests-endstand.txt im Dokument genannt
+OK   Endstand AtemKreisUITests: Stand nach #311 (9a24db22)
+OK   Endstand AtemKreisUITests: ohne „WACKLIG“
+OK   Endstand AtemKreisUITests: Executed 6 tests, 0 Fehler
+
+=== endstand ROT: Protokoll da, aber kein Verweis im Dokument
+FAIL Endstand AtemKreisUITests: ui-AtemKreisUITests-endstand.txt im Dokument genannt — kein Verweis (Abschnitt 5)
+OK   Endstand AtemKreisUITests: Stand nach #311 (9a24db22)
+OK   Endstand AtemKreisUITests: ohne „WACKLIG“
+OK   Endstand AtemKreisUITests: Executed 6 tests, 0 Fehler
+
+=== endstand ROT: Stand 7dbefc63 (vor #311)
+FAIL Endstand AtemKreisUITests: Stand nach #311 (9a24db22) — Zeile 1: „Stand: 7dbefc63 2026-12-13 05:53 CET sauberer Arbeitsbaum (0 Änderungen), Klasse“; 7dbefc63 unbekannt oder vor 9a24db22
+
+=== endstand ROT: Stand-Commit unbekannt (deadbeef)
+FAIL Endstand AtemKreisUITests: Stand nach #311 (9a24db22) — Zeile 1: „Stand: deadbeef 2026-12-14 20:00 CET sauberer Arbeitsbaum (0 Änderungen), Klasse“; deadbeef unbekannt oder vor 9a24db22
+
+=== endstand ROT: Protokoll meldet WACKLIG
+FAIL Endstand AtemKreisUITests: ohne „WACKLIG“ — Protokoll meldet Wiederholung/Wackeln
+
+=== endstand ROT: 1 Fehler ohne Verbleib im Dokument
+FAIL Endstand AtemKreisUITests: Executed 6 tests, 1 Fehler — 1 Fehler ohne Verbleib in einer Zeile „| AtemKreisUITests | …“ (Issue #N oder behoben: <Pfad>)
+
+=== endstand GRÜN: 1 Fehler mit Verbleib Issue #999 in der Zeile der Klasse
+OK   Endstand AtemKreisUITests: Executed 6 tests, 1 Fehler
+
+=== endstand ROT: keine Ergebniszeile
+FAIL Endstand AtemKreisUITests: Ergebniszeile — keine Zeile „Executed N tests, …“
+
+=== endstand GRÜN: kettenprobe-Form 10 Tests, 0 fehlgeschlagen
+OK   Endstand KettenprobeMeditationUITests: ui-KettenprobeMeditationUITests-endstand.txt im Dokument genannt
+OK   Endstand KettenprobeMeditationUITests: Stand nach #311 (9a24db22)
+OK   Endstand KettenprobeMeditationUITests: ohne „WACKLIG“
+OK   Endstand KettenprobeMeditationUITests: Executed 10 tests, 0 Fehler
+
+=== endstand ROT: kettenprobe-Form 2 fehlgeschlagen ohne Verbleib
+FAIL Endstand KettenprobeMeditationUITests: Executed 10 tests, 2 Fehler — 2 Fehler ohne Verbleib in einer Zeile „| KettenprobeMeditationUITests | …“ (Issue #N oder behoben: <Pfad>)
+
+=== doppel ROT: Ist-Stand (AC-25, AC-37, AC-44, Erinnerung D14)
+FAIL Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich — Zeilen: AC-25, AC-37, AC-44, Erinnerung D14
+OK   Nachtrag AC-6: Kurzfazit nennt 50 von 51 ACs erfüllt
+OK   AC-25: Stand und Beleg
+
+=== doppel GRÜN: „Beleg fehlt“ aus den vier Zeilen entfernt
+OK   Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich
+OK   Nachtrag AC-6: Kurzfazit nennt 50 von 51 ACs erfüllt
+OK   AC-25: Stand und Beleg
+
+=== doppel ROT: AC-25 „nicht belegt: …“, Kurzfazit nennt weiter 50
+OK   Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich
+FAIL Nachtrag AC-6: Kurzfazit nennt 49 von 51 ACs erfüllt — Kurzfazit: 50 von 51 ACs sind erfüllt
+OK   AC-25: Stand und Beleg
+
+=== doppel GRÜN: AC-25 „nicht belegt: …“, Kurzfazit nennt 49
+OK   Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich
+OK   Nachtrag AC-6: Kurzfazit nennt 49 von 51 ACs erfüllt
+OK   AC-25: Stand und Beleg
+
+=== doppel ROT: „nicht belegt: x“ (Grund zu kurz)
+OK   Nachtrag AC-6: keine Zeile mit „erfüllt“ und „Beleg fehlt“ zugleich
+OK   Nachtrag AC-6: Kurzfazit nennt 49 von 51 ACs erfüllt
+FAIL AC-25: Stand und Beleg — Zeile: | AC-25 | nicht belegt: x | Abschluss Erinnerung (D1–D14, F001/F002): [#246 Kommentar 7558005555](https://github.com/henemm/Meditationstimer/issues/246#issuecomment-7558005555), [#238 Kommentar 7498921702](https://github.com/henemm/Meditationstimer/issues/238#issuecomment-7498921702); Abschnitt 2. Hinweis: eigener D1–D14-Kommentar für #243 (S10c); [#243 Kommentar 7508234223](https://github.com/henemm/Meditationstimer/issues/243#issuecomment-7508234223) führt nur AC-1 bis AC-7 |

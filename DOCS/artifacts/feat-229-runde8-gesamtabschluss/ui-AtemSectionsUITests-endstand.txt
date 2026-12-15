@@ -1,0 +1,90 @@
+Stand: 9e526695 2026-12-14 19:23 CET sauberer Arbeitsbaum (0 Änderungen), Klasse AtemSectionsUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: AtemSectionsUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 325516 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-14 18:23:27 +0000] Status=1, isTerminal=NO, Elapsed=00:02.
+	Waiting on BackBoard
+
+[2026-12-14 18:23:28 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 18:23:28 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-14 18:23:29 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-14 18:23:30 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:05.
+	Finished
+
+   → Mitteilungsdienst bereit nach 60 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_addSectionErzeugtAbschnittZweiMitGleichemMuster]' started.
+2026-12-14 19:25:02.112 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_addSectionErzeugtAbschnittZweiMitGleichemMuster]' passed (80.687 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_aufklappenRaederEntfernenKnopfUndGesamtdauer]' started.
+2026-12-14 19:26:22.938 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_aufklappenRaederEntfernenKnopfUndGesamtdauer]' passed (180.773 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_entfernenBisEinAbschnittZeigtEditorWieHeute]' started.
+2026-12-14 19:29:23.700 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_entfernenBisEinAbschnittZeigtEditorWieHeute]' passed (85.515 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_hoechstensFuenfAbschnitte]' started.
+2026-12-14 19:30:49.211 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC10_hoechstensFuenfAbschnitte]' passed (80.158 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC11_AC12b_sitzungZeigtAbschnittswechselUndLaeuftWeiter]' started.
+2026-12-14 19:32:09.378 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC11_AC12b_sitzungZeigtAbschnittswechselUndLaeuftWeiter]' passed (154.083 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_addHoldLegtHalteAbschnittAn]' started.
+2026-12-14 19:34:43.506 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_addHoldLegtHalteAbschnittAn]' passed (79.050 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_addSectionKopiertLetztenNormalenAbschnitt]' started.
+2026-12-14 19:36:02.528 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_addSectionKopiertLetztenNormalenAbschnitt]' passed (99.135 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_hoechstensFuenfAbschnitteMitHalten]' started.
+2026-12-14 19:37:41.611 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC12_163_hoechstensFuenfAbschnitteMitHalten]' passed (81.737 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' started.
+2026-12-14 19:39:03.414 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC16_163_letzterAbschnittOhneEntfernen]' passed (97.229 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster]' started.
+2026-12-14 19:40:40.611 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC17_163_karteBeiHalteAnfangZeigtNormalesMuster]' passed (123.676 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC8_163_sitzungHaltenZeigtZeitUndGehaltenNachTipp]' started.
+2026-12-14 19:42:44.387 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC8_163_sitzungHaltenZeigtZeitUndGehaltenNachTipp]' passed (161.017 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC9_163_haltenAlsLetzterSchrittSchliesstSofort]' started.
+2026-12-14 19:45:25.395 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC9_163_haltenAlsLetzterSchrittSchliesstSofort]' passed (114.835 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC9_editorEinMusterZeigtNurAbschnittHinzufuegen]' started.
+2026-12-14 19:47:20.182 xcodebuild[49023:208641715] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemSectionsUITests test_AC9_editorEinMusterZeigtNurAbschnittHinzufuegen]' passed (71.135 seconds).
+Test Suite 'AtemSectionsUITests' passed at 2026-12-14 19:48:30.195.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-14 19:48:30.202.
+Test Suite 'Selected tests' passed at 2026-12-14 19:48:30.203.
+** TEST SUCCEEDED **
+
+═══════════════════════════════════════════════════════════════════════
+  ✅ ALLE TESTS BESTANDEN
+═══════════════════════════════════════════════════════════════════════
+--- Exit 0
+Executed 13 tests, with 0 failures

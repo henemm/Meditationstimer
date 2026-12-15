@@ -1,0 +1,109 @@
+Stand: 9e526695 2026-12-14 18:53 CET sauberer Arbeitsbaum (0 Änderungen), Klasse AtemLieferungUITests, UITEST_NO_RETRY=1, SIMULATOR_NAME=feat229-nachtrag
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: AtemLieferungUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 7C843289-3D1F-444A-8E36-EE1A720E7A01: 184460 KB, unter Grenze (1048576 KB)
+   → Boote Simulator feat229-nachtrag (iOS 27.2, 7C843289-3D1F-444A-8E36-EE1A720E7A01)...
+   → Warte auf Simulator...
+Monitoring boot status for feat229-nachtrag (7C843289-3D1F-444A-8E36-EE1A720E7A01).
+[2026-12-14 17:53:48 +0000] Status=1, isTerminal=NO, Elapsed=00:01.
+	Waiting on BackBoard
+
+[2026-12-14 17:53:49 +0000] Status=2, isTerminal=NO, Elapsed=00:03.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-14 17:53:50 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-14 17:53:50 +0000] Status=4, isTerminal=NO, Elapsed=00:04.
+	Waiting on System App
+
+[2026-12-14 17:53:51 +0000] Status=4, isTerminal=NO, Elapsed=00:05.
+	Waiting on System App
+
+[2026-12-14 17:53:52 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:06.
+	Finished
+
+   → Mitteilungsdienst bereit nach 69 s (Aufzeichnungen: 2 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAbendatemKreisUndFlachKreis]' started.
+2026-12-14 18:55:36.090 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 18:56:15.599 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 18:59:12.591 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:01:04.369 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAbendatemKreisUndFlachKreis]' passed (359.176 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAktualisierungOhneDisplayBehaeltLokaleDarstellung]' started.
+2026-12-14 19:01:34.371 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:02:13.095 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:02:55.572 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAktualisierungOhneDisplayBehaeltLokaleDarstellung]' passed (113.970 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAnhalteTabelleLaeuftFuenfAbschnitte]' started.
+2026-12-14 19:03:28.440 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:10:55.772 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testAnhalteTabelleLaeuftFuenfAbschnitte]' passed (484.888 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts]' started.
+2026-12-14 19:11:33.308 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/endstand/LeanHealthTimerUITests/AtemLieferungUITests.swift:298: error: -[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts] : XCTUnwrap failed: expected non-nil value of type "XCUIElement" - Bearbeiten-Knopf fehlt
+2026-12-14 19:12:14.672 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts]' failed (67.846 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testLieferprobeWimHofLaeuftOhneZutun]' started.
+2026-12-14 19:12:41.066 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:20:54.522 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testLieferprobeWimHofLaeuftOhneZutun]' passed (524.787 seconds).
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testRuecknahmeEntferntAtemuebung]' started.
+2026-12-14 19:21:25.878 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:22:00.909 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:22:32.130 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testRuecknahmeEntferntAtemuebung]' passed (92.261 seconds).
+Test Suite 'AtemLieferungUITests' failed at 2026-12-14 19:22:58.086.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-14 19:22:58.091.
+Test Suite 'Selected tests' failed at 2026-12-14 19:22:58.092.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+2026-12-14 18:55:36.090 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 18:56:15.599 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 18:59:12.591 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:01:04.369 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:01:34.371 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:02:13.095 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:02:55.572 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:03:28.440 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:10:55.772 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:11:33.308 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/tmp/claude-501/-Users-hem-Developer-Meditationstimer-Meditationstimer--claude-worktrees-feat-229-abschluss/60af6245-a226-4f95-8981-74301b8f1fa5/scratchpad/endstand/LeanHealthTimerUITests/AtemLieferungUITests.swift:298: error: -[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts] : XCTUnwrap failed: expected non-nil value of type "XCUIElement" - Bearbeiten-Knopf fehlt
+2026-12-14 19:12:14.672 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.AtemLieferungUITests testBearbeitenBlattAendertNichts]' failed (67.846 seconds).
+2026-12-14 19:12:41.066 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:20:54.522 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:21:25.878 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:22:00.909 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 19:22:32.130 xcodebuild[12951:208165826] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'AtemLieferungUITests' failed at 2026-12-14 19:22:58.086.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-14 19:22:58.091.
+Test Suite 'Selected tests' failed at 2026-12-14 19:22:58.092.
+
+--- Exit 1
+Executed 6 tests, with 1 failures

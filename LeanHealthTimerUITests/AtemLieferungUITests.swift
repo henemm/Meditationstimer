@@ -164,10 +164,19 @@ final class AtemLieferungUITests: XCTestCase {
         app.handleProgramStartHealthPrompts()
     }
 
-    private func editButton(belowTitleAt rowY: CGFloat) -> XCUIElement? {
-        app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
-            .filter { $0.isHittable && $0.frame.midY > rowY && $0.frame.midY - rowY < 150 }
-            .min { $0.frame.midY < $1.frame.midY }
+    /// „…“-Knopf (Kennung „Bearbeiten“) in der unteren Zeile der Karte unter `title`. Ist die Karte die letzte, kann diese Zeile
+    /// unter der schwebenden Tab-Leiste liegen, obwohl der Titel antippbar ist: dann bis zu 5× weiterblaettern und die
+    /// Titelposition je Versuch neu lesen.
+    private func editButton(below title: XCUIElement) -> XCUIElement? {
+        for attempt in 0...5 {
+            if attempt > 0 { app.swipeUp() }
+            let rowY = title.frame.midY
+            let button = app.buttons.matching(identifier: "Bearbeiten").allElementsBoundByIndex
+                .filter { $0.isHittable && $0.frame.midY > rowY && $0.frame.midY - rowY < 150 }
+                .min { $0.frame.midY < $1.frame.midY }
+            if let button { return button }
+        }
+        return nil
     }
 
     private var sectionLabel: XCUIElement { element("atem.session.sectionLabel") }
@@ -295,7 +304,7 @@ final class AtemLieferungUITests: XCTestCase {
         launch(delivery: try validDelivery("s2-wim-hof-runden.json"))
         openAtemTab()
         let title = rowTitle(wimHof)
-        try XCTUnwrap(editButton(belowTitleAt: title.frame.midY), "Bearbeiten-Knopf fehlt").tap()
+        try XCTUnwrap(editButton(below: title), "Bearbeiten-Knopf fehlt").tap()
         let display = element("atem.editor.display")
         XCTAssertTrue(display.waitForExistence(timeout: 10), "Bearbeiten-Blatt oeffnet nicht")
         XCTAssertTrue(display.buttons[UITestCatalog.text("Circle")].isSelected, "Kreis im Bearbeiten-Blatt nicht gewaehlt")
