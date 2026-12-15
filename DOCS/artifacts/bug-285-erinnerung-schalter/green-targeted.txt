@@ -1,0 +1,96 @@
+Frischer Lauf auf Stand 644315fd, Xcode Xcode 27.3. Fruehere Laeufe: green-verlauf.txt
+=== unit (2026-12-15 19:53:41) exit 0 ===
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_ablehnung_health_recheck_reschedule_laufenTrotzdem]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_beideScheitern_recheckUndRescheduleLaufenTrotzdem]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_healthWirft_recheckUndRescheduleLaufenTrotzdem]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_mitteilungenWerfen_restLaeuftTrotzdem]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_zusage_alleVierInReihenfolge]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_evaluate_tabelle]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_nurDeniedErzwingtAusschalten]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_nurNotDeterminedFragt]' passed (0.000 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.009 (0.016) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.009 (0.019) seconds
+** TEST SUCCEEDED **
+=== testGespeichertAnOhneRechtFragtBeimOeffnen (2026-12-15 19:57:07) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.888 (112.908) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.888 (112.910) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.888 (112.911) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testGespeichertAnOhneRechtFragtBeimOeffnen]' passed (112.888 seconds).
+=== testSchalterFreiUndFrageErscheint (2026-12-15 20:00:36) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 117.362 (117.366) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 117.362 (117.367) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 117.362 (117.368) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testSchalterFreiUndFrageErscheint]' passed (117.362 seconds).
+=== testAblehnenSchaltetAus (2026-12-15 20:04:32) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 115.271 (115.275) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 115.271 (115.276) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 115.271 (115.277) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testAblehnenSchaltetAus]' passed (115.271 seconds).
+=== testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 20:08:33) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 135.179 (135.184) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 135.179 (135.185) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 135.179 (135.187) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' passed (135.179 seconds).
+=== testClaudeErinnerungAngemeldetNachNeuinstallation (2026-12-15 20:12:51) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 149.767 (149.771) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 149.767 (149.773) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 149.767 (149.774) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testClaudeErinnerungAngemeldetNachNeuinstallation]' passed (149.767 seconds).
+=== ReminderListUITests (2026-12-15 20:23:22) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (108.193 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (137.122 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' passed (161.116 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed (71.945 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (92.033 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== KarteLoeschenErinnerungUITests (2026-12-15 20:27:02) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.KarteLoeschenErinnerungUITests testKarteLoeschenNimmtGeplanteMitteilungWeg]' passed (160.103 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== LoeschenRueckfrageUITests (2026-12-15 20:41:34) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungLoeschenFragtNach]' passed (96.212 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut]' passed (64.031 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' passed (65.696 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testErinnerungLoeschenFragtNach]' passed (51.419 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testGelieferteGleichnamigeBehaeltLoeschen]' passed (62.937 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen]' passed (53.143 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen]' passed (65.367 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach]' passed (138.827 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testRueckfrageAbbrechenBehaeltElement]' passed (213.494 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== ReminderLieferungUITests (2026-12-15 21:41:30) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletedZazenLeavesNoPlannedRequest]' passed (121.714 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletingZazenInAppRemovesPlannedRequestWithoutRestart]' passed (113.125 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDiagShowsPlannedZazenRequest]' passed (73.664 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks]' passed (120.722 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' passed (119.737 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testItemUpdateChangesRealPendingRequest]' passed (120.272 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testKraftFolgewocheStehtNachErledigtInDerDiagnose]' passed (119.211 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' passed (323.318 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' passed (154.834 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testReactivationReplansAfterDayChange]' passed (107.293 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testRealSessionOfZazenCancelsTodaysNotificationAndSurvivesRestart]' passed (160.562 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusOwnDailyStayWithinSystemLimit]' passed (205.290 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusTenOwnDailyStayWithinSystemLimit]' passed (205.720 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget]' passed (116.578 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapKraftZuHauseReminderOpensProgram]' passed (107.134 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapSchlafCheckReminderOpensCard]' passed (103.887 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetBreathOpensThatBreath]' passed (104.052 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetCardOpensThatCard]' passed (103.881 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetMeditationOpensThatMeditation]' passed (104.161 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetWorkoutOpensThatProgram]' passed (111.584 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapZazen25ReminderOpensZazen25]' passed (179.018 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTextDifferenceShowsInDiagnosis]' passed (145.214 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTimeDifferenceShowsInDiagnosis]' passed (145.348 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWeekdaysDifferenceShowsInDiagnosis]' passed (145.740 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWennDannAnkerPlannedRequestInDiagnosis]' passed (73.016 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testYesterdayDoneDoesNotSuppressToday]' passed (102.073 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== Kettenprobe (2026-12-15 22:16:28) exit 0 ===
+Executed 5 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
