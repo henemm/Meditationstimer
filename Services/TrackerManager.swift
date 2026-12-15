@@ -34,12 +34,14 @@ final class TrackerManager {
     }
 
     /// #302: Speichert; bei Fehler `rollback()` und genau eine Zeile ohne Inhalt (kein Name, keine Notiz, keine Werte).
+    /// `beforeRollback` loest In-Memory-Beziehungen, die `rollback()` nicht auf jedem iOS-Stand zuruecksetzt.
     @discardableResult
-    private func persist(_ context: ModelContext, _ action: String) -> Bool {
+    private func persist(_ context: ModelContext, _ action: String, beforeRollback: () -> Void = {}) -> Bool {
         do {
             try saveContext(context)
             return true
         } catch {
+            beforeRollback()
             context.rollback()
             report("tracker save failed: \(action), rolled back (\(type(of: error)))")
             return false
@@ -105,7 +107,9 @@ final class TrackerManager {
         )
         context.insert(log)
         tracker.logs.append(log)
-        if save, !persist(context, "logEntry") { return log }   // #302: Folgen nur nach erfolgreichem Speichern
+        // #302: Folgen nur nach erfolgreichem Speichern. Log vor dem Rollback aus der Beziehung loesen:
+        // iOS 18-26 entfernt ihn sonst nicht aus `tracker.logs` (iOS 27 schon).
+        if save, !persist(context, "logEntry", beforeRollback: { tracker.logs.removeAll { $0 === log } }) { return log }
         if let followUps { followUps(tracker, log) } else { runFollowUps(for: tracker, log: log, dayAssignmentOverride: dayAssignmentOverride) }
         return log
     }

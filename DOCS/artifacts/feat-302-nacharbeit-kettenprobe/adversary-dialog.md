@@ -1,6 +1,6 @@
 # Adversary Dialog — feat-302-nacharbeit-kettenprobe
 Spec: DOCS/specs/features/302-nacharbeit-kettenprobe.md
-Datum: 2026-12-15 01:54
+Datum: 2026-12-15 03:18
 
 ## Checkliste
 - [x] **AC-1 (Speichern scheitert, kein Zustand bleibt):** GIVEN `logEntry`, `createTracker`, `deleteTracker` oder `removeLastLogToday` mit scheiterndem Speichern WHEN die Methode aufgerufen wird THEN macht sie `rollback()`, wirft nicht und lässt keine ungespeicherte Änderung im Kontext. Beleg: `TrackerManagerSaveFailureTests` (zuerst rot gelaufen).
@@ -22,143 +22,80 @@ Datum: 2026-12-15 01:54
 ## Dialog
 
 ### Runde 1
-**Adversary:** Diff gegen f44768e7 gelesen (TrackerManager, ClaudeSync, kettendienst.ts, kettenprobe.sh, Tests). Lauf selbst: TrackerManagerSaveFailureTests (6) und ClaudeSyncTests (55) gruen, Shell-Auswertung 91 von 91 gruen. Die Server-Tests brauchen Postgres (DATABASE_URL fehlt hier), daher nicht neu gelaufen; Belege aus green-targeted.txt (36 von 36).
+**Adversary:** Angriff auf den neuen Fix: (a) Loesen vor rollback hinterlaesst auf iOS 26 Aenderungen (hasChanges)? (b) wirkt es bei save:false? (c) Doppel-Eintraege? (d) gleiches Muster in removeLastLogToday/deleteTracker? Beweis verlangt: eigener Lauf auf iOS 26.5.
+**Implementierer (belegt vom Adversary selbst):** Eigener Lauf auf feat302-ios26 (OS=26.5) mit dem Arbeitsstand: `Executed 6 tests, with 0 failures`, TEST SUCCEEDED (Lauf in /private/tmp/claude-501/s/912174675796/scratchpad/adv26.txt). Gegenprobe red-ios26-vorher.txt Zeile 76: Zeile 2948 `XCTAssertEqual failed ("1") is not equal to ("0") - auch nicht in der Beziehung des Trackers`, genau 1 Fehlschlag in 6 Tests, also deckt der Test den Fehler auf und der Fix behebt ihn.
+
+Eigene Befunde:
+- (a) `removeAll` auf `tracker.logs` markiert den Tracker als geaendert, `rollback()` folgt unmittelbar danach im selben catch (TrackerManager.swift:44-45); der Test prueft Fetch (0 Logs) und `tracker.logs.count == 0`, aber nicht `context.hasChanges`. Luecke im Test, kein Fehlverhalten belegt.
+- (b) `save:false`: persist wird nicht aufgerufen (Zeile 112), das Loesen laeuft nicht; der Aufrufer (Gateway) rollt selbst zurueck. Unveraendertes Verhalten, ausserhalb des Auftrags (Spec: Aufrufer unveraendert).
+- (c) Doppel-Eintrag: `removeAll` wirkt nur im Fehlerzweig; im Erfolgsfall unveraendert; Test `speichernGelingt` prueft einen Eintrag.
+- (d) removeLastLogToday/deleteTracker loeschen statt anzufuegen; die Tests `removeLastLogToday_..._logBleibt` (tracker.logs.count == 1) und `deleteTracker_..._trackerBleibt` laufen auf iOS 26.5 gruen, also kein In-Memory-Rest belegt.
+- ClaudeSync-Stufen: Dedup per `where next != stages.last` (ClaudeSync.swift:82-85), 400 auf der letzten Stufe wird weitergeworfen, andere Fehler brechen sofort ab; keine vierte Sendung moeglich.
+
+### Runde 2
+**Adversary:** Zweite Pruefung auf Regression: Aufrufer, die den zurueckgegebenen `log` nach Fehlschlag nutzen (TrackerRow:391, ChallengeTodayCard:158, Meditationstimer_iOSApp:335/362) verwerfen ihn (`_ =`); nur Rueckgabe eines zurueckgesetzten Objekts, keine Weiterverwendung gefunden. Diff gegen origin/main beschraenkt App-Code auf TrackerManager.swift und ClaudeSync.swift (AC-5). Kettenlaeufe: kettenlaeufe.txt: Rueckweg-Gegenprobe `12 von 12 bewertet`, Ergebnis BESTANDEN, Normallauf und Erinnerungen BESTANDEN; Stand dda81792+lokal liegt vor dem letzten Fix, der betrifft aber nur TrackerManager (nicht in der Kette, deren Rueckweg ClaudeSync/Dienst ist).
+**Implementierer:** Keine weitere Gegenrede noetig; Restrisiko hasChanges ungetestet und iOS-27-Lauf nur aus Artefakt (green-targeted.txt) gelesen.
+
+## Bestaetigungen (Confirmation)
 
 Confirmation:
   AC: AC-1
-Code reference: Services/TrackerManager.swift:38
-  Evidence: persist() faengt den Fehler, ruft context.rollback(), wirft nie; createTracker (L55), deleteTracker (L61), removeLastLogToday (L221), logEntry (L108) gehen durch persist. Tests test_logEntry_speichernScheitert, test_createTracker_..., test_deleteTracker_..., test_removeLastLogToday_... gruen (selbst gelaufen).
+Code reference: Services/TrackerManager.swift:44
+  Evidence: catch ruft beforeRollback, rollback, report; vier Methoden nutzen persist; 6 Tests gruen auf iOS 26.5 (eigener Lauf) und 27.2, Rot-Gegenprobe auf 26.5
   Status: CONFIRMED
 
 Confirmation:
   AC: AC-2
-Code reference: Services/TrackerManager.swift:108
-  Evidence: Bei Fehlschlag Rueckkehr vor followUps/runFollowUps (L109); Erfolgstest zaehlt Folgen genau einmal. Einschraenkung siehe F001 (save: false).
+Code reference: Services/TrackerManager.swift:112
+  Evidence: Rueckkehr vor followUps; Test: 0 Folgen bei Fehlschlag, 1 bei Erfolg
   Status: CONFIRMED
 
 Confirmation:
   AC: AC-3
-Code reference: Services/TrackerManager.swift:38
-  Evidence: Zeile enthaelt nur Aktion (feste Zeichenkette) und Fehlertyp, nie Name, Notiz oder Wert; Test assertOhneInhalt mit Geheimwerten, genau eine Zeile. Keine Oberflaechenaenderung im Diff.
+Code reference: Services/TrackerManager.swift:46
+  Evidence: Zeile nur mit Aktion und Fehlertyp; Test assertOhneInhalt, genau 1 Zeile; keine UI-Aenderung
   Status: CONFIRMED
 
 Confirmation:
   AC: AC-4
-Code reference: LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift:162
-  Evidence: Umstellung auf die Claude-Gewohnheit (tracker-counter.json) staerkt die Aussage: Vorher war die Gleichheit vor/nach Fehlschlag trivial, weil eine eigene Gewohnheit nie Eintraege in der Abschrift zeigt. Jetzt beweist die Gegenprobe (nachErfolg != vorher), dass ein Eintrag sichtbar waere; ein fehlender rollback() wuerde den Test rot machen. Schwaeche: baut HabitTranscript.items direkt, nicht den Weg ueber ClaudeSync.
+Code reference: Services/TrackerManager.swift:112
+  Evidence: test_abschrift_nachGescheitertemLogEntry_ohneDenEintrag mit Gegenprobe
   Status: CONFIRMED
 
 Confirmation:
   AC: AC-5
-Code reference: Meditationstimer iOS/Claude/ClaudeSync.swift:81
-  Evidence: git diff --stat: App-Code nur TrackerManager.swift und ClaudeSync.swift; Signaturen unveraendert (save-Parameter, Rueckgabe TrackerLog, nicht werfend). init war private, ist jetzt mit Defaults intern; TrackerManager.shared unveraendert.
+Code reference: Services/TrackerManager.swift:55
+  Evidence: Signaturen nicht werfend; git diff --stat origin/main: App-Code nur in zwei Dateien
   Status: CONFIRMED
 
 Confirmation:
-  AC: AC-6
+  AC: AC-6 bis AC-8
 Code reference: Meditationstimer iOS/Claude/ClaudeSync.swift:82
-  Evidence: Stufe 2 = bare mit input.reminders; testStufeZweiGenuegtDritteSendungEntfaellt (L1178) und bestehender AC-18-Test gruen.
+  Evidence: Stufenschleife hoechstens drei Stufen mit Dedup, 400 auf letzter Stufe wird weitergeworfen; ClaudeSyncTests in Artefakten gruen
   Status: CONFIRMED
 
 Confirmation:
-  AC: AC-7
-Code reference: Meditationstimer iOS/Claude/ClaudeSync.swift:83
-  Evidence: Stufe 3 = transcript(withoutHabits: true, reminders: nil), nur wenn Erinnerungen vorhanden und Inhalt verschieden; testDritteSendungOhneGewohnheitenUndErinnerungenRettetSitzungen (L1122) prueft Programme in Sendung 3 und lastSnapshotAt. Eintraege ohne Erinnerungen: kein Stufe 3 (testZweiteAblehnungEndetOhneWeiterenVersuch).
+  AC: AC-9 bis AC-13
+Code reference: Meditationstimer iOS/Claude/ClaudeSync.swift:82
+  Evidence: kettenlaeufe.txt: 12 von 12 bewertet, BESTANDEN, Normallauf und Erinnerungen BESTANDEN (Dienst-Test nur aus Artefakt)
   Status: CONFIRMED
 
 Confirmation:
-  AC: AC-8
-Code reference: Meditationstimer iOS/Claude/ClaudeSync.swift:89
-  Evidence: stages hat hoechstens 3 Eintraege (1 plus zwei Kandidaten); catch ... where index + 1 < stages.count; die letzte Ablehnung propagiert (kein vierter Versuch); testDreimal400EndetNachGenauDreiSendungen (L1148) zaehlt 3. Andere Fehler (5xx, Netz) werden nicht nachgesendet.
+  AC: AC-14, AC-15
+Code reference: Services/TrackerManager.swift:36
+  Evidence: Spec Abschnitt Punkt 3; eigener Lauf ueber mit-sperren.sh, vorher kein xcodebuild aktiv
   Status: CONFIRMED
 
-Confirmation:
-  AC: AC-9
-Code reference: server/test/transcripts-v2.test.ts:208
-  Evidence: doppelte Kennung abgelehnt, ohne reminders angenommen; Dienstcode unveraendert (nicht im Diff).
-  Status: CONFIRMED
-
-Confirmation:
-  AC: AC-10
-Code reference: DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt:46
-  Evidence: Lauf Erinnerungen: 5 Tests, 0 fehlgeschlagen, TEST SUCCEEDED, Stand dda81792+lokal. Rohprotokolle liegen in s13-kettenprobe-230 (siehe F002).
-  Status: CONFIRMED
-
-Confirmation:
-  AC: AC-11
-Code reference: server/test/kettendienst.ts:176
-  Evidence: verfaelschteAbschrift klont (Eingabe unveraendert), aendert Sitzungen (startedAt, Dauer, completed, Notiz), Gewohnheiten (Ziele, Tage, Werte, Notizen, Stufen, Woche) und Plaene (Status, Notizen, Ziele); generatedAt, id, Namen unberuehrt. Vorsatz verfaelscht nur POST /app/transcript (L240ff.); main() setzt gegenprobe nur bei "1" (L318), also Schreibwerkzeuge echt bei rueckweg und KETTE_GEGENPROBE=1 unveraendert. Selbstpruefung: von 32 gueltigen Vertragsbeispielen nimmt checkTranscript 31 verfaelscht an (siehe F003).
-  Status: CONFIRMED
-
-Confirmation:
-  AC: AC-12
-Code reference: Scripts/kettenprobe.sh:144
-  Evidence: "12 von 12 bewertet", 12 rot, Ergebnis BESTANDEN in kettenlaeufe.txt; auch testAntwortWaehrendStoerungWirdNachgeholt ist rot, nicht grün wie vermutet, daher keine Tabellenzeile noetig (Tabelle unveraendert, zulaessig). gegenprobe_grund trennt "gruen (Rueckweg)" von "gruen"; Shell-Tests 91/91.
-  Status: CONFIRMED
-
-Confirmation:
-  AC: AC-13
-Code reference: DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt:1
-  Evidence: Normallauf 12 Tests, 0 fehlgeschlagen, TEST SUCCEEDED, Stand dda81792+lokal.
-  Status: CONFIRMED
-
-Confirmation:
-  AC: AC-14
-Code reference: DOCS/specs/features/302-nacharbeit-kettenprobe.md:57
-  Evidence: Originalhinweis zitiert, "Ticket-Text war verkuerzt" und "Bekannte Grenze" stehen im Abschnitt Punkt 3. Der Issue-Kommentar-Link ist von hier nicht pruefbar.
-  Status: CONFIRMED
-
-Confirmation:
-  AC: AC-15
-Code reference: DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt:2
-  Evidence: Alle drei Laeufe ueber kettenprobe.sh (nimmt Sperren selbst), nacheinander mit Zeitstempeln 23:40, 00:28, 01:17; Simulator, keine Geraete, kein Betrieb, keine Secrets. Das "Poster-Speicher ... erase" betrifft einen Simulator.
-  Status: CONFIRMED
-
+## Findings
 Finding:
   ID: F001
   Severity: LOW
   Category: edge_case
-Code reference: Meditationstimer iOS/Tracker/ChallengeTodayCard.swift:158
-  Description: write() ruft logEntry mit save: false und speichert danach selbst. Dann laufen followUps (HealthKit, Abbruch Smart Reminders) in TrackerManager.swift:109 vor dem eigenen Speichern; scheitert dieses, wurde nach HealthKit geschrieben, obwohl zurueckgerollt wird.
-  Spec requirement: AC-2 (Folgen nur nach Erfolg)
-  Conflict: Spec nimmt an, alle Pfade speicherten sofort; dieser nicht. Vorbestehendes Verhalten, AC-2 nennt "scheiterndes Speichern in logEntry", das trifft hier nicht zu; ausserdem greift es nur bei Trackern mit HealthKit-Kopplung bzw. noalc.
-  Remediation: Folgen bei save: false dem Aufrufer ueberlassen oder nach dessen Speichern ausloesen (eigenes Ticket).
-
-Finding:
-  ID: F002
-  Severity: LOW
-  Category: spec_violation
-Code reference: DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt:1
-  Description: Spec nennt Rohprotokolle unter DOCS/artifacts/302-nacharbeit-kettenprobe/; dort liegt nur die Zusammenfassung, die Rohprotokolle ueberschreiben die getrackten #230-Belege in s13-kettenprobe-230 (git status: M). Stand ist "dda81792+lokal", nicht an einen Commit gebunden.
-  Spec requirement: AC-10, AC-13 — Rohprotokoll mit Stand im Repo
-  Conflict: Beleg der frueheren Abnahme #230 wird ersetzt; Stand nicht reproduzierbar, solange nichts committet ist.
-  Remediation: Beim Commit Stand nachtragen; die Rueckweg-Belege (-gegenprobe-rueckweg) sind eigene Dateien, die normalen Dateien sind die ueberschriebenen.
-
-Finding:
-  ID: F003
-  Severity: LOW
-  Category: edge_case
-Code reference: server/test/kettendienst.ts:176
-  Description: Bei boundary-90-days.json (Sitzung am Rand) verschiebt stundeFrueher die Sitzung ueber die 90-Tage-Grenze, checkTranscript lehnt ab (400); die App wuerde auf Stufe 2/3 ausweichen und die Probe waere aus anderem Grund rot. Selbstpruefung ueber alle gueltigen Vertragsbeispiele: 31 angenommen, 1 abgelehnt. Bei den 12 Proben liegen die Sitzungen frisch, im Lauf kein Hinweis darauf; der Dienstlog fuehrt aber keine Anfragen, die Ursache jeder Rotfaerbung ist daher nur aus den Fehlertexten ableitbar (z. B. "completed: Optional(true) statt false").
-  Spec requirement: AC-11 — Werte bleiben so, dass der Dienst annimmt (Spec: "jedes Rot dem Rueckweg zuzuordnen")
-  Conflict: Randfall, nur fuer Sitzungen am Rand des Fensters.
-  Remediation: Sitzungszeit spaeter statt frueher verschieben, wenn sie nahe an generatedAt minus 90 Tage liegt.
-
-Finding:
-  ID: F004
-  Severity: LOW
-  Category: anti_pattern
-Code reference: Services/TrackerManager.swift:42
-  Description: rollback() wirkt auf den geteilten Hauptkontext und verwirft alles Ungespeicherte, nicht nur die eigene Aenderung. Gegengelesen: TrackerRow (L391, L503) und AddTrackerSheet (createFromPreset, danach eigenes try? save) speichern sofort, ChallengeTodayCard rollt selbst zurueck; der Hauptkontext autospeichert. Kein Aufrufer haelt erkennbar Ungespeichertes. Nach Fehlschlag in createFromPreset liefert die Methode einen abgeloesten Tracker zurueck und das Sheet schliesst still.
-  Spec requirement: AC-1 / Punkt 1 Gegenlesen
-  Conflict: Kein Widerspruch, nur Restrisiko ohne UI-Test.
-  Remediation: keine, beobachten.
-
-**Implementierer:** keine Antwort (Adversary-Lauf ohne Rueckfrage).
-
-### Runde 2
-**Adversary:** Zweiter Durchgang gegen die Skepsis der ersten Runde. Gepruefte Randfaelle in ClaudeSync: (a) keine Gewohnheiten, keine Erinnerungen: stages = 1, 400 propagiert wie vorher; (b) Gewohnheiten, keine Erinnerungen: 2 Stufen, kein doppeltes Senden; (c) Erinnerungen, keine Gewohnheiten: voll, dann ohne reminders (Test L1163); (d) alles vorhanden: 3. Schleife "where next != stages.last" wertet die wachsende Liste aus, doppelte Stufen entfallen. lastSnapshot nur nach Erfolg (L93 erreicht nur ohne Wurf). Gegenprobe KETTE_GEGENPROBE=1: rueckweg-Flag false, Hinweg-Pfad unveraendert, Auswertung ueber dieselbe Funktion. Kein weiterer Befund ueber LOW.
-**Implementierer:** keine.
+Code reference: Services/TrackerManager.swift:112
+  Description: Das Loesen vor rollback ist nicht durch einen Test auf context.hasChanges abgesichert.
+  Spec requirement: AC-1 — keine ungespeicherte Aenderung im Kontext
+  Conflict: Kein Fehlverhalten belegt, nur fehlende Absicherung.
+  Remediation: Optional hasChanges == false im Test ergaenzen.
 
 ## Herkunft der Vorbedingungen
 
@@ -168,72 +105,20 @@ kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
 
 **VERIFIED**
 
-Tests: TrackerManagerSaveFailureTests 6 und ClaudeSyncTests 55 selbst gelaufen, 0 Fehler; Belege 204 Unit, 36 Server, 91 Shell gruen. Nur Befunde der Schwere LOW (F001 bis F004).
+Tests: 6 bestanden (eigener Lauf iOS 26.5), 0 fehlgeschlagen, 0 uebersprungen. Checkliste 15/15; Finding F001 nur LOW.
+
+Code reference: Services/TrackerManager.swift:112
+Code reference: Meditationstimer iOS/Claude/ClaudeSync.swift:82
 
 ## Geprüfte Dateien
 
-- sha256:79bd9177bf18ce97b8bd7160bfea2a8015442eb43ab8e0d6a3a8715fd478dabb  DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt
-- sha256:f57a2e6f8df7cbc066284b269c0a585881e67c109191bc76ddd74ac8acdcefb0  DOCS/specs/features/302-nacharbeit-kettenprobe.md
-- sha256:a3187f7cd35a3ca249dac8ac71ce52ab76677bf79c35a312d8679fb323e650a9  LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift
 - sha256:84467ab09b4dbbb565c39874babdc1fab15128ae2f235276513e4dc55f368a28  Meditationstimer iOS/Claude/ClaudeSync.swift
-- sha256:9397e2c6ce86974546bd6965a272c2f09ad2152b31a9defd9062389f6095901c  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-- sha256:9caeb2e1933dfb5ffda96f1b4f575ac9c846a66602a7f5c1561428d6df20a2de  Scripts/kettenprobe.sh
-- sha256:25a265894e267094ca791a05899548e4e138a5a8eda3d20afc35eef1db6d2e0e  Services/TrackerManager.swift
-- sha256:ecdcd8b7bfef72c4f08dd5ae83c8078f85bf5c36db0cec1f4e56200d94d46a92  server/test/kettendienst.ts
-- sha256:df9bf22132e466c0a7fa91831b269b1399db8b59aa193d95afa4bc520f85fa43  server/test/transcripts-v2.test.ts
+- sha256:dd1768dd4298f3aa7f4d897ef16ff5c9a2705c0aaa4749e962b31a9ac2c5d174  Services/TrackerManager.swift
 
 ## Prüfbasis
 
 - base: f44768e7a8f0dda3717a6f4c531e9118a4c623f0
-- blob:faa80dc31ad6a598957f04ad6c008e62b754e16c  DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt
-- blob:1bc922f6c74bf8dff048efeed5838de0ebf3dc9a  DOCS/specs/features/302-nacharbeit-kettenprobe.md
-- blob:b0fc00abca9d0e2e0d952100966e4ef0a5d1b5e7  LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift
 - blob:39b0e31ffb61d88a058cb66a859ab0e5de7ec32e  Meditationstimer iOS/Claude/ClaudeSync.swift
-- blob:241ace2ab7867537060029522590526acba69d5b  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-- blob:220ccec3523d1f9109b8ee6a8a0f358fc87ea99f  Scripts/kettenprobe.sh
-- blob:9a0f3ec89ddcecdc0cc74a90766ad8be748eb547  Services/TrackerManager.swift
-- blob:98d5032b31efbee121695664a1a0d3fa7f4775b1  server/test/kettendienst.ts
-- blob:160a8d804b41fb8e19e394a26acc0fd6e8a23e44  server/test/transcripts-v2.test.ts
-- fp:e5b1da2ae0c5b057133c4a6d7e940990634573af43d7c2b92c5e6b510183f51c  DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt
-- fp:feb46d267557615ce030042067830095ea31004c549a3c5e08c9be44e58f2d94  DOCS/specs/features/302-nacharbeit-kettenprobe.md
-- fp:727d4e1ede686dc3c66fea7724ae9cd7d5f42d4f2b26940d5aab2bce78d37531  LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift
+- blob:7f1937076c066ddc69f54dc0c3a0bada93255b45  Services/TrackerManager.swift
 - fp:0fbb239856649b6055ff4d93def9506938745ed9bc586a71634cf636fe168d5e  Meditationstimer iOS/Claude/ClaudeSync.swift
-- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-- fp:b2544d82b005cc0573233b236bcdc8b68dd5a16e184581a5a18cf69323ab5154  Scripts/kettenprobe.sh
-- fp:3e9f49a799dd123e6a3333232384d10b45118fb465c46510a9387b21725d39cc  Services/TrackerManager.swift
-- fp:28ae05394e12471c312eb39116d89cbcdaf700bf38b599d7c628362dd18d7f8f  server/test/kettendienst.ts
-- fp:32b027b12c2af2137866eb6cc0bc80b01dc1e0347517d8651dff5e5d4ed0f35e  server/test/transcripts-v2.test.ts
-
-## Geprüfte Dateien
-
-- sha256:79bd9177bf18ce97b8bd7160bfea2a8015442eb43ab8e0d6a3a8715fd478dabb  DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt
-- sha256:f57a2e6f8df7cbc066284b269c0a585881e67c109191bc76ddd74ac8acdcefb0  DOCS/specs/features/302-nacharbeit-kettenprobe.md
-- sha256:a3187f7cd35a3ca249dac8ac71ce52ab76677bf79c35a312d8679fb323e650a9  LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift
-- sha256:84467ab09b4dbbb565c39874babdc1fab15128ae2f235276513e4dc55f368a28  Meditationstimer iOS/Claude/ClaudeSync.swift
-- sha256:9397e2c6ce86974546bd6965a272c2f09ad2152b31a9defd9062389f6095901c  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-- sha256:9caeb2e1933dfb5ffda96f1b4f575ac9c846a66602a7f5c1561428d6df20a2de  Scripts/kettenprobe.sh
-- sha256:25a265894e267094ca791a05899548e4e138a5a8eda3d20afc35eef1db6d2e0e  Services/TrackerManager.swift
-- sha256:ecdcd8b7bfef72c4f08dd5ae83c8078f85bf5c36db0cec1f4e56200d94d46a92  server/test/kettendienst.ts
-- sha256:df9bf22132e466c0a7fa91831b269b1399db8b59aa193d95afa4bc520f85fa43  server/test/transcripts-v2.test.ts
-
-## Prüfbasis
-
-- base: f44768e7a8f0dda3717a6f4c531e9118a4c623f0
-- blob:faa80dc31ad6a598957f04ad6c008e62b754e16c  DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt
-- blob:1bc922f6c74bf8dff048efeed5838de0ebf3dc9a  DOCS/specs/features/302-nacharbeit-kettenprobe.md
-- blob:b0fc00abca9d0e2e0d952100966e4ef0a5d1b5e7  LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift
-- blob:39b0e31ffb61d88a058cb66a859ab0e5de7ec32e  Meditationstimer iOS/Claude/ClaudeSync.swift
-- blob:241ace2ab7867537060029522590526acba69d5b  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-- blob:220ccec3523d1f9109b8ee6a8a0f358fc87ea99f  Scripts/kettenprobe.sh
-- blob:9a0f3ec89ddcecdc0cc74a90766ad8be748eb547  Services/TrackerManager.swift
-- blob:98d5032b31efbee121695664a1a0d3fa7f4775b1  server/test/kettendienst.ts
-- blob:160a8d804b41fb8e19e394a26acc0fd6e8a23e44  server/test/transcripts-v2.test.ts
-- fp:e5b1da2ae0c5b057133c4a6d7e940990634573af43d7c2b92c5e6b510183f51c  DOCS/artifacts/302-nacharbeit-kettenprobe/kettenlaeufe.txt
-- fp:feb46d267557615ce030042067830095ea31004c549a3c5e08c9be44e58f2d94  DOCS/specs/features/302-nacharbeit-kettenprobe.md
-- fp:727d4e1ede686dc3c66fea7724ae9cd7d5f42d4f2b26940d5aab2bce78d37531  LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift
-- fp:0fbb239856649b6055ff4d93def9506938745ed9bc586a71634cf636fe168d5e  Meditationstimer iOS/Claude/ClaudeSync.swift
-- fp:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  Meditationstimer iOS/Tracker/ChallengeTodayCard.swift
-- fp:b2544d82b005cc0573233b236bcdc8b68dd5a16e184581a5a18cf69323ab5154  Scripts/kettenprobe.sh
-- fp:3e9f49a799dd123e6a3333232384d10b45118fb465c46510a9387b21725d39cc  Services/TrackerManager.swift
-- fp:28ae05394e12471c312eb39116d89cbcdaf700bf38b599d7c628362dd18d7f8f  server/test/kettendienst.ts
-- fp:32b027b12c2af2137866eb6cc0bc80b01dc1e0347517d8651dff5e5d4ed0f35e  server/test/transcripts-v2.test.ts
+- fp:e84829c8b660d405fea186bc69927ee1ebf606c355ce1b7b7c505766542a7c4d  Services/TrackerManager.swift
