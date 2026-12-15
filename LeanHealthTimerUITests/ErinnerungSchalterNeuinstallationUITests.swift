@@ -2,7 +2,7 @@
 //  ErinnerungSchalterNeuinstallationUITests.swift
 //  LeanHealthTimerUITests
 //
-//  TDD RED #285: Erinnerungs-Schalter nach Neuinstallation (AC-1 bis AC-4, AC-6, AC-7).
+//  TDD RED #285: Erinnerungs-Schalter nach Neuinstallation (AC-1 bis AC-4, AC-6, AC-7, AC-11).
 //  Spec: DOCS/specs/bugfix/erinnerung-schalter-neuinstallation.md (Test Plan, UI).
 //  Aufruf (nur auf frischem Simulator, jede Methode einzeln, weil ein Lauf = ein geleerter Simulator):
 //    Scripts/uitest-neuer-simulator.sh ErinnerungSchalterNeuinstallationUITests/<Methode>
@@ -117,6 +117,23 @@ final class ErinnerungSchalterNeuinstallationUITests: XCTestCase {
         XCTAssertTrue(waitValue(toggle, "1"), "Schalter bleibt nach Erlauben nicht an (AC-2)")
     }
 
+    /// Verhalten (AC-11): Schalter ist gespeichert an (z. B. Wiederherstellung auf neuem iPhone), das Mitteilungsrecht
+    /// wurde aber nie erfragt: Beim Oeffnen der Erinnerungsseite erscheint die Systemfrage von selbst, ohne Tipp auf den
+    /// Schalter. Nach "Erlauben" bleibt der Schalter an und die Liste ist sichtbar.
+    /// Das Startargument `-smartRemindersEnabled YES` ueberlagert UserDefaults und stellt "gespeichert an" nach.
+    func testGespeichertAnOhneRechtFragtBeimOeffnen() throws {
+        launch(["uitest-reset-store", "-smartRemindersEnabled", "YES"])
+        startAndDenyHealth()
+        openSmartReminders()
+        // Bewusst kein Tipp auf den Schalter: die Frage muss von selbst kommen (AC-11).
+        answerNotificationQuestion(allow: true)
+        XCTAssertTrue(waitValue(toggle, "1"), "Schalter bleibt nach Erlauben nicht an (AC-11)")
+        let listTitle = UITestCatalog.text("Reminders")
+        let listHeader = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", listTitle)).firstMatch
+        for _ in 0..<4 where !listHeader.exists { app.swipeUp() }
+        XCTAssertTrue(listHeader.waitForExistence(timeout: 10), "Liste der Erinnerungen '\(listTitle)' fehlt nach Erlauben (AC-11)")
+    }
+
     /// Verhalten (AC-4): "Nicht erlauben" in der Systemfrage schaltet den Schalter wieder aus.
     func testAblehnenSchaltetAus() throws {
         launch(["uitest-reset-store"])
@@ -154,6 +171,26 @@ final class ErinnerungSchalterNeuinstallationUITests: XCTestCase {
         let banner = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", title)).firstMatch
         for _ in 0..<4 where !banner.exists { app.swipeUp() }
         XCTAssertTrue(banner.waitForExistence(timeout: 10), "Hinweis-Banner '\(title)' fehlt (AC-6)")
+
+        // AC-3 (Vordergrund): App in den Hintergrund und zurueck; Schalter bleibt an, auch nach der asynchronen Neupruefung.
+        XCUIDevice.shared.press(.home)
+        let imHintergrund = NSPredicate(format: "state == %d OR state == %d",
+                                        XCUIApplication.State.runningBackground.rawValue,
+                                        XCUIApplication.State.runningBackgroundSuspended.rawValue)
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: imHintergrund, object: app)], timeout: 15),
+                       .completed, "App geht nicht in den Hintergrund (AC-3, Vordergrund)")
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15), "App kommt nicht in den Vordergrund (AC-3, Vordergrund)")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 15), "Schalter fehlt nach Rueckkehr (AC-3, Vordergrund)")
+        for _ in 0..<6 where !toggle.isHittable { app.swipeDown() }
+        XCTAssertEqual(toggle.value as? String, "1", "Schalter nicht mehr an nach Rueckkehr (AC-3, Vordergrund)")
+        let faelltAus = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "0"), object: toggle)
+        faelltAus.isInverted = true
+        XCTAssertEqual(XCTWaiter().wait(for: [faelltAus], timeout: 5), .completed,
+                       "Schalter geht nach der Neupruefung aus (AC-3, Vordergrund)")
+        let kopf = app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", listTitle)).firstMatch
+        for _ in 0..<4 where !kopf.exists { app.swipeUp() }
+        XCTAssertTrue(kopf.waitForExistence(timeout: 10), "Liste der Erinnerungen fehlt nach Rueckkehr (AC-3, Vordergrund)")
     }
 
     /// Verhalten (AC-7): Claude-Erinnerung ist nach Neuinstallation beim System angemeldet. Ablauf wie im Test Plan:

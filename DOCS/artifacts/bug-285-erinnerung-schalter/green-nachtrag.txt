@@ -1,0 +1,21 @@
+Nachtrag zur unabhaengigen Pruefung: F001 (Vordergrund), F005 (uebrige Klassen). App-Code unveraendert seit 9bc284d2.
+=== testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 19:27:17) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 132.916 (132.919) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 132.916 (132.920) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' passed (132.916 seconds).
+=== KarteLoeschenErinnerungUITests (2026-12-15 19:30:56) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.KarteLoeschenErinnerungUITests testKarteLoeschenNimmtGeplanteMitteilungWeg]' passed (160.577 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== LoeschenRueckfrageUITests (2026-12-15 19:45:14) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungLoeschenFragtNach]' passed (94.405 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testAtemuebungRueckfrageWortlaut]' passed (63.515 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testDeleteDeliveredZazenReminderRemovesItAndNotification]' passed (68.457 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testErinnerungLoeschenFragtNach]' passed (57.861 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testGelieferteGleichnamigeBehaeltLoeschen]' passed (61.487 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgelieferteAtemuebungOhneLoeschen]' passed (50.952 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testMitgeliefertesProgrammOhneLoeschen]' passed (58.741 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testProgrammLoeschenFragtNach]' passed (128.093 seconds).
+Test Case '-[LeanHealthTimerUITests.LoeschenRueckfrageUITests testRueckfrageAbbrechenBehaeltElement]' passed (208.139 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN

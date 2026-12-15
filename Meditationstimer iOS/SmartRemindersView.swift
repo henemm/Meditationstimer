@@ -176,7 +176,12 @@ struct SmartRemindersView: View {
         } message: { _ in Text("Das lässt sich nicht rückgängig machen.") }
         .onAppear {
             loadReminders()
-            checkAllPermissions()
+            // AC-11 (#285): gespeichert an, Recht nie erfragt → hier fragen. wasOn von vor der Prüfung: Umschalten fragt selbst.
+            let wasOn = smartRemindersEnabled && !listUnlockedForUITest
+            Task {
+                let access = await refreshPermissions()
+                if wasOn && smartRemindersEnabled && access == .askable { requestNotificationPermissions() }
+            }
         }
         .onChange(of: scenePhase) { _, newPhase in
             // User kommt aus Settings zurück → Permissions neu prüfen
@@ -261,7 +266,8 @@ struct SmartRemindersView: View {
         Task { await refreshPermissions() }
     }
 
-    private func refreshPermissions() async {
+    @discardableResult
+    private func refreshPermissions() async -> NotificationAccess.Status {
         // 1. Notifications
         let notificationSettings = await UNUserNotificationCenter.current().notificationSettings()
         let access = NotificationAccess.evaluate(notificationSettings.authorizationStatus)
@@ -290,6 +296,7 @@ struct SmartRemindersView: View {
                 smartRemindersEnabled = false
             }
         }
+        return access
     }
 
     /// Mitteilungen (Frage nur bei notDetermined) und Health getrennt anfragen; danach immer Neuprüfung und Neuplanung.

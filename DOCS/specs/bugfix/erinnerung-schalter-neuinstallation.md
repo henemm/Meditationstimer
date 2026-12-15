@@ -109,6 +109,11 @@ Alle Änderungen in `SmartRemindersView.swift`:
   `.provisional`, `.ephemeral` aufgerufen wird, Then liefert sie `askable`, `denied`, `granted`, `granted`, `granted`.
 - **AC-10:** Given die bestehenden UI-Tests mit `uitest-reminders-list` und `uitest-notifications-diag`, When sie nach
   dem Fix laufen, Then bleiben sie grün und unverändert gültig.
+- **AC-11 (Nachtrag 2026-12-15, Befund F006 der unabhängigen Prüfung):** Given der Schalter ist gespeichert an, aber das
+  Mitteilungsrecht ist `notDetermined` (z. B. Einstellungen aus einer Sicherung auf einem neuen iPhone), When die
+  Erinnerungsansicht geöffnet wird, Then stellt sie die Systemfrage für Mitteilungen selbst (gleicher Ablauf wie beim
+  Einschalten); nach „Erlauben“ bleibt der Schalter an und die Liste „Reminders“ ist sichtbar. Beim bloßen Neuprüfen
+  (Rückkehr in den Vordergrund) wird nicht gefragt, und bei `notDetermined` wird nie zwangsweise ausgeschaltet.
 
 ## Test Plan
 
@@ -185,3 +190,4 @@ Jeder Lauf gilt nur mit `Executed N tests`, N >= 1. Danach die App im Simulator 
 ## Changelog
 
 - 2026-12-14: Initial spec created (PO-Entscheidung Variante A, Issue #285)
+- 2026-12-15: AC-11 ergänzt (Schalter gespeichert an, Mitteilungsrecht noch nie erfragt); vorher nicht geregelter Randfall
