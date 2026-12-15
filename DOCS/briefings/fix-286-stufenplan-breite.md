@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/bugfix/fix-286-stufenplan-breite.md
+spec_sha256: 59d9d72298572134e01c2ade78d15096f6ba966f200be424b0a2b9f2b9c09945
+spec_frozen_sha256: 354cf59ab3c2b7b34041a1b6c59025572aa547fedf78768990af3451e475ee56
+---
+
 # PO-Briefing: fix-286-stufenplan-breite
 
 - **Spec:** DOCS/specs/bugfix/fix-286-stufenplan-breite.md
