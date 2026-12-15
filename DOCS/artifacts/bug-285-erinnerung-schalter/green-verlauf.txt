@@ -1,0 +1,151 @@
+=== UNIT NotificationAccessTests + NotificationAccessRequestAllTests (Lauf 2026-12-14 23:19) ===
+Test Suite 'Selected tests' started at 2026-12-14 23:20:40.701.
+Test Suite 'LeanHealthTimerTests.xctest' started at 2026-12-14 23:20:40.702.
+Test Suite 'NotificationAccessRequestAllTests' started at 2026-12-14 23:20:40.702.
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_ablehnung_health_recheck_reschedule_laufenTrotzdem]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_ablehnung_health_recheck_reschedule_laufenTrotzdem]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_beideScheitern_recheckUndRescheduleLaufenTrotzdem]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_beideScheitern_recheckUndRescheduleLaufenTrotzdem]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_healthWirft_recheckUndRescheduleLaufenTrotzdem]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_healthWirft_recheckUndRescheduleLaufenTrotzdem]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_mitteilungenWerfen_restLaeuftTrotzdem]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_mitteilungenWerfen_restLaeuftTrotzdem]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_zusage_alleVierInReihenfolge]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessRequestAllTests test_zusage_alleVierInReihenfolge]' passed (0.001 seconds).
+Test Suite 'NotificationAccessRequestAllTests' passed at 2026-12-14 23:20:40.728.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.014 (0.026) seconds
+Test Suite 'NotificationAccessTests' started at 2026-12-14 23:20:40.728.
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_evaluate_tabelle]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_evaluate_tabelle]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_nurDeniedErzwingtAusschalten]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_nurDeniedErzwingtAusschalten]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_nurNotDeterminedFragt]' started.
+Test Case '-[LeanHealthTimerTests.NotificationAccessTests test_nurNotDeterminedFragt]' passed (0.001 seconds).
+Test Suite 'NotificationAccessTests' passed at 2026-12-14 23:20:40.740.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.012) seconds
+Test Suite 'LeanHealthTimerTests.xctest' passed at 2026-12-14 23:20:40.740.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.016 (0.039) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 23:20:40.740.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.016 (0.039) seconds
+** TEST SUCCEEDED **
+=== UI-Tests und AC-10: NICHT GELAUFEN (2026-12-15 03:51 bis 04:09), kein Ergebnis ===
+Alle 6 Aufrufe Exit 1, kein 'Executed N tests': Xcode 27.3 (27C47) neu installiert, Erststart-Komponenten fehlen.
+CoreSimulator is out of date. Current version (1174.21.0) is older than build version (1215.3.0).
+xcodebuild: error: Unable to find a device matching the provided destination specifier
+Nicht gelaufen: ErinnerungSchalterNeuinstallationUITests (4 Methoden), ReminderListUITests, ReminderLieferungUITests
+=== UI testSchalterFreiUndFrageErscheint (2026-12-15 10:05:38) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 72.089 (72.097) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 72.089 (72.101) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 72.089 (72.102) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:103: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testSchalterFreiUndFrageErscheint] : XCTAssertTrue failed - Systemfrage fuer Mitteilungen erscheint nicht
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testSchalterFreiUndFrageErscheint]' failed (72.089 seconds).
+=== UI testAblehnenSchaltetAus (2026-12-15 10:09:51) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 77.613 (77.628) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 77.613 (77.631) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 77.613 (77.633) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:113: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testAblehnenSchaltetAus] : XCTAssertTrue failed - Systemfrage fuer Mitteilungen erscheint nicht
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testAblehnenSchaltetAus]' failed (77.613 seconds).
+=== UI testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 10:14:09) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 75.903 (75.925) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 75.903 (75.929) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:124: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis] : XCTAssertTrue failed - Systemfrage fuer Mitteilungen erscheint nicht
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' failed (75.903 seconds).
+=== UI testClaudeErinnerungAngemeldetNachNeuinstallation (2026-12-15 10:18:27) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 76.321 (76.338) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 76.321 (76.342) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 76.321 (76.346) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:153: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testClaudeErinnerungAngemeldetNachNeuinstallation] : XCTAssertTrue failed - Systemfrage fuer Mitteilungen erscheint nicht
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testClaudeErinnerungAngemeldetNachNeuinstallation]' failed (76.321 seconds).
+=== AC-10 ReminderListUITests (2026-12-15 10:30:39) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testChangeKindInEditorDropsOldTarget]' passed (116.483 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testDeleteOwnReminderStillWorks]' passed (154.409 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testEditTimeAndDaysStillWorks]' passed (168.536 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListeTrotzFehlenderRechteSichtbar]' passed (74.805 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderListUITests testListHasNoAddButtonAndNoTargetPicker]' passed (102.804 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+=== AC-10 ReminderLieferungUITests (2026-12-15 11:31:29) exit 0 ===
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletedZazenLeavesNoPlannedRequest]' passed (124.304 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletingZazenInAppRemovesPlannedRequestWithoutRestart]' passed (116.353 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDiagShowsPlannedZazenRequest]' passed (74.701 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks]' passed (120.225 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' passed (121.951 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testItemUpdateChangesRealPendingRequest]' passed (119.876 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testKraftFolgewocheStehtNachErledigtInDerDiagnose]' passed (121.892 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' passed (323.761 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' passed (155.893 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testReactivationReplansAfterDayChange]' passed (110.648 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testRealSessionOfZazenCancelsTodaysNotificationAndSurvivesRestart]' passed (168.493 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusOwnDailyStayWithinSystemLimit]' passed (258.397 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusTenOwnDailyStayWithinSystemLimit]' passed (210.221 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget]' passed (126.795 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapKraftZuHauseReminderOpensProgram]' passed (102.875 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapSchlafCheckReminderOpensCard]' passed (96.169 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetBreathOpensThatBreath]' passed (101.731 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetCardOpensThatCard]' passed (96.013 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetMeditationOpensThatMeditation]' passed (98.136 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetWorkoutOpensThatProgram]' passed (106.091 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapZazen25ReminderOpensZazen25]' passed (171.403 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTextDifferenceShowsInDiagnosis]' passed (142.963 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTimeDifferenceShowsInDiagnosis]' passed (135.426 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWeekdaysDifferenceShowsInDiagnosis]' passed (140.989 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWennDannAnkerPlannedRequestInDiagnosis]' passed (75.864 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testYesterdayDoneDoesNotSuppressToday]' passed (98.095 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+
+=== Hinweis: Die vier UI-Laeufe oben (10:05-10:18) scheiterten an einem Testfehler: Tipp traf die Zeilenmitte statt des Schalters (Video). Helfer korrigiert, Wiederholung folgt. ===
+=== UI testSchalterFreiUndFrageErscheint (2026-12-15 13:29:43) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.371 (75.386) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.371 (75.392) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.371 (75.394) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testSchalterFreiUndFrageErscheint]' passed (75.371 seconds).
+=== UI testAblehnenSchaltetAus (2026-12-15 13:33:46) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 76.600 (76.602) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 76.600 (76.606) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 76.600 (76.608) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:116: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testAblehnenSchaltetAus] : XCTAssertTrue failed - Schalter geht nach Ablehnen nicht aus (AC-4)
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testAblehnenSchaltetAus]' failed (76.600 seconds).
+=== UI testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 13:37:37) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 94.848 (94.851) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 94.848 (94.852) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 94.848 (94.856) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:60: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis] : XCTAssertTrue failed - Zeile settings.smartReminders fehlt
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' failed (94.848 seconds).
+=== UI testClaudeErinnerungAngemeldetNachNeuinstallation (2026-12-15 13:41:55) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 126.157 (126.166) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 126.157 (126.172) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 126.157 (126.178) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testClaudeErinnerungAngemeldetNachNeuinstallation]' passed (126.157 seconds).
+
+=== Hinweis: Lauf 13:29-13:41: 2 gruen, 2 rot, weil der Test das Health-Blatt nach der Mitteilungsfrage (AC-8) nicht beantwortete (Video). Helfer ergaenzt, alle vier werden wiederholt. ===
+=== UI testSchalterFreiUndFrageErscheint (2026-12-15 13:49:39) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 134.780 (134.790) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 134.780 (134.796) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 134.780 (134.797) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testSchalterFreiUndFrageErscheint]' passed (134.780 seconds).
+=== UI testAblehnenSchaltetAus (2026-12-15 13:54:41) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 122.821 (122.833) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 122.821 (122.845) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 122.821 (122.848) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testAblehnenSchaltetAus]' passed (122.821 seconds).
+=== UI testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 13:59:57) exit 1 ===
+	 Executed 1 test, with 1 failure (0 unexpected) in 159.595 (159.621) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 159.595 (159.629) seconds
+	 Executed 1 test, with 1 failure (0 unexpected) in 159.595 (159.630) seconds
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-285/LeanHealthTimerUITests/ErinnerungSchalterNeuinstallationUITests.swift:60: error: -[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis] : XCTAssertTrue failed - Zeile settings.smartReminders fehlt
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' failed (159.595 seconds).
+=== UI testClaudeErinnerungAngemeldetNachNeuinstallation (2026-12-15 14:05:45) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 173.936 (173.956) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 173.936 (173.960) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 173.936 (173.961) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testClaudeErinnerungAngemeldetNachNeuinstallation]' passed (173.936 seconds).
+
+=== Hinweis: Lauf 13:49-14:05: 3 gruen; testHealthAbgelehnt rot, weil der Test beim Neuoeffnen das Einstellungs-Blatt schloss (Video). Test korrigiert und um Listenpruefung (AC-3) ergaenzt, Wiederholung nur dieser Methode (Ablauf der anderen drei unveraendert). ===
+=== UI testHealthAbgelehntSchalterBleibtAnMitHinweis (2026-12-15 16:22:08) exit 0 ===
+	 Executed 1 test, with 0 failures (0 unexpected) in 126.506 (126.518) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 126.506 (126.519) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 126.506 (126.523) seconds
+Test Case '-[LeanHealthTimerUITests.ErinnerungSchalterNeuinstallationUITests testHealthAbgelehntSchalterBleibtAnMitHinweis]' passed (126.506 seconds).
+
+=== ERGEBNIS Endstand: 8 Unit-Tests, 4 neue UI-Tests, 5 ReminderListUITests, 26 ReminderLieferungUITests bestanden ===
