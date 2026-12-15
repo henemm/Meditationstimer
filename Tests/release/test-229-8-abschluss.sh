@@ -42,8 +42,8 @@
 #          öffnet) liegt <Protokollordner>/ui-<Klasse>-endstand.txt; der Commit der Stand-Zeile hat 9a24db22 (#311,
 #          Startgong) als Vorfahren (git merge-base --is-ancestor; unbekannter Commit = rot); kein „WACKLIG“; eine
 #          Ergebniszeile mit N >= 1 („Executed N tests, with [K tests skipped and ]M failures“ oder kettenprobe.sh
-#          „Executed N tests, K übersprungen, M fehlgeschlagen“; es zählt die letzte); bei M > 0 nennt eine Zeile der
-#          Klasse im Dokument den Verbleib wie (ui). Der Dateiname kommt im Dokument vor (Abschnitt 5; Nachtrag AC-4/AC-5).
+#          „Executed N tests, K übersprungen, M fehlgeschlagen“; es zählt die letzte); bei M > 0 nennt die Zeile
+#          der Klasse mit genau diesem Protokollpfad den Verbleib wie (ui); Zeilen älterer Läufe zählen nicht. Der Dateiname kommt im Dokument vor (Abschnitt 5; Nachtrag AC-4/AC-5).
 #   (doppel) Keine Tabellenzeile mit einer Zelle `erfüllt` enthält „Beleg fehlt“; die Zeile „**Kurzfazit:** …“ nennt
 #          „<X> von 51 ACs sind erfüllt“ mit X = Zahl der AC-Zeilen mit Stand `erfüllt` (Nachtrag AC-6).
 #
@@ -281,6 +281,8 @@ for k in mit_tests:
         check(ok, f"UI {k}: {r[1]}", "; ".join(why))
 
 # (endstand) Meditations-UI am Stand nach #311 (Nachtrag AC-4/AC-5)
+def pfad_dok(name):
+    return f"DOCS/artifacts/feat-229-runde8-gesamtabschluss/{name}"
 for k in KLASSEN_ENDSTAND:
     name = f"ui-{k}-endstand.txt"
     pfad = os.path.join(PROT, name)
@@ -301,9 +303,9 @@ for k in KLASSEN_ENDSTAND:
     n, m = int(g.group(1)), int(g.group(2) if g.group(2) is not None else g.group(3))
     ok, why = n >= 1, ([] if n >= 1 else ["N < 1"])
     if m > 0:
-        zeilen = [r for r in R if r and r[0] == k]
+        zeilen = [r for r in R if r and r[0] == k and any(c.strip("`") == pfad_dok(name) for c in r[1:])]   # nur die Zeile dieses Laufs
         if not any(verbleib_ok(c)[0] for r in zeilen for c in r[1:]):
-            ok = False; why.append(f"{m} Fehler ohne Verbleib in einer Zeile „| {k} | …“ (Issue #N oder behoben: <Pfad>)")
+            ok = False; why.append(f"{m} Fehler ohne Verbleib in der Zeile „| {k} | … | …/{name} | …“ (Issue #N oder behoben: <Pfad>)")
     check(ok, f"Endstand {k}: Executed {n} tests, {m} Fehler", "; ".join(why))
 
 finish()
