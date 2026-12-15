@@ -45,3 +45,4 @@ Läuft auf „Heute“ ein Plan über 30 Tage, ragt die Reihe der Tagespunkte re
 - **Umfang:** eine App-Datei, geschätzt ±25 Zeilen; UI-Test mit geliefertem 30-Tage-Plan, dazu 90 Tage. Prüfwert `challengeDots` bleibt. Keine ADR betroffen. Risiko niedrig.
 - **Voraussetzung für die Testphase:** henemm-infra#725 (Xcode-Systemkomponenten).
 - **Entwurf:** `DOCS/artifacts/fix-286-stufenplan-breite/entwurf.html`, Bilder im Issue. Offen: Wahl A oder B durch den PO.
+- **PO-Entscheidung 2026-12-15 (über den Tech Lead, Kommentar am Issue):** Variante A, mehrere Zeilen, 15 Tage je Zeile, Punkte wie bisher. Kein getipptes Freigabewort; spätere Freigaben am Issue ablegen und warten.
