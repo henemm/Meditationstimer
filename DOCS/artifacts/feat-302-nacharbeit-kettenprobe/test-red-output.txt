@@ -1,0 +1,35 @@
+# #302 TDD RED — 2026-12-14 23:26:13 CET
+## Teil A (Kompilierlücke: Schnittstelle fehlt)
+=== Stand 9e526695 2026-12-14 23:14:58 CET ===
+    |                                                   `- error: cannot infer type of closure parameter 'context' without a type annotation
+    |                           `- error: argument passed to call that takes no arguments
+    |             `- error: 'TrackerManager' initializer is inaccessible due to 'private' protection level
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift:26:13: error: 'TrackerManager' initializer is inaccessible due to 'private' protection level
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift:26:27: error: argument passed to call that takes no arguments
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/TrackerManagerSaveFailureTests.swift:26:51: error: cannot infer type of closure parameter 'context' without a type annotation
+} (error = Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={SimCallingSelector=launchApplicationWithID:options:pid:error:, NSLocalizedDescription=Simulator device failed to launch henemm.Meditationstimer-iOS., NSUnderlyingError=0x76bfd29320 {Error Domain=NSPOSIXErrorDomain Code=3 "No such process" UserInfo={NSLocalizedDescription=Application launch for 'henemm.Meditationstimer-iOS' did not return a process handle nor launch error.}}})
+## Teil B ClaudeSyncTests
+=== Stand 9e526695 2026-12-14 23:23:19 CET — Lauf B: ClaudeSyncTests (Teil A beiseite, ohne Klone) ===
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/ClaudeSyncTests.swift:1157: error: -[LeanHealthTimerTests.ClaudeSyncTests testDreimal400EndetNachGenauDreiSendungen] : XCTAssertEqual failed: ("2") is not equal to ("3") - genau drei Sendungen, kein vierter Versuch
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDreimal400EndetNachGenauDreiSendungen]' failed (1.285 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/ClaudeSyncTests.swift:1130: error: -[LeanHealthTimerTests.ClaudeSyncTests testDritteSendungOhneGewohnheitenUndErinnerungenRettetSitzungen] : XCTAssertEqual failed: ("stopped") is not equal to ("done") - die dritte Sendung kam an
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/ClaudeSyncTests.swift:1132: error: -[LeanHealthTimerTests.ClaudeSyncTests testDritteSendungOhneGewohnheitenUndErinnerungenRettetSitzungen] : XCTAssertEqual failed: ("2") is not equal to ("3") - drei Sendungen
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDritteSendungOhneGewohnheitenUndErinnerungenRettetSitzungen]' failed (0.085 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/ClaudeSyncTests.swift:1170: error: -[LeanHealthTimerTests.ClaudeSyncTests testOhneGewohnheitenAberMitErinnerungenSendetZweiteOhneErinnerungen] : XCTAssertEqual failed: ("1") is not equal to ("2") - zwei Sendungen: voll, dann ohne Erinnerungen
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/issue-302/LeanHealthTimerTests/ClaudeSyncTests.swift:1172: error: -[LeanHealthTimerTests.ClaudeSyncTests testOhneGewohnheitenAberMitErinnerungenSendetZweiteOhneErinnerungen] : XCTAssertNil failed: "(
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneGewohnheitenAberMitErinnerungenSendetZweiteOhneErinnerungen]' failed (0.012 seconds).
+Test Suite 'ClaudeSyncTests' failed at 2026-12-14 23:24:31.815.
+	 Executed 55 tests, with 5 failures (0 unexpected) in 10.715 (10.813) seconds
+Test Suite 'LeanHealthTimerTests.xctest' failed at 2026-12-14 23:24:31.817.
+	 Executed 55 tests, with 5 failures (0 unexpected) in 10.715 (10.814) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 23:24:31.817.
+	 Executed 55 tests, with 5 failures (0 unexpected) in 10.715 (10.815) seconds
+** TEST FAILED **
+## Teil C Server
+ℹ fail 2
+✖ failing tests:
+✖ gegenprobe rückweg: die Eingabe bleibt unverändert, Kennungen und Namen bleiben (0.073958ms)
+✖ gegenprobe rückweg: Tage, Werte, Notizen, Ziele, completed und Sitzungen ändern sich, generatedAt bleibt (0.367375ms)
+ℹ pass 34
+ℹ tests 36
+Executed 36 tests, with 2 failures

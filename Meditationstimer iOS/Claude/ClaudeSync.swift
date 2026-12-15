@@ -71,18 +71,24 @@ import SwiftData
         guard !input.unreadable else { return .done }
         let habits = trackers(), plans = ClaudeStore.loadChallenges(from: defaults), stamp = nextStamp(now)
         let ended = ClaudeStore.loadEndedChallenges(from: defaults)   // #267 D5: beendete Plaene
-        func transcript(withoutHabits: Bool) -> Data {
+        func transcript(withoutHabits: Bool, reminders: [SmartReminder]?) -> Data {
             TranscriptBuilder.build(sets: input.sets, presets: input.presets, claudeExercises: input.claudeExercises, log: input.log,
                                     diary: input.diary, streaks: input.streaks, trackers: habits, challenges: plans,
-                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, reminders: input.reminders, now: stamp)
+                                    ended: ended, minutes: minutes, withoutHabits: withoutHabits, reminders: reminders, now: stamp)
         }
-        let first = transcript(withoutHabits: false), bare = transcript(withoutHabits: true)   // beide vor der Pause beim Senden
-        do {
-            try await client.sendTranscript(token: token, data: first)
-        } catch ServiceError.rejected(400) {   // #267 AC-18: Meditation und Workout kommen trotzdem an
-            guard bare != first else { throw ServiceError.rejected(400) }   // trug schon beides nicht (auch wegen der Größengrenze)
-            Self.logger.info("transcript rejected: 400, sent once more without trackers and challenges")
-            try await client.sendTranscript(token: token, data: bare)
+        // #267 AC-18, #302: gestuft nach 400 erst ohne Gewohnheiten, dann auch ohne Erinnerungen; alle vor der Pause beim Senden.
+        // Gleiche Stufen (nichts weggelassen, auch wegen der Größengrenze) entfallen.
+        let bare = transcript(withoutHabits: true, reminders: input.reminders)
+        var stages = [transcript(withoutHabits: false, reminders: input.reminders)]
+        for next in [bare, (input.reminders ?? []).isEmpty ? bare : transcript(withoutHabits: true, reminders: nil)]
+        where next != stages.last { stages.append(next) }
+        for (index, data) in stages.enumerated() {
+            do {
+                try await client.sendTranscript(token: token, data: data)
+                break
+            } catch ServiceError.rejected(400) where index + 1 < stages.count {
+                Self.logger.info("transcript rejected: 400, sent once more with less (stage \(index + 2, privacy: .public))")
+            }
         }
         defaults.set(now, forKey: Self.lastSnapshotKey)
         return .done

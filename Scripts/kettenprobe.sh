@@ -10,6 +10,9 @@
 #   KETTE_GEGENPROBE=1 ./Scripts/kettenprobe.sh Klasse/          # Gegenprobe (#262): Der Prüfdienst verfälscht jede Lieferung, jede
 #                                                                # Probe muss rot sein, außer den in DOCS/vertrag/kettenprobe-tabelle.md
 #                                                                # mit Grund genannten; eigene Belege mit dem Zusatz „-gegenprobe“
+#   KETTE_GEGENPROBE=rueckweg ./Scripts/kettenprobe.sh Klasse/   # Gegenprobe Rückweg (#302): Der Prüfdienst verfälscht jede Abschrift der
+#                                                                # App, Werkzeuge bleiben echt; Grund in der Tabelle als „grün (Rückweg): …“,
+#                                                                # Belege mit dem Zusatz „-gegenprobe-rueckweg“
 #
 # Startet ein leeres Wegwerf-Postgres und den Prüfdienst (server/test/kettendienst.ts, nur 127.0.0.1), ruft run-uitests.sh ohne
 # Wiederholungen auf, nimmt ein Video auf und räumt am Ende alles auf. Die rechnerweiten Sperren nimmt das Skript selbst:
@@ -96,18 +99,22 @@ auswerten() {
 
 # --- Gegenprobe (#262, N3) ---------------------------------------------------------------------------------------------
 
-gegenprobe() { [ "${KETTE_GEGENPROBE:-0}" = 1 ]; }
+gegenprobe() { [ "${KETTE_GEGENPROBE:-0}" = 1 ] || rueckweg; }
+rueckweg() { [ "${KETTE_GEGENPROBE:-0}" = rueckweg ]; }   # #302: verfälscht die Abschrift statt der Lieferung
 
-# gegenprobe_grund <Klasse/testMethode> <tabelle>: der Grund aus „| `Probe` | grün: Grund |“; 1, wenn keiner dasteht.
+# gegenprobe_grund <Klasse/testMethode> <tabelle>: der Grund aus „| `Probe` | grün: Grund |“, beim Rückweg aus
+# „| `Probe` | grün (Rückweg): Grund |“ (ein Grund für die Lieferung gilt dort nicht); 1, wenn keiner dasteht.
 gegenprobe_grund() {
-  sed -nE "s#^\| \`$1\` \| grün: *([^ |][^|]*[^ |]) *\|.*#\1#p" "$2" 2>/dev/null | head -1 | grep .
+  local marke="grün"
+  if rueckweg; then marke="grün \(Rückweg\)"; fi
+  sed -nE "s#^\| \`$1\` \| $marke: *([^ |][^|]*[^ |]) *\|.*#\1#p" "$2" 2>/dev/null | head -1 | grep .
 }
 
 # auswerten_gegenprobe <xcuitest-log> <ausgabe von run-uitests.sh> <filter> [<tabelle>] → 0 nur, wenn jede Probe rot ist oder in der
 # Tabelle mit Grund grün sein darf. Nennt beide Listen; hinter jeder roten Probe steht ihr erster Befund, denn rot soll sie wegen des
 # verfälschten Inhalts sein und nicht wegen einer Störung.
 auswerten_gegenprobe() {
-  local log="$1" ausgabe="${2:-}" filter="${3:-}" tabelle="${4:-$GEGENPROBEN}" probe wie grund n=0 rot=0 urteil=0 befunde=""
+  local log="$1" ausgabe="${2:-}" filter="${3:-}" tabelle="${4:-$GEGENPROBEN}" probe wie grund n=0 rot=0 mit_grund=0 urteil=0 befunde=""
   if [ ! -f "$log" ]; then
     echo "Ergebnis: NICHT BESTANDEN, kein Testprotokoll ($log)"
     return 1
@@ -121,7 +128,7 @@ auswerten_gegenprobe() {
         grund=$(LC_ALL=C grep -aF ': error: -[' "$log" | LC_ALL=C grep -aF " ${probe#*/}] : " | head -1 | LC_ALL=C sed 's/.*\] : //')
         echo "rot: $probe (${grund:-ohne Fehlerzeile, Protokoll ansehen})" ;;
       passed)
-        if grund=$(gegenprobe_grund "$probe" "$tabelle"); then echo "grün mit Grund: $probe ($grund)"
+        if grund=$(gegenprobe_grund "$probe" "$tabelle"); then echo "grün mit Grund: $probe ($grund)"; mit_grund=$((mit_grund + 1))
         else echo "GRÜN OHNE GRUND: $probe"; urteil=1; fi ;;
       *) befunde="${befunde}Befund: $probe wurde übersprungen.
 " ;;
@@ -134,6 +141,7 @@ auswerten_gegenprobe() {
   befunde="$befunde$(testzahl_befund "$filter" "$n")"
   [ -z "$befunde" ] || { printf '%s\n' "$befunde"; urteil=1; }
   echo "Gegenprobe: $n Proben, davon $rot rot"
+  echo "$((rot + mit_grund)) von $n bewertet"
   if [ "$urteil" -eq 0 ]; then echo "Ergebnis: BESTANDEN"; else echo "Ergebnis: NICHT BESTANDEN"; fi
   return "$urteil"
 }
@@ -144,6 +152,7 @@ auswerten_gegenprobe() {
 # Die Gegenprobe trägt den Zusatz „-gegenprobe“ und lässt die grünen Belege stehen.
 beleg_name() {
   local klasse="${1%/}" bereich
+  if rueckweg; then echo "$(KETTE_GEGENPROBE=0 beleg_name "$1")-gegenprobe-rueckweg"; return; fi
   if gegenprobe; then echo "$(KETTE_GEGENPROBE=0 beleg_name "$1")-gegenprobe"; return; fi
   case "$1" in */) ;; *) echo "kettenprobe-teil"; return ;; esac
   bereich="${klasse#Kettenprobe}"; bereich="${bereich%UITests}"
@@ -355,7 +364,8 @@ fahrt_ablauf() {
   if [ -e "$XCUITEST_LOG" ]; then echo "Abbruch: altes Protokoll $XCUITEST_LOG lässt sich nicht löschen" >&2; return 2; fi
   mv -f "$ziel/$name-dienst.neu" "$ziel/$name-dienst.log"   # der Dienst schreibt in dieselbe Datei weiter
 
-  if gegenprobe; then echo "Gegenprobe: Der Prüfdienst verfälscht jede Lieferung, rote Proben sind das Ziel."; fi
+  if rueckweg; then echo "Gegenprobe Rückweg: Der Prüfdienst verfälscht jede Abschrift der App, rote Proben sind das Ziel."
+  elif gegenprobe; then echo "Gegenprobe: Der Prüfdienst verfälscht jede Lieferung, rote Proben sind das Ziel."; fi
   stand=$(stand_kennung)
   echo "Kettenprobe: $filter gegen $KETTE_URL, höchstens $grenze Minuten, Stand: $stand"
   echo "Stand: $stand" >"$ziel/$name-lauf.log"
@@ -397,7 +407,7 @@ main() {
     */*) ;;
     *) echo "Aufruf: $0 [Klasse/[testMethode]] (Schrägstrich fehlt in „${filter}“)" >&2; return 2 ;;
   esac
-  case "${KETTE_GEGENPROBE:-0}" in 0 | 1) ;; *) echo "Abbruch: KETTE_GEGENPROBE muss 0 oder 1 sein (ist „${KETTE_GEGENPROBE}“)" >&2; return 2 ;; esac
+  case "${KETTE_GEGENPROBE:-0}" in 0 | 1 | rueckweg) ;; *) echo "Abbruch: KETTE_GEGENPROBE muss 0, 1 oder rueckweg sein (ist „${KETTE_GEGENPROBE}“)" >&2; return 2 ;; esac
   zahl "${KETTE_ZEITGRENZE_MIN:-90}" KETTE_ZEITGRENZE_MIN && zahl "${KETTE_WARTEN_MIN:-60}" KETTE_WARTEN_MIN || return 2
   cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 2
 

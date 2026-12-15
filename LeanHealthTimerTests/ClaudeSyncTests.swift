@@ -1042,6 +1042,7 @@ final class ClaudeSyncTests: XCTestCase {
     }
 
     /// Verhalten: Wird auch die zweite abgelehnt, endet der Durchlauf ohne weiteren Versuch.
+    /// #302: gilt weiter, solange keine Erinnerungen da sind; die Stufe ohne `reminders` wuerde dieselbe Abschrift ein zweites Mal senden und entfaellt.
     func testZweiteAblehnungEndetOhneWeiterenVersuch() async throws {
         let context = ModelContext(try CardTestSupport.makeContainer())
         try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
@@ -1108,6 +1109,86 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertNil(rig.sync.lastSnapshotAt)
     }
 
+
+    // MARK: #302 Punkt 3: gestufte Nachsendung (AC-6 bis AC-8)
+
+    private func stufenErinnerung(_ id: String = "claude.stufe-erinnerung") -> Json {
+        ["kind": "reminder", "itemId": id, "revision": 1, "title": "Abends", "message": "Kurz.", "time": "20:30",
+         "weekdays": ["monday"], "lookbackHours": 12, "target": ["type": "meditation"]]
+    }
+
+    /// Verhalten (#302 AC-7): Lehnt der Dienst die ersten beiden Sendungen mit 400 ab, geht eine dritte ohne Gewohnheiten
+    /// und ohne Erinnerungen hinaus; Programme (Meditation/Workout) sind dabei; danach ist die Abschrift als gesendet vermerkt.
+    func testDritteSendungOhneGewohnheitenUndErinnerungenRettetSitzungen() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let items = [programItem("claude.stufe-prog"), stufenErinnerung()]
+        let wire = SyncWire(claim: [claimAnswer(uid(302), items: items), .answer(204, Data())],
+                            transcript: [.answer(400, Data()), .answer(400, Data()), .answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done, "die dritte Sendung kam an")
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 3, "drei Sendungen")
+        guard koerper.count == 3 else { return }   // sonst Absturz beim Index statt sauberem Rot
+        XCTAssertNotNil(koerper[0]["trackers"], "Sendung 1 traegt Gewohnheiten")
+        XCTAssertNotNil(koerper[0]["reminders"], "Sendung 1 traegt Erinnerungen")
+        XCTAssertNil(koerper[1]["trackers"], "Sendung 2 ohne Gewohnheiten")
+        XCTAssertNil(koerper[1]["challenges"], "Sendung 2 ohne Plaene")
+        XCTAssertNotNil(koerper[1]["reminders"], "Sendung 2 behaelt Erinnerungen")
+        XCTAssertNil(koerper[2]["trackers"], "Sendung 3 ohne Gewohnheiten")
+        XCTAssertNil(koerper[2]["challenges"], "Sendung 3 ohne Plaene")
+        XCTAssertNil(koerper[2]["reminders"], "Sendung 3 ohne Erinnerungen")
+        let programme = (koerper[2]["programs"] as? [Json])?.compactMap { $0["id"] as? String } ?? []
+        XCTAssertTrue(programme.contains("claude.stufe-prog"), "Sendung 3 traegt die Programme (Meditation/Workout)")
+        XCTAssertNotNil(rig.sync.lastSnapshotAt, "nach angenommener dritter Sendung gesetzt")
+    }
+
+    /// Verhalten (#302 AC-8): Antwortet der Dienst auf alle Sendungen mit 400, endet der Ablauf nach genau drei, ohne vierten Versuch.
+    func testDreimal400EndetNachGenauDreiSendungen() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let wire = SyncWire(claim: [claimAnswer(uid(303), items: [stufenErinnerung()]), .answer(204, Data())],
+                            transcript: [.answer(400, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .stopped)
+        let anzahl = await wire.bodies("transcript").count
+        XCTAssertEqual(anzahl, 3, "genau drei Sendungen, kein vierter Versuch")
+        XCTAssertNil(rig.sync.lastSnapshotAt)
+    }
+
+    /// Verhalten (#302 AC-7): Ohne Gewohnheiten, aber mit Erinnerungen: nach 400 geht die zweite Sendung ohne `reminders` hinaus
+    /// (keine doppelte Sendung der Stufe 2); insgesamt zwei.
+    func testOhneGewohnheitenAberMitErinnerungenSendetZweiteOhneErinnerungen() async throws {
+        let wire = SyncWire(claim: [claimAnswer(uid(304), items: [programItem("claude.nur-prog"), stufenErinnerung()]), .answer(204, Data())],
+                            transcript: [.answer(400, Data())])
+        let rig = makeRig(wire)
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .stopped)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 2, "zwei Sendungen: voll, dann ohne Erinnerungen")
+        XCTAssertNotNil(koerper.first?["reminders"])
+        XCTAssertNil(koerper.last?["reminders"], "die zweite Sendung traegt keine Erinnerungen")
+        let programme = (koerper.last?["programs"] as? [Json])?.compactMap { $0["id"] as? String } ?? []
+        XCTAssertTrue(programme.contains("claude.nur-prog"), "Programme bleiben")
+    }
+
+    /// Verhalten (#302 AC-6): 400, dann 204: die zweite Sendung hat keine Gewohnheiten, aber die Erinnerungen; nur zwei Sendungen.
+    func testStufeZweiGenuegtDritteSendungEntfaellt() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try CardTestSupport.applyExample(CardTestSupport.schlafCheck, context: context)
+        let wire = SyncWire(claim: [claimAnswer(uid(305), items: [stufenErinnerung()]), .answer(204, Data())],
+                            transcript: [.answer(400, Data()), .answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        let koerper = await gesendet(wire)
+        XCTAssertEqual(koerper.count, 2)
+        guard koerper.count == 2 else { return }
+        XCTAssertNil(koerper[1]["trackers"])
+        XCTAssertNotNil(koerper[1]["reminders"])
+    }
 
     // MARK: #267 D3: Stufenplaene, Nachsenden, Minuten laden (AC-16, AC-18, AC-19, AC-22)
 
