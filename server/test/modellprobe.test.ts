@@ -3,13 +3,16 @@
 // Die Eingaben der Arten haben die Form der Beispiele aus Contracts/deliveries/vertrag/; Namen und Eckzahlen folgen den Sätzen.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
 import { homedir, networkInterfaces, tmpdir } from "node:os";
 import { join } from "node:path";
 import pg from "pg";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import type { Doc, T } from "./mcp-client.ts";
+import type { Aufruf } from "./probe/modell.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const SCHLUSS = "Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.";
@@ -329,6 +332,38 @@ test("bewerten: eine andere Ablehnung vor der Annahme bleibt grün", async () =>
   assert.deepEqual(bewerten("zaehler", [abgelehnt("tracker_create", zuKlein), richtig("zaehler")]), { gruen: true, gruende: [] });
 });
 
+test("bewerten: eine Stufe des Plans als Text nennt ihr Feld, auch bei späterer Annahme (Gegenprüfung F005)", async () => {
+  const { bewerten } = await modell();
+  const faelle: [string, (a: Doc) => void][] = [
+    ["stages.0.content", (a) => { a["stages"][0].content = JSON.stringify(a["stages"][0].content); }],
+    ["stages.1.content", (a) => { a["stages"][1].content = JSON.stringify(a["stages"][1].content); }],
+    ["stages.1.content.goal", (a) => { a["stages"][1].content.goal = JSON.stringify(a["stages"][1].content.goal); }],
+  ];
+  for (const [feld, verderben] of faelle) {
+    const args = RICHTIG["stufenplan"]!.args();
+    verderben(args);
+    const urteil = bewerten("stufenplan", [abgelehnt("challenge_create", args), richtig("stufenplan")]);
+    assert.deepEqual(urteil, { gruen: false, gruende: [`\`${feld}\` kam als Text an`] }, feld);
+  }
+});
+
+test("bewerten: ein Objekt mit length ist keine Liste (Gegenprüfung F004)", async () => {
+  const { bewerten } = await modell();
+  for (const [art, feld] of [["stufen", "levels"], ["stufenplan", "stages"]] as const) {
+    const args = RICHTIG[art]!.args();
+    args[feld] = { ...args[feld], length: args[feld].length };
+    const urteil = bewerten(art, [angenommen(RICHTIG[art]!.werkzeug, args)]);
+    assert.deepEqual(urteil, { gruen: false, gruende: [`\`${feld}\` ist keine Liste`] }, art);
+  }
+});
+
+test("bewerten: eine Zahl als Text ist rot (Gegenprüfung F004)", async () => {
+  const { bewerten } = await modell();
+  const urteil = bewerten("zaehler", [angenommen("tracker_create", { ...RICHTIG["zaehler"]!.args(), dailyGoal: "5" })]);
+  assert.equal(urteil.gruen, false);
+  assert.match(urteil.gruende.join(" | "), /dailyGoal.*"5".*erwartet 5/);
+});
+
 // ---- 4. satzFahren ----
 
 const NIE = async (): Promise<void> => { throw new Error("nichts darf zurückgenommen werden"); };
@@ -385,7 +420,97 @@ test("satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, 
   assert.deepEqual([...zurueck].sort(), ["claude.a-1", "claude.a-2"]);
 });
 
+test("satzFahren: was das Modell schon selbst zurückgenommen hat, wird nicht doppelt zurückgenommen (Gegenprüfung F005)", async () => {
+  const { satzFahren } = await modell();
+  const imPaket = (itemId: string, paket = "Probe") => angenommen("tracker_create", { ...RICHTIG["ja-nein"]!.args(), package: paket }, itemId);
+  const zurueck = (args: Doc) => ({ name: "item_withdraw", arguments: args, angenommen: true, antwort: '{"state":"withdrawn"}' });
+  const faelle: [string, Aufruf[], string[]][] = [
+    ["nach Paket", [imPaket("claude.a-1"), imPaket("claude.a-2"), zurueck({ package: "Probe" })], []],
+    ["nach Paket, andere Schreibweise", [imPaket("claude.a-1"), zurueck({ package: " probe " })], []],
+    ["nach Kennung", [imPaket("claude.a-1"), zurueck({ itemId: "claude.a-1" }), imPaket("claude.a-2")], ["claude.a-2"]],
+    ["danach neu geliefert", [imPaket("claude.a-1"), zurueck({ package: "Probe" }), imPaket("claude.a-2")], ["claude.a-2"]],
+    ["anderes Paket", [imPaket("claude.a-1", "Anders"), zurueck({ package: "Probe" })], ["claude.a-1"]],
+    ["abgelehnte Rücknahme", [imPaket("claude.a-1"), imPaket("claude.a-2"), { ...zurueck({ package: "Probe" }), angenommen: false }], ["claude.a-2", "claude.a-1"]],
+  ];
+  for (const [was, erster, erwartet] of faelle) {
+    const ruecknahmen: string[] = [];
+    await satzFahren("ja-nein", async (nr) => (nr === 1 ? erster : [richtig("ja-nein")]), async (itemId) => { ruecknahmen.push(itemId); });
+    assert.deepEqual(ruecknahmen, erwartet, was);
+  }
+});
+
+test("satzFahren: nimmt das Modell Lieferungen früherer Sätze zurück, bricht die Probe ab, im ersten wie im zweiten Lauf", async () => {
+  const { satzFahren, bestandNach } = await modell();
+  const imPaket = (itemId: string, paket = "Probe"): Aufruf => angenommen("tracker_create", { ...RICHTIG["ja-nein"]!.args(), package: paket }, itemId);
+  const zurueck = (args: Doc): Aufruf => ({ name: "item_withdraw", arguments: args, angenommen: true, antwort: '{"state":"withdrawn"}' });
+  const geaendert = (itemId: string): Aufruf => ({ name: "item_update", arguments: { itemId }, angenommen: true, antwort: "{}", itemId });
+  const frueher = bestandNach([imPaket("claude.frueher")]);
+  const fahren = async (laeufe: Aufruf[][]) => {
+    const ruecknahmen: string[] = [];
+    const ergebnis = await satzFahren("ja-nein", async (nr) => laeufe[nr - 1]!, async (itemId) => { ruecknahmen.push(itemId); }, frueher);
+    return { ergebnis: ergebnis.ergebnis, ruecknahmen };
+  };
+  const fremd: [string, Aufruf[]][] = [
+    ["Kennung", [zurueck({ itemId: "claude.frueher" })]],
+    ["Paket", [imPaket("claude.neu"), zurueck({ package: " probe " })]],
+    ["erst geändert, dann zurückgenommen", [geaendert("claude.frueher"), zurueck({ itemId: "claude.frueher" })]],
+  ];
+  for (const [was, lauf] of fremd) {
+    await assert.rejects(fahren([lauf, [richtig("ja-nein")]]), /früherer Sätze.*claude\.frueher/, `${was}, erster Lauf`);
+    await assert.rejects(fahren([[], lauf]), /früherer Sätze.*claude\.frueher/, `${was}, zweiter Lauf`);
+  }
+
+  // Nur Eigenes dieses Laufs oder eine abgelehnte Rücknahme: wie bisher.
+  for (const [was, lauf, erwartet] of [
+    ["eigene Kennung", [imPaket("claude.neu"), zurueck({ itemId: "claude.neu" })], []],
+    ["eigenes Paket", [imPaket("claude.neu", "Anders"), zurueck({ package: "Anders" })], []],
+    ["abgelehnt", [imPaket("claude.neu"), { ...zurueck({ package: "Probe" }), angenommen: false }, imPaket("claude.neu-2")], ["claude.neu-2", "claude.neu"]],
+    ["früheres nur geändert", [geaendert("claude.frueher"), imPaket("claude.neu")], ["claude.neu"]],
+  ] as [string, Aufruf[], string[]][]) {
+    assert.deepEqual(await fahren([lauf, [richtig("ja-nein")]]), { ergebnis: "grün im zweiten Lauf", ruecknahmen: erwartet }, was);
+  }
+});
+
 // ---- 5. Rest der Auswertung ----
+
+const alleMit = (anders: Record<string, "grün" | "grün im zweiten Lauf" | "rot"> = {}) => ARTEN.map((art) => ({ art, ergebnis: anders[art] ?? ("grün" as const) }));
+
+test("vorlaufUrteil: 0 nur ohne roten Satz und mit einer Lieferung je Art (Gegenprüfung F001)", async () => {
+  const { vorlaufUrteil } = await modell();
+  assert.equal(vorlaufUrteil(alleMit(), ARTEN).code, 0, "alles grün");
+  assert.equal(vorlaufUrteil(alleMit({ skala: "grün im zweiten Lauf" }), ARTEN).code, 0, "grün im zweiten Lauf");
+
+  const rot = vorlaufUrteil(alleMit({ woche: "rot", notiz: "rot" }), ARTEN);
+  assert.equal(rot.code, 1, "rot trotz angenommener Lieferung");
+  assert.match(rot.meldung, /rot: notiz, woche/);
+  assert.doesNotMatch(rot.meldung, /skala/);
+
+  const fehlt = vorlaufUrteil(alleMit(), ARTEN.filter((art) => art !== "stufenplan"));
+  assert.equal(fehlt.code, 1, "Art ohne angenommene Lieferung");
+  assert.match(fehlt.meldung, /ohne angenommene Lieferung: stufenplan/);
+  assert.equal(vorlaufUrteil(alleMit().slice(1), ARTEN).code, 1, "ein nie gefahrener Satz ist nicht grün");
+});
+
+test("pruefdienstAdresse: nur 127.0.0.1 (Gegenprüfung F002)", async () => {
+  const { pruefdienstAdresse } = await modell();
+  assert.equal(pruefdienstAdresse("http://127.0.0.1:4711"), "http://127.0.0.1:4711");
+  for (const fremd of ["http://localhost:4711", "http://127.0.0.1.example.com", "http://127.0.0.1@example.com", "http://example.com/127.0.0.1", "https://example.com", "kein Link"]) {
+    assert.throws(() => pruefdienstAdresse(fremd), /127\.0\.0\.1/, fremd);
+  }
+});
+
+test("vorlauf: eine fremde KETTE_URL endet mit 2, bevor etwas läuft (Gegenprüfung F002)", async (t) => {
+  const ordner = await mkdtemp(join(tmpdir(), "modellprobe-test-"));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  const protokoll = join(ordner, "protokoll.md");
+  // PATH ist ein leerer Ordner: Hier kann auf keinen Fall ein claude-Prozess starten.
+  const lauf = spawnSync(process.execPath, [join(import.meta.dirname, "probe", "modell.ts"), "vorlauf", join(ROOT, "DOCS", "probe", "auftragsliste.md"), protokoll], {
+    encoding: "utf8", env: { PATH: ordner, KETTE_URL: "http://localhost:9", KETTE_VORLAUF_AUSGABE: join(ordner, "aus.json") },
+  });
+  assert.equal(lauf.status, 2, lauf.stderr);
+  assert.match(lauf.stderr, /KETTE_URL.*127\.0\.0\.1/);
+  assert.equal(existsSync(protokoll), false, "kein Aufruf, also auch kein Abschnitt im Protokoll");
+});
 
 test("verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix", async () => {
   const { verbindungenPruefen } = await modell();

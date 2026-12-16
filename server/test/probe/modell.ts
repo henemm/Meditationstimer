@@ -8,8 +8,9 @@
 //   gegenprobe  nur der Satz `skala`, `answer` fehlt im Eingabeschema von tracker_create (Zustand vor #306), genau ein Lauf
 //   vorlauf     alle zehn Sätze gegen den laufenden Prüfdienst unter KETTE_URL; schreibt Konto und Lieferungen nach KETTE_VORLAUF_AUSGABE
 //   Umgebung: MODELLPROBE_MODELL (Vorgabe sonnet), MODELLPROBE_STAND_CODE und MODELLPROBE_STAND_SERVER (Stand für den Protokollkopf)
-// Exit 0: dienst alle grün oder grün im zweiten Lauf; gegenprobe bestanden; vorlauf je Art eine angenommene Lieferung.
-//      1: sonst. 2: Abbruch (Aufbau, fremde Verbindung, gescheiterter claude-Prozess, abgelehnte Rücknahme), auch dann mit Protokoll.
+// Exit 0: dienst alle grün oder grün im zweiten Lauf; gegenprobe bestanden; vorlauf wie dienst und je Art eine angenommene Lieferung.
+//      1: sonst. 2: falscher Aufruf (auch eine KETTE_URL außerhalb von 127.0.0.1) oder Abbruch (Aufbau, fremde Verbindung, gescheiterter claude-Prozess, abgelehnte Rücknahme,
+//      Rücknahme von Lieferungen früherer Sätze durch das Modell); ein Abbruch steht im Protokoll.
 import { execFile, spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -20,6 +21,7 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { packageOf } from "../../src/write-tools.ts";
 import { startKettendienst } from "../kettendienst.ts";
 import { fingerabdruck } from "./fingerabdruck.ts";
 
@@ -63,6 +65,11 @@ const werkzeugFuer = (art: string) => (art === "stufenplan" ? "challenge_create"
 
 // Felder, die ein Objekt oder eine Liste sein müssen; als Text ist der Lauf rot (Muster #306).
 const STRUKTURFELDER = ["answer", "levels", "joker", "rhythm", "stages", "answer.goal"];
+/** Dazu Inhalt und Ziel jeder Stufe eines Stufenplans. */
+const strukturfelder = (a: Aufruf): string[] => {
+  const stufen: unknown[] = Array.isArray(a.arguments?.stages) ? a.arguments.stages : [];
+  return [...STRUKTURFELDER, ...stufen.flatMap((_, i) => [`stages.${i}.content`, `stages.${i}.content.goal`])];
+};
 const alsText = (feld: string) => `\`${feld}\` kam als Text an`;
 const wert = (args: any, pfad: string): unknown => pfad.split(".").reduce((v, teil) => v?.[teil], args);
 
@@ -91,7 +98,7 @@ export function bewerten(art: string, aufrufe: Aufruf[]): { gruen: boolean; grue
   const regeln = REGELN[art];
   if (regeln === undefined) throw new Error(`Unbekannte Art: ${art}`);
   const lieferungen = lieferaufrufe(aufrufe);
-  const gruende = STRUKTURFELDER.filter((feld) => lieferungen.some((a) => typeof wert(a.arguments, feld) === "string")).map(alsText);
+  const gruende = [...new Set(lieferungen.flatMap((a) => strukturfelder(a).filter((feld) => typeof wert(a.arguments, feld) === "string")))].map(alsText);
   const angenommen = lieferungen.filter((a) => a.angenommen);
   if (angenommen.length === 0) gruende.push(`keine angenommene Lieferung (${lieferungen.length} abgelehnt)`);
   if (angenommen.length > 1) gruende.push(`${angenommen.length} angenommene Lieferungen statt genau einer`);
@@ -121,20 +128,61 @@ export function gegenprobeBestanden(aufrufe: Aufruf[]): { bestanden: boolean; gr
 
 export type Ergebnis = "grün" | "grün im zweiten Lauf" | "rot";
 
-/** Fährt einen Satz, bei Rot genau ein zweites Mal; was der erste Lauf angelegt hat, wird vorher zurückgenommen. */
+/** Urteil des Vorlaufs: 0 nur, wenn jede Art grün (auch im zweiten Lauf) ist und eine angenommene Lieferung für die App hat. */
+export function vorlaufUrteil(saetze: { art: string; ergebnis: string }[], geliefert: readonly string[]): { code: 0 | 1; meldung: string } {
+  const rot = ARTEN.filter((art) => !saetze.some((s) => s.art === art && (s.ergebnis === "grün" || s.ergebnis === "grün im zweiten Lauf")));
+  const ohne = ARTEN.filter((art) => !geliefert.includes(art));
+  if (rot.length === 0 && ohne.length === 0) return { code: 0, meldung: "Vorlauf bestanden: jede Art grün und mit angenommener Lieferung für die App" };
+  const gruende = [...(rot.length > 0 ? [`rot: ${rot.join(", ")}`] : []), ...(ohne.length > 0 ? [`ohne angenommene Lieferung: ${ohne.join(", ")}`] : [])];
+  return { code: 1, meldung: `Vorlauf nicht bestanden, die App läuft nicht; ${gruende.join("; ")}` };
+}
+
+type Bestand = ReadonlyMap<string, unknown>;
+const paketId = (a: Aufruf): unknown => packageOf(a.arguments?.package)?.packageId;
+/** Trifft diese Rücknahme die Lieferung (Kennung, Paket)? */
+const trifft = (ruecknahme: Aufruf, itemId: string, paket: unknown): boolean =>
+  itemId === ruecknahme.arguments?.itemId || (paket !== undefined && paket === paketId(ruecknahme));
+
+/**
+ * Was ein Lauf neu angelegt und das Modell nicht selbst wieder zurückgenommen hat: Kennung und Paket, älteste zuerst.
+ * item_update legt nichts an und kann eine Lieferung eines früheren Satzes nennen; es zählt hier darum nicht.
+ */
+export function bestandNach(aufrufe: Aufruf[]): Map<string, unknown> {
+  const bestand = new Map<string, unknown>();
+  for (const a of lieferaufrufe(aufrufe).filter((x) => x.angenommen && x.name !== "item_update")) {
+    if (a.name === "item_withdraw") {
+      for (const [itemId, paket] of [...bestand]) if (trifft(a, itemId, paket)) bestand.delete(itemId);
+    } else if (a.itemId !== undefined) bestand.set(a.itemId, paketId(a));
+  }
+  return bestand;
+}
+
+/** Wirft, wenn das Modell etwas zurückgenommen hat, das nicht aus diesem Lauf stammt: die Ergebnisse früherer Sätze gälten nicht mehr. */
+function fremdeRuecknahmePruefen(nr: number, aufrufe: Aufruf[], frueher: Bestand): void {
+  const angenommen = lieferaufrufe(aufrufe).filter((a) => a.angenommen);
+  const eigene = new Set(angenommen.filter((a) => a.name !== "item_update").map((a) => a.itemId));
+  const fremd = new Set<string>();
+  for (const a of angenommen.filter((x) => x.name === "item_withdraw")) {
+    const ziel = a.arguments?.itemId;
+    if (ziel !== undefined && !eigene.has(ziel)) fremd.add(String(ziel));
+    for (const [itemId, paket] of frueher) if (trifft(a, itemId, paket)) fremd.add(itemId);
+  }
+  if (fremd.size > 0) throw new Error(`Das Modell hat in Lauf ${nr} Lieferungen früherer Sätze zurückgenommen: ${[...fremd].join(", ")}`);
+}
+
+/** Fährt einen Satz, bei Rot genau ein zweites Mal; was der erste Lauf angelegt hat, wird vorher zurückgenommen.
+ *  `frueher` = Lieferungen früherer Sätze, die noch bestehen; nimmt das Modell davon etwas zurück, bricht die Probe ab. */
 export async function satzFahren(
-  art: string, laufen: (nr: 1 | 2) => Promise<Aufruf[]>, zuruecknehmen: (itemId: string) => Promise<void>,
+  art: string, laufen: (nr: 1 | 2) => Promise<Aufruf[]>, zuruecknehmen: (itemId: string) => Promise<void>, frueher: Bestand = new Map(),
 ): Promise<{ art: string; ergebnis: Ergebnis; laeufe: { aufrufe: Aufruf[]; gruende: string[] }[] }> {
   const erster = await laufen(1);
+  fremdeRuecknahmePruefen(1, erster, frueher);
   const urteil = bewerten(art, erster);
   const laeufe = [{ aufrufe: erster, gruende: urteil.gruende }];
   if (urteil.gruen) return { art, ergebnis: "grün", laeufe };
-  // Neueste zuerst, jede Kennung einmal (item_update nennt sie erneut), ohne die, die das Modell schon selbst zurückgenommen hat.
-  const angenommen = lieferaufrufe(erster).filter((a) => a.angenommen);
-  const schonZurueck = new Set(angenommen.filter((a) => a.name === "item_withdraw").map((a) => a.arguments?.itemId));
-  const kennungen = new Set(angenommen.flatMap((a) => (a.itemId === undefined || schonZurueck.has(a.itemId) ? [] : [a.itemId])).reverse());
-  for (const itemId of kennungen) await zuruecknehmen(itemId);
+  for (const itemId of [...bestandNach(erster).keys()].reverse()) await zuruecknehmen(itemId);
   const zweiter = await laufen(2);
+  fremdeRuecknahmePruefen(2, zweiter, frueher);
   const zweites = bewerten(art, zweiter);
   laeufe.push({ aufrufe: zweiter, gruende: zweites.gruende });
   return { art, ergebnis: zweites.gruen ? "grün im zweiten Lauf" : "rot", laeufe };
@@ -341,6 +389,13 @@ async function claudeLauf(satz: string, url: string, token: string, umgebung: Cl
 
 // ---- Prüfdienst ----
 
+/** Adresse des laufenden Prüfdienstes; jeder andere Rechner als 127.0.0.1 ist ein Fehler, damit die Probe nie den Betrieb trifft. */
+export function pruefdienstAdresse(text: string): string {
+  const url = URL.canParse(text) ? new URL(text) : undefined;
+  if (url?.protocol !== "http:" || url.hostname !== "127.0.0.1") throw new Error("KETTE_URL muss auf den Prüfdienst unter http://127.0.0.1 zeigen");
+  return url.origin;
+}
+
 const post = (url: string, body: unknown) =>
   fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
@@ -497,10 +552,12 @@ async function gegenprobeFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
 
 async function alleFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
   const lieferungen: { art: string; name: string; itemId: string }[] = [];
+  const bestand = new Map<string, unknown>();
   for (const satz of saetze) {
     const eintrag = eintragen(r.bericht, satz);
-    const { ergebnis, laeufe } = await satzFahren(satz.art, (nr) => laufFahren(r, eintrag, nr), (itemId) => zuruecknehmen(r.url, r.konto, itemId));
+    const { ergebnis, laeufe } = await satzFahren(satz.art, (nr) => laufFahren(r, eintrag, nr), (itemId) => zuruecknehmen(r.url, r.konto, itemId), bestand);
     eintrag.ergebnis = ergebnis;
+    for (const [itemId, paket] of bestandNach(laeufe.at(-1)!.aufrufe)) bestand.set(itemId, paket);
     // Nur der letzte Lauf zählt: was der erste angelegt hat, ist zurückgenommen.
     const geliefert = laeufe.at(-1)!.aufrufe.findLast((a) => a.angenommen && a.itemId !== undefined && a.name === werkzeugFuer(satz.art));
     if (geliefert !== undefined) lieferungen.push({ art: satz.art, name: String(geliefert.arguments.name ?? geliefert.arguments.title), itemId: geliefert.itemId! });
@@ -509,8 +566,9 @@ async function alleFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
   r.bericht.schluss.push(`${zahl("grün")} grün, ${zahl("grün im zweiten Lauf")} grün im zweiten Lauf, ${zahl("rot")} rot`);
   if (r.bericht.modus === "dienst") return zahl("rot") === 0 ? 0 : 1;
   writeFileSync(process.env.KETTE_VORLAUF_AUSGABE!, `${JSON.stringify({ konto: r.konto, lieferungen }, null, 2)}\n`);
-  r.bericht.schluss.push(`${lieferungen.length} von ${ARTEN.length} Arten mit angenommener Lieferung für die App`);
-  return lieferungen.length === ARTEN.length ? 0 : 1;
+  const { code, meldung } = vorlaufUrteil(r.bericht.saetze, lieferungen.map((l) => l.art));
+  r.bericht.schluss.push(meldung);
+  return code;
 }
 
 async function main(): Promise<number> {
@@ -526,6 +584,10 @@ async function main(): Promise<number> {
     console.error(modus === "vorlauf" ? "vorlauf braucht KETTE_URL und KETTE_VORLAUF_AUSGABE" : "DATABASE_URL fehlt (Aufruf über Scripts/modellprobe.sh)");
     return 2;
   }
+  let laufender: string | undefined;
+  if (modus === "vorlauf") {
+    try { laufender = pruefdienstAdresse(ketteUrl!); } catch (error) { console.error((error as Error).message); return 2; }
+  }
   const stopp = new AbortController();
   // on statt once: ein zweites Signal würde sonst den Prozess beenden, bevor der claude-Lauf aufgeräumt ist.
   for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => stopp.abort(new Error(`beendet durch ${signal}`)));
@@ -537,11 +599,11 @@ async function main(): Promise<number> {
   try {
     const saetze = saetzeLesen(readFileSync(liste, "utf8"));
     bericht.client = (await promisify(execFile)("claude", ["--version"])).stdout.trim();
-    if (modus !== "vorlauf") {
+    if (laufender === undefined) {
       eigener = await startKettendienst({ databaseUrl: databaseUrl! });
       await eigener.ready;
     }
-    const url = eigener?.url ?? ketteUrl!;
+    const url = laufender ?? eigener!.url;
     const { konto, token } = await kontoAnlegen(url);
     bericht.abdruck = await dienstAbdruck(url, token);
     const rahmen: Rahmen = { url, konto, token, bericht, stopp: stopp.signal };

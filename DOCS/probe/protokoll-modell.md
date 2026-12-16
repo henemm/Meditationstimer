@@ -2,6 +2,15 @@
 
 Erzeugt von `Scripts/modellprobe.sh`, Spec `docs/specs/fast/feat-324-modellprobe.md`. Je Modus ein Abschnitt mit dem letzten Lauf.
 
+## Änderungen an der Wertung nach dem ersten Lauf
+
+Grund: Gegenprüfung vom 16.12.2026 (F001, F002, F004, F005), kein Ergebnis eines Laufs. Sätze und Eckzahlen sind unverändert, jede Änderung ist strenger.
+
+- `vorlauf` endet rot, sobald ein Satz rot ist, auch wenn der Dienst die Lieferung angenommen hat; vorher zählte dort nur die Annahme.
+- `stages.N.content` als Text wird beim Namen genannt; rot war der Lauf auch vorher.
+- Nimmt das Modell Lieferungen früherer Sätze zurück, bricht die Probe ab.
+- `vorlauf` nimmt nur einen Prüfdienst auf 127.0.0.1 an.
+
 <!-- modellprobe:dienst:anfang -->
 ## Modus dienst
 
