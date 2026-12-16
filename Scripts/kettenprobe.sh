@@ -13,6 +13,12 @@
 #   KETTE_GEGENPROBE=rueckweg ./Scripts/kettenprobe.sh Klasse/   # Gegenprobe Rückweg (#302): Der Prüfdienst verfälscht jede Abschrift der
 #                                                                # App, Werkzeuge bleiben echt; Grund in der Tabelle als „grün (Rückweg): …“,
 #                                                                # Belege mit dem Zusatz „-gegenprobe-rueckweg“
+#   KETTE_VORLAUF="<befehl mit argumenten>" ./Scripts/kettenprobe.sh Klasse/   # Vorlauf (#324), nur mit Klasse oder Einzeltest; siehe unten
+#
+# Vorlauf: Der Befehl (Shell-Zeile) läuft nach dem Start des Prüfdienstes und vor dem UI-Test, unter den Sperren und in der Zeitgrenze.
+# Er bekommt KETTE_URL und KETTE_VORLAUF_AUSGABE (Wegwerf-Datei) und schreibt dorthin ein JSON-Objekt; es geht einzeilig als
+# TEST_RUNNER_KETTE_VORLAUF an den UI-Test. Scheitert er oder fehlt das JSON: Exit 2, kein UI-Test, alte Belege bleiben, Protokoll in
+# „…-vorlauf.neu“. Aufruf dafür: Scripts/modellprobe.sh app.
 #
 # Startet ein leeres Wegwerf-Postgres und den Prüfdienst (server/test/kettendienst.ts, nur 127.0.0.1), ruft run-uitests.sh ohne
 # Wiederholungen auf, nimmt ein Video auf und räumt am Ende alles auf. Die rechnerweiten Sperren nimmt das Skript selbst:
@@ -37,7 +43,7 @@ export SIMULATOR_NAME="${SIMULATOR_NAME:-iPhone 17 Pro}"   # per Umgebung übers
 # shellcheck source=lib/poster-speicher.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib/poster-speicher.sh" || exit 2
 
-genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""
+genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""; vorlauf_pid=""; vorlauf_datei=""; VORLAUF_JSON=""
 
 # --- Auswertung (ohne Simulator prüfbar: Tests/release/test-kettenprobe-auswertung.sh) ---------------------------------
 
@@ -52,6 +58,7 @@ soll_tests() {
     KettenprobeMeditationUITests) echo 10 ;;
     KettenprobePaareUITests) echo 5 ;;
     KettenprobeWorkoutUITests) echo 6 ;;
+    ModellGewohnheitenUITests) echo 1 ;;
     RueckwegGewohnheitenUITests) echo 12 ;;
     *) return 1 ;;
   esac
@@ -170,7 +177,7 @@ stand_kennung() {
   git diff --quiet HEAD -- . ':(exclude)DOCS/artifacts' ':(exclude)docs/artifacts' 2>/dev/null || k="$k+lokal"
   echo "$k"
 }
-belege_loeschen() { rm -f "$1.mp4" "$1-dienst.log" "$1-lauf.log" "$1-video.log" "$1-xcuitest.log"; }
+belege_loeschen() { rm -f "$1.mp4" "$1-dienst.log" "$1-lauf.log" "$1-video.log" "$1-vorlauf.log" "$1-xcuitest.log"; }
 
 # code_ohne_video <filter> <bisheriger Code>: Nur eine ganze, sonst grüne Klasse scheitert am fehlenden Video.
 code_ohne_video() {
@@ -232,8 +239,16 @@ freigeben() {
   genommen=""
 }
 
+# Beendet den Vorlauf samt Kindprozessen und löscht seine Wegwerf-Datei; ohne Vorlauf geschieht nichts.
+vorlauf_beenden() {
+  beenden "$vorlauf_pid" TERM 20 gruppe; vorlauf_pid=""
+  [ -z "$vorlauf_datei" ] || rm -f "$vorlauf_datei"
+  vorlauf_datei=""
+}
+
 # Setzt alles auf den Anfang zurück, damit die nächste Klasse weder fremde Prozesse noch die eigenen Sperren antrifft.
 fahrt_beenden() {
+  vorlauf_beenden
   beenden "$video_pid" INT 30; video_pid=""
   beenden "$lauf_pid" TERM 20 gruppe; lauf_pid=""
   beenden "$dienst_pid" TERM 40; dienst_pid=""
@@ -287,6 +302,35 @@ dienst_starten() {
   echo "Abbruch: Der Prüfdienst ist nicht gestartet. Letzte Zeilen aus $log:" >&2
   tail -5 "$log" >&2
   return 1
+}
+
+# vorlauf_fahren <protokoll> [<ende in SECONDS>]: führt KETTE_VORLAUF aus und setzt VORLAUF_JSON (eine Zeile); 1, wenn der Befehl
+# scheitert, die Zeitgrenze erreicht ist oder kein JSON-Objekt herauskommt (#324).
+vorlauf_fahren() {
+  local log="$1" ende="${2:-}" code=0
+  VORLAUF_JSON=""
+  vorlauf_datei=$(mktemp "${TMPDIR:-/tmp}/kette-vorlauf.XXXXXX") || return 1
+  # Als Shell-Zeile, damit der Befehl Argumente haben darf, auch solche mit Leerzeichen in Anführungszeichen.
+  KETTE_URL="$KETTE_URL" KETTE_VORLAUF_AUSGABE="$vorlauf_datei" bash -c "$KETTE_VORLAUF" </dev/null >"$log" 2>&1 &
+  vorlauf_pid=$!
+  while kill -0 "$vorlauf_pid" 2>/dev/null; do
+    if [ -n "$ende" ] && [ "$SECONDS" -ge "$ende" ]; then
+      echo "Abbruch: Zeitgrenze im Vorlauf überschritten" >&2
+      vorlauf_beenden
+      return 1
+    fi
+    sleep 0.5
+  done
+  wait "$vorlauf_pid" || code=$?
+  if [ "$code" -ne 0 ]; then echo "Abbruch: Der Vorlauf ist gescheitert (Exit $code)" >&2
+  elif ! VORLAUF_JSON=$(python3 -I -c 'import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+sys.exit("kein Objekt") if not isinstance(d, dict) else print(json.dumps(d))' "$vorlauf_datei" 2>>"$log"); then
+    echo "Abbruch: Der Vorlauf hat kein JSON-Objekt geliefert" >&2
+    VORLAUF_JSON=""; code=1
+  fi
+  vorlauf_beenden
+  [ "$code" -eq 0 ]
 }
 
 # Der erste Test läuft, sobald der Test-Runner im frisch gebooteten Simulator lebt. Die Zeile „Test Case … started“ taugt nicht als
@@ -359,10 +403,16 @@ fahrt_ablauf() {
   ende=$((SECONDS + grenze * 60))
   # Scheitert der Aufbau, bleiben die Belege des letzten Laufs unberührt; das Protokoll dazu steht dann in „…-dienst.neu“.
   dienst_starten "$ziel/$name-dienst.neu" || return 2
+  if [ -n "${KETTE_VORLAUF:-}" ]; then
+    echo "Vorlauf gegen $KETTE_URL, Protokoll $ziel/$name-vorlauf.neu (nach Erfolg …-vorlauf.log)"
+    if ! vorlauf_fahren "$ziel/$name-vorlauf.neu" "$ende"; then tail -5 "$ziel/$name-vorlauf.neu" >&2; return 2; fi
+    export TEST_RUNNER_KETTE_VORLAUF="$VORLAUF_JSON"
+  fi
   # Nie alte Belege auswerten.
   rm -f "$XCUITEST_LOG"; belege_loeschen "$ziel/$name"
   if [ -e "$XCUITEST_LOG" ]; then echo "Abbruch: altes Protokoll $XCUITEST_LOG lässt sich nicht löschen" >&2; return 2; fi
   mv -f "$ziel/$name-dienst.neu" "$ziel/$name-dienst.log"   # der Dienst schreibt in dieselbe Datei weiter
+  if [ -n "${KETTE_VORLAUF:-}" ]; then mv -f "$ziel/$name-vorlauf.neu" "$ziel/$name-vorlauf.log"; fi
 
   if rueckweg; then echo "Gegenprobe Rückweg: Der Prüfdienst verfälscht jede Abschrift der App, rote Proben sind das Ziel."
   elif gegenprobe; then echo "Gegenprobe: Der Prüfdienst verfälscht jede Lieferung, rote Proben sind das Ziel."; fi
@@ -407,6 +457,8 @@ main() {
     */*) ;;
     *) echo "Aufruf: $0 [Klasse/[testMethode]] (Schrägstrich fehlt in „${filter}“)" >&2; return 2 ;;
   esac
+  # Ohne Filter liefe der Vorlauf vor jeder Klasse, und keine davon wertet ihn aus (#324).
+  if [ -z "$filter" ] && [ -n "${KETTE_VORLAUF:-}" ]; then echo "Abbruch: KETTE_VORLAUF gilt nur mit Klasse/ oder Klasse/testMethode" >&2; return 2; fi
   case "${KETTE_GEGENPROBE:-0}" in 0 | 1 | rueckweg) ;; *) echo "Abbruch: KETTE_GEGENPROBE muss 0, 1 oder rueckweg sein (ist „${KETTE_GEGENPROBE}“)" >&2; return 2 ;; esac
   zahl "${KETTE_ZEITGRENZE_MIN:-90}" KETTE_ZEITGRENZE_MIN && zahl "${KETTE_WARTEN_MIN:-60}" KETTE_WARTEN_MIN || return 2
   cd "$(dirname "${BASH_SOURCE[0]}")/.." || return 2
