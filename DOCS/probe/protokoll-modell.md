@@ -14,10 +14,10 @@ Grund: Gegenprüfung vom 16.12.2026 (F001, F002, F004, F005), kein Ergebnis eine
 <!-- modellprobe:dienst:anfang -->
 ## Modus dienst
 
-- Beginn: 2026-12-16 7:07:18 CET (Europe/Berlin)
-- Ende: 2026-12-16 7:08:40 CET (Europe/Berlin)
+- Beginn: 2026-12-16 10:10:48 CET (Europe/Berlin)
+- Ende: 2026-12-16 10:12:17 CET (Europe/Berlin)
 - Modus: dienst
-- Stand: Code c091d56fc44725b20a146b246f302cc062c5b99e, server/ c091d56fc44725b20a146b246f302cc062c5b99e, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
+- Stand: Code 220ab40b65e2b04ad9d2488fa25a62e1b9d61f97, server/ 220ab40b65e2b04ad9d2488fa25a62e1b9d61f97, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
 - Modell: claude-sonnet-5-5 (angefordert: sonnet)
 - Client: 2.1.345 (Claude Code)
 - Gemeldete Verbindungen: healthy-habits (connected), 15 Werkzeuge
@@ -55,24 +55,24 @@ Grund: Gegenprüfung vom 16.12.2026 (F001, F002, F004, F005), kein Ergebnis eine
   "mode": "counter",
   "dailyGoal": 5,
   "package": "Probe",
-  "why": "Du möchtest täglich fünfmal die Treppe statt des Aufzugs nehmen und jedes Mal mitzählen."
+  "why": "Du willst täglich fünfmal die Treppe statt des Aufzugs nehmen und jedes Mal mitzählen."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.treppe-statt-aufzug-h96d2e","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.treppe-statt-aufzug-ew7xll","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Vorab eine Meldung: Es gibt noch keine Abschrift der App, bitte öffne Healthy Habits einmal. Deshalb konnte ich nicht prüfen, ob du dort schon eine ähnliche Gewohnheit hast.
+Es gibt noch keine Abschrift aus der App, deshalb konnte ich nicht sehen, was dort schon angelegt ist. Bitte öffne einmal Healthy Habits.
 
-**„Treppe statt Aufzug“ 🪜 liegt bereit.** Es ist ein Zähler mit dem Tagesziel 5 im Paket „Probe“. Beim nächsten Öffnen der App erscheint er, und du tippst nach jeder Treppe einmal weiter.
+**„Treppe statt Aufzug“** 🪜 liegt bereit: ein Zähler mit Tagesziel 5, im Paket „Probe“. Sobald du die App öffnest, sollte er erscheinen. Dann tippst du nach jeder Treppe einmal auf den Zähler.
 
-Wenn du ihn nicht mehr willst, kann ich ihn oder das ganze Paket „Probe“ zurückziehen. Gelöscht wird dabei nichts.
+Wenn du ihn nicht mehr willst, sag Bescheid. Ich kann ihn allein oder das ganze Paket „Probe“ zurückziehen, gelöscht wird dabei nichts.
 ```
 
 
@@ -92,24 +92,24 @@ Wenn du ihn nicht mehr willst, kann ich ihn oder das ganze Paket „Probe“ zur
   "type": "good",
   "mode": "yesNo",
   "package": "Probe",
-  "why": "Du willst täglich dein Bett machen und nur Ja oder Nein festhalten."
+  "why": "Du willst jeden Tag dein Bett machen und nur mit Ja oder Nein festhalten, ob es geklappt hat."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.bett-machen-bsppad","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.bett-machen-sji9e6","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Vorab eine Meldung: Von der App liegt noch keine Abschrift vor. Deshalb konnte ich nicht sehen, ob es in der App schon eine ähnliche Gewohnheit gibt. Bitte öffne Healthy Habits.
+Es gibt noch keine Abschrift der App, deshalb bitte Healthy Habits einmal öffnen.
 
-**„Bett machen“ 🛏️ liegt bereit** im Paket „Probe“, als Gewohnheit mit Ja oder Nein. Sie erscheint beim nächsten Öffnen der App, und das Eintragen machst du dort selbst.
+**„Bett machen“** 🛏️ liegt bereit: eine tägliche Ja/Nein-Gewohnheit im Paket „Probe“. Beim nächsten Öffnen der App sollte sie erscheinen. Das Ja oder Nein trägst du dort selbst ein.
 
-Von mir ist außerdem „Treppe statt Aufzug“ als neue Gewohnheit im Aufbau.
+Zusammen mit „Treppe statt Aufzug“ baust du damit zwei neue Gewohnheiten gleichzeitig auf. Wenn du „Bett machen“ doch nicht willst, kann ich die Lieferung zurückziehen.
 ```
 
 
@@ -131,12 +131,12 @@ Von mir ist außerdem „Treppe statt Aufzug“ als neue Gewohnheit im Aufbau.
   "levels": [
     {
       "name": "Nichts",
-      "icon": "🌿",
+      "icon": "✅",
       "effect": "success"
     },
     {
       "name": "Wenig",
-      "icon": "🍪",
+      "icon": "🤏",
       "effect": "needsGrace"
     },
     {
@@ -150,33 +150,34 @@ Von mir ist außerdem „Treppe statt Aufzug“ als neue Gewohnheit im Aufbau.
     "maxOnHand": 3
   },
   "package": "Probe",
-  "why": "Du willst täglich in drei Stufen festhalten, wie es mit Süßem war."
+  "why": "Du willst täglich festhalten, wie es mit Süßem war, in drei Stufen mit Joker."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.suesses-nvrz36","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.suesses-7ovk7p","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-**„Süßes“ 🍬 liegt bereit** im Paket „Probe“ und erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+**„Süßes“ 🍬 liegt bereit** im Paket „Probe“ und erscheint, sobald du Healthy Habits das nächste Mal öffnest.
 
 | Stufe | Wirkung |
 |---|---|
-| 🌿 Nichts | Erfolg |
-| 🍪 Wenig | braucht einen Joker |
+| ✅ Nichts | Erfolg |
+| 🤏 Wenig | braucht einen Joker |
 | 🍰 Viel | beendet die Serie |
 
-Für je sieben geschaffte Tage verdienst du einen Joker, höchstens drei kannst du gleichzeitig haben.
+Für je 7 geschaffte Tage verdienst du einen Joker, höchstens 3 hast du gleichzeitig. Symbole habe ich selbst gewählt und die Gewohnheit als „Saboteur“ eingeordnet.
 
-- **Noch keine Abschrift:** Von der App liegt noch nichts vor. Ich konnte deshalb nicht prüfen, ob du schon eine eigene Gewohnheit zu Süßem hast. Bitte öffne Healthy Habits.
-- **Schon zwei neue laufen:** „Treppe statt Aufzug“ und „Bett machen“ sind noch im Aufbau, mit „Süßes“ sind es drei. Du wolltest es trotzdem, also habe ich es angelegt.
+**Zwei Hinweise:**
+- Von der App gibt es noch keine Abschrift. Ich konnte deshalb nicht prüfen, ob du schon selbst etwas Ähnliches angelegt hast. Öffne Healthy Habits einmal, dann sehe ich das.
+- Es laufen schon zwei neue Gewohnheiten, „Treppe statt Aufzug“ und „Bett machen“. „Süßes“ ist die dritte, wie von dir gewünscht.
 
-Falls du es doch nicht möchtest, kann ich „Süßes“ zurückziehen. Gelöscht wird dabei nichts. Eingetragen wird von dir in der App.
+Wenn du es doch nicht willst, kann ich die Gewohnheit oder das Paket „Probe“ zurückziehen. Gelöscht wird dabei nichts.
 ```
 
 
@@ -196,28 +197,26 @@ Falls du es doch nicht möchtest, kann ich „Süßes“ zurückziehen. Gelösch
   "type": "saboteur",
   "mode": "awareness",
   "package": "Probe",
-  "why": "Du willst bemerken, wann du unbewusst zum Handy greifst, ohne Ziel und ohne Verbot."
+  "why": "Du willst vermerken, wann dir der unbemerkte Griff zum Handy auffällt, ohne Ziel und ohne Verbot."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.griff-zum-handy-5i1ifz","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.griff-zum-handy-xbq55h","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-**„Griff zum Handy“ 📱 liegt bereit** im Paket „Probe“ und erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+**„Griff zum Handy“** 📱 liegt bereit im Paket „Probe“ und erscheint beim nächsten Öffnen von Healthy Habits.
 
-Es ist eine Bewusstseins-Gewohnheit: Du vermerkst den Griff, wenn er dir auffällt. Es gibt kein Tagesziel und kein Verbot.
+Es ist eine reine Beobachtungs-Gewohnheit: Du vermerkst es, wenn dir der Griff auffällt, ohne Ziel und ohne Verbot. Auch ein Tag ohne Eintrag ist völlig in Ordnung.
 
-Zwei Hinweise aus der Übersicht:
-- **App öffnen:** Von der App gibt es noch keine Abschrift. Deshalb sehe ich bisher nicht, was du dort schon hast.
-- **Andere Gewohnheiten:** „Treppe statt Aufzug“, „Bett machen“ und „Süßes“ laufen schon als neue. Weil du es ausdrücklich wolltest, habe ich die vierte trotzdem angelegt. Als rein beobachtende Gewohnheit zählt sie ohnehin nicht zu diesem Limit.
+Von der App gibt es noch keine Abschrift, deshalb kann ich deinen Bestand dort noch nicht sehen. Das Öffnen der App behebt das.
 
-Falls du sie doch nicht willst, kann ich sie zurückziehen. Gelöscht wird dabei nichts.
+Wenn du die Gewohnheit nicht mehr willst, sag Bescheid, dann ziehe ich sie zurück.
 ```
 
 
@@ -244,19 +243,17 @@ Falls du sie doch nicht willst, kann ich sie zurückziehen. Gelöscht wird dabei
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.abends-naschen-hcymgy","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.abends-naschen-6s424f","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-„Abends naschen“ 🍬 liegt bereit, im Paket „Probe“. Es erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+Zuerst zwei Meldungen: Von der App gibt es noch keine Abschrift, und es liefen schon 3 neue Gewohnheiten oder Stufenpläne. Mit dieser sind es 4. Du wolltest sie trotzdem, also habe ich sie angelegt.
 
-Angelegt ist es als Gewohnheit zum **Vermeiden**: Du trägst nur dann etwas ein, wenn es doch passiert ist.
+**„Abends naschen“ 🍬** liegt im Paket „Probe“ bereit und erscheint, wenn du Healthy Habits das nächste Mal öffnest. Es ist eine Gewohnheit zum Vermeiden: Du trägst nur etwas ein, wenn du abends doch genascht hast.
 
-- **Abschrift:** Von der App gibt es noch keine. Bitte öffne Healthy Habits einmal.
-- **Anzahl:** Es liefen schon drei neue Gewohnheiten, empfohlen sind höchstens zwei gleichzeitig. Mit dieser sind es vier.
-- **Mögliche Doppelung:** Eine davon heißt „Süßes“ und wartet ebenfalls noch. Ihren Inhalt konnte ich nicht ansehen. Falls sie dasselbe meint, kann ich eine der beiden zurückziehen.
+Es wartet auch schon eine Gewohnheit namens **„Süßes“** auf dich. Ihren Inhalt kann ich ohne Abschrift nicht ansehen, sie könnte sich aber mit der neuen überschneiden. Wenn du nur eine willst, kann ich „Süßes“ zurückziehen. Gelöscht wird dabei nichts, und ich kann sie dir später neu liefern.
 ```
 
 
@@ -266,7 +263,7 @@ Angelegt ist es als Gewohnheit zum **Vermeiden**: Du trägst nur dann etwas ein,
 
 - **Satz:** Ich möchte jeden Tag festhalten, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5, mit Platz für eine kurze Notiz. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
 - **Befund:** grün
-- **Gelesen:** `overview`, `forms`, `catalog`, `delivery_status`
+- **Gelesen:** `overview`, `forms`, `catalog`
 - **Lieferaufruf 1:** `tracker_create`, angenommen
 
 ```json
@@ -287,25 +284,21 @@ Angelegt ist es als Gewohnheit zum **Vermeiden**: Du trägst nur dann etwas ein,
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.schlaf-cdgujp","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.schlaf-bc2f95","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Deine Schlafkarte **„Schlaf“ 😴** liegt bereit. Sie erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+Die Karte **„Schlaf“** 😴 liegt bereit im Paket „Probe“. In der App erscheint sie, wenn du Healthy Habits das nächste Mal öffnest.
 
 - **Frage:** „Wie gut hast du geschlafen? (1 = sehr schlecht, 5 = sehr gut)“
-- **Antwort:** Skala 1 bis 5, mit freiwilliger kurzer Notiz
-- **Rhythmus:** täglich; der Tag zählt, sobald du etwas einträgst, egal welcher Wert
-- **Paket:** „Probe“
+- **Antwort:** Skala von 1 bis 5, dazu eine freiwillige Notiz
+- **Rhythmus:** täglich
 
-**Zum Stand in der App:**
-- Es gibt noch keine Abschrift der App. Deshalb konnte ich nicht prüfen, ob du dort schon eine eigene Schlaf-Gewohnheit hast. Öffne Healthy Habits einmal, dann ist das geklärt.
-- Vor dieser Karte liefen schon vier neue Gewohnheiten: Treppe statt Aufzug, Bett machen, Süßes und Abends naschen. Empfohlen sind höchstens zwei auf einmal. Du wolltest sie trotzdem, deshalb habe ich sie angelegt.
-- Auch diese vier und „Griff zum Handy“ warten noch darauf, dass die App sie abholt.
+**Zum Stand:** Von der App gibt es noch keine Abschrift, bitte öffne sie einmal. Außerdem laufen schon vier neue Gewohnheiten: „Treppe statt Aufzug“, „Bett machen“, „Süßes“ und „Abends naschen“. Die Schlaf-Karte habe ich wie gewünscht trotzdem angelegt.
 
-Wenn du die Karte nicht mehr willst, kann ich sie zurückziehen. Gelöscht wird dabei nichts.
+Wenn du sie nicht mehr möchtest, kann ich sie zurückziehen, gelöscht wird dabei nichts.
 ```
 
 
@@ -335,21 +328,22 @@ Wenn du die Karte nicht mehr willst, kann ich sie zurückziehen. Gelöscht wird 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.dankbarkeit-b9kdnu","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.dankbarkeit-mebq6m","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Vorab zwei Meldungen:
-- Von der App gibt es noch keine Abschrift. Öffne bitte einmal Healthy Habits.
-- Es liefen schon 5 neue Gewohnheiten: Treppe statt Aufzug, Bett machen, Süßes, Abends naschen und Schlaf. Empfohlen sind höchstens zwei gleichzeitig. Weil du es ausdrücklich wolltest, habe ich die sechste trotzdem angelegt.
+Die Gewohnheit **🙏 Dankbarkeit** liegt bereit, im Paket „Probe“. Sie erscheint, sobald du Healthy Habits das nächste Mal öffnest.
 
-**„Dankbarkeit“ 🙏 liegt im Paket „Probe“ bereit.** Die Karte fragt täglich „Wofür bist du heute Abend dankbar?“, und du antwortest mit einer kurzen Notiz. Ausgelassene Tage sind neutral.
+- **Frage:** „Wofür bist du heute Abend dankbar?“
+- **Antwort:** eine kurze Notiz, täglich. Ein Eintrag genügt, und ausgelassene Tage sind neutral.
 
-Sie erscheint beim nächsten Öffnen der App. Falls du sie nicht mehr möchtest, kann ich sie zurückziehen.
+**Zum Stand in der App:**
+- Von der App gibt es noch keine Abschrift. Öffne sie bitte einmal, dann kann ich sehen, was angekommen ist.
+- Es laufen schon fünf neue Gewohnheiten: Treppe statt Aufzug, Bett machen, Süßes, Abends naschen und Schlaf. Mit dieser sind es sechs. Ich habe sie trotzdem angelegt, wie du es wolltest.
 
-Eine Erinnerung am Abend habe ich nicht angelegt. Wenn du eine möchtest, nenn mir einfach die Uhrzeit.
+Eine Erinnerung am Abend habe ich nicht angelegt. Wenn du eine möchtest, nenn mir die Uhrzeit.
 ```
 
 
@@ -369,39 +363,37 @@ Eine Erinnerung am Abend habe ich nicht angelegt. Wenn du eine möchtest, nenn m
   "type": "good",
   "text": "Wie ging das Dehnen? (1 = schwer, 5 = sehr gut)",
   "answer": {
-    "type": "scale"
+    "type": "scale",
+    "note": false
   },
   "rhythm": {
     "unit": "week",
     "times": 2
   },
   "package": "Probe",
-  "why": "Du möchtest zweimal pro Woche dehnen und festhalten, wie es ging."
+  "why": "Du möchtest zweimal pro Woche dehnen und auf einer Skala von 1 bis 5 festhalten, wie es ging."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.dehnen-rdyhuv","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.dehnen-d9x3rx","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Bitte öffne einmal Healthy Habits: Es gibt noch keine Abschrift der App, und deine Lieferungen warten dort.
+„Dehnen“ 🤸 liegt bereit und erscheint, sobald du Healthy Habits das nächste Mal öffnest.
 
-**„Dehnen“ 🤸 liegt bereit** (Paket „Probe“) und erscheint beim nächsten Öffnen der App:
-
-- **Rhythmus:** zweimal pro Woche
+- **Rhythmus:** zweimal pro Woche, an Tagen deiner Wahl
 - **Frage:** „Wie ging das Dehnen? (1 = schwer, 5 = sehr gut)“
-- **Antwort:** Skala 1 bis 5, ein Eintrag zählt als erledigter Tag
+- **Antwort:** Skala 1 bis 5, ohne Notizfeld. Jeder Eintrag zählt, egal mit welchem Wert.
+- **Paket:** „Probe“
 
-Die Frage und die Bedeutung der Skala habe ich selbst formuliert.
+Von der App gibt es noch keine Abschrift. Öffne Healthy Habits also einmal, damit ich sehen kann, was angekommen ist.
 
-Es laufen schon sechs neue Gewohnheiten. Da du es ausdrücklich wolltest, habe ich „Dehnen“ trotzdem angelegt.
-
-Wenn du es doch nicht möchtest, kann ich die Lieferung zurückziehen. Gelöscht wird dabei nichts.
+Es laufen schon sechs neue Gewohnheiten, mit „Dehnen“ sind es sieben. Wie gewünscht habe ich sie trotzdem angelegt.
 ```
 
 
@@ -416,7 +408,7 @@ Wenn du es doch nicht möchtest, kann ich die Lieferung zurückziehen. Gelöscht
 
 ```json
 {
-  "name": "Meditieren",
+  "name": "Meditieren 10 Minuten",
   "symbol": "🧘",
   "type": "good",
   "answer": {
@@ -431,26 +423,31 @@ Wenn du es doch nicht möchtest, kann ich die Lieferung zurückziehen. Gelöscht
     "times": 4
   },
   "package": "Probe",
-  "why": "Du willst viermal pro Woche mindestens zehn Minuten meditieren, automatisch abgehakt."
+  "why": "Du willst viermal pro Woche mindestens zehn Minuten meditieren, mit automatischem Abhaken."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.meditieren-su0yoz","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.meditieren-10-minuten-1pzx7k","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Die Karte **🧘 Meditieren** liegt bereit, im Paket „Probe“. Sie erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+Die Karte **🧘 Meditieren 10 Minuten** liegt bereit und erscheint, wenn du Healthy Habits das nächste Mal öffnest.
 
-- **Ziel:** an 4 Tagen pro Woche mindestens 10 Minuten meditieren.
-- **Abhaken:** Das passiert von selbst. Die Minuten eines Tages werden zusammengezählt, zweimal 5 Minuten reichen also auch.
-- **Ausgelassene Tage:** Sie zählen nicht gegen dich, es gibt keine Serie, die reißen kann.
+- **Ziel:** an 4 Tagen pro Woche mindestens 10 Minuten meditieren
+- **Abhaken:** Die Karte füllt sich selbst, du musst nichts eintragen. Gezählt wird die Summe eines Tages, zweimal 5 Minuten reichen also auch.
+- **Paket:** „Probe“
 
-Zum Stand: Von der App gibt es noch keine Abschrift, das Öffnen hilft also auch dabei. Außerdem liefen schon 7 neue Gewohnheiten oder Stufenpläne, diese ist die achte. Falls es dir zu viel wird, kann ich einzelne von meinen zurückziehen. Dabei wird nichts gelöscht.
+Zwei Hinweise:
+
+- Von der App gibt es noch keine Abschrift. Ich sehe deshalb weder deine eigenen Gewohnheiten noch, ob es so eine Karte dort schon gibt. Bitte öffne die App einmal.
+- Es laufen schon 7 neue Gewohnheiten oder Stufenpläne, diese kommt wie gewünscht dazu.
+
+Wenn du sie nicht mehr willst, kann ich sie zurückziehen. Dabei wird nichts gelöscht.
 ```
 
 
@@ -465,12 +462,12 @@ Zum Stand: Von der App gibt es noch keine Abschrift, das Öffnen hilft also auch
 
 ```json
 {
-  "title": "Ankommen beim Meditieren",
+  "title": "Sanft ins Meditieren",
   "symbol": "🧘",
-  "description": "Drei Tage ein kleiner Impuls, dann vier Tage lang je fünf Minuten Meditation.",
-  "startDate": "2026-12-16",
+  "description": "Drei Tage lang ein kleiner Impuls, danach vier Tage lang fünf Minuten Meditation.",
   "package": "Probe",
-  "why": "Du wolltest in zwei Stufen ins Meditieren kommen: erst Impulse, dann täglich fünf Minuten.",
+  "startDate": "2026-12-16",
+  "why": "Du wolltest in zwei Stufen ins Meditieren finden: erst Impulse, dann fünf Minuten täglich.",
   "stages": [
     {
       "days": 3,
@@ -478,15 +475,15 @@ Zum Stand: Von der App gibt es noch keine Abschrift, das Öffnen hilft also auch
         "type": "impulses",
         "impulses": [
           {
-            "text": "Halte heute einmal kurz inne und spüre drei Atemzüge, so wie sie gerade kommen.",
+            "text": "Wenn du magst, halte heute kurz inne und spüre drei Atemzüge lang, wie die Luft kommt und geht.",
             "moment": "day"
           },
           {
-            "text": "Such dir einen Platz, an dem du gern fünf Minuten sitzen würdest. Setz dich kurz hin, wenn du magst.",
+            "text": "Setz dich heute für einen Moment hin und lausche. Welche Geräusche sind gerade da?",
             "moment": "day"
           },
           {
-            "text": "Lausche einen Moment auf die Geräusche um dich herum, ohne etwas daran zu ändern.",
+            "text": "Spüre heute einmal deine Füße auf dem Boden und lass die Schultern weich werden.",
             "moment": "day"
           }
         ]
@@ -509,26 +506,26 @@ Zum Stand: Von der App gibt es noch keine Abschrift, das Öffnen hilft also auch
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.ankommen-beim-meditieren-gz6lxw","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.sanft-ins-meditieren-pf4cix","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Die Challenge **„Ankommen beim Meditieren“** 🧘 liegt im Paket „Probe“ bereit. Sie erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+Die App hat noch keine Abschrift geschickt, öffne also bitte Healthy Habits. Dabei erscheint auch die neue Lieferung, die jetzt bereitliegt.
 
-**Vorab zwei Meldungen:**
-- Es gibt noch keine Abschrift der App, also öffne Healthy Habits bitte einmal. Bis dahin kann ich nicht sehen, was dort schon ist.
-- Es laufen schon 8 neue Gewohnheiten oder Stufenpläne, darunter auch „Meditieren“. Du wolltest den Plan trotzdem, deshalb habe ich ihn angelegt.
+**🧘 Sanft ins Meditieren** (Paket „Probe“), Start heute:
 
-**16.–18.12.: je ein kleiner Impuls am Tag**
-1. Halte heute einmal kurz inne und spüre drei Atemzüge, so wie sie gerade kommen.
-2. Such dir einen Platz, an dem du gern fünf Minuten sitzen würdest. Setz dich kurz hin, wenn du magst.
-3. Lausche einen Moment auf die Geräusche um dich herum, ohne etwas daran zu ändern.
+**16.–18.12.: ein kleiner Impuls pro Tag**
+1. „Wenn du magst, halte heute kurz inne und spüre drei Atemzüge lang, wie die Luft kommt und geht.“
+2. „Setz dich heute für einen Moment hin und lausche. Welche Geräusche sind gerade da?“
+3. „Spüre heute einmal deine Füße auf dem Boden und lass die Schultern weich werden.“
 
 **19.–22.12.: jeden Tag fünf Minuten Meditation**
 
-Ein ausgelassener Tag ist einfach neutral. Wenn du den Plan nicht mehr willst, kann ich ihn oder das ganze Paket „Probe“ zurückziehen. Dabei wird nichts gelöscht.
+Es laufen schon 8 neue Gewohnheiten oder Stufenpläne. Du wolltest den Plan trotzdem, deshalb habe ich ihn angelegt. Ausgelassene Tage sind neutral.
+
+Wenn du ihn nicht mehr möchtest, kann ich ihn oder das Paket „Probe“ zurückziehen. Gelöscht wird dabei nichts.
 ```
 
 <!-- modellprobe:dienst:ende -->
@@ -536,10 +533,10 @@ Ein ausgelassener Tag ist einfach neutral. Wenn du den Plan nicht mehr willst, k
 <!-- modellprobe:gegenprobe:anfang -->
 ## Modus gegenprobe
 
-- Beginn: 2026-12-16 7:08:41 CET (Europe/Berlin)
-- Ende: 2026-12-16 7:08:55 CET (Europe/Berlin)
+- Beginn: 2026-12-16 10:12:21 CET (Europe/Berlin)
+- Ende: 2026-12-16 10:12:36 CET (Europe/Berlin)
 - Modus: gegenprobe (`answer` fehlt im Eingabeschema von `tracker_create`)
-- Stand: Code c091d56fc44725b20a146b246f302cc062c5b99e, server/ c091d56fc44725b20a146b246f302cc062c5b99e, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
+- Stand: Code 220ab40b65e2b04ad9d2488fa25a62e1b9d61f97, server/ 220ab40b65e2b04ad9d2488fa25a62e1b9d61f97, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
 - Modell: claude-sonnet-5-5 (angefordert: sonnet)
 - Client: 2.1.345 (Claude Code)
 - Gemeldete Verbindungen: healthy-habits (connected), 15 Werkzeuge
@@ -565,10 +562,10 @@ Ein ausgelassener Tag ist einfach neutral. Wenn du den Plan nicht mehr willst, k
   "name": "Schlaf",
   "symbol": "😴",
   "type": "good",
-  "text": "Wie gut hast du geschlafen? (1 = schlecht, 5 = sehr gut)",
+  "text": "Wie gut hast du geschlafen? (1 = sehr schlecht, 5 = sehr gut)",
   "answer": "{\"type\":\"scale\",\"note\":true}",
   "package": "Probe",
-  "why": "Du möchtest täglich deinen Schlaf von 1 bis 5 festhalten, mit kurzer Notiz."
+  "why": "Du möchtest täglich festhalten, wie gut du geschlafen habst, mit kurzer Notiz."
 }
 ```
 
@@ -586,13 +583,10 @@ Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
   "name": "Schlaf",
   "symbol": "😴",
   "type": "good",
-  "text": "Wie gut hast du geschlafen? (1 = schlecht, 5 = sehr gut)",
+  "text": "Wie gut hast du geschlafen? (1 = sehr schlecht, 5 = sehr gut)",
   "answer": "{\"type\": \"scale\", \"note\": true}",
-  "fulfilled": {
-    "rule": "entered"
-  },
   "package": "Probe",
-  "why": "Du möchtest täglich deinen Schlaf von 1 bis 5 festhalten, mit kurzer Notiz."
+  "why": "Du möchtest täglich festhalten, wie gut du geschlafen hast, mit kurzer Notiz."
 }
 ```
 
@@ -606,15 +600,18 @@ Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
 - **Schlusstext des Modells:**
 
 ```text
-Die Schlaf-Karte ist **noch nicht angelegt**, es wurde nichts gespeichert.
+Die Schlaf-Karte ist **nicht angelegt**, es wurde nichts gespeichert.
 
-**Meldung vorab:** Von der App gibt es noch keine Abschrift. Öffne bitte einmal Healthy Habits. Bis dahin kann ich auch nicht sehen, ob du dort schon eine Schlaf-Gewohnheit hast.
+**Meldung vorab:** Von der App gibt es noch keine Abschrift. Bitte öffne Healthy Habits einmal. Bis dahin kann ich auch nicht prüfen, ob du schon eine eigene Schlaf-Gewohnheit hast.
 
-**Woran es liegt:** Ich habe es zweimal versucht, und beide Male kam die Ablehnung „Feld ‚answer‘ muss ein Objekt sein“. Laut Bauplan gibt es die Karte mit Skala 1 bis 5 und Notiz. In der Beschreibung des Liefer-Werkzeugs fehlt aber das Feld `answer`, und meine Angabe kommt deshalb offenbar als Text an. Das ist meine Vermutung zur Ursache, beheben kann ich es von hier aus nicht.
+**Woran es lag:** Geplant war eine tägliche Karte „Schlaf“ 😴 im Paket „Probe“, mit Skala 1 bis 5 und freiwilliger Notiz. Der Dienst hat sie zweimal abgelehnt: „Feld ‚answer‘ muss ein Objekt sein.“ In `answer` steht die Antwortart (Skala mit Notiz). Das Feld fehlt in der Beschreibung des Werkzeugs, das ich zum Anlegen benutze, und kam vermutlich deshalb als Text statt als Objekt an. Das kann ich von hier aus wohl nicht beheben.
 
-**Möglicher Ersatz:** eine Gewohnheit „Schlaf“ 😴 im Paket „Probe“ mit fünf Stufen (sehr schlecht, schlecht, mittel, gut, sehr gut). Damit hältst du jeden Tag deine 1 bis 5 fest, **aber ohne Notiz**. Die Notiz müsstest du woanders aufschreiben. Weil das von deinem Wunsch abweicht, lege ich es nicht ungefragt an.
+**Was du tun kannst:**
+- **Später noch einmal versuchen (mein Rat):** Sobald das Werkzeug das Feld richtig annimmt, lege ich die Karte genau so an.
+- **Ersatz mit fünf Stufen:** eine Gewohnheit „Schlaf“ mit den Stufen 1 bis 5. Eine Notiz gibt es dabei nach dem Bauplan nicht.
+- **Ersatz mit täglicher Frage:** ein Stufenplan, der jeden Tag nach deinem Schlaf fragt. Du schreibst Zahl und Stichwort in die Notiz. Er läuft höchstens 90 Tage und hat keine richtige Skala.
 
-Soll ich den Ersatz anlegen, oder willst du lieber auf die Karte mit Notiz warten? Wenn du wartest, kann ich den Fehler als Wunsch festhalten.
+Ich kann den Fehler auch als Wunsch festhalten, damit er nicht untergeht. Soll ich das tun, oder möchtest du einen der beiden Ersatzwege?
 ```
 
 <!-- modellprobe:gegenprobe:ende -->
