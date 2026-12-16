@@ -29,6 +29,7 @@ Abschnitt `## Sätze der Modellprobe (#324)` in `DOCS/probe/auftragsliste.md`, T
   angenommenen Lieferung, richtigem Werkzeug und erfüllter Prüfregel. Kommt ein Objekt- oder Listenfeld (`answer`, `levels`, `joker`, `rhythm`,
   `stages`, auch `answer.goal`) in irgendeinem Lieferaufruf als Text an, ist der Lauf rot mit dem Grund „`<feld>` kam als Text an“, auch bei späterer Annahme.
   Andere Ablehnungen vor der Annahme machen nicht rot.
+- Modus `vorlauf`: Exit 1, sobald ein Satz rot ist oder eine Art keine angenommene Lieferung hat; die App läuft dann nicht (Gegenprüfung F001).
 - `satzFahren(art, laufen: (nr: 1 | 2) => Promise<Aufruf[]>, zuruecknehmen: (itemId: string) => Promise<void>): Promise<{ art; ergebnis: "grün" | "grün im zweiten Lauf" | "rot"; laeufe: { aufrufe; gruende }[] }>`:
   höchstens eine Wiederholung; nimmt vorher jede angenommene Lieferung des ersten Laufs zurück; bei rotem zweitem Lauf bleibt beides im Ergebnis.
 - `schemaKuerzen(text, werkzeug, feld): string`: entfernt das Feld aus `inputSchema.properties` (und `required`) genau dieses Werkzeugs; versteht JSON und SSE (`data: `); alles andere bleibt gleich.
