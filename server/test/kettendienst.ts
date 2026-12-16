@@ -219,6 +219,12 @@ function testRoutes({ pool, attrappe, subs, tokenFor, base, gegenprobe }: Deps):
       );
       return Response.json({ sitzungen: found.rows[0].n, wuensche: wishes.rows[0].n });
     }),
+    // Prüf-Token für einen echten Client an /mcp (#324, Modellprobe); nur für ein angemeldetes Konto.
+    "/test/token": only("GET", async (request) => {
+      const found = await pool.query("SELECT id FROM accounts WHERE apple_sub = $1", [query(request, "konto")]);
+      if (found.rowCount !== 1) return failure(404, "unbekanntes oder nie angemeldetes Konto");
+      return Response.json({ token: tokenFor(found.rows[0].id) });
+    }),
     "/test/tool": only("POST", async (request) => {
       const body = (await request.json().catch(() => null)) as Doc | null;
       if (typeof body?.konto !== "string" || typeof body.name !== "string") return failure(400, "erwartet {konto, name, arguments}");

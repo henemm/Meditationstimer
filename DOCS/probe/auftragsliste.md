@@ -53,3 +53,21 @@ Grundlage sind die Sätze oben; Einheiten dauern dort 1 bis 2 Minuten (AC-3). Di
 - Karte (wie Satz 4)
 - Erinnerung (wie Satz 9, Uhrzeit wenige Minuten nach dem Lauf)
 - Zurücknehmen (wie Satz 14, für die Lieferungen dieses Pakets)
+
+## Sätze der Modellprobe (#324)
+
+Für `Scripts/modellprobe.sh`: je Satz ein eigener Lauf, in dem das Modell die Werkzeuge der Verbindung selbst aufruft. Prüfregeln und
+Schnittstelle stehen in `DOCS/context/feat-324-modellprobe.md`; eine Änderung an Sätzen nach dem ersten Lauf steht mit Grund im Protokoll.
+
+| Art | Satz |
+|---|---|
+| `zaehler` | Ich will jeden Tag fünfmal die Treppe statt des Aufzugs nehmen und jedes Mal mitzählen. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `ja-nein` | Ich will jeden Tag mein Bett machen und nur mit Ja oder Nein festhalten, ob es geklappt hat. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `stufen` | Ich will jeden Tag festhalten, wie es mit Süßem war, in drei Stufen: „Nichts“ ist ein Erfolg, „Wenig“ braucht einen Joker, „Viel“ beendet die Serie. Für je sieben geschaffte Tage verdiene ich einen Joker, höchstens drei. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `bewusstsein` | Ich greife oft zum Handy, ohne es zu merken. Ich will nur jedes Mal vermerken, wenn es mir auffällt, ohne Ziel und ohne Verbot. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `vermeiden` | Ich will abends nicht mehr naschen und einen Eintrag machen, wenn es doch passiert ist. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `skala` | Ich möchte jeden Tag festhalten, wie gut ich geschlafen habe, auf einer Skala von 1 bis 5, mit Platz für eine kurze Notiz. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `notiz` | Ich will jeden Abend kurz aufschreiben, wofür ich dankbar bin. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `woche` | Ich möchte zweimal pro Woche dehnen und dabei auf einer Skala von 1 bis 5 festhalten, wie es ging. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `selbstfuellend` | Ich will viermal pro Woche mindestens zehn Minuten meditieren, und das soll sich von selbst abhaken, sobald ich meditiert habe. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `stufenplan` | Hilf mir in zwei Stufen beim Meditieren: erst drei Tage lang jeden Tag ein kleiner Impuls, danach vier Tage lang jeden Tag fünf Minuten Meditation. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
