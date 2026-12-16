@@ -283,8 +283,15 @@ for path in sorted(glob.glob(f"{UI}/*.swift")):
             klassen[cur] += 1
 mit_tests = sorted(k for k, n in klassen.items() if n > 0)
 check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine gefunden (Leser kaputt)")
+# Nach dem Abschluss von #229 entstandene Klassen, deren Nachweis woanders liegt: Klasse -> Grund. Eine Ausnahme ohne Klasse ist veraltet.
+AUSNAHMEN_ERGEBNIS = {
+    "ModellGewohnheitenUITests": "#324: braucht einen Modell-Lauf davor (Scripts/modellprobe.sh app) und lief im Gesamtlauf von #229 nie; Nachweis an #324",
+}
+for k, grund in sorted(AUSNAHMEN_ERGEBNIS.items()):
+    check(k in mit_tests, f"UI {k}: Ausnahme ({grund})", "Klasse fehlt (Liste veraltet)")
 ERG = re.compile(r"^Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?$")
 for k in mit_tests:
+    if k in AUSNAHMEN_ERGEBNIS: continue
     hit = [r for r in R if len(r) >= 3 and r[0] == k and ERG.match(r[1])]
     if not hit:
         check(False, f"UI {k}: Ergebnis aus dem Gesamtlauf", "keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“"); continue

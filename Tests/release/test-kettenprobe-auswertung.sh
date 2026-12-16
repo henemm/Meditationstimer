@@ -238,6 +238,101 @@ ist=$(grep -cE '^[[:space:]]*func test' "LeanHealthTimerUITests/$k.swift"); soll
 [ -n "$soll" ] && [ "$soll" = "$ist" ]; check "Soll von $k entspricht der Datei" $? "Soll „${soll}“, in der Datei $ist"
 erwarte "Rückweg: eine Prüfung weniger als in der Datei" 1 "Testzahl von $k: Soll $ist, Ist $((ist-1))" "$(zahl_log $((ist-1)))" "" "$k/"
 
+# --- #324: Modellprobe. Die Klasse braucht einen Modell-Lauf davor, der Gesamtlauf fährt sie darum nie. ---
+k=ModellGewohnheitenUITests
+ist=$(grep -cE '^[[:space:]]*func test' "LeanHealthTimerUITests/$k.swift"); soll=$(soll_tests "$k" 2>/dev/null)
+[ "$ist" = 1 ] && [ "$soll" = 1 ]; check "Soll von $k ist 1 und entspricht der Datei" $? "Soll „${soll}“, in der Datei $ist"
+! printf '%s\n' "$echte" | grep -qx "$k"; check "$k steht nicht in der Klassenliste" $? "$echte"
+
+# vorlauf_fahren <protokoll>: führt KETTE_VORLAUF aus, setzt bei Erfolg VORLAUF_JSON (eine Zeile); die Wegwerf-Datei legt sie an und löscht sie.
+GUT='{"konto":"pruef-1","lieferungen":[{"art":"zaehler","name":"Süßes & \"Treppe\"","itemId":"claude.x"}]}'
+export VORLAUF_SPUR="$TMP/vorlauf-spur" VORLAUF_GUT="$GUT"
+# befehl <name> <zeilen>: ein Vorlauf-Befehl als Skript; schreibt auf, was er bekommt
+befehl() {
+  printf '#!/usr/bin/env bash\nprintf "%%s\\n" "vorlauf" "$KETTE_URL" "$KETTE_VORLAUF_AUSGABE" >"$VORLAUF_SPUR"\n%s\n' "$2" >"$TMP/$1"
+  chmod +x "$TMP/$1"; echo "$TMP/$1"
+}
+V_GUT=$(befehl v-gut 'printf "%s" "$VORLAUF_GUT" >"$KETTE_VORLAUF_AUSGABE"')
+V_MEHRZEILIG=$(befehl v-mehrzeilig 'printf "%s" "$VORLAUF_GUT" | python3 -c "import json,sys; print(json.dumps(json.load(sys.stdin), indent=2))" >"$KETTE_VORLAUF_AUSGABE"')
+V_SCHEITERT=$(befehl v-scheitert 'printf "%s" "$VORLAUF_GUT" >"$KETTE_VORLAUF_AUSGABE"; exit 1')
+V_LEER=$(befehl v-leer ':')
+V_KEIN_JSON=$(befehl v-kein-json 'echo "kein JSON" >"$KETTE_VORLAUF_AUSGABE"')
+
+# gleiches_json <a> <b>: gleicher Inhalt, und a steht auf einer Zeile
+gleiches_json() {
+  python3 -I -c 'import json,sys; a,b=sys.argv[1:]; sys.exit(0 if "\n" not in a and json.loads(a)==json.loads(b) else 1)' "$1" "$2" 2>/dev/null
+}
+# wegwerf_weg: Der Befehl lief und bekam einen Dateinamen, und diese Datei gibt es nicht mehr.
+wegwerf_weg() { local d; d=$(sed -n 3p "$VORLAUF_SPUR" 2>/dev/null); [ -n "$d" ] && [ ! -e "$d" ]; }
+
+# naht <name> <befehl> <0 = gelingt>
+naht() {
+  local ist json
+  : >"$VORLAUF_SPUR"
+  json=$(KETTE_URL="http://127.0.0.1:4711"; KETTE_VORLAUF="$2"; VORLAUF_JSON=""; vorlauf_fahren "$TMP/vorlauf.log" >/dev/null 2>&1; e=$?; printf '%s' "$VORLAUF_JSON"; exit "$e"); ist=$?
+  if [ "$3" -eq 0 ]; then
+    [ "$ist" -eq 0 ] && gleiches_json "$json" "$GUT"; check "Vorlauf, $1: VORLAUF_JSON steht einzeilig" $? "Exit $ist, „${json}“"
+  else
+    [ "$ist" -ne 0 ] && [ "$ist" -ne 127 ]; check "Vorlauf, $1: scheitert" $? "Exit $ist (127 = vorlauf_fahren fehlt)"
+  fi
+  [ "$(sed -n 2p "$VORLAUF_SPUR")" = "http://127.0.0.1:4711" ] && wegwerf_weg
+  check "Vorlauf, $1: Befehl bekommt KETTE_URL und eine Wegwerf-Datei, die danach weg ist" $? "Spur: $(tr '\n' ';' <"$VORLAUF_SPUR")"
+}
+naht "gültiges JSON" "$V_GUT" 0
+naht "mehrzeiliges JSON" "$V_MEHRZEILIG" 0
+naht "Befehl scheitert" "$V_SCHEITERT" 1
+naht "leere Ausgabe" "$V_LEER" 1
+naht "kein JSON" "$V_KEIN_JSON" 1
+
+# In der Fahrt: Dienst, Vorlauf, UI-Test. Alles, was Simulator, Sperren oder fremde Dateien berührt, ist eine Attrappe.
+mkdir -p "$TMP/fahrt/Scripts"
+cat >"$TMP/fahrt/Scripts/run-uitests.sh" <<'ATTRAPPE'
+#!/usr/bin/env bash
+echo "uitest $1" >>"$SCHRITTE"
+printf '%s' "${TEST_RUNNER_KETTE_VORLAUF-(nicht gesetzt)}" >"$SCHRITTE.vorlauf"
+printf '%s' "${TEST_RUNNER_KETTE_URL-}" >"$SCHRITTE.url"
+ATTRAPPE
+chmod +x "$TMP/fahrt/Scripts/run-uitests.sh"
+# fahrt <befehl, leer = KETTE_VORLAUF nicht gesetzt>: setzt FAHRT_EXIT, FAHRT_SCHRITTE, FAHRT_VORLAUF, FAHRT_URL
+fahrt() {
+  local s="$TMP/fahrt/schritte"
+  rm -f "$s" "$s.vorlauf" "$s.url"; : >"$s"; : >"$VORLAUF_SPUR"
+  ( cd "$TMP/fahrt" || exit 9
+    export SCHRITTE="$s"
+    XCUITEST_LOG="$TMP/fahrt/xcuitest.log"
+    simulator_id() { echo PRUEF-UDID; }
+    sperren_nehmen() { echo sperren >>"$s"; }
+    poster_speicher_pruefen() { return 0; }
+    stand_kennung() { echo pruefstand; }
+    erster_test_laeuft() { return 1; }
+    dienst_starten() { echo dienst >>"$s"; : >"$1"; KETTE_URL="http://127.0.0.1:4711"; dienst_pid=""; }
+    if [ -n "$1" ]; then export KETTE_VORLAUF="$1"; else unset KETTE_VORLAUF; fi
+    fahrt_ablauf ModellGewohnheitenUITests/ ) >"$TMP/fahrt/ausgabe" 2>&1; FAHRT_EXIT=$?
+  FAHRT_SCHRITTE=$(tr '\n' ';' <"$s"); FAHRT_VORLAUF=$(cat "$s.vorlauf" 2>/dev/null); FAHRT_URL=$(cat "$s.url" 2>/dev/null)
+}
+# Trägt sich selbst in die Schritte ein; der Aufruf mit „bash …“ prüft, dass KETTE_VORLAUF auch Argumente haben darf.
+V_REIHE=$(befehl v-reihe 'echo vorlauf >>"$SCHRITTE"; printf "%s" "$VORLAUF_GUT" >"$KETTE_VORLAUF_AUSGABE"')
+
+fahrt ""
+[ "$FAHRT_SCHRITTE" = "sperren;dienst;uitest ModellGewohnheitenUITests/;" ] && [ "$FAHRT_VORLAUF" = "(nicht gesetzt)" ] && [ "$FAHRT_URL" = "http://127.0.0.1:4711" ]
+check "Fahrt ohne KETTE_VORLAUF: kein Vorlauf, keine zusätzliche Variable" $? "Schritte: $FAHRT_SCHRITTE Vorlauf: $FAHRT_VORLAUF"
+fahrt "bash $V_REIHE"
+[ "$FAHRT_SCHRITTE" = "sperren;dienst;vorlauf;uitest ModellGewohnheitenUITests/;" ]; check "Fahrt mit Vorlauf: Dienst, Vorlauf, UI-Test" $? "Schritte: $FAHRT_SCHRITTE"
+[ "$(sed -n 2p "$VORLAUF_SPUR")" = "http://127.0.0.1:4711" ] && [ "$FAHRT_URL" = "http://127.0.0.1:4711" ]
+check "Fahrt mit Vorlauf: Vorlauf und UI-Test bekommen denselben Dienst" $? "Spur: $(tr '\n' ';' <"$VORLAUF_SPUR")"
+gleiches_json "$FAHRT_VORLAUF" "$GUT"; check "Fahrt mit Vorlauf: JSON kommt einzeilig als TEST_RUNNER_KETTE_VORLAUF an" $? "„${FAHRT_VORLAUF}“"
+wegwerf_weg; check "Fahrt mit Vorlauf: Wegwerf-Datei ist danach weg" $? "$(sed -n 3p "$VORLAUF_SPUR")"
+for fall in "Befehl scheitert:$V_SCHEITERT" "leere Ausgabe:$V_LEER" "kein JSON:$V_KEIN_JSON"; do
+  fahrt "${fall#*:}"
+  [ "$FAHRT_EXIT" -eq 2 ] && [ "$FAHRT_SCHRITTE" = "sperren;dienst;" ]; check "Fahrt, ${fall%%:*}: Exit 2, kein UI-Lauf" $? "Exit $FAHRT_EXIT, Schritte: $FAHRT_SCHRITTE"
+  wegwerf_weg; check "Fahrt, ${fall%%:*}: Wegwerf-Datei ist danach weg" $? "Spur: $(tr '\n' ';' <"$VORLAUF_SPUR")"
+done
+# Ohne Filter liefe der Vorlauf vor jeder Klasse. KETTE_WARTEN_MIN=0 ist selbst ungültig, so startet hier nie ein echter Lauf.
+: >"$VORLAUF_SPUR"
+out=$(KETTE_WARTEN_MIN=0 KETTE_VORLAUF="$V_GUT" "$SCRIPT" 2>&1); ist=$?
+[ "$ist" -eq 2 ] && printf '%s' "$out" | grep -qF "KETTE_VORLAUF" && [ ! -s "$VORLAUF_SPUR" ]
+check "KETTE_VORLAUF ohne Filter endet mit 2 und nennt den Grund" $? "Exit $ist: $out"
+
 # --- Gegenprüfung #262, Punkt 1: jedes Protokoll trägt den geprüften Stand (Commit) ---
 st=$(stand_kennung 2>/dev/null); kurz=$(git rev-parse --short=8 HEAD)
 [ "${st%%+*}" = "$kurz" ]; check "stand_kennung nennt den Commit ($kurz)" $? "Ausgabe „${st}“"

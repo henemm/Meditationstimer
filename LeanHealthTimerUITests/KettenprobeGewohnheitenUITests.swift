@@ -35,44 +35,6 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertTrue(in_(id, "challengeDoneState").waitForExistence(timeout: 10), "Tag ist nicht erledigt", file: file, line: line)
     }
 
-    private func status(_ name: String, _ modus: String) -> String {
-        sichtbar(zeile(name))
-        return currentLabel(inZeile(name, "trackerStatus_\(modus)")) ?? ""
-    }
-
-    /// Oeffnet im Kalender das Tagesblatt des Stichtags.
-    private func oeffneTagesblatt(file: StaticString = #filePath, line: UInt = #line) {
-        oeffneReiter(3, file: file, line: line)
-        let zelle = app.meditationElement("calendar.day.\(heute)")
-        XCTAssertTrue(zelle.waitForExistence(timeout: 20), "Heute fehlt im Kalender", file: file, line: line)
-        // Der Kalender fragt beim ersten Oeffnen Health an und rollt nach dem Laden noch einmal: Blatt ablehnen, erst tippen, wenn die
-        // Zelle steht. Eine verdeckte Zelle zaehlt nicht als ruhig.
-        var lage: CGRect?
-        let ruhig = measure(timeout: 180) {  // das Ablehnen des langen Blatts braucht allein rund 60 s
-            if app.healthSheetCoversApp { app.dismissHealthSheetIfAny(); lage = nil; return false }
-            guard zelle.isHittable else { lage = nil; return false }
-            defer { lage = zelle.frame; pause(1) }
-            return zelle.frame == lage
-        }
-        XCTAssertNotNil(ruhig, "Heute ist im Kalender nicht antippbar", file: file, line: line)
-        zelle.tap()
-        XCTAssertTrue(app.meditationElement("dayDetail.habitsSection").waitForExistence(timeout: 10), "Tagesblatt oeffnet nicht",
-                      file: file, line: line)
-    }
-
-    /// Die Gewohnheit hat heute einen Eintrag im Tagesblatt (`filled`; ohne Eintrag `empty`).
-    private func pruefeEintragImTagesblatt(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let vorn = "dayDetail.habitRow."
-        let reihe = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", vorn))
-            .containing(.staticText, identifier: name).firstMatch
-        for _ in 0..<6 where !reihe.exists { app.swipeUp(velocity: .slow) }
-        XCTAssertTrue(reihe.exists, "'\(name)' fehlt im Tagesblatt", file: file, line: line)
-        guard reihe.exists else { return }
-        let uuid = String(reihe.identifier.dropFirst(vorn.count))
-        XCTAssertEqual(wert(app.meditationElement("dayDetail.habitValue.\(uuid)")), "filled", "'\(name)' ohne Eintrag im Tagesblatt",
-                       file: file, line: line)
-    }
-
     // MARK: - AC-4: Lieferprobe, Karten mit Frage
 
     /// Verhalten: Given angemeldet und „Heute" ohne Karte, When Claude Skala mit Notiz, Notiz und eine Wochenfrage liefert, Then warten

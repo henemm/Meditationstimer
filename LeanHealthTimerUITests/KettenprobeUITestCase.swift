@@ -58,7 +58,7 @@ struct KettenprobePaar {
 
 class KettenprobeUITestCase: KetteMeditationBasis {
     private(set) var dienst: URL!
-    /// Frisches Konto je Test (`POST /test/neu`).
+    /// Konto des Tests (`kontoHolen`).
     private(set) var konto = ""
     /// App-Uhr jedes folgenden Starts; nil = echte Zeit. Sie laeuft ueber Neustarts weiter. Finge sie je Start neu an, waere die naechste
     /// Abschrift fuer den Dienst nicht juenger, und er verwuerfe sie (`putTranscript` in server/src/transcripts.ts).
@@ -108,9 +108,14 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         }
         dienst = try XCTUnwrap(URL(string: text), "KETTE_URL ist keine Adresse: \(text)")
         XCTAssertEqual(dienst.host(), "127.0.0.1", "KETTE_URL muss auf den eigenen Rechner zeigen: \(text)")
+        konto = try kontoHolen()
+    }
+
+    /// Konto des Tests: ein frisches vom Pruefdienst. Wer an einem vorhandenen Konto prueft, ersetzt das (#324).
+    func kontoHolen() throws -> String {
         let antwort = try http("POST", "test/neu")
         XCTAssertEqual(antwort.status, 200, "POST /test/neu: \(antwort.json)")
-        konto = try XCTUnwrap(antwort.json["konto"] as? String, "POST /test/neu liefert kein Konto: \(antwort.json)")
+        return try XCTUnwrap(antwort.json["konto"] as? String, "POST /test/neu liefert kein Konto: \(antwort.json)")
     }
 
     override func tearDown() {
@@ -270,9 +275,9 @@ class KettenprobeUITestCase: KetteMeditationBasis {
     }
 
     /// Erster Start mit leerem Stand, danach Anmeldung beim Dienst. Vorher muss die Seite „nicht angemeldet" zeigen und
-    /// das Konto am Dienst ohne Sitzung sein, danach genau eine Sitzung haben. Laesst die App beendet zurueck.
-    func anmelden(fassungen: String = "1,2", file: StaticString = #filePath, line: UInt = #line) throws {
-        XCTAssertEqual(try sitzungen(), 0, "Neues Konto hat schon eine Sitzung", file: file, line: line)
+    /// das Konto am Dienst `vorher` Sitzungen haben (neues Konto: keine), danach genau eine mehr. Laesst die App beendet zurueck.
+    func anmelden(fassungen: String = "1,2", vorher: Int = 0, file: StaticString = #filePath, line: UInt = #line) throws {
+        XCTAssertEqual(try sitzungen(), vorher, "Sitzungen des Kontos vor der Anmeldung", file: file, line: line)
         starte(leer: true, fassungen: fassungen, file: file, line: line)
         oeffneClaudeSeite(file: file, line: line)
         let knopf = app.meditationElement("claudeSettings.signInStandIn")
@@ -281,7 +286,7 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         XCTAssertTrue(wartetAntippbar(app.meditationElement("claudeSettings.signOut"), timeout: 30),
                       "App ist nach dem Tipp nicht angemeldet, Hinweis: \(currentLabel(app.meditationElement("claudeSettings.hint")) ?? "-")",
                       file: file, line: line)
-        XCTAssertEqual(try sitzungen(), 1, "Die Anmeldung kam nicht am Pruefdienst an", file: file, line: line)
+        XCTAssertEqual(try sitzungen(), vorher + 1, "Die Anmeldung kam nicht am Pruefdienst an", file: file, line: line)
         app.terminate()
     }
 
@@ -819,5 +824,176 @@ extension KettenprobeUITestCase {
         let text = currentLabel(erinnerungsZeile(b)) ?? ""
         XCTAssertTrue(text.contains(titel), "Titel '\(titel)' fehlt in '\(text)'", file: file, line: line)
         XCTAssertTrue(text.contains(uhrzeit), "Uhrzeit '\(uhrzeit)' fehlt in '\(text)'", file: file, line: line)
+    }
+}
+
+// MARK: - Bedienung und Rueckblick der Gewohnheiten (#267, #261; gemeinsam seit #324)
+
+extension KettenprobeUITestCase {
+    /// Reiter Tracker, ohne auf die Liste zu warten (`oeffneHeute` wartet).
+    func oeffneTracker() {
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        app.dismissHealthSheetIfAny()
+    }
+
+    /// Antwortet auf die Karte unter „Heute“: Zahl (nil bei einer reinen Notiz-Karte), optional Notiz, Abschliessen.
+    /// Kennungen: challengeCard_card-<itemId>, checkinScale_<n>, challengeInlineNote, challengeCompleteButton, challengeDoneState.
+    func beantworte(_ itemId: String, wert: Int?, notiz: String?, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let karte = app.meditationElement("challengeCard_card-\(itemId)")
+        XCTAssertTrue(karte.waitForExistence(timeout: 30) || scrollTo(karte, timeout: 0), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
+        func innen(_ id: String) -> XCUIElement { karte.descendants(matching: .any).matching(identifier: id).firstMatch }
+        if let wert {
+            let zahl = innen("checkinScale_\(wert)")
+            XCTAssertTrue(zahl.waitForExistence(timeout: 10), "checkinScale_\(wert) fehlt", file: file, line: line)
+            if !zahl.isHittable { scrollTo(zahl) }
+            zahl.tap()
+        }
+        if let notiz {
+            let feld = innen("challengeInlineNote")
+            XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeInlineNote fehlt", file: file, line: line)
+            if !feld.isHittable { scrollTo(feld) }
+            feld.tap()
+            feld.typeText(notiz)
+        }
+        let abschliessen = innen("challengeCompleteButton")
+        XCTAssertTrue(abschliessen.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
+        if !abschliessen.isHittable { scrollTo(abschliessen) }
+        abschliessen.tap()
+        // Bestaetigung nur abwarten (kein Befund): ob die Antwort ankommt, beweist allein der Rueckblick am Dienst.
+        let erledigt = innen("challengeDoneState")
+        // Eine Abfrage, die kein Attribut eines evtl. verschwundenen Elements liest (sonst "Failed to get matching snapshot").
+        let nochGewaehlt = karte.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == %@ AND selected == true", "checkinScale_\(wert ?? 0)")).firstMatch
+        _ = measure(timeout: 10) { erledigt.exists || (wert != nil && !nochGewaehlt.exists) }
+    }
+
+    /// Zeile der Gewohnheit in der Tracker-Liste (gefunden ueber den gelieferten Namen) und ihr Stufen-Knopf `generic_<icon>`.
+    func tippeStufe(zeile name: String, symbol: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let zeile = self.zeile(name)
+        if !zeile.waitForExistence(timeout: 20) { scrollTo(zeile, timeout: 0) }
+        XCTAssertTrue(zeile.exists, "Zeile '\(name)' steht nicht in der Tracker-Liste", file: file, line: line)
+        let knopf = zeile.descendants(matching: .any)["generic_\(symbol)"].firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "generic_\(symbol) fehlt in der Zeile", file: file, line: line)
+        // #229 Runde 8: dosiert frei hinlegen (#262) statt isHittable direkt nach swipeUp (ungueltiger Aktivierungspunkt).
+        XCTAssertTrue(scrollTo(knopf), "generic_\(symbol) laesst sich nicht frei hinlegen", file: file, line: line)
+        knopf.tap()
+        app.dismissHealthSheetIfAny()
+    }
+
+    /// Plus-Knopf der Zaehler-Zeile (Symbolkennung `plus.circle.fill`).
+    func tippePlus(zeile name: String, mal anzahl: Int, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let zeile = self.zeile(name)
+        if !zeile.waitForExistence(timeout: 20) { scrollTo(zeile, timeout: 0) }
+        let knopf = zeile.buttons["plus.circle.fill"].firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "Plus-Knopf fehlt in der Zeile '\(name)'", file: file, line: line)
+        // #229 Runde 8: dosiert frei hinlegen (#262) statt isHittable direkt nach swipeUp (ungueltiger Aktivierungspunkt).
+        XCTAssertTrue(scrollTo(knopf), "Plus-Knopf in der Zeile '\(name)' laesst sich nicht frei hinlegen", file: file, line: line)
+        for _ in 0..<anzahl { knopf.tap() }
+    }
+
+    /// Schliesst den Impuls des Tages ab (Blatt mit Notiz): Karte `challengeCard_<id>`, `challengeCompleteButton`, `challengeSheetNote`,
+    /// `challengeSheetConfirm`.
+    func schliesseImpulsAb(_ itemId: String, notiz: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let karte = app.meditationElement("challengeCard_\(itemId)")
+        XCTAssertTrue(karte.waitForExistence(timeout: 30) || scrollTo(karte, timeout: 0), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
+        let knopf = karte.descendants(matching: .any).matching(identifier: "challengeCompleteButton").firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
+        if !knopf.isHittable { scrollTo(knopf) }
+        knopf.tap()
+        let feld = app.meditationElement("challengeSheetNote")
+        XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeSheetNote fehlt: das Blatt oeffnet nicht", file: file, line: line)
+        feld.tap()
+        feld.typeText(notiz)
+        let bestaetigen = app.meditationElement("challengeSheetConfirm")
+        XCTAssertTrue(bestaetigen.waitForExistence(timeout: 10), "challengeSheetConfirm fehlt", file: file, line: line)
+        bestaetigen.tap()
+        let erledigt = karte.descendants(matching: .any).matching(identifier: "challengeDoneState").firstMatch
+        _ = measure(timeout: 10) { erledigt.exists }
+    }
+
+    /// Beantwortet die Frage des Tages in der Karte (Feld `challengeInlineNote`, `challengeCompleteButton`).
+    func beantworteFrage(_ itemId: String, notiz: String, file: StaticString = #filePath, line: UInt = #line) {
+        oeffneTracker()
+        let karte = app.meditationElement("challengeCard_\(itemId)")
+        XCTAssertTrue(karte.waitForExistence(timeout: 30) || scrollTo(karte, timeout: 0), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
+        let feld = karte.descendants(matching: .any).matching(identifier: "challengeInlineNote").firstMatch
+        XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeInlineNote fehlt: heute steht keine Frage an", file: file, line: line)
+        if !feld.isHittable { scrollTo(feld) }
+        feld.tap()
+        feld.typeText(notiz)
+        let knopf = karte.descendants(matching: .any).matching(identifier: "challengeCompleteButton").firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
+        if !knopf.isHittable { scrollTo(knopf) }
+        knopf.tap()
+        let erledigt = karte.descendants(matching: .any).matching(identifier: "challengeDoneState").firstMatch
+        _ = measure(timeout: 10) { erledigt.exists }
+    }
+
+    func rueckblick() throws -> KetteJson { try gelesen("history") }
+
+    /// Vergleicht die Zeile mit der Erwartung; Abweichung scheitert mit dem Rueckblick im Text.
+    func pruefeZeile(_ id: String, _ erwartet: KetteJson, _ meldung: String, file: StaticString = #filePath, line: UInt = #line) throws {
+        let ist = try rueckblick()
+        if let abweichung = RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) {
+            XCTFail("\(meldung):\n\(abweichung)\nhistory.trackers: \(String(describing: ist["trackers"]))", file: file, line: line)
+        }
+    }
+
+    /// Fragt `history` bis zu 30 Sekunden ab, bis die Zeile der Erwartung entspricht; die App wird dabei nicht angefasst.
+    func warteAufZeile(_ id: String, _ erwartet: KetteJson, _ meldung: String, frist: TimeInterval = 30,
+                       file: StaticString = #filePath, line: UInt = #line) throws {
+        let ende = Date().addingTimeInterval(frist)
+        var ist = try rueckblick()
+        while RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) != nil, Date() < ende {
+            pause(0.5)
+            ist = try rueckblick()
+        }
+        if let abweichung = RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) {
+            XCTFail("\(meldung) (Frist \(Int(frist)) s):\n\(abweichung)\nhistory.trackers: \(String(describing: ist["trackers"]))", file: file, line: line)
+        }
+    }
+
+    func status(_ name: String, _ modus: String) -> String {
+        sichtbar(zeile(name))
+        return currentLabel(inZeile(name, "trackerStatus_\(modus)")) ?? ""
+    }
+
+    /// Oeffnet im Kalender das Tagesblatt des Stichtags.
+    func oeffneTagesblatt(file: StaticString = #filePath, line: UInt = #line) {
+        oeffneReiter(3, file: file, line: line)
+        let zelle = app.meditationElement("calendar.day.\(heute)")
+        XCTAssertTrue(zelle.waitForExistence(timeout: 20), "Heute fehlt im Kalender", file: file, line: line)
+        // Der Kalender fragt beim ersten Oeffnen Health an und rollt nach dem Laden noch einmal: Blatt ablehnen, erst tippen, wenn die
+        // Zelle steht. Eine verdeckte Zelle zaehlt nicht als ruhig.
+        var lage: CGRect?
+        let ruhig = measure(timeout: 180) {  // das Ablehnen des langen Blatts braucht allein rund 60 s
+            if app.healthSheetCoversApp { app.dismissHealthSheetIfAny(); lage = nil; return false }
+            guard zelle.isHittable else { lage = nil; return false }
+            defer { lage = zelle.frame; pause(1) }
+            return zelle.frame == lage
+        }
+        XCTAssertNotNil(ruhig, "Heute ist im Kalender nicht antippbar", file: file, line: line)
+        zelle.tap()
+        XCTAssertTrue(app.meditationElement("dayDetail.habitsSection").waitForExistence(timeout: 10), "Tagesblatt oeffnet nicht",
+                      file: file, line: line)
+    }
+
+    /// Die Gewohnheit steht mit ihrem Namen im Tagesblatt, mit Eintrag von heute (`filled`; ohne Eintrag `empty`). `nurName`: Eine Karte, die
+    /// sich selbst fuellt, hat keinen eigenen Eintrag.
+    func pruefeEintragImTagesblatt(_ name: String, nurName: Bool = false, file: StaticString = #filePath, line: UInt = #line) {
+        let vorn = "dayDetail.habitRow."
+        let reihe = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", vorn))
+            .containing(.staticText, identifier: name).firstMatch
+        for _ in 0..<6 where !reihe.exists { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(reihe.exists, "'\(name)' fehlt im Tagesblatt", file: file, line: line)
+        guard reihe.exists, !nurName else { return }
+        let uuid = String(reihe.identifier.dropFirst(vorn.count))
+        XCTAssertEqual(wert(app.meditationElement("dayDetail.habitValue.\(uuid)")), "filled", "'\(name)' ohne Eintrag im Tagesblatt",
+                       file: file, line: line)
     }
 }
