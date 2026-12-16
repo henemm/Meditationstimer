@@ -5,7 +5,7 @@
 #
 # Aufruf:
 #   Tests/release/test-241-probe.sh               Selbsttest UND echte Prüfung (Standard)
-#   Tests/release/test-241-probe.sh --selbsttest  nur Selbsttest des Listenprüfers
+#   Tests/release/test-241-probe.sh --selbsttest  nur Selbsttest (Listenprüfer, AC-9 ein Stand)
 #   Tests/release/test-241-probe.sh --nur-liste   nur die Auftragsliste (Vorprüfung in Scripts/probe-auftraege.sh)
 #   PROBE_LISTE=<pfad> Tests/release/test-241-probe.sh   prüft statt DOCS/probe/auftragsliste.md die genannte Datei
 #
@@ -83,8 +83,9 @@
 #    AC-5  Schritt 1 und „## Anmeldung an der Verbindung“ nennen `node server/test/probe/fingerabdruck.ts <datei> --vergleich`
 #          wörtlich mit Abbruch bei Exit ≠ 0.
 #    AC-6  Satz 4 neu in Auftragsliste und Plan; alter Wortlaut nur noch in alten Protokollen, Specs, Kontext, Artefakten.
-#    AC-9  Stand-Zeile und Vorbedingungen nennen denselben Code-Commit C, zwischen C und HEAD nur DOCS/probe/. Pflicht, sobald
-#          die Vorbedingungen „vom Bau-Rechner“ nennen (Nachlieferung) oder PROBE_EIN_STAND=pflicht; vorher nur HINWEIS.
+#    AC-9  Stand-Zeile und Vorbedingungen nennen denselben Code-Commit C; zwischen C und HEAD kein App-Code (Liste STAND_PFADE),
+#          kein server/src/, kein Contracts/. Prüfcode und DOCS dürfen sich ändern (#324: sie ändern das geprüfte Produkt
+#          nicht, die Modellprobe kam nach dem Stand dazu). Pflicht, sobald die Vorbedingungen „vom Bau-Rechner“ nennen (Nachlieferung) oder PROBE_EIN_STAND=pflicht; vorher nur HINWEIS.
 # ---------------------------------------------------------------------------------------------------------------------
 set -u
 cd "$(dirname "$0")/../.." || exit 1
@@ -233,6 +234,45 @@ EOF
   else
     ok "Selbsttest: fehlende Liste wird abgelehnt"
   fi
+  rm -rf "$tmp"
+  selbsttest_ein_stand
+}
+
+# Selbsttest zu AC-9 (#324): Wegwerf-Repo mit Code-Commit C und Doku-Commit, der C nennt; je Fall eine Änderung danach.
+selbsttest_ein_stand() {
+  local tmp c basis pfad out
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/test-241-stand.XXXXXX")" || { fail "Selbsttest AC-9: Wegwerf-Ordner"; return; }
+  stand_commit() { (cd "$tmp" && git add -A && git -c user.name=t -c user.email=t@t commit -qm t) >/dev/null 2>&1; }
+  stand_aendern() { mkdir -p "$tmp/$(dirname "$1")" && echo "neu" >>"$tmp/$1"; }
+  git init -q "$tmp" >/dev/null 2>&1
+  for pfad in "Meditationstimer iOS/Übung.swift" server/src/index.ts Contracts/vertrag.json Scripts/probe.sh; do stand_aendern "$pfad"; done
+  stand_commit
+  c="$(git -C "$tmp" rev-parse HEAD)"
+  mkdir -p "$tmp/DOCS/probe"
+  printf '# Protokoll\n- Stand: Code %s\n' "$c" >"$tmp/DOCS/probe/protokoll-lokal.md"
+  printf '## Vorbedingungen\n- **Archiv:** vom Bau-Rechner bestätigt, auf Code %s\n' "$c" >"$tmp/DOCS/probe/geraetelauf.md"
+  stand_commit
+  basis="$(git -C "$tmp" rev-parse HEAD)"
+
+  for pfad in Scripts/probe.sh Tests/release/test-x.sh server/test/probe/x.ts LeanHealthTimerUITests/X.swift DOCS/arbeitsweise.md; do stand_aendern "$pfad"; done
+  stand_commit
+  out="$(cd "$tmp" && bereit_ein_stand)"
+  case "$out" in
+    "OK "*) ok "Selbsttest AC-9: Änderung nur an Prüfcode und DOCS wird angenommen" ;;
+    *) fail "Selbsttest AC-9: Änderung nur an Prüfcode und DOCS abgelehnt: $out" ;;
+  esac
+
+  for pfad in "Meditationstimer iOS/Übung.swift" server/src/index.ts Contracts/vertrag.json; do
+    git -C "$tmp" reset -q --hard "$basis"
+    stand_aendern "$pfad"
+    stand_commit
+    out="$(cd "$tmp" && bereit_ein_stand)"
+    case "$out" in
+      "FAIL "*"$pfad"*) ok "Selbsttest AC-9: Änderung an $pfad wird abgelehnt (Pfad genannt)" ;;
+      "FAIL "*) fail "Selbsttest AC-9: Änderung an $pfad abgelehnt, aber ohne Pfad: $out" ;;
+      *) fail "Selbsttest AC-9: Änderung an $pfad nicht bemerkt: $out" ;;
+    esac
+  done
   rm -rf "$tmp"
 }
 
@@ -459,6 +499,12 @@ bereit_satz4() {
 }
 
 # AC-9: ein Stand. Vor der Nachlieferung nur Hinweis (keine OK/FAIL-Zeile), danach Pflicht.
+# Was den Stand bricht (#324): App-Code, Dienst und Vertrag; als Pathspec, damit Leerzeichen und Umlaute sicher treffen.
+STAND_PFADE=(
+  ":(top,literal)Meditationstimer iOS/" ":(top,literal)Meditationstimer Watch App/" ":(top,literal)MeditationstimerWidget/"
+  ":(top,literal)Services/" ":(top,literal)Meditationstimer.xcodeproj/" ":(top,literal)Localizable.xcstrings"
+  ":(top,literal)Meditationstimer-iOS-Info.plist" ":(top,literal)server/src/" ":(top,literal)Contracts/"
+)
 bereit_ein_stand() {
   local plan="DOCS/probe/geraetelauf.md" stand vor pflicht=nein grund="" fremd
   abschnitt Vorbedingungen "$plan" | grep -qF "vom Bau-Rechner" && pflicht=ja
@@ -467,11 +513,11 @@ bereit_ein_stand() {
   vor="$(abschnitt Vorbedingungen "$plan" | grep -oE 'auf Code [0-9a-f]{40}' | head -n 1 | cut -c10-)"
   if [ -z "$stand" ] || [ -z "$vor" ]; then grund="Stand-Zeile (${stand:-fehlt}) oder Vorbedingungen (${vor:-fehlt}) ohne Code-Commit"
   elif [ "$stand" != "$vor" ]; then grund="Stand-Zeile nennt $stand, Vorbedingungen nennen $vor"
-  elif ! fremd="$(git diff --name-only "$stand" HEAD 2>/dev/null)"; then grund="Code-Commit $stand nicht im Repo"
-  elif [ -n "$(printf '%s\n' "$fremd" | grep -v '^$' | grep -v '^DOCS/probe/')" ]; then
-    grund="zwischen $stand und HEAD auch außerhalb DOCS/probe/: $(printf '%s\n' "$fremd" | grep -v '^DOCS/probe/' | head -n 5 | tr '\n' ' ')"
+  elif ! fremd="$(git -c core.quotePath=false diff --name-only --no-renames "$stand" HEAD -- "${STAND_PFADE[@]}" 2>/dev/null)"; then grund="Code-Commit $stand nicht im Repo"
+  elif [ -n "$fremd" ]; then
+    grund="zwischen $stand und HEAD App-Code, server/src/ oder Contracts/ geändert: $(printf '%s\n' "$fremd" | head -n 5 | tr '\n' ' ')"
   fi
-  if [ -z "$grund" ]; then ok "AC-9: ein Stand ($stand), danach nur DOCS/probe/"
+  if [ -z "$grund" ]; then ok "AC-9: ein Stand ($stand), danach App-Code, server/src/ und Contracts/ unverändert"
   elif [ "$pflicht" = ja ]; then fail "AC-9: kein einheitlicher Stand: $grund"
   else echo "HINWEIS AC-9 (Pflicht erst nach der Nachlieferung): $grund"; fi
 }
