@@ -46,3 +46,15 @@ Prüfdienst: `GET /test/token?konto=` → `{ token }`; 404 bei unbekanntem oder 
 `Scripts/modellprobe.sh dienst|gegenprobe|app`; `KETTE_VORLAUF` in `Scripts/kettenprobe.sh`: Befehl nach dem Start des Prüfdienstes mit `KETTE_URL` und
 `KETTE_VORLAUF_AUSGABE` (JSON-Datei `{ konto, lieferungen: [{ art, name, itemId }] }`); sie geht als `TEST_RUNNER_KETTE_VORLAUF` (Inhalt) an den UI-Test.
 Scheitert der Vorlauf, bricht die Fahrt mit Exit 2 ab.
+
+### Festlegungen zum App-Teil (nach der Sichtung, vor dem ersten App-Lauf)
+
+- Klasse `ModellGewohnheitenUITests` (erbt von `KettenprobeUITestCase`), genau ein Test `testModellLieferungenErscheinenNehmenEintraegeAnUndVerschwinden`
+  (`soll_tests` 1): Alle Arten hängen an einem Modell-Lauf und einem Konto, die Rücknahme steht am Ende. `continueAfterFailure = true`, je Art eine eigene
+  `XCTContext.runActivity`, damit jede Art ihr eigenes Ergebnis und ihr eigenes Bild `modell-<art>` hat.
+- `KETTE_VORLAUF` (einzeiliges JSON) liefert Konto und Lieferungen. Fehlt es oder sind es nicht genau die zehn Arten, scheitert der Test (kein Überspringen).
+- Uhr: echte Zeit, weil der Stufenplan am echten heutigen Tag beginnt und der Dienst mit echter Zeit prüft. Ausnahmen in den Prüfskripten nur namentlich mit Grund.
+- Zeilen und Karten findet der Test über `itemId` bzw. den gelieferten Namen aus dem Vorlauf, nie über im Test fest eingetragene Namen.
+- Bedienhelfer, die beide Klassen brauchen, liegen in der Basis und werden dort nicht kopiert; sie suchen über Kennungen, nicht über `label ==`.
+- `KETTE_VORLAUF` in `Scripts/kettenprobe.sh` ist der Befehl; `KETTE_VORLAUF_AUSGABE` legt `kettenprobe.sh` als Wegwerf-Datei an und löscht sie am Ende.
+  Der Vorlauf läuft unter den Sperren und zählt in die Zeitgrenze. Er gilt nur mit einer ganzen Klasse oder einem Einzeltest; ohne Angabe eines Filters ist er ein falscher Aufruf (Exit 2).
