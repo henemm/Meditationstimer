@@ -51,6 +51,8 @@ FILES=(
   MeditationLieferungUITests.swift
   # #229 Runde 6 (AC-43): Knöpfe nur über Kennungen
   ClaudeFelderUITests.swift
+  # #324: Modellprobe, Namen kommen aus dem Modell-Lauf
+  ModellGewohnheitenUITests.swift
 )
 
 # Feste Texte, die keine Sprache haben: Name des SF Symbols am Einstellungen-Knopf

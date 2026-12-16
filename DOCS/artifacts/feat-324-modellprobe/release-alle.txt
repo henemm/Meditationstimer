@@ -1,0 +1,17 @@
+ok   test-202-umfang.sh (Exit 0)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+FAIL test-229-8-abschluss.sh (Exit 1)
+ok   test-234-sprache.sh (Exit 0)
+ok   test-241-probe.sh (Exit 0)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: /private/tmp/claude-501/s/091235078229/scratchpad/l1
+1 von 13 Skripten rot: test-229-8-abschluss.sh
+Executed 13 tests, with 1 failures

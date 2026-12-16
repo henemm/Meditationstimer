@@ -1,0 +1,559 @@
+Postgres on 127.0.0.1:62851, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.KyqbYAzJz1
+2026-12-16T05:57:59.130Z listening
+2026-12-16T05:57:59.150Z migrated
+✖ token: ein angemeldetes Konto bekommt ein Token, mit dem ein echter MCP-Client die Werkzeuge liest (208.157333ms)
+2026-12-16T05:57:59.203Z listening
+2026-12-16T05:57:59.220Z migrated
+✖ token: ein unbekanntes Konto bekommt 404, ein angemeldetes dagegen 200 (57.400958ms)
+2026-12-16T05:57:59.263Z listening
+2026-12-16T05:57:59.279Z migrated
+✖ token: ein bekanntes, nie angemeldetes Konto bekommt 404 (58.778541ms)
+2026-12-16T05:57:59.316Z listening
+2026-12-16T05:57:59.330Z migrated
+✖ token: POST an die Token-Route ist 405 (50.381708ms)
+2026-12-16T05:57:59.361Z listening
+2026-12-16T05:57:59.386Z migrated
+✖ vorsatz: lauscht nur auf 127.0.0.1 (58.898ms)
+2026-12-16T05:57:59.415Z listening
+2026-12-16T05:57:59.434Z migrated
+✖ vorsatz: schreibt einen angenommenen und einen abgelehnten tools/call wörtlich mit (46.660208ms)
+2026-12-16T05:57:59.483Z listening
+2026-12-16T05:57:59.500Z migrated
+✖ vorsatz: ohneFeld kürzt nur das Feld answer von tracker_create (64.617083ms)
+2026-12-16T05:57:59.534Z listening
+2026-12-16T05:57:59.552Z migrated
+✖ vorsatz: ohne ohneFeld bleibt tools/list unverändert (52.23825ms)
+✖ schemaKuerzen: JSON und SSE, nur dieses Werkzeug und dieses Feld (0.701166ms)
+✖ bewerten: je Art eine richtige Lieferung ist grün (alle zehn) (0.157958ms)
+✖ bewerten: ein Lesewerkzeug vor der Lieferung stört nicht (0.108666ms)
+✖ bewerten: falsche Werte sind rot und der Grund nennt das Feld (alle zehn) (0.110084ms)
+✖ bewerten: keine Lieferung ist rot (0.128167ms)
+✖ bewerten: eine doppelte Lieferung ist rot (0.086125ms)
+✖ bewerten: ein falsches Werkzeug ist rot und der Grund nennt das Werkzeug (0.072917ms)
+✖ bewerten: ein Objekt oder eine Liste als Text ist rot, auch wenn danach eine richtige Lieferung angenommen wird (0.093625ms)
+✖ bewerten: eine andere Ablehnung vor der Annahme bleibt grün (0.060875ms)
+✖ satzFahren: ein grüner erster Lauf ist grün ohne Wiederholung (0.063667ms)
+✖ satzFahren: rot, dann grün heißt „grün im zweiten Lauf“, beide Läufe stehen drin, der erste ist vorher zurückgenommen (0.078875ms)
+✖ satzFahren: zweimal rot ist rot, beide Läufe bleiben, nie ein dritter Lauf (0.052417ms)
+✖ satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, auch bei doppelter Lieferung (0.05ms)
+✖ verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix (0.061042ms)
+✖ gegenprobeBestanden: nur wenn der Skala-Lauf rot ist, weil answer als Text ankam (0.063875ms)
+✖ protokollOhneGeheimnisse: Token, Heim- und Temp-Pfade verschwinden, der Rest bleibt (0.060541ms)
+✖ saetzeLesen: die echte Auftragsliste hat genau die zehn Arten mit Wortlaut samt Schlussteil (0.054041ms)
+✖ saetzeLesen: kein Satz nennt ein Werkzeug oder einen Feldnamen (0.049584ms)
+✖ saetzeLesen: liest nur den Abschnitt, die Tabelle der 14 Sätze davor und Fremdes danach bleiben außen vor (0.045459ms)
+✖ saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbekannter Art (0.049833ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 0
+ℹ fail 28
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 729.446875
+
+✖ failing tests:
+
+test at test/modellprobe.test.ts:141:1
+✖ token: ein angemeldetes Konto bekommt ein Token, mit dem ein echter MCP-Client die Werkzeuge liest (208.157333ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:142:33)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:154:1
+✖ token: ein unbekanntes Konto bekommt 404, ein angemeldetes dagegen 200 (57.400958ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:155:26)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:161:1
+✖ token: ein bekanntes, nie angemeldetes Konto bekommt 404 (58.778541ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:162:26)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:167:1
+✖ token: POST an die Token-Route ist 405 (50.381708ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:168:26)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:183:1
+✖ vorsatz: lauscht nur auf 127.0.0.1 (58.898ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async ueberVorsatz (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:175:26)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:184:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:191:1
+✖ vorsatz: schreibt einen angenommenen und einen abgelehnten tools/call wörtlich mit (46.660208ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async ueberVorsatz (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:175:26)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:192:31)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:216:1
+✖ vorsatz: ohneFeld kürzt nur das Feld answer von tracker_create (64.617083ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async ueberVorsatz (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:175:26)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:217:30)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:230:1
+✖ vorsatz: ohne ohneFeld bleibt tools/list unverändert (52.23825ms)
+  AssertionError [ERR_ASSERTION]: GET /test/token für ein angemeldetes Konto
+  
+  404 !== 200
+  
+      at tokenFuer (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:119:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async angemeldetesKonto (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:135:31)
+      at async ueberVorsatz (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:175:26)
+      at async TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:231:30)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:235:1
+✖ schemaKuerzen: JSON und SSE, nur dieses Werkzeug und dieses Feld (0.701166ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:254:1
+✖ bewerten: je Art eine richtige Lieferung ist grün (alle zehn) (0.157958ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:262:1
+✖ bewerten: ein Lesewerkzeug vor der Lieferung stört nicht (0.108666ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:267:1
+✖ bewerten: falsche Werte sind rot und der Grund nennt das Feld (alle zehn) (0.110084ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:278:1
+✖ bewerten: keine Lieferung ist rot (0.128167ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:288:1
+✖ bewerten: eine doppelte Lieferung ist rot (0.086125ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:295:1
+✖ bewerten: ein falsches Werkzeug ist rot und der Grund nennt das Werkzeug (0.072917ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:305:1
+✖ bewerten: ein Objekt oder eine Liste als Text ist rot, auch wenn danach eine richtige Lieferung angenommen wird (0.093625ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:326:1
+✖ bewerten: eine andere Ablehnung vor der Annahme bleibt grün (0.060875ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:336:1
+✖ satzFahren: ein grüner erster Lauf ist grün ohne Wiederholung (0.063667ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:346:1
+✖ satzFahren: rot, dann grün heißt „grün im zweiten Lauf“, beide Läufe stehen drin, der erste ist vorher zurückgenommen (0.078875ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:366:1
+✖ satzFahren: zweimal rot ist rot, beide Läufe bleiben, nie ein dritter Lauf (0.052417ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:376:1
+✖ satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, auch bei doppelter Lieferung (0.05ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:390:1
+✖ verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix (0.061042ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:401:1
+✖ gegenprobeBestanden: nur wenn der Skala-Lauf rot ist, weil answer als Text ankam (0.063875ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:419:1
+✖ protokollOhneGeheimnisse: Token, Heim- und Temp-Pfade verschwinden, der Rest bleibt (0.060541ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:445:1
+✖ saetzeLesen: die echte Auftragsliste hat genau die zehn Arten mit Wortlaut samt Schlussteil (0.054041ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:453:1
+✖ saetzeLesen: kein Satz nennt ein Werkzeug oder einen Feldnamen (0.049584ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:461:1
+✖ saetzeLesen: liest nur den Abschnitt, die Tabelle der 14 Sätze davor und Fremdes danach bleiben außen vor (0.045459ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }
+
+test at test/modellprobe.test.ts:468:1
+✖ saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbekannter Art (0.049833ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts' imported from ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts
+      at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+      at moduleResolve (node:internal/modules/esm/resolve:846:10)
+      at defaultResolve (node:internal/modules/esm/resolve:973:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)
+      at node:internal/modules/esm/loader:687:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+      at ModuleLoader.import (node:internal/modules/esm/loader:683:21) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/probe/modell.ts'
+  }

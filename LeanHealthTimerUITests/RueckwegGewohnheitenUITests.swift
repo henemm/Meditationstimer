@@ -135,57 +135,6 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         if let lieferung { try warteAufAngenommen(lieferung, file: file, line: line) }
     }
 
-    // MARK: Bedienung
-
-    private func oeffneTracker() {
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste fehlt")
-        app.tabBars.buttons.element(boundBy: 2).tap()
-        app.dismissHealthSheetIfAny()
-    }
-
-    /// Antwortet auf die Karte unter „Heute“: Zahl, optional Notiz, Abschliessen. Kennungen: challengeCard_card-<itemId>,
-    /// checkinScale_<n>, challengeInlineNote, challengeCompleteButton, challengeDoneState.
-    private func beantworte(_ itemId: String, wert: Int, notiz: String?, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneTracker()
-        let karte = app.meditationElement("challengeCard_card-\(itemId)")
-        XCTAssertTrue(karte.waitForExistence(timeout: 30), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
-        func innen(_ id: String) -> XCUIElement { karte.descendants(matching: .any)[id].firstMatch }
-        let zahl = innen("checkinScale_\(wert)")
-        XCTAssertTrue(zahl.waitForExistence(timeout: 10), "checkinScale_\(wert) fehlt", file: file, line: line)
-        zahl.tap()
-        if let notiz {
-            let feld = innen("challengeInlineNote")
-            XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeInlineNote fehlt", file: file, line: line)
-            feld.tap()
-            feld.typeText(notiz)
-        }
-        let abschliessen = innen("challengeCompleteButton")
-        XCTAssertTrue(abschliessen.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
-        if !abschliessen.isHittable { app.swipeUp() }
-        abschliessen.tap()
-        // Bestaetigung nur abwarten (kein Befund): ob die Antwort ankommt, beweist allein der Rueckblick am Dienst.
-        let erledigt = innen("challengeDoneState")
-        // Eine Abfrage, die kein Attribut eines evtl. verschwundenen Elements liest (sonst "Failed to get matching snapshot").
-        let nochGewaehlt = karte.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier == %@ AND selected == true", "checkinScale_\(wert)")).firstMatch
-        _ = measure(timeout: 10) { erledigt.exists || !nochGewaehlt.exists }
-    }
-
-    /// Zeile der Gewohnheit in der Tracker-Liste (gefunden ueber den gelieferten Namen) und ihr Stufen-Knopf `generic_<icon>`.
-    private func tippeStufe(zeile name: String, symbol: String, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneTracker()
-        let zeile = app.cells.containing(NSPredicate(format: "label == %@", name)).firstMatch
-        var wischen = 0
-        while !zeile.waitForExistence(timeout: wischen == 0 ? 20 : 2), wischen < 5 { app.swipeUp(); wischen += 1 }
-        XCTAssertTrue(zeile.exists, "Zeile '\(name)' steht nicht in der Tracker-Liste", file: file, line: line)
-        let knopf = zeile.descendants(matching: .any)["generic_\(symbol)"].firstMatch
-        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "generic_\(symbol) fehlt in der Zeile", file: file, line: line)
-        // #229 Runde 8: dosiert frei hinlegen (#262) statt isHittable direkt nach swipeUp (ungueltiger Aktivierungspunkt).
-        XCTAssertTrue(scrollTo(knopf), "generic_\(symbol) laesst sich nicht frei hinlegen", file: file, line: line)
-        knopf.tap()
-        app.dismissHealthSheetIfAny()
-    }
-
     // MARK: Werkzeug
 
     private func liefereAnApp(_ werkzeugName: String, _ eingabe: KetteJson, file: StaticString = #filePath, line: UInt = #line)
@@ -196,16 +145,6 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         let kennung = try XCTUnwrap(daten["itemId"] as? String, "\(werkzeugName): itemId fehlt: \(daten)", file: file, line: line)
         try pruefeWartet(lieferung, file: file, line: line)
         return (lieferung, kennung)
-    }
-
-    private func rueckblick() throws -> KetteJson { try gelesen("history") }
-
-    /// Vergleicht die Zeile mit der Erwartung; Abweichung scheitert mit dem Rueckblick im Text.
-    private func pruefeZeile(_ id: String, _ erwartet: KetteJson, _ meldung: String, file: StaticString = #filePath, line: UInt = #line) throws {
-        let ist = try rueckblick()
-        if let abweichung = RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) {
-            XCTFail("\(meldung):\n\(abweichung)\nhistory.trackers: \(String(describing: ist["trackers"]))", file: file, line: line)
-        }
     }
 
     /// Der Vergleicher ist nicht blind (AC-9): gleiche Daten melden nichts, ein falscher Wert und eine fehlende Zeile melden etwas.
@@ -337,37 +276,10 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
 
     // MARK: - D2, AC-4, AC-15: Ausloeser ohne Neustart
 
-    /// Fragt `history` bis zu 30 Sekunden ab, bis die Zeile der Erwartung entspricht; die App wird dabei nicht angefasst.
-    private func warteAufZeile(_ id: String, _ erwartet: KetteJson, _ meldung: String, frist: TimeInterval = 30,
-                               file: StaticString = #filePath, line: UInt = #line) throws {
-        let ende = Date().addingTimeInterval(frist)
-        var ist = try rueckblick()
-        while RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) != nil, Date() < ende {
-            pause(0.5)
-            ist = try rueckblick()
-        }
-        if let abweichung = RueckwegVergleich.abweichung(ist, id: id, erwartet: erwartet) {
-            XCTFail("\(meldung) (Frist \(Int(frist)) s):\n\(abweichung)\nhistory.trackers: \(String(describing: ist["trackers"]))", file: file, line: line)
-        }
-    }
-
     /// Vor dem Tipp darf der Rueckblick keinen Tag zeigen, sonst bewiese die Frist nichts.
     private func pruefeNochLeer(_ id: String, file: StaticString = #filePath, line: UInt = #line) throws {
         let zeile = try XCTUnwrap(RueckwegVergleich.zeile(try rueckblick(), id: id), "\(id) fehlt im Rueckblick", file: file, line: line)
         XCTAssertEqual((zeile["days"] as? [KetteJson])?.count, 0, "Vor der Antwort steht schon ein Tag da: \(zeile)", file: file, line: line)
-    }
-
-    /// Plus-Knopf der Zaehler-Zeile (Symbolkennung `plus.circle.fill`).
-    private func tippePlus(zeile name: String, mal anzahl: Int, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneTracker()
-        let zeile = app.cells.containing(NSPredicate(format: "label == %@", name)).firstMatch
-        var wischen = 0
-        while !zeile.waitForExistence(timeout: wischen == 0 ? 20 : 2), wischen < 5 { app.swipeUp(); wischen += 1 }
-        let knopf = zeile.buttons["plus.circle.fill"].firstMatch
-        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "Plus-Knopf fehlt in der Zeile '\(name)'", file: file, line: line)
-        // #229 Runde 8: dosiert frei hinlegen (#262) statt isHittable direkt nach swipeUp (ungueltiger Aktivierungspunkt).
-        XCTAssertTrue(scrollTo(knopf), "Plus-Knopf in der Zeile '\(name)' laesst sich nicht frei hinlegen", file: file, line: line)
-        for _ in 0..<anzahl { knopf.tap() }
     }
 
     private func zaehler(_ name: String) -> KetteJson {
@@ -581,44 +493,6 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
                         "Zahl 1 gilt als wahr", file: file, line: line)
         XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(echt, id: "claude.y", erwartet: soll), "Fehlende Zeile bleibt unbemerkt", file: file, line: line)
         XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(["challenges": []], id: "claude.x", erwartet: soll), "Leere Liste bleibt unbemerkt", file: file, line: line)
-    }
-
-    /// Schliesst den Impuls des Tages ab (Blatt mit Notiz): Karte `challengeCard_<id>`, `challengeCompleteButton`, `challengeSheetNote`,
-    /// `challengeSheetConfirm`.
-    private func schliesseImpulsAb(_ itemId: String, notiz: String, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneTracker()
-        let karte = app.meditationElement("challengeCard_\(itemId)")
-        XCTAssertTrue(karte.waitForExistence(timeout: 30), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
-        let knopf = karte.descendants(matching: .any)["challengeCompleteButton"].firstMatch
-        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
-        if !knopf.isHittable { app.swipeUp() }
-        knopf.tap()
-        let feld = app.meditationElement("challengeSheetNote")
-        XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeSheetNote fehlt: das Blatt oeffnet nicht", file: file, line: line)
-        feld.tap()
-        feld.typeText(notiz)
-        let bestaetigen = app.meditationElement("challengeSheetConfirm")
-        XCTAssertTrue(bestaetigen.waitForExistence(timeout: 10), "challengeSheetConfirm fehlt", file: file, line: line)
-        bestaetigen.tap()
-        let erledigt = karte.descendants(matching: .any)["challengeDoneState"].firstMatch
-        _ = measure(timeout: 10) { erledigt.exists }
-    }
-
-    /// Beantwortet die Frage des Tages in der Karte (Feld `challengeInlineNote`, `challengeCompleteButton`).
-    private func beantworteFrage(_ itemId: String, notiz: String, file: StaticString = #filePath, line: UInt = #line) {
-        oeffneTracker()
-        let karte = app.meditationElement("challengeCard_\(itemId)")
-        XCTAssertTrue(karte.waitForExistence(timeout: 30), "Karte \(itemId) fehlt unter Heute", file: file, line: line)
-        let feld = karte.descendants(matching: .any)["challengeInlineNote"].firstMatch
-        XCTAssertTrue(feld.waitForExistence(timeout: 10), "challengeInlineNote fehlt: heute steht keine Frage an", file: file, line: line)
-        feld.tap()
-        feld.typeText(notiz)
-        let knopf = karte.descendants(matching: .any)["challengeCompleteButton"].firstMatch
-        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt", file: file, line: line)
-        if !knopf.isHittable { app.swipeUp() }
-        knopf.tap()
-        let erledigt = karte.descendants(matching: .any)["challengeDoneState"].firstMatch
-        _ = measure(timeout: 10) { erledigt.exists }
     }
 
     /// Verhalten (AC-3, AC-9, AC-16, AC-19): Claude liefert ueber `tracker_create` eine Zaehler-Gewohnheit und ueber `challenge_create`

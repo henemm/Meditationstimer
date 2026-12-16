@@ -1,0 +1,94 @@
+OK   Selbsttest: vollständige Liste wird angenommen
+OK   Selbsttest: fehlende Pflichtart wird abgelehnt (karte-note genannt)
+OK   Selbsttest: nicht existierendes Quellpaar wird abgelehnt
+OK   Selbsttest: fehlende Liste wird abgelehnt
+OK   Selbsttest AC-9: Änderung nur an Prüfcode und DOCS wird angenommen
+OK   Selbsttest AC-9: Änderung an Meditationstimer iOS/Übung.swift wird abgelehnt (Pfad genannt)
+OK   Selbsttest AC-9: Änderung an server/src/index.ts wird abgelehnt (Pfad genannt)
+OK   Selbsttest AC-9: Änderung an Contracts/vertrag.json wird abgelehnt (Pfad genannt)
+OK   Auftragsliste DOCS/probe/auftragsliste.md vollständig, alle Quellpaare vorhanden
+  14 Sätze, 14 von 14 Pflicht-Lieferarten
+OK   Protokollvorlage: Feld Satz
+OK   Protokollvorlage: Feld Gebauter Aufruf
+OK   Protokollvorlage: Feld Ergebnis
+OK   Protokollvorlage: Feld Zeitpunkt
+OK   Protokollvorlage: Feld Wirkung
+OK   Protokollvorlage: Feld Beleg
+OK   Protokollvorlage: Feld Befund
+OK   Protokollvorlage: Zeitpunkt in Ortszeit mit Zone
+OK   Gerätelauf: Abschnitt ## Eingangsprüfung
+OK   Gerätelauf: Abschnitt ## Vorabliste
+OK   Gerätelauf: Abschnitt ## Schritte
+OK   Gerätelauf: Abschnitt ## Zusatzprüfungen
+OK   Gerätelauf: Abschnitt ## Rücknahme
+OK   Gerätelauf: Abschnitt ## Vergleich overview
+OK   Prüfskript ausführbar
+OK   Prüfskript: mkdir /tmp/heavy-build.lock
+OK   Prüfskript: rmdir /tmp/heavy-build.lock
+OK   Prüfskript: mkdir /tmp/loose-ends-testlauf.lock
+OK   Prüfskript: rmdir /tmp/loose-ends-testlauf.lock
+OK   Prüfskript: Versand per /test/tool
+OK   AC-1: Protokoll beginnt mit der Stand-Zeile (Code, server/, Fingerabdruck)
+OK   AC-1: auftraege.ts liest PROBE_STAND_CODE
+OK   AC-1: auftraege.ts liest PROBE_STAND_SERVER
+OK   AC-1: auftraege.ts rechnet den Fingerabdruck
+OK   AC-1: probe-auftraege.sh übergibt den Stand
+OK   AC-1: probe-auftraege.sh vermerkt ungesicherte Änderungen
+OK   AC-1: Code-Stand von server/ per git log
+OK   AC-5: Handgriffe als nummerierte Liste (8, höchstens 8)
+OK   AC-5: Gesamtdauer in Minuten
+OK   AC-5: Kriterium „± 1 Minute“
+OK   AC-5: Kriterium „Abschnitt und Restzeit“
+OK   AC-5: Kriterium „Glocke am Anfang“
+OK   AC-5: Kriterium „Schlussgong hörbar“
+OK   AC-5: erster Schritt vergleicht den Fingerabdruck, Abbruch bei Abweichung
+OK   AC-6: Scripts/probe-vorbedingungen.sh ausführbar
+OK   AC-6: mkdir /tmp/heavy-build.lock
+OK   AC-6: rmdir /tmp/heavy-build.lock
+OK   AC-6: mkdir /tmp/loose-ends-testlauf.lock
+OK   AC-6: rmdir /tmp/loose-ends-testlauf.lock
+OK   AC-6: Dienst nur per GET /health
+OK   #294 AC-13: Anmeldeschritt /oauth/auth ohne Konto
+OK   #294 AC-13: Claude-Code-Client-ID
+OK   #294 AC-13: Gegenprobe localhost.evil.example
+OK   #294 AC-13: Gegenprobe 127.0.0.1@evil.example
+OK   #294 AC-13: Vorbedingung Anmeldung im Betrieb mit Ergebnis
+OK   AC-6: Meldung „Apple-Konto in Xcode fehlt“
+OK   AC-6: Archiv per xcodebuild archive
+OK   AC-6: wartet auf laufende xcodebuild (genau der Prozessname)
+OK   AC-6: kein pgrep -f xcodebuild (träfe fremde Befehlszeilen)
+OK   AC-6: Stand mit Vermerk „ungesicherte Änderungen“
+OK   AC-6: kein -allowProvisioningUpdates (nichts gegen Hennings Konto)
+OK   AC-6: keine Installation auf Geräten (devicectl)
+OK   AC-6: am Betrieb nur GET (kein POST/PUT/DELETE)
+OK   AC-6: Plan beschreibt die Anmeldung
+OK   AC-6: Abschnitt ## Vorbedingungen
+OK   AC-6: Vorbedingung Apple-Konto mit Ergebnis
+OK   AC-6: Vorbedingung Archiv mit Ergebnis
+OK   AC-6: Vorbedingung Dienst mit Ergebnis
+OK   AC-6: Vorbedingung Anmeldung mit Ergebnis
+OK   AC-7: Aufforderung ohne „bereits bestätigt“
+OK   AC-7: Rückfrage-Pfad in inhalt.ts
+OK   AC-7: Bestätigung „Ja, so liefern.“
+OK   AC-7: auftraege.ts antwortet nach der Antwortregel
+OK   AC-7: auftraege.ts zählt den Zug „Rückfrage“
+OK   AC-7: Protokollkopf nennt Nachfragen laut INSTRUCTIONS
+OK   AC-7: Rückfrage-Vermerk je Satz (14 von 14)
+OK   AC-1/AC-7: Vorlage nennt „- Stand:“
+OK   AC-1/AC-7: Vorlage nennt „- **Rückfrage:**“
+OK   AC-1: Apple-Konto vom Bau-Rechner bestätigt, mit Quelle
+OK   AC-1: Apple-Konto nicht offen
+OK   AC-1: Archiv vom Bau-Rechner bestätigt, mit Quelle
+OK   AC-1: Archiv nicht offen
+OK   AC-1: mit Bau-Rechner kein lokales Archiv
+OK   AC-1: mit Bau-Rechner keine lokale Kontoprüfung
+OK   AC-1: ohne Angabe bleibt die lokale Prüfung (Konto)
+OK   AC-1: ohne Angabe bleibt die lokale Prüfung (Archiv)
+OK   AC-1: Plan nennt Bau und Installation vom MacBook Pro, Installation erst auf Hennings Wort
+OK   AC-5: Schritt 1 ruft den Vergleichsbefehl, Abbruch bei Exit ≠ 0
+OK   AC-5: Anmeldung ruft den Vergleichsbefehl, Abbruch bei Exit ≠ 0
+OK   AC-6: Satz 4 neu in der Auftragsliste
+OK   AC-6: Satz 4 neu im Geräteplan
+OK   AC-6: alter Wortlaut von Satz 4 nur in alten Protokollen und Specs
+OK   AC-9: ein Stand (789759c75ebe96f53cbce9dc7b846f6cc46f6473), danach App-Code, server/src/ und Contracts/ unverändert
+ALLE PRÜFUNGEN BESTANDEN
