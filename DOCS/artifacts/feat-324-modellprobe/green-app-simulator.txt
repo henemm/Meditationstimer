@@ -1,0 +1,18 @@
+Stand laut Modellprobe: ee4b33ad ohne offene Änderungen; „+lokal“ unten nur wegen des Protokolls, das der Vorlauf selbst schreibt.
+Modellprobe, Modus app, Modell-Lauf und App über Scripts/kettenprobe.sh, Protokoll ~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/DOCS/probe/protokoll-modell.md
+Poster-Speicher A01F2819-B933-4924-A966-3197483D1E9B: Ordner fehlt, nichts zu tun
+Vorlauf gegen http://127.0.0.1:57245, Protokoll DOCS/artifacts/s13-kettenprobe-230/klasse-ModellGewohnheitenUITests-vorlauf.neu (nach Erfolg …-vorlauf.log)
+Kettenprobe: ModellGewohnheitenUITests/ gegen http://127.0.0.1:57245, höchstens 120 Minuten, Stand: ee4b33ad+lokal
+~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/Scripts/kettenprobe.sh: child setpgid (14699 to 14699): Operation not permitted
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 894 MB → 12 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-ModellGewohnheitenUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-ModellGewohnheitenUITests-*.log
+
+Test Case '-[LeanHealthTimerUITests.ModellGewohnheitenUITests testModellLieferungenErscheinenNehmenEintraegeAnUndVerschwinden]' started.
+Test Case '-[LeanHealthTimerUITests.ModellGewohnheitenUITests testModellLieferungenErscheinenNehmenEintraegeAnUndVerschwinden]' passed (951.956 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 951.956 (951.961) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 951.956 (951.962) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 951.956 (951.963) seconds
+** TEST SUCCEEDED **

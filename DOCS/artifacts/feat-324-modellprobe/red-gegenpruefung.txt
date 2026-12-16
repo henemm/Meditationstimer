@@ -1,0 +1,218 @@
+Postgres on 127.0.0.1:64077, data in <temp>
+2026-12-16T09:08:05.604Z listening
+2026-12-16T09:08:05.769Z migrated
+✔ token: ein angemeldetes Konto bekommt ein Token, mit dem ein echter MCP-Client die Werkzeuge liest (891.86ms)
+2026-12-16T09:08:06.095Z listening
+2026-12-16T09:08:06.220Z migrated
+✔ token: ein unbekanntes Konto bekommt 404, ein angemeldetes dagegen 200 (239.948ms)
+2026-12-16T09:08:06.312Z listening
+2026-12-16T09:08:06.347Z migrated
+✔ token: ein bekanntes, nie angemeldetes Konto bekommt 404 (114.542667ms)
+2026-12-16T09:08:06.398Z listening
+2026-12-16T09:08:06.441Z migrated
+✔ token: POST an die Token-Route ist 405 (83.286083ms)
+2026-12-16T09:08:06.488Z listening
+2026-12-16T09:08:06.523Z migrated
+✔ vorsatz: lauscht nur auf 127.0.0.1 (104.641833ms)
+2026-12-16T09:08:06.595Z listening
+2026-12-16T09:08:06.630Z migrated
+✔ vorsatz: schreibt einen angenommenen und einen abgelehnten tools/call wörtlich mit (115.164084ms)
+2026-12-16T09:08:06.733Z listening
+2026-12-16T09:08:06.755Z migrated
+✔ vorsatz: ohneFeld kürzt nur das Feld answer von tracker_create (99.845875ms)
+2026-12-16T09:08:06.833Z listening
+2026-12-16T09:08:06.881Z migrated
+✔ vorsatz: ohne ohneFeld bleibt tools/list unverändert (148.8005ms)
+✔ schemaKuerzen: JSON und SSE, nur dieses Werkzeug und dieses Feld (1.275792ms)
+✔ bewerten: je Art eine richtige Lieferung ist grün (alle zehn) (0.896834ms)
+✔ bewerten: ein Lesewerkzeug vor der Lieferung stört nicht (0.119833ms)
+✔ bewerten: falsche Werte sind rot und der Grund nennt das Feld (alle zehn) (0.246791ms)
+✔ bewerten: keine Lieferung ist rot (0.120334ms)
+✔ bewerten: eine doppelte Lieferung ist rot (0.057ms)
+✔ bewerten: ein falsches Werkzeug ist rot und der Grund nennt das Werkzeug (0.07975ms)
+✔ bewerten: ein Objekt oder eine Liste als Text ist rot, auch wenn danach eine richtige Lieferung angenommen wird (0.232458ms)
+✔ bewerten: eine andere Ablehnung vor der Annahme bleibt grün (0.04075ms)
+✖ bewerten: eine Stufe des Plans als Text nennt ihr Feld, auch bei späterer Annahme (Gegenprüfung F005) (0.729625ms)
+✔ bewerten: ein Objekt mit length ist keine Liste (Gegenprüfung F004) (0.094209ms)
+✔ bewerten: eine Zahl als Text ist rot (Gegenprüfung F004) (0.061667ms)
+✔ satzFahren: ein grüner erster Lauf ist grün ohne Wiederholung (0.089792ms)
+✔ satzFahren: rot, dann grün heißt „grün im zweiten Lauf“, beide Läufe stehen drin, der erste ist vorher zurückgenommen (0.088625ms)
+✔ satzFahren: zweimal rot ist rot, beide Läufe bleiben, nie ein dritter Lauf (0.043708ms)
+✔ satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, auch bei doppelter Lieferung (0.05025ms)
+✖ satzFahren: was das Modell schon selbst zurückgenommen hat, wird nicht doppelt zurückgenommen (Gegenprüfung F005) (0.544959ms)
+✖ vorlaufUrteil: 0 nur ohne roten Satz und mit einer Lieferung je Art (Gegenprüfung F001) (0.31525ms)
+✖ pruefdienstAdresse: nur 127.0.0.1 (Gegenprüfung F002) (0.175792ms)
+✖ vorlauf: eine fremde KETTE_URL endet mit 2, bevor etwas läuft (Gegenprüfung F002) (379.479209ms)
+✔ verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix (0.716791ms)
+✔ gegenprobeBestanden: nur wenn der Skala-Lauf rot ist, weil answer als Text ankam (0.213417ms)
+✔ protokollOhneGeheimnisse: Token, Heim- und Temp-Pfade verschwinden, der Rest bleibt (0.479875ms)
+✔ saetzeLesen: die echte Auftragsliste hat genau die zehn Arten mit Wortlaut samt Schlussteil (0.320834ms)
+✔ saetzeLesen: kein Satz nennt ein Werkzeug oder einen Feldnamen (0.291083ms)
+✔ saetzeLesen: liest nur den Abschnitt, die Tabelle der 14 Sätze davor und Fremdes danach bleiben außen vor (0.080375ms)
+✔ saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbekannter Art (0.133125ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 30
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2412.008708
+
+✖ failing tests:
+
+test at test/modellprobe.test.ts:335:1
+✖ bewerten: eine Stufe des Plans als Text nennt ihr Feld, auch bei späterer Annahme (Gegenprüfung F005) (0.729625ms)
+  AssertionError [ERR_ASSERTION]: stages.0.content
+  + actual - expected
+  
+    {
+  +   gruen: true,
+  +   gruende: []
+  -   gruen: false,
+  -   gruende: [
+  -     '`stages.0.content` kam als Text an'
+  -   ]
+    }
+  
+      at TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:346:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { gruen: true, gruende: [] },
+    expected: { gruen: false, gruende: [ '`stages.0.content` kam als Text an' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:423:1
+✖ satzFahren: was das Modell schon selbst zurückgenommen hat, wird nicht doppelt zurückgenommen (Gegenprüfung F005) (0.544959ms)
+  AssertionError [ERR_ASSERTION]: nach Paket
+  + actual - expected
+  
+  + [
+  +   'claude.a-2',
+  +   'claude.a-1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:438:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'claude.a-2', 'claude.a-1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:446:1
+✖ vorlaufUrteil: 0 nur ohne roten Satz und mit einer Lieferung je Art (Gegenprüfung F001) (0.31525ms)
+  TypeError [Error]: vorlaufUrteil is not a function
+      at TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:448:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:462:1
+✖ pruefdienstAdresse: nur 127.0.0.1 (Gegenprüfung F002) (0.175792ms)
+  TypeError [Error]: pruefdienstAdresse is not a function
+      at TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:464:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:470:1
+✖ vorlauf: eine fremde KETTE_URL endet mit 2, bevor etwas läuft (Gegenprüfung F002) (379.479209ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /KETTE_URL.*127\.0\.0\.1/. Input:
+  
+  'Abbruch: spawn claude ENOENT\n'
+  
+      at TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:479:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Abbruch: spawn claude ENOENT\n',
+    expected: /KETTE_URL.*127\.0\.0\.1/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+## Rücknahme fremder Lieferungen
+
+Postgres on 127.0.0.1:64473, data in <temp>
+2026-12-16T09:10:00.672Z listening
+2026-12-16T09:10:00.802Z migrated
+✔ token: ein angemeldetes Konto bekommt ein Token, mit dem ein echter MCP-Client die Werkzeuge liest (2114.948167ms)
+2026-12-16T09:10:01.516Z listening
+2026-12-16T09:10:01.590Z migrated
+✔ token: ein unbekanntes Konto bekommt 404, ein angemeldetes dagegen 200 (196.624375ms)
+2026-12-16T09:10:01.676Z listening
+2026-12-16T09:10:01.745Z migrated
+✔ token: ein bekanntes, nie angemeldetes Konto bekommt 404 (141.128ms)
+2026-12-16T09:10:01.931Z listening
+2026-12-16T09:10:01.996Z migrated
+✔ token: POST an die Token-Route ist 405 (256.856458ms)
+2026-12-16T09:10:02.214Z listening
+2026-12-16T09:10:02.405Z migrated
+✔ vorsatz: lauscht nur auf 127.0.0.1 (465.39475ms)
+2026-12-16T09:10:02.600Z listening
+2026-12-16T09:10:02.766Z migrated
+✔ vorsatz: schreibt einen angenommenen und einen abgelehnten tools/call wörtlich mit (435.478916ms)
+2026-12-16T09:10:03.381Z listening
+2026-12-16T09:10:03.517Z migrated
+✔ vorsatz: ohneFeld kürzt nur das Feld answer von tracker_create (751.131083ms)
+2026-12-16T09:10:03.993Z listening
+2026-12-16T09:10:04.184Z migrated
+✔ vorsatz: ohne ohneFeld bleibt tools/list unverändert (722.131208ms)
+✔ schemaKuerzen: JSON und SSE, nur dieses Werkzeug und dieses Feld (1.06225ms)
+✔ bewerten: je Art eine richtige Lieferung ist grün (alle zehn) (2.239791ms)
+✔ bewerten: ein Lesewerkzeug vor der Lieferung stört nicht (0.155875ms)
+✔ bewerten: falsche Werte sind rot und der Grund nennt das Feld (alle zehn) (0.89775ms)
+✔ bewerten: keine Lieferung ist rot (0.396ms)
+✔ bewerten: eine doppelte Lieferung ist rot (0.282541ms)
+✔ bewerten: ein falsches Werkzeug ist rot und der Grund nennt das Werkzeug (0.966667ms)
+✔ bewerten: ein Objekt oder eine Liste als Text ist rot, auch wenn danach eine richtige Lieferung angenommen wird (1.41325ms)
+✔ bewerten: eine andere Ablehnung vor der Annahme bleibt grün (0.096334ms)
+✔ bewerten: eine Stufe des Plans als Text nennt ihr Feld, auch bei späterer Annahme (Gegenprüfung F005) (0.580208ms)
+✔ bewerten: ein Objekt mit length ist keine Liste (Gegenprüfung F004) (1.105333ms)
+✔ bewerten: eine Zahl als Text ist rot (Gegenprüfung F004) (1.043833ms)
+✔ satzFahren: ein grüner erster Lauf ist grün ohne Wiederholung (0.1385ms)
+✔ satzFahren: rot, dann grün heißt „grün im zweiten Lauf“, beide Läufe stehen drin, der erste ist vorher zurückgenommen (0.199458ms)
+✔ satzFahren: zweimal rot ist rot, beide Läufe bleiben, nie ein dritter Lauf (0.087584ms)
+✔ satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, auch bei doppelter Lieferung (0.099083ms)
+✔ satzFahren: was das Modell schon selbst zurückgenommen hat, wird nicht doppelt zurückgenommen (Gegenprüfung F005) (1.924208ms)
+✖ satzFahren: nimmt das Modell Lieferungen früherer Sätze zurück, bricht die Probe ab, im ersten wie im zweiten Lauf (0.918917ms)
+✔ vorlaufUrteil: 0 nur ohne roten Satz und mit einer Lieferung je Art (Gegenprüfung F001) (44.007916ms)
+✔ pruefdienstAdresse: nur 127.0.0.1 (Gegenprüfung F002) (0.694583ms)
+✔ vorlauf: eine fremde KETTE_URL endet mit 2, bevor etwas läuft (Gegenprüfung F002) (1655.001917ms)
+✔ verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix (0.325625ms)
+✔ gegenprobeBestanden: nur wenn der Skala-Lauf rot ist, weil answer als Text ankam (0.149959ms)
+✔ protokollOhneGeheimnisse: Token, Heim- und Temp-Pfade verschwinden, der Rest bleibt (0.651584ms)
+✔ saetzeLesen: die echte Auftragsliste hat genau die zehn Arten mit Wortlaut samt Schlussteil (1.907875ms)
+✔ saetzeLesen: kein Satz nennt ein Werkzeug oder einen Feldnamen (0.962ms)
+✔ saetzeLesen: liest nur den Abschnitt, die Tabelle der 14 Sätze davor und Fremdes danach bleiben außen vor (0.58025ms)
+✔ saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbekannter Art (0.403916ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 35
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7450.2995
+
+✖ failing tests:
+
+test at test/modellprobe.test.ts:442:1
+✖ satzFahren: nimmt das Modell Lieferungen früherer Sätze zurück, bricht die Probe ab, im ersten wie im zweiten Lauf (0.918917ms)
+  TypeError [Error]: bestandNach is not a function
+      at TestContext.<anonymous> (file://~/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-324-modellprobe/server/test/modellprobe.test.ts:447:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
