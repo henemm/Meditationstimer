@@ -16,7 +16,8 @@
 #      freiem Port (localhost, 127.0.0.1) muss 303 liefern, Gegenproben (anderer Pfad, Fremdhost, localhost.evil.example,
 #      127.0.0.1@evil.example) 400. Nur Statuscodes, keine Anmeldung, nichts wird gespeichert.
 #   4. Der Plan beschreibt die Anmeldung an der Verbindung (Abschnitt in DOCS/probe/geraetelauf.md).
-# Ergebnis als Abschnitt „## Vorbedingungen“ in DOCS/probe/geraetelauf.md (ersetzt den bisherigen Abschnitt).
+# Ergebnis als Abschnitt „## Vorbedingungen“ in DOCS/probe/geraetelauf.md (ersetzt den bisherigen Abschnitt;
+# die Unterüberschrift „### Vorbedingungen des Durchgangs (#328)“ bleibt stehen, sie wird von Hand gepflegt).
 # Fehlt das Apple-Konto, meldet das Skript „Apple-Konto in Xcode fehlt“ als offene Vorbedingung und läuft weiter.
 # Bau-Rechner (#241 Gerätelauf startklar, AC-1): Sind PROBE_BAU_RECHNER und PROBE_BAU_QUELLE beide gesetzt, gelten Apple-Konto
 # und Archiv als „vom Bau-Rechner <Rechner> bestätigt (Quelle <Fundstelle>)“; dann wird lokal weder das Konto gelesen noch ein
@@ -127,6 +128,9 @@ start = next((i for i, z in enumerate(zeilen) if z.startswith("## Vorbedingungen
 if start is None:
     sys.exit("Abschnitt ## Vorbedingungen fehlt im Plan")
 ende = next((i for i in range(start + 1, len(zeilen)) if zeilen[i].startswith("## ")), len(zeilen))
+hand = next((i for i in range(start, ende) if zeilen[i].startswith("### Vorbedingungen des Durchgangs (#328)")), None)
+if hand is not None:
+    neu += "\n" + "\n".join(zeilen[hand:ende]).rstrip("\n") + "\n"
 text = "\n".join(zeilen[:start]) + "\n" + neu + "\n" + "\n".join(zeilen[ende:])
 open(plan, "w", encoding="utf8").write(text)
 PY

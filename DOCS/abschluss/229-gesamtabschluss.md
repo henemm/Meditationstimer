@@ -447,6 +447,7 @@ Der Gesamtlauf oben lief vor #311 (Startgong, `AtemView.swift`). Der Nachtrag (S
 | Ausnahme | Klasse | Grund |
 |---|---|---|
 | Ausnahme Endstand | LeanHealthTimerUITests | startet nur die freie Meditation (`MeditationTab.swift`, Knopf `play.circle.fill`), nie `AtemView`; #311 änderte an der App nur `AtemView.swift`. Letzter ganzer Lauf grün vor #311 (`ui-LeanHealthTimerUITests-neulauf.txt`, `46b3fb5d`), danach nicht neu gefahren |
+| Ausnahme Endstand | DurchgangUITests | entstand erst mit #328, nach dem Gesamtlauf von #229; startet eine vom Modell gelieferte Meditation und braucht den Modell-Lauf davor (`Scripts/modellprobe.sh durchgang-app`). Nachweis an #328 |
 
 Ursachen der drei roten Klassen (zwei Testschuld, einmal Rechner, kein Produktfehler):
 

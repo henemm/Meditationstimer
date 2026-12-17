@@ -744,6 +744,8 @@ test("durchgang: je Art eine richtige Lieferung ist grün, auch nach Lesen und e
 // Gleichwertige Formen: Atmen in zwei Abschnitten, Runden am Teil statt am Programm, andere Reihenfolge der Tage, Paketname in anderer Schreibweise.
 const D_GLEICHWERTIG: [string, string, (...args: Doc[]) => void][] = [
   ["meditation", "Atmen in zwei Abschnitten", (a) => { a!["sections"] = [D_STILLE, { ...D_ATEM, rounds: 3 }, { ...D_ATEM, rounds: 3 }]; }],
+  ["meditation", "Gong nicht genannt, er klingt trotzdem", (a) => { delete a!["endGong"]; }],
+  ["meditation", "Halten ausdrücklich 0", (a) => { Object.assign(a!["sections"][1], { holdInSeconds: 0, holdOutSeconds: 0 }); }],
   ["workout", "Runden am Teil", (_uebung, a) => { a!["parts"] = [{ name: "Wippen", rounds: 2, steps: a!["steps"] }]; delete a!["rounds"]; delete a!["steps"]; }],
   ["erinnerung", "Wochentage in anderer Reihenfolge", (a) => { a!["weekdays"] = [...D_TAGE].reverse(); }],
   ["zaehler", "Paketname in anderer Schreibweise", (a) => { a!["package"] = " durchgang "; }],
@@ -813,6 +815,8 @@ test("durchgang: falsche Werte sind rot und der Grund nennt das Feld", async () 
     ["meditation", "Leitsatz fehlt", (a) => { delete a!["sections"][0].text; }, /text/],
     ["meditation", "falsches Einatmen", (a) => { a!["sections"][1].inhaleSeconds = 5; }, /inhaleSeconds/],
     ["meditation", "falsches Ausatmen", (a) => { a!["sections"][1].exhaleSeconds = 4; }, /exhaleSeconds/],
+    ["meditation", "Halten nach dem Einatmen, zusammen trotzdem 60 s", (a) => { Object.assign(a!["sections"][1], { holdInSeconds: 2, rounds: 5 }); }, /holdInSeconds/],
+    ["meditation", "Halten nach dem Ausatmen", (a) => { a!["sections"][1].holdOutSeconds = 2; }, /holdOutSeconds/],
     ["meditation", "zu wenige Runden", (a) => { a!["sections"][1].rounds = 5; }, /rounds|Gesamtdauer|60 s|120 s/],
     ["meditation", "Runden fehlen, also nur eine", (a) => { delete a!["sections"][1].rounds; }, /rounds|Gesamtdauer|60 s|120 s/],
     ["meditation", "kein Atmen", (a) => { a!["sections"] = [a!["sections"][0], { type: "silence", seconds: 60 }]; }, /sections|type|Atmen|inhaleSeconds/],
@@ -981,4 +985,24 @@ test("durchgang: vorlaufUrteil wertet die übergebenen Arten, ohne Angabe weiter
   assert.equal(rot.code, 1);
   assert.match(rot.meldung, /rot: erinnerung/);
   assert.equal(vorlaufUrteil(alle, D_LIEFERARTEN).code, 1, "ohne Angabe fehlen die Arten von #324");
+});
+
+test("durchgang: beide neuen Betriebsarten sind bekannt und enden ohne gültige Umgebung mit 2", async (t) => {
+  const ordner = await mkdtemp(join(tmpdir(), "modellprobe-test-"));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  const protokoll = join(ordner, "protokoll.md");
+  // PATH ist ein leerer Ordner: Hier kann auf keinen Fall ein claude-Prozess starten.
+  const faelle: [string, Record<string, string>, RegExp][] = [
+    ["durchgang", { PATH: ordner, HOME: ordner }, /DATABASE_URL fehlt/],
+    ["durchgang-vorlauf", { PATH: ordner, HOME: ordner }, /KETTE_URL und KETTE_VORLAUF_AUSGABE/],
+    ["durchgang-vorlauf", { PATH: ordner, HOME: ordner, KETTE_URL: "http://localhost:9", KETTE_VORLAUF_AUSGABE: join(ordner, "aus.json") }, /KETTE_URL.*127\.0\.0\.1/],
+  ];
+  for (const [modus, umgebung, meldung] of faelle) {
+    const lauf = spawnSync(process.execPath, [join(import.meta.dirname, "probe", "modell.ts"), modus, join(ROOT, "DOCS", "probe", "auftragsliste.md"), protokoll], {
+      encoding: "utf8", env: umgebung,
+    });
+    assert.equal(lauf.status, 2, lauf.stderr);
+    assert.match(lauf.stderr, meldung, modus);
+    assert.equal(existsSync(protokoll), false, "kein Abschnitt im Protokoll");
+  }
 });

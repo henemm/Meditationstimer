@@ -71,3 +71,19 @@ Schnittstelle stehen in `DOCS/context/feat-324-modellprobe.md`; eine Änderung a
 | `woche` | Ich möchte zweimal pro Woche dehnen und dabei auf einer Skala von 1 bis 5 festhalten, wie es ging. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
 | `selbstfuellend` | Ich will viermal pro Woche mindestens zehn Minuten meditieren, und das soll sich von selbst abhaken, sobald ich meditiert habe. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
 | `stufenplan` | Hilf mir in zwei Stufen beim Meditieren: erst drei Tage lang jeden Tag ein kleiner Impuls, danach vier Tage lang jeden Tag fünf Minuten Meditation. Nimm dafür das Paket „Probe“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+
+## Sätze des Durchgangs (#328)
+
+Für den Durchgang am iPhone (`DOCS/probe/geraetelauf.md`, dort wortgleich) und vorab für `Scripts/modellprobe.sh durchgang` und
+`durchgang-app`. `{UHRZEIT}` ist der einzige Platzhalter. Prüfregeln: `DOCS/specs/fast/docs-328-geraetelauf.md` und
+`DOCS/context/docs-328-geraetelauf.md`.
+
+| Art | Satz |
+|---|---|
+| `meditation` | Ich hätte gern eine Meditation „Ankommen“ von genau zwei Minuten: am Anfang eine Glocke, dann eine Minute Stille mit dem Leitsatz „Ich bin hier.“, danach eine Minute atmen, vier Sekunden ein und sechs Sekunden aus, und am Ende ein Gong. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `workout` | Stell mir ein kurzes Workout „Kurz und wach“ zusammen: zwei Runden mit einer einzigen Übung, je 30 Sekunden Arbeit und 15 Sekunden Pause. Die Übung ist neu und heißt „Zehenwippen“: im Stehen langsam auf die Zehenspitzen und wieder herunter. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `zaehler` | Ich will jeden Tag dreimal die Schultern lockern und jedes Mal mitzählen. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `skala` | Ich möchte jeden Abend festhalten, wie viel Energie ich am Tag hatte, auf einer Skala von 1 bis 5, mit Platz für eine kurze Notiz. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `stufenplan` | Hilf mir ab heute in zwei Stufen, abends zur Ruhe zu kommen: erst drei Tage lang jeden Tag ein kleiner Impuls, danach vier Tage lang jeden Tag zwei Minuten Meditation. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `erinnerung` | Erinnere mich jeden Tag um {UHRZEIT} Uhr an die Meditation „Ankommen“. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
+| `ruecknahme` | Nimm das ganze Paket „Durchgang“ wieder heraus, du brauchst nicht nachzufragen. |

@@ -262,6 +262,17 @@ skripte() {
   if [ "$soll" = 1 ]; then ok "AC-8: soll_tests kennt DurchgangUITests (1)"; else fail "AC-8: soll_tests für DurchgangUITests: ${soll:-unbekannt}, erwartet 1"; fi
 }
 
+# probe-vorbedingungen.sh schreibt „## Vorbedingungen“ neu; die von Hand gepflegten Vorbedingungen des Durchgangs müssen das überstehen.
+vorbedingungen_bleiben() {
+  muster
+  printf '## Vorbedingungen\n\n- **Archiv:** neu gebaut\n' >"$TMP/neu.md"
+  eval "$(sed -n '/^abschnitt_schreiben() {/,/^}/p' Scripts/probe-vorbedingungen.sh)"
+  PLAN="$TMP/plan.md" abschnitt_schreiben "$TMP/neu.md"
+  if grep -q 'neu gebaut' "$TMP/plan.md" && ! grep -q 'Archiv:\*\* gebaut' "$TMP/plan.md" && check_durchgang "$TMP/liste.md" "$TMP/plan.md" >/dev/null; then
+    ok "AC-3: probe-vorbedingungen.sh lässt die Vorbedingungen des Durchgangs stehen"
+  else fail "AC-3: probe-vorbedingungen.sh löscht die Vorbedingungen des Durchgangs"; fi
+}
+
 kein_app_code() {
   local basis fremd STAND_PFADE
   STAND_PFADE=()
@@ -277,7 +288,7 @@ kein_app_code() {
 
 case "${1:-}" in
   --selbsttest) selbsttest ;;
-  "") selbsttest; anleitung; skripte; kein_app_code ;;
+  "") selbsttest; anleitung; skripte; vorbedingungen_bleiben; kein_app_code ;;
   *) echo "Unbekannte Option: $1 (erlaubt: --selbsttest)"; exit 2 ;;
 esac
 

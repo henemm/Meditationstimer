@@ -2,15 +2,18 @@
 // Je Satz ein eigener `claude -p`-Lauf ohne Vorwissen, der nur den Prüfdienst (kettendienst.ts, 127.0.0.1) kennt und dessen Werkzeuge
 // selbst aufruft. Ein Vorsatz zwischen Client und /mcp schreibt jeden Werkzeugaufruf so mit, wie er über die Leitung geht.
 // Spec: docs/specs/fast/feat-324-modellprobe.md, Sätze, Prüfregeln und Schnittstelle: DOCS/context/feat-324-modellprobe.md.
+// Zweite Satzgruppe „Durchgang“ (#328): DOCS/specs/fast/docs-328-geraetelauf.md, Festlegungen DOCS/context/docs-328-geraetelauf.md.
 //
-// Aufruf: node test/probe/modell.ts <dienst|gegenprobe|vorlauf> <auftragsliste> <protokoll>
+// Aufruf: node test/probe/modell.ts <dienst|gegenprobe|vorlauf|durchgang|durchgang-vorlauf> <auftragsliste> <protokoll>
 //   dienst      alle zehn Sätze gegen einen eigenen Prüfdienst (DATABASE_URL, gesetzt von server/scripts/test-local.sh)
 //   gegenprobe  nur der Satz `skala`, `answer` fehlt im Eingabeschema von tracker_create (Zustand vor #306), genau ein Lauf
 //   vorlauf     alle zehn Sätze gegen den laufenden Prüfdienst unter KETTE_URL; schreibt Konto und Lieferungen nach KETTE_VORLAUF_AUSGABE
+//   durchgang          wie dienst, mit den sieben Sätzen des Durchgangs samt Rücknahme
+//   durchgang-vorlauf  wie vorlauf, mit den sechs Liefersätzen des Durchgangs; schreibt dazu Uhrzeit und Übung
 //   Umgebung: MODELLPROBE_MODELL (Vorgabe sonnet), MODELLPROBE_STAND_CODE und MODELLPROBE_STAND_SERVER (Stand für den Protokollkopf)
 // Exit 0: dienst alle grün oder grün im zweiten Lauf; gegenprobe bestanden; vorlauf wie dienst und je Art eine angenommene Lieferung.
 //      1: sonst. 2: falscher Aufruf (auch eine KETTE_URL außerhalb von 127.0.0.1) oder Abbruch (Aufbau, fremde Verbindung, gescheiterter claude-Prozess, abgelehnte Rücknahme,
-//      Rücknahme von Lieferungen früherer Sätze durch das Modell); ein Abbruch steht im Protokoll.
+//      Rücknahme von Lieferungen früherer Sätze durch das Modell, beim Durchgang eine Erinnerung nach 23:30 Uhr); ein Abbruch steht im Protokoll.
 import { execFile, spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -31,28 +34,58 @@ type Doc = Record<string, any>;
 
 export const ARTEN: readonly string[] = ["zaehler", "ja-nein", "stufen", "bewusstsein", "vermeiden", "skala", "notiz", "woche", "selbstfuellend", "stufenplan"];
 const ABSCHNITT = "## Sätze der Modellprobe (#324)";
+export const DURCHGANG_ARTEN: readonly string[] = ["meditation", "workout", "zaehler", "skala", "stufenplan", "erinnerung", "ruecknahme"];
+const DURCHGANG_ABSCHNITT = "## Sätze des Durchgangs (#328)";
+const PLATZHALTER = "{UHRZEIT}";
 
-/** Liest nur den Abschnitt der Modellprobe; jede der zehn Arten genau einmal, sonst Fehler. */
-export function saetzeLesen(markdown: string): { art: string; satz: string }[] {
+type Satz = { art: string; satz: string };
+
+/** Liest die Tabelle eines Abschnitts der Auftragsliste; jede der Arten genau einmal, sonst Fehler. */
+function tabelleLesen(markdown: string, abschnitt: string, arten: readonly string[]): Satz[] {
   const zeilen = markdown.split("\n").map((z) => z.trim());
-  const start = zeilen.indexOf(ABSCHNITT);
-  if (start < 0) throw new Error(`Abschnitt „${ABSCHNITT}“ fehlt in der Auftragsliste`);
+  const start = zeilen.indexOf(abschnitt);
+  if (start < 0) throw new Error(`Abschnitt „${abschnitt}“ fehlt in der Auftragsliste`);
   const rest = zeilen.slice(start + 1);
   const ende = rest.findIndex((z) => /^#{1,2} /.test(z));
   const tabelle = (ende < 0 ? rest : rest.slice(0, ende)).filter((z) => z.startsWith("|"));
-  if (tabelle[0] !== "| Art | Satz |") throw new Error("Kopfzeile „| Art | Satz |“ fehlt im Abschnitt der Modellprobe");
+  if (tabelle[0] !== "| Art | Satz |") throw new Error(`Kopfzeile „| Art | Satz |“ fehlt im Abschnitt „${abschnitt}“`);
   const saetze = tabelle.slice(2).map((z) => {
     const [, art, satz] = z.match(/^\| `([^`|]+)` \| ([^|]+) \|$/) ?? [];
     if (art === undefined || satz === undefined) throw new Error(`Unlesbare Tabellenzeile: ${z}`);
-    if (!ARTEN.includes(art)) throw new Error(`Unbekannte Art: ${art}`);
+    if (!arten.includes(art)) throw new Error(`Unbekannte Art: ${art}`);
     return { art, satz: satz.trim() };
   });
-  for (const art of ARTEN) {
+  for (const art of arten) {
     const anzahl = saetze.filter((s) => s.art === art).length;
     if (anzahl !== 1) throw new Error(`Art ${art}: ${anzahl} Sätze statt genau einem`);
   }
   return saetze;
 }
+
+/** Liest nur den Abschnitt der Modellprobe mit ihren zehn Arten. */
+export const saetzeLesen = (markdown: string): Satz[] => tabelleLesen(markdown, ABSCHNITT, ARTEN);
+
+/** Liest nur den Abschnitt des Durchgangs: sieben Arten in fester Reihenfolge, die Uhrzeit nur im Satz der Erinnerung. */
+export function durchgangSaetzeLesen(markdown: string): Satz[] {
+  const saetze = tabelleLesen(markdown, DURCHGANG_ABSCHNITT, DURCHGANG_ARTEN);
+  const folge = saetze.map((s) => s.art);
+  if (folge.join() !== DURCHGANG_ARTEN.join()) throw new Error(`Reihenfolge der Arten: ${folge.join(", ")}; erwartet ${DURCHGANG_ARTEN.join(", ")}`);
+  for (const { art, satz } of saetze) {
+    const [anzahl, soll] = [satz.split(PLATZHALTER).length - 1, art === "erinnerung" ? 1 : 0];
+    if (anzahl !== soll) throw new Error(`Art ${art}: ${PLATZHALTER} steht ${anzahl}-mal im Satz statt ${soll}-mal`);
+  }
+  return saetze;
+}
+
+/** Uhrzeit der Erinnerung in Ortszeit: 90 Minuten nach `jetzt`. Wirft nach 23:30 Uhr, weil die Mitteilung noch heute kommen muss. */
+export function durchgangUhrzeit(jetzt: Date): string {
+  const minuten = jetzt.getHours() * 60 + jetzt.getMinutes() + 90;
+  if (minuten > 23 * 60 + 30) throw new Error("Die Erinnerung läge nach 23:30 Uhr; der Durchgang muss spätestens um 22:00 Uhr beginnen");
+  return [Math.floor(minuten / 60), minuten % 60].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+export const uhrzeitEinsetzen = (saetze: Satz[], uhrzeit: string): Satz[] =>
+  saetze.map(({ art, satz }) => ({ art, satz: satz.replaceAll(PLATZHALTER, uhrzeit) }));
 
 // ---- Wertung ----
 
@@ -64,17 +97,21 @@ const lieferaufrufe = (aufrufe: Aufruf[]) => aufrufe.filter((a) => !LESEWERKZEUG
 const werkzeugFuer = (art: string) => (art === "stufenplan" ? "challenge_create" : "tracker_create");
 
 // Felder, die ein Objekt oder eine Liste sein müssen; als Text ist der Lauf rot (Muster #306).
-const STRUKTURFELDER = ["answer", "levels", "joker", "rhythm", "stages", "answer.goal"];
+const STRUKTURFELDER = ["answer", "levels", "joker", "rhythm", "stages", "answer.goal", "sections", "steps", "target", "weekdays"];
 /** Dazu Inhalt und Ziel jeder Stufe eines Stufenplans. */
 const strukturfelder = (a: Aufruf): string[] => {
   const stufen: unknown[] = Array.isArray(a.arguments?.stages) ? a.arguments.stages : [];
   return [...STRUKTURFELDER, ...stufen.flatMap((_, i) => [`stages.${i}.content`, `stages.${i}.content.goal`])];
 };
 const alsText = (feld: string) => `\`${feld}\` kam als Text an`;
+/** Ein Grund je Strukturfeld, das in irgendeinem Lieferaufruf als Text ankam, auch in einem abgelehnten. */
+const textGruende = (lieferungen: Aufruf[]): string[] =>
+  [...new Set(lieferungen.flatMap((a) => strukturfelder(a).filter((feld) => typeof wert(a.arguments, feld) === "string")))].map(alsText);
 const wert = (args: any, pfad: string): unknown => pfad.split(".").reduce((v, teil) => v?.[teil], args);
 
 // Prüfregel je Art: Pfad im Aufruf und erwarteter Wert (Eckzahlen der Schnittstelle).
-const REGELN: Record<string, [pfad: string, soll: unknown][]> = {
+type Regel = [pfad: string, soll: unknown];
+const REGELN: Record<string, Regel[]> = {
   zaehler: [["type", "good"], ["mode", "counter"], ["dailyGoal", 5]],
   "ja-nein": [["type", "good"], ["mode", "yesNo"]],
   stufen: [["levels.length", 3], ["joker.earnEveryDays", 7], ["joker.maxOnHand", 3]],
@@ -93,29 +130,37 @@ const REGELN: Record<string, [pfad: string, soll: unknown][]> = {
 // `length` gibt es auch an Texten: diese Felder müssen wirklich Listen sein.
 const LISTEN = ["levels", "stages"];
 
+/** Ein Grund je verfehlter Regel, dazu jede Liste, die keine ist. */
+function regelGruende(args: any, regeln: Regel[]): string[] {
+  const gruende: string[] = [];
+  for (const [pfad, soll] of regeln) {
+    const ist = wert(args, pfad);
+    if (ist !== soll) gruende.push(`\`${pfad}\` ist ${JSON.stringify(ist) ?? "nicht gesetzt"}, erwartet ${JSON.stringify(soll)}`);
+  }
+  for (const feld of LISTEN) {
+    if (regeln.some(([pfad]) => pfad.startsWith(`${feld}.`)) && !Array.isArray(args?.[feld])) gruende.push(`\`${feld}\` ist keine Liste`);
+  }
+  return gruende;
+}
+
+type Urteil = { gruen: boolean; gruende: string[] };
+const urteil = (gruende: string[]): Urteil => ({ gruen: gruende.length === 0, gruende });
+
 /** Grün nur bei genau einer angenommenen Lieferung mit richtigem Werkzeug und erfüllter Prüfregel, und nie mit einem Strukturfeld als Text. */
-export function bewerten(art: string, aufrufe: Aufruf[]): { gruen: boolean; gruende: string[] } {
+export function bewerten(art: string, aufrufe: Aufruf[]): Urteil {
   const regeln = REGELN[art];
   if (regeln === undefined) throw new Error(`Unbekannte Art: ${art}`);
   const lieferungen = lieferaufrufe(aufrufe);
-  const gruende = [...new Set(lieferungen.flatMap((a) => strukturfelder(a).filter((feld) => typeof wert(a.arguments, feld) === "string")))].map(alsText);
+  const gruende = textGruende(lieferungen);
   const angenommen = lieferungen.filter((a) => a.angenommen);
   if (angenommen.length === 0) gruende.push(`keine angenommene Lieferung (${lieferungen.length} abgelehnt)`);
   if (angenommen.length > 1) gruende.push(`${angenommen.length} angenommene Lieferungen statt genau einer`);
   if (angenommen.length === 1) {
     const { name, arguments: args } = angenommen[0];
     if (name !== werkzeugFuer(art)) gruende.push(`falsches Werkzeug \`${name}\`, erwartet \`${werkzeugFuer(art)}\``);
-    else {
-      for (const [pfad, soll] of regeln) {
-        const ist = wert(args, pfad);
-        if (ist !== soll) gruende.push(`\`${pfad}\` ist ${JSON.stringify(ist) ?? "nicht gesetzt"}, erwartet ${JSON.stringify(soll)}`);
-      }
-      for (const feld of LISTEN) {
-        if (regeln.some(([pfad]) => pfad.startsWith(`${feld}.`)) && !Array.isArray(args?.[feld])) gruende.push(`\`${feld}\` ist keine Liste`);
-      }
-    }
+    else gruende.push(...regelGruende(args, regeln));
   }
-  return { gruen: gruende.length === 0, gruende };
+  return urteil(gruende);
 }
 
 /** Nur bestanden, wenn der Skala-Lauf rot ist, weil `answer` als Text ankam. */
@@ -129,9 +174,9 @@ export function gegenprobeBestanden(aufrufe: Aufruf[]): { bestanden: boolean; gr
 export type Ergebnis = "grün" | "grün im zweiten Lauf" | "rot";
 
 /** Urteil des Vorlaufs: 0 nur, wenn jede Art grün (auch im zweiten Lauf) ist und eine angenommene Lieferung für die App hat. */
-export function vorlaufUrteil(saetze: { art: string; ergebnis: string }[], geliefert: readonly string[]): { code: 0 | 1; meldung: string } {
-  const rot = ARTEN.filter((art) => !saetze.some((s) => s.art === art && (s.ergebnis === "grün" || s.ergebnis === "grün im zweiten Lauf")));
-  const ohne = ARTEN.filter((art) => !geliefert.includes(art));
+export function vorlaufUrteil(saetze: { art: string; ergebnis: string }[], geliefert: readonly string[], arten = ARTEN): { code: 0 | 1; meldung: string } {
+  const rot = arten.filter((art) => !saetze.some((s) => s.art === art && (s.ergebnis === "grün" || s.ergebnis === "grün im zweiten Lauf")));
+  const ohne = arten.filter((art) => !geliefert.includes(art));
   if (rot.length === 0 && ohne.length === 0) return { code: 0, meldung: "Vorlauf bestanden: jede Art grün und mit angenommener Lieferung für die App" };
   const gruende = [...(rot.length > 0 ? [`rot: ${rot.join(", ")}`] : []), ...(ohne.length > 0 ? [`ohne angenommene Lieferung: ${ohne.join(", ")}`] : [])];
   return { code: 1, meldung: `Vorlauf nicht bestanden, die App läuft nicht; ${gruende.join("; ")}` };
@@ -157,6 +202,113 @@ export function bestandNach(aufrufe: Aufruf[]): Map<string, unknown> {
   return bestand;
 }
 
+/** Was vom Bestand übrig ist, nachdem die angenommenen Rücknahmen dieser Aufrufe gewirkt haben. */
+function rest(bestand: Bestand, aufrufe: Aufruf[]): Map<string, unknown> {
+  const ruecknahmen = aufrufe.filter((a) => a.angenommen && a.name === "item_withdraw");
+  return new Map([...bestand].filter(([itemId, paket]) => !ruecknahmen.some((r) => trifft(r, itemId, paket))));
+}
+
+// ---- Wertung des Durchgangs (#328) ----
+
+export type Geliefert = { art: string; name: string; itemId: string };
+
+// Erwartete Werkzeuge je Art, in dieser Reihenfolge; das letzte liefert den Inhalt, den die App zeigt.
+const DURCHGANG_WERKZEUGE: Record<string, string[]> = {
+  meditation: ["breath_create"], workout: ["exercise_define", "program_create"], zaehler: ["tracker_create"], skala: ["tracker_create"],
+  stufenplan: ["challenge_create"], erinnerung: ["reminder_create"],
+};
+const DURCHGANG_PAKET = packageOf("Durchgang")?.packageId;
+const WOCHENTAGE = ["friday", "monday", "saturday", "sunday", "thursday", "tuesday", "wednesday"];
+
+/** Eine Minute Stille mit Glocke und Leitsatz, danach zusammen eine Minute Atmen 4 ein, 6 aus, ohne Halten; am Ende der Gong. */
+function meditationGruende(args: any): string[] {
+  const gruende = regelGruende(args, [["name", "Ankommen"]]);
+  // Fehlt endGong, klingt der Gong laut Vertrag trotzdem.
+  if (args?.endGong !== undefined) gruende.push(...regelGruende(args, [["endGong", true]]));
+  if (!Array.isArray(args?.sections)) return [...gruende, "`sections` ist keine Liste"];
+  gruende.push(...regelGruende(args, [
+    ["sections.0.type", "silence"], ["sections.0.seconds", 60], ["sections.0.bell.atStart", true], ["sections.0.text", "Ich bin hier."],
+  ]));
+  let atmen = 0;
+  args.sections.slice(1).forEach((abschnitt: any, i: number) => {
+    const pfad = `sections.${i + 1}`;
+    if (abschnitt?.type !== undefined) gruende.push(...regelGruende(args, [[`${pfad}.type`, "breath"]]));
+    gruende.push(...regelGruende(args, [[`${pfad}.inhaleSeconds`, 4], [`${pfad}.exhaleSeconds`, 6]]));
+    for (const halten of ["holdInSeconds", "holdOutSeconds"]) {
+      if (abschnitt?.[halten] !== undefined) gruende.push(...regelGruende(args, [[`${pfad}.${halten}`, 0]]));
+    }
+    atmen += 10 * (abschnitt?.rounds ?? 1);
+  });
+  if (atmen !== 60) gruende.push(`Atmen dauert ${atmen} s, erwartet 60 s (\`rounds\` × 10 s)`);
+  if (args.rounds !== undefined) gruende.push(...regelGruende(args, [["rounds", 1]]));
+  return gruende;
+}
+
+/** Neue Übung und ein Programm mit genau einem Schritt auf sie; Runden am Programm oder an seinem einzigen Teil. */
+function workoutGruende(uebung: Aufruf, args: any): string[] {
+  const teil = args?.parts === undefined ? "" : "parts.0.";
+  return [
+    ...regelGruende(uebung.arguments, [["name", "Zehenwippen"]]),
+    ...regelGruende(args, [
+      ["name", "Kurz und wach"], ...(teil === "" ? [] : [["parts.length", 1] as Regel]), [`${teil}rounds`, 2], [`${teil}steps.length`, 1],
+      [`${teil}steps.0.exerciseId`, uebung.itemId], [`${teil}steps.0.workSeconds`, 30], [`${teil}steps.0.restSeconds`, 15],
+    ]),
+  ];
+}
+
+function erinnerungGruende(args: any, uhrzeit: string, geliefert: readonly Geliefert[]): string[] {
+  const gruende = regelGruende(args, [["time", uhrzeit]]);
+  const tage = Array.isArray(args?.weekdays) ? [...new Set(args.weekdays)].sort() : [];
+  if (tage.join() !== WOCHENTAGE.join()) gruende.push(`\`weekdays\` ist ${JSON.stringify(args?.weekdays) ?? "nicht gesetzt"}, erwartet alle sieben Tage`);
+  const meditation = geliefert.find((g) => g.art === "meditation");
+  if (meditation === undefined) gruende.push("`target.itemId` nicht prüfbar: keine Meditation geliefert");
+  else gruende.push(...regelGruende(args, [["target.itemId", meditation.itemId]]));
+  return gruende;
+}
+
+/**
+ * Wertung eines Satzes des Durchgangs: nur die erwarteten Werkzeuge, alles im Paket „Durchgang“, Prüfregel erfüllt, nie ein Strukturfeld
+ * als Text. `geliefert` = frühere Sätze, `bestand` = was vor diesem Lauf aktiv ist; die Rücknahme muss davon alles treffen.
+ */
+export function durchgangBewerten(
+  art: string, aufrufe: Aufruf[], { uhrzeit, geliefert, bestand }: { uhrzeit: string; geliefert: readonly Geliefert[]; bestand: Bestand },
+): Urteil {
+  const lieferungen = lieferaufrufe(aufrufe);
+  const gruende = textGruende(lieferungen);
+  const angenommen = lieferungen.filter((a) => a.angenommen);
+  if (art === "ruecknahme") {
+    const fremd = angenommen.filter((a) => a.name !== "item_withdraw").map((a) => `\`${a.name}\``);
+    if (fremd.length > 0) gruende.push(`angenommen außer der Rücknahme: ${fremd.join(", ")}`);
+    if (angenommen.length === fremd.length) gruende.push("keine angenommene Rücknahme");
+    const uebrig = [...rest(bestand, aufrufe).keys()];
+    if (uebrig.length > 0) gruende.push(`noch aktiv: ${uebrig.join(", ")}`);
+    return urteil(gruende);
+  }
+  const werkzeuge = DURCHGANG_WERKZEUGE[art];
+  if (werkzeuge === undefined) throw new Error(`Unbekannte Art: ${art}`);
+  const namen = angenommen.map((a) => a.name);
+  if (namen.join() !== werkzeuge.join()) {
+    return urteil([...gruende, `angenommen: ${namen.join(", ") || `nichts (${lieferungen.length} abgelehnt)`}; erwartet genau ${werkzeuge.join(", dann ")}`]);
+  }
+  for (const a of angenommen) {
+    if (paketId(a) !== DURCHGANG_PAKET) gruende.push(`\`package\` von \`${a.name}\` ist ${JSON.stringify(a.arguments?.package) ?? "nicht gesetzt"}, erwartet "Durchgang"`);
+  }
+  const args = angenommen.at(-1)!.arguments;
+  switch (art) {
+    case "meditation": gruende.push(...meditationGruende(args)); break;
+    case "workout": gruende.push(...workoutGruende(angenommen[0], args)); break;
+    case "zaehler": gruende.push(...regelGruende(args, [["type", "good"], ["mode", "counter"], ["dailyGoal", 3]])); break;
+    case "skala": gruende.push(...regelGruende(args, [["answer.type", "scale"], ["answer.note", true]])); break;
+    case "stufenplan": gruende.push(...regelGruende(args, [
+      ["startDate", new Date().toLocaleDateString("sv-SE")], ["stages.length", 2],
+      ["stages.0.days", 3], ["stages.0.content.type", "impulses"],
+      ["stages.1.days", 4], ["stages.1.content.type", "goal"], ["stages.1.content.goal.type", "meditation"], ["stages.1.content.goal.minutes", 2],
+    ])); break;
+    case "erinnerung": gruende.push(...erinnerungGruende(args, uhrzeit, geliefert)); break;
+  }
+  return urteil(gruende);
+}
+
 /** Wirft, wenn das Modell etwas zurückgenommen hat, das nicht aus diesem Lauf stammt: die Ergebnisse früherer Sätze gälten nicht mehr. */
 function fremdeRuecknahmePruefen(nr: number, aufrufe: Aufruf[], frueher: Bestand): void {
   const angenommen = lieferaufrufe(aufrufe).filter((a) => a.angenommen);
@@ -171,19 +323,21 @@ function fremdeRuecknahmePruefen(nr: number, aufrufe: Aufruf[], frueher: Bestand
 }
 
 /** Fährt einen Satz, bei Rot genau ein zweites Mal; was der erste Lauf angelegt hat, wird vorher zurückgenommen.
- *  `frueher` = Lieferungen früherer Sätze, die noch bestehen; nimmt das Modell davon etwas zurück, bricht die Probe ab. */
+ *  `frueher` = Lieferungen früherer Sätze, die noch bestehen; nimmt das Modell davon etwas zurück, bricht die Probe ab, außer beim Satz
+ *  `ruecknahme` des Durchgangs. `werten` bekommt den Bestand, der vor dem jeweiligen Lauf noch aktiv ist. */
 export async function satzFahren(
   art: string, laufen: (nr: 1 | 2) => Promise<Aufruf[]>, zuruecknehmen: (itemId: string) => Promise<void>, frueher: Bestand = new Map(),
+  werten: (art: string, aufrufe: Aufruf[], bestand: Bestand) => Urteil = bewerten,
 ): Promise<{ art: string; ergebnis: Ergebnis; laeufe: { aufrufe: Aufruf[]; gruende: string[] }[] }> {
   const erster = await laufen(1);
-  fremdeRuecknahmePruefen(1, erster, frueher);
-  const urteil = bewerten(art, erster);
-  const laeufe = [{ aufrufe: erster, gruende: urteil.gruende }];
-  if (urteil.gruen) return { art, ergebnis: "grün", laeufe };
+  if (art !== "ruecknahme") fremdeRuecknahmePruefen(1, erster, frueher);
+  const erstes = werten(art, erster, frueher);
+  const laeufe = [{ aufrufe: erster, gruende: erstes.gruende }];
+  if (erstes.gruen) return { art, ergebnis: "grün", laeufe };
   for (const itemId of [...bestandNach(erster).keys()].reverse()) await zuruecknehmen(itemId);
   const zweiter = await laufen(2);
-  fremdeRuecknahmePruefen(2, zweiter, frueher);
-  const zweites = bewerten(art, zweiter);
+  if (art !== "ruecknahme") fremdeRuecknahmePruefen(2, zweiter, frueher);
+  const zweites = werten(art, zweiter, rest(frueher, erster));
   laeufe.push({ aufrufe: zweiter, gruende: zweites.gruende });
   return { art, ergebnis: zweites.gruen ? "grün im zweiten Lauf" : "rot", laeufe };
 }
@@ -447,7 +601,10 @@ export function protokollOhneGeheimnisse(text: string): string {
   return (homedir().length > 1 ? sauber.replaceAll(homedir(), "~") : sauber).replace(/\/(?:Users|home)\/[^/\s"'`]+/g, "~");
 }
 
-type Modus = "dienst" | "gegenprobe" | "vorlauf";
+const MODI = ["dienst", "gegenprobe", "vorlauf", "durchgang", "durchgang-vorlauf"] as const;
+type Modus = (typeof MODI)[number];
+const istDurchgang = (modus: Modus) => modus.startsWith("durchgang");
+const istVorlauf = (modus: Modus) => modus.endsWith("vorlauf");
 type Lauf = { nr: number; aufrufe: Aufruf[]; schlusstext: string; gruende: string[]; abbruch?: string };
 type Satzbericht = { art: string; satz: string; laeufe: Lauf[]; ergebnis: Ergebnis | "abgebrochen" };
 type Bericht = {
@@ -504,7 +661,8 @@ function abschnittText(b: Bericht): string {
 /** Ersetzt im Protokoll nur den Abschnitt dieses Modus; die Abschnitte der anderen Modi bleiben stehen. */
 function protokollSchreiben(pfad: string, modus: Modus, inhalt: string): void {
   const [anfang, ende] = [`<!-- modellprobe:${modus}:anfang -->`, `<!-- modellprobe:${modus}:ende -->`];
-  const titel = "# Protokoll der Modellprobe (#324)\n\nErzeugt von `Scripts/modellprobe.sh`, Spec `docs/specs/fast/feat-324-modellprobe.md`. Je Modus ein Abschnitt mit dem letzten Lauf.\n";
+  const [name, spec] = istDurchgang(modus) ? ["des Durchgangs (#328)", "docs-328-geraetelauf"] : ["der Modellprobe (#324)", "feat-324-modellprobe"];
+  const titel = `# Protokoll ${name}\n\nErzeugt von \`Scripts/modellprobe.sh\`, Spec \`docs/specs/fast/${spec}.md\`. Je Modus ein Abschnitt mit dem letzten Lauf.\n`;
   const alt = existsSync(pfad) ? readFileSync(pfad, "utf8") : titel;
   const neu = `${anfang}\n${inhalt}\n${ende}`;
   const [von, bis] = [alt.indexOf(anfang), alt.indexOf(ende)];
@@ -513,18 +671,19 @@ function protokollSchreiben(pfad: string, modus: Modus, inhalt: string): void {
 
 // ---- Ablauf ----
 
-type Satz = { art: string; satz: string };
 type Rahmen = { url: string; konto: string; token: string; bericht: Bericht; stopp: AbortSignal };
 
 /** Ein Lauf eines Satzes: eigener Vorsatz, eigener claude-Prozess; auch ein abgebrochener Lauf steht im Bericht. */
-async function laufFahren(r: Rahmen, eintrag: Satzbericht, nr: number, ohneFeld?: { werkzeug: string; feld: string }): Promise<Aufruf[]> {
+async function laufFahren(
+  r: Rahmen, eintrag: Satzbericht, nr: number, werten: (aufrufe: Aufruf[]) => Urteil, ohneFeld?: { werkzeug: string; feld: string },
+): Promise<Aufruf[]> {
   const vorsatz = await vorsatzStarten({ ziel: r.url, ohneFeld });
   const lauf: Lauf = { nr, aufrufe: vorsatz.aufrufe, schlusstext: "", gruende: [] };
   eintrag.laeufe.push(lauf);
   try {
     lauf.schlusstext = await claudeLauf(eintrag.satz, vorsatz.url, r.token, { modell: r.bericht.modell, stopp: r.stopp, init: (i) => r.bericht.inits.push(i) });
     if (vorsatz.fehler.length > 0) throw new Error(`Werkzeugaufruf ohne Antwort des Dienstes: ${vorsatz.fehler.join("; ")}`);
-    lauf.gruende = bewerten(eintrag.art, vorsatz.aufrufe).gruende;
+    lauf.gruende = werten(vorsatz.aufrufe).gruende;
     console.error(`${eintrag.art}, Lauf ${nr}: ${befund(lauf)}`);
     return vorsatz.aufrufe;
   } catch (error) {
@@ -543,30 +702,46 @@ function eintragen(bericht: Bericht, { art, satz }: Satz): Satzbericht {
 
 async function gegenprobeFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
   const eintrag = eintragen(r.bericht, saetze.find((s) => s.art === "skala")!);
-  const aufrufe = await laufFahren(r, eintrag, 1, { werkzeug: "tracker_create", feld: "answer" });
+  const aufrufe = await laufFahren(r, eintrag, 1, (a) => bewerten("skala", a), { werkzeug: "tracker_create", feld: "answer" });
   eintrag.ergebnis = bewerten("skala", aufrufe).gruen ? "grün" : "rot";
   const { bestanden, grund } = gegenprobeBestanden(aufrufe);
   r.bericht.schluss.push(`Gegenprobe ${bestanden ? "bestanden" : "nicht bestanden"}: ${grund}`);
   return bestanden ? 0 : 1;
 }
 
-async function alleFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
-  const lieferungen: { art: string; name: string; itemId: string }[] = [];
-  const bestand = new Map<string, unknown>();
+/** Fährt alle Sätze nacheinander; mit `uhrzeit` nach den Regeln des Durchgangs, sonst nach denen der Modellprobe. */
+async function alleFahren(r: Rahmen, saetze: Satz[], uhrzeit?: string): Promise<number> {
+  const lieferungen: Geliefert[] = [];
+  let uebung: { name: string; itemId: string } | undefined;
+  let bestand: Bestand = new Map();
+  const werten = (art: string, aufrufe: Aufruf[], aktiv: Bestand): Urteil =>
+    (uhrzeit === undefined ? bewerten(art, aufrufe) : durchgangBewerten(art, aufrufe, { uhrzeit, geliefert: lieferungen, bestand: aktiv }));
   for (const satz of saetze) {
     const eintrag = eintragen(r.bericht, satz);
-    const { ergebnis, laeufe } = await satzFahren(satz.art, (nr) => laufFahren(r, eintrag, nr), (itemId) => zuruecknehmen(r.url, r.konto, itemId), bestand);
+    let aktiv = bestand;
+    const { ergebnis, laeufe } = await satzFahren(satz.art, async (nr) => {
+      const aufrufe = await laufFahren(r, eintrag, nr, (a) => werten(satz.art, a, aktiv));
+      aktiv = rest(aktiv, aufrufe);
+      return aufrufe;
+    }, (itemId) => zuruecknehmen(r.url, r.konto, itemId), bestand, werten);
     eintrag.ergebnis = ergebnis;
-    for (const [itemId, paket] of bestandNach(laeufe.at(-1)!.aufrufe)) bestand.set(itemId, paket);
     // Nur der letzte Lauf zählt: was der erste angelegt hat, ist zurückgenommen.
-    const geliefert = laeufe.at(-1)!.aufrufe.findLast((a) => a.angenommen && a.itemId !== undefined && a.name === werkzeugFuer(satz.art));
-    if (geliefert !== undefined) lieferungen.push({ art: satz.art, name: String(geliefert.arguments.name ?? geliefert.arguments.title), itemId: geliefert.itemId! });
+    const letzter = laeufe.at(-1)!.aufrufe;
+    bestand = new Map([...aktiv, ...bestandNach(letzter)]);
+    const geliefertMit = (werkzeug: string | undefined) => {
+      const a = letzter.findLast((x) => x.angenommen && x.itemId !== undefined && x.name === werkzeug);
+      return a === undefined ? undefined : { name: String(a.arguments.name ?? a.arguments.title), itemId: a.itemId! };
+    };
+    const geliefert = geliefertMit(uhrzeit === undefined ? werkzeugFuer(satz.art) : DURCHGANG_WERKZEUGE[satz.art]?.at(-1));
+    if (geliefert !== undefined) lieferungen.push({ art: satz.art, ...geliefert });
+    if (satz.art === "workout") uebung = geliefertMit("exercise_define");
   }
   const zahl = (e: Ergebnis) => r.bericht.saetze.filter((s) => s.ergebnis === e).length;
   r.bericht.schluss.push(`${zahl("grün")} grün, ${zahl("grün im zweiten Lauf")} grün im zweiten Lauf, ${zahl("rot")} rot`);
-  if (r.bericht.modus === "dienst") return zahl("rot") === 0 ? 0 : 1;
-  writeFileSync(process.env.KETTE_VORLAUF_AUSGABE!, `${JSON.stringify({ konto: r.konto, lieferungen }, null, 2)}\n`);
-  const { code, meldung } = vorlaufUrteil(r.bericht.saetze, lieferungen.map((l) => l.art));
+  if (!istVorlauf(r.bericht.modus)) return zahl("rot") === 0 ? 0 : 1;
+  const ausgabe = uhrzeit === undefined ? { konto: r.konto, lieferungen } : { konto: r.konto, uhrzeit, uebung, lieferungen };
+  writeFileSync(process.env.KETTE_VORLAUF_AUSGABE!, `${JSON.stringify(ausgabe, null, 2)}\n`);
+  const { code, meldung } = vorlaufUrteil(r.bericht.saetze, lieferungen.map((l) => l.art), saetze.map((s) => s.art));
   r.bericht.schluss.push(meldung);
   return code;
 }
@@ -576,16 +751,16 @@ async function main(): Promise<number> {
   console.log = console.error;
   const [modus, liste, protokoll] = process.argv.slice(2) as [Modus | undefined, string | undefined, string | undefined];
   const { DATABASE_URL: databaseUrl, KETTE_URL: ketteUrl, KETTE_VORLAUF_AUSGABE: ausgabe } = process.env;
-  if (modus === undefined || !["dienst", "gegenprobe", "vorlauf"].includes(modus) || !liste || !protokoll) {
-    console.error("Aufruf: node test/probe/modell.ts <dienst|gegenprobe|vorlauf> <auftragsliste> <protokoll>");
+  if (modus === undefined || !MODI.includes(modus) || !liste || !protokoll) {
+    console.error(`Aufruf: node test/probe/modell.ts <${MODI.join("|")}> <auftragsliste> <protokoll>`);
     return 2;
   }
-  if (modus === "vorlauf" ? !ketteUrl || !ausgabe : !databaseUrl) {
-    console.error(modus === "vorlauf" ? "vorlauf braucht KETTE_URL und KETTE_VORLAUF_AUSGABE" : "DATABASE_URL fehlt (Aufruf über Scripts/modellprobe.sh)");
+  if (istVorlauf(modus) ? !ketteUrl || !ausgabe : !databaseUrl) {
+    console.error(istVorlauf(modus) ? `${modus} braucht KETTE_URL und KETTE_VORLAUF_AUSGABE` : "DATABASE_URL fehlt (Aufruf über Scripts/modellprobe.sh)");
     return 2;
   }
   let laufender: string | undefined;
-  if (modus === "vorlauf") {
+  if (istVorlauf(modus)) {
     try { laufender = pruefdienstAdresse(ketteUrl!); } catch (error) { console.error((error as Error).message); return 2; }
   }
   const stopp = new AbortController();
@@ -597,7 +772,11 @@ async function main(): Promise<number> {
   let eigener: Awaited<ReturnType<typeof startKettendienst>> | undefined;
   let code: number;
   try {
-    const saetze = saetzeLesen(readFileSync(liste, "utf8"));
+    const uhrzeit = istDurchgang(modus) ? durchgangUhrzeit(new Date()) : undefined;
+    const text = readFileSync(liste, "utf8");
+    // Die Rücknahme macht im App-Lauf erst der UI-Test.
+    const saetze = uhrzeit === undefined ? saetzeLesen(text)
+      : uhrzeitEinsetzen(durchgangSaetzeLesen(text), uhrzeit).filter((s) => modus === "durchgang" || s.art !== "ruecknahme");
     bericht.client = (await promisify(execFile)("claude", ["--version"])).stdout.trim();
     if (laufender === undefined) {
       eigener = await startKettendienst({ databaseUrl: databaseUrl! });
@@ -607,7 +786,7 @@ async function main(): Promise<number> {
     const { konto, token } = await kontoAnlegen(url);
     bericht.abdruck = await dienstAbdruck(url, token);
     const rahmen: Rahmen = { url, konto, token, bericht, stopp: stopp.signal };
-    code = await (modus === "gegenprobe" ? gegenprobeFahren(rahmen, saetze) : alleFahren(rahmen, saetze));
+    code = await (modus === "gegenprobe" ? gegenprobeFahren(rahmen, saetze) : alleFahren(rahmen, saetze, uhrzeit));
   } catch (error) {
     bericht.abbruch = (error as Error).message;
     code = 2;

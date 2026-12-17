@@ -80,7 +80,10 @@ KLASSEN_ENDSTAND = [
     "KettenprobeGewohnheitenUITests", "RueckwegGewohnheitenUITests",   # starten je eine Meditation über start(…)
 ]
 # Ausnahmen mit Grund; das Dokument führt je Ausnahme eine Zeile | Ausnahme Endstand | <Klasse> | <Grund> |
-AUSNAHMEN_ENDSTAND = {"LeanHealthTimerUITests"}   # nur freie Meditation (MeditationTab), kein AtemView
+AUSNAHMEN_ENDSTAND = {
+    "LeanHealthTimerUITests",   # nur freie Meditation (MeditationTab), kein AtemView
+    "DurchgangUITests",         # #328: nach dem Abschluss entstanden, braucht einen Modell-Lauf davor
+}
 SITZUNGSSTART = re.compile(r"""atem\.session|atem\.row\.[^"]*\.start|liveactivity\.held|\btry start\(|XCTUnwrap\(start\(|label == 'Start'|play\.circle\.fill|startOpenMeditation|buttons\["Start"\]""")
 LEER = {"", "-", "…", "..."}
 # xcodebuild: „Executed N tests, with [K tests skipped and ]0 failures“; kettenprobe.sh: „Executed N tests, K übersprungen, 0 fehlgeschlagen“
@@ -286,6 +289,7 @@ check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine 
 # Nach dem Abschluss von #229 entstandene Klassen, deren Nachweis woanders liegt: Klasse -> Grund. Eine Ausnahme ohne Klasse ist veraltet.
 AUSNAHMEN_ERGEBNIS = {
     "ModellGewohnheitenUITests": "#324: braucht einen Modell-Lauf davor (Scripts/modellprobe.sh app) und lief im Gesamtlauf von #229 nie; Nachweis an #324",
+    "DurchgangUITests": "#328: braucht einen Modell-Lauf davor (Scripts/modellprobe.sh durchgang-app) und entstand nach dem Gesamtlauf von #229; Nachweis an #328",
 }
 for k, grund in sorted(AUSNAHMEN_ERGEBNIS.items()):
     check(k in mit_tests, f"UI {k}: Ausnahme ({grund})", "Klasse fehlt (Liste veraltet)")

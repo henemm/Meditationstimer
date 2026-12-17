@@ -51,6 +51,7 @@ genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""; vorlauf_pid=""; vorlauf_d
 # Wer einen Test ergänzt oder streicht, ändert hier die Zahl (Prüfung: Tests/release/test-kettenprobe-auswertung.sh).
 soll_tests() {
   case "$1" in
+    DurchgangUITests) echo 1 ;;
     KettenprobeErinnerungenUITests) echo 5 ;;
     KettenprobeGewohnheitenUITests) echo 9 ;;
     KettenprobeLesenUITests) echo 2 ;;
