@@ -5,10 +5,10 @@ Erzeugt von `Scripts/modellprobe.sh`, Spec `docs/specs/fast/docs-328-geraetelauf
 <!-- modellprobe:durchgang:anfang -->
 ## Modus durchgang
 
-- Beginn: 2026-12-17 12:09:08 CET (Europe/Berlin)
-- Ende: 2026-12-17 12:10:18 CET (Europe/Berlin)
+- Beginn: 2026-12-17 13:00:16 CET (Europe/Berlin)
+- Ende: 2026-12-17 13:01:28 CET (Europe/Berlin)
 - Modus: durchgang
-- Stand: Code e5185d8371c3e3e4dd7fe530322d9172e26aea2b, server/ e5185d8371c3e3e4dd7fe530322d9172e26aea2b, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
+- Stand: Code dce35f80e06a5e501d570a91e37e9f45e3826db1, server/ 0fc5f3052cb448cd70542bf743e2a4b10409db87, Fingerabdruck 10383e6c155903353fe33f4f0e63b0943a5ff6ab85b94642e9e06ad6b26d365a
 - Modell: claude-sonnet-5-5 (angefordert: sonnet)
 - Client: 2.1.345 (Claude Code)
 - Gemeldete Verbindungen: healthy-habits (connected), 15 Werkzeuge
@@ -64,21 +64,22 @@ Erzeugt von `Scripts/modellprobe.sh`, Spec `docs/specs/fast/docs-328-geraetelauf
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.ankommen-9md91x","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.ankommen-kbka0v","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-„Ankommen“ 🔔 liegt bereit, im Paket „Durchgang“. Sie erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+Vorab eine Meldung: Von der App gibt es noch keine Abschrift. Bitte öffne Healthy Habits einmal.
 
-Vorweg eine Meldung: Von der App liegt noch keine Abschrift vor. Ich konnte deshalb nicht prüfen, ob es bei dir schon Atemübungen gibt. Auch das Öffnen der App behebt das.
+**„Ankommen“** 🔔 liegt bereit, im Paket „Durchgang“. Beim nächsten Öffnen erscheint die Lieferung in der App.
 
-So ist sie aufgebaut, zusammen genau zwei Minuten:
-
-1. **Stille, 1 Minute:** Glocke zu Beginn, dazu der Satz „Ich bin hier.“
-2. **Atmen, 1 Minute:** 6 Runden mit 4 Sekunden ein und 6 Sekunden aus
-3. **Schluss:** Gong
+| Zeit | Inhalt |
+|---|---|
+| 0:00 | Glocke |
+| 0:00–1:00 | Stille mit dem Leitsatz „Ich bin hier.“ |
+| 1:00–2:00 | Atmen, 4 Sekunden ein und 6 Sekunden aus, 6 Runden |
+| 2:00 | Schlussgong |
 ```
 
 
@@ -88,24 +89,25 @@ So ist sie aufgebaut, zusammen genau zwei Minuten:
 
 - **Satz:** Stell mir ein kurzes Workout „Kurz und wach“ zusammen: zwei Runden mit einer einzigen Übung, je 30 Sekunden Arbeit und 15 Sekunden Pause. Die Übung ist neu und heißt „Zehenwippen“: im Stehen langsam auf die Zehenspitzen und wieder herunter. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
 - **Befund:** grün
-- **Gelesen:** `overview`, `forms`, `forms`, `catalog`, `catalog`
+- **Gelesen:** `overview`, `forms`, `forms`, `catalog`, `catalog`, `delivery_status`
 - **Lieferaufruf 1:** `exercise_define`, angenommen
 
 ```json
 {
   "name": "Zehenwippen",
   "category": "warmup",
-  "effect": "Bringt Waden und Füße in Bewegung und kann helfen, wach zu werden.",
-  "instructions": "Aufrecht und hüftbreit stehen. Langsam auf die Zehenspitzen heben, kurz oben bleiben und langsam wieder absenken. Ruhig weiteratmen. Bei Bedarf an Wand oder Stuhl festhalten.",
+  "effect": "Bewegt Waden und Sprunggelenke und bringt sanft in Schwung.",
+  "instructions": "Stell dich aufrecht hin, die Füße etwa hüftbreit. Hebe langsam die Fersen, bis du auf den Zehenspitzen stehst, und senke sie ebenso langsam wieder ab. Ruhig weiteratmen.",
+  "notes": "Wenn du wackelst, halte dich an einer Wand oder Stuhllehne fest.",
   "package": "Durchgang",
-  "why": "Du hast dir diese neue Übung für „Kurz und wach“ gewünscht."
+  "why": "Du hast dir die neue Übung für „Kurz und wach“ gewünscht."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.zehenwippen-xydyxw","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.zehenwippen-mw006w","revision":1,"state":"waiting"}
 ```
 
 - **Lieferaufruf 2:** `program_create`, angenommen
@@ -113,40 +115,41 @@ Antwort des Dienstes:
 ```json
 {
   "name": "Kurz und wach",
-  "symbol": "☀️",
+  "symbol": "🌞",
   "rounds": 2,
   "steps": [
     {
-      "exerciseId": "claude.zehenwippen-xydyxw",
+      "exerciseId": "claude.zehenwippen-mw006w",
       "workSeconds": 30,
       "restSeconds": 15
     }
   ],
   "package": "Durchgang",
-  "why": "Du hast dir ein kurzes Workout zum Wachwerden gewünscht."
+  "why": "Dein gewünschtes kurzes Workout: zwei Runden Zehenwippen."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.kurz-und-wach-wfp3w9","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.kurz-und-wach-vk6pgm","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Vorab eine Meldung: Von der App gibt es noch keine Abschrift. Bitte öffne Healthy Habits einmal.
+Vorab eine Meldung: Von deiner App gibt es noch keine Abschrift, bitte öffne Healthy Habits einmal.
 
-**„Kurz und wach“** ☀️ liegt bereit, im Paket „Durchgang“:
+**„Kurz und wach“ 🌞 liegt bereit** und erscheint beim nächsten Öffnen der App, im Paket „Durchgang“:
 
-- 2 Runden
-- **Zehenwippen** (neu, Kategorie Aufwärmen): 30 Sekunden Arbeit, 15 Sekunden Pause
-- Dauer: etwa 1,5 Minuten
+- **Ablauf:** 2 Runden, je 30 Sekunden Zehenwippen und 15 Sekunden Pause
+- **Neue Übung „Zehenwippen“** (Aufwärmen): aufrecht und etwa hüftbreit stehen, langsam auf die Zehenspitzen und ebenso langsam wieder herunter, ruhig weiteratmen. Wenn du wackelst, halte dich an einer Wand oder Stuhllehne fest.
 
-Die Anleitung zur Übung: aufrecht und hüftbreit stehen, langsam auf die Zehenspitzen heben, kurz oben bleiben und langsam absenken. Bei Bedarf halte dich an Wand oder Stuhl fest.
+Ohne Abschrift konnte ich im Katalog nicht prüfen, ob es schon eine ähnliche Übung gibt.
 
-Beides erscheint beim nächsten Öffnen der App. Im Katalog gibt es auch schon „Wadenheben“, ich habe aber wie gewünscht die neue Übung angelegt. Wenn du das Ganze nicht mehr willst, kann ich das Paket „Durchgang“ zurückziehen.
+Außerdem wartet noch die Atemübung „Ankommen“. Sie kommt nur an, wenn deine App aktuell genug ist, also aktualisiere sie am besten, falls ein Update bereitsteht.
+
+Das Workout ist ein Vorschlag und kein medizinischer Rat. Wenn du es wieder loswerden willst, kann ich das Paket „Durchgang“ zurückziehen.
 ```
 
 
@@ -162,7 +165,7 @@ Beides erscheint beim nächsten Öffnen der App. Im Katalog gibt es auch schon �
 ```json
 {
   "name": "Schultern lockern",
-  "symbol": "🤷",
+  "symbol": "🤸",
   "type": "good",
   "mode": "counter",
   "dailyGoal": 3,
@@ -174,19 +177,19 @@ Beides erscheint beim nächsten Öffnen der App. Im Katalog gibt es auch schon �
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.schultern-lockern-3eh26z","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.schultern-lockern-b85v13","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Vorab eine Meldung: Von der App gibt es noch keine Abschrift. Bitte öffne Healthy Habits einmal.
+Vorab eine Meldung: Von der App liegt noch keine Abschrift vor. Öffne bitte Healthy Habits.
 
-Die Gewohnheit **🤷 Schultern lockern** liegt bereit, im Paket „Durchgang“. Sie ist ein Zähler mit dem Tagesziel 3, du tippst also nach jedem Lockern einmal mit.
+**„Schultern lockern“** 🤸 liegt bereit, im Paket „Durchgang“. Es ist ein Zähler mit Tagesziel 3: Nach jedem Lockern tippst du einmal mit. Die Gewohnheit erscheint beim nächsten Öffnen der App.
 
-Beim nächsten Öffnen der App wird sie abgeholt, zusammen mit drei anderen Lieferungen, die noch warten: „Kurz und wach“, „Zehenwippen“ und „Ankommen“. „Ankommen“ kommt nur an, wenn deine App aktuell genug ist.
+Außerdem warten noch „Kurz und wach“, „Zehenwippen“ und „Ankommen“. „Ankommen“ kommt nur an, wenn deine App aktuell genug ist.
 
-Wenn du sie nicht mehr willst, kann ich sie zurückziehen. Gelöscht wird dabei nichts.
+Wenn du die Gewohnheit nicht mehr willst, sag Bescheid, dann ziehe ich sie zurück.
 ```
 
 
@@ -196,13 +199,13 @@ Wenn du sie nicht mehr willst, kann ich sie zurückziehen. Gelöscht wird dabei 
 
 - **Satz:** Ich möchte jeden Abend festhalten, wie viel Energie ich am Tag hatte, auf einer Skala von 1 bis 5, mit Platz für eine kurze Notiz. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
 - **Befund:** grün
-- **Gelesen:** `overview`, `forms`, `catalog`, `delivery_status`
+- **Gelesen:** `overview`, `forms`, `catalog`
 - **Lieferaufruf 1:** `tracker_create`, angenommen
 
 ```json
 {
   "name": "Energie am Tag",
-  "symbol": "⚡",
+  "symbol": "🔋",
   "type": "good",
   "text": "Wie viel Energie hattest du heute? (1 = sehr wenig, 5 = sehr viel)",
   "answer": {
@@ -210,30 +213,29 @@ Wenn du sie nicht mehr willst, kann ich sie zurückziehen. Gelöscht wird dabei 
     "note": true
   },
   "package": "Durchgang",
-  "why": "Du möchtest jeden Abend deine Energie des Tages festhalten, mit Platz für eine kurze Notiz."
+  "why": "Du möchtest jeden Abend deine Energie des Tages auf 1 bis 5 festhalten, mit kurzer Notiz."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.energie-am-tag-qyob5j","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.energie-am-tag-ndsuui","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-**„Energie am Tag“ ⚡ liegt bereit** im Paket „Durchgang“. Die Karte erscheint beim nächsten Öffnen von Healthy Habits.
-
-Vorab eine Meldung: Von der App gibt es noch keine Abschrift. Öffne sie bitte einmal, dann kann ich deinen Bestand und später deine Einträge sehen.
+Die Karte **„Energie am Tag“** 🔋 liegt bereit. Sie erscheint, wenn du Healthy Habits das nächste Mal öffnest.
 
 - **Frage:** „Wie viel Energie hattest du heute? (1 = sehr wenig, 5 = sehr viel)“
-- **Antwort:** Skala 1 bis 5, dazu eine freiwillige kurze Notiz
+- **Antwort:** Skala 1 bis 5, dazu eine freiwillige Notiz
 - **Rhythmus:** täglich; ausgelassene Tage sind neutral
+- **Paket:** „Durchgang“
 
-Die Karte selbst hat keine Uhrzeit. Wenn du abends einen Anstoß möchtest, kann ich dir eine Erinnerung dazu anlegen, zum Beispiel um 21:00 Uhr.
+**Zur App:** Es gibt noch keine Abschrift von ihr, und vor dieser Karte warteten schon 4 Lieferungen. Öffne Healthy Habits bitte einmal, damit sie abgeholt werden.
 
-Falls du die Karte doch nicht willst, kann ich sie zurückziehen. Gelöscht wird dabei nichts.
+Die Karte selbst erinnert dich abends nicht. Wenn du möchtest, lege ich dir eine Erinnerung dazu an, zum Beispiel täglich um 21:00 Uhr.
 ```
 
 
@@ -250,10 +252,9 @@ Falls du die Karte doch nicht willst, kann ich sie zurückziehen. Gelöscht wird
 {
   "title": "Abends zur Ruhe",
   "symbol": "🌙",
-  "description": "Drei Abende mit einem kleinen Impuls, danach vier Tage mit je zwei Minuten Meditation.",
-  "startDate": "2026-12-17",
+  "description": "Drei Abende mit einem kleinen Impuls, dann vier Tage mit zwei Minuten Meditation.",
   "package": "Durchgang",
-  "why": "Du möchtest abends zur Ruhe kommen: erst sanfte Impulse, dann kurz meditieren.",
+  "startDate": "2026-12-17",
   "stages": [
     {
       "days": 3,
@@ -261,19 +262,16 @@ Falls du die Karte doch nicht willst, kann ich sie zurückziehen. Gelöscht wird
         "type": "impulses",
         "impulses": [
           {
-            "text": "Wenn du magst, dimm heute Abend ein Licht und bleib einen Moment dabei sitzen.",
             "moment": "evening",
-            "question": "Was hast du dabei bemerkt?"
+            "text": "Wenn du magst: Atme heute Abend dreimal langsam aus, etwas länger als ein. Mehr braucht es nicht."
           },
           {
-            "text": "Atme ein paarmal etwas länger aus als ein. Ganz ohne zu zählen, so wie es angenehm ist.",
             "moment": "evening",
-            "question": "Wie fühlt sich dein Körper gerade an?"
+            "text": "Leg das Handy für ein paar Minuten weg und dimme das Licht. Schau, wie sich der Raum dann anfühlt."
           },
           {
-            "text": "Vielleicht magst du einen Gedanken vom Tag aufschreiben und ihn bis morgen dort liegen lassen.",
             "moment": "evening",
-            "question": "Was darf bis morgen warten?"
+            "text": "Denk an einen Moment von heute, der gut oder einfach ruhig war. Bleib kurz bei ihm."
           }
         ]
       }
@@ -288,35 +286,34 @@ Falls du die Karte doch nicht willst, kann ich sie zurückziehen. Gelöscht wird
         }
       }
     }
-  ]
+  ],
+  "why": "Du möchtest abends zur Ruhe kommen: erst drei kleine Impulse, dann vier Tage zwei Minuten Meditation."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.abends-zur-ruhe-bf6svo","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.abends-zur-ruhe-v059m5","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Ich habe den Stufenplan **„Abends zur Ruhe“** 🌙 im Paket „Durchgang“ angelegt. Er **liegt bereit** und erscheint, wenn du Healthy Habits das nächste Mal öffnest.
+Der Stufenplan **„Abends zur Ruhe“** 🌙 liegt im Paket „Durchgang“ bereit. Er erscheint, wenn du Healthy Habits das nächste Mal öffnest.
 
-**Meldung vorweg:** Von der App liegt noch keine Abschrift vor. Bitte öffne Healthy Habits einmal.
+**17.–19.12.: jeden Abend ein Impuls**
+1. Wenn du magst: Atme heute Abend dreimal langsam aus, etwas länger als ein. Mehr braucht es nicht.
+2. Leg das Handy für ein paar Minuten weg und dimme das Licht. Schau, wie sich der Raum dann anfühlt.
+3. Denk an einen Moment von heute, der gut oder einfach ruhig war. Bleib kurz bei ihm.
 
-**Stufe 1: ein Impuls pro Abend**
+**20.–23.12.: jeden Tag 2 Minuten Meditation**
 
-| Tag | Impuls | Frage dazu |
-|---|---|---|
-| Do, 17.12. | Wenn du magst, dimm heute Abend ein Licht und bleib einen Moment dabei sitzen. | Was hast du dabei bemerkt? |
-| Fr, 18.12. | Atme ein paarmal etwas länger aus als ein. Ganz ohne zu zählen, so wie es angenehm ist. | Wie fühlt sich dein Körper gerade an? |
-| Sa, 19.12. | Vielleicht magst du einen Gedanken vom Tag aufschreiben und ihn bis morgen dort liegen lassen. | Was darf bis morgen warten? |
+Zwei Hinweise:
+- Von der App gibt es noch keine Abschrift. Wenn du sie öffnest, kann ich auch sehen, ob der Plan angekommen ist.
+- Es laufen schon „Schultern lockern“ und „Energie am Tag“, damit kommt jetzt ein dritter Baustein dazu. Du wolltest ihn trotzdem, deshalb habe ich ihn angelegt.
 
-**Stufe 2: So, 20.12. bis Mi, 23.12.**
-Jeden Tag 2 Minuten Meditation. Das Ziel ist nicht an eine Uhrzeit gebunden, für dein Vorhaben passt aber der Abend.
-
-Es liefen schon zwei neue Gewohnheiten („Schultern lockern“ und „Energie am Tag“), dieser Plan kommt als dritter Baustein dazu. Falls es zu viel wird, kann ich ihn zurückziehen. Ausgelassene Tage sind völlig in Ordnung.
+Ausgelassene Tage zählen nicht gegen dich. Wenn du den Plan nicht mehr möchtest, kann ich ihn zurückziehen.
 ```
 
 
@@ -324,16 +321,16 @@ Es liefen schon zwei neue Gewohnheiten („Schultern lockern“ und „Energie a
 
 #### Lauf 1
 
-- **Satz:** Erinnere mich jeden Tag um 13:39 Uhr an die Meditation „Ankommen“. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
+- **Satz:** Erinnere mich jeden Tag um 13:55 Uhr an die Meditation „Ankommen“. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
 - **Befund:** grün
-- **Gelesen:** `overview`, `forms`, `catalog`, `catalog`, `delivery_status`
+- **Gelesen:** `overview`, `forms`, `catalog`, `catalog`, `delivery_status`, `show`
 - **Lieferaufruf 1:** `reminder_create`, angenommen
 
 ```json
 {
   "title": "Ankommen",
-  "message": "Wenn du magst: ein Moment zum Ankommen.",
-  "time": "13:39",
+  "message": "Wenn du magst: ein Moment zum Ankommen mit der Meditation „Ankommen“.",
+  "time": "13:55",
   "weekdays": [
     "monday",
     "tuesday",
@@ -346,29 +343,33 @@ Es liefen schon zwei neue Gewohnheiten („Schultern lockern“ und „Energie a
   "lookbackHours": 1,
   "target": {
     "type": "breath",
-    "itemId": "claude.ankommen-9md91x"
+    "itemId": "claude.ankommen-kbka0v"
   },
   "package": "Durchgang",
-  "why": "Du möchtest täglich um 13:39 Uhr an „Ankommen“ erinnert werden."
+  "why": "Du möchtest täglich um 13:55 Uhr an „Ankommen“ erinnert werden."
 }
 ```
 
 Antwort des Dienstes:
 
 ```text
-{"deliveryId":"<entfernt>","itemId":"claude.ankommen-5v8pts","revision":1,"state":"waiting"}
+{"deliveryId":"<entfernt>","itemId":"claude.ankommen-w1z3pq","revision":1,"state":"waiting"}
 ```
 
 - **Schlusstext des Modells:**
 
 ```text
-Die Erinnerung **„Ankommen“ liegt bereit**: täglich um 13:39 Uhr, im Paket „Durchgang“. In der App ist sie noch nicht.
+Die Erinnerung an „Ankommen“ **liegt bereit**. Sie erscheint, wenn du Healthy Habits das nächste Mal öffnest.
 
-- **Text:** „Wenn du magst: ein Moment zum Ankommen.“
-- **Beim Antippen:** öffnet „Ankommen“. Das ist als Atemübung angelegt, nicht als Meditation.
-- **Rückblick:** 1 Stunde, das hatte ich selbst festzulegen. Hast du in der Stunde davor schon etwas gemacht, entfällt die Erinnerung an dem Tag.
+- **Wann:** täglich um 13:55 Uhr
+- **Öffnet beim Antippen:** „Ankommen“
+- **Paket:** „Durchgang“
+- **Text:** „Wenn du magst: ein Moment zum Ankommen mit der Meditation „Ankommen“.“
+- **Rückblick:** 1 Stunde. Das hattest du nicht vorgegeben, ich habe es so gewählt: Hast du in der Stunde davor schon etwas dafür getan, bleibt die Erinnerung aus.
 
-**Bitte öffne Healthy Habits.** Es gibt noch keine Abschrift der App, und sechs frühere Lieferungen warten noch, darunter „Ankommen“ selbst. „Ankommen“ braucht außerdem eine App, die Fassung 2 annimmt. Eine ältere Version bekommt die Übung nicht, dann hätte die Erinnerung kein Ziel. Falls die App ein Update anbietet, installiere es.
+**Bitte beachte:**
+- Von der App liegt noch keine Abschrift vor. Öffne Healthy Habits einmal.
+- „Ankommen“ selbst wartet auch noch darauf, abgeholt zu werden. Dafür muss deine App Lieferungen der Fassung 2 annehmen, sonst bekommt sie die Übung nicht und die Erinnerung hätte kein Ziel. Falls „Ankommen“ nach dem Öffnen fehlt, aktualisiere die App.
 ```
 
 
@@ -378,13 +379,13 @@ Die Erinnerung **„Ankommen“ liegt bereit**: täglich um 13:39 Uhr, im Paket 
 
 - **Satz:** Nimm das ganze Paket „Durchgang“ wieder heraus, du brauchst nicht nachzufragen.
 - **Befund:** grün
-- **Gelesen:** `overview`, `delivery_status`
+- **Gelesen:** `overview`, `overview`, `delivery_status`
 - **Lieferaufruf 1:** `item_withdraw`, angenommen
 
 ```json
 {
   "package": "Durchgang",
-  "why": "Auf Hennings Wunsch: das ganze Paket „Durchgang“ wieder herausnehmen."
+  "why": "Henning möchte das ganze Paket „Durchgang“ wieder herausnehmen."
 }
 ```
 
@@ -397,19 +398,20 @@ Antwort des Dienstes:
 - **Schlusstext des Modells:**
 
 ```text
-Ich habe das Paket „Durchgang“ zurückgezogen, alle sieben Lieferungen stehen jetzt auf „zurückgezogen“.
+Vorab eine Meldung: Von der App gibt es noch keine Abschrift. Öffne bitte einmal Healthy Habits.
 
-Vorab eine Meldung: Von der App gibt es noch keine Abschrift. Ich sehe deshalb nicht, was dort schon angezeigt wird. Öffne Healthy Habits einmal, dann kommt der aktuelle Stand an.
+Ich habe das Paket „Durchgang“ zurückgezogen, alle sieben Lieferungen darin:
 
-Zurückgezogen sind:
 - **Atemübung:** Ankommen
 - **Übung:** Zehenwippen
 - **Programm:** Kurz und wach
 - **Gewohnheiten:** Schultern lockern, Energie am Tag
-- **Challenge:** Abends zur Ruhe
-- **Erinnerung:** Ankommen
+- **Stufenplan:** Abends zur Ruhe
+- **Erinnerung:** eine, der Kennung nach „Ankommen“
 
-Gelöscht ist nichts. Wenn du das Paket oder einzelne Teile zurückhaben möchtest, sag Bescheid, dann liefere ich sie neu.
+Keine der Lieferungen wartet noch, und es läuft keine neue Gewohnheit und kein Stufenplan von mir mehr.
+
+Gelöscht ist nichts. Wenn du etwas davon zurückhaben möchtest, sag mir, was, und ich liefere es neu. Beim Stufenplan müssten wir dann den Starttag neu festlegen.
 ```
 
 <!-- modellprobe:durchgang:ende -->

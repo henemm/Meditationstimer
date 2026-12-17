@@ -115,6 +115,14 @@ Early-Agreement-Skepsis: Runde 1 bestätigte alle acht Punkte mit Lauf und Code,
 
 **Implementierer:** (nicht beteiligt)
 
+### Runde 3 (Nachprüfung nach Commit dce35f80)
+**Adversary:** git diff 0fc5f305 geprüft. F001: durchgang.log trägt jetzt `<repo>` und `<temp>`; im ganzen Diff gegen origin/main stehen keine neuen Heim-Pfade (Treffer nur CLAUDE.md:178, schon vorher da, und die Bereinigungsregel in modell.ts:599, kein Pfad). F003: Verbindung in claude.ai wird in Schritt 3 vor dem ersten Satz belegt, Vorbedingungszeile, Eingangsprüfung 1 (Schritte 2 und 3) und Handgriff 4 sind dazu stimmig; kein neuer Widerspruch gefunden. F004: Vorabliste und Ansage nennen 75 Sekunden, "anderthalb" kommt in DOCS/probe nicht mehr vor. F002: Protokollabschnitt durchgang neu (13:00, Stand dce35f80, 7 grün); der Abschnitt durchgang-vorlauf ist unverändert und trägt weiter den älteren Stand, ohne Auswirkung auf die Aussage. test-328: 0 FAIL, "ALLE PRÜFUNGEN BESTANDEN".
+
+Code reference: DOCS/probe/geraetelauf.md:134
+Code reference: DOCS/artifacts/docs-328-geraetelauf/durchgang.log:1
+
+**Implementierer:** (nicht beteiligt)
+
 ## Herkunft der Vorbedingungen
 
 kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
@@ -129,11 +137,11 @@ Alle acht Punkte bewiesen; Tests: 1700 Server-Tests bestanden, 0 fehlgeschlagen,
 
 - sha256:d01ef8054717a4a428c14a0659047f336094648f18421fcdae12ca2b23d22ac8  CLAUDE.md
 - sha256:3bff087ac08de540b87d358e4d69cf0f457a36b307351122a180e511bd08cffe  DOCS/abschluss/229-gesamtabschluss.md
-- sha256:f1f7dd4a780f026029a34e9edccdd02424d9a5a311ad8bb8f9f14d347bd32a26  DOCS/artifacts/docs-328-geraetelauf/durchgang.log
+- sha256:7149b982cc699584526a3b8bbfb125ae782d24c6b6954050a3acf0157098609f  DOCS/artifacts/docs-328-geraetelauf/durchgang.log
 - sha256:e8f0df7a7f0fb3955c7d15a8346d5a3481172577edf73c9d7486a554b2b938fd  DOCS/context/docs-328-geraetelauf.md
 - sha256:47d079ad0d604ec0fad364ab5096b5d298d8edb612edb4569241ad96eb0611ca  DOCS/probe/auftragsliste.md
-- sha256:90a7bbc71f72ef5d24aa715268812fa918fc781eaa20967a10df7bdcdb2cb2ae  DOCS/probe/geraetelauf.md
-- sha256:39f20cf13bcf7cc374ccf2a5b3227f1a25cd9d99e328f53d851f57b464399af5  DOCS/probe/protokoll-durchgang.md
+- sha256:fd821fe76205ba22173f5971f180d45be1ad7ab50aa3f9349b800af0685a0b91  DOCS/probe/geraetelauf.md
+- sha256:7119d7f9e5e58b8e12dace1b9dd346685eee28b6c4be6cd349df97126c8031e6  DOCS/probe/protokoll-durchgang.md
 - sha256:7b1f284a1c7a8377de58eba2661c8d51660fea95f0864b5cbd5e88280bd296c7  DOCS/specs/fast/docs-328-geraetelauf.md
 - sha256:edfec30126c88b86f149e25f4cb51d4301d97125c4a866db45b223ac86a60339  LeanHealthTimerUITests/DurchgangUITests.swift
 - sha256:eef957591a1bda1a88bc930d0762c5fba86a36b72c9293d58b06c8d229d203fb  LeanHealthTimerUITests/KettenprobeUITestCase.swift
@@ -151,11 +159,11 @@ Alle acht Punkte bewiesen; Tests: 1700 Server-Tests bestanden, 0 fehlgeschlagen,
 - base: 0649640358781b3d366c1ede1c2798333b06c29b
 - blob:3af6e9036e9bfcb9b1dec9ad572e91ced2b6a409  CLAUDE.md
 - blob:53db27cdf32ef7e3eecfcbf0e2ae173beff22bb8  DOCS/abschluss/229-gesamtabschluss.md
-- blob:a17931633f0554040810613ba1aec56662028d96  DOCS/artifacts/docs-328-geraetelauf/durchgang.log
+- blob:6e4c86b7dbe93f0fca731d935e0f8dd2c66aeee6  DOCS/artifacts/docs-328-geraetelauf/durchgang.log
 - blob:c78215641fac063ee07f5727554d351df38447e6  DOCS/context/docs-328-geraetelauf.md
 - blob:eea7bebbdba3c25aebe8329b31a704e0ca6240a6  DOCS/probe/auftragsliste.md
-- blob:c43aca16124c9c9ecf70aeecfe2c322612f514c0  DOCS/probe/geraetelauf.md
-- blob:d97c0b5fbeb899e551419c361b064e685b73c130  DOCS/probe/protokoll-durchgang.md
+- blob:a6b184036a64ddf3fc6248b57116285ddb68c74c  DOCS/probe/geraetelauf.md
+- blob:418c6595d83175fa8de6e66ee8ea15532e555432  DOCS/probe/protokoll-durchgang.md
 - blob:b4dd8fc8054efb31ce777e6e0e26e762bd69f23c  DOCS/specs/fast/docs-328-geraetelauf.md
 - blob:220655e97f655e34eb0403dcd8368e29aad8a5a0  LeanHealthTimerUITests/DurchgangUITests.swift
 - blob:ca1fa7a953e9925ec11da9057e25a1cd816a06c3  LeanHealthTimerUITests/KettenprobeUITestCase.swift
@@ -169,11 +177,11 @@ Alle acht Punkte bewiesen; Tests: 1700 Server-Tests bestanden, 0 fehlgeschlagen,
 - blob:3e3ab413b3fec73c02287787da0c2e595de83da3  server/test/probe/modell.ts
 - fp:cc6f3d9eff5075cd7f89bbe2a25b000f2dfc291ca8ae636e6b5e4a221d9c80e8  CLAUDE.md
 - fp:58300d5517b339bea116a6e01046c0c3298aa2b8ec0c719d2825ef5dc30d0bbe  DOCS/abschluss/229-gesamtabschluss.md
-- fp:8e5f066bba539515635da8b037c76891597b14edfe3dd7aa68046ded739d1ce4  DOCS/artifacts/docs-328-geraetelauf/durchgang.log
+- fp:98363a709e7e51587e244597cfa935090fb4becb97a4f9e5506260bced420d9a  DOCS/artifacts/docs-328-geraetelauf/durchgang.log
 - fp:66e3e19a6ef6824fb853bbe3d13e63a749e3875b93c57046d7a2bda66ce249a1  DOCS/context/docs-328-geraetelauf.md
 - fp:59be6a0da163cf6c42c5838512aca8efe959d0c91ed2482c5a7beca817597777  DOCS/probe/auftragsliste.md
-- fp:b0a55f005784b7a89eed7de93f1aa2b12b32cdd9284a7a18f21d680dbfd9110f  DOCS/probe/geraetelauf.md
-- fp:7f856511b4fc53ac154196a28b49bc3f37eac6420f5abe175242d59c4c2b0c3b  DOCS/probe/protokoll-durchgang.md
+- fp:451722f71b94c71117d927a26bf070a8b0a8ac11de3644141e7818cfc0a1e355  DOCS/probe/geraetelauf.md
+- fp:2b5e0a80b0263837bf78f20382bdb8b5fafb54e2f9e8f18db1cbc0775e7da0ba  DOCS/probe/protokoll-durchgang.md
 - fp:449f6a56d2308e25f90792bb056d2a48a0f9126a0170947f5b892b289291ec07  DOCS/specs/fast/docs-328-geraetelauf.md
 - fp:26b850e01b34c579618c1d947279176d1501658ec3a2139a9396071767d27250  LeanHealthTimerUITests/DurchgangUITests.swift
 - fp:9ff07194147fae424d3da332eedfcd2b1bf9048bc39bbc95efd131b1ef269734  LeanHealthTimerUITests/KettenprobeUITestCase.swift
