@@ -161,7 +161,7 @@ Alle Zeiten in Ortszeit mit Zone ins Protokoll. Davor steht Hennings Wort.
 
    `{UHRZEIT}` setzt Claude erst direkt vor diesem Satz ein: 10 Minuten nach dem Abschicken, zum Beispiel 14:40, wenn es 14:30 ist. Die
    App muss danach gleich einmal geöffnet werden, sonst kennt das iPhone die Erinnerung nicht.
-5. **Mitteilung abwarten**, bei gesperrtem iPhone, und antippen. Die Meditation „Ankommen“ bis dahin nicht abspielen: Ist sie heute schon gelaufen, lässt die App die Mitteilung von heute weg. Kommt bis 2 Minuten nach der Uhrzeit nichts, ist das ein Befund, und es geht weiter.
+5. **Mitteilung abwarten**, bei gesperrtem iPhone, und antippen. Die Meditation „Ankommen“ bis dahin nicht abspielen: Ist sie kurz vorher schon gelaufen, lässt die App die Mitteilung von heute weg. Kommt bis 2 Minuten nach der Uhrzeit nichts, ist das ein Befund, und es geht weiter.
 6. **Meditation abspielen**, aus der Mitteilung heraus und bis zum Ende: einmal den Bildschirm sperren und ansehen, auf Glocke und Gong achten. Heute kommt keine zweite Mitteilung.
 7. **Workout abspielen**, bis zum Ende: zweimal 30 Sekunden Zehenwippen, je 15 Sekunden Pause.
 8. **Einträge** machen: beim Zähler einmal zählen, auf der Karte einen Wert wählen und eine kurze Notiz schreiben (beides für das Protokoll merken), im Stufenplan den Impuls von heute abhaken.

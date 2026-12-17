@@ -15,7 +15,7 @@
 # Je Satz aus DOCS/probe/auftragsliste.md, Abschnitt „Sätze der Modellprobe (#324)“ bzw. „Sätze des Durchgangs (#328)“, ruft ein eigener claude-Lauf ohne Vorwissen die
 # Werkzeuge selbst auf; der Hilfsteil server/test/probe/modell.ts schreibt die Aufrufe mit, bewertet sie und wiederholt einen roten
 # Satz höchstens einmal. Protokoll: DOCS/probe/protokoll-modell.md, für den Durchgang DOCS/probe/protokoll-durchgang.md; je Modus ein
-# Abschnitt, die anderen bleiben stehen. Der Durchgang erinnert 90 Minuten nach Beginn und bricht ab, wenn das nach 23:30 Uhr läge.
+# Abschnitt, die anderen bleiben stehen. Der Durchgang erinnert 55 Minuten nach Beginn und bricht ab, wenn das nach 23:30 Uhr läge.
 # Kein Gerät, kein Betrieb, keine Secrets; dienst, gegenprobe und durchgang ohne Simulator, Bau und rechnerweite Sperren.
 # app und durchgang-app übergeben an Scripts/kettenprobe.sh mit dem Modell-Lauf als KETTE_VORLAUF (Abschnitt „vorlauf“ bzw. „durchgang-vorlauf“). Prüfdienst, Sperren,
 # Zeitgrenze, Aufräumen und Exit-Code kommen von dort; KETTE_GEGENPROBE ist hier nicht erlaubt.

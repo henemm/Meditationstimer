@@ -710,15 +710,16 @@ test("durchgang: durchgangSaetzeLesen wirft bei fehlendem Abschnitt, falschen Ar
   for (const [was, markdown] of faelle) assert.throws(() => durchgangSaetzeLesen(markdown), Error, was);
 });
 
-test("durchgang: durchgangUhrzeit liegt 90 Minuten später in Ortszeit, spätestens 23:30 Uhr", async () => {
+test("durchgang: durchgangUhrzeit liegt 55 Minuten später in Ortszeit, spätestens 23:30 Uhr", async () => {
+  // Unter einer Stunde: Bei lookbackHours 1 zählt die Meditation des Laufs sonst nicht als erledigt, und die Mitteilung von heute bliebe.
   const { durchgangUhrzeit } = await modell();
   const um = (h: number, m: number, s = 0) => durchgangUhrzeit(new Date(2026, 11, 17, h, m, s));
-  assert.equal(um(10, 15), "11:45");
-  assert.equal(um(10, 15, 59), "11:45", "Sekunden abgeschnitten");
-  assert.equal(um(6, 5), "07:35", "führende Null");
-  assert.equal(um(22, 0), "23:30", "23:30 selbst gilt");
-  assert.equal(um(22, 0, 59), "23:30", "Sekunden abgeschnitten, 23:30 gilt");
-  for (const [h, m] of [[22, 1], [22, 29], [22, 30], [23, 59]] as const) assert.throws(() => um(h, m), /23:30/, `${h}:${m}`);
+  assert.equal(um(10, 15), "11:10");
+  assert.equal(um(10, 15, 59), "11:10", "Sekunden abgeschnitten");
+  assert.equal(um(6, 10), "07:05", "führende Null");
+  assert.equal(um(22, 35), "23:30", "23:30 selbst gilt");
+  assert.equal(um(22, 35, 59), "23:30", "Sekunden abgeschnitten, 23:30 gilt");
+  for (const [h, m] of [[22, 36], [23, 4], [23, 5], [23, 59]] as const) assert.throws(() => um(h, m), /23:30/, `${h}:${m}`);
 });
 
 test("durchgang: uhrzeitEinsetzen ersetzt nur den Platzhalter", async () => {

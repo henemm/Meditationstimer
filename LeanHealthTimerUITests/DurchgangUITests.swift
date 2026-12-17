@@ -97,7 +97,7 @@ final class DurchgangUITests: KettenprobeUITestCase {
     /// Verhalten: Given das Modell hat Meditation, Workout mit neuer Uebung, Zaehler, Karte, Stufenplan und Erinnerung im Paket „Durchgang“
     /// geliefert, When sich die App am Konto anmeldet und alles ohne Zutun erscheint, Meditation und Workout ganz laufen und drei Eintraege
     /// gemacht werden, Then ist die Erinnerung geplant und entfaellt nach der Meditation nur fuer heute, `history` zeigt beide Einheiten und
-    /// alle drei Eintraege mit richtigem Wert, und nach der Ruecknahme ist nichts von Claude mehr aktiv ausser dem Zaehler als eigener Gewohnheit.
+    /// alle drei Eintraege mit richtigem Wert, und nach der Ruecknahme ist nichts von Claude mehr aktiv ausser Zaehler und Energie-Gewohnheit als eigenen Gewohnheiten.
     func testDurchgangVonDerLieferungBisZurRuecknahme() throws {
         try pruefeUhr()
         erlaubeMitteilungen()
@@ -348,7 +348,8 @@ final class DurchgangUITests: KettenprobeUITestCase {
 
     /// Ruecknahme des Pakets bei beendeter App, dann oeffnen. Der Zaehler bleibt als eigene Gewohnheit; der Dienst fuehrt nichts mehr von Claude.
     private func nimmPaketZurueck() throws {
-        let zaehler = try lieferung("zaehler"), meditation = try lieferung("meditation"), workout = try lieferung("workout")
+        let gewohnheiten = [try lieferung("zaehler"), try lieferung("skala")]
+        let meditation = try lieferung("meditation"), workout = try lieferung("workout")
         let e = try XCTUnwrap(erinnerung, "Erinnerung nicht gelesen")
         XCTAssertGreaterThan(summeVonClaude(try gelesen("overview")), 0, "Gegenprobe: overview zaehlt vor der Ruecknahme nichts von Claude")
         app.terminate()
@@ -358,7 +359,8 @@ final class DurchgangUITests: KettenprobeUITestCase {
         try holeAb(deliveryId)
 
         pruefeKarten([], "nach der Ruecknahme")
-        XCTAssertTrue(sichtbar(zeile(zaehler.name)), "Zaehler '\(zaehler.name)' ist samt Verlauf verschwunden")
+        // Beide Gewohnheiten bleiben als eigene; die Skala verliert nur ihre Karte und steht jetzt als Zeile in der Liste.
+        for g in gewohnheiten { XCTAssertTrue(sichtbar(zeile(g.name)), "\(g.art): '\(g.name)' ist samt Verlauf verschwunden") }
         XCTAssertFalse(oeffneProgramme().contains(workout.name), "Workout '\(workout.name)' steht noch da")
         pruefeKeineZeile(meditation.name)
         oeffneAnmeldungen()

@@ -77,10 +77,14 @@ export function durchgangSaetzeLesen(markdown: string): Satz[] {
   return saetze;
 }
 
-/** Uhrzeit der Erinnerung in Ortszeit: 90 Minuten nach `jetzt`. Wirft nach 23:30 Uhr, weil die Mitteilung noch heute kommen muss. */
+/**
+ * Uhrzeit der Erinnerung in Ortszeit: 55 Minuten nach `jetzt`. Unter einer Stunde, weil die App die Mitteilung von heute nur weglässt, wenn
+ * die Meditation in den letzten `lookbackHours` vor der Uhrzeit lief; das Modell wählt dafür auch 1, und der App-Lauf spielt sie gleich nach
+ * der Lieferung. Wirft nach 23:30 Uhr, weil die Mitteilung noch heute kommen muss.
+ */
 export function durchgangUhrzeit(jetzt: Date): string {
-  const minuten = jetzt.getHours() * 60 + jetzt.getMinutes() + 90;
-  if (minuten > 23 * 60 + 30) throw new Error("Die Erinnerung läge nach 23:30 Uhr; der Durchgang muss spätestens um 22:00 Uhr beginnen");
+  const minuten = jetzt.getHours() * 60 + jetzt.getMinutes() + 55;
+  if (minuten > 23 * 60 + 30) throw new Error("Die Erinnerung läge nach 23:30 Uhr; der Durchgang muss spätestens um 22:35 Uhr beginnen");
   return [Math.floor(minuten / 60), minuten % 60].map((n) => String(n).padStart(2, "0")).join(":");
 }
 

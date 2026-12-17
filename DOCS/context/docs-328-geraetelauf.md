@@ -32,7 +32,7 @@ Abschnitt `## Sätze des Durchgangs (#328)` in `DOCS/probe/auftragsliste.md`, Ta
 - `DURCHGANG_ARTEN: readonly string[]` in obiger Reihenfolge.
 - `durchgangSaetzeLesen(markdown): {art, satz}[]`: nur der neue Abschnitt, jede Art genau einmal in fester Reihenfolge; `{UHRZEIT}` genau einmal und nur
   in `erinnerung`, sonst Fehler. `saetzeLesen` liest weiter nur die zehn Arten von #324.
-- `durchgangUhrzeit(jetzt: Date): string` = `HH:MM` Ortszeit, 90 Minuten später (Sekunden abgeschnitten); wirft, wenn das Ergebnis nach 23:30 Uhr oder auf dem nächsten Tag liegt (23:30 selbst gilt).
+- `durchgangUhrzeit(jetzt: Date): string` = `HH:MM` Ortszeit, 55 Minuten später (Sekunden abgeschnitten); wirft, wenn das Ergebnis nach 23:30 Uhr oder auf dem nächsten Tag liegt (23:30 selbst gilt).
 - `uhrzeitEinsetzen(saetze, uhrzeit)`: ersetzt den Platzhalter.
 - `type Geliefert = { art: string; name: string; itemId: string }`
 - `durchgangBewerten(art, aufrufe, { uhrzeit, geliefert, bestand }): { gruen, gruende }`. `geliefert: Geliefert[]` = frühere Sätze,
@@ -65,3 +65,13 @@ Abschnitt `## Sätze des Durchgangs (#328)` in `DOCS/probe/auftragsliste.md`, Ta
   Feste Reihenfolge, erkennbar an fetten Stichworten je Schritt: **Fingerabdruck** (1), **Fassung öffnen**, **Stand vorher** (mit „höchstens 10 Minuten“),
   dann die sechs Sätze (Bestätigung vor jedem), **Mitteilung abwarten**, **Meditation abspielen**, **Workout abspielen**, **Einträge**, **Verlauf lesen**; der Satz der Rücknahme in `## Rücknahme`.
 - Hennings Wort „jetzt ist ein Test möglich“ steht vor Schritt 1.
+
+## Abweichungen von der Spec
+
+- **Uhrzeit der Erinnerung: 55 statt 90 Minuten nach Beginn.** Im ersten Modell-Lauf (17.12., 7 von 7 grün) wählte das Modell
+  `lookbackHours` 1. Die App lässt die Mitteilung von heute nur weg, wenn die Sitzung in den letzten `lookbackHours` vor der Uhrzeit liegt
+  (`SmartReminderEngine.isDoneToday`). Bei 90 Minuten liefe die Meditation vor diesem Fenster, und AC-6 wäre aus falschem Grund rot.
+  Die Grenze 23:30 Uhr bleibt; der späteste Beginn ist damit 22:35 Uhr.
+- **Nach der Rücknahme bleiben zwei eigene Gewohnheiten, nicht nur der Zähler (AC-7):** auch die hinter der Energie-Karte. Nur die Karte
+  unter „Heute“ verschwindet, die Gewohnheit steht danach als Zeile in der Liste. Beleg: `DOCS/vertrag/lieferformat.md` („Ändern und
+  Zurücknehmen“) und `HabitTranscriptTests` (nach der Rücknahme `origin` `own`, ohne `card`).
