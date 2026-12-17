@@ -22,6 +22,8 @@ final class DurchgangUITests: KettenprobeUITestCase {
 
     private struct Lieferung {
         let art: String, name: String, itemId: String
+        /// Angenommene Argumente des Aufrufs, also die Form der Lieferung (`show` hat die Form der Abschrift).
+        var eingabe: KetteJson = [:]
         var karte: String { "challengeCard_" + (art == "skala" ? "card-" : "") + itemId }
     }
 
@@ -52,7 +54,8 @@ final class DurchgangUITests: KettenprobeUITestCase {
         lieferungen = try XCTUnwrap(json["lieferungen"] as? [KetteJson], "KETTE_VORLAUF ohne lieferungen: \(text)").map { eintrag in
             Lieferung(art: try XCTUnwrap(eintrag["art"] as? String, "Lieferung ohne art: \(eintrag)"),
                       name: try XCTUnwrap(eintrag["name"] as? String, "Lieferung ohne name: \(eintrag)"),
-                      itemId: try XCTUnwrap(eintrag["itemId"] as? String, "Lieferung ohne itemId: \(eintrag)"))
+                      itemId: try XCTUnwrap(eintrag["itemId"] as? String, "Lieferung ohne itemId: \(eintrag)"),
+                      eingabe: try XCTUnwrap(eintrag["eingabe"] as? KetteJson, "Lieferung ohne eingabe: \(eintrag)"))
         }
         guard lieferungen.map(\.art).sorted() == Self.arten.sorted() else {
             throw ChainError("KETTE_VORLAUF traegt nicht genau die sechs Lieferungen: \(lieferungen.map(\.art))")
@@ -161,13 +164,17 @@ final class DurchgangUITests: KettenprobeUITestCase {
     // MARK: - Schritt 3: Erinnerung
 
     /// Die Erinnerung steht in der Liste und beim System: fuer heute zur gelieferten Uhrzeit, Ziel die Meditation, alle sieben Tage.
+    /// Erwartet wird die gelieferte Eingabe; `show` nennt dasselbe in der Form der Abschrift (jede Meditation ist dort `breath`, Kennung `breathId`).
     private func pruefeErinnerung() throws {
-        let l = try lieferung("erinnerung"), meditation = try lieferung("meditation"), felder = try inhalt("erinnerung")
-        XCTAssertEqual(felder["time"] as? String, uhrzeit, "Uhrzeit der Erinnerung")
-        XCTAssertEqual((felder["weekdays"] as? [String])?.count, 7, "Erinnerung gilt nicht an allen sieben Tagen: \(String(describing: felder["weekdays"]))")
-        XCTAssertEqual((felder["target"] as? KetteJson)?["itemId"] as? String, meditation.itemId, "Ziel der Erinnerung ist nicht die Meditation")
+        let l = try lieferung("erinnerung"), meditation = try lieferung("meditation"), felder = l.eingabe, gezeigt = try inhalt("erinnerung")
+        for (quelle, stand, kennung) in [("Eingabe", felder, "itemId"), ("show", gezeigt, "breathId")] {
+            XCTAssertEqual(stand["time"] as? String, uhrzeit, "\(quelle): Uhrzeit der Erinnerung")
+            XCTAssertEqual(Set(stand["weekdays"] as? [String] ?? []).count, 7, "\(quelle): Erinnerung gilt nicht an allen sieben Tagen: \(String(describing: stand["weekdays"]))")
+            XCTAssertEqual((stand["target"] as? KetteJson)?[kennung] as? String, meditation.itemId, "\(quelle): Ziel der Erinnerung ist nicht die Meditation")
+        }
+        XCTAssertEqual((gezeigt["target"] as? KetteJson)?["type"] as? String, "breath", "show: Art des Ziels")
         XCTAssertLessThan(Date(), erinnerungsZeit, "Die Erinnerungszeit ist schon vorbei, die Probe ist hinfaellig")
-        // Der Traeger `paar` nennt nur seinen Dateinamen in Meldungen; Zeit, Tage, Text und Ziel kommen aus `show`.
+        // Der Traeger `paar` nennt nur seinen Dateinamen in Meldungen; Zeit, Tage, Text und Ziel kommen aus der Eingabe.
         let e = KettenprobeErinnerung(paar: try KettenprobePaar("s10-zazen-25-erinnerung.json"), eingabe: felder,
                                       bestellung: Bestellung(deliveryId: "", itemId: l.itemId),
                                       inhalt: Bestellung(deliveryId: "", itemId: meditation.itemId))
@@ -189,7 +196,7 @@ final class DurchgangUITests: KettenprobeUITestCase {
 
     /// „Ankommen“ ganz laufen lassen: Leitsatz und Restzeit sichtbar, Ende abwarten; danach entfaellt nur die Mitteilung von heute.
     private func spieleMeditation() throws {
-        let l = try lieferung("meditation"), inhalt = try self.inhalt("meditation"), e = try XCTUnwrap(erinnerung, "Erinnerung nicht gelesen")
+        let l = try lieferung("meditation"), inhalt = l.eingabe, e = try XCTUnwrap(erinnerung, "Erinnerung nicht gelesen")
         let erste = try XCTUnwrap(sections(inhalt).first, "Meditation ohne Abschnitt"), sekunden = try XCTUnwrap(erste["seconds"] as? Int)
         let dauer = gesamtSekunden(inhalt), gesamt = resolvedCount(inhalt)
         XCTAssertEqual(dauer, 120, "Der Satz verlangt zwei Minuten")
@@ -215,12 +222,20 @@ final class DurchgangUITests: KettenprobeUITestCase {
 
     // MARK: - Schritt 5: Workout
 
+    /// Runden und einziger Schritt des Programms; der Vertrag erlaubt `rounds` mit `steps` oder einen Teil in `parts`.
+    private func workoutAblauf() throws -> (runden: Int, arbeit: Int, pause: Int) {
+        let eingabe = try lieferung("workout").eingabe
+        let teile = eingabe["parts"] as? [KetteJson] ?? [eingabe]
+        XCTAssertEqual(teile.count, 1, "Programm mit mehr als einem Teil: \(eingabe)")
+        let teil = try XCTUnwrap(teile.first, "Programm ohne Teil"), schritte = try XCTUnwrap(teil["steps"] as? [KetteJson], "Programm ohne steps: \(eingabe)")
+        XCTAssertEqual(schritte.count, 1, "Programm mit mehr als einem Schritt: \(eingabe)")
+        let schritt = try XCTUnwrap(schritte.first, "Programm ohne Schritt")
+        return (try XCTUnwrap(teil["rounds"] as? Int, "Programm ohne rounds: \(eingabe)"), try XCTUnwrap(schritt["workSeconds"] as? Int), try XCTUnwrap(schritt["restSeconds"] as? Int))
+    }
+
     /// „Kurz und wach“ bis zum Ende: Uebungsname sichtbar, beide Runden gesehen, die Karte schliesst sich von selbst.
     private func spieleWorkout() throws {
-        let l = try lieferung("workout"), inhalt = try self.inhalt("workout")
-        let runden = try XCTUnwrap(inhalt["rounds"] as? Int, "Programm ohne rounds: \(inhalt)")
-        let ersterSchritt = try XCTUnwrap((inhalt["steps"] as? [KetteJson])?.first, "Programm ohne Schritt")
-        let arbeit = try XCTUnwrap(ersterSchritt["workSeconds"] as? Int), pause = try XCTUnwrap(ersterSchritt["restSeconds"] as? Int)
+        let l = try lieferung("workout"), (runden, arbeit, pause) = try workoutAblauf()
         starte()
         oeffneProgramme()
         let beginn = Date()
@@ -315,9 +330,10 @@ final class DurchgangUITests: KettenprobeUITestCase {
         let ist = try rueckblick()
         let einheiten = try XCTUnwrap(ist["sessions"] as? [KetteJson], "history ohne sessions")
         XCTAssertEqual(einheiten.count, 2, "history soll genau die zwei gespielten Einheiten zeigen: \(einheiten)")
-        try pruefeEinheit(einheiten, art: "meditation", dauer: 118...128)
-        let arbeit = try XCTUnwrap(((try inhalt("workout")["steps"] as? [KetteJson])?.first?["workSeconds"] as? Int))
-        try pruefeEinheit(einheiten, art: "workout", dauer: arbeit...max(arbeit, Int(workoutDauer) + 1))
+        // Eine gelieferte Meditation fuehrt das Tagebuch wie jede Atemuebung als `breath` (`meditation` ist die freie Meditation ohne Kennung).
+        try pruefeEinheit(einheiten, art: "meditation", kind: "breath", dauer: 118...128)
+        let (runden, arbeitJeRunde, pause) = try workoutAblauf(), arbeit = runden * (arbeitJeRunde + pause) - pause
+        try pruefeEinheit(einheiten, art: "workout", kind: "workout", dauer: arbeit...max(arbeit, Int(workoutDauer) + 1))
         for art in ["zaehler", "skala"] {
             let l = try lieferung(art)
             try pruefeZeile(l.itemId, try rueckblickZeile(art, mit: true), "history zeigt den Eintrag von \(art) nicht wie eingetragen")
@@ -330,10 +346,10 @@ final class DurchgangUITests: KettenprobeUITestCase {
         XCTAssertNotNil(RueckwegVergleich.challengeAbweichung(ist, id: plan.itemId, erwartet: falsch), "Gegenprobe Stufenplan: fehlende Notiz bleibt unbemerkt")
     }
 
-    private func pruefeEinheit(_ einheiten: [KetteJson], art: String, dauer: ClosedRange<Int>) throws {
+    private func pruefeEinheit(_ einheiten: [KetteJson], art: String, kind: String, dauer: ClosedRange<Int>) throws {
         let l = try lieferung(art)
         let einheit = try XCTUnwrap(einheiten.first { $0["programId"] as? String == l.itemId }, "\(art): keine Einheit mit der Kennung \(l.itemId) in history")
-        XCTAssertEqual(einheit["kind"] as? String, art, "\(art): \(einheit)")
+        XCTAssertEqual(einheit["kind"] as? String, kind, "\(art): \(einheit)")
         XCTAssertEqual(einheit["programName"] as? String, l.name, "\(art): \(einheit)")
         XCTAssertEqual(einheit["completed"] as? Bool, true, "\(art): Einheit gilt als abgebrochen")
         let sekunden = try XCTUnwrap(einheit["durationSeconds"] as? Int, "\(art): ohne durationSeconds")
@@ -362,6 +378,7 @@ final class DurchgangUITests: KettenprobeUITestCase {
         // Beide Gewohnheiten bleiben als eigene; die Skala verliert nur ihre Karte und steht jetzt als Zeile in der Liste.
         for g in gewohnheiten { XCTAssertTrue(sichtbar(zeile(g.name)), "\(g.art): '\(g.name)' ist samt Verlauf verschwunden") }
         XCTAssertFalse(oeffneProgramme().contains(workout.name), "Workout '\(workout.name)' steht noch da")
+        oeffneReiter(0)   // die Zeilen der Meditationen stehen nur im Reiter Meditation im Baum
         pruefeKeineZeile(meditation.name)
         oeffneAnmeldungen()
         pruefeNichtAngemeldet(e, "nach der Ruecknahme")

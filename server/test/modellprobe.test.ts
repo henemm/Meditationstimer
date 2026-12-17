@@ -975,6 +975,23 @@ test("durchgang: nur die Rücknahme darf Lieferungen früherer Sätze treffen, e
   await assert.rejects(fahren("skala", [[...durchgangsLauf("skala"), ...paket], []]), /früherer Sätze/, "jeder andere Satz bricht ab");
 });
 
+test("durchgang: der Vorlauf nennt je Lieferung Name, Kennung und die angenommene Eingabe", async () => {
+  const { vorlaufEintrag } = await modell();
+  assert.equal(typeof vorlaufEintrag, "function", "vorlaufEintrag fehlt in probe/modell.ts");
+  const teile: [string, string, (...args: Doc[]) => void][] = [...D_LIEFERARTEN.map((art): [string, string, () => void] => [art, "Standard", () => {}]), ...D_GLEICHWERTIG];
+  for (const [art, was, aendern] of teile) {
+    const lauf = durchgangsLauf(art, aendern), letzter = lauf.at(-1)!;
+    const vorher = [gelesen("overview"), abgelehnt(letzter.name, { ...letzter.arguments, symbol: "" })];
+    assert.deepEqual(vorlaufEintrag([...vorher, ...lauf], letzter.name), {
+      name: letzter.arguments["name"] ?? letzter.arguments["title"], itemId: letzter.itemId, eingabe: letzter.arguments,
+    }, `${art}: ${was}`);
+  }
+  const [uebung] = durchgangsLauf("workout");
+  assert.deepEqual(vorlaufEintrag(durchgangsLauf("workout"), "exercise_define"), { name: "Zehenwippen", itemId: D_UEBUNG, eingabe: uebung!.arguments });
+  assert.equal(vorlaufEintrag([abgelehnt("breath_create", D_EINGABE["meditation"]!())], "breath_create"), undefined, "nur Abgelehntes");
+  assert.equal(vorlaufEintrag(durchgangsLauf("meditation"), undefined), undefined, "Satz ohne Lieferwerkzeug");
+});
+
 test("durchgang: vorlaufUrteil wertet die übergebenen Arten, ohne Angabe weiter die zehn", async () => {
   const { vorlaufUrteil } = await modell();
   const alle = D_LIEFERARTEN.map((art) => ({ art, ergebnis: "grün" }));

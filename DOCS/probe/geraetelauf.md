@@ -36,7 +36,7 @@ Hennings Konto, am Betrieb nur `GET /health` und `GET /oauth/auth` ohne Anmeldun
 
 Von Hand gepflegt; `Scripts/probe-vorbedingungen.sh` schreibt nur die Zeilen darüber neu und lässt diesen Teil stehen.
 
-- **Testfassung 3.2.1 (6):** hochgeladen am 17.12.2026 um 09:57 MEZ; der Beleg, dass Apple sie verarbeitet hat und sie in TestFlight bereitsteht, fehlt (#327, AC-3) → offen
+- **Testfassung 3.2.1 (6):** hochgeladen am 17.12.2026 um 09:57 MEZ; dass sie in TestFlight bereitsteht, wird nach Hennings Entscheidung vom 17.12.2026 erst beim Durchgang belegt, in Schritt 2 (#327, AC-3) → offen
 - **Dienst erreichbar:** `GET https://habits.henemm.com/health` antwortet mit 200 (17.12.2026) → erledigt
 - **Verbindung in claude.ai:** ob Healthy Habits in Hennings claude.ai noch eingerichtet ist, ist nicht geprüft → offen
 
@@ -44,7 +44,7 @@ Von Hand gepflegt; `Scripts/probe-vorbedingungen.sh` schreibt nur die Zeilen dar
 
 Alle Punkte müssen erfüllt sein, bevor Claude Henning ruft.
 
-1. Alle „Vorbedingungen des Durchgangs (#328)“ stehen auf erledigt.
+1. Alle „Vorbedingungen des Durchgangs (#328)“ stehen auf erledigt; nur die Testfassung darf offen sein, sie wird in Schritt 2 belegt.
 2. `Scripts/modellprobe.sh durchgang` und `Scripts/modellprobe.sh durchgang-app` sind grün (`DOCS/probe/protokoll-durchgang.md`).
 3. `/health` direkt vor dem Durchgang noch einmal gelesen: 200. Die Stand-Zeile in `DOCS/probe/protokoll-lokal.md` passt zum Dienst im Betrieb.
 4. Gebaut und hochgeladen wurde vom MacBook Pro; die Installation aus TestFlight geschieht erst auf Hennings Wort.
@@ -119,7 +119,7 @@ Claude braucht zwei Anmeldungen zum Mitlesen; geliefert wird nur über claude.ai
 Erst nach Hennings Wort, über TestFlight, ohne Kabel und ohne Xcode:
 
 1. TestFlight auf dem iPhone öffnen, „Healthy Habits“ wählen, „Aktualisieren“ bzw. „Installieren“ tippen.
-2. In TestFlight muss 3.2.1 (6) stehen. Steht dort eine andere Nummer oder nichts: Abbruch vor dem ersten Satz, Befund an #327.
+2. In TestFlight muss 3.2.1 (6) stehen; das ist zugleich der Beleg für #327 (Bildschirmfoto oder Hennings Wort, mit Uhrzeit dort eintragen und #327 schließen). Steht dort eine andere Nummer oder nichts: Abbruch vor dem ersten Satz, Befund an #327.
 3. App öffnen. Fragt sie nach der Anmeldung oder nach Mitteilungen, bestätigen; ohne Mitteilungen kann die Erinnerung nicht erscheinen.
 
 ## Schritte

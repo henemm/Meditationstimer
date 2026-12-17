@@ -713,10 +713,17 @@ async function gegenprobeFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
   return bestanden ? 0 : 1;
 }
 
+/** Letzte angenommene Lieferung mit diesem Werkzeug für die Ausgabe des Vorlaufs; `eingabe` = die angenommenen Argumente, für den UI-Test
+ *  der erwartete Wert (die Abschrift der App hat eine andere Form, z. B. Meditation ohne `sections`). */
+export function vorlaufEintrag(aufrufe: Aufruf[], werkzeug: string | undefined): { name: string; itemId: string; eingabe: any } | undefined {
+  const a = aufrufe.findLast((x) => x.angenommen && x.itemId !== undefined && x.name === werkzeug);
+  return a === undefined ? undefined : { name: String(a.arguments.name ?? a.arguments.title), itemId: a.itemId!, eingabe: a.arguments };
+}
+
 /** Fährt alle Sätze nacheinander; mit `uhrzeit` nach den Regeln des Durchgangs, sonst nach denen der Modellprobe. */
 async function alleFahren(r: Rahmen, saetze: Satz[], uhrzeit?: string): Promise<number> {
   const lieferungen: Geliefert[] = [];
-  let uebung: { name: string; itemId: string } | undefined;
+  let uebung: ReturnType<typeof vorlaufEintrag>;
   let bestand: Bestand = new Map();
   const werten = (art: string, aufrufe: Aufruf[], aktiv: Bestand): Urteil =>
     (uhrzeit === undefined ? bewerten(art, aufrufe) : durchgangBewerten(art, aufrufe, { uhrzeit, geliefert: lieferungen, bestand: aktiv }));
@@ -732,13 +739,9 @@ async function alleFahren(r: Rahmen, saetze: Satz[], uhrzeit?: string): Promise<
     // Nur der letzte Lauf zählt: was der erste angelegt hat, ist zurückgenommen.
     const letzter = laeufe.at(-1)!.aufrufe;
     bestand = new Map([...aktiv, ...bestandNach(letzter)]);
-    const geliefertMit = (werkzeug: string | undefined) => {
-      const a = letzter.findLast((x) => x.angenommen && x.itemId !== undefined && x.name === werkzeug);
-      return a === undefined ? undefined : { name: String(a.arguments.name ?? a.arguments.title), itemId: a.itemId! };
-    };
-    const geliefert = geliefertMit(uhrzeit === undefined ? werkzeugFuer(satz.art) : DURCHGANG_WERKZEUGE[satz.art]?.at(-1));
+    const geliefert = vorlaufEintrag(letzter, uhrzeit === undefined ? werkzeugFuer(satz.art) : DURCHGANG_WERKZEUGE[satz.art]?.at(-1));
     if (geliefert !== undefined) lieferungen.push({ art: satz.art, ...geliefert });
-    if (satz.art === "workout") uebung = geliefertMit("exercise_define");
+    if (satz.art === "workout") uebung = vorlaufEintrag(letzter, "exercise_define");
   }
   const zahl = (e: Ergebnis) => r.bericht.saetze.filter((s) => s.ergebnis === e).length;
   r.bericht.schluss.push(`${zahl("grün")} grün, ${zahl("grün im zweiten Lauf")} grün im zweiten Lauf, ${zahl("rot")} rot`);

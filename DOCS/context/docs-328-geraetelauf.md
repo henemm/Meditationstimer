@@ -49,7 +49,9 @@ Abschnitt `## Sätze des Durchgangs (#328)` in `DOCS/probe/auftragsliste.md`, Ta
 - Wiederholregel wie #324 (rot: zurücknehmen, genau ein zweiter Lauf); `ruecknahme` darf frühere Lieferungen treffen, jeder andere Satz nicht.
 - `vorlaufUrteil(saetze, geliefert, arten = ARTEN)`.
 - Betriebsarten: `durchgang` (DATABASE_URL, alle sieben Sätze), `durchgang-vorlauf` (KETTE_URL, KETTE_VORLAUF_AUSGABE, sechs Sätze ohne `ruecknahme`).
-- Ausgabe des Vorlaufs: `{ konto, uhrzeit, uebung: { name, itemId }, lieferungen: [{ art, name, itemId }] }` (sechs Lieferungen; bei `workout` das Programm).
+- Ausgabe des Vorlaufs: `{ konto, uhrzeit, uebung: { name, itemId, eingabe }, lieferungen: [{ art, name, itemId, eingabe }] }` (sechs Lieferungen; bei
+  `workout` das Programm). `eingabe` sind die angenommenen Argumente des Aufrufs: Sie sind im UI-Test der erwartete Wert für Meditation, Workout und
+  Erinnerung, weil `show` die Form der Abschrift hat (Meditation ohne `sections`, Ziel der Erinnerung mit `breathId`).
 - Protokoll `DOCS/probe/protokoll-durchgang.md` (Vorgabe in `Scripts/modellprobe.sh` für diese beiden Modi), eigener Titel, gleiche Abschnittsform.
 
 ## Skripte
