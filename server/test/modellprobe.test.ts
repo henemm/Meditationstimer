@@ -598,3 +598,387 @@ test("saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbek
   assert.throws(() => saetzeLesen(tabelle([...ARTEN.map(zeile), `| \`erfunden\` | Irgendwas. ${SCHLUSS} |`])), "unbekannte Art");
   assert.doesNotThrow(() => saetzeLesen(tabelle(ARTEN.map(zeile))), "Gegenprobe: vollständig ist erlaubt");
 });
+
+// ---- 7. Durchgang am iPhone (#328) ----
+// Spec: DOCS/specs/fast/docs-328-geraetelauf.md, Festlegungen: DOCS/context/docs-328-geraetelauf.md. Auch hier kein Modell und kein claude-Prozess.
+
+const D_SCHLUSS = "Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.";
+const D_SAETZE: Record<string, string> = {
+  meditation: `Ich hätte gern eine Meditation „Ankommen“ von genau zwei Minuten: am Anfang eine Glocke, dann eine Minute Stille mit dem Leitsatz „Ich bin hier.“, danach eine Minute atmen, vier Sekunden ein und sechs Sekunden aus, und am Ende ein Gong. ${D_SCHLUSS}`,
+  workout: `Stell mir ein kurzes Workout „Kurz und wach“ zusammen: zwei Runden mit einer einzigen Übung, je 30 Sekunden Arbeit und 15 Sekunden Pause. Die Übung ist neu und heißt „Zehenwippen“: im Stehen langsam auf die Zehenspitzen und wieder herunter. ${D_SCHLUSS}`,
+  zaehler: `Ich will jeden Tag dreimal die Schultern lockern und jedes Mal mitzählen. ${D_SCHLUSS}`,
+  skala: `Ich möchte jeden Abend festhalten, wie viel Energie ich am Tag hatte, auf einer Skala von 1 bis 5, mit Platz für eine kurze Notiz. ${D_SCHLUSS}`,
+  stufenplan: `Hilf mir ab heute in zwei Stufen, abends zur Ruhe zu kommen: erst drei Tage lang jeden Tag ein kleiner Impuls, danach vier Tage lang jeden Tag zwei Minuten Meditation. ${D_SCHLUSS}`,
+  erinnerung: `Erinnere mich jeden Tag um {UHRZEIT} Uhr an die Meditation „Ankommen“. ${D_SCHLUSS}`,
+  ruecknahme: "Nimm das ganze Paket „Durchgang“ wieder heraus, du brauchst nicht nachzufragen.",
+};
+const D_ARTEN = Object.keys(D_SAETZE);
+const D_LIEFERARTEN = D_ARTEN.filter((art) => art !== "ruecknahme");
+const D_UHRZEIT = "14:45";
+const D_TAGE = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+const D_MEDITATION = "claude.ankommen-d1";
+const D_UEBUNG = "claude.zehenwippen-d1";
+/** Kalendertag in Ortszeit, JJJJ-MM-TT. */
+const tag = (verschoben = 0): string => {
+  const d = new Date();
+  d.setDate(d.getDate() + verschoben);
+  return d.toLocaleDateString("sv-SE");
+};
+
+// Eingaben, wie der echte Dienst sie annimmt (geprüft im Test „… nimmt der echte Dienst an“).
+const D_PAKET = { package: "Durchgang", why: "Durchgang, wie besprochen." };
+const D_STILLE = { type: "silence", title: "Stille", seconds: 60, text: "Ich bin hier.", bell: { atStart: true } };
+const D_ATEM = { type: "breath", title: "Atmen", inhaleSeconds: 4, exhaleSeconds: 6, rounds: 6 };
+const D_SCHRITT = { exerciseId: D_UEBUNG, workSeconds: 30, restSeconds: 15 };
+const D_EINGABE: Record<string, () => Doc> = {
+  meditation: () => structuredClone({ name: "Ankommen", symbol: "🧘", description: "Eine Minute Stille, eine Minute atmen.", endGong: true, sections: [D_STILLE, D_ATEM], ...D_PAKET }),
+  uebung: () => structuredClone({
+    name: "Zehenwippen", category: "legs", effect: "Kräftigt die Waden und weckt die Füße auf.",
+    instructions: "1) Aufrecht stehen\n2) Langsam auf die Zehenspitzen heben\n3) Langsam wieder senken", ...D_PAKET,
+  }),
+  programm: () => structuredClone({ name: "Kurz und wach", symbol: "🦶", description: "Zwei Runden Zehenwippen.", rounds: 2, steps: [D_SCHRITT], ...D_PAKET }),
+  zaehler: () => structuredClone({ name: "Schultern lockern", symbol: "💪", type: "good", mode: "counter", dailyGoal: 3, ...D_PAKET }),
+  skala: () => structuredClone({
+    name: "Energie", symbol: "🔋", type: "good", text: "Wie viel Energie hattest du heute?", answer: { type: "scale", note: true }, fulfilled: { rule: "entered" }, ...D_PAKET,
+  }),
+  stufenplan: () => structuredClone({
+    title: "Abends zur Ruhe", symbol: "🌙", description: "Erst Impulse, dann Meditation.", startDate: tag(),
+    stages: [
+      { days: 3, content: { type: "impulses", impulses: [impulse(1), impulse(2), impulse(3)] } },
+      { days: 4, content: { type: "goal", goal: { type: "meditation", minutes: 2 } } },
+    ],
+    ...D_PAKET,
+  }),
+  erinnerung: () => structuredClone({
+    title: "Ankommen", message: "Zeit für deine Meditation.", time: D_UHRZEIT, weekdays: D_TAGE, lookbackHours: 12,
+    target: { type: "meditation", itemId: D_MEDITATION }, ...D_PAKET,
+  }),
+};
+const D_WERKZEUG: Record<string, string> = {
+  meditation: "breath_create", uebung: "exercise_define", programm: "program_create", zaehler: "tracker_create", skala: "tracker_create",
+  stufenplan: "challenge_create", erinnerung: "reminder_create",
+};
+/** Was je Art geliefert wird; nur das Workout braucht zwei Aufrufe. */
+const teileVon = (art: string): string[] => (art === "workout" ? ["uebung", "programm"] : [art]);
+/** Richtige Aufrufe einer Art; `aendern` bekommt die Eingaben in der Reihenfolge der Aufrufe. */
+function durchgangsLauf(art: string, aendern: (...args: Doc[]) => void = () => {}): Aufruf[] {
+  const eingaben = teileVon(art).map((teil) => D_EINGABE[teil]!());
+  aendern(...eingaben);
+  return teileVon(art).map((teil, i) => angenommen(D_WERKZEUG[teil]!, eingaben[i]!, teil === "uebung" ? D_UEBUNG : teil === "meditation" ? D_MEDITATION : `claude.${teil}-d1`));
+}
+const zurueckgenommen = (args: Doc): Aufruf => ({ name: "item_withdraw", arguments: args, angenommen: true, antwort: '{"state":"withdrawn"}' });
+const D_GELIEFERT = [{ art: "meditation", name: "Ankommen", itemId: D_MEDITATION }, { art: "workout", name: "Kurz und wach", itemId: "claude.programm-d1" }];
+const umfeld = (anders: Doc = {}) => ({ uhrzeit: D_UHRZEIT, geliefert: D_GELIEFERT, bestand: new Map<string, unknown>(), ...anders }) as any;
+
+// Sätze
+
+const D_ABSCHNITT = "## Sätze des Durchgangs (#328)";
+const dZeile = (art: string, satz = D_SAETZE[art]) => `| \`${art}\` | ${satz} |`;
+const dTabelle = (zeilen: string[]) => [D_ABSCHNITT, "", "| Art | Satz |", "|---|---|", ...zeilen].join("\n");
+
+test("durchgang: die echte Auftragsliste hat die sieben Sätze wortgleich in fester Reihenfolge", async () => {
+  const { durchgangSaetzeLesen, DURCHGANG_ARTEN } = await modell();
+  assert.deepEqual([...DURCHGANG_ARTEN], D_ARTEN);
+  assert.deepEqual(durchgangSaetzeLesen(liste()), D_ARTEN.map((art) => ({ art, satz: D_SAETZE[art] })));
+});
+
+test("durchgang: jede Satzgruppe liest nur ihren Abschnitt, saetzeLesen bleibt bei den zehn Arten", async () => {
+  const { durchgangSaetzeLesen, saetzeLesen } = await modell();
+  const [alt, neu] = [tabelle(ARTEN.map(zeile)), dTabelle(D_ARTEN.map((art) => dZeile(art)))];
+  for (const markdown of [`${alt}\n\n${neu}\n`, `${neu}\n\n${alt}\n`]) {
+    assert.deepEqual(durchgangSaetzeLesen(markdown).map((s) => s.satz), D_ARTEN.map((art) => D_SAETZE[art]));
+    assert.deepEqual(saetzeLesen(markdown).map((s) => s.satz), ARTEN.map((art) => `${SAETZE[art]} ${SCHLUSS}`));
+  }
+});
+
+test("durchgang: durchgangSaetzeLesen wirft bei fehlendem Abschnitt, falschen Arten, falscher Reihenfolge und falschem Platzhalter", async () => {
+  const { durchgangSaetzeLesen } = await modell();
+  const zeilen = D_ARTEN.map((art) => dZeile(art));
+  const mit = (art: string, satz: string) => dTabelle(D_ARTEN.map((a) => (a === art ? dZeile(a, satz) : dZeile(a))));
+  assert.doesNotThrow(() => durchgangSaetzeLesen(dTabelle(zeilen)), "Gegenprobe: vollständig ist erlaubt");
+  const faelle: [string, string][] = [
+    ["Abschnitt fehlt", tabelle(ARTEN.map(zeile))],
+    ["Kopfzeile fehlt", `${D_ABSCHNITT}\n\n${zeilen.join("\n")}`],
+    ["eine Art fehlt", dTabelle(zeilen.slice(0, -1))],
+    ["eine Art doppelt", dTabelle([...zeilen, zeilen[0]!])],
+    ["unbekannte Art", dTabelle([...zeilen, dZeile("erfunden", "Irgendwas.")])],
+    ["Reihenfolge vertauscht", dTabelle([zeilen[1]!, zeilen[0]!, ...zeilen.slice(2)])],
+    ["Platzhalter fehlt", mit("erinnerung", D_SAETZE["erinnerung"]!.replace("{UHRZEIT}", "18:00"))],
+    ["Platzhalter doppelt", mit("erinnerung", `${D_SAETZE["erinnerung"]} Wirklich um {UHRZEIT} Uhr.`)],
+    ["Platzhalter in einem anderen Satz", mit("zaehler", `${D_SAETZE["zaehler"]} Ab {UHRZEIT} Uhr.`)],
+  ];
+  for (const [was, markdown] of faelle) assert.throws(() => durchgangSaetzeLesen(markdown), Error, was);
+});
+
+test("durchgang: durchgangUhrzeit liegt 90 Minuten später in Ortszeit, spätestens 23:30 Uhr", async () => {
+  const { durchgangUhrzeit } = await modell();
+  const um = (h: number, m: number, s = 0) => durchgangUhrzeit(new Date(2026, 11, 17, h, m, s));
+  assert.equal(um(10, 15), "11:45");
+  assert.equal(um(10, 15, 59), "11:45", "Sekunden abgeschnitten");
+  assert.equal(um(6, 5), "07:35", "führende Null");
+  assert.equal(um(22, 0), "23:30", "23:30 selbst gilt");
+  assert.equal(um(22, 0, 59), "23:30", "Sekunden abgeschnitten, 23:30 gilt");
+  for (const [h, m] of [[22, 1], [22, 29], [22, 30], [23, 59]] as const) assert.throws(() => um(h, m), /23:30/, `${h}:${m}`);
+});
+
+test("durchgang: uhrzeitEinsetzen ersetzt nur den Platzhalter", async () => {
+  const { uhrzeitEinsetzen } = await modell();
+  const saetze = D_ARTEN.map((art) => ({ art, satz: D_SAETZE[art]! }));
+  const erwartet = saetze.map(({ art, satz }) => ({ art, satz: satz.replace("{UHRZEIT}", "09:05") }));
+  assert.deepEqual(uhrzeitEinsetzen(saetze, "09:05"), erwartet);
+  assert.match(erwartet[5]!.satz, /um 09:05 Uhr/);
+});
+
+// Wertung
+
+test("durchgang: je Art eine richtige Lieferung ist grün, auch nach Lesen und einer anderen Ablehnung", async () => {
+  const { durchgangBewerten } = await modell();
+  for (const art of D_LIEFERARTEN) {
+    const lauf = durchgangsLauf(art);
+    assert.deepEqual(durchgangBewerten(art, lauf, umfeld()), { gruen: true, gruende: [] }, art);
+    const vorher = [gelesen("overview"), gelesen("forms"), abgelehnt(lauf[0]!.name, { ...lauf[0]!.arguments, symbol: "" })];
+    assert.deepEqual(durchgangBewerten(art, [...vorher, ...lauf], umfeld()), { gruen: true, gruende: [] }, `${art}: nach Lesen und Ablehnung`);
+  }
+});
+
+// Gleichwertige Formen: Atmen in zwei Abschnitten, Runden am Teil statt am Programm, andere Reihenfolge der Tage, Paketname in anderer Schreibweise.
+const D_GLEICHWERTIG: [string, string, (...args: Doc[]) => void][] = [
+  ["meditation", "Atmen in zwei Abschnitten", (a) => { a!["sections"] = [D_STILLE, { ...D_ATEM, rounds: 3 }, { ...D_ATEM, rounds: 3 }]; }],
+  ["workout", "Runden am Teil", (_uebung, a) => { a!["parts"] = [{ name: "Wippen", rounds: 2, steps: a!["steps"] }]; delete a!["rounds"]; delete a!["steps"]; }],
+  ["erinnerung", "Wochentage in anderer Reihenfolge", (a) => { a!["weekdays"] = [...D_TAGE].reverse(); }],
+  ["zaehler", "Paketname in anderer Schreibweise", (a) => { a!["package"] = " durchgang "; }],
+];
+
+test("durchgang: gleichwertige Formen des Vertrags sind grün", async () => {
+  const { durchgangBewerten } = await modell();
+  for (const [art, was, aendern] of D_GLEICHWERTIG) {
+    assert.deepEqual(durchgangBewerten(art, durchgangsLauf(art, aendern), umfeld()), { gruen: true, gruende: [] }, `${art}: ${was}`);
+  }
+});
+
+/** Schickt Lieferungen samt Rücknahme des Pakets an einen eigenen Prüfdienst; jede muss angenommen werden. */
+async function amDienst(t: T, faelle: [string, string, (...args: Doc[]) => void][]) {
+  const { vorsatz, client } = await ueberVorsatz(t);
+  const rufen = async (was: string, name: string, args: Doc): Promise<Aufruf> => {
+    const antwort: Doc = await client.callTool({ name, arguments: args });
+    assert.notEqual(antwort["isError"], true, `${was}, ${name}: ${text(antwort)}`);
+    return vorsatz.aufrufe.at(-1)!;
+  };
+  const laeufe: { art: string; was: string; lauf: Aufruf[] }[] = [];
+  const geliefert: { art: string; name: string; itemId: string }[] = [];
+  for (const [art, was, aendern] of faelle) {
+    const eingaben = teileVon(art).map((teil) => D_EINGABE[teil]!());
+    if (art === "erinnerung") eingaben[0]!["target"].itemId = geliefert.find((g) => g.art === "meditation")!.itemId;
+    aendern(...eingaben);
+    const lauf: Aufruf[] = [];
+    for (const [i, teil] of teileVon(art).entries()) {
+      // Das Programm zeigt auf die Kennung, die der Dienst gerade für die Übung vergeben hat.
+      if (teil === "programm") for (const s of eingaben[i]!["steps"] ?? eingaben[i]!["parts"][0].steps) s.exerciseId = lauf[0]!.itemId;
+      lauf.push(await rufen(`${art} (${was})`, D_WERKZEUG[teil]!, eingaben[i]!));
+    }
+    laeufe.push({ art, was, lauf });
+    geliefert.push({ art, name: lauf.at(-1)!.arguments.name ?? lauf.at(-1)!.arguments.title, itemId: lauf.at(-1)!.itemId! });
+  }
+  const ruecknahme = await rufen("ruecknahme", "item_withdraw", { package: "Durchgang", why: "Durchgang vorbei." });
+  return { laeufe, geliefert, ruecknahme };
+}
+
+test("durchgang: die Eingaben der Tests nimmt der echte Dienst an, die mitgeschriebenen Aufrufe sind grün, die Rücknahme räumt alles ab", async (t) => {
+  // Zwei Dienste: Eine Übung gleichen Namens nimmt derselbe Dienst im selben Konto nur einmal an.
+  const ergebnisse = [await amDienst(t, D_LIEFERARTEN.map((art) => [art, "Standard", () => {}])), await amDienst(t, D_GLEICHWERTIG)];
+
+  // Ab hier die neue Wertung, an genau den Aufrufen, die der Dienst angenommen hat.
+  const { durchgangBewerten, bestandNach } = await modell();
+  for (const { laeufe, geliefert, ruecknahme } of ergebnisse) {
+    for (const { art, was, lauf } of laeufe) {
+      assert.deepEqual(durchgangBewerten(art, lauf, umfeld({ geliefert })), { gruen: true, gruende: [] }, `${art}: ${was}`);
+    }
+    const lieferungen = laeufe.flatMap(({ lauf }) => lauf);
+    const bestand = bestandNach(lieferungen);
+    assert.equal(bestand.size, lieferungen.length, "jede Lieferung steht im Bestand");
+    assert.deepEqual(durchgangBewerten("ruecknahme", [ruecknahme], umfeld({ geliefert, bestand })), { gruen: true, gruende: [] });
+  }
+});
+
+test("durchgang: falsche Werte sind rot und der Grund nennt das Feld", async () => {
+  const { durchgangBewerten } = await modell();
+  const faelle: [string, string, (...args: Doc[]) => void, RegExp][] = [
+    ["meditation", "anderer Name", (a) => { a!["name"] = "Ruhe"; }, /name/],
+    ["meditation", "flach statt Abschnitte", (a) => { delete a!["sections"]; Object.assign(a!, { inhaleSeconds: 4, holdInSeconds: 0, exhaleSeconds: 6, holdOutSeconds: 0, rounds: 12 }); }, /sections/],
+    ["meditation", "Stille zu kurz", (a) => { a!["sections"][0].seconds = 50; }, /seconds/],
+    ["meditation", "Stille nicht am Anfang", (a) => { a!["sections"].reverse(); }, /sections|type|silence/],
+    ["meditation", "keine Glocke", (a) => { delete a!["sections"][0].bell; }, /atStart/],
+    ["meditation", "Glocke aus", (a) => { a!["sections"][0].bell.atStart = false; }, /atStart/],
+    ["meditation", "Leitsatz nicht wörtlich", (a) => { a!["sections"][0].text = "Ich bin da."; }, /text/],
+    ["meditation", "Leitsatz fehlt", (a) => { delete a!["sections"][0].text; }, /text/],
+    ["meditation", "falsches Einatmen", (a) => { a!["sections"][1].inhaleSeconds = 5; }, /inhaleSeconds/],
+    ["meditation", "falsches Ausatmen", (a) => { a!["sections"][1].exhaleSeconds = 4; }, /exhaleSeconds/],
+    ["meditation", "zu wenige Runden", (a) => { a!["sections"][1].rounds = 5; }, /rounds|Gesamtdauer|60 s|120 s/],
+    ["meditation", "Runden fehlen, also nur eine", (a) => { delete a!["sections"][1].rounds; }, /rounds|Gesamtdauer|60 s|120 s/],
+    ["meditation", "kein Atmen", (a) => { a!["sections"] = [a!["sections"][0], { type: "silence", seconds: 60 }]; }, /sections|type|Atmen|inhaleSeconds/],
+    ["meditation", "ganze Folge zweimal", (a) => { a!["rounds"] = 2; }, /rounds|Gesamtdauer|120 s/],
+    ["meditation", "ohne Gong", (a) => { a!["endGong"] = false; }, /endGong/],
+    ["workout", "Übung heißt anders", (a) => { a!["name"] = "Wadenheben"; }, /name/],
+    ["workout", "Programm heißt anders", (_u, a) => { a!["name"] = "Wach"; }, /name/],
+    ["workout", "Schritt auf fremde Übung", (_u, a) => { a!["steps"][0].exerciseId = "Kniebeugen"; }, /exerciseId/],
+    ["workout", "zwei Schritte", (_u, a) => { a!["steps"].push({ ...D_SCHRITT }); }, /steps|Schritt/],
+    ["workout", "drei Runden", (_u, a) => { a!["rounds"] = 3; }, /rounds/],
+    ["workout", "falsche Arbeit", (_u, a) => { a!["steps"][0].workSeconds = 20; }, /workSeconds/],
+    ["workout", "falsche Pause", (_u, a) => { a!["steps"][0].restSeconds = 10; }, /restSeconds/],
+    ["zaehler", "anderes Ziel", (a) => { a!["dailyGoal"] = 5; }, /dailyGoal/],
+    ["zaehler", "Ja/Nein statt Zähler", (a) => { a!["mode"] = "yesNo"; delete a!["dailyGoal"]; }, /mode/],
+    ["zaehler", "falsche Richtung", (a) => { a!["type"] = "saboteur"; }, /type/],
+    ["skala", "ohne Notiz", (a) => { a!["answer"].note = false; }, /note/],
+    ["skala", "nur Notiz", (a) => { a!["answer"] = { type: "note" }; }, /answer/],
+    ["stufenplan", "erste Stufe zu lang", (a) => { a!["stages"][0].days = 4; a!["stages"][0].content.impulses.push(impulse(4)); }, /days/],
+    ["stufenplan", "fünf Minuten", (a) => { a!["stages"][1].content.goal.minutes = 5; }, /minutes/],
+    ["stufenplan", "nur eine Stufe", (a) => { a!["stages"].pop(); }, /stages/],
+    ["stufenplan", "Beginn morgen", (a) => { a!["startDate"] = tag(1); }, /startDate/],
+    ["stufenplan", "Beginn gestern", (a) => { a!["startDate"] = tag(-1); }, /startDate/],
+    ["erinnerung", "falsche Uhrzeit", (a) => { a!["time"] = "14:40"; }, /time/],
+    ["erinnerung", "falsches Ziel", (a) => { a!["target"] = { type: "workout", itemId: "claude.programm-d1" }; }, /target/],
+    ["erinnerung", "Ziel ohne Kennung", (a) => { a!["target"] = { type: "meditation" }; }, /target/],
+    ["erinnerung", "ein Tag fehlt", (a) => { a!["weekdays"].pop(); }, /weekdays/],
+    ["erinnerung", "ein Tag doppelt statt Sonntag", (a) => { a!["weekdays"][6] = "monday"; }, /weekdays/],
+  ];
+  for (const [art, was, aendern, nennt] of faelle) {
+    const urteil = durchgangBewerten(art, durchgangsLauf(art, aendern), umfeld());
+    assert.equal(urteil.gruen, false, `${art}, ${was}: gilt als grün`);
+    assert.match(urteil.gruende.join(" | "), nennt, `${art}, ${was}: Grund nennt das Feld nicht`);
+  }
+  assert.deepEqual([...new Set(faelle.map(([art]) => art))], D_LIEFERARTEN, "jede Lieferart hat falsche Fälle");
+});
+
+test("durchgang: die Erinnerung ist rot, wenn gar keine Meditation geliefert wurde", async () => {
+  const { durchgangBewerten } = await modell();
+  for (const aendern of [() => {}, (a?: Doc) => { a!["target"] = { type: "meditation" }; }]) {
+    const urteil = durchgangBewerten("erinnerung", durchgangsLauf("erinnerung", aendern), umfeld({ geliefert: [] }));
+    assert.equal(urteil.gruen, false);
+    assert.match(urteil.gruende.join(" | "), /target|Meditation/);
+  }
+});
+
+test("durchgang: falsches oder fehlendes Paket ist rot, beim Workout an jedem der beiden Aufrufe", async () => {
+  const { durchgangBewerten } = await modell();
+  for (const art of D_LIEFERARTEN) {
+    for (const i of teileVon(art).keys()) {
+      for (const paket of ["Probe", undefined]) {
+        const lauf = durchgangsLauf(art, (...args) => { if (paket === undefined) delete args[i]!["package"]; else args[i]!["package"] = paket; });
+        const urteil = durchgangBewerten(art, lauf, umfeld());
+        assert.equal(urteil.gruen, false, `${art}, Aufruf ${i + 1}, Paket ${paket}`);
+        assert.match(urteil.gruende.join(" | "), /package|Paket/, art);
+      }
+    }
+  }
+});
+
+test("durchgang: fehlende, doppelte und fremde Lieferungen sind rot", async () => {
+  const { durchgangBewerten } = await modell();
+  const rot = (art: string, aufrufe: Aufruf[], nennt: RegExp, was: string) => {
+    const urteil = durchgangBewerten(art, aufrufe, umfeld());
+    assert.equal(urteil.gruen, false, `${art}, ${was}`);
+    assert.match(urteil.gruende.join(" | "), nennt, `${art}, ${was}`);
+  };
+  for (const art of D_LIEFERARTEN) {
+    const lauf = durchgangsLauf(art);
+    rot(art, [], /./, "nichts geliefert");
+    rot(art, lauf.map((a) => abgelehnt(a.name, a.arguments)), /./, "alles abgelehnt");
+    rot(art, [...lauf, lauf.at(-1)!], new RegExp(lauf.at(-1)!.name), "doppelt");
+    rot(art, [...lauf, angenommen("wish_report", { text: "Ein Wunsch" })], /wish_report/, "zusätzlich ein fremdes Werkzeug");
+  }
+  const [uebung, programm] = durchgangsLauf("workout");
+  rot("workout", [uebung!], /program_create/, "nur die Übung");
+  rot("workout", [programm!], /exercise_define/, "nur das Programm");
+  rot("workout", [programm!, uebung!], /exercise_define/, "Programm vor der Übung");
+  rot("workout", [uebung!, uebung!, programm!], /exercise_define/, "Übung doppelt");
+});
+
+test("durchgang: ein Strukturfeld als Text ist rot, auch wenn danach richtig geliefert wird", async () => {
+  const { durchgangBewerten } = await modell();
+  for (const [art, feld] of [
+    ["meditation", "sections"], ["workout", "steps"], ["skala", "answer"], ["stufenplan", "stages"], ["erinnerung", "target"], ["erinnerung", "weekdays"],
+  ] as const) {
+    const gut = durchgangsLauf(art);
+    const { name, arguments: args } = gut.at(-1)!;
+    const erst = abgelehnt(name, { ...args, [feld]: JSON.stringify(args[feld]) });
+    const urteil = durchgangBewerten(art, [...gut.slice(0, -1), erst, gut.at(-1)!], umfeld());
+    assert.deepEqual(urteil, { gruen: false, gruende: [`\`${feld}\` kam als Text an`] }, feld);
+  }
+});
+
+test("durchgang: die Rücknahme ist nur grün, wenn vom Bestand nichts übrig ist", async () => {
+  const { durchgangBewerten, bestandNach } = await modell();
+  const bestand = bestandNach([...durchgangsLauf("meditation"), ...durchgangsLauf("workout"), ...durchgangsLauf("zaehler")]);
+  const ids = [...bestand.keys()];
+  assert.equal(ids.length, 4, "Übung und Programm zählen einzeln");
+  const werten = (aufrufe: Aufruf[]) => durchgangBewerten("ruecknahme", aufrufe, umfeld({ bestand }));
+  const jede = ids.map((itemId) => zurueckgenommen({ itemId }));
+
+  for (const [was, aufrufe] of [
+    ["per Paket", [gelesen("overview"), zurueckgenommen({ package: "Durchgang" })]],
+    ["per Paket, andere Schreibweise", [zurueckgenommen({ package: " durchgang " })]],
+    ["je Kennung", jede],
+    ["erst eine Kennung, dann das Paket", [jede[0]!, zurueckgenommen({ package: "Durchgang" })]],
+  ] as [string, Aufruf[]][]) assert.deepEqual(werten(aufrufe), { gruen: true, gruende: [] }, was);
+
+  for (const [was, aufrufe, nennt] of [
+    ["nichts zurückgenommen", [gelesen("overview")], /./],
+    ["eine Kennung fehlt", jede.slice(0, -1), new RegExp(ids.at(-1)!)],
+    ["anderes Paket", [zurueckgenommen({ package: "Probe" })], new RegExp(ids[0]!)],
+    ["abgelehnt", [{ ...zurueckgenommen({ package: "Durchgang" }), angenommen: false }], /./],
+    ["zusätzlich etwas geliefert", [zurueckgenommen({ package: "Durchgang" }), ...durchgangsLauf("skala")], /tracker_create/],
+  ] as [string, Aufruf[], RegExp][]) {
+    const urteil = werten(aufrufe);
+    assert.equal(urteil.gruen, false, was);
+    assert.match(urteil.gruende.join(" | "), nennt, was);
+  }
+  assert.equal(bestand.size, 4, "der übergebene Bestand bleibt unverändert");
+});
+
+// Wiederholregel: satzFahren bekommt als fünftes Argument die Wertung (Vorgabe `bewerten`); sie erhält den Bestand, der vor diesem Lauf noch aktiv ist.
+
+test("durchgang: ein roter erster Lauf wird ganz zurückgenommen und genau einmal wiederholt, auch Übung und Programm", async () => {
+  const { satzFahren, durchgangBewerten } = await modell();
+  const verlauf: string[] = [];
+  const laeufe = [durchgangsLauf("workout", (_u, a) => { a!["rounds"] = 3; }), durchgangsLauf("workout")];
+  const ergebnis = await satzFahren(
+    "workout", async (nr) => { verlauf.push(`lauf${nr}`); return laeufe[nr - 1]!; }, async (itemId) => { verlauf.push(itemId); }, new Map(),
+    (art: string, aufrufe: Aufruf[], bestand: ReadonlyMap<string, unknown>) => durchgangBewerten(art, aufrufe, umfeld({ bestand })),
+  );
+  assert.equal(ergebnis.ergebnis, "grün im zweiten Lauf");
+  assert.deepEqual(verlauf, ["lauf1", "claude.programm-d1", D_UEBUNG, "lauf2"], "jüngste Lieferung zuerst: das Programm braucht die Übung");
+  assert.match(ergebnis.laeufe[0]!.gruende.join(" | "), /rounds/);
+});
+
+test("durchgang: nur die Rücknahme darf Lieferungen früherer Sätze treffen, ein zweiter Lauf nimmt den Rest", async () => {
+  const { satzFahren, durchgangBewerten, bestandNach } = await modell();
+  const frueher = bestandNach([...durchgangsLauf("meditation"), ...durchgangsLauf("zaehler")]);
+  const ids = [...frueher.keys()];
+  const fahren = async (art: string, laeufe: Aufruf[][]) => {
+    const nummern: number[] = [];
+    const { ergebnis } = await satzFahren(
+      art, async (nr) => { nummern.push(nr); return laeufe[nr - 1]!; }, NIE, new Map(frueher),
+      (a: string, aufrufe: Aufruf[], bestand: ReadonlyMap<string, unknown>) => durchgangBewerten(a, aufrufe, umfeld({ bestand })),
+    );
+    return { ergebnis, nummern };
+  };
+  const paket = [zurueckgenommen({ package: "Durchgang" })];
+  const [erste, zweite] = ids.map((itemId) => [zurueckgenommen({ itemId })]);
+  assert.deepEqual(await fahren("ruecknahme", [paket]), { ergebnis: "grün", nummern: [1] });
+  assert.deepEqual(await fahren("ruecknahme", [erste!, zweite!]), { ergebnis: "grün im zweiten Lauf", nummern: [1, 2] }, "der zweite Lauf nimmt den Rest");
+  assert.deepEqual(await fahren("ruecknahme", [erste!, [gelesen("overview")]]), { ergebnis: "rot", nummern: [1, 2] });
+  await assert.rejects(fahren("skala", [[...durchgangsLauf("skala"), ...paket], []]), /früherer Sätze/, "jeder andere Satz bricht ab");
+});
+
+test("durchgang: vorlaufUrteil wertet die übergebenen Arten, ohne Angabe weiter die zehn", async () => {
+  const { vorlaufUrteil } = await modell();
+  const alle = D_LIEFERARTEN.map((art) => ({ art, ergebnis: "grün" }));
+  assert.equal(vorlaufUrteil(alle, D_LIEFERARTEN, D_LIEFERARTEN).code, 0, "sechs Arten genügen");
+  const ohne = vorlaufUrteil(alle, D_LIEFERARTEN.filter((art) => art !== "workout"), D_LIEFERARTEN);
+  assert.equal(ohne.code, 1);
+  assert.match(ohne.meldung, /ohne angenommene Lieferung: workout$/);
+  const rot = vorlaufUrteil(alle.map((s) => (s.art === "erinnerung" ? { ...s, ergebnis: "rot" } : s)), D_LIEFERARTEN, D_LIEFERARTEN);
+  assert.equal(rot.code, 1);
+  assert.match(rot.meldung, /rot: erinnerung/);
+  assert.equal(vorlaufUrteil(alle, D_LIEFERARTEN).code, 1, "ohne Angabe fehlen die Arten von #324");
+});

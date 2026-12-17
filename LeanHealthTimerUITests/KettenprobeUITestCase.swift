@@ -750,9 +750,9 @@ extension KettenprobeUITestCase {
 
     /// Wartet, bis das Training zu und die Karte wieder bedienbar ist. Quittiert nur, was nach dem Ende kommt (Hinweis „nicht in
     /// Health gespeichert" oder Anstrengungsblatt), und tippt nie auf „Schliessen".
-    func warteBisGeschlossen(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+    func warteBisGeschlossen(_ name: String, frist: TimeInterval = 60, file: StaticString = #filePath, line: UInt = #line) {
         let ueberspringen = app.meditationElement("workout.effort.skip"), start = karte(name, "start")
-        let ende = Date().addingTimeInterval(60)
+        let ende = Date().addingTimeInterval(frist)
         while Date() < ende {
             if !training("close").exists, start.exists, start.isHittable { return }
             if ueberspringen.exists, ueberspringen.isHittable { ueberspringen.tap() } else { app.acknowledgeWriteFailedAlertIfAny() }
