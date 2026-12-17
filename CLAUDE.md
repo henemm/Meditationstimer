@@ -216,8 +216,8 @@ Entwickler-Werkzeug, kein Teil der App.
 
 `Scripts/testflight-upload.sh` archiviert "Lean Health Timer" (Release) und lädt den Build mit
 `Scripts/ExportOptions-testflight.plist` zu TestFlight hoch (#207). Voraussetzung: in Xcode angemeldetes
-Apple-Konto (Cloud-Signierung); ohne Konto bricht es mit „No Accounts“ ab. Stand 2026-12-05: Build-Nummer 5
-vorbereitet, noch nicht hochgeladen. Statische Prüfung: `Tests/release/test-testflight-config.sh`.
+Apple-Konto (Cloud-Signierung); ohne Konto bricht es mit „No Accounts“ ab. Aus einer Hintergrund-Shell (herdr, SSH) das
+Hochladen als LaunchAgent in der Anmeldesitzung starten (#297). Statische Prüfung: `Tests/release/test-testflight-config.sh`.
 
 `Scripts/probe-auftraege.sh` fährt die lokale Probe im Betrieb (#241): leeres Wegwerf-Postgres plus Prüfdienst
 (nur 127.0.0.1, erfundenes Testkonto), je Satz aus `DOCS/probe/auftragsliste.md` ein Werkzeugaufruf, Ergebnis im

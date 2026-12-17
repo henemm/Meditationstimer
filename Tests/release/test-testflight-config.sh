@@ -9,7 +9,7 @@ INFO="Meditationstimer-iOS-Info.plist"
 EXPORT="Scripts/ExportOptions-testflight.plist"
 UPLOAD="Scripts/testflight-upload.sh"
 PB=/usr/libexec/PlistBuddy
-EXPECTED_BUILD=5
+EXPECTED_BUILD=6
 PASS=0; FAIL=0
 
 check() { # check <name> <bedingung-ergebnis 0/1> <detail>
