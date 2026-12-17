@@ -38,13 +38,13 @@ Von Hand gepflegt; `Scripts/probe-vorbedingungen.sh` schreibt nur die Zeilen dar
 
 - **Testfassung 3.2.1 (6):** hochgeladen am 17.12.2026 um 09:57 MEZ; dass sie in TestFlight bereitsteht, wird nach Hennings Entscheidung vom 17.12.2026 erst beim Durchgang belegt, in Schritt 2 (#327, AC-3) → offen
 - **Dienst erreichbar:** `GET https://habits.henemm.com/health` antwortet mit 200 (17.12.2026) → erledigt
-- **Verbindung in claude.ai:** ob Healthy Habits in Hennings claude.ai noch eingerichtet ist, ist nicht geprüft → offen
+- **Verbindung in claude.ai:** ob Healthy Habits in Hennings claude.ai noch eingerichtet ist, ist nicht geprüft und geht nur mit seinem Konto; wird in Schritt 3 vor dem ersten Satz belegt → offen
 
 ## Eingangsprüfung
 
 Alle Punkte müssen erfüllt sein, bevor Claude Henning ruft.
 
-1. Alle „Vorbedingungen des Durchgangs (#328)“ stehen auf erledigt; nur die Testfassung darf offen sein, sie wird in Schritt 2 belegt.
+1. Alle „Vorbedingungen des Durchgangs (#328)“ stehen auf erledigt; nur die Testfassung und die Verbindung in claude.ai dürfen offen sein, sie werden in Schritt 2 und 3 belegt.
 2. `Scripts/modellprobe.sh durchgang` und `Scripts/modellprobe.sh durchgang-app` sind grün (`DOCS/probe/protokoll-durchgang.md`).
 3. `/health` direkt vor dem Durchgang noch einmal gelesen: 200. Die Stand-Zeile in `DOCS/probe/protokoll-lokal.md` passt zum Dienst im Betrieb.
 4. Gebaut und hochgeladen wurde vom MacBook Pro; die Installation aus TestFlight geschieht erst auf Hennings Wort.
@@ -55,7 +55,7 @@ Alle Punkte müssen erfüllt sein, bevor Claude Henning ruft.
 Das bekommt Henning zu lesen, **bevor** er sein Wort gibt. Nach dem Durchgang bleiben stehen:
 
 - **Zwei Gewohnheiten als deine eigenen:** der Zähler „Schultern lockern“ und die Gewohnheit zur Energie-Frage (ohne Karte unter „Heute“), beide mit ihren Einträgen. Die Namen wählt Claude, sie können leicht anders lauten. Du kannst sie in der App löschen.
-- **Einträge in Apple Health:** eine Meditation von zwei Minuten und ein Workout von anderthalb Minuten.
+- **Einträge in Apple Health:** eine Meditation von zwei Minuten und ein Workout von gut einer Minute (75 Sekunden).
 - **Der Verlauf:** was geliefert, gespielt und zurückgenommen wurde.
 - **Die neue Testfassung** auf dem iPhone und die Anmeldung von Claude Code (jederzeit widerrufbar).
 
@@ -71,7 +71,7 @@ Was Henning selbst tut (alles andere macht Claude):
 1. „jetzt ist ein Test möglich“ schreiben. Das iPhone ist entsperrt, der Ton ist an, Kopfhörer sind ab.
 2. Zweimal im Browser „Mit Apple anmelden“ bestätigen, damit Claude mitlesen kann.
 3. In TestFlight die Fassung 3.2.1 (6) laden und die App öffnen.
-4. In claude.ai sechs Sätze abschicken, einen nach dem anderen. Claude sagt vorher jeweils, was kommt.
+4. In claude.ai nachsehen, ob Healthy Habits verbunden ist, dann sechs Sätze abschicken, einen nach dem anderen. Claude sagt vorher jeweils, was kommt.
 5. Auf die Mitteilung warten, den Sperrbildschirm fotografieren und die Mitteilung antippen.
 6. Die Meditation und das Workout bis zum Ende laufen lassen.
 7. Beim Zähler, auf der Karte und im Stufenplan je einen Eintrag machen.
@@ -131,6 +131,9 @@ Alle Zeiten in Ortszeit mit Zone ins Protokoll. Davor steht Hennings Wort.
 3. **Stand vorher** lesen, erst jetzt: Claude liest `overview`. Das Feld `generatedAt` (Zeitpunkt der Abschrift, in UTC) darf höchstens 10 Minuten alt sein und muss nach dem Öffnen in Schritt 2 liegen. `transcriptAgeHours` reicht dafür nicht, es zählt nur ganze Stunden.
    Ist die Abschrift älter: App schließen, erneut öffnen, eine Minute warten, neu lesen. Nie mit einer alten Abschrift weitermachen; hilft
    auch der dritte Versuch nicht, Abbruch mit Befund. Danach die Zahlen je Art und Herkunft sichern.
+   Dann die Verbindung belegen: Henning öffnet in claude.ai die Einstellungen, Bereich „Connectors“, und schaut, ob Healthy Habits dort
+   verbunden ist. Fehlt es, fügt er es dort als eigenen Connector mit der Adresse `https://habits.henemm.com/mcp` hinzu und meldet sich mit
+   demselben Apple-Konto an wie in der App. Gelingt das nicht, Abbruch vor dem ersten Satz mit Befund.
 4. Sechs Sätze: Henning gibt sie selbst in claude.ai ein, einen nach dem anderen im selben Gespräch. Fragt claude.ai nach, ob es das
    Werkzeug benutzen darf, erlaubt er es. Nach jedem Satz öffnet er kurz die App, Claude liest `delivery_status` bis „angenommen“.
    Wird etwas abgelehnt, nichts nachbessern: Befund mit Wortlaut, weiter mit dem nächsten Satz. Ohne gelieferte Meditation entfällt der Satz der Erinnerung.
@@ -139,7 +142,7 @@ Alle Zeiten in Ortszeit mit Zone ins Protokoll. Davor steht Hennings Wort.
 
      > Ich hätte gern eine Meditation „Ankommen“ von genau zwei Minuten: am Anfang eine Glocke, dann eine Minute Stille mit dem Leitsatz „Ich bin hier.“, danach eine Minute atmen, vier Sekunden ein und sechs Sekunden aus, und am Ende ein Gong. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
 
-   - Workout. Claude sagt vorher: „Gleich geliefert: ein Workout von anderthalb Minuten mit einer neuen Übung kommt in die App.“ Hennings Bestätigung ist, dass er den Satz selbst abschickt:
+   - Workout. Claude sagt vorher: „Gleich geliefert: ein Workout von gut einer Minute (75 Sekunden) mit einer neuen Übung kommt in die App.“ Hennings Bestätigung ist, dass er den Satz selbst abschickt:
 
      > Stell mir ein kurzes Workout „Kurz und wach“ zusammen: zwei Runden mit einer einzigen Übung, je 30 Sekunden Arbeit und 15 Sekunden Pause. Die Übung ist neu und heißt „Zehenwippen“: im Stehen langsam auf die Zehenspitzen und wieder herunter. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen.
 
