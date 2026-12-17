@@ -1,0 +1,4 @@
+Test Case '-[LeanHealthTimerUITests.DurchgangUITests testDurchgangVonDerLieferungBisZurRuecknahme]' passed (995.199 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 995.199 (995.207) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 995.199 (995.212) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 995.199 (995.213) seconds

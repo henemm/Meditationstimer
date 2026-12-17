@@ -223,10 +223,12 @@ Hochladen als LaunchAgent in der Anmeldesitzung starten (#297). Statische Prüfu
 (nur 127.0.0.1, erfundenes Testkonto), je Satz aus `DOCS/probe/auftragsliste.md` ein Werkzeugaufruf, Ergebnis im
 Protokoll (Vorlage `DOCS/probe/protokoll-vorlage.md`) samt Stand-Zeile (Code, `server/`, Fingerabdruck der
 Dienstbeschreibung); nimmt und löst die rechnerweiten Sperren selbst.
-`Scripts/modellprobe.sh [dienst|gegenprobe|app]` ist die Probe ohne PO (#324): Das Modell (`claude -p` als MCP-Client) ruft
+`Scripts/modellprobe.sh [dienst|gegenprobe|app|durchgang|durchgang-app]` ist die Probe ohne PO (#324): Das Modell (`claude -p` als MCP-Client) ruft
 die Werkzeuge selbst auf, je Satz ein Lauf (Sätze in `DOCS/probe/auftragsliste.md`, Protokoll `DOCS/probe/protokoll-modell.md`).
 `dienst` und `gegenprobe` laufen ohne Simulator und Sperren; `app` übergibt an `kettenprobe.sh` mit dem Modell-Lauf als
 `KETTE_VORLAUF` und fährt `ModellGewohnheitenUITests` (allein, ohne Vorlauf, hat die Klasse nichts zu prüfen).
+`durchgang` und `durchgang-app` (#328) fahren die Sätze des Durchgangs am iPhone: `durchgang` alle sieben samt Rücknahme ohne Simulator,
+`durchgang-app` sechs als Vorlauf und danach `DurchgangUITests`; Protokoll `DOCS/probe/protokoll-durchgang.md`.
 `Scripts/probe-vorbedingungen.sh` prüft ohne Gerät und ohne Hennings Konto die Vorbedingungen des Gerätelaufs
 (Apple-Konto in Xcode, signierbares Archiv, `GET /health` im Betrieb, Anmeldung beschrieben) und schreibt das Ergebnis
 in den Abschnitt „Vorbedingungen“ von `DOCS/probe/geraetelauf.md` (#241); mit `PROBE_BAU_RECHNER` und `PROBE_BAU_QUELLE`

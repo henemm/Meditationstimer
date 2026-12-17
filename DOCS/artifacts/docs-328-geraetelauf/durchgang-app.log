@@ -1,0 +1,15 @@
+Modellprobe, Modus durchgang-app, Modell-Lauf und App über Scripts/kettenprobe.sh, Protokoll ./DOCS/probe/protokoll-durchgang.md
+Poster-Speicher 7779D7FD-5238-4F75-A18C-EAF584055370: 189432 KB, unter Grenze (1048576 KB)
+Vorlauf gegen http://127.0.0.1:64025, Protokoll DOCS/artifacts/s13-kettenprobe-230/klasse-DurchgangUITests-vorlauf.neu (nach Erfolg …-vorlauf.log)
+Kettenprobe: DurchgangUITests/ gegen http://127.0.0.1:64025, höchstens 90 Minuten, Stand: 3fe06188+lokal
+./Scripts/kettenprobe.sh: child setpgid (73217 to 73217): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (80759 to 80759): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (32974 to 32974): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (62108 to 62108): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (65782 to 65782): Operation not permitted
+./Scripts/kettenprobe.sh: child setpgid (18578 to 18578): Operation not permitted
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 619 MB → 8 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/klasse-DurchgangUITests.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/klasse-DurchgangUITests-*.log

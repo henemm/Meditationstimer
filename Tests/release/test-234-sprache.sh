@@ -53,6 +53,8 @@ FILES=(
   ClaudeFelderUITests.swift
   # #324: Modellprobe, Namen kommen aus dem Modell-Lauf
   ModellGewohnheitenUITests.swift
+  # #328: Durchgang, Namen kommen ebenfalls aus dem Modell-Lauf
+  DurchgangUITests.swift
 )
 
 # Feste Texte, die keine Sprache haben: Name des SF Symbols am Einstellungen-Knopf

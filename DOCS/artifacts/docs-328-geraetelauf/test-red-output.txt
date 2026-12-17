@@ -1,0 +1,293 @@
+# TDD RED #328
+
+$ server/scripts/test-local.sh node --test test/modellprobe.test.ts (Exit 1)
+Postgres on 127.0.0.1:57352, data in <temp>
+2026-12-17T11:02:37.370Z listening
+2026-12-17T11:02:37.388Z migrated
+✔ token: ein angemeldetes Konto bekommt ein Token, mit dem ein echter MCP-Client die Werkzeuge liest (316.462833ms)
+2026-12-17T11:02:37.460Z listening
+2026-12-17T11:02:37.474Z migrated
+✔ token: ein unbekanntes Konto bekommt 404, ein angemeldetes dagegen 200 (39.986667ms)
+2026-12-17T11:02:37.495Z listening
+2026-12-17T11:02:37.509Z migrated
+✔ token: ein bekanntes, nie angemeldetes Konto bekommt 404 (33.615417ms)
+2026-12-17T11:02:37.541Z listening
+2026-12-17T11:02:37.555Z migrated
+✔ token: POST an die Token-Route ist 405 (44.959125ms)
+2026-12-17T11:02:37.579Z listening
+2026-12-17T11:02:37.594Z migrated
+✔ vorsatz: lauscht nur auf 127.0.0.1 (49.970417ms)
+2026-12-17T11:02:37.654Z listening
+2026-12-17T11:02:37.668Z migrated
+✔ vorsatz: schreibt einen angenommenen und einen abgelehnten tools/call wörtlich mit (74.538875ms)
+2026-12-17T11:02:37.699Z listening
+2026-12-17T11:02:37.714Z migrated
+✔ vorsatz: ohneFeld kürzt nur das Feld answer von tracker_create (49.851667ms)
+2026-12-17T11:02:37.753Z listening
+2026-12-17T11:02:37.768Z migrated
+✔ vorsatz: ohne ohneFeld bleibt tools/list unverändert (48.851917ms)
+✔ schemaKuerzen: JSON und SSE, nur dieses Werkzeug und dieses Feld (0.330959ms)
+✔ bewerten: je Art eine richtige Lieferung ist grün (alle zehn) (0.51375ms)
+✔ bewerten: ein Lesewerkzeug vor der Lieferung stört nicht (0.063459ms)
+✔ bewerten: falsche Werte sind rot und der Grund nennt das Feld (alle zehn) (0.204291ms)
+✔ bewerten: keine Lieferung ist rot (0.090458ms)
+✔ bewerten: eine doppelte Lieferung ist rot (0.045958ms)
+✔ bewerten: ein falsches Werkzeug ist rot und der Grund nennt das Werkzeug (0.059ms)
+✔ bewerten: ein Objekt oder eine Liste als Text ist rot, auch wenn danach eine richtige Lieferung angenommen wird (0.219667ms)
+✔ bewerten: eine andere Ablehnung vor der Annahme bleibt grün (0.037625ms)
+✔ bewerten: eine Stufe des Plans als Text nennt ihr Feld, auch bei späterer Annahme (Gegenprüfung F005) (0.125625ms)
+✔ bewerten: ein Objekt mit length ist keine Liste (Gegenprüfung F004) (0.052625ms)
+✔ bewerten: eine Zahl als Text ist rot (Gegenprüfung F004) (0.051541ms)
+✔ satzFahren: ein grüner erster Lauf ist grün ohne Wiederholung (0.117542ms)
+✔ satzFahren: rot, dann grün heißt „grün im zweiten Lauf“, beide Läufe stehen drin, der erste ist vorher zurückgenommen (0.104917ms)
+✔ satzFahren: zweimal rot ist rot, beide Läufe bleiben, nie ein dritter Lauf (0.041208ms)
+✔ satzFahren: nimmt alle angenommenen Lieferungen des ersten Laufs zurück, auch bei doppelter Lieferung (0.048958ms)
+✔ satzFahren: was das Modell schon selbst zurückgenommen hat, wird nicht doppelt zurückgenommen (Gegenprüfung F005) (0.228166ms)
+✔ satzFahren: nimmt das Modell Lieferungen früherer Sätze zurück, bricht die Probe ab, im ersten wie im zweiten Lauf (0.325333ms)
+✔ vorlaufUrteil: 0 nur ohne roten Satz und mit einer Lieferung je Art (Gegenprüfung F001) (0.139167ms)
+✔ pruefdienstAdresse: nur 127.0.0.1 (Gegenprüfung F002) (0.134458ms)
+✔ vorlauf: eine fremde KETTE_URL endet mit 2, bevor etwas läuft (Gegenprüfung F002) (290.904042ms)
+✔ verbindungenPruefen: nur der Prüfdienst, verbunden, Werkzeuge mit Präfix (0.235375ms)
+✔ gegenprobeBestanden: nur wenn der Skala-Lauf rot ist, weil answer als Text ankam (0.101709ms)
+✔ protokollOhneGeheimnisse: Token, Heim- und Temp-Pfade verschwinden, der Rest bleibt (0.404792ms)
+✔ saetzeLesen: die echte Auftragsliste hat genau die zehn Arten mit Wortlaut samt Schlussteil (0.285667ms)
+✔ saetzeLesen: kein Satz nennt ein Werkzeug oder einen Feldnamen (0.238166ms)
+✔ saetzeLesen: liest nur den Abschnitt, die Tabelle der 14 Sätze davor und Fremdes danach bleiben außen vor (0.058833ms)
+✔ saetzeLesen: wirft bei fehlendem Abschnitt, fehlender, doppelter und unbekannter Art (0.114333ms)
+✖ durchgang: die echte Auftragsliste hat die sieben Sätze wortgleich in fester Reihenfolge (0.082166ms)
+✖ durchgang: jede Satzgruppe liest nur ihren Abschnitt, saetzeLesen bleibt bei den zehn Arten (0.073667ms)
+✖ durchgang: durchgangSaetzeLesen wirft bei fehlendem Abschnitt, falschen Arten, falscher Reihenfolge und falschem Platzhalter (0.279125ms)
+✖ durchgang: durchgangUhrzeit liegt 90 Minuten später in Ortszeit, spätestens 23:30 Uhr (0.055667ms)
+✖ durchgang: uhrzeitEinsetzen ersetzt nur den Platzhalter (0.051459ms)
+✖ durchgang: je Art eine richtige Lieferung ist grün, auch nach Lesen und einer anderen Ablehnung (0.123709ms)
+✖ durchgang: gleichwertige Formen des Vertrags sind grün (0.052875ms)
+2026-12-17T11:02:38.126Z listening
+2026-12-17T11:02:38.141Z migrated
+2026-12-17T11:02:38.193Z listening
+2026-12-17T11:02:38.209Z migrated
+✖ durchgang: die Eingaben der Tests nimmt der echte Dienst an, die mitgeschriebenen Aufrufe sind grün, die Rücknahme räumt alles ab (155.364208ms)
+✖ durchgang: falsche Werte sind rot und der Grund nennt das Feld (0.387209ms)
+✖ durchgang: die Erinnerung ist rot, wenn gar keine Meditation geliefert wurde (0.078333ms)
+✖ durchgang: falsches oder fehlendes Paket ist rot, beim Workout an jedem der beiden Aufrufe (0.079333ms)
+✖ durchgang: fehlende, doppelte und fremde Lieferungen sind rot (0.128542ms)
+✖ durchgang: ein Strukturfeld als Text ist rot, auch wenn danach richtig geliefert wird (0.083041ms)
+✖ durchgang: die Rücknahme ist nur grün, wenn vom Bestand nichts übrig ist (0.14425ms)
+✖ durchgang: ein roter erster Lauf wird ganz zurückgenommen und genau einmal wiederholt, auch Übung und Programm (0.077458ms)
+✖ durchgang: nur die Rücknahme darf Lieferungen früherer Sätze treffen, ein zweiter Lauf nimmt den Rest (0.095542ms)
+✖ durchgang: vorlaufUrteil wertet die übergebenen Arten, ohne Angabe weiter die zehn (0.191375ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 36
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1270.620625
+
+✖ failing tests:
+
+test at test/modellprobe.test.ts:679:1
+✖ durchgang: die echte Auftragsliste hat die sieben Sätze wortgleich in fester Reihenfolge (0.082166ms)
+  TypeError [Error]: DURCHGANG_ARTEN is not iterable
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:681:24)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:685:1
+✖ durchgang: jede Satzgruppe liest nur ihren Abschnitt, saetzeLesen bleibt bei den zehn Arten (0.073667ms)
+  TypeError [Error]: durchgangSaetzeLesen is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:689:22)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:694:1
+✖ durchgang: durchgangSaetzeLesen wirft bei fehlendem Abschnitt, falschen Arten, falscher Reihenfolge und falschem Platzhalter (0.279125ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception: Gegenprobe: vollständig ist erlaubt
+  Actual message: "durchgangSaetzeLesen is not a function"
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:698:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: durchgangSaetzeLesen is not a function
+        at <repo>/server/test/modellprobe.test.ts:698:29
+        at getActual (node:assert:580:5)
+        at strict.doesNotThrow (node:assert:748:32)
+        at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:698:10)
+        at async Test.run (node:internal/test_runner/test:1454:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at test/modellprobe.test.ts:713:1
+✖ durchgang: durchgangUhrzeit liegt 90 Minuten später in Ortszeit, spätestens 23:30 Uhr (0.055667ms)
+  TypeError [Error]: durchgangUhrzeit is not a function
+      at um (<repo>/server/test/modellprobe.test.ts:715:47)
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:716:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:724:1
+✖ durchgang: uhrzeitEinsetzen ersetzt nur den Platzhalter (0.051459ms)
+  TypeError [Error]: uhrzeitEinsetzen is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:728:20)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:734:1
+✖ durchgang: je Art eine richtige Lieferung ist grün, auch nach Lesen und einer anderen Ablehnung (0.123709ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:738:22)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:752:1
+✖ durchgang: gleichwertige Formen des Vertrags sind grün (0.052875ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:755:22)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:786:1
+✖ durchgang: die Eingaben der Tests nimmt der echte Dienst an, die mitgeschriebenen Aufrufe sind grün, die Rücknahme räumt alles ab (155.364208ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:794:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:803:1
+✖ durchgang: falsche Werte sind rot und der Grund nennt das Feld (0.387209ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:845:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:852:1
+✖ durchgang: die Erinnerung ist rot, wenn gar keine Meditation geliefert wurde (0.078333ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:855:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:861:1
+✖ durchgang: falsches oder fehlendes Paket ist rot, beim Workout an jedem der beiden Aufrufe (0.079333ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:867:24)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:875:1
+✖ durchgang: fehlende, doppelte und fremde Lieferungen sind rot (0.128542ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at rot (<repo>/server/test/modellprobe.test.ts:878:20)
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:884:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:896:1
+✖ durchgang: ein Strukturfeld als Text ist rot, auch wenn danach richtig geliefert wird (0.083041ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:904:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:909:1
+✖ durchgang: die Rücknahme ist nur grün, wenn vom Bestand nichts übrig ist (0.14425ms)
+  TypeError [Error]: durchgangBewerten is not a function
+      at werten (<repo>/server/test/modellprobe.test.ts:914:41)
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:922:47)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:940:1
+✖ durchgang: ein roter erster Lauf wird ganz zurückgenommen und genau einmal wiederholt, auch Übung und Programm (0.077458ms)
+  Error: Unbekannte Art: workout
+      at bewerten (<repo>/server/test/probe/modell.ts:99:35)
+      at satzFahren (<repo>/server/test/probe/modell.ts:180:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:944:20)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:953:1
+✖ durchgang: nur die Rücknahme darf Lieferungen früherer Sätze treffen, ein zweiter Lauf nimmt den Rest (0.095542ms)
+  Error: Das Modell hat in Lauf 1 Lieferungen früherer Sätze zurückgenommen: claude.ankommen-d1, claude.zaehler-d1
+      at fremdeRuecknahmePruefen (<repo>/server/test/probe/modell.ts:170:29)
+      at satzFahren (<repo>/server/test/probe/modell.ts:179:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fahren (<repo>/server/test/modellprobe.test.ts:959:26)
+      at async TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:967:20)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/modellprobe.test.ts:973:1
+✖ durchgang: vorlaufUrteil wertet die übergebenen Arten, ohne Angabe weiter die zehn (0.191375ms)
+  AssertionError [ERR_ASSERTION]: sechs Arten genügen
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (<repo>/server/test/modellprobe.test.ts:976:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+$ Tests/release/test-328-durchgang.sh (Exit 1)
+OK   Selbsttest: gültige Anleitung besteht
+OK   Selbsttest: abweichender Satz fällt auf
+OK   Selbsttest: abweichender Satz in der Auftragsliste fällt auf
+OK   Selbsttest: fehlender Satz fällt auf
+OK   Selbsttest: zusätzliches Blockzitat fällt auf
+OK   Selbsttest: fehlender Satz der Rücknahme fällt auf
+OK   Selbsttest: vertauschte Sätze fällt auf
+OK   Selbsttest: Meditation vor der Mitteilung fällt auf
+OK   Selbsttest: Stand vor dem Öffnen gelesen fällt auf
+OK   Selbsttest: Sätze nach der Mitteilung fällt auf
+OK   Selbsttest: Fingerabdruck nicht zuerst fällt auf
+OK   Selbsttest: Stand ohne Altersgrenze fällt auf
+OK   Selbsttest: fehlendes Stichwort fällt auf
+OK   Selbsttest: fehlendes Wort von Henning fällt auf
+OK   Selbsttest: fehlende Bestätigung fällt auf
+OK   Selbsttest: Vorbedingung ohne erledigt/offen fällt auf
+OK   Selbsttest: Vorbedingung mit beidem fällt auf
+OK   Selbsttest: fehlende Vorbedingung fällt auf
+OK   Selbsttest: fehlender Abschnitt der Vorbedingungen fällt auf
+FAIL AC-1: Abschnitt „## Sätze des Durchgangs (#328)“ fehlt in der Auftragsliste
+FAIL AC-1: Satz `meditation` steht 0-mal wortgleich in „## Schritte“, erwartet genau einmal
+FAIL AC-1: Satz `workout` steht 0-mal wortgleich in „## Schritte“, erwartet genau einmal
+FAIL AC-1: Satz `zaehler` steht 0-mal wortgleich in „## Schritte“, erwartet genau einmal
+FAIL AC-1: Satz `skala` steht 0-mal wortgleich in „## Schritte“, erwartet genau einmal
+FAIL AC-1: Satz `stufenplan` steht 0-mal wortgleich in „## Schritte“, erwartet genau einmal
+FAIL AC-1: Satz `erinnerung` steht 0-mal wortgleich in „## Schritte“, erwartet genau einmal
+FAIL AC-1: Satz `ruecknahme` steht 0-mal wortgleich in „## Rücknahme“, erwartet genau einmal
+FAIL AC-2: Stichwort **Fingerabdruck** in 0 Schritten, erwartet genau einer
+FAIL AC-2: Stichwort **Fassung öffnen** in 0 Schritten, erwartet genau einer
+FAIL AC-2: Stichwort **Mitteilung abwarten** in 0 Schritten, erwartet genau einer
+FAIL AC-2: Stichwort **Meditation abspielen** in 0 Schritten, erwartet genau einer
+FAIL AC-2: Stichwort **Workout abspielen** in 0 Schritten, erwartet genau einer
+FAIL AC-2: Stichwort **Einträge** in 0 Schritten, erwartet genau einer
+FAIL AC-2: Stichwort **Verlauf lesen** in 0 Schritten, erwartet genau einer
+FAIL AC-2: **Stand vorher** nennt nicht „höchstens 10 Minuten“
+FAIL AC-3: „### Vorbedingungen des Durchgangs (#328)“ fehlt unter „## Vorbedingungen“
+FAIL AC-8: modellprobe.sh kennt den Modus durchgang nicht
+FAIL AC-8: modellprobe.sh kennt den Modus durchgang-app nicht
+OK   AC-8: modellprobe.sh lehnt einen unbekannten Modus ab
+FAIL AC-8: modellprobe.sh nennt DurchgangUITests nicht
+FAIL AC-8: soll_tests für DurchgangUITests: unbekannt, erwartet 1
+OK   AC-8: App-Code, server/src/ und Contracts/ gegenüber origin/main unverändert
+21 Prüfung(en) fehlgeschlagen
