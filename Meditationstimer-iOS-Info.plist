@@ -25,6 +25,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>HHClaudeEnabled</key>
+	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSUserActivityTypes</key>
