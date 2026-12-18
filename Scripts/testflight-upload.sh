@@ -29,6 +29,11 @@ xcodebuild -project Meditationstimer.xcodeproj \
 BUILD=$("$PB" -c "Print :CFBundleVersion" "$APP_PLIST")
 VERSION=$("$PB" -c "Print :CFBundleShortVersionString" "$APP_PLIST")
 echo "==> Archiv enthält Version $VERSION (Build $BUILD)"
+CLAUDE=$("$PB" -c "Print :HHClaudeEnabled" "$APP_PLIST" 2>/dev/null || true)
+if [ "$CLAUDE" != "true" ]; then
+  echo "FEHLER: HHClaudeEnabled ist im Archiv nicht true (gefunden: '${CLAUDE:-fehlt}'); ohne den Schalter fehlt die Claude-Verbindung (#332)." >&2
+  exit 1
+fi
 
 # 3. Exportieren und hochladen (destination=upload in den ExportOptions)
 echo "==> Exportiere und lade zu App Store Connect hoch …"

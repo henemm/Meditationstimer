@@ -9,7 +9,7 @@ INFO="Meditationstimer-iOS-Info.plist"
 EXPORT="Scripts/ExportOptions-testflight.plist"
 UPLOAD="Scripts/testflight-upload.sh"
 PB=/usr/libexec/PlistBuddy
-EXPECTED_BUILD=6
+EXPECTED_BUILD=7
 PASS=0; FAIL=0
 
 check() { # check <name> <bedingung-ergebnis 0/1> <detail>
@@ -29,6 +29,11 @@ echo "$app_versions" | grep -Eq '^(3\.2\.0|3\.2\.1) $'; check "AC-1 Marketing-Ve
 # --- AC-2: Exportkonformität ---------------------------------------------------
 enc=$(plistval "$INFO" ITSAppUsesNonExemptEncryption)
 [ "$enc" = "false" ]; check "AC-2 ITSAppUsesNonExemptEncryption = false" $? "gefunden: '${enc:-fehlt}'"
+
+# --- #332: Claude-Verbindung in der fertigen Fassung -------------------------
+cl=$(plistval "$INFO" HHClaudeEnabled)
+[ "$cl" = "true" ]; check "#332 HHClaudeEnabled = true (Bool) in $INFO" $? "gefunden: '${cl:-fehlt}'"
+grep -A1 "<key>HHClaudeEnabled</key>" "$INFO" | grep -q "<true/>"; check "#332 HHClaudeEnabled ist echter Bool" $? "kein <true/>"
 
 # --- AC-3: ExportOptions -------------------------------------------------------
 if [ -f "$EXPORT" ]; then
@@ -53,6 +58,7 @@ if [ -f "$UPLOAD" ]; then
   grep -q -- " archive" "$UPLOAD"; check "AC-3 archiviert" $? "kein 'archive'"
   grep -q -- "-exportArchive" "$UPLOAD"; check "AC-3 exportiert/lädt hoch (-exportArchive)" $? "fehlt"
   grep -q -- "ExportOptions-testflight.plist" "$UPLOAD"; check "AC-3 nutzt ExportOptions-testflight.plist" $? "fehlt"
+  grep -q -- "HHClaudeEnabled" "$UPLOAD"; check "#332 Upload-Skript prüft HHClaudeEnabled im Archiv" $? "fehlt"
 else
   check "AC-3 Upload-Skript vorhanden" 1 "$UPLOAD fehlt"
 fi
