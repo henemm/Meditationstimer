@@ -1,0 +1,728 @@
+Postgres on 127.0.0.1:54391, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.zAD0llA13P
+✔ AC-1: all migrations apply once, and the account tables exist (133.760417ms)
+✔ AC-2: findOrCreate gives one account per apple_sub, also when called at the same time (43.807042ms)
+✔ AC-3: createSession hands out 43-character tokens and stores only their SHA-256 (31.878333ms)
+✔ AC-4/AC-5: resolveSession finds a valid session, refreshes it, and ends only the one session (50.790334ms)
+✔ AC-6: createSession for an unknown account is refused by the foreign key (60.164166ms)
+✔ AC-7/AC-8/AC-10: deleteAccount removes every row of the account and leaves the other one untouched (57.200125ms)
+✔ deleteAccount: zwei token-zeilen kommen als sortierte liste, konto ganz weg (39.109208ms)
+✔ deleteAccount: ohne token-zeile und unbekanntes konto (39.482833ms)
+✔ delete: rundweg mit client_id (42.201959ms)
+✔ accounts: delete nimmt oauth zeilen mit (51.658917ms)
+✔ AC-12: the account functions write nothing to the console, and an error names neither token nor apple_sub (39.853916ms)
+✔ tuer: erstes konto schliesst die tuer, vorhandenes bleibt nutzbar (40.621709ms)
+✔ tuer: gleichzeitige erstanmeldungen ergeben genau ein konto (95.818167ms)
+✔ tuer: liste entscheidet, auch ueber vorhandene konten (37.358667ms)
+✖ tuer: doorFromEnv liest die liste streng und nennt nie den wert (0.190167ms)
+✖ tuer offen: neue konten bis zur grenze (40.110458ms)
+✖ tuer offen: bestandskonto ueber der grenze kommt herein (42.557625ms)
+✖ tuer offen: ablehnung schreibt nichts und gibt die verbindung frei (26.959125ms)
+✖ tuer offen: gleitendes fenster von 24 stunden (42.354167ms)
+✖ tuer offen: gleichzeitige neue konten ergeben genau die grenze (41.785666ms)
+✖ tuer: doorFromEnv liest streng und nennt nie den wert (0.219ms)
+✔ sitzungsablauf: innerhalb der frist gilt (40.304667ms)
+✔ sitzungsablauf: abgelaufen ist null (37.413833ms)
+✔ sitzungsablauf: grenze genau 90 tage (40.890792ms)
+✔ sitzungsablauf: benutzung verlaengert (30.575958ms)
+✔ sitzungsablauf: abgelaufene wird nicht belebt (38.2235ms)
+✔ sitzungsablauf: je sitzung (40.359167ms)
+✔ sitzungsablauf: logout und delete mit abgelaufener sitzung (51.055083ms)
+✔ auth: rundweg anmelden (62.050167ms)
+✔ auth: zweite anmeldung ersetzt schluessel nur je client (60.982375ms)
+✔ auth: fremde sub wird abgewiesen, kein konto, keine sitzung, kein token (59.832334ms)
+✖ auth: offene tuer, fremde sub kommt herein, an der grenze 401 (38.921333ms)
+✔ auth: eingabe abgelehnt, nichts angefasst (45.3725ms)
+✔ auth: identity-token abgelehnt (40.102542ms)
+✔ auth: einloesen scheitert, nichts abgelegt (48.151667ms)
+✔ auth: sub weicht ab (42.725042ms)
+✔ auth: createSession zuletzt (48.643083ms)
+✔ auth: ohne apple-konfiguration (35.695792ms)
+✔ auth: abmelden (42.635333ms)
+✔ auth: bearerToken (0.235417ms)
+✔ auth: stille und einheitliche ablehnung (52.832584ms)
+✔ auth: rundweg loeschen (30.389ms)
+✔ auth: loeschen widerruft einmal (39.804875ms)
+✔ auth: loeschen beruehrt kein anderes konto (45.775541ms)
+✔ auth: loeschen abgelehnt, nichts angefasst (43.34625ms)
+✔ auth: loeschen rennen (38.238583ms)
+✔ auth: zwei loeschungen gleichzeitig (39.75775ms)
+✔ auth: loeschen widerruft app und web token je mit eigener client_id (37.470458ms)
+✔ auth: ein widerruf scheitert, der andere laeuft, 204 und genau ein failed (56.74675ms)
+✔ auth: web token ohne webClientId wird uebersprungen ohne netz (39.153084ms)
+✔ auth: zwei loeschungen gleichzeitig mit zwei tokens, widerrufe nur einmal (40.15775ms)
+✔ auth: widerruf scheitert, konto weg (5056.846417ms)
+✔ auth: widerruf entfaellt je zeile, keine zeile genau ein skipped (51.536333ms)
+✔ auth: log ohne geheimnisse (71.983666ms)
+✔ auth: stille und einheitliche ablehnung loeschen (37.242833ms)
+2026-12-19T07:17:57.818Z listening
+2026-12-19T07:17:57.821Z migrated
+✔ auth: loeschen datenbankfehler (38.062584ms)
+✔ trennung: ein neues werkzeug oder ein neuer app-weg ohne eintrag faellt auf (0.556959ms)
+2026-12-19T07:17:51.601Z listening
+2026-12-19T07:17:51.651Z migrated
+✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (70.769916ms)
+2026-12-19T07:17:51.667Z listening
+2026-12-19T07:17:51.714Z migrated
+✖ trennung: B sieht und aendert auf keinem app-weg etwas von A, auch nicht beim loeschen (56.184625ms)
+2026-12-19T07:17:51.575Z listening
+2026-12-19T07:17:51.602Z migrated
+✔ AC-1 (S1): after ready, /health answers 200 with exactly five keys (47.436417ms)
+2026-12-19T07:17:51.616Z listening
+2026-12-19T07:17:51.620Z migrate failed, retrying (1/20)
+2026-12-19T07:17:51.673Z migrate failed, retrying (2/20)
+2026-12-19T07:17:51.726Z migrate failed, retrying (3/20)
+2026-12-19T07:17:51.777Z migrate failed, retrying (4/20)
+2026-12-19T07:17:51.829Z migrate failed, retrying (5/20)
+2026-12-19T07:17:51.881Z migrate failed, retrying (6/20)
+2026-12-19T07:17:51.933Z migrate failed, retrying (7/20)
+2026-12-19T07:17:51.986Z migrate failed, retrying (8/20)
+2026-12-19T07:17:52.039Z migrate failed, retrying (9/20)
+2026-12-19T07:17:52.092Z migrate failed, retrying (10/20)
+2026-12-19T07:17:52.144Z migrate failed, retrying (11/20)
+2026-12-19T07:17:52.197Z migrate failed, retrying (12/20)
+2026-12-19T07:17:52.248Z migrate failed, retrying (13/20)
+2026-12-19T07:17:52.302Z migrate failed, retrying (14/20)
+2026-12-19T07:17:52.353Z migrate failed, retrying (15/20)
+2026-12-19T07:17:52.404Z migrate failed, retrying (16/20)
+2026-12-19T07:17:52.455Z migrate failed, retrying (17/20)
+2026-12-19T07:17:52.507Z migrate failed, retrying (18/20)
+2026-12-19T07:17:52.559Z migrate failed, retrying (19/20)
+✔ AC-2 (S1): without a database /health and a gated route answer 503, ready is refused, close does not throw (996.049166ms)
+2026-12-19T07:17:52.615Z listening
+2026-12-19T07:17:52.660Z migrated
+✔ AC-3 (B2a-1): a gated route answers 200 after ready (53.935042ms)
+2026-12-19T07:17:52.668Z listening
+2026-12-19T07:17:52.687Z migrated
+✔ AC-4 (S1): an unknown path answers 404 and counts in the next /health (27.158209ms)
+2026-12-19T07:17:52.695Z listening
+2026-12-19T07:17:52.712Z migrated
+✔ AC-5 (S1): terminated pool connections leave the process alive and /health recovers within 5 s, without error text (27.614875ms)
+2026-12-19T07:17:52.723Z listening
+2026-12-19T07:17:52.739Z migrated
+✔ AC-6 (S1): close ends server and pool, a second close does not throw, keep-alive does not hold it (25.651625ms)
+✔ AC-7 (S1): ErrorWindow trips only above half of at least 20 answers and forgets after five minutes (0.166625ms)
+2026-12-19T07:17:52.749Z listening
+2026-12-19T07:17:52.768Z migrated
+✔ AC-8 (S1): /health turns 503 on a high error rate and recovers when the window passes (31.261583ms)
+✔ AC-9 (S1): a database that never answers gives 503 with db down within a second, no exception (50.953583ms)
+✔ AC-10 (S1): no error text, URL or connection data in any answer or log line; every log line starts ISO (225.973541ms)
+✔ process: starts, migrates, answers /health and ends cleanly on SIGTERM with ISO log lines (323.823709ms)
+✔ process: without DATABASE_URL it exits 1 and names only the variable (265.921042ms)
+✖ start: ungueltige tuer stoppt vor pool und port, ohne den wert zu nennen (500.576083ms)
+✖ start: genau eine zeile nennt die art der tuer, ohne kontokennung (640.739458ms)
+2026-12-19T07:17:54.789Z listening
+2026-12-19T07:17:54.855Z migrated
+✔ einhaengen: body ueber 1 mib 413 (77.908042ms)
+2026-12-19T07:17:54.867Z listening
+2026-12-19T07:17:54.883Z migrated
+✔ einhaengen: luegende content-length (25.355375ms)
+2026-12-19T07:17:54.892Z listening
+2026-12-19T07:17:54.912Z migrated
+✔ einhaengen: 413 kippt health nicht (51.309917ms)
+2026-12-19T07:17:54.943Z listening
+2026-12-19T07:17:54.958Z migrated
+✔ einhaengen: /health is not replaceable by extraRoutes (21.83175ms)
+2026-12-19T07:17:54.965Z listening
+2026-12-19T07:17:54.980Z migrated
+✔ einhaengen: the log never throws (326.431875ms)
+2026-12-19T07:17:51.643Z listening
+2026-12-19T07:17:51.682Z migrated
+✔ rueckweg: erfolg ergibt 303 auf finish mit ticket und legt konto an (76.397541ms)
+2026-12-19T07:17:51.711Z listening
+2026-12-19T07:17:51.743Z migrated
+✔ rueckweg: ticket gehasht, gebunden, 60 sekunden, einmalig (53.43325ms)
+2026-12-19T07:17:51.764Z listening
+2026-12-19T07:17:51.790Z migrated
+2026-12-19T07:17:51.799Z oauth return refused
+✔ rueckweg: replay desselben state wird abgelehnt (42.311167ms)
+2026-12-19T07:17:51.807Z listening
+2026-12-19T07:17:51.832Z migrated
+2026-12-19T07:17:51.840Z oauth return refused
+2026-12-19T07:17:51.840Z oauth return refused
+2026-12-19T07:17:51.842Z oauth return refused
+✔ rueckweg: unbekanntes fremdes oder abgelaufenes state wird abgelehnt (42.148791ms)
+2026-12-19T07:17:51.848Z listening
+2026-12-19T07:17:51.872Z migrated
+2026-12-19T07:17:51.879Z oauth return refused
+✔ rueckweg: uebergroesse wird beim lesen gezaehlt abgelehnt (40.902625ms)
+2026-12-19T07:17:51.890Z listening
+2026-12-19T07:17:51.915Z migrated
+✔ rueckweg: falsche methode und falscher inhaltstyp (47.190417ms)
+2026-12-19T07:17:51.937Z listening
+2026-12-19T07:17:51.964Z migrated
+2026-12-19T07:17:51.970Z oauth return refused
+2026-12-19T07:17:51.970Z oauth return refused
+2026-12-19T07:17:51.970Z oauth return refused
+2026-12-19T07:17:51.970Z oauth return refused
+2026-12-19T07:17:51.970Z oauth return refused
+2026-12-19T07:17:51.970Z oauth return refused
+2026-12-19T07:17:51.971Z oauth return refused
+2026-12-19T07:17:51.971Z oauth return refused
+✔ rueckweg: fehlende und doppelte felder ergeben 400 (43.473458ms)
+2026-12-19T07:17:51.981Z listening
+2026-12-19T07:17:52.009Z migrated
+✔ rueckweg: feld user wird ignoriert (48.857125ms)
+2026-12-19T07:17:52.029Z listening
+2026-12-19T07:17:52.051Z migrated
+2026-12-19T07:17:52.056Z oauth return denied: apple_error=user_cancelled_authorize
+2026-12-19T07:17:52.058Z oauth return denied: apple_error=other
+✔ rueckweg: apple-fehler ergibt ticket access_denied (36.557666ms)
+2026-12-19T07:17:52.066Z listening
+2026-12-19T07:17:52.092Z migrated
+2026-12-19T07:17:52.097Z oauth return denied: redeem=apple:invalid_grant
+2026-12-19T07:17:52.099Z oauth return denied: redeem=apple:invalid_client
+2026-12-19T07:17:52.102Z oauth return denied: redeem=apple_status
+2026-12-19T07:17:52.104Z oauth return denied: redeem=malformed_response
+2026-12-19T07:17:52.107Z oauth return denied: redeem=malformed_response
+✔ rueckweg: abgelehnte einloesung ergibt access_denied (49.01875ms)
+2026-12-19T07:17:52.115Z listening
+2026-12-19T07:17:52.140Z migrated
+2026-12-19T07:17:52.146Z oauth return denied: token=nonce
+2026-12-19T07:17:52.149Z oauth return denied: redeem=malformed_response
+2026-12-19T07:17:52.152Z oauth return denied: token=signature
+2026-12-19T07:17:52.156Z oauth return denied: token=expired
+2026-12-19T07:17:52.158Z oauth return denied: token=alg
+2026-12-19T07:17:52.161Z oauth return denied: redeem=malformed_response
+2026-12-19T07:17:52.164Z oauth return denied: redeem=malformed_response
+✔ rueckweg: ungueltiges identity-token ergibt access_denied (57.021125ms)
+2026-12-19T07:17:52.172Z listening
+2026-12-19T07:17:52.199Z migrated
+2026-12-19T07:17:52.204Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:52.207Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:52.209Z oauth return denied: token=keys_unavailable
+✔ rueckweg: apple nicht erreichbar ergibt temporarily_unavailable (44.291625ms)
+2026-12-19T07:17:52.216Z listening
+2026-12-19T07:17:52.242Z migrated
+✔ rueckweg: geloeschtes konto ergibt 400 und raeumt tickets mit ab (49.035209ms)
+2026-12-19T07:17:52.265Z listening
+2026-12-19T07:17:52.297Z migrated
+✔ rueckweg: web-token wird verschluesselt mit webClientId abgelegt (46.290875ms)
+2026-12-19T07:17:52.311Z listening
+2026-12-19T07:17:52.339Z migrated
+✔ rueckweg: app-zeile desselben kontos bleibt neben der web-zeile (41.292125ms)
+2026-12-19T07:17:52.353Z listening
+2026-12-19T07:17:52.380Z migrated
+✔ rueckweg: zweite anmeldung ersetzt die web-zeile (44.934333ms)
+2026-12-19T07:17:52.398Z listening
+2026-12-19T07:17:52.419Z migrated
+2026-12-19T07:17:52.427Z account refused
+✔ rueckweg: fremde sub ergibt access_denied ohne konto und ohne token (36.501167ms)
+2026-12-19T07:17:52.434Z listening
+2026-12-19T07:17:52.457Z migrated
+✔ rueckweg: fremde sub auf der liste kommt bis zum ticket mit konto und web-token (39.508959ms)
+2026-12-19T07:17:52.474Z listening
+2026-12-19T07:17:52.500Z migrated
+2026-12-19T07:17:52.506Z oauth return store failed
+✖ rueckweg: offene tuer, grenze ergibt access_denied ohne konto und ohne token (39.948792ms)
+2026-12-19T07:17:52.514Z listening
+2026-12-19T07:17:52.541Z migrated
+✔ rueckweg: konto beim ablegen geloescht ergibt access_denied ohne konto-id (43.204042ms)
+2026-12-19T07:17:52.557Z listening
+2026-12-19T07:17:52.580Z migrated
+✔ rueckweg: datenbankfehler beim ablegen ergibt feste 400 ohne ticket (36.781166ms)
+2026-12-19T07:17:52.594Z listening
+2026-12-19T07:17:52.624Z migrated
+✔ rueckweg: loeschen widerruft das abgelegte web-token mit der web-id (59.640459ms)
+2026-12-19T07:17:52.654Z listening
+2026-12-19T07:17:52.673Z migrated
+2026-12-19T07:17:52.678Z listening
+2026-12-19T07:17:52.699Z migrated
+2026-12-19T07:17:52.704Z listening
+2026-12-19T07:17:52.726Z migrated
+2026-12-19T07:17:52.730Z listening
+2026-12-19T07:17:52.753Z migrated
+✔ rueckweg: ohne rueckweg und bei fremden pfaden 404 des ausstellers (120.2005ms)
+2026-12-19T07:17:52.775Z listening
+2026-12-19T07:17:52.790Z migrated
+✔ finish: erfolg legt sitzung des kontos an und endet bei der zustimmung (33.101833ms)
+2026-12-19T07:17:52.807Z listening
+2026-12-19T07:17:52.822Z migrated
+✔ zustimmung: die seite nennt den client, sagt was geht und was nicht, und hat die schutzkoepfe (29.944959ms)
+2026-12-19T07:17:52.837Z listening
+2026-12-19T07:17:52.860Z migrated
+✔ zustimmung: nennt die gelesenen Gewohnheiten wörtlich und behauptet nicht mehr, Tracker-Einträge seien unlesbar (37.470917ms)
+2026-12-19T07:17:52.874Z listening
+2026-12-19T07:17:52.889Z migrated
+✔ zustimmung: nennt den host der client_id, nie den selbst gewaehlten client_name (28.752083ms)
+2026-12-19T07:17:52.903Z listening
+2026-12-19T07:17:52.918Z migrated
+✔ zustimmung: zulassen erteilt das recht und fuehrt mit code zu claude zurueck (31.136542ms)
+2026-12-19T07:17:52.934Z listening
+2026-12-19T07:17:52.948Z migrated
+2026-12-19T07:17:52.955Z oauth consent declined
+2026-12-19T07:17:52.957Z oauth authorization refused: access_denied
+✔ zustimmung: ablehnen endet mit access_denied ohne recht und ohne code (29.2585ms)
+2026-12-19T07:17:52.963Z listening
+2026-12-19T07:17:52.978Z migrated
+2026-12-19T07:17:52.990Z oauth interaction refused
+2026-12-19T07:17:52.990Z oauth interaction refused
+2026-12-19T07:17:52.990Z oauth interaction refused
+2026-12-19T07:17:52.991Z oauth interaction refused
+2026-12-19T07:17:52.991Z oauth interaction refused
+2026-12-19T07:17:52.991Z oauth interaction refused
+2026-12-19T07:17:52.991Z oauth interaction refused
+2026-12-19T07:17:52.992Z oauth interaction refused
+✔ zustimmung: fremder oder fehlender origin, get, fremder cookie und fremde uid ergeben nichts (35.544542ms)
+2026-12-19T07:17:52.999Z listening
+2026-12-19T07:17:53.014Z migrated
+2026-12-19T07:17:53.020Z oauth interaction refused
+2026-12-19T07:17:53.020Z oauth interaction refused
+✔ zustimmung: confirm und abort gelten nur im prompt consent (27.742542ms)
+2026-12-19T07:17:53.027Z listening
+2026-12-19T07:17:53.041Z migrated
+✔ zustimmung: abgeschaltet sind userinfo und die abmeldeseite, jwks und token-weg bleiben (21.390875ms)
+2026-12-19T07:17:53.048Z listening
+2026-12-19T07:17:53.063Z migrated
+2026-12-19T07:17:53.067Z oauth return denied: apple_error=user_cancelled_authorize
+2026-12-19T07:17:53.069Z oauth authorization refused: access_denied
+2026-12-19T07:17:53.070Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.071Z oauth authorization refused: other
+✔ finish: fehler-tickets enden als oauth-fehler beim client ohne beschreibung (29.436834ms)
+2026-12-19T07:17:53.078Z listening
+2026-12-19T07:17:53.092Z migrated
+2026-12-19T07:17:53.100Z oauth interaction refused
+2026-12-19T07:17:53.101Z oauth interaction refused
+2026-12-19T07:17:53.101Z oauth interaction refused
+✔ finish: ohne cookie und mit fremdem cookie 400 und ticket bleibt (31.073958ms)
+2026-12-19T07:17:53.109Z listening
+2026-12-19T07:17:53.125Z migrated
+2026-12-19T07:17:53.136Z oauth interaction refused
+2026-12-19T07:17:53.136Z oauth interaction refused
+✔ finish: ticket einer anderen interaktion 400 und ticket bleibt (36.631ms)
+2026-12-19T07:17:53.146Z listening
+2026-12-19T07:17:53.164Z migrated
+2026-12-19T07:17:53.172Z oauth interaction refused
+2026-12-19T07:17:53.177Z oauth interaction refused
+2026-12-19T07:17:53.180Z oauth interaction refused
+2026-12-19T07:17:53.182Z oauth interaction refused
+✔ finish: replay abgelaufen unbekannt und fremdes modell 400 (43.799584ms)
+2026-12-19T07:17:53.190Z listening
+2026-12-19T07:17:53.205Z migrated
+2026-12-19T07:17:53.211Z oauth interaction refused
+2026-12-19T07:17:53.211Z oauth interaction refused
+2026-12-19T07:17:53.212Z oauth interaction refused
+2026-12-19T07:17:53.212Z oauth interaction refused
+✔ finish: ticket genau einmal und nicht leer (29.71775ms)
+2026-12-19T07:17:53.219Z listening
+2026-12-19T07:17:53.235Z migrated
+2026-12-19T07:17:53.240Z oauth interaction refused
+2026-12-19T07:17:53.242Z oauth interaction refused
+2026-12-19T07:17:53.243Z oauth interaction refused
+2026-12-19T07:17:53.244Z oauth interaction refused
+2026-12-19T07:17:53.245Z oauth interaction refused
+2026-12-19T07:17:53.246Z oauth interaction refused
+✔ finish: ticket in falscher form wird abgelehnt und nicht verbraucht (33.901875ms)
+2026-12-19T07:17:53.253Z listening
+2026-12-19T07:17:53.270Z migrated
+2026-12-19T07:17:53.277Z oauth interaction refused
+2026-12-19T07:17:53.277Z oauth interaction refused
+2026-12-19T07:17:53.278Z oauth interaction refused
+2026-12-19T07:17:53.278Z oauth interaction refused
+2026-12-19T07:17:53.278Z oauth interaction refused
+2026-12-19T07:17:53.278Z oauth interaction refused
+2026-12-19T07:17:53.279Z oauth interaction refused
+2026-12-19T07:17:53.279Z oauth interaction refused
+2026-12-19T07:17:53.282Z oauth interaction refused
+✔ finish: anderer pfadrest falsche methode und anderer prompt 400 (36.884667ms)
+2026-12-19T07:17:53.290Z listening
+2026-12-19T07:17:53.306Z migrated
+2026-12-19T07:17:53.314Z oauth interaction refused
+✔ finish: geloeschtes konto raeumt das ticket ab und ergibt 400 (30.780917ms)
+2026-12-19T07:17:53.321Z listening
+2026-12-19T07:17:53.336Z migrated
+✔ finish: speicherfehler 400 store failed ohne werte (34.391375ms)
+2026-12-19T07:17:53.355Z listening
+2026-12-19T07:17:53.369Z migrated
+2026-12-19T07:17:53.380Z oauth return denied: token=nonce
+2026-12-19T07:17:53.382Z oauth return denied: token=nonce
+2026-12-19T07:17:53.383Z oauth return denied: token=nonce
+2026-12-19T07:17:53.385Z oauth return denied: token=nonce
+2026-12-19T07:17:53.388Z oauth interaction refused
+2026-12-19T07:17:53.388Z oauth interaction refused
+2026-12-19T07:17:53.388Z oauth interaction refused
+2026-12-19T07:17:53.388Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.389Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.390Z oauth interaction refused
+2026-12-19T07:17:53.393Z listening
+2026-12-19T07:17:53.408Z migrated
+2026-12-19T07:17:53.409Z oauth error
+2026-12-19T07:17:53.409Z oauth error
+2026-12-19T07:17:53.409Z oauth error
+2026-12-19T07:17:53.409Z oauth error
+2026-12-19T07:17:53.409Z oauth error
+2026-12-19T07:17:53.409Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.410Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.411Z oauth error
+2026-12-19T07:17:53.412Z oauth error
+2026-12-19T07:17:53.412Z oauth error
+2026-12-19T07:17:53.412Z oauth error
+2026-12-19T07:17:53.412Z oauth error
+2026-12-19T07:17:53.412Z oauth error
+✔ finish: fehlerfenster zaehlt weder 400 noch 303 (69.326709ms)
+2026-12-19T07:17:53.425Z listening
+2026-12-19T07:17:53.440Z migrated
+2026-12-19T07:17:53.462Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.463Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.463Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.464Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.464Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.464Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.465Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.465Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.467Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.467Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.467Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.468Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.469Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.469Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.470Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.470Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.471Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.471Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.472Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.473Z oauth return denied: redeem=unavailable
+2026-12-19T07:17:53.473Z oauth return refused
+2026-12-19T07:17:53.473Z oauth return refused
+2026-12-19T07:17:53.473Z oauth return refused
+2026-12-19T07:17:53.473Z oauth return refused
+2026-12-19T07:17:53.474Z oauth return refused
+2026-12-19T07:17:53.477Z listening
+2026-12-19T07:17:53.492Z migrated
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.493Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.494Z oauth error
+2026-12-19T07:17:53.495Z oauth error
+2026-12-19T07:17:53.495Z oauth error
+2026-12-19T07:17:53.495Z oauth error
+✔ rueckweg: fehlerfenster zaehlt 5xx und nicht die 303 (84.295458ms)
+2026-12-19T07:17:53.509Z listening
+2026-12-19T07:17:53.525Z migrated
+✔ rueckweg: eine jwks-instanz je start fuer rueckweg und app-weg (37.848041ms)
+2026-12-19T07:17:53.547Z listening
+2026-12-19T07:17:53.564Z migrated
+✔ rueckweg protokoll: apple-abbruch nennt apple_error=user_cancelled_authorize (AC-1) (30.66775ms)
+2026-12-19T07:17:53.577Z listening
+2026-12-19T07:17:53.593Z migrated
+✔ rueckweg protokoll: freitext-fehler von apple wird zu apple_error=other ohne wert (AC-2) (26.902959ms)
+2026-12-19T07:17:53.604Z listening
+2026-12-19T07:17:53.619Z migrated
+✔ rueckweg protokoll: ohne web-id nennt no_web_client und fragt apple nicht (AC-3) (26.784459ms)
+2026-12-19T07:17:53.631Z listening
+2026-12-19T07:17:53.649Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_request nennt redeem=apple:invalid_request (AC-4) (31.879916ms)
+2026-12-19T07:17:53.665Z listening
+2026-12-19T07:17:53.691Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_client nennt redeem=apple:invalid_client (AC-4) (49.42725ms)
+2026-12-19T07:17:53.715Z listening
+2026-12-19T07:17:53.815Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_grant nennt redeem=apple:invalid_grant (AC-4) (127.136166ms)
+2026-12-19T07:17:53.842Z listening
+2026-12-19T07:17:53.887Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit unauthorized_client nennt redeem=apple:unauthorized_client (AC-4) (62.723416ms)
+2026-12-19T07:17:53.903Z listening
+2026-12-19T07:17:53.930Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit unsupported_grant_type nennt redeem=apple:unsupported_grant_type (AC-4) (46.346625ms)
+2026-12-19T07:17:53.951Z listening
+2026-12-19T07:17:53.978Z migrated
+✔ rueckweg protokoll: einloesung abgelehnt mit invalid_scope nennt redeem=apple:invalid_scope (AC-4) (48.584125ms)
+2026-12-19T07:17:54.001Z listening
+2026-12-19T07:17:54.048Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit status 500 und nennt nur redeem=apple_status (AC-5) (69.653666ms)
+2026-12-19T07:17:54.068Z listening
+2026-12-19T07:17:54.087Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit status 503 und nennt nur redeem=apple_status (AC-5) (36.932375ms)
+2026-12-19T07:17:54.105Z listening
+2026-12-19T07:17:54.132Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit fremder fehlername und nennt nur redeem=apple_status (AC-5) (50.361709ms)
+2026-12-19T07:17:54.161Z listening
+2026-12-19T07:17:54.179Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit kaputtes json und nennt nur redeem=malformed_response (AC-5) (37.558166ms)
+2026-12-19T07:17:54.194Z listening
+2026-12-19T07:17:54.214Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit ohne refresh_token und nennt nur redeem=malformed_response (AC-5) (69.796375ms)
+2026-12-19T07:17:54.267Z listening
+2026-12-19T07:17:54.301Z migrated
+✔ rueckweg protokoll: einloesung scheitert mit aud app und nennt nur redeem=malformed_response (AC-5) (79.473833ms)
+2026-12-19T07:17:54.345Z listening
+2026-12-19T07:17:54.387Z migrated
+✔ rueckweg protokoll: apple nicht erreichbar (netzfehler) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (63.166709ms)
+2026-12-19T07:17:54.407Z listening
+2026-12-19T07:17:54.438Z migrated
+✔ rueckweg protokoll: apple nicht erreichbar (zeitueberschreitung) nennt redeem=unavailable, ticket bleibt temporarily_unavailable (AC-6) (50.076833ms)
+2026-12-19T07:17:54.457Z listening
+2026-12-19T07:17:54.504Z migrated
+✔ rueckweg protokoll: identity-token scheitert an malformed und nennt token=malformed (AC-7) (89.376833ms)
+2026-12-19T07:17:54.548Z listening
+2026-12-19T07:17:54.600Z migrated
+✔ rueckweg protokoll: identity-token scheitert an alg und nennt token=alg (AC-7) (75.438416ms)
+2026-12-19T07:17:54.623Z listening
+2026-12-19T07:17:54.648Z migrated
+✔ rueckweg protokoll: identity-token scheitert an unknown_kid und nennt token=unknown_kid (AC-7) (46.988625ms)
+2026-12-19T07:17:54.668Z listening
+2026-12-19T07:17:54.696Z migrated
+✔ rueckweg protokoll: identity-token scheitert an signature und nennt token=signature (AC-7) (44.67475ms)
+2026-12-19T07:17:54.712Z listening
+2026-12-19T07:17:54.739Z migrated
+✔ rueckweg protokoll: identity-token scheitert an expired und nennt token=expired (AC-7) (45.8695ms)
+2026-12-19T07:17:54.758Z listening
+2026-12-19T07:17:54.841Z migrated
+✔ rueckweg protokoll: identity-token scheitert an iat und nennt token=iat (AC-7) (95.745083ms)
+2026-12-19T07:17:54.854Z listening
+2026-12-19T07:17:54.870Z migrated
+✔ rueckweg protokoll: identity-token scheitert an nonce und nennt token=nonce (AC-7) (28.39675ms)
+2026-12-19T07:17:54.882Z listening
+2026-12-19T07:17:54.897Z migrated
+✔ rueckweg protokoll: schluesselsatz nicht abrufbar nennt token=keys_unavailable, ticket bleibt temporarily_unavailable (AC-8) (27.284333ms)
+✔ rueckweg: protokoll nur feste ereignisse ohne werte (5.30625ms)
+✔ finish: protokoll nur feste ereignisse ohne werte (3.634167ms)
+ℹ tests 149
+ℹ suites 0
+ℹ pass 136
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12532.195542
+
+✖ failing tests:
+
+test at test/accounts.test.ts:283:1
+✖ tuer: doorFromEnv liest die liste streng und nennt nie den wert (0.190167ms)
+  TypeError [Error]: door.doorFromEnv is not a function
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:286:23)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/accounts.test.ts:305:1
+✖ tuer offen: neue konten bis zur grenze (40.110458ms)
+  TypeError [Error]: allowed.has is not a function
+      at Module.admit (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/accounts.ts:24:16)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:308:70)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/accounts.test.ts:315:1
+✖ tuer offen: bestandskonto ueber der grenze kommt herein (42.557625ms)
+  TypeError [Error]: allowed.has is not a function
+      at Module.admit (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/accounts.ts:24:16)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:317:28)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/accounts.test.ts:326:1
+✖ tuer offen: ablehnung schreibt nichts und gibt die verbindung frei (26.959125ms)
+  TypeError [Error]: allowed.has is not a function
+      at Module.admit (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/accounts.ts:24:16)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:328:52)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/accounts.test.ts:344:1
+✖ tuer offen: gleitendes fenster von 24 stunden (42.354167ms)
+  TypeError [Error]: allowed.has is not a function
+      at Module.admit (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/accounts.ts:24:16)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:349:35)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/accounts.test.ts:361:1
+✖ tuer offen: gleichzeitige neue konten ergeben genau die grenze (41.785666ms)
+  TypeError [Error]: allowed.has is not a function
+      at Module.admit (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/accounts.ts:24:16)
+      at file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:365:60
+      at Array.map (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:365:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/accounts.test.ts:378:1
+✖ tuer: doorFromEnv liest streng und nennt nie den wert (0.219ms)
+  TypeError [Error]: door.doorFromEnv is not a function
+      at read (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:383:17)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/accounts.test.ts:395:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/auth.test.ts:154:1
+✖ auth: offene tuer, fremde sub kommt herein, an der grenze 401 (38.921333ms)
+  TypeError [Error]: allowed.has is not a function
+      at admit (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/accounts.ts:24:16)
+      at signIn (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/src/auth.ts:71:27)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/auth.test.ts:162:20)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/kontotrennung-334.test.ts:462:1
+✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (70.769916ms)
+  AssertionError [ERR_ASSERTION]: App-Anmeldung
+  
+  500 !== 200
+  
+      at appSignIn (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:117:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async person (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:243:15)
+      at async twoAccounts (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:291:13)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:463:15)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/kontotrennung-334.test.ts:479:1
+✖ trennung: B sieht und aendert auf keinem app-weg etwas von A, auch nicht beim loeschen (56.184625ms)
+  AssertionError [ERR_ASSERTION]: App-Anmeldung
+  
+  500 !== 200
+  
+      at appSignIn (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:117:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async person (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:243:15)
+      at async twoAccounts (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:291:13)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/kontotrennung-334.test.ts:480:15)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/main.test.ts:307:1
+✖ start: ungueltige tuer stoppt vor pool und port, ohne den wert zu nennen (500.576083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'allowed subs invalid: ALLOWED_APPLE_SUBS'
+  -   'door invalid: ALLOWED_APPLE_SUBS'
+    ]
+  
+      at file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/main.test.ts:330:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/main.test.ts:324:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'allowed subs invalid: ALLOWED_APPLE_SUBS' ],
+    expected: [ 'door invalid: ALLOWED_APPLE_SUBS' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/main.test.ts:337:1
+✖ start: genau eine zeile nennt die art der tuer, ohne kontokennung (640.739458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'door: list'
+  - ]
+  
+      at file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/main.test.ts:362:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/main.test.ts:347:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'door: list' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-return.test.ts:588:1
+✖ rueckweg: offene tuer, grenze ergibt access_denied ohne konto und ohne token (39.948792ms)
+  AssertionError [ERR_ASSERTION]: erste sub: 400 bad request
+  
+  400 !== 303
+  
+      at ticketOf (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/oauth-return.test.ts:196:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-334-offene-tuer/server/test/oauth-return.test.ts:593:50)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 303,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -254,7 +254,7 @@ const sized = (url: string, path: string, size: number) =>
 const MAIN = join(import.meta.dirname, "../src/main.ts");
 function child(env: Record<string, string>) {
   const base = Object.fromEntries(Object.entries(process.env)
-    .filter(([k]) => k !== "NODE_TEST_CONTEXT"));
+    .filter(([k]) => k !== "ALLOWED_APPLE_SUBS" && k !== "NEW_ACCOUNTS_PER_DAY" && k !== "NODE_TEST_CONTEXT"));
   const proc = spawn(process.execPath, [MAIN], { env: { ...base, HOST: "127.0.0.1", ...env }, stdio: ["ignore", "pipe", "pipe"] });
   let output = "";
   proc.stdout.on("data", (chunk) => { output += chunk; });
@@ -301,6 +301,72 @@ test("process: without DATABASE_URL it exits 1 and names only the variable", asy
   const code = await within(run.exited, 10000, () => run.proc.kill("SIGKILL"));
   assert.equal(code, 1);
   assert.match(run.output(), /DATABASE_URL missing/);
+});
+
+// #334 AC-6: an invalid door stops the process before pool and listen, naming only the variable.
+test("start: ungueltige tuer stoppt vor pool und port, ohne den wert zu nennen", async (t) => {
+  const dbHits: number[] = [];
+  const fakeDb = createServer((socket) => { dbHits.push(1); socket.destroy(); });
+  await new Promise<void>((done) => fakeDb.listen(0, "127.0.0.1", done));
+  t.after(() => new Promise<void>((done) => fakeDb.close(() => done())));
+  const dbUrl = `postgres://postgres@127.0.0.1:${(fakeDb.address() as { port: number }).port}/postgres`;
+  const list = "ALLOWED_APPLE_SUBS";
+  const cap = "NEW_ACCOUNTS_PER_DAY";
+  const cases: [Record<string, string>, string, string[]][] = [
+    [{ [list]: "sub-a,,sub-geheim-4711" }, list, ["sub-geheim-4711", "sub-a"]],
+    [{ [list]: "*,sub-geheim-4711" }, list, ["sub-geheim-4711", "*"]],
+    [{ [list]: "*", [cap]: "zwanzig" }, cap, ["zwanzig"]],
+    [{ [list]: "*", [cap]: "0" }, cap, []],
+    [{ [list]: "*", [cap]: "10001" }, cap, ["10001"]],
+    [{ [cap]: "4711" }, cap, ["4711"]],
+    [{ [list]: "sub-geheim-4711", [cap]: "815" }, cap, ["sub-geheim-4711", " 815"]],
+  ];
+  await Promise.all(cases.map(async ([vars, variable, secrets]) => {
+    const run = child({ ...vars, DATABASE_URL: dbUrl, PORT: String(await freePort()) });
+    const code = await within(run.exited, 10000, () => run.proc.kill("SIGKILL"));
+    assert.equal(code, 1, `Exit-Code: ${run.output()}`);
+    // The whole output is one line: its time, then the fixed text with the variable.
+    const lines = run.output().split("\n").filter((line) => line !== "");
+    assert.deepEqual(lines.map((line) => line.slice(25)), [`door invalid: ${variable}`]);
+    for (const value of secrets) assert.ok(!lines[0].slice(25).includes(value), `Wert in der Ausgabe: ${value}`);
+  }));
+  assert.equal(dbHits.length, 0, "Pool geöffnet");
+});
+
+// #334 AC-9: one line names the kind of door, never an account id.
+test("start: genau eine zeile nennt die art der tuer, ohne kontokennung", async (t) => {
+  const cases: [Record<string, string>, string][] = [
+    [{ ALLOWED_APPLE_SUBS: "sub-geheim-4711, sub-geheim-4712" }, "door: list"],
+    [{}, "door: first account"],
+    [{ ALLOWED_APPLE_SUBS: " " }, "door: first account"],
+    [{ ALLOWED_APPLE_SUBS: "*" }, "door: open, 20 new accounts per day"],
+    [{ ALLOWED_APPLE_SUBS: "*", NEW_ACCOUNTS_PER_DAY: "7" }, "door: open, 7 new accounts per day"],
+  ];
+  const admin = new pg.Pool({ connectionString: databaseUrl });
+  t.after(() => admin.end());
+  await Promise.all(cases.map(async ([vars, expected]) => {
+    const schema = `t_${randomUUID().replaceAll("-", "")}`;
+    await admin.query(`CREATE SCHEMA ${schema}`);
+    const url = new URL(databaseUrl!);
+    url.searchParams.set("options", `-c search_path=${schema}`);
+    const port = await freePort();
+    const run = child({ ...vars, DATABASE_URL: url.toString(), PORT: String(port) });
+    try {
+      const deadline = Date.now() + 15000;
+      while (Date.now() < deadline && !run.output().includes(" migrated")) await new Promise((done) => setTimeout(done, 50));
+      assert.equal((await health(`http://127.0.0.1:${port}`)).status, 200, run.output());
+      run.proc.kill("SIGTERM");
+      assert.equal(await within(run.exited, 10000, () => run.proc.kill("SIGKILL")), 0, run.output());
+      const lines = run.output().split("\n").filter((line) => line !== "");
+      for (const line of lines) assert.match(line, ISO);
+      assert.deepEqual(lines.map((line) => line.slice(25)).filter((line) => line.startsWith("door")), [expected]);
+      assert.ok(!run.output().includes("sub-geheim"), "Kontokennung im Log");
+    } finally {
+      run.proc.kill("SIGKILL");
+      await run.exited;
+      await admin.query(`DROP SCHEMA ${schema} CASCADE`);
+    }
+  }));
 });
 
 test("einhaengen: body ueber 1 mib 413", async (t) => {

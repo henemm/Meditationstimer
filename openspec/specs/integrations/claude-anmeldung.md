@@ -20,13 +20,22 @@ jede Datei mit Herkunftszeile. Dort sind sie gegen claude.ai und Apple im Betrie
 | `main.ts` | `doors(pool, …)` aus B2a bekommt die echten Prüfer: `/mcp` hinter `bearerGate(publicUrl, providerVerifier)`; `/app/*` mit `appAccount` aus der App-Sitzung (`Authorization: Bearer <sessionToken>`, `resolveSession`); `/auth/apple`, `/auth/logout`, `/auth/delete`; Aussteller-Pfade, Ressourcen-Metadaten, Apple-Rückweg und Interaktion wie Loose Ends. Ohne OAuth-Schlüssel bzw. `PUBLIC_URL` bleibt `/mcp` bei `rejectAll` (401) und der Aussteller antwortet 503; ohne Apple-Konfiguration antwortet `/auth/apple` 503, `/app/*` und `/auth/delete` ohne Sitzung 401. OAuth-Schlüssel ohne `PUBLIC_URL`: Ende mit Code 1. |
 
 Umgebungsvariablen wie Loose Ends: `DATABASE_URL`, `PORT`, `HOST`, `PUBLIC_URL`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_CLIENT_IDS`,
-`APPLE_PRIVATE_KEY`, `APPLE_TOKEN_KEY`, `APPLE_WEB_CLIENT_ID`, `ALLOWED_APPLE_SUBS`, `OAUTH_COOKIE_KEYS`, `OAUTH_SIGNING_JWK`.
+`APPLE_PRIVATE_KEY`, `APPLE_TOKEN_KEY`, `APPLE_WEB_CLIENT_ID`, `ALLOWED_APPLE_SUBS`, `NEW_ACCOUNTS_PER_DAY`, `OAUTH_COOKIE_KEYS`, `OAUTH_SIGNING_JWK`.
 Abhängigkeiten zusätzlich: `oidc-provider` 9.13.3, dev `@types/oidc-provider` 9.13.1 (exakt wie Loose Ends).
 
 ## 2. Tür
 
-- `ALLOWED_APPLE_SUBS` gesetzt: nur diese Apple-Konten kommen hinein, über App-Anmeldung **und** Web-Anmeldung für Claude.
+- `ALLOWED_APPLE_SUBS` mit Liste: nur diese Apple-Konten kommen hinein, über App-Anmeldung **und** Web-Anmeldung für Claude.
 - Nicht gesetzt: nur das erste Konto wird angelegt, danach nur noch dieses (Zeitfenster für die Ersteinrichtung, wie Loose Ends).
+- Genau `*`: offen für alle Apple-Konten (#334). Ein bestehendes Konto kommt immer hinein; neue Konten entstehen höchstens
+  `NEW_ACCOUNTS_PER_DAY` in gleitenden 24 Stunden nach Datenbankzeit (Vorgabe 20, nur Ziffern, 1 bis 10000). Ein gelöschtes Konto
+  zählt nicht mehr. An der Grenze wird abgewiesen wie jedes fremde Konto: App 401 ohne Text, claude.ai `access_denied`, im Log `account refused`.
+- Ungültig (`*` gemischt mit Einträgen, leerer Eintrag, Grenze außerhalb des Bereichs oder ohne `*`): Ende mit Code 1 vor Datenbank und
+  Port, Meldung `door invalid: <VARIABLE>` ohne den Wert.
+- Beim Start steht die Art der Tür genau einmal im Log, ohne Kontokennung: `door: list`, `door: first account` oder
+  `door: open, <N> new accounts per day`.
+- Konten sind voneinander getrennt: Kein Werkzeug und kein App-Weg zeigt oder ändert Daten eines anderen Kontos. Ein neues Werkzeug oder
+  ein neuer App-Weg braucht einen Eintrag in `server/test/kontotrennung-334.test.ts`, sonst ist der Test rot.
 - Ein fremdes Konto wird abgewiesen, bevor irgendetwas gespeichert wird (kein Konto, keine Sitzung, kein Apple-Token, kein OAuth-Grant).
   Belegt durch Tests für beide Wege.
 

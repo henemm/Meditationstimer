@@ -1,5 +1,6 @@
 // Übernommen aus loose-ends server/src/main.ts @ 24a6da6; angepasst: MCP und App-Routen des Claude-Dienstes statt Aufträge, Pool-Name "hhhaven",
-// PUBLIC_URL ohne Vorgabe-Adresse (Pflicht mit OAuth-Schlüsseln), Türen als doors() (B2b: Anmeldung mit Apple, OAuth, Sitzung)
+// PUBLIC_URL ohne Vorgabe-Adresse (Pflicht mit OAuth-Schlüsseln), Türen als doors() (B2b: Anmeldung mit Apple, OAuth, Sitzung),
+// Startzeile mit der Art der Tür (#334)
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -10,7 +11,7 @@ import type { ReadableStream as NodeReadableStream } from "node:stream/web";
 import pg from "pg";
 import type { EventEmitter } from "node:events";
 import type { AuthInfo, McpHttpHandler, OAuthTokenVerifier } from "@modelcontextprotocol/server";
-import { allowedSubsFromEnv, resolveSession } from "./accounts.ts";
+import { type Door, doorFromEnv, resolveSession } from "./accounts.ts";
 import { type AppleConfig, type KeyLookup, loadAppleConfig } from "./apple.ts";
 import { createJwks } from "./apple-jwks.ts";
 import { appRoutes } from "./app-routes.ts";
@@ -29,7 +30,7 @@ export type Route = (request: Request) => Promise<Response>;
 export type StartOptions = {
   databaseUrl: string; port: number; host?: string; migrationsDir: string; retryMs?: number; maxAttempts?: number;
   now?: () => number; applicationName?: string; extraRoutes?: Record<string, Route> | ((pool: pg.Pool) => Record<string, Route>);
-  auth?: { config?: AppleConfig; fetch?: typeof fetch; allowedSubs?: ReadonlySet<string> };
+  auth?: { config?: AppleConfig; fetch?: typeof fetch; allowedSubs?: Door };
   oauth?: { publicUrl?: string; verifier?: OAuthTokenVerifier; keys?: OAuthKeys; fetch?: typeof fetch; interaction?: Interaction;
     appleReturn?: ReturnHandler;
   };
@@ -284,18 +285,24 @@ export function doors(pool: pg.Pool, deps: DoorDeps): Record<string, Route> {
   return { "/mcp": mcpRoute(deps.mcp, deps.authenticate), ...appRoutes({ pool, appAccount: deps.appAccount }) };
 }
 
-// The door's list; an invalid value stops the process before pool and port, never naming the value.
-function allowedSubsOrExit(): ReadonlySet<string> | undefined {
+// The door; an invalid value stops the process before pool and port, the message names only the variable.
+function allowedSubsOrExit(): Door | undefined {
   try {
-    return allowedSubsFromEnv(process.env);
-  } catch {
-    logError("allowed subs invalid: ALLOWED_APPLE_SUBS");
+    return doorFromEnv(process.env);
+  } catch (error) {
+    logError(`door invalid: ${(error as Error).message}`);
     process.exit(1);
   }
 }
 
+// The kind of door for the log, never an account id.
+function doorLine(door: Door | undefined): string {
+  if (door === undefined) return "door: first account";
+  return "open" in door ? `door: open, ${door.perDay} new accounts per day` : "door: list";
+}
+
 // Settings that are read before pool and port; an invalid value ends the process and the message names only a variable.
-function configFromEnv(): { config?: AppleConfig; allowedSubs?: ReadonlySet<string>; keys?: OAuthKeys; publicUrl?: string } {
+function configFromEnv(): { config?: AppleConfig; allowedSubs?: Door; keys?: OAuthKeys; publicUrl?: string } {
   let config: AppleConfig | undefined;
   try {
     config = appleConfigFromEnv(process.env);
@@ -333,6 +340,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
   const { config, allowedSubs, keys, publicUrl } = configFromEnv();
+  log(doorLine(allowedSubs));
   const running = await start({
     databaseUrl, port: Number(process.env.PORT ?? 8080), host: process.env.HOST ?? "127.0.0.1",
     migrationsDir: join(import.meta.dirname, "../migrations"), auth: { config, allowedSubs }, oauth: { publicUrl, keys },

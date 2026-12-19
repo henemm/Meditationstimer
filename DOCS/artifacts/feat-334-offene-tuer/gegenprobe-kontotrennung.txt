@@ -1,0 +1,86 @@
+Gegenprobe Kontotrennung (#334, AC-10): je Lauf fehlt ein Kontofilter, danach wird die Datei exakt zurückgeschrieben.
+Befehl je Lauf: ./server/scripts/test-local.sh node --test test/kontotrennung-334.test.ts
+
+== Lesen: getTranscript (server/src/transcripts.ts)
+   vorher:  SELECT doc FROM transcripts WHERE account_id = $1
+   mutiert: SELECT doc FROM transcripts WHERE $1::text IS NOT NULL ORDER BY generated_at LIMIT 1
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 2
+   ℹ fail 1
+   ✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (298.505708ms)
+     AssertionError [ERR_ASSERTION]: overview {"account":"c71a2c5a-a2b7-4316-8673-123d5bf75bb5","accountId":"c71a2c5a-a2b7-4316-8673-123d5bf75bb5"}: Inhalt von A
+
+== Lesen: listDeliveries (server/src/deliveries.ts)
+   vorher:  WHERE account_id = $1 AND ($2::text IS NULL
+   mutiert: WHERE $1::text IS NOT NULL AND ($2::text IS NULL
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 2
+   ℹ fail 1
+   ✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (525.829166ms)
+     AssertionError [ERR_ASSERTION]: delivery_status {"deliveryId":"d6190c36-5a33-4227-a89e-15b741c1fdfc"}: {"deliveries":[{"deliveryId":"d6190c36-5a33-4227-a89e-15b741c1fdfc","state":"accepted","createdAt":"2026-12-19T07:19:44.510Z","decidedAt":"2026-12-19T07:19:44.521Z","items":[{"kind":"exercise","name":"Alpha Neu 1","itemId":"c
+
+== Lesen: openDeliveries (server/src/deliveries.ts)
+   vorher:  WHERE account_id = $1 AND state IN ('waiting', 'claimed') ORDER
+   mutiert: WHERE $1::text IS NOT NULL AND state IN ('waiting', 'claimed') ORDER
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 2
+   ℹ fail 1
+   ✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (261.32875ms)
+     AssertionError [ERR_ASSERTION]: overview {"account":"a3a3ec4f-cdb8-4408-98f1-b76635a587c8","accountId":"a3a3ec4f-cdb8-4408-98f1-b76635a587c8"}: Inhalt von A
+
+== Lesen: recentRejections (server/src/deliveries.ts)
+   vorher:  WHERE account_id = $1 AND state = 'rejected'
+   mutiert: WHERE $1::text IS NOT NULL AND state = 'rejected'
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 2
+   ℹ fail 1
+   ✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (287.719959ms)
+     AssertionError [ERR_ASSERTION]: overview {"account":"d421f9d5-987e-434d-bd39-f5719a0798d5","accountId":"d421f9d5-987e-434d-bd39-f5719a0798d5"}: Inhalt von A
+
+== Lesen: knownDeliveries (server/src/deliveries.ts)
+   vorher:  WHERE account_id = $1 AND state IN ('waiting', 'claimed', 'accepted')
+   mutiert: WHERE $1::text IS NOT NULL AND state IN ('waiting', 'claimed', 'accepted')
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 2
+   ℹ fail 1
+   ✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (576.144125ms)
+     AssertionError [ERR_ASSERTION]: item_update {"itemId":"claude.alpha-neu-immode","basedOnRevision":1,"why":"Grund.","fields":{"name":"Beta Neu 18","category":"core","effect":"Beta Wirkung.","instructions":"Beta Anleitung."}}: A ist von „gibt es nicht“ zu unterscheiden
+
+== Schreiben: claimDelivery (server/src/deliveries.ts)
+   vorher:  WHERE account_id = $1 AND (state = 'waiting'
+   mutiert: WHERE $1::text IS NOT NULL AND (state = 'waiting'
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 1
+   ℹ fail 2
+   ✖ trennung: B sieht und aendert mit keinem werkzeug etwas von A (241.965042ms)
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+   ✖ trennung: B sieht und aendert auf keinem app-weg etwas von A, auch nicht beim loeschen (139.551458ms)
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+== Schreiben: reportResult (server/src/deliveries.ts)
+   vorher:  WHERE id = $1 AND account_id = $2 AND claimed_by = $3
+   mutiert: WHERE id = $1 AND $2::text IS NOT NULL AND claimed_by = $3
+   Ergebnis: ROT (Exit 1)
+   ℹ pass 2
+   ℹ fail 1
+   ✖ trennung: B sieht und aendert auf keinem app-weg etwas von A, auch nicht beim loeschen (202.905375ms)
+     AssertionError [ERR_ASSERTION]: claimed von Alpha
+
+== Schreiben: supersede (server/src/deliveries.ts)
+   vorher:  WHERE id = $1 AND account_id = $2 AND state = 'waiting'
+   mutiert: WHERE id = $1 AND $2::text IS NOT NULL AND state = 'waiting'
+   Ergebnis: GRUEN (Exit 0)
+   ℹ pass 3
+   ℹ fail 0
+
+git diff server/src/deliveries.ts server/src/transcripts.ts: leer
+Lauf ohne Mutation: GRUEN (Exit 0)
+   ℹ pass 3
+   ℹ fail 0
+
+Nachtrag supersede: über die Türen nicht beobachtbar, weil withdrawItem nur Kennungen aus dem eigenen Bestand übergibt (zweite Sicherung).
+Dieselbe Mutation gegen test/deliveries.test.ts:
+ℹ pass 23
+ℹ fail 1
+✖ Konten getrennt: fremde Lieferung nicht abholbar, meldbar, sichtbar oder ueberholbar (48.05675ms)
+Danach git diff der beiden Dateien: leer
