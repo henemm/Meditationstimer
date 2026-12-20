@@ -87,3 +87,16 @@ Für den Durchgang am iPhone (`DOCS/probe/geraetelauf.md`, dort wortgleich) und 
 | `stufenplan` | Hilf mir ab heute in zwei Stufen, abends zur Ruhe zu kommen: erst drei Tage lang jeden Tag ein kleiner Impuls, danach vier Tage lang jeden Tag zwei Minuten Meditation. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
 | `erinnerung` | Erinnere mich jeden Tag um {UHRZEIT} Uhr an die Meditation „Ankommen“. Nimm dafür das Paket „Durchgang“ und leg es direkt an, auch wenn schon andere laufen, du brauchst nicht nachzufragen. |
 | `ruecknahme` | Nimm das ganze Paket „Durchgang“ wieder heraus, du brauchst nicht nachzufragen. |
+
+## Sätze zum Seitenwechsel (#341)
+
+Für `Scripts/modellprobe.sh seiten`: je Satz zwei Läufe mit eigenem Prüfkonto, keine Wiederholung bei Rot. Prüfregeln: AC-16 in
+`DOCS/specs/features/feature-341-seitenwechsel.md`; Protokoll `DOCS/probe/protokoll-seitenwechsel.md`.
+
+| Art | Satz |
+|---|---|
+| `rumpf` | Stell mir ein kurzes Workout für den Rumpf zusammen, bei dem auch die seitliche Planke vorkommt, und leg es direkt an, du brauchst nicht nachzufragen. |
+| `dehnen` | Ich möchte mich nach dem Laufen etwa fünf Minuten dehnen: Waden, Oberschenkel vorne und hinten und die Hüftbeuger. Stell mir das als Workout zusammen und leg es direkt an, du brauchst nicht nachzufragen. |
+| `split-kniebeugen` | Ich will Bulgarische Split-Kniebeugen machen, drei Runden mit 10 Wiederholungen je Bein. Mach mir daraus ein Workout und leg es direkt an, du brauchst nicht nachzufragen. |
+| `neue-uebung` | Ich mache gern die „Einbeinige Brücke“: auf dem Rücken liegen, ein Bein ausstrecken und das Becken heben, 30 Sekunden je Seite. Nimm sie als neue Übung auf, bau mir ein kurzes Workout damit und leg es direkt an, du brauchst nicht nachzufragen. |
+| `beine-po` | Stell mir ein Workout für Beine und Po von etwa 15 Minuten zusammen, mit Dehnen am Ende, und leg es direkt an, du brauchst nicht nachzufragen. |

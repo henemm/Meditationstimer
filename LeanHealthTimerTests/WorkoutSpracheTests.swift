@@ -90,11 +90,11 @@ final class WorkoutSpracheTests: XCTestCase {
 
     // MARK: - Uebungsauswahl (aus WorkoutHintUITests, AC-22)
 
-    /// Verhalten (AC-22): Auf Deutsch zeigt die Auswahl die 67 Katalognamen ("Planke", "Liegestütze"), keine englischen
+    /// Verhalten (AC-22): Auf Deutsch zeigt die Auswahl die 75 Katalognamen ("Planke", "Liegestütze"), keine englischen
     /// Vorschlagsnamen wie "Plank" oder "Push-ups".
     func testUebungsauswahlDeutschOhneEnglischeNamen() throws {
         let names = WorkoutPhase.pickerCatalog(bundle: try langBundle("de")).map(\.name)
-        XCTAssertEqual(names.count, 67)
+        XCTAssertEqual(names.count, 75)
         XCTAssertTrue(names.contains("Planke"), "Katalogeintrag 'Planke' fehlt")
         XCTAssertTrue(names.contains("Liegestütze"), "Katalogeintrag 'Liegestütze' fehlt")
         for english in ["Plank", "Push-ups", "Push-Ups"] {

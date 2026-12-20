@@ -24,6 +24,7 @@ final class KetteWorkoutUITests: XCTestCase {
 
     private static let tabata = "zusatz-s1-tabata-klassisch.json"
     private static let kraft = "s1-kraft-zu-hause.json"
+    private static let seiten = "zusatz-s1-seitenwechsel.json"
     private static let physio = "zusatz-s1-physio-ruecken.json"
     private static let wandengel = "zusatz-s1-uebung-wandengel.json"
     private static let schultern = "zusatz-s1-programm-eigene-uebung.json"
@@ -35,7 +36,7 @@ final class KetteWorkoutUITests: XCTestCase {
     /// Alle Kennungen, die diese Klasse liefern kann (Basis und jede Variante der drei Paare).
     private static func allItemIds() -> [String] {
         var ids = foreignSameName
-        for file in [tabata, kraft, physio, wandengel, schultern] {
+        for file in [tabata, kraft, seiten, physio, wandengel, schultern] {
             guard let pair = try? ChainDelivery(file) else { continue }
             if let base = try? pair.base() { ids.append(base.itemId) }
             for name in pair.variantNames { if let item = try? pair.variant(name) { ids.append(item.itemId) } }
@@ -181,7 +182,7 @@ final class KetteWorkoutUITests: XCTestCase {
         let start = card(name, "start")
         scrollUntilHittable(start)
         start.tap()
-        app.handleProgramStartHealthPrompts()
+        app.handleProgramStartHealthPrompts(until: roundLabel)
         // `until`: sofort zurueck, sobald das Training laeuft (ohne die Angabe wartet der Helfer laenger, als ein
         // kurzes Programm dauert).
         app.dismissHealthSheetIfAny(until: roundLabel)
@@ -354,6 +355,102 @@ final class KetteWorkoutUITests: XCTestCase {
 
         try deliverAndStart(off, "Variante seiten-aus")
         assertAbsentWhileTraining("workout.training.sideLabel", "Seitenzeile trotz bothSides false")
+    }
+
+    // MARK: - Klang am Seitenwechsel (#341)
+
+    /// Klangprotokoll `workout.training.sounds`: `<klang>@<seite>` in Reihenfolge; bleibt nach dem Schliessen lesbar (AC-8).
+    private func sounds() -> [String] {
+        let value = (try? element("workout.training.sounds").snapshot())?.value as? String ?? ""
+        return value.split(separator: ",").map(String.init)
+    }
+
+    private func waitForSounds(_ expected: [String], timeout: TimeInterval, _ ctx: String) {
+        let end = Date().addingTimeInterval(timeout)
+        while sounds().count < expected.count, Date() < end { wait(seconds: 0.3) }
+        XCTAssertEqual(Array(sounds().prefix(expected.count)), expected, ctx)
+    }
+
+    private func startSides() throws -> ChainDelivery.Item {
+        let item = try ChainDelivery(Self.seiten).base()
+        try deliverAndStart(item, "Seitenwechsel")
+        XCTAssertTrue(element("workout.training.sideLabel").waitForExistence(timeout: 10), "Seitenzeile fehlt")
+        return item
+    }
+
+    /// Wartet auf die Wechselzeit der ersten Uebung und tippt sofort; vorher darf der Auftakt nicht begonnen haben.
+    private func tapInSwitch(_ id: String) {
+        XCTAssertTrue(element("workout.training.switchLabel").waitForExistence(timeout: 20), "Wechselzeit erscheint nicht")
+        app.tapWithoutIdleWait(element(id))
+    }
+
+    /// AC-1 bis AC-5, AC-9: ganzer Ablauf der Lieferprobe mit allen Klaengen in Reihenfolge.
+    func testSeitenwechselLieferprobeMitKlang() throws {
+        _ = try startSides()
+        let name = element("workout.training.exerciseName")
+        let first = name.label
+        XCTAssertFalse(first.isEmpty)
+        let switchLabel = element("workout.training.switchLabel")
+        XCTAssertTrue(switchLabel.waitForExistence(timeout: 20), "Wechselzeit nach der rechten Seite fehlt")
+        // Zeituebung: rechts ohne Countdown, Wechsel, links mit Countdown, dann Auftakt der normalen Pause.
+        let timed = ["auftakt@right", "kurz@switching", "auftakt@switching", "countdown-transition@left", "auftakt@right"]
+        waitForSounds(timed, timeout: 40, "Zeituebung")
+        // Wiederholungen: Wechsel erst nach "Fertig", kein Countdown.
+        let done = element("workout.training.doneButton")
+        XCTAssertTrue(done.waitForExistence(timeout: 20), "'Fertig' fehlt")
+        XCTAssertNotEqual(name.label, first, "zweite Uebung zeigt denselben Namen")
+        wait(seconds: 1.5)
+        app.tapWithoutIdleWait(done)
+        XCTAssertTrue(switchLabel.waitForExistence(timeout: 5), "Wechselzeit nach 'Fertig' fehlt")
+        XCTAssertTrue(done.waitForExistence(timeout: 15), "'Fertig' der linken Seite fehlt")
+        wait(seconds: 1.5)
+        app.tapWithoutIdleWait(done)
+        // Einseitige Uebung am Ende: Countdown wie bisher, kein `kurz`.
+        let reps = ["kurz@switching", "auftakt@switching", "auftakt@right"]
+        waitForSounds(timed + reps + ["countdown-transition@right"], timeout: 40, "Wiederholungen und einseitige Uebung")
+    }
+
+    /// AC-6, AC-7: Anhalten vor dem Auftakt: Stille, danach genau ein Auftakt; `kurz` wird nicht wiederholt.
+    func testAnhaltenInDerWechselzeitPlantAuftaktNeu() throws {
+        _ = try startSides()
+        tapInSwitch("workout.training.pauseButton")
+        let before = ["auftakt@right", "kurz@switching"]
+        XCTAssertEqual(sounds(), before, "Klaenge bis zum Anhalten (Tipp kam vor dem Auftakt?)")
+        wait(seconds: 6)
+        XCTAssertEqual(sounds(), before, "Klang waehrend des Anhaltens")
+        app.tapWithoutIdleWait(element("workout.training.pauseButton"))
+        XCTAssertTrue(element("workout.training.sideLabel").waitForExistence(timeout: 10), "linke Seite beginnt nicht")
+        XCTAssertEqual(sounds(), before + ["auftakt@switching"])
+    }
+
+    /// AC-7: Anhalten, nachdem der Auftakt begonnen hat: nach dem Fortsetzen kein zweiter Auftakt und kein zweites `kurz`.
+    func testAnhaltenNachBeginnDesAuftaktsWiederholtNichts() throws {
+        _ = try startSides()
+        XCTAssertTrue(element("workout.training.switchLabel").waitForExistence(timeout: 20), "Wechselzeit erscheint nicht")
+        let begun = ["auftakt@right", "kurz@switching", "auftakt@switching"]
+        let end = Date().addingTimeInterval(6)
+        while sounds().count < begun.count, Date() < end { wait(seconds: 0.05) }
+        app.tapWithoutIdleWait(element("workout.training.pauseButton"))
+        XCTAssertEqual(sounds(), begun, "Klaenge bis zum Anhalten")
+        XCTAssertTrue(element("workout.training.switchLabel").exists, "Angehalten erst nach der Wechselzeit")
+        wait(seconds: 3)
+        XCTAssertEqual(sounds(), begun, "Klang waehrend des Anhaltens")
+        XCTAssertTrue(element("workout.training.switchLabel").exists, "Wechselzeit lief trotz Anhalten weiter")
+        app.tapWithoutIdleWait(element("workout.training.pauseButton"))
+        XCTAssertTrue(element("workout.training.sideLabel").waitForExistence(timeout: 10), "linke Seite beginnt nicht")
+        XCTAssertEqual(sounds(), begun, "Klang nach dem Fortsetzen wiederholt")
+    }
+
+    /// AC-8: Beenden in der Wechselzeit verwirft den geplanten Auftakt.
+    func testBeendenInDerWechselzeitVerwirftAuftakt() throws {
+        _ = try startSides()
+        tapInSwitch("workout.training.close")
+        wait(seconds: 6)
+        let skip = element("workout.effort.skip")
+        if skip.exists { skip.tap() }
+        app.acknowledgeWriteFailedAlertIfAny()
+        XCTAssertTrue(waitUntilGone(roundLabel, timeout: 10), "Training schliesst nicht")
+        XCTAssertEqual(sounds(), ["auftakt@right", "kurz@switching"], "Auftakt nach dem Beenden")
     }
 
     // MARK: - Aendern und Zuruecknehmen (AC-6)

@@ -4,7 +4,7 @@ import type pg from "pg";
 import { createMcpHandler, McpServer, type CallToolResult, type McpHttpHandler, type ServerContext } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { listDeliveries, openDeliveries, recentRejections } from "./deliveries.ts";
-import { buildForms, FORM_KINDS } from "./forms.ts";
+import { BOTH_SIDES_HELP, buildForms, FORM_KINDS, ONE_SIDE_HELP } from "./forms.ts";
 import { historyDoc, type HistoryArgs } from "./history.ts";
 import { catalogDoc, deliveryStatusDoc, overviewDoc, showDoc, type Kind } from "./read-tools.ts";
 import { getTranscript } from "./transcripts.ts";
@@ -74,7 +74,7 @@ const EXERCISE_FIELDS = {
   effect: field("Pflicht: Wirkung, höchstens 600 Zeichen"), instructions: field("Pflicht: Anleitung, höchstens 1500 Zeichen"),
   notes: field("Optional: Hinweise, höchstens 600 Zeichen"),
 };
-const STEP = "{exerciseId, genau eines von workSeconds 1-600 (nach Zeit) oder reps 1-99 (nach Wiederholungen, Ende mit „Fertig“), bothSides? (true = rechts, Wechsel, links), restSeconds 0-600, hint? bis 80}; exerciseId aus catalog oder einer eigenen Lieferung";
+const STEP = `{exerciseId, genau eines von workSeconds 1-600 (nach Zeit) oder reps 1-99 (nach Wiederholungen, Ende mit „Fertig“), bothSides? (true = rechts, Wechsel, links), restSeconds 0-600, hint? bis 80}; exerciseId aus catalog oder einer eigenen Lieferung; ${BOTH_SIDES_HELP}`;
 const PROGRAM_FIELDS = {
   name: NAME, symbol: SYMBOL, description: DESCRIPTION,
   rounds: field("Entweder rounds mit steps oder parts: Runden des ganzen Programms, ganze Zahl 1 bis 99"),
@@ -167,7 +167,7 @@ export function mcpHandler(pool: pg.Pool): McpHttpHandler {
 function registerWriteTools(server: McpServer, pool: pg.Pool): void {
   const create = (kind: Kind) => guarded<Doc>((owner, args) => createItem(pool, owner, kind, args));
   server.registerTool("exercise_define", {
-    description: "Neue Übung für Henning liefern (Lieferung erscheint beim nächsten Öffnen der App); vorher Bauplan (forms) und Katalog lesen und Henning bestätigen lassen",
+    description: `Neue Übung für Henning liefern (Lieferung erscheint beim nächsten Öffnen der App); vorher Bauplan (forms) und Katalog lesen und Henning bestätigen lassen. ${ONE_SIDE_HELP}`,
     inputSchema: loose(EXERCISE_FIELDS), annotations: Writes,
   }, create("exercise"));
   server.registerTool("program_create", {

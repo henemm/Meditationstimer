@@ -17,6 +17,7 @@ public enum WorkoutCue: String {
     case auftakt
     case ausklang
     case lastRound = "last-round"
+    case kurz  // #341: Ende der ersten Seite
 }
 
 // MARK: - WorkoutSoundPlayer
@@ -60,7 +61,7 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
         activateSession()
         print("[WorkoutSound] Audio session configured successfully")
 
-        for cue in [WorkoutCue.countdownTransition, .auftakt, .ausklang, .lastRound] {
+        for cue in [WorkoutCue.countdownTransition, .auftakt, .ausklang, .lastRound, .kurz] {
             let name = cue.rawValue
             let exts = ["caff", "caf", "wav", "mp3", "aiff"]
 

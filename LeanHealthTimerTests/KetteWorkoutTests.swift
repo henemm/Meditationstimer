@@ -20,6 +20,7 @@ final class KetteWorkoutTests: XCTestCase {
 
     private let tabata = "zusatz-s1-tabata-klassisch.json"
     private let kraft = "s1-kraft-zu-hause.json"
+    private let seiten = "zusatz-s1-seitenwechsel.json"
 
     // MARK: - Hilfen
 
@@ -150,6 +151,17 @@ final class KetteWorkoutTests: XCTestCase {
         XCTAssertEqual(with.totalStepSeconds, 2 * with.workDuration + WorkoutPhase.switchSeconds + with.restDuration)
         XCTAssertEqual(on.set.totalSeconds - base.set.totalSeconds,
                        (with.workDuration + WorkoutPhase.switchSeconds) * on.set.repetitions, "zweite Seite und Wechsel fehlen in der Dauer")
+    }
+
+    /// #341 AC-1 (Lieferprobe): Einseitige Uebungen ohne Seite im Namen werden angenommen und laufen als ein Schritt mit
+    /// zwei Seiten, nach Zeit und nach Wiederholungen; die letzte Uebung bleibt einseitig (AC-9).
+    func testSeitenloseUebungenLaufenMitZweiSeiten() throws {
+        let entry = try applied(seiten)
+        XCTAssertEqual(entry.set.phases.map(\.name), ["Seitliche Planke", "Bulgarische Split-Kniebeugen", "Planke"])
+        XCTAssertEqual(entry.set.phases.map(\.isBothSides), [true, true, false])
+        XCTAssertEqual(entry.set.phases.map(\.reps), [nil, 6, nil])
+        XCTAssertEqual(entry.set.phases[0].totalStepSeconds, 2 * 10 + WorkoutPhase.switchSeconds + 5)
+        XCTAssertEqual(SideSequence.afterEnd(of: .right, bothSides: entry.set.phases[2].isBothSides), .exerciseDone)
     }
 
     // MARK: - Uebung

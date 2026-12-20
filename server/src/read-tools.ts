@@ -158,10 +158,19 @@ function row(kind: Kind, e: Entry): Doc {
   return { id, name, origin, durationSeconds: breathTotal(e) };
 }
 
+// #341: Kennungen der eingebauten Paare „… links“/„… rechts“, deren seitenlose Fassung in derselben (ungefilterten) Liste steht.
+function replacedPairs(entries: Entry[]): Set<string> {
+  const ids = entries.filter((e) => e.origin === "builtin" && e.id.startsWith("builtin.")).map((e) => e.id);
+  return new Set(ids.flatMap((id) => [`${id}-links`, `${id}-rechts`]));
+}
+
 // Suche ohne Groß-/Kleinschreibung und Akzente, alle Wörter müssen im Namen vorkommen; höchstens 100 Zeilen, nach Name sortiert.
 export function catalogDoc(transcript: Transcript | undefined, args: { kind: Kind; query?: string; origin?: Origin }): Doc {
   const words = plain(args.query ?? "").split(/\s+/).filter((w) => w !== "");
-  const found = lists(transcript)[args.kind]
+  const all = lists(transcript)[args.kind];
+  const hidden = args.kind === "exercise" ? replacedPairs(all) : new Set<string>();
+  const found = all
+    .filter((e) => !(e.origin === "builtin" && hidden.has(e.id)))
     .filter((e) => args.origin === undefined || e.origin === args.origin)
     .filter((e) => words.every((w) => plain(e.name).includes(w)))
     .sort((a, b) => collator.compare(a.name, b.name));

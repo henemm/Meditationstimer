@@ -359,7 +359,7 @@ final class WorkoutHintUITests: XCTestCase {
     }
 
     /// Verhalten (AC-22): Given offener Schrittdialog, When die Uebungsauswahl geoeffnet wird, Then gibt es genau die
-    /// 67 Katalogoptionen (Kennungen) und "Eigene Uebung...". Dass die Namen deutsch sind und keine englischen
+    /// 75 Katalogoptionen (Kennungen) und "Eigene Uebung...". Dass die Namen deutsch sind und keine englischen
     /// Vorschlagsnamen wie "Plank" oder "Push-ups" enthalten: WorkoutSpracheTests.testUebungsauswahlDeutschOhneEnglischeNamen.
     func test_exercisePicker_showsOnlyCatalogOptions() throws {
         launch()
@@ -395,7 +395,7 @@ final class WorkoutHintUITests: XCTestCase {
         }
         _ = collect()
         XCTAssertTrue(sawOwn, "'Eigene Übung…' fehlt")
-        XCTAssertEqual(ids.count, 67, "Auswahl muss genau die 67 Katalogübungen zeigen (gefunden: \(ids.count)) \(trace)")
+        XCTAssertEqual(ids.count, 75, "Auswahl muss genau die 75 Katalogübungen zeigen (gefunden: \(ids.count)) \(trace)")
     }
 
     /// Verhalten (AC-28): Given Vorgabe "Core Circuit" im Training, When der Info-Knopf getippt wird,

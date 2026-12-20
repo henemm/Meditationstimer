@@ -15,7 +15,7 @@ den beide Seiten in ihren automatischen Tests gleich beurteilen müssen.
 | Pfad | Inhalt |
 |---|---|
 | `Contracts/schema/delivery-v1.schema.json` | Formatbeschreibung als JSON Schema (Draft 2020-12). Deckt Form, Typen, Grenzen und Zeichenregeln ab. |
-| `Contracts/catalog/builtin-exercises.json` | Feste Kennungen der 43 eingebauten Übungen (Kennung, deutscher Name, Kategorie). Wird von A2 als Quelle der Kennungen übernommen. |
+| `Contracts/catalog/builtin-exercises.json` | Feste Kennungen der 75 eingebauten Übungen (Kennung, deutscher Name, Kategorie). Wird von A2 als Quelle der Kennungen übernommen. |
 | `Contracts/deliveries/valid/*.json` | Gültige Beispiel-Lieferungen |
 | `Contracts/deliveries/invalid/*.json` | Ungültige Beispiel-Lieferungen, je **genau ein** Fehler |
 | `Contracts/validator/` | Referenz-Prüfer in TypeScript (Node 22, ohne Laufzeit-Abhängigkeiten) mit Tests |

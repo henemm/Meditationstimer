@@ -40,6 +40,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `zusatz-s1-huefte-oeffnen.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC16_AeltereAppLaesstNeueProgrammeWarten` |
 | `zusatz-s1-physio-ruecken.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testN5_UebungsfelderUndHinweisSindSichtbar` |
 | `zusatz-s1-programm-eigene-uebung.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC11_EigeneUebungLaeuftImProgramm` |
+| `zusatz-s1-seitenwechsel.json` | `KettenprobePaareUITests/testAC09_Workouts` |
 | `zusatz-s1-tabata-klassisch.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC14_AendernUndZuruecknehmen`, `KettenprobeWorkoutUITests/testAC16_AeltereAppLaesstNeueProgrammeWarten` |
 | `zusatz-s1-uebung-wandengel.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC11_EigeneUebungLaeuftImProgramm`, `KettenprobeWorkoutUITests/testN5_UebungsfelderUndHinweisSindSichtbar` |
 | `zusatz-s2-abendatem-kreis.json` | `KettenprobePaareUITests/testAC09_Meditationen`, `KettenprobeGewohnheitenUITests/testAC04_15_22_EchteSitzungFuelltKarte` |

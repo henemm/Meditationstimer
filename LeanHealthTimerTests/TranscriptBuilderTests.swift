@@ -322,7 +322,7 @@ final class TranscriptBuilderTests: XCTestCase {
 
     // MARK: - AC-1 bis AC-3: Goldendateien
 
-    /// Verhalten: Ohne Bestand entsteht die eingecheckte leere Abschrift mit allen 67 Katalogübungen.
+    /// Verhalten: Ohne Bestand entsteht die eingecheckte leere Abschrift mit allen 75 Katalogübungen.
     func testLeereAbschriftGleichGoldendatei() throws {
         // GIVEN leere Listen, fester Zeitpunkt  WHEN gebaut
         let data = build(emptyFixture())
@@ -336,7 +336,7 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(try streakValues(data, "meditation"), [0, 0])
         XCTAssertEqual(try streakValues(data, "workout"), [0, 0])
         let ex = try list(data, "exercises")
-        XCTAssertEqual(ex.count, 67)
+        XCTAssertEqual(ex.count, 75)
         XCTAssertTrue(ex.allSatisfy { $0["origin"] as? String == "builtin" })
         XCTAssertEqual(try list(data, "programs").count, 0)
         XCTAssertEqual(try list(data, "breaths").count, 0)
@@ -350,7 +350,7 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(try list(data, "programs").count, 3)
         XCTAssertEqual(try list(data, "breaths").count, 3)
         XCTAssertEqual(try list(data, "deliveries").count, 3)
-        XCTAssertEqual(try list(data, "exercises").count, 69)
+        XCTAssertEqual(try list(data, "exercises").count, 77)
         XCTAssertEqual(try root(data)["version"] as? Int, 2)
         let ses = try sessions(data)
         XCTAssertEqual(ses.count, 8)
@@ -468,7 +468,7 @@ final class TranscriptBuilderTests: XCTestCase {
             for k in claudeOnly { XCTAssertNil(item[k], "own darf \(k) nicht tragen") }
         }
         let builtins = ex.filter { $0["origin"] as? String == "builtin" }
-        XCTAssertEqual(builtins.count, 67)
+        XCTAssertEqual(builtins.count, 75)
         for b in builtins {
             for k in claudeOnly + ["effect", "instructions", "notes"] { XCTAssertNil(b[k], "builtin darf \(k) nicht tragen") }
         }
@@ -520,7 +520,7 @@ final class TranscriptBuilderTests: XCTestCase {
             XCTAssertEqual(byId(ex, info.id)["category"] as? String, expected, info.id)
             seen.insert(info.category.rawValue)
         }
-        // Der Katalog enthält keine Übung der Kategorie „Kraft“ (Stand 67 Übungen); geprüft wird daher nur,
+        // Der Katalog enthält keine Übung der Kategorie „Kraft“ (Stand 75 Übungen); geprüft wird daher nur,
         // dass jede vorkommende Kategorie in der Tabelle steht. „strength“ deckt der Claude-Teil unten ab.
         // Berichtigt in GREEN mit PO-Freigabe 2026-11-24 (#57 S3).
         XCTAssertTrue(seen.isSubset(of: Set(catalogCategoryTable.keys)), "Unbekannte Katalog-Kategorie")
@@ -534,7 +534,7 @@ final class TranscriptBuilderTests: XCTestCase {
                                     exercise("claude.kaputt", name: "Kaputt", cat: "Unsinn"),
                                     exercise("claude.gut-zwei", name: "Gut Zwei", cat: "legs")])
         let ex = try list(build(f), "exercises")
-        XCTAssertEqual(ex.count, 69)
+        XCTAssertEqual(ex.count, 77)
         XCTAssertFalse(ex.contains { $0["id"] as? String == "claude.kaputt" })
         XCTAssertTrue(ex.contains { $0["id"] as? String == "claude.gut-eins" })
         XCTAssertTrue(ex.contains { $0["id"] as? String == "claude.gut-zwei" })
@@ -745,7 +745,7 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(byId(ex, "claude.doppel-ex")["name"] as? String, "Früh")
         XCTAssertFalse(ex.contains { $0["name"] as? String == "Falsche Planke" })
         XCTAssertEqual(ex.filter { $0["id"] as? String == "builtin.planke" }.count, 1)
-        XCTAssertEqual(ex.count, 68)
+        XCTAssertEqual(ex.count, 76)
     }
 
     /// Verhalten: Programme und Atemübungen bleiben in gespeicherter Reihenfolge; Übungen: Katalog, dann Claude nach Zeit und itemId.
@@ -760,9 +760,9 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(try list(data, "programs").compactMap { $0["name"] as? String }, ["B", "A", "C"])
         XCTAssertEqual(try list(data, "breaths").compactMap { $0["name"] as? String }, ["Y", "X"])
         let ids = try list(data, "exercises").compactMap { $0["id"] as? String }
-        XCTAssertEqual(ids.count, 70)
-        XCTAssertEqual(Array(ids[0..<67]), ExerciseDatabase.catalog.map(\.id))
-        XCTAssertEqual(Array(ids[67...]), ["claude.mm", "claude.aa", "claude.zz"])
+        XCTAssertEqual(ids.count, 78)
+        XCTAssertEqual(Array(ids[0..<75]), ExerciseDatabase.catalog.map(\.id))
+        XCTAssertEqual(Array(ids[75...]), ["claude.mm", "claude.aa", "claude.zz"])
     }
 
     /// Verhalten: 200 Programme, 200 Atemübungen, 500 Übungen und 50 Lieferergebnisse als Obergrenze.
@@ -783,8 +783,8 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(breaths.count, 200)
         XCTAssertEqual(breaths.last?["name"] as? String, "A-200")
         XCTAssertEqual(ex.count, 500)
-        XCTAssertEqual(ex.filter { $0["origin"] as? String == "builtin" }.count, 67)
-        XCTAssertEqual(ex.last?["id"] as? String, "claude.ex-433")
+        XCTAssertEqual(ex.filter { $0["origin"] as? String == "builtin" }.count, 75)
+        XCTAssertEqual(ex.last?["id"] as? String, "claude.ex-425")
         XCTAssertEqual(deliveries.count, 50)
         XCTAssertEqual(deliveries.first?["deliveryId"] as? String, "lieferung-011")
         XCTAssertEqual(deliveries.last?["deliveryId"] as? String, "lieferung-060")

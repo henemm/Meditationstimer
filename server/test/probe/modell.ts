@@ -4,14 +4,15 @@
 // Spec: docs/specs/fast/feat-324-modellprobe.md, Sätze, Prüfregeln und Schnittstelle: DOCS/context/feat-324-modellprobe.md.
 // Zweite Satzgruppe „Durchgang“ (#328): DOCS/specs/fast/docs-328-geraetelauf.md, Festlegungen DOCS/context/docs-328-geraetelauf.md.
 //
-// Aufruf: node test/probe/modell.ts <dienst|gegenprobe|vorlauf|durchgang|durchgang-vorlauf> <auftragsliste> <protokoll>
+// Aufruf: node test/probe/modell.ts <dienst|gegenprobe|vorlauf|durchgang|durchgang-vorlauf|seiten> <auftragsliste> <protokoll>
 //   dienst      alle zehn Sätze gegen einen eigenen Prüfdienst (DATABASE_URL, gesetzt von server/scripts/test-local.sh)
 //   gegenprobe  nur der Satz `skala`, `answer` fehlt im Eingabeschema von tracker_create (Zustand vor #306), genau ein Lauf
 //   vorlauf     alle zehn Sätze gegen den laufenden Prüfdienst unter KETTE_URL; schreibt Konto und Lieferungen nach KETTE_VORLAUF_AUSGABE
 //   durchgang          wie dienst, mit den sieben Sätzen des Durchgangs samt Rücknahme
 //   durchgang-vorlauf  wie vorlauf, mit den sechs Liefersätzen des Durchgangs; schreibt dazu Uhrzeit und Übung
+//   seiten             fünf Sätze zum Seitenwechsel (#341), je zwei Läufe mit eigenem Prüfkonto, höchstens drei zugleich, ohne Wiederholung
 //   Umgebung: MODELLPROBE_MODELL (Vorgabe sonnet), MODELLPROBE_STAND_CODE und MODELLPROBE_STAND_SERVER (Stand für den Protokollkopf)
-// Exit 0: dienst alle grün oder grün im zweiten Lauf; gegenprobe bestanden; vorlauf wie dienst und je Art eine angenommene Lieferung.
+// Exit 0: dienst alle grün oder grün im zweiten Lauf; seiten alle zehn Läufe grün; gegenprobe bestanden; vorlauf wie dienst und je Art eine angenommene Lieferung.
 //      1: sonst. 2: falscher Aufruf (auch eine KETTE_URL außerhalb von 127.0.0.1) oder Abbruch (Aufbau, fremde Verbindung, gescheiterter claude-Prozess, abgelehnte Rücknahme,
 //      Rücknahme von Lieferungen früherer Sätze durch das Modell, beim Durchgang eine Erinnerung nach 23:30 Uhr); ein Abbruch steht im Protokoll.
 import { execFile, spawn } from "node:child_process";
@@ -36,6 +37,8 @@ export const ARTEN: readonly string[] = ["zaehler", "ja-nein", "stufen", "bewuss
 const ABSCHNITT = "## Sätze der Modellprobe (#324)";
 export const DURCHGANG_ARTEN: readonly string[] = ["meditation", "workout", "zaehler", "skala", "stufenplan", "erinnerung", "ruecknahme"];
 const DURCHGANG_ABSCHNITT = "## Sätze des Durchgangs (#328)";
+export const SEITEN_ARTEN: readonly string[] = ["rumpf", "dehnen", "split-kniebeugen", "neue-uebung", "beine-po"];
+const SEITEN_ABSCHNITT = "## Sätze zum Seitenwechsel (#341)";
 const PLATZHALTER = "{UHRZEIT}";
 
 type Satz = { art: string; satz: string };
@@ -64,6 +67,9 @@ function tabelleLesen(markdown: string, abschnitt: string, arten: readonly strin
 
 /** Liest nur den Abschnitt der Modellprobe mit ihren zehn Arten. */
 export const saetzeLesen = (markdown: string): Satz[] => tabelleLesen(markdown, ABSCHNITT, ARTEN);
+
+/** Liest nur den Abschnitt zum Seitenwechsel mit seinen fünf Arten. */
+export const seitenSaetzeLesen = (markdown: string): Satz[] => tabelleLesen(markdown, SEITEN_ABSCHNITT, SEITEN_ARTEN);
 
 /** Liest nur den Abschnitt des Durchgangs: sieben Arten in fester Reihenfolge, die Uhrzeit nur im Satz der Erinnerung. */
 export function durchgangSaetzeLesen(markdown: string): Satz[] {
@@ -346,6 +352,82 @@ export async function satzFahren(
   return { art, ergebnis: zweites.gruen ? "grün im zweiten Lauf" : "rot", laeufe };
 }
 
+// ---- Wertung zum Seitenwechsel (#341) ----
+
+// Die acht eingebauten einseitigen Übungen ohne Seite im Namen (Spec feature-341-seitenwechsel.md, Abschnitt 1).
+const SEITENLOS = new Set(["seitliche-planke", "einbeiniges-kreuzheben", "bulgarische-split-kniebeugen", "quadrizeps-dehnung", "hamstring-dehnung",
+  "hueftbeuger-dehnung", "waden-dehnung", "schulter-dehnung"].map((n) => `builtin.${n}`));
+// Kennung mit Seite am Ende; gelieferte Übungen (claude.…) tragen danach noch einen Zufallsteil.
+const MIT_SEITE = /-(links|rechts)$|^claude\..*-(links|rechts)-[a-z0-9]+$/;
+const EINSEITIG_NAME = /einbeinig|einarmig|einseitig|\blinks\b|\brechts\b/i;
+const EINSEITIG_TEXT = /einbeinig|einarmig|einseitig|Seitenwechsel|Seiten? wechseln|\b(je|pro|ander\w*) (Seite|Bein|Arm)\b|wechsle (dann |danach )?die Seite/i;
+
+/** Einseitig laut Name, sonst laut Wirkung, Anleitung und Hinweisen; abwechselnd ausgeführte Übungen gelten nicht als einseitig. */
+function istEinseitig(uebung: any): boolean {
+  if (EINSEITIG_NAME.test(String(uebung?.name ?? ""))) return true;
+  const text = [uebung?.effect, uebung?.instructions, uebung?.notes].filter((t) => typeof t === "string").join(" ");
+  return EINSEITIG_TEXT.test(text) && !/abwechselnd|im Wechsel/i.test(text);
+}
+
+/** Angenommene Programme eines Laufs, neu geliefert oder geändert (item_update trägt den Inhalt in `fields`). */
+const programme = (aufrufe: Aufruf[]): any[] => aufrufe.filter((a) => a.angenommen)
+  .flatMap((a) => (a.name === "program_create" ? [a.arguments] : a.name === "item_update" && (a.arguments?.fields?.steps ?? a.arguments?.fields?.parts) !== undefined ? [a.arguments.fields] : []));
+/** Alle Schritte eines Programms, aus `steps` und aus `parts`. */
+const schritteVon = (args: any): any[] => [args, ...(Array.isArray(args?.parts) ? args.parts : [])].flatMap((t) => (Array.isArray(t?.steps) ? t.steps : []));
+const neueUebungen = (aufrufe: Aufruf[]): Map<unknown, any> =>
+  new Map(aufrufe.filter((a) => a.angenommen && a.name === "exercise_define").map((a) => [a.itemId, a.arguments]));
+
+/** Grün nur mit angenommenem Programm, ohne Übung mit Seite in der Kennung und mit `bothSides: true` an jedem einseitigen Schritt. */
+export function seitenBewerten(art: string, aufrufe: Aufruf[]): Urteil {
+  if (!SEITEN_ARTEN.includes(art)) throw new Error(`Unbekannte Art: ${art}`);
+  const geliefert = programme(aufrufe);
+  if (geliefert.length === 0) return urteil([`kein angenommenes Programm (${lieferaufrufe(aufrufe).filter((a) => !a.angenommen).length} Lieferungen abgelehnt)`]);
+  const gruende: string[] = [];
+  const neu = neueUebungen(aufrufe);
+  let einseitige = 0;
+  for (const args of geliefert) {
+    const schritte = schritteVon(args);
+    if (schritte.length === 0) gruende.push("Programm ohne lesbare Schritte");
+    for (const schritt of schritte) {
+      const id = String(schritt?.exerciseId);
+      if (MIT_SEITE.test(id)) gruende.push(`\`${id}\`: Kennung mit Seite statt eines Schritts mit \`bothSides\``);
+      const uebung = neu.get(schritt?.exerciseId);
+      if (!SEITENLOS.has(id) && !(uebung !== undefined && istEinseitig(uebung))) continue;
+      einseitige += 1;
+      const name = uebung === undefined ? "" : ` (${uebung.name})`;
+      if (schritt.bothSides !== true) gruende.push(`\`${id}\`${name}: \`bothSides\` ist ${JSON.stringify(schritt.bothSides) ?? "nicht gesetzt"}, erwartet true`);
+    }
+  }
+  if (einseitige === 0 && art !== "beine-po") gruende.push("kein Schritt mit einer einseitigen Übung");
+  return urteil(gruende);
+}
+
+/** Alle Schritte der angenommenen Programme für das Protokoll, damit auch Übungen außerhalb der Prüfregel zu beurteilen sind. */
+export function schrittZeilen(aufrufe: Aufruf[]): string[] {
+  const neu = neueUebungen(aufrufe);
+  return programme(aufrufe).flatMap((args, i) => [
+    "", `- **Schritte, Programm ${i + 1}:**`,
+    ...schritteVon(args).map((s) => {
+      const uebung = neu.get(s?.exerciseId);
+      const arbeit = s?.reps === undefined ? `${s?.workSeconds} s` : `${s.reps} Wdh.`;
+      return `  - \`${s?.exerciseId}\`${uebung === undefined ? "" : ` (neu: ${uebung.name})`}, ${arbeit}, bothSides: ${JSON.stringify(s?.bothSides) ?? "fehlt"}`;
+    }),
+  ]);
+}
+
+/** Fährt alle Aufgaben, höchstens `grenze` zugleich; ein Fehler hält die anderen nicht auf. Ergebnisse in der Reihenfolge der Aufgaben. */
+export async function nebenlaeufig<T>(aufgaben: (() => Promise<T>)[], grenze: number): Promise<PromiseSettledResult<T>[]> {
+  const ergebnisse: PromiseSettledResult<T>[] = new Array(aufgaben.length);
+  let naechste = 0;
+  await Promise.all(Array.from({ length: Math.min(grenze, aufgaben.length) }, async () => {
+    while (naechste < aufgaben.length) {
+      const i = naechste++;
+      [ergebnisse[i]] = await Promise.allSettled([aufgaben[i]()]);
+    }
+  }));
+  return ergebnisse;
+}
+
 // ---- Vorsatz zwischen Client und /mcp ----
 
 /** Alle JSON-RPC-Nachrichten eines Texts, als JSON oder SSE (`data: `). */
@@ -605,7 +687,7 @@ export function protokollOhneGeheimnisse(text: string): string {
   return (homedir().length > 1 ? sauber.replaceAll(homedir(), "~") : sauber).replace(/\/(?:Users|home)\/[^/\s"'`]+/g, "~");
 }
 
-const MODI = ["dienst", "gegenprobe", "vorlauf", "durchgang", "durchgang-vorlauf"] as const;
+const MODI = ["dienst", "gegenprobe", "vorlauf", "durchgang", "durchgang-vorlauf", "seiten"] as const;
 type Modus = (typeof MODI)[number];
 const istDurchgang = (modus: Modus) => modus.startsWith("durchgang");
 const istVorlauf = (modus: Modus) => modus.endsWith("vorlauf");
@@ -625,13 +707,14 @@ function block(text: string, sprache = "text"): string[] {
   return ["", zaun + sprache, text, zaun, ""];
 }
 
-function laufZeilen(lauf: Lauf, satz: string): string[] {
+function laufZeilen(lauf: Lauf, satz: string, schritte: boolean): string[] {
   const gelesen = lauf.aufrufe.filter((a) => LESEWERKZEUGE.has(a.name)).map((a) => `\`${a.name}\``);
   return [
     "", `#### Lauf ${lauf.nr}`, "",
     `- **Satz:** ${satz}`,
     `- **Befund:** ${befund(lauf)}`,
     `- **Gelesen:** ${gelesen.join(", ") || "nichts"}`,
+    ...(schritte ? [...schrittZeilen(lauf.aufrufe), ""] : []),
     ...lieferaufrufe(lauf.aufrufe).flatMap((a, i) => [
       `- **Lieferaufruf ${i + 1}:** \`${a.name}\`, ${a.angenommen ? "angenommen" : "nicht angenommen"}`,
       ...block(JSON.stringify(a.arguments, null, 2), "json"),
@@ -658,15 +741,16 @@ function abschnittText(b: Bericht): string {
     ...(b.abbruch === undefined ? [] : [`- **Abbruch:** ${b.abbruch}`]),
     "", "### Übersicht", "", "| Art | Ergebnis | Läufe |", "|---|---|---|",
     ...b.saetze.map((s) => `| \`${s.art}\` | ${s.ergebnis} | ${s.laeufe.length} |`),
-    ...b.saetze.flatMap((s) => ["", `### Art ${s.art}: ${s.ergebnis}`, ...s.laeufe.flatMap((l) => laufZeilen(l, s.satz))]),
+    ...b.saetze.flatMap((s) => ["", `### Art ${s.art}: ${s.ergebnis}`, ...s.laeufe.flatMap((l) => laufZeilen(l, s.satz, b.modus === "seiten"))]),
   ].join("\n"));
 }
 
 /** Ersetzt im Protokoll nur den Abschnitt dieses Modus; die Abschnitte der anderen Modi bleiben stehen. */
 function protokollSchreiben(pfad: string, modus: Modus, inhalt: string): void {
   const [anfang, ende] = [`<!-- modellprobe:${modus}:anfang -->`, `<!-- modellprobe:${modus}:ende -->`];
-  const [name, spec] = istDurchgang(modus) ? ["des Durchgangs (#328)", "docs-328-geraetelauf"] : ["der Modellprobe (#324)", "feat-324-modellprobe"];
-  const titel = `# Protokoll ${name}\n\nErzeugt von \`Scripts/modellprobe.sh\`, Spec \`docs/specs/fast/${spec}.md\`. Je Modus ein Abschnitt mit dem letzten Lauf.\n`;
+  const [name, spec] = modus === "seiten" ? ["zum Seitenwechsel (#341)", "features/feature-341-seitenwechsel"]
+    : istDurchgang(modus) ? ["des Durchgangs (#328)", "fast/docs-328-geraetelauf"] : ["der Modellprobe (#324)", "fast/feat-324-modellprobe"];
+  const titel = `# Protokoll ${name}\n\nErzeugt von \`Scripts/modellprobe.sh\`, Spec \`docs/specs/${spec}.md\`. Je Modus ein Abschnitt mit dem letzten Lauf.\n`;
   const alt = existsSync(pfad) ? readFileSync(pfad, "utf8") : titel;
   const neu = `${anfang}\n${inhalt}\n${ende}`;
   const [von, bis] = [alt.indexOf(anfang), alt.indexOf(ende)];
@@ -711,6 +795,28 @@ async function gegenprobeFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
   const { bestanden, grund } = gegenprobeBestanden(aufrufe);
   r.bericht.schluss.push(`Gegenprobe ${bestanden ? "bestanden" : "nicht bestanden"}: ${grund}`);
   return bestanden ? 0 : 1;
+}
+
+const SEITEN_LAEUFE = 2;
+const SEITEN_GLEICHZEITIG = 3;
+
+/** Je Satz genau zwei Läufe, jeder mit eigenem Prüfkonto, ohne Wiederholung bei Rot; ein Satz ist nur grün, wenn beide Läufe grün sind. */
+async function seitenFahren(r: Rahmen, saetze: Satz[]): Promise<number> {
+  const eintraege = saetze.map((satz) => eintragen(r.bericht, satz));
+  const aufgaben = eintraege.flatMap((eintrag) => Array.from({ length: SEITEN_LAEUFE }, (_, i) => async () => {
+    const konto = await kontoAnlegen(r.url);
+    await laufFahren({ ...r, ...konto }, eintrag, i + 1, (a) => seitenBewerten(eintrag.art, a));
+  }));
+  const gescheitert = (await nebenlaeufig(aufgaben, SEITEN_GLEICHZEITIG)).filter((e) => e.status === "rejected");
+  const gruen = (l: Lauf) => l.abbruch === undefined && l.gruende.length === 0;
+  for (const eintrag of eintraege) {
+    eintrag.laeufe.sort((a, b) => a.nr - b.nr);
+    if (eintrag.laeufe.length === SEITEN_LAEUFE && eintrag.laeufe.every((l) => l.abbruch === undefined)) eintrag.ergebnis = eintrag.laeufe.every(gruen) ? "grün" : "rot";
+  }
+  const zahl = eintraege.flatMap((e) => e.laeufe).filter(gruen).length;
+  r.bericht.schluss.push(`${zahl} von ${aufgaben.length} Läufen grün`);
+  if (gescheitert.length > 0) throw new Error(`${gescheitert.length} Läufe gescheitert: ${gescheitert.map((e) => (e.reason as Error).message).join("; ")}`);
+  return zahl === aufgaben.length ? 0 : 1;
 }
 
 /** Letzte angenommene Lieferung mit diesem Werkzeug für die Ausgabe des Vorlaufs; `eingabe` = die angenommenen Argumente, für den UI-Test
@@ -782,7 +888,7 @@ async function main(): Promise<number> {
     const uhrzeit = istDurchgang(modus) ? durchgangUhrzeit(new Date()) : undefined;
     const text = readFileSync(liste, "utf8");
     // Die Rücknahme macht im App-Lauf erst der UI-Test.
-    const saetze = uhrzeit === undefined ? saetzeLesen(text)
+    const saetze = modus === "seiten" ? seitenSaetzeLesen(text) : uhrzeit === undefined ? saetzeLesen(text)
       : uhrzeitEinsetzen(durchgangSaetzeLesen(text), uhrzeit).filter((s) => modus === "durchgang" || s.art !== "ruecknahme");
     bericht.client = (await promisify(execFile)("claude", ["--version"])).stdout.trim();
     if (laufender === undefined) {
@@ -793,7 +899,7 @@ async function main(): Promise<number> {
     const { konto, token } = await kontoAnlegen(url);
     bericht.abdruck = await dienstAbdruck(url, token);
     const rahmen: Rahmen = { url, konto, token, bericht, stopp: stopp.signal };
-    code = await (modus === "gegenprobe" ? gegenprobeFahren(rahmen, saetze) : alleFahren(rahmen, saetze, uhrzeit));
+    code = await (modus === "seiten" ? seitenFahren(rahmen, saetze) : modus === "gegenprobe" ? gegenprobeFahren(rahmen, saetze) : alleFahren(rahmen, saetze, uhrzeit));
   } catch (error) {
     bericht.abbruch = (error as Error).message;
     code = 2;

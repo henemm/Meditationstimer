@@ -1,0 +1,72 @@
+{
+  "description": "Einseitige Übungen ohne Seite im Namen mit bothSides, nach Zeit und nach Wiederholungen (#341).",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "program_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Seiten im Wechsel",
+    "symbol": "🔁",
+    "description": "Zwei einseitige Übungen mit Seitenwechsel, zum Schluss Planke.",
+    "rounds": 1,
+    "steps": [
+      {
+        "exerciseId": "builtin.seitliche-planke",
+        "workSeconds": 10,
+        "bothSides": true,
+        "restSeconds": 5
+      },
+      {
+        "exerciseId": "builtin.bulgarische-split-kniebeugen",
+        "reps": 6,
+        "bothSides": true,
+        "restSeconds": 5
+      },
+      {
+        "exerciseId": "builtin.planke",
+        "workSeconds": 10,
+        "restSeconds": 0
+      }
+    ],
+    "why": "Beide Körperseiten gleich trainieren."
+  },
+  "delivery": {
+    "why": "Beide Körperseiten gleich trainieren.",
+    "items": [
+      {
+        "kind": "program",
+        "name": "Seiten im Wechsel",
+        "steps": [
+          {
+            "exerciseId": "builtin.seitliche-planke",
+            "workSeconds": 10,
+            "bothSides": true,
+            "restSeconds": 5
+          },
+          {
+            "exerciseId": "builtin.bulgarische-split-kniebeugen",
+            "reps": 6,
+            "bothSides": true,
+            "restSeconds": 5
+          },
+          {
+            "exerciseId": "builtin.planke",
+            "workSeconds": 10,
+            "restSeconds": 0
+          }
+        ],
+        "itemId": "claude.seiten-im-wechsel-s1w0a0",
+        "rounds": 1,
+        "symbol": "🔁",
+        "revision": 1,
+        "description": "Zwei einseitige Übungen mit Seitenwechsel, zum Schluss Planke."
+      }
+    ],
+    "format": "hhhaven.delivery/2",
+    "source": "claude",
+    "createdAt": "2026-12-20T12:00:00Z",
+    "deliveryId": "c3a5e7b9-4d6f-4b83-8c5e-7a92b4d63410"
+  }
+}

@@ -1,0 +1,92 @@
+# Gezielte Laeufe App-Teil #341, Stand 2026-12-20 18:21
+
+## Unit (9 Klassen plus FlowSpecBridgeTests, ein Aufruf)
+Test Suite 'ClaudeUebungsauswahlTests' passed at 2026-12-20 17:12:58.426.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.039 (0.043) seconds
+Test Suite 'ExerciseCatalogTests' passed at 2026-12-20 17:12:58.446.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.017 (0.020) seconds
+Test Suite 'FlowSpecBridgeTests' passed at 2026-12-20 17:12:58.465.
+	 Executed 32 tests, with 0 failures (0 unexpected) in 0.014 (0.019) seconds
+Test Suite 'KetteWorkoutTests' passed at 2026-12-20 17:12:58.490.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.023 (0.024) seconds
+Test Suite 'TestProbeGateTests' passed at 2026-12-20 17:12:58.491.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'TranscriptBuilderTests' passed at 2026-12-20 17:12:59.482.
+	 Executed 42 tests, with 0 failures (0 unexpected) in 0.983 (0.991) seconds
+Test Suite 'WorkoutPhaseMigrationTests' passed at 2026-12-20 17:12:59.510.
+	 Executed 24 tests, with 0 failures (0 unexpected) in 0.023 (0.027) seconds
+Test Suite 'WorkoutSidesTests' passed at 2026-12-20 17:12:59.516.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.003 (0.006) seconds
+Test Suite 'WorkoutSpracheTests' passed at 2026-12-20 17:12:59.531.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+Test Suite 'WorkoutSwitchCueTests' passed at 2026-12-20 17:13:00.171.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.639 (0.640) seconds
+	 Executed 155 tests, with 0 failures (0 unexpected) in 1.756 (1.788) seconds
+	 Executed 155 tests, with 0 failures (0 unexpected) in 1.756 (1.789) seconds
+** TEST SUCCEEDED **
+
+## UI WorkoutSidesUITests (ohne Wiederholung)
+	 Executed 5 tests, with 0 failures (0 unexpected) in 835.458 (835.464) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 835.458 (835.471) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 835.458 (835.473) seconds
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testBeideSeitenAnlegenZeigtJeSeite]' passed (95.351 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testEinseitigeUebungZeigtKeineSeite]' passed (135.885 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testPauseWaehrendWechselzeit]' passed (183.176 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testWiederholungenFertigRechtsWechselFertigLinks]' passed (179.008 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutSidesUITests testZeitUebungRechtsWechselLinks]' passed (242.038 seconds).
+
+## UI WorkoutHintUITests (ohne Wiederholung)
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1046.594 (1046.603) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1046.594 (1046.605) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1046.594 (1046.606) seconds
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogOptions]' passed (306.545 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (51.770 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' passed (168.323 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' passed (151.101 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' passed (57.408 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' passed (311.447 seconds).
+
+## UI ClaudeUebungsauswahlUITests (ohne Wiederholung)
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1025.035 (1025.045) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1025.035 (1025.054) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1025.035 (1025.056) seconds
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testBestehenderSchrittZeigtGelieferteUebungAlsAuswahl]' passed (117.997 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testGelieferteUebungStehtImAuswahlmenue]' passed (238.610 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testNachRueckzugVerschwindetEintragAusAuswahl]' passed (123.819 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testOhneLieferungNurKatalogUebungen]' passed (227.841 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testSchrittOhneEintragFaelltAufEigeneUebungZurueck]' passed (233.461 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeUebungsauswahlUITests testWahlUebernimmtGelieferteUebungInSchritt]' passed (83.306 seconds).
+
+## UI Klang, frischer Simulator, Durchlauf 1 (ohne Wiederholung)
+	 Executed 4 tests, with 0 failures (0 unexpected) in 399.915 (399.925) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 399.915 (399.930) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 399.915 (399.931) seconds
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnhaltenInDerWechselzeitPlantAuftaktNeu]' passed (131.165 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnhaltenNachBeginnDesAuftaktsWiederholtNichts]' passed (77.463 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBeendenInDerWechselzeitVerwirftAuftakt]' passed (80.416 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferprobeMitKlang]' passed (110.871 seconds).
+
+## UI Klang, frischer Simulator, Durchlauf 2 (ohne Wiederholung)
+	 Executed 4 tests, with 0 failures (0 unexpected) in 394.928 (394.938) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 394.928 (394.942) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 394.928 (394.943) seconds
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnhaltenInDerWechselzeitPlantAuftaktNeu]' passed (126.990 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnhaltenNachBeginnDesAuftaktsWiederholtNichts]' passed (77.455 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBeendenInDerWechselzeitVerwirftAuftakt]' passed (79.916 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferprobeMitKlang]' passed (110.567 seconds).
+
+## Fruehere Laeufe am selben Tag (App-Code seither unveraendert)
+- Unit: 123 Tests, 5 rot; Tests enthielten Zahlen aus der Zeit mit 67 Uebungen (jetzt 75), berichtigt.
+- testSeitenwechselLieferprobeMitKlang: zweimal rot (Zeile 394), Helfer wartete nach der Health-Abfrage bei laufendem Training; danach 2 von 2 gruen. Helferaufruf jetzt mit until.
+- testBeendenInDerWechselzeitVerwirftAuftakt: einmal rot, Hinweis "Nicht in Health gespeichert" wurde nicht bestaetigt, ergaenzt.
+- testAnhaltenInDerWechselzeitPlantAuftaktNeu: einmal gruen.
+
+## UI Nutzerdurchlauf nach der Gegenprüfung, frischer Simulator (ohne Wiederholung), Stand 13a3da9b
+	 Executed 5 tests, with 0 failures (0 unexpected) in 792.076 (792.086) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 792.076 (792.090) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 792.076 (792.091) seconds
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testEigeneUebungLaeuftImProgramm]' passed (309.601 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testHinweisWirktImTraining]' passed (126.067 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferprobeMitKlang]' passed (113.093 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselWirktImTraining]' passed (124.069 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWiederholungenWirkenImTraining]' passed (119.247 seconds).

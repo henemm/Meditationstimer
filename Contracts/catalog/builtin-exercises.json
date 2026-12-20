@@ -1,6 +1,6 @@
 {
-  "catalogVersion": 2,
-  "note": "Feste Kennungen der eingebauten Übungen (Quelle: Meditationstimer iOS/Services/ExerciseDatabase.swift, Stand 13.11.2026). Kennungen werden nie geändert oder neu vergeben; neue Einträge nur anhängen.",
+  "catalogVersion": 3,
+  "note": "Feste Kennungen der eingebauten Übungen (Quelle: Meditationstimer iOS/Services/ExerciseDatabase.swift, Stand 20.12.2026). Kennungen werden nie geändert oder neu vergeben; neue Einträge nur anhängen.",
   "exercises": [
     {
       "id": "builtin.burpees",
@@ -335,6 +335,46 @@
     {
       "id": "builtin.schulter-dehnung-rechts",
       "name": "Schulter-Dehnung rechts",
+      "category": "stretching"
+    },
+    {
+      "id": "builtin.seitliche-planke",
+      "name": "Seitliche Planke",
+      "category": "core"
+    },
+    {
+      "id": "builtin.einbeiniges-kreuzheben",
+      "name": "Einbeiniges Kreuzheben",
+      "category": "legs"
+    },
+    {
+      "id": "builtin.bulgarische-split-kniebeugen",
+      "name": "Bulgarische Split-Kniebeugen",
+      "category": "legs"
+    },
+    {
+      "id": "builtin.quadrizeps-dehnung",
+      "name": "Quadrizeps-Dehnung",
+      "category": "stretching"
+    },
+    {
+      "id": "builtin.hamstring-dehnung",
+      "name": "Hamstring-Dehnung",
+      "category": "stretching"
+    },
+    {
+      "id": "builtin.hueftbeuger-dehnung",
+      "name": "Hüftbeuger-Dehnung",
+      "category": "stretching"
+    },
+    {
+      "id": "builtin.waden-dehnung",
+      "name": "Waden-Dehnung",
+      "category": "stretching"
+    },
+    {
+      "id": "builtin.schulter-dehnung",
+      "name": "Schulter-Dehnung",
       "category": "stretching"
     }
   ]

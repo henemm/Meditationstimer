@@ -54,17 +54,34 @@ final class WorkoutSidesTests: XCTestCase {
         }
     }
 
-    /// AC-10: Seite einer Zeituebung: 30 s, Ton wie bisher bei <= 3 s Rest.
-    func testSideStepKeepsCountdownBeep() {
+    /// #341 AC-2, AC-4: Zeituebung mit zwei Seiten: Ton nur auf der zweiten Seite bei <= 3 s Rest, nie auf der ersten.
+    func testCountdownBeepOnlyOnSecondSide() {
         for part in [SidePart.right, .left] {
             let t = SideStepTiming(phase: timed(both: true), part: part)
             XCTAssertEqual(t.stepSeconds, 30)
             XCTAssertTrue(t.isTimeBased)
             XCTAssertFalse(t.countdownBeepDue(elapsed: 0))
             XCTAssertFalse(t.countdownBeepDue(elapsed: 26.9))
-            XCTAssertTrue(t.countdownBeepDue(elapsed: 28))
+            for elapsed in [27.0, 28.0, 29.9] {
+                XCTAssertEqual(t.countdownBeepDue(elapsed: elapsed), part == .left, "\(part) bei \(elapsed) s")
+            }
             XCTAssertFalse(t.isFinished(elapsed: 29.9))
             XCTAssertTrue(t.isFinished(elapsed: 30))
+        }
+    }
+
+    /// #341 AC-9: Einseitige Zeituebung behaelt den Ton am Ende.
+    func testOneSidedKeepsCountdownBeep() {
+        let t = SideStepTiming(phase: timed(both: false), part: .right)
+        XCTAssertFalse(t.countdownBeepDue(elapsed: 26.9))
+        XCTAssertTrue(t.countdownBeepDue(elapsed: 28))
+    }
+
+    /// #341 AC-5: Wiederholungen mit zwei Seiten: nie ein Countdown-Ton.
+    func testRepsBothSidesNeverBeep() {
+        for part in [SidePart.right, .switching, .left] {
+            let t = SideStepTiming(phase: repsPhase(both: true), part: part)
+            for elapsed in [0.0, 2.5, 28, 29.9, 60] { XCTAssertFalse(t.countdownBeepDue(elapsed: elapsed), "\(part) \(elapsed) s") }
         }
     }
 

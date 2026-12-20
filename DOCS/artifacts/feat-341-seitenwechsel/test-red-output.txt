@@ -1,0 +1,91 @@
+# RED #341, 2026-12-20 16:02
+## Dienst (npm test)
+ℹ tests 1731
+ℹ pass 1723
+ℹ fail 8
+✖ Annahme: zusatz-s1-seitenwechsel.json wird angenommen (deliverableToday true) (4.212125ms)
+✖ Bauplan und program_create (#341 AC-15): erklären, wann bothSides gehört (28.665583ms)
+✖ catalog (#341 AC-12): mit seitenlosen Übungen in der Abschrift erscheinen sie statt der 16 Paar-Einträge (170.787959ms)
+✖ catalog (#341 AC-12): ohne Abschrift gilt der Katalog des Dienstes mit den seitenlosen Einträgen (515.511125ms)
+✖ catalog ohne Abschrift: eingebaute Übungen mit Kategorie und Hinweis, Programme leer (428.081875ms)
+✖ failing tests:
+✖ gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und wird vom Dienst angenommen, auch als Änderung (1969.666375ms)
+✖ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (70.037375ms)
+✖ testKetteSeitenwechselInputErzeugtDelivery (285.728291ms)
+## App (xcodebuild test, ohne WorkoutSwitchCueTests.swift)
+	 Executed 11 tests, with 2 failures (0 unexpected) in 0.498 (0.502) seconds
+	 Executed 13 tests, with 2 failures (0 unexpected) in 0.301 (0.305) seconds
+	 Executed 14 tests, with 16 failures (0 unexpected) in 0.028 (0.030) seconds
+	 Executed 24 tests, with 4 failures (0 unexpected) in 0.037 (0.041) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 279.391 (279.395) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 279.391 (279.396) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 279.391 (279.397) seconds
+	 Executed 54 tests, with 10 failures (0 unexpected) in 0.365 (0.377) seconds
+	 Executed 8 tests, with 1 failure (0 unexpected) in 0.018 (0.019) seconds
+	 Executed 8 tests, with 2 failures (0 unexpected) in 0.042 (0.044) seconds
+	 Executed 9 tests, with 3 failures (0 unexpected) in 0.011 (0.012) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeUebungsauswahlTests testOptionLabelIsPlainNameForDelivered]' failed (0.453 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeUebungsauswahlTests testPickerCatalogUnchangedByDelivery]' failed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ExerciseCatalogTests test_catalog_has75EntriesAndVersion3]' failed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ExerciseCatalogTests test_catalog_matchesBuiltinExercisesJson]' failed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_appendedInOrder]' failed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec]' failed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteWorkoutTests testSeitenloseUebungenLaufenMitZweiSeiten]' failed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testGrenzfaelleGleichGoldendatei]' failed (0.163 seconds).
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testHoechstzahlenWerdenEingehalten]' failed (0.211 seconds).
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testKennungenUndHerkunftsfelder]' failed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testLeereAbschriftGleichGoldendatei]' failed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.TranscriptBuilderTests testVollstaendigeAbschriftGleichGoldendatei]' failed (0.022 seconds).
+Test Case '-[LeanHealthTimerTests.WorkoutPhaseMigrationTests test_pickerCatalog_containsSidelessExercises]' failed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.WorkoutPhaseMigrationTests test_pickerCatalog_has75DistinctLocalizedNames]' failed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.WorkoutSidesTests testCountdownBeepOnlyOnSecondSide]' failed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.WorkoutSpracheTests testUebungsauswahlDeutschOhneEnglischeNamen]' failed (0.001 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testAnhaltenInDerWechselzeitPlantAuftaktNeu]' failed (111.160 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testBeendenInDerWechselzeitVerwirftAuftakt]' failed (84.003 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferprobeMitKlang]' failed (84.229 seconds).
+-[LeanHealthTimerTests.ClaudeUebungsauswahlTests testOptionLabelIsPlainNameForDelivered] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerTests.ClaudeUebungsauswahlTests testPickerCatalogUnchangedByDelivery] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerTests.ExerciseCatalogTests test_catalog_has75EntriesAndVersion3] : XCTAssertEqual failed: ("2") is not equal to ("3")
+-[LeanHealthTimerTests.ExerciseCatalogTests test_catalog_has75EntriesAndVersion3] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerTests.ExerciseCatalogTests test_catalog_matchesBuiltinExercisesJson] : XCTAssertEqual failed: ("67") is not equal to ("75") - Endstand: JSON hat 75 Einträge
+-[LeanHealthTimerTests.ExerciseCatalogTests test_catalog_matchesBuiltinExercisesJson] : XCTAssertEqual failed: ("67") is not equal to ("75") - Endstand: Katalog hat 75 Einträge
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_appendedInOrder] : XCTAssertEqual failed: ("["builtin.skater-hops", "builtin.seilspringen", "builtin.herabschauender-hund", "builtin.cobra-dehnung", "builtin.cat-cow", "builtin.sitzende-vorbeuge", "builtin.schulter-dehnung-links", "b
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_appendedInOrder] : XCTAssertEqual failed: ("["cardio", "cardio", "stretching", "stretching", "warmup", "stretching", "stretching", "stretching"]") is not equal to ("["core", "legs", "legs", "stretching", "stretching", "stretching", "
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_appendedInOrder] : XCTAssertEqual failed: ("["Skater Hops", "Seilspringen", "Herabschauender Hund", "Kobra-Dehnung", "Katze-Kuh", "Vorbeuge im Sitzen", "Schulter-Dehnung links", "Schulter-Dehnung rechts"]") is not equal to ("["Seitli
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.bulgarische-split-kniebeugen fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.einbeiniges-kreuzheben fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.hamstring-dehnung fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.hueftbeuger-dehnung fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.quadrizeps-dehnung fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.schulter-dehnung fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.seitliche-planke fehlt
+-[LeanHealthTimerTests.ExerciseCatalogTests test_sidelessExercises_textsMatchSpec] : failed - builtin.waden-dehnung fehlt
+-[LeanHealthTimerTests.KetteWorkoutTests testSeitenloseUebungenLaufenMitZweiSeiten] : XCTAssertEqual failed: ("rejected(code: "EXERCISE_UNKNOWN", reason: "Die Übung \"builtin.seitliche-planke\" kennt die App nicht; bitte neu lesen.")") is not equal to ("applied") - zusatz-s1-seitenwechsel.json deliv
+-[LeanHealthTimerTests.KetteWorkoutTests testSeitenloseUebungenLaufenMitZweiSeiten] : XCTUnwrap failed: expected non-nil value of type "WorkoutSet" - zusatz-s1-seitenwechsel.json delivery: kein Programm entstanden
+-[LeanHealthTimerTests.TranscriptBuilderTests testGrenzfaelleGleichGoldendatei] : XCTAssertTrue failed - Bytes weichen von app-generated/limits.json ab
+-[LeanHealthTimerTests.TranscriptBuilderTests testHoechstzahlenWerdenEingehalten] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerTests.TranscriptBuilderTests testKennungenUndHerkunftsfelder] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerTests.TranscriptBuilderTests testLeereAbschriftGleichGoldendatei] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerTests.TranscriptBuilderTests testLeereAbschriftGleichGoldendatei] : XCTAssertTrue failed - Bytes weichen von app-generated/empty.json ab
+-[LeanHealthTimerTests.TranscriptBuilderTests testVollstaendigeAbschriftGleichGoldendatei] : XCTAssertEqual failed: ("69") is not equal to ("77")
+-[LeanHealthTimerTests.TranscriptBuilderTests testVollstaendigeAbschriftGleichGoldendatei] : XCTAssertTrue failed - Bytes weichen von app-generated/full.json ab
+-[LeanHealthTimerTests.WorkoutPhaseMigrationTests test_pickerCatalog_containsSidelessExercises] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Schulter-Dehnung")")
+-[LeanHealthTimerTests.WorkoutPhaseMigrationTests test_pickerCatalog_containsSidelessExercises] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Seitliche Planke")")
+-[LeanHealthTimerTests.WorkoutPhaseMigrationTests test_pickerCatalog_has75DistinctLocalizedNames] : XCTAssertEqual failed: ("67") is not equal to ("75") - Auswahl muss alle 75 Katalogübungen anbieten
+-[LeanHealthTimerTests.WorkoutPhaseMigrationTests test_pickerCatalog_has75DistinctLocalizedNames] : XCTAssertEqual failed: ("67") is not equal to ("75") - Deutsche Namen in der Auswahl nicht eindeutig
+-[LeanHealthTimerTests.WorkoutSidesTests testCountdownBeepOnlyOnSecondSide] : XCTAssertEqual failed: ("true") is not equal to ("false") - right bei 27.0 s
+-[LeanHealthTimerTests.WorkoutSidesTests testCountdownBeepOnlyOnSecondSide] : XCTAssertEqual failed: ("true") is not equal to ("false") - right bei 28.0 s
+-[LeanHealthTimerTests.WorkoutSidesTests testCountdownBeepOnlyOnSecondSide] : XCTAssertEqual failed: ("true") is not equal to ("false") - right bei 29.9 s
+-[LeanHealthTimerTests.WorkoutSpracheTests testUebungsauswahlDeutschOhneEnglischeNamen] : XCTAssertEqual failed: ("67") is not equal to ("75")
+-[LeanHealthTimerUITests.KetteWorkoutUITests testAnhaltenInDerWechselzeitPlantAuftaktNeu] : XCTAssertTrue failed - Karte 'Seiten im Wechsel' fehlt (Seitenwechsel): die Lieferung wurde nicht angenommen
+-[LeanHealthTimerUITests.KetteWorkoutUITests testBeendenInDerWechselzeitVerwirftAuftakt] : XCTAssertTrue failed - Karte 'Seiten im Wechsel' fehlt (Seitenwechsel): die Lieferung wurde nicht angenommen
+-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferprobeMitKlang] : XCTAssertTrue failed - Karte 'Seiten im Wechsel' fehlt (Seitenwechsel): die Lieferung wurde nicht angenommen
+## WorkoutSwitchCueTests: Schnittstelle fehlt
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:16:25: error: generic parameter 'T' could not be inferred
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:16:35: error: cannot find 'SwitchCuePlan' in scope
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:22:38: error: cannot find 'SwitchCuePlan' in scope
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:23:38: error: cannot find 'SwitchCuePlan' in scope
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:29:26: error: cannot find 'SwitchCuePlan' in scope
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:37:44: error: type 'WorkoutCue' has no member 'kurz'
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:38:43: error: type 'WorkoutCue' has no member 'kurz'
+LeanHealthTimerTests/WorkoutSwitchCueTests.swift:40:49: error: cannot find 'SwitchCuePlan' in scope

@@ -70,6 +70,34 @@ test("testKetteHuefteOeffnenInputErzeugtDelivery", async (t) => {
   await chainOf(t, TOOL, HUEFTE_FILE);
 });
 
+// #341 AC-1: einseitige Übungen ohne Seite im Namen, ein Schritt mit bothSides.
+test("testKetteSeitenwechselInputErzeugtDelivery", async (t) => {
+  await chainOf(t, TOOL, "zusatz-s1-seitenwechsel.json");
+});
+// #341 AC-14: die alten Kennungen der Paare bleiben lieferbar, änderbar und lesbar.
+test("testAlteSeitenKennungenBleibenGueltig", async (t) => {
+  const pool = await migrated(t);
+  const client = await connect(t, pool, HENNING);
+  const ids = ["builtin.seitliche-planke-links", "builtin.seitliche-planke-rechts"];
+  const steps = ids.map((exerciseId) => ({ exerciseId, workSeconds: 30, restSeconds: 10 }));
+  const { text, isError } = await call(client, TOOL, { name: "Planke alt", symbol: "💪", rounds: 1, steps, why: "Bestand" });
+  assert.equal(isError, false, text);
+  const doc = await storedDoc(pool, JSON.parse(text).deliveryId);
+  assert.deepEqual((doc.items as Doc[])[0].steps, steps);
+  for (const id of ids) assert.equal(JSON.parse((await call(client, "show", { id })).text).item.id, id);
+});
+
+// #341 AC-14: auch item_update nimmt ein Programm mit alten Kennungen an.
+test("testAlteSeitenKennungenLassenSichAktualisieren", async (t) => {
+  const pool = await migrated(t);
+  const steps = ["links", "rechts"].map((seite) => ({ exerciseId: `builtin.seitliche-planke-${seite}`, workSeconds: 30, restSeconds: 10 }));
+  const fields = { name: "Planke alt", symbol: "💪", rounds: 1, steps };
+  const first = await accepted(t, pool, TOOL, { ...fields, why: "Bestand" });
+  const updated = await accepted(t, pool, "item_update", { itemId: first.itemId, basedOnRevision: 1, why: "Mehr Runden", fields: { ...fields, rounds: 2 } });
+  const item = ((await storedDoc(pool, updated.deliveryId)).items as Doc[])[0];
+  assert.deepEqual([item.revision, item.rounds, item.steps], [2, 2, steps]);
+});
+
 // ---------- 2. Varianten: jede wird angenommen und ergibt ihr delivery ----------
 
 async function variantsChain(t: T, file: string, names: string[], tool = TOOL): Promise<void> {

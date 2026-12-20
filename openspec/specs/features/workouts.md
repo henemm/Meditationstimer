@@ -133,9 +133,11 @@ The system SHALL include a library of exercises with details.
 - AND workout resumes when sheet dismisses
 
 #### Scenario: Exercise Catalog Identifiers
-- GIVEN the exercise catalog (`ExerciseDatabase`, mirrored in `Contracts/catalog/builtin-exercises.json`, `catalogVersion` 2)
+- GIVEN the exercise catalog (`ExerciseDatabase`, mirrored in `Contracts/catalog/builtin-exercises.json`, `catalogVersion` 3)
 - WHEN the catalog is read
-- THEN it contains 67 exercises, each with a unique identifier of the form `builtin.<slug>`
+- THEN it contains 75 exercises, each with a unique identifier of the form `builtin.<slug>`
+- AND eight one-sided exercises exist without a side in the name (#341: Side Plank, Single-Leg Deadlift, Bulgarian Split Squats, Quad, Hamstring, Hip Flexor, Calf and Shoulder Stretch), next to their unchanged "links"/"rechts" pairs
+- AND the service's `catalog` tool hides a pair once the list contains its version without a side; `show` and deliveries still accept the old identifiers
 - AND identifiers of user-defined exercises start with `own.`, those added by Claude with `claude.` (the origin is derived from the prefix)
 - AND a workout step stores its exercise identifier next to the display name
 - AND a stored step without identifier (older data) gets one derived from its name: German catalog name, earlier English name, or a name with suffix "links"/"rechts" of a catalog exercise resolve to the `builtin.*` identifier, any other name to `own.<slug>`
@@ -314,6 +316,9 @@ The system SHALL check the Health write permission before a program starts and S
 - AND the line under the name reads "Right side" / "Left side" instead of "Exercise" / "Repetitions".
 - AND "Done" is available per side, never during the switch time; Pause works during the switch time.
 - AND `WorkoutSet.totalSeconds` counts `2 x work + 5 + rest` for such exercises; list and editor show "30s per side".
+- Sound (#341): no `countdown-transition` at the end of the first side; `kurz` plays once when it ends; `auftakt` plays in the switch time and ends exactly when the second side begins; the second side ends as before (`countdown-transition` 3 s before the end, nothing for reps).
+- AND pausing in the switch time stops the sounds; on resume `auftakt` is planned anew from the remaining time, but not if it had already started or the remaining time is shorter than the sound; `kurz` is never repeated. Ending or leaving the workout discards the planned `auftakt`.
+- Claude delivers a one-sided exercise as one step with `bothSides: true` and an exercise without a side in its name (sample `Contracts/deliveries/vertrag/zusatz-s1-seitenwechsel.json`).
 - One-sided exercises behave as before.
 
 ## Technical Notes
