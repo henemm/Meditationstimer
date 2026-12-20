@@ -105,16 +105,19 @@ for ziel, pfad in MANIFESTE.items():
 # --- AC-2: Quelltext gegen Manifest ----------------------------------------------------------------------------------
 # Symbole: developer.apple.com, „Describing use of required reason API“ / NSPrivacyAccessedAPIType (Stand 2026-12-20).
 # member = Eigenschaft (nur nach einem Punkt, sonst schlüge jede eigene Variable gleichen Namens an),
+# dazu die Swift-Eigenschaften (URLResourceValues) und NSDictionary-Methoden, die dieselben Werte ohne Schlüssel liefern;
 # funktion = freie C-Funktion, typ = Typname. AppStorage steht nicht in der Liste, ist aber UserDefaults in SwiftUI.
 SYMBOLE = {
     "FileTimestamp": {"member": ["creationDate", "modificationDate", "fileModificationDate", "contentModificationDateKey",
-                                 "creationDateKey"],
+                                 "creationDateKey", "contentModificationDate", "fileCreationDate"],
                       "funktion": ["getattrlist", "getattrlistbulk", "fgetattrlist", "stat", "fstat", "fstatat", "lstat",
                                    "getattrlistat"]},
     "SystemBootTime": {"member": ["systemUptime"], "funktion": ["mach_absolute_time"]},
     "DiskSpace": {"member": ["volumeAvailableCapacityKey", "volumeAvailableCapacityForImportantUsageKey",
                              "volumeAvailableCapacityForOpportunisticUsageKey", "volumeTotalCapacityKey",
-                             "systemFreeSize", "systemSize"],
+                             "systemFreeSize", "systemSize", "volumeAvailableCapacity",
+                             "volumeAvailableCapacityForImportantUsage", "volumeAvailableCapacityForOpportunisticUsage",
+                             "volumeTotalCapacity"],
                   "funktion": ["statfs", "statvfs", "fstatfs", "fstatvfs", "getattrlist", "fgetattrlist", "getattrlistat"]},
     "ActiveKeyboards": {"member": ["activeInputModes"]},
     "UserDefaults": {"typ": ["UserDefaults", "AppStorage"]},
@@ -292,6 +295,15 @@ melde(suche([probe]) == {}, "AC-2 Gegenprobe: Kommentare, Strings und eigene Nam
 schreibe('let s = "a \\(f("b", UserDefaults.standard)) c" // Ende\nlet t = x.systemUptime\n')
 melde(set(suche([probe])) == {"UserDefaults", "SystemBootTime"}, "AC-2 Gegenprobe: Code in einer String-Interpolation und danach zählt",
       str(suche([probe])))
+for kat, namen in (("FileTimestamp", ["creationDate", "contentModificationDate"]),
+                   ("DiskSpace", ["volumeAvailableCapacity", "volumeAvailableCapacityForImportantUsage",
+                                  "volumeAvailableCapacityForOpportunisticUsage", "volumeTotalCapacity"])):
+    stumm = []
+    for s in namen:
+        schreibe(f"let werte = try url.resourceValues(forKeys: schluessel)\nlet x = werte.{s}\n")
+        if suche([probe]) != {kat: [f"{probe} ({s})"]}:
+            stumm.append(s)
+    melde(not stumm, f"AC-2 Gegenprobe: {kat} über die Swift-Eigenschaft ohne Schlüssel wird gefunden", f"nicht erkannt: {stumm}")
 schreibe("let x = ProcessInfo.processInfo.systemUptime\n")
 leer = {"NSPrivacyAccessedAPITypes": []}
 nur_ud = {"NSPrivacyAccessedAPITypes": [{"NSPrivacyAccessedAPIType": API + "UserDefaults", "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]}]}
