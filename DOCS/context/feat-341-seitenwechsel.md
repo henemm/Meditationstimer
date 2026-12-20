@@ -61,3 +61,6 @@ Folgerung: Claude vergisst keine Seite. Sobald der Katalog Paare führt, nutzt e
 **Klang:** Ton blendet am Seitenende aus; `auftakt` (2,0 s) endet genau zum Start der linken Seite, abbrechbar über `schedule`. #166 AC-10 (kein Countdown-Ton in der Wechselzeit) bleibt gewahrt.
 **Alte Kennungen** der Paare bleiben gültig (Bestand, Core Circuit, Abschrift).
 **Risiko:** mittel (App und Dienst). **Entwurf:** `DOCS/artifacts/feat-341-seitenwechsel/entwurf.html`.
+
+### Entscheidung PO (20.12.2026)
+Weg A. Klang: „Dreimal kurz einmal lang ist definitiv falsch (= Ende)“; `countdown-transition` entfällt am Ende der ersten Seite ganz (nicht nur gekürzt) und bleibt am Ende der zweiten. Der Wechselklang ist noch vorzuschlagen; der Klangteil von `entwurf.html` ist überholt.
