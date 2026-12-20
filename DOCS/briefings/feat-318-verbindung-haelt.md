@@ -1,3 +1,9 @@
+---
+spec_file: DOCS/specs/fast/feat-318-verbindung-haelt.md
+spec_sha256: 8d7e856cb20e605ea9a03eb657b4ea5abf4ec30b8d4b01784fd6a887b713ef46
+spec_frozen_sha256: aaf2c2526f47133b2dd21f2efd4fdbb810579faa1f9f8adf3beaefe972f6a492
+---
+
 # PO-Briefing: feat-318-verbindung-haelt
 
 - **Spec:** DOCS/specs/fast/feat-318-verbindung-haelt.md
