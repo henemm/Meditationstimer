@@ -23,9 +23,9 @@ import SwiftData
 
     init(account: AccountState, client: ServiceClient, defaults: UserDefaults = .standard,
          device: @escaping () throws -> UUID, clock: @escaping () -> Date = { AppClock.now },
-         trackerGateway: ClaudeTrackerGateway? = nil, habitSource: HabitSourceLoader = HabitSourceLoader()) {
+         trackerGateway: ClaudeTrackerGateway? = nil, habitSource: HabitSourceLoader? = nil) {
         self.trackerGateway = trackerGateway
-        self.habitSource = habitSource
+        self.habitSource = habitSource ?? .diary(defaults)   // #337: nie Health
         self.account = account
         self.client = client
         self.defaults = defaults
@@ -67,7 +67,7 @@ import SwiftData
         }
         let minutes = await loadMinutes()   // danach alles neu lesen und ohne weitere Pause bauen
         let now = clock()
-        let input = TranscriptBuilder.readCurrent(defaults: defaults)
+        let input = TranscriptBuilder.readCurrent(defaults: defaults, now: now)
         guard !input.unreadable else { return .done }
         let habits = trackers(), plans = ClaudeStore.loadChallenges(from: defaults), stamp = nextStamp(now)
         let ended = ClaudeStore.loadEndedChallenges(from: defaults)   // #267 D5: beendete Plaene

@@ -311,4 +311,133 @@ final class HabitSourceLoaderTests: XCTestCase {
         XCTAssertEqual(abfrage.aufrufe.count, 1)
         XCTAssertEqual(abfrage.aufrufe.first?.from, tag("2026-12-04"))
     }
+
+    // MARK: - #337: Minuten aus dem App-Tagebuch (AC-5, AC-6)
+
+    private var ersterTag: String { S.tag("2026-12-09", plus: -89) }   // ältester der 90 Tage
+
+    private func tagebuch(_ eintraege: [(SessionDiaryEntry.Kind, String, Int)]) -> UserDefaults {
+        let name = "HabitSourceLoaderTests.diary.\(UUID().uuidString)"
+        let d = UserDefaults(suiteName: name)!
+        d.removePersistentDomain(forName: name)
+        addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
+        // Roh geschrieben (nicht über record), damit nichts bereinigt wird.
+        let liste = eintraege.map { art, zeit, sekunden in
+            SessionDiaryEntry(id: UUID(), startedAt: S.date(zeit), kind: art, programId: nil, durationSeconds: sekunden, completed: true)
+        }
+        d.set(try? JSONEncoder().encode(liste), forKey: SessionDiary.key)
+        return d
+    }
+
+    private func ausTagebuch(_ d: UserDefaults) async -> Minutes? {
+        await HabitSourceLoader.diary(d).minutes(from: tag(ersterTag), today: heute, calendar: S.berlin)
+    }
+
+    /// Verhalten (AC-1, AC-7): Meditation und Atemübung zählen als Meditation, Workout als Workout; je Tag wird erst in Sekunden
+    /// summiert und dann abgerundet (3 mal 40 s = 2 Minuten, 2 mal 59 s = 1 Minute).
+    func testTagebuchSummiertErstUndRundetDann() async {
+        let d = tagebuch([(.meditation, "2026-12-07T08:00:00+01:00", 40), (.breath, "2026-12-07T09:00:00+01:00", 40),
+                          (.meditation, "2026-12-07T10:00:00+01:00", 40),
+                          (.workout, "2026-12-08T08:00:00+01:00", 600), (.meditation, "2026-12-08T09:00:00+01:00", 59),
+                          (.breath, "2026-12-08T10:00:00+01:00", 59)])
+        let m = await ausTagebuch(d)
+        XCTAssertEqual(m?[tag("2026-12-07")]?.meditation, 2, "40+40+40 s = 120 s = 2 Minuten, nicht 3 mal 0")
+        XCTAssertEqual(m?[tag("2026-12-07")]?.workout ?? 0, 0)
+        XCTAssertEqual(m?[tag("2026-12-08")]?.meditation, 1, "118 s = 1 Minute")
+        XCTAssertEqual(m?[tag("2026-12-08")]?.workout, 10)
+    }
+
+    /// Verhalten (AC-7): Der Tag ist der Beginn der Einheit: 23:50 Uhr gehört zum Tag davor, auch wenn sie in den nächsten läuft.
+    func testTagebuchTagIstDerBeginnDerEinheit() async {
+        let d = tagebuch([(.meditation, "2026-12-07T23:50:00+01:00", 1200), (.meditation, "2026-12-08T00:10:00+01:00", 300)])
+        let m = await ausTagebuch(d)
+        XCTAssertEqual(m?[tag("2026-12-07")]?.meditation, 20)
+        XCTAssertEqual(m?[tag("2026-12-08")]?.meditation, 5)
+    }
+
+    /// Verhalten (AC-5): Es zählen heute und die 89 Tage davor: der älteste Tag zählt, der Tag davor nicht.
+    func testTagebuchGrenzeAmAeltestenTag() async {
+        let davor = S.tag("2026-12-09", plus: -90)
+        let d = tagebuch([(.meditation, "\(ersterTag)T00:30:00+01:00", 600), (.meditation, "\(davor)T12:00:00+01:00", 900)])
+        let m = await ausTagebuch(d)
+        XCTAssertEqual(m?[tag(ersterTag)]?.meditation, 10, "der älteste der 90 Tage zählt")
+        XCTAssertEqual(m?[tag(davor)]?.meditation ?? 0, 0, "ein Tag davor zählt nicht")
+    }
+
+    /// Verhalten (AC-6): Fehlender Schlüssel und leere Liste heißen "nichts getan" (leer, nicht nil); unlesbar heißt unbekannt (nil).
+    func testTagebuchLeerUnlesbarUndVoll() async {
+        let name = "HabitSourceLoaderTests.diary.leer.\(UUID().uuidString)"
+        let leer = UserDefaults(suiteName: name)!
+        leer.removePersistentDomain(forName: name)
+        addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
+        let fehlt = await ausTagebuch(leer)
+        XCTAssertNotNil(fehlt, "fehlender Schlüssel: leer, nicht nil")
+        XCTAssertEqual(fehlt?.count, 0)
+
+        let liste = await ausTagebuch(tagebuch([]))
+        XCTAssertNotNil(liste, "leere Liste: leer, nicht nil")
+        XCTAssertEqual(liste?.count, 0)
+
+        let kaputt = tagebuch([])
+        kaputt.set(Data("kein json {".utf8), forKey: SessionDiary.key)
+        let nichts = await ausTagebuch(kaputt)
+        XCTAssertNil(nichts, "unlesbar: unbekannt")
+
+        let tausend = tagebuch((0..<1000).map { (.meditation, "2026-12-08T08:00:00+01:00", 60 + $0) })
+        let voll = await ausTagebuch(tausend)
+        XCTAssertNil(voll, "volles Tagebuch (1000 Einträge): ältere Tage können fehlen, also unbekannt")
+
+        let fast = tagebuch((0..<999).map { (.meditation, "2026-12-08T08:00:00+01:00", 60 + $0) })
+        let ok = await ausTagebuch(fast)
+        XCTAssertNotNil(ok, "999 Einträge sind noch lesbar")
+    }
+
+    // MARK: - #337: Stufen vor dem ältesten Tag entfallen (AC-5)
+
+    private func summenAb(_ plan: ClaudeStoredChallenge, _ m: Minutes?, trackers: [Tracker] = [], oldest: String?) -> [HabitSourceLoader.StageSum] {
+        HabitSourceLoader.stageSums(plan, minutes: m, trackers: trackers, today: heute, calendar: S.berlin, oldest: oldest.map { tag($0) })
+    }
+
+    /// Verhalten (AC-5): Beginnt die Minuten-Stufe genau am ältesten Tag, steht ihre Summe da; beginnt sie einen Tag davor, entfällt sie.
+    func testMinutenStufeGrenzeGenauAmAeltestenTag() {
+        let m = minuten([ersterTag: 10, S.tag(ersterTag, plus: 1): 10])
+        let genau = S.plan("claude.grenze", start: ersterTag, stages: [.meditation(days: 5, minutes: 10)])
+        XCTAssertEqual(summenAb(genau, m, oldest: ersterTag), [summe(0, 2, 5)])
+        let davor = S.plan("claude.davor", start: S.tag(ersterTag, plus: -1), stages: [.meditation(days: 5, minutes: 10)])
+        XCTAssertEqual(summenAb(davor, m, oldest: ersterTag), [], "ein Tag vor dem ältesten: keine Summe")
+    }
+
+    /// Verhalten (AC-5): Maßgeblich ist der erste Tag der Stufe, nicht des Plans; Ziel-Stufen auf eine Gewohnheit sind nicht betroffen;
+    /// ohne `oldest` bleibt alles wie bisher.
+    func testStufeZaehltNachIhremErstenTagUndGewohnheitenBleiben() {
+        let m = minuten([ersterTag: 10])
+        // Plan beginnt 3 Tage vor dem ältesten Tag; Stufe 1 (nach 2 Impuls-Tagen) beginnt einen Tag davor, Stufe 2 genau am ältesten Tag.
+        let plan = S.plan("claude.stufen", start: S.tag(ersterTag, plus: -3),
+                          stages: [.impulses(["a", "b"]), .meditation(days: 1, minutes: 5), .meditation(days: 2, minutes: 10)])
+        XCTAssertEqual(summenAb(plan, m, oldest: ersterTag).map(\.stage), [2], "Stufe 1 beginnt vor dem ältesten Tag und entfällt")
+        let dehnen = yesNo()
+        let gew = S.plan("claude.gewohnheit-alt", start: S.tag(ersterTag, plus: -3), stages: [.tracker(days: 5, a2)])
+        XCTAssertEqual(summenAb(gew, m, trackers: [dehnen], oldest: ersterTag).map(\.stage), [0], "Gewohnheits-Ziel ist nicht betroffen")
+        XCTAssertEqual(summenAb(plan, m, oldest: nil).map(\.stage), [1, 2], "ohne oldest wie bisher")
+    }
+
+    // MARK: - #337: Rückblick meldet unbekannt statt nicht geschafft (AC-5)
+
+    /// Verhalten (AC-5): Ein beendeter Plan, dessen Minuten-Stufe vor dem ältesten der 90 Tage begann, hat keine Summe in der Abschrift
+    /// (unbekannt); beginnt sie genau am ältesten Tag, steht sie da.
+    func testRueckblickOhneSummeVorDemAeltestenTag() {
+        func ziele(start: String) -> [[String: Any]]? {
+            let plan = S.plan("claude.alt", start: start, stages: [.meditation(days: 5, minutes: 10)])
+            let ende = ClaudeEndedChallenge(challenge: plan, ended: S.tag(ersterTag, plus: 3))
+            let liste = HabitTranscript.challenges([], ended: [ende], trackers: [], minutes: minuten([ersterTag: 10]),
+                                                   now: heute, calendar: S.berlin)
+            let e = liste.first { $0["id"] as? String == "claude.alt" }
+            return (e?["progress"] as? [String: Any])?["goals"] as? [[String: Any]]
+        }
+        XCTAssertNil(ziele(start: S.tag(ersterTag, plus: -1)), "Stufe begann vor dem ältesten Tag: keine Summe (unknown), nicht 0")
+        let da = ziele(start: ersterTag)
+        XCTAssertEqual(da?.count, 1, "beginnt die Stufe genau am ältesten Tag, steht die Summe da")
+        XCTAssertEqual(da?.first?["met"] as? Int, 1)
+    }
 }
+

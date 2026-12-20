@@ -48,7 +48,7 @@ This is voluntary; the app also works without it. You use it by signing in with 
 
 Not included are your heart rate and the daily entries of habits you created yourself, apart from the totals mentioned.
 
-**Values from Apple Health.** The streaks, the days of some habits from Claude that fill themselves in, and the minute totals in step plans are calculated by the app on your iPhone from minutes in Apple Health. It only uses entries it has written itself. The results are in the transcript, the individual Health entries are not.
+**No values from Apple Health.** The streaks, the days of some habits from Claude that fill themselves in, and the minute totals in step plans are calculated by the app on your iPhone from its own diary of the last 90 days. The transcript contains no data from Apple Health.
 
 **Information about your health.** Sessions, habits, answers and notes can say something about your health. If you do not want to pass this on, do not sign in.
 

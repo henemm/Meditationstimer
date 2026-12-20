@@ -179,7 +179,7 @@ final class ClaudeSyncTests: XCTestCase {
             let clock = self.clock, device = self.device
             sync = ClaudeSync(account: account, client: client, defaults: defaults,
                               device: { try device.read() }, clock: { clock.next() }, trackerGateway: trackerGateway,
-                              habitSource: habitSource ?? HabitSourceLoader())   // #267 D3: ohne Vorgabe die echte Abfrage (nur bei Minuten-Zielen)
+                              habitSource: habitSource)   // #337: ohne Vorgabe gilt das App-Tagebuch (nicht mehr Health)
         }
     }
 
@@ -1711,4 +1711,82 @@ final class ClaudeSyncTests: XCTestCase {
                                           environment: ProcessInfo.processInfo.environment),
                       "im Test-Host laeuft kein Abgleich")
     }
+
+    // MARK: #337: Abschrift rechnet mit dem App-Tagebuch (AC-1, AC-6)
+
+    private func serie(_ koerper: Json?, _ name: String) -> [Int] {
+        let h = ((koerper?["history"] as? Json)?["streaks"] as? Json)?[name] as? Json
+        return [h?["current"] as? Int ?? -1, h?["longest"] as? Int ?? -1]
+    }
+
+    private func tagebuchEintrag(_ d: UserDefaults, _ kind: SessionDiaryEntry.Kind, _ at: String, secs: Int) {
+        SessionDiary(defaults: d, now: { self.iso("2026-11-24T10:00:00Z") })
+            .record(kind: kind, programId: nil, startedAt: iso(at), durationSeconds: secs, completed: true)
+    }
+
+    /// Verhalten (AC-1): Ohne Angabe einer Minutenquelle stammen Serien, Wochenstand der selbstfuellenden Karte und Ziel-Summen allein
+    /// aus dem Tagebuch der App: die gespeicherte StreakData (mit anderen Serien) wird nicht gelesen; Health liefert im Simulator
+    /// nichts, die Werte koennen also nur aus dem Tagebuch kommen.
+    func testAbschriftRechnetOhneQuellenangabeMitDemTagebuch() async throws {
+        let context = ModelContext(try CardTestSupport.makeContainer())
+        try liefereAuto("claude.auto-tagebuch", am: "2026-11-19T10:00:00Z", in: context)
+        let wire = SyncWire(claim: [.answer(204, Data())])
+        let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))   // keine habitSource
+        try Stufen.lege([syncPlan("claude.plan-tagebuch", start: "2026-11-21", stages: [.meditation(days: 4, minutes: 10)])], in: rig.defaults)
+        for tag in ["2026-11-21", "2026-11-22", "2026-11-23"] { tagebuchEintrag(rig.defaults, .meditation, "\(tag)T11:00:00Z", secs: 600) }
+        for tag in ["2026-11-22", "2026-11-23"] { tagebuchEintrag(rig.defaults, .workout, "\(tag)T12:00:00Z", secs: 300) }
+        var abweichend = StreakData(); abweichend.currentStreakDays = 50; abweichend.longestStreakDays = 60
+        rig.defaults.set(try JSONEncoder().encode(abweichend), forKey: StreakManager.meditationStreakKey)
+        abweichend.currentStreakDays = 40; abweichend.longestStreakDays = 40
+        rig.defaults.set(try JSONEncoder().encode(abweichend), forKey: StreakManager.workoutStreakKey)
+
+        let abfragenVorher = HabitSourceLoader.healthFetchCount
+        let ende = await rig.sync.run()
+        XCTAssertEqual(ende, .done)
+        XCTAssertEqual(HabitSourceLoader.healthFetchCount, abfragenVorher, "Health wird fuer die Abschrift nicht abgefragt")
+        let alle = await gesendet(wire)
+        let koerper = try XCTUnwrap(alle.first)
+        XCTAssertEqual(serie(koerper, "meditation"), [3, 3], "Serie aus dem Tagebuch, nicht die gespeicherten 50/60")
+        XCTAssertEqual(serie(koerper, "workout"), [2, 2], "Serie aus dem Tagebuch, nicht die gespeicherten 40/40")
+        XCTAssertEqual(tageTexte(gewohnheit(koerper, "claude.auto-tagebuch")), ["2026-11-21", "2026-11-22", "2026-11-23"],
+                       "alle erfuellten Tage seit Ankunft der Karte, aus dem Tagebuch")
+        let wochenstand = (gewohnheit(koerper, "claude.auto-tagebuch")?["progress"] as? Json)?["week"] as? Json
+        let dieseWoche = ["2026-11-21", "2026-11-22", "2026-11-23"].filter { tagesbeginn($0) >= wochenbeginn("2026-11-24T10:00:00Z") }
+        XCTAssertEqual(wochenstand?["met"] as? Int, dieseWoche.count, "Wochenstand aus dem Tagebuch")
+        let plan = try XCTUnwrap((koerper["challenges"] as? [Json])?.first { $0["id"] as? String == "claude.plan-tagebuch" })
+        let summen = ((plan["progress"] as? Json)?["goals"] as? [Json]) ?? []
+        XCTAssertEqual(summen.first?["met"] as? Int, 3, "Ziel-Summe aus dem Tagebuch")
+        XCTAssertEqual(summen.first?["of"] as? Int, 4)
+    }
+
+    /// Verhalten (AC-6): Unlesbares Tagebuch: Plan und Karte stehen in der Abschrift, aber ohne Minuten-Summen und ohne Stand der Karte
+    /// (unbekannt, nie 0); Serien 0/0. Leeres Tagebuch dagegen: Summe 0 von 4, Karte mit Stand ohne erfuellte Tage.
+    func testAbschriftMitUnlesbaremUndLeeremTagebuch() async throws {
+        for unlesbar in [true, false] {
+            let context = ModelContext(try CardTestSupport.makeContainer())
+            try liefereAuto("claude.auto-leer", am: "2026-11-19T10:00:00Z", in: context)
+            let wire = SyncWire(claim: [.answer(204, Data())])
+            let rig = makeRig(wire, trackerGateway: ClaudeTrackerGateway(context: context))
+            try Stufen.lege([syncPlan("claude.plan-leer", start: "2026-11-21", stages: [.meditation(days: 4, minutes: 10)])], in: rig.defaults)
+            if unlesbar { rig.defaults.set(Data("kein json {".utf8), forKey: SessionDiary.key) }
+            let ende = await rig.sync.run()
+            XCTAssertEqual(ende, .done)
+            let alle = await gesendet(wire)
+            let koerper = try XCTUnwrap(alle.first)
+            XCTAssertEqual(serie(koerper, "meditation"), [0, 0])
+            let plan = try XCTUnwrap((koerper["challenges"] as? [Json])?.first { $0["id"] as? String == "claude.plan-leer" })
+            let karte = try XCTUnwrap(gewohnheit(koerper, "claude.auto-leer"))
+            let summen = (plan["progress"] as? Json)?["goals"] as? [Json]
+            if unlesbar {
+                XCTAssertNil(summen, "unlesbar: keine Summe statt 0")
+                XCTAssertNil(karte["progress"], "unlesbar: kein Stand der Karte")
+            } else {
+                XCTAssertEqual(summen?.first?["met"] as? Int, 0, "leer: 0 erfuellte Tage")
+                XCTAssertEqual(summen?.first?["of"] as? Int, 4)
+                XCTAssertNotNil(karte["progress"], "leer: Stand mit 0 erfuellten Tagen")
+                XCTAssertEqual(tageTexte(karte) ?? [], [])
+            }
+        }
+    }
 }
+

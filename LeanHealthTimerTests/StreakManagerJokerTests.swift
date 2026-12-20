@@ -349,4 +349,107 @@ final class StreakManagerJokerTests: XCTestCase {
         XCTAssertEqual(result.availableRewards, 3, "Should have 3 available (capped)")
         XCTAssertEqual(result.rewardsConsumed, 1, "1 Joker consumed for Jan 3rd gap")
     }
+
+    // MARK: - #337: Serien mit festem "heute" und Höchstwert (AC-2, AC-7)
+
+    private var berlin: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return c
+    }
+
+    /// Feste Uhr mitten am Tag; der Tagesbeginn ist der 9. Dezember 2026.
+    private var heute: Date { ISO8601DateFormatter().date(from: "2026-12-09T20:00:00+01:00")! }
+
+    /// Gute Tage (je 5 Minuten) `vor` Tagen vor dem 9.12.2026, als Tagesbeginn im festen Kalender.
+    private func gute(_ tage: [Int], minutes: Double = 5) -> [Date: Double] {
+        let start = berlin.startOfDay(for: heute)
+        var d: [Date: Double] = [:]
+        for n in tage { d[berlin.date(byAdding: .day, value: -n, to: start)!] = minutes }
+        return d
+    }
+
+    private func rechne(_ tage: [Int], today: Date? = nil, minutes: Double = 5) -> JokerStreakResult {
+        StreakManager.calculateStreakAndRewards(dailyMinutes: gute(tage, minutes: minutes), minMinutes: 2, calendar: berlin,
+                                                today: today ?? heute)
+    }
+
+    /// Verhalten (AC-7): Die Serie rechnet mit dem übergebenen "heute", nicht mit der echten Uhr: drei gute Tage bis gestern ergeben 3.
+    func testHeuteWirdUebergebenUndNichtDieEchteUhrGenommen() {
+        let r = rechne([3, 2, 1])
+        XCTAssertEqual(r.streak, 3)
+        XCTAssertEqual(r.longest, 3)
+    }
+
+    /// Verhalten (AC-7): Welche Uhrzeit "heute" hat, ist egal; die Funktion nimmt den Tagesbeginn.
+    func testUhrzeitVonHeuteSpieltKeineRolle() {
+        let frueh = ISO8601DateFormatter().date(from: "2026-12-09T00:00:01+01:00")!
+        let spaet = ISO8601DateFormatter().date(from: "2026-12-09T23:59:59+01:00")!
+        for uhr in [frueh, heute, spaet] {
+            let r = rechne([2, 1, 0], today: uhr)
+            XCTAssertEqual(r.streak, 3, "heute mit Einheit zählt, egal um welche Uhrzeit: \(uhr)")
+            XCTAssertEqual(r.longest, 3)
+        }
+    }
+
+    /// Verhalten (AC-7): Heute ohne Einheit bricht die Serie nicht ab; gezählt wird bis gestern.
+    func testHeuteOhneEinheitBrichtNichtAb() {
+        let r = rechne([4, 3, 2, 1])
+        XCTAssertEqual(r.streak, 4)
+        XCTAssertEqual(r.longest, 4)
+        XCTAssertEqual(rechne([4, 3, 2, 1, 0]).streak, 5, "mit Einheit heute zählt heute dazu")
+    }
+
+    /// Verhalten (AC-7): Eine Einheit unter 2 Minuten heute zählt nicht, bricht aber auch nicht ab.
+    func testZuKurzeEinheitHeuteBrichtNichtAb() {
+        var d = gute([3, 2, 1])
+        d[berlin.startOfDay(for: heute)] = 1.0
+        let r = StreakManager.calculateStreakAndRewards(dailyMinutes: d, minMinutes: 2, calendar: berlin, today: heute)
+        XCTAssertEqual(r.streak, 3)
+    }
+
+    /// Verhalten (AC-7): `longest` ist der Höchstwert im Durchlauf, auch wenn die Serie danach abbricht: 5 gute Tage, Lücke, 3 gute Tage.
+    func testLaengsteSerieBleibtNachAbbruchErhalten() {
+        let r = rechne([12, 11, 10, 9, 8, 3, 2, 1])
+        XCTAssertEqual(r.streak, 3)
+        XCTAssertEqual(r.longest, 5)
+        XCTAssertGreaterThanOrEqual(r.longest, r.streak)
+    }
+
+    /// Verhalten (AC-7): Ohne Daten ist die längste Serie 0; ebenso wenn alle Daten nach gestern liegen.
+    func testLaengsteSerieOhneDatenIstNull() {
+        let r = StreakManager.calculateStreakAndRewards(dailyMinutes: [:], minMinutes: 2, calendar: berlin, today: heute)
+        XCTAssertEqual(r.streak, 0)
+        XCTAssertEqual(r.longest, 0)
+    }
+
+    /// Verhalten (AC-7): Ein Joker heilt die Lücke wie in der App; die längste Serie zählt den geheilten Tag mit.
+    func testJokerHeiltLueckeUndLaengsteZaehltMit() {
+        let r = rechne(Array(10...16) + Array(1...7))
+        // Tage 16...10 = 7 gute Tage, Tage 9 und 8 fehlen: erste Lücke heilt, zweite bricht ab, danach 7 gute Tage
+        XCTAssertEqual(r.streak, 7)
+        XCTAssertEqual(r.longest, 8, "7 gute Tage plus der geheilte Tag, bevor die zweite Lücke bricht")
+        let heil = rechne(Array(9...15) + Array(1...7))   // 7 gut (15...9), Lücke (8), 7 gut (7...1)
+        XCTAssertEqual(heil.streak, 15, "7 + 1 geheilt + 7")
+        XCTAssertEqual(heil.longest, 15)
+    }
+
+    /// Verhalten (AC-2): Eine Serie über 90 Tage bleibt in der App voll: 120 Tage ohne Lücke ergeben 120, längste 120, Joker höchstens 3.
+    func testSerieUeber90TageBleibtOhneGrenzeVoll() {
+        let r = rechne(Array(0...119))
+        XCTAssertEqual(r.streak, 120)
+        XCTAssertEqual(r.longest, 120)
+        XCTAssertEqual(r.availableRewards, 3)
+    }
+
+    /// Verhalten (AC-2): Ohne Angabe von `today` rechnet die Funktion wie bisher mit der echten Uhr.
+    func testOhneTodayRechnetMitDerEchtenUhr() {
+        let cal = Calendar.current
+        let heuteEcht = cal.startOfDay(for: Date())
+        var d: [Date: Double] = [:]
+        for n in 1...3 { d[cal.date(byAdding: .day, value: -n, to: heuteEcht)!] = 5 }
+        let r = StreakManager.calculateStreakAndRewards(dailyMinutes: d, minMinutes: 2, calendar: cal)
+        XCTAssertEqual(r.streak, 3)
+        XCTAssertEqual(r.longest, 3)
+    }
 }

@@ -153,7 +153,7 @@ struct Meditationstimer_iOSApp: App {
     /// DEBUG-only (#213): `uitest-seed-session` writes real sessions of today after Health approval
     /// (`UITEST_SEED_KIND` meditation|workout, `UITEST_SEED_MINUTES` e.g. "4,5"); `UITEST_SEED_RESET=1` first deletes
     /// the app's own sessions since the start of the current week (#177, same week as `WeekRhythm`). Afterwards the
-    /// "Heute" card reloads its sources.
+    /// "Heute" card reloads its sources. #337: units and reset also apply to the session diary (source of the transcript).
     /// #178: with `UITEST_SEED_ITEM` (e.g. `claude.zazen-25`) it instead records a diary session of that content (same
     /// write path as AtemView), which re-plans the reminders; no Health units then.
     private static func seedUITestSession() async {
@@ -180,6 +180,7 @@ struct Meditationstimer_iOSApp: App {
                 for type in [HKObjectType.categoryType(forIdentifier: .mindfulSession), HKObjectType.workoutType()].compactMap({ $0 }) {
                     _ = try? await HKHealthStore().deleteObjects(of: type, predicate: predicate)
                 }
+                if let weekStart { resetSeedDiary(from: weekStart) }
             }
             // #229: `UITEST_SEED_DAYS_AGO` parallel zu den Minuten (fehlt = 0 = heute); je Tag eigene Folge.
             let daysAgo = (env["UITEST_SEED_DAYS_AGO"] ?? "").split(separator: ",").map { Int($0.trimmingCharacters(in: .whitespaces)) ?? 0 }
@@ -188,8 +189,13 @@ struct Meditationstimer_iOSApp: App {
                 let d = i < daysAgo.count ? max(0, daysAgo[i]) : 0
                 let end = ends[d] ?? seedEnd(daysAgo: d)
                 let start = end.addingTimeInterval(-Double(m) * 60)
-                if env["UITEST_SEED_KIND"] == "workout" { try await hk.logWorkout(start: start, end: end) }
+                let workout = env["UITEST_SEED_KIND"] == "workout"
+                if workout { try await hk.logWorkout(start: start, end: end) }
                 else { try await hk.logMindfulness(start: start, end: end) }
+                _ = await MainActor.run {
+                    SessionDiary(now: { AppClock.now }).record(kind: workout ? .workout : .meditation, programId: nil, startedAt: start,
+                                                               durationSeconds: m * 60, completed: true)
+                }
                 ends[d] = start.addingTimeInterval(-60)
             }
         } catch {
@@ -197,6 +203,15 @@ struct Meditationstimer_iOSApp: App {
             return
         }
         await MainActor.run { NotificationCenter.default.post(name: .claudeStoreDidChange, object: nil) }
+    }
+
+    /// DEBUG-only (#337): entfernt Tagebuch-Eintraege im Zeitraum des Health-Resets.
+    @MainActor
+    private static func resetSeedDiary(from start: Date) {
+        let end = AppClock.now.addingTimeInterval(86_400)
+        let kept = SessionDiary().entries().filter { $0.startedAt < start || $0.startedAt >= end }
+        UserDefaults.standard.set(try? JSONEncoder().encode(kept), forKey: SessionDiary.key)
+        NotificationCenter.default.post(name: SessionDiary.didChange, object: nil)
     }
 
     /// DEBUG-only (#229): Ende der ersten Einheit eines Tages: heute eine Minute vor jetzt, sonst 12:00 Uhr Ortszeit.

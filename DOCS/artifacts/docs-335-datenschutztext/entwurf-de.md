@@ -48,7 +48,7 @@ Das ist freiwillig; die App funktioniert auch ohne. Du nutzt sie, indem du dich 
 
 Nicht dabei sind deine Herzfrequenz und die Tageseinträge selbst angelegter Gewohnheiten, abgesehen von den genannten Summen.
 
-**Werte aus Apple Health.** Die Serien, die Tage mancher Gewohnheiten von Claude, die sich selbst ausfüllen, und die Minutensummen in Stufenplänen berechnet die App auf deinem iPhone aus Minuten in Apple Health. Sie nimmt dafür nur Einträge, die sie selbst geschrieben hat. Die Ergebnisse stehen in der Abschrift, die einzelnen Health-Einträge nicht.
+**Keine Werte aus Apple Health.** Die Serien, die Tage mancher Gewohnheiten von Claude, die sich selbst ausfüllen, und die Minutensummen in Stufenplänen berechnet die App auf deinem iPhone aus ihrem eigenen Tagebuch der letzten 90 Tage. Daten aus Apple Health stehen nicht in der Abschrift.
 
 **Angaben zu deiner Gesundheit.** Einheiten, Gewohnheiten, Antworten und Notizen können etwas über deine Gesundheit aussagen. Wenn du das nicht weitergeben möchtest, melde dich nicht an.
 
