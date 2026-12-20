@@ -224,3 +224,24 @@ OK   beide Fassungen haben denselben Aufbau
 ## Einordnung der 2 roten Release-Skripte (beide ohne Bezug zu #338)
 test-229-8-abschluss.sh: dieselben drei Zeilen (ChallengeBreite, ClaudeSchalterRelease, ErinnerungSchalterNeuinstallation) sind am Stand 19b76751 rot.
 test-241-probe.sh AC-9: vergleicht 789759c7 mit HEAD; App-Code und server/src unterscheiden sich schon bis 19b76751 (13 Dateien).
+
+## Nachtrag 2026-12-20 14:44 CET: AC-3 und AC-4 durchgehend gegen den lokalen Dienst
+### Gegenprobe, muss rot sein: ClaudeWiring.syncOnConsent(...) in Meditationstimer_iOSApp.swift auskommentiert
+./Scripts/kettenprobe.sh KettenprobeLesenUITests/test338_OhneZustimmungStilleDannSofortAbgleich
+LeanHealthTimerUITests/KettenprobeLesenUITests.swift:237: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich] : XCTAssertNotNil failed - Nach „Zustimmen" kam keine Abschrift am Dienst an
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich]' failed (183.414 seconds).
+Ergebnis: NICHT BESTANDEN
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+App-Code wiederhergestellt, git diff leer
+### Grün mit wiederhergestelltem App-Code: ./Scripts/kettenprobe.sh KettenprobeLesenUITests/
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich]' passed (164.459 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' passed (292.790 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' passed (454.106 seconds).
+Ergebnis: BESTANDEN
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+### Shell am Endstand
+test-kettenprobe-vollstaendig.sh Exit 0
+test-kettenprobe-auswertung.sh Exit 0
+test-234-sprache.sh Exit 0
+test-229-6-paare.sh Exit 0
+test-229-7-feste-uhr.sh Exit 0
