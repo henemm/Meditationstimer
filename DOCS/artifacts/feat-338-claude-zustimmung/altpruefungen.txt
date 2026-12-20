@@ -1,0 +1,94 @@
+# Altfehler in zwei Release-Prüfungen (#229, #241) und Laufbeleg ClaudeSchalterReleaseUITests (#332), aufgenommen bei #338
+Stand: auf 94031ca1644c1906b0ed2c098bf549b6ed9fb5cc mit den Änderungen dieses Schritts, 2026-12-20 14:50 CET
+
+## Vorher (rot, unverändertes Skript)
+### Tests/release/test-229-8-abschluss.sh
+FAIL UI ChallengeBreiteUITests: Ergebnis aus dem Gesamtlauf — keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“
+FAIL UI ClaudeSchalterReleaseUITests: Ergebnis aus dem Gesamtlauf — keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“
+FAIL UI ErinnerungSchalterNeuinstallationUITests: Ergebnis aus dem Gesamtlauf — keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“
+Executed 408 checks, 405 passed, 3 failed
+Exit 1
+Ursache: verlangt je heutiger UI-Klasse eine Zeile aus dem Gesamtlauf von #229, auch für später entstandene.
+### Tests/release/test-241-probe.sh
+FAIL AC-9: kein einheitlicher Stand: zwischen 789759c75ebe96f53cbce9dc7b846f6cc46f6473 und HEAD App-Code, server/src/ oder Contracts/ geändert: Contracts/deliveries/vertrag/zusatz-s5-startgong-runden.json Meditationstimer iOS/CLAUDE.md Meditationstimer iOS/Claude/AccountState.swift Meditationstimer iOS/Claude/ClaudeSettingsView.swift Meditationstimer iOS/Claude/ClaudeWiring.swift 
+1 Prüfung(en) fehlgeschlagen
+Exit 1
+Ursache: AC-9 verbietet App-Änderungen seit dem geprüften Stand ohne Ende, obwohl der Durchgang #328 seit dem 2026-12-18 beendet ist.
+
+## Gegenproben (neue Skripte, müssen rot sein)
+### Gegenprobe A1: Zeilen der alten Klasse BackgroundMeditationUITests in einer Kopie des Dokuments entfernt (ABSCHLUSS_DOK)
+entfernte Zeilen: 3
+Exit 1
+FAIL UI BackgroundMeditationUITests: Ergebnis aus dem Gesamtlauf — keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“
+FAIL Endstand BackgroundMeditationUITests: ui-BackgroundMeditationUITests-endstand.txt im Dokument genannt — kein Verweis (Abschnitt 5)
+Executed 407 checks, 405 passed, 2 failed
+### Gegenprobe A2: unbekannter Commit (ABSCHLUSS_COMMIT=0123456789012345678901234567890123456789)
+Exit 1
+FAIL UI-Testklassen am Abschluss-Stand 01234567 gelesen (0) — Commit nicht im Repo oder nicht lesbar, Pflichtklassen unbekannt
+Executed 316 checks, 315 passed, 1 failed
+### Gegenprobe B: echter Plan ohne die Zeile „Durchgang abgeschlossen“ (Wegwerf-Kopie des Repos, neues Skript)
+Exit 1
+FAIL AC-9: kein einheitlicher Stand: zwischen 789759c75ebe96f53cbce9dc7b846f6cc46f6473 und HEAD App-Code, server/src/ oder Contracts/ geändert: Contracts/deliveries/vertrag/zusatz-s5-startgong-runden.json Meditationstimer iOS/CLAUDE.md Meditationstimer iOS/Claude/AccountState.swift Meditationstimer iOS/Claude/ClaudeSettingsView.swift Meditationstimer iOS/Claude/ClaudeWiring.swift 
+1 Prüfung(en) fehlgeschlagen
+### Selbsttest zu AC-9 (Tests/release/test-241-probe.sh, OK = Fall wird richtig behandelt)
+OK   Selbsttest AC-9: Änderung nur an Prüfcode und DOCS wird angenommen
+OK   Selbsttest AC-9: Änderung an Meditationstimer iOS/Übung.swift wird abgelehnt (Pfad genannt)
+OK   Selbsttest AC-9: Änderung an server/src/index.ts wird abgelehnt (Pfad genannt)
+OK   Selbsttest AC-9: Änderung an Contracts/vertrag.json wird abgelehnt (Pfad genannt)
+OK   Selbsttest AC-9: Durchgang abgeschlossen, App-Änderung wird angenommen
+OK   Selbsttest AC-9: Durchgang abgeschlossen, uneinige Commits werden abgelehnt
+OK   Selbsttest AC-9: Zeile ohne Datum bleibt streng
+OK   Selbsttest AC-9: Zeile mit unmöglichem Datum bleibt streng
+OK   Selbsttest AC-9: Zeile mit künftigem Datum bleibt streng
+OK   Selbsttest AC-9: Zeile außerhalb des Kopfs bleibt streng
+OK   Selbsttest AC-9: Durchgang abgeschlossen, unbekannter Commit wird abgelehnt
+OK   AC-9: probe-vorbedingungen.sh lässt die Zeile „Durchgang abgeschlossen“ unverändert
+OK   AC-9: ein Stand (789759c75ebe96f53cbce9dc7b846f6cc46f6473); Durchgang am 2026-12-18 abgeschlossen, spätere Änderungen erlaubt
+
+## Nachher
+### Tests/release/test-229-8-abschluss.sh
+OK   UI-Testklassen gelesen (65)
+OK   UI-Testklassen am Abschluss-Stand 92482eee gelesen (60)
+OK   UI ChallengeBreiteUITests: nach Abschluss entstanden, Nachweis im eigenen Ticket
+OK   UI ClaudeSchalterReleaseUITests: nach Abschluss entstanden, Nachweis im eigenen Ticket
+OK   UI DurchgangUITests: nach Abschluss entstanden, Nachweis im eigenen Ticket
+OK   UI ErinnerungSchalterNeuinstallationUITests: nach Abschluss entstanden, Nachweis im eigenen Ticket
+OK   UI ModellGewohnheitenUITests: nach Abschluss entstanden, Nachweis im eigenen Ticket
+Executed 409 checks, 409 passed, 0 failed
+### ./Tests/release/alle.sh, 2026-12-20 14:49 CET
+ok   test-202-umfang.sh (Exit 0)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+ok   test-229-8-abschluss.sh (Exit 0)
+ok   test-234-sprache.sh (Exit 0)
+ok   test-241-probe.sh (Exit 0)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-328-durchgang.sh (Exit 0)
+ok   test-335-datenschutztext.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: /private/tmp/claude-501/s/012841400377/scratchpad/logs
+Alle 15 Skripte grün
+Executed 15 tests, with 0 failures
+Exit 0
+
+## UI-Lauf ClaudeSchalterReleaseUITests (Release-Bau, Simulator iPhone 17 Pro, iOS 27.2)
+Scripts/run-uitests.sh baut nur Debug, dort ist die Verbindung immer an und der Test ohne Aussage; darum direkt mit -configuration Release.
+### Versuch 1: Schema „Lean Health Timer“ mit ENABLE_TESTABILITY=YES: Exit 65, kein Test gelaufen
+Das Schema baut die Unit-Tests mit; im Release-Bau fehlen ihnen Teile, die es nur im Debug-Bau gibt, z. B.:
+ClaudeWiringTests.swift:105:43: error: cannot find type 'UITestTransport' in scope
+ClaudeWiringTests.swift:114:40: error: cannot convert value of type '_' to expected argument type 'Bool'
+### Versuch 2: vorübergehendes, nicht eingechecktes Schema (Kopie ohne LeanHealthTimerTests), danach gelöscht
+./Scripts/mit-sperren.sh xcodebuild test -project Meditationstimer.xcodeproj -scheme "Nur UI Release" -configuration Release -destination "platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2" -parallel-testing-enabled NO -only-testing:LeanHealthTimerUITests/ClaudeSchalterReleaseUITests
+Test Suite 'ClaudeSchalterReleaseUITests' started at 2026-12-20 14:50:06.032.
+Test Case '-[LeanHealthTimerUITests.ClaudeSchalterReleaseUITests testFertigeFassungZeigtClaudeInDenEinstellungen]' started.
+Test Case '-[LeanHealthTimerUITests.ClaudeSchalterReleaseUITests testFertigeFassungZeigtClaudeInDenEinstellungen]' passed (16.177 seconds).
+Test Suite 'ClaudeSchalterReleaseUITests' passed at 2026-12-20 14:50:22.220.
+** TEST SUCCEEDED **
+Exit 0
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.177 (16.188) seconds

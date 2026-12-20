@@ -163,14 +163,16 @@ Ergebnis: BESTANDEN
 Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
 
 ## Shell: ./Tests/release/alle.sh
+Gesamtlauf vom 2026-12-20 14:49 CET, nach der Korrektur von test-229-8-abschluss.sh und test-241-probe.sh.
+Früherer Stand mit 2 von 15 rot, Ursache und Gegenproben: DOCS/artifacts/feat-338-claude-zustimmung/altpruefungen.txt
 ok   test-202-umfang.sh (Exit 0)
 ok   test-229-4-wacklig.sh (Exit 0)
 ok   test-229-5-poster.sh (Exit 0)
 ok   test-229-6-paare.sh (Exit 0)
 ok   test-229-7-feste-uhr.sh (Exit 0)
-FAIL test-229-8-abschluss.sh (Exit 1)
+ok   test-229-8-abschluss.sh (Exit 0)
 ok   test-234-sprache.sh (Exit 0)
-FAIL test-241-probe.sh (Exit 1)
+ok   test-241-probe.sh (Exit 0)
 ok   test-281-sperren.sh (Exit 0)
 ok   test-328-durchgang.sh (Exit 0)
 ok   test-335-datenschutztext.sh (Exit 0)
@@ -179,8 +181,10 @@ ok   test-kettenprobe-vollstaendig.sh (Exit 0)
 ok   test-testflight-config.sh (Exit 0)
 ok   test-wirkungstabelle.sh (Exit 0)
 ---
-2 von 15 Skripten rot: test-229-8-abschluss.sh test-241-probe.sh
-Executed 15 tests, with 2 failures
+Ausgaben je Skript: /private/tmp/claude-501/s/012841400377/scratchpad/logs
+Alle 15 Skripte grün
+Executed 15 tests, with 0 failures
+Exit 0
 
 ## Shell: Tests/release/test-335-datenschutztext.sh
 OK   de: Entwurf nennt HENEMM GmbH
@@ -221,9 +225,8 @@ OK   en: Absatz Widerruf im freigegebenen Wortlaut
 OK   en: Absatz Widerruf steht direkt vor **Signing out and deleting.**
 OK   beide Fassungen haben denselben Aufbau
 
-## Einordnung der 2 roten Release-Skripte (beide ohne Bezug zu #338)
-test-229-8-abschluss.sh: dieselben drei Zeilen (ChallengeBreite, ClaudeSchalterRelease, ErinnerungSchalterNeuinstallation) sind am Stand 19b76751 rot.
-test-241-probe.sh AC-9: vergleicht 789759c7 mit HEAD; App-Code und server/src unterscheiden sich schon bis 19b76751 (13 Dateien).
+## Einordnung der beiden zuvor roten Release-Skripte
+Beide waren schon vor #338 rot (Stand 19b76751) und sind ursächlich behoben, siehe altpruefungen.txt.
 
 ## Nachtrag 2026-12-20 14:44 CET: AC-3 und AC-4 durchgehend gegen den lokalen Dienst
 ### Gegenprobe, muss rot sein: ClaudeWiring.syncOnConsent(...) in Meditationstimer_iOSApp.swift auskommentiert
