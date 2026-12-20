@@ -35,7 +35,10 @@ if [ "$CLAUDE" != "true" ]; then
   exit 1
 fi
 
-# 3. Exportieren und hochladen (destination=upload in den ExportOptions)
+# 3. Datenschutz-Manifeste im Archiv prüfen (#336); ein Fehler bricht hier ab (set -e)
+./Scripts/pruefe-datenschutz-archiv.sh "$ARCHIVE"
+
+# 4. Exportieren und hochladen (destination=upload in den ExportOptions)
 echo "==> Exportiere und lade zu App Store Connect hoch …"
 xcodebuild -exportArchive \
   -archivePath "$ARCHIVE" \

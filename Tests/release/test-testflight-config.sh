@@ -9,7 +9,7 @@ INFO="Meditationstimer-iOS-Info.plist"
 EXPORT="Scripts/ExportOptions-testflight.plist"
 UPLOAD="Scripts/testflight-upload.sh"
 PB=/usr/libexec/PlistBuddy
-EXPECTED_BUILD=7
+EXPECTED_BUILD=8
 PASS=0; FAIL=0
 
 check() { # check <name> <bedingung-ergebnis 0/1> <detail>
@@ -59,6 +59,7 @@ if [ -f "$UPLOAD" ]; then
   grep -q -- "-exportArchive" "$UPLOAD"; check "AC-3 exportiert/lädt hoch (-exportArchive)" $? "fehlt"
   grep -q -- "ExportOptions-testflight.plist" "$UPLOAD"; check "AC-3 nutzt ExportOptions-testflight.plist" $? "fehlt"
   grep -q -- "HHClaudeEnabled" "$UPLOAD"; check "#332 Upload-Skript prüft HHClaudeEnabled im Archiv" $? "fehlt"
+  grep -v '^[[:space:]]*#' "$UPLOAD" | grep -q -- "pruefe-datenschutz-archiv.sh"; check "#336 Upload-Skript ruft pruefe-datenschutz-archiv.sh auf" $? "fehlt"
 else
   check "AC-3 Upload-Skript vorhanden" 1 "$UPLOAD fehlt"
 fi
