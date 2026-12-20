@@ -8,6 +8,9 @@
 import Foundation
 
 enum IntervalBells {
+    /// #340: Klang der Glocke zwischendurch, ein einzelner Schlag aus `gong-dreimal`. Einzige Quelle fuer den Klangnamen.
+    static let sound = "glocke"
+
     /// Zeitpunkte k·Abstand (k >= 1), strikt vor dem Ende der Dauer; Abstand <= 0 oder >= Dauer: keine.
     static func offsets(durationSeconds: Int, everySeconds: Int) -> [Int] {
         guard everySeconds > 0, everySeconds < durationSeconds else { return [] }

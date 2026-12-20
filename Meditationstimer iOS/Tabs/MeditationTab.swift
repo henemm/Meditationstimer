@@ -463,7 +463,7 @@ struct MeditationTab: View {
         guard let start = engine.startDate else { return }
         let r = IntervalBells.bellToPlay(elapsed: Date().timeIntervalSince(start), offsets: bellOffsets, lastIndex: bellLastIndex)
         bellLastIndex = r.lastIndex
-        if r.play != nil { gong.play(named: "takt") }
+        if r.play != nil { gong.play(named: IntervalBells.sound) }
     }
 
     private func beginSessionAfterCountdown() {

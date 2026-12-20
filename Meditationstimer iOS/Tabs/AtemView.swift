@@ -195,10 +195,10 @@ enum AtemView {
         !manual && endGong != false
     }
 
-    /// #235: Klang einer Glocke fuers Klangprotokoll: `takt:soft` (leise) oder `takt:normal`.
+    /// #235: Klang einer Glocke fuers Klangprotokoll: `glocke:soft` (leise) oder `glocke:normal`.
     /// #308: Die allererste Glocke der Sitzung ist der grosse Gong (`gong-ende:soft`/`gong-ende:normal`).
     static func bellSound(soft: Bool?, first: Bool = false) -> String {
-        (first ? "gong-ende" : "takt") + (soft == true ? ":soft" : ":normal")
+        (first ? "gong-ende" : IntervalBells.sound) + (soft == true ? ":soft" : ":normal")
     }
 
     /// #202: Abschnittszeile "Abschnitt x von y · Name" (Abspieler und Sperrbildschirm). Name: Halten, Titel, Stille, Muster (#211).
@@ -332,8 +332,11 @@ enum AtemView {
         }
 
         /// #212: Lautstaerke einer Glocke; leise = 0,35 x Testmodus-Faktor.
-        static func volume(soft: Bool, arguments: [String] = ProcessInfo.processInfo.arguments) -> Float {
-            AudioTestMode.volumeFactor(arguments: arguments) * (soft ? 0.35 : 1)
+        /// #340: Die Glocke zwischendurch ist rund 25 dB leiser aufgenommen, leise deshalb 0,5.
+        static func volume(named name: String = IntervalBells.sound, soft: Bool,
+                           arguments: [String] = ProcessInfo.processInfo.arguments) -> Float {
+            let softFactor: Float = name == IntervalBells.sound ? 0.5 : 0.35
+            return AudioTestMode.volumeFactor(arguments: arguments) * (soft ? softFactor : 1)
         }
 
         func play(named name: String, soft: Bool = false, completion: (() -> Void)? = nil) {
@@ -343,7 +346,7 @@ enum AtemView {
                 if let url = Bundle.main.url(forResource: name, withExtension: ext),
                    let p = try? AVAudioPlayer(contentsOf: url) {
                     p.delegate = self
-                    p.volume = Self.volume(soft: soft)
+                    p.volume = Self.volume(named: name, soft: soft)
                     AudioTestMode.logVolume("AtemGong", p.volume)
                     p.prepareToPlay()
                     p.play()
@@ -640,9 +643,9 @@ enum AtemView {
             return live
         }
 
-        /// Spielt eine Glocke "takt" (erste Glocke der Sitzung: "gong-ende", #308) und vermerkt sie im Klangprotokoll (#211, #235).
+        /// Spielt die Glocke `IntervalBells.sound` (erste Glocke der Sitzung: "gong-ende", #308) und vermerkt sie im Klangprotokoll (#211, #235).
         private func playBell(soft: Bool?, first: Bool = false) {
-            gong.play(named: first ? "gong-ende" : "takt", soft: soft == true)
+            gong.play(named: first ? "gong-ende" : IntervalBells.sound, soft: soft == true)
             #if DEBUG
             bellProbe.append(AtemView.bellSound(soft: soft, first: first))
             #endif
@@ -1052,7 +1055,7 @@ enum AtemView {
                 let step = next.step(in: spec)
                 phaseStart = Date()
                 phaseDuration = Double(step.seconds)
-                // #211: Glocke "takt" (Dauer 0, sofort weiter), Stille ohne Ton
+                // #211: Glocke (Dauer 0, sofort weiter), Stille ohne Ton
                 if step.cue == .bell { playBell(step.soft); advance(); return }
                 if step.cue != .rest { gong.play(named: soundName(for: Phase(step.cue))) }
                 // Notify about phase change for Live Activity update

@@ -216,7 +216,7 @@ The system SHALL let the user enter a short intro text for the free meditation, 
 ## Intervallglocken (#167)
 
 - Einstellung `bellEveryMinutes` (Aus, 1, 2, 3, 5, 10, 15, 20, 30 Min; Standard Aus), Zeile "Glocke" unter dem Rädchen "Ausklang".
-- In der Phase "Dauer" klingt `takt` bei k·Abstand, strikt vor dem Ende der Dauer; nie im Ausklang, nie im Durchlauf eines Gongs.
+- In der Phase "Dauer" klingt `glocke` (ein Schlag aus `gong-dreimal`, #340) bei k·Abstand, strikt vor dem Ende der Dauer; nie im Ausklang, nie im Durchlauf eines Gongs.
 - Verpasste Glocken werden nicht im Pulk nachgeholt (höchstens die jüngste, nicht älter als 3 s).
 - Orange Punkte auf dem Ring (vergangene verblasst) und Zeile "Glocke alle N Minuten" unter dem Ring.
 - Zeitpunkte aus `IntervalBells` über die Brücke `FlowSpec(meditationMinutes:bellEveryMinutes:)` (`StepCue.bell`, `FlowLook.meditation`).
