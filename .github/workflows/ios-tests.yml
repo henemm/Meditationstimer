@@ -40,6 +40,10 @@ jobs:
     # Nur Unit-Tests: UI-Tests (LeanHealthTimerUITests) laufen ausschliesslich lokal
     # via Scripts/run-uitests.sh — auf dem Runner startet die App nicht zuverlaessig
     # (kein HealthKit, kein Display), jeder UI-Test liefe in einen Timeout.
+    #
+    # -parallel-testing-enabled NO: Sonst verteilt xcodebuild die Tests auf Simulator-Klone und
+    # startet weitere Testprozesse; haengt einer davon, ist der Lauf rot, obwohl jeder Test gruen
+    # war („The test runner hung before establishing connection“, #334). Wie Scripts/run-uitests.sh.
     - name: Run Unit Tests
       run: |
         xcodebuild test-without-building \
@@ -47,6 +51,7 @@ jobs:
           -scheme "Lean Health Timer" \
           -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
           -only-testing:LeanHealthTimerTests \
+          -parallel-testing-enabled NO \
           -resultBundlePath TestResults
 
     - name: Test Summary
