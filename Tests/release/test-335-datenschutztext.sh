@@ -1,6 +1,7 @@
 #!/bin/bash
 # Datenschutztext (#335): Pflichtaussagen und gleicher Aufbau in beiden Entwürfen.
-# DATENSCHUTZ_LIVE=1 vergleicht zusätzlich die Live-Seiten Absatz für Absatz mit dem Entwurf.
+# DATENSCHUTZ_LIVE=1 vergleicht zusätzlich die Live-Seiten mit dem Entwurf: jeder Absatz, gleiche Reihenfolge,
+# kein weiterer Text, Verweis auf die andere Sprache.
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
 exec python3 - <<'PY'
@@ -14,6 +15,11 @@ PFLICHT = {
     "en": ["HENEMM GmbH", "Email:", "Anthropic", "Hetzner", "Apple Health", "90 days", "14 days",
            "30 days", "streaks", "NoAlc", '"Sign out"', '"Disconnect"', "heart rate", "random identifier"],
 }
+# Was das Theme im Inhaltsbereich (<main>) selbst vor und nach dem Text zeigt; alles andere muss im Entwurf stehen.
+TITEL = {"de": "Datenschutzerklärung — Healthy Habits Haven", "en": "Privacy Policy — Healthy Habits Haven"}
+RAHMEN_VOR = {s: ["HENEMM /", f"{t} /", t] for s, t in TITEL.items()}  # Breadcrumb, Seitentitel
+RAHMEN_NACH = ["There are no articles to list here yet.", "↑"]  # leere Artikelliste, Knopf „nach oben“
+VERWEIS = {"de": ("/privacy-policy-en/", "English version"), "en": ("/privacy-policy/", "Deutsche Fassung")}
 offen = 0
 live = os.environ.get("DATENSCHUTZ_LIVE") == "1"
 
@@ -55,9 +61,30 @@ for s, url in SEITEN.items() if live else []:
     except Exception as e:
         melde(False, f"{s}: {url} nicht lesbar: {e}")
         continue
-    seite = glatt(re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style).*?</\1>", "", roh)))
+    main = re.search(r"(?s)<main\b.*</main>", roh)
+    if not main:
+        melde(False, f"{s}: {url} hat keinen Inhaltsbereich <main>")
+        continue
+    main = re.sub(r"(?s)<(script|style)\b.*?</\1>|<a\b[^>]*aria-label=\"?Anchor\b[^>]*>#</a>", "", main.group(0))
+    rest = glatt(re.sub(r"<[^>]+>", "", main))
+    luecken = []  # Text vor, zwischen und nach den Absätzen
     for a in absaetze(texte[s]):
-        melde(glatt(a) in seite, f"{s}: live gleich: {a[:80]}")
+        davor, gefunden, danach = rest.partition(glatt(a))
+        melde(bool(gefunden), f"{s}: live gleich, in Reihenfolge: {a[:80]}")
+        if gefunden:
+            luecken.append(davor)
+            rest = danach
+    luecken.append(rest)
+    for i, rahmen in (0, RAHMEN_VOR[s]), (-1, RAHMEN_NACH):
+        for r in rahmen:
+            luecken[i] = luecken[i].replace(glatt(r), "", 1)
+    ziel, name = VERWEIS[s]
+    if name not in texte[s]:
+        luecken = [re.sub("^·?" + re.escape(glatt(name)) + "$", "", l) for l in luecken]
+    zusatz = " | ".join(l[:80] for l in luecken if l)
+    melde(not zusatz, f"{s}: live kein Text außerhalb des Entwurfs" + (f": {zusatz}" if zusatz else ""))
+    href = r"""<a\b[^>]*\shref=["']?(https://www\.henemm\.com)?""" + re.escape(ziel) + r"""["'\s>]"""
+    melde(bool(re.search(href, main)), f"{s}: live Verweis auf {ziel}")
 
 sys.exit(1 if offen else 0)
 PY

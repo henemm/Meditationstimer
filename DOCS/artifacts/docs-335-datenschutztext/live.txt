@@ -27,93 +27,100 @@
 │ OK   en: Entwurf nennt heart rate
 │ OK   en: Entwurf nennt random identifier
 │ OK   beide Fassungen haben denselben Aufbau
-│ OK   de: live gleich: Stand: 19. Dezember 2026 · English version
-│ OK   de: live gleich: Diese Erklärung gilt für die App Healthy Habits Haven auf iPhone und Apple Watch
-│ OK   de: live gleich: 1. Wer ist verantwortlich?
-│ OK   de: live gleich: HENEMM GmbH, Eichenaue 14, 48157 Münster, Deutschland
-│ OK   de: live gleich: Vertreten durch den Geschäftsführer: Henning Emmrich
-│ OK   de: live gleich: E-Mail: henning@henemm.com
-│ OK   de: live gleich: Weitere Angaben findest du im Impressum.
-│ OK   de: live gleich: 2. Kurzfassung
-│ OK   de: live gleich: Deine Meditationen, Workouts und Gewohnheiten liegen auf deinem Gerät und, wenn 
-│ OK   de: live gleich: Nur wenn du dich freiwillig für die Verbindung zu Claude anmeldest, legst du ein
-│ OK   de: live gleich: 3. Ohne Anmeldung
-│ OK   de: live gleich: Auf deinem Gerät. Die App speichert deine Übungen, Programme, Gewohnheiten, Eint
-│ OK   de: live gleich: Apple Health. Wenn du es erlaubst, schreibt die App Achtsamkeitsminuten, Workout
-│ OK   de: live gleich: Apple Watch. Beginn und Ende einer Meditation auf der Watch gehen direkt von der
-│ OK   de: live gleich: Mitteilungen. Mitteilungen nutzt die App für Erinnerungen und das Ende einer Ein
-│ OK   de: live gleich: 4. Wenn du die Verbindung zu Claude nutzt
-│ OK   de: live gleich: Das ist freiwillig; die App funktioniert auch ohne. Du nutzt sie, indem du dich 
-│ OK   de: live gleich: Anmeldung. Du meldest dich nur mit Apple an. Wir fragen Apple weder nach deinem 
-│ OK   de: live gleich: Zugänge. Deine Anmeldung (Sitzung) speichern wir nur als Prüfsumme; sie endet, w
-│ OK   de: live gleich: Die Abschrift. Solange du angemeldet bist, schickt die App eine Abschrift an den
-│ OK   de: live gleich: Übungen, Programme und Atemübungen, auch selbst angelegte: Name, Symbol, Beschre
-│ OK   de: live gleich: Deine Einheiten der letzten 90 Tage (höchstens 1000): Art, Beginn, Dauer, ob abg
-│ OK   de: live gleich: Deine Serien bei Meditation und Workout: die aktuelle und die längste.
-│ OK   de: live gleich: Deine Gewohnheiten (höchstens 50), auch selbst angelegte und NoAlc: Name, Symbol
-│ OK   de: live gleich: Stufenpläne, die Claude geliefert hat: Texte, Stand und Notiz je Tag und Summen 
-│ OK   de: live gleich: Erinnerungen: Titel, Text, Uhrzeit, Wochentage, Ziel und ob sie an sind.
-│ OK   de: live gleich: Ergebnisse der Lieferungen von Claude und den Zeitpunkt der Abschrift.
-│ OK   de: live gleich: Nicht dabei sind deine Herzfrequenz und die Tageseinträge selbst angelegter Gewo
-│ OK   de: live gleich: Werte aus Apple Health. Die Serien, die Tage mancher Gewohnheiten von Claude, di
-│ OK   de: live gleich: Angaben zu deiner Gesundheit. Einheiten, Gewohnheiten, Antworten und Notizen kön
-│ OK   de: live gleich: Wann und wozu. Die App sendet beim Start, wenn du zu ihr zurückkehrst, nach Einh
-│ OK   de: live gleich: Claude (Anthropic). Verbindest du Claude mit unserem Dienst und bittest Claude u
-│ OK   de: live gleich: Lieferungen und Wünsche. Was Claude dir liefert, speichert der Dienst mit Inhalt
-│ OK   de: live gleich: Kennung dieser Installation. Holt die App eine Lieferung ab, schickt sie eine zu
-│ OK   de: live gleich: Wo. Der Dienst läuft auf einem Server der Hetzner Online GmbH in Deutschland.
-│ OK   de: live gleich: Server-Protokolle. Bei jedem Aufruf schreibt der Webserver deine IP-Adresse, die
-│ OK   de: live gleich: Sicherungen. Die Datenbank wird nachts verschlüsselt auf einem weiteren eigenen 
-│ OK   de: live gleich: Abmelden und löschen. „Abmelden“ beendet die Sitzung auf diesem iPhone, und die 
-│ OK   de: live gleich: 5. Deine Rechte und Änderungen
-│ OK   de: live gleich: Du kannst jederzeit Auskunft verlangen, falsche Daten berichtigen und Daten lösc
-│ OK   de: live gleich: Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum B
-│ OK   de: live gleich: Ändert sich etwas Wesentliches, passen wir diese Seite an und nennen oben das Da
-│ OK   en: live gleich: Last updated: December 19, 2026 · Deutsche Fassung
-│ OK   en: live gleich: This policy applies to the app Healthy Habits Haven on iPhone and Apple Watch (f
-│ OK   en: live gleich: 1. Who is responsible?
-│ OK   en: live gleich: HENEMM GmbH, Eichenaue 14, 48157 Münster, Germany
-│ OK   en: live gleich: Represented by the managing director: Henning Emmrich
-│ OK   en: live gleich: Email: henning@henemm.com
-│ OK   en: live gleich: You will find more details in the imprint.
-│ OK   en: live gleich: 2. In short
-│ OK   en: live gleich: Your meditations, workouts and habits are stored on your device and, if you allo
-│ OK   en: live gleich: Only if you voluntarily sign in for the connection to Claude do you create an ac
-│ OK   en: live gleich: 3. Without signing in
-│ OK   en: live gleich: On your device. The app stores your exercises, programs, habits, entries, remind
-│ OK   en: live gleich: Apple Health. If you allow it, the app writes mindful minutes, workouts, active 
-│ OK   en: live gleich: Apple Watch. The start and end of a meditation on the Watch go directly from the
-│ OK   en: live gleich: Notifications. The app uses notifications for reminders and the end of a session
-│ OK   en: live gleich: 4. If you use the connection to Claude
-│ OK   en: live gleich: This is voluntary; the app also works without it. You use it by signing in with 
-│ OK   en: live gleich: Sign-in. You sign in with Apple only. We do not ask Apple for your name or your 
-│ OK   en: live gleich: Access credentials. We store your sign-in (session) only as a checksum; it ends 
-│ OK   en: live gleich: The transcript. As long as you are signed in, the app sends a transcript to the 
-│ OK   en: live gleich: Exercises, programs and breathing exercises, including those you created: name, 
-│ OK   en: live gleich: Your sessions of the last 90 days (1000 at most): kind, start, duration, whether
-│ OK   en: live gleich: Your streaks for meditation and workout: the current and the longest.
-│ OK   en: live gleich: Your habits (50 at most), including those you created and NoAlc: name, symbol, k
-│ OK   en: live gleich: Step plans delivered by Claude: texts, status and note per day, and totals for t
-│ OK   en: live gleich: Reminders: title, text, time, weekdays, target and whether they are on.
-│ OK   en: live gleich: Results of Claude's deliveries and the time of the transcript.
-│ OK   en: live gleich: Not included are your heart rate and the daily entries of habits you created you
-│ OK   en: live gleich: Values from Apple Health. The streaks, the days of some habits from Claude that 
-│ OK   en: live gleich: Information about your health. Sessions, habits, answers and notes can say somet
-│ OK   en: live gleich: When and what for. The app sends at start, when you return to it, after sessions
-│ OK   en: live gleich: Claude (Anthropic). If you connect Claude to our service and ask Claude for some
-│ OK   en: live gleich: Deliveries and wishes. The service stores what Claude delivers to you with its c
-│ OK   en: live gleich: Identifier of this installation. When the app collects a delivery, it sends a ra
-│ OK   en: live gleich: Where. The service runs on a server of Hetzner Online GmbH in Germany.
-│ OK   en: live gleich: Server logs. With every call the web server writes your IP address, the address 
-│ OK   en: live gleich: Backups. The database is backed up at night, encrypted, on another computer of o
-│ OK   en: live gleich: Signing out and deleting. "Sign out" ends the session on this iPhone and the app
-│ OK   en: live gleich: 5. Your rights and changes
-│ OK   en: live gleich: You can ask for information, have wrong data corrected and have data deleted at 
-│ OK   en: live gleich: You can also complain to a data protection supervisory authority, for example to
-│ OK   en: live gleich: If anything material changes, we adjust this page and name the date at the top.
+│ OK   de: live gleich, in Reihenfolge: Stand: 20. Dezember 2026 · English version
+│ OK   de: live gleich, in Reihenfolge: Diese Erklärung gilt für die App Healthy Habits Haven auf iPhone und Apple Watch
+│ OK   de: live gleich, in Reihenfolge: 1. Wer ist verantwortlich?
+│ OK   de: live gleich, in Reihenfolge: HENEMM GmbH, Eichenaue 14, 48157 Münster, Deutschland
+│ OK   de: live gleich, in Reihenfolge: Vertreten durch den Geschäftsführer: Henning Emmrich
+│ OK   de: live gleich, in Reihenfolge: E-Mail: henning@henemm.com
+│ OK   de: live gleich, in Reihenfolge: Weitere Angaben findest du im Impressum.
+│ OK   de: live gleich, in Reihenfolge: 2. Kurzfassung
+│ OK   de: live gleich, in Reihenfolge: Deine Meditationen, Workouts und Gewohnheiten liegen auf deinem Gerät und, wenn 
+│ OK   de: live gleich, in Reihenfolge: Nur wenn du dich freiwillig für die Verbindung zu Claude anmeldest, legst du ein
+│ OK   de: live gleich, in Reihenfolge: 3. Ohne Anmeldung
+│ OK   de: live gleich, in Reihenfolge: Auf deinem Gerät. Die App speichert deine Übungen, Programme, Gewohnheiten, Eint
+│ OK   de: live gleich, in Reihenfolge: Apple Health. Wenn du es erlaubst, schreibt die App Achtsamkeitsminuten, Workout
+│ OK   de: live gleich, in Reihenfolge: Apple Watch. Beginn und Ende einer Meditation auf der Watch gehen direkt von der
+│ OK   de: live gleich, in Reihenfolge: Mitteilungen. Mitteilungen nutzt die App für Erinnerungen und das Ende einer Ein
+│ OK   de: live gleich, in Reihenfolge: 4. Wenn du die Verbindung zu Claude nutzt
+│ OK   de: live gleich, in Reihenfolge: Das ist freiwillig; die App funktioniert auch ohne. Du nutzt sie, indem du dich 
+│ OK   de: live gleich, in Reihenfolge: Anmeldung. Du meldest dich nur mit Apple an. Wir fragen Apple weder nach deinem 
+│ OK   de: live gleich, in Reihenfolge: Zugänge. Deine Anmeldung (Sitzung) speichern wir nur als Prüfsumme; sie endet, w
+│ OK   de: live gleich, in Reihenfolge: Die Abschrift. Solange du angemeldet bist, schickt die App eine Abschrift an den
+│ OK   de: live gleich, in Reihenfolge: Übungen, Programme und Atemübungen, auch selbst angelegte: Name, Symbol, Beschre
+│ OK   de: live gleich, in Reihenfolge: Deine Einheiten der letzten 90 Tage (höchstens 1000): Art, Beginn, Dauer, ob abg
+│ OK   de: live gleich, in Reihenfolge: Deine Serien bei Meditation und Workout: die aktuelle und die längste.
+│ OK   de: live gleich, in Reihenfolge: Deine Gewohnheiten (höchstens 50), auch selbst angelegte und NoAlc: Name, Symbol
+│ OK   de: live gleich, in Reihenfolge: Stufenpläne, die Claude geliefert hat: Texte, Stand und Notiz je Tag und Summen 
+│ OK   de: live gleich, in Reihenfolge: Erinnerungen: Titel, Text, Uhrzeit, Wochentage, Ziel und ob sie an sind.
+│ OK   de: live gleich, in Reihenfolge: Ergebnisse der Lieferungen von Claude und den Zeitpunkt der Abschrift.
+│ OK   de: live gleich, in Reihenfolge: Nicht dabei sind deine Herzfrequenz und die Tageseinträge selbst angelegter Gewo
+│ OK   de: live gleich, in Reihenfolge: Werte aus Apple Health. Die Serien, die Tage mancher Gewohnheiten von Claude, di
+│ OK   de: live gleich, in Reihenfolge: Angaben zu deiner Gesundheit. Einheiten, Gewohnheiten, Antworten und Notizen kön
+│ OK   de: live gleich, in Reihenfolge: Wann und wozu. Die App sendet beim Start, wenn du zu ihr zurückkehrst, nach Einh
+│ OK   de: live gleich, in Reihenfolge: Claude (Anthropic). Verbindest du Claude mit unserem Dienst und bittest Claude u
+│ OK   de: live gleich, in Reihenfolge: Lieferungen und Wünsche. Was Claude dir liefert, speichert der Dienst mit Inhalt
+│ OK   de: live gleich, in Reihenfolge: Kennung dieser Installation. Holt die App eine Lieferung ab, schickt sie eine zu
+│ OK   de: live gleich, in Reihenfolge: Wo. Der Dienst läuft auf einem Server der Hetzner Online GmbH in Deutschland.
+│ OK   de: live gleich, in Reihenfolge: Server-Protokolle. Bei jedem Aufruf schreibt der Webserver deine IP-Adresse, die
+│ OK   de: live gleich, in Reihenfolge: Sicherungen. Die Datenbank wird nachts verschlüsselt auf einem weiteren eigenen 
+│ OK   de: live gleich, in Reihenfolge: Abmelden und löschen. „Abmelden“ beendet die Sitzung auf diesem iPhone, und die 
+│ OK   de: live gleich, in Reihenfolge: 5. Deine Rechte und Änderungen
+│ OK   de: live gleich, in Reihenfolge: Du kannst jederzeit Auskunft verlangen, falsche Daten berichtigen und Daten lösc
+│ OK   de: live gleich, in Reihenfolge: Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum B
+│ OK   de: live gleich, in Reihenfolge: Ändert sich etwas Wesentliches, passen wir diese Seite an und nennen oben das Da
+│ OK   de: live kein Text außerhalb des Entwurfs
+│ OK   de: live Verweis auf /privacy-policy-en/
+│ OK   en: live gleich, in Reihenfolge: Last updated: December 20, 2026 · Deutsche Fassung
+│ OK   en: live gleich, in Reihenfolge: This policy applies to the app Healthy Habits Haven on iPhone and Apple Watch (f
+│ OK   en: live gleich, in Reihenfolge: 1. Who is responsible?
+│ OK   en: live gleich, in Reihenfolge: HENEMM GmbH, Eichenaue 14, 48157 Münster, Germany
+│ OK   en: live gleich, in Reihenfolge: Represented by the managing director: Henning Emmrich
+│ OK   en: live gleich, in Reihenfolge: Email: henning@henemm.com
+│ OK   en: live gleich, in Reihenfolge: You will find more details in the imprint.
+│ OK   en: live gleich, in Reihenfolge: 2. In short
+│ OK   en: live gleich, in Reihenfolge: Your meditations, workouts and habits are stored on your device and, if you allo
+│ OK   en: live gleich, in Reihenfolge: Only if you voluntarily sign in for the connection to Claude do you create an ac
+│ OK   en: live gleich, in Reihenfolge: 3. Without signing in
+│ OK   en: live gleich, in Reihenfolge: On your device. The app stores your exercises, programs, habits, entries, remind
+│ OK   en: live gleich, in Reihenfolge: Apple Health. If you allow it, the app writes mindful minutes, workouts, active 
+│ OK   en: live gleich, in Reihenfolge: Apple Watch. The start and end of a meditation on the Watch go directly from the
+│ OK   en: live gleich, in Reihenfolge: Notifications. The app uses notifications for reminders and the end of a session
+│ OK   en: live gleich, in Reihenfolge: 4. If you use the connection to Claude
+│ OK   en: live gleich, in Reihenfolge: This is voluntary; the app also works without it. You use it by signing in with 
+│ OK   en: live gleich, in Reihenfolge: Sign-in. You sign in with Apple only. We do not ask Apple for your name or your 
+│ OK   en: live gleich, in Reihenfolge: Access credentials. We store your sign-in (session) only as a checksum; it ends 
+│ OK   en: live gleich, in Reihenfolge: The transcript. As long as you are signed in, the app sends a transcript to the 
+│ OK   en: live gleich, in Reihenfolge: Exercises, programs and breathing exercises, including those you created: name, 
+│ OK   en: live gleich, in Reihenfolge: Your sessions of the last 90 days (1000 at most): kind, start, duration, whether
+│ OK   en: live gleich, in Reihenfolge: Your streaks for meditation and workout: the current and the longest.
+│ OK   en: live gleich, in Reihenfolge: Your habits (50 at most), including those you created and NoAlc: name, symbol, k
+│ OK   en: live gleich, in Reihenfolge: Step plans delivered by Claude: texts, status and note per day, and totals for t
+│ OK   en: live gleich, in Reihenfolge: Reminders: title, text, time, weekdays, target and whether they are on.
+│ OK   en: live gleich, in Reihenfolge: Results of Claude's deliveries and the time of the transcript.
+│ OK   en: live gleich, in Reihenfolge: Not included are your heart rate and the daily entries of habits you created you
+│ OK   en: live gleich, in Reihenfolge: Values from Apple Health. The streaks, the days of some habits from Claude that 
+│ OK   en: live gleich, in Reihenfolge: Information about your health. Sessions, habits, answers and notes can say somet
+│ OK   en: live gleich, in Reihenfolge: When and what for. The app sends at start, when you return to it, after sessions
+│ OK   en: live gleich, in Reihenfolge: Claude (Anthropic). If you connect Claude to our service and ask Claude for some
+│ OK   en: live gleich, in Reihenfolge: Deliveries and wishes. The service stores what Claude delivers to you with its c
+│ OK   en: live gleich, in Reihenfolge: Identifier of this installation. When the app collects a delivery, it sends a ra
+│ OK   en: live gleich, in Reihenfolge: Where. The service runs on a server of Hetzner Online GmbH in Germany.
+│ OK   en: live gleich, in Reihenfolge: Server logs. With every call the web server writes your IP address, the address 
+│ OK   en: live gleich, in Reihenfolge: Backups. The database is backed up at night, encrypted, on another computer of o
+│ OK   en: live gleich, in Reihenfolge: Signing out and deleting. "Sign out" ends the session on this iPhone and the app
+│ OK   en: live gleich, in Reihenfolge: 5. Your rights and changes
+│ OK   en: live gleich, in Reihenfolge: You can ask for information, have wrong data corrected and have data deleted at 
+│ OK   en: live gleich, in Reihenfolge: You can also complain to a data protection supervisory authority, for example to
+│ OK   en: live gleich, in Reihenfolge: If anything material changes, we adjust this page and name the date at the top.
+│ OK   en: live kein Text außerhalb des Entwurfs
+│ OK   en: live Verweis auf /privacy-policy/
 
-Zusammenfassung (Tests/release/test-335-datenschutztext.sh, Exit 0): 113 OK, 0 FAIL
-Executed 113 tests, with 0 failures
+Zusammenfassung (Tests/release/test-335-datenschutztext.sh, Exit 0): 117 OK, 0 FAIL
+Executed 117 tests, with 0 failures
+
+Live geprüft 2026-12-20, Seiten seit 10:45 MEZ auf dem neuen Stand
 privacy-policy 200
 privacy-policy-en 200
 footer-information/imprint 200
+Gegenprobe (Datum im Entwurf auf 21. Dezember geändert): 2 FAIL, danach zurückgesetzt

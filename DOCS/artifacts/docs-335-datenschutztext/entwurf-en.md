@@ -1,4 +1,4 @@
-*Last updated: December 19, 2026* · [Deutsche Fassung](/privacy-policy/)
+*Last updated: December 20, 2026* · [Deutsche Fassung](/privacy-policy/)
 
 This policy applies to the app Healthy Habits Haven on iPhone and Apple Watch (formerly "Lean Health Timer").
 
@@ -62,11 +62,11 @@ Not included are your heart rate and the daily entries of habits you created you
 
 **Where.** The service runs on a server of Hetzner Online GmbH in Germany.
 
-**Server logs.** With every call the web server writes your IP address, the address called, the time and the response code to a log. We need it to find errors and to defend against abuse (Art. 6(1)(f) GDPR, legitimate interest). The logs are deleted after 14 days.
+**Server logs.** With every call the web server writes your IP address, the address called, the time, the response code and technical details such as the name and version of your app or browser to a log. We need it to find errors and to defend against abuse (Art. 6(1)(f) GDPR, legitimate interest). The logs are deleted after 14 days.
 
-**Backups.** The database is backed up at night, encrypted, on another computer of our own in Germany. In addition, Hetzner backs up the whole server for 7 days. No backup is kept longer than 30 days.
+**Backups.** The database is backed up at night, encrypted, on another computer of our own in Germany. In addition, Hetzner backs up the whole server for 7 days. Backups are deleted after 30 days at the latest. If the nightly backup fails, the existing ones are kept until it runs again.
 
-**Signing out and deleting.** "Sign out" ends the session on this iPhone and the app stops sending; the last transcript stays with the service. "Disconnect" deletes your account and everything the service has stored for it, and revokes the sign-in with Apple. Backups then expire within 30 days. What Claude has already delivered stays on your iPhone until you delete it there.
+**Signing out and deleting.** "Sign out" ends the session on this iPhone and the app stops sending; the last transcript stays with the service. "Disconnect" deletes your account and everything the service has stored for it, and asks Apple to revoke the sign-in. Backups then normally expire within 30 days. What Claude has already delivered stays on your iPhone until you delete it there.
 
 ## 5. Your rights and changes
 

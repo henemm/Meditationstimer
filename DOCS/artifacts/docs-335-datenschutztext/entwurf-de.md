@@ -1,4 +1,4 @@
-*Stand: 19. Dezember 2026* · [English version](/privacy-policy-en/)
+*Stand: 20. Dezember 2026* · [English version](/privacy-policy-en/)
 
 Diese Erklärung gilt für die App Healthy Habits Haven auf iPhone und Apple Watch (früher „Lean Health Timer“).
 
@@ -62,11 +62,11 @@ Nicht dabei sind deine Herzfrequenz und die Tageseinträge selbst angelegter Gew
 
 **Wo.** Der Dienst läuft auf einem Server der Hetzner Online GmbH in Deutschland.
 
-**Server-Protokolle.** Bei jedem Aufruf schreibt der Webserver deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt und den Antwortcode in ein Protokoll. Wir brauchen es, um Fehler zu finden und Missbrauch abzuwehren (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse). Die Protokolle werden nach 14 Tagen gelöscht.
+**Server-Protokolle.** Bei jedem Aufruf schreibt der Webserver deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt, den Antwortcode und technische Angaben wie Name und Version deiner App oder deines Browsers in ein Protokoll. Wir brauchen es, um Fehler zu finden und Missbrauch abzuwehren (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse). Die Protokolle werden nach 14 Tagen gelöscht.
 
-**Sicherungen.** Die Datenbank wird nachts verschlüsselt auf einem weiteren eigenen Rechner in Deutschland gesichert. Dazu sichert Hetzner den ganzen Server für 7 Tage. Keine Sicherung wird länger als 30 Tage aufbewahrt.
+**Sicherungen.** Die Datenbank wird nachts verschlüsselt auf einem weiteren eigenen Rechner in Deutschland gesichert. Dazu sichert Hetzner den ganzen Server für 7 Tage. Sicherungen werden nach höchstens 30 Tagen gelöscht. Fällt die nächtliche Sicherung aus, bleiben die vorhandenen so lange erhalten, bis sie wieder läuft.
 
-**Abmelden und löschen.** „Abmelden“ beendet die Sitzung auf diesem iPhone, und die App sendet nichts mehr; die letzte Abschrift bleibt beim Dienst. „Verbindung trennen“ löscht dein Konto und alles, was der Dienst dazu gespeichert hat, und widerruft die Anmeldung bei Apple. Sicherungen laufen danach innerhalb von 30 Tagen aus. Was Claude schon geliefert hat, bleibt auf deinem iPhone, bis du es dort löschst.
+**Abmelden und löschen.** „Abmelden“ beendet die Sitzung auf diesem iPhone, und die App sendet nichts mehr; die letzte Abschrift bleibt beim Dienst. „Verbindung trennen“ löscht dein Konto und alles, was der Dienst dazu gespeichert hat, und bittet Apple, die Anmeldung zu widerrufen. Sicherungen laufen danach in der Regel innerhalb von 30 Tagen aus. Was Claude schon geliefert hat, bleibt auf deinem iPhone, bis du es dort löschst.
 
 ## 5. Deine Rechte und Änderungen
 
