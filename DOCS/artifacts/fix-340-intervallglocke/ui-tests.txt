@@ -1,0 +1,23 @@
+Poster-Speicher 884E9DBD-4342-4391-8F28-477DFA94AE28: Ordner fehlt, nichts zu tun
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testAtStartFalseOhneAnfangsglocke]' passed (121.885 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockeAmAbschnittsanfang]' passed (89.863 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testGlockenProtokollNachAblauf]' passed (107.570 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeeresBellKlangprotokoll]' passed (92.263 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeiseGlockeImKlangprotokoll]' passed (177.900 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testLeitsatzZweiteAnfangsglockeBleibtTakt]' passed (169.956 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSchlussgongImKlangprotokoll]' passed (259.593 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt]' passed (150.600 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteMeditationKlangUITests testStartgongErsteGlockeUndFolgerunden]' passed (137.934 seconds).
+  ✅ ALLE TESTS BESTANDEN
+Poster-Speicher 884E9DBD-4342-4391-8F28-477DFA94AE28: 103080 KB, unter Grenze (1048576 KB)
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellEveryMinuteWording]' passed (39.603 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellIntervalSelectionIsPersisted]' passed (63.884 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelAbsentWhenOffOrNoMark]' passed (115.905 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellLabelWordingWhileRunning]' passed (60.461 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellMarksAndLabelAbsentInClosingPhase]' passed (143.849 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellOptionsListIsComplete]' passed (35.957 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testBellRowShowsOffByDefault]' passed (22.558 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testNoMarkAtEndOfDuration]' passed (30.485 seconds).
+Test Case '-[LeanHealthTimerUITests.IntervalBellsUITests testRingShowsBellMarksAndFadesPastOnes]' passed (83.458 seconds).
+  ✅ ALLE TESTS BESTANDEN
+EXIT Klang=0 Intervall=0
