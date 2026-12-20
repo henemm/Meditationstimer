@@ -248,3 +248,11 @@ test-kettenprobe-auswertung.sh Exit 0
 test-234-sprache.sh Exit 0
 test-229-6-paare.sh Exit 0
 test-229-7-feste-uhr.sh Exit 0
+
+## Nachtrag 2026-12-20 16:39 CET: WorkoutSpracheTests, Ausnahme für den Satz des Zustimmungsblatts
+Vorher rot in der vollen Unit-Suite (Stand 849cfcce): testKeinHerkunftshinweisImWortlaut
+./Scripts/mit-sperren.sh xcodebuild test -scheme "Lean Health Timer" -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests/WorkoutSpracheTests
+Test Case '-[LeanHealthTimerTests.WorkoutSpracheTests testKeinHerkunftshinweisImWortlaut]' passed (0.009 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.033 (0.036) seconds
+** TEST SUCCEEDED **
+Exit 0
