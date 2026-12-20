@@ -185,6 +185,7 @@ Quellen: Meditation [#247 Kommentar 7563259198](https://github.com/henemm/Medita
 | `program.steps[].exerciseId` | Übung im Training | `testUebungsnameWirktImTraining` | belegt |
 | `program.steps[].workSeconds` | Arbeitszeit des Schritts | `testArbeitszeitWirkt` | belegt |
 | `program.steps[].restSeconds` | Pause nach dem Schritt | `testPauseWirkt` | belegt |
+| `program.steps[].reps` | Wiederholungen mit Ende auf „Fertig“, je Seite (`zusatz-s1-seitenwechsel.json`, #341) | `testSeitenloseUebungenLaufenMitZweiSeiten`, `testSeitenwechselLieferprobeMitKlang` | belegt |
 | `program.steps[].hint` | Hinweis im Training | `testHinweisWirktImTraining` | belegt |
 | `program.steps[].bothSides` | Seitenwechsel im Training | `testSeitenwechselWirktImTraining`, `testSeitenAusGleichtOhneAngabe` | belegt |
 | `program.parts` | Reihenfolge der Teile | `testReihenfolgeDerTeileWirktImInfoBlatt` | belegt |
