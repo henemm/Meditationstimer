@@ -1,0 +1,281 @@
+Postgres on 127.0.0.1:62125, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.h7RdsORJv7
+2026-12-20T10:01:43.173Z listening
+2026-12-20T10:01:43.204Z migrated
+✔ oauth-provider: metadaten unter beiden pfaden (64.180583ms)
+✔ oauth-provider: voller durchlauf bis delivery_status (92.180625ms)
+2026-12-20T10:01:43.318Z listening
+2026-12-20T10:01:43.332Z migrated
+✔ oauth-provider: code nur einmal (43.09825ms)
+2026-12-20T10:01:43.360Z listening
+2026-12-20T10:01:43.374Z migrated
+2026-12-20T10:01:43.375Z oauth authorization refused: invalid_request
+2026-12-20T10:01:43.376Z oauth authorization refused: invalid_request
+✔ oauth-provider: ohne pkce abgelehnt (23.943375ms)
+2026-12-20T10:01:43.384Z listening
+2026-12-20T10:01:43.397Z migrated
+2026-12-20T10:01:43.398Z oauth authorization refused: invalid_client
+2026-12-20T10:01:43.399Z oauth authorization refused: invalid_client
+2026-12-20T10:01:43.399Z oauth authorization refused: other
+2026-12-20T10:01:43.400Z oauth authorization refused: other
+2026-12-20T10:01:43.400Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.401Z oauth authorization refused: invalid_client
+2026-12-20T10:01:43.401Z oauth authorization refused: invalid_target
+2026-12-20T10:01:43.402Z oauth authorization refused: invalid_target
+✔ oauth-provider: cimd und resource streng (31.9445ms)
+2026-12-20T10:01:43.416Z listening
+2026-12-20T10:01:43.430Z migrated
+2026-12-20T10:01:43.448Z oauth server error
+2026-12-20T10:01:43.450Z oauth server error
+2026-12-20T10:01:43.452Z oauth server error
+2026-12-20T10:01:43.454Z oauth server error
+2026-12-20T10:01:43.455Z oauth server error
+2026-12-20T10:01:43.457Z oauth server error
+2026-12-20T10:01:43.458Z oauth server error
+2026-12-20T10:01:43.460Z oauth server error
+2026-12-20T10:01:43.462Z oauth server error
+2026-12-20T10:01:43.463Z oauth server error
+2026-12-20T10:01:43.465Z oauth server error
+2026-12-20T10:01:43.466Z oauth server error
+2026-12-20T10:01:43.468Z oauth server error
+2026-12-20T10:01:43.469Z oauth server error
+2026-12-20T10:01:43.471Z oauth server error
+2026-12-20T10:01:43.472Z oauth server error
+2026-12-20T10:01:43.474Z oauth server error
+2026-12-20T10:01:43.476Z oauth server error
+2026-12-20T10:01:43.477Z oauth server error
+2026-12-20T10:01:43.479Z oauth server error
+✔ oauth-provider: vor bridge und im fehlerfenster (70.924ms)
+2026-12-20T10:01:43.487Z listening
+2026-12-20T10:01:43.501Z migrated
+✔ oauth-provider: refresh rotiert, altes invalid_grant (42.577333ms)
+2026-12-20T10:01:43.530Z listening
+2026-12-20T10:01:43.543Z migrated
+✔ oauth-provider: verifizierer streng (55.52975ms)
+2026-12-20T10:01:43.585Z listening
+2026-12-20T10:01:43.599Z migrated
+✔ oauth-provider: app-sitzung an mcp weiter 401 (23.736375ms)
+2026-12-20T10:01:43.609Z listening
+2026-12-20T10:01:43.622Z migrated
+✔ oauth-provider: produkt-interaction meldet niemanden an (23.819917ms)
+✔ oauth-provider: dev interactions aus (21.31075ms)
+✔ oauth-provider: schluessel aus der umgebung (29.573292ms)
+2026-12-20T10:01:43.683Z listening
+2026-12-20T10:01:43.696Z migrated
+2026-12-20T10:01:43.704Z listening
+2026-12-20T10:01:43.707Z migrated
+2026-12-20T10:01:43.713Z listening
+✔ oauth-provider: ohne schluessel 503 und mcp bleibt zu (30.692542ms)
+2026-12-20T10:01:43.716Z migrate failed, retrying (1/200)
+2026-12-20T10:01:43.780Z migrated
+✔ oauth-provider: 503 vor migrate (85.435333ms)
+✔ oauth-provider: nichts im log, auch nicht beim fk fehler (30.028292ms)
+✔ oauth-provider: abhaengigkeit exakt gepinnt (0.168ms)
+2026-12-20T10:01:43.830Z listening
+2026-12-20T10:01:43.845Z migrated
+✔ oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1]) (54.01375ms)
+2026-12-20T10:01:43.886Z listening
+2026-12-20T10:01:43.910Z migrated
+2026-12-20T10:01:43.913Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.914Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.915Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.916Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.917Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.918Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.919Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:01:43.920Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port gegenproben abgelehnt (46.75275ms)
+2026-12-20T10:01:43.932Z listening
+2026-12-20T10:01:43.955Z migrated
+2026-12-20T10:01:43.957Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port gemischtes dokument bleibt web (43.140209ms)
+2026-12-20T10:01:43.975Z listening
+2026-12-20T10:01:43.992Z migrated
+2026-12-20T10:01:44.002Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port claude.ai-web-client unverändert (35.096291ms)
+2026-12-20T10:01:44.009Z listening
+2026-12-20T10:01:44.024Z migrated
+2026-12-20T10:01:44.025Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port ausdrückliches web nicht überschrieben (28.966375ms)
+2026-12-20T10:01:44.038Z listening
+2026-12-20T10:01:44.052Z migrated
+✔ oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen (43.8655ms)
+2026-12-20T10:01:44.082Z listening
+2026-12-20T10:01:44.097Z migrated
+✔ oauth-provider: loopback-port token-tausch mit anderem port scheitert (29.787541ms)
+2026-12-20T10:01:44.112Z listening
+2026-12-20T10:01:44.126Z migrated
+✖ #318-T1: die verbindung haelt ohne die browser-sitzung, auch ueber mehrere erneuerungen (29.395541ms)
+2026-12-20T10:01:44.142Z listening
+2026-12-20T10:01:44.155Z migrated
+✖ #318-T2: jede erneuerung setzt zustimmung und neues refresh-token auf 90 tage ab jetzt, auch ueber das alte ende hinaus (29.862875ms)
+2026-12-20T10:01:44.172Z listening
+2026-12-20T10:01:44.192Z migrated
+✖ #318-T3: ein neuer code zu einer bestehenden zustimmung verlaengert sie und das neue refresh-token auf 90 tage (36.997666ms)
+2026-12-20T10:01:44.208Z listening
+2026-12-20T10:01:44.222Z migrated
+✔ #318-T4: nach 90 tagen ohne erneuerung ist die verbindung beendet (32.367917ms)
+2026-12-20T10:01:44.241Z listening
+2026-12-20T10:01:44.255Z migrated
+2026-12-20T10:01:44.269Z listening
+2026-12-20T10:01:44.284Z migrated
+✖ #318-T5: geloescht, widerrufen oder schon verbraucht: abgewiesen und nichts verlaengert (64.113166ms)
+2026-12-20T10:01:44.305Z listening
+2026-12-20T10:01:44.319Z migrated
+✖ #318-T6: verschwindet die zustimmung waehrend des erneuerns, entsteht keine neue und das alte token bleibt unverbraucht (29.379333ms)
+2026-12-20T10:01:44.336Z listening
+2026-12-20T10:01:44.351Z migrated
+✖ #318-T7: migration 011 loest bestehende token von der browser-sitzung und aendert sonst nichts (35.498375ms)
+2026-12-20T10:01:44.371Z listening
+2026-12-20T10:01:44.386Z migrated
+✔ #318-T8: abmelden in der app laesst die verbindung bestehen (36.282208ms)
+2026-12-20T10:01:44.407Z listening
+2026-12-20T10:01:44.420Z migrated
+✖ #318-T9: ein anderes programm kann den zugang nicht widerrufen, der eigene schon, und discovery nennt den widerruf (20.753ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 25
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1606.682917
+
+✖ failing tests:
+
+test at test/oauth-provider.test.ts:803:1
+✖ #318-T1: die verbindung haelt ohne die browser-sitzung, auch ueber mehrere erneuerungen (29.395541ms)
+  AssertionError [ERR_ASSERTION]: Zugang ohne Browser-Sitzung
+  
+  401 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:807:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:812:1
+✖ #318-T2: jede erneuerung setzt zustimmung und neues refresh-token auf 90 tage ab jetzt, auch ueber das alte ende hinaus (29.862875ms)
+  AssertionError [ERR_ASSERTION]: nach dem Einlösen des Codes (Refresh-Token): column endet in 30.000 statt 90 Tagen
+      at assertEndsInDays (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:783:12)
+      at assertRefreshDays (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:789:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:815:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:835:1
+✖ #318-T3: ein neuer code zu einer bestehenden zustimmung verlaengert sie und das neue refresh-token auf 90 tage (36.997666ms)
+  AssertionError [ERR_ASSERTION]: nach dem zweiten Code (Zustimmung): column endet in 1.000 statt 90 Tagen
+      at assertEndsInDays (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:783:12)
+      at assertGrantDays (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:786:78)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:842:3)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:862:1
+✖ #318-T5: geloescht, widerrufen oder schon verbraucht: abgewiesen und nichts verlaengert (64.113166ms)
+  AssertionError [ERR_ASSERTION]: Not Found
+  
+  404 !== 200
+  
+      at async.running.running (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:868:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:879:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:886:1
+✖ #318-T6: verschwindet die zustimmung waehrend des erneuerns, entsteht keine neue und das alte token bleibt unverbraucht (29.379333ms)
+  AssertionError [ERR_ASSERTION]: Wettlauf: {"access_token":"4X3CD1akDIz_iDFE2uYzffjO9ZcZf9lLckFgZu4qo_l","expires_in":3600,"refresh_token":"Kt0ukbqcY0xcR24i75fhsKfLCWs8cVId21mUMdlDeQu","scope":"habits","token_type":"Bearer"}
+  + actual - expected
+  
+    [
+  +   200,
+  +   undefined
+  -   400,
+  -   'invalid_grant'
+    ]
+  
+      at assertInvalidGrant (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:791:10)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:901:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 200, undefined ],
+    expected: [ 400, 'invalid_grant' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:906:1
+✖ #318-T7: migration 011 loest bestehende token von der browser-sitzung und aendert sonst nichts (35.498375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '011_token_ohne_sitzung.sql'
+  - ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:921:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ '011_token_ohne_sitzung.sql' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/oauth-provider.test.ts:946:1
+✖ #318-T9: ein anderes programm kann den zugang nicht widerrufen, der eigene schon, und discovery nennt den widerruf (20.753ms)
+  AssertionError [ERR_ASSERTION]: Discovery nennt den Widerruf
+  + actual - expected
+  
+  + undefined
+  - 'https://hhhaven.test/oauth/token/revocation'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-318-verbindung-haelt/server/test/oauth-provider.test.ts:952:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'https://hhhaven.test/oauth/token/revocation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

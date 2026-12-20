@@ -38,13 +38,14 @@ PO-Entscheidung vom 2026-12-20 im Issue: 90 Tage ohne Nutzung, jede Erneuerung v
 2. `TTL.Grant` **und** `TTL.RefreshToken` auf 90 Tage. Zugriffs-Token (1 h) und Browser-Sitzung (14 Tage) bleiben.
 3. Vor jeder Ausgabe eines Refresh-Tokens (`issueRefreshToken` beim Einlösen des Codes, `rotateRefreshToken` beim Erneuern) setzt der Dienst die Zustimmung auf 90 Tage ab jetzt. Neu dafür: `PgAdapter.extend(id, expiresIn)`, ein reines `UPDATE` auf eine vorhandene, nicht abgelaufene Zeile (`expires_at` und `payload.exp` gemeinsam). Keine Zeile getroffen: `invalid_grant`, das alte Token bleibt unverbraucht. `grant.save()` ist verboten, es würde eine gleichzeitig widerrufene Zustimmung neu anlegen.
 4. Migration `011_token_ohne_sitzung.sql` entfernt `expiresWithSession` aus den Zeilen der Modelle `AuthorizationCode`, `AccessToken` und `RefreshToken`, sonst nichts.
+5. Widerruf durch das Programm einschalten (`features.revocation`, wie Restock): nur der Client, für den das Token ausgestellt wurde, darf widerrufen; jeder andere erhält 200 ohne Wirkung. Nachtrag 2026-12-20: AC-4 setzt ihn voraus, beim Schreiben der roten Tests zeigte sich, dass der Endpunkt hier nie eingeschaltet war (404).
 
 ## Acceptance Criteria
 
 - **AC-1:** GIVEN eine verbundene KI WHEN die Browser-Sitzung abgelaufen ist THEN antwortet `/mcp` weiter 200 und die Erneuerung gelingt, auch mehrfach. Test: #318-T1
 - **AC-2:** GIVEN eine genutzte Verbindung WHEN der Zugang erneuert oder ein neuer Code eingelöst wird THEN enden Zustimmung und neues Refresh-Token 90 Tage ab diesem Zeitpunkt, beliebig oft, auch über das alte Ende hinaus. Test: #318-T2, #318-T3
 - **AC-3:** GIVEN eine Verbindung ohne Nutzung WHEN 89 Tage seit der letzten Erneuerung vergangen sind THEN gelingt die Erneuerung noch; WHEN 90 Tage vergangen sind THEN ist sie beendet (`invalid_grant`, `/mcp` 401), und nichts belebt sie wieder. Test: #318-T2, #318-T4
-- **AC-4:** GIVEN Konto gelöscht, Zugang vom Programm widerrufen oder Refresh-Token schon verbraucht WHEN die KI erneuert oder anfragt THEN wird sie sofort abgewiesen und nichts wird verlängert, auch nicht bei gleichzeitigem Widerruf. Test: #318-T5, #318-T6
+- **AC-4:** GIVEN Konto gelöscht, Zugang vom Programm widerrufen oder Refresh-Token schon verbraucht WHEN die KI erneuert oder anfragt THEN wird sie sofort abgewiesen und nichts wird verlängert, auch nicht bei gleichzeitigem Widerruf; ein fremdes Programm kann nicht widerrufen. Test: #318-T5, #318-T6, #318-T9
 - **AC-5:** GIVEN eine gebundene Verbindung aus der Zeit vor der Änderung WHEN Migration 011 läuft THEN ist das Merkmal bei allen drei Modellen weg, alles andere unverändert, und die Verbindung läuft ohne neues Verbinden weiter. Test: #318-T7
 - **AC-6:** GIVEN ein verbundenes Konto WHEN sich der Nutzer in der App abmeldet THEN bleibt die Claude-Verbindung wie bisher bestehen. Test: #318-T8
 - **AC-7:** GIVEN `openspec/specs/integrations/claude-anmeldung.md` WHEN #318 ausgeliefert ist THEN nennt die Spec dort Dauer, Verlängerung und was die Verbindung beendet. Test: Durchsicht
