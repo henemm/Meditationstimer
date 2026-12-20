@@ -75,7 +75,7 @@ Fassung 2 erhält optional:
 | `avoidance` | `value` = Zahl der Einträge, 0 = gelungen | jeder Tag ab Ankunft |
 
 - Notiz einzeilig, 1 bis 300 Zeichen, nur bei Karten. Ablehnungen nennen nur den Pfad (z. B. `/trackers/0/progress/days/2/date`), nie
-  Inhalt. Nie in der Abschrift: Uhrzeit, Auslöser, Ort, Minuten aus Health, Notizen an Gewohnheiten ohne Karte.
+  Inhalt. Nie in der Abschrift: Uhrzeit, Auslöser, Ort, Minuten aus Apple Health (Minuten rechnet die App aus dem Tagebuch der App der letzten 90 Tage), Notizen an Gewohnheiten ohne Karte.
 
 ## 4. Dienst
 
