@@ -81,7 +81,7 @@ Schärfung durch S5 (#212), geprüft im Prüfer (`Contracts/validator`), im Sche
 - **Folge:** 1 bis 30 Abschnitte (bisher 1 bis 5); mindestens einer mit Atem oder Stille. Bei 31: „Die Folge hat 31 Abschnitte, erlaubt sind 1 bis 30.“ Ausweg: Kürze die Folge oder fasse Abschnitte zusammen.
 - **Ausgerollt und Gesamtzeit:** unverändert, Runden der Folge × Abschnitte höchstens 30, höchstens 3600 s.
 - **Fassung:** `hhhaven.delivery/2` (unverändert; `sections` löst `/2` schon aus).
-- **In der App:** Der Satz steht unter dem Ring, die Restzeit bleibt in der Ringmitte; die leise Glocke ist `takt` mit reduzierter Lautstärke. Abschnitte mit `text` oder `bell.soft` werden immer als Folge gespeichert. Startgong (#308): Die allererste Glocke der Sitzung (Stille-Abschnitt mit `bell.atStart` als erster Schritt) ist der große Gong `gong-ende`, mit `bell.soft` leiser; alle weiteren Glocken (spätere Abschnitte, Folgerunden, Intervallglocken) bleiben `takt`. Das Format bleibt unverändert.
+- **In der App:** Der Satz steht unter dem Ring, die Restzeit bleibt in der Ringmitte; die Glocke ist `glocke` (ein Schlag der Glocke, die dreimal schlagend den Ausklang ankündigt, #340), die leise Glocke derselbe Klang mit halber Lautstärke. Abschnitte mit `text` oder `bell.soft` werden immer als Folge gespeichert. Startgong (#308): Die allererste Glocke der Sitzung (Stille-Abschnitt mit `bell.atStart` als erster Schritt) ist der große Gong `gong-ende`, mit `bell.soft` leiser; alle weiteren Glocken (spätere Abschnitte, Folgerunden, Intervallglocken) bleiben `glocke`. Das Format bleibt unverändert.
 
 S11 (#202): Sperrbildschirm. Fortschreibung ohne Formatänderung (Regel 6):
 

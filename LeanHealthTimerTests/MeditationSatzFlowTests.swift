@@ -8,7 +8,7 @@
 //  Ablauf und gespeicherte Form werden ueber JSON geprueft (Feldnamen laut Spec): Vorlage wie in UserDefaults
 //  `atemPresets` mit `sections[i].text` und `sections[i].bellSoft`; Ablauf (`FlowSpec`) mit Merkmal `soft: true` am
 //  Glocken-Schritt (`cue: bell`), fehlt bei normaler Glocke. Die leise Glocke rechnet die reine Funktion
-//  `AtemView.GongPlayer.volume(soft:arguments:)` (0,35 x `AudioTestMode.volumeFactor(arguments:)`, normale Glocke = Faktor).
+//  `AtemView.GongPlayer.volume(named:soft:arguments:)` (0,5 x seit #340, vorher 0,35 x `AudioTestMode.volumeFactor(arguments:)`, normale Glocke = Faktor).
 //  Heute rot: der Leser verwirft Lieferungen mit `text`/`bell.soft`; `volume(soft:arguments:)` gibt es noch nicht.
 //
 
@@ -87,7 +87,7 @@ final class MeditationSatzFlowTests: XCTestCase {
 
     // MARK: - AC-5: leise Glocke
 
-    /// Verhalten (AC-5): Die leise Glocke ist leiser als die normale und nicht stumm (0,35 x Faktor);
+    /// Verhalten (AC-5): Die leise Glocke ist leiser als die normale und nicht stumm (0,5 x Faktor, #340);
     /// im Testmodus (`enable-testing`) bleiben beide stumm.
     func testLeiseGlockeHatKleinerenLautstaerkefaktor() {
         let normal = AtemView.GongPlayer.volume(soft: false, arguments: [])
@@ -95,7 +95,7 @@ final class MeditationSatzFlowTests: XCTestCase {
         XCTAssertEqual(normal, AudioTestMode.volumeFactor(arguments: []), "normale Glocke = bisheriger Faktor")
         XCTAssertGreaterThan(soft, 0, "leise Glocke ist nicht stumm")
         XCTAssertLessThan(soft, normal, "leise Glocke ist leiser als die normale")
-        XCTAssertEqual(soft, 0.35 * normal, accuracy: 0.001, "Sollwert A2: 0,35 x Faktor")
+        XCTAssertEqual(soft, 0.5 * normal, accuracy: 0.001, "Sollwert #340: 0,5 x Faktor")
 
         XCTAssertEqual(AtemView.GongPlayer.volume(soft: false, arguments: ["App", "enable-testing"]), 0)
         XCTAssertEqual(AtemView.GongPlayer.volume(soft: true, arguments: ["App", "enable-testing"]), 0)
