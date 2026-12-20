@@ -1748,7 +1748,11 @@ final class ClaudeSyncTests: XCTestCase {
         let koerper = try XCTUnwrap(alle.first)
         XCTAssertEqual(serie(koerper, "meditation"), [3, 3], "Serie aus dem Tagebuch, nicht die gespeicherten 50/60")
         XCTAssertEqual(serie(koerper, "workout"), [2, 2], "Serie aus dem Tagebuch, nicht die gespeicherten 40/40")
-        XCTAssertEqual(tageTexte(gewohnheit(koerper, "claude.auto-tagebuch")), ["2026-11-23"], "Wochenstand der Karte aus dem Tagebuch")
+        XCTAssertEqual(tageTexte(gewohnheit(koerper, "claude.auto-tagebuch")), ["2026-11-21", "2026-11-22", "2026-11-23"],
+                       "alle erfuellten Tage seit Ankunft der Karte, aus dem Tagebuch")
+        let wochenstand = (gewohnheit(koerper, "claude.auto-tagebuch")?["progress"] as? Json)?["week"] as? Json
+        let dieseWoche = ["2026-11-21", "2026-11-22", "2026-11-23"].filter { tagesbeginn($0) >= wochenbeginn("2026-11-24T10:00:00Z") }
+        XCTAssertEqual(wochenstand?["met"] as? Int, dieseWoche.count, "Wochenstand aus dem Tagebuch")
         let plan = try XCTUnwrap((koerper["challenges"] as? [Json])?.first { $0["id"] as? String == "claude.plan-tagebuch" })
         let summen = ((plan["progress"] as? Json)?["goals"] as? [Json]) ?? []
         XCTAssertEqual(summen.first?["met"] as? Int, 3, "Ziel-Summe aus dem Tagebuch")
