@@ -194,6 +194,48 @@ final class ClaudeReminderApplyTests: XCTestCase {
                                               deliveredAt: d.createdAt))
     }
 
+    // MARK: - #342 Runde 342-1 AC-12 Erinnerung ohne Ziel
+
+    private func ohneZiel(_ id: String, rev: Int = 1, title: String = "Kurz innehalten", time: String = "09:30") -> Json {
+        var j = reminderItem(id, rev: rev, title: title, time: time)
+        j.removeValue(forKey: "target")
+        j.removeValue(forKey: "lookbackHours")
+        return j
+    }
+
+    /// Verhalten (#342 AC-12): Ohne `target` entsteht eine Erinnerung ohne Ziel, mit Herkunft (itemId, Revision).
+    func testErinnerungOhneZielHatKeinZielUndTraegtHerkunft() throws {
+        let d = try delivery("ohne-ziel-1", items: [ohneZiel("claude.erinnerung-ohne-ziel")], format: "hhhaven.delivery/3")
+        let (state, result) = apply(d, to: empty(), lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(result, .applied)
+        let r = try reminder(state, "claude.erinnerung-ohne-ziel")
+        XCTAssertNil(r.target, "SmartReminder.target == nil")
+        XCTAssertEqual(r.claude?.itemId, "claude.erinnerung-ohne-ziel")
+        XCTAssertEqual(r.claude?.revision, 1)
+        XCTAssertTrue(r.isEnabled)
+        XCTAssertEqual(hourMinute(r.triggerTime).0, 9)
+        XCTAssertEqual(hourMinute(r.triggerTime).1, 30)
+    }
+
+    /// Verhalten (#342 AC-12): Hoehere Fassung ersetzt die Erinnerung ohne Ziel, gleiche bleibt `.noEffect`.
+    func testErinnerungOhneZielRevision() throws {
+        let state = try applied([ohneZiel("claude.erinnerung-ohne-ziel")], to: empty(), id: "oz-1", format: "hhhaven.delivery/3")
+        let neu = try delivery("oz-2", items: [ohneZiel("claude.erinnerung-ohne-ziel", rev: 2, title: "Neu", time: "10:15")],
+                               format: "hhhaven.delivery/3")
+        let (after, result) = apply(neu, to: state, lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(result, .applied)
+        let r = try reminder(after, "claude.erinnerung-ohne-ziel")
+        XCTAssertEqual(r.title, "Neu")
+        XCTAssertNil(r.target)
+        XCTAssertEqual(r.claude?.revision, 2)
+        XCTAssertEqual(after.reminders.count, 1)
+
+        let gleich = try delivery("oz-2b", items: [ohneZiel("claude.erinnerung-ohne-ziel", rev: 2, title: "Andere")],
+                                  format: "hhhaven.delivery/3")
+        let (_, again) = apply(gleich, to: after, lastSnapshotAt: nil, now: now)
+        XCTAssertEqual(again, .noEffect)
+    }
+
     // MARK: - AC-4 Revision
 
     /// Verhalten: Hoehere Fassung ersetzt Inhalt, Uhrzeit und Ziel, behaelt aber Kennung und Schalterstand.

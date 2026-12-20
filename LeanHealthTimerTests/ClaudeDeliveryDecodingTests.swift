@@ -290,11 +290,46 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         assertCannotRead(try variant { $0["time"] = "12:60" }, "time 12:60")
         assertCannotRead(try variant { $0["target"] = ["type": "unbekannt"] }, "target.type unbekannt")
         assertCannotRead(try variant { $0["target"] = ["type": "breath"] }, "breath ohne breathId")
-        assertCannotRead(try variant { $0.removeValue(forKey: "target") }, "target fehlt")
+        // #342 AC-11: "target fehlt" ist seit Fassung 3 lesbar (testReminderOhneZielWirdGelesen).
         assertCannotRead(try variant { $0["weekdays"] = [] }, "weekdays leer")
         assertCannotRead(try variant { $0["weekdays"] = ["funday"] }, "weekday unbekannt")
         assertCannotRead(try variant { $0["lookbackHours"] = 25 }, "lookbackHours 25")
         assertCannotRead(try variant { $0["lookbackHours"] = 0 }, "lookbackHours 0")
+    }
+
+    // MARK: - #342 Runde 342-1 AC-11 Erinnerung ohne Ziel
+
+    /// Verhalten (#342 AC-11): Eine Erinnerung ohne `target` (Fassung 3) wird gelesen; `target` ohne `type` bleibt "nicht lesbar".
+    func testReminderOhneZielWirdGelesen() throws {
+        let base = try sample("reminder-workout-program.json").delivery
+        let raw = items(base)
+        func lieferung(_ change: (inout Json) -> Void) throws -> Data {
+            var item = raw[0]
+            change(&item)
+            var copy = base
+            copy["format"] = "hhhaven.delivery/3"
+            copy["items"] = [item]
+            return try bytes(copy)
+        }
+        // Ohne target und ohne lookbackHours
+        let d = try ClaudeDelivery.read(try lieferung { $0.removeValue(forKey: "target"); $0.removeValue(forKey: "lookbackHours") })
+        guard case .reminder(let r)? = d.items.first else { return XCTFail("keine Erinnerung gelesen") }
+        XCTAssertNil(r.target, "ohne target entsteht ClaudeReminder ohne Ziel")
+        XCTAssertEqual(r.hour, raw[0]["time"].flatMap { ($0 as? String)?.split(separator: ":").first.flatMap { Int($0) } })
+        // Ueberfluessiges lookbackHours ohne target wird ohne Fehler ignoriert
+        XCTAssertNoThrow(try ClaudeDelivery.read(try lieferung { $0.removeValue(forKey: "target"); $0["lookbackHours"] = 99 }))
+        // target ohne type bleibt nicht lesbar
+        assertCannotRead(try lieferung { $0["target"] = [String: Any]() }, "target ohne type")
+    }
+
+    /// Verhalten (#342 AC-11): Das Vertragsbeispiel ohne Ziel wird gelesen.
+    func testReminderOhneZielBeispielWirdGelesen() throws {
+        let s = try sample("reminder-ohne-ziel.json")
+        let d = try ClaudeDelivery.read(try bytes(s.delivery))
+        guard case .reminder(let r)? = d.items.first else { return XCTFail("keine Erinnerung") }
+        XCTAssertNil(r.target)
+        XCTAssertEqual(r.itemId, "claude.erinnerung-ohne-ziel")
+        XCTAssertEqual(r.title, "Kurz innehalten")
     }
 
     // MARK: - AC-6, AC-7

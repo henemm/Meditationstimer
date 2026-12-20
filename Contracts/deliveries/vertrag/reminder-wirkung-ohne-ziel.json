@@ -1,0 +1,50 @@
+{
+  "description": "Wirkungspaar Erinnerung ohne Ziel (#342). Paar input/delivery.",
+  "formatVersion": 2,
+  "step": "S10b",
+  "area": "meditation",
+  "tool": "reminder_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Kurz innehalten",
+    "message": "Einmal tief durchatmen.",
+    "time": "09:30",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "why": "Erinnerung ohne Ziel zum Innehalten."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/3",
+    "deliveryId": "5d7a9c1e-2b4f-4c60-8e1a-3f5b7d9c0a12",
+    "source": "claude",
+    "createdAt": "2026-12-20T10:00:00Z",
+    "why": "Erinnerung ohne Ziel zum Innehalten.",
+    "items": [
+      {
+        "kind": "reminder",
+        "itemId": "claude.erinnerung-ohne-ziel",
+        "revision": 1,
+        "title": "Kurz innehalten",
+        "message": "Einmal tief durchatmen.",
+        "time": "09:30",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ]
+      }
+    ]
+  }
+}
