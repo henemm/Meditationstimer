@@ -170,12 +170,13 @@ final class ClaudeSyncTests: XCTestCase {
         let sync: ClaudeSync
 
         init(defaults: UserDefaults, wire: SyncWire, token: String?, trackerGateway: ClaudeTrackerGateway? = nil,
-             habitSource: HabitSourceLoader? = nil) {
+             habitSource: HabitSourceLoader? = nil, consent: Bool = true) {
             self.defaults = defaults
             self.wire = wire
             store = InMemorySessionStore(token: token)
             let client = ServiceClient(baseURL: ClaudeSyncTests.base, transport: wire)
-            account = AccountState(client: client, store: store)
+            account = AccountState(client: client, store: store, defaults: defaults)
+            if consent { account.giveConsent() }   // #338: ohne Zustimmung kein Abgleich
             let clock = self.clock, device = self.device
             sync = ClaudeSync(account: account, client: client, defaults: defaults,
                               device: { try device.read() }, clock: { clock.next() }, trackerGateway: trackerGateway,
@@ -184,12 +185,12 @@ final class ClaudeSyncTests: XCTestCase {
     }
 
     private func makeRig(_ wire: SyncWire = SyncWire(), token: String? = "T1", trackerGateway: ClaudeTrackerGateway? = nil,
-                         habitSource: HabitSourceLoader? = nil) -> Rig {
+                         habitSource: HabitSourceLoader? = nil, consent: Bool = true) -> Rig {
         let name = "ClaudeSyncTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)
         addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
-        return Rig(defaults: defaults, wire: wire, token: token, trackerGateway: trackerGateway, habitSource: habitSource)
+        return Rig(defaults: defaults, wire: wire, token: token, trackerGateway: trackerGateway, habitSource: habitSource, consent: consent)
     }
 
     private func state(_ defaults: UserDefaults) -> ClaudeStoredState { ClaudeStore.readState(from: defaults).state }
@@ -628,6 +629,34 @@ final class ClaudeSyncTests: XCTestCase {
         XCTAssertEqual(rig.sync.lastSnapshotAt, before, "lastSnapshotAt unveraendert")
     }
 
+    // MARK: #338 Zustimmung
+
+    /// Verhalten (#338 AC-3, AC-6): Angemeldet ohne gueltige Zustimmung geht keine einzige Anfrage hinaus, auch nicht beim naechsten
+    /// Anstoss oder mit einer alten Fassung; eine wartende Lieferung bleibt liegen. Mit der Zustimmung laeuft der Abgleich wie bisher.
+    func testOhneZustimmungGehtKeineAnfrageHinaus() async {
+        let wire = SyncWire(claim: [claimAnswer(uid(1), items: [programItem()]), .answer(204, Data())])
+        let rig = makeRig(wire, consent: false)
+        for fassung in [nil, 0, 2] as [Int?] {
+            rig.defaults.set(fassung, forKey: "claudeConsentVersion")
+            let konto = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: rig.store, defaults: rig.defaults)
+            let sync = ClaudeSync(account: konto, client: ServiceClient(baseURL: Self.base, transport: wire), defaults: rig.defaults,
+                                  device: { try rig.device.read() })
+            let ending = await sync.run()
+            XCTAssertEqual(ending, .notSignedIn, "Fassung \(String(describing: fassung))")
+        }
+        for _ in 0..<2 { _ = await rig.sync.run() }
+        let before = await wire.requests.count
+        XCTAssertEqual(before, 0, "weder Abholen noch Abschrift")
+        XCTAssertNil(rig.defaults.data(forKey: setsKey), "nichts angewendet")
+        XCTAssertNil(rig.sync.lastSnapshotAt)
+
+        rig.account.giveConsent()
+        let ending = await rig.sync.run()
+        XCTAssertEqual(ending, .done)
+        let after = await wire.paths
+        XCTAssertEqual(after, ["claim", "result", "claim", "transcript"])
+    }
+
     // MARK: AC-15
 
     /// Verhalten: Ein zweiter run() waehrend eines laufenden Durchlaufs liefert `busy` und sendet nichts;
@@ -689,7 +718,11 @@ final class ClaudeSyncTests: XCTestCase {
         func account(token: String?) -> (AccountState, InMemorySessionStore) {
             let store = InMemorySessionStore(token: token)
             let client = ServiceClient(baseURL: Self.base, transport: SyncWire())
-            return (AccountState(client: client, store: store), store)
+            let name = "ClaudeSyncTests.\(UUID().uuidString)"
+            addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
+            let state = AccountState(client: client, store: store, defaults: UserDefaults(suiteName: name)!)
+            state.giveConsent()
+            return (state, store)
         }
 
         let (signedIn, _) = account(token: "T1")
