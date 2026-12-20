@@ -219,6 +219,9 @@ Entwickler-Werkzeug, kein Teil der App.
 `Scripts/ExportOptions-testflight.plist` zu TestFlight hoch (#207). Voraussetzung: in Xcode angemeldetes
 Apple-Konto (Cloud-Signierung); ohne Konto bricht es mit „No Accounts“ ab. Aus einer Hintergrund-Shell (herdr, SSH) das
 Hochladen als LaunchAgent in der Anmeldesitzung starten (#297). Statische Prüfung: `Tests/release/test-testflight-config.sh`.
+Vor dem Hochladen vergleicht `Scripts/pruefe-datenschutz-archiv.sh` die Datenschutz-Manifeste (`PrivacyInfo.xcprivacy` von App,
+Widget, Watch) im Archiv mit dem Quellstand und bricht bei Abweichung ab (#336). Überträgt die App andere Daten, Manifeste und
+Store-Vorlage `DOCS/store/datenschutzangaben.md` im selben Zug ändern; Test: `Tests/release/test-336-datenschutz-manifest.sh`.
 
 `Scripts/probe-auftraege.sh` fährt die lokale Probe im Betrieb (#241): leeres Wegwerf-Postgres plus Prüfdienst
 (nur 127.0.0.1, erfundenes Testkonto), je Satz aus `DOCS/probe/auftragsliste.md` ein Werkzeugaufruf, Ergebnis im
