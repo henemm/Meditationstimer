@@ -80,3 +80,13 @@ Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferp
 - testSeitenwechselLieferprobeMitKlang: zweimal rot (Zeile 394), Helfer wartete nach der Health-Abfrage bei laufendem Training; danach 2 von 2 gruen. Helferaufruf jetzt mit until.
 - testBeendenInDerWechselzeitVerwirftAuftakt: einmal rot, Hinweis "Nicht in Health gespeichert" wurde nicht bestaetigt, ergaenzt.
 - testAnhaltenInDerWechselzeitPlantAuftaktNeu: einmal gruen.
+
+## UI Nutzerdurchlauf nach der Gegenprüfung, frischer Simulator (ohne Wiederholung), Stand 13a3da9b
+	 Executed 5 tests, with 0 failures (0 unexpected) in 792.076 (792.086) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 792.076 (792.090) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 792.076 (792.091) seconds
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testEigeneUebungLaeuftImProgramm]' passed (309.601 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testHinweisWirktImTraining]' passed (126.067 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselLieferprobeMitKlang]' passed (113.093 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testSeitenwechselWirktImTraining]' passed (124.069 seconds).
+Test Case '-[LeanHealthTimerUITests.KetteWorkoutUITests testWiederholungenWirkenImTraining]' passed (119.247 seconds).
