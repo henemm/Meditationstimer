@@ -264,6 +264,7 @@ final class ClaudeEinstellungenUITests: XCTestCase {
         if app.state != .notRunning { app.terminate() }
         app.launchArguments = ["enable-testing"] + (leer ? ["uitest-reset-store"] : []) + extra
         app.launch()
+        app.dismissHealthSheetIfAny()   // sonst liegt die Health-Abfrage des ersten Starts ueber dem Blatt
     }
 
     /// Steht der Text irgendwo auf dem Schirm (scrollt bei Bedarf)?

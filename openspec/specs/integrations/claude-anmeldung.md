@@ -71,6 +71,17 @@ App-Sitzung noch ein Claude-Token (401). Andere Konten bleiben unberührt (Test)
 - Abmelden in der App beendet die Claude-Verbindung nicht.
 - Belegt durch `#318-T1` bis `#318-T9` in `server/test/oauth-provider.test.ts`.
 
+## 5b. Zustimmung in der App (#338)
+
+- Vor der Anmeldung nennt die Claude-Seite beide Empfänger (unser Dienst, Claude von Anthropic) mit den Daten. Der Apple-Knopf ist
+  gesperrt, bis der Schalter der Zustimmung an ist. Wortlaut: `DOCS/artifacts/feat-338-claude-zustimmung/wortlaut.md`.
+- Gespeichert werden Fassung und Zeitpunkt auf dem iPhone (`claudeConsentVersion`, `claudeConsentAt`), nicht beim Dienst. Gültig ist nur
+  die heutige Fassung (`AccountState.consentVersion`). Ändert sich, was weitergegeben wird, steigt die Nummer, und alle werden neu gefragt.
+- Ohne gültige Zustimmung holt die App nichts ab und sendet keine Abschrift. Abmelden und „Verbindung trennen“ gehen auch ohne sie.
+- Wer angemeldet ist und nicht zugestimmt hat, bekommt beim Start ein Blatt; weggewischt kommt es beim nächsten Start und beim Öffnen
+  der Claude-Seite wieder. „Zustimmen“ stößt sofort einen Abgleich an, „Nicht zustimmen und abmelden“ meldet ab.
+- Jedes Ende der Sitzung löscht die Zustimmung; eine abgebrochene oder gescheiterte Anmeldung behält sie.
+
 ## 6. Prüfliste der Claude-Anmeldung
 
 `DOCS/claude-anmeldung-pruefliste.md` übernimmt die 30 bekannten Eigenheiten aus Loose Ends (Fundstellen dort) und ordnet jeder

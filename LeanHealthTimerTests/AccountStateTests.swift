@@ -530,7 +530,7 @@ final class AccountStateTests: XCTestCase {
             XCTAssertTrue(state.hasConsent, "\(reply)")
         }
         let (stale, store, wire) = make([.status(401)], token: "T1")
-        await wire.onFirst { XCTAssertNoThrow(try store.save("T2")) }
+        await wire.onFirst { do { try store.save("T2") } catch { XCTFail("save fehlgeschlagen: \(error)") } }
         await stale.deleteAccount()
         XCTAssertEqual(stale.status, .signedIn)
         XCTAssertTrue(stale.hasConsent, "neuere Sitzung behaelt die Zustimmung")

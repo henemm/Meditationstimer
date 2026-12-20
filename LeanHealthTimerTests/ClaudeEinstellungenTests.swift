@@ -26,6 +26,7 @@
 import XCTest
 import Foundation
 import SwiftData
+import SwiftUI
 @testable import Lean_Health_Timer
 
 // MARK: - Attrappe
@@ -395,5 +396,29 @@ final class ClaudeEinstellungenTests: XCTestCase {
                 XCTAssertEqual(bundle.localizedString(forKey: text.1, value: "FEHLT", table: nil), index == 0 ? text.0 : text.1, language)
             }
         }
+    }
+
+    /// AC-8: Die letzte Gruppe der Einstellungen hat mit und ohne Claude-Verbindung zwei Zeilen, „System-Einstellungen oeffnen" und
+    /// „Datenschutzerklaerung" (Reihenfolge und Kennung: `ClaudeEinstellungenUITests`); nur die Claude-Gruppe davor faellt weg.
+    func testLinkDatenschutzAuchOhneClaudeVerbindung() async throws {
+        let mit = try await zeilenJeGruppe(standIn(defaults: freshDefaults()))
+        let ohne = try await zeilenJeGruppe(nil)
+        XCTAssertEqual(mit.last, 2, "\(mit)")
+        XCTAssertEqual(ohne.last, 2, "\(ohne)")
+        XCTAssertEqual(mit.count, ohne.count + 1, "ohne Verbindung fehlt genau die Claude-Gruppe")
+    }
+
+    private func zeilenJeGruppe(_ account: AccountState?) async throws -> [Int] {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: SettingsSheet().environment(\.claudeAccount, account))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func liste(_ view: UIView) -> UICollectionView? {
+            (view as? UICollectionView) ?? view.subviews.lazy.compactMap { liste($0) }.first
+        }
+        try await warte { (liste(window)?.numberOfSections ?? 0) > 0 }
+        let form = try XCTUnwrap(liste(window))
+        return (0..<form.numberOfSections).map { form.numberOfItems(inSection: $0) }
     }
 }

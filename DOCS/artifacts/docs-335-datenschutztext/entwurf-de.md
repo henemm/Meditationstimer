@@ -32,6 +32,8 @@ Nur wenn du dich freiwillig für die Verbindung zu Claude anmeldest, legst du ei
 
 Das ist freiwillig; die App funktioniert auch ohne. Du nutzt sie, indem du dich in den Einstellungen unter „Claude-Verbindung“ mit Apple anmeldest. Dann gilt zusätzlich:
 
+**Deine Zustimmung.** Vor der Anmeldung zeigt dir die App, welche Daten an unseren Dienst und an Claude gehen, und bittet um deine ausdrückliche Zustimmung, auch für Angaben zu deiner Gesundheit (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Ohne sie kannst du dich nicht anmelden, und die App sendet nichts. Warst du schon angemeldet, fragt sie dich, bevor sie wieder etwas sendet.
+
 **Anmeldung.** Du meldest dich nur mit Apple an. Wir fragen Apple weder nach deinem Namen noch nach deiner E-Mail-Adresse. Gespeichert werden die Kennung, die Apple für dich in dieser App vergibt, und der Zeitpunkt, zu dem das Konto angelegt wurde.
 
 **Zugänge.** Deine Anmeldung (Sitzung) speichern wir nur als Prüfsumme; sie endet, wenn du sie 90 Tage nicht benutzt oder dich abmeldest. Das Zugangsmerkmal, das Apple uns gibt, speichern wir verschlüsselt, um es beim Trennen der Verbindung bei Apple zu widerrufen. Verbindest du Claude, speichern wir auch dessen Zugangsdaten nur als Prüfsumme.
@@ -65,6 +67,8 @@ Nicht dabei sind deine Herzfrequenz und die Tageseinträge selbst angelegter Gew
 **Server-Protokolle.** Bei jedem Aufruf schreibt der Webserver deine IP-Adresse, die aufgerufene Adresse, den Zeitpunkt, den Antwortcode und technische Angaben wie Name und Version deiner App oder deines Browsers in ein Protokoll. Wir brauchen es, um Fehler zu finden und Missbrauch abzuwehren (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse). Die Protokolle werden nach 14 Tagen gelöscht.
 
 **Sicherungen.** Die Datenbank wird nachts verschlüsselt auf einem weiteren eigenen Rechner in Deutschland gesichert. Dazu sichert Hetzner den ganzen Server für 7 Tage. Sicherungen werden nach höchstens 30 Tagen gelöscht. Fällt die nächtliche Sicherung aus, bleiben die vorhandenen so lange erhalten, bis sie wieder läuft.
+
+**Zustimmung widerrufen.** Du kannst deine Zustimmung jederzeit widerrufen, indem du dich abmeldest oder die Verbindung trennst. Danach sendet die App nichts mehr. Nur „Verbindung trennen“ löscht auch, was schon bei unserem Dienst liegt; nach dem Abmelden kann ein verbundener Claude die letzte Abschrift weiter lesen. Was vor dem Widerruf geschehen ist, bleibt rechtmäßig. Was Claude schon gelesen hat, können wir bei Anthropic nicht löschen.
 
 **Abmelden und löschen.** „Abmelden“ beendet die Sitzung auf diesem iPhone, und die App sendet nichts mehr; die letzte Abschrift bleibt beim Dienst. „Verbindung trennen“ löscht dein Konto und alles, was der Dienst dazu gespeichert hat, und bittet Apple, die Anmeldung zu widerrufen. Sicherungen laufen danach in der Regel innerhalb von 30 Tagen aus. Was Claude schon geliefert hat, bleibt auf deinem iPhone, bis du es dort löschst.
 
