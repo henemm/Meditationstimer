@@ -8,6 +8,7 @@
 
 Claude soll Programme an den tatsächlichen Verlauf anpassen können (Konzept 8, Beispiel „Anpassen“). Dafür schickt die App in der
 Abschrift zusätzlich ihr Tagebuch der Einheiten der letzten 90 Tage, die Rückmeldung nach dem Training und die Serien.
+Serien, Minuten und selbstfüllende Karten rechnet die App aus ihrem eigenen Tagebuch der letzten 90 Tage (Tagebuch der App), nicht aus Apple Health; laufende und längste Serie sind darum höchstens 90 Tage. Auf der Apple Watch gestartete Meditationen fehlen dort und damit auch in Serien und Minuten.
 
 ## 2. Abschrift Fassung 2
 
@@ -115,7 +116,7 @@ Form in der Abschrift: `claude-gewohnheit-stufenplan.md` Abschnitt 3. Beispiele 
 - **`challenges[].goals` und `goalsMissing`** (AC-24): `goals` sind die Summen der Ziel-Stufen `{stage, met, of}`, unverändert aus der
   Abschrift; `stage` zählt ab 0, `of` sind die vergangenen Tage der Stufe mit heute. Hat eine Ziel-Stufe dort keinen Eintrag, nennt
   `goalsMissing` sie aufsteigend als `{stage, reason}`: `notStarted`, wenn ihr erster Tag nach demselben „heute“ liegt, mit dem `day`
-  und `completed` rechnen, sonst `unknown` (Health nicht lesbar oder Ziel gelöscht), nie „nicht geschafft“. Fehlt keine, fehlt der Schlüssel.
+  und `completed` rechnen, sonst `unknown` (Tagebuch der App nicht lesbar oder voll, Beginn der Stufe vor den letzten 90 Tagen oder Ziel gelöscht), nie „nicht geschafft“. Fehlt keine, fehlt der Schlüssel.
 - **`challenges[].ended`** (AC-23, D5): Tag, an dem Henning den Plan vorzeitig beendet hat (JJJJ-MM-TT), unverändert aus der
   Abschrift; fehlt bei laufenden Plänen. `day`, `completed` und `goalsMissing` rechnen dann mit dem früheren von „heute“ und `ended`;
   der Stand ändert sich danach nicht mehr. Die Prüfung lehnt ab: `ended` vor `startDate`, nach dem UTC-Tag von `generatedAt` + 1,

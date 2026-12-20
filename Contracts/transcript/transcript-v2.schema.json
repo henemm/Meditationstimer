@@ -928,6 +928,7 @@
           }
         },
         "streaks": {
+          "description": "Serien rechnet die App aus ihrem eigenen Tagebuch der letzten 90 Tage, nicht aus Apple Health; laufende und längste Serie sind darum höchstens 90.",
           "type": "object",
           "additionalProperties": false,
           "required": [

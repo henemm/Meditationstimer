@@ -941,29 +941,110 @@ final class TranscriptBuilderTests: XCTestCase {
         return encode(d)
     }
 
-    /// Verhalten: Fehlende Werte ergeben leeres Tagebuch und Serien 0/0; gültige Werte werden gelesen (längste mindestens aktuelle).
+    // MARK: - #337: Serien aus dem Tagebuch
+
+    private var utcKalender: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        return c
+    }
+
+    /// Tagebuch mit fester Uhr (`goldenNow`); `at` ist Tag und Uhrzeit der Einheit in UTC.
+    private func notiere(_ d: UserDefaults, _ kind: SessionDiaryEntry.Kind, _ at: String, secs: Int = 600) {
+        SessionDiary(defaults: d, now: { self.goldenNow })
+            .record(kind: kind, programId: nil, startedAt: utc(at), durationSeconds: secs, completed: true)
+    }
+
+    /// Tagesangaben (Tage vor 2026-11-24, Mittag UTC) als Einträge einer Art.
+    private func notiereTage(_ d: UserDefaults, _ kind: SessionDiaryEntry.Kind, _ tage: [Int], secs: Int = 180) {
+        for n in tage {
+            let tag = utcKalender.date(byAdding: .day, value: -n, to: utc("2026-11-24T12:00:00Z"))!
+            notiere(d, kind, ISO8601DateFormatter().string(from: tag), secs: secs)
+        }
+    }
+
+    private func lies(_ d: UserDefaults) -> TranscriptInput {
+        TranscriptBuilder.readCurrent(defaults: d, now: goldenNow, calendar: utcKalender)
+    }
+
+    /// Verhalten (AC-1): Fehlende Werte ergeben leeres Tagebuch und Serien 0/0; die Serien kommen aus dem Tagebuch, nicht aus der
+    /// gespeicherten `StreakData` (die bleibt ungelesen).
     func testReadCurrentTagebuchUndSerienFehlendLesbar() {
-        // GIVEN nichts gespeichert  THEN leer
         var (d, _) = makeSuite()
-        var r = TranscriptBuilder.readCurrent(defaults: d)
+        var r = lies(d)
         XCTAssertTrue(r.diary.isEmpty)
         XCTAssertEqual(r.streaks, zeroStreaks)
         XCTAssertFalse(r.unreadable)
-        // GIVEN Tagebuch über record und Serien als StreakData  THEN genau diese Werte
+        // GIVEN Tagebuch (Meditation und Workout je gestern) und abweichende gespeicherte Serien  THEN Serien aus dem Tagebuch
         (d, _) = makeSuite()
-        let diary = SessionDiary(defaults: d)
-        diary.record(kind: .meditation, programId: nil, startedAt: Date().addingTimeInterval(-7200), durationSeconds: 600, completed: true)
-        diary.record(kind: .workout, programId: "own.abc", startedAt: Date().addingTimeInterval(-3600), durationSeconds: 300, completed: false)
+        notiere(d, .meditation, "2026-11-23T10:00:00Z", secs: 600)
+        notiere(d, .workout, "2026-11-23T11:00:00Z", secs: 300)
         d.set(streakBytes(4, 21), forKey: StreakManager.meditationStreakKey)
         d.set(streakBytes(7, 3), forKey: StreakManager.workoutStreakKey)
-        r = TranscriptBuilder.readCurrent(defaults: d)
+        r = lies(d)
         XCTAssertEqual(r.diary.count, 2)
-        XCTAssertEqual(r.diary, diary.entries())
-        XCTAssertEqual(r.streaks, streaks((4, 21), (7, 7)))
+        XCTAssertEqual(r.diary, SessionDiary(defaults: d).entries())
+        XCTAssertEqual(r.streaks, streaks((1, 1), (1, 1)), "gespeicherte StreakData wird nicht mehr gelesen")
         XCTAssertFalse(r.unreadable)
     }
 
-    /// Verhalten: Unlesbares Tagebuch oder unlesbare Serie leeren nur sich selbst und blockieren den Abgleich nicht.
+    /// Verhalten (AC-7): Meditation und Atemübung zählen zusammen als Meditation, mehrere kurze Einheiten eines Tages werden
+    /// summiert (zwei mal 60 s = 2 Minuten), Workout zählt getrennt.
+    func testSerienMeditationAtemuebungKurzeEinheitenUndWorkoutGetrennt() {
+        let (d, _) = makeSuite()
+        notiere(d, .meditation, "2026-11-20T10:00:00Z", secs: 180)
+        notiere(d, .breath, "2026-11-21T10:00:00Z", secs: 180)
+        notiere(d, .meditation, "2026-11-22T10:00:00Z", secs: 60)
+        notiere(d, .breath, "2026-11-22T11:00:00Z", secs: 60)
+        notiere(d, .meditation, "2026-11-23T10:00:00Z", secs: 300)
+        notiere(d, .workout, "2026-11-23T12:00:00Z", secs: 900)
+        let r = lies(d)
+        XCTAssertEqual(r.streaks, streaks((4, 4), (1, 1)))
+    }
+
+    /// Verhalten (AC-7): Heute ohne Einheit bricht nichts ab; mit Einheit heute zählt heute dazu; eine Einheit unter 2 Minuten zählt nicht.
+    func testSerienHeuteOhneEinheitBrichtNichtAb() {
+        let (d, _) = makeSuite()
+        notiereTage(d, .meditation, [2, 1])
+        XCTAssertEqual(lies(d).streaks, streaks((2, 2), (0, 0)), "heute ohne Einheit")
+        notiere(d, .meditation, "2026-11-24T06:00:00Z", secs: 60)
+        XCTAssertEqual(lies(d).streaks, streaks((2, 2), (0, 0)), "heute nur 1 Minute zählt nicht, bricht aber nicht ab")
+        notiere(d, .meditation, "2026-11-24T07:00:00Z", secs: 120)
+        XCTAssertEqual(lies(d).streaks, streaks((3, 3), (0, 0)), "heute 3 Minuten insgesamt zählen")
+    }
+
+    /// Verhalten (AC-7): Joker heilen eine Lücke wie in der App: 7 gute Tage, Lücke, 7 gute Tage ergeben 15.
+    func testSerienJokerHeiltLuecke() {
+        let (d, _) = makeSuite()
+        notiereTage(d, .meditation, Array(9...15) + Array(1...7))
+        XCTAssertEqual(lies(d).streaks, streaks((15, 15), (0, 0)))
+    }
+
+    /// Verhalten (AC-7): Die längste Serie bleibt nach einem Abbruch erhalten, ist nie kleiner als die laufende: 5 Tage, lange Lücke, 3 Tage.
+    func testSerieLaengsteBleibtNachAbbruch() {
+        let (d, _) = makeSuite()
+        notiereTage(d, .meditation, [23, 22, 21, 20, 19, 3, 2, 1])
+        XCTAssertEqual(lies(d).streaks, streaks((3, 5), (0, 0)))
+    }
+
+    /// Verhalten (AC-3, AC-7): Bei Einträgen über mehr als 90 Tage zählen heute und die 89 Tage davor: laufende und längste Serie
+    /// sind höchstens 90 (hier genau 90, auch bei 101 lückenlosen Tagen).
+    func testSerienHoechstens90BeiLangerSerie() throws {
+        let (d, _) = makeSuite()
+        // Roh geschrieben: record() würde alles über 90 Tage wegbereinigen.
+        let liste = (0...100).map { n -> SessionDiaryEntry in
+            let tag = utcKalender.date(byAdding: .day, value: -n, to: utc("2026-11-24T06:00:00Z"))!
+            return SessionDiaryEntry(id: UUID(), startedAt: tag, kind: .meditation, programId: nil, durationSeconds: 300, completed: true)
+        }
+        d.set(try JSONEncoder().encode(liste), forKey: SessionDiary.key)
+        let r = lies(d)
+        XCTAssertEqual(r.streaks, streaks((90, 90), (0, 0)))
+        XCTAssertLessThanOrEqual(r.streaks.meditation.current, 90)
+        XCTAssertLessThanOrEqual(r.streaks.meditation.longest, 90)
+    }
+
+    /// Verhalten (AC-6): Unlesbares Tagebuch ergibt Serien 0/0 (wie bisher) und blockiert den Abgleich nicht; die übrigen Eingaben
+    /// bleiben lesbar, auch bei unlesbarer gespeicherter StreakData (wird ignoriert).
     func testReadCurrentUnlesbaresTagebuchBlockiertNicht() {
         let garbage = Data("kein json {".utf8)
         func seed(_ d: UserDefaults) {
@@ -977,7 +1058,7 @@ final class TranscriptBuilderTests: XCTestCase {
         d.set(garbage, forKey: SessionDiary.key)
         d.set(garbage, forKey: StreakManager.meditationStreakKey)
         d.set(garbage, forKey: StreakManager.workoutStreakKey)
-        var r = TranscriptBuilder.readCurrent(defaults: d)
+        var r = lies(d)
         XCTAssertTrue(r.diary.isEmpty)
         XCTAssertEqual(r.streaks, zeroStreaks)
         XCTAssertEqual(r.sets.first?.name, "Rest P")
@@ -985,20 +1066,21 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(r.claudeExercises.count, 1)
         XCTAssertEqual(r.log.count, 1)
         XCTAssertFalse(r.unreadable, "Tagebuch und Serien blockieren nicht")
-        // GIVEN nur die Meditationsserie unlesbar  THEN nur sie ist 0/0
+        // GIVEN unlesbare gespeicherte Serien, aber lesbares Tagebuch  THEN Serien aus dem Tagebuch
         (d, _) = makeSuite()
         seed(d)
+        notiereTage(d, .meditation, [2, 1])
         d.set(garbage, forKey: StreakManager.meditationStreakKey)
         d.set(streakBytes(3, 5), forKey: StreakManager.workoutStreakKey)
-        r = TranscriptBuilder.readCurrent(defaults: d)
-        XCTAssertEqual(r.streaks, streaks((0, 0), (3, 5)))
+        r = lies(d)
+        XCTAssertEqual(r.streaks, streaks((2, 2), (0, 0)))
         XCTAssertFalse(r.unreadable)
         // GIVEN dazu unlesbare Programme  THEN unreadable wie bisher
         (d, _) = makeSuite()
         seed(d)
         d.set(garbage, forKey: SessionDiary.key)
         d.set(garbage, forKey: ClaudeStore.setsKey)
-        r = TranscriptBuilder.readCurrent(defaults: d)
+        r = lies(d)
         XCTAssertTrue(r.unreadable)
         XCTAssertTrue(r.diary.isEmpty)
     }

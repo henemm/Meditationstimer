@@ -66,6 +66,7 @@ enum HabitTranscript {
     static func challenges(_ plans: [ClaudeStoredChallenge], ended: [ClaudeEndedChallenge] = [], trackers: [Tracker],
                            minutes: HabitSourceLoader.Minutes?, now: Date, calendar: Calendar) -> [[String: Any]] {
         let running = Set(plans.map(\.claude.itemId))
+        let oldest = HabitSourceLoader.oldestDiaryDay(today: now, calendar: calendar)   // #337: auch fuer beendete Plaene ab heute gerechnet
         var latest: [String: ClaudeEndedChallenge] = [:]
         for entry in ended where !running.contains(entry.challenge.claude.itemId) {
             let id = entry.challenge.claude.itemId
@@ -74,7 +75,7 @@ enum HabitTranscript {
         return reportable(plans + latest.values.map(\.challenge), now: now, calendar: calendar).compactMap { plan in
             let stop = latest[plan.claude.itemId]
             let today = stop.flatMap { ChallengeProgress.startDay(from: $0.ended, calendar: calendar) } ?? now
-            let goals = HabitSourceLoader.stageSums(plan, minutes: minutes, trackers: trackers, today: today, calendar: calendar)
+            let goals = HabitSourceLoader.stageSums(plan, minutes: minutes, trackers: trackers, today: today, calendar: calendar, oldest: oldest)
                 .map { ["stage": $0.stage, "met": $0.met, "of": $0.of] }
             var item = frame(plan)
             item?["ended"] = stop?.ended

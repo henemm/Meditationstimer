@@ -16,7 +16,7 @@
 | Gewohnheiten höchstens 50; Antworten 90 Tage nur bei Claude-Gewohnheiten | `HabitTranscript.swift:16-19,217,245,289` |
 | Stufenpläne mit Stand, Notiz, Summen | `HabitTranscript.swift:52-57,129-130` |
 | Erinnerungen | `ReminderTranscript.swift` |
-| Serien, selbstfüllende Tage, Summen aus Health-Minuten der App | `StreakManager.swift:170`, `HabitSourceLoader.swift:18`, `HealthKitManager.swift:637` |
+| Serien, selbstfüllende Tage, Summen aus dem App-Tagebuch der letzten 90 Tage, nicht aus Health (#337, Wortlaut freigegeben 2026-12-20) | `HabitSourceLoader.diary`, `TranscriptBuilder.readCurrent`, Vorgabe in `ClaudeSync.init` |
 | Sendezeitpunkte | `ClaudeSyncTrigger.swift` |
 | Wünsche als Text | `server/migrations/004_wishes.sql`, `server/src/mcp.ts:205` |
 | Zufällige Kennung der Installation | `DeviceIdentity.swift`, `ServiceClient.swift:90`, `server/src/app-routes.ts:60` |
