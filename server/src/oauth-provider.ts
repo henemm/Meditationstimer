@@ -20,7 +20,7 @@ const SCOPE = "habits";
 const INTERACTION_PATH = "/oauth/interaction/";
 const RETURN_PATH = "/oauth/apple/return";
 const DAY = 24 * 3600;
-const TTL = { AuthorizationCode: 60, Interaction: 600, AccessToken: 3600, RefreshToken: 30 * DAY, Grant: 30 * DAY, Session: 14 * DAY };
+const TTL = { AuthorizationCode: 60, Interaction: 600, AccessToken: 3600, RefreshToken: 90 * DAY, Grant: 90 * DAY, Session: 14 * DAY };
 const ROUTES = {
   authorization: "/oauth/auth", backchannel_authentication: "/oauth/backchannel", code_verification: "/oauth/device",
   challenge: "/oauth/challenge", device_authorization: "/oauth/device/auth", end_session: "/oauth/session/end",
@@ -92,7 +92,18 @@ const extraClientMetadata: Configuration["extraClientMetadata"] = {
   },
 };
 
+// #318: a used connection lasts. Before a refresh token is issued the grant ends TTL.Grant from now. Never grant.save():
+// its upsert would bring back a grant revoked in the meantime. No row left = invalid_grant.
+function extendGrant(pool: pg.Pool, now: () => Date) {
+  const grants = new PgAdapter(pool, "Grant", now);
+  return async (ctx: KoaContextWithOIDC): Promise<void> => {
+    const id = ctx.oidc.entities.Grant?.jti;
+    if (id === undefined || !(await grants.extend(id, TTL.Grant))) throw new errors.InvalidGrant("grant not found");
+  };
+}
+
 function configuration({ publicUrl, pool, now, fetch, keys }: ProviderOptions): Configuration {
+  const extend = extendGrant(pool, now);
   return {
     adapter: (name: string) => new PgAdapter(pool, name, now),
     fetch,
@@ -106,16 +117,30 @@ function configuration({ publicUrl, pool, now, fetch, keys }: ProviderOptions): 
     clientDefaults: { id_token_signed_response_alg: "ES256", application_type: null as unknown as undefined },
     extraClientMetadata,
     pkce: { required: () => true },
-    rotateRefreshToken: true,
-    issueRefreshToken: async (_ctx, client) => client.grantTypeAllowed("refresh_token") && client.clientAuthMethod === "none",
+    // Tokens do not end with the browser session (#318); the library's default would bind them to it.
+    expiresWithSession: async () => false,
+    // Always rotates. The library asks after all its checks and before it consumes the old token.
+    rotateRefreshToken: async (ctx) => {
+      await extend(ctx);
+      return true;
+    },
+    issueRefreshToken: async (ctx, client) => {
+      if (!client.grantTypeAllowed("refresh_token") || client.clientAuthMethod !== "none") return false;
+      await extend(ctx);
+      return true;
+    },
     interactions: { url: async (_ctx, interaction) => `${INTERACTION_PATH}${interaction.uid}` },
     findAccount: findAccount(pool),
     renderError,
     features: {
       devInteractions: { enabled: false },
-      // Nothing needs them (S3 note): no userinfo and no RP-initiated logout page; revocation and the keys stay.
+      // Nothing needs them (S3 note): no userinfo and no RP-initiated logout page.
       userinfo: { enabled: false },
       rpInitiatedLogout: { enabled: false },
+      // Revocation by the program (#318; the library's default is off). Only the client a token was issued to may revoke
+      // it; any other (all are public) gets 200 without effect. Set explicitly: the library's default does the same but
+      // prints an unformatted notice on its first call.
+      revocation: { enabled: true, allowedPolicy: async (_ctx, client, token) => token.clientId === client.clientId },
       clientIdMetadataDocument: { enabled: true, ack: "draft-02", allowFetch },
       resourceIndicators: resourceIndicators(publicUrl),
     },

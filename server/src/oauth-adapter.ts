@@ -1,4 +1,4 @@
-// Übernommen aus loose-ends server/src/oauth-adapter.ts @ 24a6da6; angepasst: keine fachliche Anpassung
+// Übernommen aus loose-ends server/src/oauth-adapter.ts @ 24a6da6; angepasst: nur extend ist neu (#318)
 import { createHash } from "node:crypto";
 import type pg from "pg";
 
@@ -78,6 +78,19 @@ export class PgAdapter {
       [this.name, hash(id), this.now()],
     );
     if (result.rowCount !== 1) throw new Error("oauth record not consumable");
+  }
+
+  // #318: a new end, expiresIn seconds from now, in the column and in the payload. A plain UPDATE on a present, unexpired
+  // row: unlike upsert it never brings back a revoked one. false = no such row.
+  async extend(id: string, expiresIn: number): Promise<boolean> {
+    const now = this.now();
+    const exp = Math.floor(now.getTime() / 1000) + expiresIn;
+    const result = await this.pool.query(
+      `UPDATE oauth_records SET expires_at = to_timestamp($4::bigint), payload = jsonb_set(payload, '{exp}', to_jsonb($4::bigint))
+       WHERE model = $1 AND id_hash = $2 AND ${NOT_EXPIRED}`,
+      [this.name, hash(id), now, exp],
+    );
+    return result.rowCount === 1;
   }
 
   async destroy(id: string): Promise<void> {

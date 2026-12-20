@@ -1,0 +1,172 @@
+Postgres on 127.0.0.1:62415, data in /var/folders/9n/w5wl_q1x7j17v9y0b5nw6vj80000gn/T/tmp.eLKMdAqAJY
+✔ AC-1: applies migrations in number order and returns their names in that order (29.225417ms)
+✔ AC-2: a second run applies nothing, a new file alone is applied (44.850625ms)
+✔ AC-3: a broken migration rolls back completely and rethrows the Postgres error (18.437916ms)
+✔ AC-4: a gap in the numbers is refused before anything is applied (7.506875ms)
+✔ AC-4: a duplicate number is refused before anything is applied (11.466792ms)
+✔ AC-4: a misnamed .sql file is refused before anything is applied, README.md is ignored (6.7855ms)
+✔ AC-4: a README.md beside the migrations does not disturb the run (8.345708ms)
+✔ AC-4: number 000 is refused as invalid, not as a duplicate (4.9315ms)
+✔ AC-2: two runs at once apply every migration exactly once (S3) (316.419375ms)
+✔ AC-2: three runs at once apply every migration exactly once (S3) (334.289667ms)
+✔ AC-3: after a failed run the lock is free and a repaired run finishes (S3) (45.088583ms)
+✔ AC-3: a failed ROLLBACK keeps the original error, discards the connection and skips the unlock (S3) (1.045541ms)
+✔ AC-4: a gap is refused without ever connecting to the database (S3) (0.830833ms)
+✔ AC-5: without DATABASE_URL the test run fails and names the variable (164.645167ms)
+✔ oauth-adapter: upsert und find (81.604042ms)
+✔ oauth-adapter: unbekannt und modelle getrennt (38.509208ms)
+✔ oauth-adapter: find by uid (26.398375ms)
+✔ oauth-adapter: destroy (318.865875ms)
+✔ oauth-adapter: revoke by grant id (335.794084ms)
+✔ oauth-adapter: ids nur als hash (29.950125ms)
+✔ oauth-adapter: abgelaufenes verborgen (22.772125ms)
+✔ oauth-adapter: ohne ablauf bleibt (28.253833ms)
+✔ oauth-adapter: consume einmal (32.06175ms)
+✔ oauth-adapter: zwei gleichzeitige consume (31.710416ms)
+✔ oauth-adapter: replay detection atomar (33.82825ms)
+✔ oauth-adapter: find by user code nicht unterstuetzt (0.261667ms)
+✔ oauth-adapter: aufraeumen hoechstens alle 10 minuten (30.986083ms)
+✔ oauth-adapter: unbekanntes konto wirft (36.392833ms)
+✔ oauth-adapter: nichts im log (26.591958ms)
+2026-12-20T10:02:29.286Z listening
+2026-12-20T10:02:29.456Z migrated
+✔ oauth-provider: metadaten unter beiden pfaden (189.67275ms)
+✔ oauth-provider: voller durchlauf bis delivery_status (381.640792ms)
+2026-12-20T10:02:29.853Z listening
+2026-12-20T10:02:29.876Z migrated
+✔ oauth-provider: code nur einmal (49.661583ms)
+2026-12-20T10:02:29.902Z listening
+2026-12-20T10:02:29.931Z migrated
+2026-12-20T10:02:29.932Z oauth authorization refused: invalid_request
+2026-12-20T10:02:29.933Z oauth authorization refused: invalid_request
+✔ oauth-provider: ohne pkce abgelehnt (40.53275ms)
+2026-12-20T10:02:29.943Z listening
+2026-12-20T10:02:29.966Z migrated
+2026-12-20T10:02:29.967Z oauth authorization refused: invalid_client
+2026-12-20T10:02:29.968Z oauth authorization refused: invalid_client
+2026-12-20T10:02:29.968Z oauth authorization refused: other
+2026-12-20T10:02:29.969Z oauth authorization refused: other
+2026-12-20T10:02:29.970Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:29.971Z oauth authorization refused: invalid_client
+2026-12-20T10:02:29.971Z oauth authorization refused: invalid_target
+2026-12-20T10:02:29.972Z oauth authorization refused: invalid_target
+✔ oauth-provider: cimd und resource streng (49.390291ms)
+2026-12-20T10:02:29.992Z listening
+2026-12-20T10:02:30.008Z migrated
+2026-12-20T10:02:30.028Z oauth server error
+2026-12-20T10:02:30.030Z oauth server error
+2026-12-20T10:02:30.032Z oauth server error
+2026-12-20T10:02:30.034Z oauth server error
+2026-12-20T10:02:30.035Z oauth server error
+2026-12-20T10:02:30.037Z oauth server error
+2026-12-20T10:02:30.039Z oauth server error
+2026-12-20T10:02:30.041Z oauth server error
+2026-12-20T10:02:30.042Z oauth server error
+2026-12-20T10:02:30.044Z oauth server error
+2026-12-20T10:02:30.046Z oauth server error
+2026-12-20T10:02:30.048Z oauth server error
+2026-12-20T10:02:30.050Z oauth server error
+2026-12-20T10:02:30.052Z oauth server error
+2026-12-20T10:02:30.054Z oauth server error
+2026-12-20T10:02:30.056Z oauth server error
+2026-12-20T10:02:30.057Z oauth server error
+2026-12-20T10:02:30.059Z oauth server error
+2026-12-20T10:02:30.061Z oauth server error
+2026-12-20T10:02:30.063Z oauth server error
+✔ oauth-provider: vor bridge und im fehlerfenster (79.849166ms)
+2026-12-20T10:02:30.072Z listening
+2026-12-20T10:02:30.085Z migrated
+✔ oauth-provider: refresh rotiert, altes invalid_grant (40.724959ms)
+2026-12-20T10:02:30.112Z listening
+2026-12-20T10:02:30.126Z migrated
+✔ oauth-provider: verifizierer streng (56.314542ms)
+2026-12-20T10:02:30.169Z listening
+2026-12-20T10:02:30.183Z migrated
+✔ oauth-provider: app-sitzung an mcp weiter 401 (24.774917ms)
+2026-12-20T10:02:30.193Z listening
+2026-12-20T10:02:30.220Z migrated
+✔ oauth-provider: produkt-interaction meldet niemanden an (40.884625ms)
+✔ oauth-provider: dev interactions aus (28.599167ms)
+✔ oauth-provider: schluessel aus der umgebung (72.149667ms)
+2026-12-20T10:02:30.335Z listening
+2026-12-20T10:02:30.350Z migrated
+2026-12-20T10:02:30.358Z listening
+2026-12-20T10:02:30.361Z migrated
+2026-12-20T10:02:30.367Z listening
+✔ oauth-provider: ohne schluessel 503 und mcp bleibt zu (33.455083ms)
+2026-12-20T10:02:30.371Z migrate failed, retrying (1/200)
+2026-12-20T10:02:30.436Z migrated
+✔ oauth-provider: 503 vor migrate (81.562583ms)
+✔ oauth-provider: nichts im log, auch nicht beim fk fehler (28.194084ms)
+✔ oauth-provider: abhaengigkeit exakt gepinnt (0.150208ms)
+2026-12-20T10:02:30.478Z listening
+2026-12-20T10:02:30.492Z migrated
+✔ oauth-provider: loopback-port frei angenommen (localhost, 127.0.0.1, [::1]) (36.944916ms)
+2026-12-20T10:02:30.516Z listening
+2026-12-20T10:02:30.530Z migrated
+2026-12-20T10:02:30.531Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.531Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.531Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.532Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.532Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.532Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.533Z oauth authorization refused: invalid_redirect_uri
+2026-12-20T10:02:30.533Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port gegenproben abgelehnt (23.342167ms)
+2026-12-20T10:02:30.539Z listening
+2026-12-20T10:02:30.553Z migrated
+2026-12-20T10:02:30.554Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port gemischtes dokument bleibt web (26.742417ms)
+2026-12-20T10:02:30.566Z listening
+2026-12-20T10:02:30.579Z migrated
+2026-12-20T10:02:30.586Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port claude.ai-web-client unverändert (26.005208ms)
+2026-12-20T10:02:30.593Z listening
+2026-12-20T10:02:30.606Z migrated
+2026-12-20T10:02:30.607Z oauth authorization refused: invalid_redirect_uri
+✔ oauth-provider: loopback-port ausdrückliches web nicht überschrieben (27.289709ms)
+2026-12-20T10:02:30.619Z listening
+2026-12-20T10:02:30.633Z migrated
+✔ oauth-provider: loopback-port voller durchlauf bis token, consent erzwungen (37.228792ms)
+2026-12-20T10:02:30.656Z listening
+2026-12-20T10:02:30.670Z migrated
+✔ oauth-provider: loopback-port token-tausch mit anderem port scheitert (26.466333ms)
+2026-12-20T10:02:30.683Z listening
+2026-12-20T10:02:30.696Z migrated
+✔ #318-T1: die verbindung haelt ohne die browser-sitzung, auch ueber mehrere erneuerungen (33.237875ms)
+2026-12-20T10:02:30.716Z listening
+2026-12-20T10:02:30.730Z migrated
+✔ #318-T2: jede erneuerung setzt zustimmung und neues refresh-token auf 90 tage ab jetzt, auch ueber das alte ende hinaus (36.395417ms)
+2026-12-20T10:02:30.753Z listening
+2026-12-20T10:02:30.766Z migrated
+✔ #318-T3: ein neuer code zu einer bestehenden zustimmung verlaengert sie und das neue refresh-token auf 90 tage (30.356792ms)
+2026-12-20T10:02:30.783Z listening
+2026-12-20T10:02:30.797Z migrated
+✔ #318-T4: nach 90 tagen ohne erneuerung ist die verbindung beendet (40.021541ms)
+2026-12-20T10:02:30.824Z listening
+2026-12-20T10:02:30.844Z migrated
+2026-12-20T10:02:30.862Z listening
+2026-12-20T10:02:30.882Z migrated
+2026-12-20T10:02:30.899Z listening
+2026-12-20T10:02:30.913Z migrated
+✔ #318-T5: geloescht, widerrufen oder schon verbraucht: abgewiesen und nichts verlaengert (119.288959ms)
+2026-12-20T10:02:30.942Z listening
+2026-12-20T10:02:30.956Z migrated
+✔ #318-T6: verschwindet die zustimmung waehrend des erneuerns, entsteht keine neue und das alte token bleibt unverbraucht (29.933667ms)
+2026-12-20T10:02:30.974Z listening
+2026-12-20T10:02:30.988Z migrated
+✔ #318-T7: migration 011 loest bestehende token von der browser-sitzung und aendert sonst nichts (34.890166ms)
+2026-12-20T10:02:31.009Z listening
+2026-12-20T10:02:31.024Z migrated
+✔ #318-T8: abmelden in der app laesst die verbindung bestehen (33.107458ms)
+2026-12-20T10:02:31.040Z listening
+2026-12-20T10:02:31.054Z migrated
+✔ #318-T9: ein anderes programm kann den zugang nicht widerrufen, der eigene schon, und discovery nennt den widerruf (35.601875ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 61
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2211.937041
