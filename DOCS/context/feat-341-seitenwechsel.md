@@ -64,3 +64,5 @@ Folgerung: Claude vergisst keine Seite. Sobald der Katalog Paare führt, nutzt e
 
 ### Entscheidung PO (20.12.2026)
 Weg A. Klang: „Dreimal kurz einmal lang ist definitiv falsch (= Ende)“; `countdown-transition` entfällt am Ende der ersten Seite ganz (nicht nur gekürzt) und bleibt am Ende der zweiten. Der Wechselklang ist noch vorzuschlagen; der Klangteil von `entwurf.html` ist überholt.
+**Wechselklang (PO 20.12.2026):** Variante 1, `kurz` genau am Ende der ersten Seite, dann `auftakt`, der zum Start der zweiten Seite endet. `kurz` ist noch kein `WorkoutCue` (`WorkoutSoundPlayer.swift:19`). Klangteil von `entwurf.html` ist wieder aktuell.
+Für die Spec zu klären: Bei Wiederholungen mit „Fertig“ gilt dieselbe Klangfolge (heute dort gar kein Ton); Verhalten bei Pause in der Wechselzeit (Auftakt verwerfen und nach Fortsetzen passend neu planen).
