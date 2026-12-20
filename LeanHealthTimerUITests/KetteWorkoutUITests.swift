@@ -182,7 +182,7 @@ final class KetteWorkoutUITests: XCTestCase {
         let start = card(name, "start")
         scrollUntilHittable(start)
         start.tap()
-        app.handleProgramStartHealthPrompts()
+        app.handleProgramStartHealthPrompts(until: roundLabel)
         // `until`: sofort zurueck, sobald das Training laeuft (ohne die Angabe wartet der Helfer laenger, als ein
         // kurzes Programm dauert).
         app.dismissHealthSheetIfAny(until: roundLabel)
@@ -423,6 +423,24 @@ final class KetteWorkoutUITests: XCTestCase {
         XCTAssertEqual(sounds(), before + ["auftakt@switching"])
     }
 
+    /// AC-7: Anhalten, nachdem der Auftakt begonnen hat: nach dem Fortsetzen kein zweiter Auftakt und kein zweites `kurz`.
+    func testAnhaltenNachBeginnDesAuftaktsWiederholtNichts() throws {
+        _ = try startSides()
+        XCTAssertTrue(element("workout.training.switchLabel").waitForExistence(timeout: 20), "Wechselzeit erscheint nicht")
+        let begun = ["auftakt@right", "kurz@switching", "auftakt@switching"]
+        let end = Date().addingTimeInterval(6)
+        while sounds().count < begun.count, Date() < end { wait(seconds: 0.05) }
+        app.tapWithoutIdleWait(element("workout.training.pauseButton"))
+        XCTAssertEqual(sounds(), begun, "Klaenge bis zum Anhalten")
+        XCTAssertTrue(element("workout.training.switchLabel").exists, "Angehalten erst nach der Wechselzeit")
+        wait(seconds: 3)
+        XCTAssertEqual(sounds(), begun, "Klang waehrend des Anhaltens")
+        XCTAssertTrue(element("workout.training.switchLabel").exists, "Wechselzeit lief trotz Anhalten weiter")
+        app.tapWithoutIdleWait(element("workout.training.pauseButton"))
+        XCTAssertTrue(element("workout.training.sideLabel").waitForExistence(timeout: 10), "linke Seite beginnt nicht")
+        XCTAssertEqual(sounds(), begun, "Klang nach dem Fortsetzen wiederholt")
+    }
+
     /// AC-8: Beenden in der Wechselzeit verwirft den geplanten Auftakt.
     func testBeendenInDerWechselzeitVerwirftAuftakt() throws {
         _ = try startSides()
@@ -430,6 +448,7 @@ final class KetteWorkoutUITests: XCTestCase {
         wait(seconds: 6)
         let skip = element("workout.effort.skip")
         if skip.exists { skip.tap() }
+        app.acknowledgeWriteFailedAlertIfAny()
         XCTAssertTrue(waitUntilGone(roundLabel, timeout: 10), "Training schliesst nicht")
         XCTAssertEqual(sounds(), ["auftakt@right", "kurz@switching"], "Auftakt nach dem Beenden")
     }

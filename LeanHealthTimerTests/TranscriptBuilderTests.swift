@@ -534,7 +534,7 @@ final class TranscriptBuilderTests: XCTestCase {
                                     exercise("claude.kaputt", name: "Kaputt", cat: "Unsinn"),
                                     exercise("claude.gut-zwei", name: "Gut Zwei", cat: "legs")])
         let ex = try list(build(f), "exercises")
-        XCTAssertEqual(ex.count, 69)
+        XCTAssertEqual(ex.count, 77)
         XCTAssertFalse(ex.contains { $0["id"] as? String == "claude.kaputt" })
         XCTAssertTrue(ex.contains { $0["id"] as? String == "claude.gut-eins" })
         XCTAssertTrue(ex.contains { $0["id"] as? String == "claude.gut-zwei" })
@@ -745,7 +745,7 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(byId(ex, "claude.doppel-ex")["name"] as? String, "Früh")
         XCTAssertFalse(ex.contains { $0["name"] as? String == "Falsche Planke" })
         XCTAssertEqual(ex.filter { $0["id"] as? String == "builtin.planke" }.count, 1)
-        XCTAssertEqual(ex.count, 68)
+        XCTAssertEqual(ex.count, 76)
     }
 
     /// Verhalten: Programme und Atemübungen bleiben in gespeicherter Reihenfolge; Übungen: Katalog, dann Claude nach Zeit und itemId.
@@ -760,7 +760,7 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(try list(data, "programs").compactMap { $0["name"] as? String }, ["B", "A", "C"])
         XCTAssertEqual(try list(data, "breaths").compactMap { $0["name"] as? String }, ["Y", "X"])
         let ids = try list(data, "exercises").compactMap { $0["id"] as? String }
-        XCTAssertEqual(ids.count, 70)
+        XCTAssertEqual(ids.count, 78)
         XCTAssertEqual(Array(ids[0..<75]), ExerciseDatabase.catalog.map(\.id))
         XCTAssertEqual(Array(ids[75...]), ["claude.mm", "claude.aa", "claude.zz"])
     }
@@ -784,7 +784,7 @@ final class TranscriptBuilderTests: XCTestCase {
         XCTAssertEqual(breaths.last?["name"] as? String, "A-200")
         XCTAssertEqual(ex.count, 500)
         XCTAssertEqual(ex.filter { $0["origin"] as? String == "builtin" }.count, 75)
-        XCTAssertEqual(ex.last?["id"] as? String, "claude.ex-433")
+        XCTAssertEqual(ex.last?["id"] as? String, "claude.ex-425")
         XCTAssertEqual(deliveries.count, 50)
         XCTAssertEqual(deliveries.first?["deliveryId"] as? String, "lieferung-011")
         XCTAssertEqual(deliveries.last?["deliveryId"] as? String, "lieferung-060")

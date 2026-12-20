@@ -107,7 +107,7 @@ final class ClaudeUebungsauswahlTests: XCTestCase {
         let before = catalog[30], after = catalog[31]
         let delivered = [(id: "claude.mitte", name: before.name + "x")]
         let options = WorkoutPhase.pickerOptions(catalog: catalog, delivered: delivered, bundle: de)
-        XCTAssertEqual(options.count, 68)
+        XCTAssertEqual(options.count, 76)
         let idx = try XCTUnwrap(options.firstIndex { $0.id == "claude.mitte" })
         XCTAssertEqual(options[idx - 1].id, before.id)
         XCTAssertEqual(options[idx + 1].id, after.id)

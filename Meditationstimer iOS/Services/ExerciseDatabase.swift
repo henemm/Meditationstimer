@@ -604,6 +604,72 @@ struct ExerciseDatabase {
             effect: NSLocalizedString("exercise.schulter-dehnung-rechts.effect", value: "Dehnt die hintere Schulter und den oberen Rücken der rechten Seite. Ideal gegen verspannte Schultern nach langem Sitzen.", comment: "Effect description for Shoulder Stretch Right exercise"),
             instructions: NSLocalizedString("exercise.schulter-dehnung-rechts.instructions", value: "1) Stehe oder sitze aufrecht und führe den rechten Arm quer vor die Brust 2) Ziehe ihn mit der linken Hand sanft am Oberarm näher heran 3) Halte die rechte Schulter tief, weg vom Ohr 4) Halte 20 bis 30 Sekunden und atme ruhig weiter, dann wechsle zur linken Seite.", comment: "Instructions for Shoulder Stretch Right exercise")
         ),
+
+        // MARK: - #341: einseitige Uebungen ohne Seite im Namen (fuer Schritte mit zwei Seiten)
+        // Wirkung wortgleich mit der Fassung "... links", daher derselbe Textschluessel.
+        ExerciseInfo(
+            id: "builtin.seitliche-planke",
+            name: "Seitliche Planke",
+            category: .core,
+            effect: NSLocalizedString("exercise.sidePlankLeft.effect", value: "Fokussiert auf schräge Bauchmuskulatur und seitliche Core-Stabilität. Stärkt Schultern und verbessert Balance. Wichtig für Rotationskraft und Verletzungsprävention.", comment: "Effect description for Left Side Plank exercise"),
+            instructions: NSLocalizedString("exercise.seitliche-planke.instructions", value: "1) Lege dich auf die Seite, stütze dich auf den unteren Unterarm 2) Hebe die Hüfte, bis der Körper eine gerade Linie bildet 3) Stapel die Füße übereinander oder stelle den oberen Fuß vor den unteren 4) Halte die Position. Der obere Arm kann auf der Hüfte ruhen oder nach oben gestreckt werden.", comment: "Instructions for Side Plank exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.einbeiniges-kreuzheben",
+            name: "Einbeiniges Kreuzheben",
+            category: .legs,
+            effect: NSLocalizedString("exercise.singleLegDeadliftLeft.effect", value: "Trainiert Hamstrings, Gesäß und unteren Rücken unilateral. Verbessert Balance, Stabilität und Koordination. Korrigiert Asymmetrien.", comment: "Effect description for Left Single Leg Deadlift exercise"),
+            instructions: NSLocalizedString("exercise.einbeiniges-kreuzheben.instructions", value: "1) Stehe auf einem Bein, das andere leicht gebeugt nach hinten 2) Beuge dich in der Hüfte nach vorne, strecke das hintere Bein aus 3) Senke den Oberkörper, bis er parallel zum Boden ist (oder so weit wie möglich) 4) Kehre kontrolliert zurück. Halte den Rücken gerade und Core angespannt.", comment: "Instructions for Single-Leg Deadlift exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.bulgarische-split-kniebeugen",
+            name: "Bulgarische Split-Kniebeugen",
+            category: .legs,
+            effect: NSLocalizedString("exercise.bulgarianSplitSquatLeft.effect", value: "Fortgeschrittene unilaterale Beinübung mit erhöhtem hinteren Fuß. Intensive Aktivierung von Quadrizeps und Gesäß. Verbessert Balance und Flexibilität.", comment: "Effect description for Left Bulgarian Split Squat exercise"),
+            instructions: NSLocalizedString("exercise.bulgarische-split-kniebeugen.instructions", value: "1) Stelle einen Fuß auf eine erhöhte Fläche hinter dir (Bank, Stuhl) 2) Stehe auf dem vorderen Bein 3) Senke dich in eine tiefe Kniebeuge 4) Drücke dich über die vordere Ferse nach oben. Das vordere Knie bleibt über dem Fußgelenk. Oberkörper bleibt aufrecht.", comment: "Instructions for Bulgarian Split Squats exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.quadrizeps-dehnung",
+            name: "Quadrizeps-Dehnung",
+            category: .stretching,
+            effect: NSLocalizedString("exercise.quadStretchLeft.effect", value: "Dehnt den vorderen Oberschenkel (Quadrizeps). Reduziert Muskelspannung nach dem Laufen, verbessert Hüftstreckung. Wichtig für Läufer und Radfahrer.", comment: "Effect description for Left Quad Stretch exercise"),
+            instructions: NSLocalizedString("exercise.quadrizeps-dehnung.instructions", value: "1) Stehe auf einem Bein 2) Greife den anderen Fuß hinter dem Körper 3) Ziehe die Ferse zum Gesäß 4) Halte die Position 22-45 Sekunden. Knie zeigen nach unten, nicht nach vorne. Hüfte bleibt gerade, nicht nach vorne kippen. Optional: An einer Wand abstützen.", comment: "Instructions for Quad Stretch exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.hamstring-dehnung",
+            name: "Hamstring-Dehnung",
+            category: .stretching,
+            effect: NSLocalizedString("exercise.hamstringStretchLeft.effect", value: "Dehnt die hintere Oberschenkelmuskulatur (Hamstrings). Reduziert Verletzungsrisiko und verbessert Lauftechnik. Wichtig für gesunden unteren Rücken.", comment: "Effect description for Left Hamstring Stretch exercise"),
+            instructions: NSLocalizedString("exercise.hamstring-dehnung.instructions", value: "1) Stehe aufrecht 2) Stelle einen Fuß nach vorne auf die Ferse, Zehen zeigen nach oben 3) Beuge dich in der Hüfte nach vorne, Rücken gerade 4) Halte die Position. Spüre die Dehnung in der Beinrückseite. Nicht in den Rücken gehen. Alternative: Im Sitzen mit gestrecktem Bein.", comment: "Instructions for Hamstring Stretch exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.hueftbeuger-dehnung",
+            name: "Hüftbeuger-Dehnung",
+            category: .stretching,
+            effect: NSLocalizedString("exercise.hipFlexorStretchLeft.effect", value: "Dehnt den Hüftbeuger (Iliopsoas). Extrem wichtig für Menschen, die viel sitzen. Verbessert Hüftstreckung und reduziert untere Rückenschmerzen.", comment: "Effect description for Left Hip Flexor Stretch exercise"),
+            instructions: NSLocalizedString("exercise.hueftbeuger-dehnung.instructions", value: "1) Gehe in einen Ausfallschritt 2) Senke das hintere Knie zum Boden (auf Matte oder Handtuch) 3) Schiebe die Hüfte nach vorne, bis du eine Dehnung in der Hüfte des hinteren Beins spürst 4) Halte die Position. Oberkörper bleibt aufrecht. Optional: Arme nach oben strecken für intensivere Dehnung.", comment: "Instructions for Hip Flexor Stretch exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.waden-dehnung",
+            name: "Waden-Dehnung",
+            category: .stretching,
+            effect: NSLocalizedString("exercise.calfStretchLeft.effect", value: "Dehnt die Wadenmuskulatur (Gastrocnemius und Soleus). Reduziert Achillessehnen-Probleme und verbessert Knöchel-Mobilität. Wichtig für Läufer.", comment: "Effect description for Left Calf Stretch exercise"),
+            instructions: NSLocalizedString("exercise.waden-dehnung.instructions", value: "1) Stelle dich vor eine Wand 2) Bringe ein Bein nach vorne (gebeugt) 3) Strecke das andere Bein nach hinten, Ferse am Boden 4) Lehne dich zur Wand und spüre die Dehnung in der hinteren Wade. Ferse bleibt am Boden. Für Soleus (tiefer): Hinteres Knie leicht beugen.", comment: "Instructions for Calf Stretch exercise")
+        ),
+
+        ExerciseInfo(
+            id: "builtin.schulter-dehnung",
+            name: "Schulter-Dehnung",
+            category: .stretching,
+            effect: NSLocalizedString("exercise.schulter-dehnung.effect", value: "Dehnt die hintere Schulter und den oberen Rücken. Ideal gegen verspannte Schultern nach langem Sitzen.", comment: "Effect description for Shoulder Stretch exercise"),
+            instructions: NSLocalizedString("exercise.schulter-dehnung.instructions", value: "1) Stehe oder sitze aufrecht und führe einen Arm quer vor die Brust 2) Ziehe ihn mit der anderen Hand sanft am Oberarm näher heran 3) Halte die Schulter tief, weg vom Ohr 4) Halte 20 bis 30 Sekunden und atme ruhig weiter.", comment: "Instructions for Shoulder Stretch exercise")
+        ),
     ]
 }
 
@@ -691,6 +757,14 @@ extension ExerciseDatabase {
         "Seated Forward Bend": "builtin.sitzende-vorbeuge",
         "Shoulder Stretch Left": "builtin.schulter-dehnung-links",
         "Shoulder Stretch Right": "builtin.schulter-dehnung-rechts",
+        "Side Plank": "builtin.seitliche-planke",
+        "Single-Leg Deadlift": "builtin.einbeiniges-kreuzheben",
+        "Bulgarian Split Squats": "builtin.bulgarische-split-kniebeugen",
+        "Quad Stretch": "builtin.quadrizeps-dehnung",
+        "Hamstring Stretch": "builtin.hamstring-dehnung",
+        "Hip Flexor Stretch": "builtin.hueftbeuger-dehnung",
+        "Calf Stretch": "builtin.waden-dehnung",
+        "Shoulder Stretch": "builtin.schulter-dehnung",
     ]
 
     /// Comparison key: without surrounding whitespace, case-insensitive

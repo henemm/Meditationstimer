@@ -47,6 +47,26 @@ fileprivate enum Cue: String {
     case countdownTransition = "countdown-transition" // 3x beep + long tone (combined)
     case auftakt    // pre-start cue before first work
     case ausklang   // final chime at end of last work
+    case kurz       // #341: Ende der ersten Seite
+}
+
+/// #341: Klangprotokoll des letzten Trainings, `<klang>@<seite>` in Reihenfolge (nur mit `enable-testing` gefuellt).
+fileprivate final class WorkoutSoundLog: ObservableObject {
+    static let shared = WorkoutSoundLog()
+    @Published var entries: [String] = []
+}
+
+/// #341: Pruef-Element `workout.training.sounds`, in der Trainingskarte und in der Liste (nach dem Schliessen lesbar).
+fileprivate struct WorkoutSoundProbe: View {
+    @ObservedObject private var log = WorkoutSoundLog.shared
+
+    var body: some View {
+        Color.clear.frame(width: 1, height: 1)
+            .accessibilityElement()
+            .accessibilityIdentifier("workout.training.sounds")
+            .testProbe(log.entries.joined(separator: ","))
+            .probeOnly()
+    }
 }
 
 /// Audio-Session-Anmeldung und Abspielen laufen auf `audioQueue` (AC-16): Im Simulator blockierte
@@ -57,6 +77,8 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     private var activePlayers: [AVAudioPlayer] = []  // Currently playing sounds
     private var prepared = false
     private let speech = AVSpeechSynthesizer()
+    var side: SidePart = .right          // #341: Seite fuers Klangprotokoll
+    private(set) var isClosed = false    // #341: Training von Hand beendet, es spielt nichts mehr
 
     /// Aktiviert die Audio-Session vor jeder Wiedergabe (EXAKT wie GongPlayer!).
     /// Nur auf `audioQueue` aufrufen.
@@ -74,7 +96,7 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         audioQueue.async { [self] in activateSession() }
         print("[Sound] Audio session configured successfully")
         // Cache URLs for each cue (check .caff, .caf, .wav, .mp3, .aiff)
-        for cue in [Cue.countdownTransition, .auftakt, .ausklang] {
+        for cue in [Cue.countdownTransition, .auftakt, .ausklang, .kurz] {
             let name = cue.rawValue
             let exts = ["caff", "caf", "wav", "mp3", "aiff"]
             var found: URL? = nil
@@ -95,11 +117,13 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     }
 
     func play(_ cue: Cue) {
+        guard !isClosed else { return }
         prepare()
         guard let url = urls[cue] else {
             print("[Sound] cannot play \(cue.rawValue): URL not found")
             return
         }
+        let entry = "\(cue.rawValue)@\(side)"
         audioQueue.async { [self] in
             activateSession()  // Reaktiviere Audio-Session vor jeder Wiedergabe
             // Create NEW player for each playback (allows parallel sounds)
@@ -109,7 +133,9 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
                 p.volume = AudioTestMode.volumeFactor()
                 AudioTestMode.logVolume("ProgramSound", p.volume)
                 p.prepareToPlay()
-                p.play()
+                if p.play(), TestProbe.isActive {
+                    DispatchQueue.main.async { WorkoutSoundLog.shared.entries.append(entry) }
+                }
                 activePlayers.append(p)
                 print("[Sound] play \(cue.rawValue) (active players: \(activePlayers.count))")
             } catch {
@@ -152,6 +178,12 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.speak(text)
         }
+    }
+
+    /// #341: Beenden von Hand: alles verstummt, spaeter faellige Klaenge spielen nicht mehr.
+    func close() {
+        isClosed = true
+        stopAll()
     }
 
     func stopAll() {
@@ -359,7 +391,7 @@ extension WorkoutPhase {
         apply(.own(name: ownName))
     }
 
-    /// The 67 catalog exercises with localized names, alphabetical by localized name.
+    /// The 75 catalog exercises with localized names, alphabetical by localized name.
     static func pickerCatalog(bundle: Bundle = .main) -> [(id: String, name: String)] {
         ExerciseDatabase.catalog
             .map { (id: $0.id, name: ExerciseDatabase.displayName(exerciseId: $0.id, storedName: $0.name, bundle: bundle)) }
@@ -620,6 +652,7 @@ enum WorkoutProgramsView {
                 .accessibilityIdentifier("workout.training.close")
                 .padding(8)
             }
+            .overlay(alignment: .topLeading) { WorkoutSoundProbe() }
             #if DEBUG
             .liveHeldProbe()  // #247 AC-3: was ActivityKit haelt, nur UI-Test
             #endif
@@ -812,6 +845,7 @@ enum WorkoutProgramsView {
         /// Starts the actual workout session (called after optional countdown)
         private func beginSessionAfterCountdown() {
             guard clock == nil else { return }
+            WorkoutSoundLog.shared.entries = []
             let startedAt = Date()
             clock = WorkoutSessionClock(start: startedAt)
             phaseStart = startedAt
@@ -862,6 +896,7 @@ enum WorkoutProgramsView {
                 return
             }
             sessionEnded = true
+            if manual { sounds.close() }  // #341: auch hinter dem Anstrengungs-Blatt Ruhe
 
             setIdleTimer(false)
 
@@ -992,6 +1027,7 @@ enum WorkoutProgramsView {
         @State private var currentTime: Date = Date()
         @State private var timer: Timer?
         @State private var countdownTriggered = false  // Track countdown sound per phase
+        @State private var switchAuftaktStarted = false  // #341: Auftakt dieser Wechselzeit hat begonnen
         @State private var scheduled: [DispatchWorkItem] = []  // Cancellable scheduled sounds
         @State private var selectedExerciseId: String? = nil  // Exercise id for sheet (nil: derived from name)
         @State private var showExerciseSheet = false  // For exercise detail sheet
@@ -1158,7 +1194,7 @@ enum WorkoutProgramsView {
             }
             .onChange(of: doneTaps) { _, _ in
                 // #165: "Fertig" (Sperre prueft die Karte); nur im Wiederholungs-Arbeitsschritt
-                guard !isPaused, !finished, currentPhase.isRepsWork(in: set, part: sidePart) else { return }
+                guard !isPaused, !finished, !sounds.isClosed, currentPhase.isRepsWork(in: set, part: sidePart) else { return }
                 advancePhase()
             }
             .onChange(of: isPaused) { _, newValue in
@@ -1166,6 +1202,9 @@ enum WorkoutProgramsView {
                     cancelScheduled()  // Cancel all scheduled sounds
                     countdownTriggered = false  // Reset countdown flag
                     print("[WorkoutPrograms] ProgressRingsView: Pause detected, cancelled scheduled sounds")
+                } else if currentPhase.isWork, sidePart == .switching {  // #341: Auftakt mit der Restzeit neu planen
+                    let elapsed = Date().timeIntervalSince(phaseStart) - pausedPhaseAccum
+                    scheduleSwitchAuftakt(remaining: Double(WorkoutPhase.switchSeconds) - elapsed)
                 }
             }
             .sheet(isPresented: $showExerciseSheet) {
@@ -1306,7 +1345,7 @@ enum WorkoutProgramsView {
         private func startTimer() {
             timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
                 // Only update time if NOT paused (freeze UI during pause)
-                if !isPaused {
+                if !isPaused && !sounds.isClosed {
                     currentTime = Date()
                 }
                 checkProgress()
@@ -1319,8 +1358,8 @@ enum WorkoutProgramsView {
         }
 
         private func checkProgress() {
-            // SKIP progress check during PAUSE
-            if isPaused { return }
+            // SKIP progress check during PAUSE and after manual end (#341)
+            if isPaused || sounds.isClosed { return }
 
             let now = currentTime
             let phase = set.phases[currentPhase.phaseIndex]
@@ -1355,6 +1394,17 @@ enum WorkoutProgramsView {
             let w = DispatchWorkItem(block: action)
             scheduled.append(w)
             DispatchQueue.main.asyncAfter(deadline: .now() + max(0, delay), execute: w)
+        }
+
+        /// #341: Startsignal der zweiten Seite; hoechstens einmal je Wechselzeit, endet mit ihr.
+        private func scheduleSwitchAuftakt(remaining: TimeInterval) {
+            guard !switchAuftaktStarted,
+                  let delay = SwitchCuePlan.auftaktDelay(remaining: remaining, auftaktDuration: sounds.duration(of: .auftakt)) else { return }
+            schedule(delay) {
+                guard !isPaused else { return }
+                switchAuftaktStarted = true
+                sounds.play(.auftakt)
+            }
         }
 
         /// Returns announcement text for what's coming next after current REST phase (FOR UI DISPLAY)
@@ -1394,8 +1444,14 @@ enum WorkoutProgramsView {
 
         private func beginSide(_ part: SidePart) {
             sidePart = part
+            sounds.side = part
             phaseStart = Date()
             countdownTriggered = false
+            if part == .switching {
+                sounds.play(.kurz)
+                switchAuftaktStarted = false
+                scheduleSwitchAuftakt(remaining: Double(WorkoutPhase.switchSeconds))
+            }
             if part == .switching,
                let text = WorkoutAnnouncement.switchSidesAnnouncement(speakExerciseNames: speakExerciseNames) {
                 sounds.speak(text)
@@ -1409,6 +1465,7 @@ enum WorkoutProgramsView {
                 return
             }
             sidePart = .right
+            sounds.side = .right
             advanceExercisePhase()
         }
 
@@ -1575,6 +1632,7 @@ enum WorkoutProgramsView {
                 }
                 .frame(minHeight: 70)
             }
+            .overlay(alignment: .topLeading) { WorkoutSoundProbe() }
         }
     }
 
@@ -2202,14 +2260,22 @@ protocol StepTiming {
     func isFinished(elapsed: Double) -> Bool
 }
 
-/// Wechselzeit: 5 s, zeitbasiert, kein Ton; Seiten wie #165.
+/// #341: Planung des Startsignals in der Wechselzeit; nil, wenn es nicht mehr ganz hineinpasst.
+enum SwitchCuePlan {
+    static func auftaktDelay(remaining: TimeInterval, auftaktDuration: TimeInterval) -> TimeInterval? {
+        remaining < auftaktDuration ? nil : remaining - auftaktDuration
+    }
+}
+
+/// Wechselzeit: 5 s, zeitbasiert, kein Countdown-Ton, auch nicht am Ende der ersten von zwei Seiten (#341); sonst wie #165.
 struct SideStepTiming: StepTiming {
     let phase: WorkoutPhase
     let part: SidePart
     var stepSeconds: Int { part == .switching ? WorkoutPhase.switchSeconds : phase.stepSeconds(isWork: true) }
     var isTimeBased: Bool { part == .switching || phase.reps == nil }
     private var base: RepsStepTiming { RepsStepTiming(isRepsWork: !isTimeBased, stepSeconds: stepSeconds) }
-    func countdownBeepDue(elapsed: Double) -> Bool { part != .switching && base.countdownBeepDue(elapsed: elapsed) }
+    private var leadsToSwitch: Bool { part == .right && phase.isBothSides }
+    func countdownBeepDue(elapsed: Double) -> Bool { part != .switching && !leadsToSwitch && base.countdownBeepDue(elapsed: elapsed) }
     func isFinished(elapsed: Double) -> Bool { base.isFinished(elapsed: elapsed) }
 }
 
