@@ -391,6 +391,18 @@ test("Bauplan und program_create (#341 AC-15): erklären, wann bothSides gehört
   }
 });
 
+test("Bauplan und Werkzeuge (#341): Anleitung und Hinweis verlangen keinen Seitenwechsel", async (t) => {
+  const client = await connect(t, await migrated(t), HENNING);
+  const { tools } = await client.listTools();
+  for (const [kind, name] of [["program", "program_create"], ["exercise", "exercise_define"]] as const) {
+    const tool = tools.find((x) => x.name === name);
+    for (const [where, text] of [[`forms ${kind}`, (await call(client, "forms", { kind })).text], [name, JSON.stringify(tool)]] as const) {
+      assert.match(text, /keinen Seitenwechsel verlangen/, `${where}: Hinweis fehlt`);
+      if (kind === "exercise") assert.match(text, /beschreibt die Anleitung eine Seite/, `${where}: „eine Seite“ fehlt`);
+    }
+  }
+});
+
 // 6. forms
 
 test("forms: alle vier Arten mit Grenzen aus dem Lieferformat", async (t) => {

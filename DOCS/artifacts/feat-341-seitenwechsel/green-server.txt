@@ -1,0 +1,99 @@
+# #341 Dienst-Teil, grüne Läufe (gefiltert), 2026-12-20
+
+## npm run typecheck && npm test (server/scripts/test-local.sh, Wegwerf-Postgres)
+✔ testKetteSeitenwechselInputErzeugtDelivery (271.673458ms)
+✔ testAlteSeitenKennungenBleibenGueltig (151.788875ms)
+✔ testAlteSeitenKennungenLassenSichAktualisieren (126.291875ms)
+✔ catalog (#341 AC-12): mit seitenlosen Übungen in der Abschrift erscheinen sie statt der 16 Paar-Einträge (144.671792ms)
+✔ catalog (#341 AC-12): ohne Abschrift gilt der Katalog des Dienstes mit den seitenlosen Einträgen (340.058792ms)
+✔ catalog (#341 AC-13): ältere App ohne seitenlose Übungen sieht weiter alle 16 Paar-Einträge (152.529625ms)
+✔ catalog (#341): eigene Übungen auf links/rechts bleiben, nur eingebaute Paare entfallen (146.3485ms)
+✔ show (#341 AC-14): alte Kennung wird trotz ausgeblendeter Paare gefunden (453.667334ms)
+✔ Bauplan und program_create (#341 AC-15): erklären, wann bothSides gehört (434.9735ms)
+✔ Bauplan und Werkzeuge (#341): Anleitung und Hinweis verlangen keinen Seitenwechsel (146.980792ms)
+✔ seiten: die echte Auftragsliste hat die fünf Sätze, direkt anzulegen und ohne Hinweis auf die Lösung (0.362375ms)
+✔ seiten: ein Schritt mit bothSides ist grün, in beiden Programmformen (0.290125ms)
+✔ seiten: ein Paar links/rechts ist rot, auch in parts, neben richtigen Schritten und in item_update (0.111917ms)
+✔ seiten: bothSides fehlt, ist false oder ein Text: rot bei jeder der acht seitenlosen Übungen (0.304083ms)
+✔ seiten: eine im Lauf angelegte einseitige Übung braucht bothSides, eine beidseitige nicht (0.324917ms)
+✔ seiten: ohne angenommenes Programm rot; ohne einseitige Übung nur bei beine-po grün (0.081542ms)
+✔ seiten: nebenlaeufig hält die Obergrenze ein, behält die Reihenfolge und fährt nach einem Fehler weiter (21.838667ms)
+✔ seiten: die Schrittliste des Protokolls nennt Übung und bothSides in beiden Programmformen (0.301917ms)
+✔ seiten: die Betriebsart ist bekannt und endet ohne DATABASE_URL mit 2 (298.745ms)
+ℹ tests 1747
+ℹ pass 1747
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+exit 0
+
+## gezielt: mcp-read.test.ts, kette-workout.test.ts (vor dem Nachtrag, danach in der ganzen Suite enthalten)
+ℹ tests 62
+ℹ pass 62
+ℹ fail 0
+exit 0
+
+## Contracts/validator npm test
+ℹ tests 983
+ℹ pass 983
+ℹ fail 0
+exit 0
+
+## Scripts/test-vertrag.sh
+ok   AC-1 lieferformat.md mit den sieben Abschnitten in Reihenfolge
+ok   AC-2 Gemeinsame Begriffe: acht Zeilen, Feldnamen festgelegt, keiner doppelt
+ok   AC-3 17 Bausteine je genau einmal (7, 5, 5), Werkzeug und Schritt je Zeile, Antwort mit fünf Arten
+ok   AC-4 Beispieldateien: Form, Lieferproben S1 bis S11, je Bereich mindestens drei; Körperreise lieferbar mit Beispiel in valid/
+ok   AC-5 Test vorhanden, felder.json gültig, Rückbezug ins Dokument, Pfadfilter in server.yml
+ok   AC-7 ADR-Nachtrag mit sechs Entscheidungen, (a) bis (c), Verweis; Werkzeugzuschnitt abgelöst, A-3 entschieden
+ok   AC-8 CLAUDE.md: Vertrag mit Pfad und Regel, höchstens zwei Zeilen dazu
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed
+exit 0
+
+## Tests/release/test-wirkungstabelle.sh
+ok   Tabelle DOCS/vertrag/wirkungstabelle.md vorhanden
+ok   geprüfte Angaben: 116 (109 Pfade aus Paaren, 73 Namen aus felder.json, 116 Zeilen)
+     offen: 0
+ok   Gegenprobe Zeile fehlt: tracker.levels[].effect: keine Zeile (kommt in einem Paar vor)
+ok   Gegenprobe Testname erfunden: tracker.levels[].effect: Test „testGibtEsNichtErfunden“ gibt es nicht
+ok   Gegenprobe Feld nur in felder.json: nurImVertrag: keine Zeile im Bereich habits (steht in felder.json)
+ok   Gegenprobe offen (nicht mehr zulässig): tracker.levels[].effect: Stand „offen, Runde 7“ ist weder „belegt“ noch „Vermerk: <Grund>“ (offen ist nicht mehr zulässig)
+ok   Gegenprobe belegt ohne Variante: tracker.dailyGoal: belegt, aber keine Variante mit change.path tracker.dailyGoal (reminder.withdraw: Paar mit withdraw)
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+ALLE PRÜFUNGEN BESTANDEN
+exit 0
+
+## Modellprobe Modus seiten: Tests vor der Umsetzung (rot)
+ℹ tests 9
+ℹ pass 0
+ℹ fail 9
+
+## Scripts/modellprobe.sh seiten (lokaler Prüfdienst, zweite Fahrt nach Ergänzung der Hinweise)
+rumpf, Lauf 2: grün
+rumpf, Lauf 1: grün
+dehnen, Lauf 1: grün
+split-kniebeugen, Lauf 1: grün
+split-kniebeugen, Lauf 2: grün
+dehnen, Lauf 2: grün
+neue-uebung, Lauf 1: grün
+neue-uebung, Lauf 2: grün
+beine-po, Lauf 1: grün
+beine-po, Lauf 2: grün
+10 von 10 Läufen grün
+Ergebnis: BESTANDEN
+exit 0
+
+## Nachtrag: Hinweis zur Anleitung, Test vor der Umsetzung (rot)
+✔ testAlteSeitenKennungenLassenSichAktualisieren (79.799208ms)
+✖ Bauplan und Werkzeuge (#341): Anleitung und Hinweis verlangen keinen Seitenwechsel (59.991792ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ Bauplan und Werkzeuge (#341): Anleitung und Hinweis verlangen keinen Seitenwechsel (59.991792ms)
+
+## Tests/release/test-kettenprobe-vollstaendig.sh
+Erster Lauf ROT: „FAIL: echter Stand — Paar zusatz-s1-seitenwechsel.json fehlt in der Tabelle“, 1 Befund.
+Nach Ergänzung von DOCS/vertrag/kettenprobe-tabelle.md durch die Hauptsitzung:
+60 Paare, 40 Proben in 7 Klassen; 0 Befunde
+exit 0

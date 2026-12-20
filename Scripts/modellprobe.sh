@@ -8,6 +8,7 @@
 #   ./Scripts/modellprobe.sh app           # Modell-Lauf, danach zeigt die App im Simulator dieselben Lieferungen (ModellGewohnheitenUITests)
 #   ./Scripts/modellprobe.sh durchgang     # die sieben Sätze des Durchgangs am iPhone samt Rücknahme gegen den Prüfdienst (#328)
 #   ./Scripts/modellprobe.sh durchgang-app # die sechs Liefersätze als Modell-Lauf, danach spielt die App sie durch (DurchgangUITests)
+#   ./Scripts/modellprobe.sh seiten        # fünf Sätze zum Seitenwechsel, je zwei Läufe, höchstens drei zugleich (#341)
 #   MODELLPROBE_MODELL=sonnet MODELLPROBE_PROTOKOLL=<pfad> ./Scripts/modellprobe.sh
 #   SIMULATOR_NAME=<gerät> KETTE_ZEITGRENZE_MIN=120 ./Scripts/modellprobe.sh app   # gilt für kettenprobe.sh
 #
@@ -16,13 +17,14 @@
 # Werkzeuge selbst auf; der Hilfsteil server/test/probe/modell.ts schreibt die Aufrufe mit, bewertet sie und wiederholt einen roten
 # Satz höchstens einmal. Protokoll: DOCS/probe/protokoll-modell.md, für den Durchgang DOCS/probe/protokoll-durchgang.md; je Modus ein
 # Abschnitt, die anderen bleiben stehen. Der Durchgang erinnert 55 Minuten nach Beginn und bricht ab, wenn das nach 23:30 Uhr läge.
-# Kein Gerät, kein Betrieb, keine Secrets; dienst, gegenprobe und durchgang ohne Simulator, Bau und rechnerweite Sperren.
+# seiten: je Lauf ein eigenes Prüfkonto, keine Wiederholung bei Rot, Protokoll DOCS/probe/protokoll-seitenwechsel.md.
+# Kein Gerät, kein Betrieb, keine Secrets; dienst, gegenprobe, durchgang und seiten ohne Simulator, Bau und rechnerweite Sperren.
 # app und durchgang-app übergeben an Scripts/kettenprobe.sh mit dem Modell-Lauf als KETTE_VORLAUF (Abschnitt „vorlauf“ bzw. „durchgang-vorlauf“). Prüfdienst, Sperren,
 # Zeitgrenze, Aufräumen und Exit-Code kommen von dort; KETTE_GEGENPROBE ist hier nicht erlaubt.
 # Stand: Code-SHA von HEAD und Code-Stand von server/ gehen per MODELLPROBE_STAND_CODE / MODELLPROBE_STAND_SERVER an den Hilfsteil;
-# weicht der Arbeitsstand ab (ohne .claude/ und die beiden Protokolle), steht „ungesicherte Änderungen“ dahinter.
+# weicht der Arbeitsstand ab (ohne .claude/ und die Protokolle), steht „ungesicherte Änderungen“ dahinter.
 #
-# Exit 0: dienst und durchgang alle Sätze grün oder grün im zweiten Lauf, gegenprobe bestanden. 1: sonst (siehe Protokoll). 2: Abbruch oder Aufbau.
+# Exit 0: dienst und durchgang alle Sätze grün oder grün im zweiten Lauf, gegenprobe bestanden, seiten alle zehn Läufe grün. 1: sonst (siehe Protokoll). 2: Abbruch oder Aufbau.
 #      app und durchgang-app: Exit-Code von kettenprobe.sh.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
@@ -30,14 +32,14 @@ ROOT="$(pwd)"
 
 MODUS="${1:-dienst}"
 LISTE="$ROOT/DOCS/probe/auftragsliste.md"
-AUFRUF="Aufruf: $0 [dienst|gegenprobe|app|durchgang|durchgang-app]"
-case "$MODUS" in durchgang*) VORGABE=DOCS/probe/protokoll-durchgang.md ;; *) VORGABE=DOCS/probe/protokoll-modell.md ;; esac
+AUFRUF="Aufruf: $0 [dienst|gegenprobe|app|durchgang|durchgang-app|seiten]"
+case "$MODUS" in durchgang*) VORGABE=DOCS/probe/protokoll-durchgang.md ;; seiten) VORGABE=DOCS/probe/protokoll-seitenwechsel.md ;; *) VORGABE=DOCS/probe/protokoll-modell.md ;; esac
 PROTOKOLL="${MODELLPROBE_PROTOKOLL:-$VORGABE}"
 case "$PROTOKOLL" in /*) ;; *) PROTOKOLL="$ROOT/$PROTOKOLL" ;; esac
 
 if [ $# -gt 1 ]; then echo "$AUFRUF" >&2; exit 2; fi
 case "$MODUS" in
-  dienst|gegenprobe|durchgang) ;;
+  dienst|gegenprobe|durchgang|seiten) ;;
   app|durchgang-app)
     if [ "${KETTE_GEGENPROBE:-0}" != 0 ]; then
       echo "Abbruch: KETTE_GEGENPROBE gilt nicht für den Modus $MODUS (ist „${KETTE_GEGENPROBE}“)" >&2; exit 2
@@ -62,7 +64,8 @@ stand() {
   local sha
   sha="$1"
   if [ -n "$(git status --porcelain -- "$2" ':(exclude).claude' \
-    ':(exclude)DOCS/probe/protokoll-modell.md' ':(exclude)DOCS/probe/protokoll-durchgang.md' 2>/dev/null)" ]; then
+    ':(exclude)DOCS/probe/protokoll-modell.md' ':(exclude)DOCS/probe/protokoll-durchgang.md' \
+    ':(exclude)DOCS/probe/protokoll-seitenwechsel.md' 2>/dev/null)" ]; then
     sha="$sha (ungesicherte Änderungen)"
   fi
   printf '%s' "$sha"

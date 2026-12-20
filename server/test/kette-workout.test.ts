@@ -87,6 +87,17 @@ test("testAlteSeitenKennungenBleibenGueltig", async (t) => {
   for (const id of ids) assert.equal(JSON.parse((await call(client, "show", { id })).text).item.id, id);
 });
 
+// #341 AC-14: auch item_update nimmt ein Programm mit alten Kennungen an.
+test("testAlteSeitenKennungenLassenSichAktualisieren", async (t) => {
+  const pool = await migrated(t);
+  const steps = ["links", "rechts"].map((seite) => ({ exerciseId: `builtin.seitliche-planke-${seite}`, workSeconds: 30, restSeconds: 10 }));
+  const fields = { name: "Planke alt", symbol: "💪", rounds: 1, steps };
+  const first = await accepted(t, pool, TOOL, { ...fields, why: "Bestand" });
+  const updated = await accepted(t, pool, "item_update", { itemId: first.itemId, basedOnRevision: 1, why: "Mehr Runden", fields: { ...fields, rounds: 2 } });
+  const item = ((await storedDoc(pool, updated.deliveryId)).items as Doc[])[0];
+  assert.deepEqual([item.revision, item.rounds, item.steps], [2, 2, steps]);
+});
+
 // ---------- 2. Varianten: jede wird angenommen und ergibt ihr delivery ----------
 
 async function variantsChain(t: T, file: string, names: string[], tool = TOOL): Promise<void> {

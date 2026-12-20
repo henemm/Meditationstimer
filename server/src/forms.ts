@@ -67,9 +67,16 @@ export type FormKind = "exercise" | "program" | "breath" | "reminder" | "challen
 export const FORM_KINDS: [FormKind, ...FormKind[]] = ["exercise", "program", "breath", "reminder", "challenge", "tracker", "withdrawal"];
 
 const ASSIGNED = ["kind", "itemId", "revision"];
+// #341: gleicher Wortlaut im Bauplan (forms) und in der Schrittbeschreibung der Werkzeuge (mcp.ts).
+export const BOTH_SIDES_HELP = "Einseitige Übungen (eine Körperseite nach der anderen) als einen Schritt mit bothSides: true liefern, nie als zwei Schritte links und rechts; "
+  + "workSeconds und reps gelten je Seite, den Wechsel von 5 s macht die App selbst; "
+  + "deshalb in Anleitung und Hinweis keinen Seitenwechsel verlangen (nicht „nach der Hälfte die Seite wechseln“)";
+export const ONE_SIDE_HELP = "Bei einer einseitigen Übung beschreibt die Anleitung eine Seite; Anleitung und Hinweise dürfen keinen Seitenwechsel verlangen "
+  + "(nicht „nach der Hälfte die Seite wechseln“), den macht die App über bothSides: true im Programm";
 const NOTES: Record<FormKind, string> = {
-  exercise: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst.",
-  program: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Schritte verweisen auf Übungen per Kennung (exerciseId).",
+  exercise: `Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. ${ONE_SIDE_HELP}.`,
+  program: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Schritte verweisen auf Übungen per Kennung (exerciseId). "
+    + `${BOTH_SIDES_HELP}.`,
   breath: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst.",
   reminder: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Uhrzeit hh:mm in Ortszeit des Geräts; weekdays aus monday bis sunday, ohne Doppelte; "
     + "lookbackHours 1 bis 24; message gern als Wenn-dann-Satz; target: {type: meditation | breath | workout | card, itemId} öffnet genau diesen Inhalt "

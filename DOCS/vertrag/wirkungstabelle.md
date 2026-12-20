@@ -49,8 +49,9 @@ Stand: `belegt` oder `Vermerk: <Grund>` (#229 Runde 7; `offen` ist nicht mehr zu
 | `program.steps[].exerciseId` | Übung im Training | `testUebungsnameWirktImTraining` | belegt |
 | `program.steps[].workSeconds` | Arbeitszeit des Schritts | `testArbeitszeitWirkt` | belegt |
 | `program.steps[].restSeconds` | Pause nach dem Schritt | `testPauseWirkt` | belegt |
+| `program.steps[].reps` | Wiederholungen mit Ende auf „Fertig“, je Seite (`zusatz-s1-seitenwechsel.json`, #341) | `testSeitenloseUebungenLaufenMitZweiSeiten`, `testSeitenwechselLieferprobeMitKlang` | belegt |
 | `program.steps[].hint` | Hinweis im Training | `testHinweisWirktImTraining` | belegt |
-| `program.steps[].bothSides` | Seitenwechsel im Training | `testSeitenwechselWirktImTraining`, `testSeitenAusGleichtOhneAngabe` | belegt |
+| `program.steps[].bothSides` | Seitenwechsel im Training, mit Klang am Wechsel (`zusatz-s1-seitenwechsel.json`, #341) | `testSeitenwechselWirktImTraining`, `testSeitenAusGleichtOhneAngabe`, `testSeitenloseUebungenLaufenMitZweiSeiten`, `testSeitenwechselLieferprobeMitKlang` | belegt |
 | `program.parts` | Reihenfolge der Teile | `testReihenfolgeDerTeileWirktImInfoBlatt` | belegt |
 | `program.parts[].name` | Name des Teils in der Rundenzeile | `testTeilNameUndRundenWirkenInDerRundenzeile` | belegt |
 | `program.parts[].rounds` | Runden des Teils in der Rundenzeile | `testTeilNameUndRundenWirkenInDerRundenzeile`, `testTeilRundenRollenAus` | belegt |

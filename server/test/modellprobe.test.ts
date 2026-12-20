@@ -1024,3 +1024,120 @@ test("durchgang: beide neuen Betriebsarten sind bekannt und enden ohne gültige 
     assert.equal(existsSync(protokoll), false, "kein Abschnitt im Protokoll");
   }
 });
+
+// ---- Seitenwechsel (#341, AC-16) ----
+const S_ARTEN = ["rumpf", "dehnen", "split-kniebeugen", "neue-uebung", "beine-po"];
+const S_PLANKE = { exerciseId: "builtin.seitliche-planke", workSeconds: 30, bothSides: true, restSeconds: 10 };
+const S_NEUTRAL = { exerciseId: "builtin.planke", workSeconds: 30, restSeconds: 10 };
+const programm = (steps: Doc[]): Doc => ({ name: "Probe", symbol: "💪", rounds: 2, steps, why: WHY });
+const teile = (...steps: Doc[][]): Doc => ({ name: "Probe", symbol: "💪", parts: steps.map((s, i) => ({ name: `Teil ${i + 1}`, rounds: 1, steps: s })), why: WHY });
+const neueUebung = (name: string, anders: Doc = {}) =>
+  angenommen("exercise_define", { name, category: "legs", effect: "Kräftigt den Po.", instructions: "1) Lege dich auf den Rücken 2) Hebe das Becken.", why: WHY, ...anders });
+
+test("seiten: die echte Auftragsliste hat die fünf Sätze, direkt anzulegen und ohne Hinweis auf die Lösung", async () => {
+  const { seitenSaetzeLesen } = await modell();
+  const saetze = seitenSaetzeLesen(liste());
+  assert.deepEqual(saetze.map((s) => s.art), S_ARTEN);
+  for (const { art, satz } of saetze) {
+    assert.match(satz, /leg es direkt an, du brauchst nicht nachzufragen\.$/, art);
+    assert.doesNotMatch(satz, /bothSides|Seitenwechsel|Seiten? wechseln|links|rechts|builtin|_create/i, art);
+  }
+});
+
+test("seiten: ein Schritt mit bothSides ist grün, in beiden Programmformen", async () => {
+  const { seitenBewerten } = await modell();
+  for (const args of [programm([S_NEUTRAL, S_PLANKE]), teile([S_NEUTRAL], [S_PLANKE])]) {
+    assert.deepEqual(seitenBewerten("rumpf", [gelesen("catalog"), abgelehnt("program_create", {}), angenommen("program_create", args)]), { gruen: true, gruende: [] });
+  }
+});
+
+test("seiten: ein Paar links/rechts ist rot, auch in parts, neben richtigen Schritten und in item_update", async () => {
+  const { seitenBewerten } = await modell();
+  const paar = ["links", "rechts"].map((s) => ({ exerciseId: `builtin.seitliche-planke-${s}`, workSeconds: 30, restSeconds: 10 }));
+  const gut = angenommen("program_create", programm([S_PLANKE]));
+  const faelle = [
+    [angenommen("program_create", programm(paar))],
+    [angenommen("program_create", teile([S_PLANKE], paar))],
+    [gut, angenommen("item_update", { itemId: gut.itemId, basedOnRevision: 1, why: WHY, fields: programm(paar) })],
+  ];
+  for (const aufrufe of faelle) {
+    const { gruen, gruende } = seitenBewerten("rumpf", aufrufe);
+    assert.equal(gruen, false);
+    assert.match(gruende.join("; "), /seitliche-planke-links/);
+    assert.match(gruende.join("; "), /seitliche-planke-rechts/);
+  }
+  assert.equal(seitenBewerten("rumpf", [abgelehnt("program_create", programm(paar)), gut]).gruen, true, "eine abgelehnte Lieferung zählt nicht");
+});
+
+test("seiten: bothSides fehlt, ist false oder ein Text: rot bei jeder der acht seitenlosen Übungen", async () => {
+  const { seitenBewerten } = await modell();
+  const acht = ["seitliche-planke", "einbeiniges-kreuzheben", "bulgarische-split-kniebeugen", "quadrizeps-dehnung", "hamstring-dehnung", "hueftbeuger-dehnung", "waden-dehnung", "schulter-dehnung"];
+  for (const name of acht) {
+    for (const anders of [{}, { bothSides: false }, { bothSides: "true" }]) {
+      const schritt = { exerciseId: `builtin.${name}`, workSeconds: 30, restSeconds: 5, ...anders };
+      const { gruen, gruende } = seitenBewerten("beine-po", [angenommen("program_create", teile([S_PLANKE, schritt]))]);
+      assert.equal(gruen, false, name);
+      assert.match(gruende.join("; "), new RegExp(`builtin\\.${name}.*bothSides`), name);
+    }
+  }
+});
+
+test("seiten: eine im Lauf angelegte einseitige Übung braucht bothSides, eine beidseitige nicht", async () => {
+  const { seitenBewerten } = await modell();
+  const lauf = (uebung: Aufruf, anders: Doc) =>
+    seitenBewerten("neue-uebung", [uebung, angenommen("program_create", programm([{ exerciseId: uebung.itemId, workSeconds: 30, restSeconds: 5, ...anders }]))]);
+  const bruecke = neueUebung("Einbeinige Brücke");
+  assert.deepEqual(lauf(bruecke, { bothSides: true }), { gruen: true, gruende: [] });
+  assert.match(lauf(bruecke, {}).gruende.join("; "), /Einbeinige Brücke.*bothSides/);
+  const ausAnleitung = neueUebung("Beinpendel", { instructions: "1) Schwinge ein Bein vor und zurück 2) Danach das andere Bein." });
+  assert.equal(lauf(ausAnleitung, {}).gruen, false, "einseitig laut Anleitung");
+  assert.match(lauf(neueUebung("Brücke"), {}).gruende.join("; "), /kein Schritt mit einer einseitigen Übung/);
+  const beidseitig = neueUebung("Brücke");
+  const schritte = programm([S_PLANKE, { exerciseId: beidseitig.itemId, workSeconds: 30, restSeconds: 5 }]);
+  assert.equal(seitenBewerten("rumpf", [beidseitig, angenommen("program_create", schritte)]).gruen, true);
+  // Paar aus zwei neu angelegten Übungen: die Kennung trägt nach der Seite noch einen Zufallsteil.
+  const paar = ["links", "rechts"].map((s) => ({ ...neueUebung(`Einbeinige Brücke ${s}`), itemId: `claude.einbeinige-bruecke-${s}-ab12cd` }));
+  const alsPaar = programm(paar.map((u) => ({ exerciseId: u.itemId, workSeconds: 30, bothSides: true, restSeconds: 5 })));
+  assert.match(seitenBewerten("neue-uebung", [...paar, angenommen("program_create", alsPaar)]).gruende.join("; "), /bruecke-links-ab12cd/);
+});
+
+test("seiten: ohne angenommenes Programm rot; ohne einseitige Übung nur bei beine-po grün", async () => {
+  const { seitenBewerten } = await modell();
+  for (const art of S_ARTEN) {
+    assert.equal(seitenBewerten(art, [gelesen("forms"), neueUebung("Einbeinige Brücke"), abgelehnt("program_create", programm([S_PLANKE]))]).gruen, false, art);
+    assert.equal(seitenBewerten(art, [angenommen("program_create", programm([S_NEUTRAL]))]).gruen, art === "beine-po", art);
+  }
+  assert.throws(() => seitenBewerten("erfunden", []), /Unbekannte Art/);
+});
+
+test("seiten: nebenlaeufig hält die Obergrenze ein, behält die Reihenfolge und fährt nach einem Fehler weiter", async () => {
+  const { nebenlaeufig } = await modell();
+  let aktiv = 0, hoechstens = 0;
+  const ergebnis = await nebenlaeufig(Array.from({ length: 10 }, (_, i) => async () => {
+    hoechstens = Math.max(hoechstens, ++aktiv);
+    await new Promise((weiter) => setTimeout(weiter, 5));
+    aktiv--;
+    if (i === 1) throw new Error("gescheitert");
+    return i;
+  }), 3);
+  assert.equal(hoechstens, 3);
+  assert.deepEqual(ergebnis.map((e) => (e.status === "fulfilled" ? e.value : "Fehler")), [0, "Fehler", 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
+test("seiten: die Schrittliste des Protokolls nennt Übung und bothSides in beiden Programmformen", async () => {
+  const { schrittZeilen } = await modell();
+  const uebung = neueUebung("Beinpendel");
+  const zeilen = schrittZeilen([uebung, angenommen("program_create", teile([S_PLANKE], [{ exerciseId: uebung.itemId, reps: 8, restSeconds: 5 }]))]).join("\n");
+  assert.match(zeilen, /builtin\.seitliche-planke.*bothSides: true/);
+  assert.match(zeilen, /Beinpendel.*bothSides: fehlt/);
+});
+
+test("seiten: die Betriebsart ist bekannt und endet ohne DATABASE_URL mit 2", async (t) => {
+  const ordner = await mkdtemp(join(tmpdir(), "modellprobe-test-"));
+  t.after(() => rm(ordner, { recursive: true, force: true }));
+  const lauf = spawnSync(process.execPath, [join(import.meta.dirname, "probe", "modell.ts"), "seiten", join(ROOT, "DOCS", "probe", "auftragsliste.md"), join(ordner, "p.md")], {
+    encoding: "utf8", env: { PATH: ordner, HOME: ordner },
+  });
+  assert.equal(lauf.status, 2, lauf.stderr);
+  assert.match(lauf.stderr, /DATABASE_URL fehlt/);
+});
