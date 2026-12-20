@@ -70,6 +70,23 @@ test("testKetteHuefteOeffnenInputErzeugtDelivery", async (t) => {
   await chainOf(t, TOOL, HUEFTE_FILE);
 });
 
+// #341 AC-1: einseitige Übungen ohne Seite im Namen, ein Schritt mit bothSides.
+test("testKetteSeitenwechselInputErzeugtDelivery", async (t) => {
+  await chainOf(t, TOOL, "zusatz-s1-seitenwechsel.json");
+});
+// #341 AC-14: die alten Kennungen der Paare bleiben lieferbar, änderbar und lesbar.
+test("testAlteSeitenKennungenBleibenGueltig", async (t) => {
+  const pool = await migrated(t);
+  const client = await connect(t, pool, HENNING);
+  const ids = ["builtin.seitliche-planke-links", "builtin.seitliche-planke-rechts"];
+  const steps = ids.map((exerciseId) => ({ exerciseId, workSeconds: 30, restSeconds: 10 }));
+  const { text, isError } = await call(client, TOOL, { name: "Planke alt", symbol: "💪", rounds: 1, steps, why: "Bestand" });
+  assert.equal(isError, false, text);
+  const doc = await storedDoc(pool, JSON.parse(text).deliveryId);
+  assert.deepEqual((doc.items as Doc[])[0].steps, steps);
+  for (const id of ids) assert.equal(JSON.parse((await call(client, "show", { id })).text).item.id, id);
+});
+
 // ---------- 2. Varianten: jede wird angenommen und ergibt ihr delivery ----------
 
 async function variantsChain(t: T, file: string, names: string[], tool = TOOL): Promise<void> {

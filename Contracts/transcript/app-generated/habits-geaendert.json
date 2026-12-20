@@ -403,6 +403,54 @@
       "id": "builtin.schulter-dehnung-rechts",
       "name": "Schulter-Dehnung rechts",
       "origin": "builtin"
+    },
+    {
+      "category": "core",
+      "id": "builtin.seitliche-planke",
+      "name": "Seitliche Planke",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.einbeiniges-kreuzheben",
+      "name": "Einbeiniges Kreuzheben",
+      "origin": "builtin"
+    },
+    {
+      "category": "legs",
+      "id": "builtin.bulgarische-split-kniebeugen",
+      "name": "Bulgarische Split-Kniebeugen",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.quadrizeps-dehnung",
+      "name": "Quadrizeps-Dehnung",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.hamstring-dehnung",
+      "name": "Hamstring-Dehnung",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.hueftbeuger-dehnung",
+      "name": "Hüftbeuger-Dehnung",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.waden-dehnung",
+      "name": "Waden-Dehnung",
+      "origin": "builtin"
+    },
+    {
+      "category": "stretching",
+      "id": "builtin.schulter-dehnung",
+      "name": "Schulter-Dehnung",
+      "origin": "builtin"
     }
   ],
   "generatedAt": "2026-12-09T08:00:00Z",

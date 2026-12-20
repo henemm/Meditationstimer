@@ -323,7 +323,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
     // MARK: - AC-7
 
     /// Verhalten (#149): Eine gelieferte Uebung steht im Menue "Name" nur mit ihrem Namen, ohne "von Claude";
-    /// die 67 Katalogoptionen bleiben.
+    /// die 75 Katalogoptionen bleiben.
     func testGelieferteUebungStehtImAuswahlmenue() throws {
         let names = makeNames()
         openMenuWithNewStep(delivery: delivery(names, program: true), program: names.program)
@@ -333,7 +333,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
         assertNoClaudeHint("Uebungsauswahl")
         let all = collectAllOptionIds()
         let catalogIds = all.ids.filter { !$0.contains(".claude.") }
-        XCTAssertEqual(catalogIds.count, 67, "Katalogoptionen muessen weiter vorhanden sein (gefunden: \(catalogIds.count))")
+        XCTAssertEqual(catalogIds.count, 75, "Katalogoptionen muessen weiter vorhanden sein (gefunden: \(catalogIds.count))")
         XCTAssertTrue(all.ids.contains(names.optionId), "Gelieferte Option beim Durchsuchen nicht gefunden")
         XCTAssertTrue(all.sawOwn, "'Eigene Übung…' fehlt")
     }
@@ -437,12 +437,12 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
 
     // MARK: - AC-13
 
-    /// Verhalten: Ohne Lieferung zeigt das Menue genau 67 Katalogoptionen und keine claude.*-Eintraege (Bestandsverhalten).
+    /// Verhalten: Ohne Lieferung zeigt das Menue genau 75 Katalogoptionen und keine claude.*-Eintraege (Bestandsverhalten).
     func testOhneLieferungNurKatalogUebungen() throws {
         openMenuWithNewStep(delivery: nil, program: "Core Circuit")
         XCTAssertTrue(anyOption().waitForExistence(timeout: 10), "Menue nicht geoeffnet (keine Option sichtbar)")
         let all = collectAllOptionIds()
-        XCTAssertEqual(all.ids.count, 67, "Genau 67 Optionen erwartet (gefunden: \(all.ids.count))")
+        XCTAssertEqual(all.ids.count, 75, "Genau 75 Optionen erwartet (gefunden: \(all.ids.count))")
         XCTAssertFalse(all.ids.contains { $0.contains(".claude.") }, "claude.*-Option ohne Lieferung")
         XCTAssertTrue(all.sawOwn, "'Eigene Übung…' fehlt")
     }

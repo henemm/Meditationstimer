@@ -465,6 +465,54 @@
     },
     {
       "category" : "core",
+      "id" : "builtin.seitliche-planke",
+      "name" : "Seitliche Planke",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "legs",
+      "id" : "builtin.einbeiniges-kreuzheben",
+      "name" : "Einbeiniges Kreuzheben",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "legs",
+      "id" : "builtin.bulgarische-split-kniebeugen",
+      "name" : "Bulgarische Split-Kniebeugen",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "stretching",
+      "id" : "builtin.quadrizeps-dehnung",
+      "name" : "Quadrizeps-Dehnung",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "stretching",
+      "id" : "builtin.hamstring-dehnung",
+      "name" : "Hamstring-Dehnung",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "stretching",
+      "id" : "builtin.hueftbeuger-dehnung",
+      "name" : "Hüftbeuger-Dehnung",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "stretching",
+      "id" : "builtin.waden-dehnung",
+      "name" : "Waden-Dehnung",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "stretching",
+      "id" : "builtin.schulter-dehnung",
+      "name" : "Schulter-Dehnung",
+      "origin" : "builtin"
+    },
+    {
+      "category" : "core",
       "deliveredAt" : "2026-11-12T18:00:00Z",
       "effect" : "Stärkt Rücken und Rumpf.",
       "id" : "claude.vierfuessler-diagonal-x3f9k2",

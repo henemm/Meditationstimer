@@ -93,14 +93,14 @@ final class ClaudeUebungsauswahlTests: XCTestCase {
         let defaults = makeDefaults()
         try seed(defaults, [stored("claude.adler-stand", name: "Adler-Stand")])
         let catalog = WorkoutPhase.pickerCatalog(bundle: de)
-        XCTAssertEqual(catalog.count, 67)
+        XCTAssertEqual(catalog.count, 75)
         XCTAssertFalse(catalog.contains { $0.id.hasPrefix("claude.") })
         XCTAssertEqual(WorkoutPhase.newDefault(bundle: de).exerciseId, catalog.first?.id)
     }
 
     // MARK: - AC-3
 
-    /// Verhalten: Eine gelieferte Uebung steht alphabetisch zwischen ihren Katalognachbarn, Gesamtzahl 67 + N.
+    /// Verhalten: Eine gelieferte Uebung steht alphabetisch zwischen ihren Katalognachbarn, Gesamtzahl 75 + N.
     func testOptionsInterleaveDeliveredAlphabetically() throws {
         let de = try langBundle("de")
         let catalog = WorkoutPhase.pickerCatalog(bundle: de)
@@ -126,7 +126,7 @@ final class ClaudeUebungsauswahlTests: XCTestCase {
         XCTAssertEqual(claude.label, "Adler-Stand")
         XCTAssertTrue(claude.isClaude)
         let catalogOptions = options.filter { !$0.isClaude }
-        XCTAssertEqual(catalogOptions.count, 67)
+        XCTAssertEqual(catalogOptions.count, 75)
         XCTAssertEqual(catalogOptions.map(\.label).sorted(), catalog.map(\.name).sorted())
 
         let en = try langBundle("en")

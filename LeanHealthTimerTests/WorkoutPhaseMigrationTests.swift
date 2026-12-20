@@ -356,18 +356,25 @@ final class WorkoutPhaseMigrationTests: XCTestCase {
         XCTAssertEqual(fresh.name, "Archer-Liegestütze")
     }
 
+    /// #341 AC-17: Die Auswahl des Schrittdialogs enthaelt die seitenlosen Uebungen, sonst stuende dort "Eigene Übung…".
+    func test_pickerCatalog_containsSidelessExercises() throws {
+        let options = WorkoutPhase.pickerCatalog(bundle: try langBundle("de"))
+        XCTAssertEqual(options.first { $0.id == "builtin.seitliche-planke" }?.name, "Seitliche Planke")
+        XCTAssertEqual(options.first { $0.id == "builtin.schulter-dehnung" }?.name, "Schulter-Dehnung")
+    }
+
     // MARK: - AC-22 (Anzahl)
 
-    /// AC-22: Given der Katalog als Quelle der Auswahl, When die deutschen Namen gebildet werden, Then 67 Einträge
-    /// mit 67 verschiedenen, nicht leeren Namen; der alphabetisch erste ist der Standardname neuer Schritte.
-    /// „Eigene Übung…" und die 67 Optionen in der Oberfläche prüft `test_exercisePicker_showsOnlyCatalogNames_german`.
-    func test_pickerCatalog_has67DistinctLocalizedNames() throws {
+    /// AC-22: Given der Katalog als Quelle der Auswahl, When die deutschen Namen gebildet werden, Then 75 Einträge
+    /// mit 75 verschiedenen, nicht leeren Namen; der alphabetisch erste ist der Standardname neuer Schritte.
+    /// „Eigene Übung…" und die 75 Optionen in der Oberfläche prüft `test_exercisePicker_showsOnlyCatalogNames_german`.
+    func test_pickerCatalog_has75DistinctLocalizedNames() throws {
         let de = try langBundle("de")
         let catalog = ExerciseDatabase.catalog
-        XCTAssertEqual(catalog.count, 67, "Auswahl muss alle 67 Katalogübungen anbieten")
+        XCTAssertEqual(catalog.count, 75, "Auswahl muss alle 75 Katalogübungen anbieten")
         let names = catalog.map { ExerciseDatabase.displayName(exerciseId: $0.id, storedName: "", bundle: de) }
         XCTAssertFalse(names.contains(""), "Katalogübung ohne deutschen Namen")
-        XCTAssertEqual(Set(names).count, 67, "Deutsche Namen in der Auswahl nicht eindeutig")
+        XCTAssertEqual(Set(names).count, 75, "Deutsche Namen in der Auswahl nicht eindeutig")
         let first = names.sorted { $0.localizedCompare($1) == .orderedAscending }.first
         XCTAssertEqual(WorkoutPhase.newDefault(bundle: de).name, first,
                        "Standardname neuer Schritte muss der alphabetisch erste Auswahleintrag sein")

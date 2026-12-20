@@ -190,7 +190,7 @@ test("catalog ohne Abschrift: eingebaute Übungen mit Kategorie und Hinweis, Pro
   const client = await connect(t, await migrated(t), HENNING);
   const doc = await json(client, "catalog", { kind: "exercise" });
   assert.equal(doc.kind, "exercise");
-  assert.equal(doc.items.length, (await catalogFile()).length);
+  assert.equal(doc.items.length, (await catalogFile()).length - 16, "die 16 Paar-Einträge entfallen (#341)");
   for (const item of doc.items) {
     assert.equal(item.origin, "builtin");
     assert.equal(typeof item.category, "string");
@@ -316,6 +316,79 @@ test("show: unbekannte Kennung wird abgelehnt und verweist auf catalog", async (
   const { text, isError } = await call(client, "show", { id: "claude.gibt-es-nicht" });
   assert.equal(isError, true);
   assert.match(text, /catalog/);
+});
+
+// 5b. Seitenlose Übungen (#341)
+
+const SIDELESS = ["seitliche-planke", "einbeiniges-kreuzheben", "bulgarische-split-kniebeugen", "quadrizeps-dehnung",
+  "hamstring-dehnung", "hueftbeuger-dehnung", "waden-dehnung", "schulter-dehnung"].map((n) => `builtin.${n}`);
+const PAIRS = SIDELESS.flatMap((id) => [`${id}-links`, `${id}-rechts`]);
+const golden = async (): Promise<Doc> => {
+  const doc = await read("Contracts", "transcript", "app-generated", "empty.json");
+  return { ...doc, generatedAt: new Date().toISOString() };
+};
+const exerciseIds = async (client: Awaited<ReturnType<typeof connect>>, args: Doc = {}): Promise<string[]> =>
+  (await json(client, "catalog", { kind: "exercise", ...args })).items.map((i: Doc) => i.id);
+const sided = (ids: string[]) => ids.filter((id) => PAIRS.includes(id)).sort();
+const sideless = (ids: string[]) => ids.filter((id) => SIDELESS.includes(id)).sort();
+
+test("catalog (#341 AC-12): mit seitenlosen Übungen in der Abschrift erscheinen sie statt der 16 Paar-Einträge", async (t) => {
+  const pool = await migrated(t);
+  await putTranscript(pool, HENNING, await golden());
+  const client = await connect(t, pool, HENNING);
+  const ids = await exerciseIds(client);
+  assert.deepEqual(sideless(ids), [...SIDELESS].sort());
+  assert.deepEqual(sided(ids), []);
+  assert.deepEqual(await exerciseIds(client, { query: "seitliche planke" }), ["builtin.seitliche-planke"]);
+  assert.deepEqual(await exerciseIds(client, { query: "waden dehnung links" }), [], "Suche nach der Seite findet kein Paar");
+});
+
+test("catalog (#341 AC-12): ohne Abschrift gilt der Katalog des Dienstes mit den seitenlosen Einträgen", async (t) => {
+  const ids = await exerciseIds(await connect(t, await migrated(t), HENNING));
+  assert.deepEqual(sideless(ids), [...SIDELESS].sort());
+  assert.deepEqual(sided(ids), []);
+});
+
+test("catalog (#341 AC-13): ältere App ohne seitenlose Übungen sieht weiter alle 16 Paar-Einträge", async (t) => {
+  const pool = await migrated(t);
+  const doc = await golden();
+  doc.exercises = doc.exercises.filter((e: Doc) => !SIDELESS.includes(e.id));
+  await putTranscript(pool, HENNING, doc);
+  const ids = await exerciseIds(await connect(t, pool, HENNING));
+  assert.deepEqual(sided(ids), [...PAIRS].sort());
+  assert.deepEqual(sideless(ids), []);
+});
+
+test("catalog (#341): eigene Übungen auf links/rechts bleiben, nur eingebaute Paare entfallen", async (t) => {
+  const pool = await migrated(t);
+  const doc = await golden();
+  const category = doc.exercises[0].category;
+  for (const name of ["Dehnung", "Dehnung links", "Dehnung rechts"]) {
+    doc.exercises.push({ id: `own.${name.toLowerCase().replace(" ", "-")}`, name, category, origin: "own" });
+  }
+  await putTranscript(pool, HENNING, doc);
+  const own = await exerciseIds(await connect(t, pool, HENNING), { origin: "own" });
+  assert.deepEqual(own.sort(), ["own.dehnung", "own.dehnung-links", "own.dehnung-rechts"]);
+});
+
+test("show (#341 AC-14): alte Kennung wird trotz ausgeblendeter Paare gefunden", async (t) => {
+  const pool = await migrated(t);
+  await putTranscript(pool, HENNING, await golden());
+  const doc = await json(await connect(t, pool, HENNING), "show", { id: "builtin.seitliche-planke-links" });
+  assert.equal(doc.item.id, "builtin.seitliche-planke-links");
+});
+
+test("Bauplan und program_create (#341 AC-15): erklären, wann bothSides gehört", async (t) => {
+  const client = await connect(t, await migrated(t), HENNING);
+  const forms = (await call(client, "forms", { kind: "program" })).text;
+  const tool = (await client.listTools()).tools.find((x) => x.name === "program_create");
+  for (const [where, text] of [["forms", forms], ["program_create", JSON.stringify(tool)]] as const) {
+    assert.match(text, /[Ee]inseitige Übungen/, `${where}: einseitige Übungen fehlen`);
+    assert.match(text, /bothSides: true/, `${where}: bothSides: true fehlt`);
+    assert.match(text, /nie als zwei Schritte/, `${where}: „nie als zwei Schritte“ fehlt`);
+    assert.match(text, /je Seite/, `${where}: „je Seite“ fehlt`);
+    assert.match(text, /Wechsel von 5 s macht die App/, `${where}: Wechsel durch die App fehlt`);
+  }
 });
 
 // 6. forms

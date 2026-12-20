@@ -151,13 +151,13 @@ final class ExerciseCatalogTests: XCTestCase {
     // MARK: - AC-1
 
     /// AC-1: Given die Vertrags-JSON, When sie mit dem Katalog verglichen wird,
-    /// Then gleiche Anzahl, Reihenfolge, Kennung, Name und Kategorie (Endstand 67).
+    /// Then gleiche Anzahl, Reihenfolge, Kennung, Name und Kategorie (Endstand 75).
     func test_catalog_matchesBuiltinExercisesJson() throws {
         let json = try loadJson()
         let catalog = ExerciseDatabase.catalog
         XCTAssertGreaterThanOrEqual(json.exercises.count, 43, "JSON-Vertrag zu klein gelesen")
-        XCTAssertEqual(json.exercises.count, 67, "Endstand: JSON hat 67 Einträge")
-        XCTAssertEqual(catalog.count, 67, "Endstand: Katalog hat 67 Einträge")
+        XCTAssertEqual(json.exercises.count, 75, "Endstand: JSON hat 75 Einträge")
+        XCTAssertEqual(catalog.count, 75, "Endstand: Katalog hat 75 Einträge")
         XCTAssertEqual(catalog.count, json.exercises.count)
         for (index, entry) in json.exercises.enumerated() where index < catalog.count {
             XCTAssertEqual(catalog[index].id, entry.id, "Kennung an Position \(index)")
@@ -266,11 +266,11 @@ final class ExerciseCatalogTests: XCTestCase {
         }
     }
 
-    /// AC-8: Given der Endstand nach A2d-2, When Katalog und JSON gelesen werden, Then 67 Einträge und catalogVersion 2.
-    func test_catalog_has67EntriesAndVersion2() throws {
+    /// AC-8: Given der Endstand nach A2d-2, When Katalog und JSON gelesen werden, Then 75 Einträge und catalogVersion 3 (#341).
+    func test_catalog_has75EntriesAndVersion3() throws {
         let json = try loadJson()
-        XCTAssertEqual(ExerciseDatabase.catalog.count, 67)
-        XCTAssertEqual(json.catalogVersion, 2)
+        XCTAssertEqual(ExerciseDatabase.catalog.count, 75)
+        XCTAssertEqual(json.catalogVersion, 3)
     }
 
     // MARK: - AC-9
@@ -291,6 +291,73 @@ final class ExerciseCatalogTests: XCTestCase {
             XCTAssertEqual(json.exercises[index].id, row.id, "JSON Kennung \(index)")
             XCTAssertEqual(json.exercises[index].name, row.name, "JSON Name \(index)")
             XCTAssertEqual(json.exercises[index].category, row.category, "JSON Kategorie \(index)")
+        }
+    }
+
+    // MARK: - #341 Seitenlose Uebungen (AC-10, AC-11)
+
+    private struct Sideless { let id, de, en, category, stepsDe, stepsEn: String }
+
+    /// Tabellen der Spec feature-341-seitenwechsel.md, Abschnitt 1 (Reihenfolge = Reihenfolge im Katalog).
+    private let sideless: [Sideless] = [
+        Sideless(id: "builtin.seitliche-planke", de: "Seitliche Planke", en: "Side Plank", category: "core",
+                 stepsDe: "1) Lege dich auf die Seite, stütze dich auf den unteren Unterarm 2) Hebe die Hüfte, bis der Körper eine gerade Linie bildet 3) Stapel die Füße übereinander oder stelle den oberen Fuß vor den unteren 4) Halte die Position. Der obere Arm kann auf der Hüfte ruhen oder nach oben gestreckt werden.",
+                 stepsEn: "1) Lie on your side, support on the lower forearm 2) Raise hips until body forms straight line 3) Stack feet or place top foot in front 4) Hold position. Upper arm can rest on hip or extend upward."),
+        Sideless(id: "builtin.einbeiniges-kreuzheben", de: "Einbeiniges Kreuzheben", en: "Single-Leg Deadlift", category: "legs",
+                 stepsDe: "1) Stehe auf einem Bein, das andere leicht gebeugt nach hinten 2) Beuge dich in der Hüfte nach vorne, strecke das hintere Bein aus 3) Senke den Oberkörper, bis er parallel zum Boden ist (oder so weit wie möglich) 4) Kehre kontrolliert zurück. Halte den Rücken gerade und Core angespannt.",
+                 stepsEn: "1) Stand on one leg, the other slightly bent behind 2) Hinge at hip forward, extend the back leg 3) Lower upper body until parallel to floor (or as far as possible) 4) Return controlled. Keep back straight and core engaged."),
+        Sideless(id: "builtin.bulgarische-split-kniebeugen", de: "Bulgarische Split-Kniebeugen", en: "Bulgarian Split Squats", category: "legs",
+                 stepsDe: "1) Stelle einen Fuß auf eine erhöhte Fläche hinter dir (Bank, Stuhl) 2) Stehe auf dem vorderen Bein 3) Senke dich in eine tiefe Kniebeuge 4) Drücke dich über die vordere Ferse nach oben. Das vordere Knie bleibt über dem Fußgelenk. Oberkörper bleibt aufrecht.",
+                 stepsEn: "1) Place one foot on elevated surface behind you (bench, chair) 2) Stand on the front leg 3) Lower into deep squat 4) Push up through the front heel. Front knee stays over ankle. Upper body stays upright."),
+        Sideless(id: "builtin.quadrizeps-dehnung", de: "Quadrizeps-Dehnung", en: "Quad Stretch", category: "stretching",
+                 stepsDe: "1) Stehe auf einem Bein 2) Greife den anderen Fuß hinter dem Körper 3) Ziehe die Ferse zum Gesäß 4) Halte die Position 22-45 Sekunden. Knie zeigen nach unten, nicht nach vorne. Hüfte bleibt gerade, nicht nach vorne kippen. Optional: An einer Wand abstützen.",
+                 stepsEn: "1) Stand on one leg 2) Grab the other foot behind body 3) Pull heel toward glutes 4) Hold 22-45 seconds. Knee points down, not forward. Hips stay straight, don't tilt forward. Optional: support against wall."),
+        Sideless(id: "builtin.hamstring-dehnung", de: "Hamstring-Dehnung", en: "Hamstring Stretch", category: "stretching",
+                 stepsDe: "1) Stehe aufrecht 2) Stelle einen Fuß nach vorne auf die Ferse, Zehen zeigen nach oben 3) Beuge dich in der Hüfte nach vorne, Rücken gerade 4) Halte die Position. Spüre die Dehnung in der Beinrückseite. Nicht in den Rücken gehen. Alternative: Im Sitzen mit gestrecktem Bein.",
+                 stepsEn: "1) Stand upright 2) Place one foot forward on heel, toes pointing up 3) Hinge forward at hip, back straight 4) Hold position. Feel stretch in back of leg. Don't round back. Alternative: seated with extended leg."),
+        Sideless(id: "builtin.hueftbeuger-dehnung", de: "Hüftbeuger-Dehnung", en: "Hip Flexor Stretch", category: "stretching",
+                 stepsDe: "1) Gehe in einen Ausfallschritt 2) Senke das hintere Knie zum Boden (auf Matte oder Handtuch) 3) Schiebe die Hüfte nach vorne, bis du eine Dehnung in der Hüfte des hinteren Beins spürst 4) Halte die Position. Oberkörper bleibt aufrecht. Optional: Arme nach oben strecken für intensivere Dehnung.",
+                 stepsEn: "1) Step into lunge 2) Lower the back knee to floor (on mat or towel) 3) Push hips forward until you feel stretch in the hip of the back leg 4) Hold position. Upper body stays upright. Optional: extend arms overhead for deeper stretch."),
+        Sideless(id: "builtin.waden-dehnung", de: "Waden-Dehnung", en: "Calf Stretch", category: "stretching",
+                 stepsDe: "1) Stelle dich vor eine Wand 2) Bringe ein Bein nach vorne (gebeugt) 3) Strecke das andere Bein nach hinten, Ferse am Boden 4) Lehne dich zur Wand und spüre die Dehnung in der hinteren Wade. Ferse bleibt am Boden. Für Soleus (tiefer): Hinteres Knie leicht beugen.",
+                 stepsEn: "1) Stand facing a wall 2) Bring one leg forward (bent) 3) Extend the other leg back, heel on floor 4) Lean toward wall and feel stretch in the back calf. Heel stays on floor. For soleus (deeper): slightly bend back knee."),
+        Sideless(id: "builtin.schulter-dehnung", de: "Schulter-Dehnung", en: "Shoulder Stretch", category: "stretching",
+                 stepsDe: "1) Stehe oder sitze aufrecht und führe einen Arm quer vor die Brust 2) Ziehe ihn mit der anderen Hand sanft am Oberarm näher heran 3) Halte die Schulter tief, weg vom Ohr 4) Halte 20 bis 30 Sekunden und atme ruhig weiter.",
+                 stepsEn: "1) Stand or sit tall and bring one arm across your chest 2) Gently pull it closer with your other hand on the upper arm 3) Keep the shoulder low, away from your ear 4) Hold for 20 to 30 seconds and keep breathing calmly."),
+    ]
+
+    /// AC-10: Die acht seitenlosen Uebungen stehen angehaengt in fester Reihenfolge; davor endet der Bestand unveraendert.
+    func test_sidelessExercises_appendedInOrder() throws {
+        let json = try loadJson(), catalog = ExerciseDatabase.catalog
+        XCTAssertEqual(catalog.suffix(8).map(\.id), sideless.map(\.id))
+        XCTAssertEqual(catalog.suffix(8).map(\.name), sideless.map(\.de))
+        XCTAssertEqual(catalog.suffix(8).map { String(describing: $0.category) }, sideless.map(\.category))
+        XCTAssertEqual(json.exercises.suffix(8).map(\.id), sideless.map(\.id))
+        let before = first43.map(\.id) + newExercises.map(\.id)
+        XCTAssertEqual(before.count, 75 - 8)
+        XCTAssertEqual(catalog.prefix(before.count).map(\.id), before)
+        XCTAssertEqual(json.exercises.prefix(before.count).map(\.id), before)
+    }
+
+    /// AC-11: Name und Anleitung je Sprache woertlich wie in der Spec; Wirkung wortgleich mit der Fassung "... links",
+    /// Ausnahme Schulter-Dehnung.
+    func test_sidelessExercises_textsMatchSpec() throws {
+        let de = try langBundle("de"), en = try langBundle("en")
+        for row in sideless {
+            guard let tDe = ExerciseDatabase.localizedTexts(forId: row.id, bundle: de),
+                  let tEn = ExerciseDatabase.localizedTexts(forId: row.id, bundle: en) else { XCTFail("\(row.id) fehlt"); continue }
+            XCTAssertEqual(tDe.name, row.de)
+            XCTAssertEqual(tEn.name, row.en)
+            XCTAssertEqual(tDe.instructions, row.stepsDe, row.id)
+            XCTAssertEqual(tEn.instructions, row.stepsEn, row.id)
+            XCTAssertEqual(ExerciseDatabase.exerciseId(forName: row.en), row.id, "Englischer Name \(row.en)")
+            if row.id == "builtin.schulter-dehnung" {
+                XCTAssertEqual(tDe.effect, "Dehnt die hintere Schulter und den oberen Rücken. Ideal gegen verspannte Schultern nach langem Sitzen.")
+                XCTAssertEqual(tEn.effect, "Stretches the back of the shoulder and the upper back. Great for tense shoulders after long periods of sitting.")
+            } else {
+                XCTAssertEqual(tDe.effect, ExerciseDatabase.localizedTexts(forId: row.id + "-links", bundle: de)?.effect, row.id)
+                XCTAssertEqual(tEn.effect, ExerciseDatabase.localizedTexts(forId: row.id + "-links", bundle: en)?.effect, row.id)
+            }
         }
     }
 
