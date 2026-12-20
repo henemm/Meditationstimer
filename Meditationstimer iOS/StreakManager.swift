@@ -44,6 +44,7 @@ struct JokerStreakResult {
     let streak: Int
     let rewardsEarned: Int
     let rewardsConsumed: Int
+    let longest: Int // #337: Höchstwert im Durchlauf, 0 ohne Daten
 
     var availableRewards: Int {
         min(3, rewardsEarned - rewardsConsumed)
@@ -74,17 +75,19 @@ class StreakManager: ObservableObject {
     ///   - dailyMinutes: Dictionary of date -> minutes of activity
     ///   - minMinutes: Minimum minutes to count as a "good" day
     ///   - calendar: Calendar for date calculations
+    ///   - today: Any time of the current day (#337)
     /// - Returns: StreakResult with streak count and reward info
     static func calculateStreakAndRewards(
         dailyMinutes: [Date: Double],
         minMinutes: Int,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        today: Date = Date()
     ) -> JokerStreakResult {
-        let today = calendar.startOfDay(for: Date())
+        let today = calendar.startOfDay(for: today)
 
         // Find first day with data
         guard let firstDate = dailyMinutes.keys.min() else {
-            return JokerStreakResult(streak: 0, rewardsEarned: 0, rewardsConsumed: 0)
+            return JokerStreakResult(streak: 0, rewardsEarned: 0, rewardsConsumed: 0, longest: 0)
         }
 
         // Determine end date: today if logged, otherwise yesterday
@@ -95,10 +98,11 @@ class StreakManager: ObservableObject {
 
         // Don't process if first date is after end date
         guard firstDate <= endDate else {
-            return JokerStreakResult(streak: 0, rewardsEarned: 0, rewardsConsumed: 0)
+            return JokerStreakResult(streak: 0, rewardsEarned: 0, rewardsConsumed: 0, longest: 0)
         }
 
         var consecutiveDays = 0
+        var longest = 0
         var earnedRewards = 0
         var consumedRewards = 0
 
@@ -139,6 +143,7 @@ class StreakManager: ObservableObject {
                 }
             }
 
+            longest = max(longest, consecutiveDays)
             guard let nextDate = calendar.date(byAdding: .day, value: 1, to: currentDate) else {
                 break
             }
@@ -148,7 +153,8 @@ class StreakManager: ObservableObject {
         return JokerStreakResult(
             streak: consecutiveDays,
             rewardsEarned: earnedRewards,
-            rewardsConsumed: consumedRewards
+            rewardsConsumed: consumedRewards,
+            longest: longest
         )
     }
     

@@ -21,7 +21,7 @@ struct TranscriptInput {
     var unreadable = false
 }
 
-/// R20: Serien Meditation und Workout, wie `StreakData` sie zuletzt gespeichert hat.
+/// R20: Serien Meditation und Workout, aus dem Tagebuch der letzten 90 Tage gerechnet (#337).
 struct TranscriptStreaks: Equatable {
     var meditation: TranscriptStreak
     var workout: TranscriptStreak
@@ -41,7 +41,7 @@ enum TranscriptBuilder {
 
     // MARK: - Lesen (R14)
 
-    static func readCurrent(defaults: UserDefaults) -> TranscriptInput {
+    static func readCurrent(defaults: UserDefaults, now: Date = AppClock.now, calendar: Calendar = .current) -> TranscriptInput {
         let sets = readList(ClaudeStore.setsKey, defaults, missing: defaultWorkoutSets) {
             WorkoutSet.migratingPresets($0, presets: defaultWorkoutSets)
         }
@@ -49,10 +49,12 @@ enum TranscriptBuilder {
             MeditationTab.migratingPresets($0)
         }
         let state = ClaudeStore.readState(from: defaults)
-        let streaks = TranscriptStreaks(meditation: readStreak(StreakManager.meditationStreakKey, defaults),
-                                        workout: readStreak(StreakManager.workoutStreakKey, defaults))
+        let diary = HabitSourceLoader.diaryEntries(defaults) ?? []   // R22: unlesbar ergibt 0/0 und blockiert nicht
+        let seconds = HabitSourceLoader.diarySeconds(diary, today: now, calendar: calendar)
+        let streaks = TranscriptStreaks(meditation: streak(seconds.mapValues(\.meditation), today: now, calendar: calendar),
+                                        workout: streak(seconds.mapValues(\.workout), today: now, calendar: calendar))
         return TranscriptInput(sets: sets.list, presets: presets.list, claudeExercises: state.state.exercises,
-                               log: state.state.log, diary: SessionDiary(defaults: defaults).entries(), streaks: streaks,
+                               log: state.state.log, diary: diary, streaks: streaks,
                                reminders: readReminders(defaults), unreadable: sets.unreadable || presets.unreadable || state.unreadable)
     }
 
@@ -62,11 +64,11 @@ enum TranscriptBuilder {
         return try? JSONDecoder().decode([SmartReminder].self, from: data)
     }
 
-    /// R22: fehlend oder unlesbar ergibt 0/0 und blockiert nicht.
-    private static func readStreak(_ key: String, _ defaults: UserDefaults) -> TranscriptStreak {
-        guard let data = defaults.data(forKey: key),
-              let s = try? JSONDecoder().decode(StreakData.self, from: data) else { return TranscriptStreak(current: 0, longest: 0) }
-        return TranscriptStreak(current: s.currentStreakDays, longest: max(s.longestStreakDays, s.currentStreakDays))
+    /// #337: Serie nach der Regel der App (ab 2 Minuten, Joker), Minuten ungerundet.
+    private static func streak(_ seconds: [Date: Int], today: Date, calendar: Calendar) -> TranscriptStreak {
+        let result = StreakManager.calculateStreakAndRewards(dailyMinutes: seconds.mapValues { Double($0) / 60 }, minMinutes: 2,
+                                                             calendar: calendar, today: today)
+        return TranscriptStreak(current: result.streak, longest: result.longest)
     }
 
     private static func readList<T: Decodable>(_ key: String, _ defaults: UserDefaults, missing: [T],
