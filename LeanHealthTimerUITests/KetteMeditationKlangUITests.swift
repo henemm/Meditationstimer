@@ -7,8 +7,8 @@
 //  Aufruf: ./Scripts/run-uitests.sh KetteMeditationKlangUITests/   (Schraegstrich am Ende)
 //
 //  Klangprotokoll (neu): Das DEBUG-Pruefelement `atem.session.liveStep` haengt an seinen Wert `|bells=<liste>` an:
-//  alle in der Sitzung bisher gespielten Glocken in Reihenfolge, kommagetrennt, je `takt:soft`, `takt:normal` oder (nur die allererste Glocke, #308) `gong-ende:soft`/`gong-ende:normal`,
-//  leer, wenn keine (z. B. `kind=timed|section=1/2|total=closed|ended=0|bells=takt:normal`). Kein Ton wird gemessen;
+//  alle in der Sitzung bisher gespielten Glocken in Reihenfolge, kommagetrennt, je `glocke:soft`, `glocke:normal` oder (nur die allererste Glocke, #308) `gong-ende:soft`/`gong-ende:normal`,
+//  leer, wenn keine (z. B. `kind=timed|section=1/2|total=closed|ended=0|bells=glocke:normal`). Kein Ton wird gemessen;
 //  belegt ist die Entscheidung am Aufruf. Erwartete Glocken kommen aus den Paar-Dateien.
 //
 
@@ -106,10 +106,10 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
         }
         XCTAssertTrue(sawField, "Klangprotokoll bells= fehlt im Pruefelement: \(liveRaw() ?? "-")")
         XCTAssertEqual(last, expected, "Klangprotokoll nach Ablauf soll alle Glocken in Reihenfolge nennen")
-        // #308: Startgong nur ganz vorn; Intervallglocken (alle nach der ersten Glocke) bleiben takt.
+        // #308: Startgong nur ganz vorn; Intervallglocken (alle nach der ersten Glocke) bleiben glocke.
         XCTAssertEqual(last?.first, "gong-ende:normal", "erste Glocke der Sitzung ist der Startgong")
         let after = Array((last ?? []).dropFirst())
-        XCTAssertTrue(after.allSatisfy { $0.hasPrefix("takt:") }, "Intervallglocken bleiben takt: \(after)")
+        XCTAssertTrue(after.allSatisfy { $0.hasPrefix("glocke:") }, "Intervallglocken bleiben glocke: \(after)")
         XCTAssertGreaterThanOrEqual(after.count, intervalBellCount(sections(c)[0]), "mindestens eine Intervallglocke nach dem Startgong")
         XCTAssertGreaterThan(intervalBellCount(sections(c)[0]), 0, "Paar soll Intervallglocken haben")
         app.terminate()
@@ -132,24 +132,24 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
 
     /// Verhalten (#308 Startgong, Lieferprobe): Die allererste Glocke einer gelieferten Meditation ist der grosse Gong
     /// (`gong-ende:soft`, mit `bell.soft` false `gong-ende:normal`); Abschnitt 2, Abschnitt 0 in Runde 2 und alle weiteren
-    /// Glocken bleiben `takt`; der Startgong erhoeht `gong=` nicht (nur der Schlussgong: 1).
+    /// Glocken bleiben `glocke`; der Startgong erhoeht `gong=` nicht (nur der Schlussgong: 1).
     func testStartgongErsteGlockeUndFolgerunden() throws {
         let pair = try ChainDelivery("zusatz-s5-startgong-runden.json")
         let base = try pair.base()
         let c = try content(base)
         XCTAssertEqual(c["rounds"] as? Int, 2, "Paar: rounds 2 an der Folge")
-        XCTAssertEqual(expectedAllBells(c), ["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"], "Helfer nach Paar-Datei")
+        XCTAssertEqual(expectedAllBells(c), ["gong-ende:soft", "glocke:normal", "glocke:soft", "glocke:normal"], "Helfer nach Paar-Datei")
 
         let run = try runToEnd(base)
-        XCTAssertEqual(run.bells, ["gong-ende:soft", "takt:normal", "takt:soft", "takt:normal"],
-                       "erste Glocke Startgong, danach nur takt (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)")
+        XCTAssertEqual(run.bells, ["gong-ende:soft", "glocke:normal", "glocke:soft", "glocke:normal"],
+                       "erste Glocke Startgong, danach nur glocke (Abschnitt 2, Folgerunde Abschnitt 0, Abschnitt 2)")
         XCTAssertEqual(run.bells.filter { $0.hasPrefix("gong-ende:") }.count, 1, "genau ein Startgong")
         XCTAssertEqual(run.bells.first, "gong-ende:soft", "Startgong an erster Stelle")
         XCTAssertEqual(run.gong, "1", "gong= zaehlt nur den Schlussgong, der Startgong erhoeht es nicht")
 
         let variant = try pair.variant("bell-soft-false")
         let vc = try content(variant)
-        XCTAssertEqual(expectedAllBells(vc), ["gong-ende:normal", "takt:normal", "takt:normal", "takt:normal"], "Helfer nach Variante")
+        XCTAssertEqual(expectedAllBells(vc), ["gong-ende:normal", "glocke:normal", "glocke:normal", "glocke:normal"], "Helfer nach Variante")
         let vrun = try runToEnd(variant)
         XCTAssertEqual(vrun.bells.first, "gong-ende:normal", "bell-soft-false: Startgong normal")
         XCTAssertEqual(vrun.bells, expectedAllBells(vc))
@@ -172,7 +172,7 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
     }
 
     /// Verhalten (#308, AC-6): `zusatz-s5-leitsatz-tag` (Stille, Atem, Stille) beginnt mit dem Startgong `gong-ende:soft`;
-    /// die zweite Anfangsglocke (dritter Abschnitt, nach Stille und Atem) bleibt `takt:normal`.
+    /// die zweite Anfangsglocke (dritter Abschnitt, nach Stille und Atem) bleibt `glocke:normal`.
     func testLeitsatzZweiteAnfangsglockeBleibtTakt() throws {
         let item = try ChainDelivery("zusatz-s5-leitsatz-tag.json").base()
         let c = try content(item), secs = sections(c)
@@ -180,13 +180,13 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
         XCTAssertEqual(expected, expectedStartBells(secs[0], first: true) + expectedStartBells(secs[2]), "Helfer nach Paar-Datei")
         XCTAssertEqual(expected.count, 2, "Paar: zwei Anfangsglocken, keine Intervallglocken")
         let last = try bellsUntil(item, expected, within: TimeInterval(silenceSeconds(c) + 90))
-        XCTAssertEqual(last, expected, "Klangprotokoll: Startgong, dann zweite Anfangsglocke takt")
+        XCTAssertEqual(last, expected, "Klangprotokoll: Startgong, dann zweite Anfangsglocke glocke")
         XCTAssertEqual(last?.first.map { $0.hasPrefix("gong-ende:") }, true, "erste Glocke ist der Startgong")
-        XCTAssertEqual(last?.dropFirst().allSatisfy { $0.hasPrefix("takt:") }, true, "zweite Anfangsglocke bleibt takt")
+        XCTAssertEqual(last?.dropFirst().allSatisfy { $0.hasPrefix("glocke:") }, true, "zweite Anfangsglocke bleibt glocke")
     }
 
     /// Verhalten (#308, AC-6): `zusatz-s4-sitzen-ausklang` beginnt mit Atem; die erste Glocke steht erst im zweiten Abschnitt
-    /// und bleibt `takt:*` (kein Startgong).
+    /// und bleibt `glocke:*` (kein Startgong).
     func testSitzenAusklangErsteGlockeImZweitenAbschnittBleibtTakt() throws {
         let item = try ChainDelivery("zusatz-s4-sitzen-ausklang.json").base()
         let c = try content(item), secs = sections(c)
@@ -195,7 +195,7 @@ final class KetteMeditationKlangUITests: KetteMeditationBasis {
         XCTAssertEqual(expected, expectedStartBells(secs[1]), "Helfer nach Paar-Datei")
         XCTAssertEqual(expectedAllBells(c).filter { $0.hasPrefix("gong-ende:") }, [], "Helfer: kein Startgong erwartet")
         let last = try bellsUntil(item, expected, within: 150)
-        XCTAssertEqual(last, expected, "Klangprotokoll: erste Glocke im zweiten Abschnitt ist takt")
+        XCTAssertEqual(last, expected, "Klangprotokoll: erste Glocke im zweiten Abschnitt ist glocke")
     }
 
     /// Pruefwert `gong=<n>` (Runde 7, breath.endGong): Anzahl der gespielten Schlussgongs am Ende des Ablaufs, zuletzt gelesener Wert

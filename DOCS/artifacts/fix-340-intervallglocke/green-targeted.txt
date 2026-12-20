@@ -1,0 +1,51 @@
+Test Case '-[LeanHealthTimerTests.AudioTestModeCoverageTests testAllPlayingAudioPlayersHaveFactorVolume]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.AudioTestModeCoverageTests testAllSpeechUtterancesHaveFactorVolume]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.AudioTestModeCoverageTests testCoverageCheckAcceptsAssignment]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.AudioTestModeCoverageTests testCoverageCheckDetectsMissingAssignment]' passed (0.000 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.026 (0.028) seconds
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testErkennungFindetDreiAnschlaegeImDreifachSchlag]' passed (0.125 seconds).
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testGlockeIstEinEinzelnerAnschlag]' passed (0.035 seconds).
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testGlockeKlingtVollstaendigAus]' passed (0.025 seconds).
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testGlockeSoLautWieDreifachSchlag]' passed (0.099 seconds).
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testKlangnameDerZwischenglockeLiegtImPaket]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testMeditationNenntTaktNichtMehr]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testTaktIstNichtMehrImPaket]' passed (0.000 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.301 (0.303) seconds
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testBellDueIsPlayedOnce]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testMissedBellsAreNotCaughtUpInBulk]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testNoBellInSameTickAsPhaseGong]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testNoBellOutsidePhase1]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testNothingBeforeFirstOffset]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testOffsetsEmptyWhenIntervalAtLeastDuration]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testOffsetsEmptyWhenOff]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testOffsetsEveryMinuteTenMinutes]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testOffsetsStrictlyBeforeDuration]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.IntervalBellsTests testStaleBellIsDiscarded]' passed (0.001 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAbschnittsAtemzeitenWirkenEinzeln]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAbschnittsHaltenWirktEinzeln]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAtemzeitenAendernSchrittdauer]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAtStartFalseOhneGlockenschritt]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testBellSoundErsteGlocke]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testEveryMinutesBellOffsets]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheEinzelzeitenWirkenEinzeln]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheRoundsAendernFlowSpec]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheZeitenAendernFlowSpec]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFolgeRoundsAendertSchrittzahl]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testLeeresBellWirktWieImCode]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testManuellBeendenOhneSchlussgong]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testSchlussgongEntscheidungFlach]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testSchlussgongEntscheidungMitAbschnitten]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testStilleSecondsAendernGesamtdauer]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testTypeBreathErgibtGleicheFolge]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testUntilTapFlowStepHatKeineDauer]' passed (0.002 seconds).
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.042 (0.045) seconds
+Test Case '-[LeanHealthTimerTests.MeditationSatzFlowTests testAlteVorlageOhneTextUnveraendert]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.MeditationSatzFlowTests testKeinSchlussgongBeiEndGongFalse]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.MeditationSatzFlowTests testKoerperreiseAchtStueckeUndAchtLeiseGlocken]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.MeditationSatzFlowTests testLeiseGlockeHatKleinerenLautstaerkefaktor]' passed (0.000 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.009 (0.010) seconds
+	 Executed 43 tests, with 0 failures (0 unexpected) in 0.382 (0.392) seconds
+	 Executed 43 tests, with 0 failures (0 unexpected) in 0.382 (0.392) seconds
+** TEST SUCCEEDED **

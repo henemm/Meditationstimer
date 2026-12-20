@@ -1,5 +1,5 @@
 {
-  "description": "Rasterbeispiel aus valid/breath-startgong-runden.json: Startgong in Runden: zwei Stille-Abschnitte à 6 s mit Anfangsglocke, zwei Runden; die erste Glocke der Sitzung ist der große Gong, Folgerunden und spätere Abschnitte bleiben Takt (S5, #308).",
+  "description": "Rasterbeispiel aus valid/breath-startgong-runden.json: Startgong in Runden: zwei Stille-Abschnitte à 6 s mit Anfangsglocke, zwei Runden; die erste Glocke der Sitzung ist der große Gong, Folgerunden und spätere Abschnitte bleiben die Glocke (S5, #308, #340).",
   "formatVersion": 2,
   "step": "S5",
   "area": "meditation",

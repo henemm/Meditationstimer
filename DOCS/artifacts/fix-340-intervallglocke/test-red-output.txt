@@ -1,0 +1,57 @@
+== (a) xcodebuild test, ohne die Zeilen mit neuer API: Verhaltensfehler ==
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testErkennungFindetDreiAnschlaegeImDreifachSchlag]' passed (0.122 seconds).
+LeanHealthTimerTests/GlockeKlangTests.swift:25: error: -[LeanHealthTimerTests.GlockeKlangTests testGlockeIstEinEinzelnerAnschlag] : XCTUnwrap failed: expected non-nil value of type "URL" - glocke.caf fehlt im App-Paket
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testGlockeIstEinEinzelnerAnschlag]' failed (0.662 seconds).
+LeanHealthTimerTests/GlockeKlangTests.swift:25: error: -[LeanHealthTimerTests.GlockeKlangTests testGlockeKlingtVollstaendigAus] : XCTUnwrap failed: expected non-nil value of type "URL" - glocke.caf fehlt im App-Paket
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testGlockeKlingtVollstaendigAus]' failed (0.001 seconds).
+LeanHealthTimerTests/GlockeKlangTests.swift:25: error: -[LeanHealthTimerTests.GlockeKlangTests testGlockeSoLautWieDreifachSchlag] : XCTUnwrap failed: expected non-nil value of type "URL" - glocke.caf fehlt im App-Paket
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testGlockeSoLautWieDreifachSchlag]' failed (0.001 seconds).
+LeanHealthTimerTests/GlockeKlangTests.swift:106: error: -[LeanHealthTimerTests.GlockeKlangTests testMeditationNenntTaktNichtMehr] : XCTAssertEqual failed: ("[466]") is not equal to ("[]") - Meditationstimer iOS/Tabs/MeditationTab.swift nennt takt in Zeilen [466]
+LeanHealthTimerTests/GlockeKlangTests.swift:106: error: -[LeanHealthTimerTests.GlockeKlangTests testMeditationNenntTaktNichtMehr] : XCTAssertEqual failed: ("[198, 201, 643, 645, 1055]") is not equal to ("[]") - Meditationstimer iOS/Tabs/AtemView.swift nennt takt in Zeilen [198, 201, 643, 645, 1055]
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testMeditationNenntTaktNichtMehr]' failed (0.027 seconds).
+LeanHealthTimerTests/GlockeKlangTests.swift:93: error: -[LeanHealthTimerTests.GlockeKlangTests testTaktIstNichtMehrImPaket] : XCTAssertNil failed: "file://…/takt.caf" - takt.caf liegt noch im App-Paket
+Test Case '-[LeanHealthTimerTests.GlockeKlangTests testTaktIstNichtMehrImPaket]' failed (0.006 seconds).
+	 Executed 6 tests, with 6 failures (0 unexpected) in 0.819 (0.821) seconds
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAbschnittsAtemzeitenWirkenEinzeln]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAbschnittsHaltenWirktEinzeln]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAtemzeitenAendernSchrittdauer]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testAtStartFalseOhneGlockenschritt]' passed (0.003 seconds).
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:330: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testBellSoundErsteGlocke] : XCTAssertEqual failed: ("takt:soft") is not equal to ("glocke:soft")
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:331: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testBellSoundErsteGlocke] : XCTAssertEqual failed: ("takt:normal") is not equal to ("glocke:normal")
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:332: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testBellSoundErsteGlocke] : XCTAssertEqual failed: ("takt:normal") is not equal to ("glocke:normal")
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:333: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testBellSoundErsteGlocke] : XCTAssertEqual failed: ("takt:soft") is not equal to ("glocke:soft") - Standard first: false
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testBellSoundErsteGlocke]' failed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testEveryMinutesBellOffsets]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheEinzelzeitenWirkenEinzeln]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheRoundsAendernFlowSpec]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFlacheZeitenAendernFlowSpec]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testFolgeRoundsAendertSchrittzahl]' passed (0.002 seconds).
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:308: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertEqual failed: ("takt:soft") is not equal to ("glocke:soft")
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:309: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertEqual failed: ("takt:normal") is not equal to ("glocke:normal")
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:310: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertEqual failed: ("takt:normal") is not equal to ("glocke:normal")
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:319: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertTrue failed - s5-koerperreise-am-abend.json Basis: ["takt:soft"]
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:320: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertTrue failed - s5-koerperreise-am-abend.json bell-soft-false: ["takt:soft", "takt:normal"]
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:319: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertTrue failed - zusatz-s4-stille-kurz.json Basis: ["takt:normal"]
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:320: error: -[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft] : XCTAssertTrue failed - zusatz-s4-stille-kurz.json bell-soft-true: ["takt:soft"]
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testKlangEntscheidungSoft]' failed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testLeeresBellWirktWieImCode]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testManuellBeendenOhneSchlussgong]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testSchlussgongEntscheidungFlach]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testSchlussgongEntscheidungMitAbschnitten]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testStilleSecondsAendernGesamtdauer]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testTypeBreathErgibtGleicheFolge]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.KetteMeditationUnitTests testUntilTapFlowStepHatKeineDauer]' passed (0.003 seconds).
+	 Executed 18 tests, with 11 failures (0 unexpected) in 0.060 (0.064) seconds
+	 Executed 24 tests, with 17 failures (0 unexpected) in 0.879 (0.886) seconds
+	 Executed 24 tests, with 17 failures (0 unexpected) in 0.879 (0.887) seconds
+** TEST FAILED **
+
+== (b) xcodebuild build-for-testing, mit IntervalBells.sound und volume(named:): Uebersetzungsfehler ==
+** TEST BUILD FAILED **
+LeanHealthTimerTests/GlockeKlangTests.swift:93:38: error: type 'IntervalBells' has no member 'sound'
+LeanHealthTimerTests/GlockeKlangTests.swift:94:68: error: type 'IntervalBells' has no member 'sound'
+LeanHealthTimerTests/GlockeKlangTests.swift:95:42: error: type 'IntervalBells' has no member 'sound'
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:313:58: error: extra argument 'named' in call
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:314:58: error: extra argument 'named' in call
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:315:58: error: extra argument 'named' in call
+LeanHealthTimerTests/KetteMeditationUnitTests.swift:316:58: error: extra argument 'named' in call
