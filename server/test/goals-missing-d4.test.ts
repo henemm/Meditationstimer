@@ -146,7 +146,7 @@ test("goalsMissing: Pläne einzeln pro Zeile, ein Plan mit Summe daneben bleibt 
 });
 
 // Beschreibung von history (AC-24): der Satz aus der Schnittstelle wörtlich
-const SATZ = "Ziel-Stufen stehen in `goals`: `stage` zählt ab 0, `of` sind die vergangenen Tage der Stufe mit heute, `met` die geschafften. Fehlt dort eine Stufe, nennt `goalsMissing` den Grund: `notStarted` heißt noch nicht begonnen, `unknown` heißt unbekannt (Health nicht lesbar oder Ziel gelöscht), nie nicht geschafft.";
+const SATZ = "Ziel-Stufen stehen in `goals`: `stage` zählt ab 0, `of` sind die vergangenen Tage der Stufe mit heute, `met` die geschafften. Fehlt dort eine Stufe, nennt `goalsMissing` den Grund: `notStarted` heißt noch nicht begonnen, `unknown` heißt unbekannt (Tagebuch der App nicht lesbar oder voll, Beginn der Stufe vor den letzten 90 Tagen oder Ziel gelöscht), nie nicht geschafft.";
 
 test("Beschreibung von history: der Satz zu goals und goalsMissing steht wörtlich da, hinter dem Satz zu challenges", async (t) => {
   const pool = await freshPool(t);
