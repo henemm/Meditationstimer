@@ -30,3 +30,5 @@
 | Lieferungen mit Inhalt, Verlauf, Ergebnis, Ablehnungsgrund bis zum Trennen | `server/migrations/003_deliveries.sql`, Löschen `server/src/accounts.ts:117-126` |
 | Server bei Hetzner in Deutschland | `henemm-infra/docs/monitoring.md:111` (Standort Nürnberg) |
 | Sicherungsrechner in Deutschland | eigener Heimserver, `henemm-infra/docs/backup-offsite.md`; Standort steht dort nicht, Angabe im freigegebenen Wortlaut vom 19.12.2026 |
+| Fehlerprotokoll des Webservers: gleiche Frist | `/etc/logrotate.d/nginx` gilt für `*.log`, `rotate 14`, live gelesen 2026-12-20 |
+| Protokollzeilen des Dienstes ohne personenbezogene Angaben | `server/src/main.ts:40-43` und alle Aufrufe (feste Ereignistexte), live ausgezählt 2026-12-20 |
