@@ -1,0 +1,14 @@
+# ROT Unit (#338): xcodebuild build-for-testing ... -only-testing:LeanHealthTimerTests
+# gekuerzt auf Fehler und Schluss; es fehlt die Schnittstelle der Zustimmung am AccountState
+    |                                 `- error: cannot convert value of type '_' to expected argument type 'Bool'
+    |                                 `- error: value of type 'AccountState' has no member 'hasConsent'
+LeanHealthTimerTests/AccountStateTests.swift:516:33: error: cannot convert value of type '_' to expected argument type 'Bool'
+LeanHealthTimerTests/AccountStateTests.swift:516:33: error: value of type 'AccountState' has no member 'hasConsent'
+** TEST BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftEmitModule normal arm64 Emitting\ module\ for\ LeanHealthTimerTests (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	SwiftCompile normal arm64 (in target 'LeanHealthTimerTests' from project 'Meditationstimer')
+	Building project Meditationstimer for testing with scheme Lean Health Timer
+(3 failures)

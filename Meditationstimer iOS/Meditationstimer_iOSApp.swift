@@ -31,6 +31,8 @@ struct Meditationstimer_iOSApp: App {
     let claudeAccount: AccountState?
     let claudeTrigger: ClaudeSyncTrigger?   // #267: einziger Weg, auf dem die App einen Abgleich anstößt
 
+    @State private var asksForConsent = false   // #338: Blatt beim Start für schon Angemeldete
+
     // Static access for notification action handler (AppDelegate needs SwiftData access)
     static var sharedModelContainer: ModelContainer!
 
@@ -47,6 +49,7 @@ struct Meditationstimer_iOSApp: App {
         claudeTrigger = sync.map { sync in
             ClaudeSyncTrigger(context: context, beginBackground: ClaudeSyncTrigger.systemBackground) { _ = await sync.run() }
         }
+        ClaudeWiring.syncOnConsent(account: claudeAccount, trigger: claudeTrigger)
         let stale = Activity<MeditationAttributes>.activities   // #15: Reste einer beendeten Sitzung
         Task { await LiveActivityController.endStale(stale) }
         _ = SmartReminderEngine.shared   // #61: Beobachter fuer gelieferte Erinnerungen steht ab App-Start
@@ -96,6 +99,10 @@ struct Meditationstimer_iOSApp: App {
                 .environmentObject(streakManager)
                 .modelContainer(modelContainer)
                 .environment(\.claudeAccount, claudeAccount)
+                .sheet(isPresented: $asksForConsent) {
+                    if let claudeAccount { ClaudeConsentSheet(account: claudeAccount) }
+                }
+                .task { asksForConsent = ClaudeWiring.asksForConsentAtStart(account: claudeAccount, arguments: CommandLine.arguments) }
                 #if DEBUG
                 .task { await Self.applyUITestDeliveryDelayed(container: modelContainer) }
                 .task { await Self.applyUITestReminderTapDelayed() }

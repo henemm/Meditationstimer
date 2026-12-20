@@ -1,0 +1,37 @@
+OK   de: Entwurf nennt HENEMM GmbH
+OK   de: Entwurf nennt E-Mail:
+OK   de: Entwurf nennt Anthropic
+OK   de: Entwurf nennt Hetzner
+OK   de: Entwurf nennt Apple Health
+OK   de: Entwurf nennt 90 Tage
+OK   de: Entwurf nennt 14 Tagen
+OK   de: Entwurf nennt 30 Tage
+OK   de: Entwurf nennt Serien
+OK   de: Entwurf nennt NoAlc
+OK   de: Entwurf nennt „Abmelden“
+OK   de: Entwurf nennt „Verbindung trennen“
+OK   de: Entwurf nennt Herzfrequenz
+OK   de: Entwurf nennt zufällige Kennung
+FAIL de: Absatz Zustimmung im freigegebenen Wortlaut
+FAIL de: Absatz Zustimmung steht direkt vor **Anmeldung.**
+FAIL de: Absatz Widerruf im freigegebenen Wortlaut
+FAIL de: Absatz Widerruf steht direkt vor **Abmelden und löschen.**
+OK   en: Entwurf nennt HENEMM GmbH
+OK   en: Entwurf nennt Email:
+OK   en: Entwurf nennt Anthropic
+OK   en: Entwurf nennt Hetzner
+OK   en: Entwurf nennt Apple Health
+OK   en: Entwurf nennt 90 days
+OK   en: Entwurf nennt 14 days
+OK   en: Entwurf nennt 30 days
+OK   en: Entwurf nennt streaks
+OK   en: Entwurf nennt NoAlc
+OK   en: Entwurf nennt "Sign out"
+OK   en: Entwurf nennt "Disconnect"
+OK   en: Entwurf nennt heart rate
+OK   en: Entwurf nennt random identifier
+FAIL en: Absatz Zustimmung im freigegebenen Wortlaut
+FAIL en: Absatz Zustimmung steht direkt vor **Sign-in.**
+FAIL en: Absatz Widerruf im freigegebenen Wortlaut
+FAIL en: Absatz Widerruf steht direkt vor **Signing out and deleting.**
+OK   beide Fassungen haben denselben Aufbau

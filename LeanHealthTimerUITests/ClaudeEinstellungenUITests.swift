@@ -105,7 +105,9 @@ final class ClaudeEinstellungenUITests: XCTestCase {
     }
 
     private func signInViaStandIn() {
+        XCTAssertTrue(app.schalteClaudeZustimmungEin(), "Schalter der Zustimmung geht nicht an")
         let button = element("claudeSettings.signInStandIn")
+        scrollUntilHittable(button)
         XCTAssertTrue(waitUntilHittable(button), "Stand-in-Knopf nicht antippbar")
         button.tap()
     }
@@ -253,5 +255,137 @@ final class ClaudeEinstellungenUITests: XCTestCase {
         XCTAssertTrue(waitForText(hint, containing: "später erneut"), "Hinweistext: \(text(of: hint))")
         XCTAssertFalse(element("claudeSettings.status").exists, "darf nicht angemeldet sein")
         XCTAssertTrue(waitUntilHittable(element("claudeSettings.signInStandIn")), "Stand-in-Knopf nicht wieder bedienbar")
+    }
+
+    // MARK: - #338 Zustimmung
+
+    /// Start in der Sprache des Simulators; `leer` raeumt die gespeicherte Zustimmung weg.
+    private func starte(_ extra: [String] = [], leer: Bool = true) {
+        if app.state != .notRunning { app.terminate() }
+        app.launchArguments = ["enable-testing"] + (leer ? ["uitest-reset-store"] : []) + extra
+        app.launch()
+        app.dismissHealthSheetIfAny()   // sonst liegt die Health-Abfrage des ersten Starts ueber dem Blatt
+    }
+
+    /// Steht der Text irgendwo auf dem Schirm (scrollt bei Bedarf)?
+    private func zeigtText(_ key: String) -> Bool {
+        let wortlaut = UITestCatalog.text(key)
+        let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", wortlaut)).firstMatch
+        for _ in 0..<4 where !text.waitForExistence(timeout: 2) { app.swipeUp() }
+        return text.exists
+    }
+
+    private let weitergabe = [
+        "What is shared", "With our service",
+        "Your exercises, programs, habits and reminders, your sessions, answers and notes from the last 90 days, and your streaks. The app sends them for as long as you are signed in.",
+        "With Claude, the AI service from Anthropic", "The same data, when you connect Claude and ask it for something.",
+        "This data may reveal something about your health.",
+    ]
+    private let widerruf = "You can withdraw at any time: “Disconnect” ends the sharing and deletes your data from our service."
+
+    /// #338 AC-1, AC-2: Alles steht da, der Knopf ist gesperrt bis der Schalter an ist, Schalter aus sperrt erneut; dann Anmeldung.
+    func testKnopfGesperrtBisZustimmung() throws {
+        starte()
+        openClaudePage()
+        for key in weitergabe { XCTAssertTrue(zeigtText(key), "Text fehlt: \(key)") }
+        XCTAssertTrue(element("claudeSettings.privacyLink").exists, "Link fehlt")
+        let button = element("claudeSettings.signInStandIn")
+        scrollUntilHittable(button)
+        XCTAssertFalse(button.isEnabled, "ohne Zustimmung gesperrt")
+        button.tap()
+        XCTAssertFalse(element("claudeSettings.status").waitForExistence(timeout: 2), "gesperrter Knopf meldet an")
+        XCTAssertTrue(app.stelleClaudeZustimmung(an: true))
+        XCTAssertTrue(button.isEnabled, "mit Zustimmung frei")
+        XCTAssertTrue(app.stelleClaudeZustimmung(an: false))
+        XCTAssertFalse(button.isEnabled, "Schalter wieder aus sperrt erneut")
+        XCTAssertTrue(zeigtText(widerruf), "Widerruf fehlt")
+        signInViaStandIn()
+        assertSignedInPage()
+        // AC-7: Abmelden loescht die Zustimmung
+        element("claudeSettings.signOut").tap()
+        XCTAssertTrue(waitUntilGone(element("claudeSettings.signOut")))
+        XCTAssertFalse(button.isEnabled, "nach dem Abmelden wieder gesperrt")
+    }
+
+    private func blattErscheint() -> Bool { element("claudeConsent.agree").waitForExistence(timeout: 20) }
+
+    private func tippeImBlatt(_ id: String) {
+        let button = element(id)
+        scrollUntilHittable(button)
+        button.tap()
+        XCTAssertTrue(waitUntilGone(button), "Blatt bleibt nach \(id)")
+    }
+
+    private func wischeBlattWeg() {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
+        start.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+        XCTAssertTrue(waitUntilGone(element("claudeConsent.agree")), "Blatt laesst sich nicht wegwischen")
+    }
+
+    /// #338 AC-4: Angemeldet ohne Zustimmung: Blatt beim Start mit allen Angaben; nach „Zustimmen" angemeldet und keine Frage mehr.
+    func testBlattBeimStartZustimmen() throws {
+        starte(["uitest-claude-signed-in"])
+        XCTAssertTrue(blattErscheint(), "Blatt fehlt beim Start")
+        for key in ["Claude needs your consent", "Until you agree, the app sends nothing and fetches nothing new from Claude."] + weitergabe + [widerruf] {
+            XCTAssertTrue(zeigtText(key), "Text fehlt: \(key)")
+        }
+        tippeImBlatt("claudeConsent.agree")
+        openClaudePage()
+        XCTAssertFalse(element("claudeConsent.agree").waitForExistence(timeout: 3), "Claude-Seite fragt trotz Zustimmung")
+        assertSignedInPage()
+        starte(["uitest-claude-signed-in"], leer: false)
+        XCTAssertTrue(app.buttons["gearshape"].waitForExistence(timeout: 30))
+        XCTAssertFalse(element("claudeConsent.agree").waitForExistence(timeout: 5), "fragt nach dem Neustart erneut")
+    }
+
+    /// #338 AC-5: „Nicht zustimmen und abmelden" meldet ab; der Schalter steht wieder auf aus.
+    func testBlattNichtZustimmenMeldetAb() throws {
+        starte(["uitest-claude-signed-in"])
+        XCTAssertTrue(blattErscheint(), "Blatt fehlt beim Start")
+        tippeImBlatt("claudeConsent.decline")
+        openClaudePage()
+        XCTAssertFalse(element("claudeSettings.status").exists, "noch angemeldet")
+        let button = element("claudeSettings.signInStandIn")
+        scrollUntilHittable(button)
+        XCTAssertFalse(button.isEnabled)
+    }
+
+    /// #338 AC-6: Weggewischt fragt die Claude-Seite und der naechste Start wieder; Zustimmen auf der Claude-Seite genuegt.
+    func testBlattWeggewischtFragtWieder() throws {
+        starte(["uitest-claude-signed-in"])
+        XCTAssertTrue(blattErscheint(), "Blatt fehlt beim Start")
+        wischeBlattWeg()
+        openSettings()
+        let link = element("claudeSettings.link")
+        scrollUntilHittable(link)
+        link.tap()
+        XCTAssertTrue(blattErscheint(), "Claude-Seite fragt nicht")
+        wischeBlattWeg()
+        starte(["uitest-claude-signed-in"], leer: false)
+        XCTAssertTrue(blattErscheint(), "naechster Start fragt nicht")
+        wischeBlattWeg()
+        openSettings()
+        scrollUntilHittable(link)
+        link.tap()
+        XCTAssertTrue(blattErscheint(), "Claude-Seite fragt nach dem Neustart nicht")
+        tippeImBlatt("claudeConsent.agree")
+        assertSignedInPage()
+        starte(["uitest-claude-signed-in"], leer: false)
+        XCTAssertTrue(app.buttons["gearshape"].waitForExistence(timeout: 30))
+        XCTAssertFalse(element("claudeConsent.agree").waitForExistence(timeout: 5), "fragt trotz Zustimmung auf der Claude-Seite")
+    }
+
+    /// #338 AC-8: Link „Datenschutzerklaerung" unter „System-Einstellungen oeffnen".
+    func testLinkDatenschutzInDenEinstellungen() throws {
+        starte()
+        openSettings()
+        let link = element("settings.privacyLink")
+        for _ in 0..<8 where !(link.exists && link.isHittable) { app.swipeUp() }
+        XCTAssertTrue(link.isHittable, "Link fehlt in den Einstellungen")
+        XCTAssertEqual(link.label, UITestCatalog.text("Privacy Policy"))
+        let system = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", UITestCatalog.text("Open System Settings"))).firstMatch
+        XCTAssertTrue(system.exists, "System-Einstellungen fehlt")
+        XCTAssertGreaterThanOrEqual(link.frame.minY, system.frame.maxY - 1, "Link steht nicht unter System-Einstellungen")
     }
 }

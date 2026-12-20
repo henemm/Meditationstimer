@@ -86,6 +86,10 @@
 #    AC-9  Stand-Zeile und Vorbedingungen nennen denselben Code-Commit C; zwischen C und HEAD kein App-Code (Liste STAND_PFADE),
 #          kein server/src/, kein Contracts/. Prüfcode und DOCS dürfen sich ändern (#324: sie ändern das geprüfte Produkt
 #          nicht, die Modellprobe kam nach dem Stand dazu). Pflicht, sobald die Vorbedingungen „vom Bau-Rechner“ nennen (Nachlieferung) oder PROBE_EIN_STAND=pflicht; vorher nur HINWEIS.
+#          Das gilt bis zum Durchgang am Gerät. Steht im Kopf von geraetelauf.md (vor der ersten Überschrift der Ebene 2) genau eine Zeile
+#            - **Durchgang abgeschlossen:** <JJJJ-MM-TT> (#<Nummer>)
+#          mit gültigem, nicht künftigem Datum, müssen Stand-Zeile und Vorbedingungen weiter denselben Commit im Repo nennen,
+#          spätere Änderungen sind aber erlaubt. Ein neuer Durchgang entfernt die Zeile, dann gilt alles wieder streng.
 # ---------------------------------------------------------------------------------------------------------------------
 set -u
 cd "$(dirname "$0")/../.." || exit 1
@@ -273,6 +277,37 @@ selbsttest_ein_stand() {
       *) fail "Selbsttest AC-9: Änderung an $pfad nicht bemerkt: $out" ;;
     esac
   done
+
+  # Zeile „Durchgang abgeschlossen“: $1 Fall, $2 erwarteter Anfang der Ausgabe, $3 Zeile, $4 Commit der Stand-Zeile, $5 Ort (kopf, ende)
+  stand_fall() {
+    local plan="$tmp/DOCS/probe/geraetelauf.md"
+    git -C "$tmp" reset -q --hard "$basis"
+    if [ "${5:-kopf}" = kopf ]; then { printf '# Plan\n\n%s\n\n' "$3"; git -C "$tmp" show HEAD:DOCS/probe/geraetelauf.md; } >"$plan"
+    else printf '\n## Anderes\n\n%s\n' "$3" >>"$plan"; fi
+    printf '# Protokoll\n- Stand: Code %s\n' "$4" >"$tmp/DOCS/probe/protokoll-lokal.md"
+    stand_aendern "Meditationstimer iOS/Übung.swift"
+    stand_commit
+    out="$(cd "$tmp" && bereit_ein_stand)"
+    case "$out" in "$2"*) ok "Selbsttest AC-9: $1" ;; *) fail "Selbsttest AC-9: $1, gemeldet: $out" ;; esac
+  }
+  local zeile="- **Durchgang abgeschlossen:**" streng="FAIL AC-9: kein einheitlicher Stand: zwischen"
+  stand_fall "Durchgang abgeschlossen, App-Änderung wird angenommen" "OK   AC-9: ein Stand ($c); Durchgang am 2026-12-18 abgeschlossen" "$zeile 2026-12-18 (#328)" "$c"
+  stand_fall "Durchgang abgeschlossen, uneinige Commits werden abgelehnt" "FAIL AC-9: kein einheitlicher Stand: Stand-Zeile nennt" "$zeile 2026-12-18 (#328)" "$basis"
+  stand_fall "Zeile ohne Datum bleibt streng" "$streng" "$zeile (#328)" "$c"
+  stand_fall "Zeile mit unmöglichem Datum bleibt streng" "$streng" "$zeile 2026-13-45 (#328)" "$c"
+  stand_fall "Zeile mit künftigem Datum bleibt streng" "$streng" "$zeile 9999-12-31 (#328)" "$c"
+  stand_fall "Zeile außerhalb des Kopfs bleibt streng" "$streng" "$zeile 2026-12-18 (#328)" "$c" ende
+  # Beide Stellen nennen denselben Commit, den es im Repo nicht gibt.
+  c=0123456789012345678901234567890123456789
+  git -C "$tmp" reset -q --hard "$basis"
+  printf '# Protokoll\n- Stand: Code %s\n' "$c" >"$tmp/DOCS/probe/protokoll-lokal.md"
+  printf '# Plan\n\n%s\n\n## Vorbedingungen\n- **Archiv:** vom Bau-Rechner bestätigt, auf Code %s\n' "$zeile 2026-12-18 (#328)" "$c" >"$tmp/DOCS/probe/geraetelauf.md"
+  stand_commit
+  out="$(cd "$tmp" && bereit_ein_stand)"
+  case "$out" in
+    "FAIL "*"nicht im Repo"*) ok "Selbsttest AC-9: Durchgang abgeschlossen, unbekannter Commit wird abgelehnt" ;;
+    *) fail "Selbsttest AC-9: Durchgang abgeschlossen, unbekannter Commit nicht bemerkt: $out" ;;
+  esac
   rm -rf "$tmp"
 }
 
@@ -463,6 +498,9 @@ bereit_bau_rechner() {
   if [ -e "$tmp/xcodebuild-gerufen" ]; then fail "AC-1: mit Bau-Rechner wurde xcodebuild gerufen"; else ok "AC-1: mit Bau-Rechner kein lokales Archiv"; fi
   if [ -e "$tmp/defaults-gerufen" ]; then fail "AC-1: mit Bau-Rechner wurde das lokale Konto gelesen"; else ok "AC-1: mit Bau-Rechner keine lokale Kontoprüfung"; fi
   [ -n "$teil" ] || echo "  Ausgabe: $out"
+  if [ "$(durchgang_abgeschlossen "$tmp/repo/DOCS/probe/geraetelauf.md")" = "$(durchgang_abgeschlossen DOCS/probe/geraetelauf.md)" ]; then
+    ok "AC-9: probe-vorbedingungen.sh lässt die Zeile „Durchgang abgeschlossen“ unverändert"
+  else fail "AC-9: probe-vorbedingungen.sh verändert die Zeile „Durchgang abgeschlossen“"; fi
   rm -rf "$tmp"
   hat "AC-1: ohne Angabe bleibt die lokale Prüfung (Konto)" "Apple-Konto in Xcode fehlt" Scripts/probe-vorbedingungen.sh
   hat "AC-1: ohne Angabe bleibt die lokale Prüfung (Archiv)" "xcodebuild -project" Scripts/probe-vorbedingungen.sh
@@ -505,8 +543,24 @@ STAND_PFADE=(
   ":(top,literal)Services/" ":(top,literal)Meditationstimer.xcodeproj/" ":(top,literal)Localizable.xcstrings"
   ":(top,literal)Meditationstimer-iOS-Info.plist" ":(top,literal)server/src/" ":(top,literal)Contracts/"
 )
+# Datum des abgeschlossenen Durchgangs aus dem Kopf des Plans $1; leer, wenn die Zeile fehlt, doppelt oder ungültig ist.
+durchgang_abgeschlossen() {
+  python3 -I - "$1" <<'PY'
+import datetime, re, sys
+kopf = re.split(r"(?m)^## ", open(sys.argv[1], encoding="utf-8").read())[0]
+zeilen = [z for z in kopf.splitlines() if z.startswith("- **Durchgang abgeschlossen:**")]
+m = re.fullmatch(r"- \*\*Durchgang abgeschlossen:\*\* ([0-9]{4}-[0-9]{2}-[0-9]{2}) \(#[0-9]+\)", zeilen[0].rstrip()) if len(zeilen) == 1 else None
+try:
+    if m and datetime.date.fromisoformat(m.group(1)) <= datetime.date.today():
+        print(m.group(1))
+except ValueError:
+    pass
+PY
+}
 bereit_ein_stand() {
-  local plan="DOCS/probe/geraetelauf.md" stand vor pflicht=nein grund="" fremd
+  local plan="DOCS/probe/geraetelauf.md" stand vor pflicht=nein grund="" fremd fertig
+  fertig="$(durchgang_abgeschlossen "$plan")"
+  [ -n "$fertig" ] && pflicht=ja
   abschnitt Vorbedingungen "$plan" | grep -qF "vom Bau-Rechner" && pflicht=ja
   [ "${PROBE_EIN_STAND:-}" = pflicht ] && pflicht=ja
   stand="$(grep -m 1 '^- Stand: Code ' DOCS/probe/protokoll-lokal.md | grep -oE '[0-9a-f]{40}' | head -n 1)"
@@ -514,10 +568,11 @@ bereit_ein_stand() {
   if [ -z "$stand" ] || [ -z "$vor" ]; then grund="Stand-Zeile (${stand:-fehlt}) oder Vorbedingungen (${vor:-fehlt}) ohne Code-Commit"
   elif [ "$stand" != "$vor" ]; then grund="Stand-Zeile nennt $stand, Vorbedingungen nennen $vor"
   elif ! fremd="$(git -c core.quotePath=false diff --name-only --no-renames "$stand" HEAD -- "${STAND_PFADE[@]}" 2>/dev/null)"; then grund="Code-Commit $stand nicht im Repo"
-  elif [ -n "$fremd" ]; then
+  elif [ -n "$fremd" ] && [ -z "$fertig" ]; then
     grund="zwischen $stand und HEAD App-Code, server/src/ oder Contracts/ geändert: $(printf '%s\n' "$fremd" | head -n 5 | tr '\n' ' ')"
   fi
-  if [ -z "$grund" ]; then ok "AC-9: ein Stand ($stand), danach App-Code, server/src/ und Contracts/ unverändert"
+  if [ -z "$grund" ] && [ -n "$fertig" ]; then ok "AC-9: ein Stand ($stand); Durchgang am $fertig abgeschlossen, spätere Änderungen erlaubt"
+  elif [ -z "$grund" ]; then ok "AC-9: ein Stand ($stand), danach App-Code, server/src/ und Contracts/ unverändert"
   elif [ "$pflicht" = ja ]; then fail "AC-9: kein einheitlicher Stand: $grund"
   else echo "HINWEIS AC-9 (Pflicht erst nach der Nachlieferung): $grund"; fi
 }

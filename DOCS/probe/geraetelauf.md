@@ -1,5 +1,12 @@
 # Durchgang am iPhone (#328)
 
+- **Durchgang abgeschlossen:** 2026-12-18 (#328)
+
+Henning hat den Durchgang nach Schritt 6 beendet; was belegt ist und was nicht mehr geprüft wurde, steht im
+[Ergebnis in #328](https://github.com/henemm/Meditationstimer/issues/328#issuecomment-7854008560). Solange die Zeile oben steht, darf
+sich die App gegenüber den Vorbedingungen ändern (`Tests/release/test-241-probe.sh`, AC-9). Ein neuer Durchgang entfernt die Zeile
+und prüft die Vorbedingungen neu.
+
 Henning benutzt die umgebaute App auf seinem iPhone, mit Inhalten, die Claude über claude.ai neu liefert: eine Meditation, ein
 Workout und bei den Gewohnheiten ein Zähler, eine Karte mit Skala und Notiz und ein Stufenplan, dazu eine Erinnerung. Am Ende wird
 alles wieder herausgenommen. Danach ist klar: so gewollt, oder welche Einwände er hat.

@@ -1,0 +1,258 @@
+# GREEN gezielt (#338), 2026-12-20 14:21 CET, Simulator iPhone 17 Pro, iOS 27.2
+
+## Unit: ./Scripts/mit-sperren.sh xcodebuild test -scheme "Lean Health Timer" -only-testing:LeanHealthTimerTests/{AccountStateTests,ClaudeSyncTests,ClaudeEinstellungenTests,ClaudeWiringTests,TestProbeGateTests}
+Test Case '-[LeanHealthTimerTests.AccountStateTests testAbgemeldetBrauchtKeinBlatt]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testAbmeldenUndTrennenOhneZustimmung]' passed (0.060 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testAnmeldenFehlerabbildung]' passed (0.024 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testAnmeldenSpeichertUndIstAngemeldet]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testAnmeldungOhneZustimmungWirft]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testBeginSignInNurAusErlaubtenZustaenden]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testCancelSignInNurVorDerAnfrage]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testCompleteSignInBrauchtOffeneNonceUndVerbrauchtSie]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testDoppelaufruefeWaehrendAnfrageSindWirkungslos]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testGescheiterteAnmeldungBehaeltDieZustimmung]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testJedesSitzungsendeLoeschtDieZustimmung]' passed (0.026 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testKoerperTraegtRoheNonceZumHash]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testKontoLoeschenFehlerabbildung]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testKontoLoeschenNurAusAngemeldetUndErfolg]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testNurDieselbeFassungGiltUndUeberstehtNeustart]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testOhneSitzungsendeBleibtDieZustimmung]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testSignOutOhneTokenUndBeiLoeschfehler]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testSignOutRaeumtLokalZuerstUndDienstAntwortAendertNichts]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testSpeicherfehlerBeiAnmeldungErgibtAbgemeldet]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testStartMitTokenIstAngemeldet]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testStartOhneTokenOderBeiLesefehlerIstAbgemeldet]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testVeraltete401LoeschtKeineNeueSitzung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testZuruecknahmeWaehrendAnmeldungSendetNichts]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testZustandEnthaeltWederTokenNochNonce]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.AccountStateTests testZustimmungErlaubtAnmeldungUndZuruecknahmeSperrt]' passed (0.004 seconds).
+Test Suite 'AccountStateTests' passed at 2026-12-20 14:09:08.973.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 0.263 (0.270) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testAbmeldenLoeschtLastSnapshotAt]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testAnmeldefehlerLoeschtNichts]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testDatenschutzAdresseFolgtDerAppSprache]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testHinweisUndBeschaeftigtJeStatus]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testLetzterAbgleichTextNochNichtUndDatum]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testLinkDatenschutzAuchOhneClaudeVerbindung]' passed (0.338 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testMakeAccountNilBeiAusgeschaltetemSchalter]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testMakeAccountUnterEnableTestingHatKontoAberKeinenAbgleich]' passed (0.013 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testNichtZustimmenMeldetAbOhneAbschrift]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testOhneRueckrufVerhaeltSichWieBisher]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testSchalterVorDerAnmeldungStoesstNichtsAn]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testStandInAusgaengeZugelassenNichtZugelassenSpaeter]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testTrennenFehlerLoeschtNichts]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testTrennenLoeschtLastSnapshotAt]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testUnauthorizedLoeschtLastSnapshotAt]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testVeraltete401LoeschtKeinenSchluessel]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testWortlautDerZustimmung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeEinstellungenTests testZustimmenStoesstGenauEinenAbgleichAn]' passed (0.237 seconds).
+Test Suite 'ClaudeEinstellungenTests' passed at 2026-12-20 14:09:09.621.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.644 (0.648) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbgelaufeneHintergrundzeitSpaeteresOeffnenBringtDieAntwort]' passed (1.343 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblaufReihenfolgeClaimResultClaimTranscript]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitGewohnheitenUndPlaenenSendetEinmalOhneBeideNach]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblehnungMitTrackersSendetEinmalOhneNach]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAblehnungNurMitPlaenenSendetNachOhneZugangNicht]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftEnthaeltErinnerungenUnlesbareListeBlockiertNicht]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftEnthaeltTrackersMitGateway]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftOhneGatewayHatKeinTrackersMitLeeremGatewayEineLeereListe]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftTraegtBeendetenPlanMitEndeUndEingefrorenemStand]' passed (0.013 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testAbschriftTraegtStufenplanMitAntworten]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDoppellaufLiefertBusy]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDreiAntwortenImAbgleichErgebenEineWeitereAbschriftMitAllen]' passed (4.086 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDreimal400EndetNachGenauDreiSendungen]' passed (0.025 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testDritteSendungOhneGewohnheitenUndErinnerungenRettetSitzungen]' passed (0.017 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperAcceptedFuerAppliedUndNoEffect]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperGrenzenKlemmenKuerzenErsatzwert]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testErgebnisKoerperRejectedMitFehlerliste]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testGeraeteKennungEinmalJeDurchlauf]' passed (0.013 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testHoechstens15LieferungenDanachAbschrift]' passed (0.017 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKarteMitMinutenZielOhneStufenplanFragtGenauEinmal]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKarteOhneMinutenZielFragtNicht]' passed (0.021 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKarteUndStufenplanErgebenEineAbfrageAbDemFrueherenTag]' passed (0.023 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKarteWaehrendDesMinutenladensGeloescht]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKeineAbfrageOhneMinutenZiel]' passed (0.019 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKeinNachsendenOhneTrackersUndBeiAnderenFehlern]' passed (0.041 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKeinNachsendenWennTrackersWegenDerGroesseFehlt]' passed (0.112 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testKonflikt409BeimMeldenWirdVerworfen]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtBeiFehlerUnveraendert]' passed (0.020 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtErstNachAbschrift204Gesetzt]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLastSnapshotAtWirdAnApplyUebergeben]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLeere200BeimAbholenIstUngueltigeAntwort]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLesefehlerBrichtDenDurchlaufNichtAb]' passed (0.014 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testLesefehlerLaesstNurDenFortschrittDerKarteWeg]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testNachNetzfehlerBringtDerNaechsteAnstossDieAntwort]' passed (0.762 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testNachNetzfehlerUndNeustartBringtDasOeffnenDieAntwort]' passed (0.422 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testNachsendungOhneGewohnheitenUndPlaeneBehaeltErinnerungen]' passed (0.035 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testNichtsOffenBeendetSchleifeUndSendetAbschrift]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneGatewayKeinStufenplanInDerAbschrift]' passed (0.019 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneGewohnheitenAberMitErinnerungenSendetZweiteOhneErinnerungen]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneSitzungKeinNetzverkehr]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testOhneZustimmungGehtKeineAnfrageHinaus]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testPlanUndAntwortWaehrendDesMinutenladensStehenInDerselbenAbschrift]' passed (0.012 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testServiceClientLieferungsRouten]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testSonstigerFehlerBeendetStillOhneAbschrift]' passed (0.028 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testStufeZweiGenuegtDritteSendungEntfaellt]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testUnauthorizedMeldetAbUeberWithSession]' passed (0.011 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testUnlesbarerBestandSendetKeineAbschrift]' passed (0.006 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testVeraltete401LoeschtKeineNeuereSitzung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testWaechterIstStummUnterTests]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testWithSessionTokenOhneSitzungUnd401]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunkteSteigenInDerselbenSekunde]' passed (0.007 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktNachVerstellterUhr]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZeitpunktSteigtAuchNachVerlorenerAntwort]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiteAblehnungEndetOhneWeiterenVersuch]' passed (0.008 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiteAblehnungUndAndereFehlerOhnePlaeneNachsenden]' passed (0.050 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeSyncTests testZweiterDurchlaufMitGleicherLieferungIstIdempotent]' passed (0.006 seconds).
+Test Suite 'ClaudeSyncTests' passed at 2026-12-20 14:09:17.008.
+	 Executed 56 tests, with 0 failures (0 unexpected) in 7.374 (7.386) seconds
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testAlleZugriffeGehenAnDenGewaehltenEintrag]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testEnableTestingAlleinWieHeute]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testFassungenAusDerUmgebungMitVorgabe]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testFrageBeimStart]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKontoNutztDieUebergebenenDefaultsFuerDieZustimmung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKontoUndAbgleichImBetriebNutzenDieselbeAdresse]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKontoUndAbgleichNutzenDieselbeAdresse]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testKopfzeileTraegtDieFassungen]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testOhneEnableTestingIstDieWeicheWirkungslos]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testProbeNutztEchtenNetzwegZurProbeAdresse]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testProbeNutztEigenenSchluesselbundEintrag]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testStartargumentAngemeldetOhneZustimmung]' passed (0.003 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testUngueltigeAdresseBleibtOhneNetz]' passed (0.016 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testUnitTestHostBleibtStill]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testVorgabeFasstOhneZuruecksetzenNichtsAn]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheBrauchtBeideStartargumente]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheGiltFuerEigenenRechner]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheGiltNieImBetriebsBau]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testWeicheLehntJedeAndereAdresseAb]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeWiringTests testZuruecksetzenNurImTestmodusUndSchluesselbundNurInDerProbe]' passed (0.074 seconds).
+Test Suite 'ClaudeWiringTests' passed at 2026-12-20 14:09:17.127.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.116 (0.119) seconds
+Test Case '-[LeanHealthTimerTests.TestProbeGateTests testMitEnableTestingAktiv]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.TestProbeGateTests testNurExakterName]' passed (0.000 seconds).
+Test Case '-[LeanHealthTimerTests.TestProbeGateTests testOhneStartargumentNichtAktiv]' passed (0.000 seconds).
+Test Suite 'TestProbeGateTests' passed at 2026-12-20 14:09:17.128.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'LeanHealthTimerTests.xctest' passed at 2026-12-20 14:09:17.129.
+	 Executed 122 tests, with 0 failures (0 unexpected) in 8.397 (8.425) seconds
+Test Suite 'Selected tests' passed at 2026-12-20 14:09:17.129.
+	 Executed 122 tests, with 0 failures (0 unexpected) in 8.397 (8.426) seconds
+** TEST SUCCEEDED **
+
+## UI: ./Scripts/mit-sperren.sh env UITEST_NO_RETRY=1 ./Scripts/run-uitests.sh ClaudeEinstellungenUITests/
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAbmeldenZeigtWiederNichtAngemeldet]' passed (55.539 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testAnmeldenMitStandInZeigtAngemeldetUndNochNichtAbgeglichen]' passed (43.781 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testBlattBeimStartZustimmen]' passed (121.515 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testBlattNichtZustimmenMeldetAb]' passed (38.867 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testBlattWeggewischtFragtWieder]' passed (112.798 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testKnopfGesperrtBisZustimmung]' passed (90.676 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testLinkDatenschutzInDenEinstellungen]' passed (33.048 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testNichtZugelassenZeigtHinweisUndErlaubtNeuenVersuch]' passed (40.444 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testSpaeterErneutZeigtHinweis]' passed (37.571 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testTrennenFragtNachAbbrechenBehaeltBestaetigenTrennt]' passed (57.217 seconds).
+Test Case '-[LeanHealthTimerUITests.ClaudeEinstellungenUITests testZeileClaudeVerbindungSichtbarNichtAngemeldet]' passed (26.235 seconds).
+** TEST SUCCEEDED **
+  ✅ ALLE TESTS BESTANDEN
+
+## Kettenprobe: ./Scripts/kettenprobe.sh KettenprobeLesenUITests/
+Ergebnis: BESTANDEN
+Executed 2 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+
+## Kettenprobe: ./Scripts/kettenprobe.sh RueckwegGewohnheitenUITests/testSitzungStehtOhneNeustartImRueckblick
+Ergebnis: BESTANDEN
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+
+## Shell: ./Tests/release/alle.sh
+Gesamtlauf vom 2026-12-20 14:49 CET, nach der Korrektur von test-229-8-abschluss.sh und test-241-probe.sh.
+Früherer Stand mit 2 von 15 rot, Ursache und Gegenproben: DOCS/artifacts/feat-338-claude-zustimmung/altpruefungen.txt
+ok   test-202-umfang.sh (Exit 0)
+ok   test-229-4-wacklig.sh (Exit 0)
+ok   test-229-5-poster.sh (Exit 0)
+ok   test-229-6-paare.sh (Exit 0)
+ok   test-229-7-feste-uhr.sh (Exit 0)
+ok   test-229-8-abschluss.sh (Exit 0)
+ok   test-234-sprache.sh (Exit 0)
+ok   test-241-probe.sh (Exit 0)
+ok   test-281-sperren.sh (Exit 0)
+ok   test-328-durchgang.sh (Exit 0)
+ok   test-335-datenschutztext.sh (Exit 0)
+ok   test-kettenprobe-auswertung.sh (Exit 0)
+ok   test-kettenprobe-vollstaendig.sh (Exit 0)
+ok   test-testflight-config.sh (Exit 0)
+ok   test-wirkungstabelle.sh (Exit 0)
+---
+Ausgaben je Skript: /private/tmp/claude-501/s/012841400377/scratchpad/logs
+Alle 15 Skripte grün
+Executed 15 tests, with 0 failures
+Exit 0
+
+## Shell: Tests/release/test-335-datenschutztext.sh
+OK   de: Entwurf nennt HENEMM GmbH
+OK   de: Entwurf nennt E-Mail:
+OK   de: Entwurf nennt Anthropic
+OK   de: Entwurf nennt Hetzner
+OK   de: Entwurf nennt Apple Health
+OK   de: Entwurf nennt 90 Tage
+OK   de: Entwurf nennt 14 Tagen
+OK   de: Entwurf nennt 30 Tage
+OK   de: Entwurf nennt Serien
+OK   de: Entwurf nennt NoAlc
+OK   de: Entwurf nennt „Abmelden“
+OK   de: Entwurf nennt „Verbindung trennen“
+OK   de: Entwurf nennt Herzfrequenz
+OK   de: Entwurf nennt zufällige Kennung
+OK   de: Absatz Zustimmung im freigegebenen Wortlaut
+OK   de: Absatz Zustimmung steht direkt vor **Anmeldung.**
+OK   de: Absatz Widerruf im freigegebenen Wortlaut
+OK   de: Absatz Widerruf steht direkt vor **Abmelden und löschen.**
+OK   en: Entwurf nennt HENEMM GmbH
+OK   en: Entwurf nennt Email:
+OK   en: Entwurf nennt Anthropic
+OK   en: Entwurf nennt Hetzner
+OK   en: Entwurf nennt Apple Health
+OK   en: Entwurf nennt 90 days
+OK   en: Entwurf nennt 14 days
+OK   en: Entwurf nennt 30 days
+OK   en: Entwurf nennt streaks
+OK   en: Entwurf nennt NoAlc
+OK   en: Entwurf nennt "Sign out"
+OK   en: Entwurf nennt "Disconnect"
+OK   en: Entwurf nennt heart rate
+OK   en: Entwurf nennt random identifier
+OK   en: Absatz Zustimmung im freigegebenen Wortlaut
+OK   en: Absatz Zustimmung steht direkt vor **Sign-in.**
+OK   en: Absatz Widerruf im freigegebenen Wortlaut
+OK   en: Absatz Widerruf steht direkt vor **Signing out and deleting.**
+OK   beide Fassungen haben denselben Aufbau
+
+## Einordnung der beiden zuvor roten Release-Skripte
+Beide waren schon vor #338 rot (Stand 19b76751) und sind ursächlich behoben, siehe altpruefungen.txt.
+
+## Nachtrag 2026-12-20 14:44 CET: AC-3 und AC-4 durchgehend gegen den lokalen Dienst
+### Gegenprobe, muss rot sein: ClaudeWiring.syncOnConsent(...) in Meditationstimer_iOSApp.swift auskommentiert
+./Scripts/kettenprobe.sh KettenprobeLesenUITests/test338_OhneZustimmungStilleDannSofortAbgleich
+LeanHealthTimerUITests/KettenprobeLesenUITests.swift:237: error: -[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich] : XCTAssertNotNil failed - Nach „Zustimmen" kam keine Abschrift am Dienst an
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich]' failed (183.414 seconds).
+Ergebnis: NICHT BESTANDEN
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+App-Code wiederhergestellt, git diff leer
+### Grün mit wiederhergestelltem App-Code: ./Scripts/kettenprobe.sh KettenprobeLesenUITests/
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich]' passed (164.459 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' passed (292.790 seconds).
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' passed (454.106 seconds).
+Ergebnis: BESTANDEN
+Executed 3 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+### Shell am Endstand
+test-kettenprobe-vollstaendig.sh Exit 0
+test-kettenprobe-auswertung.sh Exit 0
+test-234-sprache.sh Exit 0
+test-229-6-paare.sh Exit 0
+test-229-7-feste-uhr.sh Exit 0
+
+## Nachtrag 2026-12-20 16:39 CET: WorkoutSpracheTests, Ausnahme für den Satz des Zustimmungsblatts
+Vorher rot in der vollen Unit-Suite (Stand 849cfcce): testKeinHerkunftshinweisImWortlaut
+./Scripts/mit-sperren.sh xcodebuild test -scheme "Lean Health Timer" -parallel-testing-enabled NO -only-testing:LeanHealthTimerTests/WorkoutSpracheTests
+Test Case '-[LeanHealthTimerTests.WorkoutSpracheTests testKeinHerkunftshinweisImWortlaut]' passed (0.009 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.033 (0.036) seconds
+** TEST SUCCEEDED **
+Exit 0

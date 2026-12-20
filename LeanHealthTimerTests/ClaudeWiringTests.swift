@@ -184,6 +184,7 @@ final class ClaudeWiringTests: XCTestCase {
         let account = try konto(arguments, env)
         XCTAssertTrue(try gehaltenerSpeicher(account) is InMemorySessionStore)
         XCTAssertNil(ClaudeWiring.makeSync(account: account, info: nil, arguments: arguments, environment: env, debugBuild: true))
+        account.giveConsent()   // #338
         _ = try account.beginSignIn()
         await account.completeSignIn(identityToken: "uitest-token", code: "uitest-code")
         XCTAssertEqual(account.status, .signedIn, "Stand-in meldet weiter ohne Netz an")
@@ -321,5 +322,51 @@ final class ClaudeWiringTests: XCTestCase {
         ClaudeWiring.resetTestStateIfAsked(arguments: beide, environment: umgebung(probe))
         ClaudeWiring.resetTestStateIfAsked(arguments: ["uitest-reset-store", "uitest-service"], environment: umgebung(probe))
         XCTAssertEqual(UserDefaults.standard.string(forKey: key), "da")
+    }
+
+    // MARK: #338 Zustimmung
+
+    /// Verhalten: Das Konto liest und schreibt die Zustimmung in den uebergebenen UserDefaults.
+    func testKontoNutztDieUebergebenenDefaultsFuerDieZustimmung() throws {
+        let defaults = freshDefaults()
+        func mache() throws -> AccountState {
+            try XCTUnwrap(ClaudeWiring.makeAccount(info: nil, arguments: ["enable-testing"], environment: [:], defaults: defaults, debugBuild: true))
+        }
+        XCTAssertFalse(try mache().hasConsent)
+        try mache().giveConsent()
+        XCTAssertEqual(defaults.integer(forKey: "claudeConsentVersion"), 1)
+        XCTAssertTrue(try mache().hasConsent)
+    }
+
+    /// Verhalten: `uitest-claude-signed-in` startet angemeldet ohne Zustimmung, nur im Debug-Bau und nur mit `enable-testing`.
+    func testStartargumentAngemeldetOhneZustimmung() throws {
+        let account = try konto(["enable-testing", "uitest-claude-signed-in"], [:])
+        XCTAssertEqual(account.status, .signedIn)
+        XCTAssertFalse(account.hasConsent)
+        XCTAssertTrue(account.needsConsent)
+        XCTAssertTrue(try gehaltenerSpeicher(account) is InMemorySessionStore)
+        pruefeStandInOhneNetz(try gehaltenerClient(account), "angemeldeter Start")
+        XCTAssertEqual(try konto(["enable-testing"], [:]).status, .signedOut)
+        XCTAssertTrue(try gehaltenerSpeicher(try konto(["uitest-claude-signed-in"], [:])) is KeychainSessionStore, "allein wirkungslos")
+        let betrieb = ClaudeWiring.makeAccount(info: nil, arguments: ["enable-testing", "uitest-claude-signed-in"], environment: [:],
+                                               defaults: freshDefaults(), debugBuild: false)
+        XCTAssertEqual(betrieb?.status, .signedOut, "nie ausserhalb des Debug-Baus")
+    }
+
+    /// Verhalten (AC-4, AC-6): Beim Start fragt die App, wer angemeldet ist und nicht zugestimmt hat; unter Tests nur mit dem Startargument.
+    func testFrageBeimStart() throws {
+        let offen = try konto(["enable-testing", "uitest-claude-signed-in"], [:])
+        let host = ["XCTestConfigurationFilePath": "/x"]
+        func fragt(_ account: AccountState?, _ arguments: [String], _ env: [String: String] = [:]) -> Bool {
+            ClaudeWiring.asksForConsentAtStart(account: account, arguments: arguments, environment: env)
+        }
+        XCTAssertTrue(fragt(offen, []))
+        XCTAssertTrue(fragt(offen, ["enable-testing", "uitest-claude-signed-in"]))
+        XCTAssertFalse(fragt(offen, ["enable-testing"]))
+        XCTAssertFalse(fragt(offen, [], host))
+        XCTAssertFalse(fragt(nil, []), "Verbindung abgeschaltet")
+        XCTAssertFalse(fragt(try konto(["enable-testing"], [:]), []), "abgemeldet")
+        offen.giveConsent()
+        XCTAssertFalse(fragt(offen, []), "zugestimmt")
     }
 }

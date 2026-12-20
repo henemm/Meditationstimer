@@ -25,6 +25,8 @@
 
 import XCTest
 import Foundation
+import SwiftData
+import SwiftUI
 @testable import Lean_Health_Timer
 
 // MARK: - Attrappe
@@ -89,6 +91,7 @@ final class ClaudeEinstellungenTests: XCTestCase {
     }
 
     private func signInStandIn(_ account: AccountState) async throws {
+        account.giveConsent()   // #338: Schalter vor der Anmeldung
         _ = try account.beginSignIn()
         await account.completeSignIn(identityToken: "uitest-token", code: "uitest-code")
     }
@@ -100,7 +103,8 @@ final class ClaudeEinstellungenTests: XCTestCase {
         let real = try XCTUnwrap(made.onSessionEnded, "makeAccount setzt keinen Rueckruf")
         let wire = EWire(replies)
         let store = InMemorySessionStore(token: token)
-        let account = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store)
+        let account = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store, defaults: defaults)
+        account.giveConsent()
         let counter = Counter()
         account.onSessionEnded = { counter.count += 1; real() }
         return (account, store, wire, counter)
@@ -244,20 +248,21 @@ final class ClaudeEinstellungenTests: XCTestCase {
     func testOhneRueckrufVerhaeltSichWieBisher() async throws {
         let wire = EWire([.status(204), .status(204), .status(401)])
         let store = InMemorySessionStore(token: "T1")
-        let account = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store)
+        let account = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store, defaults: freshDefaults())
         XCTAssertNil(account.onSessionEnded, "Standard: kein Rueckruf")
         await account.signOut()
         XCTAssertEqual(account.status, .signedOut)
         XCTAssertNil(store.token)
 
         let second = InMemorySessionStore(token: "T2")
-        let deleting = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: second)
+        let deleting = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: second, defaults: freshDefaults())
         await deleting.deleteAccount()
         XCTAssertEqual(deleting.status, .signedOut)
         XCTAssertNil(second.token)
 
         let third = InMemorySessionStore(token: "T3")
-        let dropped = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: third)
+        let dropped = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: third, defaults: freshDefaults())
+        dropped.giveConsent()
         do { let _: Int? = try await dropped.withSession { _ in throw ServiceError.unauthorized } } catch {}
         XCTAssertEqual(dropped.status, .signedOut)
         XCTAssertNil(third.token)
@@ -294,5 +299,126 @@ final class ClaudeEinstellungenTests: XCTestCase {
             let expected = status == .signingIn || status == .deleting
             XCTAssertEqual(ClaudeSettingsView.isBusy(status), expected, "isBusy(\(status))")
         }
+    }
+
+    // MARK: - #338 Zustimmung
+
+    /// AC-4: „Zustimmen" stoesst ueber die echte Verdrahtung genau einen Abgleich an, auch bei doppeltem Tipp; vorher geht nichts hinaus.
+    func testZustimmenStoesstGenauEinenAbgleichAn() async throws {
+        let defaults = freshDefaults()
+        let wire = EWire(Array(repeating: .status(204), count: 6))
+        let client = ServiceClient(baseURL: Self.base, transport: wire)
+        let account = AccountState(client: client, store: InMemorySessionStore(token: "T1"), defaults: defaults)
+        let sync = ClaudeSync(account: account, client: client, defaults: defaults, device: { UUID() })
+        var runs = 0
+        let trigger = ClaudeSyncTrigger(context: ModelContext(try CardTestSupport.makeContainer()), pause: .seconds(30),
+                                        beginBackground: { _ in {} }) { runs += 1; _ = await sync.run() }
+        ClaudeWiring.syncOnConsent(account: account, trigger: trigger)
+        trigger.request(immediately: true)   // Start der App
+        try await warte { runs == 1 }
+        let before = await wire.requests.count
+        XCTAssertEqual(before, 0, "ohne Zustimmung keine Anfrage")
+
+        account.giveConsent()
+        account.giveConsent()
+        try await warte { defaults.object(forKey: ClaudeSync.lastSnapshotKey) != nil }
+        try await Task.sleep(for: .milliseconds(200))   // Platz fuer einen faelschlichen weiteren Durchlauf
+        XCTAssertEqual(runs, 2, "genau ein Abgleich, sofort (Sammelpause 30 s)")
+        let paths = await wire.requests.compactMap { $0.url?.lastPathComponent }
+        XCTAssertEqual(paths, ["claim", "transcript"])
+    }
+
+    private func warte(_ condition: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
+        let end = ContinuousClock.now + .seconds(5)
+        while !condition(), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(condition(), "nicht rechtzeitig", file: file, line: line)
+    }
+
+    /// Der Schalter vor der Anmeldung stoesst nichts an; die Anmeldung verhaelt sich wie bisher.
+    func testSchalterVorDerAnmeldungStoesstNichtsAn() async throws {
+        let account = try standIn(defaults: freshDefaults())
+        var calls = 0
+        account.onConsentGiven = { calls += 1 }
+        try await signInStandIn(account)
+        XCTAssertEqual(account.status, .signedIn)
+        XCTAssertEqual(calls, 0)
+    }
+
+    /// AC-5: „Nicht zustimmen und abmelden": abgemeldet, nur die Abmeldung geht hinaus, keine Abschrift.
+    func testNichtZustimmenMeldetAbOhneAbschrift() async throws {
+        let wire = EWire([.status(204)])
+        let defaults = freshDefaults()
+        let client = ServiceClient(baseURL: Self.base, transport: wire)
+        let account = AccountState(client: client, store: InMemorySessionStore(token: "T1"), defaults: defaults)
+        XCTAssertTrue(account.needsConsent)
+        await account.signOut()
+        let ending = await ClaudeSync(account: account, client: client, defaults: defaults, device: { UUID() }).run()
+        XCTAssertEqual(ending, .notSignedIn)
+        XCTAssertFalse(account.needsConsent)
+        let paths = await wire.requests.compactMap { $0.url?.path }
+        XCTAssertEqual(paths, ["/auth/logout"])
+    }
+
+    /// AC-8: Deutsche App: deutsche Adresse, sonst die englische; ohne Angabe gilt die Sprache, die die App wirklich nutzt.
+    func testDatenschutzAdresseFolgtDerAppSprache() {
+        let de = "https://www.henemm.com/privacy-policy/", en = "https://www.henemm.com/privacy-policy-en/"
+        for (language, expected) in [("de", de), ("de-DE", de), ("de-AT", de), ("en", en), ("en-DE", en), ("fr", en), (nil, en)] as [(String?, String)] {
+            XCTAssertEqual(ClaudeSettingsView.privacyURL(language: language).absoluteString, expected, language ?? "nil")
+        }
+        let german = NSLocalizedString("Privacy Policy", comment: "") == "Datenschutzerklärung"
+        XCTAssertEqual(ClaudeSettingsView.privacyURL().absoluteString, german ? de : en)
+    }
+
+    /// AC-1, AC-4: Der freigegebene Wortlaut (`wortlaut.md`) steht Zeichen fuer Zeichen im Textkatalog der App, beide Sprachen.
+    func testWortlautDerZustimmung() throws {
+        let texts = [
+            ("Melde dich mit Apple an, dann kann Claude dir Übungen und Programme liefern. Ohne Anmeldung verlässt nichts dieses iPhone.",
+             "Sign in with Apple and Claude can deliver exercises and programs to you. Without signing in, nothing leaves this iPhone."),
+            ("Das wird weitergegeben", "What is shared"),
+            ("An unseren Dienst", "With our service"),
+            ("Deine Übungen, Programme, Gewohnheiten und Erinnerungen, deine Einheiten, Antworten und Notizen der letzten 90 Tage und deine Serien. Die App sendet sie, solange du angemeldet bist.",
+             "Your exercises, programs, habits and reminders, your sessions, answers and notes from the last 90 days, and your streaks. The app sends them for as long as you are signed in."),
+            ("An Claude, den KI-Dienst von Anthropic", "With Claude, the AI service from Anthropic"),
+            ("Dieselben Daten, wenn du Claude verbindest und um etwas bittest.", "The same data, when you connect Claude and ask it for something."),
+            ("Diese Daten können etwas über deine Gesundheit aussagen.", "This data may reveal something about your health."),
+            ("Datenschutzerklärung", "Privacy Policy"),
+            ("Ich stimme der Weitergabe zu, auch der Angaben zu meiner Gesundheit.", "I agree to this sharing, including information about my health."),
+            ("Du kannst jederzeit widerrufen: „Verbindung trennen“ beendet die Weitergabe und löscht deine Daten bei unserem Dienst.",
+             "You can withdraw at any time: “Disconnect” ends the sharing and deletes your data from our service."),
+            ("Claude braucht deine Zustimmung", "Claude needs your consent"),
+            ("Bis du zustimmst, sendet die App nichts und holt nichts Neues von Claude ab.", "Until you agree, the app sends nothing and fetches nothing new from Claude."),
+            ("Zustimmen", "Agree"),
+            ("Nicht zustimmen und abmelden", "Decline and sign out"),
+        ]
+        for (index, language) in ["de", "en"].enumerated() {
+            let bundle = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)), language)
+            for text in texts {
+                XCTAssertEqual(bundle.localizedString(forKey: text.1, value: "FEHLT", table: nil), index == 0 ? text.0 : text.1, language)
+            }
+        }
+    }
+
+    /// AC-8: Die letzte Gruppe der Einstellungen hat mit und ohne Claude-Verbindung zwei Zeilen, „System-Einstellungen oeffnen" und
+    /// „Datenschutzerklaerung" (Reihenfolge und Kennung: `ClaudeEinstellungenUITests`); nur die Claude-Gruppe davor faellt weg.
+    func testLinkDatenschutzAuchOhneClaudeVerbindung() async throws {
+        let mit = try await zeilenJeGruppe(standIn(defaults: freshDefaults()))
+        let ohne = try await zeilenJeGruppe(nil)
+        XCTAssertEqual(mit.last, 2, "\(mit)")
+        XCTAssertEqual(ohne.last, 2, "\(ohne)")
+        XCTAssertEqual(mit.count, ohne.count + 1, "ohne Verbindung fehlt genau die Claude-Gruppe")
+    }
+
+    private func zeilenJeGruppe(_ account: AccountState?) async throws -> [Int] {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: SettingsSheet().environment(\.claudeAccount, account))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func liste(_ view: UIView) -> UICollectionView? {
+            (view as? UICollectionView) ?? view.subviews.lazy.compactMap { liste($0) }.first
+        }
+        try await warte { (liste(window)?.numberOfSections ?? 0) > 0 }
+        let form = try XCTUnwrap(liste(window))
+        return (0..<form.numberOfSections).map { form.numberOfItems(inSection: $0) }
     }
 }

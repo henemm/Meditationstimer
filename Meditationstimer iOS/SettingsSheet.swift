@@ -222,6 +222,10 @@ struct SettingsSheet: View {
                     Link(destination: URL(string: UIApplication.openSettingsURLString)!) {
                         Label(NSLocalizedString("Open System Settings", comment: ""), systemImage: "gearshape")
                     }
+                    Link(destination: ClaudeSettingsView.privacyURL()) {
+                        Label(NSLocalizedString("Privacy Policy", comment: "Link to the privacy policy"), systemImage: "hand.raised")
+                    }
+                    .accessibilityIdentifier("settings.privacyLink")
                 }
                 #endif
             }

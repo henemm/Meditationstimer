@@ -4,6 +4,8 @@ import OSLog
 
 enum AccountError: Error, Equatable {
     case notPossibleNow
+    /// #338: the user has not agreed to the sharing of data.
+    case consentMissing
 }
 
 /// Whether this device is signed in to the service for Claude, and the steps of signing in, out and deleting.
@@ -16,25 +18,57 @@ enum AccountError: Error, Equatable {
 
     private(set) var status: Status
     private(set) var lastProblem: Problem?
+    /// #338: whether the user agreed to the current version of what is shared. Without it nothing is sent or fetched.
+    private(set) var hasConsent: Bool
     @ObservationIgnored private let client: ServiceClient
     @ObservationIgnored private let store: any SessionStoring
     /// Open between `beginSignIn` and the request of `completeSignIn`, which uses it up.
     @ObservationIgnored private var nonce: Nonce?
     /// Runs when the session ends here (sign-out, deletion, 401); the wiring clears `lastSnapshotAt` with it.
     @ObservationIgnored var onSessionEnded: (() -> Void)?
+    /// Runs when someone already signed in agrees; the wiring starts a sync with it.
+    @ObservationIgnored var onConsentGiven: (() -> Void)?
+    @ObservationIgnored private let defaults: UserDefaults
+
+    /// Raise this when the app shares other data than before; everyone is then asked again.
+    static let consentVersion = 1
+    private static let consentVersionKey = "claudeConsentVersion"
+    private static let consentDateKey = "claudeConsentAt"
 
     private static let logger = Logger(subsystem: "com.henemm.Meditationstimer", category: "account")
 
     /// Reads the store once and sends nothing.
-    init(client: ServiceClient, store: any SessionStoring) {
+    init(client: ServiceClient, store: any SessionStoring, defaults: UserDefaults) {
         self.client = client
         self.store = store
+        self.defaults = defaults
+        hasConsent = defaults.object(forKey: Self.consentVersionKey) as? Int == Self.consentVersion
         status = Self.storedToken(in: store) == nil ? .signedOut : .signedIn
     }
 
-    /// Starts a sign-in and returns the hashed nonce for Apple's request. Only from `signedOut`, `notAllowed`, `retryLater`.
+    /// Signed in, but not (or no longer) agreed: the app has to ask.
+    var needsConsent: Bool { status == .signedIn && !hasConsent }
+
+    /// Stores version and time of the consent; a repeated call changes nothing.
+    func giveConsent() {
+        guard !hasConsent else { return }
+        defaults.set(Self.consentVersion, forKey: Self.consentVersionKey)
+        defaults.set(Date(), forKey: Self.consentDateKey)
+        hasConsent = true
+        if status == .signedIn { onConsentGiven?() }
+    }
+
+    func withdrawConsent() {
+        defaults.removeObject(forKey: Self.consentVersionKey)
+        defaults.removeObject(forKey: Self.consentDateKey)
+        hasConsent = false
+    }
+
+    /// Starts a sign-in and returns the hashed nonce for Apple's request. Only with consent and from `signedOut`,
+    /// `notAllowed`, `retryLater`.
     func beginSignIn() throws -> String {
         guard [.signedOut, .notAllowed, .retryLater].contains(status) else { throw AccountError.notPossibleNow }
+        guard hasConsent else { throw AccountError.consentMissing }
         let fresh = try Nonce()
         nonce = fresh
         status = .signingIn
@@ -74,7 +108,7 @@ enum AccountError: Error, Equatable {
         guard status != .signingIn, status != .deleting else { return }
         guard let token = Self.storedToken(in: store) else {
             status = .signedOut
-            onSessionEnded?()
+            endSession()
             return
         }
         do {
@@ -84,7 +118,7 @@ enum AccountError: Error, Equatable {
         }
         status = .signedOut
         lastProblem = nil
-        onSessionEnded?()
+        endSession()
         do {
             try await client.logout(sessionToken: token)
         } catch {
@@ -97,6 +131,7 @@ enum AccountError: Error, Equatable {
         guard status == .signedIn else { return }
         guard let token = Self.storedToken(in: store) else {
             status = .signedOut
+            withdrawConsent()
             return
         }
         status = .deleting
@@ -105,7 +140,7 @@ enum AccountError: Error, Equatable {
             try await client.deleteAccount(sessionToken: token)
             clearStore()
             status = .signedOut
-            onSessionEnded?()
+            endSession()
         } catch ServiceError.unauthorized {
             status = dropSession(token, during: "delete")
         } catch is CancellationError {
@@ -117,9 +152,9 @@ enum AccountError: Error, Equatable {
         }
     }
 
-    /// Runs `action` with the stored token; nil without a session. On 401 drops exactly that token and rethrows.
+    /// Runs `action` with the stored token; nil without a session or without consent. On 401 drops exactly that token and rethrows.
     func withSession<T>(_ action: (String) async throws -> T) async throws -> T? {
-        guard let token = Self.storedToken(in: store) else { return nil }
+        guard hasConsent, let token = Self.storedToken(in: store) else { return nil }
         do {
             return try await action(token)
         } catch ServiceError.unauthorized {
@@ -132,13 +167,19 @@ enum AccountError: Error, Equatable {
     private func dropSession(_ token: String, during reason: StaticString) -> Status {
         Self.logger.info("\(reason.description, privacy: .public): session unknown at service")
         guard let stored = Self.storedToken(in: store) else {
-            onSessionEnded?()
+            endSession()
             return .signedOut
         }
         guard stored == token else { return .signedIn }
         clearStore()
-        onSessionEnded?()
+        endSession()
         return .signedOut
+    }
+
+    /// A session ended here: the next sign-in asks for consent again.
+    private func endSession() {
+        withdrawConsent()
+        onSessionEnded?()
     }
 
     private func clearStore() {
