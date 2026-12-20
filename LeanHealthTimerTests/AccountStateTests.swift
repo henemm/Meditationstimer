@@ -64,11 +64,21 @@ final class AccountStateTests: XCTestCase {
 
     private static let base = URL(string: "https://example.test")!
 
-    private func make(_ replies: [Wire.Reply], token: String? = nil) -> (AccountState, InMemorySessionStore, Wire) {
+    /// Mit erteilter Zustimmung (#338), ausser `consent: false`; eigene UserDefaults-Suite je Konto.
+    private func make(_ replies: [Wire.Reply], token: String? = nil, consent: Bool = true,
+                      defaults: UserDefaults? = nil) -> (AccountState, InMemorySessionStore, Wire) {
         let wire = Wire(replies)
         let store = InMemorySessionStore(token: token)
-        let state = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store)
+        let state = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store,
+                                 defaults: defaults ?? freshDefaults())
+        if consent { state.giveConsent() }
         return (state, store, wire)
+    }
+
+    private func freshDefaults() -> UserDefaults {
+        let name = "AccountStateTests.\(UUID().uuidString)"
+        addTeardownBlock { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
+        return UserDefaults(suiteName: name)!
     }
 
     private func signIn(_ state: AccountState) async throws {
@@ -94,7 +104,7 @@ final class AccountStateTests: XCTestCase {
         let (empty, _, wire) = make([])
         let store = InMemorySessionStore(token: "T1")
         store.failNext(load: true)
-        let unreadable = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store)
+        let unreadable = AccountState(client: ServiceClient(baseURL: Self.base, transport: wire), store: store, defaults: freshDefaults())
         XCTAssertEqual(empty.status, .signedOut, "leerer Speicher")
         XCTAssertEqual(unreadable.status, .signedOut, "Lesefehler bei vorhandenem Token")
         XCTAssertNil(empty.lastProblem)
@@ -400,5 +410,167 @@ final class AccountStateTests: XCTestCase {
             XCTAssertFalse(text.contains(nonce), "rohe Nonce in \(text)")
             XCTAssertFalse(text.contains(hashed), "gehashte Nonce in \(text)")
         }
+    }
+
+    // MARK: - #338 Zustimmung zur Datenweitergabe
+
+    private func expectNoConsentStored(_ state: AccountState, _ defaults: UserDefaults, _ message: String,
+                                       file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(state.hasConsent, message, file: file, line: line)
+        XCTAssertNil(defaults.object(forKey: "claudeConsentVersion"), message, file: file, line: line)
+        XCTAssertNil(defaults.object(forKey: "claudeConsentAt"), message, file: file, line: line)
+    }
+
+    private func expectConsentMissing(_ state: AccountState, _ message: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertThrowsError(try state.beginSignIn(), message, file: file, line: line) {
+            XCTAssertEqual($0 as? AccountError, .consentMissing, message, file: file, line: line)
+        }
+    }
+
+    /// #338 AC-1: Ohne Zustimmung wirft die Anmeldung, der Zustand bleibt, nichts geht hinaus.
+    func testAnmeldungOhneZustimmungWirft() async {
+        let defaults = freshDefaults()
+        let (state, _, wire) = make([.token("T1")], consent: false, defaults: defaults)
+        expectConsentMissing(state, "ohne Zustimmung")
+        XCTAssertEqual(state.status, .signedOut)
+        await state.completeSignIn(identityToken: "id", code: "c")
+        XCTAssertEqual(state.status, .signedOut)
+        expectNoConsentStored(state, defaults, "der Versuch legt nichts an")
+        let requests = await wire.requests
+        XCTAssertTrue(requests.isEmpty)
+    }
+
+    /// #338 AC-2: Zustimmung speichert Fassung und Zeitpunkt, die Anmeldung gelingt; zurueckgenommen sperrt sie wieder.
+    func testZustimmungErlaubtAnmeldungUndZuruecknahmeSperrt() async throws {
+        let defaults = freshDefaults()
+        let (state, store, _) = make([.token("T1")], consent: false, defaults: defaults)
+        let before = Date()
+        state.giveConsent()
+        XCTAssertTrue(state.hasConsent)
+        XCTAssertEqual(AccountState.consentVersion, 1)
+        XCTAssertEqual(defaults.object(forKey: "claudeConsentVersion") as? Int, 1)
+        let at = try XCTUnwrap(defaults.object(forKey: "claudeConsentAt") as? Date)
+        XCTAssertEqual(at.timeIntervalSince(before), 0, accuracy: 5)
+
+        state.withdrawConsent()
+        expectNoConsentStored(state, defaults, "zurueckgenommen")
+        expectConsentMissing(state, "Schalter wieder aus")
+
+        state.giveConsent()
+        try await signIn(state)
+        XCTAssertEqual(state.status, .signedIn)
+        XCTAssertEqual(store.token, "T1")
+        XCTAssertTrue(state.hasConsent)
+        XCTAssertFalse(state.needsConsent)
+    }
+
+    /// #338 AC-3, AC-6: Gueltig ist nur genau die heutige Fassung; gespeichert uebersteht die Zustimmung einen Neustart.
+    func testNurDieselbeFassungGiltUndUeberstehtNeustart() async throws {
+        for (stored, valid) in [(nil, false), (0, false), (1, true), (2, false)] as [(Int?, Bool)] {
+            let defaults = freshDefaults()
+            if let stored { defaults.set(stored, forKey: "claudeConsentVersion"); defaults.set(Date(), forKey: "claudeConsentAt") }
+            let (state, _, _) = make([], token: "T1", consent: false, defaults: defaults)
+            let was = "gespeicherte Fassung \(String(describing: stored))"
+            XCTAssertEqual(state.hasConsent, valid, was)
+            XCTAssertEqual(state.needsConsent, !valid, was)
+            var ran = false
+            let value: Int? = try await state.withSession { _ in ran = true; return 1 }
+            XCTAssertEqual(value, valid ? 1 : nil, was)
+            XCTAssertEqual(ran, valid, was)
+            XCTAssertEqual(state.status, .signedIn, "die Sitzung bleibt, \(was)")
+        }
+        let defaults = freshDefaults()
+        let (first, _, _) = make([], token: "T1", consent: false, defaults: defaults)
+        first.giveConsent()
+        let (second, _, _) = make([], token: "T1", consent: false, defaults: defaults)
+        XCTAssertTrue(second.hasConsent, "nach Neustart")
+    }
+
+    /// #338 AC-4: Gefragt wird nur, wer angemeldet ist.
+    func testAbgemeldetBrauchtKeinBlatt() {
+        let (state, _, _) = make([], consent: false)
+        XCTAssertFalse(state.needsConsent)
+    }
+
+    /// #338 AC-7: Jedes Ende der Sitzung loescht die Zustimmung, auch ohne gespeichertes Token; die naechste Anmeldung verlangt sie neu.
+    func testJedesSitzungsendeLoeschtDieZustimmung() async throws {
+        typealias End = @MainActor (AccountState, InMemorySessionStore) async throws -> Void
+        let ends: [(String, Wire.Reply, End)] = [
+            ("Abmelden", .status(204), { state, _ in await state.signOut() }),
+            ("Abmelden ohne Netz", .offline, { state, _ in await state.signOut() }),
+            ("Abmelden ohne Token", .status(204), { state, store in try store.clear(); await state.signOut() }),
+            ("Abmelden, Loeschfehler", .status(204), { state, store in store.failNext(clear: true); await state.signOut() }),
+            ("Trennen", .status(204), { state, _ in await state.deleteAccount() }),
+            ("Trennen, 401", .status(401), { state, _ in await state.deleteAccount() }),
+            ("Trennen ohne Token", .status(204), { state, store in try store.clear(); await state.deleteAccount() }),
+            ("Abgleich, 401", .status(204), { state, _ in
+                let _: Int? = try? await state.withSession { _ in throw ServiceError.unauthorized }
+            }),
+            ("Abgleich, 401 ohne Token", .status(204), { state, store in
+                let _: Int? = try? await state.withSession { _ in try store.clear(); throw ServiceError.unauthorized }
+            }),
+        ]
+        for (name, reply, end) in ends {
+            let defaults = freshDefaults()
+            let (state, store, _) = make([reply], token: "T1", defaults: defaults)
+            XCTAssertTrue(state.hasConsent, name)
+            try await end(state, store)
+            XCTAssertEqual(state.status, .signedOut, name)
+            expectNoConsentStored(state, defaults, name)
+            expectConsentMissing(state, name)
+        }
+    }
+
+    /// #338: Wer angemeldet bleibt, behaelt die Zustimmung (Trennen gescheitert, veraltete 401).
+    func testOhneSitzungsendeBleibtDieZustimmung() async {
+        for reply in [Wire.Reply.status(503), .status(500), .offline, .cancel] {
+            let (state, _, _) = make([reply], token: "T1")
+            await state.deleteAccount()
+            XCTAssertEqual(state.status, .signedIn, "\(reply)")
+            XCTAssertTrue(state.hasConsent, "\(reply)")
+        }
+        let (stale, store, wire) = make([.status(401)], token: "T1")
+        await wire.onFirst { do { try store.save("T2") } catch { XCTFail("save fehlgeschlagen: \(error)") } }
+        await stale.deleteAccount()
+        XCTAssertEqual(stale.status, .signedIn)
+        XCTAssertTrue(stale.hasConsent, "neuere Sitzung behaelt die Zustimmung")
+    }
+
+    /// #338: Abgebrochene und gescheiterte Anmeldung sind kein Sitzungsende und behalten die Zustimmung.
+    func testGescheiterteAnmeldungBehaeltDieZustimmung() async throws {
+        let (cancelled, _, _) = make([])
+        _ = try cancelled.beginSignIn()
+        cancelled.cancelSignIn()
+        XCTAssertTrue(cancelled.hasConsent)
+        for reply in [Wire.Reply.status(401), .status(503), .status(500), .offline, .cancel] {
+            let (state, _, _) = make([reply])
+            try await signIn(state)
+            XCTAssertTrue(state.hasConsent, "\(reply)")
+            XCTAssertNoThrow(try state.beginSignIn(), "neuer Versuch nach \(reply)")
+        }
+    }
+
+    /// #338: Abmelden und Trennen gehen ohne Zustimmung wie bisher.
+    func testAbmeldenUndTrennenOhneZustimmung() async {
+        for (path, end) in [("/auth/logout", { await $0.signOut() }), ("/auth/delete", { await $0.deleteAccount() })]
+            as [(String, @MainActor (AccountState) async -> Void)] {
+            let (state, store, wire) = make([.status(204)], token: "T1", consent: false)
+            await end(state)
+            let paths = await wire.requests.map { $0.url?.path }
+            XCTAssertEqual(paths, [path])
+            XCTAssertEqual(state.status, .signedOut, path)
+            XCTAssertNil(store.token, path)
+        }
+    }
+
+    /// #338: Waehrend der laufenden Anmeldung zurueckgenommen: Die Sitzung sendet nichts, bis neu zugestimmt ist.
+    func testZuruecknahmeWaehrendAnmeldungSendetNichts() async throws {
+        let (state, _, wire) = make([.token("T1")])
+        await wire.onFirst { state.withdrawConsent() }
+        try await signIn(state)
+        var ran = false
+        let value: Int? = try await state.withSession { _ in ran = true; return 1 }
+        XCTAssertNil(value)
+        XCTAssertFalse(ran)
     }
 }

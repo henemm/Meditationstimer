@@ -47,10 +47,11 @@ enum ClaudeWiring {
         if usesTestService(arguments: arguments, environment: environment, debugBuild: debugBuild) {
             store = KeychainSessionStore(entry: KeychainSessionStore.probeEntry)
         } else if usesStandIn(arguments: arguments) {
-            store = InMemorySessionStore()
+            let signedIn = debugBuild && arguments.contains("uitest-claude-signed-in")   // #338
+            store = InMemorySessionStore(token: signedIn ? "uitest-session" : nil)
         }
         #endif
-        let account = AccountState(client: client, store: store)
+        let account = AccountState(client: client, store: store, defaults: defaults)
         account.onSessionEnded = { defaults.removeObject(forKey: ClaudeSync.lastSnapshotKey) }
         return account
     }
@@ -85,6 +86,18 @@ enum ClaudeWiring {
         let client = makeClient(info: info, arguments: arguments, environment: environment, debugBuild: debugBuild)
         return ClaudeSync(account: account, client: client, device: { try DeviceIdentity().current() },
                           trackerGateway: trackerGateway)
+    }
+
+    /// #338: Beim Start fragen? Nur wer angemeldet ist und nicht zugestimmt hat; unter Tests nur mit `uitest-claude-signed-in`.
+    @MainActor static func asksForConsentAtStart(account: AccountState?, arguments: [String],
+                                                 environment: [String: String] = ProcessInfo.processInfo.environment) -> Bool {
+        guard let account, account.needsConsent else { return false }
+        return arguments.contains("uitest-claude-signed-in") || !ClaudeSync.isSilent(arguments: arguments, environment: environment)
+    }
+
+    /// #338: Stimmt jemand zu, der schon angemeldet ist, folgt sofort ein Abgleich.
+    @MainActor static func syncOnConsent(account: AccountState?, trigger: ClaudeSyncTrigger?) {
+        account?.onConsentGiven = { [weak trigger] in trigger?.request(immediately: true) }
     }
 
     /// Stand-in statt Apples Knopf: nur im Debug-Bau unter `enable-testing`.

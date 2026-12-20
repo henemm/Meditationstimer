@@ -109,7 +109,9 @@ final class RueckwegGewohnheitenUITests: KettenprobeUITestCase {
         XCTAssertEqual(try sitzungen(), 0, "Neues Konto hat schon eine Sitzung", file: file, line: line)
         starteMitUhr(uhr, leer: true, file: file, line: line)
         oeffneClaudeSeite(file: file, line: line)
+        XCTAssertTrue(app.schalteClaudeZustimmungEin(), "Schalter der Zustimmung geht nicht an", file: file, line: line)
         let knopf = app.meditationElement("claudeSettings.signInStandIn")
+        _ = scrollTo(knopf)
         XCTAssertTrue(wartetAntippbar(knopf, timeout: 15), "Anmeldeknopf fehlt: App startet nicht abgemeldet", file: file, line: line)
         knopf.tap()
         XCTAssertTrue(wartetAntippbar(app.meditationElement("claudeSettings.signOut"), timeout: 30), "App ist nach dem Tipp nicht angemeldet",

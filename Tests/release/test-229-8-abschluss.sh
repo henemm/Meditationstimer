@@ -19,7 +19,8 @@
 #          | XCTSkip | <Pfad ab Repo-Stamm> | <Zahl der Stellen> | <Grund> | <Verbleib> |
 #          Zahl = Anzahl der Codezeilen mit XCTSkip in der Datei; Grund nicht leer; Verbleib nennt eine Issue-Nummer
 #          (`#<n>`) oder beginnt mit „bleibt bedingt, weil“.
-#   (ui)   Je UI-Testklasse (Klasse in LeanHealthTimerUITests/*.swift mit mindestens einer Methode `func test…`) mindestens
+#   (ui)   Je UI-Testklasse (Klasse in LeanHealthTimerUITests/*.swift mit mindestens einer Methode `func test…`), die es am
+#          Abschluss-Stand von #229 gab (ABSCHLUSS_COMMIT, gelesen aus git, nicht aus dem Arbeitsbaum), mindestens
 #          eine Zeile  | <Klasse> | Executed <N> tests, with <M> failures | <Protokollpfad> | [<Verbleib>] |
 #          (mit übersprungenen Tests wie xcodebuild: „Executed <N> tests, with <K> tests skipped and <M> failures“)
 #          N >= 1; der Protokollpfad (ab Repo-Stamm oder absolut) existiert. Bei M > 0 nennt der Verbleib
@@ -27,6 +28,8 @@
 #          „Executed <N> tests, with [<K> tests skipped and ]0 failures“ mit N >= 1 (ganzer Klassenlauf ohne Fehler);
 #          Pfad = erstes Wort nach „behoben: “, danach darf ein Grund folgen. Neuläufe über kettenprobe.sh zählen mit
 #          „Executed <N> tests, <K> übersprungen, 0 fehlgeschlagen“ (N >= 1).
+#          Später entstandene Klassen können im Gesamtlauf nicht stehen: OK-Zeile, Nachweis im eigenen Ticket. Ist der
+#          Commit nicht lesbar, ist die Prüfung rot.
 #   (ac2)  server/test/vertrag.test.ts enthält kein `skip` und kein `todo` (AC-19 von #229).
 #   (stand) Jede Protokolldatei (*.txt, *.log) DIREKT in DOCS/artifacts/feat-229-runde8-gesamtabschluss/ (nicht in
 #          Unterordnern; zwischen/ hält die Rot-/Grün-Zwischenprotokolle mit geändertem Arbeitsbaum und ist ausgenommen)
@@ -48,13 +51,14 @@
 #          „<X> von 51 ACs sind erfüllt“ mit X = Zahl der AC-Zeilen mit Stand `erfüllt` (Nachtrag AC-6).
 #
 # Für Gegenproben überschreibbar: ABSCHLUSS_DOK (Dokument), ABSCHLUSS_PROTOKOLLE (Protokollordner),
-# ABSCHLUSS_VERTRAG_TEST (Diensttest). Quellen der Sollmengen (Wirkungstabelle, Testordner) kommen immer aus dem Repo.
+# ABSCHLUSS_VERTRAG_TEST (Diensttest), ABSCHLUSS_COMMIT (Abschluss-Stand, Vorgabe Merge von PR #319). Quellen der Sollmengen (Wirkungstabelle, Testordner) kommen immer aus dem Repo.
 # Aufruf: ./Scripts/release-test-lauf.sh Tests/release/test-229-8-abschluss.sh   (Exit 0 = alles grün)
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 export ABSCHLUSS_DOK="${ABSCHLUSS_DOK:-DOCS/abschluss/229-gesamtabschluss.md}"
 export ABSCHLUSS_PROTOKOLLE="${ABSCHLUSS_PROTOKOLLE:-DOCS/artifacts/feat-229-runde8-gesamtabschluss}"
 export ABSCHLUSS_VERTRAG_TEST="${ABSCHLUSS_VERTRAG_TEST:-server/test/vertrag.test.ts}"
+export ABSCHLUSS_COMMIT="${ABSCHLUSS_COMMIT:-92482eee9863f6d57708b45f225b590797b2bf6a}"
 
 python3 -I - <<'PY'
 import os, re, sys, glob, subprocess
@@ -62,6 +66,7 @@ import os, re, sys, glob, subprocess
 DOK = os.environ["ABSCHLUSS_DOK"]
 PROT = os.environ["ABSCHLUSS_PROTOKOLLE"]
 VERTRAG = os.environ["ABSCHLUSS_VERTRAG_TEST"]
+ABSCHLUSS = os.environ["ABSCHLUSS_COMMIT"]   # Merge von PR #319, Abschluss von #229
 WIRK = "DOCS/vertrag/wirkungstabelle.md"
 UNIT, UI = "LeanHealthTimerTests", "LeanHealthTimerUITests"
 BEREICHE = ["Meditation", "Workout", "Gewohnheiten", "Erinnerung"]
@@ -109,9 +114,12 @@ def rows(text):
         out.append(cells)
     return out
 
+def ohne_kommentar(text):
+    return [l for l in text.splitlines() if not re.match(r"^\s*//", l)]
+
 def code_lines(path):
     with open(path, encoding="utf-8") as f:
-        return [l for l in f.read().splitlines() if not re.match(r"^\s*//", l)]
+        return ohne_kommentar(f.read())
 
 def lesen(path):
     with open(path, encoding="utf-8", errors="replace") as f:
@@ -273,29 +281,44 @@ for path in sorted(glob.glob(f"{UNIT}/**/*.swift", recursive=True) + glob.glob(f
     check(bool(ok), f"XCTSkip {path}: {zahl} Stelle(n) mit Grund und Verbleib", f"Zeile: | {' | '.join(r)} |")
 
 # (ui) Ergebnis je UI-Testklasse
-klassen = {}
-for path in sorted(glob.glob(f"{UI}/*.swift")):
-    cur = None
-    for l in code_lines(path):
-        m = re.match(r"^\s*(?:(?:final|open|public|internal|private|fileprivate|@\w+)\s+)*class\s+(\w+)\s*:", l)
-        if m:
-            cur = m.group(1); klassen.setdefault(cur, 0); continue
-        if re.match(r"^extension\s", l):
-            cur = None; continue
-        if cur and re.match(r"^\s*(?:@\w+\s+)*func\s+test\w*\s*\(", l):
-            klassen[cur] += 1
-mit_tests = sorted(k for k, n in klassen.items() if n > 0)
+def klassen_mit_tests(dateien):
+    """Namen der Klassen mit mindestens einer Methode func test…; dateien = Codezeilen je Datei."""
+    klassen = {}
+    for zeilen in dateien:
+        cur = None
+        for l in zeilen:
+            m = re.match(r"^\s*(?:(?:final|open|public|internal|private|fileprivate|@\w+)\s+)*class\s+(\w+)\s*:", l)
+            if m:
+                cur = m.group(1); klassen.setdefault(cur, 0); continue
+            if re.match(r"^extension\s", l):
+                cur = None; continue
+            if cur and re.match(r"^\s*(?:@\w+\s+)*func\s+test\w*\s*\(", l):
+                klassen[cur] += 1
+    return sorted(k for k, n in klassen.items() if n > 0)
+
+def ui_dateien_am(commit):
+    """Codezeilen je UI-Testdatei am Commit; None, wenn git ihn nicht (vollständig) lesen kann."""
+    def git(*args):
+        return subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True, check=True).stdout.decode("utf-8")
+    try:
+        namen = [p for p in git("ls-tree", "--name-only", commit, f"{UI}/").splitlines() if p.endswith(".swift")]
+        return [ohne_kommentar(git("show", f"{commit}:{p}")) for p in namen]
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+mit_tests = klassen_mit_tests(code_lines(p) for p in sorted(glob.glob(f"{UI}/*.swift")))
 check(len(mit_tests) >= 1, f"UI-Testklassen gelesen ({len(mit_tests)})", "keine gefunden (Leser kaputt)")
-# Nach dem Abschluss von #229 entstandene Klassen, deren Nachweis woanders liegt: Klasse -> Grund. Eine Ausnahme ohne Klasse ist veraltet.
-AUSNAHMEN_ERGEBNIS = {
-    "ModellGewohnheitenUITests": "#324: braucht einen Modell-Lauf davor (Scripts/modellprobe.sh app) und lief im Gesamtlauf von #229 nie; Nachweis an #324",
-    "DurchgangUITests": "#328: braucht einen Modell-Lauf davor (Scripts/modellprobe.sh durchgang-app) und entstand nach dem Gesamtlauf von #229; Nachweis an #328",
-}
-for k, grund in sorted(AUSNAHMEN_ERGEBNIS.items()):
-    check(k in mit_tests, f"UI {k}: Ausnahme ({grund})", "Klasse fehlt (Liste veraltet)")
+# Pflicht sind die Klassen am Abschluss-Stand; spätere konnten im Gesamtlauf nicht laufen.
+alt_dateien = ui_dateien_am(ABSCHLUSS)
+pflicht = klassen_mit_tests(alt_dateien or [])
+check(len(pflicht) >= 1, f"UI-Testklassen am Abschluss-Stand {ABSCHLUSS[:8]} gelesen ({len(pflicht)})",
+      "Commit nicht im Repo oder nicht lesbar, Pflichtklassen unbekannt" if alt_dateien is None else "keine gefunden (Leser kaputt)")
+if pflicht:
+    for k in mit_tests:
+        if k not in pflicht:
+            check(True, f"UI {k}: nach Abschluss entstanden, Nachweis im eigenen Ticket")
 ERG = re.compile(r"^Executed ([0-9]+) tests?, with (?:[0-9]+ tests? skipped and )?([0-9]+) failures?$")
-for k in mit_tests:
-    if k in AUSNAHMEN_ERGEBNIS: continue
+for k in pflicht:
     hit = [r for r in R if len(r) >= 3 and r[0] == k and ERG.match(r[1])]
     if not hit:
         check(False, f"UI {k}: Ergebnis aus dem Gesamtlauf", "keine Zeile „| Klasse | Executed N tests, with M failures | Pfad |“"); continue

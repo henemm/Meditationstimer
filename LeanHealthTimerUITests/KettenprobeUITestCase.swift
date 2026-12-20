@@ -280,7 +280,9 @@ class KettenprobeUITestCase: KetteMeditationBasis {
         XCTAssertEqual(try sitzungen(), vorher, "Sitzungen des Kontos vor der Anmeldung", file: file, line: line)
         starte(leer: true, fassungen: fassungen, file: file, line: line)
         oeffneClaudeSeite(file: file, line: line)
+        XCTAssertTrue(app.schalteClaudeZustimmungEin(), "Schalter der Zustimmung geht nicht an", file: file, line: line)
         let knopf = app.meditationElement("claudeSettings.signInStandIn")
+        _ = scrollTo(knopf)
         XCTAssertTrue(wartetAntippbar(knopf, timeout: 15), "Anmeldeknopf fehlt: App startet nicht abgemeldet", file: file, line: line)
         knopf.tap()
         XCTAssertTrue(wartetAntippbar(app.meditationElement("claudeSettings.signOut"), timeout: 30),
@@ -995,5 +997,24 @@ extension KettenprobeUITestCase {
         let uuid = String(reihe.identifier.dropFirst(vorn.count))
         XCTAssertEqual(wert(app.meditationElement("dayDetail.habitValue.\(uuid)")), "filled", "'\(name)' ohne Eintrag im Tagesblatt",
                        file: file, line: line)
+    }
+}
+
+extension XCUIApplication {
+    /// Zustimmung auf der Claude-Seite (#338): schaltet ein, falls aus; wahr, wenn der Schalter danach an ist.
+    func schalteClaudeZustimmungEin() -> Bool { stelleClaudeZustimmung(an: true) }
+
+    /// Tippt den Schalter selbst, nicht die ganze Zeile.
+    func stelleClaudeZustimmung(an: Bool) -> Bool {
+        let zeile = switches.matching(identifier: "claudeSettings.consentToggle").firstMatch
+        let soll = an ? "1" : "0"
+        _ = zeile.waitForExistence(timeout: 10)
+        for _ in 0..<8 where !(zeile.exists && zeile.isHittable) { swipeUp() }
+        guard zeile.exists else { return false }
+        if zeile.value as? String == soll { return true }
+        let knopf = zeile.switches.firstMatch
+        (knopf.exists ? knopf : zeile).tap()
+        let erreicht = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", soll), object: zeile)
+        return XCTWaiter().wait(for: [erreicht], timeout: 5) == .completed
     }
 }

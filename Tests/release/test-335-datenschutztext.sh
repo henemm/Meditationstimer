@@ -15,6 +15,14 @@ PFLICHT = {
     "en": ["HENEMM GmbH", "Email:", "Anthropic", "Hetzner", "Apple Health", "90 days", "14 days",
            "30 days", "streaks", "NoAlc", '"Sign out"', '"Disconnect"', "heart rate", "random identifier"],
 }
+# #338: freigegebener Wortlaut, je Sprache Zustimmung (nach der Einleitung von Abschnitt 4) und Widerruf (vor „Abmelden und löschen“).
+ZUSTIMMUNG = {
+    "de": ["""**Deine Zustimmung.** Vor der Anmeldung zeigt dir die App, welche Daten an unseren Dienst und an Claude gehen, und bittet um deine ausdrückliche Zustimmung, auch für Angaben zu deiner Gesundheit (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Ohne sie kannst du dich nicht anmelden, und die App sendet nichts. Warst du schon angemeldet, fragt sie dich, bevor sie wieder etwas sendet.""",
+           """**Zustimmung widerrufen.** Du kannst deine Zustimmung jederzeit widerrufen, indem du dich abmeldest oder die Verbindung trennst. Danach sendet die App nichts mehr. Nur „Verbindung trennen“ löscht auch, was schon bei unserem Dienst liegt; nach dem Abmelden kann ein verbundener Claude die letzte Abschrift weiter lesen. Was vor dem Widerruf geschehen ist, bleibt rechtmäßig. Was Claude schon gelesen hat, können wir bei Anthropic nicht löschen."""],
+    "en": ["""**Your consent.** Before you sign in, the app shows you which data goes to our service and to Claude and asks for your explicit consent, including for information about your health (Art. 6(1)(a) and Art. 9(2)(a) GDPR). Without it you cannot sign in, and the app sends nothing. If you were already signed in, the app asks you before it sends anything again.""",
+           """**Withdrawing your consent.** You can withdraw your consent at any time by signing out or disconnecting. After that the app sends nothing more. Only “Disconnect” also deletes what our service already holds; after signing out, a connected Claude can still read the last transcript. What happened before you withdrew remains lawful. We cannot delete at Anthropic what Claude has already read."""],
+}
+NACHBARN = {"de": ("**Anmeldung.**", "**Abmelden und löschen.**"), "en": ("**Sign-in.**", "**Signing out and deleting.**")}
 # Was das Theme im Inhaltsbereich (<main>) selbst vor und nach dem Text zeigt; alles andere muss im Entwurf stehen.
 TITEL = {"de": "Datenschutzerklärung — Healthy Habits Haven", "en": "Privacy Policy — Healthy Habits Haven"}
 RAHMEN_VOR = {s: ["HENEMM /", f"{t} /", t] for s, t in TITEL.items()}  # Breadcrumb, Seitentitel
@@ -53,6 +61,11 @@ texte = {s: open(f"{ORDNER}entwurf-{s}.md", encoding="utf-8").read() for s in SE
 for s, t in texte.items():
     for p in PFLICHT[s]:
         melde(p in t, f"{s}: Entwurf nennt {p}")
+    zeilen = [z for z in t.splitlines() if z.strip()]
+    for name, absatz, nachbar in zip(("Zustimmung", "Widerruf"), ZUSTIMMUNG[s], NACHBARN[s]):
+        melde(zeilen.count(absatz) == 1, f"{s}: Absatz {name} im freigegebenen Wortlaut")
+        i = zeilen.index(absatz) if absatz in zeilen else -1
+        melde(i >= 0 and zeilen[i + 1].startswith(nachbar), f"{s}: Absatz {name} steht direkt vor {nachbar}")
 melde(aufbau(texte["de"]) == aufbau(texte["en"]), "beide Fassungen haben denselben Aufbau")
 
 for s, url in SEITEN.items() if live else []:

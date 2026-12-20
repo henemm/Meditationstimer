@@ -32,6 +32,8 @@ Only if you voluntarily sign in for the connection to Claude do you create an ac
 
 This is voluntary; the app also works without it. You use it by signing in with Apple in Settings under "Claude connection". Then the following also applies:
 
+**Your consent.** Before you sign in, the app shows you which data goes to our service and to Claude and asks for your explicit consent, including for information about your health (Art. 6(1)(a) and Art. 9(2)(a) GDPR). Without it you cannot sign in, and the app sends nothing. If you were already signed in, the app asks you before it sends anything again.
+
 **Sign-in.** You sign in with Apple only. We do not ask Apple for your name or your email address. What is stored is the identifier Apple assigns to you for this app, and the time the account was created.
 
 **Access credentials.** We store your sign-in (session) only as a checksum; it ends when you do not use it for 90 days or when you sign out. The token Apple gives us is stored encrypted, so that we can revoke it with Apple when you disconnect. If you connect Claude, we likewise store its access credentials only as a checksum.
@@ -65,6 +67,8 @@ Not included are your heart rate and the daily entries of habits you created you
 **Server logs.** With every call the web server writes your IP address, the address called, the time, the response code and technical details such as the name and version of your app or browser to a log. We need it to find errors and to defend against abuse (Art. 6(1)(f) GDPR, legitimate interest). The logs are deleted after 14 days.
 
 **Backups.** The database is backed up at night, encrypted, on another computer of our own in Germany. In addition, Hetzner backs up the whole server for 7 days. Backups are deleted after 30 days at the latest. If the nightly backup fails, the existing ones are kept until it runs again.
+
+**Withdrawing your consent.** You can withdraw your consent at any time by signing out or disconnecting. After that the app sends nothing more. Only “Disconnect” also deletes what our service already holds; after signing out, a connected Claude can still read the last transcript. What happened before you withdrew remains lawful. We cannot delete at Anthropic what Claude has already read.
 
 **Signing out and deleting.** "Sign out" ends the session on this iPhone and the app stops sending; the last transcript stays with the service. "Disconnect" deletes your account and everything the service has stored for it, and asks Apple to revoke the sign-in. Backups then normally expire within 30 days. What Claude has already delivered stays on your iPhone until you delete it there.
 

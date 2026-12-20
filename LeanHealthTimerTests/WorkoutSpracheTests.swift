@@ -129,12 +129,18 @@ final class WorkoutSpracheTests: XCTestCase {
 
     /// Verhalten (#149): Kein Text der App lautet "von Claude"/"from Claude" (auch nicht "Von Claude geliefert am"),
     /// in keiner Sprache; die Oberflaeche prueft die Abwesenheit der Kennungen.
+    /// Ausnahme (#338), je Sprache genau ein vollstaendiger Satz: Das freigegebene Zustimmungsblatt nennt Claude als Dienst,
+    /// von dem die App abholt, nicht als Herkunft eines Inhalts. Fehlt der Satz, ist die Ausnahme veraltet und der Test rot.
     func testKeinHerkunftshinweisImWortlaut() throws {
+        let zustimmung = ["de": "Bis du zustimmst, sendet die App nichts und holt nichts Neues von Claude ab.",
+                          "en": "Until you agree, the app sends nothing and fetches nothing new from Claude."]
         for code in ["de", "en"] {
+            let ausnahme = try XCTUnwrap(zustimmung[code])
             let texts = try allTexts(code)
             XCTAssertGreaterThan(texts.count, 100, "\(code): Uebersetzungsdatei unvollstaendig gelesen")
             let hints = texts.filter { $0.localizedCaseInsensitiveContains("von Claude") || $0.localizedCaseInsensitiveContains("from Claude") }
-            XCTAssertEqual(hints, [], "\(code): Herkunftshinweis im Wortlaut")
+            XCTAssertTrue(hints.contains(ausnahme), "\(code): Ausnahme veraltet, Satz des Zustimmungsblatts fehlt")
+            XCTAssertEqual(hints.filter { $0 != ausnahme }, [], "\(code): Herkunftshinweis im Wortlaut")
         }
     }
 

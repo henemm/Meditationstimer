@@ -3,6 +3,7 @@
 //  LeanHealthTimerUITests
 //
 //  #262 (S13 Schnitt 4, Teil von #230), AC-17 und AC-23. Spec: docs/specs/fast/feat-262-kettenprobe-abschluss.md.
+//  #338 (AC-3, AC-4): Ohne Zustimmung geht nichts an den Dienst. Spec: DOCS/specs/fast/feat-338-claude-zustimmung.md.
 //  Aufruf: Scripts/kettenprobe.sh KettenprobeLesenUITests/   (nie direkt, sonst fehlt der Pruefdienst)
 //
 //  Was Claude liest, passt zu dem, was in der App steht; und was bei totem Dienst wartet, geht in keinem Bereich verloren.
@@ -204,5 +205,39 @@ final class KettenprobeLesenUITests: KettenprobeUITestCase {
         try pruefeErinnerungszeile(erinnerungB, eingabeE)
         bild("Naechster Versuch: Erinnerung")
         XCTAssertEqual(try sitzungen(), 1, "Netzfehler darf keine neue Anmeldung noetig machen")
+    }
+
+    // MARK: - #338: Zustimmung zur Datenweitergabe
+
+    /// Verhalten: Given gespeicherte Sitzung ohne gueltige Zustimmung und eine wartende Lieferung, When die App startet, Then erscheint
+    /// das Blatt, und nichts wird gesendet oder abgeholt; „Zustimmen" bringt beides sofort, ohne die App zu verlassen.
+    func test338_OhneZustimmungStilleDannSofortAbgleich() throws {
+        let zazen = try KettenprobePaar("s4-zazen-25.json")
+        try anmelden()
+        try holeAb()
+        let neustart = app.launchArguments   // wie `holeAb`, ohne `uitest-reset-store`
+        app.terminate()
+        let lieferung = try liefere(zazen), abschrift = try XCTUnwrap(try abschriftZeit(), "Erster Abgleich fehlt")
+
+        // Die Argument-Domain ueberdeckt die gespeicherte Fassung der Zustimmung; die Sitzung bleibt die echte aus dem Schluesselbund.
+        XCTAssertFalse(neustart.contains("uitest-reset-store"))
+        app.launchArguments = neustart + ["uitest-claude-signed-in", "-claudeConsentVersion", "0"]
+        app.launch()
+        app.dismissHealthSheetIfAny()
+        let zustimmen = app.meditationElement("claudeConsent.agree")
+        XCTAssertTrue(wartetAntippbar(zustimmen, timeout: 20), "Blatt der Zustimmung fehlt beim Start")
+        pause(10)   // weit ueber der Sammelpause des Abgleichs (1 s)
+        XCTAssertEqual(try abschriftZeit(), abschrift, "App hat ohne Zustimmung eine Abschrift gesendet")
+        try pruefeWartet(lieferung.deliveryId)
+        XCTAssertEqual(try sitzungen(), 1, "Die Sitzung soll bestehen bleiben")
+        bild("Blatt: nichts gesendet, Lieferung wartet")
+
+        zustimmen.tap()
+        let neu = measure(timeout: 30) { (try? self.abschriftZeit()) != abschrift }
+        XCTAssertNotNil(neu, "Nach „Zustimmen\" kam keine Abschrift am Dienst an")
+        XCTAssertNotNil(try abschriftZeit())
+        try warteAufAngenommen(lieferung.deliveryId, timeout: 10)
+        XCTAssertEqual(app.state, .runningForeground)
+        pruefeZeile(try zazen.name())
     }
 }

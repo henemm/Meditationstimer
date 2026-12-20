@@ -116,6 +116,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `KettenprobePaareUITests/testAC09_KeinPaarOhneGruppe` | grün: prüft nur das Verzeichnis der Paare, es gibt keine Lieferung |
 | `KettenprobeLesenUITests/testAC17_LesewerkzeugePassenZumStand` | rot |
 | `KettenprobeLesenUITests/testAC23_ToterDienstVerliertInKeinemBereichEtwas` | rot |
+| `KettenprobeLesenUITests/test338_OhneZustimmungStilleDannSofortAbgleich` | grün: prüft nur, ob und wann die Lieferung ankommt; denselben Inhalt vergleicht `KettenprobeMeditationUITests/testAC02_ZazenKommtAnUndIstStartbar` |
 | `KettenprobeLoeschenUITests/testN4_GeloeschteMeditationBleibtWeg` | rot |
 | `KettenprobeLoeschenUITests/testN4_GeloeschtesProgrammBleibtWeg` | rot |
 | `KettenprobeLoeschenUITests/testN4_GeloeschteGewohnheitenBleibenWeg` | rot |
