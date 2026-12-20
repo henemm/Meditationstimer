@@ -86,3 +86,9 @@ Erst rot, dann grün, alles automatisch.
 - UI (`ClaudeEinstellungenUITests`): Knopf gesperrt bis Schalter an, Anmeldung, Blatt mit Zustimmen, mit Nein und weggewischt, Link in den Einstellungen.
 - Kettenprobe: Die Anmeldehelfer schalten die Zustimmung vorher ein; eine Klasse im Gesamtablauf als Beleg gegen den lokalen Dienst.
 - Shell: `Tests/release/test-335-datenschutztext.sh` (AC-9).
+
+## Definition of Done
+
+- AC-1 bis AC-9 durch automatische Tests belegt, betroffene Unit- und UI-Tests grün (`Executed N tests`, N ≥ 1), eine Kettenprobe grün.
+- Der Ablauf ist im Simulator mit dem fertigen Stand durchgespielt, Bilder hell und dunkel liegen im Issue.
+- Doku fortgeschrieben, Vermerk zur Veröffentlichung des Datenschutztexts steht an #336.
