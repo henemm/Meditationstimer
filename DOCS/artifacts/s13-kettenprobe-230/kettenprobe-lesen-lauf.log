@@ -1,4 +1,4 @@
-Stand: b31dcc1d
+Stand: f010549f
 ═══════════════════════════════════════════════════════════════════════
   🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
 ═══════════════════════════════════════════════════════════════════════
@@ -12,24 +12,25 @@ Stand: b31dcc1d
 
    → Stoppe alle Simulatoren...
    → Starte CoreSimulator Service neu...
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 333720 KB, unter Grenze (1048576 KB)
    → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
    → Warte auf Simulator...
 Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
-[2026-12-12 10:49:45 +0000] Status=2, isTerminal=NO, Elapsed=00:02.
+[2026-12-20 15:52:54 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
 	Waiting on Data Migration
 		Reason:(null)
 		Migration Elapsed:00:00 seconds
 
-[2026-12-12 10:49:45 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+[2026-12-20 15:52:55 +0000] Status=4, isTerminal=NO, Elapsed=00:01.
 	Waiting on System App
 
-[2026-12-12 10:49:46 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+[2026-12-20 15:52:55 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
 	Waiting on System App
 
-[2026-12-12 10:49:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+[2026-12-20 15:52:56 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:03.
 	Finished
 
-   → Mitteilungsdienst bereit nach 61 s (Aufzeichnungen: 8 hängend, 0 ungültig)
+   → Mitteilungsdienst bereit nach 36 s (Aufzeichnungen: 2 hängend, 0 ungültig)
 
 ✅ Simulator bereit!
 
@@ -37,22 +38,27 @@ Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
   🧪 Tests ausführen
 ═══════════════════════════════════════════════════════════════════════
 
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich]' started.
+2026-12-20 16:53:48.149 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 16:55:13.137 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 16:55:41.066 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests test338_OhneZustimmungStilleDannSofortAbgleich]' passed (164.374 seconds).
 Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' started.
-2026-12-12 11:51:02.607 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 11:52:16.290 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 11:52:45.399 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 11:53:51.990 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' passed (296.062 seconds).
+2026-12-20 16:56:32.131 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 16:57:56.028 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 16:58:25.087 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 16:59:30.690 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC17_LesewerkzeugePassenZumStand]' passed (289.880 seconds).
 Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' started.
-2026-12-12 11:55:58.363 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 11:57:10.640 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 11:57:46.074 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 11:58:59.194 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-12 12:01:02.307 xcodebuild[512:183791436] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' passed (450.777 seconds).
-Test Suite 'KettenprobeLesenUITests' passed at 2026-12-12 12:03:29.105.
-Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-12 12:03:29.105.
-Test Suite 'Selected tests' passed at 2026-12-12 12:03:29.105.
+2026-12-20 17:01:22.031 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 17:02:46.345 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 17:03:23.134 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 17:04:36.666 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-20 17:06:39.258 xcodebuild[10110:298830840] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.KettenprobeLesenUITests testAC23_ToterDienstVerliertInKeinemBereichEtwas]' passed (455.408 seconds).
+Test Suite 'KettenprobeLesenUITests' passed at 2026-12-20 17:08:57.389.
+Test Suite 'LeanHealthTimerUITests.xctest' passed at 2026-12-20 17:08:57.392.
+Test Suite 'Selected tests' passed at 2026-12-20 17:08:57.392.
 ** TEST SUCCEEDED **
 
 ═══════════════════════════════════════════════════════════════════════
