@@ -123,3 +123,28 @@ kein Sprachprofil konfiguriert (`precondition_origins.default_lang`)
 - fp:d4c4acb375145436fdcdb3ea2fe48a540014015f7959f1c1993314132751f25c  server/src/forms.ts
 - fp:90c086a1d12b19626a7eda3a9724769545e4c4573dfe355770b4df6b270d43ca  server/src/mcp.ts
 - fp:a99719e38805c3b9afeb82c3e085aa60c26923061112cc961807a52ad4ff277f  server/src/read-tools.ts
+
+## Geprüfte Dateien
+
+- sha256:2aac6d9f516d4b6536644be018e696e60e9c98a7501599f86f4f25f934166c69  Meditationstimer iOS/Services/ExerciseDatabase.swift
+- sha256:a32b38c9981092bbd52dc8232086ed6e67fe3df7da68110e17e2b6f2c28bc8ff  Meditationstimer iOS/Tabs/WorkoutProgramsView.swift
+- sha256:4782dabf014ae7a96be05252af75c9f175f91dae955596014919525fc183c22a  Meditationstimer iOS/WorkoutSoundPlayer.swift
+- sha256:995e91bcafa26034c50c919029b02a1f2a84d10ba298f15388fa5d999d5f9a62  server/src/forms.ts
+- sha256:0c7a93fb0cf4ed89c512979ed1a6e98f076c0681733779a61cfe847bce6387ea  server/src/mcp.ts
+- sha256:e53ff05e06e36809a208ab91867bc66dcb885c147b2e579abc4e1f2f84df4c04  server/src/read-tools.ts
+
+## Prüfbasis
+
+- base: 9aa10575f6b2f14f0fe77fe78d8e234fab3ea996
+- blob:168a96b40315f171441c6ba1358dcf5f3a49ba98  Meditationstimer iOS/Services/ExerciseDatabase.swift
+- blob:6542325abe38cd7ff990d746faaf20294d56b4d5  Meditationstimer iOS/Tabs/WorkoutProgramsView.swift
+- blob:c6c2a3bc56c6c85514c57f8b0f3dc830f03e9fef  Meditationstimer iOS/WorkoutSoundPlayer.swift
+- blob:38c908de8bc0e16ca78b3a8606da2b0d2528be94  server/src/forms.ts
+- blob:dbb78f412e87e7c0f4ec8a004336e1aa17f7cf76  server/src/mcp.ts
+- blob:2591928663dc6245d62f7d15bc010cdef0ea1eb8  server/src/read-tools.ts
+- fp:0ffd26fb951063dc4f5d8111eb129e33bd90574495fe133c59c89478475a6b20  Meditationstimer iOS/Services/ExerciseDatabase.swift
+- fp:817d8d74dd5f6f842913ec126addc44777cf9d937c463ad52f93a38d8ee58349  Meditationstimer iOS/Tabs/WorkoutProgramsView.swift
+- fp:bd3c6fde4a7c03c4b5504df733e426fe2d8614837185c07701cd6d1ab641f899  Meditationstimer iOS/WorkoutSoundPlayer.swift
+- fp:d4c4acb375145436fdcdb3ea2fe48a540014015f7959f1c1993314132751f25c  server/src/forms.ts
+- fp:90c086a1d12b19626a7eda3a9724769545e4c4573dfe355770b4df6b270d43ca  server/src/mcp.ts
+- fp:a99719e38805c3b9afeb82c3e085aa60c26923061112cc961807a52ad4ff277f  server/src/read-tools.ts
