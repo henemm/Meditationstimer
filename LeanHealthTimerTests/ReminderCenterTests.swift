@@ -456,7 +456,8 @@ final class ReminderCenterTests: XCTestCase {
         try s.replan(ownDaily(2, hour: 9))
         drain(1.0)   // Wachhund (0.3 s) laeuft auf main
         let elapsed = Date().timeIntervalSince(start)
-        XCTAssertLessThan(elapsed, 1.5, "main stand \(String(format: "%.1f", elapsed)) s statt 1.0 s")
+        // Gesund rund 1 s, blockiert mindestens 4 s (Notausgang oben); 3 s trennt beides auch auf langsamen CI-Rechnern.
+        XCTAssertLessThan(elapsed, 3, "main stand \(String(format: "%.1f", elapsed)) s statt 1.0 s")
 
         fake.unblock()
         let idsB = scheduledIds(s.engine)

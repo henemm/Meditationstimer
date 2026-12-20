@@ -12,8 +12,9 @@ jede Datei mit Herkunftszeile. Dort sind sie gegen claude.ai und Apple im Betrie
 |---|---|
 | `accounts.ts` | `deleteAccount` löscht die fachlichen Zeilen dieses Dienstes: `transcripts`, `delivery_events` und `deliveries`, `wishes` (statt Aufträge/Abschrift von Loose Ends). Eigene Sperr-Kennungen (keine Gleichheit mit Loose Ends nötig, aber eigene Zahlen). |
 | `apple.ts`, `apple-jwks.ts`, `apple-client.ts`, `apple-vault.ts`, `auth.ts` | keine fachliche Anpassung |
-| `oauth-adapter.ts`, `oauth-interaction.ts`, `oauth-return.ts` | keine fachliche Anpassung |
-| `oauth-provider.ts` | Scope `habits` statt `tasks`. |
+| `oauth-adapter.ts` | `extend` verlängert eine bestehende Zustimmung (#318) |
+| `oauth-interaction.ts`, `oauth-return.ts` | keine fachliche Anpassung |
+| `oauth-provider.ts` | Scope `habits` statt `tasks`; Dauer und Widerruf (#318, Abschnitt 5a). |
 | `oauth-resource.ts` | Keine Vorgabe-Adresse: `PUBLIC_URL` ist Pflicht, sobald OAuth-Schlüssel gesetzt sind (sonst Ende mit Code 1, Meldung nennt nur den Variablennamen). |
 | `oauth-consent.ts` | Seitentext für Healthy Habits (Abschnitt 4). **Behebt die bekannte Lücke von Loose Ends:** Die Seite nennt als Antragsteller den Host der `client_id` (z. B. „claude.ai“), nicht den selbst gewählten `client_name`. |
 | Migrationen 002–005 | zusammengezogen zu `server/migrations/005_accounts.sql`: `accounts`, `sessions`, `apple_tokens` (mit `client_id NOT NULL`, Schlüssel `(account_id, client_id)`), `oauth_records`. Bestehende Tabellen erhalten keinen Fremdschlüssel (wie Loose Ends); `deleteAccount` räumt sie selbst. |
@@ -58,6 +59,17 @@ Notizen oder Daten aus Apple Health lesen. Hinweis: Zugriff jederzeit in Claude 
 `POST /auth/delete` mit App-Sitzung: löscht Konto, Sitzungen, Apple-Tokens, OAuth-Datensätze (Grants, Token), Abschrift, Lieferungen
 mit Verlauf und Wünsche dieses Kontos; widerruft danach die Apple-Tokens so gut wie möglich; Antwort 204. Danach gilt weder die
 App-Sitzung noch ein Claude-Token (401). Andere Konten bleiben unberührt (Test).
+
+## 5a. Dauer der Claude-Verbindung (#318)
+
+- Eine genutzte Verbindung hält ohne Höchstdauer. Jede Erneuerung und jeder eingelöste Code setzt das Ende von Zustimmung und
+  Refresh-Token auf 90 Tage ab jetzt. Das Zugriffs-Token gilt 1 Stunde; Claude erneuert es selbst.
+- Die Verbindung hängt nicht an der Browser-Sitzung (14 Tage). Migration 011 löst auch Verbindungen aus der Zeit davor.
+- Sie endet: nach 90 Tagen ohne Nutzung; durch „Verbindung trennen“ (Abschnitt 5); durch Widerruf des Programms, für das sie
+  ausgestellt ist (`POST /oauth/token/revocation`, ein anderes Programm erreicht nichts); wenn ein schon verbrauchtes
+  Refresh-Token noch einmal benutzt wird. Danach antwortet die Erneuerung `invalid_grant` und `/mcp` 401; nichts belebt sie wieder.
+- Abmelden in der App beendet die Claude-Verbindung nicht.
+- Belegt durch `#318-T1` bis `#318-T9` in `server/test/oauth-provider.test.ts`.
 
 ## 6. Prüfliste der Claude-Anmeldung
 
