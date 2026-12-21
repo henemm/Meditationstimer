@@ -318,4 +318,64 @@ final class KettenprobeErinnerungenUITests: KettenprobeUITestCase {
         XCTAssertTrue(anmeldungen().filter { $0.itemId == b.itemId }.isEmpty, "Nichts darf angemeldet sein")
         XCTAssertFalse(erinnerungsZeile(b).exists, "Erinnerung darf in der aelteren App nicht in der Liste stehen")
     }
+
+    // MARK: - #342 Runde 342-2: Stufenplan als Ziel (Fassung 3), AC-20 Kettenprobe, AC-21 Gegenprobe
+
+    /// Legt den Plan aus dem Paar ueber das echte Werkzeug `challenge_create` an (Eingabe = Plan aus `delivery`, Start morgen) und
+    /// bestellt die Erinnerung darauf mit der vergebenen Kennung. Gibt Plan, Erinnerung und deren Eingabe zurueck.
+    private func bestellePlanMitErinnerung() throws -> (plan: Bestellung, erinnerung: Bestellung, eingabe: KetteJson, tage: Int) {
+        let paar = try KettenprobePaar("reminder-wirkung-ziel-stufenplan.json")
+        let lieferung = try XCTUnwrap(KetteMeditationBasis.pairObject(paar.datei)?["delivery"] as? KetteJson, "Paar ohne delivery")
+        var plan = try XCTUnwrap((lieferung["items"] as? [KetteJson])?.first { $0["kind"] as? String == "challenge" }, "Paar ohne Plan")
+        for feld in ["kind", "itemId", "revision"] { plan[feld] = nil }
+        plan["why"] = paar.input["why"]
+        let morgen = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: stichtag))!
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: morgen)
+        plan["startDate"] = String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+        let tage = try stufen(plan).reduce(0) { $0 + ($1["days"] as? Int ?? 0) }
+        XCTAssertGreaterThan(tage, 0, "Aufbau: Plan ohne Tage")
+        let planB = try bestelle("challenge_create", plan)
+        var eingabe = paar.input
+        var ziel = try XCTUnwrap(eingabe["target"] as? KetteJson)
+        XCTAssertEqual(ziel["type"] as? String, "challenge", "Aufbau: Paar zielt auf einen Stufenplan")
+        ziel["itemId"] = planB.itemId
+        eingabe["target"] = ziel
+        return (planB, try bestelle(paar.tool, eingabe), eingabe, tage)
+    }
+
+    /// Verhalten (#342 AC-20): Given Plan und Erinnerung ueber die echten Werkzeuge am lokalen Dienst und die App meldet Fassung 3,
+    /// When die App abgleicht, Then steht die Erinnerung in der Liste, ist je Plantag mit dem Plan als Ziel angemeldet, und
+    /// `delivery_status` meldet sie als angenommen.
+    func testAC342_20_ErinnerungAufStufenplanKommtMitFassung3An() throws {
+        erlaubeMitteilungen()
+        try anmelden(fassungen: "1,2,3")
+        let (plan, b, eingabe, tage) = try bestellePlanMitErinnerung()
+        let eintrag = try lieferstatus(b.deliveryId)
+        XCTAssertTrue((eintrag["note"] as? String)?.contains("Fassung 3") == true, "Dienst schreibt Fassung 3: \(eintrag)")
+        try holeAb(fassungen: "1,2,3")
+        try warteAufAngenommen(plan.deliveryId)
+        try warteAufAngenommen(b.deliveryId)
+        XCTAssertEqual(try lieferstatus(b.deliveryId)["state"] as? String, "accepted")
+        oeffneAnmeldungen()
+        try pruefeErinnerungszeile(b, eingabe)
+        let ist = anmeldungen().filter { $0.itemId == b.itemId }
+        XCTAssertEqual(ist.count, tage, "je Plantag eine Mitteilung: \(ist)")
+        XCTAssertTrue(ist.allSatisfy { $0.ziel == "challenge:\(plan.itemId)" && $0.uhrzeit == "17:30" }, "Ziel Plan, gelieferte Zeit: \(ist)")
+        bild("Erinnerung auf Stufenplan")
+    }
+
+    /// Verhalten (#342 AC-21): Given dieselbe Erinnerung und die App meldet nur Fassung 1 und 2, When sie abgleicht, Then erscheint
+    /// nichts in der Liste, und `delivery_status` zeigt die Lieferung als `waiting` mit Hinweis auf Fassung 3, nicht als abgelehnt.
+    func testAC342_21_AeltereAppBekommtErinnerungAufStufenplanNicht() throws {
+        erlaubeMitteilungen()
+        try anmelden(fassungen: "1,2")
+        let (_, b, _, _) = try bestellePlanMitErinnerung()
+        try holeAb(fassungen: "1,2")
+        let eintrag = try lieferstatus(b.deliveryId)
+        XCTAssertEqual(eintrag["state"] as? String, "waiting", "Aeltere App darf sie nicht bekommen: \(eintrag)")
+        XCTAssertTrue((eintrag["note"] as? String ?? "").contains("Fassung 3"), "Hinweis nennt Fassung 3 nicht: \(eintrag)")
+        oeffneAnmeldungen()
+        XCTAssertTrue(anmeldungen().filter { $0.itemId == b.itemId }.isEmpty, "Nichts darf angemeldet sein")
+        XCTAssertFalse(erinnerungsZeile(b).exists, "Erinnerung darf in der aelteren App nicht in der Liste stehen")
+    }
 }

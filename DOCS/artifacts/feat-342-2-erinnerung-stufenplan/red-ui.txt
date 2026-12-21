@@ -1,0 +1,65 @@
+=== testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen
+2026-12-21 15:27:21.979 xcodebuild[81671:302721796] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+2026-12-21 15:28:28.702 xcodebuild[81671:302721796] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen]' failed (96.117 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:28:57.663.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:28:57.664.
+Test Suite 'Selected tests' failed at 2026-12-21 15:28:57.665.
+  ❌ TESTS FEHLGESCHLAGEN
+2026-12-21 15:27:21.979 xcodebuild[81671:302721796] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+2026-12-21 15:28:28.702 xcodebuild[81671:302721796] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen]' failed (96.117 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:28:57.663.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:28:57.664.
+Test Suite 'Selected tests' failed at 2026-12-21 15:28:57.665.
+=== testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen
+2026-12-21 15:30:16.966 xcodebuild[82991:302733776] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+2026-12-21 15:31:22.919 xcodebuild[82991:302733776] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen]' failed (95.349 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:31:51.753.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:31:51.753.
+Test Suite 'Selected tests' failed at 2026-12-21 15:31:51.754.
+  ❌ TESTS FEHLGESCHLAGEN
+2026-12-21 15:30:16.966 xcodebuild[82991:302733776] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+2026-12-21 15:31:22.919 xcodebuild[82991:302733776] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen]' failed (95.349 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:31:51.753.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:31:51.753.
+Test Suite 'Selected tests' failed at 2026-12-21 15:31:51.754.
+=== testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben
+2026-12-21 15:33:08.988 xcodebuild[84616:302746292] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben] : XCTAssertTrue failed - Vorher: je Plantag eine Mitteilung fuer claude.wirkungsprobe-stufenplan, auch heute; Diagnose: []
+2026-12-21 15:34:15.821 xcodebuild[84616:302746292] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben]' failed (96.153 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:34:44.679.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:34:44.680.
+Test Suite 'Selected tests' failed at 2026-12-21 15:34:44.680.
+  ❌ TESTS FEHLGESCHLAGEN
+2026-12-21 15:33:08.988 xcodebuild[84616:302746292] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben] : XCTAssertTrue failed - Vorher: je Plantag eine Mitteilung fuer claude.wirkungsprobe-stufenplan, auch heute; Diagnose: []
+2026-12-21 15:34:15.821 xcodebuild[84616:302746292] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben]' failed (96.153 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:34:44.679.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:34:44.680.
+Test Suite 'Selected tests' failed at 2026-12-21 15:34:44.680.
+=== testEditorStufenplanOhneRueckblickErstNachArtwechsel
+2026-12-21 15:36:01.782 xcodebuild[86212:302758630] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel] : XCTAssertTrue failed - Aufbau: Plan-Erinnerung claude.wirkungsprobe-stufenplan geplant; Diagnose: []
+2026-12-21 15:37:09.081 xcodebuild[86212:302758630] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel]' failed (97.152 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:37:38.516.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:37:38.522.
+Test Suite 'Selected tests' failed at 2026-12-21 15:37:38.522.
+  ❌ TESTS FEHLGESCHLAGEN
+2026-12-21 15:36:01.782 xcodebuild[86212:302758630] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel] : XCTAssertTrue failed - Aufbau: Plan-Erinnerung claude.wirkungsprobe-stufenplan geplant; Diagnose: []
+2026-12-21 15:37:09.081 xcodebuild[86212:302758630] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel]' failed (97.152 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-21 15:37:38.516.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-21 15:37:38.522.
+Test Suite 'Selected tests' failed at 2026-12-21 15:37:38.522.
+FERTIG
