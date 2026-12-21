@@ -48,3 +48,45 @@ Erster roter Test: Lieferung (Fassung 3) mit neuem Stufenplan und Erinnerung dar
 - #350 in t7w: `ContentView.swift`, `Localizable.xcstrings` und neue Tests belegt; liefert voraussichtlich zuerst.
 - Schwere Läufe nur über `Scripts/mit-sperren.sh`; nichts Fremdes beenden; keine Aktion an Hennings Geräten.
 - Nach Auslieferung samt Dienst Meldung an den Leitstand (`hc send t1t`), #342 erst dann schließen.
+
+## Analysis
+
+**Art:** Feature. **Empfehlung:** Variante A, Fassung 3, eine Runde. Stand am Code 4f7b3e3c geprüft (main unverändert, #350 noch nicht ausgeliefert).
+
+### Varianten
+| Variante | Inhalt | App-Dateien / Zeilen | Folge |
+|---|---|---|---|
+| **A (empfohlen)** | eigene Zielart `challenge`, Einmal-Anfragen nur an Plantagen | 7 / ca. 110 | erster Tag sicher, nach dem letzten Tag still |
+| B | wie Karte behandeln, wiederholende Anfragen | 6 / ca. 70 | Mitteilungen vor Beginn und nach Ende des Plans, solange die App zu bleibt |
+| C | Aufteilen: erst Annahme, dann Planung | 5 + 3 | erster Teil allein ohne Nutzen, mahnt an erledigten Tagen |
+
+Kein ADR kippt (ADR 0002 deckt die Zielart als Erweiterung des Bausteins Erinnerung).
+
+### Entscheidungen (technisch)
+1. **Sprung:** `ReminderRouting.plan` gibt für `.challenge(id)` immer Tab „Heute“ mit Rahmenkennung `id`; ob ein Rahmen erscheint, entscheidet die vorhandene Karte. Gespeicherte, längst beendete Pläne haben ohnehin keine Karte, eine Prüfung gegen die Ablage nützt nichts. **`ContentView.swift` bleibt unberührt** (keine Überschneidung mit #350).
+2. **Planung:** je Plantag (ab heute bis letzter Tag, gewählter Wochentag, Auslösung nach `now`) eine Einmal-Anfrage; heute erledigt → heute keine; Plan unbekannt, beendet, vorbei oder Startdatum ungültig → keine. Kennung über `week` (1, 2, …) je Wochentag. Neues Merkmal an `PlannedReminderRequest` (Einmal-Anfrage mit Ende): `expandedRequests` verlängert und zählt sie nicht (sonst liefe die Leiter über das Planende und `repeating` würde falsch gezählt); `cappedRequests` kappt wie bisher die fernsten.
+3. **Tagesstand:** `ReminderPlanContext` bekommt Pläne samt erfüllten Tagen; `liveContext` füllt sie synchron: Einträge des Challenge-Trackers (`challengeItemId`) plus `HabitSourceLoader.fulfilledDays` mit Minuten aus `diaryEntries`/`diarySeconds`. Bewertung über `ChallengeProgress.compute` (letzter Tag `.done`/`.madeUp`).
+4. **Neuplanung nach Eintrag:** Der Motor hört zusätzlich auf `ModelContext.didSave` (Vorbild `ClaudeSyncTrigger.swift:29`), aber nur, wenn eine Erinnerung auf einen Stufenplan zeigt. Deckt Impuls, Frage und Tracker-Ziele ab, ohne Änderung an den Schreibern. `endChallenge` meldet `claudeStoreDidChange`, das plant schon neu.
+5. **`targetItemId`** liefert die Plan-Kennung, damit der Abgleich nach Art (`cancelMatchingReminders`) sie auslässt.
+6. **`lookbackHours`:** Pflicht wie bei `card` und wirkungslos. Keine Sonderregel in Prüfer, Schema, App und Abschrift; im Bauplan benennen.
+7. **Liste:** vorhandener Satz „there is no entry for that day yet“ gilt auch für `challenge`, kein neuer Text, `Localizable.xcstrings` unberührt.
+8. **Editor:** Rückblick-Angabe und -Satz ausblenden wie bei „ohne Ziel“ (PO-Entscheidung 21.12.2026, dieselbe Behandlung), eine Zeile in `SmartRemindersView.showsLookback`. Kein neuer Entwurf nötig. Umstellen im Editor löst das Ziel wie heute (`targetAfterEdit`).
+9. **Abschrift:** `target {type: challenge, itemId}` ohne Nachschlagen in App und Dienst. So bleibt die Erinnerung für Claude sichtbar und rücknehmbar, wenn der Plan beendet ist, und keine Abschrift wird deshalb abgelehnt. `TranscriptBuilder` bleibt unberührt.
+10. **Dienst, bekannte Pläne:** Kennungen der Art `challenge` aus Abschrift und Lieferungen; nicht, wenn die Abschrift den Plan als `withdrawn` oder mit `ended` führt. Pläne aus derselben Lieferung gelten.
+11. **Fassung:** `usesV3` auch bei Ziel `challenge` (hat Vorrang vor `usesV2`).
+12. **Bauplan-Text:** Nach dem letzten Plantag kommt nichts mehr; die Erinnerung belegt weiter einen der sechs Plätze, bis Claude sie zurücknimmt.
+
+### App-Dateien (7)
+`SmartReminder.swift`, `ReminderRoute.swift`, `ClaudeDelivery.swift`, `ClaudeApply.swift`, `ReminderTranscript.swift`, `SmartReminderEngine.swift`, `SmartRemindersView.swift`. Die ersten sechs sind zwingend (eine neue Zielart muss an jeder dieser Stellen bekannt sein, sonst übersetzt die App nicht oder die Lieferung wird abgelehnt).
+
+### Risiken
+- Höchstens 60 angemeldete Mitteilungen: ein langer Plan mit zwei Erinnerungen reicht rund 30 Tage ohne Öffnen der App; jedes Öffnen füllt nach.
+- Minuten-Ziele: Planung liest das Tagebuch der App, die Karte liest Health. Eine Meditation von der Uhr steht nur in Health (`PhoneMindfulnessReceiver`), die Erinnerung käme dann trotzdem. Hingenommen, in der Spec nennen.
+- `ModelContext.didSave` meldet im Thread des Speicherns; Planung liest nur (eigener Kontext), schreibt nicht, daher keine Schleife. Test dafür vorsehen.
+- Umstellung `invalid/`-Beispiel und Paare: Wirkungstabelle und `felder.json` im selben Satz.
+
+### Nebenbefund (nicht Teil der Runde)
+Bei Karten-Erinnerungen zeigt der Editor weiter den unzutreffenden Rückblick-Satz.
+
+### Reihenfolge
+Lieferprobe rot → Vertrag und Prüfer → Dienst → App → Kettenprobe (`1,2,3` und Gegenprobe `1,2`) → Dienst ausrollen → App ausliefern.
