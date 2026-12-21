@@ -130,7 +130,7 @@ final class ClaudeProgramPartsTests: XCTestCase {
         let sent = await transport.requests
         let request = try XCTUnwrap(sent.first, "keine Anfrage gesendet")
         XCTAssertEqual(request.url?.path, "/app/deliveries/claim")
-        XCTAssertEqual(request.value(forHTTPHeaderField: "X-Delivery-Formats"), "1,2")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "X-Delivery-Formats"), "1,2,3")
     }
 
     // MARK: - Marken der Phase

@@ -1,0 +1,2 @@
+BAU Meditationstimer Watch App: rc=0 BUILD SUCCEEDED
+BAU MeditationstimerWidgetExtension: rc=0 BUILD SUCCEEDED

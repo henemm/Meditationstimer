@@ -224,11 +224,13 @@ public final class SmartReminderEngine {
     }
 
     /// R12: Bearbeiten erhaelt Herkunft, Ziel kommt aus der Auswahl (auch nil, 61-3); `modifiedAt` nur bei inhaltlicher Aenderung einer Claude-Erinnerung.
+    /// #342: Wechselt eine Claude-Erinnerung auf Meditation, bekommt sie das Ziel `.meditation`, sonst gaelte sie als ungekoppelt.
     private static func merging(_ updated: SmartReminder, onto old: SmartReminder, now: Date) -> SmartReminder {
         var r = updated
         r.claude = updated.claude ?? old.claude
         r.target = updated.target
         r.modifiedAt = old.modifiedAt
+        if r.isUncoupled && (old.activityType != .mindfulness || old.trackerID != nil) { r.target = .meditation }
         let cal = Calendar.current
         let changed = r.title != old.title || r.message != old.message || r.hoursInactive != old.hoursInactive
             || r.selectedDays != old.selectedDays || r.activityType != old.activityType || r.target != old.target
@@ -334,7 +336,8 @@ public final class SmartReminderEngine {
         logger.info("  → lookAheadEnd: \(lookAheadEnd)")
 
         // #178: Erinnerungen an einen bestimmten Inhalt entfallen nur ueber diesen Inhalt (plannedRequests), nicht nach Art
-        let matchingReminders = reminders.filter { $0.isEnabled && $0.activityType == activityType && Self.targetItemId($0) == nil }
+        // #342: Claude-Erinnerungen ohne Ziel haben keine Bedingung und entfallen nicht nach Art
+        let matchingReminders = reminders.filter { $0.isEnabled && $0.activityType == activityType && Self.targetItemId($0) == nil && !$0.isUncoupled }
         logger.info("  → Enabled reminders for type '\(activityType.rawValue)': \(matchingReminders.count)")
 
         var cancelledCount = 0

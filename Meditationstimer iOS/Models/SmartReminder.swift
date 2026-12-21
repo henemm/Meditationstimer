@@ -85,6 +85,11 @@ public struct SmartReminder: Identifiable, Codable, Equatable {
         trackerID != nil
     }
 
+    /// #342: Claude-Erinnerung ohne Ziel und ohne Bedingung (so legt `applyReminder` sie an); einzige Definition.
+    var isUncoupled: Bool {
+        claude != nil && target == nil && trackerID == nil && activityType == .mindfulness
+    }
+
     // MARK: - Computed Properties
 
     // Computed properties für Engine-Kompatibilität
@@ -129,6 +134,11 @@ public struct SmartReminder: Identifiable, Codable, Equatable {
                 }
             }
             dayString = dayAbbreviations.joined(separator: ", ")
+        }
+
+        // #342: Claude reminders without a target have no condition
+        if isUncoupled {
+            return String(format: NSLocalizedString("%@ at %@", comment: "Reminder description format without condition: days, time"), dayString, timeString)
         }
 
         // Activity description

@@ -1,38 +1,38 @@
 ---
 spec_file: DOCS/specs/features/feature-342-1-erinnerung-ohne-ziel.md
-spec_sha256: 3da297af5bc886f1881fb65a484d1268f604e06f7d19879761b2e86f589f878e
-spec_frozen_sha256: 78d1039528105285813466f489cb62f5ba2355e3e5e5f2a9a0d3eb360aa53bd1
+spec_sha256: 63a82198aafda202b6647e70cbf809c6843d3825a64607c6f412c05ce315a7d9
+spec_frozen_sha256: 3dbf2093fc09ff72f58510720585cc8fcf83ae3fd8401b116cdb545a8856a589
 ---
 
 # PO-Briefing: feat-342-erinnerung-stufenplan
 
 - **Spec:** DOCS/specs/features/feature-342-1-erinnerung-ohne-ziel.md
 - **Issue:** #342
-- **Erstellt:** 2026-12-20
+- **Erstellt:** 2026-12-21
 
 ## Was gebaut wird
 
-Claude kann Erinnerungen ohne Kopplung an Meditation, Workout oder Karte anlegen, die wie eigene Erinnerungen in der App erscheinen.
+Claude kann Henning Erinnerungen ohne Verknüpfung liefern, die in der Liste erscheinen und sich zur gelieferten Zeit melden.
 
 ## Sichtbare Änderung
 
-- **Heute:** Claude kann nur Erinnerungen liefern, die auf Meditation, Atemübung, Workout, Karte oder NoAlc zeigen. Ohne Ziel wird die Lieferung abgelehnt.
-- **Danach:** Claude liefert zum Beispiel „07:00 Impuls des Tages“ ohne Ziel. Sie steht in der Liste „Smart Reminders“, meldet sich zur Uhrzeit, Antippen öffnet nur die App. Sie entfällt nie von selbst.
-- **Was wegfällt oder schlechter wird:** Nichts. Bestehende Ziele und ihr Verhalten bleiben unverändert.
+- **Heute:** Claude-Erinnerungen brauchen ein Ziel. Eine ohne Ziel fiele nach einer Meditation weg, die Liste nennte eine falsche Bedingung („keine Meditation in den letzten 12 Stunden“), und der Editor zeigte einen Rückblick-Zeitraum.
+- **Danach:** Eine Erinnerung ohne Ziel steht als „Mo um 08:00“ ohne Bedingung in der Liste, bleibt nach einer Meditation bestehen, und der Editor zeigt keinen Rückblick-Zeitraum. Stellt Henning sie auf Workout um, erscheint er wieder.
+- **Was wegfällt oder schlechter wird:** Nichts.
 
 ## Definition of Done
 
-Eine von Claude gelieferte Erinnerung ohne Ziel erscheint in der Smart-Reminders-Liste, meldet sich zur Zeit und öffnet beim Antippen nur die App.
+Eine Erinnerung ohne Ziel von Claude erscheint in der Liste, meldet sich pünktlich, bleibt nach einer Meditation bestehen und zeigt im Editor keinen Rückblick.
 
 ## Wie geprüft wird
 
-Automatische Tests im Simulator und am lokalen Dienst prüfen Lieferung, Anzeige, Antippen und Bestandsziele; nichts läuft an Hennings Geräten.
+Automatische Tests im Simulator belegen Annahme, Anzeige, Erhalt und Editor; Hennings Geräte und der Alltagsbetrieb bleiben ungeprüft.
 
 ## Kritische Anmerkungen
 
-- Stufenplan als Ziel (Wunsch b, Kern der Anfrage) fehlt in dieser Runde und kommt erst in Runde 2.
-- Tagesimpuls in der Mitteilung (Wunsch c, optional) wird bewusst nicht gebaut; Begründung: Text wäre beim Vorausplanen eingefroren.
-- Ältere App-Versionen holen neue Erinnerungen ohne Ziel nicht ab, bis sie aktualisiert sind; sie bleiben wartend.
+- Stufenplan als Ziel (Ticket-Teil b) fehlt bewusst und folgt in Runde 342-2; das Ticket bleibt danach offen.
+- Tagesimpuls im Mitteilungstext (Teil c) entfällt; das Ticket nennt ihn selbst unter „Nicht dabei“.
+- Früher auf Meditation umgestellte Claude-Erinnerungen gelten künftig als ungekoppelt (dokumentierte Grenze); sie kommen trotzdem pünktlich.
 
 ## Freigabe-Frage
 

@@ -259,9 +259,10 @@ final class ReminderListUITests: XCTestCase {
         }
 
         openEditor(itemId)
-        // Keine Zielwahl, ohne Textsuche: ausser der Aktivitaet (Kennung) und der Uhrzeit gibt es im Editor genau eine
-        // weitere Auswahl, den Rueckblick.
-        XCTAssertEqual(otherEditorChoices().count, 1, "Zielwahl im Editor muss entfallen: \(otherEditorChoices())")
+        // Keine Zielwahl, ohne Textsuche: Aktivitaet, Uhrzeit und Rueckblick (#342) tragen Kennungen, eine weitere Auswahl
+        // gibt es im Editor nicht.
+        XCTAssertTrue(element("reminder.editor.lookback").waitForExistence(timeout: 5), "Rueckblick fehlt im Editor")
+        XCTAssertEqual(otherEditorChoices(), [], "Zielwahl im Editor muss entfallen")
         XCTAssertTrue(app.datePickers.firstMatch.exists, "Uhrzeit bleibt bearbeitbar")
     }
 

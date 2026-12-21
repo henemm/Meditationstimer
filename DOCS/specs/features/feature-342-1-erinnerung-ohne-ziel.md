@@ -2,7 +2,7 @@
 entity_id: feature-342-1-erinnerung-ohne-ziel
 type: feature
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 status: draft
 workflow: feat-342-erinnerung-stufenplan
 issue: 342
@@ -16,6 +16,10 @@ affected_files:
   - Meditationstimer iOS/Models/ReminderTranscript.swift
   - Meditationstimer iOS/Claude/ServiceClient.swift
   - Meditationstimer iOS/Claude/ClaudeWiring.swift
+  - Meditationstimer iOS/SmartReminderEngine.swift
+  - Meditationstimer iOS/Models/SmartReminder.swift
+  - Meditationstimer iOS/SmartRemindersView.swift
+  - Meditationstimer iOS/Localizable.xcstrings
   - Contracts/validator/src/reminder.ts
   - Contracts/validator/src/index.ts
   - Contracts/validator/src/messages.ts
@@ -47,7 +51,7 @@ Freigabe dieser Spec durch den PO.
 
 Claude kann heute nur Erinnerungen liefern, die auf einen Inhalt zeigen (Meditation, Atemübung, Workout, Karte, NoAlc). Neu kann Claude auch eine Erinnerung ohne Kopplung liefern, die einfach an etwas erinnert, wie Henning sie in der App selbst anlegen kann. Dafür wird `target` im Lieferformat optional, der Dienst schreibt solche Lieferungen als neue Fassung 3, und die App nimmt sie an und meldet sie in der Abschrift korrekt zurück.
 
-**Was Henning merkt:** Eine Erinnerung von Claude erscheint ganz normal in der Erinnerungsliste der App („Smart Reminders“), ohne Kopplung. Sie meldet sich zur gelieferten Zeit; ein Antippen öffnet die App ohne Sprungziel. Sie entfällt nie von selbst, weil kein Rückblick auf Einträge stattfindet.
+**Was Henning merkt:** Eine Erinnerung von Claude erscheint ganz normal in der Erinnerungsliste der App („Smart Reminders“), ohne Kopplung. Sie meldet sich zur gelieferten Zeit; ein Antippen öffnet die App ohne Sprungziel. Sie entfällt nie von selbst, weil kein Rückblick auf Einträge stattfindet. Beim Bearbeiten zeigt die App für sie keinen Rückblick-Zeitraum. Stellt er eine Erinnerung von Claude auf eine andere Art um (z. B. Workout), entfällt sie wie bisher, wenn die Aktivität schon erledigt ist.
 
 **Ausblick:** Runde 342-2 macht einen Stufenplan als Ziel einer Erinnerung gültig (`target.type` = `challenge`) und gehört nicht in diese Spec.
 
@@ -71,6 +75,9 @@ Claude kann heute nur Erinnerungen liefern, die auf einen Inhalt zeigen (Meditat
 
 - **Ohne `target`** verhält sich die Erinnerung wie eine eigene ungekoppelte Erinnerung der App: kein Rückblick, Antippen öffnet die App ohne Sprungziel, entfällt nie von selbst.
 - **`lookbackHours` ohne `target`:** nicht verlangt und, wenn mitgeschickt, ohne Fehler ignoriert. Mit `target` bleibt es Pflicht (1 bis 24). Den Standardwert setzt die App, nicht Claude.
+- **„Ungekoppelt“ ist genau definiert (Nachtrag 2):** Erinnerung von Claude, ohne `target`, ohne Tracker, Art `mindfulness` (so legt `applyReminder` sie an). Eine Stelle im Code (`SmartReminder.isUncoupled`), genutzt von Streichen, Listentext, Abschrift und Editor. Eine auf Workout oder NoAlc umgestellte Erinnerung ist damit nie ungekoppelt, auch wenn sie vor dieser Fassung umgestellt wurde.
+- **Umstellen auf Meditation (Nachtrag 2):** Wechselt der Nutzer eine Claude-Erinnerung von einer anderen Art oder einem Tracker auf Meditation, bekommt sie beim Speichern das Ziel `.meditation`, weil sie sonst nicht von einer ungekoppelten zu unterscheiden wäre. `targetAfterEdit` (#238 AC-5) bleibt unverändert; Umstellen auf Workout, NoAlc oder Tracker speichert weiter ohne Ziel, Antippen öffnet dort wie bisher die App ohne Sprungziel.
+- **Grenze:** Eine Claude-Erinnerung, die schon vor dieser Fassung von Workout oder NoAlc auf Meditation umgestellt wurde, trägt kein Ziel und gilt danach als ungekoppelt (nicht unterscheidbar, kommt trotzdem pünktlich).
 - **`target` ohne `type`** bleibt ungültig (`invalid/reminder-target-type-missing.json` bleibt ungültig).
 - **Fassung 3:** Der Dienst schreibt `hhhaven.delivery/3`, sobald eine Erinnerung ohne `target` in der Lieferung steht. Bestandslieferungen und Lieferungen mit Ziel bleiben `/1` bzw. `/2`.
 - **Abschrift (App → Dienst):** Eine ungekoppelte Erinnerung von Claude steht in der Abschrift ohne Feld `target` (Form im Transcript-Schema: `target` optional, `lookbackHours` ebenso). Die App fällt dafür nicht mehr auf `activityType` zurück. Eigene Erinnerungen der App ohne Ziel und ohne Claude-Herkunft behalten ihr bisheriges Verhalten (nicht Teil dieser Runde).
@@ -110,8 +117,12 @@ App-Code, Grenze 250 Zeilen und höchstens 4 bis 5 App-Dateien (Tests, `Contract
 | `Models/ReminderTranscript.swift` | ändern | ungekoppelte Erinnerung mit Claude-Herkunft ohne `target` melden, kein Rückfall auf `activityType`, kein Verwerfen | 10 |
 | `Claude/ServiceClient.swift` | ändern | Vorgabe `formats` auf `1,2,3` | 2 |
 | `Claude/ClaudeWiring.swift` | ändern | Vorgabe für `UITEST_SERVICE_FORMATS` auf `1,2,3` | 2 |
+| `SmartReminderEngine.swift` | ändern | Nachtrag F001 (PO 21.12.2026): `cancelMatchingReminders` lässt ungekoppelte Claude-Erinnerungen aus (kein Streichen nach Art). Nachtrag 2: `merging` setzt beim Wechsel auf Meditation das Ziel `.meditation` | 7 |
+| `Models/SmartReminder.swift` | ändern | Nachtrag F001: `description` zeigt für eine Claude-Erinnerung ohne `target` nur Tage und Uhrzeit, ohne Bedingung. Nachtrag 2: `isUncoupled` als einzige Definition | 9 |
+| `SmartRemindersView.swift` | ändern | Nachtrag 2 (PO 21.12.2026): Editor blendet Rückblick-Auswahl und Hinweissatz aus, solange die Erinnerung ungekoppelt ist und die Art nicht umgestellt wurde; Kennungen `reminder.editor.lookback`, `reminder.editor.lookbackHint` | 8 |
+| `Localizable.xcstrings` | ändern | Nachtrag F001: neuer Satz `%@ at %@` (DE „%1$@ um %2$@“, EN „%1$@ at %2$@“) | – |
 
-Geschätzt rund 45 Zeilen App-Code in 5 Dateien (Grenzen eingehalten). Jede Funktion bleibt unter 50 Zeilen. Kein neuer Eintrag in `Localizable.xcstrings`, `Info.plist`, `@AppStorage` oder UserDefaults.
+Geschätzt rund 45 Zeilen App-Code in 5 Dateien, mit beiden Nachträgen rund 70 Zeilen in 8 Dateien (Grenze 5 Dateien vom PO am 21.12.2026 einmalig auf 7, dann auf 8 angehoben, Issue #342). Jede Funktion bleibt unter 50 Zeilen. Ein neuer Eintrag in `Localizable.xcstrings` (Nachtrag F001); kein neuer Eintrag in `Info.plist`, `@AppStorage` oder UserDefaults.
 
 **Dienst und Vertrag (zählen nicht zum App-Budget):**
 
@@ -170,6 +181,11 @@ Tests (nicht im Budget): `LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift
 
 **Kettenprobe, Gegenprobe**
 
+- **AC-21:** (Unit, Nachtrag F001) Given eine aktive Claude-Erinnerung ohne `target` (Art `mindfulness`, Auslösezeit in den nächsten 24 h) und eine eigene ungekoppelte Erinnerung der App derselben Art / When `SmartReminderEngine.cancelMatchingReminders(for: .mindfulness, completedAt: jetzt)` läuft (wie nach einer Meditation) / Then bleibt die Claude-Erinnerung ungestrichen, die eigene Erinnerung wird wie bisher gestrichen.
+- **AC-22:** (Unit, Nachtrag F001) Given eine Claude-Erinnerung ohne `target` / When `SmartReminder.description` gebildet wird / Then nennt der Text Tage und Uhrzeit ohne Bedingung (Wortlaut aus `%@ at %@`, DE „Mo um 08:00“); eine eigene ungekoppelte Erinnerung und eine Erinnerung mit Ziel behalten ihren bisherigen Text mit Bedingung.
+- **AC-23:** (Unit, Nachtrag 2) Given eine Claude-Erinnerung, die im Editor umgestellt und über `SmartReminderEngine.updateReminder` gespeichert wurde (Ziel aus `targetAfterEdit`), Fälle: mit Ziel oder ungekoppelt → Workout; ungekoppelt → NoAlc; Workout-Ziel → Meditation; ungekoppelt → Workout → Meditation / When `cancelMatchingReminders` für die neue Art läuft (Aktivität im Rückblick) / Then wird sie wie vor dieser Runde gestrichen, der Listentext nennt die Bedingung der neuen Art, und die Abschrift meldet `target` der neuen Art mit `lookbackHours`. Dasselbe gilt für eine gespeicherte Claude-Erinnerung ohne `target` mit Art Workout (vor dieser Fassung umgestellt). Gegenprobe: ungekoppelt, nur Titel oder Uhrzeit geändert → bleibt ungekoppelt (kein Ziel, kein Streichen, kein Bedingungstext, Abschrift ohne `target`).
+- **AC-24:** (UI, Nachtrag 2) Given die gelieferte Erinnerung ohne `target` (Lieferprobe aus AC-1) / When der Editor geöffnet wird / Then fehlen `reminder.editor.lookback` und `reminder.editor.lookbackHint`; nach Umstellen auf Workout (`reminder.editor.activity.workout`) erscheinen beide. Gegenprobe: Bei einer gelieferten Erinnerung mit Ziel sind beide sofort da.
+
 - **AC-15:** (UI-Kettenprobe, `KettenprobeErinnerungenUITests`) Given das Werkzeug `reminder_create` ohne `target` am lokalen Dienst und die App mit `UITEST_SERVICE_FORMATS=1,2,3` / When die App abgleicht / Then erscheint die Erinnerung in der Liste, und `delivery_status` meldet sie als angenommen.
 - **AC-16:** (UI-Gegenprobe) Given dieselbe Lieferung und die App mit `UITEST_SERVICE_FORMATS=1,2` / When die App abgleicht / Then erscheint nichts in der Liste, und `delivery_status` zeigt die Lieferung als `waiting` mit Hinweis, nicht als abgelehnt.
 
@@ -181,13 +197,13 @@ Tests (nicht im Budget): `LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift
 **Auslieferung und Umfang**
 
 - **AC-19:** (Betrieb, Beleg) Given der Dienst mit Fassung 3 ist im Betrieb ausgeliefert / When `delivery_status` bzw. der Werkzeugtext dort geprüft wird / Then ist die neue Annahme (Fassung 3, Abschrift ohne `target`) belegt (Ausgabe des Werkzeugs mit Zeitpunkt im Protokoll). **Reihenfolge:** Der Dienst kommt vor der App, weil er die Abschrift ohne `target` annehmen muss, bevor eine App sie sendet; der Dienst schreibt `/3` erst, wenn die App sie lesen kann (alte App lässt die Lieferung nach AC-16 wartend). Kein Schritt an Hennings Geräten.
-- **AC-20:** (Umfang) Given der Diff / When geprüft / Then sind es höchstens 5 App-Dateien (die fünf der Tabelle), App-Code höchstens 250 Zeilen (erwartet rund 45), keine Funktion über 50 Zeilen, kein neuer Eintrag in `Localizable.xcstrings`, `Info.plist` oder UserDefaults-Schlüsseln; iOS, Watch und Widget bauen. Nachweis: `git diff --numstat origin/main...HEAD`, Builds.
+- **AC-20:** (Umfang) Given der Diff / When geprüft / Then sind es höchstens 8 App-Dateien (die der Tabelle ohne `Localizable.xcstrings`, PO 21.12.2026), App-Code höchstens 250 Zeilen (erwartet rund 70), keine Funktion über 50 Zeilen, in `Localizable.xcstrings` nur der neue Satz `%@ at %@`, kein neuer Eintrag in `Info.plist` oder UserDefaults-Schlüsseln; iOS, Watch und Widget bauen. Nachweis: `git diff --numstat origin/main...HEAD`, Builds.
 
 ## Test Plan
 
 - **RED zuerst:** AC-1 (Lieferprobe) und `ClaudeDeliveryDecodingTests` (AC-11) scheitern, solange der Leser `target` verlangt; die Server- und Vertragstests (AC-3, AC-6, AC-7) scheitern, solange der Prüfer `target` verlangt und `/3` fehlt.
-- Unit: AC-11 bis AC-14, AC-17.
-- UI: AC-1, AC-2, AC-15, AC-16, AC-17 (Simulator `iPhone 17 Pro`, `Scripts/run-uitests.sh Klasse/Methode`, feste Uhr `UITEST_NOW` bei tagesabhängigen Fällen).
+- Unit: AC-11 bis AC-14, AC-17, AC-21, AC-22 (Nachtrag F001: zuerst rot), AC-23 (Nachtrag 2: zuerst rot).
+- UI: AC-1, AC-2, AC-15, AC-16, AC-17, AC-24 (Nachtrag 2: zuerst rot) (Simulator `iPhone 17 Pro`, `Scripts/run-uitests.sh Klasse/Methode`, feste Uhr `UITEST_NOW` bei tagesabhängigen Fällen).
 - Server: AC-6 bis AC-10, AC-17 (`npm test` mit Wegwerf-Postgres).
 - Vertrag: AC-3 bis AC-5, AC-18 (`Scripts/test-vertrag.sh`, `Tests/release/test-wirkungstabelle.sh`).
 - Betrieb: AC-19 (Beleg der Auslieferung).
@@ -198,12 +214,12 @@ Tests (nicht im Budget): `LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift
 - **Abschrift vor App:** Sendet eine neue App eine Erinnerung ohne `target` an einen Dienst ohne Annahme, lehnt dieser die Abschrift ab (`400`). Deshalb Dienst zuerst (AC-19).
 - **Prüfer gemeinsam für App und Dienst:** Eine Lockerung bei `target` darf `target` ohne `type` nicht durchlassen (AC-4).
 - **`invalid/reminder-target-type-unknown.json`** zeigt heute auf `challenge`; wird in 342-2 gültig und deshalb jetzt umgestellt (AC-4).
-- **Budget:** erwartet rund 45 Zeilen in 5 App-Dateien; bei Überschreitung von 250 Zeilen oder der fünften Datei STOP.
+- **Budget:** erwartet rund 70 Zeilen in 8 App-Dateien; bei Überschreitung von 250 Zeilen oder der achten Datei STOP.
 - **Kein Gerätetest:** alles im Simulator und lokal; keine Änderung an Hennings Geräten.
 
 ## Definition of Done
 
-- [ ] AC-1 bis AC-20 nachgewiesen, mit `Executed N tests` und N ≥ 1 (kein Nulllauf).
+- [ ] AC-1 bis AC-24 nachgewiesen, mit `Executed N tests` und N ≥ 1 (kein Nulllauf).
 - [ ] Lieferprobe AC-1 war der erste rote Test.
 - [ ] Vertrag und Wirkungstabelle im selben Änderungssatz fortgeschrieben, beide Prüfungen grün.
 - [ ] Dienst im Betrieb ausgeliefert, Beleg im Validierungsbericht (vor der App).
@@ -215,3 +231,5 @@ Tests (nicht im Budget): `LeanHealthTimerTests/ClaudeDeliveryDecodingTests.swift
 ## Changelog
 
 - 2026-12-20: Initial spec created (Runde 342-1: Erinnerung ohne Ziel, Fassung 3)
+- 2026-12-21: Nachtrag F001 der Gegenprüfung (PO-Entscheidung, Issue #342): AC-21 (kein Streichen nach Meditation), AC-22 (Listentext ohne Bedingung), Grenze 7 App-Dateien. Verworfen: Rückblick 0 Stunden (Liste zeigte „in den letzten 0 Stunden“). F003: `felder.json` braucht keine Änderung (`target` und `lookbackHours` stehen schon mit Stand bestand, keine neue Feldform); AC-18 gilt damit für `felder.json` als erfüllt.
+- 2026-12-21: Nachtrag 2 der zweiten Gegenprüfung (PO-Entscheidung, Issue #342): AC-23 (Umstellen im Editor wirkt wieder wie bisher), AC-24 (Editor ohne Rückblick bei ungekoppelter Erinnerung), Grenze 8 App-Dateien. Verworfen: nur AC-23 jetzt und AC-24 als eigenes Ticket; Ziel in `targetAfterEdit` setzen (widerspricht #238 AC-5).

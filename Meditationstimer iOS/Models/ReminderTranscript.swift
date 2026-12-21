@@ -40,7 +40,7 @@ enum ReminderTranscript {
     }
 
     /// nil, wenn das Ziel unbekannt ist; leer bei ungekoppelter Erinnerung von Claude (#342). Gewohnheiten nennen nur
-    /// ihren Namen; eigene Erinnerungen ohne `target` (vor #61) entscheidet die Art.
+    /// ihren Namen; bei allen anderen ohne `target` (eigene vor #61, im Editor umgestellte von Claude) entscheidet die Art.
     private static func target(_ r: SmartReminder, _ known: Known) -> [String: Any]? {
         func habit(_ name: String?) -> [String: Any]? { Rules.clean(name, 40).map { ["type": "tracker", "name": $0] } }
         switch r.target {
@@ -50,7 +50,7 @@ enum ReminderTranscript {
         case .workout(let id?): return known.programs.contains(id) ? ["type": "workout", "programId": id] : nil
         case .breath(let id): return known.breaths.contains(id) ? ["type": "breath", "breathId": id] : nil
         case .card(let id): return habit(known.trackers.first { $0.claudeOrigin?.itemId == id }?.name)
-        case nil: if r.claude != nil, !r.isTrackerReminder { return [:] }
+        case nil: if r.isUncoupled { return [:] }
         }
         if r.isTrackerReminder { return habit(r.trackerName) }
         switch r.activityType {

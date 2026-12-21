@@ -144,6 +144,24 @@
         }
       }
     },
+    "%@ at %@" : {
+      "comment" : "Reminder description format without condition: days, time",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ um %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
     "%@ at %@ if %@" : {
       "comment" : "Reminder description format: days, time, condition",
       "extractionState" : "manual",

@@ -1234,4 +1234,79 @@ final class ReminderLieferungUITests: XCTestCase {
         XCTAssertEqual(selectedTab(), 0, "Reiter bleibt Meditation")
         XCTAssertEqual(app.state, .runningForeground, "App ist abgestuerzt")
     }
+
+    // MARK: - #342 Nachtrag 2, AC-24: Editor ohne Rueckblick bei ungekoppelter Erinnerung
+
+    /// Oeffnet den Editor der gelieferten Erinnerung (Zeile `reminder.row.<itemId>`), Editor offen, wenn `reminder.editor.save` da ist.
+    private func openEditorOf(_ itemId: String) {
+        let row = element("reminder.row.\(itemId)")
+        for _ in 0..<10 where !row.exists { app.swipeUp() }
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Zeile reminder.row.\(itemId) fehlt")
+        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        if !row.isHittable { for _ in 0..<8 where !row.isHittable { app.swipeDown() } }
+        XCTAssertTrue(row.isHittable, "Zeile nicht antippbar")
+        row.tap()
+        XCTAssertTrue(element("reminder.editor.save").waitForExistence(timeout: 10), "Editor oeffnet nicht (reminder.editor.save)")
+    }
+
+    /// Scrollt vom Anfang bis zu den Wochentagen und merkt sich bei jedem Schritt, ob Rueckblick und Hinweis im Baum stehen.
+    /// Die Form ist lazy: Vorbeigescrolltes kann wieder verschwinden, eine Pruefung nur am Ende waere falsch gruen.
+    private func rueckblickBisWochentage() -> (lookback: Bool, hint: Bool) {
+        _ = zumPickerZurueck()
+        let tag = element("reminder.editor.weekday.monday")
+        var seen = (lookback: false, hint: false)
+        for _ in 0..<12 {
+            if element("reminder.editor.lookback").exists { seen.lookback = true }
+            if element("reminder.editor.lookbackHint").exists { seen.hint = true }
+            if tag.exists && tag.isHittable { return seen }
+            app.swipeUp()
+        }
+        XCTFail("Wochentage (reminder.editor.weekday.monday) nicht erreichbar")
+        return seen
+    }
+
+    private func zumPickerZurueck() -> XCUIElement {
+        let picker = element("reminder.editor.activity")
+        for _ in 0..<12 where !picker.isHittable { app.swipeDown() }
+        return picker
+    }
+
+    /// Verhalten (#342 AC-24): Der Editor einer ungekoppelten Claude-Erinnerung zeigt keinen Rueckblick und keinen Hinweis;
+    /// nach dem Umstellen auf Workout erscheinen beide. Fehlen und Erscheinen im selben Test, sonst wuerde das Fehlen allein
+    /// auch bei nie vorhandenen Kennungen gruen.
+    func testEditorOhneZielZeigtRueckblickErstNachArtwechsel() throws {
+        let (_, item, _) = try deliverOhneZiel()
+        let itemId = try XCTUnwrap(item["itemId"] as? String)
+        withdrawIds = [itemId]
+        openEditorOf(itemId)
+
+        let vorher = rueckblickBisWochentage()
+        XCTAssertFalse(vorher.lookback, "ungekoppelt: kein Rueckblick (reminder.editor.lookback)")
+        XCTAssertFalse(vorher.hint, "ungekoppelt: kein Hinweis (reminder.editor.lookbackHint)")
+
+        let picker = zumPickerZurueck()
+        XCTAssertTrue(picker.isHittable, "Picker reminder.editor.activity nicht antippbar")
+        picker.tap()
+        let workout = element("reminder.editor.activity.workout")
+        XCTAssertTrue(workout.waitForExistence(timeout: 5), "Auswahl Workout fehlt")
+        workout.tap()
+
+        XCTAssertTrue(picker.waitForExistence(timeout: 5), "Editor nach der Auswahl nicht zurueck")
+        let nachher = rueckblickBisWochentage()
+        XCTAssertTrue(nachher.lookback, "nach Umstellen auf Workout: Rueckblick fehlt")
+        XCTAssertTrue(nachher.hint, "nach Umstellen auf Workout: Hinweis fehlt")
+    }
+
+    /// Verhalten (#342 AC-24, Gegenprobe): Bei einer gelieferten Erinnerung mit Ziel sind Rueckblick und Hinweis sofort da.
+    func testEditorMitZielZeigtRueckblickSofort() throws {
+        let delivery = try file(zazen2000)
+        let itemId = try XCTUnwrap(try reminderItem(delivery)["itemId"] as? String)
+        launch(delivery: deliveryString(delivery), diag: true, resetStore: true)
+        openSmartRemindersDiag()
+        openEditorOf(itemId)
+
+        let sofort = rueckblickBisWochentage()
+        XCTAssertTrue(sofort.lookback, "mit Ziel: Rueckblick (reminder.editor.lookback) fehlt")
+        XCTAssertTrue(sofort.hint, "mit Ziel: Hinweis (reminder.editor.lookbackHint) fehlt")
+    }
 }
