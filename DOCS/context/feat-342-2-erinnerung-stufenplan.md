@@ -90,3 +90,6 @@ Bei Karten-Erinnerungen zeigt der Editor weiter den unzutreffenden Rückblick-Sa
 
 ### Reihenfolge
 Lieferprobe rot → Vertrag und Prüfer → Dienst → App → Kettenprobe (`1,2,3` und Gegenprobe `1,2`) → Dienst ausrollen → App ausliefern.
+
+### PO-Entscheidung 21.12.2026
+Dateigrenze für diese Runde einmalig 7 App-Dateien (ca. 110 Zeilen, Zeilengrenze 250 bleibt). Verworfen: zwei Teile.
