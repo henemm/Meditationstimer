@@ -173,7 +173,7 @@ Grenze dieser Runde: 7 App-Dateien (PO 21.12.2026, einmalig), höchstens 250 Zei
 
 - **AC-22:** (Unit, UI, Server) Given Bestandsziele und Erinnerungen ohne Ziel / When die vorhandenen Erinnerungstests laufen / Then sind sie ohne Änderung ihrer Erwartungen grün.
 - **AC-23:** (Vertrag) Given der Änderungssatz / When `Scripts/test-vertrag.sh` und `Tests/release/test-wirkungstabelle.sh` laufen / Then sind beide grün, und jede neue Angabe hat eine Zeile mit Stand `belegt`.
-- **AC-24:** (Betrieb) Given der Dienst ist vor der App ausgerollt / When Zustand und Werkzeugtext im Betrieb geprüft werden / Then ist der neue Stand belegt, ohne etwas in Hennings Konto anzulegen.
+- **AC-24 (nachgelagert):** (Betrieb) Given der Dienst ist vor der App ausgerollt / When Zustand und Werkzeugtext im Betrieb geprüft werden / Then ist der neue Stand belegt, ohne etwas in Hennings Konto anzulegen.
 - **AC-25:** (Umfang) Given der Diff / When er geprüft wird / Then sind es höchstens die 7 genannten App-Dateien und 250 Zeilen App-Code, keine Funktion über 50 Zeilen, `ContentView.swift` und `Localizable.xcstrings` unverändert.
 
 ## Test Plan

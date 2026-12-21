@@ -57,7 +57,7 @@ Frage: Gibt es zu jedem der 29 Punkte einen Lauf mit `Executed N ≥ 1`, dessen 
 - [x] **AC-21:** `testAC342_21`, grün. Die Gegenprobe kann ihn nicht rot machen, weil die Lieferung gar nicht ankommt. Das ist als "grün mit Grund" in `DOCS/vertrag/kettenprobe-tabelle.md` begründet. Die Hinweis-Aussage habe ich über `delivery_status` selbst belegt.
 - [x] **AC-22:** Die vorhandenen Erinnerungstests sind grün (385 Unit, 35 + 9 UI, 1780 Server). Geändert wurden nur Hilfen: `ClaudeApplyTests` (Vorbelegung `knownChallenges`), `s10-stock.ts` und `kettendienst.test.ts` (Pläne vorbelegen), `mcp-write.test.ts` (Skip-Liste). Die Erwartungen sind unverändert (siehe F005).
 - [x] **AC-23:** `test-vertrag.sh` und `test-wirkungstabelle.sh` sind grün (116 Angaben, offen: 0). Die neuen Zeilen in `wirkungstabelle.md` stehen auf "belegt".
-- [ ] **AC-24 (Betrieb):** offen bis Auslieferung, planmäßig, kein Grund für BROKEN.
+- [ ] **AC-24 (nachgelagert):** (Betrieb) offen bis Auslieferung, planmäßig, kein Grund für BROKEN. — NACHGELAGERT
 - [x] **AC-25:** Es sind 7 App-Dateien mit zusammen 114 Zeilen eingefügt und 18 entfernt, unter 250. `ContentView.swift` und `Localizable.xcstrings` sind nicht im Diff. Die größte neue Funktion, `challengeRequests`, hat rund 20 Zeilen.
 
 ### Runde 2: gezielte Angriffe auf Grenzfälle
@@ -151,6 +151,55 @@ Code reference: server/src/write-tools.ts:121 — `challengeIds` schließt beend
 **VERIFIED**
 
 Begründung: Alle Punkte außer AC-24 sind belegt, jeweils mit einem Lauf mit `Executed N ≥ 1` und passenden Assertions. Meine eigenen Läufe sind grün: 1013 Validator-Tests, 299 Server-Tests, beide Vertragsskripte und 58 Simulator-Tests (`ReminderStufenplanTests` und `ClaudeApplyTests`), jeweils ohne Fehler. In den Angriffen auf Zeitumstellung, "genau jetzt", Plantag-Grenzen, Budget 60, getrennte Lieferungen, Rücknahme, Fassungswahl und alte Daten habe ich keinen fachlichen Defekt gefunden. Es bleiben nur die fünf LOW-Befunde und AC-24, das planmäßig erst nach dem Ausrollen prüfbar ist (offen bis Auslieferung). F004 (Stand des Kettenlaufs) und F001 (Wortlaut "laufend") wären vor dem Merge am ehesten nachzuziehen.
+
+## Geprüfte Dateien
+
+- sha256:1dbbe60f7b349e89b27776f055ec71ae5a74a890974a7e163771f38a5b94d677  Contracts/validator/src/index.ts
+- sha256:0a504b2f34f01fd44837e496212af16cafa115e87b3765f131983db08e1f37df  Contracts/validator/src/messages.ts
+- sha256:b65161461f0397aaa3739be3ba6fb19f398df2d2e14b0bc30d0ebd9c68f8059b  Contracts/validator/src/reminder.ts
+- sha256:292784c8f1d723e0cec35fe910d7277120970e641dba91b10b6b4c5fab8cebb5  Meditationstimer iOS/Models/ClaudeApply.swift
+- sha256:6be39e040a1b73df76e45af2f27250f69b7c73d014d2753d2169325199452584  Meditationstimer iOS/Models/ClaudeDelivery.swift
+- sha256:766fd1789010cd59ccb6ccc867d655361631bea30c66bce9c66611c4f4e5de6d  Meditationstimer iOS/Models/ReminderRoute.swift
+- sha256:78889205600a910eb62fada2f3d1c725f9236b2d1a2b95d43f2ede8c358b50b9  Meditationstimer iOS/Models/ReminderTranscript.swift
+- sha256:79d7df6a5df83b33ea77c5dd37170b915b6d02c181e57edb653695feebf5c7f2  Meditationstimer iOS/Models/SmartReminder.swift
+- sha256:7d6aff46b1e27644f34d6dbfb4d856c4574157bcc0590892e3c40bf3e2dfb88d  Meditationstimer iOS/SmartReminderEngine.swift
+- sha256:c6cd1accadfbae45fb504d4b445a92d2bf518900998e8e1c8c8a84346a79e55b  Meditationstimer iOS/SmartRemindersView.swift
+- sha256:4980407a6153df8dec1bc9ee3e26bee0c10a3ffb1a00c81c16b20e44cef607be  server/src/forms.ts
+- sha256:9f55914356c818a92f1ec1a5313c8678eb7ca4cbfb17d12c3e7840f2eb0ea9da  server/src/mcp.ts
+- sha256:35b1e07bc01e34b6d4143dd6dd6f2fb389cbd0b3a4d1323ff1b122f663251144  server/src/transcripts.ts
+- sha256:e56e0fc493822f04fc6db87e88562a3db927aa95412afaf3a4166e0b59a1ed18  server/src/write-tools.ts
+
+## Prüfbasis
+
+- base: 24bf4f1e14c6d927ad2e3e14db25faa6fa598c01
+- blob:ed8704bfc66d73522e3ca686ee7543f1f083a0fe  Contracts/validator/src/index.ts
+- blob:fb85e06c6f522da8b9f45c763b089a7c13df57c0  Contracts/validator/src/messages.ts
+- blob:3f0356b6921f421b7212d9359178712665552a1a  Contracts/validator/src/reminder.ts
+- blob:1e5e49890d3a64c6a385b5011c74ac0198de3e44  Meditationstimer iOS/Models/ClaudeApply.swift
+- blob:e8562e43857cea6a9c1874f5869db2a2c7a727ed  Meditationstimer iOS/Models/ClaudeDelivery.swift
+- blob:c96e1092d12b3fe66b2638969a045b2068956370  Meditationstimer iOS/Models/ReminderRoute.swift
+- blob:8ed67c7a65091a38ee9d2697c6b6f4fb1319eb41  Meditationstimer iOS/Models/ReminderTranscript.swift
+- blob:108671a37bc5bd3efb7052cb4ee77796eca5bd2f  Meditationstimer iOS/Models/SmartReminder.swift
+- blob:3e8e55cdc12805b096144de87d9a7b50b4da44b2  Meditationstimer iOS/SmartReminderEngine.swift
+- blob:387df612baf008c7d39b20e6265d81eecdcd3c84  Meditationstimer iOS/SmartRemindersView.swift
+- blob:649bdfd25fe1d63cd0bc6ae3e8cdf834508aee5d  server/src/forms.ts
+- blob:7b3409ac2492f046ef38b521a62ec10970b3e9c1  server/src/mcp.ts
+- blob:6ce6c9c24a88003a93b40ba3fee8c146eb3094ca  server/src/transcripts.ts
+- blob:96af0ec4767adab1564e15c3f1fcfb713f3bccb2  server/src/write-tools.ts
+- fp:76a176934929f8a5b9edf51cacb4e80c11c0b84637b4d9009763b5eca60dfc2a  Contracts/validator/src/index.ts
+- fp:afd32d6040cb7e2aa97fe1c588449d5392dc023f71aa2fb84eedbeee9e014a3d  Contracts/validator/src/messages.ts
+- fp:9bcabcbf805c3d7f13bf61adb4b71a6ca0696eae3c5353e090c2b0c7d4fcb8ec  Contracts/validator/src/reminder.ts
+- fp:63154936e08e595d50e1aa25b59755565f598d3d957166baa48b25e74d7de897  Meditationstimer iOS/Models/ClaudeApply.swift
+- fp:5901562272b136ce398fcf7927be44933d1187afd1917b449551873f07493564  Meditationstimer iOS/Models/ClaudeDelivery.swift
+- fp:dcdf44d8e4b3ff0cea27f1a91db586c44fb92a0c7f8237decd36cdfc2fb9e13f  Meditationstimer iOS/Models/ReminderRoute.swift
+- fp:aff55837246afb2dfb28054b68d7b654138c0a9d04982e33a885e4083d69ef89  Meditationstimer iOS/Models/ReminderTranscript.swift
+- fp:1e91565005cac3714c6a645754b57333f6a87a2a0e0b57e13d217f02ec3f38ba  Meditationstimer iOS/Models/SmartReminder.swift
+- fp:7d960e5200b1746d4b898ca9349fb3d71f025c20cb64bfba55f5158cc138db0d  Meditationstimer iOS/SmartReminderEngine.swift
+- fp:2c2350c89148b9ea8d6aa82b8c2d8a26c90fa20c405d01b6622ae7a4f9e9e573  Meditationstimer iOS/SmartRemindersView.swift
+- fp:42a3ec97802f6bd70c598b2c2df9adcbac8141038b1bda1a3f24428c7052e995  server/src/forms.ts
+- fp:0c3562e40da6b1c609ea830cd00e4fd6b1e974e96c0b07ce7b30d9d140d82d10  server/src/mcp.ts
+- fp:2995aec15ffaf07583abac47845c2617f7834962a1117f3fd45ed54df8b19faa  server/src/transcripts.ts
+- fp:dd979852aac5a973b2ce8c84f4cf13a8fa49fd489898e44e7c5da910fac38c37  server/src/write-tools.ts
 
 ## Geprüfte Dateien
 
