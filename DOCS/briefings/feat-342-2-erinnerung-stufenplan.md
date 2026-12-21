@@ -1,7 +1,7 @@
 ---
 spec_file: DOCS/specs/features/feature-342-2-erinnerung-stufenplan.md
-spec_sha256: d75757ca098da9b0a5ae57306dcdadb66628e9a3a76588ffba23b104d50ce2a8
-spec_frozen_sha256: d468125fc1b6e66418288abf287aa5bea92416a48aa97df09cf12bf71085c340
+spec_sha256: 08cf59f68412bdd14614235830f27d650f641dce624026a2ce4d70bb97d63cc3
+spec_frozen_sha256: 333e1830c297aa7046116ca05616eba60754727c8fa6c42611b8c85a913b4784
 ---
 
 # PO-Briefing: feat-342-2-erinnerung-stufenplan
