@@ -139,9 +139,13 @@ function usesV2(value: unknown): boolean {
   return impulseKind || itemTarget || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || isStagePlan(key, v) || usesV2(v));
 }
 
+// #342: Fassung 3, sobald eine Erinnerung ohne Ziel (`target`) in der Lieferung steht.
+const usesV3 = (items: Doc[]): boolean => items.some((i) => i.kind === "reminder" && !("target" in i));
+const formatOf = (items: Doc[]): string => (usesV3(items) ? "hhhaven.delivery/3" : usesV2(items) ? "hhhaven.delivery/2" : "hhhaven.delivery/1");
+
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
   return {
-    format: usesV2(items) ? "hhhaven.delivery/2" : "hhhaven.delivery/1", deliveryId: randomUUID(), source: "claude", createdAt: new Date().toISOString(),
+    format: formatOf(items), deliveryId: randomUUID(), source: "claude", createdAt: new Date().toISOString(),
     ...(why === undefined ? {} : { why }), ...(pkg === undefined ? {} : { package: pkg }), items,
   };
 }

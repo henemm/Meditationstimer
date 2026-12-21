@@ -17,7 +17,8 @@
     "format": {
       "enum": [
         "hhhaven.delivery/1",
-        "hhhaven.delivery/2"
+        "hhhaven.delivery/2",
+        "hhhaven.delivery/3"
       ]
     },
     "deliveryId": {
@@ -780,9 +781,7 @@
         "title",
         "message",
         "time",
-        "weekdays",
-        "lookbackHours",
-        "target"
+        "weekdays"
       ],
       "properties": {
         "kind": {
@@ -831,13 +830,26 @@
             ]
           }
         },
-        "lookbackHours": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 24
-        },
+        "lookbackHours": {},
         "target": {
           "$ref": "#/$defs/reminderTarget"
+        }
+      },
+      "if": {
+        "required": [
+          "target"
+        ]
+      },
+      "then": {
+        "required": [
+          "lookbackHours"
+        ],
+        "properties": {
+          "lookbackHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          }
         }
       }
     },

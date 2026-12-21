@@ -38,7 +38,7 @@ export type Transcript = {
   breaths: { id: string }[];
   deliveries: { deliveryId: string; outcome: string }[];
   history?: History;
-  reminders?: { id: string; target: { type: string; programId?: string; breathId?: string } }[];
+  reminders?: { id: string; target?: { type: string; programId?: string; breathId?: string } }[];
   challenges?: ChallengeEntry[];
   trackers?: TrackerEntry[];
   shortened?: Shortened;
@@ -75,6 +75,7 @@ function reminderProblem(doc: Transcript): string | undefined {
   for (const [index, reminder] of (doc.reminders ?? []).entries()) {
     if (seen.has(reminder.id)) return `/reminders/${index}/id: Kennung kommt in der Liste mehrfach vor`;
     seen.add(reminder.id);
+    if (reminder.target === undefined) continue; // #342: Erinnerung ohne Ziel, nichts nachzuschlagen
     const { type, programId, breathId } = reminder.target;
     if (type === "workout" && programId !== undefined && !programs.has(programId)) return `/reminders/${index}/target/programId: kein Programm in der Abschrift`;
     if (type === "breath" && !breaths.has(breathId!)) return `/reminders/${index}/target/breathId: keine Atemübung in der Abschrift`;

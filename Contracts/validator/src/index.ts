@@ -18,7 +18,7 @@ export type { DeliveryError, ErrorCode, ValidationResult } from './messages.ts';
 export type KnownExercise = { id: string; name: string };
 export type ValidationContext = { knownExercises?: KnownExercise[]; knownPrograms?: string[]; knownBreaths?: string[]; knownTrackers?: string[]; knownCards?: string[]; keepStartDate?: string };
 
-const FORMATS = ['hhhaven.delivery/1', 'hhhaven.delivery/2'];
+const FORMATS = ['hhhaven.delivery/1', 'hhhaven.delivery/2', 'hhhaven.delivery/3'];
 const CATEGORIES = ['strength', 'stretching', 'core', 'cardio', 'legs', 'upperBody', 'fullBody', 'warmup', 'cooldown'];
 const ITEM_ID_FORM = 'Muster: „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang), z. B. claude.ruecken-a.';
 const EXERCISE_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang).';

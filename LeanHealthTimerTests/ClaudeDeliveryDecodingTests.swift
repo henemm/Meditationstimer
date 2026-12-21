@@ -205,17 +205,20 @@ final class ClaudeDeliveryDecodingTests: XCTestCase {
         XCTAssertEqual(r.hour, parts.first, "\(ctx): hour")
         XCTAssertEqual(r.minute, parts.last, "\(ctx): minute")
         XCTAssertEqual(Set(r.weekdays.map { "\($0)" }), Set(raw["weekdays"] as? [String] ?? []), "\(ctx): weekdays")
-        let target = raw["target"] as? Json ?? [:]
+        guard let target = raw["target"] as? Json else {
+            XCTAssertNil(r.target, "\(ctx): target fehlt im JSON")
+            return
+        }
         // S10 (#178): Ziel mit itemId wird normalisiert: meditation|breath -> breath, workout -> workout, card -> card;
         // die Kennung ist die itemId. Ohne itemId bleibt der Bestand (programId/breathId, meditation ohne Kennung).
         let rawType = target["type"] as? String
         let rawItemId = target["itemId"] as? String
         var expectedType = rawType
         if rawItemId != nil, rawType == "meditation" || rawType == "breath" { expectedType = "breath" }
-        XCTAssertEqual(r.target.type, expectedType, "\(ctx): target.type")
+        XCTAssertEqual(r.target?.type, expectedType, "\(ctx): target.type")
         // Die Kennung steckt im Lesetyp; ihr Feldname ist Sache der Umsetzung.
         let rawId = (rawItemId ?? target["programId"] ?? target["breathId"]) as? String
-        let ids = Mirror(reflecting: r.target).children.compactMap { child -> String? in
+        let ids = (r.target.map { Mirror(reflecting: $0).children } ?? Mirror(reflecting: 0).children).compactMap { child -> String? in
             if let s = child.value as? String, child.label != "type" { return s }
             return nil
         }

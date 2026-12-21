@@ -288,7 +288,8 @@ final class KettenprobeErinnerungenUITests: KettenprobeUITestCase {
         try anmelden(fassungen: "1,2,3")
         let b = try bestelle(paar.tool, paar.input)
         let eintrag = try lieferstatus(b.deliveryId)
-        XCTAssertEqual(eintrag["format"] as? String, "hhhaven.delivery/3", "Dienst schreibt Fassung 3: \(eintrag)")
+        // delivery_status nennt die Fassung nicht als Feld; nur eine wartende /3 trägt den Hinweis mit „Fassung 3“ (AC-8).
+        XCTAssertTrue((eintrag["note"] as? String)?.contains("Fassung 3") == true, "Dienst schreibt Fassung 3: \(eintrag)")
         try holeAb(fassungen: "1,2,3")
         try warteAufAngenommen(b.deliveryId)
         XCTAssertEqual(try lieferstatus(b.deliveryId)["state"] as? String, "accepted")

@@ -79,7 +79,8 @@ const NOTES: Record<FormKind, string> = {
     + `${BOTH_SIDES_HELP}.`,
   breath: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst.",
   reminder: "Kennung (itemId), Fassung (revision) und Zeitpunkt vergibt der Dienst. Uhrzeit hh:mm in Ortszeit des Geräts; weekdays aus monday bis sunday, ohne Doppelte; "
-    + "lookbackHours 1 bis 24; message gern als Wenn-dann-Satz; target: {type: meditation | breath | workout | card, itemId} öffnet genau diesen Inhalt "
+    + "message gern als Wenn-dann-Satz; target ist optional: ohne target gilt kein Rückblick (lookbackHours entfällt), die Erinnerung öffnet die App ohne Sprungziel; "
+    + "mit target ist lookbackHours Pflicht, 1 bis 24; target: {type: meditation | breath | workout | card, itemId} öffnet genau diesen Inhalt "
     + "(card = Karte eines Trackers unter „Heute“; ist er am Tag schon erledigt, entfällt die Erinnerung), sonst Bestand {type: meditation | noalc}, "
     + "{type: workout, programId?} oder {type: breath, breathId}; itemId nie zusammen mit programId oder breathId; Ziele müssen es geben: "
     + "itemId im target kommt aus der Antwort der Lieferung (itemId) oder aus catalog, nie selbst ausdenken. "

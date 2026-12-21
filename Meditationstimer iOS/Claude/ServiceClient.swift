@@ -31,7 +31,7 @@ struct ServiceClient: Sendable {
     /// Fassungen im Kopf `X-Delivery-Formats`; #193: Leser kann Fassung 2 (Teile, reps, bothSides).
     let formats: String
 
-    init(baseURL: URL, transport: any HTTPTransport = URLSessionTransport(), formats: String = "1,2") {
+    init(baseURL: URL, transport: any HTTPTransport = URLSessionTransport(), formats: String = "1,2,3") {
         self.baseURL = baseURL
         self.transport = transport
         self.formats = formats

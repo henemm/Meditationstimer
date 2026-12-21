@@ -63,7 +63,7 @@ enum ClaudeWiring {
         let baseURL = serviceURL(info: info)
         #if DEBUG
         if let probe = testServiceURL(arguments: arguments, environment: environment, debugBuild: debugBuild) {
-            return ServiceClient(baseURL: probe, formats: environment["UITEST_SERVICE_FORMATS"] ?? "1,2")
+            return ServiceClient(baseURL: probe, formats: environment["UITEST_SERVICE_FORMATS"] ?? "1,2,3")
         }
         if usesStandIn(arguments: arguments) {
             return ServiceClient(baseURL: baseURL, transport: UITestTransport(arguments: arguments))

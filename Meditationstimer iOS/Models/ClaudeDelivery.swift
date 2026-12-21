@@ -57,7 +57,8 @@ struct ClaudeBreath: Equatable {
 struct ClaudeReminder: Equatable {
     struct Target: Equatable { let type: String; let targetId: String? }
     let itemId: String; let revision: Int; let title: String; let message: String
-    let lookbackHours: Int; let hour: Int; let minute: Int; let weekdays: [String]; let target: Target
+    /// #342: ohne `target` (Fassung 3) ungekoppelt; `lookbackHours` gilt dann nicht und ist nil.
+    let lookbackHours: Int?; let hour: Int; let minute: Int; let weekdays: [String]; let target: Target?
 }
 
 /// Lesemodell einer Gewohnheit (#65); Typ und Modus gepaart geprueft, Abbildung auf `Tracker` im Gateway.
@@ -345,9 +346,10 @@ struct ClaudeDelivery: Equatable {
     private static let weekdayNames: Set<String> = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
     private static func readReminder(_ r: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeReminder {
-        let hours = try Field.int(r, "lookbackHours")
+        let rawTarget = r["target"]
+        let hours = rawTarget == nil ? nil : try Field.int(r, "lookbackHours")
         let time = try Field.string(r, "time").split(separator: ":", omittingEmptySubsequences: false).map { Int($0) }
-        guard hours >= 1, hours <= 24, time.count == 2, let h = time[0], let m = time[1],
+        guard (hours.map { (1...24).contains($0) } ?? true), time.count == 2, let h = time[0], let m = time[1],
               (0...23).contains(h), (0...59).contains(m) else { throw cannotRead("Die Erinnerung hat keine lesbare Zeit oder Stundenzahl.") }
         var days: [String] = []
         for entry in try Field.array(r, "weekdays") {
@@ -355,11 +357,12 @@ struct ClaudeDelivery: Equatable {
             if !days.contains(d) { days.append(d) }
         }
         guard !days.isEmpty else { throw cannotRead("Die Erinnerung hat keine Wochentage.") }
-        guard let rawTarget = r["target"] else { throw cannotRead("Pflichtfeld \"target\" fehlt.") }
+        var target: ClaudeReminder.Target?
+        if let rawTarget { target = try readReminderTarget(try Field.object(rawTarget, "target")) }
         return ClaudeReminder(itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
                               title: try Field.string(r, "title"), message: try Field.string(r, "message"),
                               lookbackHours: hours, hour: h, minute: m, weekdays: days,
-                              target: try readReminderTarget(try Field.object(rawTarget, "target")))
+                              target: target)
     }
 
     /// #178: `itemId` zeigt auf genau einen Inhalt: meditation/breath -> Atem-Preset, workout -> Programm, card -> Karte.

@@ -31,14 +31,16 @@ enum ReminderTranscript {
         let days = week.filter(r.selectedDays.contains)
         guard let title = Rules.clean(r.title, 40), let message = Rules.clean(r.message, 200, lines: true), !days.isEmpty,
               let target = target(r, known), var item = Rules.meta(r.id, r.claude, adapted: r.modifiedAt != nil) else { return nil }
+        // #342: ungekoppelte Erinnerung von Claude ohne `target` und ohne Rueckblick
+        let fields: [String: Any] = target.isEmpty ? [:] : ["lookbackHours": Rules.clamp(r.lookbackHours, 1, 24), "target": target]
         let time = calendar.dateComponents([.hour, .minute], from: r.triggerTime)
         item.merge(["title": title, "message": message, "time": String(format: "%02d:%02d", time.hour ?? 0, time.minute ?? 0),
-                    "weekdays": days.map(\.rawValue), "lookbackHours": Rules.clamp(r.lookbackHours, 1, 24),
-                    "enabled": r.isEnabled, "target": target]) { $1 }
+                    "weekdays": days.map(\.rawValue), "enabled": r.isEnabled].merging(fields) { $1 }) { $1 }
         return item
     }
 
-    /// nil, wenn das Ziel unbekannt ist. Gewohnheiten nennen nur ihren Namen; ohne `target` (vor #61) entscheidet die Art.
+    /// nil, wenn das Ziel unbekannt ist; leer bei ungekoppelter Erinnerung von Claude (#342). Gewohnheiten nennen nur
+    /// ihren Namen; eigene Erinnerungen ohne `target` (vor #61) entscheidet die Art.
     private static func target(_ r: SmartReminder, _ known: Known) -> [String: Any]? {
         func habit(_ name: String?) -> [String: Any]? { Rules.clean(name, 40).map { ["type": "tracker", "name": $0] } }
         switch r.target {
@@ -48,7 +50,7 @@ enum ReminderTranscript {
         case .workout(let id?): return known.programs.contains(id) ? ["type": "workout", "programId": id] : nil
         case .breath(let id): return known.breaths.contains(id) ? ["type": "breath", "breathId": id] : nil
         case .card(let id): return habit(known.trackers.first { $0.claudeOrigin?.itemId == id }?.name)
-        case nil: break
+        case nil: if r.claude != nil, !r.isTrackerReminder { return [:] }
         }
         if r.isTrackerReminder { return habit(r.trackerName) }
         switch r.activityType {

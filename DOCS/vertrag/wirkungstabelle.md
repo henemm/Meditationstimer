@@ -161,8 +161,8 @@ Vorzeitig beendeter Stufenplan (D5, Teil von #267): `challenges[].ended` steht n
 | `reminder.message` | Text der Mitteilung | `testTextDifferenceChangesRequestBody`, `testTextDifferenceShowsInDiagnosis` | belegt |
 | `reminder.time` | geplante Uhrzeit | `testTimeDifferenceChangesPlannedTrigger`, `testTimeDifferenceShowsInDiagnosis` | belegt |
 | `reminder.weekdays` | geplante Wochentage | `testWeekdaysDifferenceChangesPlannedRequests`, `testWeekdaysDifferenceShowsInDiagnosis` | belegt |
-| `reminder.lookbackHours` | Rückblick, in dem eine erledigte Einheit die Mitteilung aufhebt | `testRueckblickFensterEntscheidetUeberErledigt` | belegt |
-| `reminder.target` | Ziel beim Antippen und für „erledigt“; Variante `ziel-ohne` zeigt auf NoAlc (ohne `target` lehnt der Dienst ab) | `testZielOhneIstNoAlcUndOhneInhalt` | belegt |
+| `reminder.lookbackHours` | Rückblick, in dem eine erledigte Einheit die Mitteilung aufhebt; nur mit `target`, ohne `target` ignoriert und kein Rückblick (#342) | `testRueckblickFensterEntscheidetUeberErledigt`, `testUngekoppelteErinnerungEntfaelltNieTrotzTagebuch` | belegt |
+| `reminder.target` | Ziel beim Antippen und für „erledigt“; Variante `ziel-ohne` zeigt auf NoAlc; ohne `target` (Fassung 3, #342) ungekoppelt: steht in der Liste, Antippen öffnet die App ohne Sprungziel | `testZielOhneIstNoAlcUndOhneInhalt`, `testErinnerungOhneZielStehtInListeUndIstGeplant`, `testAntippenErinnerungOhneZielOeffnetOhneSprungziel` | belegt |
 | `reminder.target.type` | Bereich des Ziels | `testTapTargetBreathOpensThatBreath`, `testTapTargetWorkoutOpensThatProgram` | belegt |
 | `reminder.target.itemId` | genau dieser Inhalt | `testTapTargetMeditationOpensThatMeditation`, `testTapTargetCardOpensThatCard` | belegt |
 | `reminder.why` | Pflichtangabe der Lieferung, ohne Anzeige | `testReminderOhneWhyWirdAbgelehnt` | Vermerk: Pflichtangabe der Lieferung ohne Anzeige in Mitteilung oder Liste; belegt ist die Ablehnung ohne `why` |

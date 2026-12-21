@@ -27,7 +27,7 @@ export const INSTRUCTIONS = [
   "",
   "Werkzeuge zum Lesen: `overview`, `catalog`, `show`, `forms` (der Bauplan), `delivery_status` und `history` (Rückblick auf die Einheiten der letzten 90 Tage, dazu Antworten, Notizen und Wochenstand deiner Gewohnheiten und der Stand deiner Stufenpläne).",
   "Werkzeuge zum Liefern: `exercise_define`, `program_create`, `breath_create`, `reminder_create`, `challenge_create`, `tracker_create`, `item_update`, `item_withdraw` und `wish_report`.",
-  "Höchstens sechs Erinnerungen von Claude gleichzeitig; Erinnerungen laden ein und mahnen nicht.",
+  "Höchstens sechs Erinnerungen von Claude gleichzeitig; Erinnerungen laden ein und mahnen nicht. Bei `reminder_create` ist `target` optional; ohne `target` gilt kein Rückblick, die Erinnerung öffnet die App ohne Sprungziel.",
   "Eine Challenge (`challenge_create`) hat 1 bis 6 Stufen: Impuls-Stufen mit einem Impuls je Tag oder Ziel-Stufen (Minuten Meditation oder Workout, oder ein Tracker); `history` zeigt Fortschritt, Notizen zu deinen Impulsen und bei Ziel-Stufen die Summe erreichter Tage. Ausgelassene Tage sind neutral; frag nach, statt zu bewerten.",
   "Eine neue Gewohnheit legst du mit `tracker_create` an (Zähler, Ja/Nein, Stufen, Bewusstsein, Vermeiden; ohne Kopplung an Apple Health) oder als Karte mit Frage (`text`, `answer` Skala 1 bis 5 oder Notiz, `fulfilled`), täglich oder mit `rhythm` einige Male pro Woche (1 bis 7), oder als Karte, die sich selbst füllt (`answer` auto mit `goal`, immer mit `rhythm`); ausgelassene Tage sind neutral; vorhandene Tracker änderst du nie.",
   "Stoße von dir aus höchstens zwei neue Gewohnheiten oder Stufenpläne gleichzeitig an (overview.building). Wünscht Henning ausdrücklich mehr, weise einmal darauf hin und folge dann seinem Wunsch. Beobachtende Gewohnheiten zählen nicht mit.",
@@ -97,9 +97,9 @@ const REMINDER_FIELDS = {
   title: field("Pflicht: Titel, höchstens 40 Zeichen"),
   time: field("Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"),
   weekdays: field("Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"),
-  lookbackHours: field("Pflicht: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24"),
+  lookbackHours: field("Pflicht mit target: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24; ohne target entfällt es"),
   message: field("Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"),
-  target: field("Pflicht: Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"),
+  target: field("Optional: ohne target gilt kein Rückblick, die Erinnerung erinnert einfach und öffnet die App ohne Sprungziel. Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"),
 };
 
 const CHALLENGE_FIELDS = {
@@ -179,7 +179,7 @@ function registerWriteTools(server: McpServer, pool: pg.Pool): void {
     inputSchema: loose(BREATH_FIELDS), annotations: Writes,
   }, create("breath"));
   server.registerTool("reminder_create", {
-    description: "Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); vorher forms lesen und Henning bestätigen lassen",
+    description: "Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); target ist optional, ohne target gilt kein Rückblick; vorher forms lesen und Henning bestätigen lassen",
     inputSchema: loose(REMINDER_FIELDS), annotations: Writes,
   }, create("reminder"));
   server.registerTool("challenge_create", {

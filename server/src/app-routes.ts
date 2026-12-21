@@ -125,10 +125,10 @@ async function transcript(deps: AppDeps, request: Request): Promise<Response> {
   return status(outcome === "invalid" ? 400 : 204);
 }
 
-// Header X-Delivery-Formats: kommagetrennte Nummern; nur genau "1" oder "2" zählen, sonst gilt v1. Nie ein Fehler.
+// Header X-Delivery-Formats: kommagetrennte Nummern; nur genau "1", "2" oder "3" zählen, sonst gilt v1. Nie ein Fehler.
 export function deliveryFormats(request: Request): string[] {
   const parts = (request.headers.get("x-delivery-formats") ?? "").split(",").map((p) => p.trim());
-  const found = ["1", "2"].filter((n) => parts.includes(n)).map((n) => `hhhaven.delivery/${n}`);
+  const found = ["1", "2", "3"].filter((n) => parts.includes(n)).map((n) => `hhhaven.delivery/${n}`);
   return found.length > 0 ? found : ["hhhaven.delivery/1"];
 }
 

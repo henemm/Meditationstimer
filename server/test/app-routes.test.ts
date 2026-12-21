@@ -256,6 +256,7 @@ test("Parallele Abholung ueber die Route: jede Lieferung hoechstens einmal", asy
 // ---------- Lieferformat v2 (Issue #179): Header X-Delivery-Formats ----------
 const V1 = "hhhaven.delivery/1";
 const V2 = "hhhaven.delivery/2";
+const V3 = "hhhaven.delivery/3";
 const CLAIM = "/app/deliveries/claim";
 
 async function putV2(pool: Parameters<typeof putDelivery>[0], id: string = randomUUID()) {
@@ -306,7 +307,7 @@ const GARBAGE: Array<[string, string, string[]]> = [
   ["abc", "abc", [V1]],
   ["1;2", "1;2", [V1]],
   ["-1", "-1", [V1]],
-  ["3", "3", [V1]],
+  ["4", "4", [V1]],
   ["1,,2x", "1,,2x", [V1]],
   ["2000 Zeichen", "x".repeat(2000), [V1]],
   ["2, 1", "2, 1", [V1, V2]],
@@ -350,7 +351,9 @@ const TABLE: Array<[string, string | undefined, string[]]> = [
   [";;", ";;", [V1]],
   ["1;2", "1;2", [V1]],
   ["-1", "-1", [V1]],
-  ["3", "3", [V1]],
+  ["4", "4", [V1]],
+  ["3", "3", [V3]],
+  ["1,2,3", "1,2,3", [V1, V2, V3]],
   ["0", "0", [V1]],
   ["1,,2x", "1,,2x", [V1]],
   ["1", "1", [V1]],

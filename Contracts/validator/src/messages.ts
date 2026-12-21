@@ -46,7 +46,7 @@ function e(code: ErrorCode, path: string, message: string, hint: string): Delive
 
 export const M = {
   formatUnknown: (path: string) =>
-    e('FORMAT_UNKNOWN', path, 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“.', 'format muss „hhhaven.delivery/1“ oder „hhhaven.delivery/2“ lauten.'),
+    e('FORMAT_UNKNOWN', path, 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“ noch „hhhaven.delivery/3“.', 'format muss „hhhaven.delivery/1“, „hhhaven.delivery/2“ oder „hhhaven.delivery/3“ lauten.'),
   missing: (path: string) =>
     e('FIELD_MISSING', path, `${label(path)} fehlt, ist aber Pflicht.`, `${label(path)} ergänzen.`),
   unknown: (path: string) =>

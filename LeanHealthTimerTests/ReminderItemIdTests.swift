@@ -223,7 +223,7 @@ final class ReminderItemIdTests: XCTestCase {
             let d = try ClaudeDelivery.read(try JSONSerialization.data(withJSONObject: delivery))
             XCTAssertEqual(d.format, "hhhaven.delivery/2", p.vertrag)
             let r = try XCTUnwrap(S10.reminders(d).first, "\(p.vertrag): keine Erinnerung")
-            XCTAssertEqual(r.target.type, p.targetType, p.vertrag)
+            XCTAssertEqual(r.target?.type, p.targetType, p.vertrag)
             let (_, result) = apply(d, to: S10.empty(), lastSnapshotAt: nil, now: now)
             XCTAssertEqual(result, .applied, p.vertrag)
         }

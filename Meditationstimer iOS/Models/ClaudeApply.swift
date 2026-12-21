@@ -313,7 +313,8 @@ private func reminderTriggerTime(hour: Int, minute: Int, now: Date) -> Date {
 
 func applyReminder(_ r: ClaudeReminder, from d: ClaudeDelivery, to state: inout ClaudeApplyState,
                    lastSnapshotAt: Date?, now: Date) -> ClaudeApplyResult {
-    guard let target = resolveReminderTarget(r.target, delivery: d, state: state) else {
+    let target = r.target.map { resolveReminderTarget($0, delivery: d, state: state) }
+    if case .some(.none) = target {
         return .rejected(code: "TARGET_UNKNOWN", reason: "Das Ziel der Erinnerung „\(r.title)“ gibt es in der App nicht.")
     }
     let index = state.reminders.firstIndex { $0.claude?.itemId == r.itemId }
@@ -322,18 +323,19 @@ func applyReminder(_ r: ClaudeReminder, from d: ClaudeDelivery, to state: inout 
         if r.revision <= (old.claude?.revision ?? 0) { return .noEffect }
         if isBlockedByIphone(modifiedAt: old.modifiedAt, lastSnapshotAt: lastSnapshotAt) { return changedOnIphone }
     }
+    // #342: ohne Ziel neutral wie eine eigene ungekoppelte Erinnerung (Art mindfulness, Standardrueckblick 12 h)
     let type: ActivityType
-    switch target {
+    switch target ?? nil {
     case .workout: type = .workout
     case .noalc: type = .noalc
-    case .meditation, .breath, .card: type = .mindfulness
+    case .meditation, .breath, .card, nil: type = .mindfulness
     }
     var reminder = SmartReminder(id: index.map { state.reminders[$0].id } ?? UUID(), title: r.title, message: r.message,
-                                 hoursInactive: r.lookbackHours,
+                                 hoursInactive: r.lookbackHours ?? 12,
                                  triggerTime: reminderTriggerTime(hour: r.hour, minute: r.minute, now: now),
                                  isEnabled: index.map { state.reminders[$0].isEnabled } ?? true,
                                  selectedDays: Set(r.weekdays.compactMap { reminderWeekdays[$0] }), activityType: type)
-    reminder.target = target
+    reminder.target = target ?? nil
     reminder.claude = origin(r.itemId, r.revision, d)
     if let i = index { state.reminders[i] = reminder } else { state.reminders.append(reminder) }
     return .applied

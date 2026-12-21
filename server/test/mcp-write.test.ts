@@ -344,7 +344,7 @@ const SKIPPED: Record<string, string[]> = {
     "invalid/reminder-program-unknown.json", "invalid/reminder-target-not-object.json", "invalid/reminder-target-type-missing.json",
     "invalid/reminder-target-type-unknown.json", "invalid/reminder-target-without-stock.json", "invalid/reminder-time-24.json", "invalid/reminder-time-format.json",
     "invalid/reminder-time-minute-60.json", "invalid/reminder-title-41.json", "invalid/reminder-weekday-duplicate.json", "invalid/reminder-weekday-german.json",
-    "invalid/reminder-weekdays-empty.json", "valid/reminder-breath.json", "valid/reminder-meditation.json", "valid/reminder-noalc.json",
+    "invalid/reminder-weekdays-empty.json", "valid/reminder-breath.json", "valid/reminder-meditation.json", "valid/reminder-noalc.json", "valid/reminder-ohne-ziel.json",
     "valid/reminder-text-limits.json", "valid/reminder-workout-program.json", "valid/reminder-workout-without-program.json",
   ],
   [NO_TOOL.withdrawal!]: [
