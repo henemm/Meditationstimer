@@ -18,9 +18,9 @@ extension ReminderTarget {
         case "meditation": self = .meditation
         case "noalc": self = .noalc
         case "workout": self = .workout(programId: id)
-        case "breath", "card":
+        case "breath", "card", "challenge":
             guard let id else { return nil }
-            self = type == "card" ? .card(itemId: id) : .breath(breathId: id)
+            self = type == "card" ? .card(itemId: id) : type == "challenge" ? .challenge(itemId: id) : .breath(breathId: id)
         default: return nil
         }
     }
@@ -50,6 +50,8 @@ enum ReminderRouting {
         switch target {
         case .card(let id):   // #178: Tab "Heute" (Tracker), Rahmen an der Karte `card-<itemId>`
             return .open(tab: .tracker, highlight: cardIds.contains(id) ? ReminderHighlight(tab: .tracker, rowId: "card-\(id)") : nil)
+        case .challenge(let id):   // #342: Rahmen an der Plan-Karte (Kennung ohne Vorsatz); ohne Karte erscheint keiner
+            return .open(tab: .tracker, highlight: ReminderHighlight(tab: .tracker, rowId: id))
         case .meditation: return .open(tab: .meditation, highlight: nil)
         case .noalc: return .open(tab: .tracker, highlight: nil)
         case .workout(let id):

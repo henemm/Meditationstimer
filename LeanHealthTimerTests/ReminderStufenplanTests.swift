@@ -359,6 +359,57 @@ final class ReminderStufenplanTests: XCTestCase {
         XCTAssertEqual(engine.planRunCount, vorher, "keine Neuplanung ohne Plan-Erinnerung")
     }
 
+    /// Verhalten (#342 AC-16): Kommt die Speicher-Meldung aus einem Hintergrund-Thread (wie im Betrieb), plant der Motor trotzdem
+    /// genau einmal neu, wenn eine Erinnerung auf einen Stufenplan zeigt.
+    func testSpeichernAusHintergrundThreadPlantNeu() throws {
+        let p = plan(start: text(2026, 12, 8), days: 5)
+        let center = NotificationCenter()
+        let engine = try motor([erinnerung()], plaene: [(p, [])], center: center)
+        let vorher = engine.planRunCount
+        let ctx = context!
+        let fertig = expectation(description: "Meldung gesendet und Hauptthread abgearbeitet")
+        DispatchQueue.global().async {
+            XCTAssertFalse(Thread.isMainThread, "Aufbau: die Meldung kommt nicht vom Hauptthread")
+            center.post(name: ModelContext.didSave, object: ctx)
+            // Der Motor reiht seine Planung vor dieser Marke auf dem Hauptthread ein (gleiche Warteschlange, Reihenfolge bleibt).
+            DispatchQueue.main.async { fertig.fulfill() }
+        }
+        wait(for: [fertig], timeout: 10)
+        XCTAssertEqual(engine.planRunCount, vorher + 1, "genau eine Neuplanung nach dem Speichern aus dem Hintergrund")
+    }
+
+    /// Verhalten (#342 AC-16, Gegenprobe): Aus dem Hintergrund gemeldet, ohne Erinnerung auf einen Stufenplan, bleibt die Planung aus.
+    func testSpeichernAusHintergrundThreadPlantNichtNeuOhnePlanErinnerung() throws {
+        let center = NotificationCenter()
+        let engine = try motor([erinnerung(ziel: .breath(breathId: "claude.atem-a"))], center: center)
+        let vorher = engine.planRunCount
+        let ctx = context!
+        let fertig = expectation(description: "Meldung gesendet und Hauptthread abgearbeitet")
+        DispatchQueue.global().async {
+            center.post(name: ModelContext.didSave, object: ctx)
+            DispatchQueue.main.async { fertig.fulfill() }
+        }
+        wait(for: [fertig], timeout: 10)
+        XCTAssertEqual(engine.planRunCount, vorher, "keine Neuplanung ohne Plan-Erinnerung")
+    }
+
+    // MARK: - Beschreibung in der Erinnerungsliste
+
+    /// Verhalten (#342): Die Beschreibung einer Plan-Erinnerung in der Liste nennt weder Meditation noch einen Rueckblick in Stunden,
+    /// sondern den Text der Karten-Erinnerung ("an diesem Tag noch kein Eintrag da ist").
+    func testBeschreibungDerPlanErinnerungNenntKeineMeditationUndKeinenRueckblick() {
+        let plan = erinnerung(ziel: .challenge(itemId: planId)).description
+        let karte = erinnerung(ziel: .card(itemId: "claude.karte-a")).description
+        let meditation = erinnerung(ziel: .meditation).description
+        XCTAssertEqual(plan, karte, "Plan-Erinnerung zeigt denselben Bedingungstext wie eine Karten-Erinnerung")
+        XCTAssertNotEqual(plan, meditation, "nicht die Meditations-Beschreibung")
+        let bedingung = NSLocalizedString("there is no entry for that day yet", comment: "Card reminder condition")
+        XCTAssertTrue(plan.contains(bedingung), "Beschreibung nennt '\(bedingung)': \(plan)")
+        for verboten in ["editation", "Rückblick", "Stunde", "hour", "last"] {
+            XCTAssertFalse(plan.contains(verboten), "Beschreibung enthaelt '\(verboten)': \(plan)")
+        }
+    }
+
     // MARK: - AC-17 Nicht streichen nach Art
 
     /// Verhalten (#342 AC-17): Nach einer Meditation streicht `cancelMatchingReminders` die Plan-Erinnerung nicht; die Planung bleibt
@@ -403,6 +454,47 @@ final class ReminderStufenplanTests: XCTestCase {
             XCTAssertEqual(ziel["itemId"] as? String, planId, name)
             XCTAssertEqual(e["id"] as? String, "claude.erinnerung-plan", name)
             XCTAssertEqual(e["lookbackHours"] as? Int, 12, "\(name): lookbackHours bleibt Pflicht")
+        }
+    }
+
+    /// Verhalten (#342 AC-18): Die Abschrift einer Plan-Erinnerung besteht das Schema `transcript-v2.schema.json` (Weg wie
+    /// `TranscriptBuilderTests`: jeder Schluessel der Ausgabe steht an dieser Stelle im Schema; dazu Ziel-Art und Kennung gegen die Regeln).
+    func testAbschriftDerPlanErinnerungBestehtDasSchema() throws {
+        let url = URL(fileURLWithPath: "\(#filePath)").deletingLastPathComponent()
+            .appendingPathComponent("../Contracts/transcript/transcript-v2.schema.json").standardized
+        let schema = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? Json)
+        let defs = try XCTUnwrap(schema["$defs"] as? Json)
+        let e = try abschrift(erinnerung(), challenges: nil)
+        let reminderDef = try XCTUnwrap(defs["reminder"] as? Json)
+        try schluesselKenntDasSchema(e, node: reminderDef, defs: defs, path: "$.reminders[0]")
+        for pflicht in (reminderDef["required"] as? [String]) ?? [] { XCTAssertNotNil(e[pflicht], "Pflichtfeld \(pflicht) fehlt") }
+        let ziel = try XCTUnwrap(e["target"] as? Json)
+        let zielDef = try XCTUnwrap(defs["reminderTarget"] as? Json)
+        let schemaText = String(decoding: try JSONSerialization.data(withJSONObject: zielDef), as: UTF8.self)
+        XCTAssertTrue(schemaText.contains("challenge"), "das Schema kennt die Ziel-Art challenge")
+        let kennung = try XCTUnwrap(ziel["itemId"] as? String)
+        XCTAssertNotNil(kennung.range(of: "^claude\\.[a-z0-9][a-z0-9-]{1,62}$", options: .regularExpression), "itemId: \(kennung)")
+    }
+
+    private func schluesselKenntDasSchema(_ value: Any, node: Json, defs: Json, path: String) throws {
+        var n = node
+        while let ref = n["$ref"] as? String { n = try XCTUnwrap(defs[String(ref.split(separator: "/").last ?? "")] as? Json, ref) }
+        if let obj = value as? Json {
+            var props = n["properties"] as? Json ?? [:]
+            // Bedingte Zweige (`if type const` / `then`): gilt der Zweig fuer dieses Objekt, zaehlen seine Felder und Pflichten.
+            for zweig in (n["allOf"] as? [Json]) ?? [] {
+                guard let bedingung = ((zweig["if"] as? Json)?["properties"] as? Json)?["type"] as? Json,
+                      let art = bedingung["const"] as? String, obj["type"] as? String == art, let dann = zweig["then"] as? Json else { continue }
+                props = props.merging((dann["properties"] as? Json) ?? [:]) { _, neu in neu }
+                for pflicht in (dann["required"] as? [String]) ?? [] { XCTAssertNotNil(obj[pflicht], "\(path): Pflichtfeld \(pflicht) fehlt") }
+                if dann["additionalProperties"] as? Bool == false {
+                    XCTAssertTrue(Set(obj.keys).isSubset(of: Set(props.keys)), "\(path): Schluessel ausserhalb des Zweigs \(art): \(Set(obj.keys).subtracting(props.keys))")
+                }
+            }
+            for (k, v) in obj {
+                guard let sub = props[k] as? Json else { XCTFail("Schluessel \(path).\(k) kennt das Schema nicht"); continue }
+                try schluesselKenntDasSchema(v, node: sub, defs: defs, path: "\(path).\(k)")
+            }
         }
     }
 }

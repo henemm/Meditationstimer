@@ -35,9 +35,13 @@ struct KettenprobeErinnerung {
     let bestellung: KettenprobeUITestCase.Bestellung
     /// nil bei einer Erinnerung ohne Zielkennung.
     let inhalt: KettenprobeUITestCase.Bestellung?
+    /// #342: Zahl der Plantage, wenn das Ziel ein Stufenplan ist (je Plantag eine Mitteilung); sonst nil.
+    var planTage: Int? = nil
 
     /// Ziel, das die App beim System anmelden soll; eine Meditation ist dort wie jede Atemuebung `breath`.
     func ziel() throws -> String {
+        // #342: Erinnerung ohne Ziel meldet die App beim System ohne Ziel (leeres Feld in der Liste).
+        if eingabe["target"] == nil { return "" }
         let art = try XCTUnwrap((eingabe["target"] as? KetteJson)?["type"] as? String, "\(paar.datei): target.type fehlt")
         guard let inhalt else { return art }
         return (art == "meditation" ? "breath" : art) + ":" + inhalt.itemId
@@ -69,6 +73,7 @@ extension KettenprobeUITestCase {
     /// Erinnerungs-Paar. `why` verlangt das Werkzeug; es steht dort am Aufruf, nicht am Eintrag.
     func inhalt(zu erinnerung: KettenprobePaar) throws -> (werkzeug: String, eingabe: KetteJson) {
         let kennung = try XCTUnwrap((erinnerung.input["target"] as? KetteJson)?["itemId"] as? String, "\(erinnerung.datei): Ziel ohne itemId")
+        if let plan = try stufenplanInhalt(zu: erinnerung, kennung: kennung) { return plan }
         let lieferung = KetteMeditationBasis.pairObject(erinnerung.datei)?["delivery"] as? KetteJson
         let eintraege = lieferung?["items"] as? [KetteJson] ?? []
         var eintrag = try XCTUnwrap(eintraege.first { $0["itemId"] as? String == kennung }, "\(erinnerung.datei): Ziel \(kennung) fehlt in delivery")
@@ -82,17 +87,42 @@ extension KettenprobeUITestCase {
         return ("breath_create", eintrag)
     }
 
+    /// #342: Ziel ist ein Stufenplan (Art `challenge`): Eingabe fuer `challenge_create` aus dem Plan des Paars (Start morgen), sonst nil.
+    private func stufenplanInhalt(zu erinnerung: KettenprobePaar, kennung: String) throws -> (werkzeug: String, eingabe: KetteJson)? {
+        let lieferung = KetteMeditationBasis.pairObject(erinnerung.datei)?["delivery"] as? KetteJson
+        let eintraege = lieferung?["items"] as? [KetteJson] ?? []
+        guard var plan = eintraege.first(where: { $0["itemId"] as? String == kennung && $0["kind"] as? String == "challenge" }) else { return nil }
+        for feld in ["kind", "itemId", "revision"] { plan[feld] = nil }
+        plan["why"] = erinnerung.input["why"]
+        let morgen = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: stichtag))!
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: morgen)
+        plan["startDate"] = String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+        return ("challenge_create", plan)
+    }
+
+    /// Name oder Titel des Inhalts (Plaene heissen `title`).
+    private func bezeichnung(_ eingabe: KetteJson) throws -> String {
+        try XCTUnwrap((eingabe["name"] ?? eingabe["title"]) as? String, "Inhalt ohne name und title")
+    }
+
     /// Liefert zu jedem Paar erst den Inhalt (jeden nur einmal), dann die Erinnerung mit dessen vergebener Kennung. `aendern` setzt
     /// weitere Felder, die der Test nennt (Uhrzeit, Tage).
     func liefereErinnerungen(_ paare: [KettenprobePaar], aendern: KetteJson = [:]) throws -> [KettenprobeErinnerung] {
         var inhalte: [String: Bestellung] = [:]
-        for paar in paare {
-            let (werkzeug, eingabe) = try inhalt(zu: paar), name = try XCTUnwrap(eingabe["name"] as? String)
+        for paar in paare where paar.input["target"] != nil {
+            let (werkzeug, eingabe) = try inhalt(zu: paar), name = try bezeichnung(eingabe)
             if inhalte[name] == nil { inhalte[name] = try bestelle(werkzeug, eingabe) }
         }
         return try paare.map { paar in
-            let name = try XCTUnwrap(try inhalt(zu: paar).eingabe["name"] as? String)
-            return try liefereErinnerung(paar, an: try XCTUnwrap(inhalte[name]), aendern: aendern)
+            // #342: Erinnerung ohne Ziel hat keinen Inhalt; Erinnerung auf einen Stufenplan merkt dessen Plantage.
+            guard paar.input["target"] != nil else {
+                let felder = paar.input.merging(aendern) { $1 }
+                return KettenprobeErinnerung(paar: paar, eingabe: felder, bestellung: try bestelle(paar.tool, felder), inhalt: nil)
+            }
+            let (werkzeug, plan) = try inhalt(zu: paar)
+            var e = try liefereErinnerung(paar, an: try XCTUnwrap(inhalte[try bezeichnung(plan)]), aendern: aendern)
+            if werkzeug == "challenge_create" { e.planTage = try stufen(plan).reduce(0) { $0 + ($1["days"] as? Int ?? 0) } }
+            return e
         }
     }
 
@@ -102,8 +132,8 @@ extension KettenprobeUITestCase {
     }
 
     /// Holt ab und wartet, bis die App alles angenommen hat.
-    func holeAb(alle bestellungen: [Bestellung], file: StaticString = #filePath, line: UInt = #line) throws {
-        try holeAb(file: file, line: line)
+    func holeAb(alle bestellungen: [Bestellung], fassungen: String = "1,2", file: StaticString = #filePath, line: UInt = #line) throws {
+        try holeAb(fassungen: fassungen, file: file, line: line)
         for b in bestellungen { try warteAufAngenommen(b.deliveryId, file: file, line: line) }
     }
 }
@@ -148,6 +178,15 @@ extension KettenprobeUITestCase {
                          file: StaticString = #filePath, line: UInt = #line) throws {
         let tage = try XCTUnwrap(e.eingabe["weekdays"] as? [String]), uhrzeit = try XCTUnwrap(e.eingabe["time"] as? String)
         let text = try XCTUnwrap(e.eingabe["message"] as? String), ziel = try e.ziel()
+        if let planTage = e.planTage {
+            // Stufenplan: je Plantag eine Einmal-Mitteilung statt je Wochentag eine woechentliche (Spec #342-2).
+            func plan() -> [KettenprobeAnmeldung] { anmeldungen().filter { $0.itemId == e.bestellung.itemId } }
+            _ = measure(timeout: 20) { plan().count == planTage }
+            XCTAssertEqual(plan().count, planTage, "\(e.paar.datei): je Plantag eine Mitteilung \(wann): \(plan())", file: file, line: line)
+            XCTAssertTrue(plan().allSatisfy { $0.ziel == ziel && $0.uhrzeit == uhrzeit && $0.text == text },
+                          "\(e.paar.datei): Ziel, Uhrzeit und Text \(wann): \(plan())", file: file, line: line)
+            return
+        }
         let soll = try tage.sorted().map { "\($0) \(uhrzeit) \(text) \(ziel) \(try naechste($0, uhrzeit, erledigt: erledigt))" }
         func ist() -> [String] {
             anmeldungen().filter { $0.itemId == e.bestellung.itemId && $0.woche == 1 }.sorted { $0.wochentag < $1.wochentag }

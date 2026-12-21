@@ -50,6 +50,7 @@ enum ReminderTranscript {
         case .workout(let id?): return known.programs.contains(id) ? ["type": "workout", "programId": id] : nil
         case .breath(let id): return known.breaths.contains(id) ? ["type": "breath", "breathId": id] : nil
         case .card(let id): return habit(known.trackers.first { $0.claudeOrigin?.itemId == id }?.name)
+        case .challenge(let id): return ["type": "challenge", "itemId": id]   // #342: ohne Nachschlagen, auch beendet
         case nil: if r.isUncoupled { return [:] }
         }
         if r.isTrackerReminder { return habit(r.trackerName) }

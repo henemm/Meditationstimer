@@ -1,0 +1,54 @@
+== ui1
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenErinnerungOhneZielOeffnetOhneSprungziel]' passed (110.942 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen]' passed (103.443 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen]' passed (103.657 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletedZazenLeavesNoPlannedRequest]' passed (116.547 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDeletingZazenInAppRemovesPlannedRequestWithoutRestart]' passed (111.272 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDiagShowsPlannedZazenRequest]' passed (72.838 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayBuildsLadderOfFollowingWeeks]' passed (116.722 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testDoneTodayKeepsSameWeekdayNextWeek]' passed (116.558 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorMitZielZeigtRueckblickSofort]' passed (84.236 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorOhneZielZeigtRueckblickErstNachArtwechsel]' passed (94.119 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel]' passed (91.994 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' passed (79.814 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungOhneZielStehtInListeUndIstGeplant]' passed (79.568 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben]' passed (105.803 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testItemUpdateChangesRealPendingRequest]' passed (116.827 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testKraftFolgewocheStehtNachErledigtInDerDiagnose]' passed (117.361 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testLadderFollowsUpdateWithdrawAndDelete]' passed (310.545 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testPlayedZazenSessionCancelsTodaysNotification]' passed (148.483 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testReactivationReplansAfterDayChange]' passed (104.389 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testRealSessionOfZazenCancelsTodaysNotificationAndSurvivesRestart]' passed (160.945 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusOwnDailyStayWithinSystemLimit]' passed (242.469 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixClaudePlusTenOwnDailyStayWithinSystemLimit]' passed (186.118 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testSixDailyClaudeRemindersStayWithinBudget]' passed (105.661 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapKraftZuHauseReminderOpensProgram]' passed (94.915 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapSchlafCheckReminderOpensCard]' passed (91.773 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetBreathOpensThatBreath]' passed (91.973 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetCardOpensThatCard]' passed (91.503 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetMeditationOpensThatMeditation]' passed (92.101 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapTargetWorkoutOpensThatProgram]' passed (95.095 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTapZazen25ReminderOpensZazen25]' passed (162.147 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTextDifferenceShowsInDiagnosis]' passed (129.218 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testTimeDifferenceShowsInDiagnosis]' passed (129.800 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWeekdaysDifferenceShowsInDiagnosis]' passed (129.707 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testWennDannAnkerPlannedRequestInDiagnosis]' passed (64.851 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testYesterdayDoneDoesNotSuppressToday]' passed (89.264 seconds).
+Test Suite 'ReminderLieferungUITests' passed at 2026-12-21 18:55:19.164.
+Test Suite 'Selected tests' passed at 2026-12-21 18:55:19.168.
+  ✅ ALLE TESTS BESTANDEN
+== ui2
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testAtemuebungsZielKaltstart]' passed (50.603 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testKartenZielKaltstart]' passed (48.327 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testLaufendeEinheitWirdNichtUnterbrochen]' passed (218.642 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testNurTabOhneRahmen]' passed (105.227 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testOhneZielBleibtAlles]' passed (84.452 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testProgrammZielWarmstart]' passed (79.160 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenBleibtStehen]' passed (55.957 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testRahmenVerschwindetBeimNaechstenTipp]' passed (110.993 seconds).
+Test Case '-[LeanHealthTimerUITests.ReminderTapUITests testUnbekanntesZielNurTab]' passed (112.536 seconds).
+Test Suite 'ReminderTapUITests' passed at 2026-12-21 19:11:14.529.
+Test Suite 'Selected tests' passed at 2026-12-21 19:11:14.541.
+  ✅ ALLE TESTS BESTANDEN
+Gezaehlt: ReminderLieferungUITests 35 passed, ReminderTapUITests 9 passed, 0 failed
+Executed 9 tests, with 0 failures (ReminderTapUITests, Protokoll /tmp/xcuitest_output.log); ReminderLieferungUITests: 35 Test Cases passed (Zeile 'Executed' stand nur im ueberschriebenen Log)

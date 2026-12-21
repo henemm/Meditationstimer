@@ -348,9 +348,11 @@ test("gegenprobe: Lesewerkzeuge bleiben unverändert, die Eingabe selbst auch", 
 async function withReferences(url: string, konto: string, args: Doc): Promise<Doc> {
   const create = async (file: string) => {
     const { tool: name, input } = pair(file);
-    return (await data(url, konto, name, input)).itemId as string;
+    // Ein Stufenplan als Ziel braucht ein gültiges Startdatum (morgen); das Paar trägt nur "+1".
+    const made = typeof input.startDate === "string" ? { ...input, startDate: new Date(Date.now() + 86_400_000).toISOString().slice(0, 10) } : input;
+    return (await data(url, konto, name, made)).itemId as string;
   };
-  const CONTENT: Record<string, string> = { workout: "s1-kraft-zu-hause.json", card: "s6-schlaf-check.json", meditation: ZAZEN, breath: ZAZEN };
+  const CONTENT: Record<string, string> = { workout: "s1-kraft-zu-hause.json", card: "s6-schlaf-check.json", meditation: ZAZEN, breath: ZAZEN, challenge: "zusatz-s6-abendrueckblick.json" };
   const resolve = async (node: any): Promise<any> => {
     if (Array.isArray(node)) { const out = []; for (const part of node) out.push(await resolve(part)); return out; }
     if (typeof node !== "object" || node === null) return node;

@@ -50,7 +50,8 @@ export function pairExerciseContext(delivery: Doc | undefined): { knownExercises
 }
 
 /** Abschrift-Einträge (Schema transcript v2) mit den Kennungen der Inhalte einer Lieferung; Erinnerungen bleiben außen vor. */
-function stockEntries(items: Doc[]): { breaths: Doc[]; programs: Doc[]; trackers: Doc[] } {
+function stockEntries(items: Doc[]): { breaths: Doc[]; programs: Doc[]; trackers: Doc[]; challenges: Doc[] } {
+  const challenges: Doc[] = [];
   const breaths: Doc[] = [];
   const programs: Doc[] = [];
   const trackers: Doc[] = [];
@@ -61,9 +62,15 @@ function stockEntries(items: Doc[]): { breaths: Doc[]; programs: Doc[]; trackers
       programs.push({ id: i.itemId, name: i.name, symbol: i.symbol, rounds: 1, steps: [{ exerciseId: "builtin.planke", workSeconds: 30, restSeconds: 10 }], ...claude });
     } else if (i.kind === "tracker") {
       trackers.push({ id: i.itemId, name: i.name, symbol: i.symbol, type: i.type ?? "good", mode: "yesNo", ...claude });
+    } else if (i.kind === "challenge") {
+      // Stufenplan (#342): Abschrift-Eintrag mit Stufen und Fortschritt, wie ihn die App schreibt.
+      challenges.push({
+        id: i.itemId, title: i.title, symbol: i.symbol, startDate: i.startDate, stages: i.stages,
+        ...(i.description === undefined ? {} : { description: i.description }), ...claude, progress: { days: [], extendedBy: 0 },
+      });
     }
   }
-  return { breaths, programs, trackers };
+  return { breaths, programs, trackers, challenges };
 }
 
 /** Wie im Betrieb stammt ein Claude-Tracker mit Heute-Karte aus einer angenommenen Lieferung: die Tracker mit Karte (`text`)
@@ -85,6 +92,7 @@ export async function withStock(pool: pg.Pool, account: string, delivery: Doc | 
   doc.breaths = [...(doc.breaths ?? []), ...stock.breaths];
   doc.programs = [...(doc.programs ?? []), ...stock.programs];
   doc.trackers = [...(doc.trackers ?? []), ...stock.trackers];
+  doc.challenges = [...(doc.challenges ?? []), ...stock.challenges];
   doc.exercises = [...(doc.exercises ?? []), ...referencedPairExercises(delivery).map((e) => ({ id: e.itemId, name: e.name, category: e.category, effect: e.effect, instructions: e.instructions, ...claude }))];
   doc.reminders = reminders;
   assert.equal(await putTranscript(pool, account, doc), "stored", "Abschrift mit Bestand wurde nicht angenommen");

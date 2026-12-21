@@ -42,6 +42,7 @@ enum ReminderTarget: Codable, Equatable {
     case breath(breathId: String)
     case noalc
     case card(itemId: String)   // #178: Karte unter "Heute" (Claude-itemId des Trackers)
+    case challenge(itemId: String)   // #342: Stufenplan unter "Heute" (Claude-itemId des Plans)
 
     /// Darstellung fuer `userInfo["target"]` der Mitteilung (R9).
     var userInfo: [String: String] {
@@ -51,8 +52,11 @@ enum ReminderTarget: Codable, Equatable {
         case .breath(let id): return ["type": "breath", "id": id]
         case .noalc: return ["type": "noalc"]
         case .card(let id): return ["type": "card", "id": id]
+        case .challenge(let id): return ["type": "challenge", "id": id]
         }
     }
+
+    var isChallenge: Bool { if case .challenge = self { true } else { false } }
 }
 
 public struct SmartReminder: Identifiable, Codable, Equatable {
@@ -144,8 +148,9 @@ public struct SmartReminder: Identifiable, Codable, Equatable {
         // Activity description
         let activityDescription: String
 
-        // Card reminders depend on an entry for the same day, not on a lookback in hours (#287)
-        if case .card? = target {
+        // Card and plan reminders depend on an entry for the same day, not on a lookback in hours (#287, #342)
+        var isCard: Bool { if case .card? = target { true } else { false } }
+        if isCard || target?.isChallenge == true {
             activityDescription = NSLocalizedString("there is no entry for that day yet", comment: "Card reminder condition")
         } else if let name = trackerName {
             // Handle tracker reminders (generic tracker system)

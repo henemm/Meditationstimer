@@ -44,6 +44,11 @@ function e(code: ErrorCode, path: string, message: string, hint: string): Delive
   return { code, path, message, hint };
 }
 
+/** #342: Stufenplan als Ziel einer Erinnerung; der Dienst führt beendete und zurückgenommene Pläne als unbekannt. */
+const challengeTargetUnknown = (path: string, id: string): DeliveryError =>
+  e('TARGET_UNKNOWN', path, `${label(path)} zeigt auf ${show(id)}, dieser Stufenplan ist nicht bekannt und nicht Teil dieser Lieferung.`,
+    'Kennung prüfen oder zuerst den Stufenplan (kind „challenge“) liefern, in derselben Lieferung oder vorher; ein beendeter oder zurückgenommener Stufenplan ist kein Ziel mehr.');
+
 export const M = {
   formatUnknown: (path: string) =>
     e('FORMAT_UNKNOWN', path, 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“ noch „hhhaven.delivery/3“.', 'format muss „hhhaven.delivery/1“, „hhhaven.delivery/2“ oder „hhhaven.delivery/3“ lauten.'),
@@ -106,7 +111,7 @@ export const M = {
     e('TARGET_UNKNOWN', path, `${label(path)} zeigt auf ${show(id)}, das ist ${what === 'Programm' ? 'kein bekanntes Programm' : 'keine bekannte Atemübung'} und nicht Teil dieser Lieferung.`,
       `Die Kennung eines vorhandenen ${what}s verwenden oder das ${what} (kind „${what === 'Programm' ? 'program' : 'breath'}“) in derselben Lieferung mitliefern; Übungen, Programme und Atemübungen sind verschiedene Dinge.`),
   itemTargetUnknown: (path: string, id: string, type: string) =>
-    e('TARGET_UNKNOWN', path, type === 'card'
+    type === 'challenge' ? challengeTargetUnknown(path, id) : e('TARGET_UNKNOWN', path, type === 'card'
       ? `${label(path)} zeigt auf ${show(id)}, das ist keine bekannte Karte und nicht Teil dieser Lieferung.`
       : `${label(path)} zeigt auf ${show(id)}, das ist ${type === 'workout' ? 'kein bekanntes Programm' : 'keine bekannte Meditation oder Atemübung'} und nicht Teil dieser Lieferung.`,
       type === 'card' ? 'Kennung prüfen oder zuerst den Tracker mit Karte (kind „tracker“ mit „text“) liefern.'

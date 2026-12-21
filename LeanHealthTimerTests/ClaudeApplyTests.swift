@@ -750,6 +750,12 @@ final class ClaudeApplyTests: XCTestCase {
                 preset.claude = origin(id)
                 state.presets.append(preset)
             }
+            // #342: Ziele der Erinnerungen auf Stufenplaene (Challenges aus dem Kontext) vorbelegen; nur claude.*.
+            for id in (s.context?["knownChallenges"] as? [String]) ?? [] where id.hasPrefix("claude.") {
+                let impulses = (1...7).map { ClaudeChallenge.Impulse(text: "Impuls \($0)", moment: .day, question: nil, kind: .impulse) }
+                state.challenges.append(ClaudeStoredChallenge(title: "Vorbelegt \(id)", symbol: "🌿", description: nil,
+                                                              startDate: "2026-11-17", days: 7, impulses: impulses, claude: origin(id)))
+            }
             let (_, result) = apply(d, to: state, lastSnapshotAt: nil, now: now)
             if case .rejected(let code, let reason) = result {
                 XCTFail("\(s.name) abgelehnt: \(code) \(reason)")

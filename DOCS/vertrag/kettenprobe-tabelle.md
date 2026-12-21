@@ -8,6 +8,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 
 | Paar | Probe |
 |---|---|
+| `reminder-wirkung-ohne-ziel.json` | `KettenprobeErinnerungenUITests/testAC342_15_ErinnerungOhneZielKommtMitFassung3An`, `KettenprobeErinnerungenUITests/testAC342_16_AeltereAppBekommtErinnerungOhneZielNicht` |
 | `reminder-wirkung-text-a.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
 | `reminder-wirkung-text-b.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
 | `reminder-wirkung-uhrzeit-a.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
@@ -17,6 +18,7 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `reminder-wirkung-ziel-atem.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
 | `reminder-wirkung-ziel-karte.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
 | `reminder-wirkung-ziel-meditation.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
+| `reminder-wirkung-ziel-stufenplan.json` | `KettenprobeErinnerungenUITests/testAC342_20_ErinnerungAufStufenplanKommtMitFassung3An`, `KettenprobeErinnerungenUITests/testAC342_21_AeltereAppBekommtErinnerungAufStufenplanNicht` |
 | `reminder-wirkung-ziel-workout.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
 | `s1-kraft-zu-hause.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC03_KraftZuHauseKommtAnUndIstStartbar`, `KettenprobeWorkoutUITests/testAC15_22_BisZumEndeNeustartUndRueckblick`, `KettenprobeWorkoutUITests/testAC16_AeltereAppLaesstNeueProgrammeWarten` |
 | `s10-kraft-zu-hause-erinnerung.json` | `KettenprobePaareUITests/testAC09_Erinnerungen` |
@@ -109,6 +111,10 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `KettenprobeErinnerungenUITests/testAC13_ErledigtEntfaellt` | rot |
 | `KettenprobeErinnerungenUITests/testAC14_AendernUndZuruecknehmen` | rot |
 | `KettenprobeErinnerungenUITests/testAC16_AeltereAppBekommtNeueZieleNicht` | rot |
+| `KettenprobeErinnerungenUITests/testAC342_15_ErinnerungOhneZielKommtMitFassung3An` | rot |
+| `KettenprobeErinnerungenUITests/testAC342_16_AeltereAppBekommtErinnerungOhneZielNicht` | grün: prüft nur, ob die Lieferung ankommt; denselben Inhalt vergleicht testAC342_15 |
+| `KettenprobeErinnerungenUITests/testAC342_20_ErinnerungAufStufenplanKommtMitFassung3An` | rot |
+| `KettenprobeErinnerungenUITests/testAC342_21_AeltereAppBekommtErinnerungAufStufenplanNicht` | grün: prüft nur, ob die Lieferung ankommt; denselben Inhalt vergleicht testAC342_20 |
 | `KettenprobePaareUITests/testAC09_Meditationen` | rot |
 | `KettenprobePaareUITests/testAC09_Workouts` | rot |
 | `KettenprobePaareUITests/testAC09_Gewohnheiten` | rot |

@@ -6,21 +6,22 @@ import type { Check, Obj, Sink } from './rules.ts';
 
 export const REMINDER_MAX = 6;
 const WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-const TARGET_TYPES = ['meditation', 'workout', 'breath', 'noalc', 'card'];
+const TARGET_TYPES = ['meditation', 'workout', 'breath', 'noalc', 'card', 'challenge'];
 const TARGET_ID_FORM = 'Muster: „builtin.“, „own.“ oder „claude.“ gefolgt von 2–63 Zeichen aus a–z, 0–9 und „-“ (nicht am Anfang).';
 const isTargetId = (s: string): boolean => isScopedId(s, ['builtin', 'own', 'claude']);
 
 /** Kennungen, auf die Erinnerungen zeigen dürfen: bekannte (Prüfkontext) und solche aus der Lieferung. */
-export type TargetIds = { programs: Set<string>; breaths: Set<string>; cards: Set<string> };
+export type TargetIds = { programs: Set<string>; breaths: Set<string>; cards: Set<string>; challenges: Set<string> };
 export type ReminderState = Sink & { targets: TargetIds };
 
-/** Programme, Atemübungen und Tracker mit Karte (`text`) der Lieferung (auch fehlerhafte) mit musterkonformer Kennung. */
+/** Programme, Atemübungen, Tracker mit Karte (`text`) und Stufenpläne der Lieferung (auch fehlerhafte) mit musterkonformer Kennung. */
 export function collectTargetIds(items: unknown[], into: TargetIds): void {
   for (const it of items) {
     if (!isObj(it) || typeof it.itemId !== 'string' || !isScopedId(it.itemId, ['claude'])) continue;
     if (it.kind === 'program') into.programs.add(it.itemId);
     if (it.kind === 'breath') into.breaths.add(it.itemId);
     if (it.kind === 'tracker' && has(it, 'text')) into.cards.add(it.itemId);
+    if (it.kind === 'challenge') into.challenges.add(it.itemId);
   }
 }
 
@@ -60,10 +61,11 @@ function targetRef(known: (id: string) => boolean, what: string): Check {
   };
 }
 
-/** S10 (#178): `itemId` zeigt je Zieltyp auf Atemübung (meditation/breath), Programm (workout) oder Karte (card). */
+/** S10 (#178): `itemId` zeigt je Zieltyp auf Atemübung (meditation/breath), Programm (workout), Karte (card) oder Stufenplan (challenge, #342). */
 function itemIdKnown(type: string, known: TargetIds): (id: string) => boolean {
   if (type === 'workout') return (id) => known.programs.has(id);
   if (type === 'card') return (id) => known.cards.has(id);
+  if (type === 'challenge') return (id) => known.challenges.has(id);
   return (id) => known.breaths.has(id);
 }
 
@@ -75,12 +77,12 @@ function checkTarget(st: ReminderState, item: Obj, base: string, known: TargetId
   const typePath = ptr(path, 'type');
   if (!has(t, 'type')) return void st.errors.push(M.missing(typePath));
   if (typeof t.type !== 'string') return void st.errors.push(M.type(typePath, 'ein Text'));
-  if (!TARGET_TYPES.includes(t.type)) return void st.errors.push(M.notAllowed(typePath, 'meditation, workout, breath, noalc oder card'));
+  if (!TARGET_TYPES.includes(t.type)) return void st.errors.push(M.notAllowed(typePath, 'meditation, workout, breath, noalc, card oder challenge'));
   const extra = t.type === 'workout' ? 'programId' : t.type === 'breath' ? 'breathId' : undefined;
   const allowed = t.type === 'noalc' ? ['type'] : extra === undefined ? ['type', 'itemId'] : ['type', 'itemId', extra];
   noUnknown(st, t, path, allowed);
   if (extra !== undefined && has(t, 'itemId') && has(t, extra)) return void st.errors.push(M.doubleTarget(path, extra));
-  if (t.type !== 'noalc' && (has(t, 'itemId') || t.type === 'card')) {
+  if (t.type !== 'noalc' && (has(t, 'itemId') || t.type === 'card' || t.type === 'challenge')) {
     field(st, t, 'itemId', path, true, itemRef(itemIdKnown(t.type, known), t.type));
     return;
   }
