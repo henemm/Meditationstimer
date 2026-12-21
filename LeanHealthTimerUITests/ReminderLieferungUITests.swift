@@ -1309,4 +1309,52 @@ final class ReminderLieferungUITests: XCTestCase {
         XCTAssertTrue(sofort.lookback, "mit Ziel: Rueckblick (reminder.editor.lookback) fehlt")
         XCTAssertTrue(sofort.hint, "mit Ziel: Hinweis (reminder.editor.lookbackHint) fehlt")
     }
+
+    // MARK: - #342 Runde 342-2: Stufenplan als Ziel (Fassung 3), AC-1 Lieferprobe
+
+    private let zielStufenplan = "vertrag/reminder-wirkung-ziel-stufenplan.json"
+
+    private func tagText(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+
+    /// Die Paar-Datei mit Startdatum des Plans relativ zu heute (geplant wird mit der echten Uhr); sonst unveraendert.
+    private func stufenplanLieferung(startInTagen: Int, time: String? = nil) throws -> (delivery: Json, tage: [Date]) {
+        var delivery = try file(zielStufenplan)
+        let start = cal.date(byAdding: .day, value: startInTagen, to: cal.startOfDay(for: Date()))!
+        var anzahl = 0
+        delivery["items"] = items(delivery).map { item -> Json in
+            var item = item
+            if item["kind"] as? String == "challenge" {
+                item["startDate"] = tagText(start)
+                anzahl = ((item["stages"] as? [Json]) ?? []).reduce(0) { $0 + (($1["days"] as? Int) ?? 0) }
+            }
+            if item["kind"] as? String == "reminder", let time { item["time"] = time }
+            return item
+        }
+        XCTAssertGreaterThan(anzahl, 0, "Aufbau: Plan ohne Tage")
+        return (delivery, (0..<anzahl).map { cal.date(byAdding: .day, value: $0, to: start)! })
+    }
+
+    /// Verhalten (#342 AC-1, Lieferprobe zuerst): Ein neuer Stufenplan ab morgen und eine Erinnerung darauf kommen in einer
+    /// Lieferung; die Erinnerung steht in der Liste und ist genau an jedem Plantag einmal geplant, mit dem Plan als Ziel.
+    func testErinnerungAufStufenplanIstAnJedemPlantagGeplant() throws {
+        let (delivery, tage) = try stufenplanLieferung(startInTagen: 1)
+        let r = try info(delivery)
+        launch(delivery: deliveryString(delivery), diag: true, resetStore: true)
+        openSmartRemindersDiag()
+        let planned = waitForDiag("Erinnerung auf Stufenplan \(r.itemId) angenommen, je Plantag eine Mitteilung") {
+            $0.filter { $0.itemId == r.itemId }.count == tage.count
+        }.filter { $0.itemId == r.itemId }
+        XCTAssertEqual(planned.compactMap(\.next).map(tagText).sorted(), tage.map(tagText), "Plantage: \(planned)")
+        XCTAssertTrue(planned.allSatisfy { $0.time == r.time && $0.text == r.message }, "Zeit/Text: \(planned)")
+        XCTAssertTrue(planned.allSatisfy { $0.target == "challenge:\(r.targetItemId)" }, "Ziel: \(planned)")
+        let row = element("reminder.row.\(r.itemId)")
+        for _ in 0..<6 where !row.waitForExistence(timeout: 3) { app.swipeUp() }
+        XCTAssertTrue(row.exists, "Zeile reminder.row.\(r.itemId) fehlt in der Liste")
+    }
 }
