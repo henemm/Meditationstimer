@@ -84,7 +84,7 @@ const NOTES: Record<FormKind, string> = {
     + "(card = Karte eines Trackers unter „Heute“; ist er am Tag schon erledigt, entfällt die Erinnerung), {type: challenge, itemId} einen Stufenplan (Regeln unten), sonst Bestand {type: meditation | noalc}, "
     + "{type: workout, programId?} oder {type: breath, breathId}; itemId nie zusammen mit programId oder breathId; Ziele müssen es geben: "
     + "itemId im target kommt aus der Antwort der Lieferung (itemId) oder aus catalog, nie selbst ausdenken. "
-    + "Stufenplan als Ziel (challenge): laufend oder kommend, nicht beendet oder zurückgenommen; er darf in derselben Lieferung stehen. "
+    + "Stufenplan als Ziel (challenge): nicht beendet oder zurückgenommen; ist der letzte Plantag vorbei, kommt keine Mitteilung mehr; er darf in derselben Lieferung stehen. "
     + "Die Erinnerung kommt nur an den Tagen des Plans, vom ersten bis zum letzten, an den gewählten Wochentagen; ist der Tag im Plan schon erledigt, entfällt sie. "
     + "Nach dem letzten Plantag kommt nichts mehr, sie belegt aber weiter einen der sechs Plätze, bis du sie mit item_withdraw zurückziehst. "
     + "lookbackHours ist auch hier Pflicht, hat aber keine Wirkung. "
