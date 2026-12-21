@@ -1,21 +1,21 @@
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAblehnungLaesstBausteineUnveraendertChangedOnIphone]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAblehnungLaesstBausteineUnveraendertChangedOnIphone]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAblehnungLaesstBausteineUnveraendertChangedOnIphone]' passed (0.009 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAblehnungLaesstBausteineUnveraendertUnbekannterBuiltinVerweis]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAblehnungLaesstBausteineUnveraendertUnbekannterBuiltinVerweis]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAlleLesbarenBeispieleLassenSichAnwenden]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAlleLesbarenBeispieleLassenSichAnwenden]' passed (0.057 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAlleLesbarenBeispieleLassenSichAnwenden]' passed (0.055 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAlleNeunKategorienWerdenAbgebildet]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAlleNeunKategorienWerdenAbgebildet]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAlleNeunKategorienWerdenAbgebildet]' passed (0.004 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAltJsonWorkoutSetUndPresetLiestSichOhneNeueFelderUndRoundTrip]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAltJsonWorkoutSetUndPresetLiestSichOhneNeueFelderUndRoundTrip]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAltJsonWorkoutSetUndPresetLiestSichOhneNeueFelderUndRoundTrip]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenAtemuebungAusBeispielsatz]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenAtemuebungAusBeispielsatz]' passed (0.001 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenAtemuebungAusBeispielsatz]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenProgrammMitBuiltinAusBeispielsatz]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenProgrammMitBuiltinAusBeispielsatz]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenUebungUndProgrammAusBeispielsatz]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testAnlegenUebungUndProgrammAusBeispielsatz]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testApplyBeispielsatzMindestanzahl]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testApplyBeispielsatzMindestanzahl]' passed (0.045 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testApplyBeispielsatzMindestanzahl]' passed (0.044 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testApplyDateiIstFoundationOnlyUndOhneSeiteneffekte]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testApplyDateiIstFoundationOnlyUndOhneSeiteneffekte]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testBuiltinVerweisNutztKatalogNamen]' started.
@@ -29,35 +29,35 @@ Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testClaudeVerweisUnbekanntLeh
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testErsteAblehnendePositionBestimmtDenCode]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testErsteAblehnendePositionBestimmtDenCode]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGedaechtnisBehaelt50UndVerwirftAelteste]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGedaechtnisBehaelt50UndVerwirftAelteste]' passed (0.021 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGedaechtnisBehaelt50UndVerwirftAelteste]' passed (0.020 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGeloeschterBausteinWirdBeiGleicherFassungUndNeuerLieferungNeuAngelegt]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGeloeschterBausteinWirdBeiGleicherFassungUndNeuerLieferungNeuAngelegt]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGeloeschterBausteinWirdBeiHoehererFassungNeuAngelegt]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGeloeschterBausteinWirdBeiHoehererFassungNeuAngelegt]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGleicheOderNiedrigereRevisionOhneWirkungUndWirdGemerkt]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGleicheOderNiedrigereRevisionOhneWirkungUndWirdGemerkt]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testGleicheOderNiedrigereRevisionOhneWirkungUndWirdGemerkt]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testHoehereRevisionErsetztMitGleicherUUID]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testHoehereRevisionErsetztMitGleicherUUID]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testHoehereRevisionErsetztUebung]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testHoehereRevisionErsetztUebung]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testHoehereRevisionErsetztUebung]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testModifiedAtVorOderGleichAbschriftOderNilBlockiertNicht]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testModifiedAtVorOderGleichAbschriftOderNilBlockiertNicht]' passed (0.007 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testOwnVerweisLoestNamenAusVorhandenerPhaseAuf]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testOwnVerweisLoestNamenAusVorhandenerPhaseAuf]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testOwnVerweisLoestNamenAusVorhandenerPhaseAuf]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testOwnVerweisOhnePhaseLehntMitExerciseUnknownAb]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testOwnVerweisOhnePhaseLehntMitExerciseUnknownAb]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testResultUndStateRoundTrip]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testResultUndStateRoundTrip]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testResultUndStateRoundTrip]' passed (0.004 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeEinzelnEntferntBaustein]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeEinzelnEntferntBaustein]' passed (0.004 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeEinzelnGeaendertesProgrammAbgelehnt]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeEinzelnGeaendertesProgrammAbgelehnt]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeEinzelnGeaendertesProgrammAbgelehnt]' passed (0.009 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmePaketEntferntAlleBausteine]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmePaketEntferntAlleBausteine]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmePaketMitGeaendertemBausteinAbgelehnt]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmePaketMitGeaendertemBausteinAbgelehnt]' passed (0.004 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeUebungLaesstProgrammphasenStehen]' started.
-Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeUebungLaesstProgrammphasenStehen]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeUebungLaesstProgrammphasenStehen]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeUnbekannterKennungOhneWirkung]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testRuecknahmeUnbekannterKennungOhneWirkung]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testUebungGleicheOderNiedrigereRevisionOhneWirkung]' started.
@@ -68,43 +68,43 @@ Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testZweiteAnwendungEinerAbgel
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testZweiteAnwendungEinerAbgelehntenLieferungLiefertGemerktesRejected]' passed (0.001 seconds).
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testZweiteAnwendungLiefertGemerktesErgebnisUndAendertNichts]' started.
 Test Case '-[LeanHealthTimerTests.ClaudeApplyTests testZweiteAnwendungLiefertGemerktesErgebnisUndAendertNichts]' passed (0.001 seconds).
-	 Executed 35 tests, with 0 failures (0 unexpected) in 0.211 (0.219) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.205 (0.214) seconds
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testAbschriftDerPlanErinnerungBestehtDasSchema]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testAbschriftDerPlanErinnerungBestehtDasSchema]' passed (0.010 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testAbschriftDerPlanErinnerungBestehtDasSchema]' passed (0.015 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testAbschriftMeldetDasPlanZielAuchBeiBeendetemPlan]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testAbschriftMeldetDasPlanZielAuchBeiBeendetemPlan]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testAbschriftMeldetDasPlanZielAuchBeiBeendetemPlan]' passed (0.020 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testBeschreibungDerPlanErinnerungNenntKeineMeditationUndKeinenRueckblick]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testBeschreibungDerPlanErinnerungNenntKeineMeditationUndKeinenRueckblick]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testEintragHeuteLaesstNurHeuteEntfallen]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testEintragHeuteLaesstNurHeuteEntfallen]' passed (0.015 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testEintragHeuteLaesstNurHeuteEntfallen]' passed (0.017 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testEintragVonGesternAendertNichts]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testEintragVonGesternAendertNichts]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testEintragVonGesternAendertNichts]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testErinnerungAufPlanAusDemBestand]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testErinnerungAufPlanAusDemBestand]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testErinnerungBleibtOhnePlanInDerAblage]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testErinnerungBleibtOhnePlanInDerAblage]' passed (0.009 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testErinnerungBleibtOhnePlanInDerAblage]' passed (0.008 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testHeuteVergangeneUhrzeitErgibtKeineAnfrageFuerHeute]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testHeuteVergangeneUhrzeitErgibtKeineAnfrageFuerHeute]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testKeinePlanTageKeineAnfrage]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testKeinePlanTageKeineAnfrage]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testLeiterVerlaengertNurGewoehnlicheEinmalAnfragenNebenDemPlan]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testLeiterVerlaengertNurGewoehnlicheEinmalAnfragenNebenDemPlan]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testLeiterVerlaengertNurGewoehnlicheEinmalAnfragenNebenDemPlan]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testMinutenZielLautTagebuch]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testMinutenZielLautTagebuch]' passed (0.002 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testMinutenZielLautTagebuch]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testNeunzigTagePlanWirdAufSechzigGekappt]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testNeunzigTagePlanWirdAufSechzigGekappt]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testNeunzigTagePlanWirdAufSechzigGekappt]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testNurGewaehlteWochentageInnerhalbDerPlantage]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testNurGewaehlteWochentageInnerhalbDerPlantage]' passed (0.002 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanErinnerungWirdNachMeditationNichtGestrichen]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanErinnerungWirdNachMeditationNichtGestrichen]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanErinnerungWirdNachMeditationNichtGestrichen]' passed (0.006 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanUeber14TageErgibt14EinmalAnfragen]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanUeber14TageErgibt14EinmalAnfragen]' passed (0.005 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanUndErinnerungInDerselbenLieferungInBeidenReihenfolgen]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanUndErinnerungInDerselbenLieferungInBeidenReihenfolgen]' passed (0.004 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testPlanUndErinnerungInDerselbenLieferungInBeidenReihenfolgen]' passed (0.003 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernAusHintergrundThreadPlantNeu]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernAusHintergrundThreadPlantNeu]' passed (0.005 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernAusHintergrundThreadPlantNichtNeuOhnePlanErinnerung]' started.
-Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernAusHintergrundThreadPlantNichtNeuOhnePlanErinnerung]' passed (0.005 seconds).
+Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernAusHintergrundThreadPlantNichtNeuOhnePlanErinnerung]' passed (0.004 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernPlantNeuWennEineErinnerungAufEinenPlanZeigt]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernPlantNeuWennEineErinnerungAufEinenPlanZeigt]' passed (0.004 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testSpeichernPlantNichtNeuOhneErinnerungAufEinenPlan]' started.
@@ -115,7 +115,7 @@ Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testZielGewohnheitGelu
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testZielGewohnheitGelungen]' passed (0.006 seconds).
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testZielUeberlebtSpeichernUndLaden]' started.
 Test Case '-[LeanHealthTimerTests.ReminderStufenplanTests testZielUeberlebtSpeichernUndLaden]' passed (0.002 seconds).
-	 Executed 23 tests, with 0 failures (0 unexpected) in 0.106 (0.110) seconds
-	 Executed 58 tests, with 0 failures (0 unexpected) in 0.317 (0.330) seconds
-	 Executed 58 tests, with 0 failures (0 unexpected) in 0.317 (0.331) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.125 (0.129) seconds
+	 Executed 58 tests, with 0 failures (0 unexpected) in 0.330 (0.344) seconds
+	 Executed 58 tests, with 0 failures (0 unexpected) in 0.330 (0.344) seconds
 ** TEST SUCCEEDED **
