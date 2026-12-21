@@ -26,7 +26,7 @@ Claude legt eine Erinnerung auf einen aktiven Stufenplan; sie kommt an offenen P
 
 ## Wie geprüft wird
 
-Automatische Tests und eine Kettenprobe über den echten Dienst belegen Lieferung, Antippen und Entfallen; Meditation von der Uhr erkennen sie nicht.
+Automatische Tests und eine Kettenprobe belegen Lieferung, Antippen und Entfallen; der Betriebsnachweis folgt erst nach dem Ausrollen, Meditation von der Uhr bleibt ungeprüft.
 
 ## Kritische Anmerkungen
 
