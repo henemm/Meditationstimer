@@ -338,13 +338,13 @@ const SKIPPED: Record<string, string[]> = {
     "valid/exercise-update-same-name.json",
   ],
   [NO_TOOL.reminder!]: [
-    "invalid/reminder-breath-unknown.json", "invalid/reminder-breath-without-id.json", "invalid/reminder-card-unknown.json", "invalid/reminder-itemid-and-breathid.json",
+    "invalid/reminder-breath-unknown.json", "invalid/reminder-breath-without-id.json", "invalid/reminder-card-unknown.json", "invalid/reminder-challenge-unknown.json", "invalid/reminder-itemid-and-breathid.json",
     "invalid/reminder-lookback-25.json", "invalid/reminder-lookback-zero.json", "invalid/reminder-meditation-with-program.json", "invalid/reminder-message-201.json",
     "invalid/reminder-message-missing.json", "invalid/reminder-program-id-invalid.json", "invalid/reminder-program-is-breath.json",
     "invalid/reminder-program-unknown.json", "invalid/reminder-target-not-object.json", "invalid/reminder-target-type-missing.json",
     "invalid/reminder-target-type-unknown.json", "invalid/reminder-target-without-stock.json", "invalid/reminder-time-24.json", "invalid/reminder-time-format.json",
     "invalid/reminder-time-minute-60.json", "invalid/reminder-title-41.json", "invalid/reminder-weekday-duplicate.json", "invalid/reminder-weekday-german.json",
-    "invalid/reminder-weekdays-empty.json", "valid/reminder-breath.json", "valid/reminder-meditation.json", "valid/reminder-noalc.json", "valid/reminder-ohne-ziel.json",
+    "invalid/reminder-weekdays-empty.json", "valid/reminder-breath.json", "valid/reminder-challenge.json", "valid/reminder-meditation.json", "valid/reminder-noalc.json", "valid/reminder-ohne-ziel.json",
     "valid/reminder-text-limits.json", "valid/reminder-workout-program.json", "valid/reminder-workout-without-program.json",
   ],
   [NO_TOOL.withdrawal!]: [

@@ -1,0 +1,356 @@
+✖ AC-6: reminder_create auf Plan aus der Abschrift schreibt hhhaven.delivery/3 mit Ziel challenge (54.696334ms)
+✖ AC-6: reminder_create auf Plan aus wartender Lieferung schreibt hhhaven.delivery/3 (26.019959ms)
+✖ AC-6: item_update auf Plan als Ziel schreibt hhhaven.delivery/3 (24.407917ms)
+✔ AC-6: Bestand: Bestandsziele behalten ihre Fassung, auch wenn ein Plan im Bestand liegt (26.880917ms)
+✖ AC-6: reminder_create auf unbekannten Plan wird abgelehnt, nichts abgelegt (22.357ms)
+✖ AC-7: reminder_create auf beendeten Plan wird mit Grund abgelehnt (21.542416ms)
+✖ AC-7: reminder_create auf zurückgenommenen Plan (Abschrift) wird mit Grund abgelehnt (21.632959ms)
+✖ AC-7: reminder_create auf zurückgezogenen Plan (Lieferung) wird mit Grund abgelehnt (23.66475ms)
+✖ AC-7: item_update auf beendeten Plan wird mit Grund abgelehnt, nichts abgelegt (26.453625ms)
+✖ AC-7: item_update auf zurückgenommenen Plan wird mit Grund abgelehnt, nichts abgelegt (21.5985ms)
+✖ AC-8: Abschrift mit Ziel challenge wird angenommen, show nennt das Ziel (0.438834ms)
+✖ AC-8: Abschrift mit Ziel challenge auf beendeten Plan wird angenommen, show nennt das Ziel (0.177083ms)
+✖ AC-8: Abschrift mit Ziel challenge ohne itemId wird abgelehnt (0.204834ms)
+✖ AC-8: claim mit 1,2,3 liefert die Plan-Erinnerung, mit 1,2 nicht (22.895917ms)
+✖ AC-9: Texte nennen das Ziel challenge (27.891834ms)
+✖ AC-9: Texte nennen das Entfallen an erledigten Tagen (25.186167ms)
+✖ AC-9: Texte nennen die Stille nach dem letzten Plantag (23.3505ms)
+✖ AC-9: Texte nennen den weiter belegten Platz (23.998542ms)
+✖ AC-9: Texte nennen den wirkungslosen lookbackHours (23.207875ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 1
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 616.410584
+
+✖ failing tests:
+
+test at test/reminder-stufenplan.test.ts:70:1
+✖ AC-6: reminder_create auf Plan aus der Abschrift schreibt hhhaven.delivery/3 mit Ziel challenge (54.696334ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:74:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:83:1
+✖ AC-6: reminder_create auf Plan aus wartender Lieferung schreibt hhhaven.delivery/3 (26.019959ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:93:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:100:1
+✖ AC-6: item_update auf Plan als Ziel schreibt hhhaven.delivery/3 (24.407917ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:105:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:124:1
+✖ AC-6: reminder_create auf unbekannten Plan wird abgelehnt, nichts abgelegt (22.357ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Stufenplan/i. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:129:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.',
+    expected: /Stufenplan/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:138:1
+✖ AC-7: reminder_create auf beendeten Plan wird mit Grund abgelehnt (21.542416ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Stufenplan/i. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.',
+    expected: /Stufenplan/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:149:1
+✖ AC-7: reminder_create auf zurückgenommenen Plan (Abschrift) wird mit Grund abgelehnt (21.632959ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Stufenplan/i. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:154:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.',
+    expected: /Stufenplan/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:159:1
+✖ AC-7: reminder_create auf zurückgezogenen Plan (Lieferung) wird mit Grund abgelehnt (23.66475ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Stufenplan/i. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:172:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.',
+    expected: /Stufenplan/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:179:1
+✖ AC-7: item_update auf beendeten Plan wird mit Grund abgelehnt, nichts abgelegt (26.453625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Stufenplan/i. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:185:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.',
+    expected: /Stufenplan/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:190:1
+✖ AC-7: item_update auf zurückgenommenen Plan wird mit Grund abgelehnt, nichts abgelegt (21.5985ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Stufenplan/i. Input:
+  
+  'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n' +
+    '/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.'
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:196:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n/items/0/target/type (items[0].target.type): Feld „type“ hat einen nicht erlaubten Wert. Ausweg: Erlaubt ist nur meditation, workout, breath, noalc oder card.',
+    expected: /Stufenplan/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:209:1
+✖ AC-8: Abschrift mit Ziel challenge wird angenommen, show nennt das Ziel (0.438834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/reminders/0/target/type: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:211:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/reminders/0/target/type: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:225:1
+✖ AC-8: Abschrift mit Ziel challenge auf beendeten Plan wird angenommen, show nennt das Ziel (0.177083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/reminders/0/target/type: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:227:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/reminders/0/target/type: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:237:1
+✖ AC-8: Abschrift mit Ziel challenge ohne itemId wird abgelehnt (0.204834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/reminders/0/target/type: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:241:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/reminders/0/target/type: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:245:1
+✖ AC-8: claim mit 1,2,3 liefert die Plan-Erinnerung, mit 1,2 nicht (22.895917ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:248:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/reminder-stufenplan.test.ts:275:1
+✖ AC-9: Texte nennen das Ziel challenge (27.891834ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: Ziel challenge fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:276:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); target ist optional, ohne target gilt kein Rückblick; vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht mit target: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24; ohne target entfällt es"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Optional: ohne target gilt kein Rückblick, die Erinnerung erinnert einfach und öffnet die App ohne Sprungziel. Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /challenge/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:280:1
+✖ AC-9: Texte nennen das Entfallen an erledigten Tagen (25.186167ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: Entfallen an erledigten Tagen fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:281:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); target ist optional, ohne target gilt kein Rückblick; vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht mit target: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24; ohne target entfällt es"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Optional: ohne target gilt kein Rückblick, die Erinnerung erinnert einfach und öffnet die App ohne Sprungziel. Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /(entf[aä]ll|f[aä]llt[\s\S]{0,40}weg|kommt[\s\S]{0,40}nicht)[\s\S]{0,200}(erledigt|geschafft|abgeschlossen)|(erledigt|geschafft|abgeschlossen)[\s\S]{0,200}(entf[aä]ll|f[aä]llt[\s\S]{0,40}weg|kommt[\s\S]{0,40}nicht|keine (Erinnerung|Mitteilung))/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:285:1
+✖ AC-9: Texte nennen die Stille nach dem letzten Plantag (23.3505ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: Stille nach dem letzten Plantag fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:286:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); target ist optional, ohne target gilt kein Rückblick; vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht mit target: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24; ohne target entfällt es"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Optional: ohne target gilt kein Rückblick, die Erinnerung erinnert einfach und öffnet die App ohne Sprungziel. Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /(nach dem letzten[\s\S]{0,30}tag|nach (dem )?(Plan)?ende|nach Ende des Plans)[\s\S]{0,200}(still|keine|nichts|nicht mehr)|(still|keine (Erinnerung|Mitteilung))[\s\S]{0,120}nach dem letzten[\s\S]{0,30}tag/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:290:1
+✖ AC-9: Texte nennen den weiter belegten Platz (23.998542ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: weiter belegter Platz fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:291:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); target ist optional, ohne target gilt kein Rückblick; vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht mit target: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24; ohne target entfällt es"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Optional: ohne target gilt kein Rückblick, die Erinnerung erinnert einfach und öffnet die App ohne Sprungziel. Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /(Platz|Pl[aä]tze)[\s\S]{0,200}(belegt|belegen|bleibt|z[aä]hlt)|(belegt|belegen)[\s\S]{0,120}(Platz|Pl[aä]tze)/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:295:1
+✖ AC-9: Texte nennen den wirkungslosen lookbackHours (23.207875ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: wirkungsloser lookbackHours fehlt
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/server/test/reminder-stufenplan.test.ts:296:54)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); target ist optional, ohne target gilt kein Rückblick; vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht mit target: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24; ohne target entfällt es"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Optional: ohne target gilt kein Rückblick, die Erinnerung erinnert einfach und öffnet die App ohne Sprungziel. Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /lookbackHours[\s\S]{0,200}(keine Wirkung|wirkungslos|ohne Wirkung|ignoriert|wirkt nicht)|(keine Wirkung|wirkungslos|ohne Wirkung)[\s\S]{0,120}lookbackHours/i,
+    operator: 'match',
+    diff: 'simple'
+  }
