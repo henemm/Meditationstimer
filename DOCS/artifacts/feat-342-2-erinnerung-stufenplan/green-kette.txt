@@ -1,0 +1,12 @@
+== KettenprobeErinnerungenUITests/
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:57346, höchstens 90 Minuten, Stand: 002948f3+lokal
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+== KettenprobePaareUITests/testAC09_Erinnerungen
+Kettenprobe: KettenprobePaareUITests/testAC09_Erinnerungen gegen http://127.0.0.1:62208, höchstens 90 Minuten, Stand: 002948f3+lokal
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Kettenprobe erinnerungen, Gruppe 1: ["reminder-wirkung-text-a.json", "reminder-wirkung-text-b.json", "reminder-wirkung-uhrzeit-a.json", "reminder-wirkung-uhrzeit-b.json", "reminder-wirkung-wochentage-
+Kettenprobe erinnerungen, Gruppe 2: ["reminder-wirkung-ziel-atem.json", "reminder-wirkung-ziel-karte.json", "reminder-wirkung-ziel-meditation.json", "reminder-wirkung-ziel-stufenplan.json", "reminder-
+Kettenprobe erinnerungen, Gruppe 3: ["s10-schlaf-check-erinnerung.json", "s10-wenn-dann-anker.json", "s10-zazen-25-erinnerung.json", "s10b-kraft-zu-hause-folgewoche.json", "s10b-schlaf-check-taeglich.
+Kettenprobe erinnerungen, Gruppe 4: ["s10c-abendruhe-taeglich.json", "s10c-sechs-taeglich.json", "reminder-wirkung-ohne-ziel.json"]

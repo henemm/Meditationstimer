@@ -1115,7 +1115,8 @@
             "workout",
             "breath",
             "noalc",
-            "tracker"
+            "tracker",
+            "challenge"
           ]
         }
       },
@@ -1208,6 +1209,28 @@
               "type": {},
               "name": {
                 "$ref": "#/$defs/name"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "challenge"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "itemId"
+            ],
+            "properties": {
+              "type": {},
+              "itemId": {
+                "type": "string",
+                "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
               }
             }
           }

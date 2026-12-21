@@ -38,7 +38,7 @@ export type Transcript = {
   breaths: { id: string }[];
   deliveries: { deliveryId: string; outcome: string }[];
   history?: History;
-  reminders?: { id: string; target?: { type: string; programId?: string; breathId?: string } }[];
+  reminders?: { id: string; target?: { type: string; programId?: string; breathId?: string; itemId?: string } }[];
   challenges?: ChallengeEntry[];
   trackers?: TrackerEntry[];
   shortened?: Shortened;
@@ -67,7 +67,8 @@ function duplicateId(doc: Transcript): string | undefined {
 }
 
 // Erinnerungen (Fassung 2, Spec claude-erinnerung.md Abschnitt 3): Kennungen eindeutig, Ziel-Programm bzw. Ziel-Atemübung steht in der Abschrift
-// (ein Programm, das auf eine Atemübung zeigt, oder umgekehrt, fällt hier durch). Nennt nur Pfade, nie Inhalte.
+// (ein Programm, das auf eine Atemübung zeigt, oder umgekehrt, fällt hier durch). Ein Stufenplan als Ziel (`challenge`, #342) wird nicht nachgeschlagen: Die Erinnerung bleibt auch nach Planende
+// sichtbar und rücknehmbar; `itemId` verlangt das Schema. Nennt nur Pfade, nie Inhalte.
 function reminderProblem(doc: Transcript): string | undefined {
   const programs = new Set(doc.programs.map((p) => p.id));
   const breaths = new Set(doc.breaths.map((b) => b.id));

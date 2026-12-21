@@ -1,0 +1,313 @@
+✖ AC-4: Ziel challenge mit bekanntem Plan (knownChallenges) ist gültig (1.643917ms)
+✖ AC-4: Plan in derselben Lieferung ist bekannt, vor und nach der Erinnerung (0.397834ms)
+✖ AC-4: valid/reminder-challenge.json und vertrag/reminder-wirkung-ziel-stufenplan.json sind gültig (0.262375ms)
+✖ AC-4: Lieferschema nimmt Ziel challenge mit itemId an (0.907292ms)
+✖ AC-4: Abschriftschema nimmt Ziel challenge mit itemId an (2.386042ms)
+✖ AC-5: unbekannte Plankennung: TARGET_UNKNOWN @ /items/0/target/itemId, Meldung nennt Stufenplan (0.212916ms)
+✖ AC-5: invalid/reminder-challenge-unknown.json liefert den erwarteten Fehler (0.190833ms)
+✖ AC-5: ohne knownChallenges ist ein Plan unbekannt (0.13825ms)
+✖ AC-5: Ziel challenge ohne itemId ungültig (0.1365ms)
+✖ AC-5: Ziel challenge mit fremdem Feld ungültig (0.132708ms)
+✖ AC-5: Ziel challenge mit der Kennung einer Karte ungültig (0.13725ms)
+✔ AC-5: Bestand: Stufenplan als Ziel card bleibt ungültig (0.145667ms)
+✖ AC-5: Lieferschema lehnt Ziel challenge ohne itemId ab, aber nimmt es mit itemId an (0.069125ms)
+✖ AC-5: Abschriftschema lehnt Ziel challenge ohne itemId ab, aber nimmt es mit itemId an (0.202208ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 1
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.795334
+
+✖ failing tests:
+
+test at test/reminder-stufenplan.test.ts:29:1
+✖ AC-4: Ziel challenge mit bekanntem Plan (knownChallenges) ist gültig (1.643917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'VALUE_NOT_ALLOWED @ /items/0/target/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:30:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'VALUE_NOT_ALLOWED @ /items/0/target/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:34:1
+✖ AC-4: Plan in derselben Lieferung ist bekannt, vor und nach der Erinnerung (0.397834ms)
+  AssertionError [ERR_ASSERTION]: Plan vor der Erinnerung
+  + actual - expected
+  
+  + [
+  +   'VALUE_NOT_ALLOWED @ /items/1/target/type'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:37:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'VALUE_NOT_ALLOWED @ /items/1/target/type' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:42:1
+✖ AC-4: valid/reminder-challenge.json und vertrag/reminder-wirkung-ziel-stufenplan.json sind gültig (0.262375ms)
+  AssertionError [ERR_ASSERTION]: [{"code":"VALUE_NOT_ALLOWED","path":"/items/0/target/type","message":"Feld „type“ hat einen nicht erlaubten Wert.","hint":"Erlaubt ist nur meditation, workout, breath, noalc oder card."}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:44:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:50:1
+✖ AC-4: Lieferschema nimmt Ziel challenge mit itemId an (0.907292ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/items/0/target/type","schemaPath":"#/$defs/reminderTarget/properties/type/enum","keyword":"enum","params":{"allowedValues":["meditation","workout","breath","noalc","card"]},"message":"must be equal to one of the allowed values"},{"instancePath":"/items/0","schemaPath":"#/allOf/3/if","keyword":"if","params":{"failingKeyword":"then"},"message":"must match \"then\" schema"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:52:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:56:1
+✖ AC-4: Abschriftschema nimmt Ziel challenge mit itemId an (2.386042ms)
+  AssertionError [ERR_ASSERTION]: [{"instancePath":"/reminders/0/target/type","schemaPath":"#/properties/type/enum","keyword":"enum","params":{"allowedValues":["meditation","workout","breath","noalc","tracker"]},"message":"must be equal to one of the allowed values"}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:60:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:66:1
+✖ AC-5: unbekannte Plankennung: TARGET_UNKNOWN @ /items/0/target/itemId, Meldung nennt Stufenplan (0.212916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'VALUE_NOT_ALLOWED @ /items/0/target/type'
+  -   'TARGET_UNKNOWN @ /items/0/target/itemId'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:68:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'VALUE_NOT_ALLOWED @ /items/0/target/type' ],
+    expected: [ 'TARGET_UNKNOWN @ /items/0/target/itemId' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:73:1
+✖ AC-5: invalid/reminder-challenge-unknown.json liefert den erwarteten Fehler (0.190833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'VALUE_NOT_ALLOWED @ /items/0/target/type'
+  -   'TARGET_UNKNOWN @ /items/0/target/itemId'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:75:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'VALUE_NOT_ALLOWED @ /items/0/target/type' ],
+    expected: [ 'TARGET_UNKNOWN @ /items/0/target/itemId' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:79:1
+✖ AC-5: ohne knownChallenges ist ein Plan unbekannt (0.13825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'VALUE_NOT_ALLOWED @ /items/0/target/type'
+  -   'TARGET_UNKNOWN @ /items/0/target/itemId'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:80:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'VALUE_NOT_ALLOWED @ /items/0/target/type' ],
+    expected: [ 'TARGET_UNKNOWN @ /items/0/target/itemId' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:84:1
+✖ AC-5: Ziel challenge ohne itemId ungültig (0.1365ms)
+  AssertionError [ERR_ASSERTION]: die Art challenge muss bekannt sein, Fehler gehört an itemId: VALUE_NOT_ALLOWED @ /items/0/target/type
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:87:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:91:1
+✖ AC-5: Ziel challenge mit fremdem Feld ungültig (0.132708ms)
+  AssertionError [ERR_ASSERTION]: die Art challenge muss bekannt sein, Fehler gehört an programId: VALUE_NOT_ALLOWED @ /items/0/target/type
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:94:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:98:1
+✖ AC-5: Ziel challenge mit der Kennung einer Karte ungültig (0.13725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'VALUE_NOT_ALLOWED @ /items/0/target/type'
+  -   'TARGET_UNKNOWN @ /items/0/target/itemId'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:101:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'VALUE_NOT_ALLOWED @ /items/0/target/type' ],
+    expected: [ 'TARGET_UNKNOWN @ /items/0/target/itemId' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:113:1
+✖ AC-5: Lieferschema lehnt Ziel challenge ohne itemId ab, aber nimmt es mit itemId an (0.069125ms)
+  AssertionError [ERR_ASSERTION]: mit itemId muss gelten
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:114:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-stufenplan.test.ts:119:1
+✖ AC-5: Abschriftschema lehnt Ziel challenge ohne itemId ab, aber nimmt es mit itemId an (0.202208ms)
+  AssertionError [ERR_ASSERTION]: mit itemId muss gelten
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/Contracts/validator/test/reminder-stufenplan.test.ts:123:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

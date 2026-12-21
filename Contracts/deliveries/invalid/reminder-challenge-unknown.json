@@ -1,0 +1,57 @@
+{
+  "description": "Ziel Stufenplan mit Kennung, die weder im Bestand noch in der Lieferung als Stufenplan vorkommt.",
+  "context": {
+    "knownPrograms": [
+      "builtin.tabata"
+    ],
+    "knownTrackers": [
+      "claude.wasser-n5r7t2"
+    ],
+    "knownChallenges": [
+      "claude.bewusst-essen-w4k8s1"
+    ]
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/3",
+    "deliveryId": "7e2b4d6f-1a3c-4e5d-9f7b-2c4e6a8b0d33",
+    "source": "claude",
+    "createdAt": "2026-12-21T10:00:00Z",
+    "why": "Erinnerung ohne passenden Stufenplan.",
+    "items": [
+      {
+        "kind": "reminder",
+        "itemId": "claude.erinnerung-probe",
+        "revision": 1,
+        "title": "Fensterblick",
+        "message": "Ein Blick aus dem Fenster wartet auf dich.",
+        "time": "17:30",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "challenge",
+          "itemId": "claude.gibt-es-nicht"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "code": "TARGET_UNKNOWN",
+        "path": "/items/0/target/itemId"
+      }
+    ],
+    "reason": "Dieser Stufenplan ist nicht bekannt.",
+    "remedy": "Kennung prüfen oder zuerst den Stufenplan liefern.",
+    "schemaRejects": false
+  }
+}

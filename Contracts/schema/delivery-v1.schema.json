@@ -865,7 +865,8 @@
             "workout",
             "breath",
             "noalc",
-            "card"
+            "card",
+            "challenge"
           ]
         }
       },
@@ -988,6 +989,28 @@
             "required": [
               "itemId"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "challenge"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "itemId"
+            ],
+            "properties": {
+              "type": {},
+              "itemId": {
+                "type": "string",
+                "pattern": "^(builtin|own|claude)\\.[a-z0-9][a-z0-9-]{1,62}$"
+              }
+            }
           }
         }
       ]

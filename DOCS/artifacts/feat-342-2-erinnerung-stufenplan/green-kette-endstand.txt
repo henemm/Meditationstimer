@@ -1,0 +1,7 @@
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 805644 KB, unter Grenze (1048576 KB)
+Kettenprobe: KettenprobeErinnerungenUITests/ gegen http://127.0.0.1:58419, höchstens 90 Minuten, Stand: 018d6673
+Executed 9 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 940 MB → 24 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-erinnerungen-*.log

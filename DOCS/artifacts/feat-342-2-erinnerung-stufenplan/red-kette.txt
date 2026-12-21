@@ -1,0 +1,9 @@
+=== testAC342_20_ErinnerungAufStufenplanKommtMitFassung3An
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:343: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC342_20_ErinnerungAufStufenplanKommtMitFassung3An] : XCTAsser
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+=== testAC342_21_AeltereAppBekommtErinnerungAufStufenplanNicht
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:343: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC342_21_AeltereAppBekommtErinnerungAufStufenplanNicht] : XCTA
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+Ergebnis: NICHT BESTANDEN
+FERTIG

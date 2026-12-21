@@ -1309,4 +1309,176 @@ final class ReminderLieferungUITests: XCTestCase {
         XCTAssertTrue(sofort.lookback, "mit Ziel: Rueckblick (reminder.editor.lookback) fehlt")
         XCTAssertTrue(sofort.hint, "mit Ziel: Hinweis (reminder.editor.lookbackHint) fehlt")
     }
+
+    // MARK: - #342 Runde 342-2: Stufenplan als Ziel (Fassung 3), AC-1 Lieferprobe
+
+    private let zielStufenplan = "vertrag/reminder-wirkung-ziel-stufenplan.json"
+
+    private func tagText(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+
+    /// Die Paar-Datei mit Startdatum des Plans relativ zu heute (geplant wird mit der echten Uhr); sonst unveraendert.
+    private func stufenplanLieferung(startInTagen: Int, time: String? = nil) throws -> (delivery: Json, tage: [Date]) {
+        var delivery = try file(zielStufenplan)
+        let start = cal.date(byAdding: .day, value: startInTagen, to: cal.startOfDay(for: Date()))!
+        var anzahl = 0
+        delivery["items"] = items(delivery).map { item -> Json in
+            var item = item
+            if item["kind"] as? String == "challenge" {
+                item["startDate"] = tagText(start)
+                anzahl = ((item["stages"] as? [Json]) ?? []).reduce(0) { $0 + (($1["days"] as? Int) ?? 0) }
+            }
+            if item["kind"] as? String == "reminder", let time { item["time"] = time }
+            return item
+        }
+        XCTAssertGreaterThan(anzahl, 0, "Aufbau: Plan ohne Tage")
+        return (delivery, (0..<anzahl).map { cal.date(byAdding: .day, value: $0, to: start)! })
+    }
+
+    /// Verhalten (#342 AC-1, Lieferprobe zuerst): Ein neuer Stufenplan ab morgen und eine Erinnerung darauf kommen in einer
+    /// Lieferung; die Erinnerung steht in der Liste und ist genau an jedem Plantag einmal geplant, mit dem Plan als Ziel.
+    func testErinnerungAufStufenplanIstAnJedemPlantagGeplant() throws {
+        let (delivery, tage) = try stufenplanLieferung(startInTagen: 1)
+        let r = try info(delivery)
+        launch(delivery: deliveryString(delivery), diag: true, resetStore: true)
+        openSmartRemindersDiag()
+        let planned = waitForDiag("Erinnerung auf Stufenplan \(r.itemId) angenommen, je Plantag eine Mitteilung") {
+            $0.filter { $0.itemId == r.itemId }.count == tage.count
+        }.filter { $0.itemId == r.itemId }
+        XCTAssertEqual(planned.compactMap(\.next).map(tagText).sorted(), tage.map(tagText), "Plantage: \(planned)")
+        XCTAssertTrue(planned.allSatisfy { $0.time == r.time && $0.text == r.message }, "Zeit/Text: \(planned)")
+        XCTAssertTrue(planned.allSatisfy { $0.target == "challenge:\(r.targetItemId)" }, "Ziel: \(planned)")
+        let row = element("reminder.row.\(r.itemId)")
+        for _ in 0..<6 where !row.waitForExistence(timeout: 3) { app.swipeUp() }
+        XCTAssertTrue(row.exists, "Zeile reminder.row.\(r.itemId) fehlt in der Liste")
+    }
+
+    // MARK: - #342 Runde 342-2: AC-2 Antippen, AC-3 Entfallen nach Eintrag, AC-19 Editor
+
+    /// Liefert die Erinnerung auf einen Plan, der heute beginnt (die Plan-Karte steht unter "Heute"), und gibt das geplante Ziel
+    /// aus der Diagnose zurueck; die App ist danach beendet, der Speicher bleibt auf der Platte.
+    private func stufenplanGeplantesZiel() throws -> (r: ReminderInfo, ziel: String) {
+        let (delivery, _) = try stufenplanLieferung(startInTagen: 0)
+        let r = try info(delivery)
+        let ziel = try deliverAndPlannedTapTarget(delivery, r, "Stufenplan")
+        XCTAssertEqual(ziel, tapTarget(r), "Aufbau: geplantes Ziel ist der Plan")
+        return (r, ziel)
+    }
+
+    /// Reiter "Heute" ist gewaehlt, der Plan traegt als einziger den Rahmen (ohne Vorsatz card-), nichts ist gestartet.
+    private func assertPlanGerahmt(_ r: ReminderInfo, _ what: String) {
+        assertSelectedTab(2, "\(what): Reiter Heute (Index 2) erwartet")
+        assertOnlyHighlighted(r.targetItemId, row: element("challengeCard_\(r.targetItemId)"), what)
+    }
+
+    /// Verhalten (#342 AC-2, Kaltstart): Antippen der Mitteilung eines Stufenplans oeffnet "Heute"; die Plan-Karte ist gerahmt,
+    /// nichts startet.
+    func testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen() throws {
+        let (r, ziel) = try stufenplanGeplantesZiel()
+        launch(target: ziel, diskStore: true)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        assertPlanGerahmt(r, "Kaltstart")
+    }
+
+    /// Verhalten (#342 AC-2, laufende App): Das Antippen nach dem Start (UITEST_REMINDER_DELAY) bringt dasselbe Ergebnis.
+    func testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen() throws {
+        let (r, ziel) = try stufenplanGeplantesZiel()
+        launch(target: ziel, delay: 3, diskStore: true)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        assertPlanGerahmt(r, "Warmstart")
+    }
+
+    /// Zurueck zu den Reitern (ohne Neustart), dann Reiter `index`.
+    private func zumReiter(_ index: Int) {
+        let tabs = app.tabBars.firstMatch
+        for _ in 0..<4 where !tabs.isHittable {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            if back.exists && back.isHittable { back.tap() } else { app.swipeDown() }
+            _ = tabs.waitForExistence(timeout: 2)
+        }
+        XCTAssertTrue(tabs.isHittable, "Reiter-Leiste nicht erreichbar")
+        app.tabBars.buttons.element(boundBy: index).tap()
+    }
+
+    /// Schliesst den Impuls des heutigen Plantags ab: Karte `challengeCard_<id>`, `challengeCompleteButton`, Blatt `challengeSheetConfirm`.
+    private func schliesseTagesimpulsAb(_ planId: String) {
+        let karte = element("challengeCard_\(planId)")
+        XCTAssertTrue(karte.waitForExistence(timeout: 30), "Plan-Karte challengeCard_\(planId) fehlt unter Heute")
+        let knopf = karte.descendants(matching: .any).matching(identifier: "challengeCompleteButton").firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "challengeCompleteButton fehlt: heute ist kein Impuls offen")
+        for _ in 0..<6 where !knopf.isHittable { app.swipeUp() }
+        knopf.tap()
+        let bestaetigen = element("challengeSheetConfirm")
+        if !bestaetigen.waitForExistence(timeout: 10) {
+            app.dismissHealthSheetIfAny()
+            if knopf.exists && knopf.isHittable { knopf.tap() }
+        }
+        XCTAssertTrue(bestaetigen.waitForExistence(timeout: 10), "Blatt challengeSheetConfirm oeffnet nicht")
+        bestaetigen.tap()
+        XCTAssertTrue(karte.descendants(matching: .any).matching(identifier: "challengeDoneState").firstMatch
+            .waitForExistence(timeout: 15), "Tag ist nicht als erledigt markiert (challengeDoneState)")
+    }
+
+    /// Verhalten (#342 AC-3): Plan ab heute, Erinnerung spaeter am Tag. Vorher ist heute geplant. Ist der Tagesimpuls in der App
+    /// abgeschlossen, ist ohne Neustart fuer heute keine Mitteilung mehr geplant; die Plantage danach bleiben.
+    func testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben() throws {
+        let now = Date()
+        let soon = now.addingTimeInterval(30 * 60)
+        try XCTSkipUnless(cal.isDate(soon, inSameDayAs: now), "Kurz vor Mitternacht: die Uhrzeit liegt nicht mehr heute")
+        let c = cal.dateComponents([.hour, .minute], from: soon)
+        let time = String(format: "%02d:%02d", c.hour ?? 0, c.minute ?? 0)
+        let (delivery, tage) = try stufenplanLieferung(startInTagen: 0, time: time)
+        let r = try info(delivery)
+        XCTAssertEqual(r.time, time, "Aufbau: Uhrzeit gesetzt")
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: true, resetStore: true)
+        openSmartRemindersDiag()
+        let heute = tagText(cal.startOfDay(for: now))
+        let vorher = waitForDiag("Vorher: je Plantag eine Mitteilung fuer \(r.itemId), auch heute") {
+            $0.filter { $0.itemId == r.itemId }.count == tage.count
+        }.filter { $0.itemId == r.itemId }
+        XCTAssertTrue(vorher.compactMap(\.next).map(tagText).contains(heute), "Aufbau: heute war nicht geplant: \(vorher)")
+
+        zumReiter(2)
+        schliesseTagesimpulsAb(r.targetItemId)
+        zumReiter(0)
+        openSmartRemindersDiag()
+        let folge = tage.dropFirst().map(tagText)
+        let nachher = waitForDiag("Nachher (ohne Neustart): nichts mehr fuer heute, die uebrigen Plantage bleiben") {
+            let mine = $0.filter { $0.itemId == r.itemId }
+            return mine.count == folge.count && !mine.compactMap(\.next).map(self.tagText).contains(heute)
+        }.filter { $0.itemId == r.itemId }
+        XCTAssertEqual(nachher.compactMap(\.next).map(tagText).sorted(), Array(folge), "Folgetage: \(nachher)")
+    }
+
+    /// Verhalten (#342 AC-19): Im Editor der Plan-Erinnerung fehlen Rueckblick und Hinweis; nach dem Umstellen auf Workout
+    /// sind beide da (Fehlen und Erscheinen im selben Test, damit das Fehlen nicht bei nie vorhandenen Kennungen gruen ist).
+    func testEditorStufenplanOhneRueckblickErstNachArtwechsel() throws {
+        let (delivery, tage) = try stufenplanLieferung(startInTagen: 1)
+        let r = try info(delivery)
+        launch(delivery: deliveryString(delivery), diag: true, resetStore: true)
+        openSmartRemindersDiag()
+        waitForDiag("Aufbau: Plan-Erinnerung \(r.itemId) geplant") { $0.filter { $0.itemId == r.itemId }.count == tage.count }
+        openEditorOf(r.itemId)
+
+        let vorher = rueckblickBisWochentage()
+        XCTAssertFalse(vorher.lookback, "Ziel Stufenplan: kein Rueckblick (reminder.editor.lookback)")
+        XCTAssertFalse(vorher.hint, "Ziel Stufenplan: kein Hinweis (reminder.editor.lookbackHint)")
+
+        let picker = zumPickerZurueck()
+        XCTAssertTrue(picker.isHittable, "Picker reminder.editor.activity nicht antippbar")
+        picker.tap()
+        let workout = element("reminder.editor.activity.workout")
+        XCTAssertTrue(workout.waitForExistence(timeout: 5), "Auswahl Workout fehlt")
+        workout.tap()
+
+        XCTAssertTrue(picker.waitForExistence(timeout: 5), "Editor nach der Auswahl nicht zurueck")
+        let nachher = rueckblickBisWochentage()
+        XCTAssertTrue(nachher.lookback, "nach Umstellen auf Workout: Rueckblick fehlt")
+        XCTAssertTrue(nachher.hint, "nach Umstellen auf Workout: Hinweis fehlt")
+    }
 }

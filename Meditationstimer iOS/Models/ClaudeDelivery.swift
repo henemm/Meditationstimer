@@ -365,11 +365,11 @@ struct ClaudeDelivery: Equatable {
                               target: target)
     }
 
-    /// #178: `itemId` zeigt auf genau einen Inhalt: meditation/breath -> Atem-Preset, workout -> Programm, card -> Karte.
+    /// #178: `itemId` zeigt auf genau einen Inhalt: meditation/breath -> Atem-Preset, workout -> Programm, card -> Karte, challenge -> Stufenplan (#342).
     /// Zusammen mit `breathId`/`programId` (Doppelangabe) nicht lesbar.
     private static func readReminderTarget(_ t: [String: Any]) throws(ClaudeDeliveryError) -> ClaudeReminder.Target {
         let type = try Field.string(t, "type")
-        if t["itemId"] != nil, ["meditation", "breath", "workout", "card"].contains(type) {
+        if t["itemId"] != nil, ["meditation", "breath", "workout", "card", "challenge"].contains(type) {
             guard t["breathId"] == nil, t["programId"] == nil else { throw cannotRead("Das Ziel der Erinnerung ist doppelt angegeben.") }
             let id = try Field.string(t, "itemId")
             return ClaudeReminder.Target(type: type == "meditation" ? "breath" : type, targetId: id)

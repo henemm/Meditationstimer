@@ -562,9 +562,9 @@ struct ReminderEditorView: View {
         }
     }
 
-    /// #342: Eine ungekoppelte Claude-Erinnerung hat keinen Rueckblick, solange die Art nicht umgestellt ist.
+    /// #342: Ungekoppelt oder mit Stufenplan als Ziel: kein Rueckblick, solange die Art nicht umgestellt ist.
     private var showsLookback: Bool {
-        !(reminder?.isUncoupled == true && selectedSource == .activity(.mindfulness))
+        !((reminder?.isUncoupled == true || reminder?.target?.isChallenge == true) && selectedSource == .activity(.mindfulness))
     }
 
     private func saveReminder() {

@@ -100,12 +100,30 @@ public final class SmartReminderEngine {
                 #endif
             }
         }
+        observeSaves(notificationCenter)
         logger.info("📊 State after load: \(self.reminders.count) reminders, \(self.cancelled.count) cancelled, isPaused: \(self.isPaused)")
         #if os(iOS)
         // Initial scheduling beim App-Start
         scheduleNotifications()
         #endif
         logger.info("✅ SmartReminderEngine initialization complete")
+    }
+
+    /// #342: Nach jedem Speichern der Gewohnheiten neu planen, solange eine Erinnerung auf einen Stufenplan zeigt (Tag erledigt).
+    /// Die Meldung kommt im Thread des Speicherns: auf den Hauptthread wechseln, dort liest die Planung mit eigenem Kontext.
+    private func observeSaves(_ center: NotificationCenter) {
+        #if os(iOS)
+        let live = contextProvider == nil
+        center.addObserver(forName: ModelContext.didSave, object: nil, queue: nil) { [weak self] note in
+            // Mit eingespeistem Planungsstand (Tests) gibt es keinen eigenen Container zum Vergleichen.
+            if live, (note.object as? ModelContext)?.container !== Meditationstimer_iOSApp.sharedModelContainer { return }
+            let replan = { [weak self] in
+                guard let self, self.reminders.contains(where: { $0.target?.isChallenge == true }) else { return }
+                self.scheduleNotifications()
+            }
+            if Thread.isMainThread { replan() } else { DispatchQueue.main.async(execute: replan) }
+        }
+        #endif
     }
 
     // MARK: - Persistence
@@ -455,9 +473,9 @@ public final class SmartReminderEngine {
         cleanupExpiredCancellations()
 
         // 2. #178/#238: Planung synchron (Ziel geloescht: keine; heute erledigt/storniert vor der Ausloesung: Folgewoche)
-        var context = contextProvider?() ?? Self.liveContext(defaults: defaults)
-        context.cancelled = cancelled
         let now = nowProvider()
+        var context = contextProvider?() ?? Self.liveContext(defaults: defaults, now: now)
+        context.cancelled = cancelled
         lastPlannedRequests = Self.plannedRequests(reminders, context: context, now: now, calendar: .current)
         // #243: Einmal-Anfragen werden zur Leiter der Folgewochen (Budget 60)
         // #246: Kappung auf 60 (Systemgrenze 64); `lastPlannedRequests` bleibt ungekappt
@@ -588,6 +606,14 @@ struct ReminderPlanContext {
     var smartRemindersEnabled: Bool = true
     /// #238: Stornos des Alt-Pfads (`cancelMatching*`); `cancelledUntil > now` gilt wie erledigt.
     var cancelled: [CancelledNotification] = []
+    /// #342: laufende Stufenplaene samt erledigten Tagen; fehlt ein Plan (unbekannt, beendet), gibt es keine Mitteilung.
+    var challenges: [ReminderPlanChallenge] = []
+}
+
+/// #342: Ein Stufenplan fuer die Planung; `fulfilledDays` = Tagesbeginn der Tage mit Eintrag oder erreichtem Ziel.
+struct ReminderPlanChallenge {
+    let plan: ClaudeStoredChallenge
+    let fulfilledDays: Set<Date>
 }
 
 /// Eine geplante Mitteilungsanfrage, je Erinnerung und Wochentag eine.
@@ -605,13 +631,15 @@ struct PlannedReminderRequest: Equatable {
     var oneShotDate: Date? = nil
     /// #243: 1 = Anfrage aus `plannedRequests`, k >= 2 = Leiterstufe (Woche k derselben Einmal-Anfrage).
     var week: Int = 1
+    /// #342: Einmal-Anfrage mit festem Ende (Plantag); `week` zaehlt dann je Wochentag, die Leiter verlaengert sie nicht.
+    var fixedEnd: Bool = false
 }
 
 extension SmartReminderEngine {
-    /// Kennung des Inhalts, auf den die Erinnerung zeigt (Preset, Programm, Karte); nil bei Zielen ohne Kennung.
+    /// Kennung des Inhalts, auf den die Erinnerung zeigt (Preset, Programm, Karte, Stufenplan); nil bei Zielen ohne Kennung.
     static func targetItemId(_ reminder: SmartReminder) -> String? {
         switch reminder.target {
-        case .breath(let id), .card(let id): return id
+        case .breath(let id), .card(let id), .challenge(let id): return id
         case .workout(let id): return id
         default: return nil
         }
@@ -624,6 +652,7 @@ extension SmartReminderEngine {
                                 now: Date, calendar: Calendar) -> [PlannedReminderRequest] {
         let today = calendar.component(.weekday, from: now)
         return remindersToSchedule(reminders, smartRemindersEnabled: context.smartRemindersEnabled).flatMap { r in
+            if case .challenge(let id) = r.target { return challengeRequests(r, planId: id, context: context, now: now, calendar: calendar) }
             if let id = targetItemId(r), let known = context.knownItemIds, !known.contains(id) { return [PlannedReminderRequest]() }
             let done = isDoneToday(r, context: context, now: now, calendar: calendar)
             let stopped = Dictionary(context.cancelled.filter { $0.reminderID == r.id && $0.cancelledUntil > now }
@@ -644,16 +673,57 @@ extension SmartReminderEngine {
         }
     }
 
+    /// #342: je bevorstehendem Plantag am gewaehlten Wochentag eine Einmal-Anfrage; erledigte Tage und Plaene ohne Rahmen: keine.
+    private static func challengeRequests(_ r: SmartReminder, planId: String, context: ReminderPlanContext,
+                                          now: Date, calendar: Calendar) -> [PlannedReminderRequest] {
+        guard let entry = context.challenges.first(where: { $0.plan.claude.itemId == planId }),
+              let progress = ChallengeProgress.compute(startDate: entry.plan.startDate, days: entry.plan.days, impulseCount: 0,
+                                                       entryDays: [], today: now, calendar: calendar),
+              !progress.isFinished else { return [] }
+        let time = calendar.dateComponents([.hour, .minute], from: r.triggerTime)
+        var weeks: [Weekday: Int] = [:]
+        return (0..<progress.totalDays).compactMap { offset in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: progress.startDay),
+                  let weekday = r.selectedDays.first(where: { $0.calendarWeekday == calendar.component(.weekday, from: day) }),
+                  !entry.fulfilledDays.contains(calendar.startOfDay(for: day)),
+                  let date = calendar.date(bySettingHour: time.hour ?? 0, minute: time.minute ?? 0, second: 0, of: day),
+                  date > now else { return nil }
+            weeks[weekday, default: 0] += 1
+            return PlannedReminderRequest(reminderId: r.id, reminderItemId: r.claude?.itemId, weekday: weekday,
+                                          hour: time.hour ?? 0, minute: time.minute ?? 0, title: r.title, body: r.message,
+                                          target: r.target?.userInfo, cancelledToday: false, oneShotDate: date,
+                                          week: weeks[weekday] ?? 1, fixedEnd: true)
+        }
+    }
+
+    /// #342 (rein): erledigte Tage je Plan: Eintrag im versteckten Tracker des Plans oder Ziel erreicht (Minuten laut Tagebuch
+    /// der App, Ziel-Gewohnheit gelungen), wie die Plan-Karte unter "Heute".
+    static func planChallenges(_ plans: [ClaudeStoredChallenge], diary: [SessionDiaryEntry], trackers: [Tracker],
+                               now: Date, calendar: Calendar) -> [ReminderPlanChallenge] {
+        guard !plans.isEmpty else { return [] }
+        let minutes = HabitSourceLoader.diarySeconds(diary, today: now, calendar: calendar).mapValues {
+            ChallengeSource.DayMinutes(meditation: ChallengeSource.wholeMinutes(Double($0.meditation) / 60),
+                                       workout: ChallengeSource.wholeMinutes(Double($0.workout) / 60))
+        }
+        return plans.map { plan in
+            let entries = trackers.filter { $0.challengeItemId == plan.claude.itemId }.flatMap(\.logs)
+                .map { calendar.startOfDay(for: $0.timestamp) }
+            let reached = HabitSourceLoader.fulfilledDays(plan, minutes: minutes, trackers: trackers, today: now, calendar: calendar)
+            return ReminderPlanChallenge(plan: plan, fulfilledDays: reached.union(entries))
+        }
+    }
+
     /// Kennung der Mitteilung, fuer wiederholende und Einmal-Anfrage gleich (#238); Leiterstufe k >= 2 mit `-w<k>` (#243).
     static func notificationIdentifier(reminderId: UUID, weekday: Weekday, week: Int = 1) -> String {
         "activity-reminder-\(reminderId.uuidString)-\(weekday.rawValue)" + (week >= 2 ? "-w\(week)" : "")
     }
 
     /// #243 (rein): Leiter der Einmal-Anfragen. R = wiederholende, n = Einmal-Anfragen; K = clamp((budget - R) / n, 1, maxWeeks).
+    /// #342: Anfragen mit festem Ende zaehlen zu R (vom Budget ab) und werden nicht verlaengert.
     /// Ausgabe: `planned` unveraendert (Woche 1), dann Woche 2, 3, ... bis K, je in der Reihenfolge der Einmal-Anfragen.
     static func expandedRequests(_ planned: [PlannedReminderRequest], now: Date, calendar: Calendar,
                                  budget: Int = 60, maxWeeks: Int = 52) -> [PlannedReminderRequest] {
-        let shots = planned.filter { $0.oneShotDate != nil }
+        let shots = planned.filter { $0.oneShotDate != nil && !$0.fixedEnd }
         guard !shots.isEmpty else { return planned }
         let repeating = planned.count - shots.count
         let k = max(1, min((budget - repeating) / shots.count, maxWeeks))
@@ -707,13 +777,26 @@ extension SmartReminderEngine {
     }
 
     /// Stand fuer die Planung aus Ablage (Tagebuch, Listen) und Gewohnheiten (Karten von Claude).
-    static func liveContext(defaults: UserDefaults = .standard) -> ReminderPlanContext {
+    static func liveContext(defaults: UserDefaults = .standard, now: Date = Date()) -> ReminderPlanContext {
         let ids = ReminderRouting.ids(sets: ClaudeStore.loadSets(from: defaults).list,
                                       presets: ClaudeStore.loadPresets(from: defaults).list)
         let cards = cardEntries()
-        return ReminderPlanContext(diary: SessionDiary(defaults: defaults).entries(), cardEntries: cards,
+        let diary = SessionDiary(defaults: defaults).entries()
+        let plans = ClaudeStore.loadChallenges(from: defaults)
+        let challenges = plans.isEmpty ? [] : withTrackers {
+            planChallenges(plans, diary: diary, trackers: $0, now: now, calendar: .current)
+        }
+        return ReminderPlanContext(diary: diary, cardEntries: cards,
                                    knownItemIds: Set(ids.programIds + ids.breathIds + cards.keys),
-                                   smartRemindersEnabled: defaults.bool(forKey: "smartRemindersEnabled"))
+                                   smartRemindersEnabled: defaults.bool(forKey: "smartRemindersEnabled"),
+                                   challenges: challenges)
+    }
+
+    /// Alle Gewohnheiten aus einem eigenen Kontext (jeder Thread), der bis zum Ende von `read` lebt; nicht lesbar = leer.
+    private static func withTrackers<T>(_ read: ([Tracker]) -> T) -> T {
+        guard let container = Meditationstimer_iOSApp.sharedModelContainer else { return read([]) }
+        let context = ModelContext(container)
+        return withExtendedLifetime(context) { read((try? context.fetch(FetchDescriptor<Tracker>())) ?? []) }
     }
 
     /// Karten-Gewohnheiten von Claude: itemId -> Zeitpunkte ihrer Eintraege (eigener Kontext, jeder Thread).

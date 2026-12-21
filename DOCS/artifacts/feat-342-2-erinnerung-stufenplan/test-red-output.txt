@@ -1,0 +1,62 @@
+RED #342 Runde 342-2
+
+== red-ui-ac1
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant] : XCTAssertTrue failed - Erinnerung auf Stufenplan claude.wirkungsprobe-stufenplan angenommen, je Plantag eine Mitteilung; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' failed (97.300 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant] : XCTAssertTrue failed - Erinnerung auf Stufenplan claude.wirkungsprobe-stufenplan angenommen, je Plantag eine Mitteilung; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' failed (93.845 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant] : XCTAssertTrue failed - Erinnerung auf Stufenplan claude.wirkungsprobe-stufenplan angenommen, je Plantag eine Mitteilung; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' failed (93.503 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant] : XCTAssertTrue failed - Erinnerung auf Stufenplan claude.wirkungsprobe-stufenplan angenommen, je Plantag eine Mitteilung; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' failed (97.300 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant] : XCTAssertTrue failed - Erinnerung auf Stufenplan claude.wirkungsprobe-stufenplan angenommen, je Plantag eine Mitteilung; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' failed (93.845 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant] : XCTAssertTrue failed - Erinnerung auf Stufenplan claude.wirkungsprobe-stufenplan angenommen, je Plantag eine Mitteilung; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' failed (93.503 seconds).
+== red-ui
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen]' failed (96.117 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen]' failed (96.117 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen]' failed (95.349 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen] : XCTAssertTrue failed - Stufenplan: gelieferte Erinnerung claude.wirkungsprobe-stufenplan angenommen und geplant; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen]' failed (95.349 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben] : XCTAssertTrue failed - Vorher: je Plantag eine Mitteilung fuer claude.wirkungsprobe-stufenplan, auch heute; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben]' failed (96.153 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben] : XCTAssertTrue failed - Vorher: je Plantag eine Mitteilung fuer claude.wirkungsprobe-stufenplan, auch heute; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben]' failed (96.153 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel] : XCTAssertTrue failed - Aufbau: Plan-Erinnerung claude.wirkungsprobe-stufenplan geplant; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel]' failed (97.152 seconds).
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel] : XCTAssertTrue failed - Aufbau: Plan-Erinnerung claude.wirkungsprobe-stufenplan geplant; Diagnose: []
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel]' failed (97.152 seconds).
+== red-kette
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:343: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC342_20_ErinnerungAufStufenplanKommtMitFassung3An] : XCTAsser
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-2-erinnerung-stufenplan/LeanHealthTimerUITests/KettenprobeErinnerungenUITests.swift:343: error: -[LeanHealthTimerUITests.KettenprobeErinnerungenUITests testAC342_21_AeltereAppBekommtErinnerungAufStufenplanNicht] : XCTA
+Executed 1 tests, 0 übersprungen, 1 fehlgeschlagen; TEST SUCCEEDED: nein; Code=64: nein
+== red-validator
+ℹ tests 14
+ℹ pass 1
+ℹ fail 13
+== red-server
+ℹ tests 19
+ℹ pass 1
+ℹ fail 18
+== red-unit (Übersetzungsfehler, neue Schnittstellen fehlen)
+ReminderStufenplanTests.swift:129:39: error: type 'ReminderTarget?' has no member 'challenge'
+ReminderStufenplanTests.swift:143:56: error: type 'ReminderTarget?' has no member 'challenge'
+ReminderStufenplanTests.swift:160:48: error: type 'ReminderTarget?' has no member 'challenge'
+ReminderStufenplanTests.swift:161:39: error: type 'ReminderTarget' has no member 'challenge'
+ReminderStufenplanTests.swift:174:77: error: cannot convert value of type '_' to expected argument type 'Bool'
+ReminderStufenplanTests.swift:174:77: error: value of type 'PlannedReminderRequest' has no member 'fixedEnd'
+ReminderStufenplanTests.swift:234:93: error: cannot find type 'ReminderPlanChallenge' in scope
+ReminderStufenplanTests.swift:235:29: error: type 'SmartReminderEngine' has no member 'planChallenges'
+ReminderStufenplanTests.swift:240:11: error: value of type 'ReminderPlanContext' has no member 'challenges'
+ReminderStufenplanTests.swift:305:45: error: value of type 'PlannedReminderRequest' has no member 'fixedEnd'
+ReminderStufenplanTests.swift:310:46: error: value of type 'PlannedReminderRequest' has no member 'fixedEnd'
+ReminderStufenplanTests.swift:317:44: error: value of type 'PlannedReminderRequest' has no member 'fixedEnd'
+ReminderStufenplanTests.swift:318:51: error: cannot infer key path type from context; consider explicitly specifying a root type
+ReminderStufenplanTests.swift:67:29: error: type 'ReminderTarget' has no member 'challenge'
+ReminderStufenplanTests.swift:75:22: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+ReminderStufenplanTests.swift:75:37: error: cannot find 'ReminderPlanChallenge' in scope

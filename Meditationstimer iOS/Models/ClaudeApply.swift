@@ -279,7 +279,7 @@ func applyWithdrawal(_ w: ClaudeWithdrawal, to state: inout ClaudeApplyState, la
 
 private let reminderWeekdays = Dictionary(uniqueKeysWithValues: Weekday.allCases.map { ($0.rawValue, $0) })
 
-/// R5: Kennung des Ziels muss auf Programm, Atemuebung bzw. Karte (Zustand oder Lieferung) zeigen; `nil` = unbekannt.
+/// R5: Kennung des Ziels muss auf Programm, Atemuebung, Karte bzw. Stufenplan (Zustand oder Lieferung) zeigen; `nil` = unbekannt.
 private func resolveReminderTarget(_ t: ClaudeReminder.Target, delivery d: ClaudeDelivery,
                                    state: ClaudeApplyState) -> ReminderTarget? {
     switch t.type {
@@ -295,6 +295,11 @@ private func resolveReminderTarget(_ t: ClaudeReminder.Target, delivery d: Claud
         let known = state.trackers.contains { $0.itemId == id && $0.hasCard == true }
             || d.items.contains { if case .tracker(let c) = $0 { return c.itemId == id && c.card != nil } else { return false } }
         return known ? .card(itemId: id) : nil
+    case "challenge":   // #342: laufender Stufenplan im Bestand oder aus dieser Lieferung (gleich an welcher Stelle)
+        guard let id = t.targetId else { return nil }
+        let known = state.challenges.contains { $0.claude.itemId == id }
+            || d.items.contains { if case .challenge(let c) = $0 { return c.itemId == id } else { return false } }
+        return known ? .challenge(itemId: id) : nil
     default:
         guard let id = t.targetId else { return nil }
         let known = state.presets.contains { SessionDiary.programId(claudeItemId: $0.claude?.itemId, uuid: $0.id) == id }
@@ -328,7 +333,7 @@ func applyReminder(_ r: ClaudeReminder, from d: ClaudeDelivery, to state: inout 
     switch target ?? nil {
     case .workout: type = .workout
     case .noalc: type = .noalc
-    case .meditation, .breath, .card, nil: type = .mindfulness
+    case .meditation, .breath, .card, .challenge, nil: type = .mindfulness
     }
     var reminder = SmartReminder(id: index.map { state.reminders[$0].id } ?? UUID(), title: r.title, message: r.message,
                                  hoursInactive: r.lookbackHours ?? 12,

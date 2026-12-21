@@ -1,0 +1,20 @@
+## testErinnerungAufStufenplanIstAnJedemPlantagGeplant exit 0
+  ✅ ALLE TESTS BESTANDEN
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungAufStufenplanIstAnJedemPlantagGeplant]' passed (87.097 seconds).
+## testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen exit 0
+  ✅ ALLE TESTS BESTANDEN
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanKaltstartOeffnetHeuteMitRahmen]' passed (107.178 seconds).
+## testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen exit 0
+  ✅ ALLE TESTS BESTANDEN
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testAntippenStufenplanWarmstartOeffnetHeuteMitRahmen]' passed (105.714 seconds).
+## testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben exit 0
+  ✅ ALLE TESTS BESTANDEN
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErledigterPlantagEntfaelltOhneNeustartFolgetageBleiben]' passed (107.803 seconds).
+## testEditorStufenplanOhneRueckblickErstNachArtwechsel exit 0
+  ✅ ALLE TESTS BESTANDEN
+** TEST SUCCEEDED **
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testEditorStufenplanOhneRueckblickErstNachArtwechsel]' passed (95.185 seconds).

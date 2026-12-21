@@ -291,9 +291,10 @@ final class KettenprobePaareUITests: KettenprobeUITestCase {
         let alle = try gruppen(.erinnerungen)
         for (i, gruppe) in alle.enumerated() {
             if i > 0 { try neuesKonto() }
-            try anmelden()
+            // Erinnerung ohne Ziel und Erinnerung auf einen Stufenplan gibt es nur in Fassung 3 (#342).
+            try anmelden(fassungen: "1,2,3")
             let erinnerungen = try liefereErinnerungen(gruppe)
-            try holeAb(alle: erinnerungen.flatMap { [$0.inhalt!, $0.bestellung] })
+            try holeAb(alle: erinnerungen.flatMap { [$0.inhalt, $0.bestellung].compactMap { $0 } }, fassungen: "1,2,3")
             oeffneAnmeldungen()
             for e in erinnerungen { try pruefeAnmeldung(e, "nach dem Abholen") }
             for e in erinnerungen {

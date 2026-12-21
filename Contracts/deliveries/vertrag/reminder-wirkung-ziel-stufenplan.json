@@ -1,0 +1,104 @@
+{
+  "description": "Wirkung Ziel: Stufenplan Fensterblick. Paar input/delivery (#342).",
+  "formatVersion": 2,
+  "step": "S10b",
+  "area": "habits",
+  "tool": "reminder_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "title": "Fensterblick",
+    "message": "Ein Blick aus dem Fenster wartet auf dich.",
+    "time": "17:30",
+    "weekdays": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday"
+    ],
+    "lookbackHours": 12,
+    "target": {
+      "type": "challenge",
+      "itemId": "claude.fensterblick"
+    },
+    "why": "Wirkungsprobe einer Angabe der Erinnerung (#342)."
+  },
+  "delivery": {
+    "format": "hhhaven.delivery/3",
+    "deliveryId": "7e2b4d6f-1a3c-4e5d-9f7b-2c4e6a8b0d32",
+    "source": "claude",
+    "createdAt": "2026-12-21T10:00:00Z",
+    "why": "Wirkungsprobe einer Angabe der Erinnerung (#342).",
+    "items": [
+      {
+        "kind": "challenge",
+        "itemId": "claude.fensterblick",
+        "revision": 1,
+        "title": "Fensterblick",
+        "symbol": "🪟",
+        "description": "Fünf Tage, jeden Tag ein ruhiger Blick nach draußen.",
+        "startDate": "2026-12-22",
+        "stages": [
+          {
+            "days": 5,
+            "content": {
+              "type": "impulses",
+              "impulses": [
+                {
+                  "text": "Schau eine Minute aus dem Fenster, ohne etwas zu tun.",
+                  "moment": "evening",
+                  "question": "Was ist dir aufgefallen?"
+                },
+                {
+                  "text": "Such draußen drei verschiedene Grüntöne.",
+                  "moment": "evening",
+                  "question": "Was ist dir aufgefallen?"
+                },
+                {
+                  "text": "Achte darauf, was sich draußen bewegt.",
+                  "moment": "evening",
+                  "question": "Was ist dir aufgefallen?"
+                },
+                {
+                  "text": "Schau so weit in die Ferne, wie du kannst.",
+                  "moment": "evening",
+                  "question": "Was ist dir aufgefallen?"
+                },
+                {
+                  "text": "Beobachte, wie sich das Licht verändert.",
+                  "moment": "evening",
+                  "question": "Was ist dir aufgefallen?"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "reminder",
+        "itemId": "claude.wirkungsprobe-stufenplan",
+        "revision": 1,
+        "title": "Fensterblick",
+        "message": "Ein Blick aus dem Fenster wartet auf dich.",
+        "time": "17:30",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "lookbackHours": 12,
+        "target": {
+          "type": "challenge",
+          "itemId": "claude.fensterblick"
+        }
+      }
+    ]
+  }
+}

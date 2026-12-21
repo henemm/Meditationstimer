@@ -43,12 +43,12 @@ export function packageOf(name: unknown): Doc | undefined {
 // Bestand aus Abschrift und Lieferungen (waiting, claimed, accepted) in einer Form.
 type Known = {
   id: string; kind: Kind; revision: number; name: unknown; pkg?: Doc; at?: number;
-  source: "transcript" | "waiting" | "claimed" | "accepted"; state?: string; origin?: string; enabled?: boolean; startDate?: string;
+  source: "transcript" | "waiting" | "claimed" | "accepted"; state?: string; origin?: string; enabled?: boolean; startDate?: string; ended?: boolean;
   answerType?: string; // nur aus Lieferungen (#229): die Abschrift trägt keine Antwortart
 };
 type Snapshot = {
   entries: Known[]; rows: KnownDelivery[]; exercises: { id: string; name: string }[]; programs: string[]; breaths: string[]; trackers: string[];
-  cards: string[];
+  cards: string[]; challenges: string[];
 };
 
 const LISTS: [string, Kind][] = [["exercises", "exercise"], ["programs", "program"], ["breaths", "breath"], ["reminders", "reminder"], ["challenges", "challenge"], ["trackers", "tracker"]];
@@ -58,6 +58,7 @@ function fromTranscript(transcript: Doc | undefined): Known[] {
     id: e.id, kind, revision: e.revision ?? 1, name: e.name ?? e.title, source: "transcript", state: e.state, origin: e.origin,
     ...(e.enabled === undefined ? {} : { enabled: e.enabled }),
     ...(typeof e.startDate === "string" ? { startDate: e.startDate } : {}),
+    ...(e.ended === undefined ? {} : { ended: true }),
     ...(typeof e.packageId === "string" ? { pkg: { packageId: e.packageId, name: e.packageName ?? e.packageId.replace(/^claude\./, "") } } : {}),
   })));
 }
@@ -98,7 +99,7 @@ async function snapshot(pool: Db, owner: string): Promise<Snapshot> {
   return {
     entries, rows, exercises: knownExercises(entries, new Set(own.map((e) => e.id))),
     programs: idsOf(entries, "program"), breaths: idsOf(entries, "breath"), trackers: idsOf(entries, "tracker"),
-    cards: cardIds(transcript, rows),
+    cards: cardIds(transcript, rows), challenges: challengeIds(entries, rows),
   };
 }
 
@@ -114,6 +115,15 @@ function cardIds(transcript: Doc | undefined, rows: KnownDelivery[]): string[] {
     if (!prev || revision > prev.revision || (revision === prev.revision && card)) latest.set(i.itemId as string, { revision, card });
   }
   return [...latest].filter(([id, v]) => v.card && !withdrawn.has(id)).map(([id]) => id);
+}
+
+// #342: Stufenpläne als Ziel einer Erinnerung, aus Abschrift und Lieferungen. Beendete (`ended`) und zurückgenommene Pläne
+// (Abschrift oder Rücknahme-Lieferung) gelten als unbekannt.
+function challengeIds(entries: Known[], rows: KnownDelivery[]): string[] {
+  return idsOf(entries, "challenge").filter((id) => {
+    const group = entries.filter((e) => e.id === id);
+    return isLive(group) && !group.some((e) => e.ended) && !withdrawing(rows, group);
+  });
 }
 
 const highest = (entries: Known[]): Known => entries.reduce((a, b) => (b.revision > a.revision ? b : a));
@@ -139,8 +149,9 @@ function usesV2(value: unknown): boolean {
   return impulseKind || itemTarget || Object.entries(value).some(([key, v]) => V2_FIELDS.includes(key) || isStagePlan(key, v) || usesV2(v));
 }
 
-// #342: Fassung 3, sobald eine Erinnerung ohne Ziel (`target`) in der Lieferung steht.
-const usesV3 = (items: Doc[]): boolean => items.some((i) => i.kind === "reminder" && !("target" in i));
+// #342: Fassung 3, sobald eine Erinnerung ohne Ziel (`target`) oder mit einem Stufenplan als Ziel in der Lieferung steht.
+const usesV3 = (items: Doc[]): boolean =>
+  items.some((i) => i.kind === "reminder" && (!("target" in i) || (isRecord(i.target) && i.target.type === "challenge")));
 const formatOf = (items: Doc[]): string => (usesV3(items) ? "hhhaven.delivery/3" : usesV2(items) ? "hhhaven.delivery/2" : "hhhaven.delivery/1");
 
 function envelope(why: unknown, pkg: Doc | undefined, items: Doc[]): Doc {
@@ -158,7 +169,7 @@ const errorLine = (e: DeliveryError): string => `${e.path === "" ? "Lieferung" :
 function check(doc: Doc, snap: Snapshot, keepStartDate?: string): string | undefined {
   const { errors } = validateDelivery(doc, {
     knownExercises: snap.exercises, knownPrograms: snap.programs, knownBreaths: snap.breaths, knownTrackers: snap.trackers,
-    knownCards: snap.cards, ...(keepStartDate === undefined ? {} : { keepStartDate }),
+    knownCards: snap.cards, knownChallenges: snap.challenges, ...(keepStartDate === undefined ? {} : { keepStartDate }),
   });
   return errors.length === 0 ? undefined : `Die Lieferung wurde abgelehnt, nichts wurde gespeichert:\n${errors.map(errorLine).join("\n")}`;
 }
@@ -203,7 +214,7 @@ function activeReminders(snap: Snapshot): number {
   for (const group of groups.values()) {
     const own = group.find((e) => e.source === "transcript");
     const counts = own === undefined ? true : own.origin === "claude" && own.state === "active" && own.enabled === true;
-    if (counts && !withdrawing(snap, group)) active += 1;
+    if (counts && !withdrawing(snap.rows, group)) active += 1;
   }
   return active;
 }
@@ -291,10 +302,10 @@ const ALREADY = refuse("Rücknahme liegt schon bereit.", "Nichts weiter zu tun; 
 
 // Schon zurückgenommen oder zurückgezogen? Eine Rücknahme-Lieferung (waiting, claimed, accepted) für den Baustein oder sein Paket, die
 // nicht älter ist als der jüngste Eintrag aus einer Lieferung (die Abschrift zeigt sie vielleicht noch nicht).
-function withdrawing(snap: Snapshot, group: Known[]): boolean {
+function withdrawing(rows: KnownDelivery[], group: Known[]): boolean {
   const pkgId = group.find((e) => e.pkg !== undefined)?.pkg?.packageId;
   const newest = Math.max(-1, ...group.map((e) => e.at ?? -1));
-  return snap.rows.some((row, index) => index > newest && ((row.delivery as Doc).items as Doc[]).some((i) =>
+  return rows.some((row, index) => index > newest && ((row.delivery as Doc).items as Doc[]).some((i) =>
     i.kind === "withdrawal" && (i.itemId === group[0]!.id || (pkgId !== undefined && i.packageId === pkgId))));
 }
 
@@ -308,7 +319,7 @@ function withdrawTarget(snap: Snapshot, itemId: unknown, pkgName: unknown): Targ
     const entries = ownEntries(snap, itemId);
     if (typeof entries === "string") return entries;
     if (!isLive(entries)) return refuse("Der Baustein ist schon zurückgenommen.", "Nichts weiter zu tun.");
-    if (withdrawing(snap, entries)) return ALREADY;
+    if (withdrawing(snap.rows, entries)) return ALREADY;
     return { ids: new Set([itemId]), live: [entries], item: { kind: "withdrawal", itemId } };
   }
   const pkg = packageOf(pkgName) as Doc;
@@ -316,7 +327,7 @@ function withdrawTarget(snap: Snapshot, itemId: unknown, pkgName: unknown): Targ
   if (members.length === 0) return refuse("Unbekanntes Paket.", "Paketnamen wie bei der Lieferung angeben; Kennungen liefert catalog.");
   const groups = [...new Set(members.map((e) => e.id))].map((id) => snap.entries.filter((e) => e.id === id)).filter(isLive);
   if (groups.length === 0) return refuse("Alle Teile des Pakets sind schon zurückgenommen.", "Nichts weiter zu tun.");
-  if (groups.every((g) => withdrawing(snap, g))) return ALREADY;
+  if (groups.every((g) => withdrawing(snap.rows, g))) return ALREADY;
   return { ids: new Set(groups.map((g) => g[0]!.id)), live: groups, item: { kind: "withdrawal", packageId: pkg.packageId }, pkg };
 }
 

@@ -52,7 +52,7 @@ genommen=""; dienst_pid=""; lauf_pid=""; video_pid=""; vorlauf_pid=""; vorlauf_d
 soll_tests() {
   case "$1" in
     DurchgangUITests) echo 1 ;;
-    KettenprobeErinnerungenUITests) echo 7 ;;
+    KettenprobeErinnerungenUITests) echo 9 ;;
     KettenprobeGewohnheitenUITests) echo 9 ;;
     KettenprobeLesenUITests) echo 3 ;;
     KettenprobeLoeschenUITests) echo 3 ;;
