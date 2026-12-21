@@ -69,7 +69,7 @@ function itemIdKnown(type: string, known: TargetIds): (id: string) => boolean {
 
 function checkTarget(st: ReminderState, item: Obj, base: string, known: TargetIds): void {
   const path = ptr(base, 'target');
-  if (!has(item, 'target')) return void st.errors.push(M.missing(path));
+  if (!has(item, 'target')) return; // #342: ohne Ziel gilt kein Rückblick
   const t = item.target;
   if (!isObj(t)) return void st.errors.push(M.type(path, 'ein Objekt'));
   const typePath = ptr(path, 'type');
@@ -104,6 +104,7 @@ export function checkReminder(st: ReminderState, item: Obj, base: string): void 
   field(st, item, 'message', base, true, (v, p) => checkText(v, p, 200, true));
   field(st, item, 'time', base, true, checkTime);
   checkWeekdays(st, item, base);
-  field(st, item, 'lookbackHours', base, true, (v, p) => checkInt(v, p, 1, 24));
+  // #342: lookbackHours nur mit target Pflicht; ohne target wird es ignoriert.
+  if (has(item, 'target')) field(st, item, 'lookbackHours', base, true, (v, p) => checkInt(v, p, 1, 24));
   checkTarget(st, item, base, st.targets);
 }

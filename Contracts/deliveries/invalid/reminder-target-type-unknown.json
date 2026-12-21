@@ -29,7 +29,7 @@
         ],
         "lookbackHours": 12,
         "target": {
-          "type": "challenge"
+          "type": "stufenplan-x"
         }
       }
     ]
@@ -42,7 +42,7 @@
         "path": "/items/0/target/type"
       }
     ],
-    "reason": "challenge ist (noch) kein Ziel.",
+    "reason": "stufenplan-x ist kein Ziel.",
     "remedy": "meditation, workout, breath oder noalc; sonst wish_report.",
     "schemaRejects": true
   }

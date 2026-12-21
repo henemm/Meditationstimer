@@ -1,0 +1,2 @@
+Ergebnis: BESTANDEN
+Executed 7 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein

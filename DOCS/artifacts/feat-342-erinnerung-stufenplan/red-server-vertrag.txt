@@ -1,0 +1,176 @@
+✔ Beispieldateien: Contracts/deliveries/vertrag/ enthält mindestens neun Dateien (0.451792ms)
+✔ Beispieldateien: genau die acht Schlüssel (Paare zusätzlich delivery), Werte und Formen laut Spec (0.535583ms)
+✖ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (1.423ms)
+✔ Paar-Dateien: S9 hat drei Paare (Kraft, Wochenrückblick, Dehnen), Kraft mit Varianten, update und withdraw (0.133042ms)
+✔ Lieferproben: S1 bis S11 je genau einmal, mehrere Dateien eines Schritts nur als Paare mit delivery (0.131875ms)
+✔ Bereiche: je Bereich mindestens drei Beispiele (0.057167ms)
+✖ Annahme: reminder-wirkung-ohne-ziel.json wird angenommen (deliverableToday true) (58.383459ms)
+✔ Annahme: reminder-wirkung-text-a.json wird angenommen (deliverableToday true) (4.572833ms)
+✔ Annahme: reminder-wirkung-text-b.json wird angenommen (deliverableToday true) (3.816958ms)
+✔ Annahme: reminder-wirkung-uhrzeit-a.json wird angenommen (deliverableToday true) (2.711667ms)
+✔ Annahme: reminder-wirkung-uhrzeit-b.json wird angenommen (deliverableToday true) (4.063291ms)
+✔ Annahme: reminder-wirkung-wochentage-a.json wird angenommen (deliverableToday true) (2.492667ms)
+✔ Annahme: reminder-wirkung-wochentage-b.json wird angenommen (deliverableToday true) (2.116875ms)
+✔ Annahme: reminder-wirkung-ziel-atem.json wird angenommen (deliverableToday true) (2.156625ms)
+✔ Annahme: reminder-wirkung-ziel-karte.json wird angenommen (deliverableToday true) (3.736209ms)
+✔ Annahme: reminder-wirkung-ziel-meditation.json wird angenommen (deliverableToday true) (2.441041ms)
+✔ Annahme: reminder-wirkung-ziel-workout.json wird angenommen (deliverableToday true) (5.029708ms)
+✔ Annahme: s1-kraft-zu-hause.json wird angenommen (deliverableToday true) (4.800958ms)
+✔ Annahme: s10-kraft-zu-hause-erinnerung.json wird angenommen (deliverableToday true) (3.839709ms)
+✔ Annahme: s10-schlaf-check-erinnerung.json wird angenommen (deliverableToday true) (2.374208ms)
+✔ Annahme: s10-wenn-dann-anker.json wird angenommen (deliverableToday true) (1.946791ms)
+✔ Annahme: s10-zazen-25-erinnerung.json wird angenommen (deliverableToday true) (1.824958ms)
+✔ Annahme: s10b-kraft-zu-hause-folgewoche.json wird angenommen (deliverableToday true) (3.565084ms)
+✔ Annahme: s10b-schlaf-check-taeglich.json wird angenommen (deliverableToday true) (2.221083ms)
+✔ Annahme: s10b-zazen-25-2000.json wird angenommen (deliverableToday true) (2.192875ms)
+✔ Annahme: s10c-abendruhe-taeglich.json wird angenommen (deliverableToday true) (2.125917ms)
+✔ Annahme: s10c-sechs-taeglich.json wird angenommen (deliverableToday true) (1.976917ms)
+✔ Annahme: s11-wim-hof-sperrbildschirm.json wird angenommen (deliverableToday true) (2.635958ms)
+✔ Annahme: s2-wim-hof-runden.json wird angenommen (deliverableToday true) (2.042792ms)
+✔ Annahme: s3-handy-beim-essen-weg.json wird angenommen (deliverableToday true) (2.244625ms)
+✔ Annahme: s4-zazen-25.json wird angenommen (deliverableToday true) (3.652292ms)
+✔ Annahme: s5-koerperreise-am-abend.json wird angenommen (deliverableToday true) (2.044917ms)
+✔ Annahme: s6-schlaf-check.json wird angenommen (deliverableToday true) (2.697125ms)
+✔ Annahme: s7-dehnen-einfuehren.json wird angenommen (deliverableToday true) (1.880375ms)
+✔ Annahme: s8-meditation-einueben.json wird angenommen (deliverableToday true) (1.703208ms)
+✔ Annahme: s9-kraft-dreimal-die-woche.json wird angenommen (deliverableToday true) (1.819208ms)
+✔ Annahme: zusatz-s1-huefte-oeffnen.json wird angenommen (deliverableToday true) (3.784042ms)
+✔ Annahme: zusatz-s1-physio-ruecken.json wird angenommen (deliverableToday true) (3.870834ms)
+✔ Annahme: zusatz-s1-programm-eigene-uebung.json wird angenommen (deliverableToday true) (4.267917ms)
+✔ Annahme: zusatz-s1-seitenwechsel.json wird angenommen (deliverableToday true) (3.77475ms)
+✔ Annahme: zusatz-s1-tabata-klassisch.json wird angenommen (deliverableToday true) (5.535791ms)
+✔ Annahme: zusatz-s1-uebung-wandengel.json wird angenommen (deliverableToday true) (2.165834ms)
+✔ Annahme: zusatz-s2-abendatem-kreis.json wird angenommen (deliverableToday true) (1.87125ms)
+✔ Annahme: zusatz-s2-anhalte-tabelle.json wird angenommen (deliverableToday true) (1.757708ms)
+✔ Annahme: zusatz-s2-kreis-flach.json wird angenommen (deliverableToday true) (1.660083ms)
+✔ Annahme: zusatz-s4-einschlafen-still.json wird angenommen (deliverableToday true) (1.685834ms)
+✔ Annahme: zusatz-s4-gehmeditation.json wird angenommen (deliverableToday true) (1.738125ms)
+✔ Annahme: zusatz-s4-sitzen-ausklang.json wird angenommen (deliverableToday true) (2.020667ms)
+✔ Annahme: zusatz-s4-stille-kurz.json wird angenommen (deliverableToday true) (1.709ms)
+✔ Annahme: zusatz-s5-leitsatz-tag.json wird angenommen (deliverableToday true) (1.820292ms)
+✔ Annahme: zusatz-s5-metta.json wird angenommen (deliverableToday true) (1.744584ms)
+✔ Annahme: zusatz-s5-muskelentspannung.json wird angenommen (deliverableToday true) (1.903209ms)
+✔ Annahme: zusatz-s5-startgong-runden.json wird angenommen (deliverableToday true) (1.817166ms)
+✔ Annahme: zusatz-s6-abendrueckblick.json wird angenommen (deliverableToday true) (1.773125ms)
+✔ Annahme: zusatz-s6-bestand-bewusstsein.json wird angenommen (deliverableToday true) (1.836167ms)
+✔ Annahme: zusatz-s6-bestand-ja-nein.json wird angenommen (deliverableToday true) (1.706625ms)
+✔ Annahme: zusatz-s6-bestand-stufen.json wird angenommen (deliverableToday true) (3.719ms)
+✔ Annahme: zusatz-s6-bestand-vermeiden.json wird angenommen (deliverableToday true) (1.834833ms)
+✔ Annahme: zusatz-s6-bestand-zaehler.json wird angenommen (deliverableToday true) (1.636791ms)
+✔ Annahme: zusatz-s6-dankbarkeit.json wird angenommen (deliverableToday true) (1.781125ms)
+✔ Annahme: zusatz-s7-abendroutine.json wird angenommen (deliverableToday true) (1.542875ms)
+✔ Annahme: zusatz-s7-meditation-einueben.json wird angenommen (deliverableToday true) (1.711833ms)
+✔ Annahme: zusatz-s8-bewegung-am-tag.json wird angenommen (deliverableToday true) (1.571375ms)
+✔ Annahme: zusatz-s8-noalc.json wird angenommen (deliverableToday true) (1.625459ms)
+✔ Annahme: zusatz-s8-tracker-claude.json wird angenommen (deliverableToday true) (1.58275ms)
+✔ Annahme: zusatz-s9-dehnen-zweimal-die-woche.json wird angenommen (deliverableToday true) (2.153708ms)
+✔ Annahme: zusatz-s9-wochenrueckblick-sonntag.json wird angenommen (deliverableToday true) (2.027292ms)
+✔ S5: s5-koerperreise-am-abend.json ist lieferbar (deliverableToday true) und wird angenommen (1.55975ms)
+✔ S5: valid/breath-koerperreise-am-abend.json gleicht dem input der Lieferprobe und besteht den Prüfer (0.247458ms)
+✔ Lieferbar: jede Beispieldatei trägt deliverableToday true und leere newFields (0.04875ms)
+✔ Ablehnung: ein erfundenes Feld an einer Beispieldatei wird je Werkzeug als nicht vorgesehen abgelehnt (13.9055ms)
+✔ Feldnamen: jeder Schlüssel jedes input und jeder Variante steht in felder.json (1.171333ms)
+✔ Rückbezug: jeder Eintrag aus felder.json steht als Backtick-Wort in lieferformat.md (0.310458ms)
+✔ felder.json: Form, eindeutige Namen, gültige area, step und status (0.234458ms)
+✔ newFields: jeder Name steht in felder.json (0.08ms)
+✔ Startdatum: Platzhalter +N wird ersetzt, ein echtes Datum ist ein Fehler (0.415833ms)
+✔ Ort: keine Beispieldatei liegt in valid/ oder invalid/ (30.45975ms)
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (4.145875ms)
+✔ Nur Ergänzen: eine Auswahl heutiger Werkzeug-Eingaben wird angenommen (9.006417ms)
+✔ s10 pairs (9.172375ms)
+✔ s10b pairs (26.374625ms)
+✔ s10b: reminder-wirkung pairs equal their valid/ copy (0.442208ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 79
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 564.3265
+
+✖ failing tests:
+
+test at test/vertrag.test.ts:166:1
+✖ Paar-Dateien: delivery, variants[].delivery, update.delivery und withdraw.delivery bestehen validateDelivery (1.423ms)
+  AssertionError [ERR_ASSERTION]: reminder-wirkung-ohne-ziel.json: delivery
+  + actual - expected
+  
+  + [
+  +   {
+  +     code: 'FORMAT_UNKNOWN',
+  +     hint: 'format muss „hhhaven.delivery/1“ oder „hhhaven.delivery/2“ lauten.',
+  +     message: 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“.',
+  +     path: '/format'
+  +   },
+  +   {
+  +     code: 'FIELD_MISSING',
+  +     hint: 'Feld „lookbackHours“ ergänzen.',
+  +     message: 'Feld „lookbackHours“ fehlt, ist aber Pflicht.',
+  +     path: '/items/0/lookbackHours'
+  +   },
+  +   {
+  +     code: 'FIELD_MISSING',
+  +     hint: 'Feld „target“ ergänzen.',
+  +     message: 'Feld „target“ fehlt, ist aber Pflicht.',
+  +     path: '/items/0/target'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/vertrag.test.ts:182:41)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { code: 'FORMAT_UNKNOWN', path: '/format', message: 'Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“.', hint: 'format muss „hhhaven.delivery/1“ oder „hhhaven.delivery/2“ lauten.' }, { code: 'FIELD_MISSING', path: '/items/0/lookbackHours', message: 'Feld „lookbackHours“ fehlt, ist aber Pflicht.', hint: 'Feld „lookbackHours“ ergänzen.' }, { code: 'FIELD_MISSING', path: '/items/0/target', message: 'Feld „target“ fehlt, ist aber Pflicht.', hint: 'Feld „target“ ergänzen.' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:225:5
+✖ Annahme: reminder-wirkung-ohne-ziel.json wird angenommen (deliverableToday true) (58.383459ms)
+  AssertionError [ERR_ASSERTION]: reminder-wirkung-ohne-ziel.json abgelehnt: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/lookbackHours (items[0].lookbackHours): Feld „lookbackHours“ fehlt, ist aber Pflicht. Ausweg: Feld „lookbackHours“ ergänzen.
+  /items/0/target (items[0].target): Feld „target“ fehlt, ist aber Pflicht. Ausweg: Feld „target“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/vertrag.test.ts:227:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/vertrag.test.ts:365:1
+✖ Nur Ergänzen: jede Datei unter Contracts/deliveries/valid/ besteht validateDelivery weiter (4.145875ms)
+  AssertionError [ERR_ASSERTION]: reminder-ohne-ziel.json: [{"code":"FORMAT_UNKNOWN","path":"/format","message":"Das Format ist weder „hhhaven.delivery/1“ noch „hhhaven.delivery/2“.","hint":"format muss „hhhaven.delivery/1“ oder „hhhaven.delivery/2“ lauten."},{"code":"FIELD_MISSING","path":"/items/0/lookbackHours","message":"Feld „lookbackHours“ fehlt, ist aber Pflicht.","hint":"Feld „lookbackHours“ ergänzen."},{"code":"FIELD_MISSING","path":"/items/0/target","message":"Feld „target“ fehlt, ist aber Pflicht.","hint":"Feld „target“ ergänzen."}]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/vertrag.test.ts:372:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

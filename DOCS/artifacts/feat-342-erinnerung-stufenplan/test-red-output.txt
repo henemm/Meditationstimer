@@ -1,0 +1,67 @@
+== Unit (red-unit.txt)
+Test Case '-[LeanHealthTimerTests.ClaudeReminderApplyTests testErinnerungOhneZielHatKeinZielUndTraegtHerkunft]' failed (0.001 seconds).
+<unknown>:0: error: -[LeanHealthTimerTests.ClaudeReminderApplyTests testErinnerungOhneZielRevision] : failed: caught error: "Der Vorgang konnte nicht abgeschlossen werden. (Lean_Health_Timer.ClaudeDeliveryError-Fehler 1.)"
+Test Case '-[LeanHealthTimerTests.ClaudeReminderApplyTests testErinnerungOhneZielRevision]' failed (0.001 seconds).
+Test Suite 'ClaudeReminderApplyTests' failed at 2026-12-20 22:38:50.371.
+	 Executed 18 tests, with 2 failures (2 unexpected) in 0.048 (0.051) seconds
+<unknown>:0: error: -[LeanHealthTimerTests.ReminderOhneZielTests testUngekoppelteClaudeErinnerungMeldetSichOhneTarget] : failed: caught error: "Der Vorgang konnte nicht abgeschlossen werden. (Lean_Health_Timer.ClaudeDeliveryError-Fehler 1.)"
+Test Case '-[LeanHealthTimerTests.ReminderOhneZielTests testUngekoppelteClaudeErinnerungMeldetSichOhneTarget]' failed (0.001 seconds).
+<unknown>:0: error: -[LeanHealthTimerTests.ReminderOhneZielTests testUngekoppelteErinnerungEntfaelltNieTrotzTagebuch] : failed: caught error: "Der Vorgang konnte nicht abgeschlossen werden. (Lean_Health_Timer.ClaudeDeliveryError-Fehler 1.)"
+Test Case '-[LeanHealthTimerTests.ReminderOhneZielTests testUngekoppelteErinnerungEntfaelltNieTrotzTagebuch]' failed (0.001 seconds).
+Test Suite 'ReminderOhneZielTests' failed at 2026-12-20 22:38:50.389.
+	 Executed 3 tests, with 2 failures (2 unexpected) in 0.017 (0.018) seconds
+Test Suite 'LeanHealthTimerTests.xctest' failed at 2026-12-20 22:38:50.389.
+	 Executed 40 tests, with 10 failures (8 unexpected) in 0.556 (0.566) seconds
+Test Suite 'Selected tests' failed at 2026-12-20 22:38:50.389.
+	 Executed 40 tests, with 10 failures (8 unexpected) in 0.556 (0.567) seconds
+== UI AC-1 (red-ui.txt)
+
+Fehlgeschlagene Tests:
+2026-12-20 22:40:59.852 xcodebuild[14595:300168659] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/LeanHealthTimerUITests/ReminderLieferungUITests.swift:362: error: -[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungOhneZielStehtInListeUndIstGeplant] : XCTAssertTrue failed - Erinnerung ohne Ziel claude.erinnerung-ohne-ziel angenommen und geplant; Diagnose: []
+2026-12-20 22:42:13.441 xcodebuild[14595:300168659] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[LeanHealthTimerUITests.ReminderLieferungUITests testErinnerungOhneZielStehtInListeUndIstGeplant]' failed (99.635 seconds).
+Test Suite 'ReminderLieferungUITests' failed at 2026-12-20 22:42:38.877.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-20 22:42:38.877.
+Test Suite 'Selected tests' failed at 2026-12-20 22:42:38.878.
+== Validator (red-validator.txt)
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/Contracts/validator/test/schema.test.ts:19:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+== Server (red-server.txt)
+
+test at test/reminder-ohne-ziel.test.ts:163:1
+✖ AC-10: Werkzeugtext, forms reminder und Grundtext beschreiben target als optional ohne Rückblick (130.852625ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: target nicht als optional beschrieben
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/reminder-ohne-ziel.test.ts:173:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Pflicht: Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /target[`"“”„']?[^.\n]{0,60}optional|optional[^.\n]{0,60}target/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+== Server Vertrag (red-server-vertrag.txt)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -206,11 +206,14 @@ function brief(delivery: unknown): Doc[] {
   }));
 }
 
-// Grund, warum eine Lieferung liegen bleiben kann (#259): eine App, die nur Fassung 1 meldet, bekommt Fassung 2 nie.
-const FORMAT_2_NOTE = "Braucht eine App, die Fassung 2 annimmt; eine ältere App bekommt diese Lieferung nicht.";
+// Grund, warum eine Lieferung liegen bleiben kann (#259): eine App, die nur Fassung 1 meldet, bekommt Fassung 2 nie;
+// ebenso Fassung 3 (#342) bei einer App, die nur 1 und 2 meldet.
+const formatNote = (n: string): string => `Braucht eine App, die Fassung ${n} annimmt; eine ältere App bekommt diese Lieferung nicht.`;
 
-function waitsForFormat2(r: DeliveryRow): boolean {
-  return r.state === "waiting" && (r.delivery as Doc).format === "hhhaven.delivery/2";
+function waitNote(r: DeliveryRow): string | undefined {
+  const format = (r.delivery as Doc).format;
+  if (r.state !== "waiting" || (format !== "hhhaven.delivery/2" && format !== "hhhaven.delivery/3")) return undefined;
+  return formatNote(format.slice(-1));
 }
 
 export function deliveryStatusDoc(rows: DeliveryRow[]): Doc {
@@ -219,7 +222,7 @@ export function deliveryStatusDoc(rows: DeliveryRow[]): Doc {
       deliveryId: r.deliveryId, state: OUTER_STATE[r.state], createdAt: r.createdAt,
       ...(r.decidedAt === undefined ? {} : { decidedAt: r.decidedAt }),
       ...(r.errors === undefined ? {} : { errors: r.errors }),
-      ...(waitsForFormat2(r) ? { note: FORMAT_2_NOTE } : {}), items: brief(r.delivery),
+      ...(waitNote(r) === undefined ? {} : { note: waitNote(r) }), items: brief(r.delivery),
     })),
   };
 }

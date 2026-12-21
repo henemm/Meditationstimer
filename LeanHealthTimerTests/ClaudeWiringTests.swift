@@ -10,7 +10,7 @@
 //    ClaudeWiring.makeClient(info:arguments:environment:debugBuild:) -> ServiceClient
 //    ClaudeWiring.makeAccount(info:arguments:environment:defaults:debugBuild:) -> AccountState?   (environment neu, mit Vorgabe)
 //    ClaudeWiring.makeSync(account:info:arguments:environment:debugBuild:) -> ClaudeSync?         (weitere Parameter mit Vorgabe)
-//    ServiceClient(baseURL:transport:formats:), `formats` Vorgabe "1,2"
+//    ServiceClient(baseURL:transport:formats:), `formats` Vorgabe "1,2,3"
 //    KeychainSessionStore.probeEntry, KeychainSessionStore(operations:entry:)
 //
 //  Konto und Abgleich halten ihren Dienstzugang privat; die Tests lesen ihn per `Mirror` (gespeicherte Eigenschaft vom Typ
@@ -168,7 +168,7 @@ final class ClaudeWiringTests: XCTestCase {
         let c = client(["uitest-service"], env, info: info)
         XCTAssertEqual(c.baseURL, URL(string: "https://dienst.example.org")!)
         XCTAssertTrue(c.transport is URLSessionTransport)
-        XCTAssertEqual(c.formats, "1,2")
+        XCTAssertEqual(c.formats, "1,2,3")
         XCTAssertEqual(client(["uitest-service"], env).baseURL, ClaudeWiring.fallbackURL)
         XCTAssertEqual(try eintrag(try konto(["uitest-service"], env, info: info)), kennung(KeychainSessionStore.entry))
     }
@@ -180,7 +180,7 @@ final class ClaudeWiringTests: XCTestCase {
         let c = client(arguments, env)
         pruefeStandInOhneNetz(c, "enable-testing allein")
         XCTAssertNotEqual(c.baseURL, URL(string: probe)!)
-        XCTAssertEqual(c.formats, "1,2")
+        XCTAssertEqual(c.formats, "1,2,3")
         let account = try konto(arguments, env)
         XCTAssertTrue(try gehaltenerSpeicher(account) is InMemorySessionStore)
         XCTAssertNil(ClaudeWiring.makeSync(account: account, info: nil, arguments: arguments, environment: env, debugBuild: true))
@@ -225,13 +225,13 @@ final class ClaudeWiringTests: XCTestCase {
 
     // MARK: Fassungen
 
-    /// Verhalten: Die Probe meldet die Fassungen aus `UITEST_SERVICE_FORMATS`, ohne Angabe „1,2"; jeder andere Zugang „1,2".
+    /// Verhalten: Die Probe meldet die Fassungen aus `UITEST_SERVICE_FORMATS`, ohne Angabe „1,2,3"; jeder andere Zugang „1,2,3".
     func testFassungenAusDerUmgebungMitVorgabe() {
-        XCTAssertEqual(client(beide, umgebung(probe)).formats, "1,2")
+        XCTAssertEqual(client(beide, umgebung(probe)).formats, "1,2,3")
         XCTAssertEqual(client(beide, umgebung(probe, fassungen: "1")).formats, "1")
         XCTAssertEqual(client(beide, umgebung(probe, fassungen: "1,2")).formats, "1,2")
-        XCTAssertEqual(client([], umgebung(nil, fassungen: "1")).formats, "1,2", "ohne Probe wirkt die Umgebung nicht")
-        XCTAssertEqual(ServiceClient(baseURL: ClaudeWiring.fallbackURL).formats, "1,2")
+        XCTAssertEqual(client([], umgebung(nil, fassungen: "1")).formats, "1,2,3", "ohne Probe wirkt die Umgebung nicht")
+        XCTAssertEqual(ServiceClient(baseURL: ClaudeWiring.fallbackURL).formats, "1,2,3")
     }
 
     /// Verhalten: Beim Abholen gehen genau die eingestellten Fassungen als Kopfzeile `X-Delivery-Formats` hinaus.
@@ -241,7 +241,7 @@ final class ClaudeWiringTests: XCTestCase {
         _ = try await ServiceClient(baseURL: base, transport: wire).claimDelivery(token: "t", device: UUID())
         _ = try await ServiceClient(baseURL: base, transport: wire, formats: "1").claimDelivery(token: "t", device: UUID())
         let seen = await wire.requests.map { $0.value(forHTTPHeaderField: "X-Delivery-Formats") }
-        XCTAssertEqual(seen, ["1,2", "1"])
+        XCTAssertEqual(seen, ["1,2,3", "1"])
     }
 
     // MARK: Schluesselbund

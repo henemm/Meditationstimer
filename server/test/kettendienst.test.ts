@@ -388,7 +388,7 @@ test("gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und w
     const device = randomUUID();
     let item: Doc | undefined;
     while (item === undefined) {
-      const claimed = await claim(url, token, device, "1,2");
+      const claimed = await claim(url, token, device, "1,2,3");
       assert.equal(claimed.status, 200, `${file}: Lieferung fehlt`);
       const { deliveryId, delivery } = (await claimed.json()) as Doc;
       item = (delivery.items as Doc[]).find((i) => i.itemId === made.itemId);

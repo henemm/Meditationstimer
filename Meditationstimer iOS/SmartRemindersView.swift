@@ -506,19 +506,23 @@ struct ReminderEditorView: View {
 
                     DatePicker("Time", selection: $triggerTime, displayedComponents: .hourAndMinute)
 
-                    Picker("Look-back Period", selection: $hoursInactive) {
-                        ForEach(1...24, id: \.self) { hours in
-                            if hours == 1 {
-                                Text("1 hour").tag(hours)
-                            } else {
-                                Text(String(format: "%d hours", hours)).tag(hours)
+                    if showsLookback {
+                        Picker("Look-back Period", selection: $hoursInactive) {
+                            ForEach(1...24, id: \.self) { hours in
+                                if hours == 1 {
+                                    Text("1 hour").tag(hours)
+                                } else {
+                                    Text(String(format: "%d hours", hours)).tag(hours)
+                                }
                             }
                         }
-                    }
+                        .accessibilityIdentifier("reminder.editor.lookback")
 
-                    Text(String(format: "Reminder won't be sent if activity occurred in the last %dh before reminder time.", hoursInactive))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        Text(String(format: "Reminder won't be sent if activity occurred in the last %dh before reminder time.", hoursInactive))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("reminder.editor.lookbackHint")
+                    }
                 }
 
                 Section(header: Text("Weekdays")) {
@@ -556,6 +560,11 @@ struct ReminderEditorView: View {
                 }
             }
         }
+    }
+
+    /// #342: Eine ungekoppelte Claude-Erinnerung hat keinen Rueckblick, solange die Art nicht umgestellt ist.
+    private var showsLookback: Bool {
+        !(reminder?.isUncoupled == true && selectedSource == .activity(.mindfulness))
     }
 
     private func saveReminder() {

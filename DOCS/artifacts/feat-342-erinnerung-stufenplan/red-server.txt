@@ -1,0 +1,141 @@
+✔ Werkzeugliste: reminder_create ist da und nicht schreibgeschützt (148.879667ms)
+✔ reminder_create ohne Konto: „kein Konto“ (96.694709ms)
+✔ reminder_create: gültige Eingabe -> Antwort und gespeicherte Lieferung besteht den Prüfer (140.735875ms)
+✔ reminder_create mit Dienstfeld kind -> isError „weglassen“, nichts gespeichert (107.725875ms)
+✔ reminder_create mit Dienstfeld itemId -> isError „weglassen“, nichts gespeichert (122.3905ms)
+✔ reminder_create mit Dienstfeld revision -> isError „weglassen“, nichts gespeichert (119.970292ms)
+✔ Bezug: eingebautes und Claude-Programm aus der Abschrift sind gültig (142.592708ms)
+✔ Bezug: Programm aus wartender Lieferung (program_create) ist gültig (73.225583ms)
+✔ Bezug: unbekanntes Programm -> isError mit Pfad /items/0/target/programId (68.944417ms)
+✔ Bezug: Atemübung aus Abschrift und aus wartender Lieferung gültig, unbekannte abgelehnt mit Pfad …/breathId (105.531625ms)
+✔ Grenze: bei 5 aktiven in der Abschrift ist die 6. erlaubt, die 7. abgelehnt (Text mit „sechs“ und item_withdraw), nichts gespeichert (80.41025ms)
+✔ Grenze: wartende Lieferungen zählen mit (ohne Abschrift: 6 gehen, die 7. nicht) (83.941834ms)
+✔ Grenze: abgeschaltete und zurückgezogene Erinnerungen in der Abschrift zählen nicht (156.714958ms)
+✔ Grenze: eine Erinnerung mit wartender Rücknahme zählt nicht (90.32175ms)
+✔ Grenze: item_update einer bestehenden Erinnerung bei voller Grenze ist erlaubt (91.265917ms)
+✔ Grenze: eigene Erinnerungen zählen nicht (134.329834ms)
+✔ Grenze: Konten sind getrennt (79.622958ms)
+✔ catalog kind reminder: eigene und Claude-Erinnerungen mit id, name, origin, time, weekdays, target (64.494917ms)
+✔ show: zeigt eine Erinnerung (71.3115ms)
+✔ forms: Art reminder mit lookbackHours 1–24 und den Wochentagen (60.864625ms)
+✔ forms: die Notiz der Erinnerung nennt die Herkunft der Zielkennung (50.166833ms)
+✔ overview: Erinnerungen je Herkunft und activeClaudeReminders (60.901666ms)
+✔ Server-Anweisung: höchstens sechs Erinnerungen, laden ein und mahnen nicht (45.334ms)
+✔ item_update einer wartenden Erinnerung: neue Fassung Revision 2 als gültige Lieferung (163.7605ms)
+✔ item_withdraw einer Erinnerung aus der Abschrift: Rücknahme-Lieferung (70.450375ms)
+✖ AC-6: reminder_create ohne target schreibt hhhaven.delivery/3 (147.30025ms)
+✔ AC-6: reminder_create mit target meditation und itemId bleibt /2 (106.646584ms)
+✔ AC-6: reminder_create mit Bestandsziel ohne itemId bleibt /1 (78.364958ms)
+✖ AC-7: claim mit 1,2,3 bekommt /3, mit 1,2 gibt es 204 und die Lieferung bleibt waiting (122.106ms)
+✖ AC-8: delivery_status note: /3 nennt Fassung 3, /1 ohne note, /2 bisheriger Text (115.959833ms)
+✖ AC-9: Abschrift mit Erinnerung ohne target wird angenommen (204) (1.781ms)
+✔ AC-9: Abschrift mit target ohne type wird abgelehnt (0.468292ms)
+✔ AC-9: Abschrift mit unbekanntem Programm als Ziel wird abgelehnt (0.240292ms)
+✖ AC-10: Werkzeugtext, forms reminder und Grundtext beschreiben target als optional ohne Rückblick (130.852625ms)
+✔ AC-10: reminder_create verlangt target und lookbackHours nicht (118.532292ms)
+✔ accepts zazen target and schlaf-check card (290.349541ms)
+✔ rejects target without stock with path and remedy (245.9015ms)
+✔ rejects card target on tracker without card (107.818167ms)
+✔ rejects seventh reminder (131.688417ms)
+✔ rejects itemId together with breathId (73.357167ms)
+✔ wirkung pairs differ only in one field (2.465041ms)
+✔ delivery is built from input (345.488417ms)
+✔ valid copy equals delivery (3.775875ms)
+✔ old app does not get new targets (83.900459ms)
+✔ new app gets it as /2 (141.345875ms)
+✔ legacy reminder stays /1 (84.734125ms)
+✔ item_update and item_withdraw work on reminder (161.246667ms)
+✔ s10b pairs: delivery is built from input (1059.112ms)
+✔ s10c pairs: delivery is built from input (151.024584ms)
+✔ s10b pairs: update of the Lieferprobe is built by item_update (155.810334ms)
+✔ s10b pairs: variants and withdraw of the Lieferprobe are built by the service (264.604708ms)
+✔ s10b: reminder-wirkung pairs equal valid copy (2.24525ms)
+✔ card target uses only highest revision (76.448333ms)
+✔ reminder with card in highest revision still accepted (76.503083ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 49
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3926.923959
+
+✖ failing tests:
+
+test at test/reminder-ohne-ziel.test.ts:56:1
+✖ AC-6: reminder_create ohne target schreibt hhhaven.delivery/3 (147.30025ms)
+  AssertionError [ERR_ASSERTION]: Die Lieferung wurde abgelehnt, nichts wurde gespeichert:
+  /items/0/lookbackHours (items[0].lookbackHours): Feld „lookbackHours“ fehlt, ist aber Pflicht. Ausweg: Feld „lookbackHours“ ergänzen.
+  /items/0/target (items[0].target): Feld „target“ fehlt, ist aber Pflicht. Ausweg: Feld „target“ ergänzen.
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/reminder-ohne-ziel.test.ts:59:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-ohne-ziel.test.ts:90:1
+✖ AC-7: claim mit 1,2,3 bekommt /3, mit 1,2 gibt es 204 und die Lieferung bleibt waiting (122.106ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/reminder-ohne-ziel.test.ts:93:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/reminder-ohne-ziel.test.ts:105:1
+✖ AC-8: delivery_status note: /3 nennt Fassung 3, /1 ohne note, /2 bisheriger Text (115.959833ms)
+  SyntaxError [Error]: Unexpected token 'D', "Die Liefer"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/reminder-ohne-ziel.test.ts:108:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at test/reminder-ohne-ziel.test.ts:134:1
+✖ AC-9: Abschrift mit Erinnerung ohne target wird angenommen (204) (1.781ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '/reminders/0: entspricht nicht der Abschrift, Fassung 2'
+  - undefined
+  
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/reminder-ohne-ziel.test.ts:135:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '/reminders/0: entspricht nicht der Abschrift, Fassung 2',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/reminder-ohne-ziel.test.ts:163:1
+✖ AC-10: Werkzeugtext, forms reminder und Grundtext beschreiben target als optional ohne Rückblick (130.852625ms)
+  AssertionError [ERR_ASSERTION]: reminder_create: target nicht als optional beschrieben
+      at TestContext.<anonymous> (file:///Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-342-erinnerung-stufenplan/server/test/reminder-ohne-ziel.test.ts:173:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{"name":"reminder_create","description":"Neue smarte Erinnerung liefern (Uhrzeit, Wochentage, Rückblick in Stunden, Ziel; höchstens sechs von Claude gleichzeitig); vorher forms lesen und Henning bestätigen lassen","inputSchema":{"type":"object","properties":{"title":{"description":"Pflicht: Titel, höchstens 40 Zeichen"},"time":{"description":"Pflicht: Uhrzeit hh:mm (Ortszeit des Geräts)"},"weekdays":{"description":"Pflicht: 1 bis 7 verschiedene Wochentage aus monday, tuesday, wednesday, thursday, friday, saturday, sunday"},"lookbackHours":{"description":"Pflicht: nur erinnern, wenn in so vielen Stunden davor nichts passiert ist, ganze Zahl 1 bis 24"},"message":{"description":"Pflicht: Text der Mitteilung, 1 bis 200 Zeichen; gern als Wenn-dann-Satz (z. B. „Nach dem Zähneputzen eine Minute atmen“)"},"target":{"description":"Pflicht: Ziel, das beim Antippen geöffnet wird: {type: meditation | breath | workout | card, itemId} für genau einen Inhalt (Meditation, Atemübung, Workout-Programm, Karte unter „Heute“; itemId aus catalog oder einer eigenen Lieferung), oder Bestand {type: meditation | noalc}, {type: workout, programId?}, {type: breath, breathId}; itemId nie zusammen mit programId oder breathId"},"why":{"description":"Pflicht: warum Claude das liefert, höchstens 300 Zeichen, eine Zeile"},"package":{"description":"Optional: Paketname (höchstens 40 Zeichen), um zusammengehörige Bausteine gemeinsam zurückziehen zu können"}},"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":{}},"annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false}}',
+    expected: /target[`"“”„']?[^.\n]{0,60}optional|optional[^.\n]{0,60}target/i,
+    operator: 'match',
+    diff: 'simple'
+  }

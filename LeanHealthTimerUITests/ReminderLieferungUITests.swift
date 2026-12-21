@@ -1185,4 +1185,128 @@ final class ReminderLieferungUITests: XCTestCase {
     func testTapTargetCardOpensThatCard() throws {
         try deliverAndTap("vertrag/reminder-wirkung-ziel-karte.json", "Ziel Karte")
     }
+    // MARK: - #342 Runde 342-1: Erinnerung ohne Ziel (Fassung 3), AC-1 Lieferprobe, AC-2 Antippen
+
+    private let ohneZiel = "vertrag/reminder-wirkung-ohne-ziel.json"
+
+    /// Liefert die Erinnerung ohne Ziel (Paar-Datei, Fassung 3), oeffnet Liste und Diagnose und gibt die Diagnosezeilen zurueck.
+    private func deliverOhneZiel(persistStore: Bool = false) throws -> (delivery: Json, item: Json, lines: [DiagLine]) {
+        let delivery = try file(ohneZiel)
+        let item = try reminderItem(delivery)
+        XCTAssertNil(item["target"], "Aufbau: Beispiel hat kein target")
+        let itemId = try XCTUnwrap(item["itemId"] as? String)
+        if app.state != .notRunning { app.terminate() }
+        launch(delivery: deliveryString(delivery), diag: true, diskStore: persistStore, resetStore: true)
+        openSmartRemindersDiag()
+        let all = waitForDiag("Erinnerung ohne Ziel \(itemId) angenommen und geplant") { !$0.filter { $0.itemId == itemId }.isEmpty }
+        return (delivery, item, all.filter { $0.itemId == itemId })
+    }
+
+    /// Verhalten (#342 AC-1, Lieferprobe zuerst): Eine Erinnerung von Claude ohne Ziel steht in der Liste "Smart Reminders"
+    /// und ist zur gelieferten Zeit an den gelieferten Tagen geplant, ohne Sprungziel.
+    func testErinnerungOhneZielStehtInListeUndIstGeplant() throws {
+        let (_, item, planned) = try deliverOhneZiel()
+        let itemId = try XCTUnwrap(item["itemId"] as? String)
+        let time = try XCTUnwrap(item["time"] as? String)
+        let weekdays = (item["weekdays"] as? [String]) ?? []
+        XCTAssertEqual(time, "09:30")
+        let row = element("reminder.row.\(itemId)")
+        for _ in 0..<6 where !row.waitForExistence(timeout: 3) { app.swipeUp() }
+        XCTAssertTrue(row.exists, "Zeile reminder.row.\(itemId) fehlt in der Liste")
+        XCTAssertEqual(Set(planned.map(\.weekday)), Set(weekdays), "Wochentage")
+        XCTAssertEqual(planned.filter { $0.week == 1 }.count, weekdays.count, "je Wochentag genau eine Anfrage")
+        XCTAssertTrue(planned.allSatisfy { $0.time == time && $0.text == (item["message"] as? String) }, "Zeit/Text: \(planned)")
+        XCTAssertTrue(planned.allSatisfy { $0.target == nil }, "ohne Ziel: kein target= in der Diagnose: \(planned)")
+        withdrawIds = [itemId]
+    }
+
+    /// Verhalten (#342 AC-2): Antippen der Mitteilung einer Erinnerung ohne Ziel oeffnet die App ohne Sprungziel:
+    /// Reiter bleibt Meditation, kein Rahmen, kein Absturz (wie `testOhneZielBleibtAlles`).
+    func testAntippenErinnerungOhneZielOeffnetOhneSprungziel() throws {
+        let (_, item, planned) = try deliverOhneZiel(persistStore: true)
+        XCTAssertTrue(planned.allSatisfy { $0.target == nil }, "Aufbau: geplant ohne Ziel")
+        withdrawIds = [try XCTUnwrap(item["itemId"] as? String)]
+        app.terminate()
+        // Die Mitteilung traegt kein Ziel: userInfo ohne `target` = leeres Ziel.
+        launch(target: "{}", delay: 3, diskStore: true)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
+        XCTAssertFalse(highlights.firstMatch.waitForExistence(timeout: 8), "Kein Rahmen erwartet")
+        XCTAssertEqual(selectedTab(), 0, "Reiter bleibt Meditation")
+        XCTAssertEqual(app.state, .runningForeground, "App ist abgestuerzt")
+    }
+
+    // MARK: - #342 Nachtrag 2, AC-24: Editor ohne Rueckblick bei ungekoppelter Erinnerung
+
+    /// Oeffnet den Editor der gelieferten Erinnerung (Zeile `reminder.row.<itemId>`), Editor offen, wenn `reminder.editor.save` da ist.
+    private func openEditorOf(_ itemId: String) {
+        let row = element("reminder.row.\(itemId)")
+        for _ in 0..<10 where !row.exists { app.swipeUp() }
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Zeile reminder.row.\(itemId) fehlt")
+        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        if !row.isHittable { for _ in 0..<8 where !row.isHittable { app.swipeDown() } }
+        XCTAssertTrue(row.isHittable, "Zeile nicht antippbar")
+        row.tap()
+        XCTAssertTrue(element("reminder.editor.save").waitForExistence(timeout: 10), "Editor oeffnet nicht (reminder.editor.save)")
+    }
+
+    /// Scrollt vom Anfang bis zu den Wochentagen und merkt sich bei jedem Schritt, ob Rueckblick und Hinweis im Baum stehen.
+    /// Die Form ist lazy: Vorbeigescrolltes kann wieder verschwinden, eine Pruefung nur am Ende waere falsch gruen.
+    private func rueckblickBisWochentage() -> (lookback: Bool, hint: Bool) {
+        _ = zumPickerZurueck()
+        let tag = element("reminder.editor.weekday.monday")
+        var seen = (lookback: false, hint: false)
+        for _ in 0..<12 {
+            if element("reminder.editor.lookback").exists { seen.lookback = true }
+            if element("reminder.editor.lookbackHint").exists { seen.hint = true }
+            if tag.exists && tag.isHittable { return seen }
+            app.swipeUp()
+        }
+        XCTFail("Wochentage (reminder.editor.weekday.monday) nicht erreichbar")
+        return seen
+    }
+
+    private func zumPickerZurueck() -> XCUIElement {
+        let picker = element("reminder.editor.activity")
+        for _ in 0..<12 where !picker.isHittable { app.swipeDown() }
+        return picker
+    }
+
+    /// Verhalten (#342 AC-24): Der Editor einer ungekoppelten Claude-Erinnerung zeigt keinen Rueckblick und keinen Hinweis;
+    /// nach dem Umstellen auf Workout erscheinen beide. Fehlen und Erscheinen im selben Test, sonst wuerde das Fehlen allein
+    /// auch bei nie vorhandenen Kennungen gruen.
+    func testEditorOhneZielZeigtRueckblickErstNachArtwechsel() throws {
+        let (_, item, _) = try deliverOhneZiel()
+        let itemId = try XCTUnwrap(item["itemId"] as? String)
+        withdrawIds = [itemId]
+        openEditorOf(itemId)
+
+        let vorher = rueckblickBisWochentage()
+        XCTAssertFalse(vorher.lookback, "ungekoppelt: kein Rueckblick (reminder.editor.lookback)")
+        XCTAssertFalse(vorher.hint, "ungekoppelt: kein Hinweis (reminder.editor.lookbackHint)")
+
+        let picker = zumPickerZurueck()
+        XCTAssertTrue(picker.isHittable, "Picker reminder.editor.activity nicht antippbar")
+        picker.tap()
+        let workout = element("reminder.editor.activity.workout")
+        XCTAssertTrue(workout.waitForExistence(timeout: 5), "Auswahl Workout fehlt")
+        workout.tap()
+
+        XCTAssertTrue(picker.waitForExistence(timeout: 5), "Editor nach der Auswahl nicht zurueck")
+        let nachher = rueckblickBisWochentage()
+        XCTAssertTrue(nachher.lookback, "nach Umstellen auf Workout: Rueckblick fehlt")
+        XCTAssertTrue(nachher.hint, "nach Umstellen auf Workout: Hinweis fehlt")
+    }
+
+    /// Verhalten (#342 AC-24, Gegenprobe): Bei einer gelieferten Erinnerung mit Ziel sind Rueckblick und Hinweis sofort da.
+    func testEditorMitZielZeigtRueckblickSofort() throws {
+        let delivery = try file(zazen2000)
+        let itemId = try XCTUnwrap(try reminderItem(delivery)["itemId"] as? String)
+        launch(delivery: deliveryString(delivery), diag: true, resetStore: true)
+        openSmartRemindersDiag()
+        openEditorOf(itemId)
+
+        let sofort = rueckblickBisWochentage()
+        XCTAssertTrue(sofort.lookback, "mit Ziel: Rueckblick (reminder.editor.lookback) fehlt")
+        XCTAssertTrue(sofort.hint, "mit Ziel: Hinweis (reminder.editor.lookbackHint) fehlt")
+    }
 }

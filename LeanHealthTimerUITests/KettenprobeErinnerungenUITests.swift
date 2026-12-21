@@ -277,4 +277,45 @@ final class KettenprobeErinnerungenUITests: KettenprobeUITestCase {
         oeffneAnmeldungen()
         for e in [frei, gezielt] { try pruefeAnmeldung(e, "in der neuen App") }
     }
+    // MARK: - #342 Runde 342-1: Erinnerung ohne Ziel (Fassung 3), AC-15 Kettenprobe, AC-16 Gegenprobe
+
+    /// Verhalten (#342 AC-15): Given `reminder_create` ohne `target` am lokalen Dienst und die App meldet Fassung 3, When die App
+    /// abgleicht, Then steht die Erinnerung in der Liste, ist ohne Ziel angemeldet, und `delivery_status` meldet sie als angenommen.
+    func testAC342_15_ErinnerungOhneZielKommtMitFassung3An() throws {
+        let paar = try KettenprobePaar("reminder-wirkung-ohne-ziel.json")
+        XCTAssertNil(paar.input["target"], "Aufbau: das Paar hat kein target")
+        erlaubeMitteilungen()
+        try anmelden(fassungen: "1,2,3")
+        let b = try bestelle(paar.tool, paar.input)
+        let eintrag = try lieferstatus(b.deliveryId)
+        // delivery_status nennt die Fassung nicht als Feld; nur eine wartende /3 trägt den Hinweis mit „Fassung 3“ (AC-8).
+        XCTAssertTrue((eintrag["note"] as? String)?.contains("Fassung 3") == true, "Dienst schreibt Fassung 3: \(eintrag)")
+        try holeAb(fassungen: "1,2,3")
+        try warteAufAngenommen(b.deliveryId)
+        XCTAssertEqual(try lieferstatus(b.deliveryId)["state"] as? String, "accepted")
+        oeffneAnmeldungen()
+        try pruefeErinnerungszeile(b, paar.input)
+        let tage = try XCTUnwrap(paar.input["weekdays"] as? [String])
+        let ist = anmeldungen().filter { $0.itemId == b.itemId && $0.woche == 1 }
+        XCTAssertEqual(Set(ist.map(\.wochentag)), Set(tage), "angemeldete Tage")
+        XCTAssertTrue(ist.allSatisfy { $0.ziel.isEmpty && $0.uhrzeit == "09:30" }, "ohne Ziel, zur gelieferten Zeit: \(ist)")
+        bild("Erinnerung ohne Ziel")
+    }
+
+    /// Verhalten (#342 AC-16): Given dieselbe Lieferung und die App meldet nur Fassung 1 und 2, When sie abgleicht, Then erscheint nichts
+    /// in der Liste, und `delivery_status` zeigt die Lieferung als `waiting` mit Hinweis, nicht als abgelehnt.
+    func testAC342_16_AeltereAppBekommtErinnerungOhneZielNicht() throws {
+        let paar = try KettenprobePaar("reminder-wirkung-ohne-ziel.json")
+        erlaubeMitteilungen()
+        try anmelden(fassungen: "1,2")
+        let b = try bestelle(paar.tool, paar.input)
+        try holeAb(fassungen: "1,2")
+        let eintrag = try lieferstatus(b.deliveryId)
+        XCTAssertEqual(eintrag["state"] as? String, "waiting", "Aeltere App darf sie nicht bekommen: \(eintrag)")
+        XCTAssertFalse((eintrag["note"] as? String ?? "").isEmpty, "Hinweis fehlt: \(eintrag)")
+        XCTAssertTrue((eintrag["note"] as? String ?? "").contains("Fassung 3"), "Hinweis nennt Fassung 3 nicht: \(eintrag)")
+        oeffneAnmeldungen()
+        XCTAssertTrue(anmeldungen().filter { $0.itemId == b.itemId }.isEmpty, "Nichts darf angemeldet sein")
+        XCTAssertFalse(erinnerungsZeile(b).exists, "Erinnerung darf in der aelteren App nicht in der Liste stehen")
+    }
 }
