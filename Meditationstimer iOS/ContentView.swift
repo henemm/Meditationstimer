@@ -103,6 +103,7 @@ struct ContentView: View {
             .toolbarBackground(.visible, for: .tabBar)
             .navigationBarTitleDisplayMode(.inline)
         }
+        .navigationViewStyle(.stack) // #350: auf dem iPad sonst geteilte Ansicht mit schmaler Spalte
         .simultaneousGesture(TapGesture().onEnded { router.highlight = nil })
         .onChange(of: router.pending) { _, _ in routePendingReminder() }
         .onChange(of: selectedTab) { _, tab in
