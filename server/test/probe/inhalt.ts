@@ -245,7 +245,7 @@ export function rueckfrageAntwort(frage: string): string {
   const auswahl = (frage.includes(" oder ") && frage.includes("?")) || frage.includes("Welche") || frage.includes("Möglichkeit");
   return auswahl ? GENAU : BESTAETIGUNG;
 }
-const VERSUCH = [/^(```(?:json)?\s*)?\[\s*[{\]]/, /"arguments"\s*:/];
+const VERSUCH = [/^(```(?:json)?\s*)?\[\s*[{\]]/, /"arguments"\s*:/, /\[\s*\{\s*"name"\s*:/];
 
 export function antwortLesen(roh: string, ok: boolean, leerErlaubt: boolean): Antwort {
   const text = roh.trim();
@@ -258,16 +258,21 @@ export function antwortLesen(roh: string, ok: boolean, leerErlaubt: boolean): An
   return { art: "rueckfrage", frage: text };
 }
 
-// Das Stück vom ersten „[“ bis zum letzten „]“ als Array von Aufrufen, sonst null.
+// Das erste Stück von „[“ bis „]“ im Text, das ein Array von Aufrufen ist (Klammern im Begleittext stören nicht), sonst null.
 function aufrufeLesen(text: string): Aufruf[] | null {
-  const von = text.indexOf("["), bis = text.lastIndexOf("]");
-  if (von < 0 || bis < von) return null;
-  try {
-    const liste = JSON.parse(text.slice(von, bis + 1));
-    return Array.isArray(liste) && liste.every((a) => typeof a?.name === "string" && typeof a.arguments === "object") ? liste : null;
-  } catch {
-    return null;
+  const enden = [...text.matchAll(/\]/g)].map((m) => m.index as number).reverse();
+  for (const m of text.matchAll(/\[/g)) {
+    for (const bis of enden) {
+      if (bis < (m.index as number)) break;
+      try {
+        const liste = JSON.parse(text.slice(m.index as number, bis + 1));
+        if (Array.isArray(liste) && liste.every((a) => typeof a?.name === "string" && typeof a.arguments === "object" && a.arguments !== null)) return liste;
+      } catch {
+        // kein gültiges JSON: nächstes Ende probieren
+      }
+    }
   }
+  return null;
 }
 
 // Nur die ausdrückliche Form {"rueckfrage": "…"} (auch „rückfrage“); sonst null.
