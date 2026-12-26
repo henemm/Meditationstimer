@@ -37,10 +37,11 @@ fi
 PROJECT="Meditationstimer.xcodeproj"
 SCHEME="Lean Health Timer"
 UITEST_TARGET="LeanHealthTimerUITests"
-DERIVED_DATA="$HOME/Library/Developer/Xcode/DerivedData"
 LOG_VERSUCH_1="/tmp/xcuitest_output-versuch1.log"   # nur nach Code 64: Protokoll des ersten Versuchs
 # shellcheck source=lib/uitest-auswertung.sh
 . "$(dirname "$0")/lib/uitest-auswertung.sh" || exit 1
+# shellcheck source=lib/derived-data.sh
+. "$(dirname "$0")/lib/derived-data.sh" || exit 1
 # shellcheck source=lib/poster-speicher.sh
 . "$(dirname "$0")/lib/poster-speicher.sh" || exit 1
 
@@ -121,8 +122,12 @@ clean_derived_data() {
     echo "   Dies ist die häufigste Lösung für 'Failed to launch xctrunner'."
     echo ""
 
-    rm -rf "$DERIVED_DATA"
-    echo "   ✅ DerivedData gelöscht ($DERIVED_DATA)"
+    # Nur der eigene Projektordner am wirklichen Ort (#358); nicht ermittelbar = nichts löschen
+    if derived_data_bereinigen "$PROJECT" "$SCHEME"; then
+        echo "   ✅ DerivedData des Projekts gelöscht"
+    else
+        echo "   ⚠️  DerivedData NICHT gelöscht (Projektordner nicht ermittelbar)"
+    fi
 
     # Simulator auch zurücksetzen
     echo "   → Setze Simulator zurück..."
