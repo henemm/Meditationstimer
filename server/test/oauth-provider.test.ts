@@ -494,7 +494,7 @@ test("oauth-provider: produkt-interaction meldet niemanden an", async (t) => {
   assert.equal(made.body.error, "invalid_grant", JSON.stringify(made.body));
 });
 
-// Spec AC-11 names provider.configuration(); oidc-provider 9.13.3 has no public accessor for it, so the switch is
+// Spec AC-11 names provider.configuration(); oidc-provider 9.16.1 has no public accessor for it, so the switch is
 // proven by its effects: no devInteractions warning, the interaction URL stays ours, and no library form anywhere.
 test("oauth-provider: dev interactions aus", async (t) => {
   const lines = capturedLines(t);
@@ -639,9 +639,13 @@ test("oauth-provider: nichts im log, auch nicht beim fk fehler", async (t) => {
 
 test("oauth-provider: abhaengigkeit exakt gepinnt", () => {
   const manifest = JSON.parse(readFileSync(join(import.meta.dirname, "../package.json"), "utf8"));
-  assert.equal(manifest.dependencies?.["oidc-provider"], "9.13.3");
-  assert.equal(manifest.devDependencies?.["@types/oidc-provider"], "9.13.1");
+  assert.equal(manifest.dependencies?.["oidc-provider"], "9.16.1");
+  assert.equal(manifest.devDependencies?.["@types/oidc-provider"], "9.16.1");
   assert.equal(manifest.dependencies?.["@types/oidc-provider"], undefined, "Typen nur als Dev-Abhängigkeit");
+  assert.equal(manifest.dependencies?.["@modelcontextprotocol/server"], "2.5.0");
+  assert.equal(manifest.devDependencies?.["@modelcontextprotocol/client"], "2.5.0");
+  // #317: ohne diese Bestätigung startet der Aussteller ab 9.16 nicht.
+  assert.match(readFileSync(join(import.meta.dirname, "../src/oauth-provider.ts"), "utf8"), /ack: "draft-03"/);
 });
 
 // #294: Claude Code and the MCP Inspector listen on a free loopback port; their documents list the address without a port
