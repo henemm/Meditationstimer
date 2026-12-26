@@ -15,10 +15,8 @@
 # lebt, mit KILL), erst dann wird freigegeben; Rückgabewert 128 + Signalnummer. stdin wird an den Befehl durchgereicht.
 # Lässt sich der Besitzer-Unterordner nicht anlegen, gibt es frei und endet mit 2, ohne den Befehl auszuführen.
 #
-# Reihenfolge (#363): Wer wartet, stellt sich in "<sperrordner>.warte" an (Karte "<zeit>-<pid>"); nur die vorderste
-# lebende Karte versucht mkdir. Auch ein Dauerläufer reiht sich bei jedem Lauf hinten ein. Der Sperrordner bleibt wie
-# bisher: Nehmer, die nur mkdir kennen (Loose Ends, henemm-infra), laufen unverändert, werden weder blockiert noch
-# ausgesperrt, sind aber an die Reihenfolge nicht gebunden.
+# Reihenfolge (#363): Wartende stellen sich in "<sperrordner>.warte" an (Karte "<zeit>-<pid>"); nur die vorderste
+# lebende Karte versucht mkdir. Das Sperrformat bleibt: Nehmer nur mit mkdir (Loose Ends, infra) laufen unverändert.
 #
 # NICHT einhüllen: kettenprobe.sh, uitest-neuer-simulator.sh, probe-auftraege.sh - sie nehmen die Sperren selbst.
 # Ein Aufruf innerhalb eines laufenden mit-sperren.sh (MIT_SPERREN_AKTIV gesetzt) bricht sofort mit 2 ab.
@@ -135,9 +133,6 @@ an_der_reihe() { # <wartelisteordner> <meine karte>: wahr, wenn keine lebende ä
 }
 
 nimm() { # <sperrordner> <flagname>: der Reihe nach anstellen, dann mkdir; Flag setzen, Unterordner anlegen
-  # Warteliste "<sperrordner>.warte" mit je einer Karte "<zeit>-<pid>": nur wer vorn steht, versucht mkdir (fair unter
-  # mit-sperren.sh-Nutzern). Das Format der Sperre selbst bleibt unverändert; Fremde (nur mkdir) werden weder
-  # blockiert noch ausgesperrt, drängeln aber weiter wie bisher.
   local gemeldet=0 warte="$1.warte" karte
   mkdir -p "$warte" 2>/dev/null
   karte="$(zeit)-$$"
