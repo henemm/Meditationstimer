@@ -149,6 +149,21 @@ test("AC-7 (F002): Text ohne gültiges Aufruf-Array ist Rückfrage, auch mit Kla
   assert.deepEqual(antwortLesen('Hier: {"name": "forms", "arguments": {', true, false), { art: "unlesbar" });
 });
 
+// #283 F005: gültiges Aufruf-Array mit Klammern im Begleittext gilt als Aufrufe, nicht als unlesbar.
+test("antwortLesen: Aufruf-Array mit Klammern im Begleittext (#283 F005)", () => {
+  const aufrufe = [{ name: "breath_create", arguments: { name: "X" } }];
+  const arr = JSON.stringify(aufrufe);
+  assert.deepEqual(antwortLesen(`${arr} Hinweis [optional]`, true, false), { art: "aufrufe", aufrufe });
+  assert.deepEqual(antwortLesen(`Schritt [1]: ${arr} und danach [2]`, true, false), { art: "aufrufe", aufrufe });
+});
+
+// #283 F006: Aufrufversuch nach Fließtext ohne "arguments" und "arguments": null sind unlesbar, keine Rückfrage.
+test("antwortLesen: kaputter Aufrufversuch nach Fließtext ist unlesbar (#283 F006)", () => {
+  assert.deepEqual(antwortLesen('Hier: [{"name":"x"}]', true, false), { art: "unlesbar" });
+  assert.deepEqual(antwortLesen('[{"name": "x", "arguments": null}]', true, false), { art: "unlesbar" });
+  assert.deepEqual(antwortLesen("Soll ich [Meditation] liefern?", true, false), { art: "rueckfrage", frage: "Soll ich [Meditation] liefern?" });
+});
+
 test("AC-7: Fundstelle in den INSTRUCTIONS, ob vor dem Liefern nachgefragt werden soll", () => {
   assert.equal(nachfrageVerlangt("1. Lies zuerst.\n3. Lass dir vor jedem Liefern bestätigen, was genau du lieferst.\n4. Sage."), "3. Lass dir vor jedem Liefern bestätigen, was genau du lieferst.");
   assert.equal(nachfrageVerlangt("1. Lies zuerst.\n2. Liefere."), "nicht verlangt");
