@@ -715,7 +715,9 @@ enum WorkoutProgramsView {
                     }
                     close()
                 }
+                .accessibilityIdentifier("workout.saveFailed.settings")
                 Button("OK", role: .cancel) { close() }
+                    .accessibilityIdentifier("workout.saveFailed.ok")
             } message: {
                 Text("This workout couldn't be saved to Apple Health and won't count toward your streak.")
             }

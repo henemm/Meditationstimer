@@ -1,5 +1,50 @@
 import XCTest
 
+// #251: Der Helfer findet Blaetter und Alerts ueber Kennungen. App-Alerts: health.alert.allow|cancel,
+// workout.notSaved.startAnyway|settings, workout.saveFailed.ok|settings. System-Blatt "Health-Zugriff": UIA.Health.DoNotAllow.Button,
+// UIA.Health.Allow.Button, UIA.Health.AuthSheet.AllCategoryButton, Leisten HKHealthPrivacyHostAuthorizationView und
+// HealthUI.HKAuthorizationTimeBoundedView. Textsuchen nur in diesem Block (Pruefung Tests/release/test-251-healthsheet-kennungen.sh).
+// SYSTEMBLATT-AUSNAHMEN
+// Stelle 1: Bestaetigungsknopf nach "Nicht erlauben" (Rueckfrage im Health-Dienst-Prozess)
+//   DE: OK
+//   EN: OK
+//   Grund: fremder Prozess, System liefert keine Kennung
+//   Verifiziert: nein (Rueckfrage im Baum-Auszug nicht erhoben); Text aus dem bisherigen, laufenden Helfer uebernommen
+// Stelle 2: Titelleiste des Blatts "Health-Zugriff" (Kennung der Leiste ist je nach Sprache der Titel)
+//   DE: Health-Zugriff
+//   EN: Health Access
+//   Grund: fremder Prozess, System liefert keine Kennung (Rueckfall neben HKHealthPrivacyHostAuthorizationView)
+//   Verifiziert: DE im Simulator (iOS 27.2, Dienst-Prozess traegt nur den Titel als Kennung); EN nicht verifiziert, Annahme
+// Stelle 3: Eintrag "Alle Dateneintraege ..." auf der Seite "Wie viele Daten ..."
+//   DE: Alle Dateneinträge …
+//   EN: All data … / All Recorded Data …
+//   Grund: fremder Prozess, System liefert keine Kennung
+//   Verifiziert: DE im Simulator ("Alle Dateneinträge und zukünftige Daten", StaticText ohne Kennung); EN nicht verifiziert, Annahme
+// Stelle 4: Knopf "Erlauben" auf der Seite "Wie viele Daten ..." (HealthUI.HKAuthorizationTimeBoundedView)
+//   DE: Erlauben
+//   EN: Allow
+//   Grund: fremder Prozess, System liefert keine Kennung (UIA.Health.Allow.Button wird zuerst gesucht)
+//   Verifiziert: DE im Simulator (Button "Erlauben" ohne Kennung); EN nicht verifiziert, Annahme
+// Beleg: docs/artifacts/uitest-healthsheet-kennungen-251/ac3-systemblatt-baum.txt
+private enum SystemblattAusnahme {
+    static var confirmOK: NSPredicate { NSPredicate(format: "identifier == 'OK' OR label == 'OK'") }
+    static var sheetBar: NSPredicate {
+        NSPredicate(format: """
+            identifier == 'HKHealthPrivacyHostAuthorizationView' OR identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' \
+            OR identifier == 'Health Access' OR label == 'Health Access'
+            """)
+    }
+    static var allEntries: NSPredicate {
+        NSPredicate(format: """
+            label BEGINSWITH 'Alle Dateneintr' OR label BEGINSWITH 'All data' OR label BEGINSWITH 'All Recorded Data'
+            """)
+    }
+    static var timeBoundedAllow: NSPredicate {
+        NSPredicate(format: "identifier == 'UIA.Health.Allow.Button' OR label == 'Erlauben' OR label == 'Allow'")
+    }
+}
+// ENDE SYSTEMBLATT-AUSNAHMEN
+
 extension XCUIApplication {
     /// Frischer Simulator: HealthKit zeigt das Zugriffsblatt ("Health-Zugriff") im App-Prozess oder in
     /// einem Health-Dienst-Prozess. Tab-Tipps gehen sonst ins Leere. Fuer die UI-Tests reicht Ablehnen;
@@ -13,9 +58,7 @@ extension XCUIApplication {
     func dismissHealthSheetIfAny(until: XCUIElement? = nil) -> Date? {
         if let until { return dismissHealthSheets(until: until) }
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let denyPredicate = NSPredicate(
-            format: "identifier == 'UIA.Health.DoNotAllow.Button' OR label == 'Nicht erlauben' OR label == 'Don’t Allow' OR label == \"Don't Allow\""
-        )
+        let denyPredicate = NSPredicate(format: "identifier == 'UIA.Health.DoNotAllow.Button'")
         let hosts: [XCUIApplication] = [
             self,
             XCUIApplication(bundleIdentifier: "com.apple.HealthPrivacyService"),
@@ -33,7 +76,7 @@ extension XCUIApplication {
         for _ in 0..<8 {
             var handled = false
             for host in hosts {
-                let ok = host.buttons["OK"]
+                let ok = host.buttons.matching(SystemblattAusnahme.confirmOK).firstMatch
                 if ok.waitForExistence(timeout: host === self ? 2 : 1) {
                     tapByCoordinate(ok)
                     handled = true
@@ -53,10 +96,7 @@ extension XCUIApplication {
             // Langes Blatt (10 Themen): "Nicht erlauben" liegt unterhalb des sichtbaren Bereichs und
             // ist erst nach dem Scrollen als Knopf im Baum. Blatt erkennt man an der Titelleiste.
             // Englisch heisst die Leiste "Health Access"; im Baum traegt sie die Kennung des System-Blatts.
-            let sheetBar = navigationBars.matching(NSPredicate(format: """
-                identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' OR identifier == 'Health Access' \
-                OR label == 'Health Access' OR identifier == 'HKHealthPrivacyHostAuthorizationView'
-                """)).firstMatch
+            let sheetBar = navigationBars.matching(SystemblattAusnahme.sheetBar).firstMatch
             if sheetBar.exists, tables.firstMatch.exists {
                 tables.firstMatch.swipeUp()
                 continue
@@ -115,13 +155,8 @@ extension XCUIApplication {
     /// `dismissHealthSheetIfAny(until:)` mit Ziel: fragt Ziel, "OK" und "Nicht erlauben" im Wechsel ab, statt je Knopf zu warten.
     /// Endet, sobald `target` steht oder 15 s lang kein Blatt zu bedienen war.
     private func dismissHealthSheets(until target: XCUIElement) -> Date? {
-        let deny = NSPredicate(format: """
-            identifier == 'UIA.Health.DoNotAllow.Button' OR label == 'Nicht erlauben' OR label == 'Don’t Allow' OR label == "Don't Allow"
-            """)
-        let sheetBar = NSPredicate(format: """
-            identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' OR identifier == 'Health Access' \
-            OR label == 'Health Access' OR identifier == 'HKHealthPrivacyHostAuthorizationView'
-            """)
+        let deny = NSPredicate(format: "identifier == 'UIA.Health.DoNotAllow.Button'")
+        let sheetBar = SystemblattAusnahme.sheetBar
         var lastTap: Date?
         var actions = 0
         var end = Date().addingTimeInterval(15)
@@ -129,7 +164,7 @@ extension XCUIApplication {
             if target.exists { return lastTap }
             let hosts = healthSheetHosts.filter { $0.state != .notRunning }   // eine Abfrage an eine beendete App kostet 2 s
             let denyButtons = hosts.map { $0.buttons.matching(deny).firstMatch }
-            if let ok = hosts.map({ $0.buttons["OK"] }).first(where: \.exists) {
+            if let ok = hosts.map({ $0.buttons.matching(SystemblattAusnahme.confirmOK).firstMatch }).first(where: \.exists) {
                 let begin = Date()
                 guard tapAway(ok, target: target, onSheet: true) else { continue }
                 lastTap = begin
@@ -155,26 +190,24 @@ extension XCUIApplication {
 // MARK: - #122 Programmstart: Health-Rueckfragen
 
 extension XCUIApplication {
-    /// "Allow"/"Erlauben" im Hinweisfenster der App (Sprachen im Helfer gebuendelt, #253).
+    /// "Allow"/"Erlauben" im Hinweisfenster der App, gefunden ueber die Kennung (#253, #251).
     var healthAccessAllowButton: XCUIElement {
-        healthAccessAlert.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
+        healthAccessAlert.buttons.matching(identifier: "health.alert.allow").firstMatch
     }
 
-    /// Alert "Health Access" (nie gefragt) vor dem Programmstart. Englische und deutsche Titel.
+    /// Alert "Health Access" (nie gefragt) vor dem Programmstart, erkannt am Knopf `health.alert.allow` (#251).
     var healthAccessAlert: XCUIElement {
-        alerts.matching(NSPredicate(format: "label == 'Health Access' OR label == 'Health-Zugang'")).firstMatch
+        alerts.containing(.button, identifier: "health.alert.allow").firstMatch
     }
 
-    /// Rueckfrage "Training wird nicht gespeichert" (Schreiben verweigert).
+    /// Rueckfrage "Training wird nicht gespeichert" (Schreiben verweigert), erkannt am Knopf `workout.notSaved.startAnyway`.
     var workoutNotSavedAlert: XCUIElement {
-        alerts.matching(NSPredicate(
-            format: "label BEGINSWITH 'Workout won' OR label == 'Training wird nicht gespeichert'"
-        )).firstMatch
+        alerts.containing(.button, identifier: "workout.notSaved.startAnyway").firstMatch
     }
 
-    /// Alert "Nicht in Health gespeichert" (Schreibfehler nach dem Ende).
+    /// Alert "Nicht in Health gespeichert" (Schreibfehler nach dem Ende), erkannt am Knopf `workout.saveFailed.ok`.
     var workoutWriteFailedAlert: XCUIElement {
-        alerts.matching(NSPredicate(format: "label == 'Not Saved to Health' OR label == 'Nicht in Health gespeichert'")).firstMatch
+        alerts.containing(.button, identifier: "workout.saveFailed.ok").firstMatch
     }
 
     /// Alle Wirt-Prozesse, in denen das System-Blatt "Health-Zugriff" liegen kann.
@@ -192,9 +225,7 @@ extension XCUIApplication {
     var healthSheetCoversApp: Bool {
         guard !tabBars.firstMatch.isHittable else { return false }
         let deny = NSPredicate(format: "identifier == 'UIA.Health.DoNotAllow.Button'")
-        let bar = NSPredicate(format: """
-            identifier == 'HKHealthPrivacyHostAuthorizationView' OR identifier == 'Health-Zugriff' OR identifier == 'Health Access'
-            """)
+        let bar = SystemblattAusnahme.sheetBar   // Ausnahme Stelle 2
         return healthSheetHosts.contains {
             $0.descendants(matching: .any).matching(deny).firstMatch.exists || $0.navigationBars.matching(bar).firstMatch.exists
         }
@@ -224,13 +255,10 @@ extension XCUIApplication {
 
     /// Erlaubt im System-Blatt alle Themen: "Alle 10 Themen auswaehlen" (Kennung
     /// `UIA.Health.AuthSheet.AllCategoryButton`), danach "Erlauben" (`UIA.Health.Allow.Button`).
-    /// Labels (DE/EN) nur als Rueckfall. Gibt false zurueck, wenn das Blatt nicht erscheint.
+    /// Nur ueber Kennungen (#251). Gibt false zurueck, wenn das Blatt nicht erscheint.
     @discardableResult
     func allowHealthSheetCompletely(timeout: TimeInterval = 15) -> Bool {
-        let selectAll = NSPredicate(format: """
-            identifier == 'UIA.Health.AuthSheet.AllCategoryButton' OR label BEGINSWITH 'Alle ' \
-            OR label == 'Turn On All'
-            """)
+        let selectAll = NSPredicate(format: "identifier == 'UIA.Health.AuthSheet.AllCategoryButton'")
         var selected = false
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline, !selected {
@@ -244,9 +272,7 @@ extension XCUIApplication {
             }
         }
         guard selected else { return false }
-        let allowPredicate = NSPredicate(
-            format: "identifier == 'UIA.Health.Allow.Button' OR label == 'Allow' OR label == 'Erlauben'"
-        )
+        let allowPredicate = NSPredicate(format: "identifier == 'UIA.Health.Allow.Button'")
         // Langes Blatt: "Erlauben" liegt unterhalb des sichtbaren Bereichs, erst nach dem Scrollen
         // hat der Knopf eine absolute Position und ist aktiv.
         for _ in 0..<8 {
@@ -271,13 +297,8 @@ extension XCUIApplication {
     /// false, wenn gar kein Blatt erschien oder eines nicht bedient werden konnte.
     @discardableResult
     func allowAllHealthSheets(timeout: TimeInterval = 30, quiet: TimeInterval = 6) -> Bool {
-        let selectAll = NSPredicate(format: """
-            identifier == 'UIA.Health.AuthSheet.AllCategoryButton' OR label BEGINSWITH 'Alle ' \
-            OR label == 'Turn On All'
-            """)
-        let allowPredicate = NSPredicate(
-            format: "identifier == 'UIA.Health.Allow.Button' OR label == 'Allow' OR label == 'Erlauben'"
-        )
+        let selectAll = NSPredicate(format: "identifier == 'UIA.Health.AuthSheet.AllCategoryButton'")
+        let allowPredicate = NSPredicate(format: "identifier == 'UIA.Health.Allow.Button'")
         // Ein Blatt gilt als da, sobald Erlauben, Nicht erlauben oder "Alle ..." im Baum steht (auf dem grossen Blatt
         // hat "Erlauben" erst nach dem Scrollen eine Position).
         let anyControl = NSPredicate(format: """
@@ -349,11 +370,8 @@ extension XCUIApplication {
     /// Erscheint die Seite nicht (nur Schreibtypen), kehrt die Funktion nach kurzer Wartezeit zurueck.
     private func confirmTimeBoundedPageIfAny() {
         let bar = NSPredicate(format: "identifier == 'HealthUI.HKAuthorizationTimeBoundedView'")
-        let allEntries = NSPredicate(format: """
-            label BEGINSWITH 'Alle Dateneintr' OR label BEGINSWITH 'All data' \
-            OR label BEGINSWITH 'All Recorded Data'
-            """)
-        let allowPredicate = NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")
+        let allEntries = SystemblattAusnahme.allEntries        // Ausnahme Stelle 3
+        let allowPredicate = SystemblattAusnahme.timeBoundedAllow   // Ausnahme Stelle 4
         for host in healthSheetHosts {
             guard host.navigationBars.matching(bar).firstMatch.waitForExistence(timeout: 4) else { continue }
             let entry = host.staticTexts.matching(allEntries).firstMatch
@@ -374,8 +392,8 @@ extension XCUIApplication {
     /// steht, und die Tipps gehen ueber `tapWithoutIdleWait`. Ergebnis nur mit `until`: Beginn des letzten Tipps, `nil` ohne Tipp.
     @discardableResult
     func handleProgramStartHealthPrompts(until target: XCUIElement? = nil) -> Date? {
-        let allow = alerts.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
-        let startAnyway = alerts.buttons.matching(NSPredicate(format: "label == 'Start Anyway' OR label == 'Trotzdem starten'")).firstMatch
+        let allow = alerts.buttons.matching(identifier: "health.alert.allow").firstMatch
+        let startAnyway = alerts.buttons.matching(identifier: "workout.notSaved.startAnyway").firstMatch
         let deadline = Date().addingTimeInterval(target == nil ? 2 : 8)   // mit Ziel ohne das Warten nach dem Start-Tipp
         while Date() < deadline {
             if let target, target.exists { return nil }
@@ -399,7 +417,7 @@ extension XCUIApplication {
     func acknowledgeWriteFailedAlertIfAny() {
         let alert = workoutWriteFailedAlert
         guard alert.waitForExistence(timeout: 3) else { return }
-        let ok = alert.buttons["OK"]
+        let ok = alert.buttons["workout.saveFailed.ok"].firstMatch
         if ok.waitForExistence(timeout: 2) { ok.tap() }
     }
 }
@@ -407,26 +425,24 @@ extension XCUIApplication {
 // MARK: - #167 Offene Meditation starten
 
 extension XCUIApplication {
-    /// Startet die offene Meditation (Tab "Meditation", Knopf `play.circle.fill`) und gibt true zurueck,
-    /// sobald die laufende Karte mit "Beenden" steht.
+    /// Startet die offene Meditation (erster Reiter "Meditation", Knopf `play.circle.fill`) und gibt true zurueck,
+    /// sobald die laufende Karte (Ring `meditation.ring`, darunter "Beenden") steht. Reiter haben keine Kennung: Position 0.
     /// iOS 27.2: Das Start-Blatt "Health-Zugriff" (nur "Minuten der Achtsamkeit") liegt schon ab dem
     /// App-Start ueber allem und schluckt Tab- und Play-Tipp; es wird zuerst abgelehnt (#167).
     /// Danach optional Alert "Health Access" → "Erlauben" und System-Blatt komplett erlauben.
     func startOpenMeditation() -> Bool {
         dismissStartHealthSheetIfAny()
-        let meditationTab = tabBars.buttons["Meditation"]
+        let meditationTab = tabBars.buttons.element(boundBy: 0)
         guard meditationTab.waitForExistence(timeout: 10) else { return false }
         meditationTab.tap()
         let playButton = buttons["play.circle.fill"]
         guard playButton.waitForExistence(timeout: 5) else { return false }
         playButton.tap()
         if healthAccessAlert.waitForExistence(timeout: 5) {
-            healthAccessAlert.buttons.matching(
-                NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")
-            ).firstMatch.tap()
+            healthAccessAlert.buttons["health.alert.allow"].firstMatch.tap()
             if !allowHealthSheetCompletely() { dismissHealthSheetIfAny() }
         }
         // Nach dem Health-Blatt kann ein Countdown vor dem Start laufen.
-        return buttons["Beenden"].firstMatch.waitForExistence(timeout: 30)
+        return descendants(matching: .any).matching(identifier: "meditation.ring").firstMatch.waitForExistence(timeout: 30)
     }
 }

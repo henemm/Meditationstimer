@@ -1,0 +1,13 @@
+=== F003: Helfer vor F003 (Literal 'Health-Zugriff'/'Health Access' in healthSheetCoversApp) ===
+FAIL <scratchpad>/vor-f003.swift: 2 Textsuche(n) außerhalb des Ausnahmeblocks
+       vor-f003.swift:223: (d) Kennung mit Text-Literal "Health-Zugriff":         let bar = NSPredicate(format: "identifier == 'HKHealthPrivacyHostAuthorizationView' OR identifier == 'Health-Zugriff' OR identifier == 'Health Access'")
+       vor-f003.swift:223: (d) Kennung mit Text-Literal "Health Access":         let bar = NSPredicate(format: "identifier == 'HKHealthPrivacyHostAuthorizationView' OR identifier == 'Health-Zugriff' OR identifier == 'Health Access'")
+OK   <scratchpad>/vor-f003.swift: Ausnahmeblock im Kopf, nennt DE, EN und Grund
+
+Executed 2 tests, with 1 failures
+1 Prüfung(en) fehlgeschlagen
+Exit 1
+=== Stand vor #251 (HEAD-Helfer), RED unveraendert rot ===
+
+Executed 2 tests, with 2 failures
+2 Prüfung(en) fehlgeschlagen

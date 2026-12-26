@@ -235,6 +235,7 @@ struct MeditationTab: View {
                 }
                 .alert(NSLocalizedString("Health Access", comment: "Alert title"), isPresented: $showHealthAlert) {
                     Button(NSLocalizedString("Cancel", comment: "Alert button"), role: .cancel) {}
+                        .accessibilityIdentifier("health.alert.cancel")
                     Button(NSLocalizedString("Allow", comment: "Alert button")) {
                         Task {
                             do {
@@ -245,6 +246,7 @@ struct MeditationTab: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("health.alert.allow")
                 } message: {
                     Text(NSLocalizedString("This app can record your meditations in Apple Health to track your progress. Do you want to allow this?", comment: ""))
                 }

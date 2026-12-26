@@ -1,0 +1,15 @@
+=== Gegenprobe AC-4: Kopie des Helfers mit eingefuegter Textsuche (tabBars.buttons["Meditation"]) ===
+FAIL <scratchpad>/gegenprobe.swift: 1 Textsuche(n) außerhalb des Ausnahmeblocks
+       gegenprobe.swift:427: (c) fester Text "Meditation":         let meditationTab = tabBars.buttons["Meditation"]
+OK   <scratchpad>/gegenprobe.swift: Ausnahmeblock im Kopf, nennt DE, EN und Grund
+
+Executed 2 tests, with 1 failures
+1 Prüfung(en) fehlgeschlagen
+Exit 1
+=== Gegenprobe zurueck: Helfer ohne Einfuegung ===
+OK   LeanHealthTimerUITests/HealthSheetHelper.swift ohne Textsuche außerhalb des Ausnahmeblocks
+OK   LeanHealthTimerUITests/HealthSheetHelper.swift: Ausnahmeblock im Kopf, nennt DE, EN und Grund
+
+Executed 2 tests, with 0 failures
+ALLE PRÜFUNGEN BESTANDEN
+Exit 0

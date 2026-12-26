@@ -128,6 +128,7 @@ done
 # namentlich mit Grund steht. Neue Dateien sind automatisch erfasst (keine feste Liste der geprüften Dateien).
 LANG_EXEMPT=(
   "LeanHealthTimerUITests.swift:gemeinsame Hauptklasse, nur per Issue (Tabu #247)"
+  "HealthAlertKennungenUITests.swift:Health-Alerts der App in Englisch belegen (#251 AC-1), Knoepfe nur ueber Kennungen"
 )
 
 for entry in "${LANG_EXEMPT[@]}"; do

@@ -1,0 +1,17 @@
+│ OK   Eigenprobe: saubere Datei mit Ausnahmeblock besteht
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label == 'Allow'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label CONTAINS 'Allow'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Start'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label IN {'A'}")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alert.buttons["OK"])
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = navigationBars.matching(NSPredicate(format: "identifier == 'Health Access'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = navigationBars.matching(NSPredicate(format: "identifier == 'Health-Zugriff'")).firstMatch)
+│ OK   Eigenprobe: fehlender Ausnahmeblock wird erkannt
+│ OK   LeanHealthTimerUITests/HealthSheetHelper.swift ohne Textsuche außerhalb des Ausnahmeblocks
+│ OK   LeanHealthTimerUITests/HealthSheetHelper.swift: Ausnahmeblock im Kopf, nennt DE, EN und Grund
+│ 
+│ Executed: 11 tests, with 0 failures
+│ ALLE PRÜFUNGEN BESTANDEN
+
+Zusammenfassung (Tests/release/test-251-healthsheet-kennungen.sh, Exit 0): 11 OK, 0 FAIL
+Executed 11 tests, with 0 failures
