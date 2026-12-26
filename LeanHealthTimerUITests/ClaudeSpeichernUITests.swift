@@ -540,7 +540,7 @@ final class ClaudeSpeichernUITests: XCTestCase {
         let last = edits.element(boundBy: edits.count - 1)
         scrollUntilHittable(last)
         last.tap()
-        let delete = app.buttons["Löschen"]
+        let delete = app.buttons["atem.editor.delete"]
         XCTAssertTrue(app.buttons["Speichern"].waitForExistence(timeout: 10), "Atem-Editor oeffnet nicht")
         // Der Loeschen-Knopf liegt am Ende des Formulars (Lazy-Liste): bis zum Erscheinen scrollen.
         for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }

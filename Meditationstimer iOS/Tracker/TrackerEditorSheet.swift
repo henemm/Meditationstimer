@@ -206,6 +206,7 @@ struct TrackerEditorSheet: View {
         Button(NSLocalizedString("Delete", comment: "Delete action"), role: .destructive) {
             deleteTracker()
         }
+        .accessibilityIdentifier("tracker.deleteConfirm")
         Button(NSLocalizedString("Cancel", comment: "Cancel action"), role: .cancel) {}
     }
 
