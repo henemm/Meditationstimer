@@ -214,12 +214,16 @@ struct ClaudeDelivery: Equatable {
             }
             guard (1...8).contains(list.count) else { throw cannotRead("Das Programm braucht 1 bis 8 Teile.") }
             parts = list
+            try checkTotals(list.map { ($0.rounds, $0.steps) })
         }
+        let flatRounds = hasParts ? nil : try Field.int(r, "rounds")
+        let flatSteps = hasParts ? [] : try readSteps(r)
+        if let flatRounds { try checkTotals([(flatRounds, flatSteps)]) }
         return ClaudeProgram(
             itemId: try Field.string(r, "itemId"), revision: try Field.int(r, "revision"),
             name: try Field.string(r, "name"), symbol: try Field.string(r, "symbol"),
-            description: r["description"] as? String, rounds: hasParts ? nil : try Field.int(r, "rounds"),
-            steps: hasParts ? [] : try readSteps(r), parts: parts)
+            description: r["description"] as? String, rounds: flatRounds,
+            steps: flatSteps, parts: parts)
     }
 
     private static func readSteps(_ r: [String: Any]) throws(ClaudeDeliveryError) -> [ClaudeProgramStep] {
@@ -232,12 +236,30 @@ struct ClaudeDelivery: Equatable {
                 throw cannotRead("Ein Schritt braucht genau eines von \"workSeconds\" oder \"reps\" (1 bis 99).")
             }
             guard o["bothSides"] == nil || o["bothSides"] is Bool else { throw cannotRead("\"bothSides\" ist kein Wahrheitswert.") }
+            let rest = try Field.int(o, "restSeconds")
+            guard work.map({ (1...600).contains($0) }) ?? true, (0...600).contains(rest) else {
+                throw cannotRead("Ein Schritt hat \"workSeconds\" von 1 bis 600 und \"restSeconds\" von 0 bis 600.")
+            }
+            guard (o["hint"] as? String).map({ $0.count <= 80 }) ?? true else { throw cannotRead("Ein Hinweis hat höchstens 80 Zeichen.") }
             steps.append(ClaudeProgramStep(
                 exerciseId: try Field.string(o, "exerciseId"), workSeconds: work,
-                restSeconds: try Field.int(o, "restSeconds"), hint: o["hint"] as? String,
+                restSeconds: rest, hint: o["hint"] as? String,
                 reps: reps, bothSides: o["bothSides"] as? Bool))
         }
+        guard (1...40).contains(steps.count) else { throw cannotRead("Ein Programm oder Teil hat 1 bis 40 Schritte.") }
         return steps
+    }
+
+    /// Grenzen über das ganze Programm: ausgerollt höchstens 120 Schritte, Gesamtzeit höchstens 14 400 s (lieferformat.md).
+    private static func checkTotals(_ groups: [(rounds: Int, steps: [ClaudeProgramStep])]) throws(ClaudeDeliveryError) {
+        let count = groups.reduce(0) { $0 + $1.rounds * $1.steps.count }
+        let seconds = groups.reduce(0) { sum, g in
+            sum + g.rounds * g.steps.reduce(0) { acc, s in
+                let work = s.workSeconds ?? 0
+                return acc + (s.bothSides == true ? 2 * work + 5 : work) + s.restSeconds
+            }
+        }
+        guard count <= 120, seconds <= 14_400 else { throw cannotRead("Das Programm hat ausgerollt höchstens 120 Schritte und höchstens 14 400 Sekunden.") }
     }
 
     private static let breathTimes = ["inhaleSeconds", "holdInSeconds", "exhaleSeconds", "holdOutSeconds"]

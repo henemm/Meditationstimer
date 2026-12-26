@@ -64,7 +64,7 @@ final class FakeReminderCenter: ReminderNotificationCenter {
     func add(_ request: UNNotificationRequest, completion: @escaping (Error?) -> Void) {
         addCount += 1
         if failAdds {
-            completion(NSError(domain: "FakeReminderCenter", code: 1, userInfo: nil))
+            completion(NSError(domain: "FakeReminderCenter", code: 1, userInfo: [NSLocalizedDescriptionKey: "simulated schedule failure"]))
             return
         }
         pending.insert(request.identifier)   // gleiche Kennung ersetzt
