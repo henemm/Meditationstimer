@@ -18,8 +18,13 @@
 //  Tests/release/test-234-sprache.sh.
 //
 //  #247 (AC-7): Der Programmfall ohne Paket (eingebaute Programme ohne Kapsel) speist das Programm aus dem Paar
-//  `s1-kraft-zu-hause` ueber `ChainDelivery` ein. Bearbeiten ohne "angepasst" bleibt beim Paket (Begruendung am Test). Paket-Faelle (`mixedDelivery`, `exerciseDelivery`)
-//  bleiben von Hand gebaut: kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
+//  `s1-kraft-zu-hause` ueber `ChainDelivery` ein.
+//
+//  #252 (AC-3): Die Paket-Faelle aus Uebung plus Programm (Programmzeile mit Info, Uebungs-Info beim ersten Tippen,
+//  Bearbeiten ohne "angepasst") speisen die Paare `zusatz-s1-paket-uebung` und `zusatz-s1-paket-programm` ueber
+//  `ChainDelivery` ein (erst Uebung, dann Programm, gleiches Paket "Schultern lösen"); Ruecknahme per Paket.
+//  Von Hand gebaut bleiben nur die Atem-Faelle (`mixedDelivery`: Paket mit Atemuebung, ausserhalb von "Uebung plus
+//  Programm"; `minimalBreathDelivery`), Ausnahme mit Grund in Tests/release/test-229-6-paare.sh.
 //
 
 import XCTest
@@ -71,10 +76,7 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         var packageName: String { "UITest Paket \(suffix)" }
         var program: String { "UITest KZ Prog \(suffix)" }
         var breath: String { "UITest KZ Atem \(suffix)" }
-        var exercise: String { "UITest KZ Uebung \(suffix)" }
         var why: String { "Warum-Text \(suffix) fuer den Ruecken" }
-        var effectText: String { "Wirkung \(suffix) staerkt den Rumpf" }
-        var instructionsText: String { "Ausfuehrung \(suffix) langsam und kontrolliert" }
     }
 
     private func makeNames() -> Names { Names(suffix: String(UUID().uuidString.prefix(6)).lowercased()) }
@@ -118,23 +120,59 @@ final class ClaudeKennzeichenUITests: XCTestCase {
         return (item.json, name)
     }
 
-    /// Paket mit Programm und Atemuebung (Form von package-mixed.json), Rücknahme per Paket.
-    /// Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
+    /// Paket mit Programm und Atemuebung (Form von package-mixed.json), Rücknahme per Paket. Nur fuer den Atem-Fall:
+    /// ein Paket mit Atemuebung liegt ausserhalb der Paare "Uebung plus Programm" (#252).
     private func mixedDelivery(_ names: Names) -> String {
         withdrawals.append(withdrawalJSON("packageId", names.package))
         return envelope([programItem(names), breathItem(names, description: "Ruhige Atmung am Abend.")], why: names.why,
                         package: ["packageId": names.package, "name": names.packageName])
     }
 
-    /// Paket mit gelieferter Uebung und einem Programm, dessen Schritt sie nutzt.
-    /// Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
-    private func exerciseDelivery(_ names: Names) -> String {
-        withdrawals.append(withdrawalJSON("packageId", names.package))
-        let exId = "claude.uitest-kz-ex-\(names.suffix)"
-        let exercise: [String: Any] = ["kind": "exercise", "itemId": exId, "revision": 1, "name": names.exercise,
-                                       "category": "core", "effect": names.effectText, "instructions": names.instructionsText]
-        return envelope([exercise, programItem(names, exerciseId: exId)], why: names.why,
-                        package: ["packageId": names.package, "name": names.packageName])
+    /// #252 AC-3: Werte aus den beiden Paket-Paaren (Lieferungen des Dienstes) fuer die Pruefungen der Paket-Faelle.
+    private struct PaketPair {
+        let packageName: String
+        let program: String
+        let programWhy: String
+        let exercise: String
+        let effect: String
+        let instructions: String
+    }
+
+    private func object(_ item: ChainDelivery.Item) throws -> [String: Any] {
+        try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(item.json.utf8)) as? [String: Any], "Lieferung ist kein JSON-Objekt")
+    }
+
+    private func firstItem(_ delivery: [String: Any]) throws -> [String: Any] {
+        try XCTUnwrap((delivery["items"] as? [[String: Any]])?.first, "items[0] fehlt")
+    }
+
+    /// #252 AC-3: Paket aus Uebung plus Programm aus den Paaren `zusatz-s1-paket-uebung` und `zusatz-s1-paket-programm`,
+    /// zwei Lieferungen nacheinander wie vom Dienst (erst die Uebung, dann das Programm, dessen Schritt sie nutzt); die App
+    /// laeuft danach mit dem Programm. Ruecknahme per Paket (beide Teile).
+    private func launchPaket() throws -> PaketPair {
+        let exercise = try ChainDelivery("zusatz-s1-paket-uebung.json").base()
+        let program = try ChainDelivery("zusatz-s1-paket-programm.json").base()
+        let exerciseRoot = try object(exercise), programRoot = try object(program)
+        let pkg = try XCTUnwrap(exerciseRoot["package"] as? [String: Any], "Paar: Uebung traegt kein Paket")
+        let packageId = try XCTUnwrap(pkg["packageId"] as? String, "Paar: packageId fehlt")
+        XCTAssertEqual((programRoot["package"] as? [String: Any])?["packageId"] as? String, packageId,
+                       "Paar: Programm liegt nicht im Paket der Uebung")
+        let exerciseEntry = try firstItem(exerciseRoot), programEntry = try firstItem(programRoot)
+        let step = try XCTUnwrap((programEntry["steps"] as? [[String: Any]])?.first, "Paar: Programm ohne Schritt")
+        XCTAssertEqual(step["exerciseId"] as? String, exercise.itemId, "Paar: Programm zeigt nicht auf die Uebung")
+        let pair = PaketPair(
+            packageName: try XCTUnwrap(pkg["name"] as? String, "Paar: Paketname fehlt"),
+            program: try XCTUnwrap(programEntry["name"] as? String, "Paar: Programmname fehlt"),
+            programWhy: try XCTUnwrap(programRoot["why"] as? String, "Paar: why des Programms fehlt"),
+            exercise: try XCTUnwrap(exerciseEntry["name"] as? String, "Paar: Uebungsname fehlt"),
+            effect: try XCTUnwrap(exerciseEntry["effect"] as? String, "Paar: Wirkung fehlt"),
+            instructions: try XCTUnwrap(exerciseEntry["instructions"] as? String, "Paar: Ausfuehrung fehlt"))
+        withdrawals.append(withdrawalJSON("packageId", packageId))
+        launch(delivery: exercise.json)
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "App startet nicht mit der Uebung")
+        app.terminate()
+        launch(delivery: program.json)
+        return pair
     }
 
     /// Nur eine Atemuebung ohne Beschreibung und ohne Paket (Form von breath-minimal.json), Rücknahme per itemId.
@@ -260,16 +298,15 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// Verhalten: Ein geliefertes Programm sieht aus wie ein eigenes (keine Kapsel); die Info zeigt Claudes Begruendung
     /// unter "Empfohlene Anwendung", ohne "Von Claude", "Warum", Paketname oder Lieferdatum.
     func testWorkoutRowHasNoBadgeAndInfoShowsWhy() throws {
-        let names = makeNames()
-        launch(delivery: mixedDelivery(names))
+        let paket = try launchPaket()
         openTab(1)
-        assertDelivered(names.program)
-        let info = element("workout.programRow.\(names.program).info")
+        assertDelivered(paket.program)
+        let info = element("workout.programRow.\(paket.program).info")
         scrollUntilHittable(info, "Info-Knopf der Programmzeile")
-        XCTAssertFalse(element("workout.programRow.\(names.program).claudeBadge").exists, "Programmzeile traegt noch eine Kapsel")
+        XCTAssertFalse(element("workout.programRow.\(paket.program).claudeBadge").exists, "Programmzeile traegt noch eine Kapsel")
         assertNoClaudeHint("Programm-Liste")
         info.tap()
-        assertProgramInfoSheet(why: names.why, package: names.packageName)
+        assertProgramInfoSheet(why: paket.programWhy, package: paket.packageName)
     }
 
     /// Verhalten: Eingebaute Programme tragen keine Kapsel, das gelieferte daneben ebenfalls nicht.
@@ -331,25 +368,25 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// Verhalten: Beim ersten Antippen der Info einer gelieferten Uebung zeigt das Blatt ihre Texte und die Kategorie,
     /// aber keine Zeile "Von Claude geliefert am"; nicht "Uebungsinformationen nicht verfuegbar".
     func testClaudeExerciseInfoShowsTextsOnFirstTap() throws {
-        let names = makeNames()
-        launch(delivery: exerciseDelivery(names))
+        let paket = try launchPaket()
         openTab(1)
-        assertDelivered(names.program)
-        let info = element("workout.programRow.\(names.program).info")
+        assertDelivered(paket.program)
+        let info = element("workout.programRow.\(paket.program).info")
         scrollUntilHittable(info, "Info-Knopf der Programmzeile")
         info.tap()
         let stepInfo = element("workout.programInfo.exerciseName.0")
         scrollUntilHittable(stepInfo, "Schritt-Zeile mit der gelieferten Uebung im Programm-Info")
-        XCTAssertTrue(stepInfo.label.contains(names.exercise), "Schritt-Zeile zeigt nicht die gelieferte Uebung: \(stepInfo.label)")
+        XCTAssertTrue(stepInfo.label.contains(paket.exercise), "Schritt-Zeile zeigt nicht die gelieferte Uebung: \(stepInfo.label)")
         stepInfo.tap()
         let effect = element("exerciseDetail.effect")
         XCTAssertTrue(effect.waitForExistence(timeout: 10), "Wirkungstext fehlt beim ersten Tippen")
-        XCTAssertTrue(effect.label.contains(names.effectText), "Wirkung falsch: \(effect.label)")
+        XCTAssertTrue(effect.label.contains(paket.effect), "Wirkung falsch: \(effect.label)")
         let instructions = element("exerciseDetail.instructions")
         XCTAssertTrue(instructions.waitForExistence(timeout: 10), "Ausfuehrungstext fehlt")
-        XCTAssertTrue(instructions.label.contains(names.instructionsText), "Ausfuehrung falsch: \(instructions.label)")
+        XCTAssertTrue(instructions.label.contains(paket.instructions), "Ausfuehrung falsch: \(instructions.label)")
+        // Kategorie nur vorhanden und beschriftet; ihren Wortlaut je Lieferwert prueft KettenprobeWorkoutUITests (Namen aus forms).
         let category = element("exerciseDetail.category")
-        XCTAssertTrue(category.exists && category.label.lowercased().contains("core"), "Kategorie fehlt")  // Lieferwert "core"
+        XCTAssertTrue(category.exists && !category.label.isEmpty, "Kategorie fehlt")
         XCTAssertFalse(element("exerciseDetail.claudeOrigin").exists, "Zeile 'Von Claude geliefert am' darf es nicht mehr geben")
         assertNoClaudeHint("Uebungsdetail")
         // Fallback "Übungsinformationen nicht verfügbar" ersetzt Wirkung und Ausfuehrung; beide stehen oben (Kennungen).
@@ -360,16 +397,15 @@ final class ClaudeKennzeichenUITests: XCTestCase {
     /// Verhalten: Nach dem Umbenennen und Speichern im Editor steht an der Programmzeile weder "von Claude"
     /// noch "angepasst"; vorher ebenfalls nicht.
     func testEditedClaudeProgramHasNoAngepasst() throws {
-        let names = makeNames()
-        let henning = "KZ Henning Fassung \(names.suffix.uppercased())"
+        let henning = "KZ Henning Fassung \(makeNames().suffix.uppercased())"
         editedProgramNames.append(henning)
-        // Bleibt beim Paket (eindeutiger Name je Lauf): das Bearbeiten macht das Programm zu Hennings Fassung, eine
-        // Ruecknahme greift danach nicht mehr; mit der festen itemId eines Paars bliebe ein Rest, der andere Klassen
-        // (WorkoutTeile, KetteWorkout) blockiert (#247). Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
-        launch(delivery: mixedDelivery(names))
+        // #252: Paket aus den Paaren. Das Bearbeiten macht das Programm zu Hennings Fassung, eine Ruecknahme greift danach
+        // nicht mehr; der Teardown loescht die Fassung im Editor (eindeutiger Name je Lauf), dann nimmt die Paket-Ruecknahme
+        // die Uebung zurueck. Die Kennungen der Paket-Paare nutzt keine andere Klasse (anders als `s1-kraft-zu-hause`, #247).
+        let paket = try launchPaket()
         openTab(1)
-        assertDelivered(names.program)
-        let edit = element("workout.programRow.\(names.program).edit")
+        assertDelivered(paket.program)
+        let edit = element("workout.programRow.\(paket.program).edit")
         scrollUntilHittable(edit, "Bearbeiten-Knopf")
         assertNoClaudeHint("Vor dem Bearbeiten")
         edit.tap()

@@ -1,0 +1,39 @@
+{
+  "description": "Eigene Übung von Claude in einem Paket (package); das Programm aus zusatz-s1-paket-programm.json gehört zum selben Paket.",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "exercise_define",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Schultern rollen",
+    "category": "upperBody",
+    "effect": "Lockert die Muskeln zwischen Nacken und Schulterblättern und macht die Schultern wieder beweglich.",
+    "instructions": "1) Aufrecht stehen, Arme locker hängen lassen\n2) Beide Schultern langsam nach vorn, oben, hinten und unten kreisen\n3) Nach zehn Kreisen die Richtung wechseln.",
+    "why": "Teil des Pakets für verspannte Schultern, wie besprochen.",
+    "package": "Schultern lösen"
+  },
+  "delivery": {
+    "why": "Teil des Pakets für verspannte Schultern, wie besprochen.",
+    "items": [
+      {
+        "kind": "exercise",
+        "name": "Schultern rollen",
+        "effect": "Lockert die Muskeln zwischen Nacken und Schulterblättern und macht die Schultern wieder beweglich.",
+        "itemId": "claude.schultern-rollen-s1p0a0",
+        "category": "upperBody",
+        "revision": 1,
+        "instructions": "1) Aufrecht stehen, Arme locker hängen lassen\n2) Beide Schultern langsam nach vorn, oben, hinten und unten kreisen\n3) Nach zehn Kreisen die Richtung wechseln."
+      }
+    ],
+    "format": "hhhaven.delivery/1",
+    "source": "claude",
+    "package": {
+      "name": "Schultern lösen",
+      "packageId": "claude.schultern-loesen"
+    },
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c57000"
+  }
+}

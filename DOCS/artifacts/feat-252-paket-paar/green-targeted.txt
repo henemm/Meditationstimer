@@ -1,0 +1,20 @@
+== Dienst-Gesamtlauf (npm test): ==
+ℹ tests 1783
+ℹ pass 1783
+ℹ fail 0
+== ClaudeKennzeichenUITests (6 Fälle) ==
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBreathMinimalDeliveryStillHasInfoButton]' passed
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBreathRowHasNoBadgeAndInfoShowsWhy]' passed
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testBuiltinProgramHasNoClaudeBadge]' passed
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testClaudeExerciseInfoShowsTextsOnFirstTap]' passed
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testEditedClaudeProgramHasNoAngepasst]' passed
+Test Case '-[LeanHealthTimerUITests.ClaudeKennzeichenUITests testWorkoutRowHasNoBadgeAndInfoShowsWhy]' passed
+  ✅ ALLE TESTS BESTANDEN
+== Kettenprobe testAC09_Workouts (nach Korrektur) ==
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+== Basis ohne Änderung ==
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+== Release test-229-6 ==
+Executed 24 tests, with 0 failures
