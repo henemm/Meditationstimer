@@ -24,7 +24,7 @@ final class AtemSectionsUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "uitest-reset-store", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing", "uitest-reset-store"]
         app.launch()
         dismissSystemAlertsIfAny()
     }
@@ -38,6 +38,16 @@ final class AtemSectionsUITests: XCTestCase {
 
     private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    private func sectionText(_ n: Int, _ total: Int) -> String {
+        UITestCatalog.text("Section %d of %d · %@", n, total, "").trimmingCharacters(in: CharacterSet.whitespaces.union(CharacterSet(charactersIn: "·")))
+    }
+
+    /// Wartet, bis Beschriftung oder Wert des Elements `part` enthalten (Wortlaut aus dem Katalog, nie fest).
+    private func waitForText(_ el: XCUIElement, _ part: String, timeout: TimeInterval) -> Bool {
+        let predicate = NSPredicate { _, _ in self.text(of: el).contains(part) }
+        return XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)], timeout: timeout) == .completed
     }
 
     private func dismissSystemAlertsIfAny() {
@@ -85,7 +95,7 @@ final class AtemSectionsUITests: XCTestCase {
         let name = "Abschn \(Int(Date().timeIntervalSince1970) % 100000)"
         createdName = name
         openMeditationTab()
-        let add = app.buttons["Neues Preset hinzufügen"]
+        let add = app.buttons["atem.list.add"]
         scrollUntilHittable(add)
         add.tap()
         let field = app.textFields.firstMatch
@@ -140,7 +150,7 @@ final class AtemSectionsUITests: XCTestCase {
     }
 
     private func saveEditor() {
-        let save = app.buttons["Speichern"]
+        let save = app.buttons["atem.editor.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 10), "Speichern fehlt im Atem-Editor")
         save.tap()
         if let name = createdName {
@@ -158,14 +168,14 @@ final class AtemSectionsUITests: XCTestCase {
     /// Best-Effort: raeumt die angelegte Vorgabe wieder auf (Presets bleiben zwischen Laeufen erhalten).
     private func cleanUpCreatedPreset() {
         guard let name = createdName, app.state == .runningForeground else { return }
-        if app.buttons["Abbrechen"].exists { app.buttons["Abbrechen"].tap() }
-        if app.buttons["Beenden"].exists { app.buttons["Beenden"].tap(); dismissSystemAlertsIfAny() }
+        if app.buttons["atem.editor.cancel"].exists { app.buttons["atem.editor.cancel"].tap() }
+        if app.buttons["atem.session.end"].exists { app.buttons["atem.session.end"].tap(); dismissSystemAlertsIfAny() }
         let title = app.staticTexts[name].firstMatch
         guard title.waitForExistence(timeout: 3), title.isHittable else { return }
         let rowY = title.frame.midY
         let edit = editButton(belowTitleAt: rowY)
         edit?.tap()
-        let delete = app.buttons["Löschen"]
+        let delete = app.buttons["atem.editor.delete"]
         if delete.waitForExistence(timeout: 5) {
             for _ in 0..<10 where !delete.isHittable { app.swipeUp() }
             if delete.isHittable { app.tapDeleteConfirmingIfAsked(delete) }
@@ -273,30 +283,26 @@ final class AtemSectionsUITests: XCTestCase {
         for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         XCTAssertTrue(title.isHittable, "Zeile \(name) nicht sichtbar")
         let rowY = title.frame.midY
-        let start = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(start).tap()
+        let start = app.buttons["atem.row.\(name).start"]
+        XCTAssertTrue(start.isHittable, "Start-Knopf von \(name) nicht antippbar (Zeile bei \(rowY))")
+        start.tap()
         app.handleProgramStartHealthPrompts()
 
         let sectionLabel = element("atem.session.sectionLabel")
         XCTAssertTrue(sectionLabel.waitForExistence(timeout: 30), "Text 'Abschnitt n von m · Muster' fehlt in der Sitzung")
-        XCTAssertTrue(text(of: sectionLabel).contains("Abschnitt 1 von 2"), "Erwartet 'Abschnitt 1 von 2', ist: \(text(of: sectionLabel))")
+        XCTAssertTrue(text(of: sectionLabel).contains(sectionText(1, 2)), "Erwartet 'Abschnitt 1 von 2', ist: \(text(of: sectionLabel))")
         XCTAssertTrue(text(of: sectionLabel).contains("3-0-3"), "Muster 3-0-3 fehlt: \(text(of: sectionLabel))")
         XCTAssertTrue(text(of: element("atem.session.roundLabel")).contains("1 / 1"),
                       "Runde 1 / 1 erwartet (Abschnitt 1 hat eine Runde): \(text(of: element("atem.session.roundLabel")))")
 
         // Wechsel zu Abschnitt 2
-        let switched = NSPredicate(format: "label CONTAINS 'Abschnitt 2 von 2'")
-        let switchedExp = XCTNSPredicateExpectation(predicate: switched, object: sectionLabel)
-        XCTAssertEqual(XCTWaiter().wait(for: [switchedExp], timeout: 20), .completed, "Wechsel zu 'Abschnitt 2 von 2' bleibt aus")
+        XCTAssertTrue(waitForText(sectionLabel, sectionText(2, 2), timeout: 20), "Wechsel zu 'Abschnitt 2 von 2' bleibt aus")
         XCTAssertTrue(text(of: sectionLabel).contains("2-0-2"), "Muster 2-0-2 fehlt in Abschnitt 2: \(text(of: sectionLabel))")
 
         // AC-12b: die Sitzung laeuft nach Abschnitt 1 weiter; Runde 2 / 3 von Abschnitt 2 wird erreicht.
-        let round2 = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS '2 / 3'"),
-                                               object: element("atem.session.roundLabel"))
-        XCTAssertEqual(XCTWaiter().wait(for: [round2], timeout: 20), .completed,
+        XCTAssertTrue(waitForText(element("atem.session.roundLabel"), "2 / 3", timeout: 20),
                        "Die Sitzung endet vor Abschnitt 2 (Runde 2 / 3 nie erreicht): \(text(of: element("atem.session.roundLabel")))")
-        XCTAssertTrue(app.buttons["Beenden"].exists, "Sitzungskarte fehlt, obwohl Abschnitt 2 noch laeuft")
+        XCTAssertTrue(app.buttons["atem.session.end"].exists, "Sitzungskarte fehlt, obwohl Abschnitt 2 noch laeuft")
     }
 
     // MARK: - #163 (G3): Halten bis Tippen
@@ -316,9 +322,9 @@ final class AtemSectionsUITests: XCTestCase {
         for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         XCTAssertTrue(title.isHittable, "Zeile \(name) nicht sichtbar")
         let rowY = title.frame.midY
-        let start = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(start).tap()
+        let start = app.buttons["atem.row.\(name).start"]
+        XCTAssertTrue(start.isHittable, "Start-Knopf von \(name) nicht antippbar (Zeile bei \(rowY))")
+        start.tap()
         app.handleProgramStartHealthPrompts()
     }
 
@@ -346,7 +352,7 @@ final class AtemSectionsUITests: XCTestCase {
         tapAddHold()
         let row = element("atem.editor.section.2")
         XCTAssertTrue(row.waitForExistence(timeout: 5), "Abschnittszeile 2 (Halten) fehlt")
-        XCTAssertTrue(text(of: row).contains("Halten bis Tippen"), "Zeile traegt nicht 'Halten bis Tippen': \(text(of: row))")
+        XCTAssertTrue(text(of: row).contains(UITestCatalog.text("Hold until tap")), "Zeile traegt nicht 'Halten bis Tippen': \(text(of: row))")
         scrollUntilHittable(row)
         row.tap()
         XCTAssertTrue(element("atem.editor.section.2.remove").waitForExistence(timeout: 5), "'Abschnitt entfernen' fehlt im Halte-Detail")
@@ -391,15 +397,14 @@ final class AtemSectionsUITests: XCTestCase {
         remove1.tap()
         let row = element("atem.editor.section.1")
         XCTAssertTrue(row.waitForExistence(timeout: 5), "Halte-Abschnitt bleibt als Abschnitt 1 stehen")
-        XCTAssertTrue(text(of: row).contains("Halten bis Tippen"), "Verbliebener Abschnitt ist nicht der Halte-Abschnitt: \(text(of: row))")
+        XCTAssertTrue(text(of: row).contains(UITestCatalog.text("Hold until tap")), "Verbliebener Abschnitt ist nicht der Halte-Abschnitt: \(text(of: row))")
         XCTAssertFalse(element("atem.editor.section.2").exists, "Es darf nur noch ein Abschnitt da sein")
         scrollUntilHittable(row)
         row.tap()
         // Verdeckte Elemente bleiben im Baum: Zaehlung ueber alle Treffer, nicht nur firstMatch.
         _ = XCTWaiter().wait(for: [XCTestExpectation()], timeout: 1)
-        let removeButtons = app.descendants(matching: .any).matching(NSPredicate(format: "identifier ENDSWITH '.remove' OR label == 'Abschnitt entfernen'"))
+        let removeButtons = app.descendants(matching: .any).matching(NSPredicate(format: "identifier ENDSWITH '.remove'"))
         XCTAssertEqual(removeButtons.count, 0, "Beim letzten Abschnitt darf es keinen Knopf 'Abschnitt entfernen' geben")
-        XCTAssertFalse(app.buttons["Abschnitt entfernen"].exists, "'Abschnitt entfernen' beim letzten Abschnitt vorhanden")
         saveEditor()
         // Erneut oeffnen
         let name = try XCTUnwrap(createdName)
@@ -409,7 +414,7 @@ final class AtemSectionsUITests: XCTestCase {
         let edit = editButton(belowTitleAt: rowY)
         try XCTUnwrap(edit).tap()
         XCTAssertTrue(element("atem.editor.section.1").waitForExistence(timeout: 10), "Gesicherter Halte-Abschnitt fehlt nach erneutem Oeffnen")
-        XCTAssertTrue(text(of: element("atem.editor.section.1")).contains("Halten bis Tippen"))
+        XCTAssertTrue(text(of: element("atem.editor.section.1")).contains(UITestCatalog.text("Hold until tap")))
         XCTAssertFalse(element("atem.editor.section.2").exists, "Nach erneutem Oeffnen darf genau ein Abschnitt da sein")
     }
 
@@ -423,18 +428,17 @@ final class AtemSectionsUITests: XCTestCase {
         let remove1 = element("atem.editor.section.1.remove")
         scrollUntilHittable(remove1)
         remove1.tap()
-        XCTAssertTrue(text(of: element("atem.editor.section.1")).contains("Halten bis Tippen"), "Abschnitt 1 muss der Halte-Abschnitt sein")
+        XCTAssertTrue(text(of: element("atem.editor.section.1")).contains(UITestCatalog.text("Hold until tap")), "Abschnitt 1 muss der Halte-Abschnitt sein")
         XCTAssertTrue(text(of: element("atem.editor.section.2")).contains("4-4-4-4"), "Abschnitt 2 muss das normale Muster sein")
         saveEditor()
         let name = try XCTUnwrap(createdName)
         let title = app.staticTexts[name].firstMatch
         for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         // Kartenzeile "Muster · Runden · ≈ Dauer" der soeben angelegten Vorgabe (Text kann als staticText oder in einem Karten-Element stehen).
-        let cardLines = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'x · ≈'")).allElementsBoundByIndex
-        let rowY = title.frame.midY
-        let line = cardLines.min { abs($0.frame.midY - rowY) < abs($1.frame.midY - rowY) }
-        let summary = try XCTUnwrap(line, "Keine Kartenzeile (Muster · Runden · Dauer) im Baum; Titel \(name) bei y=\(rowY)").label
-        XCTAssertTrue(summary.contains("4-4-4-4 · 5x · ≈ 1:20 min"), "Kartenzeile zeigt nicht das normale Muster: \(summary)")
+        let line = element("atem.row.\(name).summary")
+        XCTAssertTrue(line.waitForExistence(timeout: 10), "Keine Kartenzeile (Muster · Runden · Dauer) fuer \(name) im Baum")
+        let summary = line.label
+        XCTAssertTrue(summary.contains("4-4-4-4 · 5x · ≈ 1:20"), "Kartenzeile zeigt nicht das normale Muster: \(summary)")
         XCTAssertFalse(summary.contains("0-0-0-0"), "Karte zeigt 0-0-0-0: \(summary)")
         XCTAssertFalse(summary.contains("0 sec"), "Karte zeigt ≈ 0 sec: \(summary)")
     }
@@ -452,9 +456,8 @@ final class AtemSectionsUITests: XCTestCase {
 
         let label = element("atem.session.sectionLabel")
         XCTAssertTrue(label.waitForExistence(timeout: 30), "Abschnittstext fehlt")
-        let holding = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'Luft anhalten'"), object: label)
-        XCTAssertEqual(XCTWaiter().wait(for: [holding], timeout: 20), .completed, "Text 'Luft anhalten' fehlt: \(text(of: label))")
-        XCTAssertTrue(text(of: label).contains("Abschnitt 2 von 3"), "Erwartet 'Abschnitt 2 von 3': \(text(of: label))")
+        XCTAssertTrue(waitForText(label, UITestCatalog.text("Hold your breath"), timeout: 20), "Text 'Luft anhalten' fehlt: \(text(of: label))")
+        XCTAssertTrue(text(of: label).contains(sectionText(2, 3)), "Erwartet 'Abschnitt 2 von 3': \(text(of: label))")
         XCTAssertFalse(element("atem.session.heldLabel").exists, "'Gehalten:' darf vor dem Tipp nicht stehen")
         waitUntilHoldTimerPastLock()
 
@@ -463,9 +466,9 @@ final class AtemSectionsUITests: XCTestCase {
         tap.tap()
         let held = element("atem.session.heldLabel")
         XCTAssertTrue(held.waitForExistence(timeout: 10), "'Gehalten: m:ss' erscheint nach dem Tipp nicht")
-        XCTAssertTrue(text(of: held).contains("Gehalten:"), "Erwartet 'Gehalten: m:ss': \(text(of: held))")
+        XCTAssertTrue(text(of: held).contains(UITestCatalog.text("Held: %@", "").trimmingCharacters(in: .whitespaces)), "Erwartet 'Gehalten: m:ss': \(text(of: held))")
         XCTAssertFalse(element("atem.session.holdTimer").exists, "Haltezeit darf nach dem Tipp nicht mehr hochlaufen")
-        XCTAssertTrue(app.buttons["Beenden"].exists, "Uebung muss nach dem Tipp weiterlaufen (Abschnitt 3)")
+        XCTAssertTrue(app.buttons["atem.session.end"].exists, "Uebung muss nach dem Tipp weiterlaufen (Abschnitt 3)")
     }
 
     /// Verhalten (AC-9): Ist das Halten der letzte Schritt, schliesst die Uebung sofort nach dem Tipp, ohne Ergebnisanzeige.

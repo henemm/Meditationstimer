@@ -49,6 +49,11 @@ FILES=(
   AtemLieferungUITests.swift
   LoeschenRueckfrageUITests.swift
   MeditationLieferungUITests.swift
+  # #253: Meditation (Atem-Editor, Abschnitte, Rückmeldung) und Einstellungen
+  AtemKreisUITests.swift
+  AtemSectionsUITests.swift
+  SessionFeedbackUITests.swift
+  ClaudeEinstellungenUITests.swift
   # #229 Runde 6 (AC-43): Knöpfe nur über Kennungen
   ClaudeFelderUITests.swift
   # #324: Modellprobe, Namen kommen aus dem Modell-Lauf
@@ -122,10 +127,6 @@ done
 # Jede Datei unter $DIR, die nicht oben geprüft wird, darf `-AppleLanguages`/`-AppleLocale` nur tragen, wenn sie hier
 # namentlich mit Grund steht. Neue Dateien sind automatisch erfasst (keine feste Liste der geprüften Dateien).
 LANG_EXEMPT=(
-  "AtemKreisUITests.swift:Meditation, Textsuche im Atem-Editor; Issue #253"
-  "AtemSectionsUITests.swift:Meditation, Textsuche im Abschnitts-Editor; Issue #253"
-  "SessionFeedbackUITests.swift:Meditation, Rückmeldung nach der Sitzung; Issue #253"
-  "ClaudeEinstellungenUITests.swift:Einstellungen (Verbindung zu Claude); Issue #253"
   "LeanHealthTimerUITests.swift:gemeinsame Hauptklasse, nur per Issue (Tabu #247)"
 )
 

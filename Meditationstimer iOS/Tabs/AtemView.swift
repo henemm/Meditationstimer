@@ -413,6 +413,7 @@ enum AtemView {
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                             .truncationMode(.tail)
+                            .accessibilityIdentifier("atem.row.\(preset.name).summary")  // #253: Kartenzeile ohne Textsuche
                         Spacer()
 
                         // Info button (only if description exists)
