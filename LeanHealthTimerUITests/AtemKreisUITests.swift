@@ -21,7 +21,7 @@ final class AtemKreisUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["enable-testing", "uitest-reset-store", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
+        app.launchArguments = ["enable-testing", "uitest-reset-store"]
         app.launch()
         dismissSystemAlertsIfAny()
     }
@@ -39,6 +39,12 @@ final class AtemKreisUITests: XCTestCase {
 
     private func text(of el: XCUIElement) -> String {
         el.label + " " + ((el.value as? String) ?? "")
+    }
+
+    /// Wartet, bis Beschriftung oder Wert des Elements `part` enthalten (Wortlaut aus dem Katalog, nie fest).
+    private func waitForText(_ el: XCUIElement, _ part: String, timeout: TimeInterval) -> Bool {
+        let predicate = NSPredicate { _, _ in self.text(of: el).contains(part) }
+        return XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)], timeout: timeout) == .completed
     }
 
     private func dismissSystemAlertsIfAny() {
@@ -80,7 +86,7 @@ final class AtemKreisUITests: XCTestCase {
         let bar = app.tabBars.firstMatch
         XCTAssertTrue(bar.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
         app.tabBars.buttons.element(boundBy: 0).tap()
-        let add = app.buttons["Neues Preset hinzufügen"]
+        let add = app.buttons["atem.list.add"]
         scrollUntilHittable(add)
         add.tap()
         let field = app.textFields.firstMatch
@@ -89,17 +95,20 @@ final class AtemKreisUITests: XCTestCase {
         field.typeText("\n")
     }
 
-    /// Waehlt im Umschalter "Darstellung" das Segment mit dieser Beschriftung.
-    private func chooseDisplay(_ label: String) {
+    /// Segmente des Umschalters "Darstellung": Position statt Text (0 = Ringe, 1 = Kreis).
+    private enum Display: Int { case ringe = 0, kreis = 1 }
+
+    /// Waehlt im Umschalter "Darstellung" das Segment an dieser Position.
+    private func chooseDisplay(_ display: Display) {
         let picker = element("atem.editor.display")
         scrollUntilHittable(picker)
-        let segment = picker.buttons[label]
-        XCTAssertTrue(segment.waitForExistence(timeout: 5), "Segment '\(label)' fehlt im Umschalter atem.editor.display")
+        let segment = picker.buttons.element(boundBy: display.rawValue)
+        XCTAssertTrue(segment.waitForExistence(timeout: 5), "Segment \(display) fehlt im Umschalter atem.editor.display")
         segment.tap()
     }
 
     private func saveEditor() {
-        let save = app.buttons["Speichern"]
+        let save = app.buttons["atem.editor.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 10), "Speichern fehlt im Atem-Editor")
         save.tap()
         if let name = createdName {
@@ -113,9 +122,9 @@ final class AtemKreisUITests: XCTestCase {
         for _ in 0..<6 where !(title.exists && title.isHittable) { app.scrollViews.firstMatch.swipeUp() }
         XCTAssertTrue(title.isHittable, "Zeile \(name) nicht sichtbar")
         let rowY = title.frame.midY
-        let start = app.buttons.matching(NSPredicate(format: "label == 'Start'")).allElementsBoundByIndex
-            .first { $0.isHittable && abs($0.frame.midY - rowY) < 60 }
-        try XCTUnwrap(start).tap()
+        let start = app.buttons["atem.row.\(name).start"]
+        XCTAssertTrue(start.isHittable, "Start-Knopf von \(name) nicht antippbar (Zeile bei \(rowY))")
+        start.tap()
         app.handleProgramStartHealthPrompts()
     }
 
@@ -177,13 +186,13 @@ final class AtemKreisUITests: XCTestCase {
 
     private func cleanUpCreatedPreset() {
         guard let name = createdName, app.state == .runningForeground else { return }
-        if app.buttons["Abbrechen"].exists { app.buttons["Abbrechen"].tap() }
-        if app.buttons["Beenden"].exists { app.buttons["Beenden"].tap(); dismissSystemAlertsIfAny() }
+        if app.buttons["atem.editor.cancel"].exists { app.buttons["atem.editor.cancel"].tap() }
+        if app.buttons["atem.session.end"].exists { app.buttons["atem.session.end"].tap(); dismissSystemAlertsIfAny() }
         let title = app.staticTexts[name].firstMatch
         guard title.waitForExistence(timeout: 3), title.isHittable else { return }
         let edit = editButton(belowTitleAt: title.frame.midY)
         edit?.tap()
-        let delete = app.buttons["Löschen"]
+        let delete = app.buttons["atem.editor.delete"]
         if delete.waitForExistence(timeout: 5) {
             for _ in 0..<10 where !delete.isHittable { app.swipeUp() }
             if delete.isHittable { app.tapDeleteConfirmingIfAsked(delete) }
@@ -197,7 +206,7 @@ final class AtemKreisUITests: XCTestCase {
         openNewPresetEditor()
         let picker = element("atem.editor.display")
         scrollUntilHittable(picker)
-        let ringe = picker.buttons["Ringe"], kreis = picker.buttons["Kreis"]
+        let ringe = picker.buttons.element(boundBy: Display.ringe.rawValue), kreis = picker.buttons.element(boundBy: Display.kreis.rawValue)
         XCTAssertTrue(ringe.waitForExistence(timeout: 5), "Segment 'Ringe' fehlt")
         XCTAssertTrue(kreis.exists, "Segment 'Kreis' fehlt")
         XCTAssertTrue(ringe.isSelected, "'Ringe' muss vorgewaehlt sein")
@@ -207,8 +216,8 @@ final class AtemKreisUITests: XCTestCase {
     /// Verhalten: Wer "Kreis" waehlt und sichert, findet "Kreis" beim erneuten Oeffnen gewaehlt.
     func test_AC8_kreisBleibtNachSichernUndErneutemOeffnenGewaehlt() throws {
         openNewPresetEditor()
-        chooseDisplay("Kreis")
-        XCTAssertTrue(element("atem.editor.display").buttons["Kreis"].isSelected, "'Kreis' nach dem Tippen nicht gewaehlt")
+        chooseDisplay(.kreis)
+        XCTAssertTrue(element("atem.editor.display").buttons.element(boundBy: Display.kreis.rawValue).isSelected, "'Kreis' nach dem Tippen nicht gewaehlt")
         saveEditor()
         let name = try XCTUnwrap(createdName)
         let title = app.staticTexts[name].firstMatch
@@ -218,8 +227,8 @@ final class AtemKreisUITests: XCTestCase {
         let picker = element("atem.editor.display")
         XCTAssertTrue(picker.waitForExistence(timeout: 10), "Umschalter fehlt nach erneutem Oeffnen")
         scrollUntilHittable(picker)
-        XCTAssertTrue(picker.buttons["Kreis"].isSelected, "'Kreis' ist nach erneutem Oeffnen nicht gewaehlt")
-        XCTAssertFalse(picker.buttons["Ringe"].isSelected)
+        XCTAssertTrue(picker.buttons.element(boundBy: Display.kreis.rawValue).isSelected, "'Kreis' ist nach erneutem Oeffnen nicht gewaehlt")
+        XCTAssertFalse(picker.buttons.element(boundBy: Display.ringe.rawValue).isSelected)
     }
 
     // MARK: - AC-9 / AC-11 Sitzung im Kreis-Modus
@@ -227,7 +236,7 @@ final class AtemKreisUITests: XCTestCase {
     /// Verhalten: Im Kreis-Modus gibt es den Kreis und den Sitzungsring-Text, aber weder inneren Phasenring noch Pfeil.
     func test_AC9_sitzungKreisZeigtKreisOhnePhasenringUndPfeil() throws {
         openNewPresetEditor()
-        chooseDisplay("Kreis")
+        chooseDisplay(.kreis)
         saveEditor()
         try startCreatedPreset()
         XCTAssertTrue(element("atem.session.circle").waitForExistence(timeout: 30), "Kreis atem.session.circle fehlt in der Sitzung")
@@ -239,15 +248,13 @@ final class AtemKreisUITests: XCTestCase {
     /// Verhalten: In der Kreismitte steht erst "Einatmen", danach "Ausatmen".
     func test_AC11_kreismitteZeigtEinatmenUndAusatmen() throws {
         openNewPresetEditor()
-        chooseDisplay("Kreis")
+        chooseDisplay(.kreis)
         saveEditor()
         try startCreatedPreset()
         let word = element("atem.session.circleWord")
         XCTAssertTrue(word.waitForExistence(timeout: 30), "Phasenwort atem.session.circleWord fehlt")
-        let einatmen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'Einatmen'"), object: word)
-        XCTAssertEqual(XCTWaiter().wait(for: [einatmen], timeout: 20), .completed, "Erwartet 'Einatmen', ist: \(text(of: word))")
-        let ausatmen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS 'Ausatmen'"), object: word)
-        XCTAssertEqual(XCTWaiter().wait(for: [ausatmen], timeout: 20), .completed, "Erwartet 'Ausatmen', ist: \(text(of: word))")
+        XCTAssertTrue(waitForText(word, UITestCatalog.text("Inhale"), timeout: 20), "Erwartet 'Einatmen', ist: \(text(of: word))")
+        XCTAssertTrue(waitForText(word, UITestCatalog.text("Exhale"), timeout: 20), "Erwartet 'Ausatmen', ist: \(text(of: word))")
     }
 
     // MARK: - AC-10 Sitzung im Ringe-Modus
@@ -268,7 +275,7 @@ final class AtemKreisUITests: XCTestCase {
     /// Verhalten: Kreis-Modus mit "Halten bis Tippen": Halte-Uhr da, nach der Sperre beendet ein Tipp das Halten, "Gehalten: m:ss" erscheint.
     func test_AC14_kreisMitHaltenBisTippen() throws {
         openNewPresetEditor()
-        chooseDisplay("Kreis")
+        chooseDisplay(.kreis)
         let add = element("atem.editor.addHold")
         scrollUntilHittable(add)
         add.tap()
@@ -296,8 +303,8 @@ final class AtemKreisUITests: XCTestCase {
         tap.tap()
         let held = element("atem.session.heldLabel")
         XCTAssertTrue(held.waitForExistence(timeout: 10), "'Gehalten: m:ss' erscheint nach dem Tipp nicht")
-        XCTAssertTrue(text(of: held).contains("Gehalten:"), "Erwartet 'Gehalten: m:ss': \(text(of: held))")
+        XCTAssertTrue(text(of: held).contains(UITestCatalog.text("Held: %@", "").trimmingCharacters(in: .whitespaces)), "Erwartet 'Gehalten: m:ss': \(text(of: held))")
         XCTAssertFalse(element("atem.session.holdTimer").exists, "Haltezeit darf nach dem Tipp nicht mehr hochlaufen")
-        XCTAssertTrue(app.buttons["Beenden"].exists, "Uebung muss nach dem Tipp weiterlaufen (Abschnitt 3)")
+        XCTAssertTrue(app.buttons["atem.session.end"].exists, "Uebung muss nach dem Tipp weiterlaufen (Abschnitt 3)")
     }
 }

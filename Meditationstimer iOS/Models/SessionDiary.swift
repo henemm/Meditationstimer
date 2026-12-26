@@ -125,6 +125,7 @@ struct SessionFeedbackSection: View {
             Text(NSLocalizedString("Did the workout fit?", comment: "Workout feedback prompt"))
                 .font(.headline)
                 .foregroundStyle(.secondary)
+                .accessibilityIdentifier("feedback.fitQuestion")  // #253
             HStack(spacing: 8) {
                 ForEach(SessionDiaryEntry.Rating.allCases, id: \.self) { option in
                     Button { rating = rating == option ? nil : option } label: {

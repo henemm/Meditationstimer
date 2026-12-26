@@ -155,6 +155,11 @@ extension XCUIApplication {
 // MARK: - #122 Programmstart: Health-Rueckfragen
 
 extension XCUIApplication {
+    /// "Allow"/"Erlauben" im Hinweisfenster der App (Sprachen im Helfer gebuendelt, #253).
+    var healthAccessAllowButton: XCUIElement {
+        healthAccessAlert.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
+    }
+
     /// Alert "Health Access" (nie gefragt) vor dem Programmstart. Englische und deutsche Titel.
     var healthAccessAlert: XCUIElement {
         alerts.matching(NSPredicate(format: "label == 'Health Access' OR label == 'Health-Zugang'")).firstMatch

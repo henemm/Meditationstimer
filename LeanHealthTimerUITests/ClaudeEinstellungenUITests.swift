@@ -24,7 +24,7 @@ final class ClaudeEinstellungenUITests: XCTestCase {
     // MARK: - Hilfen
 
     private func launch(_ extra: [String] = []) {
-        app.launchArguments = ["enable-testing", "-AppleLanguages", "(de)", "-AppleLocale", "de_DE"] + extra
+        app.launchArguments = ["enable-testing"] + extra
         app.launch()
         dismissSystemAlertsIfAny()
     }
@@ -141,8 +141,8 @@ final class ClaudeEinstellungenUITests: XCTestCase {
         launch()
         openSettings()
         let link = element("claudeSettings.link")
-        XCTAssertTrue(waitForText(link, containing: "Nicht angemeldet"), "Zeile zeigt nicht 'Nicht angemeldet': \(text(of: link))")
-        let system = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Einstellungen öffnen'")).firstMatch
+        XCTAssertTrue(waitForText(link, containing: UITestCatalog.text("Not signed in")), "Zeile zeigt nicht 'Nicht angemeldet': \(text(of: link))")
+        let system = element("settings.systemLink")
         for _ in 0..<8 where !system.exists { app.swipeUp() }
         XCTAssertTrue(system.exists, "Zeile 'System-Einstellungen oeffnen' nicht gefunden")
         XCTAssertLessThan(link.frame.maxY, system.frame.minY, "Claude-Zeile steht nicht oberhalb von System-Einstellungen")
@@ -178,7 +178,7 @@ final class ClaudeEinstellungenUITests: XCTestCase {
         signOut.tap()
         assertSignedOutPage()
         backToSettings()
-        XCTAssertTrue(waitForText(element("claudeSettings.link"), containing: "Nicht angemeldet"),
+        XCTAssertTrue(waitForText(element("claudeSettings.link"), containing: UITestCatalog.text("Not signed in")),
                       "Zeile zeigt nach Abmelden nicht 'Nicht angemeldet'")
     }
 
@@ -194,36 +194,33 @@ final class ClaudeEinstellungenUITests: XCTestCase {
         let disconnect = element("claudeSettings.disconnect")
         XCTAssertTrue(waitUntilHittable(disconnect))
         disconnect.tap()
-        XCTAssertTrue(app.staticTexts["Verbindung trennen?"].waitForExistence(timeout: 10), "Rueckfrage erscheint nicht")
+        XCTAssertTrue(app.staticTexts[UITestCatalog.text("Disconnect?")].waitForExistence(timeout: 10), "Rueckfrage erscheint nicht")
         XCTAssertTrue(element("claudeSettings.status").exists, "vor der Bestaetigung ist noch nichts getrennt")
         XCTAssertFalse(element("claudeSettings.signInStandIn").isHittable, "Anmeldeknopf darf noch nicht bedienbar sein")
 
         // Unter iOS 26+ ist der Dialog eine Sprechblase ohne sichtbaren Abbrechen-Knopf:
         // dann ueber die Dismiss-Region schliessen.
         let cancelById = element("claudeSettings.disconnectCancel")
-        let cancelByLabel = app.buttons["Abbrechen"].firstMatch
+        let cancelByLabel = app.buttons[UITestCatalog.text("Cancel")].firstMatch
         if cancelById.exists {
             cancelById.tap()
         } else if cancelByLabel.exists {
             cancelByLabel.tap()
         } else {
-            let region = app.descendants(matching: .any)["PopoverDismissRegion"].firstMatch
-            let byLabel = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Einblendmenü schließen'")).firstMatch
+            let region = app.descendants(matching: .any).matching(identifier: "PopoverDismissRegion").firstMatch
             if region.exists {
                 region.tap()
-            } else if byLabel.exists {
-                byLabel.tap()
             } else {
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.1)).tap()
             }
         }
-        XCTAssertTrue(waitUntilGone(app.staticTexts["Verbindung trennen?"]), "Rueckfrage bleibt nach Abbrechen")
+        XCTAssertTrue(waitUntilGone(app.staticTexts[UITestCatalog.text("Disconnect?")]), "Rueckfrage bleibt nach Abbrechen")
         assertSignedInPage()
 
         XCTAssertTrue(waitUntilHittable(disconnect))
         disconnect.tap()
-        XCTAssertTrue(app.staticTexts["Verbindung trennen?"].waitForExistence(timeout: 10), "Rueckfrage erscheint beim zweiten Mal nicht")
-        let confirm = dialogButton(id: "claudeSettings.disconnectConfirm", label: "Verbindung trennen")
+        XCTAssertTrue(app.staticTexts[UITestCatalog.text("Disconnect?")].waitForExistence(timeout: 10), "Rueckfrage erscheint beim zweiten Mal nicht")
+        let confirm = dialogButton(id: "claudeSettings.disconnectConfirm", label: UITestCatalog.text("Disconnect"))
         XCTAssertTrue(confirm.exists, "Bestaetigen fehlt in der Rueckfrage")
         confirm.tap()
         assertSignedOutPage()
@@ -270,7 +267,7 @@ final class ClaudeEinstellungenUITests: XCTestCase {
     /// Steht der Text irgendwo auf dem Schirm (scrollt bei Bedarf)?
     private func zeigtText(_ key: String) -> Bool {
         let wortlaut = UITestCatalog.text(key)
-        let text = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", wortlaut)).firstMatch
+        let text = app.staticTexts.matching(NSPredicate(format: "%K CONTAINS %@", "label", wortlaut)).firstMatch
         for _ in 0..<4 where !text.waitForExistence(timeout: 2) { app.swipeUp() }
         return text.exists
     }
@@ -383,8 +380,7 @@ final class ClaudeEinstellungenUITests: XCTestCase {
         for _ in 0..<8 where !(link.exists && link.isHittable) { app.swipeUp() }
         XCTAssertTrue(link.isHittable, "Link fehlt in den Einstellungen")
         XCTAssertEqual(link.label, UITestCatalog.text("Privacy Policy"))
-        let system = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@", UITestCatalog.text("Open System Settings"))).firstMatch
+        let system = element("settings.systemLink")
         XCTAssertTrue(system.exists, "System-Einstellungen fehlt")
         XCTAssertGreaterThanOrEqual(link.frame.minY, system.frame.maxY - 1, "Link steht nicht unter System-Einstellungen")
     }

@@ -32,7 +32,6 @@ final class SessionFeedbackUITests: XCTestCase {
     private func launch(countdown: Int) {
         app = XCUIApplication()
         app.launchArguments = ["enable-testing", "uitest-diary-readout",
-                               "-AppleLanguages", "(de)", "-AppleLocale", "de_DE",
                                "-countdownBeforeStart", "<integer>\(countdown)</integer>"]
         app.launch()
         app.dismissStartHealthSheetIfAny()
@@ -45,10 +44,10 @@ final class SessionFeedbackUITests: XCTestCase {
         startPreset(handlePrompts: false)
         let alert = app.healthAccessAlert
         if alert.waitForExistence(timeout: 10) {
-            alert.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch.tap()
+            app.healthAccessAllowButton.tap()
             XCTAssertTrue(app.allowHealthSheetCompletely(), "Health-Blatt (Alle auswaehlen / Erlauben) erscheint nicht")
         }
-        let cancel = app.buttons.matching(NSPredicate(format: "label == 'Cancel' OR label == 'Abbrechen'")).firstMatch
+        let cancel = app.buttons["countdown.cancel"].firstMatch
         if cancel.waitForExistence(timeout: 10) { cancel.tap() }
     }
 
@@ -72,8 +71,8 @@ final class SessionFeedbackUITests: XCTestCase {
     /// Abbruch-Knopf der Karte (Kennung `workout.training.close` seit #234, Beschriftung "Schliessen").
     private var closeButton: XCUIElement { app.buttons["workout.training.close"].firstMatch }
 
-    private var sheetTitle: XCUIElement { app.staticTexts["Wie anstrengend war das?"] }
-    private var fitQuestion: XCUIElement { app.staticTexts["Passte das Programm?"] }
+    private var sheetTitle: XCUIElement { element("workout.effort.title") }
+    private var fitQuestion: XCUIElement { element("feedback.fitQuestion") }
     private func ratingButton(_ raw: String) -> XCUIElement { element("feedbackRating.\(raw)") }
     private var noteField: XCUIElement { element("feedbackNote") }
 
@@ -81,7 +80,7 @@ final class SessionFeedbackUITests: XCTestCase {
     private func runAndCloseProgram() {
         startPreset()
         XCTAssertTrue(closeButton.waitForExistence(timeout: 15), "X-Knopf der Programmkarte fehlt")
-        let running = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Runde 1 /'")).firstMatch
+        let running = element("workout.training.roundLabel")
         XCTAssertTrue(running.waitForExistence(timeout: 20), "Programm laeuft nicht (Rundenanzeige fehlt)")
         // ~5 s weiterlaufen lassen (mehr als 3 s Mindestdauer), ohne sleep: Wartezeit auf ein nie eintretendes Ereignis.
         _ = XCTWaiter().wait(for: [XCTestExpectation(description: "Laufzeit")], timeout: 5)
@@ -136,7 +135,7 @@ final class SessionFeedbackUITests: XCTestCase {
         XCTAssertTrue(noteField.waitForExistence(timeout: 5), "feedbackNote fehlt")
         noteField.tap()
         noteField.typeText("Nach der Planke war Schluss")
-        let save = app.buttons["Speichern"]
+        let save = app.buttons["workout.effort.save"]
         XCTAssertTrue(save.waitForExistence(timeout: 5), "Speichern fehlt")
         if !save.isHittable { app.swipeUp() }
         save.tap()
@@ -157,7 +156,7 @@ final class SessionFeedbackUITests: XCTestCase {
     func testUeberspringenLaesstRueckmeldungLeer() throws {
         let before = Int(readout()["count"] ?? "0") ?? 0
         runAndCloseProgram()
-        let skip = app.buttons["Überspringen"]
+        let skip = app.buttons["workout.effort.skip"]
         XCTAssertTrue(skip.waitForExistence(timeout: 5), "Ueberspringen fehlt")
         skip.tap()
         XCTAssertTrue(sheetTitle.waitForNonExistence(timeout: 15), "Blatt schliesst nicht")
@@ -178,7 +177,7 @@ final class SessionFeedbackUITests: XCTestCase {
         startPreset()
         // Nach dem natuerlichen Ende erscheint das Anstrengungs-Blatt von selbst.
         XCTAssertTrue(sheetTitle.waitForExistence(timeout: 360), "Blatt nach natuerlichem Ende erscheint nicht")
-        let skip = app.buttons["Überspringen"]
+        let skip = app.buttons["workout.effort.skip"]
         XCTAssertTrue(skip.waitForExistence(timeout: 5), "Ueberspringen fehlt")
         skip.tap()
         XCTAssertTrue(sheetTitle.waitForNonExistence(timeout: 15), "Blatt schliesst nicht")

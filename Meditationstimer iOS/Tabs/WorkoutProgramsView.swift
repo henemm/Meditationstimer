@@ -753,6 +753,7 @@ enum WorkoutProgramsView {
                     .font(.headline)
                     .foregroundStyle(.secondary)
                     .padding(.top, 20)
+                    .accessibilityIdentifier("workout.effort.title")  // #253
 
                 Text("\(Int(effortScore))")
                     .font(.system(size: 48, weight: .light, design: .rounded))
@@ -785,6 +786,7 @@ enum WorkoutProgramsView {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .padding(.horizontal, 32)
+                .accessibilityIdentifier("workout.effort.save")  // #253
 
                 Button(NSLocalizedString("Skip", comment: "Skip button")) {
                     showEffortSheet = false
