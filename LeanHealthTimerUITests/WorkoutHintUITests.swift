@@ -116,8 +116,9 @@ final class WorkoutHintUITests: XCTestCase {
     private func startPreset() {
         let start = element("workout.programRow.\(presetName).start")
         XCTAssertTrue(start.waitForExistence(timeout: 20), "Start-Knopf von \(presetName) fehlt")
-        start.tap()
-        app.handleProgramStartHealthPrompts()
+        app.tapWithoutIdleWait(start)
+        // #196: mit Ziel endet die Suche, sobald der Countdown oder Ring steht; Tipps ohne Warten auf Ruhe.
+        app.handleProgramStartHealthPrompts(until: element("workout.training.workLabel"))
         dismissSystemAlertsIfAny()
     }
 
@@ -407,7 +408,7 @@ final class WorkoutHintUITests: XCTestCase {
         _ = waitForTrainingRing()
         let info = element("workout.training.infoButton")
         XCTAssertTrue(info.waitForExistence(timeout: 20), "Info-Knopf fehlt im Training")
-        info.tap()
+        app.tapWithoutIdleWait(info)   // #196: laufendes Training animiert ständig, kein Warten auf Ruhe
         let effect = element("exerciseDetail.effect")
         let instructions = element("exerciseDetail.instructions")
         XCTAssertTrue(effect.waitForExistence(timeout: 10), "Wirkungstext fehlt")
