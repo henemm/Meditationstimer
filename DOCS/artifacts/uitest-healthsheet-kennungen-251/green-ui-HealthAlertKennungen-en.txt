@@ -1,0 +1,13 @@
+# #251 AC-1 (F001): HealthAlertKennungenEnglischUITests, App-Sprache en (-AppleLanguages (en) -AppleLocale en_US), Simulator iPhone 17 Pro iOS 27.2
+# Aufruf: UITEST_NO_RETRY=1 ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh HealthAlertKennungenEnglischUITests/
+KNOPF251 health.alert.allow label=Allow sprache=en
+KNOPF251 health.alert.cancel label=Cancel sprache=en
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenEnglischUITests test_meditationFreigabeAlert_knoepfeUeberKennung]' passed (51.651 seconds).
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenEnglischUITests test_workoutFreigabeAlert_knoepfeUeberKennung]' passed (53.891 seconds).
+KNOPF251 workout.notSaved.settings label=Settings sprache=en
+KNOPF251 workout.notSaved.startAnyway label=Start Anyway sprache=en
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenEnglischUITests test_workoutNotSavedAlert_knoepfeUeberKennung]' passed (79.761 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 185.303 (185.308) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 185.303 (185.315) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 185.303 (185.317) seconds
+  ✅ ALLE TESTS BESTANDEN

@@ -8,22 +8,30 @@
 //    workout.notSaved.startAnyway / workout.notSaved.settings   ("Workout won't be saved")
 //  Nicht ausgeloest: workout.saveFailed.ok / workout.saveFailed.settings ("Not Saved to Health"). Der Alert erscheint erst,
 //  wenn ein Programm nach der Mindestdauer ohne Schreibfreigabe endet; das dauert Minuten und ist im Simulator nicht
-//  zuverlaessig kurz herzustellen. Beleg dort: Lauf der bestehenden Tests mit `acknowledgeWriteFailedAlertIfAny`.
+//  zuverlaessig kurz herzustellen. Diese beiden Kennungen sind NUR im Code gesetzt (WorkoutProgramsView.swift), kein
+//  UI-Test belegt sie; der Helfer nutzt sie in `acknowledgeWriteFailedAlertIfAny`.
+//  Sprache: Die Grundklasse laeuft in der Sprache des Simulators; `HealthAlertKennungenEnglischUITests` faehrt dieselben
+//  Tests mit englischer App-Sprache (#251 AC-1, Ausnahme in Tests/release/test-234-sprache.sh). Die Alerts gehoeren der App,
+//  die Sprache des App-Prozesses reicht dafuer.
 //
 //  Aufruf: ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh HealthAlertKennungenUITests/
+//          ./Scripts/mit-sperren.sh ./Scripts/run-uitests.sh HealthAlertKennungenEnglischUITests/
 //
 
 import XCTest
 
-final class HealthAlertKennungenUITests: XCTestCase {
+class HealthAlertKennungenUITests: XCTestCase {
     var app: XCUIApplication!
     private let presetName = "Tabata Classic"
+    /// Zusaetzliche Startargumente (Sprache), nur in der englischen Unterklasse gesetzt.
+    var languageArguments: [String] { [] }
 
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
         app.resetAuthorizationStatus(for: .health)   // Zustand "nie gefragt" (WWDC20 10220), beendet die App
         app.launchArguments = ["enable-testing", "uitest-reset-store", "-countdownBeforeStart", "<integer>300</integer>"]
+            + languageArguments
         app.launch()
         app.dismissStartHealthSheetIfAny()
         XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30), "Tab-Leiste erscheint nicht")
@@ -57,6 +65,8 @@ final class HealthAlertKennungenUITests: XCTestCase {
 
     private func assertButton(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element(id).waitForExistence(timeout: 5), "Knopf mit Kennung \(id) fehlt", file: file, line: line)
+        // Beleg der Sprache im Protokoll (keine Pruefung ueber Text): Kennung und sichtbare Beschriftung.
+        print("KNOPF251 \(id) label=\(element(id).label) sprache=\(languageArguments.isEmpty ? "Simulator" : "en")")
     }
 
     /// Stellt "Schreiben verweigert" her: Start, Freigabe-Alert ueber Kennung "Allow", im System-Blatt ablehnen.
@@ -117,4 +127,9 @@ final class HealthAlertKennungenUITests: XCTestCase {
         element("workout.notSaved.startAnyway").tap()
         XCTAssertTrue(countdownText.waitForExistence(timeout: 20), "Nach 'Start Anyway' muss das Programm laufen")
     }
+}
+
+/// #251 AC-1 (Adversary F001): dieselben Tests mit englischer App-Sprache. Knoepfe weiter nur ueber Kennungen.
+final class HealthAlertKennungenEnglischUITests: HealthAlertKennungenUITests {
+    override var languageArguments: [String] { ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] }
 }

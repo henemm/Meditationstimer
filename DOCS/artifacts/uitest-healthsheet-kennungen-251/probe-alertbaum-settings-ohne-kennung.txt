@@ -1,0 +1,12 @@
+PROBE251 HEALTH count=4
+                Button, 0x10696f980, {{57.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.cancel', label: 'Abbrechen'
+                  Button, 0x10696fac0, {{57.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.cancel', label: 'Abbrechen'
+                Button, 0x10696fc00, {{205.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.allow', label: 'Erlauben'
+                  Button, 0x10696fd40, {{205.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.allow', label: 'Erlauben'
+PROBE251 END
+PROBE251 NOTSAVED count=3
+                Button, 0x107a9d040, {{57.0, 455.0}, {288.0, 48.0}}, label: 'Einstellungen'
+                Button, 0x107a9d180, {{57.0, 511.0}, {288.0, 48.0}}, identifier: 'workout.notSaved.startAnyway', label: 'Trotzdem starten'
+                  Button, 0x107a9d2c0, {{57.0, 511.0}, {288.0, 48.0}}, identifier: 'workout.notSaved.startAnyway', label: 'Trotzdem starten'
+PROBE251 END
+

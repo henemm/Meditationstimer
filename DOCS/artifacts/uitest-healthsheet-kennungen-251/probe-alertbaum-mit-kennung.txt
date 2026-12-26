@@ -1,0 +1,24 @@
+PROBE251 HEALTH count=4
+Attributes: Alert, 0x106d4df40, {{41.0, 345.0}, {320.0, 212.0}}, label: 'Health-Zugang'
+ →Alert, 0x106d4df40, {{41.0, 345.0}, {320.0, 212.0}}, label: 'Health-Zugang'
+                Button, 0x106d4f980, {{57.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.cancel', label: 'Abbrechen'
+                  Button, 0x106d4fac0, {{57.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.cancel', label: 'Abbrechen'
+                Button, 0x106d4fc00, {{205.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.allow', label: 'Erlauben'
+                  Button, 0x106d4fd40, {{205.0, 493.0}, {140.0, 48.0}}, identifier: 'health.alert.allow', label: 'Erlauben'
+    ↳Alert, 0x106d4df40, {{41.0, 345.0}, {320.0, 212.0}}, label: 'Health-Zugang'
+  ↪︎Find: Descendants matching type Alert
+      Alert, 0x10769be80, {{41.0, 345.0}, {320.0, 212.0}}, label: 'Health-Zugang'
+        Alert, 0x107460f00, {{41.0, 345.0}, {320.0, 212.0}}, label: 'Health-Zugang'
+PROBE251 END
+PROBE251 NOTSAVED count=4
+Attributes: Alert, 0x1076735c0, {{41.0, 327.0}, {320.0, 248.0}}, label: 'Training wird nicht gespeichert'
+ →Alert, 0x1076735c0, {{41.0, 327.0}, {320.0, 248.0}}, label: 'Training wird nicht gespeichert'
+                Button, 0x107679040, {{57.0, 455.0}, {288.0, 48.0}}, identifier: 'workout.notSaved.settings', label: 'Einstellungen'
+                  Button, 0x107679180, {{57.0, 455.0}, {288.0, 48.0}}, identifier: 'workout.notSaved.settings', label: 'Einstellungen'
+                Button, 0x1076792c0, {{57.0, 511.0}, {288.0, 48.0}}, identifier: 'workout.notSaved.startAnyway', label: 'Trotzdem starten'
+                  Button, 0x107679400, {{57.0, 511.0}, {288.0, 48.0}}, identifier: 'workout.notSaved.startAnyway', label: 'Trotzdem starten'
+    ↳Alert, 0x1076735c0, {{41.0, 327.0}, {320.0, 248.0}}, label: 'Training wird nicht gespeichert'
+  ↪︎Find: Descendants matching type Alert
+      Alert, 0x108161540, {{41.0, 327.0}, {320.0, 248.0}}, label: 'Training wird nicht gespeichert'
+        Alert, 0x1077f6580, {{41.0, 327.0}, {320.0, 248.0}}, label: 'Training wird nicht gespeichert'
+PROBE251 END

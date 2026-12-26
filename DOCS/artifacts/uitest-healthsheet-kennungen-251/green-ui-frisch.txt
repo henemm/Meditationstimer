@@ -1,0 +1,38 @@
+# #251 AC-5/AC-2: frischer Simulator (Scripts/uitest-neuer-simulator.sh), ohne Wiederholung, iOS 27.2
+# Im selben Aufruf lief die temporaere Baum-Probe ZZBaum251UITests (AC-3, kein Teil der Abnahme; testBaumAblehnen rot, Probe entfernt).
+Test Suite 'IntroTextUITests' started at 2026-12-26 20:54:24.602.
+Test Case '-[LeanHealthTimerUITests.IntroTextUITests testRunningSessionWithoutTextShowsMeditationTitle]' passed (67.262 seconds).
+Test Suite 'IntroTextUITests' passed at 2026-12-26 20:55:31.874.
+	 Executed 1 test, with 0 failures (0 unexpected) in 67.262 (67.272) seconds
+Test Suite 'ProgrammFreigabeUITests' started at 2026-12-26 20:55:31.875.
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_erlaubt_zweiterStartOhneDialog]' passed (75.331 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_allow_programmLaeuft]' passed (71.564 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_nieGefragt_cancel_programmLaeuftNicht]' passed (57.969 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_einstellungen_programmLaeuftNicht]' passed (97.590 seconds).
+Test Case '-[LeanHealthTimerUITests.ProgrammFreigabeUITests test_verweigert_trotzdemStarten_programmLaeuft]' passed (86.208 seconds).
+Test Suite 'ProgrammFreigabeUITests' passed at 2026-12-26 21:02:00.547.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 388.662 (388.672) seconds
+
+Abnahme: IntroTextUITests Executed 1 test, with 0 failures; ProgrammFreigabeUITests Executed 5 tests, with 0 failures; kein WACKLIG (keine Wiederholung)
+
+# F002: WorkoutHintUITests und MeditationSatzUITests (alle Methoden einzeln), frischer Simulator, ohne Wiederholung, iOS 27.2
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testKoerperreiseLaesstSichLoeschen]' passed (106.743 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testLieferprobeKoerperreiseZeigtSatzUnterDemRing]' passed (83.864 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMeditationOhneTextHatKeineSatzAnzeige]' passed (84.289 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMettaUndLeitsatzZeigenErstenSatz]' passed (149.610 seconds).
+Test Case '-[LeanHealthTimerUITests.MeditationSatzUITests testMuskelentspannungWechseltSatzNachFuenfSekunden]' passed (104.288 seconds).
+Test Suite 'MeditationSatzUITests' passed at 2026-12-26 21:54:32.051.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 528.794 (528.803) seconds
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePicker_showsOnlyCatalogOptions]' passed (378.791 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_exercisePickerOption_isTappableById]' passed (68.974 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintEnteredInEditor_visibleUnderRingInTraining]' passed (244.431 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_hintField_limitsLengthAndLines]' passed (174.294 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_infoButton_forPresetPlanke_showsContent]' passed (48.358 seconds).
+Test Case '-[LeanHealthTimerUITests.WorkoutHintUITests test_pickedExercise_persistsAfterRelaunch]' passed (329.519 seconds).
+Test Suite 'WorkoutHintUITests' passed at 2026-12-26 22:15:16.440.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1244.367 (1244.383) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 1773.161 (1773.198) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 1773.161 (1773.201) seconds
+
+Abnahme F002: MeditationSatzUITests Executed 5 tests, with 0 failures; WorkoutHintUITests Executed 6 tests, with 0 failures; kein WACKLIG (keine Wiederholung)
+Hinweis: workout.saveFailed.ok / workout.saveFailed.settings sind nur im Code gesetzt (WorkoutProgramsView.swift), kein UI-Test loest 'Not Saved to Health' aus.

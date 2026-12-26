@@ -58,3 +58,9 @@ Die Alerts in `WorkoutTab.swift:195`, `:224`, `MeditationTab.swift:236` und `Wor
 ## Definition of Done
 
 Alle AC grün mit Protokoll („Executed N tests“, N ≥ 1, kein „WACKLIG“), Ausnahmeblock und Baum-Auszug im Issue #251 dokumentiert, Build und Unit-Tests grün, Issue erst nach Abschluss geschlossen.
+
+## Klarstellungen (Tech Lead, 2026-12-26)
+
+- **Umfang erweitert:** `LeanHealthTimerUITests/ProgrammFreigabeUITests.swift` und `HealthAlertKennungenUITests.swift` gehören dazu. Grund: Auf iOS 27.2 erscheint jeder SwiftUI-Alert-Knopf mit `.accessibilityIdentifier` doppelt im Baum (`Button > Button`); die Zählung `buttons.count == 2` und Index-Tipps werden durch Kennungssuche (`.firstMatch`) ersetzt, Testabsicht unverändert. `test-234-sprache.sh` führt die englische Unterklasse als benannte Ausnahme.
+- **AC-3:** Ohne englischen Baum und ohne Rückfrage „OK“ vertretbar: Der Ausnahmeblock nennt DE, EN, Grund und je Stelle „Verifiziert: DE …, EN nicht verifiziert (Annahme)“. Der Simulator startet deutsch.
+- **AC-1:** `workout.saveFailed.*` nur im Code gesetzt, kein UI-Test löst den Alert aus (im Simulator nicht herstellbar).

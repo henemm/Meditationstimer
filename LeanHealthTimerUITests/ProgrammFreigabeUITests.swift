@@ -13,8 +13,8 @@
 //  Rundenzaehler (`workout.training.roundLabel`) ist sichtbar.
 //
 //  #234 (D9): ohne erzwungene Sprache. Die eigenen Hinweisfenster der App ("Health Access", "Workout won't be saved")
-//  erkennt der gemeinsame Helfer (HealthSheetHelper, beide Sprachen); ihre Knoepfe werden ueber die Position angesprochen:
-//  "Health Access" 0 = Cancel, 1 = Allow; "Workout won't be saved" 0 = Settings, 1 = Start Anyway.
+//  erkennt der gemeinsame Helfer (HealthSheetHelper) an ihren Knoepfen; die Knoepfe werden ueber Kennungen angesprochen (#251):
+//  "Health Access" health.alert.cancel / health.alert.allow; "Workout won't be saved" workout.notSaved.settings / .startAnyway.
 //
 
 import XCTest
@@ -52,9 +52,10 @@ final class ProgrammFreigabeUITests: XCTestCase {
     /// Rundenzaehler (Kennung); "Runde 1 / N" ueber die Ziffern geprueft, wo er gebraucht wird.
     private var roundLabel: XCUIElement { element("workout.training.roundLabel") }
 
-    /// Knopf eines Hinweisfensters der App nach Position (siehe Kopf).
-    private func alertButton(_ alert: XCUIElement, _ index: Int) -> XCUIElement {
-        alert.buttons.element(boundBy: index)
+    /// #251: Knopf eines App-Alerts ueber seine Kennung. Unter iOS 27.2 steht jeder Alert-Knopf mit Kennung doppelt
+    /// (verschachtelt) im Baum, daher `firstMatch`.
+    private func alertButton(_ alert: XCUIElement, _ id: String) -> XCUIElement {
+        alert.buttons.matching(identifier: id).firstMatch
     }
 
     private func tapStart() {
@@ -92,7 +93,7 @@ final class ProgrammFreigabeUITests: XCTestCase {
     private func makeWriteDenied() {
         tapStart()
         XCTAssertTrue(app.healthAccessAlert.waitForExistence(timeout: 10), "Health Access fehlt beim ersten Start")
-        alertButton(app.healthAccessAlert, 1).tap()  // Allow
+        alertButton(app.healthAccessAlert, "health.alert.allow").tap()
         app.dismissHealthSheetIfAny(until: countdownText)
         if countdownText.waitForExistence(timeout: 5) {
             cancelRunningProgram()
@@ -107,7 +108,7 @@ final class ProgrammFreigabeUITests: XCTestCase {
         tapStart()
         let alert = app.healthAccessAlert
         XCTAssertTrue(alert.waitForExistence(timeout: 10), "Alert 'Health Access' erscheint nicht")
-        alertButton(alert, 1).tap()  // Allow
+        alertButton(alert, "health.alert.allow").tap()
         XCTAssertTrue(app.allowHealthSheetCompletely(), "Health-Blatt (Alle auswaehlen / Erlauben) erscheint nicht")
         assertProgramRuns("Nach 'Allow' und Freigabe muss das Programm laufen")
     }
@@ -117,7 +118,7 @@ final class ProgrammFreigabeUITests: XCTestCase {
         tapStart()
         let alert = app.healthAccessAlert
         XCTAssertTrue(alert.waitForExistence(timeout: 10), "Alert 'Health Access' erscheint nicht")
-        alertButton(alert, 0).tap()  // Cancel
+        alertButton(alert, "health.alert.cancel").tap()
         assertProgramDoesNotRun("Nach 'Cancel' darf das Programm nicht starten")
     }
 
@@ -130,8 +131,8 @@ final class ProgrammFreigabeUITests: XCTestCase {
         XCTAssertTrue(app.workoutNotSavedAlert.waitForExistence(timeout: 10),
                       "Rueckfrage 'Workout won't be saved' erscheint nicht")
         XCTAssertFalse(app.healthAccessAlert.exists, "'Health Access' darf bei Verweigerung nicht erscheinen")
-        XCTAssertEqual(app.workoutNotSavedAlert.buttons.count, 2, "Knopf 'Settings' fehlt")
-        alertButton(app.workoutNotSavedAlert, 1).tap()  // Start Anyway
+        XCTAssertTrue(alertButton(app.workoutNotSavedAlert, "workout.notSaved.settings").exists, "Knopf 'Settings' fehlt")
+        alertButton(app.workoutNotSavedAlert, "workout.notSaved.startAnyway").tap()
         assertProgramRuns("Nach 'Start Anyway' muss das Programm laufen")
     }
 
@@ -141,7 +142,7 @@ final class ProgrammFreigabeUITests: XCTestCase {
         tapStart()
         XCTAssertTrue(app.workoutNotSavedAlert.waitForExistence(timeout: 10),
                       "Rueckfrage 'Workout won't be saved' erscheint nicht")
-        alertButton(app.workoutNotSavedAlert, 0).tap()  // Settings
+        alertButton(app.workoutNotSavedAlert, "workout.notSaved.settings").tap()
         // Die App wechselt in die Systemeinstellungen; zurueck in die App.
         app.activate()
         XCTAssertTrue(startButton.waitForExistence(timeout: 15), "Programmliste nach Rueckkehr fehlt")
@@ -154,7 +155,7 @@ final class ProgrammFreigabeUITests: XCTestCase {
     func test_erlaubt_zweiterStartOhneDialog() throws {
         tapStart()
         XCTAssertTrue(app.healthAccessAlert.waitForExistence(timeout: 10), "Health Access fehlt beim ersten Start")
-        alertButton(app.healthAccessAlert, 1).tap()  // Allow
+        alertButton(app.healthAccessAlert, "health.alert.allow").tap()
         XCTAssertTrue(app.allowHealthSheetCompletely(), "Health-Blatt (Alle auswaehlen / Erlauben) erscheint nicht")
         cancelRunningProgram()
 

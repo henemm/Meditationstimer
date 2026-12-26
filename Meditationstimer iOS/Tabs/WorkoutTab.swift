@@ -194,6 +194,7 @@ struct WorkoutTab: View {
                 }
                 .alert("Health Access", isPresented: $showHealthAlert) {
                     Button("Cancel", role: .cancel) { pendingProgramSet = nil }
+                        .accessibilityIdentifier("health.alert.cancel")
                     Button("Allow") {
                         if let set = pendingProgramSet {
                             pendingProgramSet = nil
@@ -217,6 +218,7 @@ struct WorkoutTab: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("health.alert.allow")
                 } message: {
                     Text("This app can record your workouts in Apple Health to track your progress. Would you like to allow this?")
                 }
@@ -227,10 +229,12 @@ struct WorkoutTab: View {
                             UIApplication.shared.open(url)
                         }
                     }
+                    .accessibilityIdentifier("workout.notSaved.settings")
                     Button("Start Anyway") {
                         if let set = pendingProgramSet { runningSet = set }
                         pendingProgramSet = nil
                     }
+                    .accessibilityIdentifier("workout.notSaved.startAnyway")
                 } message: {
                     Text("Health doesn't allow this app to save workouts. You can change this in Settings.")
                 }

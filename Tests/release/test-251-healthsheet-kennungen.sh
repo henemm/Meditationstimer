@@ -11,6 +11,9 @@
 #            `label LIKE`, `label IN`,
 #        (c) `buttons["Text"]` (auch staticTexts, textFields, otherElements, images, cells, switches, alerts, sheets,
 #            navigationBars, `.any)`) mit einem Literal, das keine Kennung mit Punkt ist; Interpolation ist erlaubt.
+#        (d) `identifier == 'Text'` (auch BEGINSWITH, CONTAINS, LIKE, MATCHES, ENDSWITH) mit einem Literal, das keine Kennung
+#            ist: Kennung = mit Punkt (z. B. UIA.Health.Allow.Button) oder CamelCase-Wort ab 8 Zeichen
+#            (z. B. HKHealthPrivacyHostAuthorizationView); Titel wie 'Health-Zugriff' oder 'Health Access' sind Text (#251, F003).
 #      Kommentarzeilen zählen nicht.
 #
 # Aufruf:
@@ -44,6 +47,15 @@ textsuchen() {
         if (lit ~ /\\\(/) continue
         if (lit ~ /^[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9]/) continue
         print file ":" NR ": (c) fester Text \"" lit "\": " line
+      }
+      rest = line
+      while (match(rest, /identifier (==|BEGINSWITH|CONTAINS|LIKE|MATCHES|ENDSWITH) *[\047"][^\047"]*[\047"]/)) {
+        token = substr(rest, RSTART, RLENGTH)
+        rest = substr(rest, RSTART + RLENGTH)
+        lit = token; sub(/^[^\047"]*[\047"]/, "", lit); sub(/[\047"]$/, "", lit)
+        if (lit ~ /\./) continue
+        if (length(lit) >= 8 && lit ~ /^[A-Za-z][A-Za-z0-9]*$/ && substr(lit, 2) ~ /[A-Z]/) continue
+        print file ":" NR ": (d) Kennung mit Text-Literal \"" lit "\": " line
       }
     }' "$1"
 }
@@ -113,6 +125,7 @@ extension XCUIApplication {
         // label == 'Kommentar' zählt nicht
         _ = buttons["health.alert.allow"]
         _ = buttons["\(name)"]
+        _ = navigationBars.matching(NSPredicate(format: "identifier == 'HKHealthPrivacyHostAuthorizationView' OR identifier == 'UIA.Health.Allow.Button'"))
     }
 }
 EOF
@@ -127,7 +140,9 @@ for zeile in \
   '_ = alerts.buttons.matching(NSPredicate(format: "label CONTAINS '"'"'Allow'"'"'")).firstMatch' \
   '_ = alerts.buttons.matching(NSPredicate(format: "label BEGINSWITH '"'"'Start'"'"'")).firstMatch' \
   '_ = alerts.buttons.matching(NSPredicate(format: "label IN {'"'"'A'"'"'}")).firstMatch' \
-  '_ = alert.buttons["OK"]'; do
+  '_ = alert.buttons["OK"]' \
+  '_ = navigationBars.matching(NSPredicate(format: "identifier == '"'"'Health Access'"'"'")).firstMatch' \
+  '_ = navigationBars.matching(NSPredicate(format: "identifier == '"'"'Health-Zugriff'"'"'")).firstMatch'; do
   einfuegen "$zeile"
   if [ -n "$(textsuchen "$TMP/rot.swift")" ]; then ok "Eigenprobe: eingefügte Textsuche wird erkannt ($zeile)"
   else fail "Eigenprobe: eingefügte Textsuche bleibt unentdeckt ($zeile)"; fi

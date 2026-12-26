@@ -1,0 +1,135 @@
+│ OK   Eigenprobe: saubere Datei mit Ausnahmeblock besteht
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label == 'Allow'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label CONTAINS 'Allow'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Start'")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alerts.buttons.matching(NSPredicate(format: "label IN {'A'}")).firstMatch)
+│ OK   Eigenprobe: eingefügte Textsuche wird erkannt (_ = alert.buttons["OK"])
+│ OK   Eigenprobe: fehlender Ausnahmeblock wird erkannt
+│ FAIL LeanHealthTimerUITests/HealthSheetHelper.swift: 26 Textsuche(n) außerhalb des Ausnahmeblocks
+│        HealthSheetHelper.swift:17: (b) Text-Praedikat:             format: "identifier == 'UIA.Health.DoNotAllow.Button' OR label == 'Nicht erlauben' OR label == 'Don’t Allow' OR label == \"Don't Allow\""
+│        HealthSheetHelper.swift:36: (c) fester Text "OK":                 let ok = host.buttons["OK"]
+│        HealthSheetHelper.swift:57: (b) Text-Praedikat:                 identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' OR identifier == 'Health Access' \
+│        HealthSheetHelper.swift:58: (b) Text-Praedikat:                 OR label == 'Health Access' OR identifier == 'HKHealthPrivacyHostAuthorizationView'
+│        HealthSheetHelper.swift:119: (b) Text-Praedikat:             identifier == 'UIA.Health.DoNotAllow.Button' OR label == 'Nicht erlauben' OR label == 'Don’t Allow' OR label == "Don't Allow"
+│        HealthSheetHelper.swift:122: (b) Text-Praedikat:             identifier == 'Health-Zugriff' OR label == 'Health-Zugriff' OR identifier == 'Health Access' \
+│        HealthSheetHelper.swift:123: (b) Text-Praedikat:             OR label == 'Health Access' OR identifier == 'HKHealthPrivacyHostAuthorizationView'
+│        HealthSheetHelper.swift:132: (c) fester Text "OK":             if let ok = hosts.map({ $0.buttons["OK"] }).first(where: \.exists) {
+│        HealthSheetHelper.swift:160: (b) Text-Praedikat:         alerts.matching(NSPredicate(format: "label == 'Health Access' OR label == 'Health-Zugang'")).firstMatch
+│        HealthSheetHelper.swift:166: (b) Text-Praedikat:             format: "label BEGINSWITH 'Workout won' OR label == 'Training wird nicht gespeichert'"
+│        HealthSheetHelper.swift:172: (b) Text-Praedikat:         alerts.matching(NSPredicate(format: "label == 'Not Saved to Health' OR label == 'Nicht in Health gespeichert'")).firstMatch
+│        HealthSheetHelper.swift:226: (b) Text-Praedikat:             identifier == 'UIA.Health.AuthSheet.AllCategoryButton' OR label BEGINSWITH 'Alle ' \
+│        HealthSheetHelper.swift:227: (b) Text-Praedikat:             OR label == 'Turn On All'
+│        HealthSheetHelper.swift:243: (b) Text-Praedikat:             format: "identifier == 'UIA.Health.Allow.Button' OR label == 'Allow' OR label == 'Erlauben'"
+│        HealthSheetHelper.swift:270: (b) Text-Praedikat:             identifier == 'UIA.Health.AuthSheet.AllCategoryButton' OR label BEGINSWITH 'Alle ' \
+│        HealthSheetHelper.swift:271: (b) Text-Praedikat:             OR label == 'Turn On All'
+│        HealthSheetHelper.swift:274: (b) Text-Praedikat:             format: "identifier == 'UIA.Health.Allow.Button' OR label == 'Allow' OR label == 'Erlauben'"
+│        HealthSheetHelper.swift:348: (b) Text-Praedikat:             label BEGINSWITH 'Alle Dateneintr' OR label BEGINSWITH 'All data' \
+│        HealthSheetHelper.swift:349: (b) Text-Praedikat:             OR label BEGINSWITH 'All Recorded Data'
+│        HealthSheetHelper.swift:351: (b) Text-Praedikat:         let allowPredicate = NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")
+│        HealthSheetHelper.swift:372: (b) Text-Praedikat:         let allow = alerts.buttons.matching(NSPredicate(format: "label == 'Allow' OR label == 'Erlauben'")).firstMatch
+│        HealthSheetHelper.swift:373: (b) Text-Praedikat:         let startAnyway = alerts.buttons.matching(NSPredicate(format: "label == 'Start Anyway' OR label == 'Trotzdem starten'")).firstMatch
+│        HealthSheetHelper.swift:397: (c) fester Text "OK":         let ok = alert.buttons["OK"]
+│        HealthSheetHelper.swift:412: (c) fester Text "Meditation":         let meditationTab = tabBars.buttons["Meditation"]
+│        HealthSheetHelper.swift:420: (b) Text-Praedikat:                 NSPredicate(format: "label == 'Erlauben' OR label == 'Allow'")
+│        HealthSheetHelper.swift:425: (c) fester Text "Beenden":         return buttons["Beenden"].firstMatch.waitForExistence(timeout: 30)
+│ FAIL LeanHealthTimerUITests/HealthSheetHelper.swift: Ausnahmeblock mangelhaft
+│        Ausnahmeblock (// SYSTEMBLATT-AUSNAHMEN ... // ENDE SYSTEMBLATT-AUSNAHMEN) fehlt
+│ 
+│ Executed: 9 tests, with 2 failures
+│ 2 Prüfung(en) fehlgeschlagen
+
+Zusammenfassung (Tests/release/test-251-healthsheet-kennungen.sh, Exit 1): 7 OK, 2 FAIL
+Executed 9 tests, with 2 failures
+
+=== Gegenprobe mit Fremddatei (Helfer + eingefügte Textsuche) ===
+│ FAIL /private/tmp/claude-501/s/104369241882/scratchpad/fremd.swift: 1 Textsuche(n) außerhalb des Ausnahmeblocks
+│        fremd.swift:6: (c) fester Text "Allow":   func a() { _ = buttons["Allow"] }
+│ OK   /private/tmp/claude-501/s/104369241882/scratchpad/fremd.swift: Ausnahmeblock im Kopf, nennt DE, EN und Grund
+│ 
+│ Executed: 2 tests, with 1 failures
+│ 1 Prüfung(en) fehlgeschlagen
+
+Zusammenfassung (Tests/release/test-251-healthsheet-kennungen.sh, Exit 1): 1 OK, 1 FAIL
+Executed 2 tests, with 1 failures
+
+=== UI-Tests HealthAlertKennungenUITests ===
+mit-sperren.sh: warte auf /tmp/heavy-build.lock (belegt von: feat-229.96373 )
+═══════════════════════════════════════════════════════════════════════
+  🧪 XCUITest Runner - Automatische Vorbereitung + Auto-Repair
+═══════════════════════════════════════════════════════════════════════
+
+📋 Einzelner Test: HealthAlertKennungenUITests/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VERSUCH 1/2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 Simulator vorbereiten...
+
+   → Stoppe alle Simulatoren...
+   → Starte CoreSimulator Service neu...
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 805628 KB, unter Grenze (1048576 KB)
+   → Boote Simulator iPhone 17 Pro (iOS 27.2, 3CD83CCF-F6D6-42DB-B519-2A350A35E35D)...
+   → Warte auf Simulator...
+Monitoring boot status for iPhone 17 Pro (3CD83CCF-F6D6-42DB-B519-2A350A35E35D).
+[2026-12-26 18:19:06 +0000] Status=2, isTerminal=NO, Elapsed=00:01.
+	Waiting on Data Migration
+		Reason:(null)
+		Migration Elapsed:00:00 seconds
+
+[2026-12-26 18:19:07 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-26 18:19:07 +0000] Status=4, isTerminal=NO, Elapsed=00:02.
+	Waiting on System App
+
+[2026-12-26 18:19:08 +0000] Status=4, isTerminal=NO, Elapsed=00:03.
+	Waiting on System App
+
+[2026-12-26 18:19:09 +0000] Status=4294967295, isTerminal=YES, Elapsed=00:04.
+	Finished
+
+   → Mitteilungsdienst bereit nach 43 s (Aufzeichnungen: 3 hängend, 0 ungültig)
+
+✅ Simulator bereit!
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 Tests ausführen
+═══════════════════════════════════════════════════════════════════════
+
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_meditationFreigabeAlert_knoepfeUeberKennung]' started.
+2026-12-26 19:20:40.723 xcodebuild[26836:3203339] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-251-healthsheet/LeanHealthTimerUITests/HealthAlertKennungenUITests.swift:101: error: -[LeanHealthTimerUITests.HealthAlertKennungenUITests test_meditationFreigabeAlert_knoepfeUeberKennung] : XCTAssertTrue failed - Knopf mit Kennung health.alert.allow fehlt
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_meditationFreigabeAlert_knoepfeUeberKennung]' failed (47.189 seconds).
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutFreigabeAlert_knoepfeUeberKennung]' started.
+2026-12-26 19:21:28.546 xcodebuild[26836:3203339] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-251-healthsheet/LeanHealthTimerUITests/HealthAlertKennungenUITests.swift:84: error: -[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutFreigabeAlert_knoepfeUeberKennung] : XCTAssertTrue failed - Knopf mit Kennung health.alert.allow fehlt
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutFreigabeAlert_knoepfeUeberKennung]' failed (49.033 seconds).
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutNotSavedAlert_knoepfeUeberKennung]' started.
+2026-12-26 19:22:17.581 xcodebuild[26836:3203339] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-251-healthsheet/LeanHealthTimerUITests/HealthAlertKennungenUITests.swift:66: error: -[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutNotSavedAlert_knoepfeUeberKennung] : XCTAssertTrue failed - Knopf mit Kennung health.alert.allow fehlt
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutNotSavedAlert_knoepfeUeberKennung]' failed (49.595 seconds).
+Test Suite 'HealthAlertKennungenUITests' failed at 2026-12-26 19:23:06.104.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-26 19:23:06.104.
+Test Suite 'Selected tests' failed at 2026-12-26 19:23:06.105.
+** TEST FAILED **
+
+═══════════════════════════════════════════════════════════════════════
+  ❌ TESTS FEHLGESCHLAGEN
+═══════════════════════════════════════════════════════════════════════
+
+Fehlgeschlagene Tests:
+54 |         XCTAssertFalse(WorkoutSaveCheck.failed(.written(workout)))
+2026-12-26 19:20:40.723 xcodebuild[26836:3203339] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-251-healthsheet/LeanHealthTimerUITests/HealthAlertKennungenUITests.swift:101: error: -[LeanHealthTimerUITests.HealthAlertKennungenUITests test_meditationFreigabeAlert_knoepfeUeberKennung] : XCTAssertTrue failed - Knopf mit Kennung health.alert.allow fehlt
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_meditationFreigabeAlert_knoepfeUeberKennung]' failed (47.189 seconds).
+2026-12-26 19:21:28.546 xcodebuild[26836:3203339] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-251-healthsheet/LeanHealthTimerUITests/HealthAlertKennungenUITests.swift:84: error: -[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutFreigabeAlert_knoepfeUeberKennung] : XCTAssertTrue failed - Knopf mit Kennung health.alert.allow fehlt
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutFreigabeAlert_knoepfeUeberKennung]' failed (49.033 seconds).
+2026-12-26 19:22:17.581 xcodebuild[26836:3203339] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/hem/Developer/Meditationstimer/Meditationstimer/.claude/worktrees/feat-251-healthsheet/LeanHealthTimerUITests/HealthAlertKennungenUITests.swift:66: error: -[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutNotSavedAlert_knoepfeUeberKennung] : XCTAssertTrue failed - Knopf mit Kennung health.alert.allow fehlt
+Test Case '-[LeanHealthTimerUITests.HealthAlertKennungenUITests test_workoutNotSavedAlert_knoepfeUeberKennung]' failed (49.595 seconds).
+Test Suite 'HealthAlertKennungenUITests' failed at 2026-12-26 19:23:06.104.
+Test Suite 'LeanHealthTimerUITests.xctest' failed at 2026-12-26 19:23:06.104.
+Test Suite 'Selected tests' failed at 2026-12-26 19:23:06.105.
+

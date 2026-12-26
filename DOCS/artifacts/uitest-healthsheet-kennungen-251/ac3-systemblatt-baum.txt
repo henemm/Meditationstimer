@@ -1,0 +1,37 @@
+# AC-3 (#251): Baumauszug System-Blatt 'Health-Zugriff', iOS 27.2 Simulator, frisch geleert (uitest-neuer-simulator.sh), Simulatorsprache DE
+# Quelle: temporaere Probe ZZBaum251UITests (debugDescription je Wirt-Prozess, wieder entfernt). Nur relevante Elemente, Rahmen/Adressen entfernt.
+# EN-Baum: nicht erhoben (frischer Simulator startet in DE; Sprachwechsel des Systems nicht im Skript vorgesehen).
+# Bestaetigungsdialog 'OK' nach 'Nicht erlauben': Probe testBaumAblehnen scheiterte vor dem Auslesen (Knopf ohne Schnappschuss), nicht erhoben.
+# Zeilen, die im Health-Dienst-Prozess gleich wie im App-Wirt stehen, sind nur einmal aufgefuehrt (unter host=app).
+
+BAUM251 BEGIN blatt host=app
+  NavigationBar, identifier: 'HKHealthPrivacyHostAuthorizationView'
+  NavigationBar, identifier: 'Health-Zugriff'
+  Cell, identifier: 'UIA.Health.AuthSheet.AllCategoryButton'
+  StaticText, label: 'Alle 10 Themen auswählen'
+  Cell, {{22.0, 1694.3}, {358.0, 145.0}}
+  Button, identifier: 'UIA.Health.DoNotAllow.Button', label: 'Nicht erlauben'
+  StaticText, label: 'Nicht erlauben'
+  Button, identifier: 'UIA.Health.Allow.Button', label: 'Erlauben', Disabled
+  StaticText, label: 'Erlauben'
+BAUM251 BEGIN blatt host=HealthPrivacyService
+BAUM251 BEGIN zeitraum host=app
+  NavigationBar, identifier: 'HealthUI.HKAuthorizationTimeBoundedView'
+  Button, identifier: 'BackButton', label: 'Health-Zugriff'
+  Cell, {{22.0, 441.0}, {358.0, 146.0}}
+  Cell, {{22.0, 607.0}, {358.0, 125.7}}
+  StaticText, label: 'Alle Dateneinträge und zukünftige Daten'
+  StaticText, label: 'Alle aufgezeichneten Daten und zukünftige Daten werden geteilt.'
+  Button, label: 'Erlauben', Disabled
+  Button, label: 'Nicht erlauben'
+BAUM251 BEGIN zeitraum host=HealthPrivacyService
+
+# Auswertung je Stelle des Helfers
+Nicht erlauben (Blatt):        Kennung UIA.Health.DoNotAllow.Button  -> nur Kennung
+Erlauben (Blatt):              Kennung UIA.Health.Allow.Button       -> nur Kennung
+Alle 10 Themen auswaehlen:     Kennung UIA.Health.AuthSheet.AllCategoryButton (Cell) -> nur Kennung
+Titelleiste Blatt:             App-Wirt HKHealthPrivacyHostAuthorizationView, Dienst-Wirt nur Titel 'Health-Zugriff' -> Ausnahme Stelle 2
+Leiste Seite 'Wie viele Daten': Kennung HealthUI.HKAuthorizationTimeBoundedView -> nur Kennung
+Alle Dateneintraege ...:       StaticText ohne Kennung -> Ausnahme Stelle 3
+Erlauben (Seite 2):            Button ohne Kennung -> Ausnahme Stelle 4
+OK (Rueckfrage):               nicht erhoben -> Ausnahme Stelle 1 bleibt (wie bisher Textsuche)

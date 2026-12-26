@@ -1,0 +1,5 @@
+# #251 AC-6: Unit-Tests LeanHealthTimerTests (mit-sperren.sh, xcodebuild test -only-testing:LeanHealthTimerTests, iPhone 17 Pro OS 27.2)
+Bestandene Testfaelle (Xcode-27-Format "Test case '...' passed"): 1546
+Fehlgeschlagene Testfaelle: 0
+** TEST SUCCEEDED **
+Executed 1546 tests, with 0 failures (gezaehlt aus den Fallzeilen)
