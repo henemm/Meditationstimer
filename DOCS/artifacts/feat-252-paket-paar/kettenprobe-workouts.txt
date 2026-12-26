@@ -1,0 +1,7 @@
+Poster-Speicher 3CD83CCF-F6D6-42DB-B519-2A350A35E35D: 333620 KB, unter Grenze (1048576 KB)
+Kettenprobe: KettenprobePaareUITests/testAC09_Workouts gegen http://127.0.0.1:64502, höchstens 90 Minuten, Stand: 97c38f2c+lokal
+Executed 1 tests, 0 übersprungen, 0 fehlgeschlagen; TEST SUCCEEDED: ja; Code=64: nein
+Ergebnis: BESTANDEN
+Video verkleinert: 397 MB → 5 MB
+Video: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil.mp4
+Protokolle: DOCS/artifacts/s13-kettenprobe-230/kettenprobe-teil-*.log

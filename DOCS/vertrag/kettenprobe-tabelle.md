@@ -40,6 +40,8 @@ Jedes Paar aus `Contracts/deliveries/vertrag/` nennt mindestens eine Probe `Klas
 | `s8-meditation-einueben.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten`, `KettenprobeGewohnheitenUITests/testAC04_15_22_EchteSitzungFuelltKarte`, `KettenprobeGewohnheitenUITests/testAC16_AeltereAppBekommtNurFassungEins` |
 | `s9-kraft-dreimal-die-woche.json` | `KettenprobePaareUITests/testAC09_Gewohnheiten`, `KettenprobeGewohnheitenUITests/testAC12_WochenrhythmusWirdErreicht`, `KettenprobeGewohnheitenUITests/testAC16_AeltereAppBekommtNurFassungEins` |
 | `zusatz-s1-huefte-oeffnen.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC16_AeltereAppLaesstNeueProgrammeWarten` |
+| `zusatz-s1-paket-programm.json` | `KettenprobePaareUITests/testAC09_Workouts` |
+| `zusatz-s1-paket-uebung.json` | `KettenprobePaareUITests/testAC09_Workouts` |
 | `zusatz-s1-physio-ruecken.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testN5_UebungsfelderUndHinweisSindSichtbar` |
 | `zusatz-s1-programm-eigene-uebung.json` | `KettenprobePaareUITests/testAC09_Workouts`, `KettenprobeWorkoutUITests/testAC11_EigeneUebungLaeuftImProgramm` |
 | `zusatz-s1-seitenwechsel.json` | `KettenprobePaareUITests/testAC09_Workouts` |

@@ -38,17 +38,18 @@ FILES=(
 # Runde 7: weitere Ausnahmen nur namentlich mit Grund; die rote Phase führt keine neuen (Entscheidung der grünen Phase).
 EXEMPT=(
   "KetteMeditationHilfe.swift:withdraw:Sammel-Aufräumen mehrerer itemId aller Meditations-Paare inkl. Altkennungen aus valid/ und Bestandstests (Aufbau und Teardown)"
-  # Runde 7 (grüne Phase, AC-5): Rücknahmen und Paket-Umschläge; kein Paar trägt ein Paket, und die Rücknahme gilt der Kennung
-  # mit Zufallsendung des jeweiligen Laufs (Paket oder mehrere itemId im Teardown).
-  "ClaudeUebungsauswahlUITests.swift:delivery:Paket aus eigener Übung und Programm mit Zufallskennung je Lauf für die Menü-Fälle; kein Paar trägt ein Paket (Kopfkommentar der Datei, #247)"
+  # Runde 7 (grüne Phase, AC-5): Rücknahmen und Umschläge, deren Rücknahme der Kennung mit Zufallsendung des jeweiligen Laufs
+  # gilt (Paket oder mehrere itemId im Teardown). #252: Paket aus Übung plus Programm kommt aus den Paaren
+  # zusatz-s1-paket-uebung/-programm; von Hand bleiben nur der Atem-Fall und die Rücknahme-Fälle mit Zufallskennung.
+  "ClaudeUebungsauswahlUITests.swift:delivery:Paket aus eigener Übung und Programm mit Zufallskennung je Lauf für die Rücknahme-Fälle (Kopfkommentar der Datei, #247, #252)"
   "ClaudeUebungsauswahlUITests.swift:withdrawalJSON:Rücknahme des Pakets bzw. der Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown)"
-  "ClaudeKennzeichenUITests.swift:envelope:Paket-Umschlag um Einträge mit Zufallskennung je Lauf; kein Paar trägt ein Paket"
+  "ClaudeKennzeichenUITests.swift:envelope:Atem-Fall: Paket mit Atemübung (außerhalb von Übung plus Programm, #252) bzw. Atemübung ohne Paket, Zufallskennung je Lauf"
   "ClaudeKennzeichenUITests.swift:withdrawalJSON:Rücknahme von Paket oder Kennung mit Zufallsendung des Laufs (Aufräumen im Teardown)"
   "MeditationSperrbildschirmUITests.swift:withdrawalJSON:Sammel-Aufräumen mehrerer itemId des Laufs inkl. Zazen-Kurz-Kennung (Teardown)"
   "WorkoutTeileUITests.swift:withdrawalJSON:Sammel-Aufräumen mehrerer itemId des Laufs (Teardown)"
   "LoeschenRueckfrageUITests.swift:tearDown:Sammel-Aufräumen aller itemId des Laufs in einer Rücknahme (Teardown)"
   "LoeschenRueckfrageUITests.swift:withdrawalJSON:Rücknahme des Pakets mit Zufallskennung des Laufs (Aufräumen)"
-  "LoeschenRueckfrageUITests.swift:sampleDelivery:Umschlag aus valid/breath.json für ein Paket mit Zufallskennungen je Lauf (Löschen-Rückfrage, Bestandstest S3); kein Paar trägt ein Paket"
+  "LoeschenRueckfrageUITests.swift:sampleDelivery:Umschlag aus valid/breath.json für ein Paket mit Zufallskennungen je Lauf (Löschen-Rückfrage, Bestandstest S3); Paket mit Atemübung liegt außerhalb der Paare Übung plus Programm (#252)"
 )
 
 fail() { echo "FAIL $1"; FAILED=$((FAILED + 1)); }

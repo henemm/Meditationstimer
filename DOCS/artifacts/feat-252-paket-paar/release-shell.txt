@@ -1,0 +1,24 @@
+== Tests/release/test-229-6-paare.sh exit=0
+OK   KarteFrageSkalaUITests.swift: keine handgeschriebene Lieferung außerhalb der Ausnahmeliste
+ALLE PRÜFUNGEN BESTANDEN
+== Tests/release/test-kettenprobe-vollstaendig.sh exit=0
+---
+64 Paare, 45 Proben in 7 Klassen; 0 Befunde
+== Tests/release/test-wirkungstabelle.sh exit=0
+ok   Gegenprobe Vermerk ohne Grund: tracker.dailyGoal: Vermerk braucht einen Grund von mindestens 20 Zeichen
+ALLE PRÜFUNGEN BESTANDEN
+== Tests/release/test-202-umfang.sh exit=0
+ok   Scripts/test-vertrag.sh grün
+ALLE PRÜFUNGEN BESTANDEN
+== Tests/release/test-229-5-poster.sh exit=0
+---
+Executed 61 checks, 61 passed, 0 failed
+== Tests/release/test-241-probe.sh exit=0
+OK   AC-9: ein Stand (789759c75ebe96f53cbce9dc7b846f6cc46f6473); Durchgang am 2026-12-18 abgeschlossen, spätere Änderungen erlaubt
+ALLE PRÜFUNGEN BESTANDEN
+== Tests/release/test-234-sprache.sh exit=0
+ok   KettenprobeWorkoutUITests.swift ohne uitest-claude-apply
+ALLE PRÜFUNGEN BESTANDEN
+== Scripts/test-vertrag.sh exit=0
+ok   AC-10 sieben Gegenproben wie erwartet
+Checks: 8 passed

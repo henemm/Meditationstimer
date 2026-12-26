@@ -1,0 +1,53 @@
+{
+  "description": "Programm im selben Paket wie die Übung aus zusatz-s1-paket-uebung.json (gleicher package-Name, Schritt zeigt auf diese Übung).",
+  "formatVersion": 2,
+  "step": "S1",
+  "area": "workout",
+  "tool": "program_create",
+  "deliverableToday": true,
+  "newFields": [],
+  "input": {
+    "name": "Schulterpause",
+    "symbol": "🙆",
+    "description": "Zwei Runden Schultern rollen mit kurzer Pause.",
+    "rounds": 2,
+    "steps": [
+      {
+        "exerciseId": "claude.schultern-rollen-s1p0a0",
+        "workSeconds": 30,
+        "restSeconds": 10
+      }
+    ],
+    "why": "Kurze Pause am Schreibtisch für Nacken und Schultern.",
+    "package": "Schultern lösen"
+  },
+  "delivery": {
+    "why": "Kurze Pause am Schreibtisch für Nacken und Schultern.",
+    "items": [
+      {
+        "kind": "program",
+        "name": "Schulterpause",
+        "steps": [
+          {
+            "exerciseId": "claude.schultern-rollen-s1p0a0",
+            "restSeconds": 10,
+            "workSeconds": 30
+          }
+        ],
+        "itemId": "claude.schulterpause-s1p1a0",
+        "rounds": 2,
+        "symbol": "🙆",
+        "revision": 1,
+        "description": "Zwei Runden Schultern rollen mit kurzer Pause."
+      }
+    ],
+    "format": "hhhaven.delivery/1",
+    "source": "claude",
+    "package": {
+      "name": "Schultern lösen",
+      "packageId": "claude.schultern-loesen"
+    },
+    "createdAt": "2026-12-07T12:00:00Z",
+    "deliveryId": "b2d4f6a8-3c5e-4a72-9b4d-6f81a3c57001"
+  }
+}

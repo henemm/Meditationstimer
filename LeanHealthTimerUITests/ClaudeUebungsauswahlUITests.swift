@@ -19,8 +19,9 @@
 //
 //  #247 (AC-7): Faelle mit bestehendem Schritt auf der gelieferten Uebung speisen Uebung und Programm aus den Paaren
 //  `zusatz-s1-uebung-wandengel` und `zusatz-s1-programm-eigene-uebung` ueber `ChainDelivery` ein (zwei Lieferungen
-//  nacheinander, wie der Dienst sie erzeugt). Die Menue-Faelle bleiben bei `delivery()`: kein Paar mit package, siehe Issue
-//  Paar für Paket-Lieferung; zudem braucht das Menue den Namen "Aaa UITest Uebung …" (steht nur so im Baum, s. oben).
+//  nacheinander, wie der Dienst sie erzeugt). Die Menue-Faelle bleiben bei `delivery()`, obwohl es seit #252 Paare mit
+//  package gibt (`zusatz-s1-paket-*`): Sie brauchen Paket und Kennungen mit Zufallsendung je Lauf (Ruecknahme im Teardown);
+//  zudem braucht das Menue den Namen "Aaa UITest Uebung …" (steht nur so im Baum, s. oben).
 //
 
 import XCTest
@@ -124,7 +125,7 @@ final class ClaudeUebungsauswahlUITests: XCTestCase {
     }
 
     /// Paket mit einer Uebung (Kategorie `core`) und einem Programm; `stepOnClaude`: der Schritt nutzt die Uebung.
-    /// Kein Paar mit package, siehe Issue Paar für Paket-Lieferung.
+    /// Von Hand trotz der Paket-Paare `zusatz-s1-paket-*` (#252): Paket und Kennungen tragen eine Zufallsendung je Lauf.
     private func delivery(_ names: Names, program: Bool, stepOnClaude: Bool = false) -> String {
         var items: [[String: Any]] = [
             ["kind": "exercise", "itemId": names.exerciseId, "revision": 1, "name": names.exercise,

@@ -373,8 +373,9 @@ test("gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und w
   assert.ok(PAIRS.length >= 58, `nur ${PAIRS.length} Paare`);
   for (const file of PAIRS) {
     const { tool: name, input, update } = pair(file);
-    // Die Begründung (why) zeigt die App nie: sie allein wäre keine Gegenprobe.
-    const { why: _w, ...shown } = input;
+    // Die Begründung (why) und den Paketnamen (package, Umschlag der Lieferung, #252) zeigt die App am Eintrag nie: sie allein wären
+    // keine Gegenprobe.
+    const { why: _w, package: _p, ...shown } = input;
     assert.notDeepEqual(await falsified(name, shown), shown, `${file}: unverändert`);
     const konto = await newAccount(url);
     const token = await signIn(url, konto);
@@ -396,7 +397,7 @@ test("gegenprobe: jedes Paar des Vertrags ist verfälscht, sichtbar anders und w
       item = (delivery.items as Doc[]).find((i) => i.itemId === made.itemId);
       await post(`${url}/app/deliveries/result`, { deliveryId, outcome: "accepted" }, { authorization: `Bearer ${token}`, "x-device": device });
     }
-    const { why: _y, ...content } = await falsified(name, args);
+    const { why: _y, package: _q, ...content } = await falsified(name, args);
     assert.deepEqual(item, { ...content, kind: item.kind, itemId: made.itemId, revision: 1 }, file);
   }
 });

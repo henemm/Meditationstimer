@@ -335,6 +335,39 @@ test("testKetteProgrammEigeneUebungInputErzeugtDelivery: program_create nach vor
   assert.deepEqual(normalized(doc), normalized(probe.delivery));
 });
 
+// #252: Paket aus Übung plus Programm, zwei Aufrufe mit gleichem package-Namen (packageOf: gleiche packageId).
+const PAKET_UEBUNG_FILE = "zusatz-s1-paket-uebung.json";
+const PAKET_PROGRAMM_FILE = "zusatz-s1-paket-programm.json";
+
+test("testKettePaketUebungUndProgrammErzeugenDelivery: gleiche packageId, Rücknahme per package zieht beide zurück", async (t) => {
+  const pool = await migrated(t);
+  const ex = pair(PAKET_UEBUNG_FILE), prog = pair(PAKET_PROGRAMM_FILE);
+  assert.equal(ex.input.package, prog.input.package, "beide Dateien tragen denselben package-Namen");
+  const pairExId = ex.delivery.items[0].itemId as string;
+  assert.equal(prog.input.steps[0].exerciseId, pairExId, "Schritt zeigt auf die Übung der Paket-Übung");
+  const exercise = await accepted(t, pool, EX_TOOL, ex.input);
+  const exDoc = await storedDoc(pool, exercise.deliveryId);
+  assert.deepEqual(normalized(exDoc), normalized(ex.delivery), PAKET_UEBUNG_FILE);
+  const program = await accepted(t, pool, TOOL, applyChange(prog.input, { path: STEP_EXERCISE, value: exercise.itemId }));
+  const progDoc = await storedDoc(pool, program.deliveryId);
+  assert.equal(progDoc.items[0].steps[0].exerciseId, exercise.itemId, "Schritt zeigt auf die gelieferte Übung");
+  progDoc.items[0].steps[0].exerciseId = pairExId;
+  assert.deepEqual(normalized(progDoc), normalized(prog.delivery), PAKET_PROGRAMM_FILE);
+  assert.equal(exDoc.package?.packageId, "claude.schultern-loesen");
+  assert.equal(progDoc.package?.packageId, exDoc.package?.packageId, "beide Lieferungen tragen dieselbe packageId");
+  for (const want of [exercise.deliveryId, program.deliveryId]) {
+    assert.equal((await claimDelivery(pool, HENNING, randomUUID(), new Date(), BOTH))?.deliveryId, want, "App holt beide Lieferungen ab");
+  }
+  const answer = await accepted(t, pool, "item_withdraw", { package: ex.input.package, why: "Paket nicht mehr nötig." });
+  const doc = await storedDoc(pool, answer.deliveryId);
+  assert.deepEqual(doc.items, [{ kind: "withdrawal", packageId: exDoc.package.packageId }], "eine Rücknahme für das ganze Paket");
+  assert.deepEqual(doc.package, exDoc.package);
+  const again = await call(await connect(t, pool, HENNING), "item_withdraw", { itemId: program.itemId, why: "Nochmal." });
+  assert.match(again.text, /Rücknahme liegt schon bereit/, "das Programm ist mit dem Paket zurückgezogen");
+  const againEx = await call(await connect(t, pool, HENNING), "item_withdraw", { itemId: exercise.itemId, why: "Nochmal." });
+  assert.match(againEx.text, /Rücknahme liegt schon bereit/, "die Übung ist mit dem Paket zurückgezogen");
+});
+
 test("testKetteVariantenProgrammEigeneUebungErzeugenDelivery: je Variante der Übung ein Programm, das auf sie zeigt", async (t) => {
   const pool = await migrated(t);
   const probe = pair(PROGRAMM_FILE);

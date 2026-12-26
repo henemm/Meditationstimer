@@ -175,4 +175,6 @@ Vorzeitig beendeter Stufenplan (D5, Teil von #267): `challenges[].ended` steht n
 | `alle.reminder` | Erinnerung neben ihrem Inhalt in einer Lieferung | `testDiagShowsPlannedZazenRequest` | belegt |
 | `alle.breathId` | Altes Erinnerungsziel Atemübung (Fassung 1) | `testAtemuebungsZielKaltstart` | belegt |
 | `alle.programId` | Altes Erinnerungsziel Programm (Fassung 1) | `testProgrammZielWarmstart` | belegt |
-| `alle.package` | gemeinsam geliefert, gemeinsam zurückgenommen | `testPackageNimmtTrackerUndChallengeZusammenZurueck`, `testPaketRuecknahmeNimmtKarteUndTrackerZurueck` | belegt |
+| `exercise.package` | gemeinsam mit dem Programm geliefert (gleiche `packageId`, #252), gemeinsam zurückgenommen; kein Paketname in der App | `testKettePaketUebungUndProgrammErzeugenDelivery`, `testClaudeExerciseInfoShowsTextsOnFirstTap` | belegt |
+| `program.package` | gemeinsam mit der Übung geliefert (gleiche `packageId`, #252), gemeinsam zurückgenommen; kein Paketname im Info-Blatt | `testKettePaketUebungUndProgrammErzeugenDelivery`, `testWorkoutRowHasNoBadgeAndInfoShowsWhy` | belegt |
+| `tracker.package` | gemeinsam geliefert, gemeinsam zurückgenommen | `testPackageNimmtTrackerUndChallengeZusammenZurueck`, `testPaketRuecknahmeNimmtKarteUndTrackerZurueck` | belegt |

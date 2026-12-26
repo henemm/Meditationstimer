@@ -214,6 +214,8 @@ final class KettenprobePaareUITests: KettenprobeUITestCase {
         for feld in ["effect", "instructions"] {
             XCTAssertEqual(currentLabel(app.meditationElement("exerciseDetail.\(feld)")), try text(paar, feld), "\(paar.datei): \(feld)")
         }
+        schliesseBlatt(wirkung)
+        schliesseBlatt(app.meditationElement("workout.programInfo.recommendedText"))
     }
 
     // MARK: - Gewohnheiten
