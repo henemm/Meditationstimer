@@ -15,6 +15,11 @@
 # lebt, mit KILL), erst dann wird freigegeben; Rückgabewert 128 + Signalnummer. stdin wird an den Befehl durchgereicht.
 # Lässt sich der Besitzer-Unterordner nicht anlegen, gibt es frei und endet mit 2, ohne den Befehl auszuführen.
 #
+# Reihenfolge (#363): Wer wartet, stellt sich in "<sperrordner>.warte" an (Karte "<zeit>-<pid>"); nur die vorderste
+# lebende Karte versucht mkdir. Auch ein Dauerläufer reiht sich bei jedem Lauf hinten ein. Der Sperrordner bleibt wie
+# bisher: Nehmer, die nur mkdir kennen (Loose Ends, henemm-infra), laufen unverändert, werden weder blockiert noch
+# ausgesperrt, sind aber an die Reihenfolge nicht gebunden.
+#
 # NICHT einhüllen: kettenprobe.sh, uitest-neuer-simulator.sh, probe-auftraege.sh - sie nehmen die Sperren selbst.
 # Ein Aufruf innerhalb eines laufenden mit-sperren.sh (MIT_SPERREN_AKTIV gesetzt) bricht sofort mit 2 ab.
 #
@@ -55,7 +60,7 @@ case "$TAKT" in
   *[1-9]*) ;;
   *) echo "mit-sperren.sh: SPERR_TAKT muss eine positive Zahl sein (ist '$TAKT')." >&2; exit 2 ;;
 esac
-heavy_eigen=0; loose_eigen=0; hg=""
+heavy_eigen=0; loose_eigen=0; hg=""; karten=""
 
 loese() { # <sperrordner>: eigenen Unterordner, dann Sperrordner entfernen
   rmdir "$1/$BESITZER" 2>/dev/null
@@ -63,6 +68,9 @@ loese() { # <sperrordner>: eigenen Unterordner, dann Sperrordner entfernen
 }
 
 freigeben() {
+  local k
+  for k in $karten; do rmdir "$k" 2>/dev/null; done
+  karten=""
   if [ "$loose_eigen" -eq 1 ]; then loese "$LOOSE"; loose_eigen=0; fi
   if [ "$heavy_eigen" -eq 1 ]; then loese "$HEAVY"; heavy_eigen=0; fi
 }
@@ -110,9 +118,31 @@ beende() { # <signalnummer>: Prozessbaum (oder Warte-Schlaf) beenden, freigeben,
   exit $((128 + $1))
 }
 
-nimm() { # <sperrordner> <flagname>: warten, bis mkdir gelingt, dann Flag setzen und Unterordner anlegen
-  local gemeldet=0
-  until mkdir "$1" 2>/dev/null && eval "$2=1"; do
+zeit() { # Zeitstempel mit Mikrosekunden, ziffernweise sortierbar
+  perl -MTime::HiRes=time -e 'printf "%017.6f", time'
+}
+
+an_der_reihe() { # <wartelisteordner> <meine karte>: wahr, wenn keine lebende ältere Karte davor steht
+  local t pid
+  for t in $(ls -A "$1" 2>/dev/null | sort); do
+    pid="${t##*-}"
+    if kill -0 "$pid" 2>/dev/null; then
+      [ "$t" = "$2" ]; return
+    fi
+    rmdir "$1/$t" 2>/dev/null   # Karte eines beendeten Wartenden
+  done
+  return 0
+}
+
+nimm() { # <sperrordner> <flagname>: der Reihe nach anstellen, dann mkdir; Flag setzen, Unterordner anlegen
+  # Warteliste "<sperrordner>.warte" mit je einer Karte "<zeit>-<pid>": nur wer vorn steht, versucht mkdir (fair unter
+  # mit-sperren.sh-Nutzern). Das Format der Sperre selbst bleibt unverändert; Fremde (nur mkdir) werden weder
+  # blockiert noch ausgesperrt, drängeln aber weiter wie bisher.
+  local gemeldet=0 warte="$1.warte" karte
+  mkdir -p "$warte" 2>/dev/null
+  karte="$(zeit)-$$"
+  if mkdir "$warte/$karte" 2>/dev/null; then karten="$karten $warte/$karte"; else karte=""; fi
+  until { [ -z "$karte" ] || an_der_reihe "$warte" "$karte"; } && mkdir "$1" 2>/dev/null && eval "$2=1"; do
     if [ "$gemeldet" -eq 0 ]; then
       echo "mit-sperren.sh: warte auf $1 (belegt von: $(ls -A "$1" 2>/dev/null | tr '\n' ' '))" >&2
       gemeldet=1
@@ -120,6 +150,7 @@ nimm() { # <sperrordner> <flagname>: warten, bis mkdir gelingt, dann Flag setzen
     sleep "$TAKT" & hg=$!
     wait "$hg"; hg=""
   done
+  if [ -n "$karte" ]; then rmdir "$warte/$karte" 2>/dev/null; fi
   if ! mkdir "$1/$BESITZER" 2>/dev/null; then
     echo "mit-sperren.sh: Besitzer-Unterordner $1/$BESITZER nicht anlegbar, Abbruch." >&2
     freigeben
