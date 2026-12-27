@@ -136,6 +136,52 @@ final class ChallengeTodayStateTests: XCTestCase {
         XCTAssertTrue(item.dots.isEmpty)
     }
 
+    // MARK: - #379 ruhiger Abschluss am letzten Tag
+
+    private func days(_ list: [Int]) -> Set<Date> { Set(list.map { date(2026, 11, 13 + $0) }) }
+
+    /// Verhalten (AC-1, AC-4): Letzter Tag erledigt, alle 7 Tage: Abschluss mit 7 von 7, ohne Knopf.
+    func testLastDayDoneIsClosingWithAllDays() throws {
+        let item = try XCTUnwrap(run([frame()], entries: ["c1": days([1, 2, 3, 4, 5, 6, 7])], today: date(2026, 11, 20)).first)
+        XCTAssertEqual(item.phase, .closing)
+        XCTAssertEqual(item.doneDays, 7)
+        XCTAssertEqual(item.totalDays, 7)
+        XCTAssertFalse(hasButton(item))
+    }
+
+    /// Verhalten (AC-2): Letzter Tag noch offen: weiter laufende Karte mit Knopf, kein Abschluss.
+    func testLastDayOpenStaysRunningWithButton() throws {
+        let item = try XCTUnwrap(run([frame()], entries: ["c1": days([1, 2, 3, 4, 5, 6])], today: date(2026, 11, 20)).first)
+        XCTAssertEqual(item.phase, .running)
+        XCTAssertTrue(hasButton(item))
+    }
+
+    /// Verhalten (AC-1, AC-5): Lücken: Abschluss zählt nur erledigte Tage (5 von 7).
+    func testLastDayDoneWithGapsCountsOnlyDoneDays() throws {
+        let item = try XCTUnwrap(run([frame()], entries: ["c1": days([1, 3, 4, 6, 7])], today: date(2026, 11, 20)).first)
+        XCTAssertEqual(item.phase, .closing)
+        XCTAssertEqual(item.doneDays, 5)
+        XCTAssertEqual(item.totalDays, 7)
+    }
+
+    /// Verhalten (AC-3): Am Folgetag bleibt der Abschluss mit derselben Zahl.
+    func testDayAfterLastDayKeepsDoneDays() throws {
+        let item = try XCTUnwrap(run([frame()], entries: ["c1": days([1, 2, 3, 4, 5, 6, 7])], today: date(2026, 11, 21)).first)
+        XCTAssertEqual(item.phase, .closing)
+        XCTAssertEqual(item.doneDays, 7)
+    }
+
+    /// Verhalten (AC-3): Am zweiten Tag danach keine Karte, auch bei erledigtem Ende.
+    func testSecondDayAfterEndHiddenEvenWhenAllDone() {
+        XCTAssertTrue(run([frame()], entries: ["c1": days([1, 2, 3, 4, 5, 6, 7])], today: date(2026, 11, 22)).isEmpty)
+    }
+
+    /// Verhalten (AC-6): Ein laufender Tag mitten in der Challenge zeigt keinen Abschluss.
+    func testMiddleDayDoneIsNotClosing() throws {
+        let item = try XCTUnwrap(run([frame()], entries: ["c1": days([1, 2, 3])], today: date(2026, 11, 16)).first)
+        XCTAssertEqual(item.phase, .running)
+    }
+
     /// Verhalten: Ab dem zweiten Tag nach dem Ende gibt es keine Karte mehr.
     func testSecondDayAfterEndIsHidden() {
         XCTAssertTrue(run([frame()], today: date(2026, 11, 22)).isEmpty)

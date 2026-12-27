@@ -307,7 +307,7 @@ final class KettenprobeGewohnheitenUITests: KettenprobeUITestCase {
         pruefeKarten([id], "am Tag nach dem Ende")
         let ende = in_(id, "challengeClosingText")
         XCTAssertTrue(ende.waitForExistence(timeout: 10), "Abschluss fehlt am Tag nach dem Ende")
-        XCTAssertEqual(zahlen(currentLabel(ende) ?? ""), [tag], "Abschluss nennt nicht die Zahl der Tage")
+        XCTAssertEqual(zahlen(currentLabel(ende) ?? "").last, tag, "Abschluss nennt nicht die Zahl der Tage")
         XCTAssertFalse(in_(id, "challengeCompleteButton").exists, "Abschluss darf keinen Knopf haben")
         bild("Abendroutine: nach dem Ende")
 

@@ -31,6 +31,8 @@ struct ChallengeTodayItem: Equatable, Identifiable {
     var stagePosition: ChallengeStages.Position? = nil
     /// #177: Wochenstand einer Karte mit Rhythmus; nil = taeglich.
     var week: WeekRhythm.Progress? = nil
+    /// #379: Zahl der erledigten Tage (`done` oder `madeUp`) fuer den ruhigen Abschluss.
+    var doneDays = 0
     var id: String { itemId }
 }
 
@@ -60,15 +62,21 @@ enum ChallengeTodayState {
             if p.day == 0 {
                 return make(.upcoming, startsOn: startsOnText(startDay: p.startDay, calendar: calendar, locale: locale))
             }
+            func closing() -> ChallengeTodayItem {   // #379: Abschluss mit Zahl der erledigten Tage
+                var item = make(.closing)
+                item.doneDays = p.dayList.filter { [.done, .madeUp].contains($0.status) }.count
+                return item
+            }
             if !p.isFinished {
                 let isDone = [.done, .madeUp].contains(p.dayList.last?.status)
+                if isDone && p.day == p.totalDays { return closing() }   // #379: letzter Tag erledigt
                 let note = notesByItemId[id]?.first { calendar.isDate($0.key, inSameDayAs: todayKey) }?.value
                 let position = ChallengeStages.position(stageDays: frame.stageDays, total: p.totalDays, day: p.day)
                 var item = make(.running, isDone: isDone, note: isDone ? note : nil, dots: dots(p, stage: position))
                 item.stagePosition = position
                 return item
             }
-            return calendar.date(byAdding: .day, value: 1, to: p.lastDay) == todayKey ? make(.closing) : nil
+            return calendar.date(byAdding: .day, value: 1, to: p.lastDay) == todayKey ? closing() : nil
         }
     }
 
@@ -237,9 +245,7 @@ struct ChallengeTodayCard: View {
                         Text(text).font(.subheadline).italic().foregroundStyle(.secondary).accessibilityIdentifier("challengeDescription")
                     }
                 case .running: if isCard { cardBody } else { runningBody }
-                case .closing:
-                    Text("Die \(item.totalDays) Tage sind vorbei. Deine Notizen findest du an den einzelnen Tagen im Kalender.")
-                        .foregroundStyle(.secondary).accessibilityIdentifier("challengeClosingText")
+                case .closing: closingBody
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -247,6 +253,16 @@ struct ChallengeTodayCard: View {
         .reminderHighlight(rowId: item.itemId, tab: .tracker)   // #178: Erinnerung an diese Karte rahmt sie
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("challengeCard_\(item.itemId)")
+    }
+
+    /// #379: Ruhiger Abschluss "x von y Tagen" (bei allen Tagen mit "– geschafft"), ohne Wertung, ohne Knopf.
+    @ViewBuilder private var closingBody: some View {
+        Text(item.doneDays == item.totalDays ? LocalizedStringKey("\(item.doneDays) von \(item.totalDays) Tagen – geschafft")
+             : LocalizedStringKey("\(item.doneDays) von \(item.totalDays) Tagen"))
+            .font(.title2.weight(.semibold)).accessibilityIdentifier("challengeClosingText")
+            .testProbe("\(item.doneDays)/\(item.totalDays)")
+        Text("Deine Notizen findest du an den einzelnen Tagen im Kalender.")
+            .font(.subheadline).foregroundStyle(.secondary)
     }
 
     private var header: some View {

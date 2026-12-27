@@ -265,10 +265,24 @@ final class ChallengeHeuteKarteUITests: KetteUITestCase {
         waitForCard(d)
         let closing = inCard(d, "challengeClosingText")
         XCTAssertTrue(closing.waitForExistence(timeout: 10), "challengeClosingText fehlt am Tag nach dem letzten Tag")
-        let numbers = closing.label.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
-        XCTAssertEqual(numbers, [totalDays(d)], "Abschluss nennt nicht die gelieferte Zahl der Tage: \(closing.label)")
+        XCTAssertEqual(closing.value as? String, "0/\(totalDays(d))", "Abschluss nennt nicht Zahl erledigter und gelieferter Tage")
         XCTAssertFalse(inCard(d, completeButtonId).exists, "Im Abschluss darf es keinen Knopf geben")
         XCTAssertFalse(inCard(d, dayLabelId).exists, "Im Abschluss darf kein Tageszaehler stehen")
+    }
+
+    /// Verhalten (#379 AC-8): Am letzten Tag erscheint der Abschluss sofort nach "Abschliessen", ohne Neustart, ohne Knopf.
+    func testClosingAppearsOnLastDayAfterCompleting() throws {
+        let d = try ChainDelivery(handy, startDaysAgo: 6).base()
+        XCTAssertEqual(totalDays(d), 7, "Das Paar muss sieben Tage tragen")
+        start(d)
+        waitForCard(d)
+        XCTAssertFalse(inCard(d, "challengeClosingText").exists, "Vor dem Abschliessen darf es keinen Abschluss geben")
+        openCompleteSheet(d)
+        confirmCompleteSheet()
+        let closing = inCard(d, "challengeClosingText")
+        XCTAssertTrue(closing.waitForExistence(timeout: 10), "challengeClosingText fehlt am letzten Tag nach dem Abschliessen")
+        XCTAssertEqual(closing.value as? String, "1/7", "Abschluss nennt nicht die erledigten Tage")
+        XCTAssertFalse(inCard(d, completeButtonId).exists, "Im Abschluss darf es keinen Knopf geben")
     }
 
     /// Verhalten: Zwei Tage nach dem Ende gibt es weder Karte noch "Heute".
