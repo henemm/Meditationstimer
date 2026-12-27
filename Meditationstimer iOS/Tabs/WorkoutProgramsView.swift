@@ -54,6 +54,7 @@ fileprivate enum Cue: String {
 fileprivate final class WorkoutSoundLog: ObservableObject {
     static let shared = WorkoutSoundLog()
     @Published var entries: [String] = []
+    @Published var keepAlive = false  // #31: stiller Dauerton laeuft (nur fuers Pruefelement)
 }
 
 /// #341: Pruef-Element `workout.training.sounds`, in der Trainingskarte und in der Liste (nach dem Schliessen lesbar).
@@ -66,6 +67,13 @@ fileprivate struct WorkoutSoundProbe: View {
             .accessibilityIdentifier("workout.training.sounds")
             .testProbe(log.entries.joined(separator: ","))
             .probeOnly()
+            .overlay {
+                Color.clear.frame(width: 1, height: 1)
+                    .accessibilityElement()
+                    .accessibilityIdentifier("workout.training.keepAlive")
+                    .testProbe(log.keepAlive ? "on" : "off")
+                    .probeOnly()
+            }
     }
 }
 
@@ -78,6 +86,7 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     private var prepared = false
     private let speech = AVSpeechSynthesizer()
     var side: SidePart = .right          // #341: Seite fuers Klangprotokoll
+    private let keepAlive = BackgroundAudioKeeper()  // #31: stiller Dauerton, nur auf `audioQueue` anfassen
     private(set) var isClosed = false    // #341: Training von Hand beendet, es spielt nichts mehr
 
     /// Aktiviert die Audio-Session vor jeder Wiedergabe (EXAKT wie GongPlayer!).
@@ -177,6 +186,22 @@ fileprivate final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDe
     func speak(_ text: String, after delay: TimeInterval) {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.speak(text)
+        }
+    }
+
+    /// #31: haelt die App in den Pausen zwischen den Signalen im Hintergrund am Leben (wie in der Meditation).
+    func startKeepAlive() {
+        audioQueue.async { [self] in
+            keepAlive.start()
+            let running = keepAlive.isRunning
+            DispatchQueue.main.async { WorkoutSoundLog.shared.keepAlive = running }
+        }
+    }
+
+    func stopKeepAlive() {
+        audioQueue.async { [self] in
+            keepAlive.stop()
+            DispatchQueue.main.async { WorkoutSoundLog.shared.keepAlive = false }
         }
     }
 
@@ -854,6 +879,7 @@ enum WorkoutProgramsView {
             let startedAt = Date()
             clock = WorkoutSessionClock(start: startedAt)
             phaseStart = startedAt
+            sounds.startKeepAlive()  // #31
             // 1. Announce first exercise (if TTS enabled)
             if let text = WorkoutAnnouncement.textToSpeak(.exercise(number: 1, total: set.phases.count), phase: set.phases[0],
                                                           speakExerciseNames: speakExerciseNames) {
@@ -915,6 +941,7 @@ enum WorkoutProgramsView {
 
             await liveActivity.end(immediate: true)
             await playClosingSound(manual: manual)
+            sounds.stopKeepAlive()  // #31: nach dem Schlussgong, Abbruch laeuft ueber denselben Weg
 
             if await logSession() { return }  // Effort-Sheet ruft close()
 
