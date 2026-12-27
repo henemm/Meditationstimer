@@ -92,4 +92,25 @@ final class DayDetailHabitsUITests: KetteUITestCase {
     func test_calendarFilterEnabled_dayWithTrackerEntry_opensSheet() throws {
         try runFilledAndEmptyRowScenario(calendarFilter: true)
     }
+
+    /// Verhalten (#75, Aktualisierung): Der Kalender wurde schon besucht, als der Tag noch leer war (Tipp oeffnet kein Fenster).
+    /// Erst danach kommt der Eintrag; beim Zurueckkehren oeffnet derselbe Tag das Fenster mit gefuellter Zeile.
+    func test_entryAddedAfterCalendarVisit_dayOpensSheetWithFilledRow() throws {
+        let filled = try ChainDelivery(stufen).base()
+        start(filled)
+        waitForTrackerRow(filled)
+
+        tapCalendarDay(offset: 0)
+        XCTAssertFalse(el(habitsSectionId).waitForExistence(timeout: 3),
+                       "Vor dem Eintrag darf sich fuer heute kein Fenster oeffnen")
+
+        openTab(2)
+        let levelName = logFirstLevel(filled)
+        XCTAssertFalse(levelName.isEmpty, "Die erste gelieferte Stufe traegt keinen Namen")
+
+        tapCalendarDay(offset: 0)
+        XCTAssertTrue(el(habitsSectionId).waitForExistence(timeout: 10),
+                      "Nach dem neuen Eintrag muss der schon besuchte Kalender den Tag mit Fenster oeffnen")
+        XCTAssertEqual(valueText(habitValue(filled)), "filled", "Wert der Zeile mit dem neuen Eintrag")
+    }
 }
