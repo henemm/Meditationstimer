@@ -61,7 +61,7 @@ struct LevelSelectionView: View {
                 HStack(spacing: 8) {
                     Text(tracker.icon)
                         .font(.title2)
-                    Text(tracker.name)
+                    Text(tracker.displayName)
                         .font(.title3)
                         .fontWeight(.semibold)
                 }
@@ -145,7 +145,7 @@ struct LevelSelectionView: View {
 
                 Spacer()
             }
-            .navigationTitle(tracker.name)
+            .navigationTitle(tracker.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

@@ -85,7 +85,7 @@ struct TrackerRow: View {
             HStack {
                 Text(tracker.icon)
                     .font(.system(size: 28))
-                Text(String(localized: String.LocalizationValue(tracker.name)))
+                Text(tracker.displayName)
                     .font(.headline)
                 streakBadge
 
@@ -168,7 +168,7 @@ struct TrackerRow: View {
             // Name + Today's status + Streak
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                    Text(String(localized: String.LocalizationValue(tracker.name)))
+                    Text(tracker.displayName)
                         .font(.headline)
                     streakBadge
                 }

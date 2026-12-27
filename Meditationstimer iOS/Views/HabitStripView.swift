@@ -62,7 +62,7 @@ private struct HabitCard: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
                 Text(tracker.icon)
-                Text(tracker.name).bold()
+                Text(tracker.displayName).bold()
                 Text("dauerhaft")
                     .font(.caption2)
                     .textCase(.uppercase)
@@ -88,7 +88,7 @@ private struct HabitCard: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("calendar.habit.card")
-        .accessibilityLabel(tracker.name)
+        .accessibilityLabel(tracker.displayName)
         .accessibilityValue(isSelected ? Text("ausgewählt") : Text(verbatim: ""))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
