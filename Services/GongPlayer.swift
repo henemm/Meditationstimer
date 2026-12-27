@@ -59,19 +59,20 @@ final class GongPlayer: NSObject, AVAudioPlayerDelegate {
         super.init()
     }
 
-    /// Lesender Zugriff auf die Lautstärke der aktiven Player (für Tests).
-    var currentVolumes: [Float] { activePlayers.map(\.volume) }
-
-    private func activateSession() {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, options: [.mixWithOthers])
-        try? session.setActive(true, options: [])
-    }
+    /// Lesender Zugriff auf die Lautstärke der aktiven Player (für Tests); liest über die Warteschlange.
+    var currentVolumes: [Float] { AudioSessionActivator.queue.sync { activePlayers.map(\.volume) } }
 
     /// Spielt eine Audiodatei ohne Erweiterung; versucht .caf, .wav, .mp3 in dieser Reihenfolge.
-    /// Optional mit Completion, die nach Ende der Wiedergabe aufgerufen wird.
+    /// Optional mit Completion, die nach Ende der Wiedergabe aufgerufen wird (auf dem Hauptablauf).
+    /// #127: Anmeldung und Wiedergabe laufen auf `AudioSessionActivator.queue`; kehrt sofort zurück.
     func play(named name: String, completion: (() -> Void)? = nil) {
-        activateSession()
+        AudioSessionActivator.activateThen { [self] in
+            playOnQueue(named: name, completion: completion)
+        }
+    }
+
+    /// Nur auf `AudioSessionActivator.queue` aufrufen.
+    private func playOnQueue(named name: String, completion: (() -> Void)?) {
         for ext in ["caf", "wav", "mp3"] {
             if let url = Bundle.main.url(forResource: name, withExtension: ext) {
                 do {
@@ -108,8 +109,10 @@ final class GongPlayer: NSObject, AVAudioPlayerDelegate {
 
     // MARK: - AVAudioPlayerDelegate
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        if let idx = activePlayers.firstIndex(where: { $0 === player }) {
-            activePlayers.remove(at: idx)
+        AudioSessionActivator.queue.async { [self] in
+            if let idx = activePlayers.firstIndex(where: { $0 === player }) {
+                activePlayers.remove(at: idx)
+            }
         }
     }
 }

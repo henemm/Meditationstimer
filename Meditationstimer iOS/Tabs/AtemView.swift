@@ -317,19 +317,19 @@ enum AtemView {
 
     // MARK: - Local GongPlayer (only for AtemView)
     final class GongPlayer: NSObject, AVAudioPlayerDelegate {
+        /// #127: `active` und `completions` nur auf `AudioSessionActivator.queue` anfassen.
         func stopAll() {
-            for p in active { p.stop() }
-            active.removeAll()
-            completions.removeAll()
+            AudioSessionActivator.queue.async { [self] in
+                for p in active { p.stop() }
+                active.removeAll()
+                completions.removeAll()
+            }
         }
         private var active: [AVAudioPlayer] = []
         private var completions: [AVAudioPlayer: () -> Void] = [:]
 
-        private func activateSession() {
-            let s = AVAudioSession.sharedInstance()
-            try? s.setCategory(.playback, options: [.mixWithOthers])
-            try? s.setActive(true, options: [])
-        }
+        /// Anzahl aktiver Player (für Tests); liest über die Warteschlange.
+        var activePlayerCount: Int { AudioSessionActivator.queue.sync { active.count } }
 
         /// #212: Lautstaerke einer Glocke; leise = 0,35 x Testmodus-Faktor.
         /// #340: Die Glocke zwischendurch ist rund 25 dB leiser aufgenommen, leise deshalb 0,5.
@@ -339,8 +339,15 @@ enum AtemView {
             return AudioTestMode.volumeFactor(arguments: arguments) * (soft ? softFactor : 1)
         }
 
+        /// #127: Anmeldung und Wiedergabe laufen auf der Warteschlange; kehrt sofort zurück.
         func play(named name: String, soft: Bool = false, completion: (() -> Void)? = nil) {
-            activateSession()
+            AudioSessionActivator.activateThen { [self] in
+                playOnQueue(named: name, soft: soft, completion: completion)
+            }
+        }
+
+        /// Nur auf `AudioSessionActivator.queue` aufrufen.
+        private func playOnQueue(named name: String, soft: Bool, completion: (() -> Void)?) {
             // try bundled caf/wav/mp3
             for ext in ["caf","wav","mp3"] {
                 if let url = Bundle.main.url(forResource: name, withExtension: ext),
@@ -360,10 +367,10 @@ enum AtemView {
             print("Audio file '\(name)' not found, no fallback sound played") // fallback
         }
         func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-            if let i = active.firstIndex(where: { $0 === player }) { active.remove(at: i) }
-            if let completion = completions[player] {
-                completions.removeValue(forKey: player)
-                completion()
+            AudioSessionActivator.queue.async { [self] in
+                if let i = active.firstIndex(where: { $0 === player }) { active.remove(at: i) }
+                guard let completion = completions.removeValue(forKey: player) else { return }
+                DispatchQueue.main.async(execute: completion)
             }
         }
     }

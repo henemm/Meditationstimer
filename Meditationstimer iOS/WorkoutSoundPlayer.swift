@@ -41,26 +41,23 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
     // MARK: - Testability
     public var isPrepared: Bool { prepared }
     public var cachedUrls: [WorkoutCue: URL] { urls }
-    public var activePlayerCount: Int { activePlayers.count }
+    /// Liest über die Warteschlange (#127: `activePlayers` nur auf `AudioSessionActivator.queue`).
+    public var activePlayerCount: Int { AudioSessionActivator.queue.sync { activePlayers.count } }
 
-    // MARK: - Audio Session (GLEICH wie GongPlayer!)
-
-    private func activateSession() {
-        #if os(iOS)
-        let session = AVAudioSession.sharedInstance()
-        // WICHTIG: Exakt wie GongPlayer - OHNE mode: Parameter!
-        try? session.setCategory(.playback, options: [.mixWithOthers])
-        try? session.setActive(true, options: [])
-        #endif
-    }
+    // MARK: - Audio Session (GLEICH wie GongPlayer, #127: über AudioSessionActivator auf der Warteschlange)
 
     // MARK: - Prepare
 
     public func prepare() {
         guard !prepared else { return }
-        activateSession()
+        AudioSessionActivator.activateThen { }
         print("[WorkoutSound] Audio session configured successfully")
+        loadUrls()
+    }
 
+    /// Sucht die Klangdateien (ohne Tonanmeldung; play/speak melden selbst an).
+    private func loadUrls() {
+        guard !prepared else { return }
         for cue in [WorkoutCue.countdownTransition, .auftakt, .ausklang, .lastRound, .kurz] {
             let name = cue.rawValue
             let exts = ["caff", "caf", "wav", "mp3", "aiff"]
@@ -89,14 +86,17 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
     // MARK: - Play
 
     public func play(_ cue: WorkoutCue) {
-        prepare()
-        activateSession()
+        loadUrls()
 
         guard let url = urls[cue] else {
             print("[WorkoutSound] cannot play \(cue.rawValue): URL not found")
             return
         }
+        AudioSessionActivator.activateThen { [self] in playOnQueue(cue, url: url) }
+    }
 
+    /// Nur auf `AudioSessionActivator.queue` aufrufen.
+    private func playOnQueue(_ cue: WorkoutCue, url: URL) {
         do {
             let p = try AVAudioPlayer(contentsOf: url)
             p.delegate = self
@@ -120,7 +120,7 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
     // MARK: - Duration
 
     public func duration(of cue: WorkoutCue) -> TimeInterval {
-        prepare()
+        loadUrls()
         guard let url = urls[cue] else { return 0 }
         guard let p = try? AVAudioPlayer(contentsOf: url) else { return 0 }
         return p.duration
@@ -134,14 +134,13 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
     }
 
     public func speak(_ text: String, language: String? = nil) {
-        prepare()
-        activateSession()
+        loadUrls()
         let u = AVSpeechUtterance(string: text)
         u.voice = AVSpeechSynthesisVoice(language: language ?? currentTTSLanguage)
         u.rate = AVSpeechUtteranceDefaultSpeechRate
         u.volume *= AudioTestMode.volumeFactor()
         AudioTestMode.logVolume("WorkoutSpeech", u.volume)
-        speech.speak(u)
+        AudioSessionActivator.activateThen { [speech] in speech.speak(u) }
     }
 
     public func speak(_ text: String, after delay: TimeInterval, language: String? = nil) {
@@ -155,8 +154,6 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
     public func playRound(_ number: Int, of total: Int) {
         guard number >= 1 && number <= 99 else { return }
         guard total >= 1 && total <= 99 else { return }
-        prepare()
-        activateSession()
         let text = String(format: NSLocalizedString("Round %d of %d", comment: "TTS for round X of Y"), number, total)
         speak(text)
     }
@@ -164,16 +161,20 @@ public final class WorkoutSoundPlayer: NSObject, ObservableObject, AVAudioPlayer
     // MARK: - Stop
 
     public func stopAll() {
-        activePlayers.forEach { $0.stop() }
-        activePlayers.removeAll()
-        speech.stopSpeaking(at: .immediate)
+        AudioSessionActivator.queue.async { [self] in
+            activePlayers.forEach { $0.stop() }
+            activePlayers.removeAll()
+            speech.stopSpeaking(at: .immediate)
+        }
     }
 
     // MARK: - AVAudioPlayerDelegate
 
     public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        if let idx = activePlayers.firstIndex(where: { $0 === player }) {
-            activePlayers.remove(at: idx)
+        AudioSessionActivator.queue.async { [self] in
+            if let idx = activePlayers.firstIndex(where: { $0 === player }) {
+                activePlayers.remove(at: idx)
+            }
         }
     }
 }
